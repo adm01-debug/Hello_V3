@@ -1,0 +1,782 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "git": {
+  "commit": "4b6df34dd8a8db0ecb175e43600ed1cc98fdaf3e",
+  "branch": "main",
+  "data_commit": "2026-11-13T23:02:36-03:00",
+  "remote": "https://github.com/adm01-debug/Hello_V3",
+  "ultimos_commits": [
+   {
+    "sha": "4b6df34",
+    "data": "2026-11-13",
+    "assunto": "chore: fecha relatorio de prod-readiness na main final 25e39c4 (#33)"
+   },
+   {
+    "sha": "25e39c4",
+    "data": "2026-11-13",
+    "assunto": "chore: docs: atualiza evidencia da publicacao do contexto para snapshot mais recente (#32)"
+   },
+   {
+    "sha": "feeb678",
+    "data": "2026-11-13",
+    "assunto": "chore: docs: atualiza prod-readiness com publicacao do contexto e RLS vivo (#31)"
+   },
+   {
+    "sha": "4060612",
+    "data": "2026-11-13",
+    "assunto": "chore: docs: relatorio de prod-readiness com inventario de funcionalidades (#30)"
+   },
+   {
+    "sha": "75a5df1",
+    "data": "2026-11-13",
+    "assunto": "fix: guard de segredo do contexto ignora senha ja redigida (#29)"
+   },
+   {
+    "sha": "8ed39f4",
+    "data": "2026-11-13",
+    "assunto": "fix(snapshot): reescreve query de grants via aclexplode (remove timeout de 2min) (#28)"
+   },
+   {
+    "sha": "fece2f3",
+    "data": "2026-11-13",
+    "assunto": "chore: inventario do estado real [auto] (#27)"
+   },
+   {
+    "sha": "cf8f7fc",
+    "data": "2026-11-13",
+    "assunto": "fix: inventario usa auth.schema_migrations e parser do types.ts nao conta funcoes (#26)"
+   },
+   {
+    "sha": "4e40e57",
+    "data": "2026-11-13",
+    "assunto": "infra: job banco do contexto roda suíte offline do snapshot (unittest) (#25)"
+   },
+   {
+    "sha": "650143f",
+    "data": "2026-11-13",
+    "assunto": "fix: test_snapshot.py lê arquivos gerados com UTF-8 explícito (#24)"
+   },
+   {
+    "sha": "f8c3c37",
+    "data": "2026-11-12",
+    "assunto": "fix(ci): inventario nao quebra sem banco.json (add-paths varre o diretorio) (#22)"
+   },
+   {
+    "sha": "0335da9",
+    "data": "2026-11-12",
+    "assunto": "chore: inventario do estado real [auto] (#23)"
+   },
+   {
+    "sha": "bc47e27",
+    "data": "2026-11-12",
+    "assunto": "fix(ci): integra PRs 18/19/20 - CI 100% verde"
+   },
+   {
+    "sha": "5db3c07",
+    "data": "2026-11-11",
+    "assunto": "Pipeline autônomo de contexto para agentes de IA (portado do Zapp Web V2) (#8)"
+   },
+   {
+    "sha": "bb41eec",
+    "data": "2026-11-09",
+    "assunto": "feat(network): integra voip-quality-alerts-summary ao dashboard"
+   },
+   {
+    "sha": "2b05cbb",
+    "data": "2026-11-09",
+    "assunto": "fix(chat-widget-session): aplica rate limit por IP no endpoint anônimo"
+   },
+   {
+    "sha": "fc37442",
+    "data": "2026-11-09",
+    "assunto": "fix(e2e): bun run build + vite preview para webServer do Playwright (#17)"
+   },
+   {
+    "sha": "48f56b4",
+    "data": "2026-11-08",
+    "assunto": "fix(tests): mock upsert + eslint disable no-control-regex — desbloqueia CI global"
+   },
+   {
+    "sha": "7484809",
+    "data": "2026-11-08",
+    "assunto": "feat(ci): deno.json com import map — testes Deno herméticos"
+   },
+   {
+    "sha": "510d039",
+    "data": "2026-11-08",
+    "assunto": "fix(voice): substitui Number.parseFloat por safeParseFloat em usePhaseColors"
+   },
+   {
+    "sha": "a5a156e",
+    "data": "2026-11-08",
+    "assunto": "docs(agentes): replica e corrige documentação de agentes do Zapp Web V2"
+   },
+   {
+    "sha": "7307a87",
+    "data": "2026-08-28",
+    "assunto": "Visual edit in Lovable"
+   },
+   {
+    "sha": "4ffdc29",
+    "data": "2026-08-19",
+    "assunto": "Lovable update"
+   },
+   {
+    "sha": "85b17eb",
+    "data": "2026-08-19",
+    "assunto": "Work in progress"
+   },
+   {
+    "sha": "7a75199",
+    "data": "2026-08-18",
+    "assunto": "chore(hermes): adiciona .hermes.md (regras da casa Hermes)"
+   }
+  ],
+  "arquivos_mudados_7d": 83,
+  "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 5
+   },
+   {
+    "pasta": "docs/prod-readiness.md",
+    "mudancas": 4
+   },
+   {
+    "pasta": ".github/workflows/contexto.yml",
+    "mudancas": 3
+   },
+   {
+    "pasta": "inventario/estado/edges.json",
+    "mudancas": 3
+   },
+   {
+    "pasta": ".agents/skills/hello-v3",
+    "mudancas": 2
+   },
+   {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 2
+   },
+   {
+    "pasta": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 2
+   },
+   {
+    "pasta": "AGENTS.md",
+    "mudancas": 2
+   },
+   {
+    "pasta": "docs/contexto/regras",
+    "mudancas": 2
+   },
+   {
+    "pasta": "inventario/estado/rotas.json",
+    "mudancas": 2
+   },
+   {
+    "pasta": "scripts/inventario/banco.sql",
+    "mudancas": 2
+   },
+   {
+    "pasta": "scripts/inventario/gerar-banco.mjs",
+    "mudancas": 2
+   },
+   {
+    "pasta": "scripts/supabase_snapshot/snapshot.py",
+    "mudancas": 2
+   },
+   {
+    "pasta": "scripts/supabase_snapshot/test_snapshot.py",
+    "mudancas": 2
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 2
+   }
+  ],
+  "arquivos_mais_mudados_90d": [
+   {
+    "arquivo": "ESTADO_ATUAL.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 4
+   },
+   {
+    "arquivo": ".github/workflows/contexto.yml",
+    "mudancas": 3
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 3
+   },
+   {
+    "arquivo": "inventario/estado/edges.json",
+    "mudancas": 3
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 2
+   },
+   {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 2
+   },
+   {
+    "arquivo": "docs/estado/edge-functions-parte1.md",
+    "mudancas": 2
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 2
+   },
+   {
+    "arquivo": "scripts/inventario/banco.sql",
+    "mudancas": 2
+   },
+   {
+    "arquivo": "scripts/inventario/gerar-banco.mjs",
+    "mudancas": 2
+   },
+   {
+    "arquivo": "scripts/supabase_snapshot/snapshot.py",
+    "mudancas": 2
+   },
+   {
+    "arquivo": "scripts/supabase_snapshot/test_snapshot.py",
+    "mudancas": 2
+   },
+   {
+    "arquivo": "vite.config.ts",
+    "mudancas": 2
+   },
+   {
+    "arquivo": ".claude/skills/hello-v3/SKILL.md",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "CLAUDE.md",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "ai-context.config.json",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "deno.json",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "deno.lock",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "docs/CONTEXTO-PARA-AGENTES.md",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "docs/agentes/edge-functions.md",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "docs/agentes/lovable-deploy.md",
+    "mudancas": 1
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 1
+   }
+  ],
+  "autores_30d": [
+   {
+    "autor": "adm01-debug",
+    "commits": 19
+   },
+   {
+    "autor": "github-actions[bot]",
+    "commits": 2
+   }
+  ]
+ },
+ "contagens": {
+  "arquivos_total": 1533,
+  "arquivos_codigo": 1190,
+  "linhas_codigo": 163240,
+  "rotas": 104,
+  "rotas_http_backend": 12,
+  "vistas_por_id": 0,
+  "itens_menu": 79,
+  "modulos": 75,
+  "componentes": 441,
+  "hooks": 188,
+  "edge_functions": 94,
+  "tabelas": 171,
+  "migrations": 207,
+  "cron_jobs": 7,
+  "testes": 322,
+  "workflows": 3,
+  "scripts": 31,
+  "docs_md": 100
+ },
+ "por_pasta": {
+  "e2e/calls.spec.ts": {
+   "arquivos": 1,
+   "linhas": 42
+  },
+  "e2e/dashboard.spec.ts": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "e2e/extensions-management.spec.ts": {
+   "arquivos": 1,
+   "linhas": 16
+  },
+  "e2e/login.spec.ts": {
+   "arquivos": 1,
+   "linhas": 43
+  },
+  "e2e/observability.spec.ts": {
+   "arquivos": 1,
+   "linhas": 35
+  },
+  "e2e/security-lockout.spec.ts": {
+   "arquivos": 1,
+   "linhas": 12
+  },
+  "e2e/sip-flow.spec.ts": {
+   "arquivos": 1,
+   "linhas": 143
+  },
+  "eslint.config.js": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "playwright.config.ts": {
+   "arquivos": 1,
+   "linhas": 28
+  },
+  "postcss.config.js": {
+   "arquivos": 1,
+   "linhas": 7
+  },
+  "scripts/ai-context": {
+   "arquivos": 3,
+   "linhas": 1459
+  },
+  "scripts/apply-call-volume-fix.mjs": {
+   "arquivos": 1,
+   "linhas": 36
+  },
+  "scripts/check-cfmlmc-db.mjs": {
+   "arquivos": 1,
+   "linhas": 104
+  },
+  "scripts/check-data.mjs": {
+   "arquivos": 1,
+   "linhas": 71
+  },
+  "scripts/check-rls.mjs": {
+   "arquivos": 1,
+   "linhas": 80
+  },
+  "scripts/ci": {
+   "arquivos": 1,
+   "linhas": 123
+  },
+  "scripts/clean-hold-events.mjs": {
+   "arquivos": 1,
+   "linhas": 67
+  },
+  "scripts/cleanup-and-count.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/codemod-safe-number.mjs": {
+   "arquivos": 1,
+   "linhas": 231
+  },
+  "scripts/fix-user-profile.mjs": {
+   "arquivos": 1,
+   "linhas": 80
+  },
+  "scripts/guard-edge-numeric.mjs": {
+   "arquivos": 1,
+   "linhas": 207
+  },
+  "scripts/inspect-schema.mjs": {
+   "arquivos": 1,
+   "linhas": 64
+  },
+  "scripts/inventario": {
+   "arquivos": 4,
+   "linhas": 844
+  },
+  "scripts/regras_negocio": {
+   "arquivos": 3,
+   "linhas": 2539
+  },
+  "scripts/supabase_snapshot": {
+   "arquivos": 2,
+   "linhas": 2685
+  },
+  "scripts/test-api-direct.mjs": {
+   "arquivos": 1,
+   "linhas": 31
+  },
+  "scripts/test-auth-flow.mjs": {
+   "arquivos": 1,
+   "linhas": 66
+  },
+  "scripts/test-authenticated-queries.mjs": {
+   "arquivos": 1,
+   "linhas": 95
+  },
+  "scripts/test-call-volume-rpc.mjs": {
+   "arquivos": 1,
+   "linhas": 47
+  },
+  "scripts/test-dashboard-rpcs.mjs": {
+   "arquivos": 1,
+   "linhas": 28
+  },
+  "scripts/test-rls-access.mjs": {
+   "arquivos": 1,
+   "linhas": 77
+  },
+  "scripts/test-validate-ip.mjs": {
+   "arquivos": 1,
+   "linhas": 51
+  },
+  "src/App.tsx": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "src/__tests__": {
+   "arquivos": 7,
+   "linhas": 450
+  },
+  "src/components": {
+   "arquivos": 344,
+   "linhas": 41414
+  },
+  "src/contexts": {
+   "arquivos": 2,
+   "linhas": 110
+  },
+  "src/data": {
+   "arquivos": 1,
+   "linhas": 312
+  },
+  "src/hooks": {
+   "arquivos": 345,
+   "linhas": 44646
+  },
+  "src/integrations": {
+   "arquivos": 3,
+   "linhas": 7847
+  },
+  "src/lib": {
+   "arquivos": 157,
+   "linhas": 20559
+  },
+  "src/main.tsx": {
+   "arquivos": 1,
+   "linhas": 44
+  },
+  "src/pages": {
+   "arquivos": 130,
+   "linhas": 20773
+  },
+  "src/routes": {
+   "arquivos": 2,
+   "linhas": 236
+  },
+  "src/test": {
+   "arquivos": 2,
+   "linhas": 159
+  },
+  "supabase/functions": {
+   "arquivos": 146,
+   "linhas": 16456
+  },
+  "tailwind.config.ts": {
+   "arquivos": 1,
+   "linhas": 232
+  },
+  "tests/e2e": {
+   "arquivos": 6,
+   "linhas": 339
+  },
+  "vite.config.ts": {
+   "arquivos": 1,
+   "linhas": 32
+  },
+  "vitest.config.ts": {
+   "arquivos": 1,
+   "linhas": 41
+  }
+ },
+ "maiores_arquivos": [
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "linhas": 7788
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "linhas": 2138
+  },
+  {
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "linhas": 1807
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linhas": 925
+  },
+  {
+   "arquivo": "src/components/ui/sidebar.tsx",
+   "linhas": 638
+  },
+  {
+   "arquivo": "src/components/voice/VoiceAssistantDialog.tsx",
+   "linhas": 551
+  },
+  {
+   "arquivo": "src/hooks/useSipCall.ts",
+   "linhas": 412
+  },
+  {
+   "arquivo": "src/components/queues/QueueFormDialog.tsx",
+   "linhas": 396
+  },
+  {
+   "arquivo": "src/components/ai/AICallAnalysis.tsx",
+   "linhas": 388
+  },
+  {
+   "arquivo": "src/pages/marketing/Landing.tsx",
+   "linhas": 383
+  },
+  {
+   "arquivo": "src/components/calls/ActiveCallBar.tsx",
+   "linhas": 380
+  },
+  {
+   "arquivo": "src/components/coaching/CoachingPanel.tsx",
+   "linhas": 376
+  },
+  {
+   "arquivo": "src/components/calls/WebRTCCall.tsx",
+   "linhas": 372
+  },
+  {
+   "arquivo": "src/hooks/useContacts.ts",
+   "linhas": 372
+  },
+  {
+   "arquivo": "src/pages/TopicDetection.tsx",
+   "linhas": 371
+  },
+  {
+   "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",
+   "linhas": 370
+  },
+  {
+   "arquivo": "src/lib/security-alerts-webhook.ts",
+   "linhas": 359
+  },
+  {
+   "arquivo": "src/pages/CallFlowDesigner.tsx",
+   "linhas": 355
+  },
+  {
+   "arquivo": "src/pages/QRProvisioning.tsx",
+   "linhas": 352
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-banco.mjs",
+   "linhas": 346
+  },
+  {
+   "arquivo": "src/components/dialer/phone/PhoneQuickAccess.tsx",
+   "linhas": 346
+  },
+  {
+   "arquivo": "src/lib/blf.ts",
+   "linhas": 345
+  },
+  {
+   "arquivo": "src/pages/Contacts.tsx",
+   "linhas": 345
+  },
+  {
+   "arquivo": "src/pages/Inbox.tsx",
+   "linhas": 345
+  },
+  {
+   "arquivo": "src/components/alerts/AlertsTrendChart.tsx",
+   "linhas": 343
+  }
+ ],
+ "qualidade": {
+  "any": 9,
+  "console_log": 181,
+  "ts_ignore": 0,
+  "eslint_disable": 1,
+  "todos": 5,
+  "arquivos_acima_500_linhas": 6
+ },
+ "todos": [
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 188,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 222,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(l); return m ? { linha: i + 1, tipo: m[1], texto: m[2]"
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useGamification.coverage.test.tsx",
+   "linha": 131,
+   "tipo": "XXX",
+   "texto": "', message: 'fail' } }] });"
+  },
+  {
+   "arquivo": "supabase/functions/ocr-virtual-fax/index.ts",
+   "linha": 59,
+   "tipo": "TODO",
+   "texto": "o texto do documento fornecido em português. Preserve quebras de linha. Sem comentários.' },"
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "linha": 570,
+   "tipo": "TODO",
+   "texto": "\", \"http\", \"import\")) and \"://\" not in c:"
+  }
+ ],
+ "alertas": {
+  "rotas_sem_arquivo": [],
+  "componentes_ambiguos": [],
+  "menu_sem_destino": [],
+  "edges_orfas": [
+   "chat-widget-session",
+   "check-alerts",
+   "check-hold-alerts",
+   "check-queue-metrics",
+   "cleanup-lock-conflicts",
+   "database-backup",
+   "database-cleanup",
+   "email-inbound",
+   "fuzz-test-runner",
+   "generate-coaching-track",
+   "global-load-test",
+   "process-digest",
+   "rls-audit",
+   "sync-crm-queue",
+   "translate-summary",
+   "voip-anomaly-detector",
+   "voip-anomaly-remediation",
+   "voip-quality-alerts-summary",
+   "webhook-handler",
+   "whatsapp-inbound",
+   "whatsapp-rewrite"
+  ],
+  "edges_chamadas_sem_pasta": [],
+  "tabelas_sem_rls": [
+   "migration_rollbacks",
+   "schema_migrations"
+  ],
+  "tabelas_usadas_sem_definicao": [
+   "agent_status_history",
+   "pg_class",
+   "pg_policies"
+  ],
+  "tabelas_com_drift_migration_vs_types": [
+   "agents",
+   "blocked_access_logs",
+   "call_control_audit_logs",
+   "call_quality_metrics",
+   "call_sessions",
+   "contacts",
+   "system_settings",
+   "user_profiles",
+   "voip_trunk_usage_metrics"
+  ],
+  "rpcs_sem_definicao": [
+   "check_db_policies",
+   "get_table_policies"
+  ],
+  "componentes_orfaos": [
+   "src/components/alerts/AlertsDropdown.tsx",
+   "src/components/calls/WebRTCCall.tsx",
+   "src/components/contacts/ContactAlertsDropdown.tsx",
+   "src/components/gamification/GamificationDashboard.tsx",
+   "src/components/notifications/NotificationBell.tsx",
+   "src/components/SearchInput.tsx",
+   "src/components/translation/LiveTranslationPanel.tsx",
+   "src/components/ui/animations.tsx",
+   "src/components/ui/breadcrumb.tsx",
+   "src/components/ui/carousel.tsx",
+   "src/components/ui/chart.tsx",
+   "src/components/ui/context-menu.tsx",
+   "src/components/ui/drawer.tsx",
+   "src/components/ui/hover-card.tsx",
+   "src/components/ui/input-otp.tsx",
+   "src/components/ui/menubar.tsx",
+   "src/components/ui/navigation-menu.tsx",
+   "src/components/ui/pagination.tsx",
+   "src/components/ui/resizable.tsx",
+   "src/components/whatsapp/WhatsappComposer.tsx"
+  ],
+  "componentes_com_nome_duplicado": [
+   "KpiCards",
+   "SearchInput",
+   "SecurityDashboard",
+   "Skeleton",
+   "Toaster"
+  ],
+  "scripts_orfaos": [],
+  "env_usadas_nao_declaradas": [
+   "VITE_TURN_CRED",
+   "VITE_TURN_URL",
+   "VITE_TURN_USER"
+  ],
+  "ciclos_de_import": 1,
+  "possiveis_segredos_no_codigo": [
+   "scripts/ai-context/cenarios.mjs:102",
+   "scripts/check-data.mjs:2",
+   "scripts/test-api-direct.mjs:3",
+   "scripts/test-api-direct.mjs:4",
+   "scripts/test-auth-flow.mjs:3",
+   "scripts/test-auth-flow.mjs:33",
+   "scripts/test-authenticated-queries.mjs:3",
+   "scripts/test-authenticated-queries.mjs:7",
+   "scripts/test-call-volume-rpc.mjs:2",
+   "scripts/test-call-volume-rpc.mjs:3",
+   "scripts/test-dashboard-rpcs.mjs:2",
+   "scripts/test-dashboard-rpcs.mjs:3",
+   "scripts/test-rls-access.mjs:3",
+   "scripts/test-validate-ip.mjs:3",
+   "scripts/test-validate-ip.mjs:42",
+   "src/lib/__tests__/security-advanced.test.ts:203",
+   "src/lib/__tests__/security-advanced.test.ts:208",
+   "src/lib/__tests__/security-advanced.test.ts:213"
+  ]
+ },
+ "erros_do_gerador": []
+}
