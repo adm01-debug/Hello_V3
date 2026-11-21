@@ -1,3 +1,4 @@
+// edge-public-ok — invocado por cron (`pg_cron` com service_role) ou admin autenticado.
 // Data Lake Flush — Exporta incremental de datasets críticos em NDJSON para o bucket data-lake-exports.
 // Invocado por cron diário (03:00 UTC) ou manualmente por admin.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
