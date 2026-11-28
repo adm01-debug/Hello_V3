@@ -40,13 +40,24 @@ begin
   v_uid := gen_random_uuid();
   perform set_config('request.jwt.claims', json_build_object('sub', v_uid)::text, true);
 
-  insert into public.dialer_campaigns (id, name, status)
-  values (gen_random_uuid(), 'teste concorrencia 224', 'running')
-  returning id into v_campaign;
+  -- O seed precisa COMMITAR para as conexoes dblink enxergarem: uma transacao
+  -- aberta aqui e invisivel aos outros backends. Por isso ele tambem vai por
+  -- dblink, e a campanha de teste e apagada no final (cascade).
+  perform dblink_connect('etapa224_seed', v_dsn);
+  select (r).campaign_id into v_campaign
+    from dblink('etapa224_seed', format($sql$
+      insert into public.dialer_campaigns (id, name, status)
+      values (gen_random_uuid(), 'teste concorrencia 224', 'running')
+      returning id
+    $sql$)) as r(campaign_id uuid)
+    limit 1;
 
-  insert into public.dialer_queue (campaign_id, phone, status, priority, next_attempt_at)
-  select v_campaign, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'
-    from generate_series(1, v_n) g;
+  perform dblink_exec('etapa224_seed', format($sql$
+    insert into public.dialer_queue (campaign_id, phone, status, priority, next_attempt_at)
+    select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'
+      from generate_series(1, %s) g
+  $sql$, v_campaign, v_n));
+  perform dblink_disconnect('etapa224_seed');
 
   raise notice 'ETAPA_224 fila=% campanha=%', v_n, v_campaign;
 
@@ -117,3 +128,17 @@ begin
 end $$;
 
 rollback;
+
+-- Limpeza: o seed commitou fora da transacao, logo o rollback nao o remove.
+-- Campanha de teste e apagada (dialer_queue tem ON DELETE CASCADE).
+do $$
+declare v_dsn text := current_setting('etapa224.dsn', true);
+begin
+  if v_dsn is null or v_dsn = '' then return; end if;
+  perform dblink_connect('etapa224_clean', v_dsn);
+  perform dblink_exec('etapa224_clean', $sql$
+    delete from public.dialer_campaigns where name = 'teste concorrencia 224'
+  $sql$);
+  perform dblink_disconnect('etapa224_clean');
+  raise notice 'ETAPA_224 limpeza: campanha de teste removida';
+end $$;
