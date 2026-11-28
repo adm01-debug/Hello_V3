@@ -21,6 +21,7 @@
 \set ON_ERROR_STOP on
 
 select :'conninfo' as dsn \gset
+
 begin;
 
 do $$
