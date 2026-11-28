@@ -3,7 +3,7 @@
 -- e em user_roles. A saida alimenta a decisao de (a) implementar o papel no banco
 -- ou (b) remover o papel do enum e da interface.
 \echo 'probe_091: distribuicao de papeis ativos em user_roles'
-SELECT role::text, count(*) AS total
+SELECT role::text AS papel, count(*) AS total
 FROM public.user_roles
 WHERE is_active
 GROUP BY 1
@@ -24,10 +24,14 @@ FROM (
   HAVING bool_and(role::text = 'viewer')
 ) s;
 
-\echo 'probe_091: policies que mencionam viewer (esperado: 0 antes da etapa)'
-SELECT count(*) AS policies_com_viewer
+\echo 'probe_091: policies que mencionam viewer e o que elas fazem'
+SELECT tablename, policyname, cmd,
+       array_to_string(roles, ',') AS papeis_da_policy,
+       (coalesce(qual, '') LIKE '%viewer%') AS no_using,
+       (coalesce(with_check, '') LIKE '%viewer%') AS no_check
 FROM pg_policies
-WHERE schemaname = 'public' AND (coalesce(qual, '') || coalesce(with_check, '')) LIKE '%viewer%';
+WHERE schemaname = 'public' AND (coalesce(qual, '') || coalesce(with_check, '')) LIKE '%viewer%'
+ORDER BY tablename, policyname;
 
 \echo 'probe_091: funcoes public que mencionam viewer (esperado: 0 antes da etapa)'
 SELECT count(*) AS funcoes_com_viewer
