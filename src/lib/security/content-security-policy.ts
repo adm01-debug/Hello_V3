@@ -21,7 +21,7 @@ export const DEFAULT_CSP_DIRECTIVES: CSPDirectives = {
   defaultSrc: ["'self'"],
   scriptSrc: ["'self'", "'unsafe-inline'"],
   styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-  imgSrc: ["'self'", "data:", "https:", "blob:"],
+  imgSrc: ["'self'", "data:", "blob:", "https://*.supabase.co", "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev"],
   connectSrc: ["'self'", "https://*.supabase.co", "wss://*.supabase.co"],
   fontSrc: ["'self'", "https://fonts.gstatic.com"],
   objectSrc: ["'none'"],
