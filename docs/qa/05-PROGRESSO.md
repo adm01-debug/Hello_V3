@@ -59,7 +59,7 @@
 - [ ] **020** — `sip-config` lê a senha do Vault e para de devolver senha em claro a quem não deve — onda 1 — Crítica — Edge Function 🔒
 - [ ] **021** — Migrar as senhas de tronco existentes para o Vault — onda 1 — Crítica — Banco 🔒
 - [ ] **022** — Remover o XOR e a coluna antiga de senha — onda 1 — Alta — Edge Function + Banco 🔒
-- [ ] **023** — Trocar a service_role por token dedicado em `voip-failover-notifier` — onda 1 — Média — Edge Function 🔒
+- [~] **023** — Trocar a service_role por token dedicado em `voip-failover-notifier` — onda 1 — Média — Edge Function · (token `FAILOVER_NOTIFY_TOKEN`: `voip-failover-notifier` compara em tempo constante via `requireCronToken` e mantém a service_role só como fallback legado (sem o token configurado, o aviso não para); `voip-trunks-healthcheck` envia o token quando existe e passa a **aguardar** o `fetch` do aviso — antes ele saía depois da resposta e o runtime podia cancelar em voo, deixando os agentes sem notificação de failover. `deno check` rc=0 nos dois arquivos, `deno test` 3 passed, guard de edges rc=0. **Falta**: cadastrar o secret `FAILOVER_NOTIFY_TOKEN` nas duas funções — até lá o caminho legado continua valendo.)
 - [ ] **024** — Tirar a credencial TURN do bundle do navegador — onda 1 — Média — Frontend + Edge Function 🔒
 - [ ] **025** — Cabeçalhos de segurança no deploy — onda 1 — Alta — Infraestrutura 🔒
 - [ ] **026** — Content-Security-Policy em modo somente-relatório, depois bloqueante — onda 1 — Alta — Infraestrutura 🔒
