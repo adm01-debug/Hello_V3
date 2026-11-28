@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "051c711a346be66319650b1a59c6dc393ef1e7ec",
+  "sha": "44396194c5a1345eb11e6d944eff1a74e27c13a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 19:08 UTC",
+  "generated_at": "2026-11-28 19:14 UTC",
   "files_total": 1931,
   "code_files": 1723,
   "code_lines": 211427
@@ -129858,10 +129858,19 @@
   }
  },
  "git": {
-  "sha": "051c711a346be66319650b1a59c6dc393ef1e7ec",
+  "sha": "44396194c5a1345eb11e6d944eff1a74e27c13a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "4439619",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: registrar etapas 013 e 014 como parciais no progresso (#424)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "051c711",
     "date": "2026-11-28",
@@ -130146,28 +130155,6 @@
      "supabase/tests/cadence_tick_rls_test.sql",
      "supabase/tests/probe_085_cadence_motor_rls_test.sql"
     ]
-   },
-   {
-    "sha": "e7f0148",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: dar gatilho a fila do CRM (job de 5 min) e corrigir status na tela (etapa 083) (#371)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/settings/BitrixSyncStatus.tsx",
-     "src/lib/__tests__/bitrix-sync-status.test.ts",
-     "src/lib/bitrix/sync-log.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
-     "supabase/functions/_shared/cron-db-token.ts",
-     "supabase/functions/sync-crm-queue/index.ts",
-     "supabase/migrations/20261128110000_crm_sync_queue_cron.sql",
-     "supabase/migrations/20261128123000_crm_sync_queue_cron_guard.sql",
-     "supabase/tests/crm_sync_queue_cron_rls_test.sql",
-     "supabase/tests/probe_083_crm_queue_rls_test.sql",
-     "supabase/tests/probe_083b_cron_tick_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -130185,10 +130172,6 @@
    ],
    [
     "supabase/functions/__ping-deploy/index.ts",
-    2
-   ],
-   [
-    "docs/agentes/banco.md",
     2
    ],
    [
@@ -130249,6 +130232,10 @@
    ],
    [
     ".github/workflows/deploy-edge.yml",
+    1
+   ],
+   [
+    ".github/workflows/migrations.yml",
     1
    ]
   ]

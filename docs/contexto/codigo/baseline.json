@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "051c711a346be66319650b1a59c6dc393ef1e7ec",
+  "commit": "44396194c5a1345eb11e6d944eff1a74e27c13a5",
   "branch": "main",
-  "data_commit": "2026-11-28T16:06:22-03:00",
+  "data_commit": "2026-11-28T16:06:26-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4439619",
+    "data": "2026-11-28",
+    "assunto": "chore: registrar etapas 013 e 014 como parciais no progresso (#424)"
+   },
    {
     "sha": "051c711",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "c3ccf7f",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump zod from 3.25.76 to 4.6.6 (#393)"
-   },
-   {
-    "sha": "d2943ac",
-    "data": "2026-11-28",
-    "assunto": "chore(deps-dev): bump brace-expansion from 2.1.2 to 2.1.8 (#395)"
    }
   ],
   "arquivos_mudados_7d": 1976,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 176
+    "mudancas": 177
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 176
+    "mudancas": 177
    },
    {
     "arquivo": "package-lock.json",
