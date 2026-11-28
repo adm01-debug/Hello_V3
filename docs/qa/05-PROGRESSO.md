@@ -60,7 +60,7 @@
 - [ ] **021** — Migrar as senhas de tronco existentes para o Vault — onda 1 — Crítica — Banco 🔒
 - [ ] **022** — Remover o XOR e a coluna antiga de senha — onda 1 — Alta — Edge Function + Banco 🔒
 - [ ] **023** — Trocar a service_role por token dedicado em `voip-failover-notifier` — onda 1 — Média — Edge Function 🔒
-- [ ] **024** — Tirar a credencial TURN do bundle do navegador — onda 1 — Média — Frontend + Edge Function 🔒
+- [~] **024** — Tirar a credencial TURN do bundle do navegador — onda 1 — Média — Frontend + Edge Function · (nova edge `turn-credentials` com `requireUser`, devolvendo `username = "<expiry>:<uid>"` e `credential = base64(HMAC-SHA1(TURN_SHARED_SECRET, username))` com 1 h de validade — RFC 8489 TURN REST API; `src/lib/webrtc-config.ts` deixa de ler `VITE_TURN_*` (que ia inteira para o JavaScript publico) e passa a ser `async`, com cache renovado 5 min antes de expirar e **degradacao para STUN** em qualquer falha (nunca lanca); `useSipCall.ts` (`startCall` e `answerCall`) passou a usar essa lista — antes mandava so `stun:stun.l.google.com` fixo, ignorando o modulo. `tsc` rc=0, `eslint` rc=0, guard de edges rc=0, `webrtc-config.test.ts` reescrito com 6 casos (sem TURN, com TURN, cache, falha da edge, `VITE_TURN_*` ignorada) + `useSipCall` 10 = **16 verdes**. **Falta**: secrets `TURN_URL` e `TURN_SHARED_SECRET` na edge e deploy dela; com `TURN_URL` vazio a edge responde `urls: []` e nada quebra.)
 - [ ] **025** — Cabeçalhos de segurança no deploy — onda 1 — Alta — Infraestrutura 🔒
 - [ ] **026** — Content-Security-Policy em modo somente-relatório, depois bloqueante — onda 1 — Alta — Infraestrutura 🔒
 - [x] **027** — Restringir o CORS a origens conhecidas — onda 1 — Média — Edge Function
