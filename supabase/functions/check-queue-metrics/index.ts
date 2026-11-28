@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { mesmaString } from '../_shared/constant-time.ts';
 
 
 // Default thresholds (used as fallback)
@@ -32,12 +33,19 @@ serve(async (req) => {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
+    // Disparo automatico do pg_cron: token do Vault, comparado em tempo constante.
+    // Sem isto o alerta de fila so rodava quando um admin abria a tela de manutencao.
+    const cronToken = Deno.env.get('QUEUE_METRICS_CRON_TOKEN');
+    const viaCron = !!cronToken && mesmaString(authHeader, `Bearer ${cronToken}`);
+
     // Verify user is authenticated
     const userClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: { user }, error: authError } = await userClient.auth.getUser();
-    if (authError || !user) {
+    const { data: { user }, error: authError } = viaCron
+      ? { data: { user: null }, error: null }
+      : await userClient.auth.getUser();
+    if (!viaCron && (authError || !user)) {
       return new Response(JSON.stringify({ error: 'Invalid or expired token' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
