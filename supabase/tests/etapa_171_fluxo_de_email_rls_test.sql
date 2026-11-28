@@ -2,27 +2,20 @@
 -- de recuperacao de senha / verificacao de e-mail. Somente leitura.
 DO $$
 DECLARE
-  v_prt bigint; v_evt bigint; v_prr bigint;
-  v_prt_exists boolean; v_evt_exists boolean;
+  v_prt bigint; v_evt bigint; v_prr bigint; v_nao_conf bigint; v_conf bigint; v_idade numeric;
 BEGIN
-  SELECT to_regclass('public.password_reset_tokens') IS NOT NULL,
-         to_regclass('public.email_verification_tokens') IS NOT NULL
-    INTO v_prt_exists, v_evt_exists;
-
-  IF NOT v_prt_exists OR NOT v_evt_exists THEN
-    RAISE NOTICE '171: uma das tabelas nao existe mais (password_reset_tokens=%, email_verification_tokens=%)',
-      v_prt_exists, v_evt_exists;
-    RETURN;
-  END IF;
-
   EXECUTE 'SELECT count(*) FROM public.password_reset_tokens' INTO v_prt;
   EXECUTE 'SELECT count(*) FROM public.email_verification_tokens' INTO v_evt;
   EXECUTE 'SELECT count(*) FROM public.password_reset_requests' INTO v_prr;
 
-  RAISE NOTICE '171: password_reset_tokens=% linhas | email_verification_tokens=% linhas | password_reset_requests=% linhas',
-    v_prt, v_evt, v_prr;
+  SELECT count(*) FILTER (WHERE email_confirmed_at IS NULL),
+         count(*) FILTER (WHERE email_confirmed_at IS NOT NULL),
+         round(max(EXTRACT(EPOCH FROM (now() - created_at)) / 86400) FILTER (WHERE email_confirmed_at IS NULL))
+    INTO v_nao_conf, v_conf, v_idade
+    FROM auth.users;
 
-  -- O fluxo real e o do Supabase Auth: nenhuma conta pendente deve depender destas tabelas.
-  RAISE NOTICE '171: contas no auth.users com e-mail nao confirmado=%',
-    (SELECT count(*) FROM auth.users WHERE email_confirmed_at IS NULL);
+  RAISE NOTICE '171: password_reset_tokens=% | email_verification_tokens=% | password_reset_requests=%',
+    v_prt, v_evt, v_prr;
+  RAISE NOTICE '171: auth.users total confirmados=% nao confirmados=% | conta nao confirmada mais antiga em dias=%',
+    v_conf, v_nao_conf, v_idade;
 END $$;
