@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)",
    "chore: gate permanente dos triggers do tempo de espera (etapa 069) (#436)",
    "docs: registra a etapa 044 no progresso (#433)",
    "feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)",
-   "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)",
-   "fix: edge com service_role sem autorizacao reprova o CI (etapa 044) (#430)"
+   "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)"
   ]
  },
  "pr_template": null,

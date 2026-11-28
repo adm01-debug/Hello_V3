@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5203559960e4df822fd7cba2cb565c21bd8333d4` (2026-11-28T17:33:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db3eef4029b7fcc2808705ca3aabc1de48691d10` (2026-11-28T17:56:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -377,7 +377,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10834 nós · 28398 arestas · 879 comunidades · grafo do commit `52035599`
+- 10834 nós · 28398 arestas · 879 comunidades · grafo do commit `db3eef40`
 - comunidades maiores: lucide-react (301), react (218), vitest (213), button.tsx (213), cn (209), usePageTitle.ts (152), buildCorsHeaders (150), usePageTitle (148), badge.tsx (132), @tanstack/react-query (130), CallDetailDialog.tsx (126), protectedRoutes.tsx (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `db3eef4` chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)
 - 2026-11-28 `5203559` chore: gate permanente dos triggers do tempo de espera (etapa 069) (#436)
 - 2026-11-28 `87aebf9` docs: registra a etapa 044 no progresso (#433)
 - 2026-11-28 `8c24d46` feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `8cc251a` chore(deps): bump minimatch, sucrase, @typescript-eslint/eslint-plugin, @typescript-eslint/parser and typescript-eslint 
 - 2026-11-28 `75dedd1` chore(deps): bump vitest from 4.1.10 to 4.1.11 (#414)
 - 2026-11-28 `043d9cb` chore(deps): bump yaml from 2.6.0 to 2.9.1 (#413)
-- 2026-11-28 `b96c3d1` chore(deps): bump @tootallnate/once from 2.0.0 to 2.0.1 (#412)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

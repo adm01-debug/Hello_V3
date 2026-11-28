@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5203559960e4df822fd7cba2cb565c21bd8333d4",
+  "commit": "db3eef4029b7fcc2808705ca3aabc1de48691d10",
   "branch": "main",
-  "data_commit": "2026-11-28T17:33:03-03:00",
+  "data_commit": "2026-11-28T17:56:02-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "db3eef4",
+    "data": "2026-11-28",
+    "assunto": "chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)"
+   },
    {
     "sha": "5203559",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "7bc82cd",
     "data": "2026-11-28",
     "assunto": "chore: configurar Dependabot para npm e github-actions (etapa 001) (#391)"
-   },
-   {
-    "sha": "0c95deb",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump ws from 8.19.0 to 8.23.1 (#402)"
    }
   ],
   "arquivos_mudados_7d": 1982,
