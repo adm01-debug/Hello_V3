@@ -16,6 +16,10 @@ verify_jwt = false
 [functions.dialer-pacing-tick]
 verify_jwt = false
 
+# Aceita o token do pg_cron (QUEUE_METRICS_CRON_TOKEN) alem do admin logado.
+[functions.check-queue-metrics]
+verify_jwt = false
+
 [functions.generate-coaching-track]
 verify_jwt = false
 
