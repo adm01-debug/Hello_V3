@@ -383,11 +383,12 @@
     "useMultiChannelCall"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/calls/ActiveCallBar.tsx",
     "src/components/calls/UnifiedSoftphone.tsx",
+    "src/hooks/usePredictiveDialer.ts",
     "src/pages/PhoneDialer.tsx"
    ],
    "coberto_por_testes": 0
@@ -3060,7 +3061,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_arquivos": [
     "src/components/calls/ActiveCallsIndicator.tsx",
     "src/components/calls/ConferenceSection.tsx",
@@ -3077,6 +3078,7 @@
     "src/hooks/useCallTransfer.ts",
     "src/hooks/useConferenceRecording.ts",
     "src/hooks/useHoldReminder.ts",
+    "src/hooks/usePredictiveDialer.ts",
     "src/pages/PhoneDialer.tsx"
    ],
    "coberto_por_testes": 11
@@ -3361,14 +3363,16 @@
    "hooks_exportados": [
     "usePredictiveDialer"
    ],
-   "linhas": 391,
+   "linhas": 499,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useCallContext",
     "useCallback",
     "useEffect",
+    "useSipCall",
     "useState"
    ],
    "canais_realtime": [
@@ -4095,11 +4099,12 @@
     "useVoipQualityMonitor"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/calls/SipConnectionStatus.tsx",
     "src/components/calls/UnifiedSoftphone.tsx",
     "src/components/dialer/DialerControlPanel.tsx",
+    "src/hooks/usePredictiveDialer.ts",
     "src/pages/Calls.tsx",
     "src/pages/PhoneDialer.tsx"
    ],

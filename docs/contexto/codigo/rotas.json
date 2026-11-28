@@ -1888,11 +1888,24 @@
    "arquivo": "src/pages/Dialer.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
+    "useBitrix",
+    "useCallContext",
+    "useCallSession",
+    "useCallTimers",
+    "useCallTransfer",
     "useCallback",
     "useContacts",
+    "useContext",
     "useDNCCompliance",
     "useEffect",
     "useMemo",
+    "useMultiChannelCall",
     "useMutation",
     "usePageTitle",
     "usePredictiveDialer",
@@ -1908,8 +1921,20 @@
     "useVoipQualityMonitor"
    ],
    "hooks_locais": [
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
+    "useBitrix",
+    "useCallContext",
+    "useCallSession",
+    "useCallTimers",
+    "useCallTransfer",
     "useContacts",
     "useDNCCompliance",
+    "useMultiChannelCall",
     "usePageTitle",
     "usePredictiveDialer",
     "useQualityTrendAnalyzer",
@@ -1919,14 +1944,25 @@
     "useVoipQualityMonitor"
    ],
    "tabelas": [
+    "bitrix_departments",
+    "bitrix_users",
+    "call_analyses",
     "call_quality_metrics",
+    "call_sessions",
+    "call_summaries",
+    "call_transcriptions",
+    "call_transcripts_searchable",
     "calling_hours_config",
     "compliance_settings",
     "contact_interactions",
     "contacts",
+    "crm_sync_queue",
     "dialer_campaigns",
     "dialer_queue",
     "dnc_list",
+    "hold_events",
+    "user_profiles",
+    "user_roles",
     "voip_quality_alerts"
    ],
    "rpcs": [
@@ -1937,6 +1973,10 @@
     "record_trunk_usage"
    ],
    "edges": [
+    "analyze-talk-ratio",
+    "bitrix-api",
+    "detect-key-moments",
+    "generate-meeting-summary",
     "sip-config"
    ],
    "canais_realtime": [
@@ -1944,9 +1984,10 @@
    ],
    "flags": [],
    "papeis": [
-    "button"
+    "button",
+    "user"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 55
   },
   {
    "protegida": false,

@@ -2732,8 +2732,11 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/usePredictiveDialer.ts": [
+   "src/contexts/CallContext.tsx",
    "src/hooks/predictive-dialer/api.ts",
    "src/hooks/predictive-dialer/types.ts",
+   "src/hooks/useMultiChannelCall.ts",
+   "src/hooks/useSipCall.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],

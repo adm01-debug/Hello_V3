@@ -1559,11 +1559,11 @@
   {
    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 629,
+   "linhas": 704,
    "testa": [
     "src/hooks/usePredictiveDialer.ts"
    ],
-   "casos": 21
+   "casos": 23
   },
   {
    "arquivo": "src/hooks/__tests__/useProfile.coverage.test.tsx",

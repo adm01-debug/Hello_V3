@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)",
    "fix: edge com service_role sem autorizacao reprova o CI (etapa 044) (#430)",
    "infra: cabecalhos de seguranca no deploy da Vercel (etapa 025) (#425)",
    "docs: documentar qual trilha serve producao (etapa 030) (#426)",
-   "chore: registrar etapas 013 e 014 como parciais no progresso (#424)",
-   "fix: zerar os 7 erros de lint que o bump do typescript-eslint expos na main (#423)"
+   "chore: registrar etapas 013 e 014 como parciais no progresso (#424)"
   ]
  },
  "pr_template": null,

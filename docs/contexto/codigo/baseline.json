@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd7359bdd73faf02ad4a10326e062ad8c4dfeff3",
+  "commit": "59c9ef5548d82ba5ec7a05b4db162f465136ee8f",
   "branch": "main",
-  "data_commit": "2026-11-28T17:06:55-03:00",
+  "data_commit": "2026-11-28T17:22:51-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "59c9ef5",
+    "data": "2026-11-28",
+    "assunto": "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)"
+   },
    {
     "sha": "bd7359b",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "c78143e",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump postcss-selector-parser from 6.1.2 to 6.1.6 (#399)"
-   },
-   {
-    "sha": "fb21015",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump undici from 7.24.4 to 7.30.2 (#398)"
    }
   ],
   "arquivos_mudados_7d": 1979,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 293
+    "mudancas": 294
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 179
+    "mudancas": 180
    },
    {
     "pasta": "src/components/calls",
@@ -176,11 +176,11 @@
     "mudancas": 29
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 27
+    "pasta": "src/components/dialer",
+    "mudancas": 28
    },
    {
-    "pasta": "src/components/dialer",
+    "pasta": "src/components/contacts",
     "mudancas": 27
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 179
+    "mudancas": 180
    },
    {
     "arquivo": "package-lock.json",
@@ -246,11 +246,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/hooks/useAgentRanking.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 8
    },
    {
@@ -263,14 +271,6 @@
    },
    {
     "arquivo": "src/components/layout/CommandPalette.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 7
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
+    "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1888,
   "arquivos_codigo": 1401,
-  "linhas_codigo": 187169,
+  "linhas_codigo": 187355,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -484,7 +484,7 @@
   },
   "src/components": {
    "arquivos": 388,
-   "linhas": 46062
+   "linhas": 46065
   },
   "src/contexts": {
    "arquivos": 5,
@@ -496,7 +496,7 @@
   },
   "src/hooks": {
    "arquivos": 360,
-   "linhas": 46420
+   "linhas": 46603
   },
   "src/integrations": {
    "arquivos": 3,
@@ -569,6 +569,10 @@
    "linhas": 632
   },
   {
+   "arquivo": "src/hooks/usePredictiveDialer.ts",
+   "linhas": 499
+  },
+  {
    "arquivo": "src/pages/Cadences.tsx",
    "linhas": 457
   },
@@ -603,10 +607,6 @@
   {
    "arquivo": "src/pages/Contacts.tsx",
    "linhas": 393
-  },
-  {
-   "arquivo": "src/hooks/usePredictiveDialer.ts",
-   "linhas": 391
   },
   {
    "arquivo": "src/pages/marketing/Landing.tsx",

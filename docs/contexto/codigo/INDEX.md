@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd7359bdd73faf02ad4a10326e062ad8c4dfeff3` (2026-11-28T17:06:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `59c9ef5548d82ba5ec7a05b4db162f465136ee8f` (2026-11-28T17:22:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1888 |
 | arquivos_codigo | 1401 |
-| linhas_codigo | 187169 |
+| linhas_codigo | 187355 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -77,7 +77,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/contacts | 0 | 0 | 14 | 6 | 3 | 7 |
 | components/conversation-intelligence | 0 | 0 | 7 | 5 | 2 | 5 |
 | components/dashboard | 0 | 0 | 12 | 12 | 1 | 5 |
-| components/dialer | 0 | 0 | 16 | 18 | 1 | 11 |
+| components/dialer | 0 | 0 | 16 | 25 | 5 | 20 |
 | components/executive | 0 | 0 | 18 | 29 | 6 | 22 |
 | components/gamification | 0 | 0 | 7 | 3 | 0 | 5 |
 | components/layout | 0 | 0 | 9 | 238 | 69 | 156 |
@@ -91,7 +91,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 56 | 7 | 0 | 0 |
 | components/voice | 0 | 0 | 7 | 4 | 2 | 1 |
 | contexts | 0 | 0 | 5 | 16 | 4 | 14 |
-| hooks | 0 | 0 | 177 | 221 | 58 | 133 |
+| hooks | 0 | 0 | 177 | 222 | 58 | 133 |
 | hooks/auth | 0 | 0 | 5 | 5 | 0 | 2 |
 | lib | 0 | 0 | 54 | 123 | 31 | 78 |
 | lib/security | 0 | 0 | 17 | 0 | 0 | 0 |
@@ -377,13 +377,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10827 nós · 28369 arestas · 870 comunidades · grafo do commit `bd7359bd`
-- comunidades maiores: client.ts (319), lucide-react (301), vitest (228), 5. Em uso por rota (211), react (195), traceHeaders (178), Badge (147), usePageTitle.ts (136), safe-date.ts (120), badge.tsx (118), @tanstack/react-query (116), cn (114)
+- 10828 nós · 28380 arestas · 865 comunidades · grafo do commit `59c9ef55`
+- comunidades maiores: lucide-react (295), react (244), client.ts (219), vitest (208), protectedRoutes.tsx (204), badge.tsx (165), 5. Em uso por rota (159), Onda 6 — Performance (236–258, 23 etapas) (132), @tanstack/react-query (125), usePageTitle (122), cn (112), snapshot.py (100)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (179)
+- docs/qa/05-PROGRESSO.md (180)
 - package-lock.json (22)
 - docs/estado/funcionalidades-planejadas.md (15)
 - src/hooks/useMultiChannelCall.ts (12)
@@ -395,9 +395,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/03-ACHADOS.md (9)
 - src/components/calls/ActiveCallBar.tsx (9)
 - docs/agentes/mapa-repo.md (8)
+- src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (8)
 - src/hooks/__tests__/useQueueMetrics.coverage.test.tsx (8)
 - src/hooks/useAgentRanking.ts (8)
-- docs/audits/pendencias-2026-07.md (7)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `59c9ef5` feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)
 - 2026-11-28 `bd7359b` fix: edge com service_role sem autorizacao reprova o CI (etapa 044) (#430)
 - 2026-11-28 `dacbc54` infra: cabecalhos de seguranca no deploy da Vercel (etapa 025) (#425)
 - 2026-11-28 `a9ce923` docs: documentar qual trilha serve producao (etapa 030) (#426)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `1427ff6` chore(deps): bump form-data from 4.0.5 to 4.0.6 (#411)
 - 2026-11-28 `73b4a99` chore(deps): bump browserslist from 4.25.1 to 4.29.6 (#410)
 - 2026-11-28 `d8aa79f` chore(deps): bump postcss from 8.5.6 to 8.5.34 (#409)
-- 2026-11-28 `a733faf` chore(deps): bump nanoid from 3.3.11 to 3.3.20 (#404)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
