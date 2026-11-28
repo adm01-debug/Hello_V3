@@ -23,6 +23,6 @@ BEGIN
     v_prt, v_evt, v_prr;
 
   -- O fluxo real e o do Supabase Auth: nenhuma conta pendente deve depender destas tabelas.
-  RAISE NOTICE '171: contas no auth.users com e-mail nao confirmado=',
+  RAISE NOTICE '171: contas no auth.users com e-mail nao confirmado=%',
     (SELECT count(*) FROM auth.users WHERE email_confirmed_at IS NULL);
 END $$;
