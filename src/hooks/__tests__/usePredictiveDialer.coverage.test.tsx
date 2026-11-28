@@ -39,6 +39,9 @@ const channelObj = vi.hoisted(() => {
   return obj;
 });
 
+// Etapa 120: ultimo payload enviado ao banco por um `.update()`.
+let ultimoUpdate: { next_attempt_at?: string } | null = null;
+
 function makeFrom() {
   // A query builder that is thenable so `await chain` resolves to selectResult
   const builder: Record<string, unknown> = {};
@@ -55,11 +58,15 @@ function makeFrom() {
     select: vi.fn(() => ({ single: vi.fn(() => Promise.resolve(singleResult)) })),
     then: (resolve: (v: unknown) => unknown) => resolve(insertResult),
   }));
-  builder.update = vi.fn(() => ({
-    eq: vi.fn(() => ({
-      select: vi.fn(() => ({ single: vi.fn(() => Promise.resolve(singleResult)) })),
-      then: (resolve: (v: unknown) => unknown) => resolve(updateResult),
-    })),
+  builder.update = vi.fn((payload?: { next_attempt_at?: string }) => ({
+    // etapa 120: guarda o payload para a assercao do reagendamento
+    eq: vi.fn(() => {
+      if (payload) ultimoUpdate = payload;
+      return {
+        select: vi.fn(() => ({ single: vi.fn(() => Promise.resolve(singleResult)) })),
+        then: (resolve: (v: unknown) => unknown) => resolve(updateResult),
+      };
+    }),
   }));
   builder.delete = vi.fn(() => ({
     eq: vi.fn(() => Promise.resolve(deleteResult)),
@@ -138,6 +145,7 @@ function resetResults() {
   singleResult = { data: { ...sampleCampaign, id: 'new-campaign', status: 'active' }, error: null };
   insertResult = { error: null };
   updateResult = { error: null };
+  ultimoUpdate = null;
   deleteResult = { error: null };
   rpcResult = { data: [], error: null };
 }
@@ -330,10 +338,16 @@ describe('usePredictiveDialer', () => {
       await result.current.completeCall('q1', 'busy', 'line busy');
     });
 
-    // callback branch
+    // callback branch — respeita o retry_delay_minutes da campanha (etapa 120)
+    const antes = Date.now();
     await act(async () => {
       await result.current.completeCall('q1', 'callback');
     });
+    const quando = ultimoUpdate?.next_attempt_at;
+    expect(typeof quando).toBe('string');
+    const minutos = (new Date(quando as string).getTime() - antes) / 60000;
+    expect(minutos).toBeGreaterThanOrEqual(29);
+    expect(minutos).toBeLessThanOrEqual(31);
     expect(mockSupabase.from).toHaveBeenCalled();
   });
 
