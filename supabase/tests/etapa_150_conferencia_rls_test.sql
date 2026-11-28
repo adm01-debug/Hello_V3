@@ -63,5 +63,4 @@ BEGIN
   FOR r IN SELECT jobname, schedule, active FROM cron.job ORDER BY 1 LOOP
     RAISE NOTICE 'JOB nome=% schedule=% ativo=%', r.jobname, r.schedule, r.active;
   END LOOP;
-  RAISE NOTICE 'JOBS total=%', n;
 END $$;
