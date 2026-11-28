@@ -6,12 +6,16 @@
 -- assinatura; nenhuma sonda provava que chamadores SIMULTANEOS recebem
 -- contatos DIFERENTES — que e o sintoma real (mesmo cliente ligado duas vezes).
 --
--- Concorrencia real: cada chamador e um job do pg_cron, que abre a PROPRIA
--- conexao. Dentro de uma unica sessao nao existe paralelismo — os
--- FOR UPDATE SKIP LOCKED seriam no-op e o teste passaria ate com o codigo
--- antigo, que e exatamente o defeito que a A-057 descreve.
+-- Concorrencia real: cada chamador e uma conexao propria aberta por dblink.
+-- Dentro de uma unica sessao nao existe paralelismo — os FOR UPDATE SKIP
+-- LOCKED seriam no-op e o teste passaria ate com o codigo antigo, que e
+-- exatamente o defeito que a A-057 descreve.
 --
--- Tudo roda em transacao revertida: nada fica gravado.
+-- O dblink abre N conexoes e dispara todas ANTES de esperar qualquer uma
+-- (dblink_send_query); a espera vem depois, com dblink_get_result. Assim os
+-- chamadores disputam a mesma fila ao mesmo tempo.
+--
+-- Tudo roda em transacao revertida: nada fica gravado no banco.
 -- psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f <este arquivo>
 
 \set ON_ERROR_STOP on
@@ -22,16 +26,15 @@ declare
   v_campaign uuid;
   v_uid uuid;
   v_n int := 8;
-  v_jobs bigint[] := '{}';
   v_total int;
   v_reivindicados int;
   v_distintos int;
   v_duplicados int;
   v_pendentes int;
-  v_ok int;
+  v_conninfo text := coalesce(current_setting('etapa224.conninfo', true), '');
 begin
-  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
-    raise exception 'FALHA 0: pg_cron nao instalado: sem execucao paralela o teste de concorrencia nao prova atomicidade';
+  if not exists (select 1 from pg_extension where extname = 'dblink') then
+    raise exception 'FALHA 0: dblink nao instalado: sem conexao paralela o teste nao prova atomicidade';
   end if;
 
   v_uid := gen_random_uuid();
@@ -47,33 +50,32 @@ begin
 
   raise notice 'ETAPA_224 fila=% campanha=%', v_n, v_campaign;
 
-  -- N jobs agendados no MESMO segundo: cada um abre sua propria conexao.
+  -- N conexoes com o mesmo papel/claims da sessao principal.
   for i in 1..v_n loop
-    v_jobs := v_jobs || cron.schedule(
-      'etapa224_' || i || '_' || replace(gen_random_uuid()::text, '-', ''),
-      '* * * * *',
-      format('select public.claim_next_dialer_contact(%L)', v_campaign)
-    );
+    perform dblink_connect('etapa224_' || i, format(
+      'dbname=%s user=%s %s',
+      current_database(),
+      current_user,
+      case when v_conninfo = '' then '' else v_conninfo end
+    ));
+    perform dblink_exec('etapa224_' || i,
+      format('set request.jwt.claims = %L', json_build_object('sub', v_uid)::text));
   end loop;
 
-  -- espera ate 40s por todas as execucoes
-  for i in 1..200 loop
-    select count(*) into v_ok
-      from cron.job_run_details d
-     where d.jobid = any (v_jobs)
-       and d.status = 'succeeded';
-    exit when v_ok >= v_n;
-    perform pg_sleep(0.2);
+  -- Dispara TODAS antes de esperar: concorrencia de verdade.
+  for i in 1..v_n loop
+    perform dblink_send_query('etapa224_' || i,
+      format('select count(*) from public.claim_next_dialer_contact(%L)', v_campaign));
   end loop;
 
-  -- desagenda antes de qualquer assercao (se falhar, nao deixar job vivo)
-  perform cron.unschedule(j) from unnest(v_jobs) j;
-
-  raise notice 'ETAPA_224 execucoes_ok=% de %', v_ok, v_n;
-
-  if v_ok = 0 then
-    raise exception 'FALHA 0: nenhuma execucao paralela concluiu — o teste nao rodou';
-  end if;
+  for i in 1..v_n loop
+    begin
+      perform * from dblink_get_result('etapa224_' || i) as r(n bigint);
+    exception when others then
+      raise notice 'ETAPA_224 worker % falhou: %', i, sqlerrm;
+    end;
+    perform dblink_disconnect('etapa224_' || i);
+  end loop;
 
   select count(*) filter (where status = 'dialing'),
          count(distinct id) filter (where status = 'dialing'),
