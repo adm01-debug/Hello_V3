@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "59c9ef5548d82ba5ec7a05b4db162f465136ee8f",
+  "commit": "8c24d4682bce5b39ffe219bf82c50c32168c01cf",
   "branch": "main",
-  "data_commit": "2026-11-28T17:22:51-03:00",
+  "data_commit": "2026-11-28T17:32:24-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "8c24d46",
+    "data": "2026-11-28",
+    "assunto": "feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)"
+   },
    {
     "sha": "59c9ef5",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "3d12f4c",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump vite from 7.3.1 to 7.3.8 (#392)"
-   },
-   {
-    "sha": "c78143e",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump postcss-selector-parser from 6.1.2 to 6.1.6 (#399)"
    }
   ],
-  "arquivos_mudados_7d": 1979,
+  "arquivos_mudados_7d": 1981,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 180
+    "mudancas": 181
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 180
+    "mudancas": 181
    },
    {
     "arquivo": "package-lock.json",
@@ -222,16 +222,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1888,
-  "arquivos_codigo": 1401,
-  "linhas_codigo": 187355,
+  "arquivos_total": 1890,
+  "arquivos_codigo": 1402,
+  "linhas_codigo": 187416,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 173,
   "migrations": 279,
   "cron_jobs": 15,
-  "testes": 480,
+  "testes": 482,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 123
@@ -511,8 +511,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 161,
-   "linhas": 24717
+   "arquivos": 162,
+   "linhas": 24778
   },
   "src/routes": {
    "arquivos": 4,

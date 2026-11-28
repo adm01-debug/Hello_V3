@@ -5837,7 +5837,7 @@
    "modulo": "pages",
    "arquivos": 94,
    "testes": 0,
-   "linhas": 17870,
+   "linhas": 17872,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6941,8 +6941,8 @@
   {
    "modulo": "pages/roles",
    "arquivos": 6,
-   "testes": 1,
-   "linhas": 663,
+   "testes": 2,
+   "linhas": 676,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

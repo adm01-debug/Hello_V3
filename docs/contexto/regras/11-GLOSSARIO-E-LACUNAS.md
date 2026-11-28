@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59c9ef5548` · branch `main` · 2026-11-28 20:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c24d4682b` · branch `main` · 2026-11-28 20:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -279,6 +279,7 @@
 | `NotificationCategory` (TS) | system \| call \| security \| coaching \| gamification |  | `src/lib/notifications/index.ts` |
 | `NotificationSeverity` (TS) | info \| warning \| critical |  | `src/lib/notifications/index.ts` |
 | `Severity` (TS) | critical \| high \| medium \| low \| info |  | `src/lib/security/penetration-test-reporter.ts` |
+| `ROLES_ATRIBUIVEIS` (TS) | 'admin', 'supervisor', 'agent' |  | `src/pages/roles/types.ts` |
 | `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `supabase/functions/_shared/mos.ts` |
 | `CircuitState` (TS) | CLOSED \| OPEN \| HALF_OPEN |  | `supabase/functions/_shared/resilience.ts` |
 | `HmacResult` (TS) | valid \| invalid \| missing \| not_configured |  | `supabase/functions/_shared/webhook-signature.ts` |

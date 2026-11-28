@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59c9ef5548` · branch `main` · 2026-11-28 20:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c24d4682b` · branch `main` · 2026-11-28 20:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1144,6 +1144,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | NotificationCategory | system \| call \| security \| coaching \| gamification | `src/lib/notifications/index.ts` |
 | NotificationSeverity | info \| warning \| critical | `src/lib/notifications/index.ts` |
 | Severity | critical \| high \| medium \| low \| info | `src/lib/security/penetration-test-reporter.ts` |
+| ROLES_ATRIBUIVEIS | 'admin', 'supervisor', 'agent' | `src/pages/roles/types.ts` |
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `supabase/functions/_shared/mos.ts` |
 | CircuitState | CLOSED \| OPEN \| HALF_OPEN | `supabase/functions/_shared/resilience.ts` |
 | HmacResult | valid \| invalid \| missing \| not_configured | `supabase/functions/_shared/webhook-signature.ts` |
@@ -2705,7 +2706,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3858 testes em 429 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3864 testes em 430 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2954,6 +2955,7 @@ _nenhum item encontrado_
 | `src/lib/audio/__tests__/deviceTest.test.ts` | 6 | deviceTest · explica a recusa de permissão e não vaza stream · mede o nível e libera o microfone ao parar · avisa quando não há microfone disponível … |
 | `src/lib/audit/__tests__/index.coverage.test.ts` | 6 | audit/index (coverage) · logAuditEvent returns id on success · logAuditEvent defaults details to empty object and resourceId undefined · logAuditEvent returns null on supabase error … |
 | `src/pages/admin/__tests__/ClientErrors.test.tsx` | 6 | pagina Erros do Cliente · mostra os KPIs e a tabela com rota, mensagem e trace · resolve o erro escolhido · estado vazio explica o filtro de nao resolvidos … |
+| `src/pages/roles/__tests__/RolesViewerLegado.test.tsx` | 6 | etapa 091 — papel viewer · nao esta na lista de papeis atribuiveis · todo papel atribuivel tem rotulo · o rotulo do viewer se declara legado … |
 | `src/routes/__tests__/callHistoryAlias.test.tsx` | 6 | alias /call-history -> /history (etapa 266) · /call-history nao renderiza mais CallHistory, e sim o alias · /history continua entregando a pagina real · redireciona /call-history para /history … |
 | `supabase/functions/__tests__/optimistic-lock.test.ts` | 6 | optimistic-lock: migration canonica do trigger existe · optimistic-lock: detecta divergencia de versao e lanca OPTIMISTIC_LOCK_CONFLICT · optimistic-lock: incrementa a versao quando nao ha divergencia · optimistic-lock: conflito e auditado em optimistic_lock_conflicts … |
 | `supabase/functions/_shared/__tests__/allowed-hosts.test.ts` | 6 | aceita hosts públicos https · bloqueia loopback, metadata e esquemas perigosos · faixas privadas são liberáveis apenas com allowPrivate · metadata continua bloqueada mesmo com allowPrivate … |
@@ -3008,8 +3010,7 @@ _nenhum item encontrado_
 | `supabase/functions/notify-new-device/__tests__/index.test.ts` | 5 | notify-new-device: sem header Authorization devolve 401 · notify-new-device: header Authorization vazio tambem devolve 401 · notify-new-device: preflight OPTIONS responde com CORS da origem permitida · notify-new-device: HTML do aviso escapa todo valor vindo do corpo … |
 | `supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts` | 5 | notify-new-device: caminho feliz envia o e-mail e nao grava no banco · notify-new-device: timeout do Resend devolve 5xx sem gravar nada · notify-new-device: 429 do Resend devolve 5xx sem gravar nada · notify-new-device: 500 do Resend devolve 5xx sem gravar nada … |
 | `supabase/functions/score-call/index.test.ts` | 5 | computeWeightedTotal — limita a nota ao max_score do critério · computeWeightedTotal — nota negativa vira zero · computeWeightedTotal — soma ponderada normal · computeWeightedTotal — critério desconhecido é ignorado … |
-| `supabase/functions/voip-recommendation-simulate/__tests__/index.test.ts` | 5 | rejeita requisição sem JWT · rejeita corpo sem recommendationId · projectImpact retorna baseline nulo sem dados · projectImpact projeta melhoria de MOS positiva … |
-| … +129 linhas — lista completa em `context.json` | | |
+| … +130 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3301,6 +3302,7 @@ _nenhum item encontrado_
 | * Zod schemas for runtime validation of API responses and form inputs. | `src/lib/validation/schemas.ts` |
 | Extraído do componente para a camada central de validação. | `src/lib/validation/voip-trunk.ts` |
 | Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor. | `src/pages/AgentRanking.tsx` |
+| (etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa. | `src/pages/Permissions.tsx` |
 | Gesto do usuário: momento válido para pedir permissão de notificação. | `src/pages/PhoneDialer.tsx` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/pages/SecurityMonitoring.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/TranslationCenter.tsx` |

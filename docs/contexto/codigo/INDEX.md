@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `59c9ef5548d82ba5ec7a05b4db162f465136ee8f` (2026-11-28T17:22:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c24d4682bce5b39ffe219bf82c50c32168c01cf` (2026-11-28T17:32:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1365), SQL (323), Markdown (123), JavaScript (32), JSON (17), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1366), SQL (324), Markdown (123), JavaScript (32), JSON (17), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1888 |
-| arquivos_codigo | 1401 |
-| linhas_codigo | 187355 |
+| arquivos_total | 1890 |
+| arquivos_codigo | 1402 |
+| linhas_codigo | 187416 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 173 |
 | migrations | 279 |
 | cron_jobs | 15 |
-| testes | 480 |
+| testes | 482 |
 | workflows | 6 |
 | scripts | 37 |
 | docs_md | 123 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (320), src/pages (129), src/contexts (5)
 - hooks: src/hooks (183), src/components (12), src/contexts (5)
 - servicos_logica: src/lib (92), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (412), tests/ (9), e2e/ (7)
+- testes: co-localizado (__tests__) (413), tests/ (9), e2e/ (7)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/inventario (7), scripts/regras_negocio (3), scripts/ai-context (2)
@@ -354,7 +354,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DD_API_KEY, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_SERVICE_API_KEY, JWT_SECRET, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, RECORDINGS_CRON_TOKEN, REDIS_HOST, REDIS_PASSWORD, REDIS_PORT, REDIS_QUEUE_DB, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, STORAGE_BUCKET, STORAGE_SECRET_KEY, TESTE_CRON_TOKEN, TEST_REDIS_HOST, TEST_REDIS_PORT, WAVOIP_TOKEN, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE
 
 ## Permissões / papéis
-- papéis no código: admin (37), user (23), agent (21), system (17), alert (14), button (14), supervisor (9), group (7), status (6), img (4), article (3), dialog (3), navigation (3), viewer (3), anon (2), customer (2), link (2), region (2), string (2), tab (2), checkbox (1), combobox (1), god (1), menuitem (1), presentation (1), progressbar (1), radio (1), searchbox (1), separator (1), switch (1), table (1)
+- papéis no código: admin (37), user (23), agent (21), system (17), alert (14), button (14), supervisor (9), group (7), status (6), img (4), viewer (4), article (3), dialog (3), navigation (3), anon (2), customer (2), link (2), region (2), string (2), tab (2), checkbox (1), combobox (1), god (1), menuitem (1), presentation (1), progressbar (1), radio (1), searchbox (1), separator (1), switch (1), table (1)
 - enums de papel: app_role: admin|supervisor|agent|viewer
 - guards: src/components/auth/ProtectedRoute.tsx · rotas protegidas: 0 · públicas: /, /*, /accounts, /admin/client-errors, /admin/data-export, /admin/database-health, /admin/extensions, /admin/security-alerts, /admin/security-audit, /admin/slo, /admin/voice-quality, /admin/voip-trunks, /admin/webhook-health, /agent-assist, /ai, /alert-history, /alerts, /analytics, /audit-logs, /battle-cards, /blf, /blocked-access-logs, /cadences, /call-flow-designer, /call-history, /call-library, /call-park, /call-queues, /callbacks, /calls, /coaching, /compliance, /concurrency-conflicts, /contacts, /contacts/insights, /dashboard, /deals, /dialer, /dialer/predictive, /executive, /external-recordings-import, /financial-impact, /forgot-password, /gamification, /geo-blocking, /history, /hold-alerts, /hold-metrics, /hold-settings, /hot-desking, /inbox, /ip-whitelist, /knowledge, /landing, /ldap-sync, /learning, /login, /marketplace, /meeting-summaries, /multi-device-ring, /network-diagnostics, /notifications, /number-porting, /observability, /onboarding, /outbound-compliance, /passkeys, /password-reset-approval, /permissions, /pricing, /qr-provisioning, /queue-dashboard, /queue-metrics-settings, /ranking, /rate-limit, /recordings, /register, /renewals, /reports, /reset-password, /ring-groups, /roles, /routing-rules, /scheduling, /scorecards, /security, /security-monitoring, /security-report, /sessions, /settings, /shift-swap-suggestions, /skills, /sla-policies, /sla-violations, /status, /success-plans, /toll-free-numbers, /topic-detection, /trackers, /translation-center, /two-factor-auth, /unauthorized, /verify-email, /video-conference, /virtual-fax, /voice-security, /voicemail, /vs/3cplus
 - feature flags: novo-inbox
@@ -377,21 +377,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10828 nós · 28380 arestas · 865 comunidades · grafo do commit `59c9ef55`
-- comunidades maiores: lucide-react (295), react (244), client.ts (219), vitest (208), protectedRoutes.tsx (204), badge.tsx (165), 5. Em uso por rota (159), Onda 6 — Performance (236–258, 23 etapas) (132), @tanstack/react-query (125), usePageTitle (122), cn (112), snapshot.py (100)
+- 10833 nós · 28395 arestas · 876 comunidades · grafo do commit `8c24d468`
+- comunidades maiores: lucide-react (279), cn (233), button.tsx (227), vitest (198), protectedRoutes.tsx (190), client.ts (165), usePageTitle (147), buildCorsHeaders (146), badge.tsx (137), @tanstack/react-query (117), validate.ts (114), snapshot.py (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (180)
+- docs/qa/05-PROGRESSO.md (181)
 - package-lock.json (22)
 - docs/estado/funcionalidades-planejadas.md (15)
 - src/hooks/useMultiChannelCall.ts (12)
 - src/components/calls/UnifiedSoftphone.tsx (11)
 - .github/workflows/migrations.yml (10)
+- docs/agentes/banco.md (10)
 - package.json (10)
 - src/integrations/supabase/types.ts (10)
-- docs/agentes/banco.md (9)
 - docs/qa/03-ACHADOS.md (9)
 - src/components/calls/ActiveCallBar.tsx (9)
 - docs/agentes/mapa-repo.md (8)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `8c24d46` feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)
 - 2026-11-28 `59c9ef5` feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)
 - 2026-11-28 `bd7359b` fix: edge com service_role sem autorizacao reprova o CI (etapa 044) (#430)
 - 2026-11-28 `dacbc54` infra: cabecalhos de seguranca no deploy da Vercel (etapa 025) (#425)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `b96c3d1` chore(deps): bump @tootallnate/once from 2.0.0 to 2.0.1 (#412)
 - 2026-11-28 `1427ff6` chore(deps): bump form-data from 4.0.5 to 4.0.6 (#411)
 - 2026-11-28 `73b4a99` chore(deps): bump browserslist from 4.25.1 to 4.29.6 (#410)
-- 2026-11-28 `d8aa79f` chore(deps): bump postcss from 8.5.6 to 8.5.34 (#409)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

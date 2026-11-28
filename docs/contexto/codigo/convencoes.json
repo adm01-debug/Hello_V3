@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (412)",
+   "co-localizado (__tests__) (413)",
    "tests/ (9)",
    "e2e/ (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)",
    "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)",
    "fix: edge com service_role sem autorizacao reprova o CI (etapa 044) (#430)",
    "infra: cabecalhos de seguranca no deploy da Vercel (etapa 025) (#425)",
-   "docs: documentar qual trilha serve producao (etapa 030) (#426)",
-   "chore: registrar etapas 013 e 014 como parciais no progresso (#424)"
+   "docs: documentar qual trilha serve producao (etapa 030) (#426)"
   ]
  },
  "pr_template": null,

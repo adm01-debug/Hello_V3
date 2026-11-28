@@ -6636,7 +6636,7 @@
     "Permissions"
    ],
    "export_default": "Permissions",
-   "linhas": 315,
+   "linhas": 317,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -6930,7 +6930,7 @@
     "RoleStatsCards"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 41,
    "dominio": "pages/roles",
    "hooks_locais": [],
    "tabelas": [],

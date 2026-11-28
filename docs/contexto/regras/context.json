@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "59c9ef5548d82ba5ec7a05b4db162f465136ee8f",
+  "sha": "8c24d4682bce5b39ffe219bf82c50c32168c01cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 20:24 UTC",
-  "files_total": 1934,
-  "code_files": 1725,
-  "code_lines": 211826
+  "generated_at": "2026-11-28 20:36 UTC",
+  "files_total": 1936,
+  "code_files": 1727,
+  "code_lines": 211928
  },
  "version": "1.3.2",
- "facts_hash": "12e4c67021b80335",
+ "facts_hash": "bef21ada705b6eca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -176,9 +176,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 687,
+   ".tsx": 688,
    ".ts": 678,
-   ".sql": 323,
+   ".sql": 324,
    ".mjs": 30,
    ".py": 5,
    ".js": 2
@@ -26831,6 +26831,7 @@
    "supabase/tests/probe_083_crm_queue_rls_test.sql",
    "supabase/tests/probe_083b_cron_tick_rls_test.sql",
    "supabase/tests/probe_085_cadence_motor_rls_test.sql",
+   "supabase/tests/probe_091_viewer_rls_test.sql",
    "supabase/tests/probe_129_polymorphic_rls_test.sql",
    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
@@ -35833,8 +35834,8 @@
   },
   {
    "module": "src/pages",
-   "files": 161,
-   "lines": 24717,
+   "files": 162,
+   "lines": 24778,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -35914,7 +35915,8 @@
    "docs": [
     "ClientErrors.test.tsx: Etapa 230 (A-097): a tela de erros do cliente lista, filtra e resolve.",
     "CronHealthCard.test.tsx: Etapa 231 - card de saude dos crons agendados na pagina de saude do banco.",
-    "SloDashboard.meta.test.tsx: Etapa 170 - o painel admin nao declara meta propria: exibe a que a edge devolve."
+    "SloDashboard.meta.test.tsx: Etapa 170 - o painel admin nao declara meta propria: exibe a que a edge devolve.",
+    "RolesViewerLegado.test.tsx: Etapa 091 — `viewer` nao e atribuivel: o banco nao distingue esse papel de `agent` em policy nenhuma, entao a interface nao pode oferece-lo. Cobre a regra central: aparecer na lista de atribuiveis e o que promete a restricao inexistente."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -36393,8 +36395,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 42,
-   "lines": 6266,
+   "files": 43,
+   "lines": 6307,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36431,6 +36433,7 @@
     "supabase/tests/probe_083_crm_queue_rls_test.sql",
     "supabase/tests/probe_083b_cron_tick_rls_test.sql",
     "supabase/tests/probe_085_cadence_motor_rls_test.sql",
+    "supabase/tests/probe_091_viewer_rls_test.sql",
     "supabase/tests/probe_129_polymorphic_rls_test.sql",
     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
@@ -42156,6 +42159,11 @@
     "values": "critical | high | medium | low | info"
    },
    {
+    "file": "src/pages/roles/types.ts",
+    "name": "ROLES_ATRIBUIVEIS",
+    "values": "'admin', 'supervisor', 'agent'"
+   },
+   {
     "file": "supabase/functions/_shared/mos.ts",
     "name": "MosLabel",
     "values": "poor | fair | good | excellent | unknown"
@@ -45300,6 +45308,10 @@
    {
     "file": "src/pages/AgentRanking.tsx",
     "text": "Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor."
+   },
+   {
+    "file": "src/pages/Permissions.tsx",
+    "text": "(etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa."
    },
    {
     "file": "src/pages/PhoneDialer.tsx",
@@ -57313,6 +57325,12 @@
     "file": "src/pages/roles/RoleStatsCards.tsx",
     "field": "role",
     "value": "agent",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/roles/RoleStatsCards.tsx",
+    "field": "role",
+    "value": "viewer",
     "kind": "compara"
    },
    {
@@ -73844,6 +73862,30 @@
    {
     "file": "src/pages/admin/__tests__/SloDashboard.meta.test.tsx",
     "name": "usa a meta padrao apenas quando a edge antiga nao envia slo_targets"
+   },
+   {
+    "file": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+    "name": "etapa 091 — papel viewer"
+   },
+   {
+    "file": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+    "name": "nao esta na lista de papeis atribuiveis"
+   },
+   {
+    "file": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+    "name": "todo papel atribuivel tem rotulo"
+   },
+   {
+    "file": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+    "name": "o rotulo do viewer se declara legado"
+   },
+   {
+    "file": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+    "name": "o card de viewer nao aparece quando ninguem tem o papel"
+   },
+   {
+    "file": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+    "name": "o card de viewer aparece para exibir uma linha legada"
    },
    {
     "file": "src/pages/roles/__tests__/useRoles.test.ts",
@@ -118335,7 +118377,7 @@
   },
   "src/pages/Permissions.tsx": {
    "path": "src/pages/Permissions.tsx",
-   "lines": 315,
+   "lines": 317,
    "exports": [
     "function Permissions"
    ],
@@ -118377,6 +118419,9 @@
     "admin",
     "permissionId",
     "role"
+   ],
+   "rule_comments": [
+    "(etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa."
    ]
   },
   "src/pages/PhoneDialer.tsx": {
@@ -120161,7 +120206,7 @@
   },
   "src/pages/roles/RoleStatsCards.tsx": {
    "path": "src/pages/roles/RoleStatsCards.tsx",
-   "lines": 36,
+   "lines": 41,
    "exports": [
     "function RoleStatsCards"
    ],
@@ -120179,6 +120224,11 @@
     {
      "field": "role",
      "value": "agent",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "viewer",
      "kind": "compara"
     },
     {
@@ -120203,10 +120253,18 @@
   },
   "src/pages/roles/types.ts": {
    "path": "src/pages/roles/types.ts",
-   "lines": 22,
+   "lines": 30,
    "exports": [
     "interface UserRoleRow",
-    "const ROLE_LABELS"
+    "const ROLE_LABELS",
+    "const ROLES_ATRIBUIVEIS",
+    "type PapelAtribuivel"
+   ],
+   "enums": [
+    {
+     "name": "ROLES_ATRIBUIVEIS",
+     "values": "'admin', 'supervisor', 'agent'"
+    }
    ]
   },
   "src/pages/roles/useRoles.ts": {
@@ -120261,6 +120319,23 @@
    ],
    "hooks": [
     "useRoles"
+   ]
+  },
+  "src/pages/roles/__tests__/RolesViewerLegado.test.tsx": {
+   "path": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+   "lines": 46,
+   "is_test": true,
+   "rule_comments": [
+    "em policy nenhuma, entao a interface nao pode oferece-lo. Cobre a regra central:"
+   ],
+   "doc": "Etapa 091 — `viewer` nao e atribuivel: o banco nao distingue esse papel de `agent` em policy nenhuma, entao a interface nao pode oferece-lo. Cobre a regra central: aparecer na lista de atribuiveis e o que promete a restricao inexistente.",
+   "tests": [
+    "etapa 091 — papel viewer",
+    "nao esta na lista de papeis atribuiveis",
+    "todo papel atribuivel tem rotulo",
+    "o rotulo do viewer se declara legado",
+    "o card de viewer nao aparece quando ninguem tem o papel",
+    "o card de viewer aparece para exibir uma linha legada"
    ]
   },
   "src/pages/roles/__tests__/useRoles.test.ts": {
@@ -129742,6 +129817,11 @@
    "lines": 58,
    "is_test": true
   },
+  "supabase/tests/probe_091_viewer_rls_test.sql": {
+   "path": "supabase/tests/probe_091_viewer_rls_test.sql",
+   "lines": 41,
+   "is_test": true
+  },
   "supabase/tests/probe_129_polymorphic_rls_test.sql": {
    "path": "supabase/tests/probe_129_polymorphic_rls_test.sql",
    "lines": 49,
@@ -129989,10 +130069,26 @@
   }
  },
  "git": {
-  "sha": "59c9ef5548d82ba5ec7a05b4db162f465136ee8f",
+  "sha": "8c24d4682bce5b39ffe219bf82c50c32168c01cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8c24d46",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/Permissions.tsx",
+     "src/pages/roles/AddRoleDialog.tsx",
+     "src/pages/roles/RoleStatsCards.tsx",
+     "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+     "src/pages/roles/types.ts",
+     "supabase/tests/probe_091_viewer_rls_test.sql"
+    ]
+   },
    {
     "sha": "59c9ef5",
     "date": "2026-11-28",
@@ -130283,29 +130379,48 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "d2943ac",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump brace-expansion from 2.1.2 to 2.1.8 (#395)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    19
+    18
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    6
    ],
    [
     "package.json",
     6
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    5
+    "docs/agentes/banco.md",
+    1
+   ],
+   [
+    "src/pages/Permissions.tsx",
+    1
+   ],
+   [
+    "src/pages/roles/AddRoleDialog.tsx",
+    1
+   ],
+   [
+    "src/pages/roles/RoleStatsCards.tsx",
+    1
+   ],
+   [
+    "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+    1
+   ],
+   [
+    "src/pages/roles/types.ts",
+    1
+   ],
+   [
+    "supabase/tests/probe_091_viewer_rls_test.sql",
+    1
    ],
    [
     "src/components/dialer/PredictiveDialerPanel.tsx",
@@ -130345,34 +130460,6 @@
    ],
    [
     "supabase/functions/email-inbound/__tests__/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/email-inbound/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/health-check/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/rls-audit/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/voip-failover-notifier/index.ts",
-    1
-   ],
-   [
-    "vercel.json",
-    1
-   ],
-   [
-    "docs/agentes/trilha-de-producao.md",
-    1
-   ],
-   [
-    "src/components/ui/command.tsx",
     1
    ]
   ]

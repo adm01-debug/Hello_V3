@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 480,
+ "total": 482,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 419
+  "unit": 420
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 412
+   "arquivos": 413
   },
   {
    "padrao": "tests/",
@@ -3316,6 +3316,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/pages/roles/RoleStatsCards.tsx",
+    "src/pages/roles/types.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/pages/roles/__tests__/useRoles.test.ts",
    "tipo": "unit",
    "linhas": 171,
@@ -4050,6 +4060,7 @@
   "supabase/tests/probe_083_crm_queue_rls_test.sql",
   "supabase/tests/probe_083b_cron_tick_rls_test.sql",
   "supabase/tests/probe_085_cadence_motor_rls_test.sql",
+  "supabase/tests/probe_091_viewer_rls_test.sql",
   "supabase/tests/probe_129_polymorphic_rls_test.sql",
   "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
@@ -4384,6 +4395,8 @@
   "src/pages/admin/SloDashboard.tsx": 1,
   "src/pages/admin/database-health/CronHealthCard.tsx": 1,
   "src/pages/admin/database-health/types.ts": 1,
+  "src/pages/roles/RoleStatsCards.tsx": 1,
+  "src/pages/roles/types.ts": 1,
   "src/pages/roles/useRoles.ts": 1,
   "src/routes/CallHistoryAlias.tsx": 1,
   "src/routes/protectedRoutes.tsx": 2,
