@@ -138,6 +138,21 @@ export interface SipCallState {
         return false;
       }
 
+      // Etapa 020: a senha vem do cofre do servidor. Sem ela (tronco sem credencial
+      // gravada), avisa aqui em vez de falhar mais adiante no registro SIP.
+      if (data.connectable === false || (!data.password && data.credential_source !== 'secret')) {
+        setState(prev => ({
+          ...prev,
+          status: 'error',
+          isConfigured: false,
+          error: 'Linha sem credencial no servidor — peça ao administrador para regravar a senha do tronco',
+        }));
+        toast.error('Linha sem credencial', {
+          description: 'O servidor não encontrou a senha deste tronco. Regrave a senha em Configurações › VoIP.',
+        });
+        return false;
+      }
+
       // Captura contexto do trunk para métricas e exibe aviso de failover
       usageReporter.startTracking(data);
       if (data.failover) {

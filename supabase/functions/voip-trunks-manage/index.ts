@@ -5,25 +5,10 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { VoipTrunksManageBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 
-// Cifragem simétrica simples (XOR + base64) usando segredo do servidor.
-// Nunca trafega senha em claro fora do Edge.
-const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "fallback-key";
-
-function encrypt(plain: string): string {
-  const bytes = new TextEncoder().encode(plain);
-  const key = new TextEncoder().encode(SECRET);
-  const out = new Uint8Array(bytes.length);
-  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
-  return btoa(String.fromCharCode(...out));
-}
-
-function decrypt(cipher: string): string {
-  const bytes = Uint8Array.from(atob(cipher), c => c.charCodeAt(0));
-  const key = new TextEncoder().encode(SECRET);
-  const out = new Uint8Array(bytes.length);
-  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
-  return new TextDecoder().decode(out);
-}
+// Etapa 020: a senha do tronco vai para o Vault (ver _shared/sip-secret.ts), não mais
+// para a coluna XOR. `sip_password_encrypted` só é escrito se o Vault não estiver
+// disponível, para não perder a senha digitada pelo admin.
+import { gravarNoVault, xorCifrar } from "../_shared/sip-secret.ts";
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -76,6 +61,17 @@ serve(async (req) => {
       return json({ trunks: data }, cors);
     }
 
+    const admin = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const guardarSenha = async (trunkId: string, senha: string): Promise<Record<string, unknown>> => {
+      try {
+        await gravarNoVault(admin, trunkId, senha);
+        return {};
+      } catch (err) {
+        console.error('voip-trunks-manage: Vault indisponivel, caindo no formato legado', err);
+        return { sip_password_encrypted: xorCifrar(senha) };
+      }
+    };
+
     if (action === "create") {
       const { name, provider, sip_server, sip_username, sip_password, sip_realm, transport, max_channels, priority, is_active, notes } = body;
       if (!name || !sip_server || !sip_username || !sip_password) {
@@ -83,7 +79,6 @@ serve(async (req) => {
       }
       const { data, error } = await supabase.from("voip_trunks").insert({
         name, provider: provider ?? "generic", sip_server, sip_username,
-        sip_password_encrypted: encrypt(sip_password),
         sip_realm: sip_realm ?? null,
         transport: transport ?? "wss",
         max_channels: max_channels ?? 10,
@@ -91,8 +86,13 @@ serve(async (req) => {
         is_active: is_active ?? true,
         notes: notes ?? null,
         created_by: user.id,
-      }).select().single();
+      }).select("id, name").single();
       if (error) throw error;
+
+      const senhaNoCofre = await guardarSenha(data.id, sip_password);
+      if (Object.keys(senhaNoCofre).length > 0) {
+        await supabase.from("voip_trunks").update(senhaNoCofre).eq("id", data.id);
+      }
       const { error: auditCreateErr } = await supabase.from('call_control_audit_logs').insert({
         call_session_id: 'system-trunk-mgmt',
         event_type: 'create',
@@ -108,7 +108,10 @@ serve(async (req) => {
       if (!id || version === undefined) return json({ error: "id e version obrigatórios" }, cors, 400);
       const updates: Record<string, unknown> = { ...rest, version };
       delete updates.action;
-      if (sip_password) updates.sip_password_encrypted = encrypt(sip_password);
+      const senhaNova = typeof sip_password === "string" && sip_password.length > 0
+        ? await guardarSenha(String(id), sip_password)
+        : {};
+      Object.assign(updates, senhaNova);
       const { data, error } = await supabase.from("voip_trunks")
         .update(updates).eq("id", id).select().single();
       if (error) throw error;
@@ -209,4 +212,3 @@ function json(payload: unknown, cors: HeadersInit, status = 200) {
   });
 }
 
-export { encrypt, decrypt };

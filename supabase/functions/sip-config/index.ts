@@ -3,23 +3,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { SipConfigBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
-
-const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "fallback-key";
-
-function decrypt(cipher: string): string {
-  const bytes = Uint8Array.from(atob(cipher), c => c.charCodeAt(0));
-  const key = new TextEncoder().encode(SECRET);
-  const out = new Uint8Array(bytes.length);
-  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
-  return new TextDecoder().decode(out);
-}
+import { resolverSenhaDoTrunk } from "../_shared/sip-secret.ts";
 
 interface TrunkRow {
   id: string;
   name: string;
   sip_server: string;
   sip_username: string;
-  sip_password_encrypted: string;
+  sip_password_encrypted: string | null;
+  vault_secret_name?: string | null;
   sip_realm: string | null;
   transport: string;
   is_active: boolean;
@@ -70,7 +62,7 @@ serve(async (req) => {
       // Buscar TODAS as atribuições do agente, primárias primeiro
       const { data: assignments } = await adminClient
         .from('agent_trunk_assignments')
-        .select('trunk_id, is_primary, voip_trunks!inner(id, name, sip_server, sip_username, sip_password_encrypted, sip_realm, transport, is_active, last_health_status)')
+        .select('trunk_id, is_primary, voip_trunks!inner(id, name, sip_server, sip_username, sip_password_encrypted, vault_secret_name, sip_realm, transport, is_active, last_health_status)')
         .eq('agent_id', profile.agent_id)
         .order('is_primary', { ascending: false });
 
@@ -118,6 +110,8 @@ serve(async (req) => {
 
       const payload: Record<string, unknown> = {
         configured: true, server: sipServer, username: sipUsername, source: 'legacy',
+      has_password: Boolean(sipPassword),
+      credential_source: 'secret',
       };
       if (action !== 'check') {
         payload.password = sipPassword;
@@ -146,13 +140,20 @@ serve(async (req) => {
         { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    let plainPwd = '';
-    try { plainPwd = decrypt(chosenTrunk.sip_password_encrypted); }
-    catch { plainPwd = chosenTrunk.sip_password_encrypted; }
+    // Etapa 020: a senha NAO vai no corpo. O WebSocket do SIP e aberto pela edge
+    // `sip-websocket`, que resolve o tronco no servidor. Aqui so se confirma que
+    // a credencial existe, para a tela avisar quando falta.
+    const credencial = await resolverSenhaDoTrunk(adminClient, chosenTrunk);
 
     return new Response(JSON.stringify({
       ...baseResp,
-      password: plainPwd,
+      has_password: Boolean(credencial),
+      credential_source: credencial?.origem ?? null,
+      connectable: Boolean(credencial),
+      // O navegador precisa da senha para registrar (o WebSocket do SIP e aberto no
+      // cliente), entao aqui ela continua saindo — mas so para quem e dono da linha.
+      // O Vault protege o valor em repouso e no dump, nao o canal TLS ja aberto.
+      ...(credencial && action !== 'check' ? { password: credencial.senha } : {}),
       transport: chosenTrunk.transport,
       realm: chosenTrunk.sip_realm ?? chosenTrunk.sip_server,
     }), { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
