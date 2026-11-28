@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 963,
- "arestas": 3845,
+ "nos": 964,
+ "arestas": 3852,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 279
+   "importado_por": 280
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -17,11 +17,11 @@
    "importado_por": 239
   },
   {
-   "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 206
+   "arquivo": "src/lib/logger.ts",
+   "importado_por": 207
   },
   {
-   "arquivo": "src/lib/logger.ts",
+   "arquivo": "src/components/ui/badge.tsx",
    "importado_por": 206
   },
   {
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 73
+   "importado_por": 74
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -212,6 +212,7 @@
   "supabase/functions/chatbot-respond/schema_test.ts",
   "supabase/functions/email-inbound/schema_test.ts",
   "supabase/functions/generate-coaching-track/track-engine_test.ts",
+  "supabase/functions/whatsapp-inbound/hmac_test.ts",
   "supabase/functions/whatsapp-inbound/idempotency_test.ts",
   "supabase/functions/whatsapp-inbound/schema_test.ts"
  ],

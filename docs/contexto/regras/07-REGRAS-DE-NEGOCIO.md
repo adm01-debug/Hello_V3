@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db3eef4029` · branch `main` · 2026-11-28 20:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b414650432` · branch `main` · 2026-11-28 21:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -740,9 +740,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_validate_park_orbit | BEFORE INSERT OR UPDATE | `call_park_orbits` | `validate_park_orbit` |  |
 | trg_validate_parked_call | BEFORE INSERT OR UPDATE | `parked_calls` | `validate_parked_call` |  |
 | trg_sync_profile_role | AFTER INSERT OR UPDATE OR DELETE | `user_roles` | `sync_profile_role_from_user_roles` |  |
-| trg_hold_events_recalc_hold_time | AFTER UPDATE OF ENDED_AT | `hold_events` | `recalc_hold_time_from_events` | `NEW.ended_at IS DISTINCT FROM OLD.ended_at` |
 | set_user_preferences_updated_at | BEFORE UPDATE | `user_preferences` | `update_updated_at_column` |  |
 | trg_dnc_track_removal | BEFORE UPDATE | `dnc_list` | `dnc_track_removal` |  |
+| trg_hold_events_recalc_hold_time_ins | AFTER INSERT | `hold_events` | `recalc_hold_time_from_events` | `NEW.ended_at IS NOT NULL` |
+| trg_hold_events_recalc_hold_time_del | AFTER DELETE | `hold_events` | `recalc_hold_time_from_events` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1903,6 +1904,7 @@ _nenhum item encontrado_
 
 | Constante | Valor | Arquivo |
 |---|---|---|
+| `IDIOMA_VAZIO` | `'__nenhum__'` | `src/components/calls/MeetingSummaryCard.tsx` |
 | `PREVIEW_TEXT` | `'Assistente de voz pronto para discar.'` | `src/components/dialer/phone/VoicePreferencesPanel.tsx` |
 | `SEVEN_DAYS_MS` | `7` | `src/components/executive/AgentAssistDashboardCard.tsx` |
 | `DATE_MASK` | `"dd/MM/yyyy '` | `src/components/knowledge/ArticleHistoryCard.tsx` |
@@ -2421,6 +2423,7 @@ _nenhum item encontrado_
 | Erro ao gerar resumo, salvando sem resumo | `src/components/calls/ActiveCallBar.tsx` |
 | Não foi possível alterar a saída de áudio | `src/components/calls/AudioOutputSelector.tsx` |
 |  className= | `src/components/calls/CrmSuggestionsCard.tsx` |
+| Não foi possível traduzir o resumo | `src/components/calls/MeetingSummaryCard.tsx` |
 |  className= | `src/components/calls/NextBestActionPanel.tsx` |
 | ; import { Button } from  | `src/components/calls/UnifiedSoftphone.tsx` |
 | Digite um número WhatsApp para ligar | `src/components/calls/UnifiedSoftphone.tsx` |
@@ -2654,8 +2657,7 @@ _nenhum item encontrado_
 | Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
 | Qualidade da chamada degradando | `src/hooks/useQualityTrendAnalyzer.ts` |
 | Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| … +307 linhas — lista completa em `context.json` | |
+| … +308 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2706,7 +2708,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3864 testes em 430 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3869 testes em 431 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2970,6 +2972,7 @@ _nenhum item encontrado_
 | `src/__tests__/rls/contacts.test.ts` | 5 | RLS — contacts (matriz por role) · %s pode SELECT contacts · %s pode INSERT contacts · %s pode UPDATE contacts … |
 | `src/components/calls/__tests__/AudioOutputSelector.test.tsx` | 5 | AudioOutputSelector · mostra mensagem quando não suportado · renderiza o combobox quando suportado · desabilita quando não há dispositivos disponíveis (usa fallback padrão) … |
 | `src/components/calls/__tests__/CrmSuggestionsCard.test.tsx` | 5 | CrmSuggestionsCard · explica o vazio em vez de sumir da tela · mostra carregando enquanto a consulta roda · mostra o erro da consulta … |
+| `src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx` | 5 | MeetingSummaryCard — tradução do resumo (etapa 161) · oferece o seletor de tradução quando há resumo · chama a edge translate-summary e exibe a tradução · mostra erro sem quebrar a tela quando a edge falha … |
 | `src/components/calls/__tests__/NextBestActionPanel.test.tsx` | 5 | NextBestActionPanel · mostra o erro da consulta em vez de um painel vazio · distingue carregando de sem sugestao · lista o sinal e marca como usado … |
 | `src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx` | 5 | TrendChartToggle · não monta o gráfico antes do primeiro clique · conserva o gráfico montado ao fechar, para o histórico não zerar · não reinicia o gráfico quando o pai reflete o fechamento … |
 | `src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx` | 5 | useAnimatedCounter · returns 0 initially and animates toward the end value · respects decimals option · early-returns when diff is zero … |
@@ -3009,8 +3012,7 @@ _nenhum item encontrado_
 | `supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts` | 5 | chatbot-respond: caminho feliz responde ao visitante e grava a mensagem · chatbot-respond: IA sem prazo devolve 503 sem gravar nada · chatbot-respond: 429 do provedor devolve 503 sem gravar nada · chatbot-respond: 500 do provedor devolve 503 sem gravar nada … |
 | `supabase/functions/notify-new-device/__tests__/index.test.ts` | 5 | notify-new-device: sem header Authorization devolve 401 · notify-new-device: header Authorization vazio tambem devolve 401 · notify-new-device: preflight OPTIONS responde com CORS da origem permitida · notify-new-device: HTML do aviso escapa todo valor vindo do corpo … |
 | `supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts` | 5 | notify-new-device: caminho feliz envia o e-mail e nao grava no banco · notify-new-device: timeout do Resend devolve 5xx sem gravar nada · notify-new-device: 429 do Resend devolve 5xx sem gravar nada · notify-new-device: 500 do Resend devolve 5xx sem gravar nada … |
-| `supabase/functions/score-call/index.test.ts` | 5 | computeWeightedTotal — limita a nota ao max_score do critério · computeWeightedTotal — nota negativa vira zero · computeWeightedTotal — soma ponderada normal · computeWeightedTotal — critério desconhecido é ignorado … |
-| … +130 linhas — lista completa em `context.json` | | |
+| … +131 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3023,6 +3025,7 @@ _nenhum item encontrado_
 | `notifySessionExpired` | `src/App.tsx` |
 | `notify` | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `invoke(` | `src/components/calls/ActiveCallBar.tsx` |
+| `invoke(` | `src/components/calls/MeetingSummaryCard.tsx` |
 | `invoke(` | `src/components/calls/UnifiedSoftphone.tsx` |
 | `invoke(` | `src/components/coaching/CoachingCopilotCard.tsx` |
 | `invoke(` | `src/components/contacts/ContactDetailSheet.tsx` |
@@ -3384,6 +3387,7 @@ _nenhum item encontrado_
 | comparamos - apenas registramos. | `supabase/functions/webauthn-authenticate/index.ts` |
 | * Antes desta correcao a edge apenas conferia se o `credential_id` existia | `supabase/functions/webauthn-authenticate/verify.ts` |
 | rpIdHash (32 bytes) deve bater com o RP configurado (o host). | `supabase/functions/webauthn-authenticate/verify.ts` |
+| Segue para validacao de schema/banco: nao e 401 de assinatura. | `supabase/functions/whatsapp-inbound/hmac_test.ts` |
 | * Normaliza telefone para comparação (apenas dígitos). */ | `supabase/functions/whatsapp-inbound/idempotency.ts` |
 | Erro de dedup não pode derrubar a entrega: registra e segue. | `supabase/functions/whatsapp-inbound/index.ts` |
 | Required but empty | `supabase/functions/whatsapp-inbound/schema_test.ts` |

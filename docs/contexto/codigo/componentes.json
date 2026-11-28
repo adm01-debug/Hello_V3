@@ -1009,13 +1009,15 @@
     "MeetingSummaryCard"
    ],
    "export_default": null,
-   "linhas": 254,
+   "linhas": 353,
    "dominio": "components/calls",
    "hooks_locais": [
     "useMeetingSummary"
    ],
    "tabelas": [],
-   "edges": [],
+   "edges": [
+    "translate-summary"
+   ],
    "usado_por": 2,
    "orfao": false
   },
@@ -4708,7 +4710,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 74,
    "orfao": false
   },
   {

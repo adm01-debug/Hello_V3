@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1366)",
+   "TypeScript (1368)",
    "SQL (325)",
    "Markdown (123)",
    "JavaScript (32)",
@@ -510,7 +510,8 @@
    "VITE_SUPABASE_URL",
    "WAVOIP_TOKEN",
    "WEBAUTHN_ALLOWED_ORIGINS",
-   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
+   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE",
+   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -595,7 +596,7 @@
    },
    {
     "host": "cfmlmcdyjuotqobjapng.supabase.co",
-    "arquivos": 14
+    "arquivos": 15
    },
    {
     "host": "mock.supabase.co",
@@ -782,7 +783,8 @@
    "TEST_REDIS_HOST",
    "TEST_REDIS_PORT",
    "WAVOIP_TOKEN",
-   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
+   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE",
+   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
   ],
   "webhooks_recebidos": [
    "cleanup-lock-conflicts",

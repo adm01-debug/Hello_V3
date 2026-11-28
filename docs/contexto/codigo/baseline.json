@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db3eef4029b7fcc2808705ca3aabc1de48691d10",
+  "commit": "b414650432b3848c167023e632ea6d076ec188b2",
   "branch": "main",
-  "data_commit": "2026-11-28T17:56:02-03:00",
+  "data_commit": "2026-11-28T17:57:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b414650",
+    "data": "2026-11-28",
+    "assunto": "fix: recupera a assinatura HMAC do whatsapp-inbound da PR #422 (etapa 013) (#438)"
+   },
+   {
+    "sha": "6e2f4c7",
+    "data": "2026-11-28",
+    "assunto": "feat: traduzir resumo da chamada pela edge translate-summary (etapa 161) (#439)"
+   },
+   {
+    "sha": "7af904e",
+    "data": "2026-11-28",
+    "assunto": "fix: tempo de espera dos eventos entra na main com os triggers já em producao (etapa 069) (#437)"
+   },
    {
     "sha": "db3eef4",
     "data": "2026-11-28",
@@ -116,24 +131,9 @@
     "sha": "2826071",
     "data": "2026-11-28",
     "assunto": "docs: etapas 001, 041 e 054 concluidas e 053 registrada como parcial (evidencia real) (#416)"
-   },
-   {
-    "sha": "94dbc8d",
-    "data": "2026-11-28",
-    "assunto": "fix: reverter zod para 3.x, o major 4 quebrou o type-check (13 erros) e o CI da main (#417)"
-   },
-   {
-    "sha": "c8eedfd",
-    "data": "2026-11-28",
-    "assunto": "feat: auditoria de dependencias reprova quando a contagem de vulnerabilidades sobe (etapa 041) (#400)"
-   },
-   {
-    "sha": "7bc82cd",
-    "data": "2026-11-28",
-    "assunto": "chore: configurar Dependabot para npm e github-actions (etapa 001) (#391)"
    }
   ],
-  "arquivos_mudados_7d": 1982,
+  "arquivos_mudados_7d": 1985,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 182
+    "mudancas": 185
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 88
+    "mudancas": 90
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 86
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 182
+    "mudancas": 185
    },
    {
     "arquivo": "package-lock.json",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useAgentRanking.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 8
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "src/components/layout/CommandPalette.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1891,
-  "arquivos_codigo": 1402,
-  "linhas_codigo": 187416,
+  "arquivos_total": 1893,
+  "arquivos_codigo": 1404,
+  "linhas_codigo": 187739,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 173,
   "migrations": 279,
   "cron_jobs": 15,
-  "testes": 483,
+  "testes": 484,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 123
@@ -483,8 +483,8 @@
    "linhas": 450
   },
   "src/components": {
-   "arquivos": 388,
-   "linhas": 46065
+   "arquivos": 389,
+   "linhas": 46298
   },
   "src/contexts": {
    "arquivos": 5,
@@ -523,8 +523,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 225,
-   "linhas": 24996
+   "arquivos": 226,
+   "linhas": 25086
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -703,7 +703,6 @@
    "global-load-test",
    "process-digest",
    "rls-audit",
-   "translate-summary",
    "voip-anomaly-detector",
    "voip-anomaly-remediation",
    "voip-quality-alerts-summary",

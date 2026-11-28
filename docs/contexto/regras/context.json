@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db3eef4029b7fcc2808705ca3aabc1de48691d10",
+  "sha": "b414650432b3848c167023e632ea6d076ec188b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 20:56 UTC",
-  "files_total": 1937,
-  "code_files": 1728,
-  "code_lines": 212013
+  "generated_at": "2026-11-28 21:01 UTC",
+  "files_total": 1939,
+  "code_files": 1730,
+  "code_lines": 212380
  },
  "version": "1.3.2",
- "facts_hash": "e80f3ec7ee7d82a1",
+ "facts_hash": "898a0804a59f601f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -176,8 +176,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 688,
-   ".ts": 678,
+   ".tsx": 689,
+   ".ts": 679,
    ".sql": 325,
    ".mjs": 30,
    ".py": 5,
@@ -21410,15 +21410,6 @@
     "src": "supabase/migrations/20261122290000_sync_profile_role_from_user_roles.sql"
    },
    {
-    "name": "trg_hold_events_recalc_hold_time",
-    "when": "AFTER UPDATE OF ENDED_AT",
-    "table": "hold_events",
-    "function": "recalc_hold_time_from_events",
-    "condition": "NEW.ended_at IS DISTINCT FROM OLD.ended_at",
-    "each": "row",
-    "src": "supabase/migrations/20261123030000_hold_time_from_events.sql"
-   },
-   {
     "name": "set_user_preferences_updated_at",
     "when": "BEFORE UPDATE",
     "table": "user_preferences",
@@ -21435,6 +21426,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261126130000_dnc_removal_audit.sql"
+   },
+   {
+    "name": "trg_hold_events_recalc_hold_time_ins",
+    "when": "AFTER INSERT",
+    "table": "hold_events",
+    "function": "recalc_hold_time_from_events",
+    "condition": "NEW.ended_at IS NOT NULL",
+    "each": "row",
+    "src": "supabase/migrations/20261128170000_hold_time_from_events.sql"
+   },
+   {
+    "name": "trg_hold_events_recalc_hold_time_del",
+    "when": "AFTER DELETE",
+    "table": "hold_events",
+    "function": "recalc_hold_time_from_events",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128170000_hold_time_from_events.sql"
    }
   ],
   "functions": {
@@ -22801,20 +22810,6 @@
      "v_effective"
     ]
    },
-   "recalc_hold_time_from_events": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261123030000_hold_time_from_events.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "DECLARE v_session_id uuid; BEGIN v_session_id := COALESCE(NEW.call_session_id, OLD.call_session_id); IF v_session_id IS NULL THEN RETURN COALESCE(NEW, OLD); END IF; UPDATE public.call_sessions cs SET hold_time_seconds = COALESCE(( SELECT SUM(EXTRACT(EPOCH FROM (he.ended_at - he.started_at)))::integer FROM public.hold_events he WHERE he.call_session_id = v_session_id AND he.ended_at IS NOT NULL ), 0) WHERE cs.id = v_session_id; RETURN COALESCE(NEW, OLD); END;",
-    "raises": [],
-    "tables": [
-     "call_sessions",
-     "hold_events"
-    ]
-   },
    "edge_function_url": {
     "args": "p_slug text",
     "returns": "text",
@@ -22977,6 +22972,20 @@
     "tables": [
      "dialer_queue",
      "skip"
+    ]
+   },
+   "recalc_hold_time_from_events": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128170000_hold_time_from_events.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_session_id uuid; BEGIN v_session_id := COALESCE(NEW.call_session_id, OLD.call_session_id); IF v_session_id IS NULL THEN RETURN COALESCE(NEW, OLD); END IF; UPDATE public.call_sessions cs SET hold_time_seconds = COALESCE(( SELECT SUM(EXTRACT(EPOCH FROM (he.ended_at - he.started_at)))::integer FROM public.hold_events he WHERE he.call_session_id = v_session_id AND he.ended_at IS NOT NULL ), 0) WHERE cs.id = v_session_id; RETURN COALESCE(NEW, OLD); END;",
+    "raises": [],
+    "tables": [
+     "call_sessions",
+     "hold_events"
     ]
    },
    "graphql": {
@@ -26763,7 +26772,6 @@
    "supabase/migrations/20261123002000_b6_text_domain_checks.sql",
    "supabase/migrations/20261123010000_fix_user_delete_cascade.sql",
    "supabase/migrations/20261123020000_add_avatar_storage.sql",
-   "supabase/migrations/20261123030000_hold_time_from_events.sql",
    "supabase/migrations/20261123120000_user_preferences.sql",
    "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
    "supabase/migrations/20261125190000_calling_hours_fail_closed.sql",
@@ -26801,6 +26809,7 @@
    "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql",
    "supabase/migrations/20261128140000_call_sessions_bitrix_call_id.sql",
    "supabase/migrations/20261128150000_claim_next_dialer_contact.sql",
+   "supabase/migrations/20261128170000_hold_time_from_events.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
@@ -29806,13 +29815,14 @@
      "analyze-talk-ratio",
      "charge",
      "detect-key-moments",
-     "generate-meeting-summary"
+     "generate-meeting-summary",
+     "translate-summary"
     ],
     "rpc_transitive": [
      "get_call_history_with_summaries",
      "log_audit_event"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "",
@@ -30321,10 +30331,11 @@
     ],
     "invokes_transitive": [
      "charge",
-     "generate-meeting-summary"
+     "generate-meeting-summary",
+     "translate-summary"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 24
    },
    {
     "path": "",
@@ -33546,11 +33557,12 @@
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
+     "SUPABASE_URL",
+     "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
     ],
     "external": [],
     "invokes": [],
-    "doc": "edge-public-ok — webhook do provedor de WhatsApp; autenticidade garantida pelo contrato de payload versionado (v1/v2), não por JWT de usuário.",
+    "doc": "edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC (etapa 013), não por JWT de usuário.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -33867,7 +33879,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 388,
+  "components_count": 389,
   "hooks": [
    {
     "name": "useContacts",
@@ -35084,8 +35096,8 @@
   },
   {
    "module": "src/components",
-   "files": 388,
-   "lines": 46065,
+   "files": 389,
+   "lines": 46298,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36073,8 +36085,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 225,
-   "lines": 24996,
+   "files": 226,
+   "lines": 25086,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36305,7 +36317,7 @@
   {
    "module": "supabase/migrations",
    "files": 279,
-   "lines": 17994,
+   "lines": 18038,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39941,6 +39953,9 @@
    ],
    "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE": [
     "supabase/functions/email-inbound/index.ts"
+   ],
+   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE": [
+    "supabase/functions/whatsapp-inbound/index.ts"
    ]
   },
   "rpc": {
@@ -40286,6 +40301,9 @@
    ],
    "transcribe-recording": [
     "src/hooks/useRecordings.ts"
+   ],
+   "translate-summary": [
+    "src/components/calls/MeetingSummaryCard.tsx"
    ],
    "translate-utterance": [
     "src/hooks/useLiveTranslation.ts"
@@ -42490,6 +42508,10 @@
    {
     "file": "src/components/calls/CrmSuggestionsCard.tsx",
     "msg": " className="
+   },
+   {
+    "file": "src/components/calls/MeetingSummaryCard.tsx",
+    "msg": "Não foi possível traduzir o resumo"
    },
    {
     "file": "src/components/calls/NextBestActionPanel.tsx",
@@ -45638,6 +45660,10 @@
    {
     "file": "supabase/functions/webauthn-authenticate/verify.ts",
     "text": "rpIdHash (32 bytes) deve bater com o RP configurado (o host)."
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/hmac_test.ts",
+    "text": "Segue para validacao de schema/banco: nao e 401 de assinatura."
    },
    {
     "file": "supabase/functions/whatsapp-inbound/idempotency.ts",
@@ -52625,6 +52651,11 @@
    }
   ],
   "params": [
+   {
+    "file": "src/components/calls/MeetingSummaryCard.tsx",
+    "name": "IDIOMA_VAZIO",
+    "value": "'__nenhum__'"
+   },
    {
     "file": "src/components/dialer/phone/VoicePreferencesPanel.tsx",
     "name": "PREVIEW_TEXT",
@@ -60676,6 +60707,26 @@
    {
     "file": "src/components/calls/__tests__/CrmSuggestionsCard.test.tsx",
     "name": "lista a sugestao pendente com o rotulo do campo"
+   },
+   {
+    "file": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
+    "name": "MeetingSummaryCard — tradução do resumo (etapa 161)"
+   },
+   {
+    "file": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
+    "name": "oferece o seletor de tradução quando há resumo"
+   },
+   {
+    "file": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
+    "name": "chama a edge translate-summary e exibe a tradução"
+   },
+   {
+    "file": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
+    "name": "mostra erro sem quebrar a tela quando a edge falha"
+   },
+   {
+    "file": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
+    "name": "esquece a tradução exibida quando o resumo muda"
    },
    {
     "file": "src/components/calls/__tests__/NextBestActionPanel.test.tsx",
@@ -75485,6 +75536,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/components/calls/MeetingSummaryCard.tsx",
+    "call": "invoke("
+   },
+   {
     "file": "src/components/calls/UnifiedSoftphone.tsx",
     "call": "invoke("
    },
@@ -82622,15 +82677,6 @@
     "src": "supabase/migrations/20261122290000_sync_profile_role_from_user_roles.sql"
    },
    {
-    "name": "trg_hold_events_recalc_hold_time",
-    "when": "AFTER UPDATE OF ENDED_AT",
-    "table": "hold_events",
-    "function": "recalc_hold_time_from_events",
-    "condition": "NEW.ended_at IS DISTINCT FROM OLD.ended_at",
-    "each": "row",
-    "src": "supabase/migrations/20261123030000_hold_time_from_events.sql"
-   },
-   {
     "name": "set_user_preferences_updated_at",
     "when": "BEFORE UPDATE",
     "table": "user_preferences",
@@ -82647,6 +82693,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261126130000_dnc_removal_audit.sql"
+   },
+   {
+    "name": "trg_hold_events_recalc_hold_time_ins",
+    "when": "AFTER INSERT",
+    "table": "hold_events",
+    "function": "recalc_hold_time_from_events",
+    "condition": "NEW.ended_at IS NOT NULL",
+    "each": "row",
+    "src": "supabase/migrations/20261128170000_hold_time_from_events.sql"
+   },
+   {
+    "name": "trg_hold_events_recalc_hold_time_del",
+    "when": "AFTER DELETE",
+    "table": "hold_events",
+    "function": "recalc_hold_time_from_events",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128170000_hold_time_from_events.sql"
    }
   ],
   "db_functions": {
@@ -84013,20 +84077,6 @@
      "v_effective"
     ]
    },
-   "recalc_hold_time_from_events": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261123030000_hold_time_from_events.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "DECLARE v_session_id uuid; BEGIN v_session_id := COALESCE(NEW.call_session_id, OLD.call_session_id); IF v_session_id IS NULL THEN RETURN COALESCE(NEW, OLD); END IF; UPDATE public.call_sessions cs SET hold_time_seconds = COALESCE(( SELECT SUM(EXTRACT(EPOCH FROM (he.ended_at - he.started_at)))::integer FROM public.hold_events he WHERE he.call_session_id = v_session_id AND he.ended_at IS NOT NULL ), 0) WHERE cs.id = v_session_id; RETURN COALESCE(NEW, OLD); END;",
-    "raises": [],
-    "tables": [
-     "call_sessions",
-     "hold_events"
-    ]
-   },
    "edge_function_url": {
     "args": "p_slug text",
     "returns": "text",
@@ -84189,6 +84239,20 @@
     "tables": [
      "dialer_queue",
      "skip"
+    ]
+   },
+   "recalc_hold_time_from_events": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128170000_hold_time_from_events.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_session_id uuid; BEGIN v_session_id := COALESCE(NEW.call_session_id, OLD.call_session_id); IF v_session_id IS NULL THEN RETURN COALESCE(NEW, OLD); END IF; UPDATE public.call_sessions cs SET hold_time_seconds = COALESCE(( SELECT SUM(EXTRACT(EPOCH FROM (he.ended_at - he.started_at)))::integer FROM public.hold_events he WHERE he.call_session_id = v_session_id AND he.ended_at IS NOT NULL ), 0) WHERE cs.id = v_session_id; RETURN COALESCE(NEW, OLD); END;",
+    "raises": [],
+    "tables": [
+     "call_sessions",
+     "hold_events"
     ]
    },
    "graphql": {
@@ -96370,9 +96434,21 @@
   },
   "src/components/calls/MeetingSummaryCard.tsx": {
    "path": "src/components/calls/MeetingSummaryCard.tsx",
-   "lines": 254,
+   "lines": 353,
    "exports": [
     "function MeetingSummaryCard"
+   ],
+   "invokes": [
+    "translate-summary"
+   ],
+   "errors": [
+    "Não foi possível traduzir o resumo"
+   ],
+   "params": [
+    {
+     "name": "IDIOMA_VAZIO",
+     "value": "'__nenhum__'"
+    }
    ],
    "status_values": [
     {
@@ -96390,6 +96466,9 @@
      "value": "generating",
      "kind": "compara"
     }
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/calls/NetworkStatusBadge.tsx": {
@@ -96617,6 +96696,18 @@
     "mostra carregando enquanto a consulta roda",
     "mostra o erro da consulta",
     "lista a sugestao pendente com o rotulo do campo"
+   ]
+  },
+  "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx": {
+   "path": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
+   "lines": 134,
+   "is_test": true,
+   "tests": [
+    "MeetingSummaryCard — tradução do resumo (etapa 161)",
+    "oferece o seletor de tradução quando há resumo",
+    "chama a edge translate-summary e exibe a tradução",
+    "mostra erro sem quebrar a tela quando a edge falha",
+    "esquece a tradução exibida quando o resumo muda"
    ]
   },
   "src/components/calls/__tests__/NextBestActionPanel.test.tsx": {
@@ -121378,7 +121469,7 @@
   },
   "supabase/functions/_shared/validator.ts": {
    "path": "supabase/functions/_shared/validator.ts",
-   "lines": 111,
+   "lines": 112,
    "exports": [
     "type ValidationError",
     "type StandardErrorResponse",
@@ -128149,6 +128240,13 @@
     "WhatsApp Inbound V2 - Invalid Timestamp"
    ]
   },
+  "supabase/functions/whatsapp-inbound/hmac_test.ts": {
+   "path": "supabase/functions/whatsapp-inbound/hmac_test.ts",
+   "lines": 75,
+   "rule_comments": [
+    "Segue para validacao de schema/banco: nao e 401 de assinatura."
+   ]
+  },
   "supabase/functions/whatsapp-inbound/idempotency.ts": {
    "path": "supabase/functions/whatsapp-inbound/idempotency.ts",
    "lines": 72,
@@ -128170,7 +128268,10 @@
   },
   "supabase/functions/whatsapp-inbound/index.ts": {
    "path": "supabase/functions/whatsapp-inbound/index.ts",
-   "lines": 207,
+   "lines": 221,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "conversation_messages",
@@ -128237,7 +128338,8 @@
    },
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
+    "SUPABASE_URL",
+    "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
    ],
    "status_values": [
     {
@@ -128269,7 +128371,7 @@
    "rule_comments": [
     "Erro de dedup não pode derrubar a entrega: registra e segue."
    ],
-   "doc": "edge-public-ok — webhook do provedor de WhatsApp; autenticidade garantida pelo contrato de payload versionado (v1/v2), não por JWT de usuário.",
+   "doc": "edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC (etapa 013), não por JWT de usuário.",
    "pagination": [
     "1",
     "10"
@@ -129451,10 +129553,6 @@
    "path": "supabase/migrations/20261123020000_add_avatar_storage.sql",
    "lines": 54
   },
-  "supabase/migrations/20261123030000_hold_time_from_events.sql": {
-   "path": "supabase/migrations/20261123030000_hold_time_from_events.sql",
-   "lines": 38
-  },
   "supabase/migrations/20261123120000_user_preferences.sql": {
    "path": "supabase/migrations/20261123120000_user_preferences.sql",
    "lines": 48,
@@ -129629,6 +129727,10 @@
   "supabase/migrations/20261128150000_claim_next_dialer_contact.sql": {
    "path": "supabase/migrations/20261128150000_claim_next_dialer_contact.sql",
    "lines": 49
+  },
+  "supabase/migrations/20261128170000_hold_time_from_events.sql": {
+   "path": "supabase/migrations/20261128170000_hold_time_from_events.sql",
+   "lines": 82
   },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
@@ -130083,10 +130185,44 @@
   }
  },
  "git": {
-  "sha": "db3eef4029b7fcc2808705ca3aabc1de48691d10",
+  "sha": "b414650432b3848c167023e632ea6d076ec188b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "b414650",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: recupera a assinatura HMAC do whatsapp-inbound da PR #422 (etapa 013) (#438)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/validator.ts",
+     "supabase/functions/whatsapp-inbound/hmac_test.ts",
+     "supabase/functions/whatsapp-inbound/index.ts"
+    ]
+   },
+   {
+    "sha": "6e2f4c7",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: traduzir resumo da chamada pela edge translate-summary (etapa 161) (#439)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/calls/MeetingSummaryCard.tsx",
+     "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx"
+    ]
+   },
+   {
+    "sha": "7af904e",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: tempo de espera dos eventos entra na main com os triggers já em producao (etapa 069) (#437)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261123030000_hold_time_from_events.sql",
+     "supabase/migrations/20261128170000_hold_time_from_events.sql"
+    ]
+   },
    {
     "sha": "db3eef4",
     "date": "2026-11-28",
@@ -130364,52 +130500,52 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "3d12f4c",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump vite from 7.3.1 to 7.3.8 (#392)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "c78143e",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump postcss-selector-parser from 6.1.2 to 6.1.6 (#399)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "fb21015",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump undici from 7.24.4 to 7.30.2 (#398)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    15
+    12
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    10
    ],
    [
     "package.json",
-    5
+    4
    ],
    [
     "supabase/tests/hold_time_from_events_rls_test.sql",
     2
+   ],
+   [
+    "supabase/functions/_shared/validator.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/hmac_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/index.ts",
+    1
+   ],
+   [
+    "src/components/calls/MeetingSummaryCard.tsx",
+    1
+   ],
+   [
+    "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261123030000_hold_time_from_events.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261128170000_hold_time_from_events.sql",
+    1
    ],
    [
     "docs/agentes/banco.md",
@@ -130445,34 +130581,6 @@
    ],
    [
     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/usePredictiveDialer.ts",
-    1
-   ],
-   [
-    "scripts/audit-edge-baseline.json",
-    1
-   ],
-   [
-    "scripts/audit-edge-functions.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/webhook-signature.ts",
-    1
-   ],
-   [
-    "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/auto-scorecard/index.ts",
     1
    ]
   ]

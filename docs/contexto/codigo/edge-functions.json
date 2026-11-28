@@ -2538,10 +2538,12 @@
     "resilience.ts",
     "validator.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/components/calls/MeetingSummaryCard.tsx"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -3576,8 +3578,8 @@
   {
    "nome": "whatsapp-inbound",
    "entrada": "supabase/functions/whatsapp-inbound/index.ts",
-   "arquivos": 5,
-   "linhas": 473,
+   "arquivos": 6,
+   "linhas": 562,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3592,7 +3594,8 @@
    "rpcs": [],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
+    "SUPABASE_URL",
+    "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
    ],
    "buckets": [],
    "chama_edges": [],
@@ -3600,7 +3603,8 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validator.ts"
+    "validator.ts",
+    "webhook-signature.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

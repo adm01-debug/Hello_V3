@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (413)",
+   "co-localizado (__tests__) (414)",
    "tests/ (9)",
    "e2e/ (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: recupera a assinatura HMAC do whatsapp-inbound da PR #422 (etapa 013) (#438)",
+   "feat: traduzir resumo da chamada pela edge translate-summary (etapa 161) (#439)",
+   "fix: tempo de espera dos eventos entra na main com os triggers já em producao (etapa 069) (#437)",
    "chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)",
-   "chore: gate permanente dos triggers do tempo de espera (etapa 069) (#436)",
-   "docs: registra a etapa 044 no progresso (#433)",
-   "feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)",
-   "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)"
+   "chore: gate permanente dos triggers do tempo de espera (etapa 069) (#436)"
   ]
  },
  "pr_template": null,

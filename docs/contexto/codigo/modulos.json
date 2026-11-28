@@ -489,7 +489,8 @@
    "edges": [
     "analyze-talk-ratio",
     "detect-key-moments",
-    "generate-meeting-summary"
+    "generate-meeting-summary",
+    "translate-summary"
    ],
    "tabelas": [
     "call_analyses",
@@ -650,8 +651,8 @@
   {
    "modulo": "components/calls",
    "arquivos": 23,
-   "testes": 10,
-   "linhas": 3258,
+   "testes": 11,
+   "linhas": 3357,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -718,6 +719,7 @@
     "realtime-analysis",
     "redact-sensitive-audio",
     "sip-config",
+    "translate-summary",
     "verify-voice",
     "voice-command",
     "voice-transcribe",
@@ -787,6 +789,7 @@
      "elevenlabs-conversation-token",
      "extract-crm-fields",
      "generate-summary",
+     "translate-summary",
      "voice-transcribe"
     ],
     "tabelas": [],
@@ -808,6 +811,7 @@
     "lib/audio"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "lucide-react",
     "sonner"
    ]
@@ -1951,6 +1955,7 @@
     "sync-crm-queue",
     "teams-fetch-recordings",
     "transcribe-recording",
+    "translate-summary",
     "translate-utterance",
     "validate-geo",
     "verify-voice",
@@ -5080,6 +5085,7 @@
     "sip-config",
     "sync-crm-queue",
     "transcribe-recording",
+    "translate-summary",
     "translate-utterance",
     "voice-command",
     "voice-transcribe",
@@ -6278,6 +6284,7 @@
     "sync-crm-queue",
     "teams-fetch-recordings",
     "transcribe-recording",
+    "translate-summary",
     "translate-utterance",
     "validate-geo",
     "validate-ip",
@@ -7320,6 +7327,7 @@
     "sync-crm-queue",
     "teams-fetch-recordings",
     "transcribe-recording",
+    "translate-summary",
     "translate-utterance",
     "validate-geo",
     "validate-ip",

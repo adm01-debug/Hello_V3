@@ -2384,7 +2384,8 @@
    "edges": [
     "analyze-talk-ratio",
     "detect-key-moments",
-    "generate-meeting-summary"
+    "generate-meeting-summary",
+    "translate-summary"
    ],
    "canais_realtime": [
     "meeting-summary-${callSessionId}",
@@ -2396,7 +2397,7 @@
     "searchbox",
     "status"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": false,
@@ -2953,7 +2954,8 @@
    ],
    "rpcs": [],
    "edges": [
-    "generate-meeting-summary"
+    "generate-meeting-summary",
+    "translate-summary"
    ],
    "canais_realtime": [
     "meeting-summary-${callSessionId}"
@@ -2963,7 +2965,7 @@
     "searchbox",
     "status"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
