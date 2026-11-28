@@ -21,6 +21,28 @@ BEGIN
     RAISE EXCEPTION '2/6 trigger de UPDATE ausente em hold_events';
   END IF;
 
+  -- Os triggers podem existir com o corpo da versao antiga: aqui o que se mede e
+  -- a definicao que roda em producao, nao so o nome.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgname = 'trg_hold_events_recalc_hold_time_del'
+      AND tgrelid = 'public.hold_events'::regclass
+      AND tgenabled = 'O'
+  ) THEN
+    RAISE EXCEPTION '1b/6 trigger de DELETE ausente ou desligado em hold_events';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+      AND p.proname = 'recalc_hold_time_from_events'
+      AND p.prosecdef = false
+      AND pg_get_functiondef(p.oid) ILIKE '%SUM(EXTRACT(EPOCH FROM (he.ended_at - he.started_at)))%'
+  ) THEN
+    RAISE EXCEPTION '1c/6 funcao recalc_hold_time_from_events ausente ou sem a soma por eventos';
+  END IF;
+
   INSERT INTO public.hold_events (call_session_id, agent_name, started_at, ended_at)
   VALUES (v_sessao, '__gate_e069', now() - interval '40 seconds', now() - interval '10 seconds')
   RETURNING id INTO v_hold1;
