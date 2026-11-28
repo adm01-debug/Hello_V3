@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: sonda os volumes das listas longas",
    "fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)",
    "fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)",
    "fix: so repetir chamada ao Bitrix quando a falha e transitoria e a acao e leitura (etapa 215) (#450)",
-   "feat: liga as acoes de triagem da analise de IA (#446)",
-   "fix: limitar as inscricoes de cadencia e registrar 152 (etapa 156) (#445)"
+   "feat: liga as acoes de triagem da analise de IA (#446)"
   ]
  },
  "pr_template": null,

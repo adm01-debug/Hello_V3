@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "629492ec271cd5b5f99b46a0a2341f3c521b2fd8",
+  "sha": "f5da45a5f55362ac6f39d31a94d221392b5a7939",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 22:23 UTC",
-  "files_total": 1946,
-  "code_files": 1736,
-  "code_lines": 212852
+  "generated_at": "2026-11-28 22:38 UTC",
+  "files_total": 1947,
+  "code_files": 1737,
+  "code_lines": 212867
  },
  "version": "1.3.2",
- "facts_hash": "2fc47e7cf936dbf7",
+ "facts_hash": "579479c0ded8ae7f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 690,
    ".ts": 681,
-   ".sql": 328,
+   ".sql": 329,
    ".mjs": 30,
    ".py": 5,
    ".js": 2
@@ -26827,6 +26827,7 @@
    "supabase/tests/dnc_removal_audit_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+   "supabase/tests/etapa_254_volumes_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
    "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -36415,8 +36416,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 46,
-   "lines": 6440,
+   "files": 47,
+   "lines": 6455,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36438,6 +36439,7 @@
     "supabase/tests/dnc_removal_audit_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+    "supabase/tests/etapa_254_volumes_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
     "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -129999,6 +130001,11 @@
    "lines": 22,
    "is_test": true
   },
+  "supabase/tests/etapa_254_volumes_rls_test.sql": {
+   "path": "supabase/tests/etapa_254_volumes_rls_test.sql",
+   "lines": 15,
+   "is_test": true
+  },
   "supabase/tests/geo_tables_retroativo_rls_test.sql": {
    "path": "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "lines": 247,
@@ -130366,10 +130373,19 @@
   }
  },
  "git": {
-  "sha": "629492ec271cd5b5f99b46a0a2341f3c521b2fd8",
+  "sha": "f5da45a5f55362ac6f39d31a94d221392b5a7939",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f5da45a",
+    "date": "2026-11-28",
+    "author": "Joaquim Ataides",
+    "subject": "chore: sonda os volumes das listas longas",
+    "files": [
+     "supabase/tests/etapa_254_volumes_rls_test.sql"
+    ]
+   },
    {
     "sha": "629492e",
     "date": "2026-11-28",
@@ -130686,15 +130702,6 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "73b4a99",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump browserslist from 4.25.1 to 4.29.6 (#410)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
@@ -130704,7 +130711,7 @@
    ],
    [
     "package-lock.json",
-    6
+    5
    ],
    [
     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
@@ -130725,6 +130732,10 @@
    [
     "package.json",
     2
+   ],
+   [
+    "supabase/tests/etapa_254_volumes_rls_test.sql",
+    1
    ],
    [
     "supabase/functions/validate-geo/index.ts",
@@ -130772,10 +130783,6 @@
    ],
    [
     "src/components/ai/AICallAnalysis.tsx",
-    1
-   ],
-   [
-    "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
     1
    ]
   ]
