@@ -31,7 +31,7 @@ declare
   v_distintos int;
   v_duplicados int;
   v_pendentes int;
-  v_conninfo text := coalesce(current_setting('etapa224.conninfo', true), '');
+  v_dsn text;
 begin
   if not exists (select 1 from pg_extension where extname = 'dblink') then
     raise exception 'FALHA 0: dblink nao instalado: sem conexao paralela o teste nao prova atomicidade';
@@ -50,22 +50,23 @@ begin
 
   raise notice 'ETAPA_224 fila=% campanha=%', v_n, v_campaign;
 
-  -- N conexoes com o mesmo papel/claims da sessao principal.
+  -- DSN do vault (ja mantido pelo trigger enforce_optimistic_lock): conexao
+  -- autenticada sem senha no codigo. O dblink abre uma conexao de verdade.
+  select decrypted_secret into v_dsn
+    from vault.decrypted_secrets where name = 'optimistic_lock_dblink_dsn' limit 1;
+  if v_dsn is null or v_dsn = '' then
+    raise exception 'FALHA 0: DSN de dblink ausente no vault: sem conexao paralela o teste nao prova atomicidade';
+  end if;
+
   for i in 1..v_n loop
-    perform dblink_connect('etapa224_' || i, format(
-      'dbname=%s user=%s %s',
-      current_database(),
-      current_user,
-      case when v_conninfo = '' then '' else v_conninfo end
-    ));
-    perform dblink_exec('etapa224_' || i,
-      format('set request.jwt.claims = %L', json_build_object('sub', v_uid)::text));
+    perform dblink_connect('etapa224_' || i, v_dsn);
   end loop;
 
   -- Dispara TODAS antes de esperar: concorrencia de verdade.
   for i in 1..v_n loop
     perform dblink_send_query('etapa224_' || i,
-      format('select count(*) from public.claim_next_dialer_contact(%L)', v_campaign));
+      format('set request.jwt.claims = %L; select count(*) from public.claim_next_dialer_contact(%L)',
+             json_build_object('sub', v_uid)::text, v_campaign));
   end loop;
 
   for i in 1..v_n loop
