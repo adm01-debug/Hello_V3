@@ -1249,7 +1249,7 @@
     "useCadenceEnrollments",
     "useCadences"
    ],
-   "linhas": 254,
+   "linhas": 257,
    "dominio": "hooks",
    "tabelas": [
     "cadence_enrollments",

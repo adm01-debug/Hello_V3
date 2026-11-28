@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b9da9512cfd1da9bc42289dc34b93efb175632a8",
+  "commit": "5852ddd84d9a68d912759423b6832fddda101a7d",
   "branch": "main",
-  "data_commit": "2026-11-28T18:34:54-03:00",
+  "data_commit": "2026-11-28T18:38:20-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5852ddd",
+    "data": "2026-11-28",
+    "assunto": "fix: limitar as inscricoes de cadencia e registrar 152 (etapa 156) (#445)"
+   },
    {
     "sha": "b9da951",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "1427ff6",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump form-data from 4.0.5 to 4.0.6 (#411)"
-   },
-   {
-    "sha": "73b4a99",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump browserslist from 4.25.1 to 4.29.6 (#410)"
    }
   ],
   "arquivos_mudados_7d": 1986,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 293
+    "mudancas": 294
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 189
+    "mudancas": 190
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 189
+    "mudancas": 190
    },
    {
     "arquivo": "package-lock.json",

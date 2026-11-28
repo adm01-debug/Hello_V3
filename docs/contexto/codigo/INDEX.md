@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b9da9512cfd1da9bc42289dc34b93efb175632a8` (2026-11-28T18:34:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5852ddd84d9a68d912759423b6832fddda101a7d` (2026-11-28T18:38:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -377,13 +377,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10852 nós · 28453 arestas · 881 comunidades · grafo do commit `b9da9512`
+- 10852 nós · 28455 arestas · 882 comunidades · grafo do commit `5852ddd8`
 - comunidades maiores: lucide-react (284), vitest (168), badge.tsx (162), react (152), buildCorsHeaders (151), traceHeaders (149), client.ts (134), react-router-dom (127), @tanstack/react-query (122), utils.ts (116), safeFormatDistanceToNow (114), sonner (113)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (189)
+- docs/qa/05-PROGRESSO.md (190)
 - package-lock.json (22)
 - docs/estado/funcionalidades-planejadas.md (14)
 - src/hooks/useMultiChannelCall.ts (12)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `5852ddd` fix: limitar as inscricoes de cadencia e registrar 152 (etapa 156) (#445)
 - 2026-11-28 `b9da951` docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)
 - 2026-11-28 `e79d6e3` chore: concluir etapa 160 — nenhum hook dormente a ligar ou remover (#442)
 - 2026-11-28 `17ea145` chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `59c9ef5` feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)
 - 2026-11-28 `bd7359b` fix: edge com service_role sem autorizacao reprova o CI (etapa 044) (#430)
 - 2026-11-28 `dacbc54` infra: cabecalhos de seguranca no deploy da Vercel (etapa 025) (#425)
-- 2026-11-28 `a9ce923` docs: documentar qual trilha serve producao (etapa 030) (#426)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

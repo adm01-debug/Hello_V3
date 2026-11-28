@@ -841,7 +841,7 @@
   {
    "arquivo": "src/hooks/__tests__/useCadences.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 70,
    "testa": [
     "src/hooks/useCadences.ts"
    ],

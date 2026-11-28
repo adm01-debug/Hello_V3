@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "b9da9512cfd1da9bc42289dc34b93efb175632a8",
+ "commit_do_grafo": "5852ddd84d9a68d912759423b6832fddda101a7d",
  "grafo_atual": true,
  "nos": 10852,
- "arestas": 28453,
- "comunidades_total": 881,
+ "arestas": 28455,
+ "comunidades_total": 882,
  "relacoes": {
   "calls": 2668,
   "cites": 9,
@@ -25,12 +25,12 @@
   "rationale_for": 26,
   "re_exports": 72,
   "reads_from": 137,
-  "references": 2188,
+  "references": 2190,
   "triggers": 117
  },
  "origem": {
   "EXTRACTED": 26567,
-  "INFERRED": 1886
+  "INFERRED": 1888
  },
  "comunidades": [
   {
@@ -719,23 +719,6 @@
   },
   {
    "id": 43,
-   "nome": "useContacts",
-   "nos": 47,
-   "callables": 11,
-   "arquivos": 12,
-   "exemplos_arquivos": [
-    "docs/adr/039-onda-24-25-locking-coverage.md",
-    "docs/adr/041-onda-27-cobertura-defensiva.md",
-    "docs/adr/051-onda-37-property-based-fuzz-testing.md",
-    "docs/estado/hooks-parte1.md",
-    "docs/qa/04-PLANO.md",
-    "src/hooks/__tests__/useExtensionsOverview.scenarios.test.ts",
-    "src/hooks/useCadences.ts",
-    "src/hooks/useContacts.ts"
-   ]
-  },
-  {
-   "id": 44,
    "nome": "PhoneQuickAccess.tsx",
    "nos": 47,
    "callables": 32,
@@ -752,7 +735,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 44,
    "nome": "usePredictiveDialer.ts",
    "nos": 46,
    "callables": 27,
@@ -768,7 +751,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 45,
    "nome": "ContactDetailSheet.tsx",
    "nos": 44,
    "callables": 20,
@@ -785,7 +768,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 46,
    "nome": "chatbot-respond/index.ts",
    "nos": 43,
    "callables": 23,
@@ -802,7 +785,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 47,
    "nome": "NextBestActionPanel.tsx",
    "nos": 43,
    "callables": 16,
@@ -819,7 +802,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 48,
    "nome": "20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
    "nos": 43,
    "callables": 0,
@@ -829,7 +812,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 49,
    "nome": "ONDA 6 — Performance (236–258)",
    "nos": 41,
    "callables": 3,
@@ -842,7 +825,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 50,
    "nome": "App.tsx",
    "nos": 41,
    "callables": 20,
@@ -859,7 +842,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 51,
    "nome": ".collect",
    "nos": 41,
    "callables": 39,
@@ -869,7 +852,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 52,
    "nome": "20260416234921_cc18cae3-c0a2-4ffd-a96e-7bc43be82ec5.sql",
    "nos": 40,
    "callables": 0,
@@ -879,7 +862,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 53,
    "nome": "useQueueMetrics",
    "nos": 39,
    "callables": 3,
@@ -896,7 +879,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 54,
    "nome": "voip-executive-summary/index.ts",
    "nos": 39,
    "callables": 23,
@@ -913,7 +896,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 55,
    "nome": "useSipCall.ts",
    "nos": 39,
    "callables": 20,
@@ -930,7 +913,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 56,
    "nome": "adr/README.md",
    "nos": 38,
    "callables": 0,
@@ -947,7 +930,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 57,
    "nome": "voip-recommendation-insights/index.ts",
    "nos": 38,
    "callables": 18,
@@ -964,7 +947,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 58,
    "nome": "02 — Matriz de cenários por jornada",
    "nos": 38,
    "callables": 8,
@@ -981,7 +964,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 59,
    "nome": "PhoneDialer.tsx",
    "nos": 38,
    "callables": 23,
@@ -998,7 +981,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 60,
    "nome": "comBackendFalso",
    "nos": 38,
    "callables": 24,
@@ -1015,7 +998,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 61,
    "nome": "ReauthContext.tsx",
    "nos": 36,
    "callables": 20,
@@ -1029,7 +1012,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 62,
    "nome": "20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
    "nos": 36,
    "callables": 0,
@@ -1039,7 +1022,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 63,
    "nome": "whatsapp-inbound/index.ts",
    "nos": 34,
    "callables": 18,
@@ -1056,7 +1039,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 64,
    "nome": "blf.ts",
    "nos": 34,
    "callables": 22,
@@ -1070,7 +1053,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 65,
    "nome": "queue-audio.ts",
    "nos": 34,
    "callables": 24,
@@ -1085,7 +1068,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 66,
    "nome": "security-alerts-webhook.ts",
    "nos": 34,
    "callables": 27,
@@ -1099,7 +1082,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 67,
    "nome": "test_snapshot.py",
    "nos": 33,
    "callables": 9,
@@ -1111,7 +1094,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 68,
    "nome": "useLiveTranslation",
    "nos": 33,
    "callables": 10,
@@ -1128,7 +1111,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 69,
    "nome": "SecurityAlerts.tsx",
    "nos": 32,
    "callables": 20,
@@ -1145,7 +1128,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "nome": "useExecutiveDashboard.ts",
    "nos": 32,
    "callables": 21,
@@ -1159,7 +1142,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 71,
    "nome": "WebhookConfigDialog.tsx",
    "nos": 32,
    "callables": 11,
@@ -1173,7 +1156,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 72,
    "nome": "security/index.ts",
    "nos": 32,
    "callables": 20,
@@ -1189,7 +1172,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 73,
    "nome": "schemas.ts",
    "nos": 32,
    "callables": 16,
@@ -1201,7 +1184,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 74,
    "nome": "safeParseInt",
    "nos": 31,
    "callables": 8,
@@ -1218,7 +1201,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 75,
    "nome": "sync-history.ts",
    "nos": 31,
    "callables": 23,
@@ -1231,7 +1214,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 76,
    "nome": "web-vitals.ts",
    "nos": 31,
    "callables": 19,
@@ -1248,7 +1231,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 77,
    "nome": "useMeetingSummary.ts",
    "nos": 31,
    "callables": 13,
@@ -1264,7 +1247,7 @@
    ]
   },
   {
-   "id": 79,
+   "id": 78,
    "nome": "AppLayout.tsx",
    "nos": 31,
    "callables": 19,
@@ -1278,6 +1261,20 @@
     "src/components/navigation/BackButton.tsx",
     "src/components/navigation/PageTransition.tsx",
     "src/components/ui/breadcrumb-nav.tsx"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "hooks/use-toast.ts",
+   "nos": 30,
+   "callables": 13,
+   "arquivos": 5,
+   "exemplos_arquivos": [
+    "package.json",
+    "src/components/ui/toast.tsx",
+    "src/components/ui/toaster.tsx",
+    "src/components/ui/use-toast.ts",
+    "src/hooks/use-toast.ts"
    ]
   }
  ],
@@ -2176,7 +2173,7 @@
   "docs/adr/048-onda-34-painel-unificado-ramais.md": "ExtensionsTable.tsx",
   "docs/adr/049-onda-35-bulk-ops-health-score.md": "ADR-049 — Onda 35: Bulk Operations + Health Score por Ramal",
   "docs/adr/050-onda-36-auditoria-telemetria-ramais.md": "useCallSession",
-  "docs/adr/051-onda-37-property-based-fuzz-testing.md": "useContacts",
+  "docs/adr/051-onda-37-property-based-fuzz-testing.md": "computeHealth",
   "docs/adr/052-onda-d-fechamento-10-10.md": "ADR-052 — Onda D: Fechamento das pendências rumo ao 10/10",
   "docs/adr/README.md": "adr/README.md",
   "docs/agentes/banco.md": "ONDA 2 — Fluxos principais quebrados (056–100)",
@@ -2202,7 +2199,7 @@
   "docs/estado/edge-functions-parte2.md": "buildCorsHeaders",
   "docs/estado/funcionalidades-planejadas.md": "5. Em uso por rota",
   "docs/estado/hooks-dormentes.md": "5. Em uso por rota",
-  "docs/estado/hooks-parte1.md": "Rotas protegidas sem `roles:` (etapa 090)",
+  "docs/estado/hooks-parte1.md": "useContacts",
   "docs/estado/hooks-parte2.md": "useQualityTrendAnalyzer",
   "docs/estado/hooks-parte3.md": "5. Em uso por rota",
   "docs/estado/hooks-parte4.md": "5. Em uso por rota",
@@ -2230,7 +2227,7 @@
   "docs/qa/01-INVENTARIO.md": "01 — Inventário do sistema e registro de cobertura",
   "docs/qa/02-CENARIOS.md": "ONDA 2 — Fluxos principais quebrados (056–100)",
   "docs/qa/03-ACHADOS.md": "deviceTest.ts",
-  "docs/qa/04-PLANO.md": "ONDA 4 — Funcionalidades incompletas (151–195)",
+  "docs/qa/04-PLANO.md": "useContacts",
   "docs/qa/05-PROGRESSO.md": "Rotas protegidas sem `roles:` (etapa 090)",
   "docs/qa/onda-37-relatorio-massivo.md": "useContacts.ts",
   "docs/qa/onda-38-auditoria-producao.md": "Tabela de funcionalidades (módulos)",
@@ -2819,7 +2816,7 @@
   "src/hooks/__tests__/useExtensionAudit.scenarios.test.ts": "client.ts",
   "src/hooks/__tests__/useExtensionAuditHistory.coverage.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx": "useExtensionsOverview.ts",
-  "src/hooks/__tests__/useExtensionsOverview.scenarios.test.ts": "useContacts",
+  "src/hooks/__tests__/useExtensionsOverview.scenarios.test.ts": "computeHealth",
   "src/hooks/__tests__/useFinancialImpact.property.test.ts": "useFinancialImpact.ts",
   "src/hooks/__tests__/useForecastVolume.coverage.test.tsx": "vitest",
   "src/hooks/__tests__/useGamification.coverage.test.tsx": "useGamification.coverage.test.tsx",
@@ -3141,7 +3138,7 @@
   "src/lib/__tests__/fixes-exhaustive.test.ts": "fixes-exhaustive.test.ts",
   "src/lib/__tests__/guard-edge-numeric.test.ts": "ref_node_fs",
   "src/lib/__tests__/hash-endpoint.test.ts": "security-alerts-webhook-queue.ts",
-  "src/lib/__tests__/health-score.property.test.ts": "useContacts",
+  "src/lib/__tests__/health-score.property.test.ts": "computeHealth",
   "src/lib/__tests__/holdReminderSounds.coverage.test.tsx": "useHoldReminder.ts",
   "src/lib/__tests__/language-detection.test.ts": "useLiveTranslation",
   "src/lib/__tests__/logger.test.ts": "logger.ts",
@@ -3219,7 +3216,7 @@
   "src/lib/export/reportCsv.ts": "reportCsv.ts",
   "src/lib/favorite-sync-labels.ts": "favorite-sync-labels.ts",
   "src/lib/geo-countries.ts": "@tanstack/react-query",
-  "src/lib/health-score.ts": "useContacts",
+  "src/lib/health-score.ts": "computeHealth",
   "src/lib/holdReminderSounds.ts": "useHoldReminder.ts",
   "src/lib/incoming-call-alert.ts": "useRingtoneSettings.ts",
   "src/lib/language-detection.ts": "traceHeaders",

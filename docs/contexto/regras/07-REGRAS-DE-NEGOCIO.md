@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9da9512cf` · branch `main` · 2026-11-28 21:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5852ddd84d` · branch `main` · 2026-11-28 21:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1933,6 +1933,7 @@ _nenhum item encontrado_
 | `BUCKET` | `'avatars'` | `src/hooks/useAvatar.ts` |
 | `MAX_BYTES` | `2` | `src/hooks/useAvatar.ts` |
 | `CADENCES_PAGE_SIZE` | `50` | `src/hooks/useCadences.ts` |
+| `ENROLLMENTS_PAGE_SIZE` | `200` | `src/hooks/useCadences.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useCallHistory.ts` |
 | `RECORDINGS_LIMIT` | `200` | `src/hooks/useCallRecording.ts` |
 | `CLIENT_ERRORS_PAGE_SIZE` | `25` | `src/hooks/useClientErrors.ts` |
@@ -2249,6 +2250,7 @@ _nenhum item encontrado_
 | 10 | `src/components/settings/SystemLogs.tsx` |
 | 1 | `src/hooks/useAlerts.ts` |
 | 50 | `src/hooks/useBestTimeToContact.ts` |
+| 0 | `src/hooks/useCadences.ts` |
 | 200 | `src/hooks/useConsent.ts` |
 | 50 | `src/hooks/useContactAlerts.ts` |
 | 200 | `src/hooks/useConversations.ts` |
@@ -3205,6 +3207,7 @@ _nenhum item encontrado_
 | ').eq('status', 'active').order('started_at', { ascending: false }).limit(ACTIVE_ROWS_LIMIT); | `src/hooks/useActiveCallsRealtime.ts` |
 | ').is('ended_at', null).order('started_at', { ascending: false }).limit(ACTIVE_ROWS_LIMIT); | `src/hooks/useActiveCallsRealtime.ts` |
 | autenticada ate a proxima consulta falhar. Reagimos apenas a remocao do | `src/hooks/useAuth.ts` |
+| A-102 / etapa 156: sem limite a lista de inscricoes cresce indefinidamente na tela. | `src/hooks/useCadences.ts` |
 | trocar o filtro durante um "carregar mais" nao pode anexar a pagina antiga na lista nova. | `src/hooks/useCallHistory.ts` |
 | ').order('recorded_at', { ascending: false }).limit(RECORDINGS_LIMIT); | `src/hooks/useCallRecording.ts` |
 | Etapa 035: falha de leitura nao pode virar "nao esta na DNC". Quem | `src/hooks/useDNCCompliance.ts` |
