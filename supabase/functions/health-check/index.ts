@@ -1,4 +1,5 @@
-// Health check consolidado — endpoint público retornando status dos componentes
+// Health check consolidado — endpoint publico de status dos componentes (so leitura agregada)
+// edge-public-ok
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { withRequestLog, logError } from '../_shared/observability.ts';

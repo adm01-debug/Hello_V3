@@ -157,12 +157,18 @@ for (const file of entrypoints) {
   const validatesCaller =
     /auth\.getUser\s*\(/.test(code) ||
     /jwtVerify|verifyJwt/.test(code) ||
-    /HMAC|hmac/.test(code) ||
+    /HMAC|hmac|verifyHmac/.test(code) ||
     /checkRateLimit/.test(code) ||
+    /requireUser|requireRole|requireCronToken/.test(code) ||
     /isCron|CRON_SECRET|SERVICE_ROLE_KEY\s*\)\s*\.includes/.test(code);
   const declaredPublic = /edge-public-ok/.test(raw);
-  if (usesServiceRole && !validatesCaller && !declaredPublic) {
-    report("warn", "R3-auth", rel, "service_role sem validar o chamador (`// edge-public-ok` silencia)");
+  // Caminho de cron com token compartilhado (Bearer <*_CRON_TOKEN>) e comparacao
+  // em tempo constante ja e validacao de chamador; sem isto o guard acusa edges
+  // que checam o token por nome de variavel, nao por constante literal.
+  const cronTokenCheck = /_CRON_TOKEN/.test(code) && /mesmaString|timingSafeEqual/.test(code);
+  if (usesServiceRole && !validatesCaller && !cronTokenCheck && !declaredPublic) {
+    // Etapa 044: achado de autorizacao reprova o CI, nao so avisa.
+    report("error", "R3-auth", rel, "service_role sem validar o chamador (`// edge-public-ok` silencia)");
   }
 
   // R4 — CORS centralizado.
