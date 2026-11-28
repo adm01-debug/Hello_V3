@@ -19,6 +19,8 @@
 -- psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f <este arquivo>
 
 \set ON_ERROR_STOP on
+
+select :'conninfo' as dsn \gset
 begin;
 
 do $$
@@ -62,9 +64,9 @@ begin
   raise notice 'ETAPA_224 fila=% campanha=%', v_n, v_campaign;
 
   -- Conexao autenticada: a propria URL da sessao, injetada por psql antes do
-  -- bloco (`-c "select set_config('etapa224.dsn', :'conninfo', false)"`).
+  -- variavel psql (-v conninfo do workflow).
   -- Nunca fica escrita no arquivo.
-  v_dsn := current_setting('etapa224.dsn', true);
+  v_dsn := :dsn;
   if v_dsn is null or v_dsn = '' then
     raise exception 'FALHA 0: DSN da sessao ausente (etapa224.dsn): sem conexao paralela o teste nao prova atomicidade';
   end if;
@@ -132,7 +134,7 @@ rollback;
 -- Limpeza: o seed commitou fora da transacao, logo o rollback nao o remove.
 -- Campanha de teste e apagada (dialer_queue tem ON DELETE CASCADE).
 do $$
-declare v_dsn text := current_setting('etapa224.dsn', true);
+declare v_dsn text := :dsn;
 begin
   if v_dsn is null or v_dsn = '' then return; end if;
   perform dblink_connect('etapa224_clean', v_dsn);

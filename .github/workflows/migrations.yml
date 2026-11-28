@@ -275,8 +275,7 @@ jobs:
             echo "::group::${t}"
             # etapa224.dsn: sondas de concorrencia (etapa 224) abrem conexoes
             # proprias via dblink; o DSN vem da sessao, nunca do arquivo.
-            psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 \
-              -c "select set_config('etapa224.dsn', '$SUPABASE_DB_URL', false)" >/dev/null \
+            psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -v conninfo="$SUPABASE_DB_URL" \
               -f "$t"
             echo "::endgroup::"
           done
