@@ -4973,6 +4973,7 @@
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/check-queue-metrics/index.ts": [
+   "supabase/functions/_shared/constant-time.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts"
   ],

@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1371)",
-   "SQL (326)",
-   "Markdown (123)",
+   "SQL (328)",
+   "Markdown (124)",
    "JavaScript (32)",
    "JSON (17)",
    "YAML (7)",
@@ -380,7 +380,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 9
+   "arquivos_md": 10
   },
   {
    "pasta": "docs/agentes",
@@ -496,6 +496,7 @@
    "MS_CLIENT_SECRET",
    "MS_TENANT_ID",
    "OPENROUTER_API_KEY",
+   "QUEUE_METRICS_CRON_TOKEN",
    "RECORDINGS_CRON_TOKEN",
    "RESEND_API_KEY",
    "SIP_PASSWORD",
@@ -769,6 +770,7 @@
    "MS_CLIENT_ID",
    "MS_CLIENT_SECRET",
    "OPENROUTER_API_KEY",
+   "QUEUE_METRICS_CRON_TOKEN",
    "RECORDINGS_CRON_TOKEN",
    "REDIS_HOST",
    "REDIS_PASSWORD",
@@ -787,6 +789,7 @@
    "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
   ],
   "webhooks_recebidos": [
+   "check-queue-metrics",
    "cleanup-lock-conflicts",
    "cleanup-recordings",
    "data-lake-flush",

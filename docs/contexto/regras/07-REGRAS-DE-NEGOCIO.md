@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `31cd1eaa9c` · branch `main` · 2026-11-28 22:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b5d23212c` · branch `main` · 2026-11-28 22:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2133,7 +2133,6 @@ _nenhum item encontrado_
 | `if (alert.severity !== 'critical') setTimeout(() => n.close(), 10000);` | `src/hooks/useHoldReminder.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useOptimisticLockConflicts.ts` |
 | `dialerIntervalRef.current = setTimeout(dial, 2000);` | `src/hooks/usePredictiveDialer.ts` |
-| `nextAttempt = new Date(Date.now() + 60 * 60 * 1000).toISOString();` | `src/hooks/usePredictiveDialer.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useQueueAudioPrompts.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useQueueAudioPrompts.ts` |
 | `const GOAL_NOTIFY_COOLDOWN_MS = 15 * 60 * 1000;` | `src/hooks/useQueueMetrics.ts` |

@@ -4,6 +4,7 @@
  "pasta": "supabase/functions",
  "total": 99,
  "verify_jwt_false": [
+  "check-queue-metrics",
   "cleanup-lock-conflicts",
   "cleanup-recordings",
   "data-lake-flush",
@@ -646,8 +647,8 @@
    "nome": "check-queue-metrics",
    "entrada": "supabase/functions/check-queue-metrics/index.ts",
    "arquivos": 1,
-   "linhas": 240,
-   "verify_jwt": true,
+   "linhas": 248,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -658,6 +659,7 @@
    ],
    "rpcs": [],
    "env": [
+    "QUEUE_METRICS_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -666,13 +668,14 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "constant-time.ts",
     "cors.ts",
     "errors.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
    "testes": 1
   },
   {

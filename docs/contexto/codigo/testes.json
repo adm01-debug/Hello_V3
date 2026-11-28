@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 487,
+ "total": 488,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
@@ -1577,7 +1577,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 704,
+   "linhas": 718,
    "testa": [
     "src/hooks/usePredictiveDialer.ts"
    ],
@@ -4070,6 +4070,7 @@
   "supabase/tests/cron_watchdog_rls_test.sql",
   "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
   "supabase/tests/dnc_removal_audit_rls_test.sql",
+  "supabase/tests/etapa_150_conferencia_rls_test.sql",
   "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
   "supabase/tests/geo_tables_retroativo_rls_test.sql",
   "supabase/tests/geo_write_policies_rls_test.sql",

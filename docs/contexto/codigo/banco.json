@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 279,
+ "migrations": 280,
  "seeds": [],
  "avisos": [
   "29 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1081,6 +1081,12 @@
    "nome": "quarterly-reset-index-stats",
    "agenda": "0 6 1 1,4,7,10 *",
    "migration": "20260712115343_8332dd3d-29a2-4017-954c-edc625f7029b.sql"
+  },
+  {
+   "nome": "queue-metrics-check",
+   "agenda": "*/5 * * * *",
+   "migration": "20261129150000_queue_metrics_cron.sql",
+   "chama_edge": "check-queue-metrics"
   },
   {
    "nome": "weekly-bloat-monitor",

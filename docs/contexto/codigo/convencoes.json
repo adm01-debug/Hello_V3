@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)",
    "fix: so repetir chamada ao Bitrix quando a falha e transitoria e a acao e leitura (etapa 215) (#450)",
    "feat: liga as acoes de triagem da analise de IA (#446)",
    "fix: limitar as inscricoes de cadencia e registrar 152 (etapa 156) (#445)",
-   "docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)",
-   "chore: concluir etapa 160 — nenhum hook dormente a ligar ou remover (#442)"
+   "docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "31cd1eaa9ca78c8da8aca184129592181e971701",
+  "commit": "7b5d23212c2e13c397c1a2bc56e21705edd86682",
   "branch": "main",
-  "data_commit": "2026-11-28T19:14:59-03:00",
+  "data_commit": "2026-11-28T19:19:57-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7b5d232",
+    "data": "2026-11-28",
+    "assunto": "fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)"
+   },
    {
     "sha": "31cd1ea",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "75dedd1",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump vitest from 4.1.10 to 4.1.11 (#414)"
-   },
-   {
-    "sha": "043d9cb",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump yaml from 2.6.0 to 2.9.1 (#413)"
    }
   ],
-  "arquivos_mudados_7d": 1989,
+  "arquivos_mudados_7d": 1992,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 294
+    "mudancas": 295
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 192
+    "mudancas": 193
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 192
+    "mudancas": 193
    },
    {
     "arquivo": "package-lock.json",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/funcionalidades-planejadas.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
@@ -242,15 +242,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1897,
+  "arquivos_total": 1900,
   "arquivos_codigo": 1407,
-  "linhas_codigo": 188071,
+  "linhas_codigo": 188097,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -322,12 +322,12 @@
   "hooks": 203,
   "edge_functions": 99,
   "tabelas": 173,
-  "migrations": 279,
-  "cron_jobs": 15,
-  "testes": 487,
+  "migrations": 280,
+  "cron_jobs": 16,
+  "testes": 488,
   "workflows": 6,
   "scripts": 37,
-  "docs_md": 123
+  "docs_md": 124
  },
  "por_pasta": {
   "e2e/calls.spec.ts": {
@@ -496,7 +496,7 @@
   },
   "src/hooks": {
    "arquivos": 360,
-   "linhas": 46639
+   "linhas": 46657
   },
   "src/integrations": {
    "arquivos": 3,
@@ -524,7 +524,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 25086
+   "linhas": 25094
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -570,7 +570,7 @@
   },
   {
    "arquivo": "src/hooks/usePredictiveDialer.ts",
-   "linhas": 499
+   "linhas": 503
   },
   {
    "arquivo": "src/components/ai/AICallAnalysis.tsx",
@@ -651,7 +651,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 5,
-  "arquivos_acima_500_linhas": 6
+  "arquivos_acima_500_linhas": 7
  },
  "todos": [
   {
@@ -695,7 +695,6 @@
    "check-calling-hours",
    "check-dnc",
    "check-hold-alerts",
-   "check-queue-metrics",
    "database-backup",
    "database-cleanup",
    "email-inbound",
