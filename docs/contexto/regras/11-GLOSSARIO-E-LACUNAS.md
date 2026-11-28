@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44396194c5` · branch `main` · 2026-11-28 19:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd7359bdd7` · branch `main` · 2026-11-28 20:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -281,6 +281,7 @@
 | `Severity` (TS) | critical \| high \| medium \| low \| info |  | `src/lib/security/penetration-test-reporter.ts` |
 | `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `supabase/functions/_shared/mos.ts` |
 | `CircuitState` (TS) | CLOSED \| OPEN \| HALF_OPEN |  | `supabase/functions/_shared/resilience.ts` |
+| `HmacResult` (TS) | valid \| invalid \| missing \| not_configured |  | `supabase/functions/_shared/webhook-signature.ts` |
 | `TalkRatioStatus` (TS) | agent_low \| agent_high \| optimal \| insufficient_data |  | `supabase/functions/analyze-talk-ratio/index.ts` |
 | `BudgetStatus` (TS) | healthy \| warning \| exhausted \| unknown |  | `supabase/functions/health-check/slo-budget.ts` |
 | `GeoMode` (TS) | allowlist \| blocklist |  | `supabase/functions/validate-geo/decide.ts` |

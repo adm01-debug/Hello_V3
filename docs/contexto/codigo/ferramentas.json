@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1363)",
+   "TypeScript (1365)",
    "SQL (323)",
-   "Markdown (122)",
+   "Markdown (123)",
    "JavaScript (32)",
    "JSON (17)",
    "YAML (7)",
@@ -384,7 +384,7 @@
   },
   {
    "pasta": "docs/agentes",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/audits",
@@ -509,7 +509,8 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "WAVOIP_TOKEN",
-   "WEBAUTHN_ALLOWED_ORIGINS"
+   "WEBAUTHN_ALLOWED_ORIGINS",
+   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -560,7 +561,7 @@
    "build": null,
    "rewrites": 1,
    "redirects": 0,
-   "headers": 0,
+   "headers": 1,
    "ignore_command": null,
    "crons": []
   }
@@ -625,6 +626,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 2
+   },
+   {
     "host": "id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app",
     "arquivos": 2
    },
@@ -674,10 +679,6 @@
    },
    {
     "host": "example.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 1
    },
    {
@@ -780,7 +781,8 @@
    "TESTE_CRON_TOKEN",
    "TEST_REDIS_HOST",
    "TEST_REDIS_PORT",
-   "WAVOIP_TOKEN"
+   "WAVOIP_TOKEN",
+   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
   ],
   "webhooks_recebidos": [
    "cleanup-lock-conflicts",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 479,
+ "total": 480,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 418
+  "unit": 419
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 411
+   "arquivos": 412
   },
   {
    "padrao": "tests/",
@@ -3458,6 +3458,15 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "supabase/functions/_shared/webhook-signature.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/analyze-call/__tests__/integration_test.ts",
    "tipo": "unit",
    "linhas": 39,
@@ -3507,12 +3516,13 @@
   {
    "arquivo": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
    "tipo": "unit",
-   "linhas": 109,
+   "linhas": 135,
    "testa": [
+    "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/auto-scorecard/index.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/bitrix-api/__tests__/index.test.ts",
@@ -3618,11 +3628,11 @@
   {
    "arquivo": "supabase/functions/email-inbound/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 188,
    "testa": [
     "supabase/functions/email-inbound/index.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/embed-kb-article/__tests__/index.test.ts",
@@ -4378,7 +4388,7 @@
   "src/routes/CallHistoryAlias.tsx": 1,
   "src/routes/protectedRoutes.tsx": 2,
   "supabase/functions/_shared/allowed-hosts.ts": 1,
-  "supabase/functions/_shared/auth.ts": 1,
+  "supabase/functions/_shared/auth.ts": 2,
   "supabase/functions/_shared/client-ip.ts": 1,
   "supabase/functions/_shared/constant-time.ts": 2,
   "supabase/functions/_shared/cors.ts": 2,
@@ -4387,6 +4397,7 @@
   "supabase/functions/_shared/resilience.ts": 3,
   "supabase/functions/_shared/testing/backend-falso.ts": 6,
   "supabase/functions/_shared/validator.ts": 1,
+  "supabase/functions/_shared/webhook-signature.ts": 1,
   "supabase/functions/analyze-call/index.ts": 1,
   "supabase/functions/analyze-call/schema.ts": 3,
   "supabase/functions/analyze-talk-ratio/index.ts": 1,

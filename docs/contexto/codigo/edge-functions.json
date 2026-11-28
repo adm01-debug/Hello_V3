@@ -24,6 +24,7 @@
   "supabase/functions/_shared/__tests__/resilience.test.ts",
   "supabase/functions/_shared/__tests__/resilient-fetch.test.ts",
   "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
+  "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
   "supabase/functions/_shared/ai-body-schemas.ts",
   "supabase/functions/_shared/ai-body-schemas_test.ts",
   "supabase/functions/_shared/allowed-hosts.ts",
@@ -60,7 +61,8 @@
   "supabase/functions/_shared/validate.ts",
   "supabase/functions/_shared/validator.ts",
   "supabase/functions/_shared/validator_test.ts",
-  "supabase/functions/_shared/voice-utils.ts"
+  "supabase/functions/_shared/voice-utils.ts",
+  "supabase/functions/_shared/webhook-signature.ts"
  ],
  "edges": [
   {
@@ -289,7 +291,7 @@
    "nome": "auto-scorecard",
    "entrada": "supabase/functions/auto-scorecard/index.ts",
    "arquivos": 1,
-   "linhas": 213,
+   "linhas": 225,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -313,6 +315,7 @@
     "openrouter.ai"
    ],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts"
@@ -1139,7 +1142,7 @@
    "nome": "email-inbound",
    "entrada": "supabase/functions/email-inbound/index.ts",
    "arquivos": 3,
-   "linhas": 283,
+   "linhas": 305,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1155,7 +1158,8 @@
    "rpcs": [],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
+    "SUPABASE_URL",
+    "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
    ],
    "buckets": [],
    "chama_edges": [],
@@ -1163,7 +1167,8 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validator.ts"
+    "validator.ts",
+    "webhook-signature.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1699,7 +1704,7 @@
    "nome": "health-check",
    "entrada": "supabase/functions/health-check/index.ts",
    "arquivos": 2,
-   "linhas": 250,
+   "linhas": 251,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2102,14 +2107,12 @@
    "nome": "rls-audit",
    "entrada": "supabase/functions/rls-audit/index.ts",
    "arquivos": 1,
-   "linhas": 98,
+   "linhas": 90,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [
-    "user_roles"
-   ],
+   "tabelas": [],
    "rpcs": [
     "check_all_tables_rls_status",
     "check_rls_enabled"
@@ -2123,6 +2126,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts"
    ],
@@ -3012,7 +3016,7 @@
    "nome": "voip-failover-notifier",
    "entrada": "supabase/functions/voip-failover-notifier/index.ts",
    "arquivos": 1,
-   "linhas": 68,
+   "linhas": 74,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3031,6 +3035,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
