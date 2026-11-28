@@ -127,21 +127,15 @@ begin
     raise exception 'FALHA 6: % pendentes + % reivindicados <> % (linha perdida)', v_pendentes, v_reivindicados, v_n;
   end if;
 
-  raise notice 'ETAPA_224 OK: % chamadores simultaneos, % contatos reivindicados uma unica vez, 0 duplicados', v_n, v_reivindicados;
-end $$;
-
-rollback;
-
--- Limpeza: o seed commitou fora da transacao, logo o rollback nao o remove.
--- Campanha de teste e apagada (dialer_queue tem ON DELETE CASCADE).
-do $$
-declare v_dsn text := :dsn;
-begin
-  if v_dsn is null or v_dsn = '' then return; end if;
+  -- Limpeza: o seed commitou fora desta transacao, logo o rollback nao o
+  -- remove. Reabre a conexao para apagar a campanha de teste (cascade).
   perform dblink_connect('etapa224_clean', v_dsn);
   perform dblink_exec('etapa224_clean', $sql$
     delete from public.dialer_campaigns where name = 'teste concorrencia 224'
   $sql$);
   perform dblink_disconnect('etapa224_clean');
-  raise notice 'ETAPA_224 limpeza: campanha de teste removida';
+
+  raise notice 'ETAPA_224 OK: % chamadores simultaneos, % contatos reivindicados uma unica vez, 0 duplicados', v_n, v_reivindicados;
 end $$;
+
+rollback;
