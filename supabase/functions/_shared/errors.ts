@@ -22,7 +22,11 @@ export const GENERIC_INTERNAL_MESSAGE = "Erro interno";
  * um quando nao manda.
  */
 export function getCorrelationId(req?: Request): string {
-  const fromHeader = req?.headers.get("x-correlation-id") ?? req?.headers.get("x-request-id") ?? "";
+  const fromHeader =
+    req?.headers.get("x-correlation-id") ??
+    req?.headers.get("x-request-id") ??
+    req?.headers.get("x-trace-id") ??
+    "";
   const id = fromHeader.trim();
   return id.length > 0 ? id : crypto.randomUUID();
 }

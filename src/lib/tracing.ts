@@ -14,6 +14,7 @@ import { generateRequestId, setRequestId, clearRequestId, getRequestId, logger }
 
 const TRACE_HEADER = 'x-request-id';
 const TRACE_OP_HEADER = 'x-trace-operation';
+const CORRELATION_HEADER = 'x-correlation-id';
 
 let _currentOperation: string | undefined;
 
@@ -33,10 +34,21 @@ export function getTraceOperation(): string | undefined {
  */
 export function traceHeaders(): Record<string, string> {
   const headers: Record<string, string> = {};
-  const id = getRequestId();
-  if (id) headers[TRACE_HEADER] = id;
+  // Sem escopo ativo, a acao ainda precisa de um id: sem ele a edge gera outro
+  // e o log do banco nao fica alcancavel a partir do erro mostrado ao usuario.
+  const id = getRequestId() ?? generateRequestId();
+  setRequestId(id);
+  headers[TRACE_HEADER] = id;
+  headers[CORRELATION_HEADER] = id;
   if (_currentOperation) headers[TRACE_OP_HEADER] = _currentOperation;
   return headers;
+}
+
+/** Id da acao corrente, criando um se ainda nao houver. Use para exibir ao usuario. */
+export function ensureCorrelationId(): string {
+  const id = getRequestId() ?? generateRequestId();
+  setRequestId(id);
+  return id;
 }
 
 /**

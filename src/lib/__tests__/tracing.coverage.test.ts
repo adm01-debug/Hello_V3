@@ -9,6 +9,7 @@ import {
   extractTraceIdFromHeaders,
   TRACE_HEADER_NAME,
   TRACE_OPERATION_HEADER_NAME,
+  ensureCorrelationId,
 } from '../tracing';
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {} }));
@@ -28,7 +29,8 @@ describe('tracing (coverage)', () => {
   it('returns undefined trace id/operation when no scope is active', () => {
     expect(getTraceId()).toBeUndefined();
     expect(getTraceOperation()).toBeUndefined();
-    expect(traceHeaders()).toEqual({});
+    // etapa 229: sem escopo o header nao fica vazio — ele cria o id da acao.
+    expect(traceHeaders()['x-request-id']).toBeDefined();
   });
 
   it('withTrace generates id, sets operation, and clears on success', async () => {
@@ -107,5 +109,35 @@ describe('tracing (coverage)', () => {
     expect(extractTraceIdFromHeaders({ 'x-request-id': 'low' })).toBe('low');
     expect(extractTraceIdFromHeaders({ 'X-REQUEST-ID': 'up' })).toBe('up');
     expect(extractTraceIdFromHeaders({})).toBeUndefined();
+  });
+});
+
+describe('etapa 229 — correlacao sempre presente', () => {
+  beforeEach(() => {
+    endTrace();
+  });
+
+  it('traceHeaders gera id mesmo sem escopo ativo e envia x-correlation-id', () => {
+    const h = traceHeaders();
+    expect(h['x-request-id']).toMatch(/^[0-9a-f]{12}$/);
+    expect(h['x-correlation-id']).toBe(h['x-request-id']);
+  });
+
+  it('duas chamadas na mesma acao reaproveitam o id', () => {
+    const a = traceHeaders();
+    const b = traceHeaders();
+    expect(b['x-correlation-id']).toBe(a['x-correlation-id']);
+  });
+
+  it('ensureCorrelationId e o mesmo id que vai no header', () => {
+    const id = ensureCorrelationId();
+    expect(traceHeaders()['x-correlation-id']).toBe(id);
+  });
+
+  it('ids de acoes diferentes (apos endTrace) nao colidem', () => {
+    const antes = ensureCorrelationId();
+    endTrace();
+    const depois = ensureCorrelationId();
+    expect(depois).not.toBe(antes);
   });
 });
