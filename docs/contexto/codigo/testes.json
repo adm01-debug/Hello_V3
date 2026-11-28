@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 482,
+ "total": 483,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
@@ -4047,6 +4047,7 @@
   "supabase/tests/geo_write_policies_rls_test.sql",
   "supabase/tests/goals_achieved_notification_rls_test.sql",
   "supabase/tests/hold_events_write_rls_test.sql",
+  "supabase/tests/hold_time_from_events_rls_test.sql",
   "supabase/tests/holiday_region_leak_rls_test.sql",
   "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
   "supabase/tests/internal_tables_rls_test.sql",

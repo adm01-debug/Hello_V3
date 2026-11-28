@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8c24d4682bce5b39ffe219bf82c50c32168c01cf",
+  "sha": "5203559960e4df822fd7cba2cb565c21bd8333d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 20:36 UTC",
-  "files_total": 1936,
-  "code_files": 1727,
-  "code_lines": 211928
+  "generated_at": "2026-11-28 20:38 UTC",
+  "files_total": 1937,
+  "code_files": 1728,
+  "code_lines": 211991
  },
  "version": "1.3.2",
- "facts_hash": "bef21ada705b6eca",
+ "facts_hash": "73c66b8637e14717",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 688,
    ".ts": 678,
-   ".sql": 324,
+   ".sql": 325,
    ".mjs": 30,
    ".py": 5,
    ".js": 2
@@ -26818,6 +26818,7 @@
    "supabase/tests/geo_write_policies_rls_test.sql",
    "supabase/tests/goals_achieved_notification_rls_test.sql",
    "supabase/tests/hold_events_write_rls_test.sql",
+   "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/holiday_region_leak_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/internal_tables_rls_test.sql",
@@ -36395,8 +36396,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 43,
-   "lines": 6307,
+   "files": 44,
+   "lines": 6370,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36420,6 +36421,7 @@
     "supabase/tests/geo_write_policies_rls_test.sql",
     "supabase/tests/goals_achieved_notification_rls_test.sql",
     "supabase/tests/hold_events_write_rls_test.sql",
+    "supabase/tests/hold_time_from_events_rls_test.sql",
     "supabase/tests/holiday_region_leak_rls_test.sql",
     "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
     "supabase/tests/internal_tables_rls_test.sql",
@@ -89301,6 +89303,7 @@
    "supabase/migrations/20261128110000_crm_sync_queue_cron.sql",
    "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
+   "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
@@ -129742,6 +129745,17 @@
    "lines": 237,
    "is_test": true
   },
+  "supabase/tests/hold_time_from_events_rls_test.sql": {
+   "path": "supabase/tests/hold_time_from_events_rls_test.sql",
+   "lines": 63,
+   "is_test": true,
+   "temporal": [
+    "UPDATE public.hold_events SET started_at = started_at - interval '5 seconds' WHERE id = v_hold2;",
+    "VALUES (v_sessao, '__gate_e069', now() - interval '40 seconds', now() - interval '10 seconds')",
+    "VALUES (v_sessao, '__gate_e069', now() - interval '5 seconds')"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/holiday_region_leak_rls_test.sql": {
    "path": "supabase/tests/holiday_region_leak_rls_test.sql",
    "lines": 152,
@@ -130069,10 +130083,28 @@
   }
  },
  "git": {
-  "sha": "8c24d4682bce5b39ffe219bf82c50c32168c01cf",
+  "sha": "5203559960e4df822fd7cba2cb565c21bd8333d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5203559",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: gate permanente dos triggers do tempo de espera (etapa 069) (#436)",
+    "files": [
+     "supabase/tests/hold_time_from_events_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "87aebf9",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: registra a etapa 044 no progresso (#433)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "8c24d46",
     "date": "2026-11-28",
@@ -130360,39 +130392,24 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "fe25399",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump glob from 10.4.5 to 10.5.0 (#394)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "c3ccf7f",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump zod from 3.25.76 to 4.6.6 (#393)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    18
+    16
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    6
+    7
    ],
    [
     "package.json",
-    6
+    5
+   ],
+   [
+    "supabase/tests/hold_time_from_events_rls_test.sql",
+    1
    ],
    [
     "docs/agentes/banco.md",
@@ -130456,10 +130473,6 @@
    ],
    [
     "supabase/functions/auto-scorecard/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/email-inbound/__tests__/index.test.ts",
     1
    ]
   ]
