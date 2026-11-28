@@ -14,10 +14,7 @@ const makeQuery = (table: string) => {
   const q: Record<string, unknown> = {
     select: vi.fn(() => q),
     order: vi.fn(() => q),
-    range: vi.fn(() => Promise.resolve({
-      ...responses[table],
-      count: Array.isArray(responses[table].data) ? (responses[table].data as unknown[]).length : null,
-    })),
+    range: vi.fn(() => q),
     in: vi.fn(() => q),
     eq: vi.fn(() => q),
     insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn(() => Promise.resolve(insertResult)) })) })),
