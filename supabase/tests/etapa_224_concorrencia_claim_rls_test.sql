@@ -60,13 +60,14 @@ begin
 
   for i in 1..v_n loop
     perform dblink_connect('etapa224_' || i, v_dsn);
+    perform dblink_exec('etapa224_' || i,
+      format('set request.jwt.claims = %L', json_build_object('sub', v_uid)::text));
   end loop;
 
   -- Dispara TODAS antes de esperar: concorrencia de verdade.
   for i in 1..v_n loop
     perform dblink_send_query('etapa224_' || i,
-      format('set request.jwt.claims = %L; select count(*) from public.claim_next_dialer_contact(%L)',
-             json_build_object('sub', v_uid)::text, v_campaign));
+      format('select count(*) from public.claim_next_dialer_contact(%L)', v_campaign));
   end loop;
 
   for i in 1..v_n loop
