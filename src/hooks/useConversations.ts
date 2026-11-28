@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
+import { canTransition } from '@/lib/conversations/transitions';
 
 export type ConversationChannel = 'voice' | 'whatsapp' | 'email' | 'chat' | 'sms';
 export type ConversationStatus = 'open' | 'pending' | 'resolved' | 'closed' | 'snoozed';
@@ -218,7 +219,22 @@ export function useSendMessage() {
 export function useUpdateConversation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (params: { id: string; updates: Partial<Conversation> }) => {
+    mutationFn: async (params: { id: string; updates: Partial<Conversation>; motivoReabertura?: string }) => {
+      // Etapa 124: valida a transicao antes de enviar — update generico deixava
+      // uma conversa encerrada voltar para qualquer estado, pulando etapas.
+      if (params.updates.status !== undefined) {
+        const { data: atual } = await supabase
+          .from('conversations')
+          .select('status')
+          .eq('id', params.id)
+          .maybeSingle();
+        const check = canTransition(
+          (atual as { status?: string } | null)?.status,
+          String(params.updates.status),
+          params.motivoReabertura,
+        );
+        if (!check.ok) throw new Error(check.motivo ?? 'Transicao de status nao permitida');
+      }
       const { data: updatedConversation, error } = await supabase
         .from('conversations')
         .update(params.updates)
@@ -235,7 +251,9 @@ export function useUpdateConversation() {
     },
     onError: (err) => {
       logger.error('useUpdateConversation.error', { err });
-      toast.error('Falha ao atualizar');
+      // Motivo da recusa vai para a tela: antes era sempre "Falha ao atualizar".
+      const mensagem = err instanceof Error ? err.message : 'Falha ao atualizar';
+      toast.error('Falha ao atualizar', { description: mensagem });
     },
   });
 }
