@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5da45a5f5` · branch `main` · 2026-11-28 22:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8532ab504` · branch `main` · 2026-11-28 22:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -927,6 +927,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sent` | compara | `src/pages/VirtualFax.tsx` |
 | `status` | `skipped` | escreve | `src/hooks/predictive-dialer/api.ts`<br>`supabase/functions/auto-scorecard/index.ts` |
 | `status` | `soon` | compara, escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
+| `status` | `string` | compara | `src/lib/conversations/transitions.ts` |
 | `status` | `submitted` | compara, escreve | `src/pages/Scorecards.tsx`<br>`supabase/functions/auto-scorecard/index.ts` |
 | `status` | `success` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/admin/ldap/types.ts`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VerifyEmail.tsx`<br>… +2 |
 | `status` | `system` | escreve | `supabase/functions/check-goals/index.ts` |
@@ -1141,6 +1142,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AuditAction | create \| read \| update \| delete \| login \| logout \| export \| import \| view \| search \| transfer \| hold \| unhold | `src/lib/audit/index.ts` |
 | CircuitState | closed \| open \| half-open | `src/lib/bitrix/circuit-breaker.ts` |
 | SyncAttemptStatus | in_progress \| success \| failed \| pending | `src/lib/bitrix/sync-log.ts` |
+| CONVERSATION_STATUSES | 'open', 'pending', 'snoozed', 'closed', 'resolved' | `src/lib/conversations/transitions.ts` |
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `src/lib/metrics/mos.ts` |
 | NotificationCategory | system \| call \| security \| coaching \| gamification | `src/lib/notifications/index.ts` |
 | NotificationSeverity | info \| warning \| critical | `src/lib/notifications/index.ts` |
@@ -1706,6 +1708,10 @@ _nenhum item encontrado_
 - **shouldShortCircuit()** — `src/lib/bitrix/circuit-breaker.ts`
   ```
   maybeHalfOpen(); return breaker.state === 'open';
+  ```
+- **canTransition(from: string | null | undefined, to: string, motivo?: string | null,)** — `src/lib/conversations/transitions.ts`
+  ```
+  if (!ehStatusValido(to)) { return { ok: false, motivo: `Status invalido: ${to}` }; } if (from === to) return { ok: true }; if (!from) return { ok: true }; if (!ehStatusValido(from)) { return { ok: false, motivo: `Status atual desconhecido: ${from}` }; } if (!TRANSICOES[from].includes(to)) { return { ok: false, motivo: `Nao e possivel ir de "${from}" para "${to}"` }; } if (EXIGE_MOTIVO.includes(from) && !motivo?.trim()) { return { ok: false, motivo: 'Reabrir uma conversa encerrada exige um motivo …
   ```
 - **calculatePredictivePace(input: PacingInputs)** — `src/lib/dialer/predictive-pace.ts`
   ```
@@ -2710,7 +2716,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3880 testes em 433 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3889 testes em 434 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2745,6 +2751,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
 | `src/lib/__tests__/logger.test.ts` | 21 | Logger Module · Basic logging methods · logger.debug calls console.debug · logger.info calls console.info … |
 | `src/lib/__tests__/queue-metrics.test.ts` | 21 | serviceLevel · devolve null para lista vazia · conta atendida dentro do limiar como 100% · limiar e inclusivo … |
+| `src/hooks/__tests__/useConversations.coverage.test.tsx` | 20 | useConversations · fetches with filters applied · handles fetch error · useConversationMessages … |
 | `src/__tests__/rls/rls-policies.test.ts` | 19 | RLS — call_sessions · agent vê apenas as próprias sessões · supervisor lê todas as sessões da equipe · admin tem acesso total (delete incluído) … |
 | `src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx` | 19 | useVoicePrints · loads voice prints list · enrolls successfully · enroll error path triggers toast.error … |
 | `src/lib/__tests__/dialer-favorites-and-alert.test.ts` | 19 | dialer-favorites-order — simulação de centenas de cenários · preserva o conjunto de itens em qualquer movimento (PBT) · sempre gera posições densas 0..n-1 (PBT) · é imutável: nunca altera o array original … |
@@ -2754,7 +2761,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSecurityHooks.test.ts` | 18 | usePermissions · Permission checking logic · hasPermission returns true for existing permission · hasPermission returns false for missing permission … |
 | `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 18 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `src/lib/__tests__/security-alerts-presets.test.ts` | 18 | security-alerts-presets · loadPresets · retorna [] quando storage vazio · retorna [] quando JSON inválido … |
-| `src/hooks/__tests__/useConversations.coverage.test.tsx` | 17 | useConversations · fetches with filters applied · handles fetch error · useConversationMessages … |
 | `src/lib/__tests__/softphone-utils.test.ts` | 17 | formatCallDuration · formats 0 seconds · formats under a minute · formats exact minutes … |
 | `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 16 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 16 | useLoginLockout · check_login_lockout RPC · returns unlocked for unknown email · returns locked after 5 failed attempts … |
@@ -2958,6 +2964,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/webrtc-config.test.ts` | 6 | getIceServers · retorna STUN servers padrão sem TURN quando envs ausentes · inclui TURN quando todas as envs estão presentes · não inclui TURN quando falta uma das credenciais … |
 | `src/lib/audio/__tests__/deviceTest.test.ts` | 6 | deviceTest · explica a recusa de permissão e não vaza stream · mede o nível e libera o microfone ao parar · avisa quando não há microfone disponível … |
 | `src/lib/audit/__tests__/index.coverage.test.ts` | 6 | audit/index (coverage) · logAuditEvent returns id on success · logAuditEvent defaults details to empty object and resourceId undefined · logAuditEvent returns null on supabase error … |
+| `src/lib/conversations/__tests__/transitions.test.ts` | 6 | maquina de estados de conversa (etapa 124) · so aceita os estados que existem no produto · permite as transicoes de produto a partir de open · nao deixa uma conversa resolvida virar qualquer estado … |
 | `src/pages/admin/__tests__/ClientErrors.test.tsx` | 6 | pagina Erros do Cliente · mostra os KPIs e a tabela com rota, mensagem e trace · resolve o erro escolhido · estado vazio explica o filtro de nao resolvidos … |
 | `src/pages/roles/__tests__/RolesViewerLegado.test.tsx` | 6 | etapa 091 — papel viewer · nao esta na lista de papeis atribuiveis · todo papel atribuivel tem rotulo · o rotulo do viewer se declara legado … |
 | `src/routes/__tests__/callHistoryAlias.test.tsx` | 6 | alias /call-history -> /history (etapa 266) · /call-history nao renderiza mais CallHistory, e sim o alias · /history continua entregando a pagina real · redireciona /call-history para /history … |
@@ -3013,8 +3020,7 @@ _nenhum item encontrado_
 | `supabase/functions/analyze-call/__tests__/upstream-falha.test.ts` | 5 | analyze-call: caminho feliz devolve a analise estruturada · analyze-call: IA sem prazo devolve 503 AI_UNAVAILABLE sem gravar nada · analyze-call: 500 do provedor devolve 503 AI_SERVICE_UNAVAILABLE · analyze-call: 429 do provedor devolve 503 AI_SERVICE_UNAVAILABLE … |
 | `supabase/functions/chatbot-respond/__tests__/index.test.ts` | 5 | chatbot-respond: sem visitor_token e sem sessao devolve 401 · chatbot-respond: corpo sem conversation_id devolve 400 · chatbot-respond: conversation_id que nao e UUID devolve 400 · chatbot-respond: user_message acima do teto devolve 422 com o campo apontado … |
 | `supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts` | 5 | chatbot-respond: caminho feliz responde ao visitante e grava a mensagem · chatbot-respond: IA sem prazo devolve 503 sem gravar nada · chatbot-respond: 429 do provedor devolve 503 sem gravar nada · chatbot-respond: 500 do provedor devolve 503 sem gravar nada … |
-| `supabase/functions/notify-new-device/__tests__/index.test.ts` | 5 | notify-new-device: sem header Authorization devolve 401 · notify-new-device: header Authorization vazio tambem devolve 401 · notify-new-device: preflight OPTIONS responde com CORS da origem permitida · notify-new-device: HTML do aviso escapa todo valor vindo do corpo … |
-| … +133 linhas — lista completa em `context.json` | | |
+| … +134 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3303,6 +3309,8 @@ _nenhum item encontrado_
 | * Retorna true se a chamada deve ser bloqueada (circuito aberto). */ | `src/lib/bitrix/circuit-breaker.ts` |
 | * A regra e conservadora de proposito: repetir o que nao e transitorio so | `src/lib/bitrix/retry.ts` |
 | * Status HTTP que valem nova tentativa: concorrencia, limite e falha do provedor. */ | `src/lib/bitrix/retry.ts` |
+| `SELECT status, count(*) FROM conversations GROUP BY 1` devolveu apenas | `src/lib/conversations/transitions.ts` |
+| * Transicoes permitidas. Regra de produto: | `src/lib/conversations/transitions.ts` |
 | property-based testing (Onda D4). Deve espelhar 1:1 a lógica em produção. | `src/lib/dialer/predictive-pace.ts` |
 | * Lotes para o `.in()` do PostgREST, que tem limite de tamanho de URL. */ | `src/lib/dnc/reconcile.ts` |
 | * Classifica um MOS. O antigo limite de 3,6 para "mediano" foi dobrado em | `src/lib/metrics/mos.ts` |

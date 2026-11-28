@@ -1872,7 +1872,7 @@
     "useSendMessage",
     "useUpdateConversation"
    ],
-   "linhas": 242,
+   "linhas": 260,
    "dominio": "hooks",
    "tabelas": [
     "conversation_messages",

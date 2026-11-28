@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 489,
+ "total": 491,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 423
+  "unit": 424
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 416
+   "arquivos": 417
   },
   {
    "padrao": "tests/",
@@ -1066,11 +1066,11 @@
   {
    "arquivo": "src/hooks/__tests__/useConversations.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 263,
    "testa": [
     "src/hooks/useConversations.ts"
    ],
-   "casos": 13
+   "casos": 16
   },
   {
    "arquivo": "src/hooks/__tests__/useCriticalAlertNotifications.coverage.test.tsx",
@@ -2979,6 +2979,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/conversations/__tests__/transitions.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/lib/conversations/transitions.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/export/__tests__/index.coverage.test.ts",
    "tipo": "unit",
    "linhas": 50,
@@ -4070,6 +4079,7 @@
   "supabase/tests/cron_watchdog_rls_test.sql",
   "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
   "supabase/tests/dnc_removal_audit_rls_test.sql",
+  "supabase/tests/etapa_124_estados_rls_test.sql",
   "supabase/tests/etapa_150_conferencia_rls_test.sql",
   "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
   "supabase/tests/etapa_254_volumes_rls_test.sql",
@@ -4330,6 +4340,7 @@
   "src/lib/blf.ts": 1,
   "src/lib/call-park.ts": 1,
   "src/lib/call-queue.ts": 1,
+  "src/lib/conversations/transitions.ts": 1,
   "src/lib/device-identity.ts": 1,
   "src/lib/dialer-favorite-tags.ts": 4,
   "src/lib/dialer-favorites-order.ts": 1,

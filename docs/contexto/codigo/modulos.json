@@ -3632,7 +3632,7 @@
    "modulo": "hooks",
    "arquivos": 177,
    "testes": 0,
-   "linhas": 23191,
+   "linhas": 23209,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4623,6 +4623,7 @@
     "integrations/supabase",
     "lib",
     "lib/bitrix",
+    "lib/conversations",
     "lib/export",
     "lib/metrics",
     "lib/validation",
@@ -5470,6 +5471,36 @@
     "integrations/supabase",
     "lib"
    ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "lib/conversations",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 65,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "hooks"
+   ],
+   "depende_de_modulos": [],
    "pacotes_externos": []
   },
   {

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5da45a5f5` · branch `main` · 2026-11-28 22:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8532ab504` · branch `main` · 2026-11-28 22:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -275,6 +275,7 @@
 | `AuditAction` (TS) | create \| read \| update \| delete \| login \| logout \| export \| import \| view \| search \| transfer \| hold \| unhold |  | `src/lib/audit/index.ts` |
 | `CircuitState` (TS) | closed \| open \| half-open |  | `src/lib/bitrix/circuit-breaker.ts` |
 | `SyncAttemptStatus` (TS) | in_progress \| success \| failed \| pending |  | `src/lib/bitrix/sync-log.ts` |
+| `CONVERSATION_STATUSES` (TS) | 'open', 'pending', 'snoozed', 'closed', 'resolved' |  | `src/lib/conversations/transitions.ts` |
 | `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `src/lib/metrics/mos.ts` |
 | `NotificationCategory` (TS) | system \| call \| security \| coaching \| gamification |  | `src/lib/notifications/index.ts` |
 | `NotificationSeverity` (TS) | info \| warning \| critical |  | `src/lib/notifications/index.ts` |
@@ -331,6 +332,7 @@
 | status | valor `won` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRenewals.ts` |
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/bitrix/retry.ts`<br>`compara:src/lib/security-alerts-webhook-history.ts`<br>`compara:supabase/functions/_shared/resilience.ts` |
 | status | valor `implemented` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SecurityReport.tsx`<br>`escreve:src/lib/security-report-data.ts` |
+| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/conversations/transitions.ts` |
 | status | valor `disponivel` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
 | status | valor `beta` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
 | status | valor `submitted` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Scorecards.tsx`<br>`escreve:supabase/functions/auto-scorecard/index.ts` |

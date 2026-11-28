@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5da45a5f55362ac6f39d31a94d221392b5a7939` (2026-11-28T19:35:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d8532ab504e4ec1df31ff4338e683391f26d4636` (2026-11-28T19:41:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1371), SQL (329), Markdown (124), JavaScript (32), JSON (17), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1373), SQL (330), Markdown (124), JavaScript (32), JSON (17), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1901 |
-| arquivos_codigo | 1407 |
-| linhas_codigo | 188105 |
+| arquivos_total | 1904 |
+| arquivos_codigo | 1409 |
+| linhas_codigo | 188264 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
 | itens_menu | 98 |
-| modulos | 83 |
+| modulos | 84 |
 | componentes | 456 |
 | hooks | 203 |
 | edge_functions | 99 |
 | tabelas | 173 |
 | migrations | 280 |
 | cron_jobs | 16 |
-| testes | 489 |
+| testes | 491 |
 | workflows | 6 |
 | scripts | 37 |
 | docs_md | 124 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (107), src/routes (1)
 - componentes: src/components (320), src/pages (129), src/contexts (5)
 - hooks: src/hooks (183), src/components (12), src/contexts (5)
-- servicos_logica: src/lib (93), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (416), tests/ (9), e2e/ (7)
+- servicos_logica: src/lib (94), src/integrations (3), scripts/regras_negocio (2)
+- testes: co-localizado (__tests__) (417), tests/ (9), e2e/ (7)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/inventario (7), scripts/regras_negocio (3), scripts/ai-context (2)
 - docs: (raiz) (5), docs (3), .github (1)
-- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"kebab-case (63%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
+- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"kebab-case (62%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -378,13 +378,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10872 nós · 28508 arestas · 870 comunidades · grafo do commit `f5da45a5`
-- comunidades maiores: client.ts (268), lucide-react (264), vitest (215), cn (210), traceHeaders (178), button.tsx (177), 5. Em uso por rota (166), useAuthContext (164), react (159), buildCorsHeaders (149), label.tsx (146), badge.tsx (128)
+- 10882 nós · 28525 arestas · 875 comunidades · grafo do commit `d8532ab5`
+- comunidades maiores: lucide-react (321), @tanstack/react-query (204), utils.ts (190), vitest (189), protectedRoutes.tsx (172), sonner (162), react (157), client.ts (143), 5. Em uso por rota (135), getCorrelationId (132), cn (129), badge.tsx (125)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (194)
+- docs/qa/05-PROGRESSO.md (195)
 - package-lock.json (22)
 - docs/estado/funcionalidades-planejadas.md (13)
 - src/hooks/useMultiChannelCall.ts (12)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `d8532ab` feat: valida a transicao de status da conversa (etapa 124) (#453)
 - 2026-11-28 `f5da45a` chore: sonda os volumes das listas longas
 - 2026-11-28 `629492e` fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)
 - 2026-11-28 `7b5d232` fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `6e2f4c7` feat: traduzir resumo da chamada pela edge translate-summary (etapa 161) (#439)
 - 2026-11-28 `7af904e` fix: tempo de espera dos eventos entra na main com os triggers já em producao (etapa 069) (#437)
 - 2026-11-28 `db3eef4` chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)
-- 2026-11-28 `5203559` chore: gate permanente dos triggers do tempo de espera (etapa 069) (#436)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

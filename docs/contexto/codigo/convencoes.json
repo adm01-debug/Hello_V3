@@ -17,12 +17,12 @@
    "src/contexts (5)"
   ],
   "servicos_logica": [
-   "src/lib (93)",
+   "src/lib (94)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (416)",
+   "co-localizado (__tests__) (417)",
    "tests/ (9)",
    "e2e/ (7)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (63%)",
+  "servicos": "kebab-case (62%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: valida a transicao de status da conversa (etapa 124) (#453)",
    "chore: sonda os volumes das listas longas",
    "fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)",
    "fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)",
-   "fix: so repetir chamada ao Bitrix quando a falha e transitoria e a acao e leitura (etapa 215) (#450)",
-   "feat: liga as acoes de triagem da analise de IA (#446)"
+   "fix: so repetir chamada ao Bitrix quando a falha e transitoria e a acao e leitura (etapa 215) (#450)"
   ]
  },
  "pr_template": null,

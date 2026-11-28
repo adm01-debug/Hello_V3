@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f5da45a5f55362ac6f39d31a94d221392b5a7939",
+  "sha": "d8532ab504e4ec1df31ff4338e683391f26d4636",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 22:38 UTC",
-  "files_total": 1947,
-  "code_files": 1737,
-  "code_lines": 212867
+  "generated_at": "2026-11-28 22:42 UTC",
+  "files_total": 1950,
+  "code_files": 1740,
+  "code_lines": 213037
  },
  "version": "1.3.2",
- "facts_hash": "579479c0ded8ae7f",
+ "facts_hash": "095eed372b06958f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,8 +177,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 690,
-   ".ts": 681,
-   ".sql": 329,
+   ".ts": 683,
+   ".sql": 330,
    ".mjs": 30,
    ".py": 5,
    ".js": 2
@@ -26825,6 +26825,7 @@
    "supabase/tests/cron_watchdog_rls_test.sql",
    "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
    "supabase/tests/dnc_removal_audit_rls_test.sql",
+   "supabase/tests/etapa_124_estados_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
@@ -30105,7 +30106,7 @@
      "generate-meeting-summary"
     ],
     "rpc_transitive": [],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "",
@@ -30244,7 +30245,7 @@
      "chatbot-respond"
     ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -35366,7 +35367,7 @@
   {
    "module": "src/hooks",
    "files": 360,
-   "lines": 46657,
+   "lines": 46716,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35683,8 +35684,8 @@
   },
   {
    "module": "src/lib",
-   "files": 187,
-   "lines": 22403,
+   "files": 189,
+   "lines": 22503,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -36416,8 +36417,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 47,
-   "lines": 6455,
+   "files": 48,
+   "lines": 6466,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36437,6 +36438,7 @@
     "supabase/tests/cron_watchdog_rls_test.sql",
     "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
     "supabase/tests/dnc_removal_audit_rls_test.sql",
+    "supabase/tests/etapa_124_estados_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
@@ -42181,6 +42183,11 @@
     "values": "in_progress | success | failed | pending"
    },
    {
+    "file": "src/lib/conversations/transitions.ts",
+    "name": "CONVERSATION_STATUSES",
+    "values": "'open', 'pending', 'snoozed', 'closed', 'resolved'"
+   },
+   {
     "file": "src/lib/metrics/mos.ts",
     "name": "MosLabel",
     "values": "poor | fair | good | excellent | unknown"
@@ -45346,6 +45353,14 @@
    {
     "file": "src/lib/bitrix/retry.ts",
     "text": "* Status HTTP que valem nova tentativa: concorrencia, limite e falha do provedor. */"
+   },
+   {
+    "file": "src/lib/conversations/transitions.ts",
+    "text": "`SELECT status, count(*) FROM conversations GROUP BY 1` devolveu apenas"
+   },
+   {
+    "file": "src/lib/conversations/transitions.ts",
+    "text": "* Transicoes permitidas. Regra de produto:"
    },
    {
     "file": "src/lib/dialer/predictive-pace.ts",
@@ -56478,6 +56493,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/conversations/transitions.ts",
+    "field": "status",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/security/penetration-test-reporter.ts",
     "field": "status",
     "value": "open",
@@ -59076,6 +59097,12 @@
     "name": "shouldShortCircuit",
     "params": "",
     "body": "maybeHalfOpen(); return breaker.state === 'open';"
+   },
+   {
+    "file": "src/lib/conversations/transitions.ts",
+    "name": "canTransition",
+    "params": "from: string | null | undefined, to: string, motivo?: string | null,",
+    "body": "if (!ehStatusValido(to)) { return { ok: false, motivo: `Status invalido: ${to}` }; } if (from === to) return { ok: true }; if (!from) return { ok: true }; if (!ehStatusValido(from)) { return { ok: false, motivo: `Status atual desconhecido: ${from}` }; } if (!TRANSICOES[from].includes(to)) { return { ok: false, motivo: `Nao e possivel ir de \"${from}\" para \"${to}\"` }; } if (EXIGE_MOTIVO.includes(from) && !motivo?.trim()) { return { ok: false, motivo: 'Reabrir uma conversa encerrada exige um motivo …"
    },
    {
     "file": "src/lib/dialer/predictive-pace.ts",
@@ -63112,6 +63139,18 @@
    {
     "file": "src/hooks/__tests__/useConversations.coverage.test.tsx",
     "name": "useUpdateConversation"
+   },
+   {
+    "file": "src/hooks/__tests__/useConversations.coverage.test.tsx",
+    "name": "recusa reabrir conversa encerrada sem motivo (etapa 124)"
+   },
+   {
+    "file": "src/hooks/__tests__/useConversations.coverage.test.tsx",
+    "name": "aceita reabrir conversa encerrada com motivo (etapa 124)"
+   },
+   {
+    "file": "src/hooks/__tests__/useConversations.coverage.test.tsx",
+    "name": "recusa status que nao existe (etapa 124)"
    },
    {
     "file": "src/hooks/__tests__/useConversations.coverage.test.tsx",
@@ -73124,6 +73163,30 @@
    {
     "file": "src/lib/bitrix/__tests__/retry.test.ts",
     "name": "espera cresce e respeita o teto, mas obedece ao Retry-After"
+   },
+   {
+    "file": "src/lib/conversations/__tests__/transitions.test.ts",
+    "name": "maquina de estados de conversa (etapa 124)"
+   },
+   {
+    "file": "src/lib/conversations/__tests__/transitions.test.ts",
+    "name": "so aceita os estados que existem no produto"
+   },
+   {
+    "file": "src/lib/conversations/__tests__/transitions.test.ts",
+    "name": "permite as transicoes de produto a partir de open"
+   },
+   {
+    "file": "src/lib/conversations/__tests__/transitions.test.ts",
+    "name": "nao deixa uma conversa resolvida virar qualquer estado"
+   },
+   {
+    "file": "src/lib/conversations/__tests__/transitions.test.ts",
+    "name": "reabrir exige motivo"
+   },
+   {
+    "file": "src/lib/conversations/__tests__/transitions.test.ts",
+    "name": "deixa passar atualizacao que nao muda o status"
    },
    {
     "file": "src/lib/export/__tests__/index.coverage.test.ts",
@@ -86032,6 +86095,9 @@
       "compara:src/pages/SecurityReport.tsx",
       "escreve:src/lib/security-report-data.ts"
      ],
+     "string": [
+      "compara:src/lib/conversations/transitions.ts"
+     ],
      "resolved": [
       "compara:src/pages/Inbox.tsx",
       "compara:supabase/functions/enforce-sla/index.ts",
@@ -93120,6 +93186,13 @@
     "where": [
      "compara:src/pages/SecurityReport.tsx",
      "escreve:src/lib/security-report-data.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/lib/conversations/transitions.ts"
     ]
    },
    {
@@ -103456,7 +103529,7 @@
   },
   "src/hooks/useConversations.ts": {
    "path": "src/hooks/useConversations.ts",
-   "lines": 242,
+   "lines": 260,
    "exports": [
     "type ConversationChannel",
     "type ConversationStatus",
@@ -103492,6 +103565,10 @@
     },
     {
      "table": "conversations",
+     "op": "select"
+    },
+    {
+     "table": "conversations",
      "op": "select,update"
     }
    ],
@@ -103501,7 +103578,8 @@
     ],
     "conversations": [
      "first_response_at",
-     "id"
+     "id",
+     "status"
     ]
    },
    "channels": [
@@ -110085,7 +110163,7 @@
   },
   "src/hooks/__tests__/useConversations.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useConversations.coverage.test.tsx",
-   "lines": 222,
+   "lines": 263,
    "is_test": true,
    "rule_comments": [
     "conversations query: select->order->limit returns a chainable that .eq returns itself; awaited resolves"
@@ -110105,6 +110183,9 @@
     "avisa quando o update da conversa não afeta nenhuma linha (RLS sem policy)",
     "não grava first_response_at quando a leitura da conversa falha",
     "useUpdateConversation",
+    "recusa reabrir conversa encerrada sem motivo (etapa 124)",
+    "aceita reabrir conversa encerrada com motivo (etapa 124)",
+    "recusa status que nao existe (etapa 124)",
     "updates successfully",
     "falha quando o update não afeta nenhuma linha",
     "handles error"
@@ -116525,6 +116606,55 @@
     "so considera transitorio o que pode melhorar sozinho",
     "le o status e o Retry-After do erro do functions.invoke",
     "espera cresce e respeita o teto, mas obedece ao Retry-After"
+   ]
+  },
+  "src/lib/conversations/transitions.ts": {
+   "path": "src/lib/conversations/transitions.ts",
+   "lines": 65,
+   "exports": [
+    "const CONVERSATION_STATUSES",
+    "type ConversationStatus",
+    "function ehStatusValido",
+    "interface TransitionCheck",
+    "function canTransition"
+   ],
+   "enums": [
+    {
+     "name": "CONVERSATION_STATUSES",
+     "values": "'open', 'pending', 'snoozed', 'closed', 'resolved'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "string",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "`SELECT status, count(*) FROM conversations GROUP BY 1` devolveu apenas",
+    "* Transicoes permitidas. Regra de produto:"
+   ],
+   "doc": "Etapa 124 (A-126): maquina de estados de `conversations`. O conjunto de estados foi levantado por medicao em producao (sonda de 28/11: `SELECT status, count(*) FROM conversations GROUP BY 1` devolveu apenas `open`) e completado com os estados que o produto ja usa na UI e nos tipos abaixo — nao ha es …",
+   "calc_fns": [
+    {
+     "name": "canTransition",
+     "params": "from: string | null | undefined, to: string, motivo?: string | null,",
+     "body": "if (!ehStatusValido(to)) { return { ok: false, motivo: `Status invalido: ${to}` }; } if (from === to) return { ok: true }; if (!from) return { ok: true }; if (!ehStatusValido(from)) { return { ok: false, motivo: `Status atual desconhecido: ${from}` }; } if (!TRANSICOES[from].includes(to)) { return { ok: false, motivo: `Nao e possivel ir de \"${from}\" para \"${to}\"` }; } if (EXIGE_MOTIVO.includes(from) && !motivo?.trim()) { return { ok: false, motivo: 'Reabrir uma conversa encerrada exige um motivo …"
+    }
+   ]
+  },
+  "src/lib/conversations/__tests__/transitions.test.ts": {
+   "path": "src/lib/conversations/__tests__/transitions.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "maquina de estados de conversa (etapa 124)",
+    "so aceita os estados que existem no produto",
+    "permite as transicoes de produto a partir de open",
+    "nao deixa uma conversa resolvida virar qualquer estado",
+    "reabrir exige motivo",
+    "deixa passar atualizacao que nao muda o status"
    ]
   },
   "src/lib/dialer/predictive-pace.ts": {
@@ -129988,6 +130118,11 @@
     "'complaint', 'editado no gate', (now() + interval '30 days')::text, v_id);"
    ]
   },
+  "supabase/tests/etapa_124_estados_rls_test.sql": {
+   "path": "supabase/tests/etapa_124_estados_rls_test.sql",
+   "lines": 11,
+   "is_test": true
+  },
   "supabase/tests/etapa_150_conferencia_rls_test.sql": {
    "path": "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "lines": 26,
@@ -130373,10 +130508,24 @@
   }
  },
  "git": {
-  "sha": "f5da45a5f55362ac6f39d31a94d221392b5a7939",
+  "sha": "d8532ab504e4ec1df31ff4338e683391f26d4636",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d8532ab",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: valida a transicao de status da conversa (etapa 124) (#453)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useConversations.coverage.test.tsx",
+     "src/hooks/useConversations.ts",
+     "src/lib/conversations/__tests__/transitions.test.ts",
+     "src/lib/conversations/transitions.ts",
+     "supabase/tests/etapa_124_estados_rls_test.sql"
+    ]
+   },
    {
     "sha": "f5da45a",
     "date": "2026-11-28",
@@ -130693,25 +130842,16 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "1427ff6",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump form-data from 4.0.5 to 4.0.6 (#411)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    18
+    19
    ],
    [
     "package-lock.json",
-    5
+    4
    ],
    [
     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
@@ -130732,6 +130872,26 @@
    [
     "package.json",
     2
+   ],
+   [
+    "src/hooks/__tests__/useConversations.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useConversations.ts",
+    1
+   ],
+   [
+    "src/lib/conversations/__tests__/transitions.test.ts",
+    1
+   ],
+   [
+    "src/lib/conversations/transitions.ts",
+    1
+   ],
+   [
+    "supabase/tests/etapa_124_estados_rls_test.sql",
+    1
    ],
    [
     "supabase/tests/etapa_254_volumes_rls_test.sql",
@@ -130763,26 +130923,6 @@
    ],
    [
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useBitrix.ts",
-    1
-   ],
-   [
-    "src/lib/bitrix/__tests__/retry.test.ts",
-    1
-   ],
-   [
-    "src/lib/bitrix/retry.ts",
-    1
-   ],
-   [
-    "src/components/ai/AICallAnalysis.tsx",
     1
    ]
   ]

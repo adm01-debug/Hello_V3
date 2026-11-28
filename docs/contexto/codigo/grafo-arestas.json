@@ -2503,6 +2503,7 @@
   ],
   "src/hooks/useConversations.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/conversations/transitions.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useCriticalAlertNotifications.ts": [

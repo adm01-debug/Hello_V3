@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5da45a5f55362ac6f39d31a94d221392b5a7939",
+  "commit": "d8532ab504e4ec1df31ff4338e683391f26d4636",
   "branch": "main",
-  "data_commit": "2026-11-28T19:35:51-03:00",
+  "data_commit": "2026-11-28T19:41:47-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d8532ab",
+    "data": "2026-11-28",
+    "assunto": "feat: valida a transicao de status da conversa (etapa 124) (#453)"
+   },
    {
     "sha": "f5da45a",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "5fbfe77",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump actions/download-artifact from 7.0.0 to 8.0.2 (#405)"
-   },
-   {
-    "sha": "7584b14",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 (#407)"
    }
   ],
-  "arquivos_mudados_7d": 1993,
+  "arquivos_mudados_7d": 1996,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 293
+    "mudancas": 294
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 194
+    "mudancas": 195
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 194
+    "mudancas": 195
    },
    {
     "arquivo": "package-lock.json",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1901,
-  "arquivos_codigo": 1407,
-  "linhas_codigo": 188105,
+  "arquivos_total": 1904,
+  "arquivos_codigo": 1409,
+  "linhas_codigo": 188264,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 83,
+  "modulos": 84,
   "componentes": 456,
   "hooks": 203,
   "edge_functions": 99,
   "tabelas": 173,
   "migrations": 280,
   "cron_jobs": 16,
-  "testes": 489,
+  "testes": 491,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 124
@@ -500,15 +500,15 @@
   },
   "src/hooks": {
    "arquivos": 360,
-   "linhas": 46657
+   "linhas": 46716
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 8351
   },
   "src/lib": {
-   "arquivos": 187,
-   "linhas": 22403
+   "arquivos": 189,
+   "linhas": 22503
   },
   "src/main.tsx": {
    "arquivos": 1,
