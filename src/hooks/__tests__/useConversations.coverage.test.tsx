@@ -51,7 +51,7 @@ vi.mock('@/integrations/supabase/client', () => {
         return {
           select: vi.fn(() => ({
             order: vi.fn(() => ({ limit: h.limitMock })),
-            eq: vi.fn(() => ({ single: h.singleMock })),
+            eq: vi.fn(() => ({ single: h.singleMock, maybeSingle: h.singleMock })),
           })),
           update: vi.fn((payload: Record<string, unknown>) => {
             h.updates.push(payload);
@@ -89,7 +89,7 @@ beforeEach(() => {
   h.updates.length = 0;
   h.msgLimitMock.mockResolvedValue({ data: [{ id: 'm1' }], error: null });
   h.insertMock.mockResolvedValue({ error: null });
-  h.singleMock.mockResolvedValue({ data: { first_response_at: null }, error: null });
+  h.singleMock.mockResolvedValue({ data: { first_response_at: null, status: 'open' }, error: null });
   h.updateSelectMock.mockResolvedValue({ data: [{ id: 'c1' }], error: null });
 });
 
@@ -188,6 +188,41 @@ describe('useSendMessage', () => {
 });
 
 describe('useUpdateConversation', () => {
+  it('recusa reabrir conversa encerrada sem motivo (etapa 124)', async () => {
+    h.singleMock.mockResolvedValueOnce({ data: { status: 'closed' }, error: null });
+    const { result } = renderHook(() => useUpdateConversation(), { wrapper });
+    await act(async () => {
+      await expect(
+        result.current.mutateAsync({ id: 'c1', updates: { status: 'open' } }),
+      ).rejects.toThrow(/motivo/i);
+    });
+    // nada foi enviado ao banco
+    expect(h.updates).toHaveLength(0);
+  });
+
+  it('aceita reabrir conversa encerrada com motivo (etapa 124)', async () => {
+    h.singleMock.mockResolvedValueOnce({ data: { status: 'closed' }, error: null });
+    const { result } = renderHook(() => useUpdateConversation(), { wrapper });
+    await act(async () => {
+      await result.current.mutateAsync({
+        id: 'c1',
+        updates: { status: 'open' },
+        motivoReabertura: 'cliente voltou a escrever',
+      });
+    });
+    expect(h.updates.at(-1)).toMatchObject({ status: 'open' });
+  });
+
+  it('recusa status que nao existe (etapa 124)', async () => {
+    h.singleMock.mockResolvedValueOnce({ data: { status: 'open' }, error: null });
+    const { result } = renderHook(() => useUpdateConversation(), { wrapper });
+    await act(async () => {
+      await expect(
+        result.current.mutateAsync({ id: 'c1', updates: { status: 'arquivada' as never } }),
+      ).rejects.toThrow(/invalido/i);
+    });
+  });
+
   it('updates successfully', async () => {
     const { result } = renderHook(() => useUpdateConversation(), { wrapper });
     await act(async () => {
@@ -204,7 +239,10 @@ describe('useUpdateConversation', () => {
         result.current.mutateAsync({ id: 'c1', updates: { status: 'closed' } }),
       ).rejects.toBeTruthy();
     });
-    expect(toast.error).toHaveBeenCalledWith('Falha ao atualizar');
+    expect(toast.error).toHaveBeenCalledWith(
+      'Falha ao atualizar',
+      expect.objectContaining({ description: expect.any(String) }),
+    );
     expect(toast.success).not.toHaveBeenCalledWith('Conversa atualizada');
   });
 
@@ -216,6 +254,9 @@ describe('useUpdateConversation', () => {
         result.current.mutateAsync({ id: 'c1', updates: { priority: 'low' } }),
       ).rejects.toBeTruthy();
     });
-    expect(toast.error).toHaveBeenCalledWith('Falha ao atualizar');
+    expect(toast.error).toHaveBeenCalledWith(
+      'Falha ao atualizar',
+      expect.objectContaining({ description: expect.any(String) }),
+    );
   });
 });
