@@ -26,7 +26,7 @@ begin;
 -- `begin` e chegar ao bloco.
 select set_config('etapa224.dsn', :'conninfo', false);
 
-do $$
+do $etapa224$
 declare
   v_campaign uuid;
   v_uid uuid;
@@ -133,6 +133,6 @@ begin
   perform dblink_disconnect('etapa224_clean');
 
   raise notice 'ETAPA_224 OK: % chamadores simultaneos, % contatos reivindicados uma unica vez, 0 duplicados', v_n, v_reivindicados;
-end $$;
+end $etapa224$;
 
 rollback;
