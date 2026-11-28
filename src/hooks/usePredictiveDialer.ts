@@ -327,7 +327,11 @@ export const usePredictiveDialer = (preDialCheck?: PreDialCheck, dialCall?: Dial
           ).toISOString();
         } else if (result === 'callback') {
           newStatus = 'pending';
-          nextAttempt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+          // Respeita a espera configurada na campanha (default 30, igual ao
+          // formulario); antes era 1 hora fixa e a configuracao era ignorada.
+          nextAttempt = new Date(
+            Date.now() + (campaign.retry_delay_minutes ?? 30) * 60 * 1000,
+          ).toISOString();
         }
 
         await apiUpdateQueueItem(queueItemId, {
