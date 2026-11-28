@@ -372,3 +372,41 @@ O que muda no codigo desta etapa:
    a semantica no banco (policies de escrita excluindo o papel) **antes** de
    oferecer o papel na tela — o inverso do que existia.
 
+
+## Verificação de e-mail e recuperação de senha — fluxo real (etapa 171, medido em 2026-11-29)
+
+**Pergunta da etapa:** a verificação de e-mail funciona hoje? **Resposta: sim.** O fluxo real é
+inteiro do **Supabase Auth**; as duas tabelas paralelas do banco são código morto.
+
+### O fluxo que roda de verdade
+
+| Passo | Onde acontece | Evidência |
+|---|---|---|
+| Cadastro | `src/hooks/auth/useAuthActions.ts:50` → `supabase.auth.signUp({ email, password, options: { data: { full_name } } })` | não grava em nenhuma tabela de token |
+| E-mail | enviado pelo Supabase Auth (SMTP do projeto) | — |
+| Confirmação | o link traz o token para o GoTrue, que marca `auth.users.email_confirmed_at` | `src/pages/VerifyEmail.tsx:29-33` lê `session.user.email_confirmed_at` |
+| Reenvio | `supabase.auth.resend({ type: 'signup', email, emailRedirectTo: <origem>/verify-email })` | `src/pages/VerifyEmail.tsx:71-77` |
+| Recuperação de senha | aprovação por **solicitação** — `password_reset_requests` + edge `request-password-reset` + tela `/password-reset-approval` | é o fluxo usado, e continua sendo o oficial |
+
+### Medição em produção (workflow `migrations.yml`, `modo=verificar`)
+
+```
+171: password_reset_tokens=0 | email_verification_tokens=0 | password_reset_requests=0
+171: auth.users total confirmados=8 nao confirmados=2 | conta nao confirmada mais antiga em dias=7
+```
+
+- **8 contas confirmadas** provam que o fluxo do GoTrue funciona ponta a ponta em produção.
+- **2 contas não confirmadas** (a mais antiga há 7 dias) são cadastros **sem clique no e-mail** —
+  comportamento esperado com a confirmação obrigatória ligada, não falha do fluxo. Elas não têm
+  linha em `email_verification_tokens`, o que confirma que **nada no produto depende daquela tabela**.
+- `password_reset_tokens = 0` com `password_reset_requests = 0`: nem o fluxo morto nem o vivo
+  acumularam registro — simplesmente não houve pedido de recuperação no período.
+- Sonda versionada: `supabase/tests/etapa_171_fluxo_de_email_rls_test.sql` (somente leitura,
+  roda junto com os demais testes de RLS em toda PR que toque `supabase/migrations/` ou `supabase/tests/`).
+
+### Conclusão para a etapa 149
+
+As duas tabelas (`password_reset_tokens`, `email_verification_tokens`) podem ser **removidas**:
+0 linhas, 0 referências em `src/` e `supabase/functions/` (fora de `types.ts` e de um teste de RLS que só
+verifica o `GRANT`), e o produto faz o mesmo trabalho pelo GoTrue. A remoção continua sendo DDL da
+etapa 149 — **não foi feita aqui**, conforme o plano.
