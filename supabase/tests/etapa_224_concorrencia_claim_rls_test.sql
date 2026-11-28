@@ -40,7 +40,6 @@ declare
   v_distintos int;
   v_duplicados int;
   v_pendentes int;
-  v_dsn text;
 begin
   if not exists (select 1 from pg_extension where extname = 'dblink') then
     raise exception 'FALHA 0: dblink nao instalado: sem conexao paralela o teste nao prova atomicidade';
