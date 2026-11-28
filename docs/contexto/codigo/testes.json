@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 486,
+ "total": 487,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 422
+  "unit": 423
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 415
+   "arquivos": 416
   },
   {
    "padrao": "tests/",
@@ -811,11 +811,11 @@
   {
    "arquivo": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 276,
+   "linhas": 295,
    "testa": [
     "src/hooks/useBitrix.ts"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
@@ -2970,6 +2970,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/bitrix/__tests__/retry.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/lib/bitrix/retry.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/export/__tests__/index.coverage.test.ts",
    "tipo": "unit",
    "linhas": 50,
@@ -4314,6 +4323,7 @@
   "src/lib/agent-assist-utils.ts": 2,
   "src/lib/audio/deviceTest.ts": 1,
   "src/lib/audit/index.ts": 2,
+  "src/lib/bitrix/retry.ts": 1,
   "src/lib/bitrix/sync-log.ts": 1,
   "src/lib/blf.ts": 1,
   "src/lib/call-park.ts": 1,

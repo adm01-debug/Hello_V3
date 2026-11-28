@@ -1164,7 +1164,7 @@
    "hooks_exportados": [
     "useBitrix"
    ],
-   "linhas": 344,
+   "linhas": 361,
    "dominio": "hooks",
    "tabelas": [
     "bitrix_departments",

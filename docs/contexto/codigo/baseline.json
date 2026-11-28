@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15de51e67d9faebf744a76b96f2f02c0b96bf3d5",
+  "commit": "31cd1eaa9ca78c8da8aca184129592181e971701",
   "branch": "main",
-  "data_commit": "2026-11-28T18:50:26-03:00",
+  "data_commit": "2026-11-28T19:14:59-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "31cd1ea",
+    "data": "2026-11-28",
+    "assunto": "fix: so repetir chamada ao Bitrix quando a falha e transitoria e a acao e leitura (etapa 215) (#450)"
+   },
    {
     "sha": "15de51e",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "043d9cb",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump yaml from 2.6.0 to 2.9.1 (#413)"
-   },
-   {
-    "sha": "b96c3d1",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump @tootallnate/once from 2.0.0 to 2.0.1 (#412)"
    }
   ],
-  "arquivos_mudados_7d": 1987,
+  "arquivos_mudados_7d": 1989,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 191
+    "mudancas": 192
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 191
+    "mudancas": 192
    },
    {
     "arquivo": "package-lock.json",
@@ -250,10 +250,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 8
    },
@@ -270,11 +266,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useAgentRanking.ts",
+    "arquivo": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useQueueMetrics.ts",
+    "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useCadences.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1895,
-  "arquivos_codigo": 1405,
-  "linhas_codigo": 187933,
+  "arquivos_total": 1897,
+  "arquivos_codigo": 1407,
+  "linhas_codigo": 188071,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 173,
   "migrations": 279,
   "cron_jobs": 15,
-  "testes": 486,
+  "testes": 487,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 123
@@ -496,15 +496,15 @@
   },
   "src/hooks": {
    "arquivos": 360,
-   "linhas": 46603
+   "linhas": 46639
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 8351
   },
   "src/lib": {
-   "arquivos": 185,
-   "linhas": 22301
+   "arquivos": 187,
+   "linhas": 22403
   },
   "src/main.tsx": {
    "arquivos": 1,

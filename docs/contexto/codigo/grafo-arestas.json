@@ -2380,6 +2380,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/bitrix/circuit-breaker.ts",
+   "src/lib/bitrix/retry.ts",
    "src/lib/bitrix/sync-log.ts",
    "src/lib/logger.ts"
   ],
