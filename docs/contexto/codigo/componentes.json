@@ -457,9 +457,11 @@
     "AICallAnalysis"
    ],
    "export_default": null,
-   "linhas": 373,
+   "linhas": 497,
    "dominio": "components/ai",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useScheduledCallbacks"
+   ],
    "tabelas": [],
    "edges": [
     "analyze-call"
@@ -4350,7 +4352,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -4493,7 +4495,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -4526,7 +4528,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 74,
+   "usado_por": 75,
    "orfao": false
   },
   {

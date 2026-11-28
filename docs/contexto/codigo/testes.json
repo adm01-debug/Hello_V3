@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 485,
+ "total": 486,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 421
+  "unit": 422
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 414
+   "arquivos": 415
   },
   {
    "padrao": "tests/",
@@ -186,6 +186,15 @@
     "src/hooks/useWebhookSecrets.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/ai/AICallAnalysis.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/auth/__tests__/PermissionGate.test.tsx",
@@ -4089,6 +4098,7 @@
   "src/components/accounts/AccountJourneyControl.tsx": 1,
   "src/components/admin/extensions/HealthScoreBadge.tsx": 1,
   "src/components/admin/webhook-health/WebhookSecretsCard.tsx": 1,
+  "src/components/ai/AICallAnalysis.tsx": 1,
   "src/components/auth/PermissionGate.tsx": 1,
   "src/components/auth/ProtectedRoute.tsx": 3,
   "src/components/auth/SessionExpiredDialog.tsx": 1,

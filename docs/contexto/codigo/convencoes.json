@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (414)",
+   "co-localizado (__tests__) (415)",
    "tests/ (9)",
    "e2e/ (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: liga as acoes de triagem da analise de IA (#446)",
    "fix: limitar as inscricoes de cadencia e registrar 152 (etapa 156) (#445)",
    "docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)",
    "chore: concluir etapa 160 — nenhum hook dormente a ligar ou remover (#442)",
-   "chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)",
-   "chore: registrar 025 e 030 concluidas no progresso (#428)"
+   "chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)"
   ]
  },
  "pr_template": null,

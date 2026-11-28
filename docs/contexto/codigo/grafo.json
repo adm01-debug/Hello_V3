@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 964,
- "arestas": 3852,
+ "arestas": 3856,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -37,16 +37,16 @@
    "importado_por": 103
   },
   {
+   "arquivo": "src/components/ui/input.tsx",
+   "importado_por": 100
+  },
+  {
    "arquivo": "src/hooks/usePageTitle.ts",
    "importado_por": 100
   },
   {
-   "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 99
-  },
-  {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 74
+   "importado_por": 75
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 51
+   "importado_por": 52
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -218,6 +218,11 @@
  ],
  "modulos_mais_acoplados": [
   {
+   "modulo": "hooks",
+   "depende_de": 14,
+   "importado_por": 43
+  },
+  {
    "modulo": "lib",
    "depende_de": 4,
    "importado_por": 53
@@ -226,11 +231,6 @@
    "modulo": "pages",
    "depende_de": 55,
    "importado_por": 2
-  },
-  {
-   "modulo": "hooks",
-   "depende_de": 14,
-   "importado_por": 42
   },
   {
    "modulo": "components/ui",
@@ -293,6 +293,11 @@
    "importado_por": 3
   },
   {
+   "modulo": "components/ai",
+   "depende_de": 4,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/coaching",
    "depende_de": 5,
    "importado_por": 1
@@ -311,11 +316,6 @@
    "modulo": "components/settings",
    "depende_de": 5,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/ai",
-   "depende_de": 3,
-   "importado_por": 2
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

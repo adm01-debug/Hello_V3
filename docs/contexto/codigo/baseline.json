@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5852ddd84d9a68d912759423b6832fddda101a7d",
+  "commit": "15de51e67d9faebf744a76b96f2f02c0b96bf3d5",
   "branch": "main",
-  "data_commit": "2026-11-28T18:38:20-03:00",
+  "data_commit": "2026-11-28T18:50:26-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "15de51e",
+    "data": "2026-11-28",
+    "assunto": "feat: liga as acoes de triagem da analise de IA (#446)"
+   },
    {
     "sha": "5852ddd",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "b96c3d1",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump @tootallnate/once from 2.0.0 to 2.0.1 (#412)"
-   },
-   {
-    "sha": "1427ff6",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump form-data from 4.0.5 to 4.0.6 (#411)"
    }
   ],
-  "arquivos_mudados_7d": 1986,
+  "arquivos_mudados_7d": 1987,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 190
+    "mudancas": 191
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 190
+    "mudancas": 191
    },
    {
     "arquivo": "package-lock.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1894,
-  "arquivos_codigo": 1404,
-  "linhas_codigo": 187739,
+  "arquivos_total": 1895,
+  "arquivos_codigo": 1405,
+  "linhas_codigo": 187933,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 173,
   "migrations": 279,
   "cron_jobs": 15,
-  "testes": 485,
+  "testes": 486,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 123
@@ -483,8 +483,8 @@
    "linhas": 450
   },
   "src/components": {
-   "arquivos": 389,
-   "linhas": 46298
+   "arquivos": 390,
+   "linhas": 46492
   },
   "src/contexts": {
    "arquivos": 5,
@@ -573,6 +573,10 @@
    "linhas": 499
   },
   {
+   "arquivo": "src/components/ai/AICallAnalysis.tsx",
+   "linhas": 497
+  },
+  {
    "arquivo": "src/pages/Cadences.tsx",
    "linhas": 457
   },
@@ -623,10 +627,6 @@
   {
    "arquivo": "src/components/coaching/CoachingPanel.tsx",
    "linhas": 378
-  },
-  {
-   "arquivo": "src/components/ai/AICallAnalysis.tsx",
-   "linhas": 373
   },
   {
    "arquivo": "supabase/functions/ldap-sync/index.ts",

@@ -3851,8 +3851,9 @@
    "canais_realtime": [
     "scheduled-callbacks-changes"
    ],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/ai/AICallAnalysis.tsx",
     "src/components/callbacks/ScheduleCallbackDialog.tsx",
     "src/components/callbacks/ScheduledCallbacksList.tsx"
    ],

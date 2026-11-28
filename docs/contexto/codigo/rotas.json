@@ -742,24 +742,29 @@
     "useLiveInsights",
     "usePageTitle",
     "useRef",
+    "useScheduledCallbacks",
     "useState"
    ],
    "hooks_locais": [
     "useLiveInsights",
-    "usePageTitle"
+    "usePageTitle",
+    "useScheduledCallbacks"
    ],
    "tabelas": [
-    "live_sentiment_snapshots"
+    "live_sentiment_snapshots",
+    "scheduled_callbacks"
    ],
    "rpcs": [],
    "edges": [
     "analyze-call",
     "realtime-analysis"
    ],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "scheduled-callbacks-changes"
+   ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,

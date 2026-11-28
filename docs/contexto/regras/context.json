@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5852ddd84d9a68d912759423b6832fddda101a7d",
+  "sha": "15de51e67d9faebf744a76b96f2f02c0b96bf3d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 21:39 UTC",
-  "files_total": 1940,
-  "code_files": 1731,
-  "code_lines": 212402
+  "generated_at": "2026-11-28 21:53 UTC",
+  "files_total": 1941,
+  "code_files": 1732,
+  "code_lines": 212596
  },
  "version": "1.3.2",
- "facts_hash": "df61b70b7d490c80",
+ "facts_hash": "8e43ad667de83556",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -176,7 +176,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 689,
+   ".tsx": 690,
    ".ts": 679,
    ".sql": 326,
    ".mjs": 30,
@@ -29632,11 +29632,12 @@
     "file": "src/pages/AIAssistant.tsx",
     "component": "AIAssistant",
     "tables_transitive": [
-     "live_sentiment_snapshots"
+     "live_sentiment_snapshots",
+     "scheduled_callbacks"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 23
    },
    {
     "path": "",
@@ -33880,7 +33881,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 389,
+  "components_count": 390,
   "hooks": [
    {
     "name": "useContacts",
@@ -35097,8 +35098,8 @@
   },
   {
    "module": "src/components",
-   "files": 389,
-   "lines": 46298,
+   "files": 390,
+   "lines": 46492,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35258,6 +35259,7 @@
     "src/components/ai/AICallAnalysis.tsx",
     "src/components/ai/CallSimulation.tsx",
     "src/components/ai/LiveCallAnalysis.tsx",
+    "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
     "src/components/ai/live-call/InsightPanels.tsx",
     "src/components/ai/live-call/TranscriptPreview.tsx",
     "src/components/ai/live-call/types.tsx",
@@ -35301,8 +35303,7 @@
     "src/components/calls/SipConnectionStatus.tsx",
     "src/components/calls/TransferCallDialog.tsx",
     "src/components/calls/UnifiedSoftphone.tsx",
-    "src/components/calls/VoipQualityIndicator.tsx",
-    "src/components/calls/__tests__/ActiveCallBar.espera.test.tsx"
+    "src/components/calls/VoipQualityIndicator.tsx"
    ]
   },
   {
@@ -41459,6 +41460,11 @@
     "rules": "disabled=mode === "
    },
    {
+    "file": "src/components/ai/AICallAnalysis.tsx",
+    "field": "followup-quando",
+    "rules": "type=datetime-local"
+   },
+   {
     "file": "src/components/auth/PasskeyLogin.tsx",
     "field": "passkey-email",
     "rules": "type=email"
@@ -42469,7 +42475,15 @@
    },
    {
     "file": "src/components/ai/AICallAnalysis.tsx",
+    "msg": "Data do retorno inválida"
+   },
+   {
+    "file": "src/components/ai/AICallAnalysis.tsx",
     "msg": "Erro na análise"
+   },
+   {
+    "file": "src/components/ai/AICallAnalysis.tsx",
+    "msg": "Preencha nome, telefone e data do retorno"
    },
    {
     "file": "src/components/ai/AICallAnalysis.tsx",
@@ -59260,6 +59274,10 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/components/ai/AICallAnalysis.tsx",
+    "line": "const amanha = new Date(Date.now() + 24 * 60 * 60 * 1000);"
+   },
+   {
     "file": "src/components/callbacks/ScheduleCallbackDialog.tsx",
     "line": "date = addHours(new Date(), 1);"
    },
@@ -60534,6 +60552,22 @@
    {
     "file": "src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx",
     "name": "mostra o erro de leitura com opcao de tentar de novo"
+   },
+   {
+    "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+    "name": "AICallAnalysis — acoes de triagem (etapa 164)"
+   },
+   {
+    "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+    "name": "marcar como resolvido persiste o estado e desabilita o botao"
+   },
+   {
+    "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+    "name": "requer follow-up sem telefone nao cria retorno"
+   },
+   {
+    "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+    "name": "requer follow-up cria o retorno agendado com os dados preenchidos"
    },
    {
     "file": "src/components/auth/__tests__/PermissionGate.test.tsx",
@@ -95749,7 +95783,7 @@
   },
   "src/components/ai/AICallAnalysis.tsx": {
    "path": "src/components/ai/AICallAnalysis.tsx",
-   "lines": 373,
+   "lines": 497,
    "exports": [
     "function AICallAnalysis"
    ],
@@ -95758,8 +95792,16 @@
     "VITE_SUPABASE_URL"
    ],
    "errors": [
+    "Data do retorno inválida",
     "Erro na análise",
+    "Preencha nome, telefone e data do retorno",
     "Transcrição vazia"
+   ],
+   "html_constraints": [
+    {
+     "field": "followup-quando",
+     "rules": "type=datetime-local"
+    }
    ],
    "status_values": [
     {
@@ -95767,6 +95809,9 @@
      "value": "incoming",
      "kind": "escreve"
     }
+   ],
+   "temporal": [
+    "const amanha = new Date(Date.now() + 24 * 60 * 60 * 1000);"
    ]
   },
   "src/components/ai/CallSimulation.tsx": {
@@ -95781,6 +95826,17 @@
    "lines": 176,
    "exports": [
     "const LiveCallAnalysis"
+   ]
+  },
+  "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx": {
+   "path": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "AICallAnalysis — acoes de triagem (etapa 164)",
+    "marcar como resolvido persiste o estado e desabilita o botao",
+    "requer follow-up sem telefone nao cria retorno",
+    "requer follow-up cria o retorno agendado com os dados preenchidos"
    ]
   },
   "src/components/ai/live-call/InsightPanels.tsx": {
@@ -130215,10 +130271,21 @@
   }
  },
  "git": {
-  "sha": "5852ddd84d9a68d912759423b6832fddda101a7d",
+  "sha": "15de51e67d9faebf744a76b96f2f02c0b96bf3d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "15de51e",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: liga as acoes de triagem da analise de IA (#446)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/ai/AICallAnalysis.tsx",
+     "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx"
+    ]
+   },
    {
     "sha": "5852ddd",
     "date": "2026-11-28",
@@ -130521,15 +130588,6 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "2826071",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: etapas 001, 041 e 054 concluidas e 053 registrada como parcial (evidencia real) (#416)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -130552,6 +130610,14 @@
    [
     "supabase/tests/hold_time_from_events_rls_test.sql",
     2
+   ],
+   [
+    "src/components/ai/AICallAnalysis.tsx",
+    1
+   ],
+   [
+    "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/useCadences.coverage.test.tsx",
@@ -130603,14 +130669,6 @@
    ],
    [
     "src/pages/roles/RoleStatsCards.tsx",
-    1
-   ],
-   [
-    "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
-    1
-   ],
-   [
-    "src/pages/roles/types.ts",
     1
    ]
   ]

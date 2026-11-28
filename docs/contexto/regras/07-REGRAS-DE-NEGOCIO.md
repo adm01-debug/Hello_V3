@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5852ddd84d` · branch `main` · 2026-11-28 21:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15de51e67d` · branch `main` · 2026-11-28 21:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1490,6 +1490,7 @@ _nenhum item encontrado_
 | `max_channels` | max, type=number, max | `src/components/admin/voip/VoipTrunkFormDrawer.tsx` |
 | `priority` | type=number | `src/components/admin/voip/VoipTrunkFormDrawer.tsx` |
 | `webhook-secret-provider` | disabled=mode ===  | `src/components/admin/webhook-health/WebhookSecretsCard.tsx` |
+| `followup-quando` | type=datetime-local | `src/components/ai/AICallAnalysis.tsx` |
 | `passkey-email` | type=email | `src/components/auth/PasskeyLogin.tsx` |
 | `reauth-password` | type=password | `src/components/auth/ReauthDialog.tsx` |
 | `mfa-code` | max | `src/components/auth/ReauthDialog.tsx` |
@@ -2079,6 +2080,7 @@ _nenhum item encontrado_
 | `timeout: 180_000,` | `playwright.config.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/App.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/App.tsx` |
+| `const amanha = new Date(Date.now() + 24 * 60 * 60 * 1000);` | `src/components/ai/AICallAnalysis.tsx` |
 | `date = addHours(new Date(), 1);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `date = addHours(new Date(), 3);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `date = setMinutes(setHours(addDays(new Date(), 1), 10), 0);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
@@ -2414,7 +2416,9 @@ _nenhum item encontrado_
 | Falha ao atribuir trunk | `src/components/admin/extensions/BulkAssignTrunkDialog.tsx` |
 | ; import { Badge } from  | `src/components/admin/webhook-health/WebhookSecretsCard.tsx` |
 | O navegador bloqueou a cópia | `src/components/admin/webhook-health/WebhookSecretsCard.tsx` |
+| Data do retorno inválida | `src/components/ai/AICallAnalysis.tsx` |
 | Erro na análise | `src/components/ai/AICallAnalysis.tsx` |
+| Preencha nome, telefone e data do retorno | `src/components/ai/AICallAnalysis.tsx` |
 | Transcrição vazia | `src/components/ai/AICallAnalysis.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogFooter,   DialogHeader,   DialogTitle,   DialogTrigger, } from  | `src/components/auth/PasskeyManager.tsx` |
 | Senha comprometida detectada | `src/components/auth/PasswordStrength.tsx` |
@@ -2657,9 +2661,7 @@ _nenhum item encontrado_
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
 | Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
-| Qualidade da chamada degradando | `src/hooks/useQualityTrendAnalyzer.ts` |
-| Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| … +308 linhas — lista completa em `context.json` | |
+| … +310 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2710,7 +2712,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3869 testes em 431 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3873 testes em 432 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3014,7 +3016,7 @@ _nenhum item encontrado_
 | `supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts` | 5 | chatbot-respond: caminho feliz responde ao visitante e grava a mensagem · chatbot-respond: IA sem prazo devolve 503 sem gravar nada · chatbot-respond: 429 do provedor devolve 503 sem gravar nada · chatbot-respond: 500 do provedor devolve 503 sem gravar nada … |
 | `supabase/functions/notify-new-device/__tests__/index.test.ts` | 5 | notify-new-device: sem header Authorization devolve 401 · notify-new-device: header Authorization vazio tambem devolve 401 · notify-new-device: preflight OPTIONS responde com CORS da origem permitida · notify-new-device: HTML do aviso escapa todo valor vindo do corpo … |
 | `supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts` | 5 | notify-new-device: caminho feliz envia o e-mail e nao grava no banco · notify-new-device: timeout do Resend devolve 5xx sem gravar nada · notify-new-device: 429 do Resend devolve 5xx sem gravar nada · notify-new-device: 500 do Resend devolve 5xx sem gravar nada … |
-| … +131 linhas — lista completa em `context.json` | | |
+| … +132 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
