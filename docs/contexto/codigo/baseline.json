@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7b5d23212c2e13c397c1a2bc56e21705edd86682",
+  "commit": "629492ec271cd5b5f99b46a0a2341f3c521b2fd8",
   "branch": "main",
-  "data_commit": "2026-11-28T19:19:57-03:00",
+  "data_commit": "2026-11-28T19:20:05-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "629492e",
+    "data": "2026-11-28",
+    "assunto": "fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)"
+   },
    {
     "sha": "7b5d232",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "8cc251a",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump minimatch, sucrase, @typescript-eslint/eslint-plugin, @typescript-eslint/parser and typescript-eslint "
-   },
-   {
-    "sha": "75dedd1",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump vitest from 4.1.10 to 4.1.11 (#414)"
    }
   ],
   "arquivos_mudados_7d": 1992,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 295
+    "mudancas": 294
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 193
+    "mudancas": 194
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 193
+    "mudancas": 194
    },
    {
     "arquivo": "package-lock.json",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
@@ -294,6 +290,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/useCadences.ts",
     "mudancas": 6
    }
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1900,
   "arquivos_codigo": 1407,
-  "linhas_codigo": 188097,
+  "linhas_codigo": 188105,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -524,7 +524,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 25094
+   "linhas": 25102
   },
   "tailwind.config.ts": {
    "arquivos": 1,

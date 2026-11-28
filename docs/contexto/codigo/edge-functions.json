@@ -2592,7 +2592,7 @@
    "nome": "validate-geo",
    "entrada": "supabase/functions/validate-geo/index.ts",
    "arquivos": 2,
-   "linhas": 325,
+   "linhas": 333,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2605,6 +2605,7 @@
    ],
    "rpcs": [],
    "env": [
+    "IP_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -2612,7 +2613,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ip-api.com"
+    "pro.ip-api.com"
    ],
    "usa_shared": [
     "client-ip.ts",

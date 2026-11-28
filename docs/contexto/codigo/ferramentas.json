@@ -491,6 +491,7 @@
    "ELEVENLABS_AGENT_ID",
    "ELEVENLABS_API_KEY",
    "FROM_EMAIL",
+   "IP_API_KEY",
    "LDAP_ALLOW_SELF_SIGNED",
    "MS_CLIENT_ID",
    "MS_CLIENT_SECRET",
@@ -700,10 +701,6 @@
     "arquivos": 1
    },
    {
-    "host": "ip-api.com",
-    "arquivos": 1
-   },
-   {
     "host": "lalamove.app",
     "arquivos": 1
    },
@@ -725,6 +722,10 @@
    },
    {
     "host": "outro.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "pro.ip-api.com",
     "arquivos": 1
    },
    {
@@ -766,6 +767,7 @@
    "ELEVENLABS_AGENT_ID",
    "ELEVENLABS_API_KEY",
    "EMAIL_SERVICE_API_KEY",
+   "IP_API_KEY",
    "JWT_SECRET",
    "MS_CLIENT_ID",
    "MS_CLIENT_SECRET",
