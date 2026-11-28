@@ -46,6 +46,9 @@ jobs:
       - name: Guard • .env.example reflete o código
         run: node scripts/ci/check-env-example.mjs
 
+      - name: Guard • verify_jwt declarado em toda edge function (etapa 054)
+        run: node scripts/ci/check-verify-jwt.mjs
+
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
 
