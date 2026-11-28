@@ -343,9 +343,9 @@ describe('usePredictiveDialer', () => {
     await act(async () => {
       await result.current.completeCall('q1', 'callback');
     });
-    const atualizacao = ultimoUpdate ?? {};
-    expect(atualizacao).toBeDefined();
-    const minutos = (new Date(atualizacao.next_attempt_at).getTime() - antes) / 60000;
+    const quando = ultimoUpdate?.next_attempt_at;
+    expect(typeof quando).toBe('string');
+    const minutos = (new Date(quando as string).getTime() - antes) / 60000;
     expect(minutos).toBeGreaterThanOrEqual(29);
     expect(minutos).toBeLessThanOrEqual(31);
     expect(mockSupabase.from).toHaveBeenCalled();
