@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3f8e61c7aa2afeebbfa53b8bab772bf8a5b952a0",
+  "commit": "b9da9512cfd1da9bc42289dc34b93efb175632a8",
   "branch": "main",
-  "data_commit": "2026-11-28T17:59:11-03:00",
+  "data_commit": "2026-11-28T18:34:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b9da951",
+    "data": "2026-11-28",
+    "assunto": "docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)"
+   },
+   {
+    "sha": "e79d6e3",
+    "data": "2026-11-28",
+    "assunto": "chore: concluir etapa 160 — nenhum hook dormente a ligar ou remover (#442)"
+   },
+   {
+    "sha": "17ea145",
+    "data": "2026-11-28",
+    "assunto": "chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)"
+   },
    {
     "sha": "3f8e61c",
     "data": "2026-11-28",
@@ -116,24 +131,9 @@
     "sha": "73b4a99",
     "data": "2026-11-28",
     "assunto": "chore(deps): bump browserslist from 4.25.1 to 4.29.6 (#410)"
-   },
-   {
-    "sha": "d8aa79f",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump postcss from 8.5.6 to 8.5.34 (#409)"
-   },
-   {
-    "sha": "a733faf",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump nanoid from 3.3.11 to 3.3.20 (#404)"
-   },
-   {
-    "sha": "6005ae4",
-    "data": "2026-11-28",
-    "assunto": "chore(deps-dev): bump js-yaml from 4.1.1 to 4.3.2 (#403)"
    }
   ],
-  "arquivos_mudados_7d": 1985,
+  "arquivos_mudados_7d": 1986,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 186
+    "mudancas": 189
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 90
+    "mudancas": 89
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 186
+    "mudancas": 189
    },
    {
     "arquivo": "package-lock.json",
@@ -207,11 +207,15 @@
    },
    {
     "arquivo": "docs/estado/funcionalidades-planejadas.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -219,10 +223,6 @@
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/agentes/banco.md",
     "mudancas": 10
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1893,
+  "arquivos_total": 1894,
   "arquivos_codigo": 1404,
   "linhas_codigo": 187739,
   "rotas": 108,
@@ -324,7 +324,7 @@
   "tabelas": 173,
   "migrations": 279,
   "cron_jobs": 15,
-  "testes": 484,
+  "testes": 485,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 123

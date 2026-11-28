@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)",
+   "chore: concluir etapa 160 — nenhum hook dormente a ligar ou remover (#442)",
+   "chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)",
    "chore: registrar 025 e 030 concluidas no progresso (#428)",
-   "fix: recupera a assinatura HMAC do whatsapp-inbound da PR #422 (etapa 013) (#438)",
-   "feat: traduzir resumo da chamada pela edge translate-summary (etapa 161) (#439)",
-   "fix: tempo de espera dos eventos entra na main com os triggers já em producao (etapa 069) (#437)",
-   "chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)"
+   "fix: recupera a assinatura HMAC do whatsapp-inbound da PR #422 (etapa 013) (#438)"
   ]
  },
  "pr_template": null,

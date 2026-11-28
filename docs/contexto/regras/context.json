@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3f8e61c7aa2afeebbfa53b8bab772bf8a5b952a0",
+  "sha": "b9da9512cfd1da9bc42289dc34b93efb175632a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 21:12 UTC",
-  "files_total": 1939,
-  "code_files": 1730,
-  "code_lines": 212380
+  "generated_at": "2026-11-28 21:36 UTC",
+  "files_total": 1940,
+  "code_files": 1731,
+  "code_lines": 212402
  },
  "version": "1.3.2",
- "facts_hash": "898a0804a59f601f",
+ "facts_hash": "3c5bbe2801c7c85c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 689,
    ".ts": 679,
-   ".sql": 325,
+   ".sql": 326,
    ".mjs": 30,
    ".py": 5,
    ".js": 2
@@ -26823,6 +26823,7 @@
    "supabase/tests/cron_watchdog_rls_test.sql",
    "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
    "supabase/tests/dnc_removal_audit_rls_test.sql",
+   "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
    "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -36408,8 +36409,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 44,
-   "lines": 6392,
+   "files": 45,
+   "lines": 6414,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36429,6 +36430,7 @@
     "supabase/tests/cron_watchdog_rls_test.sql",
     "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
     "supabase/tests/dnc_removal_audit_rls_test.sql",
+    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
     "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -129818,6 +129820,11 @@
     "'complaint', 'editado no gate', (now() + interval '30 days')::text, v_id);"
    ]
   },
+  "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql": {
+   "path": "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+   "lines": 22,
+   "is_test": true
+  },
   "supabase/tests/geo_tables_retroativo_rls_test.sql": {
    "path": "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "lines": 247,
@@ -130185,10 +130192,39 @@
   }
  },
  "git": {
-  "sha": "3f8e61c7aa2afeebbfa53b8bab772bf8a5b952a0",
+  "sha": "b9da9512cfd1da9bc42289dc34b93efb175632a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "b9da951",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "e79d6e3",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: concluir etapa 160 — nenhum hook dormente a ligar ou remover (#442)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "17ea145",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "3f8e61c",
     "date": "2026-11-28",
@@ -130471,53 +130507,32 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "c8eedfd",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: auditoria de dependencias reprova quando a contagem de vulnerabilidades sobe (etapa 041) (#400)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/audit-baseline.json",
-     "scripts/check-audit-baseline.mjs"
-    ]
-   },
-   {
-    "sha": "7bc82cd",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: configurar Dependabot para npm e github-actions (etapa 001) (#391)",
-    "files": [
-     ".github/dependabot.yml"
-    ]
-   },
-   {
-    "sha": "0c95deb",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump ws from 8.19.0 to 8.23.1 (#402)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    14
    ],
    [
     "package-lock.json",
-    11
+    10
    ],
    [
     "package.json",
     4
    ],
    [
+    "docs/agentes/banco.md",
+    2
+   ],
+   [
     "supabase/tests/hold_time_from_events_rls_test.sql",
     2
+   ],
+   [
+    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+    1
    ],
    [
     "supabase/functions/_shared/validator.ts",
@@ -130548,10 +130563,6 @@
     1
    ],
    [
-    "docs/agentes/banco.md",
-    1
-   ],
-   [
     "src/pages/Permissions.tsx",
     1
    ],
@@ -130577,10 +130588,6 @@
    ],
    [
     "src/components/dialer/PredictiveDialerPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
     1
    ]
   ]
