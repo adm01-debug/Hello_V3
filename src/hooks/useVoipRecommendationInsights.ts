@@ -16,7 +16,13 @@ export interface VoipRecommendationInsights {
   topProblematic: Array<{ category: string; unresolved: number; severity: string }>;
   pendingSnoozed: number;
   heatmap: Array<{ dow: number; hour: number; count: number }>;
-  totals: { applied: number; autoApplied: number; snoozed: number; dismissed: number };
+  totals: {
+    applied: number;
+    autoApplied: number;
+    suggested: number;
+    snoozed: number;
+    dismissed: number;
+  };
   requestId: string;
 }
 

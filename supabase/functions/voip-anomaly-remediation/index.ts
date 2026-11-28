@@ -201,9 +201,12 @@ Deno.serve(async (req) => {
       );
     }
 
-    const composedNotes = `[${idemKey}] auto-remediação | ${plan.description}${
-      notes ? ` | ${notes}` : ''
-    }`;
+    // Etapa 177: este handler calcula o plano mas nunca o executa (não há chamada a
+    // voip-trunks-manage nem escrita em voip_trunks). Gravar 'auto_applied' fazia o painel
+    // afirmar remediação que não aconteceu. O resultado honesto é 'suggested'.
+    const composedNotes = `[${idemKey}] sugestão de remediação (não executada) | ${
+      plan.description
+    }${notes ? ` | ${notes}` : ''}`;
 
     const { data: inserted, error: insertErr } = await supabase
       .from('voip_recommendation_actions')
@@ -213,7 +216,7 @@ Deno.serve(async (req) => {
         category: plan.category,
         severity: plan.severity,
         action_type: plan.action_type,
-        outcome: 'auto_applied',
+        outcome: 'suggested',
         notes: composedNotes,
       })
       .select('id, applied_at')
@@ -231,7 +234,8 @@ Deno.serve(async (req) => {
 
     return new Response(
       JSON.stringify({
-        applied: true,
+        applied: false,
+        suggestion: true,
         action_id: inserted.id,
         applied_at: inserted.applied_at,
         plan,

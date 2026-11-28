@@ -6,7 +6,7 @@ import { logger } from '@/lib/logger';
 const log = logger.create('useVoipRecommendationHistory');
 
 export type HistoryPeriod = 'day' | 'week' | 'month';
-export type HistoryOutcome = 'applied' | 'snoozed' | 'dismissed' | 'auto_applied';
+export type HistoryOutcome = 'applied' | 'snoozed' | 'dismissed' | 'auto_applied' | 'suggested';
 
 export interface VoipRecommendationActionItem {
   id: string;

@@ -86,8 +86,10 @@ Deno.serve(async (req) => {
 
     const criticalAlerts = alerts.filter(a => a.alert_type === 'poor' || a.alert_type === 'offline').length;
     const appliedActions = actions.filter(a => a.outcome === 'applied' || a.outcome === 'auto_applied').length;
-    const effectivenessPct = actions.length
-      ? Number(((appliedActions / actions.length) * 100).toFixed(1))
+    // Etapa 177: 'suggested' é a IA propondo, nada foi executado — não entra no KPI de efetividade.
+    const suggestedActions = actions.filter(a => a.outcome === 'suggested').length;
+    const effectivenessPct = actions.length - suggestedActions > 0
+      ? Number(((appliedActions / (actions.length - suggestedActions)) * 100).toFixed(1))
       : null;
 
     const catMap = new Map<string, number>();
