@@ -22,7 +22,7 @@ declare
   v_campaign uuid;
   v_uid uuid;
   v_n int := 8;
-  v_jobs text[] := '{}';
+  v_jobs bigint[] := '{}';
   v_total int;
   v_reivindicados int;
   v_distintos int;
@@ -60,7 +60,7 @@ begin
   for i in 1..200 loop
     select count(*) into v_ok
       from cron.job_run_details d
-     where d.jobid = any (v_jobs::bigint[])
+     where d.jobid = any (v_jobs)
        and d.status = 'succeeded';
     exit when v_ok >= v_n;
     perform pg_sleep(0.2);
