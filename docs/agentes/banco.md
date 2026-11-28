@@ -341,3 +341,34 @@ e testável em transação revertida.
 Gates: `supabase/tests/cadence_tick_rls_test.sql` (S1–S8, `begin`/`rollback`) e
 `supabase/tests/probe_085_cadence_motor_rls_test.sql` (sonda read-only, não afirma nada).
 
+## Decisao: o papel `viewer` (etapa 091, 2026-11-28)
+
+Medido em producao com `supabase/tests/probe_091_viewer_rls_test.sql` (run
+`46184252096` do `migrations.yml`, modo=verificar, read-only):
+
+| Medicao | Resultado |
+| --- | --- |
+| Papeis ativos em `user_roles` | `admin` 4, `supervisor` 1 — **nenhum `agent` e nenhum `viewer`** |
+| Usuarios com `viewer` ativo | 0 |
+| Usuarios cujo unico papel ativo e `viewer` | 0 |
+| Policies com `viewer` no `USING`/`WITH CHECK` | 0 — as 2 linhas que casam com `%viewer%` sao `viewer_id`/`viewer_type` de `kb_article_views`, outro sentido de "viewer" |
+| Funcoes `public` que mencionam `viewer` | 0 |
+
+**Decisao: caminho (b) — o papel nao existe na pratica.** Nenhuma pessoa esta
+cadastrada como `viewer`, nenhuma policy o distingue de `agent`, e oferece-lo na
+tela de permissoes promete uma restricao que o banco nao aplica: quem for
+marcado como "somente visualizacao" hoje escreve igual a um agente.
+
+O que muda no codigo desta etapa:
+
+1. `app_role` continua com os quatro valores. **Remover valor de enum no
+   Postgres exige recriar o tipo e reescrever todas as colunas/policies que o
+   usam** — risco alto de regressao por um papel que ninguem tem. O valor `viewer`
+   fica como legado aceito no banco, nunca atribuido pela interface.
+2. A interface deixa de **oferecer** `viewer` na atribuicao de papel
+   (`src/pages/admin/Permissions.tsx` e os mapas de rotulo), que e onde a
+   promessa falsa nasce.
+3. Se um dia o negocio precisar de "somente leitura", a etapa certa e implementar
+   a semantica no banco (policies de escrita excluindo o papel) **antes** de
+   oferecer o papel na tela — o inverso do que existia.
+
