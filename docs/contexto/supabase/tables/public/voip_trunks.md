@@ -21,7 +21,7 @@
 | 3 | `provider` | `voip_provider` | não | `'generic'::voip_provider` |  |  |
 | 4 | `sip_server` | `text` | não |  |  |  |
 | 5 | `sip_username` | `text` | não |  |  |  |
-| 6 | `sip_password_encrypted` | `text` | não |  |  |  |
+| 6 | `sip_password_encrypted` | `text` | não |  |  | LEGADO (etapa 020): XOR base64 com service_role como chave. Não gravar mais; a etapa 022 remove a coluna. |
 | 7 | `sip_realm` | `text` | sim |  |  |  |
 | 8 | `transport` | `text` | não | `'wss'::text` |  |  |
 | 9 | `max_channels` | `integer` | não | `10` |  |  |
@@ -39,6 +39,7 @@
 | 21 | `last_failover_at` | `timestamp with time zone` | sim |  |  |  |
 | 22 | `failover_reason` | `text` | sim |  |  |  |
 | 23 | `cost_per_minute_cents` | `integer` | não | `15` |  |  |
+| 24 | `vault_secret_name` | `text` | sim |  |  | Nome do segredo em vault.secrets que guarda a senha SIP (etapa 020). Nulo = senha só no formato XOR antigo. |
 
 
 ## Constraints

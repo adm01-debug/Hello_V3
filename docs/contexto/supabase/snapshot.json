@@ -23410,7 +23410,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "LEGADO (etapa 020): XOR base64 com service_role como chave. Não gravar mais; a etapa 022 remove a coluna.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -23642,6 +23642,19 @@
         "schema": "public",
         "table": "voip_trunks",
         "type": "integer"
+      },
+      {
+        "comment": "Nome do segredo em vault.secrets que guarda a senha SIP (etapa 020). Nulo = senha só no formato XOR antigo.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vault_secret_name",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "voip_trunks",
+        "type": "text"
       },
       {
         "comment": null,
@@ -32597,6 +32610,40 @@
       {
         "args": "",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.voip_trunk_secret_delete",
+            "public.voip_trunk_secret_read",
+            "public.voip_trunk_secret_upsert"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5d4aa9ab9d51c964",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "assert_voip_trunk_admin",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [
             {
               "file": "supabase/migrations/20260723125329_cfbefc57-81be-44d7-a62b-adf192232b7a.sql",
@@ -36078,8 +36125,8 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261123030000_hold_time_from_events.sql",
-              "hits": 1
+              "file": "supabase/migrations/20261128170000_hold_time_from_events.sql",
+              "hits": 3
             }
           ],
           "code_total_files": 1,
@@ -37158,6 +37205,96 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, vault, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b409878ab737396a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "voip_trunk_secret_delete",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, vault, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "9d8434a0737d8774",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "voip_trunk_secret_read",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text, p_valor text, p_descricao text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, vault, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "4dbefefb038d1916",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "voip_trunk_secret_upsert",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       }

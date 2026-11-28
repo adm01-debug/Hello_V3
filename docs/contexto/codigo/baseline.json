@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b414650432b3848c167023e632ea6d076ec188b2",
+  "commit": "3f8e61c7aa2afeebbfa53b8bab772bf8a5b952a0",
   "branch": "main",
-  "data_commit": "2026-11-28T17:57:54-03:00",
+  "data_commit": "2026-11-28T17:59:11-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3f8e61c",
+    "data": "2026-11-28",
+    "assunto": "chore: registrar 025 e 030 concluidas no progresso (#428)"
+   },
    {
     "sha": "b414650",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "6005ae4",
     "data": "2026-11-28",
     "assunto": "chore(deps-dev): bump js-yaml from 4.1.1 to 4.3.2 (#403)"
-   },
-   {
-    "sha": "2826071",
-    "data": "2026-11-28",
-    "assunto": "docs: etapas 001, 041 e 054 concluidas e 053 registrada como parcial (evidencia real) (#416)"
    }
   ],
   "arquivos_mudados_7d": 1985,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 185
+    "mudancas": 186
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 185
+    "mudancas": 186
    },
    {
     "arquivo": "package-lock.json",

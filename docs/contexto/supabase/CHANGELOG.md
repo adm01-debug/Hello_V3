@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-28 21:13 UTC
+
+- **colunas** adicionado (1): `public.voip_trunks.vault_secret_name`
+- **colunas** alterado (1): `public.voip_trunks.sip_password_encrypted`
+- **functions** adicionado (4): `public.assert_voip_trunk_admin()`, `public.voip_trunk_secret_delete(p_nome text)`, `public.voip_trunk_secret_read(p_nome text)`, `public.voip_trunk_secret_upsert(p_nome text, p_valor text, p_descricao text)`
+- **functions** alterado (1): `public.recalc_hold_time_from_events()`
+
 ## 2026-11-28 17:11 UTC
 
 - **cron jobs** adicionado (2): `67:crm-sync-queue`, `68:cadence-tick`

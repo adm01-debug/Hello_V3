@@ -168,7 +168,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.voip_recommendation_actions](tables/public/voip_recommendation_actions.md) | table | sim | 3 | 10 | não |  |
 | [public.voip_trunk_health_checks](tables/public/voip_trunk_health_checks.md) | table | sim | 2 | 7 | não |  |
 | [public.voip_trunk_usage_metrics](tables/public/voip_trunk_usage_metrics.md) | table | sim | 4 | 11 | não |  |
-| [public.voip_trunks](tables/public/voip_trunks.md) | table | sim | 5 | 23 | não |  |
+| [public.voip_trunks](tables/public/voip_trunks.md) | table | sim | 5 | 24 | não |  |
 | [public.webauthn_challenges](tables/public/webauthn_challenges.md) | table | sim | 5 | 6 | não |  |
 | [public.webhook_flush_metrics](tables/public/webhook_flush_metrics.md) | table | sim | 2 | 10 | não |  |
 | [public.webhook_secrets](tables/public/webhook_secrets.md) | table | sim | 1 | 5 | não |  |
