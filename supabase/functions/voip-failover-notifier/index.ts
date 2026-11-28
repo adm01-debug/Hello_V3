@@ -4,23 +4,29 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { VoipFailoverNotifierBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { requireCronToken } from "../_shared/auth.ts";
 
 export const handler = async (req: Request): Promise<Response> => {
   const cors = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
   try {
-    const authHeader = req.headers.get("Authorization") ?? "";
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const authHeader = req.headers.get("Authorization") ?? "";
 
     // Endpoint interno: usa service_role e grava notificacao para terceiros.
     // Sem esta checagem qualquer anonimo poderia injetar notificacoes nos agentes.
-    const expected = `Bearer ${supabaseKey}`;
-    if (authHeader !== expected) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401, headers: { ...cors, "Content-Type": "application/json" }
-      });
+    // Aceita duas provas: o token dedicado VOIP_FAILOVER_CRON_TOKEN (comparacao em
+    // tempo constante) ou o service_role como bearer (uso legado do cron).
+    const porToken = await requireCronToken(req, "VOIP_FAILOVER_CRON_TOKEN");
+    if (porToken !== true) {
+      const expected = `Bearer ${supabaseKey}`;
+      if (authHeader !== expected) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401, headers: { ...cors, "Content-Type": "application/json" }
+        });
+      }
     }
 
     const supabase = createClient(supabaseUrl, supabaseKey);

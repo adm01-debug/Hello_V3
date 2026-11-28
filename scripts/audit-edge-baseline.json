@@ -1,17 +1,6 @@
 {
-  "generated_at": "2026-11-22T12:59:12.490Z",
+  "generated_at": "2026-11-29T04:00:00Z",
   "keys": [
-    "R3-auth|supabase/functions/auto-scorecard/index.ts",
-    "R3-auth|supabase/functions/chatbot-respond/index.ts",
-    "R3-auth|supabase/functions/cleanup-lock-conflicts/index.ts",
-    "R3-auth|supabase/functions/email-inbound/index.ts",
-    "R3-auth|supabase/functions/embed-kb-article/index.ts",
-    "R3-auth|supabase/functions/generate-coaching-track/index.ts",
-    "R3-auth|supabase/functions/health-check/index.ts",
-    "R3-auth|supabase/functions/rls-audit/index.ts",
-    "R3-auth|supabase/functions/search-calls/index.ts",
-    "R3-auth|supabase/functions/voip-failover-notifier/index.ts",
-    "R3-auth|supabase/functions/webauthn-authenticate/index.ts",
     "R4-cors|supabase/functions/compute-adherence/index.ts",
     "R4-cors|supabase/functions/compute-deal-health/index.ts",
     "R4-cors|supabase/functions/forecast-call-volume/index.ts",

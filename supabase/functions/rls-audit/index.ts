@@ -1,8 +1,11 @@
 // RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor.
+// Usa service_role so depois de identificar o usuario; o probe por tabela roda como anon
+// (com a anon key) para enxergar o que um visitante anonimo enxergaria.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { requireRole } from "../_shared/auth.ts";
 
 const TABELAS_CRITICAS = [
   "call_control_audit_logs",
@@ -20,27 +23,16 @@ serve(async (req) => {
       headers: { ...cors, "Content-Type": "application/json" },
     });
 
-  const authHeader = req.headers.get("Authorization");
-  if (!authHeader) return json({ error: "Nao autorizado" }, 401);
+  // O helper devolve 401/403 ja com CORS quando o chamador nao e admin/supervisor ativo.
+  const acesso = await requireRole(req, ["admin", "supervisor"]);
+  if (acesso instanceof Response) return acesso;
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const comoUsuario = createClient(supabaseUrl, anonKey, {
-    global: { headers: { Authorization: authHeader } },
-  });
-  const admin = createClient(supabaseUrl, serviceKey);
 
   try {
-    const { data: { user }, error: authError } = await comoUsuario.auth
-      .getUser();
-    if (authError || !user) return json({ error: "Nao autorizado" }, 401);
-
-    const { data: roles } = await admin.from("user_roles").select("role")
-      .eq("user_id", user.id).in("role", ["admin", "supervisor"]).eq("is_active", true);
-    if (!roles || roles.length === 0) {
-      return json({ error: "Acesso negado" }, 403);
-    }
+    const admin = createClient(supabaseUrl, serviceKey);
 
     // check_rls_enabled(table_name text) RETURNS boolean — RPC publico que ja existia no banco.
     // Antes o resultado deste RPC era descartado e o codigo caia em

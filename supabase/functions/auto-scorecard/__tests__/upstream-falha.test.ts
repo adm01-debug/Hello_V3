@@ -34,7 +34,7 @@ const tabelas = {
 function pedido(): Request {
   return new Request(URL_FN, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Authorization: "Bearer jwt-de-teste" },
     body: JSON.stringify({ call_session_id: SESSAO }),
   });
 }
@@ -106,4 +106,29 @@ Deno.test("auto-scorecard: corpo invalido do provedor devolve 5xx sem gravar nad
   const { resp, registro } = await chamaComIa({ tipo: "corpo-invalido" });
   assert(resp.status >= 500 && resp.status < 600, `esperava 5xx, veio ${resp.status}`);
   assertEquals(escritasDeNegocio(registro).length, 0, "nao pode gravar pela metade");
+});
+// Etapa 044 — a funcao roda com service_role: chamador sem token e sem usuario e recusado.
+Deno.test("auto-scorecard: sem token de cron e sem usuario logado devolve 401", async () => {
+  const { r } = await comBackendFalso({ tabelas, insercoes }, async () => {
+    const resp = await handler(
+      new Request(URL_FN, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ call_session_id: SESSAO }),
+      }),
+    );
+    return { r: resp };
+  });
+  assertEquals(r.status, 401);
+});
+
+Deno.test("auto-scorecard: token de cron errado nao e aceito como prova de chamador", async () => {
+  Deno.env.set("AUTO_SCORECARD_CRON_TOKEN", "token-certo");
+  const { requireCronToken } = await import("../../_shared/auth.ts");
+  const recusado = await requireCronToken(
+    new Request(URL_FN, { headers: { Authorization: "Bearer token-errado" } }),
+    "AUTO_SCORECARD_CRON_TOKEN",
+  );
+  Deno.env.delete("AUTO_SCORECARD_CRON_TOKEN");
+  assertEquals(recusado instanceof Response, true, "token errado nao passa como cron");
 });
