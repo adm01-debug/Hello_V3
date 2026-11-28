@@ -273,7 +273,11 @@ jobs:
           fi
           for t in "${testes[@]}"; do
             echo "::group::${t}"
-            psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f "$t"
+            # etapa224.dsn: sondas de concorrencia (etapa 224) abrem conexoes
+            # proprias via dblink; o DSN vem da sessao, nunca do arquivo.
+            psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 \
+              -c "select set_config('etapa224.dsn', '$SUPABASE_DB_URL', false)" >/dev/null \
+              -f "$t"
             echo "::endgroup::"
           done
           echo "todos os testes de RLS passaram"

@@ -50,12 +50,12 @@ begin
 
   raise notice 'ETAPA_224 fila=% campanha=%', v_n, v_campaign;
 
-  -- DSN do vault (ja mantido pelo trigger enforce_optimistic_lock): conexao
-  -- autenticada sem senha no codigo. O dblink abre uma conexao de verdade.
-  select decrypted_secret into v_dsn
-    from vault.decrypted_secrets where name = 'optimistic_lock_dblink_dsn' limit 1;
+  -- Conexao autenticada: a propria URL da sessao, injetada por psql antes do
+  -- bloco (`-c "select set_config('etapa224.dsn', :'conninfo', false)"`).
+  -- Nunca fica escrita no arquivo.
+  v_dsn := current_setting('etapa224.dsn', true);
   if v_dsn is null or v_dsn = '' then
-    raise exception 'FALHA 0: DSN de dblink ausente no vault: sem conexao paralela o teste nao prova atomicidade';
+    raise exception 'FALHA 0: DSN da sessao ausente (etapa224.dsn): sem conexao paralela o teste nao prova atomicidade';
   end if;
 
   for i in 1..v_n loop
