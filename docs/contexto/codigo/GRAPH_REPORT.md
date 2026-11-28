@@ -1,17 +1,17 @@
 # Graph Report - Hello_V3  (2026-11-28)
 
 ## Corpus Check
-- 1914 files · ~1,126,909 words
+- 1914 files · ~1,126,904 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 4, .lock 3, .example 1)
 
 ## Summary
-- 10810 nodes · 28329 edges · 874 communities (501 shown, 373 thin omitted)
+- 10810 nodes · 28330 edges · 874 communities (501 shown, 373 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1872 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5fbfe77b`
+- Built from commit: `051c711a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2738,8 +2738,8 @@ Cohesion: 0.67
 Nodes (3): auth.users, public.call_scorecards, public.coaching_assignments
 
 ## Knowledge Gaps
-- **3326 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+3321 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4564 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3325 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+3320 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4562 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **373 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -2754,7 +2754,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Auditoria de testes` and `Núcleo de utilidades e observabilidade`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _3326 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _3325 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `client.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.012708910537134686 - nodes in this community are weakly interconnected._
 - **Should `vitest` be split into smaller, more focused modules?**

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5fbfe77ba353eb7e60353aaec1c45ff600e342c6",
+  "commit": "051c711a346be66319650b1a59c6dc393ef1e7ec",
   "branch": "main",
-  "data_commit": "2026-11-28T15:40:04-03:00",
+  "data_commit": "2026-11-28T16:06:22-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "051c711",
+    "data": "2026-11-28",
+    "assunto": "fix: zerar os 7 erros de lint que o bump do typescript-eslint expos na main (#423)"
+   },
    {
     "sha": "5fbfe77",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "d2943ac",
     "data": "2026-11-28",
     "assunto": "chore(deps-dev): bump brace-expansion from 2.1.2 to 2.1.8 (#395)"
-   },
-   {
-    "sha": "38ec1e8",
-    "data": "2026-11-28",
-    "assunto": "chore: remover a sonda __ping-deploy (#387)"
    }
   ],
   "arquivos_mudados_7d": 1976,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 290
+    "mudancas": 293
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 61
+    "mudancas": 63
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/funcionalidades-planejadas.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -246,6 +246,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 8
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
     "mudancas": 7
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1885,
   "arquivos_codigo": 1399,
-  "linhas_codigo": 186954,
+  "linhas_codigo": 186956,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -496,7 +496,7 @@
   },
   "src/hooks": {
    "arquivos": 360,
-   "linhas": 46419
+   "linhas": 46420
   },
   "src/integrations": {
    "arquivos": 3,
@@ -528,7 +528,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 232
+   "linhas": 233
   },
   "tests/e2e": {
    "arquivos": 9,
