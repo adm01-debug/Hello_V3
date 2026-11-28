@@ -20,14 +20,20 @@
 
 \set ON_ERROR_STOP on
 
-select :'conninfo' as dsn \gset
-
 begin;
+
+-- A GUC e definida em nivel de sessao (is_local = false) para sobreviver ao
+-- `begin` e chegar ao bloco.
+select set_config('etapa224.dsn', :'conninfo', false);
 
 do $$
 declare
   v_campaign uuid;
   v_uid uuid;
+  -- DSN passa por fora do bloco: `:'conninfo'` nao interpola dentro de $$ (o
+  -- delimitador desliga o psql), entao o bloco recebe o texto por uma GUC
+  -- definida ANTES dele.
+  v_dsn text := current_setting('etapa224.dsn', true);
   v_n int := 8;
   v_total int;
   v_reivindicados int;
@@ -63,14 +69,6 @@ begin
   perform dblink_disconnect('etapa224_seed');
 
   raise notice 'ETAPA_224 fila=% campanha=%', v_n, v_campaign;
-
-  -- Conexao autenticada: a propria URL da sessao, injetada por psql antes do
-  -- variavel psql (-v conninfo do workflow).
-  -- Nunca fica escrita no arquivo.
-  v_dsn := :dsn;
-  if v_dsn is null or v_dsn = '' then
-    raise exception 'FALHA 0: DSN da sessao ausente (etapa224.dsn): sem conexao paralela o teste nao prova atomicidade';
-  end if;
 
   for i in 1..v_n loop
     perform dblink_connect('etapa224_' || i, v_dsn);
