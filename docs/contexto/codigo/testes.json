@@ -2820,11 +2820,11 @@
   {
    "arquivo": "src/lib/__tests__/tracing.coverage.test.ts",
    "tipo": "unit",
-   "linhas": 112,
+   "linhas": 144,
    "testa": [
     "src/lib/tracing.ts"
    ],
-   "casos": 10
+   "casos": 14
   },
   {
    "arquivo": "src/lib/__tests__/utilities-comprehensive.test.ts",

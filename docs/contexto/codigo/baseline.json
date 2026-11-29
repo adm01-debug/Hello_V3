@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d8532ab504e4ec1df31ff4338e683391f26d4636",
+  "commit": "fefa88d14f725e7f31d1036e5afd1a9d09a52085",
   "branch": "main",
-  "data_commit": "2026-11-28T19:41:47-03:00",
+  "data_commit": "2026-11-28T21:12:59-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "fefa88d",
+    "data": "2026-11-28",
+    "assunto": "fix: correlacao sempre presente entre tela, edge e log (#455)"
+   },
+   {
+    "sha": "3a4ef72",
+    "data": "2026-11-28",
+    "assunto": "docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)"
+   },
    {
     "sha": "d8532ab",
     "data": "2026-11-28",
@@ -121,16 +131,6 @@
     "sha": "4439619",
     "data": "2026-11-28",
     "assunto": "chore: registrar etapas 013 e 014 como parciais no progresso (#424)"
-   },
-   {
-    "sha": "051c711",
-    "data": "2026-11-28",
-    "assunto": "fix: zerar os 7 erros de lint que o bump do typescript-eslint expos na main (#423)"
-   },
-   {
-    "sha": "5fbfe77",
-    "data": "2026-11-28",
-    "assunto": "chore(deps): bump actions/download-artifact from 7.0.0 to 8.0.2 (#405)"
    }
   ],
   "arquivos_mudados_7d": 1996,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 195
+    "mudancas": 196
    },
    {
     "pasta": "src/components/calls",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 85
+    "mudancas": 86
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,15 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 195
+    "mudancas": 196
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 22
-   },
-   {
-    "arquivo": "docs/estado/funcionalidades-planejadas.md",
-    "mudancas": 13
    },
    {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
@@ -215,6 +211,10 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "docs/estado/funcionalidades-planejadas.md",
     "mudancas": 11
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1904,
   "arquivos_codigo": 1409,
-  "linhas_codigo": 188264,
+  "linhas_codigo": 188312,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -508,7 +508,7 @@
   },
   "src/lib": {
    "arquivos": 189,
-   "linhas": 22503
+   "linhas": 22547
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -528,7 +528,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 25102
+   "linhas": 25106
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -2748,6 +2748,7 @@
     "TRACE_HEADER_NAME",
     "TRACE_OPERATION_HEADER_NAME",
     "endTrace",
+    "ensureCorrelationId",
     "extractTraceIdFromHeaders",
     "getTraceId",
     "getTraceOperation",
@@ -2756,7 +2757,7 @@
     "withTrace"
    ],
    "export_default": null,
-   "linhas": 106,
+   "linhas": 118,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

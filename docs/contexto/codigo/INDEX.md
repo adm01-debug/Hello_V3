@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d8532ab504e4ec1df31ff4338e683391f26d4636` (2026-11-28T19:41:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fefa88d14f725e7f31d1036e5afd1a9d09a52085` (2026-11-28T21:12:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1904 |
 | arquivos_codigo | 1409 |
-| linhas_codigo | 188264 |
+| linhas_codigo | 188312 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -378,17 +378,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10882 nós · 28525 arestas · 875 comunidades · grafo do commit `d8532ab5`
-- comunidades maiores: lucide-react (321), @tanstack/react-query (204), utils.ts (190), vitest (189), protectedRoutes.tsx (172), sonner (162), react (157), client.ts (143), 5. Em uso por rota (135), getCorrelationId (132), cn (129), badge.tsx (125)
+- 10883 nós · 28535 arestas · 893 comunidades · grafo do commit `fefa88d1`
+- comunidades maiores: lucide-react (330), client.ts (232), vitest (204), react (192), 5. Em uso por rota (178), badge.tsx (177), utils.ts (154), buildCorsHeaders (145), @tanstack/react-query (122), useAuthContext (120), cn (112), UnifiedSoftphone.tsx (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (195)
+- docs/qa/05-PROGRESSO.md (196)
 - package-lock.json (22)
-- docs/estado/funcionalidades-planejadas.md (13)
 - src/hooks/useMultiChannelCall.ts (12)
 - docs/agentes/banco.md (11)
+- docs/estado/funcionalidades-planejadas.md (11)
 - src/components/calls/UnifiedSoftphone.tsx (11)
 - .github/workflows/migrations.yml (10)
 - package.json (10)
@@ -440,6 +440,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `fefa88d` fix: correlacao sempre presente entre tela, edge e log (#455)
+- 2026-11-28 `3a4ef72` docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)
 - 2026-11-28 `d8532ab` feat: valida a transicao de status da conversa (etapa 124) (#453)
 - 2026-11-28 `f5da45a` chore: sonda os volumes das listas longas
 - 2026-11-28 `629492e` fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)
@@ -453,8 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `3f8e61c` chore: registrar 025 e 030 concluidas no progresso (#428)
 - 2026-11-28 `b414650` fix: recupera a assinatura HMAC do whatsapp-inbound da PR #422 (etapa 013) (#438)
 - 2026-11-28 `6e2f4c7` feat: traduzir resumo da chamada pela edge translate-summary (etapa 161) (#439)
-- 2026-11-28 `7af904e` fix: tempo de espera dos eventos entra na main com os triggers já em producao (etapa 069) (#437)
-- 2026-11-28 `db3eef4` chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

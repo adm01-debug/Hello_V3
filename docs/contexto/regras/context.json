@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d8532ab504e4ec1df31ff4338e683391f26d4636",
+  "sha": "fefa88d14f725e7f31d1036e5afd1a9d09a52085",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-28 22:42 UTC",
+  "generated_at": "2026-11-29 00:16 UTC",
   "files_total": 1950,
   "code_files": 1740,
-  "code_lines": 213037
+  "code_lines": 213085
  },
  "version": "1.3.2",
- "facts_hash": "095eed372b06958f",
+ "facts_hash": "a3e0cdfac7289013",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35685,7 +35685,7 @@
   {
    "module": "src/lib",
    "files": 189,
-   "lines": 22503,
+   "lines": 22547,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -36095,7 +36095,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 25102,
+   "lines": 25106,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -53202,6 +53202,11 @@
     "file": "src/lib/tracing.ts",
     "name": "TRACE_OP_HEADER",
     "value": "'x-trace-operation'"
+   },
+   {
+    "file": "src/lib/tracing.ts",
+    "name": "CORRELATION_HEADER",
+    "value": "'x-correlation-id'"
    },
    {
     "file": "src/lib/voice-biometrics.ts",
@@ -72135,6 +72140,26 @@
    {
     "file": "src/lib/__tests__/tracing.coverage.test.ts",
     "name": "extractTraceIdFromHeaders supports plain object (lowercase and uppercase)"
+   },
+   {
+    "file": "src/lib/__tests__/tracing.coverage.test.ts",
+    "name": "etapa 229 — correlacao sempre presente"
+   },
+   {
+    "file": "src/lib/__tests__/tracing.coverage.test.ts",
+    "name": "traceHeaders gera id mesmo sem escopo ativo e envia x-correlation-id"
+   },
+   {
+    "file": "src/lib/__tests__/tracing.coverage.test.ts",
+    "name": "duas chamadas na mesma acao reaproveitam o id"
+   },
+   {
+    "file": "src/lib/__tests__/tracing.coverage.test.ts",
+    "name": "ensureCorrelationId e o mesmo id que vai no header"
+   },
+   {
+    "file": "src/lib/__tests__/tracing.coverage.test.ts",
+    "name": "ids de acoes diferentes (apos endTrace) nao colidem"
    },
    {
     "file": "src/lib/__tests__/utilities-comprehensive.test.ts",
@@ -113879,11 +113904,12 @@
   },
   "src/lib/tracing.ts": {
    "path": "src/lib/tracing.ts",
-   "lines": 106,
+   "lines": 118,
    "exports": [
     "function getTraceId",
     "function getTraceOperation",
     "function traceHeaders",
+    "function ensureCorrelationId",
     "function withTrace",
     "function startTrace",
     "function endTrace",
@@ -113902,6 +113928,10 @@
     {
      "name": "TRACE_OP_HEADER",
      "value": "'x-trace-operation'"
+    },
+    {
+     "name": "CORRELATION_HEADER",
+     "value": "'x-correlation-id'"
     }
    ],
    "doc": "Distributed tracing — propaga correlation ID (trace ID) entre UI e edge functions. Integra com o logger central (src/lib/logger.ts) para correlação cross-service. Uso: import { withTrace, getTraceId, traceHeaders } from '@/lib/tracing'; await withTrace('checkout', async () => { await supabase.functi …",
@@ -116001,7 +116031,7 @@
   },
   "src/lib/__tests__/tracing.coverage.test.ts": {
    "path": "src/lib/__tests__/tracing.coverage.test.ts",
-   "lines": 112,
+   "lines": 144,
    "is_test": true,
    "tests": [
     "tracing (coverage)",
@@ -116014,7 +116044,12 @@
     "startTrace / endTrace manual flow",
     "endTrace is safe when nothing is active",
     "extractTraceIdFromHeaders supports Headers instance",
-    "extractTraceIdFromHeaders supports plain object (lowercase and uppercase)"
+    "extractTraceIdFromHeaders supports plain object (lowercase and uppercase)",
+    "etapa 229 — correlacao sempre presente",
+    "traceHeaders gera id mesmo sem escopo ativo e envia x-correlation-id",
+    "duas chamadas na mesma acao reaproveitam o id",
+    "ensureCorrelationId e o mesmo id que vai no header",
+    "ids de acoes diferentes (apos endTrace) nao colidem"
    ]
   },
   "src/lib/__tests__/utilities-comprehensive.test.ts": {
@@ -121220,7 +121255,7 @@
   },
   "supabase/functions/_shared/errors.ts": {
    "path": "supabase/functions/_shared/errors.ts",
-   "lines": 68,
+   "lines": 72,
    "exports": [
     "interface InternalErrorBody",
     "const GENERIC_INTERNAL_MESSAGE",
@@ -130508,10 +130543,30 @@
   }
  },
  "git": {
-  "sha": "d8532ab504e4ec1df31ff4338e683391f26d4636",
+  "sha": "fefa88d14f725e7f31d1036e5afd1a9d09a52085",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "fefa88d",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: correlacao sempre presente entre tela, edge e log (#455)",
+    "files": [
+     "src/lib/__tests__/tracing.coverage.test.ts",
+     "src/lib/tracing.ts",
+     "supabase/functions/_shared/errors.ts"
+    ]
+   },
+   {
+    "sha": "3a4ef72",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "d8532ab",
     "date": "2026-11-28",
@@ -130824,34 +130879,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "043d9cb",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump yaml from 2.6.0 to 2.9.1 (#413)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "b96c3d1",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @tootallnate/once from 2.0.0 to 2.0.1 (#412)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
-   ],
-   [
-    "package-lock.json",
-    4
+    20
    ],
    [
     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
@@ -130870,8 +130903,24 @@
     2
    ],
    [
+    "package-lock.json",
+    2
+   ],
+   [
     "package.json",
     2
+   ],
+   [
+    "src/lib/__tests__/tracing.coverage.test.ts",
+    1
+   ],
+   [
+    "src/lib/tracing.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/errors.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useConversations.coverage.test.tsx",
@@ -130911,18 +130960,6 @@
    ],
    [
     "supabase/config.toml",
-    1
-   ],
-   [
-    "supabase/functions/check-queue-metrics/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-    1
-   ],
-   [
-    "supabase/tests/etapa_150_conferencia_rls_test.sql",
     1
    ]
   ]
