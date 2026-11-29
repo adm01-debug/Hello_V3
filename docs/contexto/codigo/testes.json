@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 491,
+ "total": 492,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 424
+  "unit": 425
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 417
+   "arquivos": 418
   },
   {
    "padrao": "tests/",
@@ -2375,6 +2375,15 @@
    "casos": 48
   },
   {
+   "arquivo": "src/lib/__tests__/edgeError.test.ts",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/lib/edgeError.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/lib/__tests__/encryption-webauthn.test.ts",
    "tipo": "unit",
    "linhas": 154,
@@ -4348,6 +4357,7 @@
   "src/lib/dialer/predictive-pace.ts": 1,
   "src/lib/dialerLink.ts": 1,
   "src/lib/dnc/reconcile.ts": 1,
+  "src/lib/edgeError.ts": 1,
   "src/lib/error-message.ts": 1,
   "src/lib/error-tracking.ts": 2,
   "src/lib/errorReporter.ts": 1,

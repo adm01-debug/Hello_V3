@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1373)",
+   "TypeScript (1375)",
    "SQL (330)",
-   "Markdown (124)",
+   "Markdown (125)",
    "JavaScript (32)",
    "JSON (17)",
    "YAML (7)",
@@ -327,7 +327,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Hello V3",
-   "linhas": 148
+   "linhas": 157
   },
   {
    "arquivo": "CLAUDE.md",
@@ -380,7 +380,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 10
+   "arquivos_md": 11
   },
   {
    "pasta": "docs/agentes",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57f996084f63b8268c5a388caea85b16c9059249",
+  "commit": "05fd6318f9e539baf039a248d19be11a0aed0ca8",
   "branch": "main",
-  "data_commit": "2026-11-28T21:48:02-03:00",
+  "data_commit": "2026-11-28T23:04:37-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "05fd631",
+    "data": "2026-11-28",
+    "assunto": "feat: contrato de erro unico nas edges (etapa 213) (#461)"
+   },
    {
     "sha": "57f9960",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "dacbc54",
     "data": "2026-11-28",
     "assunto": "infra: cabecalhos de seguranca no deploy da Vercel (etapa 025) (#425)"
-   },
-   {
-    "sha": "a9ce923",
-    "data": "2026-11-28",
-    "assunto": "docs: documentar qual trilha serve producao (etapa 030) (#426)"
    }
   ],
-  "arquivos_mudados_7d": 1996,
+  "arquivos_mudados_7d": 1999,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 197
+    "mudancas": 198
    },
    {
     "pasta": "src/components/calls",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 86
+    "mudancas": 87
    },
    {
     "pasta": "src/components/ui",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 197
+    "mudancas": 198
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 22
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 11
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -234,6 +234,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 9
    },
@@ -248,10 +252,6 @@
    {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/audits/pendencias-2026-07.md",
@@ -282,20 +282,20 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/chatbot-respond/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/data-lake-flush/index.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
-    "mudancas": 6
+    "arquivo": "supabase/functions/email-inbound/index.ts",
+    "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useCadences.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 6
+    "arquivo": "supabase/functions/validate-geo/index.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1904,
-  "arquivos_codigo": 1409,
-  "linhas_codigo": 188312,
+  "arquivos_total": 1907,
+  "arquivos_codigo": 1411,
+  "linhas_codigo": 188597,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 173,
   "migrations": 280,
   "cron_jobs": 16,
-  "testes": 491,
+  "testes": 492,
   "workflows": 6,
   "scripts": 37,
-  "docs_md": 124
+  "docs_md": 125
  },
  "por_pasta": {
   "e2e/calls.spec.ts": {
@@ -500,15 +500,15 @@
   },
   "src/hooks": {
    "arquivos": 360,
-   "linhas": 46716
+   "linhas": 46711
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 8351
   },
   "src/lib": {
-   "arquivos": 189,
-   "linhas": 22547
+   "arquivos": 191,
+   "linhas": 22837
   },
   "src/main.tsx": {
    "arquivos": 1,

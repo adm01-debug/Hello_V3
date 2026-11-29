@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "57f996084f63b8268c5a388caea85b16c9059249",
+  "sha": "05fd6318f9e539baf039a248d19be11a0aed0ca8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 00:49 UTC",
-  "files_total": 1950,
-  "code_files": 1740,
-  "code_lines": 213085
+  "generated_at": "2026-11-29 02:05 UTC",
+  "files_total": 1953,
+  "code_files": 1742,
+  "code_lines": 213370
  },
  "version": "1.3.2",
- "facts_hash": "a3e0cdfac7289013",
+ "facts_hash": "77a4305785fd7aa2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 690,
-   ".ts": 683,
+   ".ts": 685,
    ".sql": 330,
    ".mjs": 30,
    ".py": 5,
@@ -30304,7 +30304,7 @@
      "ldap-sync"
     ],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -31085,13 +31085,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Contato não encontrado",
-     "Dados inválidos",
-     "Limite excedido",
-     "Não autorizado",
-     "Sem histórico suficiente"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -31145,11 +31139,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Dados inválidos",
-     "Limite excedido",
-     "Não autorizado"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -31574,9 +31564,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -31933,12 +31921,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Apenas admin",
-     "Não autorizado",
-     "Parquet ainda não suportado. Use csv ou ndjson.",
-     "dataset/format inválido"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -31986,9 +31969,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -32169,10 +32150,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Limite excedido",
-     "Não autorizado"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -32343,12 +32321,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Arquivo maior que o limite de 20MB",
-     "Fax ou arquivo não encontrado",
-     "Não autorizado",
-     "fax_id obrigatório"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -32395,11 +32368,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Dados inválidos",
-     "Limite excedido",
-     "Não autorizado"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -32422,11 +32391,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Forbidden",
-     "Missing auth",
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -32598,11 +32563,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Dados inválidos",
-     "Não autorizado",
-     "Texto da notificação não pode conter HTML"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -32681,10 +32642,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Acesso negado",
-     "Não autorizado"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -32790,14 +32748,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Créditos esgotados",
-     "Idioma não suportado",
-     "Rate limit",
-     "Resumo não encontrado",
-     "Unauthorized",
-     "callSessionId e targetLang obrigatórios"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -32822,11 +32773,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Idioma não suportado: ${body.targetLang}",
-     "Unauthorized",
-     "callSessionId, text e targetLang obrigatórios"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33073,12 +33020,7 @@
     "invokes": [],
     "doc": "Edge Function: voip-diagnostic-voice-qa (Onda 20) Q&A conversacional sobre o estado VoIP. Agrega contexto recente (recomendações, alertas críticos, ações aplicadas, MOS médio) e pergunta ao Lovable AI Gateway com system prompt PT-BR.",
     "errors": [
-     ", label: ",
-     "Créditos de IA esgotados. Adicione créditos no workspace.",
-     "Invalid params",
-     "Limite de requisições atingido. Tente novamente em instantes.",
-     "Method not allowed",
-     "Unauthorized"
+     ", label: "
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -33104,11 +33046,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-executive-narrative (Onda 20) Gera resumo executivo narrativo PT-BR (≤400 palavras) sobre o estado VoIP. Agrega KPIs, top recomendações e padrões; usa Lovable AI para a narrativa.",
-    "errors": [
-     "Invalid params",
-     "Method not allowed",
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33132,10 +33070,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-executive-summary Agrega em UMA única chamada todos os sinais VoIP (SLA, MOS, alertas, anomalias, forecast e ranking) em um Health Score 0-100 + breakdown. Fórmula: 0.4*SLA + 0.3*MOS_norm + 0.2*Alertas_norm + 0.1*Capacidade_norm JWT obrigatório, CORS centralizado, validação via _ …",
-    "errors": [
-     "Invalid params",
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33207,9 +33142,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-quality-alerts-summary Agrega alertas de qualidade VoIP (voip_quality_alerts) por período. Retorna contagem por tipo, top 5 usuários afetados, MOS médio nos alertas. JWT obrigatório, CORS centralizado, validação via _shared/validate.",
-    "errors": [
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33253,9 +33186,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-quality-heatmap Agrega call_quality_metrics por (dow, hour) nos últimos N dias. Retorna matriz 7x24 com {mos_avg, count, jitter_p95}. JWT obrigatório, CORS centralizado, validação numérica.",
-    "errors": [
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33277,10 +33208,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-recommendation-history Retorna histórico auditável de ações sobre recomendações VoIP com agregações por categoria, outcome e por dia (últimos 14d). JWT obrigatório, CORS centralizado, validação via _shared/validate.",
-    "errors": [
-     "Invalid params",
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33303,10 +33231,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-recommendation-insights Insights preditivos sobre o ciclo de recomendações VoIP: - Effectiveness: % de ações applied/auto_applied seguidas de melhoria do MOS em 2h. - Categorias problemáticas: mais snoozed/dismissed sem resolução posterior. - Padrões temporais: heatmap dia-da-sem …",
-    "errors": [
-     "Invalid params",
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33329,12 +33254,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-recommendation-simulate Simulação what-if de impacto de uma recomendação VoIP. Recebe deltas hipotéticos de MOS/jitter/packet_loss e projeta: - alertas evitados (alertas com mos_at_alert < threshold + delta_mos) - MOS médio projetado - usuários impactados estimados Baseline: últi …",
-    "errors": [
-     "Invalid JSON",
-     "Invalid params",
-     "Method not allowed",
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33358,10 +33278,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-recommendations Transforma sinais VoIP (health score breakdown, alertas, capacidade, qualidade por agente) em recomendações priorizadas e acionáveis com 1 clique. JWT obrigatório, CORS centralizado, validação via _shared/validate.",
-    "errors": [
-     "Invalid params",
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -33383,9 +33300,7 @@
     "external": [],
     "invokes": [],
     "doc": "Edge Function: voip-sla-report Agrega métricas de qualidade VoIP (call_quality_metrics) e retorna SLA, MOS médio, p95 de jitter/RTT por período (day/week/month). JWT obrigatório, CORS centralizado, validação Zod-like via _shared/validate, tracing via x-request-id.",
-    "errors": [
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -35367,7 +35282,7 @@
   {
    "module": "src/hooks",
    "files": 360,
-   "lines": 46716,
+   "lines": 46711,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35684,8 +35599,8 @@
   },
   {
    "module": "src/lib",
-   "files": 189,
-   "lines": 22547,
+   "files": 191,
+   "lines": 22837,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -35704,6 +35619,7 @@
     "dialer-favorites-order.ts: OrderableFavorite, moveItem, normalizePositions, diffPositions, reorderFavorites",
     "dialer-filter-storage.ts: FilterStorageLike, buildFilterStorageKey, sanitizeStoredFilter, loadTagFilter, saveTagFilter",
     "dialerLink.ts: dialerUrl",
+    "edgeError.ts: EdgeErrorKind, EdgeErrorField, ParsedEdgeError, kindFromStatus, parseEdgeErrorResponse, parseEdgeErrorFromContext",
     "elevenlabs-stub.ts: useConversation",
     "error-message.ts: mensagemDeErro",
     "error-tracking.ts: ErrorReport, setErrorSink, reportError, initErrorTracking, getErrorReports",
@@ -35732,8 +35648,7 @@
     "security-alerts-webhook-history.ts: WebhookAttemptDetail, WebhookHistoryEntry, loadWebhookHistory, appendWebhookHistory, clearWebhookHistory, truncateResponseSnippet",
     "security-alerts-webhook-queue.ts: QueuedWebhook, loadWebhookQueue, clearWebhookQueue, removeFromWebhookQueue, subscribeWebhookQueue, enqueueWebhook",
     "security-alerts-webhook-validation.ts: WEBHOOK_URL_MAX_LENGTH, WEBHOOK_SECRET_MIN_LENGTH, WEBHOOK_SECRET_MAX_LENGTH, WebhookDraft, WebhookField, WebhookValidationResult",
-    "security-alerts-webhook.ts: WEBHOOK_MAX_ATTEMPTS_MIN, WEBHOOK_MAX_ATTEMPTS_MAX, WEBHOOK_MAX_ATTEMPTS_DEFAULT, WEBHOOK_BASE_DELAY_MIN, WEBHOOK_BASE_DELAY_MAX, WEBHOOK_BASE_DELAY_DEFAULT",
-    "security-report-data.ts: SecurityFeature, SecurityDecision, securityFeatures, securityDecisions"
+    "security-alerts-webhook.ts: WEBHOOK_MAX_ATTEMPTS_MIN, WEBHOOK_MAX_ATTEMPTS_MAX, WEBHOOK_MAX_ATTEMPTS_DEFAULT, WEBHOOK_BASE_DELAY_MIN, WEBHOOK_BASE_DELAY_MAX, WEBHOOK_BASE_DELAY_DEFAULT"
    ],
    "docs": [
     "agent-assist-utils.ts: Utilitários puros para Real-Time Agent Assist. Sem efeitos colaterais — fáceis de testar.",
@@ -35782,6 +35697,7 @@
     "src/lib/dialer-favorites-order.ts",
     "src/lib/dialer-filter-storage.ts",
     "src/lib/dialerLink.ts",
+    "src/lib/edgeError.ts",
     "src/lib/elevenlabs-stub.ts",
     "src/lib/error-message.ts",
     "src/lib/error-tracking.ts",
@@ -35844,14 +35760,13 @@
     "src/lib/__tests__/dialer-tags-and-ringtone.test.ts",
     "src/lib/__tests__/dnc-reconcile.test.ts",
     "src/lib/__tests__/edge-cases-stress.test.ts",
+    "src/lib/__tests__/edgeError.test.ts",
     "src/lib/__tests__/encryption-webauthn.test.ts",
     "src/lib/__tests__/error-boundaries.test.tsx",
     "src/lib/__tests__/error-message.test.ts",
     "src/lib/__tests__/error-tracking.test.ts",
     "src/lib/__tests__/errorReporter.test.ts",
-    "src/lib/__tests__/executive-dashboard-utils.test.ts",
-    "src/lib/__tests__/export-audit-notifications.test.ts",
-    "src/lib/__tests__/favorite-sync-labels.test.ts"
+    "src/lib/__tests__/executive-dashboard-utils.test.ts"
    ]
   },
   {
@@ -44347,38 +44262,6 @@
     "msg": "Invalid AI format"
    },
    {
-    "file": "supabase/functions/analyze-contact-profile/index.ts",
-    "msg": "Contato não encontrado"
-   },
-   {
-    "file": "supabase/functions/analyze-contact-profile/index.ts",
-    "msg": "Dados inválidos"
-   },
-   {
-    "file": "supabase/functions/analyze-contact-profile/index.ts",
-    "msg": "Limite excedido"
-   },
-   {
-    "file": "supabase/functions/analyze-contact-profile/index.ts",
-    "msg": "Não autorizado"
-   },
-   {
-    "file": "supabase/functions/analyze-contact-profile/index.ts",
-    "msg": "Sem histórico suficiente"
-   },
-   {
-    "file": "supabase/functions/analyze-sentiment/index.ts",
-    "msg": "Dados inválidos"
-   },
-   {
-    "file": "supabase/functions/analyze-sentiment/index.ts",
-    "msg": "Limite excedido"
-   },
-   {
-    "file": "supabase/functions/analyze-sentiment/index.ts",
-    "msg": "Não autorizado"
-   },
-   {
     "file": "supabase/functions/chatbot-respond/index.ts",
     "msg": "OPENROUTER_API_KEY não configurada"
    },
@@ -44387,144 +44270,16 @@
     "msg": "Resposta sem tool call"
    },
    {
-    "file": "supabase/functions/compute-adherence/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
     "file": "supabase/functions/embed-kb-article/index.ts",
     "msg": "Gateway error: ${await embedResp.text()}"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/index.ts",
-    "msg": "Apenas admin"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/index.ts",
-    "msg": "Não autorizado"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/index.ts",
-    "msg": "Parquet ainda não suportado. Use csv ou ndjson."
-   },
-   {
-    "file": "supabase/functions/export-data-lake/index.ts",
-    "msg": "dataset/format inválido"
-   },
-   {
-    "file": "supabase/functions/forecast-call-volume/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/generate-summary/index.ts",
-    "msg": "Limite excedido"
-   },
-   {
-    "file": "supabase/functions/generate-summary/index.ts",
-    "msg": "Não autorizado"
    },
    {
     "file": "supabase/functions/ldap-sync/index.ts",
     "msg": "Servidor LDAP e Base DN são obrigatórios"
    },
    {
-    "file": "supabase/functions/ocr-virtual-fax/index.ts",
-    "msg": "Arquivo maior que o limite de 20MB"
-   },
-   {
-    "file": "supabase/functions/ocr-virtual-fax/index.ts",
-    "msg": "Fax ou arquivo não encontrado"
-   },
-   {
-    "file": "supabase/functions/ocr-virtual-fax/index.ts",
-    "msg": "Não autorizado"
-   },
-   {
-    "file": "supabase/functions/ocr-virtual-fax/index.ts",
-    "msg": "fax_id obrigatório"
-   },
-   {
-    "file": "supabase/functions/realtime-analysis/index.ts",
-    "msg": "Dados inválidos"
-   },
-   {
-    "file": "supabase/functions/realtime-analysis/index.ts",
-    "msg": "Limite excedido"
-   },
-   {
-    "file": "supabase/functions/realtime-analysis/index.ts",
-    "msg": "Não autorizado"
-   },
-   {
-    "file": "supabase/functions/record-consent/index.ts",
-    "msg": "Forbidden"
-   },
-   {
-    "file": "supabase/functions/record-consent/index.ts",
-    "msg": "Missing auth"
-   },
-   {
-    "file": "supabase/functions/record-consent/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/send-notification/index.ts",
-    "msg": "Dados inválidos"
-   },
-   {
-    "file": "supabase/functions/send-notification/index.ts",
-    "msg": "Não autorizado"
-   },
-   {
-    "file": "supabase/functions/send-notification/index.ts",
-    "msg": "Texto da notificação não pode conter HTML"
-   },
-   {
-    "file": "supabase/functions/suggest-shift-swaps/index.ts",
-    "msg": "Acesso negado"
-   },
-   {
-    "file": "supabase/functions/suggest-shift-swaps/index.ts",
-    "msg": "Não autorizado"
-   },
-   {
     "file": "supabase/functions/teams-fetch-recordings/index.ts",
     "msg": "Falha ao autenticar no Graph [${resp.status}]"
-   },
-   {
-    "file": "supabase/functions/translate-summary/index.ts",
-    "msg": "Créditos esgotados"
-   },
-   {
-    "file": "supabase/functions/translate-summary/index.ts",
-    "msg": "Idioma não suportado"
-   },
-   {
-    "file": "supabase/functions/translate-summary/index.ts",
-    "msg": "Rate limit"
-   },
-   {
-    "file": "supabase/functions/translate-summary/index.ts",
-    "msg": "Resumo não encontrado"
-   },
-   {
-    "file": "supabase/functions/translate-summary/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/translate-summary/index.ts",
-    "msg": "callSessionId e targetLang obrigatórios"
-   },
-   {
-    "file": "supabase/functions/translate-utterance/index.ts",
-    "msg": "Idioma não suportado: ${body.targetLang}"
-   },
-   {
-    "file": "supabase/functions/translate-utterance/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/translate-utterance/index.ts",
-    "msg": "callSessionId, text e targetLang obrigatórios"
    },
    {
     "file": "supabase/functions/voip-anomaly-remediation/index.ts",
@@ -44533,98 +44288,6 @@
    {
     "file": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
     "msg": ", label: "
-   },
-   {
-    "file": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-    "msg": "Créditos de IA esgotados. Adicione créditos no workspace."
-   },
-   {
-    "file": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-    "msg": "Invalid params"
-   },
-   {
-    "file": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-    "msg": "Limite de requisições atingido. Tente novamente em instantes."
-   },
-   {
-    "file": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-    "msg": "Method not allowed"
-   },
-   {
-    "file": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-executive-narrative/index.ts",
-    "msg": "Invalid params"
-   },
-   {
-    "file": "supabase/functions/voip-executive-narrative/index.ts",
-    "msg": "Method not allowed"
-   },
-   {
-    "file": "supabase/functions/voip-executive-narrative/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-executive-summary/index.ts",
-    "msg": "Invalid params"
-   },
-   {
-    "file": "supabase/functions/voip-executive-summary/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-quality-alerts-summary/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-quality-heatmap/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-recommendation-history/index.ts",
-    "msg": "Invalid params"
-   },
-   {
-    "file": "supabase/functions/voip-recommendation-history/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-recommendation-insights/index.ts",
-    "msg": "Invalid params"
-   },
-   {
-    "file": "supabase/functions/voip-recommendation-insights/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-recommendation-simulate/index.ts",
-    "msg": "Invalid JSON"
-   },
-   {
-    "file": "supabase/functions/voip-recommendation-simulate/index.ts",
-    "msg": "Invalid params"
-   },
-   {
-    "file": "supabase/functions/voip-recommendation-simulate/index.ts",
-    "msg": "Method not allowed"
-   },
-   {
-    "file": "supabase/functions/voip-recommendation-simulate/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-recommendations/index.ts",
-    "msg": "Invalid params"
-   },
-   {
-    "file": "supabase/functions/voip-recommendations/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
-    "file": "supabase/functions/voip-sla-report/index.ts",
-    "msg": "Unauthorized"
    },
    {
     "file": "supabase/functions/voip-trunks-healthcheck/index.ts",
@@ -45213,6 +44876,10 @@
    {
     "file": "src/lib/dialer-favorites-order.ts",
     "text": "* Retorna apenas os itens cuja posição mudou em relação ao valor original —"
+   },
+   {
+    "file": "src/lib/edgeError.ts",
+    "text": "401/403: sem sessao ou sem permissao"
    },
    {
     "file": "src/lib/errorReporter.ts",
@@ -68624,6 +68291,54 @@
    {
     "file": "src/lib/__tests__/edge-cases-stress.test.ts",
     "name": "accumulates all errors"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "etapa 213 — leitor unico de erro das edges"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "le o envelope padrao { code, message, fields }"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "le o formato legado { error: string } — o mais comum no repositorio"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "le o formato { success: false, error: { message } } do wavoip/webauthn"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "usa a mensagem do status quando o corpo nao existe — antes a mensagem sumia"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "aceita corpo de texto puro devolvido por edge antiga"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "o envelope tem precedencia sobre o legado"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "pega o correlation id do corpo ou do header"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "descarta fields malformados sem quebrar"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "mapeia os status fixos do contrato"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "adapta o erro do supabase.functions.invoke lendo o Response do context"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "parseEdgeError nao devolve mensagem vazia"
    },
    {
     "file": "src/lib/__tests__/encryption-webauthn.test.ts",
@@ -105234,7 +104949,7 @@
   },
   "src/hooks/useLDAPSync.ts": {
    "path": "src/hooks/useLDAPSync.ts",
-   "lines": 177,
+   "lines": 172,
    "exports": [
     "function useLDAPSync"
    ],
@@ -112935,6 +112650,22 @@
    ],
    "doc": "URL do discador (rota \"/\") com o numero ja preenchido. O audio da chamada so existe na instancia de SIP montada pelo discador, entao qualquer tela que \"liga\" navega para la em vez de abrir um estado de chamada sem audio. `autoDial` faz o discador disparar a chamada ao abrir."
   },
+  "src/lib/edgeError.ts": {
+   "path": "src/lib/edgeError.ts",
+   "lines": 186,
+   "exports": [
+    "type EdgeErrorKind",
+    "interface EdgeErrorField",
+    "interface ParsedEdgeError",
+    "function kindFromStatus",
+    "function parseEdgeErrorResponse",
+    "function parseEdgeErrorFromContext",
+    "function parseEdgeError"
+   ],
+   "rule_comments": [
+    "401/403: sem sessao ou sem permissao"
+   ]
+  },
   "src/lib/elevenlabs-stub.ts": {
    "path": "src/lib/elevenlabs-stub.ts",
    "lines": 29,
@@ -114678,6 +114409,25 @@
     "returns multiple errors for completely invalid input",
     "accepts minimal valid notification",
     "accumulates all errors"
+   ]
+  },
+  "src/lib/__tests__/edgeError.test.ts": {
+   "path": "src/lib/__tests__/edgeError.test.ts",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "etapa 213 — leitor unico de erro das edges",
+    "le o envelope padrao { code, message, fields }",
+    "le o formato legado { error: string } — o mais comum no repositorio",
+    "le o formato { success: false, error: { message } } do wavoip/webauthn",
+    "usa a mensagem do status quando o corpo nao existe — antes a mensagem sumia",
+    "aceita corpo de texto puro devolvido por edge antiga",
+    "o envelope tem precedencia sobre o legado",
+    "pega o correlation id do corpo ou do header",
+    "descarta fields malformados sem quebrar",
+    "mapeia os status fixos do contrato",
+    "adapta o erro do supabase.functions.invoke lendo o Response do context",
+    "parseEdgeError nao devolve mensagem vazia"
    ]
   },
   "src/lib/__tests__/encryption-webauthn.test.ts": {
@@ -122264,13 +122014,6 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Contato não encontrado",
-    "Dados inválidos",
-    "Limite excedido",
-    "Não autorizado",
-    "Sem histórico suficiente"
-   ],
    "status_values": [
     {
      "field": "role",
@@ -122367,11 +122110,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Dados inválidos",
-    "Limite excedido",
-    "Não autorizado"
    ],
    "status_values": [
     {
@@ -123673,9 +123411,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Unauthorized"
-   ],
    "status_values": [
     {
      "field": "type",
@@ -124578,12 +124313,6 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Apenas admin",
-    "Não autorizado",
-    "Parquet ainda não suportado. Use csv ou ndjson.",
-    "dataset/format inválido"
-   ],
    "status_values": [
     {
      "field": "status",
@@ -124745,9 +124474,6 @@
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Unauthorized"
    ],
    "params": [
     {
@@ -125357,10 +125083,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Limite excedido",
-    "Não autorizado"
-   ],
    "status_values": [
     {
      "field": "role",
@@ -125808,12 +125530,6 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Arquivo maior que o limite de 20MB",
-    "Fax ou arquivo não encontrado",
-    "Não autorizado",
-    "fax_id obrigatório"
-   ],
    "params": [
     {
      "name": "MAX_FAX_BYTES",
@@ -125900,11 +125616,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Dados inválidos",
-    "Limite excedido",
-    "Não autorizado"
-   ],
    "status_values": [
     {
      "field": "role",
@@ -125944,11 +125655,6 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Forbidden",
-    "Missing auth",
-    "Unauthorized"
    ],
    "uses_service_role": true
   },
@@ -126292,11 +125998,6 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Dados inválidos",
-    "Não autorizado",
-    "Texto da notificação não pode conter HTML"
-   ],
    "rule_comments": [
     "de sistema e nao deve carregar markup (E011)."
    ],
@@ -126433,10 +126134,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Acesso negado",
-    "Não autorizado"
    ],
    "status_values": [
     {
@@ -126620,14 +126317,6 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Créditos esgotados",
-    "Idioma não suportado",
-    "Rate limit",
-    "Resumo não encontrado",
-    "Unauthorized",
-    "callSessionId e targetLang obrigatórios"
-   ],
    "status_values": [
     {
      "field": "role",
@@ -126661,11 +126350,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Idioma não suportado: ${body.targetLang}",
-    "Unauthorized",
-    "callSessionId, text e targetLang obrigatórios"
    ],
    "status_values": [
     {
@@ -127167,12 +126851,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    ", label: ",
-    "Créditos de IA esgotados. Adicione créditos no workspace.",
-    "Invalid params",
-    "Limite de requisições atingido. Tente novamente em instantes.",
-    "Method not allowed",
-    "Unauthorized"
+    ", label: "
    ],
    "params": [
     {
@@ -127286,11 +126965,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Invalid params",
-    "Method not allowed",
-    "Unauthorized"
-   ],
    "params": [
     {
      "name": "AI_GATEWAY",
@@ -127381,10 +127055,6 @@
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Invalid params",
-    "Unauthorized"
    ],
    "params": [
     {
@@ -127550,9 +127220,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Unauthorized"
-   ],
    "rule_comments": [
     "JWT obrigatório, CORS centralizado, validação via _shared/validate."
    ],
@@ -127651,9 +127318,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Unauthorized"
-   ],
    "rule_comments": [
     "JWT obrigatório, CORS centralizado, validação numérica."
    ],
@@ -127713,10 +127377,6 @@
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Invalid params",
-    "Unauthorized"
    ],
    "rule_comments": [
     "JWT obrigatório, CORS centralizado, validação via _shared/validate."
@@ -127779,10 +127439,6 @@
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Invalid params",
-    "Unauthorized"
    ],
    "params": [
     {
@@ -127887,12 +127543,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Invalid JSON",
-    "Invalid params",
-    "Method not allowed",
-    "Unauthorized"
-   ],
    "params": [
     {
      "name": "BASELINE_DAYS",
@@ -127975,10 +127625,6 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Invalid params",
-    "Unauthorized"
-   ],
    "enums": [
     {
      "name": "RecommendationCategory",
@@ -128050,9 +127696,6 @@
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Unauthorized"
    ],
    "rule_comments": [
     "validação Zod-like via _shared/validate, tracing via x-request-id."
@@ -130543,10 +130186,104 @@
   }
  },
  "git": {
-  "sha": "57f996084f63b8268c5a388caea85b16c9059249",
+  "sha": "05fd6318f9e539baf039a248d19be11a0aed0ca8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "05fd631",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: contrato de erro unico nas edges (etapa 213) (#461)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/banco.md",
+     "docs/agentes/github-ci.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/06-ONDA5-FECHAMENTO.md",
+     "src/hooks/useLDAPSync.ts",
+     "src/lib/__tests__/edgeError.test.ts",
+     "src/lib/edgeError.ts",
+     "supabase/functions/analyze-contact-profile/index.ts",
+     "supabase/functions/analyze-live-utterance/index.ts",
+     "supabase/functions/analyze-sentiment/index.ts",
+     "supabase/functions/analyze-talk-ratio/index.ts",
+     "supabase/functions/approve-password-reset/index.ts",
+     "supabase/functions/bitrix-api/index.ts",
+     "supabase/functions/chat-widget-session/index.ts",
+     "supabase/functions/chatbot-respond/index.ts",
+     "supabase/functions/check-alerts/index.ts",
+     "supabase/functions/check-contact-alerts/index.ts",
+     "supabase/functions/check-goals/index.ts",
+     "supabase/functions/check-hold-alerts/index.ts",
+     "supabase/functions/check-queue-metrics/index.ts",
+     "supabase/functions/cleanup-lock-conflicts/index.ts",
+     "supabase/functions/compute-account-health/index.ts",
+     "supabase/functions/compute-adherence/index.ts",
+     "supabase/functions/database-backup/index.ts",
+     "supabase/functions/database-cleanup/index.ts",
+     "supabase/functions/detect-churn-risk/index.ts",
+     "supabase/functions/detect-key-moments/index.ts",
+     "supabase/functions/dialer-pacing-tick/index.ts",
+     "supabase/functions/elevenlabs-conversation-token/index.ts",
+     "supabase/functions/email-inbound/index.ts",
+     "supabase/functions/enforce-sla/index.ts",
+     "supabase/functions/enroll-voice/index.ts",
+     "supabase/functions/export-data-lake/index.ts",
+     "supabase/functions/extract-crm-fields/index.ts",
+     "supabase/functions/forecast-call-volume/index.ts",
+     "supabase/functions/fuzz-test-runner/index.ts",
+     "supabase/functions/generate-coaching/index.ts",
+     "supabase/functions/generate-meeting-summary/index.ts",
+     "supabase/functions/generate-summary/index.ts",
+     "supabase/functions/global-load-test/index.ts",
+     "supabase/functions/login-attempt/index.ts",
+     "supabase/functions/ocr-virtual-fax/index.ts",
+     "supabase/functions/process-digest/index.ts",
+     "supabase/functions/realtime-analysis/index.ts",
+     "supabase/functions/record-consent/index.ts",
+     "supabase/functions/redact-sensitive-audio/index.ts",
+     "supabase/functions/request-password-reset/index.ts",
+     "supabase/functions/search-calls/index.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/send-survey/index.ts",
+     "supabase/functions/sip-config/index.ts",
+     "supabase/functions/suggest-shift-swaps/index.ts",
+     "supabase/functions/sync-crm-queue/index.ts",
+     "supabase/functions/teams-fetch-recordings/index.ts",
+     "supabase/functions/transcribe-recording/index.ts",
+     "supabase/functions/translate-summary/index.ts",
+     "supabase/functions/translate-utterance/index.ts",
+     "supabase/functions/validate-geo/index.ts",
+     "supabase/functions/validate-ip/index.ts",
+     "supabase/functions/verify-voice/index.ts",
+     "supabase/functions/voice-command/index.ts",
+     "supabase/functions/voice-transcribe/index.ts",
+     "supabase/functions/voip-anomaly-detector/index.ts",
+     "supabase/functions/voip-anomaly-remediation/index.ts",
+     "supabase/functions/voip-capacity-forecast/index.ts",
+     "supabase/functions/voip-capacity-recommendations/index.ts",
+     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
+     "supabase/functions/voip-executive-narrative/index.ts",
+     "supabase/functions/voip-executive-summary/index.ts",
+     "supabase/functions/voip-failover-notifier/index.ts",
+     "supabase/functions/voip-load-test/index.ts",
+     "supabase/functions/voip-quality-alerts-summary/index.ts",
+     "supabase/functions/voip-quality-forecast/index.ts",
+     "supabase/functions/voip-quality-heatmap/index.ts",
+     "supabase/functions/voip-recommendation-history/index.ts",
+     "supabase/functions/voip-recommendation-insights/index.ts",
+     "supabase/functions/voip-recommendation-simulate/index.ts",
+     "supabase/functions/voip-recommendations/index.ts",
+     "supabase/functions/voip-sla-report/index.ts",
+     "supabase/functions/voip-trunks-healthcheck/index.ts",
+     "supabase/functions/voip-trunks-manage/index.ts",
+     "supabase/functions/wavoip-call/index.ts",
+     "supabase/functions/webhook-handler/index.ts",
+     "supabase/functions/whatsapp-rewrite/index.ts"
+    ]
+   },
    {
     "sha": "57f9960",
     "date": "2026-11-28",
@@ -130869,22 +130606,32 @@
     "files": [
      ".github/workflows/inventario-estado-semanal.yml"
     ]
-   },
-   {
-    "sha": "8cc251a",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump minimatch, sucrase, @typescript-eslint/eslint-plugin, @typescript-eslint/parser and typescript-eslint (#396)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    22
+   ],
+   [
+    "docs/agentes/banco.md",
+    3
+   ],
+   [
+    "supabase/functions/check-queue-metrics/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/email-inbound/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/validate-geo/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/voip-failover-notifier/index.ts",
+    2
    ],
    [
     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
@@ -130895,71 +130642,51 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
-    2
-   ],
-   [
     "supabase/tests/hold_time_from_events_rls_test.sql",
     2
    ],
    [
-    ".env.example",
+    "AGENTS.md",
     1
    ],
    [
-    "src/lib/__tests__/tracing.coverage.test.ts",
+    "docs/agentes/github-ci.md",
     1
    ],
    [
-    "src/lib/tracing.ts",
+    "docs/agentes/mapa-repo.md",
     1
    ],
    [
-    "supabase/functions/_shared/errors.ts",
+    "docs/qa/06-ONDA5-FECHAMENTO.md",
     1
    ],
    [
-    "src/hooks/__tests__/useConversations.coverage.test.tsx",
+    "src/hooks/useLDAPSync.ts",
     1
    ],
    [
-    "src/hooks/useConversations.ts",
+    "src/lib/__tests__/edgeError.test.ts",
     1
    ],
    [
-    "src/lib/conversations/__tests__/transitions.test.ts",
+    "src/lib/edgeError.ts",
     1
    ],
    [
-    "src/lib/conversations/transitions.ts",
+    "supabase/functions/analyze-contact-profile/index.ts",
     1
    ],
    [
-    "supabase/tests/etapa_124_estados_rls_test.sql",
+    "supabase/functions/analyze-live-utterance/index.ts",
     1
    ],
    [
-    "supabase/tests/etapa_254_volumes_rls_test.sql",
+    "supabase/functions/analyze-sentiment/index.ts",
     1
    ],
    [
-    "supabase/functions/validate-geo/index.ts",
-    1
-   ],
-   [
-    "deno.lock",
-    1
-   ],
-   [
-    "docs/qa/06-ONDA3-FECHAMENTO.md",
-    1
-   ],
-   [
-    "supabase/config.toml",
-    1
-   ],
-   [
-    "supabase/functions/check-queue-metrics/index.ts",
+    "supabase/functions/analyze-talk-ratio/index.ts",
     1
    ]
   ]

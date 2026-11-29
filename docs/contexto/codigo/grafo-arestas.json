@@ -2662,6 +2662,7 @@
   "src/hooks/useLDAPSync.ts": [
    "src/components/admin/ldap/types.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/edgeError.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useLearning.ts": [
