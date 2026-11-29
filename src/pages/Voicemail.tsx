@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 
 import { ptBR } from 'date-fns/locale';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
 interface VoicemailMessage {
@@ -180,9 +181,30 @@ export default function VoicemailPage() {
                       <Check className="h-4 w-4" />
                     </Button>
                   )}
-                  <Button aria-label="Excluir a mensagem" variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => deleteMessage.mutate(msg.id)}>
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button aria-label={`Excluir a mensagem de ${msg.caller_name || msg.caller_phone}`} variant="ghost" size="icon" className="h-8 w-8 text-destructive">
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Excluir esta mensagem?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          A mensagem de <strong>{msg.caller_name || msg.caller_phone}</strong> será apagada e não poderá ser recuperada.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                        <AlertDialogAction
+                          onClick={() => deleteMessage.mutate(msg.id)}
+                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        >
+                          Excluir
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               </div>
             </CardContent>
