@@ -91,7 +91,7 @@ export function SentimentChart({ data }: { data: SentimentData[] }) {
                 cy="50%"
                 innerRadius={60}
                 outerRadius={100}
-                fill="#8884d8"
+                fill="hsl(var(--chart-1))"
                 paddingAngle={5}
                 dataKey="value"
                 label={((props: Record<string, unknown>) =>

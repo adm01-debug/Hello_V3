@@ -46,6 +46,9 @@ jobs:
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
 
+      - name: Guard • Cor de texto escura sem par no tema escuro
+        run: node scripts/ci/check-dark-theme.mjs
+
       - name: Lint
         run: bun run lint
         continue-on-error: false

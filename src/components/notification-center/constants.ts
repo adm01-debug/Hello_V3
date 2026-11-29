@@ -44,7 +44,7 @@ export const severityColors: Record<string, string> = {
   error: 'bg-destructive text-destructive-foreground',
   warning: 'bg-warning/20 text-warning',
   info: 'bg-primary/15 text-primary',
-  success: 'bg-emerald-500/15 text-emerald-600',
+  success: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
 };
 
 export const fallbackIcon = Bell;

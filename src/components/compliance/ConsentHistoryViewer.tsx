@@ -56,7 +56,7 @@ export function ConsentHistoryViewer() {
                     <TableCell><Badge variant="outline">{c.consent_type}</Badge></TableCell>
                     <TableCell>
                       {c.consent_given ? (
-                        <Badge className="bg-emerald-500/15 text-emerald-600 gap-1"><CheckCircle2 className="h-3 w-3" />Dado</Badge>
+                        <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 gap-1"><CheckCircle2 className="h-3 w-3" />Dado</Badge>
                       ) : (
                         <Badge variant="destructive" className="gap-1"><XCircle className="h-3 w-3" />Negado</Badge>
                       )}
