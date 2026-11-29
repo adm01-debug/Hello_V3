@@ -23,7 +23,7 @@ test.describe('Dashboard', () => {
     });
 
     test('a navegacao lateral aparece', async ({ page }) => {
-      await expect(page.locator('nav, aside').first()).toBeVisible();
+      await expect(page.getByRole('navigation', { name: 'Navegação Principal' })).toBeVisible();
     });
 
     test('navega para /contacts', async ({ page }) => {
