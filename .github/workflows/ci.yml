@@ -97,13 +97,16 @@ jobs:
           export DENO_INSTALL="$HOME/.deno"
           export PATH="$DENO_INSTALL/bin:$PATH"
           shopt -s nullglob
+          # Todos os .ts de supabase/functions/, inclusive __tests__ e *.test.ts:
+          # os testes importam deno.land/std por caminho proprio, entao aquecer
+          # so os index.ts deixava especificadores de fora do cache.
+          mapfile -t alvos < <(find supabase/functions -name '*.ts' -type f)
+          echo "arquivos a aquecer: ${#alvos[@]}"
           for tentativa in 1 2 3; do
             ok=1
-            for f in supabase/functions/*/index.ts supabase/functions/_shared/*.ts; do
-              case "$f" in *__tests__*|*.test.ts) continue;; esac
+            for f in "${alvos[@]}"; do
               deno cache "$f" >/dev/null 2>&1 || ok=0
             done
-            deno cache supabase/functions/*/index.ts supabase/functions/_shared/*.ts >/dev/null 2>&1 || true
             if [ "$ok" = 1 ]; then echo "cache aquecido na tentativa $tentativa"; exit 0; fi
             rm -rf "${DENO_DIR:-$HOME/.cache/deno}"
             echo "tentativa $tentativa falhou; limpando o cache e repetindo"
