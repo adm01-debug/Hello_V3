@@ -362,7 +362,7 @@
 - [ ] **288** — Corrigir as afirmações erradas do `AGENTS.md` — onda 8 — Alta — Documentação
 - [ ] **289** — Guard contra timestamp duplicado de migration — onda 8 — Média — CI 🔒
 - [ ] **290** — Documentar as 24 variáveis de ambiente que o sistema usa — onda 8 — Média — Documentação 🔒
-- [ ] **291** — Remover do `.env.example` as 28 variáveis de uma stack que não existe — onda 8 — Média — Documentação
+- [x] **291** — Remover do `.env.example` as variaveis de uma stack que nao existe — onda 8 — Media — Documentacao · (achado A-097: o arquivo prometia Redis, fila, JWT proprio, storage S3, Sentry e Datadog; o projeto e Vite + Supabase e **nenhum** desses existe. Reverifiquei **cada** uma das 52 variaveis com `grep -rn` fora de `.env.example` e `docs/`: 33 tinham **zero** ocorrencias. Mantidas apenas as que tem leitor real — `VITE_SUPABASE_*` (3), `SUPABASE_DB_URL`/`SUPABASE_URL`/`SUPABASE_ANON_KEY`/`SUPABASE_SERVICE_ROLE_KEY`, `OPENROUTER_API_KEY`, `DB_PASSWORD`/`DB_HOST`/`DB_PORT`/`DB_NAME`/`DB_USER` (usadas por `scripts/*.mjs`) e `NODE_ENV`/`PORT`. `LOG_LEVEL` e `ALLOWED_ORIGIN` sairam: os unicos acertos eram substring (`LOG_LEVELS`, `ALLOWED_ORIGINS`), nenhum leitor da variavel. `SENTRY_DSN`/`DD_API_KEY` so apareciam num comentario da migration 20261126140000 — o monitoramento real e a 230 (`public.client_errors`). `DB_NAME` corrigido de `hello` para `postgres`, o default real dos scripts. Prova: `scripts/ai-context/gerar.unit.mjs` **17/17** e `fixes-exhaustive.test.ts` **48/48**, rc=0)
 - [ ] **292** — Corrigir o gerador de inventário de rotas — onda 8 — Média — Scripts 🔒
 - [ ] **293** — Decidir o destino dos 15 scripts órfãos — onda 8 — Média — Scripts 🔒
 - [ ] **294** — Remover os índices que nunca são usados — onda 8 — Média — Banco 🔒
