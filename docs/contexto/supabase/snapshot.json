@@ -32412,15 +32412,6 @@
         },
         {
           "active": true,
-          "command": " SELECT public.check_cron_health(); ",
-          "database": "postgres",
-          "jobid": 59,
-          "jobname": "cron-watchdog-hourly",
-          "schedule": "5 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('sync-crm-queue'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'crm_sync_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron', 'limit', 50)\n  )\n  WHERE EXISTS (\n    SELECT 1\n      FROM public.crm_sync_queue q\n     WHERE q.status IN ('pending', 'failed')\n       AND q.next_retry_at <= now()\n       AND coalesce(q.attempts, 0) < 5\n  );\n  ",
           "database": "postgres",
           "jobid": 67,
@@ -32435,6 +32426,15 @@
           "jobid": 68,
           "jobname": "cadence-tick",
           "schedule": "*/15 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": " SELECT public.check_cron_health(); SELECT public.check_queue_health(); ",
+          "database": "postgres",
+          "jobid": 79,
+          "jobname": "cron-watchdog-hourly",
+          "schedule": "5 * * * *",
           "username": "postgres"
         }
       ]
@@ -33017,7 +33017,7 @@
           ],
           "code_total_files": 2,
           "cron": [
-            "59:cron-watchdog-hourly"
+            "79:cron-watchdog-hourly"
           ],
           "db": [],
           "triggers": [],
@@ -33237,6 +33237,38 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "check_login_lockout",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "79:cron-watchdog-hourly"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Vigia das filas internas (etapa 232). Roda no mesmo agendamento horario da 231. Debounce de 6h por fila.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1c8d63e44e27af2b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "check_queue_health",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -36078,6 +36110,38 @@
         "name": "process_audit_log",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.check_queue_health"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Saude das filas internas (etapa 232): pendentes, falhas, idade do item mais antigo e tentativas. Consumida por check_cron_health.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "06ed27ef98cfcc68",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "queue_health_rows",
+        "owner": "postgres",
+        "returns": "TABLE(fila text, pendentes bigint, falhas bigint, mais_antigo_horas numeric, tentativas_max integer, estado text)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -55824,11 +55888,6 @@
         {
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
-          "table": "messages_2026_11_25"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
           "table": "messages_2026_11_26"
         },
         {
@@ -55855,6 +55914,11 @@
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
           "table": "messages_2026_12_01"
+        },
+        {
+          "publication": "supabase_realtime_messages_publication",
+          "schema": "realtime",
+          "table": "messages_2026_12_02"
         }
       ]
     },

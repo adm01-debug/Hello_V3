@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 00:37 UTC
+
+- **cron jobs** adicionado (1): `79:cron-watchdog-hourly`
+- **cron jobs** removido (1): `59:cron-watchdog-hourly`
+- **functions** adicionado (2): `public.check_queue_health()`, `public.queue_health_rows()`
+- **functions** alterado (1): `public.check_cron_health()`
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_25`
+
 ## 2026-11-28 21:13 UTC
 
 - **colunas** adicionado (1): `public.voip_trunks.vault_secret_name`
