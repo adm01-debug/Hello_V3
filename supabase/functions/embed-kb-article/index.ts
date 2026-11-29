@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { resilientFetch } from "../_shared/resilience.ts";
 import { requireRole } from "../_shared/auth.ts";
-import { string, optional, uuid, validate } from "../_shared/validate.ts";
+import { string, optional, uuid, validate } from "../_shared/validator.ts";
 import { createErrorResponse } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';

@@ -8,7 +8,7 @@
 // JWT obrigatório, CORS centralizado, validação Zod-like via _shared/validate.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, number, optional } from '../_shared/validate.ts';
+import { validate, string, number, optional } from '../_shared/validator.ts';
 import { MOS_THRESHOLDS } from '../_shared/mos.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 

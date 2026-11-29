@@ -4,7 +4,7 @@
 // JWT obrigatório, CORS centralizado, validação numérica.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, number } from '../_shared/validate.ts';
+import { validate, number } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 interface MetricRow {

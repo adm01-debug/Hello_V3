@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, optional, boolean } from '../_shared/validate.ts';
+import { validate, string, oneOf, optional, boolean } from '../_shared/validator.ts';
 import { clientIpFromHeaders } from "../_shared/client-ip.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 

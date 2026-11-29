@@ -4,7 +4,7 @@
 // JWT obrigatório, CORS centralizado, dryRun opcional.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, boolean, optional } from '../_shared/validate.ts';
+import { validate, string, oneOf, boolean, optional } from '../_shared/validator.ts';
 
 export type AnomalyKind = 'spike' | 'drift' | 'outage';
 export type AnomalyMetric = 'mos' | 'jitter' | 'volume';

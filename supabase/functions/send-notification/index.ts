@@ -1,5 +1,5 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, uuid, optional, oneOf } from "../_shared/validate.ts";
+import { validate, string, uuid, optional, oneOf } from "../_shared/validator.ts";
 import { requireRole } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
