@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a09baeba05` · branch `main` · 2026-11-29 04:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f21e844335` · branch `main` · 2026-11-29 04:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2718,7 +2718,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3798 testes em 433 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3803 testes em 434 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3016,13 +3016,13 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Status.test.tsx` | 5 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `src/pages/__tests__/Unauthorized.test.tsx` | 5 | Unauthorized (etapa 279) · diz qual tela foi tentada, qual perfil abre e qual o usuario tem · oferece caminho de volta ao painel · sem state continua util e nao mostra caminho cru … |
 | `supabase/functions/_shared/__tests__/rate-limit.test.ts` | 5 | rate-limit: DB liberado devolve allowed · rate-limit: DB bloqueando devolve allowed=false com motivo · rate-limit: erro do banco segue fail-open por padrao · rate-limit: erro do banco nega quando onError=deny … |
+| `supabase/functions/_shared/__tests__/validate-schema_test.ts` | 5 | number aceita numero e string numerica · number recusa coercao crua (vazio, booleano, array, NaN) · number recusa Infinity · validate mantem o contrato { ok, errors } … |
 | `supabase/functions/analyze-call/__tests__/upstream-falha.test.ts` | 5 | analyze-call: caminho feliz devolve a analise estruturada · analyze-call: IA sem prazo devolve 503 AI_UNAVAILABLE sem gravar nada · analyze-call: 500 do provedor devolve 503 AI_SERVICE_UNAVAILABLE · analyze-call: 429 do provedor devolve 503 AI_SERVICE_UNAVAILABLE … |
 | `supabase/functions/chatbot-respond/__tests__/index.test.ts` | 5 | chatbot-respond: sem visitor_token e sem sessao devolve 401 · chatbot-respond: corpo sem conversation_id devolve 400 · chatbot-respond: conversation_id que nao e UUID devolve 400 · chatbot-respond: user_message acima do teto devolve 422 com o campo apontado … |
 | `supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts` | 5 | chatbot-respond: caminho feliz responde ao visitante e grava a mensagem · chatbot-respond: IA sem prazo devolve 503 sem gravar nada · chatbot-respond: 429 do provedor devolve 503 sem gravar nada · chatbot-respond: 500 do provedor devolve 503 sem gravar nada … |
 | `supabase/functions/notify-new-device/__tests__/index.test.ts` | 5 | notify-new-device: sem header Authorization devolve 401 · notify-new-device: header Authorization vazio tambem devolve 401 · notify-new-device: preflight OPTIONS responde com CORS da origem permitida · notify-new-device: HTML do aviso escapa todo valor vindo do corpo … |
 | `supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts` | 5 | notify-new-device: caminho feliz envia o e-mail e nao grava no banco · notify-new-device: timeout do Resend devolve 5xx sem gravar nada · notify-new-device: 429 do Resend devolve 5xx sem gravar nada · notify-new-device: 500 do Resend devolve 5xx sem gravar nada … |
-| `supabase/functions/score-call/index.test.ts` | 5 | computeWeightedTotal — limita a nota ao max_score do critério · computeWeightedTotal — nota negativa vira zero · computeWeightedTotal — soma ponderada normal · computeWeightedTotal — critério desconhecido é ignorado … |
-| … +133 linhas — lista completa em `context.json` | | |
+| … +134 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3346,8 +3346,9 @@ _nenhum item encontrado_
 | * Prazo padrao de uma chamada externa: 15 s. */ | `supabase/functions/_shared/resilience.ts` |
 | * `fetch` com prazo. Sem signal do chamador, uma chamada pendurada aborta em | `supabase/functions/_shared/resilience.ts` |
 | `timeoutMs` em vez de esperar o limite da plataforma. O erro e um | `supabase/functions/_shared/resilience.ts` |
-| * Lightweight input validation helpers for Edge Functions. | `supabase/functions/_shared/validate.ts` |
-| Provides Zod-like schema validation without external dependencies. | `supabase/functions/_shared/validate.ts` |
+| * Lightweight input validation helpers for Edge Functions. | `supabase/functions/_shared/validate-schema.ts` |
+| Provides Zod-like schema validation without external dependencies. | `supabase/functions/_shared/validate-schema.ts` |
+| Um unico modulo de validacao para as edge functions. Os helpers declarativos | `supabase/functions/_shared/validator.ts` |
 | o resultado invalido apenas loga e o handler segue aceitando (modo observacao). | `supabase/functions/_shared/webhook-signature.ts` |
 | * Escritas de negócio (tabelas), sem contar as RPCs de controle como o rate limit. */ | `supabase/functions/_shared/testing/backend-falso.ts` |
 | Limit is 10000 | `supabase/functions/analyze-call/analyze-call_test.ts` |

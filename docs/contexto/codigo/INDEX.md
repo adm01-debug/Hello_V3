@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a09baeba05f84d951a7d17f65180fc5678ce68b5` (2026-11-29T01:17:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f21e8443353c7b48f1d83ee4f94616e368112168` (2026-11-29T01:50:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1376), SQL (330), Markdown (126), JavaScript (32), JSON (17), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1377), SQL (330), Markdown (126), JavaScript (32), JSON (17), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1909 |
-| arquivos_codigo | 1412 |
-| linhas_codigo | 187887 |
+| arquivos_total | 1910 |
+| arquivos_codigo | 1413 |
+| linhas_codigo | 187939 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 173 |
 | migrations | 280 |
 | cron_jobs | 16 |
-| testes | 490 |
+| testes | 491 |
 | workflows | 6 |
 | scripts | 37 |
 | docs_md | 126 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (321), src/pages (129), src/contexts (5)
 - hooks: src/hooks (183), src/components (12), src/contexts (5)
 - servicos_logica: src/lib (97), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (416), tests/ (9), e2e/ (7)
+- testes: co-localizado (__tests__) (417), tests/ (9), e2e/ (7)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/inventario (7), scripts/regras_negocio (3), scripts/ai-context (2)
@@ -378,13 +378,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10903 nós · 28665 arestas · 902 comunidades · grafo do commit `a09baeba`
-- comunidades maiores: card.tsx (300), cn (244), vitest (224), protectedRoutes.tsx (188), client.ts (142), react (141), lucide-react (137), usePageTitle (133), logger.ts (130), @tanstack/react-query (124), buildCorsHeaders (120), 5. Em uso por rota (114)
+- 10904 nós · 28693 arestas · 877 comunidades · grafo do commit `f21e8443`
+- comunidades maiores: card.tsx (273), vitest (228), cn (220), react (173), usePageTitle (163), badge.tsx (152), @tanstack/react-query (138), logger.ts (136), supabase (124), sonner (123), CallDetailDialog.tsx (107), buildCorsHeaders (107)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (205)
+- docs/qa/05-PROGRESSO.md (207)
 - package-lock.json (22)
 - docs/agentes/banco.md (12)
 - src/components/calls/UnifiedSoftphone.tsx (12)
@@ -397,8 +397,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/calls/ActiveCallBar.tsx (9)
 - src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (9)
 - src/hooks/usePredictiveDialer.ts (9)
-- docs/estado/funcionalidades-planejadas.md (8)
-- src/hooks/useAgentRanking.ts (7)
+- supabase/functions/chatbot-respond/index.ts (8)
+- docs/estado/funcionalidades-planejadas.md (7)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -440,6 +440,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-29 `f21e844` refactor: um unico validador de edge function e fim da coerceo crua (#476)
+- 2026-11-29 `401f498` docs: etapa 288 cumprida, com a evidencia de cada uma das 5 afirmacoes (#475)
 - 2026-11-29 `a09baeb` chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)
 - 2026-11-29 `022cbf0` fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)
 - 2026-11-29 `7f992f2` docs: levantar o que as páginas de marketing prometem e o sistema não faz (#470)
@@ -453,8 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `3a4ef72` docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)
 - 2026-11-28 `d8532ab` feat: valida a transicao de status da conversa (etapa 124) (#453)
 - 2026-11-28 `f5da45a` chore: sonda os volumes das listas longas
-- 2026-11-28 `629492e` fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)
-- 2026-11-28 `7b5d232` fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

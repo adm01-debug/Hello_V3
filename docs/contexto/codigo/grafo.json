@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 970,
- "arestas": 3874,
+ "arestas": 3871,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -53,6 +53,10 @@
    "importado_por": 74
   },
   {
+   "arquivo": "supabase/functions/_shared/validator.ts",
+   "importado_por": 72
+  },
+  {
    "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 63
   },
@@ -73,20 +77,12 @@
    "importado_por": 46
   },
   {
-   "arquivo": "supabase/functions/_shared/validator.ts",
-   "importado_por": 41
-  },
-  {
    "arquivo": "supabase/functions/_shared/resilience.ts",
    "importado_por": 36
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
    "importado_por": 35
-  },
-  {
-   "arquivo": "supabase/functions/_shared/validate.ts",
-   "importado_por": 34
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -163,6 +159,10 @@
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 12
+  },
+  {
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 11
   }
  ],
  "ciclos": {

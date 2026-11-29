@@ -24,6 +24,7 @@
   "supabase/functions/_shared/__tests__/rate-limit.test.ts",
   "supabase/functions/_shared/__tests__/resilience.test.ts",
   "supabase/functions/_shared/__tests__/resilient-fetch.test.ts",
+  "supabase/functions/_shared/__tests__/validate-schema_test.ts",
   "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
   "supabase/functions/_shared/ai-body-schemas.ts",
@@ -59,7 +60,7 @@
   "supabase/functions/_shared/rate-limit.ts",
   "supabase/functions/_shared/resilience.ts",
   "supabase/functions/_shared/testing/backend-falso.ts",
-  "supabase/functions/_shared/validate.ts",
+  "supabase/functions/_shared/validate-schema.ts",
   "supabase/functions/_shared/validator.ts",
   "supabase/functions/_shared/validator_test.ts",
   "supabase/functions/_shared/voice-utils.ts",
@@ -132,7 +133,7 @@
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/components/contacts/ContactDetailSheet.tsx"
@@ -174,7 +175,7 @@
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useLiveAssist.ts"
@@ -212,7 +213,7 @@
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useRecordings.ts"
@@ -240,7 +241,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallSession.ts",
@@ -435,7 +436,6 @@
     "errors.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -842,7 +842,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useBestTimeToContact.ts"
@@ -1059,7 +1059,7 @@
     "cors.ts",
     "errors.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallSession.ts",
@@ -1209,7 +1209,6 @@
     "errors.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -1282,7 +1281,7 @@
    "usa_shared": [
     "cors.ts",
     "rate-limit.ts",
-    "validate.ts",
+    "validator.ts",
     "voice-utils.ts"
    ],
    "chamada_pelo_front": [
@@ -1360,7 +1359,7 @@
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/components/calls/ActiveCallBar.tsx",
@@ -1841,7 +1840,6 @@
     "html.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -1879,7 +1877,6 @@
     "html.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -1988,7 +1985,7 @@
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/components/ai/live-call/useLiveInsights.ts"
@@ -2026,7 +2023,7 @@
     "client-ip.ts",
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useConsent.ts"
@@ -2061,7 +2058,7 @@
    "usa_shared": [
     "cors.ts",
     "rate-limit.ts",
-    "validate.ts",
+    "validator.ts",
     "voice-utils.ts"
    ],
    "chamada_pelo_front": [
@@ -2208,7 +2205,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallScoring.ts"
@@ -2242,7 +2239,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallSearch.ts"
@@ -2277,7 +2274,7 @@
    "usa_shared": [
     "auth.ts",
     "cors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/lib/notifications/index.ts"
@@ -2799,7 +2796,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -2830,7 +2827,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -2860,7 +2857,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/components/network/CapacityForecastChart.tsx"
@@ -2934,7 +2931,7 @@
     "cors.ts",
     "errors.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipDiagnosticVoiceQA.ts"
@@ -2974,7 +2971,7 @@
     "cors.ts",
     "errors.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipExecutiveNarrative.ts"
@@ -3009,7 +3006,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipExecutiveSummary.ts"
@@ -3114,7 +3111,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3144,7 +3141,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipQualityForecast.ts"
@@ -3179,7 +3176,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/components/network/QualityHeatmap.tsx"
@@ -3212,7 +3209,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipRecommendationHistory.ts"
@@ -3246,7 +3243,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipRecommendationInsights.ts"
@@ -3282,7 +3279,7 @@
     "cors.ts",
     "errors.ts",
     "mos.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipRecommendationSimulate.ts"
@@ -3317,7 +3314,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipRecommendations.ts"
@@ -3350,7 +3347,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/components/network/SlaReportCards.tsx"
@@ -3538,7 +3535,7 @@
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useWebAuthn.ts"
@@ -3643,7 +3640,7 @@
     "errors.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validate.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

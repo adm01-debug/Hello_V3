@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a09baeba05f84d951a7d17f65180fc5678ce68b5",
+  "sha": "f21e8443353c7b48f1d83ee4f94616e368112168",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 04:17 UTC",
-  "files_total": 1955,
-  "code_files": 1743,
-  "code_lines": 212660
+  "generated_at": "2026-11-29 04:51 UTC",
+  "files_total": 1956,
+  "code_files": 1744,
+  "code_lines": 212712
  },
  "version": "1.3.2",
- "facts_hash": "39b746c710e06e7f",
+ "facts_hash": "94fc39417b4d05c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 695,
-   ".ts": 681,
+   ".ts": 682,
    ".sql": 330,
    ".mjs": 30,
    ".py": 5,
@@ -31075,6 +31075,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "contact_interactions",
      "contacts",
      "rate_limit_logs"
@@ -31101,6 +31102,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "compliance_rules",
      "live_assist_signals",
      "objection_library",
@@ -31128,6 +31130,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_summaries",
      "rate_limit_logs"
     ],
@@ -31151,8 +31154,10 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "n/d",
-    "tables": [],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "audit_logs"
+    ],
     "env": [],
     "external": [],
     "invokes": [],
@@ -31578,6 +31583,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_sessions",
      "contact_engagement_patterns",
      "contacts"
@@ -31734,6 +31740,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_key_moments"
     ],
     "env": [
@@ -31886,6 +31893,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "rate_limit_logs",
      "voice_prints"
     ],
@@ -31935,6 +31943,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "contacts",
      "crm_field_suggestions",
      "rate_limit_logs"
@@ -32359,6 +32368,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "rate_limit_logs"
     ],
     "env": [
@@ -32382,6 +32392,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "consent_records",
      "user_profiles"
     ],
@@ -32405,6 +32416,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_transcriptions",
      "rate_limit_logs",
      "redaction_log"
@@ -32478,6 +32490,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "contact_engagement_patterns"
     ],
     "env": [
@@ -32527,8 +32540,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_key_moments",
      "call_transcripts_searchable"
     ],
@@ -32913,8 +32927,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics"
     ],
     "env": [
@@ -32935,8 +32950,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "voip_recommendation_actions"
     ],
     "env": [
@@ -32962,8 +32978,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_sessions"
     ],
     "env": [
@@ -33006,8 +33023,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics",
      "voip_quality_alerts",
      "voip_recommendation_actions"
@@ -33033,8 +33051,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics",
      "voip_quality_alerts",
      "voip_recommendation_actions"
@@ -33058,8 +33077,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics",
      "call_sessions",
      "voip_quality_alerts"
@@ -33132,8 +33152,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "voip_quality_alerts"
     ],
     "env": [
@@ -33154,8 +33175,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics"
     ],
     "env": [
@@ -33176,8 +33198,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics"
     ],
     "env": [
@@ -33198,8 +33221,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "voip_recommendation_actions"
     ],
     "env": [
@@ -33220,8 +33244,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics",
      "voip_recommendation_actions"
     ],
@@ -33243,8 +33268,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics",
      "voip_quality_alerts"
     ],
@@ -33266,8 +33292,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics",
      "call_sessions",
      "voip_quality_alerts"
@@ -33290,8 +33317,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_quality_metrics"
     ],
     "env": [
@@ -33426,6 +33454,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "audit_logs",
      "rate_limit_logs",
      "user_passkeys",
      "user_profiles",
@@ -33501,6 +33530,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "rate_limit_logs"
     ],
     "env": [
@@ -35981,8 +36011,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 226,
-   "lines": 25107,
+   "files": 227,
+   "lines": 25159,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36094,7 +36124,7 @@
     "queue-metrics.ts: QueueCallSample, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
-    "validate.ts: string, uuid, number, boolean, optional, array",
+    "validate-schema.ts: string, uuid, number, boolean, optional, array",
     "validator.ts: ValidationError, StandardErrorResponse, createErrorResponse, validateBody",
     "voice-utils.ts: VoiceFeatures, cosineSimilarity, averageEmbeddings, verifyVerdict, REDACTION_PATTERNS, RedactionMatch",
     "webhook-signature.ts: HmacResult, verifyHmac, hmacHex",
@@ -36162,7 +36192,7 @@
     "supabase/functions/_shared/queue-metrics_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/resilience.ts",
-    "supabase/functions/_shared/validate.ts",
+    "supabase/functions/_shared/validate-schema.ts",
     "supabase/functions/_shared/validator.ts",
     "supabase/functions/_shared/validator_test.ts",
     "supabase/functions/_shared/voice-utils.ts",
@@ -36177,6 +36207,7 @@
     "supabase/functions/_shared/__tests__/rate-limit.test.ts",
     "supabase/functions/_shared/__tests__/resilience.test.ts",
     "supabase/functions/_shared/__tests__/resilient-fetch.test.ts",
+    "supabase/functions/_shared/__tests__/validate-schema_test.ts",
     "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
     "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
@@ -36206,8 +36237,7 @@
     "supabase/functions/chatbot-respond/schema.ts",
     "supabase/functions/chatbot-respond/schema_test.ts",
     "supabase/functions/chatbot-respond/__tests__/index.test.ts",
-    "supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts",
-    "supabase/functions/check-alerts/index.ts"
+    "supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts"
    ]
   },
   {
@@ -45134,12 +45164,16 @@
     "text": "`timeoutMs` em vez de esperar o limite da plataforma. O erro e um"
    },
    {
-    "file": "supabase/functions/_shared/validate.ts",
+    "file": "supabase/functions/_shared/validate-schema.ts",
     "text": "* Lightweight input validation helpers for Edge Functions."
    },
    {
-    "file": "supabase/functions/_shared/validate.ts",
+    "file": "supabase/functions/_shared/validate-schema.ts",
     "text": "Provides Zod-like schema validation without external dependencies."
+   },
+   {
+    "file": "supabase/functions/_shared/validator.ts",
+    "text": "Um unico modulo de validacao para as edge functions. Os helpers declarativos"
    },
    {
     "file": "supabase/functions/_shared/webhook-signature.ts",
@@ -73718,6 +73752,26 @@
    {
     "file": "supabase/functions/_shared/__tests__/resilient-fetch.test.ts",
     "name": "fetchComPrazo: resposta normal nao e afetada (E208)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+    "name": "number aceita numero e string numerica"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+    "name": "number recusa coercao crua (vazio, booleano, array, NaN)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+    "name": "number recusa Infinity"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+    "name": "validate mantem o contrato { ok, errors }"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+    "name": "optional deixa undefined passar"
    },
    {
     "file": "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
@@ -120794,9 +120848,9 @@
     }
    ]
   },
-  "supabase/functions/_shared/validate.ts": {
-   "path": "supabase/functions/_shared/validate.ts",
-   "lines": 96,
+  "supabase/functions/_shared/validate-schema.ts": {
+   "path": "supabase/functions/_shared/validate-schema.ts",
+   "lines": 105,
    "exports": [
     "function string",
     "function uuid",
@@ -120815,7 +120869,7 @@
   },
   "supabase/functions/_shared/validator.ts": {
    "path": "supabase/functions/_shared/validator.ts",
-   "lines": 112,
+   "lines": 127,
    "exports": [
     "type ValidationError",
     "type StandardErrorResponse",
@@ -120831,6 +120885,9 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "Um unico modulo de validacao para as edge functions. Os helpers declarativos"
    ],
    "calc_fns": [
     {
@@ -121062,6 +121119,18 @@
     "resilientFetch: respeita o prazo e nao fica pendurado (E208)",
     "fetchComPrazo: signal do chamador continua valendo (E208)",
     "fetchComPrazo: resposta normal nao e afetada (E208)"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/validate-schema_test.ts": {
+   "path": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "number aceita numero e string numerica",
+    "number recusa coercao crua (vazio, booleano, array, NaN)",
+    "number recusa Infinity",
+    "validate mantem o contrato { ok, errors }",
+    "optional deixa undefined passar"
    ]
   },
   "supabase/functions/_shared/__tests__/validate.fuzz.test.ts": {
@@ -129450,10 +129519,67 @@
   }
  },
  "git": {
-  "sha": "a09baeba05f84d951a7d17f65180fc5678ce68b5",
+  "sha": "f21e8443353c7b48f1d83ee4f94616e368112168",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f21e844",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "refactor: um unico validador de edge function e fim da coerceo crua (#476)",
+    "files": [
+     "deno.lock",
+     "docs/agentes/edge-functions.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+     "supabase/functions/_shared/validate-schema.ts",
+     "supabase/functions/_shared/validator.ts",
+     "supabase/functions/analyze-contact-profile/index.ts",
+     "supabase/functions/analyze-live-utterance/index.ts",
+     "supabase/functions/analyze-sentiment/index.ts",
+     "supabase/functions/analyze-talk-ratio/index.ts",
+     "supabase/functions/chatbot-respond/index.ts",
+     "supabase/functions/compute-best-time/index.ts",
+     "supabase/functions/detect-key-moments/index.ts",
+     "supabase/functions/embed-kb-article/index.ts",
+     "supabase/functions/enroll-voice/index.ts",
+     "supabase/functions/extract-crm-fields/index.ts",
+     "supabase/functions/notify-blocked-ip/index.ts",
+     "supabase/functions/notify-new-device/index.ts",
+     "supabase/functions/realtime-analysis/index.ts",
+     "supabase/functions/record-consent/index.ts",
+     "supabase/functions/redact-sensitive-audio/index.ts",
+     "supabase/functions/score-call-attempt/index.ts",
+     "supabase/functions/search-calls/index.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/voip-anomaly-detector/index.ts",
+     "supabase/functions/voip-anomaly-remediation/index.ts",
+     "supabase/functions/voip-capacity-forecast/index.ts",
+     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
+     "supabase/functions/voip-executive-narrative/index.ts",
+     "supabase/functions/voip-executive-summary/index.ts",
+     "supabase/functions/voip-quality-alerts-summary/index.ts",
+     "supabase/functions/voip-quality-forecast/index.ts",
+     "supabase/functions/voip-quality-heatmap/index.ts",
+     "supabase/functions/voip-recommendation-history/index.ts",
+     "supabase/functions/voip-recommendation-insights/index.ts",
+     "supabase/functions/voip-recommendation-simulate/index.ts",
+     "supabase/functions/voip-recommendations/index.ts",
+     "supabase/functions/voip-sla-report/index.ts",
+     "supabase/functions/webauthn-challenge/index.ts",
+     "supabase/functions/whatsapp-rewrite/index.ts"
+    ]
+   },
+   {
+    "sha": "401f498",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: etapa 288 cumprida, com a evidencia de cada uma das 5 afirmacoes (#475)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "a09baeb",
     "date": "2026-11-29",
@@ -129857,34 +129983,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "8c24d46",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/Permissions.tsx",
-     "src/pages/roles/AddRoleDialog.tsx",
-     "src/pages/roles/RoleStatsCards.tsx",
-     "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
-     "src/pages/roles/types.ts",
-     "supabase/tests/probe_091_viewer_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "59c9ef5",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/dialer/PredictiveDialerPanel.tsx",
-     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-     "src/hooks/usePredictiveDialer.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -129893,80 +129991,80 @@
     26
    ],
    [
-    "docs/agentes/banco.md",
+    "supabase/functions/analyze-live-utterance/index.ts",
     3
    ],
    [
-    "supabase/functions/analyze-live-utterance/index.ts",
+    "deno.lock",
     2
    ],
    [
-    "supabase/functions/check-queue-metrics/index.ts",
+    "supabase/functions/_shared/validator.ts",
     2
    ],
    [
-    "supabase/functions/validate-geo/index.ts",
+    "supabase/functions/analyze-contact-profile/index.ts",
     2
    ],
    [
-    "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
+    "supabase/functions/analyze-sentiment/index.ts",
     2
    ],
    [
-    "src/hooks/usePredictiveDialer.ts",
+    "supabase/functions/analyze-talk-ratio/index.ts",
     2
    ],
    [
-    "supabase/tests/hold_time_from_events_rls_test.sql",
+    "supabase/functions/chatbot-respond/index.ts",
     2
    ],
    [
-    "src/__tests__/rls/audit-logs.test.ts",
-    1
+    "supabase/functions/detect-key-moments/index.ts",
+    2
    ],
    [
-    "src/__tests__/rls/contacts.test.ts",
-    1
+    "supabase/functions/enroll-voice/index.ts",
+    2
    ],
    [
-    "src/__tests__/rls/deals.test.ts",
-    1
+    "supabase/functions/extract-crm-fields/index.ts",
+    2
    ],
    [
-    "src/__tests__/rls/learning-completions.test.ts",
-    1
+    "supabase/functions/realtime-analysis/index.ts",
+    2
    ],
    [
-    "src/__tests__/rls/rate-limit-logs.test.ts",
-    1
+    "supabase/functions/record-consent/index.ts",
+    2
    ],
    [
-    "src/__tests__/rls/rls-policies.test.ts",
-    1
+    "supabase/functions/redact-sensitive-audio/index.ts",
+    2
    ],
    [
-    "src/__tests__/rls/storage-recordings.test.ts",
-    1
+    "supabase/functions/search-calls/index.ts",
+    2
    ],
    [
-    "src/hooks/__tests__/useSecurityHardening.test.ts",
-    1
+    "supabase/functions/send-notification/index.ts",
+    2
    ],
    [
-    "vitest.config.ts",
-    1
+    "supabase/functions/voip-anomaly-detector/index.ts",
+    2
    ],
    [
-    "scripts/audit-edge-baseline.json",
-    1
+    "supabase/functions/voip-anomaly-remediation/index.ts",
+    2
    ],
    [
-    "scripts/audit-edge-functions.ts",
-    1
+    "supabase/functions/voip-capacity-forecast/index.ts",
+    2
    ],
    [
-    "docs/qa/06-PAGINAS-PUBLICAS.md",
-    1
+    "supabase/functions/voip-diagnostic-voice-qa/index.ts",
+    2
    ]
   ]
  }
