@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "77ed28c278ea7c871d9e1f7cb4ab28bba19953a3",
+  "sha": "7f992f2049dc88a31e64ecd475e738ce94695e38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 03:04 UTC",
-  "files_total": 1962,
+  "generated_at": "2026-11-29 03:16 UTC",
+  "files_total": 1963,
   "code_files": 1751,
   "code_lines": 213939
  },
@@ -130406,10 +130406,20 @@
   }
  },
  "git": {
-  "sha": "77ed28c278ea7c871d9e1f7cb4ab28bba19953a3",
+  "sha": "7f992f2049dc88a31e64ecd475e738ce94695e38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "7f992f2",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: levantar o que as páginas de marketing prometem e o sistema não faz (#470)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/06-PAGINAS-PUBLICAS.md"
+    ]
+   },
    {
     "sha": "77ed28c",
     "date": "2026-11-29",
@@ -130830,16 +130840,6 @@
     "files": [
      "vercel.json"
     ]
-   },
-   {
-    "sha": "a9ce923",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: documentar qual trilha serve producao (etapa 030) (#426)",
-    "files": [
-     "docs/agentes/trilha-de-producao.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -130880,6 +130880,10 @@
     2
    ],
    [
+    "docs/qa/06-PAGINAS-PUBLICAS.md",
+    1
+   ],
+   [
     "src/components/error-boundary/ChunkOutdatedFallback.tsx",
     1
    ],
@@ -130917,10 +130921,6 @@
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/AgentsList.tsx",
     1
    ]
   ]
