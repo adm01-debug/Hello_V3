@@ -135,6 +135,8 @@ jobs:
           echo "::error::nao foi possivel baixar as dependencias das edge functions em 3 tentativas"
           exit 1
 
+      # O cache vem do warm-up acima; o lock versionado fica de fora dos dois
+      # passos porque o CDN do esm.sh recompila os .mjs e invalida o hash.
       - name: Edge Function Tests (Deno)
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
