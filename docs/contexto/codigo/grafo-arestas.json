@@ -3210,24 +3210,6 @@
    "src/lib/safe-number.ts",
    "src/lib/security-alerts-webhook-history.ts"
   ],
-  "src/lib/security/index.ts": [
-   "src/lib/security/api-key-rotation.ts",
-   "src/lib/security/content-security-policy.ts",
-   "src/lib/security/cors-config.ts",
-   "src/lib/security/csrf-token.ts",
-   "src/lib/security/encryption.ts",
-   "src/lib/security/helmet-config.ts",
-   "src/lib/security/hsts-headers.ts",
-   "src/lib/security/https-enforcer.ts",
-   "src/lib/security/input-sanitizer.ts",
-   "src/lib/security/jwt-handler.ts",
-   "src/lib/security/penetration-test-reporter.ts",
-   "src/lib/security/rate-limiter.ts",
-   "src/lib/security/secrets-scanner.ts",
-   "src/lib/security/security-headers-validator.ts",
-   "src/lib/security/sql-sanitizer.ts",
-   "src/lib/security/xss-prevention.ts"
-  ],
   "src/lib/session/index.ts": [
    "src/integrations/supabase/client.ts"
   ],

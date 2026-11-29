@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7968b5a1a848e64bd127ae016fe1fa93ea6cb14a",
+  "commit": "0e58c69778989dc4cd71da57f781a472a16a7594",
   "branch": "main",
-  "data_commit": "2026-11-29T02:43:55-03:00",
+  "data_commit": "2026-11-29T04:48:47-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0e58c69",
+    "data": "2026-11-29",
+    "assunto": "chore: remover os 17 modulos de seguranca do cliente sem importador (etapa 295) (#483)"
+   },
    {
     "sha": "7968b5a",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "17ea145",
     "data": "2026-11-28",
     "assunto": "chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)"
-   },
-   {
-    "sha": "3f8e61c",
-    "data": "2026-11-28",
-    "assunto": "chore: registrar 025 e 030 concluidas no progresso (#428)"
    }
   ],
-  "arquivos_mudados_7d": 2012,
+  "arquivos_mudados_7d": 2013,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -144,12 +144,12 @@
     "mudancas": 207
    },
    {
-    "pasta": "src/components/calls",
-    "mudancas": 90
+    "pasta": "src/lib/__tests__",
+    "mudancas": 96
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 89
+    "pasta": "src/components/calls",
+    "mudancas": 90
    },
    {
     "pasta": "src/components/ui",
@@ -158,6 +158,10 @@
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 62
+   },
+   {
+    "pasta": "src/lib/security",
+    "mudancas": 44
    },
    {
     "pasta": "src/pages/__tests__",
@@ -190,10 +194,6 @@
    {
     "pasta": "src/components/network",
     "mudancas": 26
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1911,
-  "arquivos_codigo": 1414,
-  "linhas_codigo": 188052,
+  "arquivos_total": 1885,
+  "arquivos_codigo": 1387,
+  "linhas_codigo": 185348,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 84,
+  "modulos": 83,
   "componentes": 457,
   "hooks": 203,
   "edge_functions": 99,
   "tabelas": 173,
   "migrations": 280,
   "cron_jobs": 16,
-  "testes": 491,
+  "testes": 481,
   "workflows": 6,
   "scripts": 38,
-  "docs_md": 126
+  "docs_md": 127
  },
  "por_pasta": {
   "e2e/calls.spec.ts": {
@@ -503,8 +503,8 @@
    "linhas": 8351
   },
   "src/lib": {
-   "arquivos": 195,
-   "linhas": 23034
+   "arquivos": 168,
+   "linhas": 20330
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -751,11 +751,7 @@
    "DEV"
   ],
   "ciclos_de_import": 1,
-  "possiveis_segredos_no_codigo": [
-   "src/lib/__tests__/security-advanced.test.ts:203",
-   "src/lib/__tests__/security-advanced.test.ts:208",
-   "src/lib/__tests__/security-advanced.test.ts:213"
-  ]
+  "possiveis_segredos_no_codigo": []
  },
  "erros_do_gerador": []
 }

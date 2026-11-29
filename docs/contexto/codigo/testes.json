@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 491,
+ "total": 481,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 424
+  "unit": 414
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 417
+   "arquivos": 407
   },
   {
    "padrao": "tests/",
@@ -2343,17 +2343,13 @@
   {
    "arquivo": "src/lib/__tests__/edge-cases-stress.test.ts",
    "tipo": "unit",
-   "linhas": 324,
+   "linhas": 82,
    "testa": [
     "src/lib/mfa/index.ts",
     "src/lib/notifications/index.ts",
-    "src/lib/password/index.ts",
-    "src/lib/security/input-sanitizer.ts",
-    "src/lib/security/rate-limiter.ts",
-    "src/lib/security/secrets-scanner.ts",
-    "src/lib/security/sql-sanitizer.ts"
+    "src/lib/password/index.ts"
    ],
-   "casos": 48
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/edgeError.test.ts",
@@ -2363,16 +2359,6 @@
     "src/lib/edgeError.ts"
    ],
    "casos": 11
-  },
-  {
-   "arquivo": "src/lib/__tests__/encryption-webauthn.test.ts",
-   "tipo": "unit",
-   "linhas": 154,
-   "testa": [
-    "src/lib/security/encryption.ts",
-    "src/lib/webauthn/webauthn-utils.ts"
-   ],
-   "casos": 21
   },
   {
    "arquivo": "src/lib/__tests__/error-boundaries.test.tsx",
@@ -2444,12 +2430,11 @@
   {
    "arquivo": "src/lib/__tests__/fixes-exhaustive.test.ts",
    "tipo": "unit",
-   "linhas": 506,
+   "linhas": 379,
    "testa": [
-    "src/lib/security/jwt-handler.ts",
     "src/lib/web-vitals.ts"
    ],
-   "casos": 48
+   "casos": 33
   },
   {
    "arquivo": "src/lib/__tests__/guard-edge-numeric.test.ts",
@@ -2649,19 +2634,6 @@
    "casos": 12
   },
   {
-   "arquivo": "src/lib/__tests__/security-advanced.test.ts",
-   "tipo": "unit",
-   "linhas": 264,
-   "testa": [
-    "src/lib/security/api-key-rotation.ts",
-    "src/lib/security/csrf-token.ts",
-    "src/lib/security/rate-limiter.ts",
-    "src/lib/security/secrets-scanner.ts",
-    "src/lib/security/security-headers-validator.ts"
-   ],
-   "casos": 36
-  },
-  {
    "arquivo": "src/lib/__tests__/security-alerts-presets.test.ts",
    "tipo": "unit",
    "linhas": 137,
@@ -2735,41 +2707,6 @@
     "src/lib/security-alerts-webhook.ts"
    ],
    "casos": 11
-  },
-  {
-   "arquivo": "src/lib/__tests__/security-infrastructure.test.ts",
-   "tipo": "unit",
-   "linhas": 298,
-   "testa": [
-    "src/lib/security/content-security-policy.ts",
-    "src/lib/security/cors-config.ts",
-    "src/lib/security/helmet-config.ts",
-    "src/lib/security/hsts-headers.ts",
-    "src/lib/security/https-enforcer.ts",
-    "src/lib/security/jwt-handler.ts",
-    "src/lib/security/penetration-test-reporter.ts"
-   ],
-   "casos": 40
-  },
-  {
-   "arquivo": "src/lib/__tests__/security-observability.test.ts",
-   "tipo": "unit",
-   "linhas": 275,
-   "testa": [
-    "src/lib/logger.ts"
-   ],
-   "casos": 28
-  },
-  {
-   "arquivo": "src/lib/__tests__/security-sanitizers.test.ts",
-   "tipo": "unit",
-   "linhas": 204,
-   "testa": [
-    "src/lib/security/input-sanitizer.ts",
-    "src/lib/security/sql-sanitizer.ts",
-    "src/lib/security/xss-prevention.ts"
-   ],
-   "casos": 78
   },
   {
    "arquivo": "src/lib/__tests__/session-expiry.test.ts",
@@ -3022,51 +2959,6 @@
     "src/lib/notifications/index.ts"
    ],
    "casos": 10
-  },
-  {
-   "arquivo": "src/lib/security/__tests__/encryption.coverage.test.ts",
-   "tipo": "unit",
-   "linhas": 58,
-   "testa": [
-    "src/lib/security/encryption.ts"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-   "tipo": "unit",
-   "linhas": 56,
-   "testa": [
-    "src/lib/security/helmet-config.ts"
-   ],
-   "casos": 6
-  },
-  {
-   "arquivo": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-   "tipo": "unit",
-   "linhas": 116,
-   "testa": [
-    "src/lib/security/hsts-headers.ts"
-   ],
-   "casos": 9
-  },
-  {
-   "arquivo": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-   "tipo": "unit",
-   "linhas": 73,
-   "testa": [
-    "src/lib/security/https-enforcer.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/lib/security/__tests__/security-headers-validator.coverage.test.ts",
-   "tipo": "unit",
-   "linhas": 79,
-   "testa": [
-    "src/lib/security/security-headers-validator.ts"
-   ],
-   "casos": 4
   },
   {
    "arquivo": "src/lib/session/__tests__/index.coverage.test.ts",
@@ -4381,7 +4273,7 @@
   "src/lib/incoming-call-alert.ts": 1,
   "src/lib/labels.ts": 1,
   "src/lib/language-detection.ts": 1,
-  "src/lib/logger.ts": 9,
+  "src/lib/logger.ts": 8,
   "src/lib/meeting-summary-utils.ts": 1,
   "src/lib/metrics/mos.ts": 1,
   "src/lib/metrics/queue.ts": 1,
@@ -4404,22 +4296,6 @@
   "src/lib/security-alerts-webhook-validation.ts": 2,
   "src/lib/security-alerts-webhook.ts": 5,
   "src/lib/security-report-data.ts": 1,
-  "src/lib/security/api-key-rotation.ts": 1,
-  "src/lib/security/content-security-policy.ts": 1,
-  "src/lib/security/cors-config.ts": 1,
-  "src/lib/security/csrf-token.ts": 1,
-  "src/lib/security/encryption.ts": 2,
-  "src/lib/security/helmet-config.ts": 2,
-  "src/lib/security/hsts-headers.ts": 2,
-  "src/lib/security/https-enforcer.ts": 2,
-  "src/lib/security/input-sanitizer.ts": 2,
-  "src/lib/security/jwt-handler.ts": 2,
-  "src/lib/security/penetration-test-reporter.ts": 1,
-  "src/lib/security/rate-limiter.ts": 2,
-  "src/lib/security/secrets-scanner.ts": 2,
-  "src/lib/security/security-headers-validator.ts": 2,
-  "src/lib/security/sql-sanitizer.ts": 2,
-  "src/lib/security/xss-prevention.ts": 1,
   "src/lib/session-expiry.ts": 2,
   "src/lib/session/index.ts": 2,
   "src/lib/sync-history.ts": 1,
@@ -4433,7 +4309,7 @@
   "src/lib/voipProactiveSnapshot.ts": 1,
   "src/lib/voipRecommendationCoaching.ts": 1,
   "src/lib/web-vitals.ts": 2,
-  "src/lib/webauthn/webauthn-utils.ts": 2,
+  "src/lib/webauthn/webauthn-utils.ts": 1,
   "src/lib/webhook-health-utils.ts": 2,
   "src/lib/webrtc-config.ts": 1,
   "src/pages/Cadences.tsx": 1,

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 971,
- "arestas": 3871,
+ "nos": 954,
+ "arestas": 3855,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -17,11 +17,11 @@
    "importado_por": 240
   },
   {
-   "arquivo": "src/lib/logger.ts",
-   "importado_por": 207
+   "arquivo": "src/components/ui/badge.tsx",
+   "importado_por": 206
   },
   {
-   "arquivo": "src/components/ui/badge.tsx",
+   "arquivo": "src/lib/logger.ts",
    "importado_por": 206
   },
   {
@@ -203,7 +203,6 @@
   "src/lib/mfa/index.ts",
   "src/lib/notifications/index.ts",
   "src/lib/password/index.ts",
-  "src/lib/security/index.ts",
   "src/lib/session/index.ts",
   "src/lib/validation/index.ts",
   "src/lib/webrtc-config.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7968b5a1a8` · branch `main` · 2026-11-29 05:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e58c69778` · branch `main` · 2026-11-29 07:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -906,7 +906,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `on_call` | compara | `src/hooks/useQueueMetrics.ts` |
 | `status` | `on_hold` | compara | `src/hooks/useQueueMetrics.ts` |
 | `status` | `online` | compara | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/pages/NetworkDiagnostics.tsx` |
-| `status` | `open` | compara, escreve, filtra | `src/components/executive/CustomerSuccessCard.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/hooks/useRenewals.ts`<br>`src/lib/security/penetration-test-reporter.ts`<br>`src/pages/Deals.tsx`<br>… +8 |
+| `status` | `open` | compara, escreve, filtra | `src/components/executive/CustomerSuccessCard.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/hooks/useRenewals.ts`<br>`src/pages/Deals.tsx`<br>`supabase/functions/chat-widget-session/index.ts`<br>… +7 |
 | `status` | `operational` | compara, escreve | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`src/pages/admin/SloDashboard.tsx` |
 | `status` | `optimal` | compara | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `status` | `outage` | compara | `src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
@@ -1146,7 +1146,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `src/lib/metrics/mos.ts` |
 | NotificationCategory | system \| call \| security \| coaching \| gamification | `src/lib/notifications/index.ts` |
 | NotificationSeverity | info \| warning \| critical | `src/lib/notifications/index.ts` |
-| Severity | critical \| high \| medium \| low \| info | `src/lib/security/penetration-test-reporter.ts` |
 | ROLES_ATRIBUIVEIS | 'admin', 'supervisor', 'agent' | `src/pages/roles/types.ts` |
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `supabase/functions/_shared/mos.ts` |
 | CircuitState | CLOSED \| OPEN \| HALF_OPEN | `supabase/functions/_shared/resilience.ts` |
@@ -1729,50 +1728,6 @@ _nenhum item encontrado_
   ```
   const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*"; const array = new Uint8Array(length); crypto.getRandomValues(array); return Array.from(array, (b) => charset[b % charset.length]).join("");
   ```
-- **shouldRotateKey(config: ApiKeyConfig, warningDays = 7)** — `src/lib/security/api-key-rotation.ts`
-  ```
-  const warningDate = new Date(config.expiresAt); warningDate.setDate(warningDate.getDate() - warningDays); return new Date() > warningDate;
-  ```
-- **generateRotationSchedule(currentKey: ApiKeyConfig, rotationIntervalDays = DEFAULT_ROTATION_INTERVAL_DAYS)** — `src/lib/security/api-key-rotation.ts`
-  ```
-  nextRotation: Date; daysRemaining: number
-  ```
-- **generateCSRFToken()** — `src/lib/security/csrf-token.ts`
-  ```
-  const array = new Uint8Array(32); crypto.getRandomValues(array); return Array.from(array, (b) => b.toString(16).padStart(2, "0")).join("");
-  ```
-- **validateCSRFToken(token: string)** — `src/lib/security/csrf-token.ts`
-  ```
-  const stored = sessionStorage.getItem(CSRF_STORAGE_KEY); return !!stored && stored === token;
-  ```
-- **generateEncryptionKey()** — `src/lib/security/encryption.ts`
-  ```
-  return crypto.subtle.generateKey( { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"] );
-  ```
-- **applyMetaTags(headers: Partial<SecurityHeaders> = {})** — `src/lib/security/helmet-config.ts`
-  ```
-  const merged = getSecurityHeaders(headers); const existingMetas = document.querySelectorAll('meta[http-equiv]'); const existingNames = new Set(Array.from(existingMetas).map(m => m.getAttribute('http-equiv'))); for (const [name, value] of Object.entries(merged)) { if (!existingNames.has(name)) { const meta = document.createElement("meta"); meta.httpEquiv = name; meta.content = value; document.head.appendChild(meta); } }
-  ```
-- **shouldEnforceHTTPS()** — `src/lib/security/https-enforcer.ts`
-  ```
-  const hostname = window.location.hostname; const isLocalhost = hostname === "localhost" || hostname === "127.0.0.1"; const isHTTPS = window.location.protocol === "https:"; return !isLocalhost && !isHTTPS;
-  ```
-- **generateReport(scope: string, findings: SecurityFinding[])** — `src/lib/security/penetration-test-reporter.ts`
-  ```
-  return { reportId: crypto.randomUUID(), generatedAt: new Date(), scope, findings, summary: { total: findings.length, critical: findings.filter((f) => f.severity === "critical").length, high: findings.filter((f) => f.severity === "high").length, medium: findings.filter((f) => f.severity === "medium").length, low: findings.filter((f) => f.severity === "low").length, info: findings.filter((f) => f.severity === "info").length, }, };
-  ```
-- **scanForSecrets(text: string)** — `src/lib/security/secrets-scanner.ts`
-  ```
-  const matches: ScanResult["matches"] = []; for (const { name, pattern } of SECRET_PATTERNS) { const regex = new RegExp(pattern.source, pattern.flags); const found: number[] = []; let match: RegExpExecArray | null; while ((match = regex.exec(text)) !== null) { found.push(match.index); } if (found.length > 0) { matches.push({ name, count: found.length, positions: found }); } } return { found: matches.length > 0, matches };
-  ```
-- **validateHeaders(url: string)** — `src/lib/security/security-headers-validator.ts`
-  ```
-  try { const response = await fetch(url, { method: "HEAD" }); return EXPECTED_HEADERS.map(({ header, recommendation }) => ({ header, present: response.headers.has(header), value: response.headers.get(header), recommendation, })); } catch { return EXPECTED_HEADERS.map(({ header, recommendation }) => ({ header, present: false, value: null, recommendation, })); }
-  ```
-- **validateIdentifier(identifier: string)** — `src/lib/security/sql-sanitizer.ts`
-  ```
-  return /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(identifier);
-  ```
 - **generateChallenge()** — `src/lib/webauthn/webauthn-utils.ts`
   ```
   const array = new Uint8Array(32); crypto.getRandomValues(array); return bufferToBase64Url(array);
@@ -2029,7 +1984,6 @@ _nenhum item encontrado_
 | `MIN_DIGITOS` | `8` | `src/lib/dnc/reconcile.ts` |
 | `LOTE_CONSULTA` | `200` | `src/lib/dnc/reconcile.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/export/index.ts` |
-| `DEFAULT_ROTATION_INTERVAL_DAYS` | `90` | `src/lib/security/api-key-rotation.ts` |
 | `PAGE_SIZE` | `20` | `src/pages/CallLibrary.tsx` |
 | `DEFAULT_PAGE_SIZE` | `24` | `src/pages/Contacts.tsx` |
 | `DAYS` | `90` | `src/pages/Status.tsx` |
@@ -2179,9 +2133,6 @@ _nenhum item encontrado_
 | `const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24h` | `src/lib/voipProactiveSnapshot.ts` |
 | `const WINDOW_MS = 2 * 60 * 60 * 1000; // 2h` | `src/lib/voipRecommendationCoaching.ts` |
 | `const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000);` | `src/lib/webhook-health-utils.ts` |
-| `Math.ceil((nextRotation.getTime() - Date.now()) / (1000 * 60 * 60 * 24))` | `src/lib/security/api-key-rotation.ts` |
-| `maxAge: 86400,` | `src/lib/security/cors-config.ts` |
-| `maxAge: 31536000, // 1 year` | `src/lib/security/hsts-headers.ts` |
 | `return 30 * 60 * 1000; // 30 minutes default` | `src/lib/session/index.ts` |
 | `timeout: 60000,` | `src/lib/webauthn/webauthn-utils.ts` |
 | `setTimeout(() => URL.revokeObjectURL(url), 1000);` | `src/pages/FinancialImpact.tsx` |
@@ -2718,23 +2669,17 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3803 testes em 434 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3469 testes em 424 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
-| `src/lib/__tests__/security-sanitizers.test.ts` | 80 | Input Sanitizer · escapeHTML · escapes ampersands · escapes less-than … |
 | `src/lib/__tests__/validation-schemas.test.ts` | 67 | Primitive Schemas · uuidSchema accepts valid UUID · uuidSchema rejects invalid · emailSchema accepts valid email … |
 | `src/lib/__tests__/mock-data-integrity.test.ts` | 62 | Mock Data Integrity · Contacts · has at least 5 contacts · all contacts have required fields … |
-| `src/lib/__tests__/edge-cases-stress.test.ts` | 60 | Edge Cases & Boundary Tests · Unicode and special character handling · escapeHTML handles unicode · escapeHTML handles emoji … |
-| `src/lib/__tests__/fixes-exhaustive.test.ts` | 54 | generateBackupCodes (CSPRNG) · returns exactly 10 codes · all codes are 6 characters long · all codes use only Crockford alphabet characters … |
 | `src/lib/__tests__/export-audit-notifications.test.ts` | 48 | Export Column Formatting · format function transforms dates · format function handles numbers · format function handles zero … |
-| `src/lib/__tests__/security-infrastructure.test.ts` | 47 | Content Security Policy · builds a valid CSP header with default directives · includes all default directive keys · merges custom directives … |
 | `src/lib/__tests__/error-boundaries.test.tsx` | 42 | ErrorBoundary: Normal rendering · renders children when no error occurs · renders multiple children · ErrorBoundary: Error catching (full mode) … |
-| `src/lib/__tests__/security-advanced.test.ts` | 40 | Rate Limiter · allows requests within limit · tracks remaining requests accurately · blocks when limit exceeded … |
+| `src/lib/__tests__/fixes-exhaustive.test.ts` | 38 | generateBackupCodes (CSPRNG) · returns exactly 10 codes · all codes are 6 characters long · all codes use only Crockford alphabet characters … |
 | `src/lib/__tests__/utilities-comprehensive.test.ts` | 37 | Password Strength · rates empty password as very weak · rates short password as weak · rates 8-char mixed as reasonable … |
 | `src/lib/__tests__/accessibility-improvements.test.ts` | 36 | Accessibility: Dashboard page (Index.tsx) · main element has aria-label · stats section has aria-label for metrics · active calls section has aria-label … |
-| `src/lib/__tests__/security-observability.test.ts` | 35 | Security: Logger PII masking (comprehensive) · masks  · masks case-insensitive keys (Password, TOKEN, etc.) · preserves non-sensitive fields … |
-| `src/lib/__tests__/encryption-webauthn.test.ts` | 29 | Encryption Utilities · arrayBufferToBase64 · converts empty buffer · converts known bytes … |
 | `src/hooks/__tests__/useBusinessLogic.test.ts` | 28 | Hold Alert Type Consistency · useRealtimeHoldAlerts filters for hold_time_exceeded matching edge function · Hold reminder configuration logic · valid reminder intervals are 15, 30, 60 … |
 | `src/lib/__tests__/dashboard-integration.test.ts` | 27 | Dashboard Integration: All improvements present in Index.tsx · imports memoized StatsCard · imports memoized CallVolumeChart · imports SectionBoundary … |
 | `src/hooks/__tests__/useWebAuthn.coverage.test.tsx` | 26 | useWebAuthn · loads passkeys and reports support on mount · handles loadPasskeys error path · does not load when no user … |
@@ -2793,7 +2738,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/guard-edge-numeric.test.ts` | 12 | guard-edge-numeric — Regra 1 (z.number sem .finite) · detecta z.number() em qualquer disposição de whitespace · aceita z.number().finite() com whitespace variável · ignora z.number() dentro de comentários e strings … |
 | `src/lib/__tests__/meeting-summary-utils.test.ts` | 12 | isValidActionItem · aceita item válido · rejeita prioridade inválida · rejeita sem descrição … |
 | `src/lib/__tests__/security-alerts-webhook-validation.test.ts` | 12 | validateWebhookConfig · aceita config mínima válida sem erros nem avisos · aceita URL vazia (= remover config) · rejeita URL inválida: %s … |
-| `src/lib/security/__tests__/hsts-headers.coverage.test.ts` | 12 | buildHSTSHeader · builds header from default config · omits includeSubDomains and preload when false · includes only includeSubDomains when preload is false … |
 | `src/lib/validation/__tests__/zod-schemas.property.test.ts` | 12 | Zod schemas — property-based (1000 runs cada) · uuidSchema aceita UUIDs válidos · uuidSchema rejeita strings arbitrárias não-UUID · emailSchema aceita emails válidos … |
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
 | `src/hooks/__tests__/useContacts.coverage.test.tsx` | 11 | useContacts (coverage) · fetches contacts on mount · fetchContacts with search filter · getContactByPhone success and not found … |
@@ -2805,6 +2749,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSuccessPlans.coverage.test.tsx` | 11 | useSuccessPlans · loads plans and milestones with accountId · loads plans without accountId · handles empty plans (no milestone fetch) … |
 | `src/hooks/__tests__/useTrackers.coverage.test.tsx` | 11 | useTrackers · loads trackers on mount (success) · logs error when load fails · createTracker success path … |
 | `src/hooks/auth/__tests__/useAuthSession.coverage.test.tsx` | 11 | withTimeout · resolves when the promise resolves first · rejects with message on timeout · useAuthSession … |
+| `src/lib/__tests__/edge-cases-stress.test.ts` | 11 | Edge Cases & Boundary Tests · Password generation stress tests · generates 100 unique passwords · all generated passwords meet minimum strength … |
 | `src/lib/__tests__/holdReminderSounds.coverage.test.tsx` | 11 | holdReminderSounds · createNotificationSound plays two oscillators (timer branch) · createUrgentSound plays three beeps over time · formatHoldTime formats both branches … |
 | `src/lib/__tests__/voice-biometrics.coverage.test.ts` | 11 | voice-biometrics: isValidEmbedding · accepts an array of correct dimension with finite numbers · rejects non-arrays · rejects wrong-length arrays … |
 | `src/lib/__tests__/voipProactiveSnapshot.coverage.test.ts` | 11 | voipProactiveSnapshot · isProactiveEnabled reflects localStorage pref · setProactiveEnabled writes the pref · shouldRunProactiveCheck false when disabled … |
@@ -2858,7 +2803,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useShifts.coverage.test.tsx` | 9 | useShifts coverage · loads shifts and templates without weekStart · loads shifts with weekStart (gte/lt branch) · exposes CRUD mutations and runs createShift success … |
 | `src/lib/__tests__/device-identity.test.ts` | 9 | device-identity · sanitize sempre respeita o CHECK do banco (trim + limite) · sanitize é idempotente · sanitize rejeita não-strings … |
 | `src/lib/__tests__/errorReporter.test.ts` | 9 | errorReporter · nao monta linha sem usuario autenticado · grava so o pathname da rota (query e hash ficam de fora) · trunca mensagem e stack nos limites da tabela … |
-| `src/lib/security/__tests__/https-enforcer.coverage.test.ts` | 9 | https-enforcer · does not enforce on localhost · does not enforce on 127.0.0.1 · does not enforce when already https … |
 | `supabase/functions/__tests__/geo-decision.test.ts` | 9 | allowlist: pais listado e permitido · allowlist: pais fora da lista e bloqueado · blocklist: pais listado e bloqueado · blocklist: pais fora da lista e permitido … |
 | `supabase/functions/_shared/__tests__/auth_test.ts` | 9 | auth: requireUser sem header Authorization devolve 401 · auth: requireUser com header que nao e Bearer devolve 401 · auth: header Bearer vazio devolve 401 · auth: erro de credencial devolve o envelope com CORS da origem do chamador … |
 | `supabase/functions/_shared/__tests__/resilience.test.ts` | 9 | retry: sucesso na primeira tentativa não dorme · retry: exponencial sem jitter é determinístico · retry: respeita shouldRetry (não repete em 4xx) · retry: repete em 429 e 5xx … |
@@ -2924,7 +2868,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/session-expiry.test.ts` | 7 | isSessionExpiredError · reconhece o 401 do fetch do supabase-js · reconhece o PGRST301 do PostgREST mesmo sem status · reconhece a mensagem de JWT vencido de edge function … |
 | `src/lib/metrics/__tests__/mos.test.ts` | 7 | classifyMos · usa 3.5 como fronteira de ruim · separa mediano, bom e excelente · trata ausência e valores inválidos como unknown … |
 | `src/lib/mfa/__tests__/index.coverage.test.ts` | 7 | mfa (coverage) · returns disabled default when no settings row · maps existing settings row including backup codes · handles settings row with falsy/missing fields … |
-| `src/lib/security/__tests__/helmet-config.coverage.test.ts` | 7 | helmet-config (coverage) · DEFAULT_SECURITY_HEADERS has expected secure defaults · getSecurityHeaders returns defaults when no overrides · getSecurityHeaders merges overrides … |
 | `src/lib/session/__tests__/index.coverage.test.ts` | 7 | session/index · getActiveSessions maps rows · getActiveSessions handles null data and is_active falsy · terminateSession returns true when no error … |
 | `src/pages/__tests__/SlaViolations.test.tsx` | 7 | SlaViolations · mostra os indicadores do periodo · lista contato, motivo e atraso de cada violacao · mostra vazio quando nao ha violacao … |
 | `supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts` | 7 | auto-scorecard: caminho feliz grava scorecard e respostas · auto-scorecard: IA sem prazo devolve 503 sem gravar nada · auto-scorecard: 429 do provedor devolve 503 sem gravar nada · auto-scorecard: 500 do provedor devolve 503 sem gravar nada … |
@@ -3009,8 +2952,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/web-vitals.coverage.test.ts` | 5 | web-vitals · getWebVitals returns an array · initWebVitals registers observers and records metrics across ratings · handles empty paint entries without throwing … |
 | `src/lib/bitrix/__tests__/retry.test.ts` | 5 | retry do Bitrix (etapa 215) · nunca repete escrita no CRM · so considera transitorio o que pode melhorar sozinho · le o status e o Retry-After do erro do functions.invoke … |
 | `src/lib/export/__tests__/index.coverage.test.ts` | 5 | export/index · exportToCSV downloads with BOM and formatting · exportToCSV no-ops on empty data · exportToJSON downloads … |
-| `src/lib/security/__tests__/encryption.coverage.test.ts` | 5 | encryption (coverage) · round-trips encrypt/decrypt with a generated key · hashData returns base64 string with real crypto · arrayBufferToBase64 and base64ToArrayBuffer are inverse operations … |
-| `src/lib/security/__tests__/security-headers-validator.coverage.test.ts` | 5 | security-headers-validator · returns all headers present when fetch succeeds · returns all headers absent when fetch rejects · handles a mixed set of present/absent headers … |
 | `src/pages/__tests__/IPWhitelist.test.tsx` | 5 | IPWhitelist · alerts when the whitelist could not be read · shows the genuine empty state when the read succeeded · does not present an empty user table as  … |
 | `src/pages/__tests__/SLAPolicies.enforce.test.tsx` | 5 | SLAPolicies — enforcement e violacoes (etapas 151 e 179) · o botao de verificacao dispara o enforcement · mostra as violacoes por canal, so os canais com violacao · lista as conversas em violacao … |
 | `src/pages/__tests__/Status.test.tsx` | 5 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
@@ -3022,7 +2963,17 @@ _nenhum item encontrado_
 | `supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts` | 5 | chatbot-respond: caminho feliz responde ao visitante e grava a mensagem · chatbot-respond: IA sem prazo devolve 503 sem gravar nada · chatbot-respond: 429 do provedor devolve 503 sem gravar nada · chatbot-respond: 500 do provedor devolve 503 sem gravar nada … |
 | `supabase/functions/notify-new-device/__tests__/index.test.ts` | 5 | notify-new-device: sem header Authorization devolve 401 · notify-new-device: header Authorization vazio tambem devolve 401 · notify-new-device: preflight OPTIONS responde com CORS da origem permitida · notify-new-device: HTML do aviso escapa todo valor vindo do corpo … |
 | `supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts` | 5 | notify-new-device: caminho feliz envia o e-mail e nao grava no banco · notify-new-device: timeout do Resend devolve 5xx sem gravar nada · notify-new-device: 429 do Resend devolve 5xx sem gravar nada · notify-new-device: 500 do Resend devolve 5xx sem gravar nada … |
-| … +134 linhas — lista completa em `context.json` | | |
+| `supabase/functions/score-call/index.test.ts` | 5 | computeWeightedTotal — limita a nota ao max_score do critério · computeWeightedTotal — nota negativa vira zero · computeWeightedTotal — soma ponderada normal · computeWeightedTotal — critério desconhecido é ignorado … |
+| `supabase/functions/voip-recommendation-simulate/__tests__/index.test.ts` | 5 | rejeita requisição sem JWT · rejeita corpo sem recommendationId · projectImpact retorna baseline nulo sem dados · projectImpact projeta melhoria de MOS positiva … |
+| `supabase/functions/webauthn-challenge/__tests__/index.test.ts` | 5 | webauthn-challenge: OPTIONS devolve preflight CORS vazio · webauthn-challenge: sem e-mail responde 400 · webauthn-challenge: e-mail vazio responde 400 · webauthn-challenge: payload invalido responde 400, nunca 500 … |
+| `tests/e2e/auth.spec.ts` | 5 | Authentication Flow · should redirect to login when not authenticated · should show login form elements · Dashboard and Critical Lists … |
+| `src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` | 4 | AICallAnalysis — acoes de triagem (etapa 164) · marcar como resolvido persiste o estado e desabilita o botao · requer follow-up sem telefone nao cria retorno · requer follow-up cria o retorno agendado com os dados preenchidos |
+| `src/components/auth/__tests__/SessionExpiredDialog.test.tsx` | 4 | sessão expirada · mantém o formulário preenchido e reautentica sem sair da tela · mostra o erro de credencial e mantém o diálogo aberto · renova sozinho quando o refresh token ainda vale |
+| `src/components/call-history/__tests__/CallSessionsList.test.tsx` | 4 | CallSessionsList · avisa que a leitura falhou em vez de dizer que nao ha chamada · explica o vazio quando a leitura funcionou · com filtros aplicados, diz que o filtro esconde resultados e oferece limpar |
+| `src/components/calls/__tests__/ActiveCallBar.verificacaoVoz.test.tsx` | 4 | ActiveCallBar: verificacao de voz ao vivo (etapa 155) · verifica a voz da sessao ativa e mostra o veredito na barra · avisa na barra quando a voz nao confere com o padrao cadastrado · nao deixa verificar sem sessao de banco gravada |
+| `src/components/calls/softphone/__tests__/ActiveCallDisplay.saidaAudio.test.tsx` | 4 | ActiveCallDisplay — saída de áudio da chamada · oferece a escolha de saída na chamada SIP e aplica o sink no áudio remoto · não mostra o seletor fora da chamada SIP · não mostra o seletor quando o navegador não suporta trocar a saída |
+| `src/components/calls/softphone/__tests__/DialpadTab.a11y.test.tsx` | 4 | DialpadTab - rótulo acessível no apagar (A-123) · expõe  · ConferenceSection - rótulo acessível ao remover participante (A-123) · identifica o participante que será removido |
+| … +124 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

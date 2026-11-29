@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7968b5a1a8` · branch `main` · 2026-11-29 05:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e58c69778` · branch `main` · 2026-11-29 07:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -279,7 +279,6 @@
 | `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `src/lib/metrics/mos.ts` |
 | `NotificationCategory` (TS) | system \| call \| security \| coaching \| gamification |  | `src/lib/notifications/index.ts` |
 | `NotificationSeverity` (TS) | info \| warning \| critical |  | `src/lib/notifications/index.ts` |
-| `Severity` (TS) | critical \| high \| medium \| low \| info |  | `src/lib/security/penetration-test-reporter.ts` |
 | `ROLES_ATRIBUIVEIS` (TS) | 'admin', 'supervisor', 'agent' |  | `src/pages/roles/types.ts` |
 | `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `supabase/functions/_shared/mos.ts` |
 | `CircuitState` (TS) | CLOSED \| OPEN \| HALF_OPEN |  | `supabase/functions/_shared/resilience.ts` |

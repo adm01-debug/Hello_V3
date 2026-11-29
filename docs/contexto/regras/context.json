@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7968b5a1a848e64bd127ae016fe1fa93ea6cb14a",
+  "sha": "0e58c69778989dc4cd71da57f781a472a16a7594",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 05:50 UTC",
-  "files_total": 1957,
-  "code_files": 1745,
-  "code_lines": 212825
+  "generated_at": "2026-11-29 07:49 UTC",
+  "files_total": 1931,
+  "code_files": 1718,
+  "code_lines": 210121
  },
  "version": "1.3.2",
- "facts_hash": "03efd03540eb909f",
+ "facts_hash": "a545122752c15f51",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 695,
-   ".ts": 682,
+   ".ts": 655,
    ".sql": 330,
    ".mjs": 31,
    ".py": 5,
@@ -35602,8 +35602,8 @@
   },
   {
    "module": "src/lib",
-   "files": 195,
-   "lines": 23034,
+   "files": 168,
+   "lines": 20330,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -35671,7 +35671,6 @@
     "jspdf",
     "jspdf-autotable",
     "node:child_process",
-    "node:crypto",
     "node:fs",
     "node:os",
     "node:path",
@@ -35766,10 +35765,10 @@
     "src/lib/__tests__/dnc-reconcile.test.ts",
     "src/lib/__tests__/edge-cases-stress.test.ts",
     "src/lib/__tests__/edgeError.test.ts",
-    "src/lib/__tests__/encryption-webauthn.test.ts",
     "src/lib/__tests__/error-boundaries.test.tsx",
     "src/lib/__tests__/error-message.test.ts",
-    "src/lib/__tests__/error-tracking.test.ts"
+    "src/lib/__tests__/error-tracking.test.ts",
+    "src/lib/__tests__/errorReporter.test.ts"
    ]
   },
   {
@@ -42123,11 +42122,6 @@
     "file": "src/lib/notifications/index.ts",
     "name": "NotificationSeverity",
     "values": "info | warning | critical"
-   },
-   {
-    "file": "src/lib/security/penetration-test-reporter.ts",
-    "name": "Severity",
-    "values": "critical | high | medium | low | info"
    },
    {
     "file": "src/pages/roles/types.ts",
@@ -52985,11 +52979,6 @@
     "value": "'\\uFEFF'"
    },
    {
-    "file": "src/lib/security/api-key-rotation.ts",
-    "name": "DEFAULT_ROTATION_INTERVAL_DAYS",
-    "value": "90"
-   },
-   {
     "file": "src/pages/CallLibrary.tsx",
     "name": "PAGE_SIZE",
     "value": "20"
@@ -56177,18 +56166,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/lib/security/penetration-test-reporter.ts",
-    "field": "status",
-    "value": "open",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/security/penetration-test-reporter.ts",
-    "field": "status",
-    "value": "open",
-    "kind": "escreve"
-   },
-   {
     "file": "src/lib/webauthn/webauthn-utils.ts",
     "field": "type",
     "value": "public-key",
@@ -58807,72 +58784,6 @@
     "body": "const charset = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*\"; const array = new Uint8Array(length); crypto.getRandomValues(array); return Array.from(array, (b) => charset[b % charset.length]).join(\"\");"
    },
    {
-    "file": "src/lib/security/api-key-rotation.ts",
-    "name": "shouldRotateKey",
-    "params": "config: ApiKeyConfig, warningDays = 7",
-    "body": "const warningDate = new Date(config.expiresAt); warningDate.setDate(warningDate.getDate() - warningDays); return new Date() > warningDate;"
-   },
-   {
-    "file": "src/lib/security/api-key-rotation.ts",
-    "name": "generateRotationSchedule",
-    "params": "currentKey: ApiKeyConfig, rotationIntervalDays = DEFAULT_ROTATION_INTERVAL_DAYS",
-    "body": "nextRotation: Date; daysRemaining: number"
-   },
-   {
-    "file": "src/lib/security/csrf-token.ts",
-    "name": "generateCSRFToken",
-    "params": "",
-    "body": "const array = new Uint8Array(32); crypto.getRandomValues(array); return Array.from(array, (b) => b.toString(16).padStart(2, \"0\")).join(\"\");"
-   },
-   {
-    "file": "src/lib/security/csrf-token.ts",
-    "name": "validateCSRFToken",
-    "params": "token: string",
-    "body": "const stored = sessionStorage.getItem(CSRF_STORAGE_KEY); return !!stored && stored === token;"
-   },
-   {
-    "file": "src/lib/security/encryption.ts",
-    "name": "generateEncryptionKey",
-    "params": "",
-    "body": "return crypto.subtle.generateKey( { name: \"AES-GCM\", length: 256 }, true, [\"encrypt\", \"decrypt\"] );"
-   },
-   {
-    "file": "src/lib/security/helmet-config.ts",
-    "name": "applyMetaTags",
-    "params": "headers: Partial<SecurityHeaders> = {}",
-    "body": "const merged = getSecurityHeaders(headers); const existingMetas = document.querySelectorAll('meta[http-equiv]'); const existingNames = new Set(Array.from(existingMetas).map(m => m.getAttribute('http-equiv'))); for (const [name, value] of Object.entries(merged)) { if (!existingNames.has(name)) { const meta = document.createElement(\"meta\"); meta.httpEquiv = name; meta.content = value; document.head.appendChild(meta); } }"
-   },
-   {
-    "file": "src/lib/security/https-enforcer.ts",
-    "name": "shouldEnforceHTTPS",
-    "params": "",
-    "body": "const hostname = window.location.hostname; const isLocalhost = hostname === \"localhost\" || hostname === \"127.0.0.1\"; const isHTTPS = window.location.protocol === \"https:\"; return !isLocalhost && !isHTTPS;"
-   },
-   {
-    "file": "src/lib/security/penetration-test-reporter.ts",
-    "name": "generateReport",
-    "params": "scope: string, findings: SecurityFinding[]",
-    "body": "return { reportId: crypto.randomUUID(), generatedAt: new Date(), scope, findings, summary: { total: findings.length, critical: findings.filter((f) => f.severity === \"critical\").length, high: findings.filter((f) => f.severity === \"high\").length, medium: findings.filter((f) => f.severity === \"medium\").length, low: findings.filter((f) => f.severity === \"low\").length, info: findings.filter((f) => f.severity === \"info\").length, }, };"
-   },
-   {
-    "file": "src/lib/security/secrets-scanner.ts",
-    "name": "scanForSecrets",
-    "params": "text: string",
-    "body": "const matches: ScanResult[\"matches\"] = []; for (const { name, pattern } of SECRET_PATTERNS) { const regex = new RegExp(pattern.source, pattern.flags); const found: number[] = []; let match: RegExpExecArray | null; while ((match = regex.exec(text)) !== null) { found.push(match.index); } if (found.length > 0) { matches.push({ name, count: found.length, positions: found }); } } return { found: matches.length > 0, matches };"
-   },
-   {
-    "file": "src/lib/security/security-headers-validator.ts",
-    "name": "validateHeaders",
-    "params": "url: string",
-    "body": "try { const response = await fetch(url, { method: \"HEAD\" }); return EXPECTED_HEADERS.map(({ header, recommendation }) => ({ header, present: response.headers.has(header), value: response.headers.get(header), recommendation, })); } catch { return EXPECTED_HEADERS.map(({ header, recommendation }) => ({ header, present: false, value: null, recommendation, })); }"
-   },
-   {
-    "file": "src/lib/security/sql-sanitizer.ts",
-    "name": "validateIdentifier",
-    "params": "identifier: string",
-    "body": "return /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(identifier);"
-   },
-   {
     "file": "src/lib/webauthn/webauthn-utils.ts",
     "name": "generateChallenge",
     "params": "",
@@ -59369,18 +59280,6 @@
    {
     "file": "src/lib/webhook-health-utils.ts",
     "line": "const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000);"
-   },
-   {
-    "file": "src/lib/security/api-key-rotation.ts",
-    "line": "Math.ceil((nextRotation.getTime() - Date.now()) / (1000 * 60 * 60 * 24))"
-   },
-   {
-    "file": "src/lib/security/cors-config.ts",
-    "line": "maxAge: 86400,"
-   },
-   {
-    "file": "src/lib/security/hsts-headers.ts",
-    "line": "maxAge: 31536000, // 1 year"
    },
    {
     "file": "src/lib/session/index.ts",
@@ -67588,170 +67487,6 @@
    },
    {
     "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "Unicode and special character handling"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "escapeHTML handles unicode"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "escapeHTML handles emoji"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "sanitizeInput handles zero-width chars"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "sanitizeEmail handles unicode domains"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "sanitizePhoneNumber handles international formats"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "SQL sanitizer handles unicode input"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "Empty and null-like inputs"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "escapeHTML with only special chars"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "stripHTMLTags with empty tags"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "sanitizeSearchQuery empty input"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "sanitizeSearchQuery whitespace only"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "validateIdentifier single char"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "validateIdentifier single digit fails"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "Boundary value tests"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "searchQuery at exactly 200 chars"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "searchQuery at 201 chars truncates"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "rate limiter at exact limit boundary"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "rate limiter single request limit"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "password strength with exactly 8 chars"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "password strength with exactly 12 chars"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "notification title exactly 200 chars passes"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "notification message exactly 2000 chars passes"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "XSS attack vectors"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "blocks img onerror payload"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "blocks svg onload payload"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "blocks nested script tags"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "blocks encoded entities in search"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "SQL injection attack vectors"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "detects tautology attacks"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "detects piggyback queries"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "detects comment-based injection"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "detects UNION-based injection"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "does not false positive on normal names"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "does not false positive on phone numbers"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "URL validation edge cases"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "rejects file:// protocol"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "accepts URLs with ports"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "accepts URLs with query params"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "accepts URLs with fragments"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "rejects single word"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
     "name": "Password generation stress tests"
    },
    {
@@ -67773,38 +67508,6 @@
    {
     "file": "src/lib/__tests__/edge-cases-stress.test.ts",
     "name": "all codes match expected format"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "Secrets scanner edge cases"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "does not flag short strings"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "detects multiple secret types"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "maskSecret with exact boundary length"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "maskSecret with very long secret"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "Rate limiter concurrency simulation"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "handles rapid sequential requests"
-   },
-   {
-    "file": "src/lib/__tests__/edge-cases-stress.test.ts",
-    "name": "different endpoints tracked separately"
    },
    {
     "file": "src/lib/__tests__/edge-cases-stress.test.ts",
@@ -67869,122 +67572,6 @@
    {
     "file": "src/lib/__tests__/edgeError.test.ts",
     "name": "parseEdgeError nao devolve mensagem vazia"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "Encryption Utilities"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "arrayBufferToBase64"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "converts empty buffer"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "converts known bytes"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "roundtrips correctly"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles single byte"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles 256 bytes"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "base64ToArrayBuffer"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "converts empty string"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "converts known base64"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles binary data"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "WebAuthn Utilities"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "bufferToBase64Url"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "converts to URL-safe base64"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles empty buffer"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles Uint8Array directly"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles ArrayBuffer"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "base64UrlToBuffer"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "roundtrips with bufferToBase64Url"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles strings needing padding"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles strings needing single padding"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "handles no padding needed"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "generateChallenge"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "returns non-empty string"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "generates unique challenges"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "returns URL-safe base64"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "decodes to 32 bytes"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "isWebAuthnSupported"
-   },
-   {
-    "file": "src/lib/__tests__/encryption-webauthn.test.ts",
-    "name": "returns boolean"
    },
    {
     "file": "src/lib/__tests__/error-boundaries.test.tsx",
@@ -68581,70 +68168,6 @@
    {
     "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
     "name": "uses crypto.getRandomValues not Math.random"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "decodeJWTPayload"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "decodes a standard payload"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "handles payload whose base64 length % 4 === 1 (needs 3-pad)"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "handles payload whose base64 length % 4 === 2 (needs 2-pad)"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "handles payload whose base64 length % 4 === 3 (needs 1-pad)"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "handles base64url characters (- and _)"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "decodes UTF-8 payload with non-ASCII characters"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "returns null for token with wrong number of parts"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "returns null for token with invalid base64"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "returns null for token with non-JSON payload"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "isTokenExpired returns true for expired token"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "isTokenExpired returns false for valid token"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "isTokenExpired returns true if no exp claim"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "getTokenExpirationDate returns correct date"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "getTimeUntilExpiration returns positive value for future token"
-   },
-   {
-    "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
-    "name": "getTimeUntilExpiration returns 0 for expired token"
    },
    {
     "file": "src/lib/__tests__/fixes-exhaustive.test.ts",
@@ -70003,166 +69526,6 @@
     "name": "arredonda corretamente"
    },
    {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "Rate Limiter"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "allows requests within limit"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "tracks remaining requests accurately"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "blocks when limit exceeded"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "provides resetAt timestamp"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "isolates different keys"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "resets a specific key"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "clearAll resets everything"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "uses default config when none provided"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "handles high-volume requests"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "CSRF Token"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "generates 64-char hex token"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "generates unique tokens"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "getOrCreate creates when missing"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "getOrCreate returns same token on subsequent calls"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "validates correct token"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "rejects incorrect token"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "rejects empty token"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "rotateCSRFToken generates new token"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "API Key Rotation"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "detects non-expired key"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "detects expired key"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "shouldRotateKey returns false for fresh key"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "shouldRotateKey returns true when within warning period"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "generateRotationSchedule returns valid dates"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "createKeyConfig produces valid config"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "createKeyConfig respects custom rotation days"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "Secrets Scanner"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "detects AWS access keys"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "detects GitHub tokens"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "detects Slack tokens"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "detects private keys"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "does not flag normal text"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "maskSecret hides middle of secret"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "maskSecret handles short secrets"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "counts multiple occurrences"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "Security Headers Validator"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "calculates score correctly"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "returns 100 for all present"
-   },
-   {
-    "file": "src/lib/__tests__/security-advanced.test.ts",
-    "name": "returns 0 for none present"
-   },
-   {
     "file": "src/lib/__tests__/security-alerts-presets.test.ts",
     "name": "security-alerts-presets"
    },
@@ -70497,654 +69860,6 @@
    {
     "file": "src/lib/__tests__/security-alerts-webhook.test.ts",
     "name": "envia sem assinatura se HMAC lançar exceção"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "Content Security Policy"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "builds a valid CSP header with default directives"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "includes all default directive keys"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "merges custom directives"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "separates directives with semicolons"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "default CSP has supabase in connect-src"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "default CSP blocks frames"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "default CSP blocks objects"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "CORS Configuration"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "builds headers with all required fields"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "omits credentials header when false"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "includes max-age as string"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "Security Headers (Helmet)"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "provides default headers"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "allows overrides"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "preserves non-overridden headers"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "includes all 8 default headers"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "Permissions-Policy restricts camera"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "HSTS Configuration"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "builds default header"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "respects custom max-age"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "includes subdomains when enabled"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "default config has 1 year max-age"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "HTTPS Enforcer"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "shouldEnforceHTTPS returns false for localhost"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "getProtocolInfo returns protocol details"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "getProtocolInfo hostname is string"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "JWT Handler"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "decodes valid JWT payload"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "returns null for invalid JWT"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "returns null for malformed payload"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "detects expired token"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "detects non-expired token"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "treats token without exp as expired"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "getTokenExpirationDate returns correct date"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "getTokenExpirationDate returns null without exp"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "getTimeUntilExpiration returns positive for future token"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "getTimeUntilExpiration returns 0 for expired token"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "getTimeUntilExpiration returns 0 without exp"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "handles base64url encoded JWTs"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "Penetration Test Reporter"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "creates finding with auto-generated id and date"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "generates report with correct summary counts"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "generates report with empty findings"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "report has unique id"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "getSeverityScore returns correct values"
-   },
-   {
-    "file": "src/lib/__tests__/security-infrastructure.test.ts",
-    "name": "report scope is preserved"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "Security: Logger PII masking (comprehensive)"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "masks "
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "masks case-insensitive keys (Password, TOKEN, etc.)"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "preserves non-sensitive fields"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "masks nested objects recursively"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "handles arrays with sensitive objects"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "handles depth > 5 gracefully"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "handles null, undefined, primitives without crash"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "Security: Edge function hardening"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "Edge function: ${funcPath.split("
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "file exists"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "handles CORS OPTIONS requests"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "has error handling"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "Security: Input sanitization modules exist"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "${mod} exists"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "Security: Logger module structure"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "defines SENSITIVE_KEYS regex pattern"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "has maskSensitive function"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "masks deep objects with depth limit"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "has log level filtering"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "suppresses debug/info in production"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "exports createLogger for scoped logging"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "uses undefined check (not falsy) for data parameter"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "Observability: Error tracking module structure"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "defines ErrorReport interface"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "has message, stack, timestamp fields"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "has error buffer with max size"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "implements circular buffer (shift when full)"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "listens for window error events"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "listens for unhandled rejections"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "exports getErrorReports returning a copy"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "Observability: Vite config optimizations"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "has production build optimization"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "delegates chunking to Vite automatic code-splitting (no manualChunks)"
-   },
-   {
-    "file": "src/lib/__tests__/security-observability.test.ts",
-    "name": "avoids the vendor-react split that duplicated React at runtime"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "Input Sanitizer"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapeHTML"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes ampersands"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes less-than"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes greater-than"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes double quotes"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes single quotes"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes backticks"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes forward slashes"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "returns empty string for empty input"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "does not modify safe strings"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "handles multiple special chars"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "stripHTMLTags"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes simple tags"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes nested tags"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes script tags"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes self-closing tags"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "handles tags with attributes"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "preserves text without tags"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "handles empty string"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "sanitizeInput"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "trims and strips tags and escapes"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "handles XSS payloads"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "sanitizeEmail"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "lowercases email"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "trims whitespace"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes invalid characters"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "preserves valid email characters"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "handles dots and hyphens"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "sanitizePhoneNumber"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "preserves digits"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "preserves plus sign"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "preserves parentheses and hyphens"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes letters"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes special chars"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "sanitizeSearchQuery"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes angle brackets"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes quotes and semicolons"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "truncates to 200 chars"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "trims whitespace"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "isValidURL"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "accepts http URLs"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "accepts https URLs"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects javascript: URLs"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects data: URLs"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects ftp: URLs"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects invalid URLs"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects empty strings"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "SQL Sanitizer"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "containsSQLInjection"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "detects SELECT statement"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "detects DROP TABLE"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "detects UNION injection"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "detects comment syntax"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "detects OR keyword"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "allows normal text"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "allows numbers"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "allows emails"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "sanitizeSQLInput"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes single quotes"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes backslashes"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "removes null bytes"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "trims whitespace"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "validateIdentifier"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "accepts valid identifiers"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "accepts underscored names"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects names starting with number"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects names with spaces"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects names with special chars"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "rejects empty string"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapeForLike"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes percent sign"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes underscore"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "does not modify normal text"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "escapes multiple wildcards"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "XSS Prevention"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "sanitizeURL"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "blocks javascript: protocol"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "blocks data: protocol"
-   },
-   {
-    "file": "src/lib/__tests__/security-sanitizers.test.ts",
-    "name": "blocks vbscript: protocol"
    },
    {
     "file": "src/lib/__tests__/session-expiry.test.ts",
@@ -72613,158 +71328,6 @@
    {
     "file": "src/lib/notifications/__tests__/index.coverage.test.ts",
     "name": "flags invalid category and severity"
-   },
-   {
-    "file": "src/lib/security/__tests__/encryption.coverage.test.ts",
-    "name": "encryption (coverage)"
-   },
-   {
-    "file": "src/lib/security/__tests__/encryption.coverage.test.ts",
-    "name": "round-trips encrypt/decrypt with a generated key"
-   },
-   {
-    "file": "src/lib/security/__tests__/encryption.coverage.test.ts",
-    "name": "hashData returns base64 string with real crypto"
-   },
-   {
-    "file": "src/lib/security/__tests__/encryption.coverage.test.ts",
-    "name": "arrayBufferToBase64 and base64ToArrayBuffer are inverse operations"
-   },
-   {
-    "file": "src/lib/security/__tests__/encryption.coverage.test.ts",
-    "name": "base64ToArrayBuffer handles empty string"
-   },
-   {
-    "file": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-    "name": "helmet-config (coverage)"
-   },
-   {
-    "file": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-    "name": "DEFAULT_SECURITY_HEADERS has expected secure defaults"
-   },
-   {
-    "file": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-    "name": "getSecurityHeaders returns defaults when no overrides"
-   },
-   {
-    "file": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-    "name": "getSecurityHeaders merges overrides"
-   },
-   {
-    "file": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-    "name": "applyMetaTags appends meta tags to document head"
-   },
-   {
-    "file": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-    "name": "applyMetaTags does not duplicate existing meta tags"
-   },
-   {
-    "file": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-    "name": "applyMetaTags applies override values"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "buildHSTSHeader"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "builds header from default config"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "omits includeSubDomains and preload when false"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "includes only includeSubDomains when preload is false"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "includes only preload when includeSubDomains is false"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "isSecureConnection"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "returns true for https"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "returns false for http"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "enforceHTTPS"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "does nothing on https"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "does nothing on localhost"
-   },
-   {
-    "file": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-    "name": "redirects to https on non-secure, non-localhost host"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "https-enforcer"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "does not enforce on localhost"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "does not enforce on 127.0.0.1"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "does not enforce when already https"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "enforces on http non-localhost"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "enforceHTTPS redirects when needed"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "enforceHTTPS does nothing when secure"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "getProtocolInfo returns details (secure)"
-   },
-   {
-    "file": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-    "name": "getProtocolInfo returns details (insecure)"
-   },
-   {
-    "file": "src/lib/security/__tests__/security-headers-validator.coverage.test.ts",
-    "name": "security-headers-validator"
-   },
-   {
-    "file": "src/lib/security/__tests__/security-headers-validator.coverage.test.ts",
-    "name": "returns all headers present when fetch succeeds"
-   },
-   {
-    "file": "src/lib/security/__tests__/security-headers-validator.coverage.test.ts",
-    "name": "returns all headers absent when fetch rejects"
-   },
-   {
-    "file": "src/lib/security/__tests__/security-headers-validator.coverage.test.ts",
-    "name": "handles a mixed set of present/absent headers"
-   },
-   {
-    "file": "src/lib/security/__tests__/security-headers-validator.coverage.test.ts",
-    "name": "getSecurityScore computes round percentage from arbitrary results"
    },
    {
     "file": "src/lib/session/__tests__/index.coverage.test.ts",
@@ -85231,7 +83794,6 @@
      "open": [
       "compara:src/components/executive/OmnichannelCard.tsx",
       "compara:src/hooks/useRenewals.ts",
-      "escreve:src/lib/security/penetration-test-reporter.ts",
       "escreve:src/pages/Deals.tsx",
       "escreve:supabase/functions/chat-widget-session/index.ts",
       "escreve:supabase/functions/email-inbound/index.ts",
@@ -113641,65 +112203,16 @@
   },
   "src/lib/__tests__/edge-cases-stress.test.ts": {
    "path": "src/lib/__tests__/edge-cases-stress.test.ts",
-   "lines": 324,
+   "lines": 82,
    "is_test": true,
    "tests": [
     "Edge Cases & Boundary Tests",
-    "Unicode and special character handling",
-    "escapeHTML handles unicode",
-    "escapeHTML handles emoji",
-    "sanitizeInput handles zero-width chars",
-    "sanitizeEmail handles unicode domains",
-    "sanitizePhoneNumber handles international formats",
-    "SQL sanitizer handles unicode input",
-    "Empty and null-like inputs",
-    "escapeHTML with only special chars",
-    "stripHTMLTags with empty tags",
-    "sanitizeSearchQuery empty input",
-    "sanitizeSearchQuery whitespace only",
-    "validateIdentifier single char",
-    "validateIdentifier single digit fails",
-    "Boundary value tests",
-    "searchQuery at exactly 200 chars",
-    "searchQuery at 201 chars truncates",
-    "rate limiter at exact limit boundary",
-    "rate limiter single request limit",
-    "password strength with exactly 8 chars",
-    "password strength with exactly 12 chars",
-    "notification title exactly 200 chars passes",
-    "notification message exactly 2000 chars passes",
-    "XSS attack vectors",
-    "blocks img onerror payload",
-    "blocks svg onload payload",
-    "blocks nested script tags",
-    "blocks encoded entities in search",
-    "SQL injection attack vectors",
-    "detects tautology attacks",
-    "detects piggyback queries",
-    "detects comment-based injection",
-    "detects UNION-based injection",
-    "does not false positive on normal names",
-    "does not false positive on phone numbers",
-    "URL validation edge cases",
-    "rejects file:// protocol",
-    "accepts URLs with ports",
-    "accepts URLs with query params",
-    "accepts URLs with fragments",
-    "rejects single word",
     "Password generation stress tests",
     "generates 100 unique passwords",
     "all generated passwords meet minimum strength",
     "Backup codes stress tests",
     "generates 100 unique codes",
     "all codes match expected format",
-    "Secrets scanner edge cases",
-    "does not flag short strings",
-    "detects multiple secret types",
-    "maskSecret with exact boundary length",
-    "maskSecret with very long secret",
-    "Rate limiter concurrency simulation",
-    "handles rapid sequential requests",
-    "different endpoints tracked separately",
     "Notification validation comprehensive",
     "returns multiple errors for completely invalid input",
     "accepts minimal valid notification",
@@ -113723,42 +112236,6 @@
     "mapeia os status fixos do contrato",
     "adapta o erro do supabase.functions.invoke lendo o Response do context",
     "parseEdgeError nao devolve mensagem vazia"
-   ]
-  },
-  "src/lib/__tests__/encryption-webauthn.test.ts": {
-   "path": "src/lib/__tests__/encryption-webauthn.test.ts",
-   "lines": 154,
-   "is_test": true,
-   "tests": [
-    "Encryption Utilities",
-    "arrayBufferToBase64",
-    "converts empty buffer",
-    "converts known bytes",
-    "roundtrips correctly",
-    "handles single byte",
-    "handles 256 bytes",
-    "base64ToArrayBuffer",
-    "converts empty string",
-    "converts known base64",
-    "handles binary data",
-    "WebAuthn Utilities",
-    "bufferToBase64Url",
-    "converts to URL-safe base64",
-    "handles empty buffer",
-    "handles Uint8Array directly",
-    "handles ArrayBuffer",
-    "base64UrlToBuffer",
-    "roundtrips with bufferToBase64Url",
-    "handles strings needing padding",
-    "handles strings needing single padding",
-    "handles no padding needed",
-    "generateChallenge",
-    "returns non-empty string",
-    "generates unique challenges",
-    "returns URL-safe base64",
-    "decodes to 32 bytes",
-    "isWebAuthnSupported",
-    "returns boolean"
    ]
   },
   "src/lib/__tests__/error-boundaries.test.tsx": {
@@ -113966,7 +112443,7 @@
   },
   "src/lib/__tests__/fixes-exhaustive.test.ts": {
    "path": "src/lib/__tests__/fixes-exhaustive.test.ts",
-   "lines": 506,
+   "lines": 379,
    "is_test": true,
    "errors": [
     "Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY. Check your .env file (see .env.example)."
@@ -113999,22 +112476,6 @@
     "all 10 codes are unique (Set deduplication works)",
     "two successive calls produce different sets (statistical randomness)",
     "uses crypto.getRandomValues not Math.random",
-    "decodeJWTPayload",
-    "decodes a standard payload",
-    "handles payload whose base64 length % 4 === 1 (needs 3-pad)",
-    "handles payload whose base64 length % 4 === 2 (needs 2-pad)",
-    "handles payload whose base64 length % 4 === 3 (needs 1-pad)",
-    "handles base64url characters (- and _)",
-    "decodes UTF-8 payload with non-ASCII characters",
-    "returns null for token with wrong number of parts",
-    "returns null for token with invalid base64",
-    "returns null for token with non-JSON payload",
-    "isTokenExpired returns true for expired token",
-    "isTokenExpired returns false for valid token",
-    "isTokenExpired returns true if no exp claim",
-    "getTokenExpirationDate returns correct date",
-    "getTimeUntilExpiration returns positive value for future token",
-    "getTimeUntilExpiration returns 0 for expired token",
     "web-vitals FCP filtering (fix verification)",
     "records FCP only when entry.name === first-contentful-paint",
     "correctly rates FCP as needs-improvement (1800-3000ms)",
@@ -114547,56 +113008,6 @@
     "arredonda corretamente"
    ]
   },
-  "src/lib/__tests__/security-advanced.test.ts": {
-   "path": "src/lib/__tests__/security-advanced.test.ts",
-   "lines": 264,
-   "is_test": true,
-   "temporal": [
-    "const daysDiff = Math.round((config.expiresAt.getTime() - config.createdAt.getTime()) / (1000*60*60*24));"
-   ],
-   "tests": [
-    "Rate Limiter",
-    "allows requests within limit",
-    "tracks remaining requests accurately",
-    "blocks when limit exceeded",
-    "provides resetAt timestamp",
-    "isolates different keys",
-    "resets a specific key",
-    "clearAll resets everything",
-    "uses default config when none provided",
-    "handles high-volume requests",
-    "CSRF Token",
-    "generates 64-char hex token",
-    "generates unique tokens",
-    "getOrCreate creates when missing",
-    "getOrCreate returns same token on subsequent calls",
-    "validates correct token",
-    "rejects incorrect token",
-    "rejects empty token",
-    "rotateCSRFToken generates new token",
-    "API Key Rotation",
-    "detects non-expired key",
-    "detects expired key",
-    "shouldRotateKey returns false for fresh key",
-    "shouldRotateKey returns true when within warning period",
-    "generateRotationSchedule returns valid dates",
-    "createKeyConfig produces valid config",
-    "createKeyConfig respects custom rotation days",
-    "Secrets Scanner",
-    "detects AWS access keys",
-    "detects GitHub tokens",
-    "detects Slack tokens",
-    "detects private keys",
-    "does not flag normal text",
-    "maskSecret hides middle of secret",
-    "maskSecret handles short secrets",
-    "counts multiple occurrences",
-    "Security Headers Validator",
-    "calculates score correctly",
-    "returns 100 for all present",
-    "returns 0 for none present"
-   ]
-  },
   "src/lib/__tests__/security-alerts-presets.test.ts": {
    "path": "src/lib/__tests__/security-alerts-presets.test.ts",
    "lines": 137,
@@ -114785,199 +113196,6 @@
     "trata falha de rede como retriável",
     "assina o payload quando secret informado (X-Lovable-Signature)",
     "envia sem assinatura se HMAC lançar exceção"
-   ]
-  },
-  "src/lib/__tests__/security-infrastructure.test.ts": {
-   "path": "src/lib/__tests__/security-infrastructure.test.ts",
-   "lines": 298,
-   "is_test": true,
-   "temporal": [
-    "const header = buildHSTSHeader({ maxAge: 100, includeSubDomains: true, preload: false });",
-    "const header = buildHSTSHeader({ maxAge: 3600, includeSubDomains: false, preload: false });",
-    "maxAge: 0,",
-    "maxAge: 3600,",
-    "maxAge: 86400,"
-   ],
-   "tests": [
-    "Content Security Policy",
-    "builds a valid CSP header with default directives",
-    "includes all default directive keys",
-    "merges custom directives",
-    "separates directives with semicolons",
-    "default CSP has supabase in connect-src",
-    "default CSP blocks frames",
-    "default CSP blocks objects",
-    "CORS Configuration",
-    "builds headers with all required fields",
-    "omits credentials header when false",
-    "includes max-age as string",
-    "Security Headers (Helmet)",
-    "provides default headers",
-    "allows overrides",
-    "preserves non-overridden headers",
-    "includes all 8 default headers",
-    "Permissions-Policy restricts camera",
-    "HSTS Configuration",
-    "builds default header",
-    "respects custom max-age",
-    "includes subdomains when enabled",
-    "default config has 1 year max-age",
-    "HTTPS Enforcer",
-    "shouldEnforceHTTPS returns false for localhost",
-    "getProtocolInfo returns protocol details",
-    "getProtocolInfo hostname is string",
-    "JWT Handler",
-    "decodes valid JWT payload",
-    "returns null for invalid JWT",
-    "returns null for malformed payload",
-    "detects expired token",
-    "detects non-expired token",
-    "treats token without exp as expired",
-    "getTokenExpirationDate returns correct date",
-    "getTokenExpirationDate returns null without exp",
-    "getTimeUntilExpiration returns positive for future token",
-    "getTimeUntilExpiration returns 0 for expired token",
-    "getTimeUntilExpiration returns 0 without exp",
-    "handles base64url encoded JWTs",
-    "Penetration Test Reporter",
-    "creates finding with auto-generated id and date",
-    "generates report with correct summary counts",
-    "generates report with empty findings",
-    "report has unique id",
-    "getSeverityScore returns correct values",
-    "report scope is preserved"
-   ]
-  },
-  "src/lib/__tests__/security-observability.test.ts": {
-   "path": "src/lib/__tests__/security-observability.test.ts",
-   "lines": 275,
-   "is_test": true,
-   "rule_comments": [
-    "(React.forwardRef undefined, SPA em branco). Vite deve resolver em um"
-   ],
-   "tests": [
-    "Security: Logger PII masking (comprehensive)",
-    "masks ",
-    "masks case-insensitive keys (Password, TOKEN, etc.)",
-    "preserves non-sensitive fields",
-    "masks nested objects recursively",
-    "handles arrays with sensitive objects",
-    "handles depth > 5 gracefully",
-    "handles null, undefined, primitives without crash",
-    "Security: Edge function hardening",
-    "Edge function: ${funcPath.split(",
-    "file exists",
-    "handles CORS OPTIONS requests",
-    "has error handling",
-    "Security: Input sanitization modules exist",
-    "${mod} exists",
-    "Security: Logger module structure",
-    "defines SENSITIVE_KEYS regex pattern",
-    "has maskSensitive function",
-    "masks deep objects with depth limit",
-    "has log level filtering",
-    "suppresses debug/info in production",
-    "exports createLogger for scoped logging",
-    "uses undefined check (not falsy) for data parameter",
-    "Observability: Error tracking module structure",
-    "defines ErrorReport interface",
-    "has message, stack, timestamp fields",
-    "has error buffer with max size",
-    "implements circular buffer (shift when full)",
-    "listens for window error events",
-    "listens for unhandled rejections",
-    "exports getErrorReports returning a copy",
-    "Observability: Vite config optimizations",
-    "has production build optimization",
-    "delegates chunking to Vite automatic code-splitting (no manualChunks)",
-    "avoids the vendor-react split that duplicated React at runtime"
-   ]
-  },
-  "src/lib/__tests__/security-sanitizers.test.ts": {
-   "path": "src/lib/__tests__/security-sanitizers.test.ts",
-   "lines": 204,
-   "is_test": true,
-   "tests": [
-    "Input Sanitizer",
-    "escapeHTML",
-    "escapes ampersands",
-    "escapes less-than",
-    "escapes greater-than",
-    "escapes double quotes",
-    "escapes single quotes",
-    "escapes backticks",
-    "escapes forward slashes",
-    "returns empty string for empty input",
-    "does not modify safe strings",
-    "handles multiple special chars",
-    "stripHTMLTags",
-    "removes simple tags",
-    "removes nested tags",
-    "removes script tags",
-    "removes self-closing tags",
-    "handles tags with attributes",
-    "preserves text without tags",
-    "handles empty string",
-    "sanitizeInput",
-    "trims and strips tags and escapes",
-    "handles XSS payloads",
-    "sanitizeEmail",
-    "lowercases email",
-    "trims whitespace",
-    "removes invalid characters",
-    "preserves valid email characters",
-    "handles dots and hyphens",
-    "sanitizePhoneNumber",
-    "preserves digits",
-    "preserves plus sign",
-    "preserves parentheses and hyphens",
-    "removes letters",
-    "removes special chars",
-    "sanitizeSearchQuery",
-    "removes angle brackets",
-    "removes quotes and semicolons",
-    "truncates to 200 chars",
-    "trims whitespace",
-    "isValidURL",
-    "accepts http URLs",
-    "accepts https URLs",
-    "rejects javascript: URLs",
-    "rejects data: URLs",
-    "rejects ftp: URLs",
-    "rejects invalid URLs",
-    "rejects empty strings",
-    "SQL Sanitizer",
-    "containsSQLInjection",
-    "detects SELECT statement",
-    "detects DROP TABLE",
-    "detects UNION injection",
-    "detects comment syntax",
-    "detects OR keyword",
-    "allows normal text",
-    "allows numbers",
-    "allows emails",
-    "sanitizeSQLInput",
-    "escapes single quotes",
-    "escapes backslashes",
-    "removes null bytes",
-    "trims whitespace",
-    "validateIdentifier",
-    "accepts valid identifiers",
-    "accepts underscored names",
-    "rejects names starting with number",
-    "rejects names with spaces",
-    "rejects names with special chars",
-    "rejects empty string",
-    "escapeForLike",
-    "escapes percent sign",
-    "escapes underscore",
-    "does not modify normal text",
-    "escapes multiple wildcards",
-    "XSS Prevention",
-    "sanitizeURL",
-    "blocks javascript: protocol",
-    "blocks data: protocol",
-    "blocks vbscript: protocol"
    ]
   },
   "src/lib/__tests__/session-expiry.test.ts": {
@@ -116029,380 +114247,6 @@
      "params": "length = 16",
      "body": "const charset = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*\"; const array = new Uint8Array(length); crypto.getRandomValues(array); return Array.from(array, (b) => charset[b % charset.length]).join(\"\");"
     }
-   ]
-  },
-  "src/lib/security/api-key-rotation.ts": {
-   "path": "src/lib/security/api-key-rotation.ts",
-   "lines": 44,
-   "exports": [
-    "interface ApiKeyConfig",
-    "const DEFAULT_ROTATION_INTERVAL_DAYS",
-    "function isKeyExpired",
-    "function shouldRotateKey",
-    "function generateRotationSchedule",
-    "function createKeyConfig"
-   ],
-   "params": [
-    {
-     "name": "DEFAULT_ROTATION_INTERVAL_DAYS",
-     "value": "90"
-    }
-   ],
-   "doc": "API Key Rotation Utility Manages automatic rotation of API keys with configurable intervals.",
-   "calc_fns": [
-    {
-     "name": "shouldRotateKey",
-     "params": "config: ApiKeyConfig, warningDays = 7",
-     "body": "const warningDate = new Date(config.expiresAt); warningDate.setDate(warningDate.getDate() - warningDays); return new Date() > warningDate;"
-    },
-    {
-     "name": "generateRotationSchedule",
-     "params": "currentKey: ApiKeyConfig, rotationIntervalDays = DEFAULT_ROTATION_INTERVAL_DAYS",
-     "body": "nextRotation: Date; daysRemaining: number"
-    }
-   ],
-   "temporal": [
-    "Math.ceil((nextRotation.getTime() - Date.now()) / (1000 * 60 * 60 * 24))"
-   ]
-  },
-  "src/lib/security/content-security-policy.ts": {
-   "path": "src/lib/security/content-security-policy.ts",
-   "lines": 62,
-   "exports": [
-    "interface CSPDirectives",
-    "const DEFAULT_CSP_DIRECTIVES",
-    "function buildCSPHeader"
-   ],
-   "doc": "Content Security Policy (CSP) configuration utility."
-  },
-  "src/lib/security/cors-config.ts": {
-   "path": "src/lib/security/cors-config.ts",
-   "lines": 44,
-   "exports": [
-    "interface CORSConfig",
-    "const DEFAULT_CORS_CONFIG",
-    "function buildCORSHeaders"
-   ],
-   "doc": "CORS configuration utility for frontend reference.",
-   "temporal": [
-    "maxAge: 86400,"
-   ]
-  },
-  "src/lib/security/csrf-token.ts": {
-   "path": "src/lib/security/csrf-token.ts",
-   "lines": 32,
-   "exports": [
-    "function generateCSRFToken",
-    "function getOrCreateCSRFToken",
-    "function validateCSRFToken",
-    "function rotateCSRFToken"
-   ],
-   "doc": "CSRF Token utility for form protection.",
-   "calc_fns": [
-    {
-     "name": "generateCSRFToken",
-     "params": "",
-     "body": "const array = new Uint8Array(32); crypto.getRandomValues(array); return Array.from(array, (b) => b.toString(16).padStart(2, \"0\")).join(\"\");"
-    },
-    {
-     "name": "validateCSRFToken",
-     "params": "token: string",
-     "body": "const stored = sessionStorage.getItem(CSRF_STORAGE_KEY); return !!stored && stored === token;"
-    }
-   ]
-  },
-  "src/lib/security/encryption.ts": {
-   "path": "src/lib/security/encryption.ts",
-   "lines": 59,
-   "exports": [
-    "function generateEncryptionKey",
-    "function encryptData",
-    "function decryptData",
-    "function arrayBufferToBase64",
-    "function base64ToArrayBuffer",
-    "function hashData"
-   ],
-   "doc": "Client-side encryption utilities using Web Crypto API.",
-   "calc_fns": [
-    {
-     "name": "generateEncryptionKey",
-     "params": "",
-     "body": "return crypto.subtle.generateKey( { name: \"AES-GCM\", length: 256 }, true, [\"encrypt\", \"decrypt\"] );"
-    }
-   ]
-  },
-  "src/lib/security/helmet-config.ts": {
-   "path": "src/lib/security/helmet-config.ts",
-   "lines": 46,
-   "exports": [
-    "interface SecurityHeaders",
-    "const DEFAULT_SECURITY_HEADERS",
-    "function getSecurityHeaders",
-    "function applyMetaTags"
-   ],
-   "doc": "Security headers configuration (Helmet-like for SPAs).",
-   "calc_fns": [
-    {
-     "name": "applyMetaTags",
-     "params": "headers: Partial<SecurityHeaders> = {}",
-     "body": "const merged = getSecurityHeaders(headers); const existingMetas = document.querySelectorAll('meta[http-equiv]'); const existingNames = new Set(Array.from(existingMetas).map(m => m.getAttribute('http-equiv'))); for (const [name, value] of Object.entries(merged)) { if (!existingNames.has(name)) { const meta = document.createElement(\"meta\"); meta.httpEquiv = name; meta.content = value; document.head.appendChild(meta); } }"
-    }
-   ]
-  },
-  "src/lib/security/hsts-headers.ts": {
-   "path": "src/lib/security/hsts-headers.ts",
-   "lines": 35,
-   "exports": [
-    "interface HSTSConfig",
-    "const DEFAULT_HSTS_CONFIG",
-    "function buildHSTSHeader",
-    "function isSecureConnection",
-    "function enforceHTTPS"
-   ],
-   "doc": "HTTP Strict Transport Security (HSTS) configuration.",
-   "temporal": [
-    "maxAge: 31536000, // 1 year"
-   ]
-  },
-  "src/lib/security/https-enforcer.ts": {
-   "path": "src/lib/security/https-enforcer.ts",
-   "lines": 30,
-   "exports": [
-    "function shouldEnforceHTTPS",
-    "function enforceHTTPS",
-    "function getProtocolInfo"
-   ],
-   "doc": "HTTPS Enforcer - Redirects HTTP to HTTPS in production.",
-   "calc_fns": [
-    {
-     "name": "shouldEnforceHTTPS",
-     "params": "",
-     "body": "const hostname = window.location.hostname; const isLocalhost = hostname === \"localhost\" || hostname === \"127.0.0.1\"; const isHTTPS = window.location.protocol === \"https:\"; return !isLocalhost && !isHTTPS;"
-    }
-   ]
-  },
-  "src/lib/security/index.ts": {
-   "path": "src/lib/security/index.ts",
-   "lines": 22,
-   "doc": "Security utilities barrel export."
-  },
-  "src/lib/security/input-sanitizer.ts": {
-   "path": "src/lib/security/input-sanitizer.ts",
-   "lines": 50,
-   "exports": [
-    "function escapeHTML",
-    "function stripHTMLTags",
-    "function sanitizeInput",
-    "function sanitizeEmail",
-    "function sanitizePhoneNumber",
-    "function sanitizeSearchQuery",
-    "function isValidURL"
-   ],
-   "doc": "Input sanitization utilities to prevent XSS and injection attacks."
-  },
-  "src/lib/security/jwt-handler.ts": {
-   "path": "src/lib/security/jwt-handler.ts",
-   "lines": 49,
-   "exports": [
-    "interface JWTPayload",
-    "function decodeJWTPayload",
-    "function isTokenExpired",
-    "function getTokenExpirationDate",
-    "function getTimeUntilExpiration"
-   ],
-   "doc": "JWT utility functions for token inspection (client-side only). NOTE: Never validate JWTs client-side for security decisions."
-  },
-  "src/lib/security/penetration-test-reporter.ts": {
-   "path": "src/lib/security/penetration-test-reporter.ts",
-   "lines": 65,
-   "exports": [
-    "type Severity",
-    "interface SecurityFinding",
-    "interface PentestReport",
-    "function createFinding",
-    "function generateReport",
-    "function getSeverityScore"
-   ],
-   "enums": [
-    {
-     "name": "Severity",
-     "values": "critical | high | medium | low | info"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "Penetration test reporting utility. Generates structured reports of security findings.",
-   "calc_fns": [
-    {
-     "name": "generateReport",
-     "params": "scope: string, findings: SecurityFinding[]",
-     "body": "return { reportId: crypto.randomUUID(), generatedAt: new Date(), scope, findings, summary: { total: findings.length, critical: findings.filter((f) => f.severity === \"critical\").length, high: findings.filter((f) => f.severity === \"high\").length, medium: findings.filter((f) => f.severity === \"medium\").length, low: findings.filter((f) => f.severity === \"low\").length, info: findings.filter((f) => f.severity === \"info\").length, }, };"
-    }
-   ]
-  },
-  "src/lib/security/rate-limiter.ts": {
-   "path": "src/lib/security/rate-limiter.ts",
-   "lines": 57,
-   "exports": [
-    "interface RateLimitConfig",
-    "const DEFAULT_RATE_LIMIT",
-    "function checkRateLimit",
-    "function resetRateLimit",
-    "function clearAllRateLimits"
-   ],
-   "doc": "Client-side rate limiter using sliding window algorithm."
-  },
-  "src/lib/security/secrets-scanner.ts": {
-   "path": "src/lib/security/secrets-scanner.ts",
-   "lines": 42,
-   "exports": [
-    "interface ScanResult",
-    "function scanForSecrets",
-    "function maskSecret"
-   ],
-   "doc": "Secrets scanner utility - detects accidentally exposed secrets in code/text.",
-   "calc_fns": [
-    {
-     "name": "scanForSecrets",
-     "params": "text: string",
-     "body": "const matches: ScanResult[\"matches\"] = []; for (const { name, pattern } of SECRET_PATTERNS) { const regex = new RegExp(pattern.source, pattern.flags); const found: number[] = []; let match: RegExpExecArray | null; while ((match = regex.exec(text)) !== null) { found.push(match.index); } if (found.length > 0) { matches.push({ name, count: found.length, positions: found }); } } return { found: matches.length > 0, matches };"
-    }
-   ]
-  },
-  "src/lib/security/security-headers-validator.ts": {
-   "path": "src/lib/security/security-headers-validator.ts",
-   "lines": 45,
-   "exports": [
-    "interface HeaderValidationResult",
-    "function validateHeaders",
-    "function getSecurityScore"
-   ],
-   "doc": "Security headers validator - checks if expected security headers are present.",
-   "calc_fns": [
-    {
-     "name": "validateHeaders",
-     "params": "url: string",
-     "body": "try { const response = await fetch(url, { method: \"HEAD\" }); return EXPECTED_HEADERS.map(({ header, recommendation }) => ({ header, present: response.headers.has(header), value: response.headers.get(header), recommendation, })); } catch { return EXPECTED_HEADERS.map(({ header, recommendation }) => ({ header, present: false, value: null, recommendation, })); }"
-    }
-   ]
-  },
-  "src/lib/security/sql-sanitizer.ts": {
-   "path": "src/lib/security/sql-sanitizer.ts",
-   "lines": 33,
-   "exports": [
-    "function containsSQLInjection",
-    "function sanitizeSQLInput",
-    "function validateIdentifier",
-    "function escapeForLike"
-   ],
-   "doc": "SQL sanitization utility - prevents SQL injection in dynamic queries. NOTE: Always prefer parameterized queries via Supabase SDK.",
-   "calc_fns": [
-    {
-     "name": "validateIdentifier",
-     "params": "identifier: string",
-     "body": "return /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(identifier);"
-    }
-   ]
-  },
-  "src/lib/security/xss-prevention.ts": {
-   "path": "src/lib/security/xss-prevention.ts",
-   "lines": 43,
-   "exports": [
-    "function sanitizeURL",
-    "function escapeHTML",
-    "function sanitizeForAttribute",
-    "function stripScriptTags",
-    "function sanitizeEventHandlers",
-    "function createSafeHTML"
-   ],
-   "doc": "XSS Prevention utilities."
-  },
-  "src/lib/security/__tests__/encryption.coverage.test.ts": {
-   "path": "src/lib/security/__tests__/encryption.coverage.test.ts",
-   "lines": 58,
-   "is_test": true,
-   "tests": [
-    "encryption (coverage)",
-    "round-trips encrypt/decrypt with a generated key",
-    "hashData returns base64 string with real crypto",
-    "arrayBufferToBase64 and base64ToArrayBuffer are inverse operations",
-    "base64ToArrayBuffer handles empty string"
-   ]
-  },
-  "src/lib/security/__tests__/helmet-config.coverage.test.ts": {
-   "path": "src/lib/security/__tests__/helmet-config.coverage.test.ts",
-   "lines": 56,
-   "is_test": true,
-   "tests": [
-    "helmet-config (coverage)",
-    "DEFAULT_SECURITY_HEADERS has expected secure defaults",
-    "getSecurityHeaders returns defaults when no overrides",
-    "getSecurityHeaders merges overrides",
-    "applyMetaTags appends meta tags to document head",
-    "applyMetaTags does not duplicate existing meta tags",
-    "applyMetaTags applies override values"
-   ]
-  },
-  "src/lib/security/__tests__/hsts-headers.coverage.test.ts": {
-   "path": "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
-   "lines": 116,
-   "is_test": true,
-   "temporal": [
-    "maxAge: 100,",
-    "maxAge: 200,",
-    "maxAge: 300,"
-   ],
-   "tests": [
-    "buildHSTSHeader",
-    "builds header from default config",
-    "omits includeSubDomains and preload when false",
-    "includes only includeSubDomains when preload is false",
-    "includes only preload when includeSubDomains is false",
-    "isSecureConnection",
-    "returns true for https",
-    "returns false for http",
-    "enforceHTTPS",
-    "does nothing on https",
-    "does nothing on localhost",
-    "redirects to https on non-secure, non-localhost host"
-   ]
-  },
-  "src/lib/security/__tests__/https-enforcer.coverage.test.ts": {
-   "path": "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
-   "lines": 73,
-   "is_test": true,
-   "tests": [
-    "https-enforcer",
-    "does not enforce on localhost",
-    "does not enforce on 127.0.0.1",
-    "does not enforce when already https",
-    "enforces on http non-localhost",
-    "enforceHTTPS redirects when needed",
-    "enforceHTTPS does nothing when secure",
-    "getProtocolInfo returns details (secure)",
-    "getProtocolInfo returns details (insecure)"
-   ]
-  },
-  "src/lib/security/__tests__/security-headers-validator.coverage.test.ts": {
-   "path": "src/lib/security/__tests__/security-headers-validator.coverage.test.ts",
-   "lines": 79,
-   "is_test": true,
-   "tests": [
-    "security-headers-validator",
-    "returns all headers present when fetch succeeds",
-    "returns all headers absent when fetch rejects",
-    "handles a mixed set of present/absent headers",
-    "getSecurityScore computes round percentage from arbitrary results"
    ]
   },
   "src/lib/session/index.ts": {
@@ -129533,10 +127377,48 @@
   }
  },
  "git": {
-  "sha": "7968b5a1a848e64bd127ae016fe1fa93ea6cb14a",
+  "sha": "0e58c69778989dc4cd71da57f781a472a16a7594",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0e58c69",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: remover os 17 modulos de seguranca do cliente sem importador (etapa 295) (#483)",
+    "files": [
+     "docs/agentes/seguranca-cliente.md",
+     "src/lib/__tests__/edge-cases-stress.test.ts",
+     "src/lib/__tests__/encryption-webauthn.test.ts",
+     "src/lib/__tests__/fixes-exhaustive.test.ts",
+     "src/lib/__tests__/security-advanced.test.ts",
+     "src/lib/__tests__/security-infrastructure.test.ts",
+     "src/lib/__tests__/security-observability.test.ts",
+     "src/lib/__tests__/security-sanitizers.test.ts",
+     "src/lib/security/__tests__/encryption.coverage.test.ts",
+     "src/lib/security/__tests__/helmet-config.coverage.test.ts",
+     "src/lib/security/__tests__/hsts-headers.coverage.test.ts",
+     "src/lib/security/__tests__/https-enforcer.coverage.test.ts",
+     "src/lib/security/__tests__/security-headers-validator.coverage.test.ts",
+     "src/lib/security/api-key-rotation.ts",
+     "src/lib/security/content-security-policy.ts",
+     "src/lib/security/cors-config.ts",
+     "src/lib/security/csrf-token.ts",
+     "src/lib/security/encryption.ts",
+     "src/lib/security/helmet-config.ts",
+     "src/lib/security/hsts-headers.ts",
+     "src/lib/security/https-enforcer.ts",
+     "src/lib/security/index.ts",
+     "src/lib/security/input-sanitizer.ts",
+     "src/lib/security/jwt-handler.ts",
+     "src/lib/security/penetration-test-reporter.ts",
+     "src/lib/security/rate-limiter.ts",
+     "src/lib/security/secrets-scanner.ts",
+     "src/lib/security/security-headers-validator.ts",
+     "src/lib/security/sql-sanitizer.ts",
+     "src/lib/security/xss-prevention.ts"
+    ]
+   },
    {
     "sha": "7968b5a",
     "date": "2026-11-29",
@@ -129987,15 +127869,6 @@
     "date": "2026-11-28",
     "author": "adm01-debug",
     "subject": "chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)",
-    "files": [
-     "supabase/tests/hold_time_from_events_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "5203559",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: gate permanente dos triggers do tempo de espera (etapa 069) (#436)",
     "files": [
      "supabase/tests/hold_time_from_events_rls_test.sql"
     ]

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1377)",
+   "TypeScript (1350)",
    "SQL (330)",
-   "Markdown (126)",
+   "Markdown (127)",
    "JavaScript (33)",
    "JSON (17)",
    "YAML (7)",
@@ -385,7 +385,7 @@
   },
   {
    "pasta": "docs/agentes",
-   "arquivos_md": 7
+   "arquivos_md": 8
   },
   {
    "pasta": "docs/audits",
@@ -684,14 +684,6 @@
     "arquivos": 1
    },
    {
-    "host": "fonts.googleapis.com",
-    "arquivos": 1
-   },
-   {
-    "host": "fonts.gstatic.com",
-    "arquivos": 1
-   },
-   {
     "host": "graph.microsoft.com",
     "arquivos": 1
    },
@@ -749,10 +741,6 @@
    },
    {
     "host": "x.test",
-    "arquivos": 1
-   },
-   {
-    "host": "youtube.com",
     "arquivos": 1
    }
   ],
@@ -840,7 +828,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 32
+    "ocorrencias": 31
    },
    {
     "papel": "user",

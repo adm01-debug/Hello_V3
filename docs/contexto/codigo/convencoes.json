@@ -17,12 +17,12 @@
    "src/contexts (5)"
   ],
   "servicos_logica": [
-   "src/lib (97)",
+   "src/lib (80)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (417)",
+   "co-localizado (__tests__) (407)",
    "tests/ (9)",
    "e2e/ (7)"
   ],
@@ -42,11 +42,11 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (61%)",
+  "servicos": "kebab-case (55%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
- "barrels_index": 17,
+ "barrels_index": 16,
  "extensao_componentes": [
   ".tsx (457)"
  ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: remover os 17 modulos de seguranca do cliente sem importador (etapa 295) (#483)",
    "feat: .env.example documenta as 53 variaveis que o codigo le, com guard no CI (#477)",
    "refactor: um unico validador de edge function e fim da coerceo crua (#476)",
    "docs: etapa 288 cumprida, com a evidencia de cada uma das 5 afirmacoes (#475)",
-   "chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)",
-   "fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)"
+   "chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)"
   ]
  },
  "pr_template": null,
