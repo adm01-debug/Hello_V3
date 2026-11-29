@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f21e8443353c7b48f1d83ee4f94616e368112168",
+  "sha": "7968b5a1a848e64bd127ae016fe1fa93ea6cb14a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 04:51 UTC",
-  "files_total": 1956,
-  "code_files": 1744,
-  "code_lines": 212712
+  "generated_at": "2026-11-29 05:50 UTC",
+  "files_total": 1957,
+  "code_files": 1745,
+  "code_lines": 212825
  },
  "version": "1.3.2",
- "facts_hash": "94fc39417b4d05c2",
+ "facts_hash": "03efd03540eb909f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -179,7 +179,7 @@
    ".tsx": 695,
    ".ts": 682,
    ".sql": 330,
-   ".mjs": 30,
+   ".mjs": 31,
    ".py": 5,
    ".js": 2
   },
@@ -34873,8 +34873,8 @@
   },
   {
    "module": "scripts",
-   "files": 38,
-   "lines": 10553,
+   "files": 39,
+   "lines": 10666,
    "tables": [
     "a",
     "contacts",
@@ -34973,6 +34973,7 @@
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-env-example.mjs",
     "scripts/inventario/banco.sql",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/inventario/gerar-catalogo-edges.mjs",
@@ -39339,6 +39340,7 @@
     "scripts/test-rls-access.mjs"
    ],
    "DEV": [
+    "scripts/ci/check-env-example.mjs",
     "src/hooks/useAgentRanking.ts",
     "src/pages/AgentRanking.tsx"
    ],
@@ -39402,6 +39404,9 @@
    ],
    "NODE_ENV": [
     "scripts/ai-context/cenarios.mjs"
+   ],
+   "NOME": [
+    "scripts/ci/check-env-example.mjs"
    ],
    "OPENROUTER_API_KEY": [
     "supabase/functions/analyze-call/index.ts",
@@ -94073,6 +94078,15 @@
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
    ]
   },
+  "scripts/ci/check-env-example.mjs": {
+   "path": "scripts/ci/check-env-example.mjs",
+   "lines": 113,
+   "env": [
+    "DEV",
+    "NOME"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/inventario/banco.sql": {
    "path": "scripts/inventario/banco.sql",
    "lines": 166,
@@ -129519,10 +129533,21 @@
   }
  },
  "git": {
-  "sha": "f21e8443353c7b48f1d83ee4f94616e368112168",
+  "sha": "7968b5a1a848e64bd127ae016fe1fa93ea6cb14a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "7968b5a",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: .env.example documenta as 53 variaveis que o codigo le, com guard no CI (#477)",
+    "files": [
+     ".env.example",
+     ".github/workflows/ci.yml",
+     "scripts/ci/check-env-example.mjs"
+    ]
+   },
    {
     "sha": "f21e844",
     "date": "2026-11-29",
@@ -129974,25 +129999,20 @@
     "files": [
      "supabase/tests/hold_time_from_events_rls_test.sql"
     ]
-   },
-   {
-    "sha": "87aebf9",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: registra a etapa 044 no progresso (#433)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    26
+    25
    ],
    [
     "supabase/functions/analyze-live-utterance/index.ts",
     3
+   ],
+   [
+    ".env.example",
+    2
    ],
    [
     "deno.lock",
@@ -130060,10 +130080,6 @@
    ],
    [
     "supabase/functions/voip-capacity-forecast/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/voip-diagnostic-voice-qa/index.ts",
     2
    ]
   ]

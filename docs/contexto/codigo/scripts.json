@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 37,
+ "total": 38,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -142,6 +142,21 @@
    "env": [
     "AGENTS_MD_BASE",
     "CLAUDE_MD_BASE"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-env-example.mjs",
+   "descricao": "* Guard do `.env.example` (etapa 290 do plano de QA).",
+   "linhas": 113,
+   "env": [
+    "A",
+    "DEV",
+    "NOME"
    ],
    "npm_scripts": [],
    "workflows": [
