@@ -40,7 +40,7 @@ export function TopTablesCard({ isLoading, tables }: Props) {
                       {formatBytes(t.index_bytes)}
                     </td>
                     <td className="py-2 text-right">
-                      {(t.live_tuples ?? 0).toLocaleString()}
+                      {(t.live_tuples ?? 0).toLocaleString('pt-BR')}
                     </td>
                   </tr>
                 ))}
