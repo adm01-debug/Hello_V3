@@ -122,7 +122,7 @@ async function exigirSessao(
 ): Promise<Response | null> {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader) {
-    return new Response(JSON.stringify({ error: "Nao autorizado" }), {
+    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
       status: 401,
       headers: { ...headers, "Content-Type": "application/json" },
     });
@@ -134,7 +134,7 @@ async function exigirSessao(
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();
   if (error || !user) {
-    return new Response(JSON.stringify({ error: "Nao autorizado" }), {
+    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
       status: 401,
       headers: { ...headers, "Content-Type": "application/json" },
     });

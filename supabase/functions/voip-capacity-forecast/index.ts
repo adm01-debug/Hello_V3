@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
   try {
     const auth = req.headers.get("Authorization");
     if (!auth?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "Unauthorized", request_id: requestId }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized", request_id: requestId }), {
         status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId }
       });
     }
@@ -119,7 +119,7 @@ Deno.serve(async (req) => {
       days: number({ min: 7, max: 60 }),
     });
     if (!parsed.ok) {
-      return new Response(JSON.stringify({ error: 'Invalid params', details: parsed.errors, request_id: requestId }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: parsed.errors, request_id: requestId }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId }
       });
     }
@@ -132,7 +132,7 @@ Deno.serve(async (req) => {
 
     const { data: userData } = await supabase.auth.getUser();
     if (!userData?.user) {
-      return new Response(JSON.stringify({ error: "Unauthorized", request_id: requestId }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized", request_id: requestId }), {
         status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId }
       });
     }
@@ -147,7 +147,7 @@ Deno.serve(async (req) => {
       .limit(10000);
 
     if (error) {
-      return new Response(JSON.stringify({ error: error.message, request_id: requestId }), {
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, request_id: requestId }), {
         status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId }
       });
     }
@@ -165,7 +165,7 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId }
     });
   } catch (err) {
-    return new Response(JSON.stringify({ error: String(err), request_id: requestId }), {
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err), request_id: requestId }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId }
     });
   }

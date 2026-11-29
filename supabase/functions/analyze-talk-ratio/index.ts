@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     });
 
     if (!parsed.ok) {
-      return new Response(JSON.stringify({ error: 'Invalid input', details: parsed.errors }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid input', details: parsed.errors }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }

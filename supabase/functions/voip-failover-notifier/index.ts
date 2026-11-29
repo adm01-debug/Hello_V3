@@ -23,7 +23,7 @@ export const handler = async (req: Request): Promise<Response> => {
     if (porToken !== true) {
       const expected = `Bearer ${supabaseKey}`;
       if (authHeader !== expected) {
-        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
           status: 401, headers: { ...cors, "Content-Type": "application/json" }
         });
       }

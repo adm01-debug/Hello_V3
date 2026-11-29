@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
     const rl = await checkRateLimitDB(clientIpFromHeaders(req.headers) ?? "0.0.0.0", "request-password-reset");
     if (!rl.allowed) {
       return new Response(
-        JSON.stringify({ error: "Limite excedido, tente novamente em instantes." }),
+        JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido, tente novamente em instantes." }),
         { status: 429, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
       );
     }
@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
 
     if (!email || typeof email !== 'string' || email.length > 255) {
       return new Response(
-        JSON.stringify({ error: 'Valid email is required' }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Valid email is required' }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
     if (insertError) {
       console.error('Error creating reset request:', insertError);
       return new Response(
-        JSON.stringify({ error: 'Failed to create reset request' }),
+        JSON.stringify({ code: "INTERNAL_ERROR", error: 'Failed to create reset request' }),
         { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }

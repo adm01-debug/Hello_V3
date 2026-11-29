@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
     const rl = await checkRateLimitDB(ip, "login-attempt");
     if (!rl.allowed) {
       return new Response(
-        JSON.stringify({ error: "Limite excedido, tente novamente em instantes." }),
+        JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido, tente novamente em instantes." }),
         { status: 429, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
       );
     }
@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
 
     if (!email || email.length > 255 || !email.includes("@") || !ACOES.has(action)) {
       return new Response(
-        JSON.stringify({ error: "Parametros invalidos" }),
+        JSON.stringify({ code: "BAD_REQUEST", error: "Parametros invalidos" }),
         { status: 400, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
       );
     }

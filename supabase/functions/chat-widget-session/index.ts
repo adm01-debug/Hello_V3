@@ -14,7 +14,7 @@ Deno.serve(async (req) => {
     // é por IP, já que não há usuário autenticado nem visitor_token antes do 'create'.
     const rl = await checkRateLimitDB(getClientIp(req), 'chat-widget-session');
     if (!rl.allowed) {
-      return new Response(JSON.stringify({ error: 'Limite excedido' }), {
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
     if (action === 'send_message') {
       if (!body.visitor_token || !body.message) {
         return new Response(
-          JSON.stringify({ error: 'visitor_token e message são obrigatórios' }),
+          JSON.stringify({ code: "BAD_REQUEST", error: 'visitor_token e message são obrigatórios' }),
           { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
         );
       }
@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
         .maybeSingle();
 
       if (!session) {
-        return new Response(JSON.stringify({ error: 'Sessão inválida' }), {
+        return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Sessão inválida' }), {
           status: 404,
           headers: { ...cors, 'Content-Type': 'application/json' },
         });
@@ -188,7 +188,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    return new Response(JSON.stringify({ error: 'Ação inválida' }), {
+    return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Ação inválida' }), {
       status: 400,
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
