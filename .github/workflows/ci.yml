@@ -37,6 +37,9 @@ jobs:
       - name: Guard • Fila de migrations (timestamp duplicado, padrao e data futura)
         run: node scripts/ci/check-migrations.mjs
 
+      - name: Guard • Variaveis de ambiente documentadas no .env.example
+        run: node scripts/ci/check-env-example.mjs
+
       - name: Guard • parseInt/parseFloat proibidos fora de safe-number.ts
         run: node scripts/codemod-safe-number.mjs --check
 
