@@ -35975,9 +35975,13 @@
             {
               "file": "src/hooks/useKnowledgeBase.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35989,8 +35993,8 @@
         ],
         "definition": null,
         "definition_sha": "86f9cb7603424103",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",

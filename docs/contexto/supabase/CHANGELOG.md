@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 08:16 UTC
+
+- **functions** alterado (1): `public.match_kb_articles(query_embedding vector, match_threshold double precision, match_count integer, filter_category_id uuid)`
+
 ## 2026-11-29 02:19 UTC
 
 - **colunas** adicionado (12): `public.webhook_inbox.attempts`, `public.webhook_inbox.created_at`, `public.webhook_inbox.event_id`, `public.webhook_inbox.event_type`, `public.webhook_inbox.id`, `public.webhook_inbox.last_error`, `public.webhook_inbox.payload`, `public.webhook_inbox.processed_at`, `public.webhook_inbox.provider`, `public.webhook_inbox.received_at`, `public.webhook_inbox.status`, `public.webhook_inbox.updated_at`
