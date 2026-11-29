@@ -19,11 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 9
-  },
-  {
-   "padrao": "e2e/",
-   "arquivos": 7
+   "arquivos": 16
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -35,55 +31,6 @@
   }
  ],
  "arquivos": [
-  {
-   "arquivo": "e2e/calls.spec.ts",
-   "tipo": "e2e",
-   "linhas": 42,
-   "testa": [],
-   "casos": 5
-  },
-  {
-   "arquivo": "e2e/dashboard.spec.ts",
-   "tipo": "e2e",
-   "linhas": 46,
-   "testa": [],
-   "casos": 6
-  },
-  {
-   "arquivo": "e2e/extensions-management.spec.ts",
-   "tipo": "e2e",
-   "linhas": 16,
-   "testa": [],
-   "casos": 1
-  },
-  {
-   "arquivo": "e2e/login.spec.ts",
-   "tipo": "e2e",
-   "linhas": 43,
-   "testa": [],
-   "casos": 6
-  },
-  {
-   "arquivo": "e2e/observability.spec.ts",
-   "tipo": "e2e",
-   "linhas": 35,
-   "testa": [],
-   "casos": 4
-  },
-  {
-   "arquivo": "e2e/security-lockout.spec.ts",
-   "tipo": "e2e",
-   "linhas": 12,
-   "testa": [],
-   "casos": 1
-  },
-  {
-   "arquivo": "e2e/sip-flow.spec.ts",
-   "tipo": "e2e",
-   "linhas": 143,
-   "testa": [],
-   "casos": 8
-  },
   {
    "arquivo": "scripts/ai-context/gerar.unit.mjs",
    "tipo": "unit",
@@ -3930,6 +3877,55 @@
    "linhas": 32,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "tests/e2e/legado/calls.spec.ts",
+   "tipo": "e2e",
+   "linhas": 34,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "tests/e2e/legado/dashboard.spec.ts",
+   "tipo": "e2e",
+   "linhas": 43,
+   "testa": [],
+   "casos": 6
+  },
+  {
+   "arquivo": "tests/e2e/legado/extensions-management.spec.ts",
+   "tipo": "e2e",
+   "linhas": 19,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/e2e/legado/login.spec.ts",
+   "tipo": "e2e",
+   "linhas": 43,
+   "testa": [],
+   "casos": 7
+  },
+  {
+   "arquivo": "tests/e2e/legado/observability.spec.ts",
+   "tipo": "e2e",
+   "linhas": 23,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/e2e/legado/security-lockout.spec.ts",
+   "tipo": "e2e",
+   "linhas": 17,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "tests/e2e/legado/sip-flow.spec.ts",
+   "tipo": "e2e",
+   "linhas": 33,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "tests/e2e/performance.spec.ts",

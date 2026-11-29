@@ -844,7 +844,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 15
+    "ocorrencias": 14
    },
    {
     "papel": "button",
@@ -940,10 +940,6 @@
    },
    {
     "papel": "switch",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "table",
     "ocorrencias": 1
    }
   ],

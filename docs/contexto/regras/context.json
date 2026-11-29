@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a25c8838bdb80ba29030646f8cb7045ed50ed7ef",
+  "sha": "bf9ba90a97ad914ad428a5e602e3aabfb5c15e5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 08:10 UTC",
+  "generated_at": "2026-11-29 10:19 UTC",
   "files_total": 1932,
   "code_files": 1719,
-  "code_lines": 210173
+  "code_lines": 210051
  },
  "version": "1.3.2",
- "facts_hash": "a38d34669503ee28",
+ "facts_hash": "883060c328c065bb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34852,27 +34852,6 @@
    ]
   },
   {
-   "module": "e2e",
-   "files": 7,
-   "lines": 337,
-   "tables": [],
-   "exports": [],
-   "docs": [],
-   "deps": [
-    "@playwright/test"
-   ],
-   "imports_modules": [],
-   "file_list": [
-    "e2e/calls.spec.ts",
-    "e2e/dashboard.spec.ts",
-    "e2e/extensions-management.spec.ts",
-    "e2e/login.spec.ts",
-    "e2e/observability.spec.ts",
-    "e2e/security-lockout.spec.ts",
-    "e2e/sip-flow.spec.ts"
-   ]
-  },
-  {
    "module": "scripts",
    "files": 39,
    "lines": 10666,
@@ -35026,7 +35005,7 @@
   {
    "module": "src/components",
    "files": 394,
-   "lines": 46706,
+   "lines": 46709,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36395,8 +36374,8 @@
   },
   {
    "module": "tests",
-   "files": 9,
-   "lines": 1176,
+   "files": 16,
+   "lines": 1388,
    "tables": [],
    "exports": [
     "adminSession.ts: SeedAdminSessionOptions, seedAdminSession",
@@ -36418,7 +36397,14 @@
     "tests/e2e/webhook-audit-ndjson.spec.ts",
     "tests/e2e/workflow.spec.ts",
     "tests/e2e/helpers/adminSession.ts",
-    "tests/e2e/helpers/skipGuard.ts"
+    "tests/e2e/helpers/skipGuard.ts",
+    "tests/e2e/legado/calls.spec.ts",
+    "tests/e2e/legado/dashboard.spec.ts",
+    "tests/e2e/legado/extensions-management.spec.ts",
+    "tests/e2e/legado/login.spec.ts",
+    "tests/e2e/legado/observability.spec.ts",
+    "tests/e2e/legado/security-lockout.spec.ts",
+    "tests/e2e/legado/sip-flow.spec.ts"
    ]
   }
  ],
@@ -39802,21 +39788,6 @@
    ],
    "TESTE_CRON_TOKEN": [
     "supabase/functions/_shared/__tests__/auth_test.ts"
-   ],
-   "TEST_SIP_NUMBER": [
-    "e2e/sip-flow.spec.ts"
-   ],
-   "TEST_USER_EMAIL": [
-    "e2e/calls.spec.ts",
-    "e2e/dashboard.spec.ts",
-    "e2e/observability.spec.ts",
-    "e2e/sip-flow.spec.ts"
-   ],
-   "TEST_USER_PASSWORD": [
-    "e2e/calls.spec.ts",
-    "e2e/dashboard.spec.ts",
-    "e2e/observability.spec.ts",
-    "e2e/sip-flow.spec.ts"
    ],
    "TI_PASSWORD": [
     "scripts/test-auth-flow.mjs"
@@ -59699,158 +59670,6 @@
   ],
   "tests": [
    {
-    "file": "e2e/calls.spec.ts",
-    "name": "Calls Flow"
-   },
-   {
-    "file": "e2e/calls.spec.ts",
-    "name": "should display calls page"
-   },
-   {
-    "file": "e2e/calls.spec.ts",
-    "name": "should display softphone component"
-   },
-   {
-    "file": "e2e/calls.spec.ts",
-    "name": "should navigate to call history"
-   },
-   {
-    "file": "e2e/calls.spec.ts",
-    "name": "should navigate to call analytics"
-   },
-   {
-    "file": "e2e/calls.spec.ts",
-    "name": "should navigate to recordings"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "Dashboard"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "Unauthenticated"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "should redirect to login when not authenticated"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "Authenticated"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "should display stats cards"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "should display sidebar navigation"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "should navigate to contacts page"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "should navigate to calls page"
-   },
-   {
-    "file": "e2e/dashboard.spec.ts",
-    "name": "should display theme toggle"
-   },
-   {
-    "file": "e2e/extensions-management.spec.ts",
-    "name": "Painel de Ramais"
-   },
-   {
-    "file": "e2e/extensions-management.spec.ts",
-    "name": "rota /admin/extensions exige autenticação ou mostra UI base"
-   },
-   {
-    "file": "e2e/login.spec.ts",
-    "name": "Login Flow"
-   },
-   {
-    "file": "e2e/login.spec.ts",
-    "name": "should display login form"
-   },
-   {
-    "file": "e2e/login.spec.ts",
-    "name": "should show validation errors for empty fields"
-   },
-   {
-    "file": "e2e/login.spec.ts",
-    "name": "should show error for invalid credentials"
-   },
-   {
-    "file": "e2e/login.spec.ts",
-    "name": "should navigate to register page"
-   },
-   {
-    "file": "e2e/login.spec.ts",
-    "name": "should navigate to forgot password page"
-   },
-   {
-    "file": "e2e/login.spec.ts",
-    "name": "should show Google OAuth button"
-   },
-   {
-    "file": "e2e/observability.spec.ts",
-    "name": "Observability Dashboard"
-   },
-   {
-    "file": "e2e/observability.spec.ts",
-    "name": "should display observability page"
-   },
-   {
-    "file": "e2e/observability.spec.ts",
-    "name": "should display Web Vitals cards"
-   },
-   {
-    "file": "e2e/observability.spec.ts",
-    "name": "should display health check results"
-   },
-   {
-    "file": "e2e/observability.spec.ts",
-    "name": "should refresh data on button click"
-   },
-   {
-    "file": "e2e/security-lockout.spec.ts",
-    "name": "Security: lockout"
-   },
-   {
-    "file": "e2e/security-lockout.spec.ts",
-    "name": "5 logins falhos disparam mecanismo de lockout (UI feedback)"
-   },
-   {
-    "file": "e2e/sip-flow.spec.ts",
-    "name": "Fluxo SIP end-to-end"
-   },
-   {
-    "file": "e2e/sip-flow.spec.ts",
-    "name": "carrega softphone e exibe badge de status SIP"
-   },
-   {
-    "file": "e2e/sip-flow.spec.ts",
-    "name": "permite digitar número no dialpad e limpar via backspace"
-   },
-   {
-    "file": "e2e/sip-flow.spec.ts",
-    "name": "inicia tentativa de chamada SIP e atualiza UI"
-   },
-   {
-    "file": "e2e/sip-flow.spec.ts",
-    "name": "registra chamada no histórico após tentativa"
-   },
-   {
-    "file": "e2e/sip-flow.spec.ts",
-    "name": "dashboard reflete estado de chamadas ativas em tempo real"
-   },
-   {
-    "file": "e2e/sip-flow.spec.ts",
-    "name": "supervisor panel lista chamadas ativas com atualização realtime"
-   },
-   {
     "file": "src/components/accounts/__tests__/AccountJourneyControl.test.tsx",
     "name": "AccountJourneyControl"
    },
@@ -73573,6 +73392,122 @@
    {
     "file": "tests/e2e/workflow.spec.ts",
     "name": "should allow user to view dashboard and search calls"
+   },
+   {
+    "file": "tests/e2e/legado/calls.spec.ts",
+    "name": "Fluxo de chamadas"
+   },
+   {
+    "file": "tests/e2e/legado/calls.spec.ts",
+    "name": "/calls carrega o softphone unificado"
+   },
+   {
+    "file": "tests/e2e/legado/calls.spec.ts",
+    "name": "/call-history carrega"
+   },
+   {
+    "file": "tests/e2e/legado/calls.spec.ts",
+    "name": "/analytics carrega"
+   },
+   {
+    "file": "tests/e2e/legado/calls.spec.ts",
+    "name": "/recordings carrega"
+   },
+   {
+    "file": "tests/e2e/legado/dashboard.spec.ts",
+    "name": "Dashboard"
+   },
+   {
+    "file": "tests/e2e/legado/dashboard.spec.ts",
+    "name": "sem sessao redireciona para /login"
+   },
+   {
+    "file": "tests/e2e/legado/dashboard.spec.ts",
+    "name": "com sessao"
+   },
+   {
+    "file": "tests/e2e/legado/dashboard.spec.ts",
+    "name": "carrega a home com o titulo do app"
+   },
+   {
+    "file": "tests/e2e/legado/dashboard.spec.ts",
+    "name": "a navegacao lateral aparece"
+   },
+   {
+    "file": "tests/e2e/legado/dashboard.spec.ts",
+    "name": "navega para /contacts"
+   },
+   {
+    "file": "tests/e2e/legado/dashboard.spec.ts",
+    "name": "navega para /calls"
+   },
+   {
+    "file": "tests/e2e/legado/extensions-management.spec.ts",
+    "name": "Gestao de ramais (admin)"
+   },
+   {
+    "file": "tests/e2e/legado/extensions-management.spec.ts",
+    "name": "a pagina carrega sem cair no login"
+   },
+   {
+    "file": "tests/e2e/legado/login.spec.ts",
+    "name": "Login — estrutura da tela"
+   },
+   {
+    "file": "tests/e2e/legado/login.spec.ts",
+    "name": "exibe o formulario de login"
+   },
+   {
+    "file": "tests/e2e/legado/login.spec.ts",
+    "name": "nao envia com campos vazios (email required)"
+   },
+   {
+    "file": "tests/e2e/legado/login.spec.ts",
+    "name": "credencial invalida nao entra"
+   },
+   {
+    "file": "tests/e2e/legado/login.spec.ts",
+    "name": "link de cadastro leva para /register"
+   },
+   {
+    "file": "tests/e2e/legado/login.spec.ts",
+    "name": "link de recuperacao leva para /forgot-password"
+   },
+   {
+    "file": "tests/e2e/legado/observability.spec.ts",
+    "name": "Observabilidade"
+   },
+   {
+    "file": "tests/e2e/legado/observability.spec.ts",
+    "name": "exibe o titulo Observabilidade"
+   },
+   {
+    "file": "tests/e2e/legado/observability.spec.ts",
+    "name": "aba de Web Vitals existe"
+   },
+   {
+    "file": "tests/e2e/legado/security-lockout.spec.ts",
+    "name": "Seguranca: lockout por tentativas"
+   },
+   {
+    "file": "tests/e2e/legado/security-lockout.spec.ts",
+    "name": "5 logins falhos mantem o usuario fora e mostram aviso"
+   },
+   {
+    "file": "tests/e2e/legado/sip-flow.spec.ts",
+    "name": "Fluxo SIP — o que nao depende do tronco"
+   },
+   {
+    "file": "tests/e2e/legado/sip-flow.spec.ts",
+    "name": "softphone renderiza com indicador de status SIP"
+   },
+   {
+    "file": "tests/e2e/legado/sip-flow.spec.ts",
+    "name": "dialpad aceita digitacao"
+   },
+   {
+    "file": "tests/e2e/legado/sip-flow.spec.ts",
+    "name": "historico de chamadas carrega depois de abrir o softphone"
    }
   ],
   "webhook_events": [],
@@ -91700,155 +91635,6 @@
     "default defineConfig"
    ]
   },
-  "e2e/calls.spec.ts": {
-   "path": "e2e/calls.spec.ts",
-   "lines": 42,
-   "is_test": true,
-   "env": [
-    "TEST_USER_EMAIL",
-    "TEST_USER_PASSWORD"
-   ],
-   "temporal": [
-    "await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 10000 });",
-    "await expect(page.locator('[data-testid=\"softphone\"], [class*=\"softphone\"], [class*=\"Softphone\"]').first()).toBeVisible({ timeout: 10000 }).catch(() => {",
-    "await page.waitForURL('/', { timeout: 15000 });"
-   ],
-   "tests": [
-    "Calls Flow",
-    "should display calls page",
-    "should display softphone component",
-    "should navigate to call history",
-    "should navigate to call analytics",
-    "should navigate to recordings"
-   ]
-  },
-  "e2e/dashboard.spec.ts": {
-   "path": "e2e/dashboard.spec.ts",
-   "lines": 46,
-   "is_test": true,
-   "env": [
-    "TEST_USER_EMAIL",
-    "TEST_USER_PASSWORD"
-   ],
-   "temporal": [
-    "await expect(page.locator('[data-testid=\"stats-card\"], .stats-card, [class*=\"StatsCard\"]').first()).toBeVisible({ timeout: 10000 });",
-    "await page.waitForURL('/', { timeout: 15000 });",
-    "await page.waitForURL(/login/, { timeout: 10000 });"
-   ],
-   "tests": [
-    "Dashboard",
-    "Unauthenticated",
-    "should redirect to login when not authenticated",
-    "Authenticated",
-    "should display stats cards",
-    "should display sidebar navigation",
-    "should navigate to contacts page",
-    "should navigate to calls page",
-    "should display theme toggle"
-   ]
-  },
-  "e2e/extensions-management.spec.ts": {
-   "path": "e2e/extensions-management.spec.ts",
-   "lines": 16,
-   "is_test": true,
-   "rule_comments": [
-    "Deve redirecionar para login OU exibir o painel"
-   ],
-   "tests": [
-    "Painel de Ramais",
-    "rota /admin/extensions exige autenticação ou mostra UI base"
-   ]
-  },
-  "e2e/login.spec.ts": {
-   "path": "e2e/login.spec.ts",
-   "lines": 43,
-   "is_test": true,
-   "errors": [
-    "], [data-sonner-toast]"
-   ],
-   "rule_comments": [
-    "Should show validation feedback"
-   ],
-   "temporal": [
-    "await expect(page.locator('[role=\"alert\"], [data-sonner-toast]').first()).toBeVisible({ timeout: 10000 });"
-   ],
-   "tests": [
-    "Login Flow",
-    "should display login form",
-    "should show validation errors for empty fields",
-    "should show error for invalid credentials",
-    "should navigate to register page",
-    "should navigate to forgot password page",
-    "should show Google OAuth button"
-   ]
-  },
-  "e2e/observability.spec.ts": {
-   "path": "e2e/observability.spec.ts",
-   "lines": 35,
-   "is_test": true,
-   "env": [
-    "TEST_USER_EMAIL",
-    "TEST_USER_PASSWORD"
-   ],
-   "temporal": [
-    "await expect(page.getByText(/Database|Auth|Storage/)).toBeVisible({ timeout: 10000 });",
-    "await expect(page.getByText(/LCP|FCP|CLS|TTFB/)).toBeVisible({ timeout: 10000 });",
-    "await expect(page.getByText(/Observabilidade/i)).toBeVisible({ timeout: 10000 });",
-    "await page.waitForURL('/', { timeout: 15000 });"
-   ],
-   "tests": [
-    "Observability Dashboard",
-    "should display observability page",
-    "should display Web Vitals cards",
-    "should display health check results",
-    "should refresh data on button click"
-   ]
-  },
-  "e2e/security-lockout.spec.ts": {
-   "path": "e2e/security-lockout.spec.ts",
-   "lines": 12,
-   "is_test": true,
-   "rule_comments": [
-    "Apenas valida que a página de login carrega — lockout completo requer backend setup"
-   ],
-   "tests": [
-    "Security: lockout",
-    "5 logins falhos disparam mecanismo de lockout (UI feedback)"
-   ]
-  },
-  "e2e/sip-flow.spec.ts": {
-   "path": "e2e/sip-flow.spec.ts",
-   "lines": 143,
-   "is_test": true,
-   "env": [
-    "TEST_SIP_NUMBER",
-    "TEST_USER_EMAIL",
-    "TEST_USER_PASSWORD"
-   ],
-   "rule_comments": [
-    "Após clicar, ou vemos: (a) toast de erro (sem trunk), (b) estado \"chamando\"/\"em chamada\", (c) permissão de mídia",
-    "A lista de sessões deve renderizar (mesmo vazia com empty state)",
-    "ActiveCallsList deve montar (mesmo vazio, exibe empty state)"
-   ],
-   "temporal": [
-    "await expect(anyOutcome).toBeVisible({ timeout: 15000 });",
-    "await expect(container).toBeVisible({ timeout: 10000 });",
-    "await expect(input).toHaveValue(new RegExp(TEST_NUMBER.slice(-4)), { timeout: 5000 });",
-    "await expect(listOrEmpty).toBeVisible({ timeout: 10000 });",
-    "await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 10000 });",
-    "await expect(statusBadge).toBeVisible({ timeout: 15000 });",
-    "await page.waitForURL((url) => !url.pathname.startsWith('/login'), { timeout: 15000 });"
-   ],
-   "tests": [
-    "Fluxo SIP end-to-end",
-    "carrega softphone e exibe badge de status SIP",
-    "permite digitar número no dialpad e limpar via backspace",
-    "inicia tentativa de chamada SIP e atualiza UI",
-    "registra chamada no histórico após tentativa",
-    "dashboard reflete estado de chamadas ativas em tempo real",
-    "supervisor panel lista chamadas ativas com atualização realtime"
-   ]
-  },
   "scripts/apply-call-volume-fix.mjs": {
    "path": "scripts/apply-call-volume-fix.mjs",
    "lines": 47,
@@ -98494,7 +98280,7 @@
   },
   "src/components/ui/sidebar.tsx": {
    "path": "src/components/ui/sidebar.tsx",
-   "lines": 638,
+   "lines": 641,
    "errors": [
     "useSidebar must be used within a SidebarProvider."
    ],
@@ -127381,13 +127167,114 @@
    "temporal": [
     ".waitForURL(/(\\/login|\\/auth)/, { timeout: 5000 })"
    ]
+  },
+  "tests/e2e/legado/calls.spec.ts": {
+   "path": "tests/e2e/legado/calls.spec.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "Fluxo de chamadas",
+    "/calls carrega o softphone unificado",
+    "/call-history carrega",
+    "/analytics carrega",
+    "/recordings carrega"
+   ]
+  },
+  "tests/e2e/legado/dashboard.spec.ts": {
+   "path": "tests/e2e/legado/dashboard.spec.ts",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "Dashboard",
+    "sem sessao redireciona para /login",
+    "com sessao",
+    "carrega a home com o titulo do app",
+    "a navegacao lateral aparece",
+    "navega para /contacts",
+    "navega para /calls"
+   ]
+  },
+  "tests/e2e/legado/extensions-management.spec.ts": {
+   "path": "tests/e2e/legado/extensions-management.spec.ts",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "Gestao de ramais (admin)",
+    "a pagina carrega sem cair no login"
+   ]
+  },
+  "tests/e2e/legado/login.spec.ts": {
+   "path": "tests/e2e/legado/login.spec.ts",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "Login — estrutura da tela",
+    "exibe o formulario de login",
+    "nao envia com campos vazios (email required)",
+    "credencial invalida nao entra",
+    "link de cadastro leva para /register",
+    "link de recuperacao leva para /forgot-password"
+   ]
+  },
+  "tests/e2e/legado/observability.spec.ts": {
+   "path": "tests/e2e/legado/observability.spec.ts",
+   "lines": 23,
+   "is_test": true,
+   "tests": [
+    "Observabilidade",
+    "exibe o titulo Observabilidade",
+    "aba de Web Vitals existe"
+   ]
+  },
+  "tests/e2e/legado/security-lockout.spec.ts": {
+   "path": "tests/e2e/legado/security-lockout.spec.ts",
+   "lines": 17,
+   "is_test": true,
+   "tests": [
+    "Seguranca: lockout por tentativas",
+    "5 logins falhos mantem o usuario fora e mostram aviso"
+   ]
+  },
+  "tests/e2e/legado/sip-flow.spec.ts": {
+   "path": "tests/e2e/legado/sip-flow.spec.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "Fluxo SIP — o que nao depende do tronco",
+    "softphone renderiza com indicador de status SIP",
+    "dialpad aceita digitacao",
+    "historico de chamadas carrega depois de abrir o softphone"
+   ]
   }
  },
  "git": {
-  "sha": "a25c8838bdb80ba29030646f8cb7045ed50ed7ef",
+  "sha": "bf9ba90a97ad914ad428a5e602e3aabfb5c15e5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "bf9ba90",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "test: resgata os 29 testes E2E orfaos que nunca rodavam (etapa 285) (#482)",
+    "files": [
+     "e2e/calls.spec.ts",
+     "e2e/dashboard.spec.ts",
+     "e2e/extensions-management.spec.ts",
+     "e2e/login.spec.ts",
+     "e2e/observability.spec.ts",
+     "e2e/security-lockout.spec.ts",
+     "e2e/sip-flow.spec.ts",
+     "src/components/ui/sidebar.tsx",
+     "tests/e2e/legado/calls.spec.ts",
+     "tests/e2e/legado/dashboard.spec.ts",
+     "tests/e2e/legado/extensions-management.spec.ts",
+     "tests/e2e/legado/login.spec.ts",
+     "tests/e2e/legado/observability.spec.ts",
+     "tests/e2e/legado/security-lockout.spec.ts",
+     "tests/e2e/legado/sip-flow.spec.ts"
+    ]
+   },
    {
     "sha": "a25c883",
     "date": "2026-11-29",
@@ -127864,24 +127751,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "b414650",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: recupera a assinatura HMAC do whatsapp-inbound da PR #422 (etapa 013) (#438)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/validator.ts",
-     "supabase/functions/whatsapp-inbound/hmac_test.ts",
-     "supabase/functions/whatsapp-inbound/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    24
+    23
    ],
    [
     "supabase/functions/analyze-live-utterance/index.ts",
@@ -127897,10 +127772,6 @@
    ],
    [
     "deno.lock",
-    2
-   ],
-   [
-    "supabase/functions/_shared/validator.ts",
     2
    ],
    [
@@ -127957,6 +127828,10 @@
    ],
    [
     "supabase/functions/voip-anomaly-remediation/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/voip-capacity-forecast/index.ts",
     2
    ]
   ]

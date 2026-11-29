@@ -4794,7 +4794,7 @@
     "SidebarTrigger"
    ],
    "export_default": null,
-   "linhas": 638,
+   "linhas": 641,
    "dominio": "components/ui",
    "hooks_locais": [
     "useIsMobile",

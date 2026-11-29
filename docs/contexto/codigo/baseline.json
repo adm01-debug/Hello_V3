@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a25c8838bdb80ba29030646f8cb7045ed50ed7ef",
+  "commit": "bf9ba90a97ad914ad428a5e602e3aabfb5c15e5b",
   "branch": "main",
-  "data_commit": "2026-11-29T05:09:32-03:00",
+  "data_commit": "2026-11-29T07:19:10-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "bf9ba90",
+    "data": "2026-11-29",
+    "assunto": "test: resgata os 29 testes E2E orfaos que nunca rodavam (etapa 285) (#482)"
+   },
    {
     "sha": "a25c883",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "15de51e",
     "data": "2026-11-28",
     "assunto": "feat: liga as acoes de triagem da analise de IA (#446)"
-   },
-   {
-    "sha": "5852ddd",
-    "data": "2026-11-28",
-    "assunto": "fix: limitar as inscricoes de cadencia e registrar 152 (etapa 156) (#445)"
    }
   ],
-  "arquivos_mudados_7d": 2014,
+  "arquivos_mudados_7d": 2021,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1886,
   "arquivos_codigo": 1387,
-  "linhas_codigo": 185348,
+  "linhas_codigo": 185226,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -334,34 +334,6 @@
   "docs_md": 127
  },
  "por_pasta": {
-  "e2e/calls.spec.ts": {
-   "arquivos": 1,
-   "linhas": 42
-  },
-  "e2e/dashboard.spec.ts": {
-   "arquivos": 1,
-   "linhas": 46
-  },
-  "e2e/extensions-management.spec.ts": {
-   "arquivos": 1,
-   "linhas": 16
-  },
-  "e2e/login.spec.ts": {
-   "arquivos": 1,
-   "linhas": 43
-  },
-  "e2e/observability.spec.ts": {
-   "arquivos": 1,
-   "linhas": 35
-  },
-  "e2e/security-lockout.spec.ts": {
-   "arquivos": 1,
-   "linhas": 12
-  },
-  "e2e/sip-flow.spec.ts": {
-   "arquivos": 1,
-   "linhas": 143
-  },
   "eslint.config.js": {
    "arquivos": 1,
    "linhas": 111
@@ -484,7 +456,7 @@
   },
   "src/components": {
    "arquivos": 394,
-   "linhas": 46706
+   "linhas": 46709
   },
   "src/contexts": {
    "arquivos": 5,
@@ -531,8 +503,8 @@
    "linhas": 233
   },
   "tests/e2e": {
-   "arquivos": 9,
-   "linhas": 1176
+   "arquivos": 16,
+   "linhas": 1388
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -562,7 +534,7 @@
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",
-   "linhas": 638
+   "linhas": 641
   },
   {
    "arquivo": "src/components/voice/VoiceAssistantDialog.tsx",
