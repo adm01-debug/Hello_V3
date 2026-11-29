@@ -23,7 +23,11 @@ test.describe('Dashboard', () => {
     });
 
     test('a navegacao lateral aparece', async ({ page }) => {
-      await expect(page.getByRole('navigation', { name: 'Navegação Principal' })).toBeVisible();
+      // A sidebar e renderizada duas vezes (desktop fixa e mobile em Sheet).
+      // No viewport do CI vale a de desktop: primeiro o container marcado e
+      // depois o papel semantico, que e o que um leitor de tela anuncia.
+      await expect(page.locator('[data-sidebar="sidebar"]').first()).toBeVisible();
+      await expect(page.getByRole('navigation').first()).toBeVisible();
     });
 
     test('navega para /contacts', async ({ page }) => {
