@@ -1,0 +1,105 @@
+-- Etapa 232 — sonda do vigia das filas.
+-- Prova, contra o banco real:
+--   1. queue_health_rows() devolve uma linha por fila e sempre com estado valido;
+--   2. fila com item antigo sai como 'travada' e acima de 100 como 'enchendo';
+--   3. check_queue_health() notifica admin e respeita o debounce de 6h;
+--   4. o job horario existe e chama os dois vigias;
+--   5. a funcao nao e executavel por anon/authenticated.
+
+\set ON_ERROR_STOP on
+BEGIN;
+
+DO $etapa232$
+DECLARE
+  v_estado text;
+  v_filas integer;
+  v_antes integer;
+  v_depois integer;
+  v_problema jsonb;
+  v_cmd text;
+  v_lixo uuid;
+BEGIN
+  -- (5) permissoes
+  IF has_function_privilege('anon', 'public.queue_health_rows()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'ETAPA_232: anon executa queue_health_rows';
+  END IF;
+  IF has_function_privilege('authenticated', 'public.check_queue_health()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'ETAPA_232: authenticated executa check_queue_health';
+  END IF;
+
+  -- (1) uma linha por fila, estado valido
+  SELECT count(*) INTO v_filas FROM public.queue_health_rows();
+  IF v_filas < 2 THEN
+    RAISE EXCEPTION 'ETAPA_232: esperava ao menos 2 filas, veio %', v_filas;
+  END IF;
+  SELECT q.estado INTO v_estado FROM public.queue_health_rows() q
+   WHERE q.estado NOT IN ('ok', 'enchendo', 'travada', 'falhas_demais') LIMIT 1;
+  IF v_estado IS NOT NULL THEN
+    RAISE EXCEPTION 'ETAPA_232: estado invalido %', v_estado;
+  END IF;
+
+  -- (2) injeta um item velho: a fila tem de acusar 'travada'
+  INSERT INTO public.crm_sync_queue (action, payload, status, created_at)
+  VALUES ('sonda_232', '{}'::jsonb, 'pending', now() - interval '3 hours')
+  RETURNING id INTO v_lixo;
+
+  SELECT q.estado INTO v_estado FROM public.queue_health_rows() q
+   WHERE q.fila = 'crm_sync_queue';
+  IF v_estado <> 'travada' THEN
+    RAISE EXCEPTION 'ETAPA_232: item de 3h deveria dar travada, deu %', v_estado;
+  END IF;
+
+  -- acima de 100 pendentes: 'enchendo'
+  INSERT INTO public.crm_sync_queue (action, payload, status)
+  SELECT 'sonda_232', '{}'::jsonb, 'pending' FROM generate_series(1, 101);
+  UPDATE public.crm_sync_queue SET created_at = now() - interval '5 minutes'
+   WHERE action = 'sonda_232' AND id <> v_lixo;
+
+  SELECT q.estado, q.pendentes INTO v_estado, v_antes FROM public.queue_health_rows() q
+   WHERE q.fila = 'crm_sync_queue';
+  IF v_estado <> 'enchendo' THEN
+    RAISE EXCEPTION 'ETAPA_232: 102 pendentes deveria dar enchendo, deu % (%)', v_estado, v_antes;
+  END IF;
+
+  -- (3) notifica admin uma vez e cala na segunda chamada
+  SELECT count(*) INTO v_antes FROM public.notifications
+   WHERE source_type = 'queue_health' AND source_id = 'crm_sync_queue';
+
+  v_problema := public.check_queue_health();
+
+  SELECT count(*) INTO v_depois FROM public.notifications
+   WHERE source_type = 'queue_health' AND source_id = 'crm_sync_queue';
+  IF v_depois <= v_antes THEN
+    RAISE EXCEPTION 'ETAPA_232: fila travada nao gerou notificacao (antes=%, depois=%)', v_antes, v_depois;
+  END IF;
+  IF (v_problema->>'notificacoes_criadas')::int <> (v_depois - v_antes) THEN
+    RAISE EXCEPTION 'ETAPA_232: contador divergente % vs %', v_problema, v_depois - v_antes;
+  END IF;
+
+  v_antes := v_depois;
+  PERFORM public.check_queue_health();
+  SELECT count(*) INTO v_depois FROM public.notifications
+   WHERE source_type = 'queue_health' AND source_id = 'crm_sync_queue';
+  IF v_depois <> v_antes THEN
+    RAISE EXCEPTION 'ETAPA_232: debounce falhou, % -> %', v_antes, v_depois;
+  END IF;
+
+  -- (4) o job horario existe e chama os dois vigias
+  SELECT j.command INTO v_cmd FROM cron.job j WHERE j.jobname = 'cron-watchdog-hourly';
+  IF v_cmd IS NULL THEN
+    RAISE EXCEPTION 'ETAPA_232: job cron-watchdog-hourly nao existe';
+  END IF;
+  IF v_cmd NOT LIKE '%check_cron_health%' OR v_cmd NOT LIKE '%check_queue_health%' THEN
+    RAISE EXCEPTION 'ETAPA_232: job nao chama os dois vigias: %', v_cmd;
+  END IF;
+
+  RAISE NOTICE 'ETAPA_232 OK: filas=%, estado=% , notificadas=%, debounce ok, job ok',
+    v_filas, v_estado, v_antes;
+
+  -- limpeza
+  DELETE FROM public.crm_sync_queue WHERE action = 'sonda_232';
+  DELETE FROM public.notifications WHERE source_type = 'queue_health' AND source_id = 'crm_sync_queue';
+END;
+$etapa232$;
+
+ROLLBACK;
