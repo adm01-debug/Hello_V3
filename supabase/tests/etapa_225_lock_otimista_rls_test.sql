@@ -26,7 +26,7 @@ DECLARE
   v_tabela  text;
   v_faltou  text[];
 BEGIN
-  -- (0) TOOODA tabela que TEM a coluna version tem de ter o trigger. Nao e uma lista
+  -- (0) Toda tabela que TEM a coluna version tem de ter o trigger. Nao e uma lista
   --     fixa: se aparecer uma tabela nova com version e sem trigger, o lock esta pela metade.
   SELECT array_agg(c.relname)
     INTO v_faltou
@@ -34,6 +34,8 @@ BEGIN
     JOIN pg_namespace n ON n.oid = c.relnamespace
     JOIN pg_attribute a ON a.attrelid = c.oid AND a.attname = 'version' AND NOT a.attisdropped
    WHERE n.nspname = 'public' AND c.relkind = 'r'
+     -- schema_migrations/migration_rollbacks: version e o numero da migration, nao lock de linha
+     AND c.relname NOT IN ('schema_migrations', 'migration_rollbacks')
      AND NOT EXISTS (
        SELECT 1 FROM pg_trigger tg
        WHERE tg.tgrelid = c.oid AND tg.tgname LIKE '%optimistic_lock%' AND NOT tg.tgisinternal
@@ -46,7 +48,8 @@ BEGIN
   SELECT count(*) INTO v_confl FROM pg_class c
     JOIN pg_namespace n ON n.oid = c.relnamespace
     JOIN pg_attribute a ON a.attrelid = c.oid AND a.attname = 'version' AND NOT a.attisdropped
-   WHERE n.nspname = 'public' AND c.relkind = 'r';
+   WHERE n.nspname = 'public' AND c.relkind = 'r'
+     AND c.relname NOT IN ('schema_migrations', 'migration_rollbacks');
   IF v_confl < 3 THEN
     RAISE EXCEPTION 'ETAPA_225: esperava ao menos 3 tabelas com version, achei %', v_confl;
   END IF;
