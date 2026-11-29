@@ -5,7 +5,7 @@ import { logger } from '@/lib/logger';
 
 const log = logger.create('useVoipRecommendationActions');
 
-export type RecommendationOutcome = 'applied' | 'snoozed' | 'dismissed' | 'auto_applied';
+export type RecommendationOutcome = 'applied' | 'snoozed' | 'dismissed' | 'auto_applied' | 'suggested';
 
 export interface RecommendationActionInput {
   recommendation_id: string;

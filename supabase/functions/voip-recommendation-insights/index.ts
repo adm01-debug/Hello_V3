@@ -38,7 +38,13 @@ export interface InsightsResponse {
   topProblematic: Array<{ category: string; unresolved: number; severity: string }>;
   pendingSnoozed: number;
   heatmap: Array<{ dow: number; hour: number; count: number }>;
-  totals: { applied: number; autoApplied: number; snoozed: number; dismissed: number };
+  totals: {
+    applied: number;
+    autoApplied: number;
+    suggested: number;
+    snoozed: number;
+    dismissed: number;
+  };
   requestId: string;
 }
 
@@ -127,6 +133,7 @@ export function computeTotals(items: ActionRow[]) {
   return {
     applied: items.filter(i => i.outcome === 'applied').length,
     autoApplied: items.filter(i => i.outcome === 'auto_applied').length,
+    suggested: items.filter(i => i.outcome === 'suggested').length,
     snoozed: items.filter(i => i.outcome === 'snoozed').length,
     dismissed: items.filter(i => i.outcome === 'dismissed').length,
   };
