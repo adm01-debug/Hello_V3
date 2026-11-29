@@ -64,7 +64,7 @@ export function useMultiDeviceRing() {
       const { data: existing, error: existingError } = await supabase.from('agent_ring_settings').select('id').maybeSingle();
       if (existingError) throw existingError;
       if (existing) {
-        const { error } = await supabase.from('agent_ring_settings').update(settings).eq('id', existing.id);
+        const { error } = await supabase.from('agent_ring_settings').update(settings as never).eq('id', existing.id);
         if (error) throw error;
       } else {
         const { error } = await supabase.from('agent_ring_settings').insert({ agent_name: agentName, ...settings });

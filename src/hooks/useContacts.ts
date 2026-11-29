@@ -248,7 +248,7 @@ export const useContacts = () => {
     try {
       const { data, error } = await supabase
         .from('contacts')
-        .update(payload)
+        .update(payload as never)
         .eq('id', id)
         .select()
         .single();
