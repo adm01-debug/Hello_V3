@@ -49,6 +49,9 @@ jobs:
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
 
+      - name: Guard • Formatação sem locale explícito
+        run: node scripts/ci/check-locale-format.mjs
+
       - name: Lint
         run: bun run lint
         continue-on-error: false
