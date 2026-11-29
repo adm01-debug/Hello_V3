@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1c6de6491a66317630c6e11926295875216cd056",
+  "commit": "6216e62a6dc7f3c3f4cd5753162321e27c6e46f8",
   "branch": "main",
-  "data_commit": "2026-11-29T07:20:12-03:00",
+  "data_commit": "2026-11-29T07:20:43-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6216e62",
+    "data": "2026-11-29",
+    "assunto": "fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)"
+   },
+   {
+    "sha": "a23a89a",
+    "data": "2026-11-29",
+    "assunto": "feat: credencial TURN efemera em vez de VITE_TURN no bundle (etapa 024) (#434)"
+   },
+   {
+    "sha": "a72646a",
+    "data": "2026-11-29",
+    "assunto": "feat: senha do tronco SIP no Vault com RPC checando papel (etapa 020) (#435)"
+   },
    {
     "sha": "1c6de64",
     "data": "2026-11-29",
@@ -116,40 +131,25 @@
     "sha": "05fd631",
     "data": "2026-11-28",
     "assunto": "feat: contrato de erro unico nas edges (etapa 213) (#461)"
-   },
-   {
-    "sha": "57f9960",
-    "data": "2026-11-28",
-    "assunto": "chore: remove do .env.example as variaveis de uma stack que nao existe (etapa 291) (#457)"
-   },
-   {
-    "sha": "fefa88d",
-    "data": "2026-11-28",
-    "assunto": "fix: correlacao sempre presente entre tela, edge e log (#455)"
-   },
-   {
-    "sha": "3a4ef72",
-    "data": "2026-11-28",
-    "assunto": "docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)"
    }
   ],
-  "arquivos_mudados_7d": 2038,
+  "arquivos_mudados_7d": 2042,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 296
+    "mudancas": 295
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 212
+    "mudancas": 215
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 96
+    "mudancas": 97
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 90
+    "mudancas": 88
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 62
+    "mudancas": 64
    },
    {
     "pasta": "src/lib/security",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 212
+    "mudancas": 215
    },
    {
     "arquivo": "package-lock.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -278,6 +278,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/voip-failover-notifier/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
     "mudancas": 6
    },
@@ -290,11 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Cadences.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Contacts.tsx",
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1887,
-  "arquivos_codigo": 1383,
-  "linhas_codigo": 185042,
+  "arquivos_total": 1891,
+  "arquivos_codigo": 1386,
+  "linhas_codigo": 185440,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -324,9 +324,9 @@
   "modulos": 83,
   "componentes": 457,
   "hooks": 203,
-  "edge_functions": 99,
+  "edge_functions": 100,
   "tabelas": 173,
-  "migrations": 284,
+  "migrations": 285,
   "cron_jobs": 16,
   "testes": 482,
   "workflows": 6,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 45928
+   "linhas": 45947
   },
   "src/integrations": {
    "arquivos": 3,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 168,
-   "linhas": 20330
+   "linhas": 20396
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 227,
-   "linhas": 25192
+   "arquivos": 230,
+   "linhas": 25505
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -502,7 +502,7 @@
   },
   {
    "arquivo": "src/hooks/useSipCall.ts",
-   "linhas": 422
+   "linhas": 441
   },
   {
    "arquivo": "src/hooks/useContacts.ts",
@@ -562,7 +562,7 @@
   }
  ],
  "qualidade": {
-  "any": 13,
+  "any": 15,
   "console_log": 170,
   "ts_ignore": 0,
   "eslint_disable": 1,

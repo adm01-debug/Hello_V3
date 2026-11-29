@@ -2827,11 +2827,11 @@
   {
    "arquivo": "src/lib/__tests__/webrtc-config.test.ts",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 97,
    "testa": [
     "src/lib/webrtc-config.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/lib/audio/__tests__/deviceTest.test.ts",
@@ -4559,6 +4559,7 @@
    "teams-fetch-recordings",
    "transcribe-recording",
    "translate-summary",
+   "turn-credentials",
    "validate-geo",
    "verify-voice",
    "voice-command",

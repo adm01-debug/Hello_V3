@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 99,
+ "total": 100,
  "verify_jwt_false": [
   "check-queue-metrics",
   "cleanup-lock-conflicts",
@@ -59,6 +59,8 @@
   "supabase/functions/_shared/queue-metrics_test.ts",
   "supabase/functions/_shared/rate-limit.ts",
   "supabase/functions/_shared/resilience.ts",
+  "supabase/functions/_shared/sip-secret.ts",
+  "supabase/functions/_shared/sip-secret_test.ts",
   "supabase/functions/_shared/testing/backend-falso.ts",
   "supabase/functions/_shared/validate-schema.ts",
   "supabase/functions/_shared/validator.ts",
@@ -2323,7 +2325,7 @@
    "nome": "sip-config",
    "entrada": "supabase/functions/sip-config/index.ts",
    "arquivos": 1,
-   "linhas": 165,
+   "linhas": 166,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2347,6 +2349,7 @@
    "usa_shared": [
     "cors.ts",
     "numeric-body-schemas.ts",
+    "sip-secret.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2585,6 +2588,38 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 1
+  },
+  {
+   "nome": "turn-credentials",
+   "entrada": "supabase/functions/turn-credentials/index.ts",
+   "arquivos": 1,
+   "linhas": 64,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "TURN_SHARED_SECRET",
+    "TURN_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "cors.ts",
+    "errors.ts",
+    "validator.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/lib/webrtc-config.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
   },
   {
    "nome": "validate-geo",
@@ -3361,7 +3396,7 @@
    "nome": "voip-trunks-healthcheck",
    "entrada": "supabase/functions/voip-trunks-healthcheck/index.ts",
    "arquivos": 1,
-   "linhas": 186,
+   "linhas": 191,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3375,6 +3410,7 @@
     "is_admin_user"
    ],
    "env": [
+    "FAILOVER_NOTIFY_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -3401,7 +3437,7 @@
    "nome": "voip-trunks-manage",
    "entrada": "supabase/functions/voip-trunks-manage/index.ts",
    "arquivos": 1,
-   "linhas": 213,
+   "linhas": 215,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3427,6 +3463,7 @@
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
+    "sip-secret.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [

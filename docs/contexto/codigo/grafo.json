@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 950,
- "arestas": 3855,
+ "nos": 953,
+ "arestas": 3864,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 280
+   "importado_por": 281
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 103
+   "importado_por": 104
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validator.ts",
-   "importado_por": 72
+   "importado_por": 73
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/errors.ts",
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -205,7 +205,6 @@
   "src/lib/password/index.ts",
   "src/lib/session/index.ts",
   "src/lib/validation/index.ts",
-  "src/lib/webrtc-config.ts",
   "supabase/functions/analyze-call/analyze-call_test.ts",
   "supabase/functions/chat-widget-session/schema_test.ts",
   "supabase/functions/chatbot-respond/schema_test.ts",

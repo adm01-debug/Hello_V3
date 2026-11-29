@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1c6de6491a66317630c6e11926295875216cd056",
+  "sha": "6216e62a6dc7f3c3f4cd5753162321e27c6e46f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 10:20 UTC",
-  "files_total": 1933,
-  "code_files": 1719,
-  "code_lines": 210239
+  "generated_at": "2026-11-29 10:22 UTC",
+  "files_total": 1937,
+  "code_files": 1723,
+  "code_lines": 210782
  },
  "version": "1.3.2",
- "facts_hash": "280dac36ba5e9d48",
+ "facts_hash": "96669a5270510ae8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,8 +177,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 695,
-   ".ts": 655,
-   ".sql": 335,
+   ".ts": 658,
+   ".sql": 336,
    ".mjs": 27,
    ".py": 5,
    ".js": 2
@@ -12112,6 +12112,13 @@
       "src": "supabase/migrations/20260711153050_e3d3822b-d711-42cf-8514-1f348c336641.sql"
      },
      {
+      "name": "vault_secret_name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+     },
+     {
       "name": "created_by",
       "type": "string | null",
       "fk": "",
@@ -22998,6 +23005,67 @@
      "hold_events"
     ]
    },
+   "assert_voip_trunk_admin": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); begin if v_uid is null then raise exception 'voip_trunk_secret: chamada sem usuario autenticado' using errcode = '42501'; end if; if not exists ( select 1 from public.user_roles ur where ur.user_id = v_uid and ur.role = 'admin' and coalesce(ur.is_active, true) ) then raise exception 'voip_trunk_secret: somente admin' using errcode = '42501'; end if; end;",
+    "raises": [
+     "voip_trunk_secret: chamada sem usuario autenticado",
+     "voip_trunk_secret: somente admin"
+    ],
+    "tables": [
+     "user_roles"
+    ]
+   },
+   "voip_trunk_secret_upsert": {
+    "args": "p_nome text, p_valor text, p_descricao text default null",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id bigint; begin perform public.assert_voip_trunk_admin(); if p_nome !~ '^sip_trunk_[0-9a-f-]{36}$' then raise exception 'voip_trunk_secret_upsert: nome invalido (%)', p_nome using errcode = '22023'; end if; if p_valor is null or length(p_valor) = 0 then raise exception 'voip_trunk_secret_upsert: senha vazia' using errcode = '22023'; end if; select id into v_id from vault.secrets where name = p_nome; if v_id is null then perform vault.create_secret(p_valor, p_nome, coalesce(p_descricao, 'Senha do tronco SIP')); else perform vault.update_secret(v_id, p_valor, p_nome, coalesce(p_descricao, 'Senha do tronco SIP')); end if; update public.voip_trunks set vault_secret_name = p_nome where …",
+    "raises": [
+     "voip_trunk_secret_upsert: nome invalido (%)",
+     "voip_trunk_secret_upsert: senha vazia"
+    ],
+    "tables": [
+     "v_id",
+     "vault",
+     "voip_trunks"
+    ]
+   },
+   "voip_trunk_secret_read": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_valor text; begin perform public.assert_voip_trunk_admin(); select decrypted_secret into v_valor from vault.decrypted_secrets where name = p_nome; return v_valor; end;",
+    "raises": [],
+    "tables": [
+     "v_valor",
+     "vault"
+    ]
+   },
+   "voip_trunk_secret_delete": {
+    "args": "p_nome text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin perform public.assert_voip_trunk_admin(); delete from vault.secrets where name = p_nome; end;",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
    "queue_health_rows": {
     "args": "",
     "returns": "TABLE (\n  fila text,\n  pendentes bigint,\n  falhas bigint,\n  mais_antigo_horas numeric,\n  tentativas_max integer,\n  estado text\n)",
@@ -26857,6 +26925,7 @@
    "supabase/migrations/20261128140000_call_sessions_bitrix_call_id.sql",
    "supabase/migrations/20261128150000_claim_next_dialer_contact.sql",
    "supabase/migrations/20261128170000_hold_time_from_events.sql",
+   "supabase/migrations/20261129120000_voip_trunk_vault.sql",
    "supabase/migrations/20261129140000_voip_outcome_suggested.sql",
    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
    "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
@@ -29454,6 +29523,70 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "assert_voip_trunk_admin",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_voip_trunk_admin",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_secret_upsert",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_secret_read",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_secret_delete",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "voip_trunk_secret_upsert",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "voip_trunk_secret_read",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "voip_trunk_secret_delete",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "queue_health_rows",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -29659,6 +29792,26 @@
     "function": "increment_weekly_stats",
     "msg": "increment_weekly_stats: incremento negativo nao e aceito",
     "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql"
+   },
+   {
+    "function": "assert_voip_trunk_admin",
+    "msg": "voip_trunk_secret: chamada sem usuario autenticado",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "function": "assert_voip_trunk_admin",
+    "msg": "voip_trunk_secret: somente admin",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "function": "voip_trunk_secret_upsert",
+    "msg": "voip_trunk_secret_upsert: nome invalido (%)",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "function": "voip_trunk_secret_upsert",
+    "msg": "voip_trunk_secret_upsert: senha vazia",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
    }
   ],
   "seed": [
@@ -29710,6 +29863,8 @@
    "column:holidays.recurring": "Etapa 122: true faz check_calling_hours comparar mes e dia em qualquer ano (data exata tambem bate). Feriado movel (Carnaval, Pascoa) nao tem regra de calculo — cadastre a data do ano com recurring = false.",
    "column:crm_sync_queue.requested_by": "Autor do item da fila. DEFAULT auth.uid(): quem insere pela sessao fica amarrado automaticamente (etapa 084). NULL quando a origem e service_role/cron.",
    "column:call_sessions.bitrix_call_id": "CALL_ID devolvido por telephony.externalcall.register no Bitrix24; usado no telephony.externalcall.finish. NULL = chamada nao registrada no CRM (Bitrix fora do ar ou canal sem numero) - etapa 081.",
+   "column:voip_trunks.vault_secret_name": "Nome do segredo em vault.secrets que guarda a senha SIP (etapa 020). Nulo = senha só no formato XOR antigo.",
+   "column:voip_trunks.sip_password_encrypted": "LEGADO (etapa 020): XOR base64 com service_role como chave. Não gravar mais; a etapa 022 remove a coluna.",
    "column:voip_recommendation_actions.outcome": "applied = o usuario aplicou de fato; suggested = a IA sugeriu, nada foi executado; auto_applied = legado pre-2026-11-29, ja reclassificado.",
    "column:agents.max_concurrent_calls": "Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface."
   },
@@ -30005,6 +30160,7 @@
      "elevenlabs-conversation-token",
      "generate-meeting-summary",
      "sip-config",
+     "turn-credentials",
      "voice-command",
      "voice-transcribe",
      "wavoip-call"
@@ -30015,7 +30171,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -30147,7 +30303,8 @@
      "bitrix-api",
      "detect-key-moments",
      "generate-meeting-summary",
-     "sip-config"
+     "sip-config",
+     "turn-credentials"
     ],
     "rpc_transitive": [
      "add_to_dnc",
@@ -30156,7 +30313,7 @@
      "claim_next_dialer_contact",
      "record_trunk_usage"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -30614,6 +30771,7 @@
      "detect-key-moments",
      "generate-meeting-summary",
      "sip-config",
+     "turn-credentials",
      "voice-command",
      "voice-transcribe"
     ],
@@ -30625,7 +30783,7 @@
      "log_audit_event",
      "record_trunk_usage"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -32881,6 +33039,28 @@
     "idempotency": false
    },
    {
+    "name": "turn-credentials",
+    "file": "supabase/functions/turn-credentials/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "audit_logs"
+    ],
+    "env": [
+     "TURN_SHARED_SECRET",
+     "TURN_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "TURN credentials — credencial efemera para o relay do softphone (etapa 024). Antes: `VITE_TURN_USER`/`VITE_TURN_CRED` eram lidas no build e iam para o JavaScript publico — quem copiasse o bundle usava o relay por conta da empresa. Agora a credencial e derivada do segredo compartilhado (RFC 8489, \"TU …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "validate-geo",
     "file": "supabase/functions/validate-geo/index.ts",
     "methods": [
@@ -33434,6 +33614,7 @@
      "voip_trunks"
     ],
     "env": [
+     "FAILOVER_NOTIFY_TOKEN",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -35347,7 +35528,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 45928,
+   "lines": 45947,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35664,7 +35845,7 @@
   {
    "module": "src/lib",
    "files": 168,
-   "lines": 20330,
+   "lines": 20396,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -36072,8 +36253,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 227,
-   "lines": 25192,
+   "files": 230,
+   "lines": 25505,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36185,6 +36366,7 @@
     "queue-metrics.ts: QueueCallSample, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
+    "sip-secret.ts: VAULT_PREFIX, nomeDoSegredo, idDoNomeDoSegredo, xorDecifrar, xorCifrar, gravarNoVault",
     "validate-schema.ts: string, uuid, number, boolean, optional, array",
     "validator.ts: ValidationError, StandardErrorResponse, createErrorResponse, validateBody",
     "voice-utils.ts: VoiceFeatures, cosineSimilarity, averageEmbeddings, verifyVerdict, REDACTION_PATTERNS, RedactionMatch",
@@ -36202,8 +36384,7 @@
     "index.ts: handler",
     "schema.ts: EmailInboundSchema, EmailInbound",
     "index.ts: recordKb, handler",
-    "index.ts: pickPolicy",
-    "csv.ts: toCsv"
+    "index.ts: pickPolicy"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
@@ -36253,6 +36434,8 @@
     "supabase/functions/_shared/queue-metrics_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/resilience.ts",
+    "supabase/functions/_shared/sip-secret.ts",
+    "supabase/functions/_shared/sip-secret_test.ts",
     "supabase/functions/_shared/validate-schema.ts",
     "supabase/functions/_shared/validator.ts",
     "supabase/functions/_shared/validator_test.ts",
@@ -36296,15 +36479,13 @@
     "supabase/functions/chat-widget-session/schema_test.ts",
     "supabase/functions/chatbot-respond/index.ts",
     "supabase/functions/chatbot-respond/schema.ts",
-    "supabase/functions/chatbot-respond/schema_test.ts",
-    "supabase/functions/chatbot-respond/__tests__/index.test.ts",
-    "supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts"
+    "supabase/functions/chatbot-respond/schema_test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 284,
-   "lines": 18368,
+   "files": 285,
+   "lines": 18513,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39427,6 +39608,9 @@
     "supabase/functions/transcribe-recording/index.ts",
     "supabase/functions/voice-transcribe/index.ts"
    ],
+   "FAILOVER_NOTIFY_TOKEN": [
+    "supabase/functions/voip-trunks-healthcheck/index.ts"
+   ],
    "FROM_EMAIL": [
     "supabase/functions/notify-blocked-ip/index.ts",
     "supabase/functions/notify-new-device/index.ts"
@@ -39652,6 +39836,7 @@
     "scripts/diagnostico/test-validate-ip.mjs",
     "supabase/functions/_shared/hmac.ts",
     "supabase/functions/_shared/rate-limit.ts",
+    "supabase/functions/_shared/sip-secret.ts",
     "supabase/functions/_shared/validator.ts",
     "supabase/functions/analyze-contact-profile/index.ts",
     "supabase/functions/analyze-live-utterance/index.ts",
@@ -39852,6 +40037,12 @@
    "TI_PASSWORD": [
     "scripts/diagnostico/test-auth-flow.mjs"
    ],
+   "TURN_SHARED_SECRET": [
+    "supabase/functions/turn-credentials/index.ts"
+   ],
+   "TURN_URL": [
+    "supabase/functions/turn-credentials/index.ts"
+   ],
    "TYPES_TS_SRC": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
@@ -39907,15 +40098,6 @@
     "supabase/functions/voip-sla-report/__tests__/index.test.ts",
     "tests/e2e/helpers/adminSession.ts",
     "tests/e2e/performance.spec.ts"
-   ],
-   "VITE_TURN_CRED": [
-    "src/lib/webrtc-config.ts"
-   ],
-   "VITE_TURN_URL": [
-    "src/lib/webrtc-config.ts"
-   ],
-   "VITE_TURN_USER": [
-    "src/lib/webrtc-config.ts"
    ],
    "WAVOIP_TOKEN": [
     "supabase/functions/wavoip-call/index.ts"
@@ -40083,6 +40265,15 @@
    ],
    "tools_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "voip_trunk_secret_delete": [
+    "supabase/functions/_shared/sip-secret.ts"
+   ],
+   "voip_trunk_secret_read": [
+    "supabase/functions/_shared/sip-secret.ts"
+   ],
+   "voip_trunk_secret_upsert": [
+    "supabase/functions/_shared/sip-secret.ts"
    ],
    "x": [
     "scripts/inventario/gerar-rotas.mjs"
@@ -40279,6 +40470,9 @@
    ],
    "translate-utterance": [
     "src/hooks/useLiveTranslation.ts"
+   ],
+   "turn-credentials": [
+    "src/lib/webrtc-config.ts"
    ],
    "validate-geo": [
     "src/hooks/useGeoBlocking.ts"
@@ -43668,6 +43862,10 @@
    },
    {
     "file": "src/hooks/useSipCall.ts",
+    "msg": "Linha sem credencial"
+   },
+   {
+    "file": "src/hooks/useSipCall.ts",
     "msg": "Nenhuma chamada recebida pendente"
    },
    {
@@ -44261,6 +44459,10 @@
    {
     "file": "supabase/functions/_shared/errors.ts",
     "msg": "correlationId e obrigatorio em internalError"
+   },
+   {
+    "file": "supabase/functions/_shared/sip-secret.ts",
+    "msg": "vault: ${error.message ?? error}"
    },
    {
     "file": "supabase/functions/analyze-call/index.ts",
@@ -45389,6 +45591,10 @@
    {
     "file": "supabase/functions/voip-sla-report/index.ts",
     "text": "validação Zod-like via _shared/validate, tracing via x-request-id."
+   },
+   {
+    "file": "supabase/functions/voip-trunks-healthcheck/index.ts",
+    "text": "`await`: a função não pode encerrar antes do aviso sair (o runtime"
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
@@ -52981,6 +53187,11 @@
     "value": "30"
    },
    {
+    "file": "src/lib/webrtc-config.ts",
+    "name": "MARGEM_SEGUNDOS",
+    "value": "300"
+   },
+   {
     "file": "src/lib/chunk-reload/index.ts",
     "name": "CHAVE_RECARGA",
     "value": "'chunk-reload-em'"
@@ -53106,6 +53317,16 @@
     "value": "15"
    },
    {
+    "file": "supabase/functions/_shared/sip-secret.ts",
+    "name": "LEGACY_FALLBACK",
+    "value": "\"fallback-key\""
+   },
+   {
+    "file": "supabase/functions/_shared/sip-secret_test.ts",
+    "name": "TRUNK",
+    "value": "\"11111111-2222-3333-4444-555555555555\""
+   },
+   {
     "file": "supabase/functions/chatbot-respond/index.ts",
     "name": "DEFAULT_THRESHOLD",
     "value": "0.7"
@@ -53199,6 +53420,11 @@
     "file": "supabase/functions/transcribe-recording/index.ts",
     "name": "MAX_AUDIO_BYTES",
     "value": "25"
+   },
+   {
+    "file": "supabase/functions/turn-credentials/index.ts",
+    "name": "VALIDADE_SEGUNDOS",
+    "value": "3600"
    },
    {
     "file": "supabase/functions/voip-capacity-forecast/index.ts",
@@ -55621,6 +55847,12 @@
     "file": "src/hooks/useSipCall.ts",
     "field": "status",
     "value": "connecting",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSipCall.ts",
+    "field": "status",
+    "value": "error",
     "kind": "escreve"
    },
    {
@@ -59404,6 +59636,10 @@
    {
     "file": "supabase/functions/request-password-reset/index.ts",
     "line": "expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()"
+   },
+   {
+    "file": "supabase/functions/turn-credentials/index.ts",
+    "line": "return new Response(JSON.stringify({ urls: [], ttl: 0 }), {"
    },
    {
     "file": "supabase/functions/voip-recommendation-insights/index.ts",
@@ -70983,15 +71219,23 @@
    },
    {
     "file": "src/lib/__tests__/webrtc-config.test.ts",
-    "name": "retorna STUN servers padrão sem TURN quando envs ausentes"
+    "name": "sem TURN configurado devolve so STUN"
    },
    {
     "file": "src/lib/__tests__/webrtc-config.test.ts",
-    "name": "inclui TURN quando todas as envs estão presentes"
+    "name": "inclui TURN com a credencial efemera da edge"
    },
    {
     "file": "src/lib/__tests__/webrtc-config.test.ts",
-    "name": "não inclui TURN quando falta uma das credenciais"
+    "name": "reaproveita a credencial em cache entre chamadas"
+   },
+   {
+    "file": "src/lib/__tests__/webrtc-config.test.ts",
+    "name": "degrada para STUN quando a edge falha (nunca lanca)"
+   },
+   {
+    "file": "src/lib/__tests__/webrtc-config.test.ts",
+    "name": "nao le mais VITE_TURN do bundle"
    },
    {
     "file": "src/lib/__tests__/webrtc-config.test.ts",
@@ -70999,7 +71243,7 @@
    },
    {
     "file": "src/lib/__tests__/webrtc-config.test.ts",
-    "name": "ativa cancelamento de eco, supressão de ruído e AGC"
+    "name": "ativa cancelamento de eco, supressao de ruido e AGC"
    },
    {
     "file": "src/lib/audio/__tests__/deviceTest.test.ts",
@@ -73982,6 +74226,10 @@
    },
    {
     "file": "src/lib/tracing.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/lib/webrtc-config.ts",
     "call": "invoke("
    },
    {
@@ -82324,6 +82572,67 @@
      "hold_events"
     ]
    },
+   "assert_voip_trunk_admin": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); begin if v_uid is null then raise exception 'voip_trunk_secret: chamada sem usuario autenticado' using errcode = '42501'; end if; if not exists ( select 1 from public.user_roles ur where ur.user_id = v_uid and ur.role = 'admin' and coalesce(ur.is_active, true) ) then raise exception 'voip_trunk_secret: somente admin' using errcode = '42501'; end if; end;",
+    "raises": [
+     "voip_trunk_secret: chamada sem usuario autenticado",
+     "voip_trunk_secret: somente admin"
+    ],
+    "tables": [
+     "user_roles"
+    ]
+   },
+   "voip_trunk_secret_upsert": {
+    "args": "p_nome text, p_valor text, p_descricao text default null",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id bigint; begin perform public.assert_voip_trunk_admin(); if p_nome !~ '^sip_trunk_[0-9a-f-]{36}$' then raise exception 'voip_trunk_secret_upsert: nome invalido (%)', p_nome using errcode = '22023'; end if; if p_valor is null or length(p_valor) = 0 then raise exception 'voip_trunk_secret_upsert: senha vazia' using errcode = '22023'; end if; select id into v_id from vault.secrets where name = p_nome; if v_id is null then perform vault.create_secret(p_valor, p_nome, coalesce(p_descricao, 'Senha do tronco SIP')); else perform vault.update_secret(v_id, p_valor, p_nome, coalesce(p_descricao, 'Senha do tronco SIP')); end if; update public.voip_trunks set vault_secret_name = p_nome where …",
+    "raises": [
+     "voip_trunk_secret_upsert: nome invalido (%)",
+     "voip_trunk_secret_upsert: senha vazia"
+    ],
+    "tables": [
+     "v_id",
+     "vault",
+     "voip_trunks"
+    ]
+   },
+   "voip_trunk_secret_read": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_valor text; begin perform public.assert_voip_trunk_admin(); select decrypted_secret into v_valor from vault.decrypted_secrets where name = p_nome; return v_valor; end;",
+    "raises": [],
+    "tables": [
+     "v_valor",
+     "vault"
+    ]
+   },
+   "voip_trunk_secret_delete": {
+    "args": "p_nome text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin perform public.assert_voip_trunk_admin(); delete from vault.secrets where name = p_nome; end;",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
    "queue_health_rows": {
     "args": "",
     "returns": "TABLE (\n  fila text,\n  pendentes bigint,\n  falhas bigint,\n  mais_antigo_horas numeric,\n  tentativas_max integer,\n  estado text\n)",
@@ -82554,6 +82863,26 @@
     "function": "increment_weekly_stats",
     "msg": "increment_weekly_stats: incremento negativo nao e aceito",
     "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql"
+   },
+   {
+    "function": "assert_voip_trunk_admin",
+    "msg": "voip_trunk_secret: chamada sem usuario autenticado",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "function": "assert_voip_trunk_admin",
+    "msg": "voip_trunk_secret: somente admin",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "function": "voip_trunk_secret_upsert",
+    "msg": "voip_trunk_secret_upsert: nome invalido (%)",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "function": "voip_trunk_secret_upsert",
+    "msg": "voip_trunk_secret_upsert: senha vazia",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
    }
   ],
   "db_generated": [],
@@ -87351,6 +87680,7 @@
    "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/hmac.ts",
    "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/_shared/sip-secret.ts",
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
    "supabase/functions/analyze-contact-profile/index.ts",
@@ -87473,6 +87803,7 @@
    "supabase/migrations/20261128100000_cadence_tick_motor.sql",
    "supabase/migrations/20261128110000_crm_sync_queue_cron.sql",
    "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql",
+   "supabase/migrations/20261129120000_voip_trunk_vault.sql",
    "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
@@ -87487,6 +87818,7 @@
   "security_definer_fns": [
    "add_to_dnc",
    "apply_predictive_pacing",
+   "assert_voip_trunk_admin",
    "audit_role_change",
    "audit_table_change",
    "bridge_voip_alert_to_notification",
@@ -87570,7 +87902,10 @@
    "validate_call_queue",
    "validate_park_orbit",
    "validate_parked_call",
-   "validate_queue_audio_slots"
+   "validate_queue_audio_slots",
+   "voip_trunk_secret_delete",
+   "voip_trunk_secret_read",
+   "voip_trunk_secret_upsert"
   ],
   "public_functions": [
    "cleanup-lock-conflicts",
@@ -89951,6 +90286,70 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261128150000_claim_next_dialer_contact.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_voip_trunk_admin",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_voip_trunk_admin",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_secret_upsert",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_secret_read",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_secret_delete",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "voip_trunk_secret_upsert",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "voip_trunk_secret_read",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "voip_trunk_secret_delete",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
    },
    {
     "kind": "revoke",
@@ -105287,7 +105686,7 @@
   },
   "src/hooks/useSipCall.ts": {
    "path": "src/hooks/useSipCall.ts",
-   "lines": 422,
+   "lines": 441,
    "exports": [
     "type SipStatus",
     "interface IncomingCallInfo",
@@ -105303,6 +105702,7 @@
     "Falha ao atender a chamada",
     "Já existe uma chamada em andamento",
     "Linha primária offline — usando linha de backup",
+    "Linha sem credencial",
     "Nenhuma chamada recebida pendente",
     "Não foi possível conectar ao servidor SIP",
     "Registro SIP falhou: ${cause}",
@@ -105329,6 +105729,11 @@
     {
      "field": "status",
      "value": "connecting",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
      "kind": "escreve"
     },
     {
@@ -111654,17 +112059,25 @@
   },
   "src/lib/webrtc-config.ts": {
    "path": "src/lib/webrtc-config.ts",
-   "lines": 27,
+   "lines": 61,
    "exports": [
     "function getIceServers",
+    "function limparCacheIceServers",
     "const RECOMMENDED_AUDIO_CONSTRAINTS"
    ],
-   "env": [
-    "VITE_TURN_CRED",
-    "VITE_TURN_URL",
-    "VITE_TURN_USER"
+   "invokes": [
+    "turn-credentials"
    ],
-   "doc": "Configuração central de ICE servers para WebRTC. TURN opcional via env: VITE_TURN_URL, VITE_TURN_USER, VITE_TURN_CRED."
+   "params": [
+    {
+     "name": "MARGEM_SEGUNDOS",
+     "value": "300"
+    }
+   ],
+   "doc": "Configuração central de ICE servers para WebRTC. O TURN (relay) não usa mais credencial estática no bundle: `VITE_TURN_*` era substituída no build, então a credencial ia inteira para o JavaScript público. Agora a credencial é efêmera e vem de `turn-credentials` (etapa 024): HMAC-SHA1 com validade de …",
+   "side_effects": [
+    "invoke("
+   ]
   },
   "src/lib/__tests__/a11y-clickable.test.ts": {
    "path": "src/lib/__tests__/a11y-clickable.test.ts",
@@ -113555,15 +113968,28 @@
   },
   "src/lib/__tests__/webrtc-config.test.ts": {
    "path": "src/lib/__tests__/webrtc-config.test.ts",
-   "lines": 65,
+   "lines": 97,
    "is_test": true,
+   "rule_comments": [
+    "Etapa 024 — a credencial do relay TURN nao pode estar no bundle. `getIceServers`"
+   ],
+   "doc": "Etapa 024 — a credencial do relay TURN nao pode estar no bundle. `getIceServers` passou a ser assincrona e busca a credencial efemera na edge `turn-credentials`.",
+   "temporal": [
+    "invoke.mockResolvedValue({ data: { urls: [], ttl: 0 }, error: null });",
+    "ttl: 3600,"
+   ],
    "tests": [
     "getIceServers",
-    "retorna STUN servers padrão sem TURN quando envs ausentes",
-    "inclui TURN quando todas as envs estão presentes",
-    "não inclui TURN quando falta uma das credenciais",
+    "sem TURN configurado devolve so STUN",
+    "inclui TURN com a credencial efemera da edge",
+    "reaproveita a credencial em cache entre chamadas",
+    "degrada para STUN quando a edge falha (nunca lanca)",
+    "nao le mais VITE_TURN do bundle",
     "RECOMMENDED_AUDIO_CONSTRAINTS",
-    "ativa cancelamento de eco, supressão de ruído e AGC"
+    "ativa cancelamento de eco, supressao de ruido e AGC"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/lib/audio/deviceTest.ts": {
@@ -118584,6 +119010,50 @@
     }
    ]
   },
+  "supabase/functions/_shared/sip-secret.ts": {
+   "path": "supabase/functions/_shared/sip-secret.ts",
+   "lines": 112,
+   "exports": [
+    "const VAULT_PREFIX",
+    "function nomeDoSegredo",
+    "function idDoNomeDoSegredo",
+    "function xorDecifrar",
+    "function xorCifrar",
+    "function gravarNoVault",
+    "function lerDoVault",
+    "function apagarDoVault",
+    "function resolverSenhaDoTrunk"
+   ],
+   "rpc": [
+    "voip_trunk_secret_delete",
+    "voip_trunk_secret_read",
+    "voip_trunk_secret_upsert"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY"
+   ],
+   "errors": [
+    "vault: ${error.message ?? error}"
+   ],
+   "params": [
+    {
+     "name": "LEGACY_FALLBACK",
+     "value": "\"fallback-key\""
+    }
+   ],
+   "doc": "Etapa 020 — a senha do tronco SIP sai do XOR e vai para o Vault. O esquema antigo (XOR em base64 com a service_role como chave) guardava a senha \"cifrada\" na propria tabela: quem tem service_role le a tabela E a chave, ou seja, nao havia protecao nenhuma. Aqui a senha mora no Vault (pgcrypto, AES-GC …",
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/sip-secret_test.ts": {
+   "path": "supabase/functions/_shared/sip-secret_test.ts",
+   "lines": 129,
+   "params": [
+    {
+     "name": "TRUNK",
+     "value": "\"11111111-2222-3333-4444-555555555555\""
+    }
+   ]
+  },
   "supabase/functions/_shared/validate-schema.ts": {
    "path": "supabase/functions/_shared/validate-schema.ts",
    "lines": 105,
@@ -123115,7 +123585,7 @@
   },
   "supabase/functions/sip-config/index.ts": {
    "path": "supabase/functions/sip-config/index.ts",
-   "lines": 165,
+   "lines": 166,
    "tables": [
     {
      "table": "user_profiles",
@@ -123455,6 +123925,27 @@
     "translate-utterance: trata 402 (créditos)",
     "translate-utterance: propaga x-request-id se presente",
     "translate-utterance: confidence default = 0.92"
+   ]
+  },
+  "supabase/functions/turn-credentials/index.ts": {
+   "path": "supabase/functions/turn-credentials/index.ts",
+   "lines": 64,
+   "exports": [
+    "const handler"
+   ],
+   "env": [
+    "TURN_SHARED_SECRET",
+    "TURN_URL"
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_SEGUNDOS",
+     "value": "3600"
+    }
+   ],
+   "doc": "TURN credentials — credencial efemera para o relay do softphone (etapa 024). Antes: `VITE_TURN_USER`/`VITE_TURN_CRED` eram lidas no build e iam para o JavaScript publico — quem copiasse o bundle usava o relay por conta da empresa. Agora a credencial e derivada do segredo compartilhado (RFC 8489, \"TU …",
+   "temporal": [
+    "return new Response(JSON.stringify({ urls: [], ttl: 0 }), {"
    ]
   },
   "supabase/functions/validate-geo/decide.ts": {
@@ -124813,7 +125304,7 @@
   },
   "supabase/functions/voip-trunks-healthcheck/index.ts": {
    "path": "supabase/functions/voip-trunks-healthcheck/index.ts",
-   "lines": 186,
+   "lines": 191,
    "tables": [
     {
      "table": "voip_trunks",
@@ -124858,6 +125349,7 @@
     "is_admin_user"
    ],
    "env": [
+    "FAILOVER_NOTIFY_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -124878,6 +125370,9 @@
      "kind": "filtra"
     }
    ],
+   "rule_comments": [
+    "`await`: a função não pode encerrar antes do aviso sair (o runtime"
+   ],
    "temporal": [
     "const timeout = setTimeout(() => ctrl.abort(), 4000);"
    ],
@@ -124888,7 +125383,7 @@
   },
   "supabase/functions/voip-trunks-manage/index.ts": {
    "path": "supabase/functions/voip-trunks-manage/index.ts",
-   "lines": 213,
+   "lines": 215,
    "tables": [
     {
      "table": "user_roles",
@@ -124901,6 +125396,10 @@
     {
      "table": "voip_trunks",
      "op": "insert,select"
+    },
+    {
+     "table": "voip_trunks",
+     "op": "update"
     },
     {
      "table": "call_control_audit_logs",
@@ -126781,6 +127280,11 @@
    "path": "supabase/migrations/20261128170000_hold_time_from_events.sql",
    "lines": 82
   },
+  "supabase/migrations/20261129120000_voip_trunk_vault.sql": {
+   "path": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+   "lines": 145,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261129140000_voip_outcome_suggested.sql": {
    "path": "supabase/migrations/20261129140000_voip_outcome_suggested.sql",
    "lines": 21
@@ -127370,10 +127874,50 @@
   }
  },
  "git": {
-  "sha": "1c6de6491a66317630c6e11926295875216cd056",
+  "sha": "6216e62a6dc7f3c3f4cd5753162321e27c6e46f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6216e62",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/voip-failover-notifier/index.ts",
+     "supabase/functions/voip-trunks-healthcheck/index.ts"
+    ]
+   },
+   {
+    "sha": "a23a89a",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: credencial TURN efemera em vez de VITE_TURN no bundle (etapa 024) (#434)",
+    "files": [
+     ".env.example",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useSipCall.ts",
+     "src/lib/__tests__/webrtc-config.test.ts",
+     "src/lib/webrtc-config.ts",
+     "supabase/functions/turn-credentials/index.ts"
+    ]
+   },
+   {
+    "sha": "a72646a",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: senha do tronco SIP no Vault com RPC checando papel (etapa 020) (#435)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useSipCall.ts",
+     "supabase/functions/_shared/sip-secret.ts",
+     "supabase/functions/_shared/sip-secret_test.ts",
+     "supabase/functions/sip-config/index.ts",
+     "supabase/functions/voip-trunks-manage/index.ts",
+     "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+    ]
+   },
    {
     "sha": "1c6de64",
     "date": "2026-11-29",
@@ -127859,52 +128403,16 @@
     "files": [
      "supabase/tests/etapa_254_volumes_rls_test.sql"
     ]
-   },
-   {
-    "sha": "629492e",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/validate-geo/index.ts"
-    ]
-   },
-   {
-    "sha": "7b5d232",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)",
-    "files": [
-     "deno.lock",
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-ONDA3-FECHAMENTO.md",
-     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-     "src/hooks/usePredictiveDialer.ts",
-     "supabase/config.toml",
-     "supabase/functions/check-queue-metrics/index.ts",
-     "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-     "supabase/tests/etapa_150_conferencia_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "31cd1ea",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: so repetir chamada ao Bitrix quando a falha e transitoria e a acao e leitura (etapa 215) (#450)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-     "src/hooks/useBitrix.ts",
-     "src/lib/bitrix/__tests__/retry.test.ts",
-     "src/lib/bitrix/retry.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     21
+   ],
+   [
+    ".env.example",
+    3
    ],
    [
     "supabase/functions/voip-anomaly-remediation/index.ts",
@@ -127927,19 +128435,27 @@
     3
    ],
    [
-    "supabase/tests/etapa_150_conferencia_rls_test.sql",
+    "supabase/functions/voip-failover-notifier/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/voip-trunks-healthcheck/index.ts",
+    2
+   ],
+   [
+    "src/hooks/useSipCall.ts",
+    2
+   ],
+   [
+    "supabase/functions/sip-config/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/voip-trunks-manage/index.ts",
     2
    ],
    [
     ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    ".env.example",
-    2
-   ],
-   [
-    "deno.lock",
     2
    ],
    [
@@ -127968,18 +128484,6 @@
    ],
    [
     "supabase/functions/extract-crm-fields/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/realtime-analysis/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/record-consent/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/redact-sensitive-audio/index.ts",
     2
    ]
   ]

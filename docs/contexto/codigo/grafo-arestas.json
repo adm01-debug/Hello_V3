@@ -2899,7 +2899,8 @@
    "src/hooks/useVoipAutoRemediation.ts",
    "src/hooks/useVoipQualityMonitor.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/webrtc-config.ts"
   ],
   "src/hooks/useSkills.ts": [
    "src/integrations/supabase/client.ts",
@@ -3243,6 +3244,9 @@
   "src/lib/voipRecommendationCoaching.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/lib/webrtc-config.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/main.tsx": [
    "src/App.tsx",
@@ -4861,6 +4865,9 @@
   "supabase/functions/_shared/queue-metrics_test.ts": [
    "supabase/functions/_shared/queue-metrics.ts"
   ],
+  "supabase/functions/_shared/sip-secret_test.ts": [
+   "supabase/functions/_shared/sip-secret.ts"
+  ],
   "supabase/functions/_shared/validator.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/observability.ts",
@@ -5244,6 +5251,7 @@
   "supabase/functions/sip-config/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
+   "supabase/functions/_shared/sip-secret.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/suggest-shift-swaps/index.ts": [
@@ -5278,6 +5286,12 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/resilience.ts",
+   "supabase/functions/_shared/validator.ts"
+  ],
+  "supabase/functions/turn-credentials/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/validate-geo/index.ts": [
@@ -5404,6 +5418,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
+   "supabase/functions/_shared/sip-secret.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/wavoip-call/index.ts": [

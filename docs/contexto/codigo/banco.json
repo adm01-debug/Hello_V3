@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 284,
+ "migrations": 285,
  "seeds": [],
  "avisos": [
   "30 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -19,6 +19,7 @@
   "pg_net",
   "pg_stat_statements",
   "pg_trgm",
+  "pgcrypto",
   "supabase_vault",
   "vector"
  ],
@@ -48,6 +49,7 @@
   "add_to_dnc",
   "apply_migration",
   "apply_predictive_pacing",
+  "assert_voip_trunk_admin",
   "audit_role_change",
   "audit_table_change",
   "audit_trigger_func",
@@ -151,7 +153,10 @@
   "validate_parked_call",
   "validate_phone",
   "validate_queue_audio_slots",
-  "validate_ring_group"
+  "validate_ring_group",
+  "voip_trunk_secret_delete",
+  "voip_trunk_secret_read",
+  "voip_trunk_secret_upsert"
  ],
  "triggers": [
   {
@@ -21604,6 +21609,13 @@
      "default": "now()",
      "ref": null
     },
+    "vault_secret_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "version": {
      "tipo": "integer",
      "nn": true,
@@ -22201,6 +22213,21 @@
   },
   {
    "nome": "token_cron_valido",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "voip_trunk_secret_delete",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "voip_trunk_secret_read",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "voip_trunk_secret_upsert",
    "definida": true,
    "usada_em": 1
   }

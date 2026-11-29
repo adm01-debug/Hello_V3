@@ -4087,7 +4087,7 @@
    "hooks_exportados": [
     "useSipCall"
    ],
-   "linhas": 422,
+   "linhas": 441,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

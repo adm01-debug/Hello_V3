@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)",
+   "feat: credencial TURN efemera em vez de VITE_TURN no bundle (etapa 024) (#434)",
+   "feat: senha do tronco SIP no Vault com RPC checando papel (etapa 020) (#435)",
    "fix: auto-remediacao passa a gravar sugestao em vez de aplicada (etapa 177) (#443)",
-   "feat: fecha a conferencia da onda 3 e agenda o alerta de fila (etapa 150) (#447)",
-   "feat: respeitar o max_concurrent_calls do agente (etapa 118) (#452)",
-   "feat: vigia das filas internas reaproveitando o cron horario (etapa 232) (#458)",
-   "docs: registrar as etapas 290 e 292 como cumpridas, com a evidencia de cada achado (#479)"
+   "feat: fecha a conferencia da onda 3 e agenda o alerta de fila (etapa 150) (#447)"
   ]
  },
  "pr_template": null,

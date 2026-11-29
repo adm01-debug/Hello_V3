@@ -317,7 +317,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 245,
+   "usado_por": 246,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -2899,26 +2899,27 @@
    "camada": "lib",
    "exports": [
     "RECOMMENDED_AUDIO_CONSTRAINTS",
-    "getIceServers"
+    "getIceServers",
+    "limparCacheIceServers"
    ],
    "export_default": null,
-   "linhas": 27,
+   "linhas": 61,
    "tabelas": [],
    "rpcs": [],
-   "edges": [],
-   "env": [
-    "VITE_TURN_CRED",
-    "VITE_TURN_URL",
-    "VITE_TURN_USER"
+   "edges": [
+    "turn-credentials"
    ],
+   "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   }
  ]
 }

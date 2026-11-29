@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1c6de6491a` · branch `main` · 2026-11-29 10:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6216e62a6d` · branch `main` · 2026-11-29 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -179,7 +179,7 @@
 | `voip_recommendation_actions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `voip_trunk_health_checks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `voip_trunk_usage_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `voip_trunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
+| `voip_trunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `webhook_flush_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `webhook_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |

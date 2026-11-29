@@ -128,6 +128,7 @@
     "detect-key-moments",
     "generate-meeting-summary",
     "sip-config",
+    "turn-credentials",
     "voice-command",
     "voice-transcribe"
    ],
@@ -144,7 +145,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 78
   },
   {
    "protegida": false,
@@ -1448,6 +1449,7 @@
     "generate-meeting-summary",
     "sip-config",
     "translate-utterance",
+    "turn-credentials",
     "voice-command",
     "voice-transcribe",
     "wavoip-call"
@@ -1462,7 +1464,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 79
   },
   {
    "protegida": false,
@@ -1984,7 +1986,8 @@
     "bitrix-api",
     "detect-key-moments",
     "generate-meeting-summary",
-    "sip-config"
+    "sip-config",
+    "turn-credentials"
    ],
    "canais_realtime": [
     "dialer-changes"
@@ -1994,7 +1997,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "protegida": false,

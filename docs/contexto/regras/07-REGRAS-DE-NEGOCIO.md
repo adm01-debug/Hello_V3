@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1c6de6491a` · branch `main` · 2026-11-29 10:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6216e62a6d` · branch `main` · 2026-11-29 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -784,6 +784,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `increment_weekly_stats` | increment_weekly_stats: p_agent_id obrigatorio | `supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql` |
 | `increment_weekly_stats` | increment_weekly_stats: p_week_start obrigatorio | `supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql` |
 | `increment_weekly_stats` | increment_weekly_stats: incremento negativo nao e aceito | `supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql` |
+| `assert_voip_trunk_admin` | voip_trunk_secret: chamada sem usuario autenticado | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
+| `assert_voip_trunk_admin` | voip_trunk_secret: somente admin | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
+| `voip_trunk_secret_upsert` | voip_trunk_secret_upsert: nome invalido (%) | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
+| `voip_trunk_secret_upsert` | voip_trunk_secret_upsert: senha vazia | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1980,6 +1984,7 @@ _nenhum item encontrado_
 | `MAX_BUFFER` | `100` | `src/lib/web-vitals.ts` |
 | `SPARK_HOURS` | `24` | `src/lib/webhook-health-utils.ts` |
 | `AUTO_REFRESH_MS` | `30` | `src/lib/webhook-health-utils.ts` |
+| `MARGEM_SEGUNDOS` | `300` | `src/lib/webrtc-config.ts` |
 | `CHAVE_RECARGA` | `'chunk-reload-em'` | `src/lib/chunk-reload/index.ts` |
 | `MIN_DIGITOS` | `8` | `src/lib/dnc/reconcile.ts` |
 | `LOTE_CONSULTA` | `200` | `src/lib/dnc/reconcile.ts` |
@@ -2005,6 +2010,8 @@ _nenhum item encontrado_
 | `IPV4_BYTES` | `4` | `supabase/functions/_shared/ip-range.ts` |
 | `IPV6_BYTES` | `16` | `supabase/functions/_shared/ip-range.ts` |
 | `DEFAULT_FETCH_TIMEOUT_MS` | `15` | `supabase/functions/_shared/resilience.ts` |
+| `LEGACY_FALLBACK` | `"fallback-key"` | `supabase/functions/_shared/sip-secret.ts` |
+| `TRUNK` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/_shared/sip-secret_test.ts` |
 | `DEFAULT_THRESHOLD` | `0.7` | `supabase/functions/chatbot-respond/index.ts` |
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/chatbot-respond/index.ts` |
 | `RETENCAO_DIAS` | `180` | `supabase/functions/cleanup-recordings/index.ts` |
@@ -2024,6 +2031,7 @@ _nenhum item encontrado_
 | `MAX_FAX_BYTES` | `20` | `supabase/functions/ocr-virtual-fax/index.ts` |
 | `ITENS_POR_EXECUCAO` | `50` | `supabase/functions/sync-crm-queue/index.ts` |
 | `MAX_AUDIO_BYTES` | `25` | `supabase/functions/transcribe-recording/index.ts` |
+| `VALIDADE_SEGUNDOS` | `3600` | `supabase/functions/turn-credentials/index.ts` |
 | `CONCURRENT_CAP` | `3` | `supabase/functions/voip-capacity-forecast/index.ts` |
 | `AI_GATEWAY` | `'https://openrouter.ai/api/v1/chat/completions'` | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
@@ -2157,6 +2165,7 @@ _nenhum item encontrado_
 | `const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/generate-coaching-track/index.ts` |
 | `const dueAt = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/generate-coaching-track/track-engine.ts` |
 | `expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()` | `supabase/functions/request-password-reset/index.ts` |
+| `return new Response(JSON.stringify({ urls: [], ttl: 0 }), {` | `supabase/functions/turn-credentials/index.ts` |
 | `const EFFECTIVENESS_WINDOW_MS = 2 * 60 * 60 * 1000; // 2h` | `supabase/functions/voip-recommendation-insights/index.ts` |
 | `const timeout = setTimeout(() => ctrl.abort(), 4000);` | `supabase/functions/voip-trunks-healthcheck/index.ts` |
 | `const t = setTimeout(() => { ws.close(); resolve(); }, 3000);` | `supabase/functions/voip-trunks-manage/index.ts` |
@@ -2619,7 +2628,7 @@ _nenhum item encontrado_
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
-| … +240 linhas — lista completa em `context.json` | |
+| … +242 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2670,7 +2679,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3465 testes em 424 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3467 testes em 424 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2829,6 +2838,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook-queue.test.ts` | 8 | security-alerts-webhook-queue · enqueues and loads items · caps queue at 50 entries · notifies subscribers on change … |
 | `src/lib/__tests__/security-alerts-webhook.property.test.ts` | 8 | sendExportWebhook — property-based (fast-check) · URL inválida sempre curto-circuita sem tentativas · 4xx não-retriável (exceto 408/429) ⇒ attempts === 1 · status retriável persistente ⇒ attempts === maxAttempts … |
 | `src/lib/__tests__/voice-command-history.test.ts` | 8 | voice-command-history · sanitiza qualquer entrada sem lançar e respeita o limite de tamanho · nunca excede o número máximo de entradas · faz dedupe case-insensitive mantendo o comando no topo … |
+| `src/lib/__tests__/webrtc-config.test.ts` | 8 | getIceServers · sem TURN configurado devolve so STUN · inclui TURN com a credencial efemera da edge · reaproveita a credencial em cache entre chamadas … |
 | `src/pages/admin/__tests__/CronHealthCard.test.tsx` | 8 | CronHealthCard · mostra esqueleto enquanto carrega · avisa quando nao ha cron agendado · exibe job saudavel com cadencia e execucoes … |
 | `src/pages/roles/__tests__/useRoles.test.ts` | 8 | useRoles · carrega roles e enriquece com email/nome · mostra erro ao carregar falhar · addRole retorna false quando usuário não existe … |
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 8 | cors: origem de producao (Vercel) e ecoada · cors: origem desconhecida nao recebe Access-Control-Allow-Origin · cors: subdominio arbitrario de lovable.app nao e aceito por padrao · cors: preview da Lovable em uso continua liberado pela lista … |
@@ -2900,7 +2910,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/dialer-tag-filter.test.ts` | 6 | filtro rápido por etiqueta (PBT) · resultado é sempre subconjunto ordenado da lista original · filtro  · filtrar por uma etiqueta existente retorna apenas itens equivalentes … |
 | `src/lib/__tests__/labels.test.ts` | 6 | labels (etapa 279) · traduz os quatro papeis do sistema · papel desconhecido ou ausente nao deixa a tela muda · lista de papeis vira frase natural … |
 | `src/lib/__tests__/security-alerts-webhook-history.property.test.ts` | 6 | security-alerts-webhook-history (PBT) · respeita cap MAX_ENTRIES e mantém ordem do mais recente para o mais antigo · descarta entradas corrompidas no storage sem lançar · truncateResponseSnippet nunca retorna string maior que o input + marcador … |
-| `src/lib/__tests__/webrtc-config.test.ts` | 6 | getIceServers · retorna STUN servers padrão sem TURN quando envs ausentes · inclui TURN quando todas as envs estão presentes · não inclui TURN quando falta uma das credenciais … |
 | `src/lib/audio/__tests__/deviceTest.test.ts` | 6 | deviceTest · explica a recusa de permissão e não vaza stream · mede o nível e libera o microfone ao parar · avisa quando não há microfone disponível … |
 | `src/lib/audit/__tests__/index.coverage.test.ts` | 6 | audit/index (coverage) · logAuditEvent returns id on success · logAuditEvent defaults details to empty object and resourceId undefined · logAuditEvent returns null on supabase error … |
 | `src/lib/conversations/__tests__/transitions.test.ts` | 6 | maquina de estados de conversa (etapa 124) · so aceita os estados que existem no produto · permite as transicoes de produto a partir de open · nao deixa uma conversa resolvida virar qualquer estado … |
@@ -3082,6 +3091,7 @@ _nenhum item encontrado_
 | `enqueue(` | `src/lib/pendingCallWrites.ts` |
 | `notifySessionExpired` | `src/lib/session-expiry.ts` |
 | `invoke(` | `src/lib/tracing.ts` |
+| `invoke(` | `src/lib/webrtc-config.ts` |
 | `invoke(` | `src/lib/notifications/index.ts` |
 | `sendNotification` | `src/lib/notifications/index.ts` |
 | `invoke(` | `src/pages/ExternalRecordingsImport.tsx` |
@@ -3355,6 +3365,7 @@ _nenhum item encontrado_
 | JWT obrigatório, CORS centralizado, validação Zod-like via _shared/validate. | `supabase/functions/voip-recommendation-simulate/index.ts` |
 | JWT obrigatório, CORS centralizado, validação via _shared/validate. | `supabase/functions/voip-recommendations/index.ts` |
 | validação Zod-like via _shared/validate, tracing via x-request-id. | `supabase/functions/voip-sla-report/index.ts` |
+| `await`: a função não pode encerrar antes do aviso sair (o runtime | `supabase/functions/voip-trunks-healthcheck/index.ts` |
 | do body: um atacante nao pode assumir a conta de outro usuario. | `supabase/functions/webauthn-authenticate/index.ts` |
 | O e-mail NAO pode vir do corpo do request: a edge e publica, e um | `supabase/functions/webauthn-authenticate/index.ts` |
 | comparamos - apenas registramos. | `supabase/functions/webauthn-authenticate/index.ts` |
