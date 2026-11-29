@@ -37,3 +37,10 @@ verify_jwt = false
 # antes da edge rodar e a fila volta a encher sem consumo.
 [functions.sync-crm-queue]
 verify_jwt = false
+
+# Etapa 226 (A-073): webhook externo. O provedor nao manda JWT do Supabase — a
+# autenticacao e o HMAC conferido em index.ts:15 (verifyWebhookSignature, chave
+# 'generic-provider'). Sem esta linha o gateway recusa antes da edge rodar e o
+# evento nunca chega ao handler, que e o defeito que o inventario ja apontava.
+[functions.webhook-handler]
+verify_jwt = false

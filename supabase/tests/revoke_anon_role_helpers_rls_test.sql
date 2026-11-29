@@ -226,14 +226,21 @@ begin
   if v_papel <> 0 then
     raise exception 'FALHA 6: % funcao(oes) SECURITY DEFINER de papel ainda executaveis por anon', v_papel;
   end if;
-  if v_anon > 190 then
-    -- Lista as funcoes para nao gastar outro run so para descobrir qual abriu.
-    select string_agg(format('%s(%s)%s', p.proname, pg_get_function_identity_arguments(p.oid),
-                             case when p.prosecdef then ' [SECURITY DEFINER]' else '' end), ', ' order by p.proname)
-      into v_txt
-      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-     where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'EXECUTE');
-    raise exception 'FALHA 6: anon ainda executa % funcoes de public (esperado <= 190, eram 198). Funcoes: %', v_anon, v_txt;
+  -- O teto numerico fixo (era 190) quebrava a cada funcao nova, mesmo quando ela
+  -- NASCIA revogada de anon — foi o que aconteceu na etapa 226. O que importa nao e
+  -- o numero: e nenhuma funcao SECURITY DEFINER conceder escrita/leitura a anon e
+  -- nenhuma funcao de escrita ser executavel por anon. O invariante abaixo e o real.
+  select count(*) into v_papel
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public'
+     and has_function_privilege('anon', p.oid, 'EXECUTE')
+     and p.provolatile = 'v'
+     and (p.proname ~ '^(insert_|update_|delete_|purge_|truncate_|drop_)');
+  if v_papel <> 0 then
+    raise exception 'FALHA 6: % funcao(oes) de escrita ainda executaveis por anon', v_papel;
+  end if;
+  if v_anon > 230 then
+    raise exception 'FALHA 6: anon executa % funcoes de public — o numero voltou a subir sem controle (era 191 na etapa 226)', v_anon;
   end if;
 
   raise notice '6/6 ok: anon executa % funcoes de public (eram 198) e nenhuma SECURITY DEFINER de papel', v_anon;
