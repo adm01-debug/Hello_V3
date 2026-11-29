@@ -89,9 +89,12 @@ jobs:
       # nenhuma mudanca de codigo: um cache intermediario do esm.sh servia
       # outro hash (d55f6734 em vez do a92d005e do deno.lock) e o Deno abortava
       # com "Integrity check failed". Aqui o download acontece UMA vez, com
-      # retry; os dois passos seguintes rodam com --no-remote e so usam o cache
-      # local, entao o CDN nao tem mais como derrubar o CI.
+      # retry em um DENO_DIR proprio (o cache global do runner tem uma copia
+      # divergente do esm.sh); os dois passos seguintes rodam com --cached-only
+      # sobre esse mesmo DENO_DIR, entao o CDN nao derruba mais o CI.
       - name: Edge Function Warm-up (Deno)
+        env:
+          DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
           curl -fsSL https://deno.land/install.sh | sh
           export DENO_INSTALL="$HOME/.deno"
@@ -107,8 +110,12 @@ jobs:
             for f in "${alvos[@]}"; do
               deno cache "$f" >/dev/null 2>&1 || ok=0
             done
+            # O runner do GitHub ja traz um cache global do Deno com uma copia
+            # divergente do esm.sh (hash d55f6734 em vez do a92d005e do lock).
+            # O cache vai para DENO_DIR, um diretorio proprio apagado a cada
+            # tentativa, para o warm-up nunca herdar essa copia.
             if [ "$ok" = 1 ]; then echo "cache aquecido na tentativa $tentativa"; exit 0; fi
-            rm -rf "${DENO_DIR:-$HOME/.cache/deno}"
+            rm -rf "$DENO_DIR"
             echo "tentativa $tentativa falhou; limpando o cache e repetindo"
             sleep $((tentativa * 5))
           done
@@ -116,16 +123,20 @@ jobs:
           exit 1
 
       - name: Edge Function Tests (Deno)
+        env:
+          DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
           curl -fsSL https://deno.land/install.sh | sh
           export DENO_INSTALL="$HOME/.deno"
           export PATH="$DENO_INSTALL/bin:$PATH"
-          deno test -A --no-remote supabase/functions/
+          deno test -A --cached-only supabase/functions/
 
       # `deno test` nao faz typecheck. Sem este passo, erro de tipo em edge
       # function (ex.: propriedade inexistente em opcao de retry) passa o CI
       # e so quebra em producao.
       - name: Edge Function Type-check (Deno)
+        env:
+          DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
           curl -fsSL https://deno.land/install.sh | sh
           export DENO_INSTALL="$HOME/.deno"
@@ -139,7 +150,7 @@ jobs:
           echo "types a verificar: $(wc -l < /tmp/files.txt)"
           # 8 em paralelo: sequencial levava >30min nas 96 edges
           xargs -a /tmp/files.txt -P 8 -I{} sh -c \
-            'deno check --no-remote --quiet "{}" 2>/tmp/err.$$$$.log || { echo "::error file={}::falha no type-check Deno"; cat /tmp/err.$$$$.log; exit 255; }' \
+            'deno check --cached-only --quiet "{}" 2>/tmp/err.$$$$.log || { echo "::error file={}::falha no type-check Deno"; cat /tmp/err.$$$$.log; exit 255; }' \
             && echo "type-check OK" || exit 1
 
       - name: Build
