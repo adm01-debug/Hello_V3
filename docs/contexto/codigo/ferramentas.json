@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (1353)",
-   "SQL (336)",
+   "SQL (338)",
    "Markdown (128)",
    "JavaScript (29)",
    "JSON (17)",
@@ -439,6 +439,7 @@
    "ELEVENLABS_AGENT_ID",
    "ELEVENLABS_API_KEY",
    "EMAIL_WEBHOOK_SECRET",
+   "FAILOVER_NOTIFY_TOKEN",
    "FROM_EMAIL",
    "INVENTARIO_PERMITIR_OUTRO_PROJETO",
    "IP_API_KEY",
@@ -776,7 +777,8 @@
    "dialer-pacing-tick",
    "generate-coaching-track",
    "login-attempt",
-   "sync-crm-queue"
+   "sync-crm-queue",
+   "webhook-handler"
   ],
   "realtime": [
    "active-calls-realtime",

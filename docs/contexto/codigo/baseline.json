@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6216e62a6dc7f3c3f4cd5753162321e27c6e46f8",
+  "commit": "7270d4c592ad8293232bc4c97a13bd09234c661c",
   "branch": "main",
-  "data_commit": "2026-11-29T07:20:43-03:00",
+  "data_commit": "2026-11-29T09:58:18-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7270d4c",
+    "data": "2026-11-29",
+    "assunto": "feat: webhook-handler processa o evento que valida (etapa 226) (#460)"
+   },
    {
     "sha": "6216e62",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "6f524ff",
     "data": "2026-11-28",
     "assunto": "feat: tela de acesso negado que diz o que fazer (etapa 279) (#464)"
-   },
-   {
-    "sha": "05fd631",
-    "data": "2026-11-28",
-    "assunto": "feat: contrato de erro unico nas edges (etapa 213) (#461)"
    }
   ],
-  "arquivos_mudados_7d": 2042,
+  "arquivos_mudados_7d": 2044,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 215
+    "mudancas": 216
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 215
+    "mudancas": 216
    },
    {
     "arquivo": "package-lock.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1891,
+  "arquivos_total": 1893,
   "arquivos_codigo": 1386,
-  "linhas_codigo": 185440,
+  "linhas_codigo": 185496,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -325,10 +325,10 @@
   "componentes": 457,
   "hooks": 203,
   "edge_functions": 100,
-  "tabelas": 173,
-  "migrations": 285,
-  "cron_jobs": 16,
-  "testes": 482,
+  "tabelas": 174,
+  "migrations": 286,
+  "cron_jobs": 17,
+  "testes": 483,
   "workflows": 6,
   "scripts": 34,
   "docs_md": 128
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 230,
-   "linhas": 25505
+   "linhas": 25561
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -627,7 +627,6 @@
    "voip-anomaly-detector",
    "voip-anomaly-remediation",
    "voip-quality-alerts-summary",
-   "webhook-handler",
    "whatsapp-inbound",
    "whatsapp-rewrite"
   ],

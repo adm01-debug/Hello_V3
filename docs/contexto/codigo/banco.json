@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 285,
+ "migrations": 286,
  "seeds": [],
  "avisos": [
   "30 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -126,6 +126,7 @@
   "prevent_active_call_deletion",
   "prevent_role_escalation",
   "process_audit_log",
+  "purge_webhook_inbox",
   "queue_health_rows",
   "recalc_deal_health",
   "recalc_hold_time_from_events",
@@ -156,7 +157,9 @@
   "validate_ring_group",
   "voip_trunk_secret_delete",
   "voip_trunk_secret_read",
-  "voip_trunk_secret_upsert"
+  "voip_trunk_secret_upsert",
+  "webhook_inbox_receive",
+  "webhook_inbox_touch"
  ],
  "triggers": [
   {
@@ -1026,6 +1029,13 @@
    "evento": "insert",
    "tabela": "webhook_flush_metrics",
    "funcao": "notify_webhook_failure_spike"
+  },
+  {
+   "nome": "webhook_inbox_touch",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "webhook_inbox",
+   "funcao": "webhook_inbox_touch"
   }
  ],
  "cron_jobs": [
@@ -1083,6 +1093,11 @@
    "agenda": "15 3 * * *",
    "migration": "20261122120000_coaching_auto_tracks_cron.sql",
    "chama_edge": "generate-coaching-track"
+  },
+  {
+   "nome": "purge-webhook-inbox",
+   "agenda": "20 4 * * *",
+   "migration": "20261129240000_webhook_inbox.sql"
   },
   {
    "nome": "quarterly-reset-index-stats",
@@ -21907,6 +21922,117 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "webhook_inbox": {
+   "colunas": {
+    "attempts": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "event_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "event_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "last_error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "payload": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "processed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "provider": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "received_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'received'",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_webhook_inbox_received_at",
+     "colunas": "received_at",
+     "unico": false
+    },
+    {
+     "nome": "idx_webhook_inbox_status_received",
+     "colunas": "status, received_at",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261129240000_webhook_inbox.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "webhook_inbox_touch"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "webhook_secrets": {
    "colunas": {
     "created_at": {
@@ -22228,6 +22354,11 @@
   },
   {
    "nome": "voip_trunk_secret_upsert",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "webhook_inbox_receive",
    "definida": true,
    "usada_em": 1
   }

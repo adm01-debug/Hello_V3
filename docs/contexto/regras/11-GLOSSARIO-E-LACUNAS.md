@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6216e62a6d` · branch `main` · 2026-11-29 10:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7270d4c592` · branch `main` · 2026-11-29 12:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -182,6 +182,7 @@
 | `voip_trunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `webhook_flush_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `webhook_inbox` | Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa. | 12 colunas | migration |
 | `webhook_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `whisper_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `HealthFilter` (TS) | all \| healthy \| warning \| critical |  | `src/components/admin/extensions/ExtensionsFilters.tsx` |
@@ -457,8 +458,9 @@
 - `cadence_step_runs.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `cadence_step_runs.step_type` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 173/177 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 173/178 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

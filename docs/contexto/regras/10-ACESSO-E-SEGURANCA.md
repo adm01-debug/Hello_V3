@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6216e62a6d` · branch `main` · 2026-11-29 10:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7270d4c592` · branch `main` · 2026-11-29 12:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -191,12 +191,13 @@
 | `voip_trunks` | enabled | authenticated: public.is_admin_user(auth.uid())<br>authenticated: public.is_admin() | authenticated: public.is_admin_user(auth.uid())<br>authenticated: public.is_admin() | authenticated: public.is_admin_user(auth.uid())<br>authenticated: public.is_admin() | authenticated: public.is_admin_user(auth.uid())<br>authenticated: public.is_admin() |
 | `webauthn_challenges` | enabled | authenticated: user_id = auth.uid() | authenticated: user_id IS NOT NULL AND auth.uid() = user_id | authenticated: false | authenticated: expires_at < now() AND (user_id = auth.uid() OR is_admin_or_supervisor())<br>authenticated: user_id = auth.uid() |
 | `webhook_flush_metrics` | enabled | authenticated: public.is_admin_or_supervisor() | authenticated: (SELECT auth.uid()) = user_id | — | — |
+| `webhook_inbox` | enabled | — | — | — | — |
 | `webhook_secrets` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.user_profiles WHERE user_profiles.id = auth.uid() AND user_profiles.role = 'admin' ) | authenticated: EXISTS ( SELECT 1 FROM public.user_profiles WHERE user_profiles.id = auth.uid() AND user_profiles.role = 'admin' ) | authenticated: EXISTS ( SELECT 1 FROM public.user_profiles WHERE user_profiles.id = auth.uid() AND user_profiles.role = 'admin' ) | authenticated: EXISTS ( SELECT 1 FROM public.user_profiles WHERE user_profiles.id = auth.uid() AND user_profiles.role = 'admin' ) |
 | `whisper_messages` | enabled | public: true<br>public: is_admin_or_supervisor() OR agent_name = get_user_agent_name() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: is_admin_or_supervisor() OR agent_name = get_user_agent_name() | public: true<br>public: public.is_admin_or_supervisor() |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 154 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 155 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -344,11 +345,11 @@
 - `supabase/migrations/20261129120000_voip_trunk_vault.sql`
 - `supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql`
 - `supabase/migrations/20261129220000_queue_health_watchdog.sql`
+- `supabase/migrations/20261129240000_webhook_inbox.sql`
 - `supabase/tests/crm_sync_queue_cron_rls_test.sql`
 - `supabase/tests/hold_time_from_events_rls_test.sql`
 - `supabase/tests/increment_weekly_stats_rpc_rls_test.sql`
-- `supabase/tests/login_lockout_acl_rls_test.sql`
-- … +4 (lista completa em `context.json`)
+- … +5 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -423,6 +424,7 @@
 - `notify_webhook_failure_spike`
 - `prevent_role_escalation`
 - `process_audit_log`
+- `purge_webhook_inbox`
 - `queue_health_rows`
 - `recalc_deal_health`
 - `record_failed_login`
@@ -442,6 +444,7 @@
 - `voip_trunk_secret_delete`
 - `voip_trunk_secret_read`
 - `voip_trunk_secret_upsert`
+- `webhook_inbox_receive`
 
 ## Edge functions públicas (sem JWT — qualquer um chama)
 
@@ -453,6 +456,7 @@
 - `data-lake-flush`
 - `login-attempt`
 - `sync-crm-queue`
+- `webhook-handler`
 
 ## Rotas protegidas no front
 
@@ -482,21 +486,21 @@ Middleware matcher (Next.js): nenhum
 | grant | optimistic_lock_writer | insert | `optimistic_lock_conflicts` |
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `edge_function_url`, `cadence_tick`, `token_cron_valido` |
-| grant | service_role | all | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `index_drop_audit`, `webhook_flush_metrics`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `deal_pipeline_snapshots`, `client_errors` |
-| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `trigger_auto_scorecard`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows` … +1 |
+| grant | service_role | all | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `index_drop_audit`, `webhook_flush_metrics`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `deal_pipeline_snapshots`, `client_errors` … +1 |
+| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `trigger_auto_scorecard`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows` … +3 |
 | grant | service_role | select | `index_usage`, `unused_indexes`, `migration_status`, `schema_migrations`, `migration_rollbacks` |
 | revoke | PUBLIC | all | `log_index_drop_copy`, `expire_parked_calls`, `cron_health_rows`, `is_own_call_session` |
 | revoke | PUBLIC | execute | `get_dashboard_stats`, `get_queue_stats`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `cleanup_old_logs`, `log_rls_event` |
 | revoke | PUBLIC, anon | all | `calculate_predictive_pace`, `recalc_deal_health`, `get_cron_health`, `get_cron_health` |
 | revoke | PUBLIC, anon | execute | `apply_migration`, `audit_role_change`, `audit_table_change`, `bridge_voip_alert_to_notification`, `check_suspicious_activity`, `check_table_bloat`, `cleanup_old_data`, `cleanup_old_logs`, `enforce_optimistic_lock`, `ensure_single_default_filter`, `get_call_queues_overview`, `handle_kb_article_change`, `handle_kb_article_history`, `handle_new_user`, `log_critical_rls_event` … +59 |
-| revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health` |
+| revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health`, `webhook_inbox_receive`, `purge_webhook_inbox` |
 | revoke | PUBLIC, anon, authenticated | execute | `trigger_auto_scorecard` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `cron_health_rows` |
 | revoke | anon | all | `financial_impact_daily`, `cadence_step_runs` |
 | revoke | anon | execute | `cleanup_old_logs` |
 | revoke | anon | update, delete | `rate_limit_logs` |
 | revoke | anon, PUBLIC | execute | `get_agent_financial_leaderboard`, `get_agent_financial_leaderboard` |
-| revoke | anon, authenticated | all | `index_usage`, `unused_indexes`, `migration_status`, `schema_migrations`, `migration_rollbacks` |
+| revoke | anon, authenticated | all | `index_usage`, `unused_indexes`, `migration_status`, `schema_migrations`, `migration_rollbacks`, `webhook_inbox` |
 | revoke | anon, authenticated | execute | `cleanup_old_data`, `check_all_tables_rls_status`, `cleanup_expired_challenges`, `check_all_tables_rls_status`, `cleanup_old_data`, `cleanup_expired_challenges`, `check_rls_enabled` |
 | revoke | anon, authenticated, service_role | all | `cron_health_rows` |
 | revoke | authenticated | execute | `apply_migration`, `audit_role_change`, `audit_table_change`, `bridge_voip_alert_to_notification`, `check_suspicious_activity`, `check_table_bloat`, `cleanup_old_data`, `cleanup_old_logs`, `enforce_optimistic_lock`, `ensure_single_default_filter`, `handle_kb_article_change`, `handle_kb_article_history`, `handle_new_user`, `log_critical_rls_event`, `notify_bloat_hotspots` … +24 |
@@ -722,6 +726,7 @@ Middleware matcher (Next.js): nenhum
 | `user_preferences` | `created_at`, `updated_at` |
 | `deal_pipeline_snapshots` | `created_at`, `updated_at` |
 | `cadence_step_runs` | `created_at` |
+| `webhook_inbox` | `created_at`, `updated_at` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 

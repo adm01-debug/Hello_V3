@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6216e62a6dc7f3c3f4cd5753162321e27c6e46f8",
+  "sha": "7270d4c592ad8293232bc4c97a13bd09234c661c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 10:22 UTC",
-  "files_total": 1937,
-  "code_files": 1723,
-  "code_lines": 210782
+  "generated_at": "2026-11-29 12:58 UTC",
+  "files_total": 1939,
+  "code_files": 1725,
+  "code_lines": 211124
  },
  "version": "1.3.2",
- "facts_hash": "96669a5270510ae8",
+ "facts_hash": "33899e3b721e94cb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 695,
    ".ts": 658,
-   ".sql": 336,
+   ".sql": 338,
    ".mjs": 27,
    ".py": 5,
    ".js": 2
@@ -193,7 +193,8 @@
     "generate-coaching-track",
     "data-lake-flush",
     "login-attempt",
-    "sync-crm-queue"
+    "sync-crm-queue",
+    "webhook-handler"
    ],
    "auth": {}
   },
@@ -14544,6 +14545,101 @@
     "comment": "",
     "origin": "migration"
    },
+   "webhook_inbox": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "provider",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "event_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "event_type",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "payload",
+      "type": "jsonb NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'received'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "attempts",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "last_error",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "received_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "processed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT webhook_inbox_status_check CHECK (status IN ('received', 'queued', 'processed', 'failed', 'ignored'))",
+     "CONSTRAINT webhook_inbox_provider_event_unique UNIQUE (provider, event_id)"
+    ],
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "comment": "Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa.",
+    "origin": "migration"
+   },
    "esperado_col": {
     "columns": [
      {
@@ -21461,6 +21557,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261128170000_hold_time_from_events.sql"
+   },
+   {
+    "name": "webhook_inbox_touch",
+    "when": "BEFORE UPDATE",
+    "table": "webhook_inbox",
+    "function": "webhook_inbox_touch",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    }
   ],
   "functions": {
@@ -23095,6 +23200,50 @@
      "queue_health_rows",
      "user_profiles",
      "user_roles"
+    ]
+   },
+   "webhook_inbox_touch": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "webhook_inbox_receive": {
+    "args": "p_provider text, p_event_id text, p_event_type text, p_payload jsonb, p_crm_action text DEFAULT NULL",
+    "returns": "TABLE (inbox_id uuid, created boolean)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column DECLARE v_id uuid; v_created boolean := false; BEGIN IF p_provider IS NULL OR length(trim(p_provider)) = 0 THEN RAISE EXCEPTION 'webhook_inbox_receive: provider obrigatorio'; END IF; IF p_event_id IS NULL OR length(trim(p_event_id)) = 0 THEN RAISE EXCEPTION 'webhook_inbox_receive: event_id obrigatorio (chave de idempotencia)'; END IF; INSERT INTO public.webhook_inbox (provider, event_id, event_type, payload) VALUES (p_provider, p_event_id, p_event_type, COALESCE(p_payload, '{}'::jsonb)) ON CONFLICT (provider, event_id) DO NOTHING RETURNING id INTO v_id; IF v_id IS NULL THEN SELECT i.id INTO v_id FROM public.webhook_inbox i WHERE i.provider = p_provider AND i.eve …",
+    "raises": [
+     "webhook_inbox_receive: provider obrigatorio",
+     "webhook_inbox_receive: event_id obrigatorio (chave de idempotencia)"
+    ],
+    "tables": [
+     "crm_sync_queue",
+     "v_id",
+     "webhook_inbox"
+    ]
+   },
+   "purge_webhook_inbox": {
+    "args": "p_dias integer DEFAULT 30",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_removidas integer; BEGIN IF p_dias < 1 THEN RAISE EXCEPTION 'purge_webhook_inbox: retencao minima de 1 dia (recebido %)', p_dias; END IF; DELETE FROM public.webhook_inbox WHERE received_at < now() - make_interval(days => p_dias) AND status IN ('processed', 'ignored', 'failed'); GET DIAGNOSTICS v_removidas = ROW_COUNT; RETURN v_removidas; END;",
+    "raises": [
+     "purge_webhook_inbox: retencao minima de 1 dia (recebido %)"
+    ],
+    "tables": [
+     "webhook_inbox"
     ]
    },
    "graphql": {
@@ -26553,6 +26702,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql"
+   },
+   {
+    "name": "idx_webhook_inbox_status_received",
+    "table": "webhook_inbox",
+    "columns": "status, received_at",
+    "unique": false,
+    "where": "WHERE status IN ('received', 'failed')",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "name": "idx_webhook_inbox_received_at",
+    "table": "webhook_inbox",
+    "columns": "received_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    }
   ],
   "cron_jobs": [
@@ -26621,6 +26786,12 @@
     "schedule": "5 * * * *",
     "body": "SELECT public.check_cron_health(); SELECT public.check_queue_health();",
     "src": "supabase/migrations/20261129220000_queue_health_watchdog.sql"
+   },
+   {
+    "job": "purge-webhook-inbox",
+    "schedule": "20 4 * * *",
+    "body": "SELECT public.purge_webhook_inbox(30);",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    }
   ],
   "views": {
@@ -26931,6 +27102,7 @@
    "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
    "supabase/migrations/20261129200000_agents_max_concurrent_calls.sql",
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
+   "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
@@ -26947,6 +27119,7 @@
    "supabase/tests/etapa_124_estados_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+   "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
@@ -27149,7 +27322,8 @@
    "user_preferences": "enabled",
    "deal_pipeline_snapshots": "enabled",
    "client_errors": "enabled",
-   "cadence_step_runs": "enabled"
+   "cadence_step_runs": "enabled",
+   "webhook_inbox": "enabled"
   },
   "grants": [
    {
@@ -29615,6 +29789,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261129220000_queue_health_watchdog.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_inbox",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "webhook_inbox",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_inbox_receive",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "webhook_inbox_receive",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purge_webhook_inbox",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purge_webhook_inbox",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    }
   ],
   "raises": [
@@ -29812,6 +30034,21 @@
     "function": "voip_trunk_secret_upsert",
     "msg": "voip_trunk_secret_upsert: senha vazia",
     "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "function": "webhook_inbox_receive",
+    "msg": "webhook_inbox_receive: provider obrigatorio",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "function": "webhook_inbox_receive",
+    "msg": "webhook_inbox_receive: event_id obrigatorio (chave de idempotencia)",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "function": "purge_webhook_inbox",
+    "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    }
   ],
   "seed": [
@@ -29866,7 +30103,9 @@
    "column:voip_trunks.vault_secret_name": "Nome do segredo em vault.secrets que guarda a senha SIP (etapa 020). Nulo = senha só no formato XOR antigo.",
    "column:voip_trunks.sip_password_encrypted": "LEGADO (etapa 020): XOR base64 com service_role como chave. Não gravar mais; a etapa 022 remove a coluna.",
    "column:voip_recommendation_actions.outcome": "applied = o usuario aplicou de fato; suggested = a IA sugeriu, nada foi executado; auto_applied = legado pre-2026-11-29, ja reclassificado.",
-   "column:agents.max_concurrent_calls": "Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface."
+   "column:agents.max_concurrent_calls": "Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface.",
+   "table:webhook_inbox": "Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa.",
+   "column:webhook_inbox.event_id": "Id do evento no provedor de origem. Junto com provider forma a chave de idempotencia."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -33746,7 +33985,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
      "webhook_secrets"
@@ -33761,7 +34000,7 @@
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "whatsapp-inbound",
@@ -36254,7 +36493,7 @@
   {
    "module": "supabase/functions",
    "files": 230,
-   "lines": 25505,
+   "lines": 25561,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36484,8 +36723,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 285,
-   "lines": 18513,
+   "files": 286,
+   "lines": 18680,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36576,8 +36815,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 49,
-   "lines": 6618,
+   "files": 50,
+   "lines": 6737,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36600,6 +36839,7 @@
     "supabase/tests/etapa_124_estados_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+    "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
@@ -40275,6 +40515,9 @@
    "voip_trunk_secret_upsert": [
     "supabase/functions/_shared/sip-secret.ts"
    ],
+   "webhook_inbox_receive": [
+    "supabase/functions/webhook-handler/index.ts"
+   ],
    "x": [
     "scripts/inventario/gerar-rotas.mjs"
    ]
@@ -40931,7 +41174,8 @@
    "queue_items",
    "queue_skill_requirements",
    "schema_migrations",
-   "unused_indexes"
+   "unused_indexes",
+   "webhook_inbox"
   ],
   "columns_unknown": [
    {
@@ -52583,6 +52827,66 @@
     "table": "cadence_step_runs",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "provider",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "event_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "event_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "payload",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "status",
+    "rule": "default 'received'"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "attempts",
+    "rule": "default 0"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "received_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT webhook_inbox_status_check CHECK (status IN ('received', 'queued', 'processed', 'failed', 'ignored'))"
+   },
+   {
+    "table": "webhook_inbox",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT webhook_inbox_provider_event_unique UNIQUE (provider, event_id)"
    },
    {
     "table": "index_usage",
@@ -81028,6 +81332,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261128170000_hold_time_from_events.sql"
+   },
+   {
+    "name": "webhook_inbox_touch",
+    "when": "BEFORE UPDATE",
+    "table": "webhook_inbox",
+    "function": "webhook_inbox_touch",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    }
   ],
   "db_functions": {
@@ -82664,6 +82977,50 @@
      "user_roles"
     ]
    },
+   "webhook_inbox_touch": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "webhook_inbox_receive": {
+    "args": "p_provider text, p_event_id text, p_event_type text, p_payload jsonb, p_crm_action text DEFAULT NULL",
+    "returns": "TABLE (inbox_id uuid, created boolean)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column DECLARE v_id uuid; v_created boolean := false; BEGIN IF p_provider IS NULL OR length(trim(p_provider)) = 0 THEN RAISE EXCEPTION 'webhook_inbox_receive: provider obrigatorio'; END IF; IF p_event_id IS NULL OR length(trim(p_event_id)) = 0 THEN RAISE EXCEPTION 'webhook_inbox_receive: event_id obrigatorio (chave de idempotencia)'; END IF; INSERT INTO public.webhook_inbox (provider, event_id, event_type, payload) VALUES (p_provider, p_event_id, p_event_type, COALESCE(p_payload, '{}'::jsonb)) ON CONFLICT (provider, event_id) DO NOTHING RETURNING id INTO v_id; IF v_id IS NULL THEN SELECT i.id INTO v_id FROM public.webhook_inbox i WHERE i.provider = p_provider AND i.eve …",
+    "raises": [
+     "webhook_inbox_receive: provider obrigatorio",
+     "webhook_inbox_receive: event_id obrigatorio (chave de idempotencia)"
+    ],
+    "tables": [
+     "crm_sync_queue",
+     "v_id",
+     "webhook_inbox"
+    ]
+   },
+   "purge_webhook_inbox": {
+    "args": "p_dias integer DEFAULT 30",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_removidas integer; BEGIN IF p_dias < 1 THEN RAISE EXCEPTION 'purge_webhook_inbox: retencao minima de 1 dia (recebido %)', p_dias; END IF; DELETE FROM public.webhook_inbox WHERE received_at < now() - make_interval(days => p_dias) AND status IN ('processed', 'ignored', 'failed'); GET DIAGNOSTICS v_removidas = ROW_COUNT; RETURN v_removidas; END;",
+    "raises": [
+     "purge_webhook_inbox: retencao minima de 1 dia (recebido %)"
+    ],
+    "tables": [
+     "webhook_inbox"
+    ]
+   },
    "graphql": {
     "args": "",
     "returns": "?",
@@ -82883,6 +83240,21 @@
     "function": "voip_trunk_secret_upsert",
     "msg": "voip_trunk_secret_upsert: senha vazia",
     "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
+   },
+   {
+    "function": "webhook_inbox_receive",
+    "msg": "webhook_inbox_receive: provider obrigatorio",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "function": "webhook_inbox_receive",
+    "msg": "webhook_inbox_receive: event_id obrigatorio (chave de idempotencia)",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "function": "purge_webhook_inbox",
+    "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    }
   ],
   "db_generated": [],
@@ -83829,6 +84201,20 @@
      ],
      "default": "",
      "type": "text not null check (status in ('done', 'skipped', 'failed'))"
+    },
+    {
+     "table": "webhook_inbox",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "failed",
+      "ignored",
+      "processed",
+      "queued",
+      "received"
+     ],
+     "default": "received",
+     "type": "text NOT NULL DEFAULT 'received'"
     },
     {
      "table": "migration_status",
@@ -87580,6 +87966,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "webhook_inbox": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "webhook_secrets": {
     "rls": "enabled",
     "SELECT": [
@@ -87806,6 +88199,7 @@
    "supabase/migrations/20261129120000_voip_trunk_vault.sql",
    "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
+   "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
@@ -87887,6 +88281,7 @@
    "notify_webhook_failure_spike",
    "prevent_role_escalation",
    "process_audit_log",
+   "purge_webhook_inbox",
    "queue_health_rows",
    "recalc_deal_health",
    "record_failed_login",
@@ -87905,7 +88300,8 @@
    "validate_queue_audio_slots",
    "voip_trunk_secret_delete",
    "voip_trunk_secret_read",
-   "voip_trunk_secret_upsert"
+   "voip_trunk_secret_upsert",
+   "webhook_inbox_receive"
   ],
   "public_functions": [
    "cleanup-lock-conflicts",
@@ -87915,7 +88311,8 @@
    "generate-coaching-track",
    "data-lake-flush",
    "login-attempt",
-   "sync-crm-queue"
+   "sync-crm-queue",
+   "webhook-handler"
   ],
   "auth_config": {},
   "grants": [
@@ -90382,6 +90779,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261129220000_queue_health_watchdog.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_inbox",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "webhook_inbox",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_inbox_receive",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "webhook_inbox_receive",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purge_webhook_inbox",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purge_webhook_inbox",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    }
   ],
   "guards": [
@@ -91175,6 +91620,10 @@
    "client_errors": [],
    "cadence_step_runs": [
     "created_at"
+   ],
+   "webhook_inbox": [
+    "created_at",
+    "updated_at"
    ],
    "esperado_col": [],
    "esperado_idx": [],
@@ -92130,8 +92579,9 @@
    "`cadence_step_runs.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`cadence_step_runs.step_type` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "173/177 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "173/178 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -125762,12 +126212,15 @@
   },
   "supabase/functions/webhook-handler/index.ts": {
    "path": "supabase/functions/webhook-handler/index.ts",
-   "lines": 79,
+   "lines": 135,
    "tables": [
     {
      "table": "audit_logs",
      "op": "insert"
     }
+   ],
+   "rpc": [
+    "webhook_inbox_receive"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -127310,6 +127763,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261129240000_webhook_inbox.sql": {
+   "path": "supabase/migrations/20261129240000_webhook_inbox.sql",
+   "lines": 167,
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -127414,6 +127872,15 @@
    "path": "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
    "lines": 22,
    "is_test": true
+  },
+  "supabase/tests/etapa_226_webhook_inbox_rls_test.sql": {
+   "path": "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
+   "lines": 112,
+   "is_test": true,
+   "temporal": [
+    "('sonda226', 'evt-velho-recebido', 'x', '{}'::jsonb, 'received', now() - interval '40 days');",
+    "VALUES ('sonda226', 'evt-velho-processado', 'x', '{}'::jsonb, 'processed', now() - interval '40 days'),"
+   ]
   },
   "supabase/tests/etapa_232_vigia_filas_rls_test.sql": {
    "path": "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
@@ -127586,7 +128053,7 @@
   },
   "supabase/tests/revoke_anon_role_helpers_rls_test.sql": {
    "path": "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
-   "lines": 242,
+   "lines": 249,
    "is_test": true,
    "uses_service_role": true
   },
@@ -127874,10 +128341,25 @@
   }
  },
  "git": {
-  "sha": "6216e62a6dc7f3c3f4cd5753162321e27c6e46f8",
+  "sha": "7270d4c592ad8293232bc4c97a13bd09234c661c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "7270d4c",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: webhook-handler processa o evento que valida (etapa 226) (#460)",
+    "files": [
+     ".env.example",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/config.toml",
+     "supabase/functions/webhook-handler/index.ts",
+     "supabase/migrations/20261129240000_webhook_inbox.sql",
+     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
+     "supabase/tests/revoke_anon_role_helpers_rls_test.sql"
+    ]
+   },
    {
     "sha": "6216e62",
     "date": "2026-11-29",
@@ -128394,25 +128876,16 @@
      "src/lib/conversations/transitions.ts",
      "supabase/tests/etapa_124_estados_rls_test.sql"
     ]
-   },
-   {
-    "sha": "f5da45a",
-    "date": "2026-11-28",
-    "author": "Joaquim Ataides",
-    "subject": "chore: sonda os volumes das listas longas",
-    "files": [
-     "supabase/tests/etapa_254_volumes_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    22
    ],
    [
     ".env.example",
-    3
+    4
    ],
    [
     "supabase/functions/voip-anomaly-remediation/index.ts",
@@ -128433,6 +128906,14 @@
    [
     "supabase/functions/analyze-live-utterance/index.ts",
     3
+   ],
+   [
+    "supabase/functions/webhook-handler/index.ts",
+    2
+   ],
+   [
+    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
+    2
    ],
    [
     "supabase/functions/voip-failover-notifier/index.ts",
@@ -128476,14 +128957,6 @@
    ],
    [
     "supabase/functions/detect-key-moments/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/enroll-voice/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/extract-crm-fields/index.ts",
     2
    ]
   ]

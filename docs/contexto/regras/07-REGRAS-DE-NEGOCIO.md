@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6216e62a6d` · branch `main` · 2026-11-29 10:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7270d4c592` · branch `main` · 2026-11-29 12:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_roles` | `role` | default 'agent' |
 | `user_roles` | `is_active` | default true |
 | `user_roles` | `created_at` | default now() |
-| … +1096 linhas — lista completa em `context.json` | | |
+| … +1108 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -744,6 +744,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_dnc_track_removal | BEFORE UPDATE | `dnc_list` | `dnc_track_removal` |  |
 | trg_hold_events_recalc_hold_time_ins | AFTER INSERT | `hold_events` | `recalc_hold_time_from_events` | `NEW.ended_at IS NOT NULL` |
 | trg_hold_events_recalc_hold_time_del | AFTER DELETE | `hold_events` | `recalc_hold_time_from_events` |  |
+| webhook_inbox_touch | BEFORE UPDATE | `webhook_inbox` | `webhook_inbox_touch` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -788,6 +789,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `assert_voip_trunk_admin` | voip_trunk_secret: somente admin | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
 | `voip_trunk_secret_upsert` | voip_trunk_secret_upsert: nome invalido (%) | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
 | `voip_trunk_secret_upsert` | voip_trunk_secret_upsert: senha vazia | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
+| `webhook_inbox_receive` | webhook_inbox_receive: provider obrigatorio | `supabase/migrations/20261129240000_webhook_inbox.sql` |
+| `webhook_inbox_receive` | webhook_inbox_receive: event_id obrigatorio (chave de idempotencia) | `supabase/migrations/20261129240000_webhook_inbox.sql` |
+| `purge_webhook_inbox` | purge_webhook_inbox: retencao minima de 1 dia (recebido %) | `supabase/migrations/20261129240000_webhook_inbox.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -843,6 +847,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cadence_step_runs` | `step_order` | **livre (sem enum/CHECK)** |  |
 | `cadence_step_runs` | `step_type` | **livre (sem enum/CHECK)** |  |
 | `cadence_step_runs` | `status` | `done`, `failed`, `skipped` |  |
+| `webhook_inbox` | `status` | `failed`, `ignored`, `processed`, `queued`, `received` | `received` |
 | `migration_status` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código

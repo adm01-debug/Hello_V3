@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6216e62a6dc7f3c3f4cd5753162321e27c6e46f8` (2026-11-29T07:20:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7270d4c592ad8293232bc4c97a13bd09234c661c` (2026-11-29T09:58:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1353), SQL (336), Markdown (128), JavaScript (29), JSON (17), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1353), SQL (338), Markdown (128), JavaScript (29), JSON (17), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1891 |
+| arquivos_total | 1893 |
 | arquivos_codigo | 1386 |
-| linhas_codigo | 185440 |
+| linhas_codigo | 185496 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 457 |
 | hooks | 203 |
 | edge_functions | 100 |
-| tabelas | 173 |
-| migrations | 285 |
-| cron_jobs | 16 |
-| testes | 482 |
+| tabelas | 174 |
+| migrations | 286 |
+| cron_jobs | 17 |
+| testes | 483 |
 | workflows | 6 |
 | scripts | 34 |
 | docs_md | 128 |
@@ -326,7 +326,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `wavoip-call` — tabelas: -; chamada por 1 arquivo(s) do front
 - `webauthn-authenticate` — tabelas: audit_logs, user_passkeys, webauthn_challenges; chamada por 1 arquivo(s) do front
 - `webauthn-challenge` — tabelas: user_passkeys, user_profiles, webauthn_challenges; chamada por 1 arquivo(s) do front
-- `webhook-handler` — tabelas: audit_logs; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `webhook-handler` (verify_jwt=false) — tabelas: audit_logs; chamada por 0 arquivo(s) do front
 - `whatsapp-inbound` — tabelas: agents, contacts, conversation_messages, conversations; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `whatsapp-rewrite` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 
@@ -341,6 +341,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `deal-pipeline-snapshot-daily` 5 3 * * * (20261126120000_deal_pipeline_snapshots.sql)
 - `dialer-pacing-tick` * * * * * → edge dialer-pacing-tick (20261122140000_dialer_pacing_cron.sql)
 - `generate-coaching-tracks-daily` 15 3 * * * → edge generate-coaching-track (20261122120000_coaching_auto_tracks_cron.sql)
+- `purge-webhook-inbox` 20 4 * * * (20261129240000_webhook_inbox.sql)
 - `quarterly-reset-index-stats` 0 6 1 1,4,7,10 * (20260712115343_8332dd3d-29a2-4017-954c-edc625f7029b.sql)
 - `queue-metrics-check` */5 * * * * → edge check-queue-metrics (20261129150000_queue_metrics_cron.sql)
 - `weekly-bloat-monitor` 0 5 * * 0 (20260712110237_ae094d69-c026-433d-b7b1-232eb615e4cd.sql)
@@ -351,7 +352,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
 - hosts mais citados: openrouter.ai, hello-v3.vercel.app, cfmlmcdyjuotqobjapng.supabase.co, mock.supabase.co, lovable.dev, api.elevenlabs.io, api.resend.com, ex.com, ipapi.co, exemplo.com, exemplo.test, id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app, x.supabase.co, a.com, api.acme.io
-- webhooks recebidos: check-queue-metrics, cleanup-lock-conflicts, cleanup-recordings, data-lake-flush, dialer-pacing-tick, generate-coaching-track, login-attempt, sync-crm-queue
+- webhooks recebidos: check-queue-metrics, cleanup-lock-conflicts, cleanup-recordings, data-lake-flush, dialer-pacing-tick, generate-coaching-track, login-attempt, sync-crm-queue, webhook-handler
 - env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE, WEBHOOK_ENFORCE_WAVOIP_SIGNATURE
 
 ## Permissões / papéis
@@ -364,7 +365,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
 - menu_sem_destino: 0
-- edges_orfas: 18 — ex.: chat-widget-session, check-alerts, check-calling-hours
+- edges_orfas: 17 — ex.: chat-widget-session, check-alerts, check-calling-hours
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 2 — ex.: migration_rollbacks, schema_migrations
 - tabelas_usadas_sem_definicao: 1 — ex.: agent_status_history
@@ -378,13 +379,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10832 nós · 28528 arestas · 887 comunidades · grafo do commit `6216e62a`
-- comunidades maiores: lucide-react (318), react (207), safe-date.ts (180), usePageTitle (173), vitest (173), client.ts (150), @tanstack/react-query (126), cn (124), safeFormatDatePtBR (119), useAuthContext (102), buildCorsHeaders (100), ONDA 2 — Fluxos principais quebrados (056–100) (98)
+- 10843 nós · 28540 arestas · 879 comunidades · grafo do commit `7270d4c5`
+- comunidades maiores: card.tsx (253), client.ts (237), cn (233), vitest (205), react (191), protectedRoutes.tsx (180), safe-date.ts (172), 5. Em uso por rota (122), @tanstack/react-query (117), Tabela de funcionalidades (112), buildCorsHeaders (111), useAuthContext (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (215)
+- docs/qa/05-PROGRESSO.md (216)
 - package-lock.json (22)
 - src/hooks/useMultiChannelCall.ts (13)
 - docs/agentes/banco.md (12)
@@ -440,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-29 `7270d4c` feat: webhook-handler processa o evento que valida (etapa 226) (#460)
 - 2026-11-29 `6216e62` fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)
 - 2026-11-29 `a23a89a` feat: credencial TURN efemera em vez de VITE_TURN no bundle (etapa 024) (#434)
 - 2026-11-29 `a72646a` feat: senha do tronco SIP no Vault com RPC checando papel (etapa 020) (#435)
@@ -454,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `54d5a63` fix: revogar de anon o EXECUTE de match_kb_articles, que mantinha a sonda de RLS vermelha (#487)
 - 2026-11-29 `a308973` docs(qa): marcar as etapas 285 e 295 como cumpridas com a evidencia (#488)
 - 2026-11-29 `0e58c69` chore: remover os 17 modulos de seguranca do cliente sem importador (etapa 295) (#483)
-- 2026-11-29 `7968b5a` feat: .env.example documenta as 53 variaveis que o codigo le, com guard no CI (#477)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

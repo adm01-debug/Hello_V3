@@ -11,7 +11,8 @@
   "dialer-pacing-tick",
   "generate-coaching-track",
   "login-attempt",
-  "sync-crm-queue"
+  "sync-crm-queue",
+  "webhook-handler"
  ],
  "shared": [
   "supabase/functions/_shared/__tests__/allowed-hosts.test.ts",
@@ -3586,15 +3587,17 @@
    "nome": "webhook-handler",
    "entrada": "supabase/functions/webhook-handler/index.ts",
    "arquivos": 1,
-   "linhas": 79,
-   "verify_jwt": true,
+   "linhas": 135,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "audit_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "webhook_inbox_receive"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -3611,7 +3614,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
