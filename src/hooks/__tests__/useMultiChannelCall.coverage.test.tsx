@@ -10,11 +10,14 @@ const makeChain = (result: { data: unknown; error: unknown }) => {
   return c;
 };
 
+// Etapa 118: o hook le agents.max_concurrent_calls. 'hold-1' cobre as tabelas
+// de hold; o campo do agente vem controlado por `limiteDoAgente`.
+let limiteDoAgente: number | undefined = undefined;
 vi.mock('@/integrations/supabase/client', () => {
   return {
     supabase: {
       from: vi.fn(() => ({
-        select: vi.fn(() => makeChain({ data: { id: 'hold-1' }, error: null })),
+        select: vi.fn(() => makeChain({ data: { id: 'hold-1', max_concurrent_calls: limiteDoAgente }, error: null })),
         insert: vi.fn().mockResolvedValue({ data: [{ id: '1' }], error: null }),
         update: vi.fn(() => makeChain({ data: null, error: null })),
         delete: vi.fn(() => makeChain({ data: null, error: null })),
@@ -30,17 +33,55 @@ vi.mock('@/integrations/supabase/client', () => {
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 
 vi.mock('@/contexts/AuthContext', () => ({
-  useAuthContext: () => ({ user: { id: 'u1' }, profile: { id: 'u1', full_name: 'Agente Teste', role: 'agent' as const }, loading: false }),
+  useAuthContext: () => ({ user: { id: 'u1' }, profile: { id: 'u1', agent_id: 'ag-1', full_name: 'Agente Teste', role: 'agent' as const }, loading: false }),
 }));
 
 import { useMultiChannelCall } from '../useMultiChannelCall';
 import type { CallChannel } from '../useMultiChannelCall';
+
+describe('limite de chamadas simultaneas do agente (etapa 118)', () => {
+  it('respeita max_concurrent_calls = 1 do agente em vez do 3 do navegador', async () => {
+    limiteDoAgente = 1;
+    const { result } = renderHook(() => useMultiChannelCall());
+    // espera a leitura do agente chegar ao estado
+    await act(async () => { await Promise.resolve(); });
+    expect(result.current.maxCalls).toBe(1);
+
+    await act(async () => {
+      await result.current.initiateCall('phone' as CallChannel, '+5511999999999', 'Teste', { skipComplianceCheck: true });
+    });
+    expect(result.current.activeCalls).toHaveLength(1);
+
+    let segunda = null as unknown;
+    await act(async () => {
+      segunda = await result.current.initiateCall('phone' as CallChannel, '+5511888888888', 'Teste 2', { skipComplianceCheck: true });
+    });
+    // segundo atendimento simultaneo e recusado: o agente so comporta 1
+    expect(segunda).toBeNull();
+    expect(result.current.activeCalls).toHaveLength(1);
+  });
+
+  it('cai no teto de 3 quando o agente nao informa o limite', async () => {
+    limiteDoAgente = undefined;
+    const { result } = renderHook(() => useMultiChannelCall());
+    await act(async () => { await Promise.resolve(); });
+    expect(result.current.maxCalls).toBe(3);
+  });
+
+  it('nao aceita limite acima do teto absoluto', async () => {
+    limiteDoAgente = 99;
+    const { result } = renderHook(() => useMultiChannelCall());
+    await act(async () => { await Promise.resolve(); });
+    expect(result.current.maxCalls).toBe(3);
+  });
+});
 
 describe('useMultiChannelCall', () => {
   let nowCounter = 1_700_000_000_000;
   beforeEach(() => {
     vi.clearAllMocks();
     nowCounter = 1_700_000_000_000;
+    limiteDoAgente = undefined;
     vi.spyOn(Date, 'now').mockImplementation(() => (nowCounter += 1000));
   });
   afterEach(() => {

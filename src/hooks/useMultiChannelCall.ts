@@ -67,6 +67,29 @@ export interface ChannelConfig {
 
 const MAX_SIMULTANEOUS_CALLS = 3;
 
+/**
+ * Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`,
+ * default 1). A constante acima fica como teto absoluto — defesa em profundidade,
+ * nao a regra. Sem agente configurado, vale o teto.
+ */
+function limiteDoAgente(maxDoAgente: number | null | undefined): number {
+  if (typeof maxDoAgente !== 'number' || !Number.isFinite(maxDoAgente)) return MAX_SIMULTANEOUS_CALLS;
+  return Math.min(Math.max(1, Math.trunc(maxDoAgente)), MAX_SIMULTANEOUS_CALLS);
+}
+
+/** Coluna so existe depois da migration 20261129200000: erro de coluna ausente nao derruba a chamada. */
+async function lerLimiteDoAgente(agentId: string | null | undefined): Promise<number> {
+  if (!agentId) return MAX_SIMULTANEOUS_CALLS;
+  const { data, error } = await supabase
+    .from('agents')
+    .select('max_concurrent_calls')
+    .eq('id', agentId)
+    .maybeSingle();
+  if (error) return MAX_SIMULTANEOUS_CALLS;
+  const bruto = (data as { max_concurrent_calls?: number } | null)?.max_concurrent_calls;
+  return limiteDoAgente(bruto);
+}
+
 /** Checagem de compliance (DNC + horario legal) antes de discar. */
 export type PreDialCheck = (
   phone: string,
@@ -115,6 +138,17 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
   const { profile } = useAuthContext();
   const { registerCall, finishCall } = useBitrix();
 
+  // Etapa 118: limite do agente logado, recarregado quando ele troca.
+  const agentId = profile?.agent_id ?? null;
+  const [limiteDeChamadas, setLimiteDeChamadas] = useState(MAX_SIMULTANEOUS_CALLS);
+  useEffect(() => {
+    let vivo = true;
+    lerLimiteDoAgente(agentId).then((limite) => {
+      if (vivo) setLimiteDeChamadas(limite);
+    });
+    return () => { vivo = false; };
+  }, [agentId]);
+
   const { startDurationTimer, stopDurationTimer, startHoldTimer, stopHoldTimer, stopAllTimers } = useCallTimers(setActiveCalls);
   const { transferCall, completeTransfer, cancelTransfer } = useCallTransfer(
     activeCalls, activeCallId, setActiveCalls, setActiveCallId, setActiveChannel, stopDurationTimer, setCallHistory
@@ -128,7 +162,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
     contactName?: string,
     options?: InitiateCallOptions,
   ): Promise<CallSession | null> => {
-    if (activeCalls.length >= MAX_SIMULTANEOUS_CALLS) return null;
+    if (activeCalls.length >= limiteDeChamadas) return null;
 
     // Barreira de compliance no ponto unico por onde a discagem passa. Antes
     // o bloqueio existia so em PhoneDialer, e /calls discava para numero da
@@ -161,7 +195,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
     setActiveCallId(newCall.id);
     setActiveChannel(channel);
     return newCall;
-  }, [activeCalls.length, preDialCheck]);
+  }, [activeCalls.length, preDialCheck, limiteDeChamadas]);
 
   const switchToCall = useCallback((callId: string) => {
     const call = activeCalls.find(c => c.id === callId);
@@ -404,7 +438,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
 
   return {
     activeChannel, currentCall, activeCalls, activeCallId, callHistory, channels, conference,
-    isInCall: activeCalls.length > 0, canAddCall: activeCalls.length < MAX_SIMULTANEOUS_CALLS, maxCalls: MAX_SIMULTANEOUS_CALLS,
+    isInCall: activeCalls.length > 0, canAddCall: activeCalls.length < limiteDeChamadas, maxCalls: limiteDeChamadas,
     setActiveChannel, initiateCall, switchToCall, updateCallStatus, endCall, endAllCalls,
     toggleMute, toggleHold, toggleRecording, addTranscript, configureChannel, getCallById,
     startConference, addToConference, removeFromConference, endConference, getCallsAvailableForConference, toggleConferenceRecording,
