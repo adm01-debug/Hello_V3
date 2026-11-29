@@ -59,8 +59,10 @@
   {
    "arquivo": "scripts/audit-edge-functions.ts",
    "descricao": "* Auditoria estática das Edge Functions.",
-   "linhas": 296,
-   "env": [],
+   "linhas": 326,
+   "env": [
+    "X"
+   ],
    "npm_scripts": [],
    "workflows": [
     "ci.yml"

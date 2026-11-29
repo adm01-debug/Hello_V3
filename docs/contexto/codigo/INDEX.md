@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7f992f2049dc88a31e64ecd475e738ce94695e38` (2026-11-29T00:04:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `022cbf01d89f42b75553da3ac5eda93637e19b1c` (2026-11-29T00:21:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1917 |
 | arquivos_codigo | 1420 |
-| linhas_codigo | 189166 |
+| linhas_codigo | 189197 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -378,13 +378,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10938 nós · 28702 arestas · 892 comunidades · grafo do commit `7f992f20`
+- 10938 nós · 28704 arestas · 892 comunidades · grafo do commit `022cbf01`
 - comunidades maiores: lucide-react (295), vitest (229), client.ts (223), react (204), usePageTitle (173), CallDetailDialog.tsx (172), badge.tsx (156), traceHeaders (155), buildCorsHeaders (151), @tanstack/react-query (117), cn (111), UnifiedSoftphone.tsx (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (203)
+- docs/qa/05-PROGRESSO.md (204)
 - package-lock.json (22)
 - docs/agentes/banco.md (12)
 - src/components/calls/UnifiedSoftphone.tsx (12)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-29 `022cbf0` fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)
 - 2026-11-29 `7f992f2` docs: levantar o que as páginas de marketing prometem e o sistema não faz (#470)
 - 2026-11-29 `77ed28c` fix: recarregar a página quando o chunk some depois de um deploy (etapa 274) (#469)
 - 2026-11-28 `f428fb9` fix: confirmacao nomeando o alvo antes de excluir (etapa 278) (#468)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `629492e` fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)
 - 2026-11-28 `7b5d232` fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)
 - 2026-11-28 `31cd1ea` fix: so repetir chamada ao Bitrix quando a falha e transitoria e a acao e leitura (etapa 215) (#450)
-- 2026-11-28 `15de51e` feat: liga as acoes de triagem da analise de IA (#446)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

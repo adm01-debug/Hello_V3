@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f992f2049dc88a31e64ecd475e738ce94695e38",
+  "sha": "022cbf01d89f42b75553da3ac5eda93637e19b1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 03:16 UTC",
+  "generated_at": "2026-11-29 03:22 UTC",
   "files_total": 1963,
   "code_files": 1751,
-  "code_lines": 213939
+  "code_lines": 213970
  },
  "version": "1.3.2",
- "facts_hash": "51b16c3df7264398",
+ "facts_hash": "b0fc1b7f080263d8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -31112,9 +31112,7 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -34846,7 +34844,7 @@
   {
    "module": "scripts",
    "files": 38,
-   "lines": 10523,
+   "lines": 10553,
    "tables": [
     "a",
     "contacts",
@@ -36013,7 +36011,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 25106,
+   "lines": 25107,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -40465,6 +40463,9 @@
    ]
   },
   "external": {
+   "https://...": [
+    "scripts/audit-edge-functions.ts"
+   ],
    "https://api.ipify.org": [
     "src/pages/Login.tsx"
    ],
@@ -40481,9 +40482,6 @@
     "src/hooks/useDeviceDetection.ts",
     "src/hooks/useSessionManager.ts",
     "src/pages/Login.tsx"
-   ],
-   "https://openrouter.ai": [
-    "supabase/functions/analyze-live-utterance/index.ts"
    ]
   },
   "dynamic_from": [
@@ -93828,10 +93826,14 @@
   },
   "scripts/audit-edge-functions.ts": {
    "path": "scripts/audit-edge-functions.ts",
-   "lines": 296,
+   "lines": 326,
+   "external_urls": [
+    "https://..."
+   ],
    "rule_comments": [
     "R3 — service_role sem validação do chamador. Webhooks e crons são legítimos:",
     "em tempo constante ja e validacao de chamador; sem isto o guard acusa edges",
+    "// Etapa 283: a regra contava TODO fetch, inclusive os de destino constante",
     "o caso intencional; esta regra NAO entra no baseline de propósito (warn silenciado",
     "R11 — `fetch` de saída sem prazo. As etapas 208-211 zeraram o conjunto; esta",
     "regra existe para a próxima edge não nascer sem prazo (o provedor fora do ar",
@@ -122248,7 +122250,7 @@
   },
   "supabase/functions/analyze-live-utterance/index.ts": {
    "path": "supabase/functions/analyze-live-utterance/index.ts",
-   "lines": 224,
+   "lines": 225,
    "tables": [
     {
      "table": "compliance_rules",
@@ -122288,9 +122290,6 @@
    },
    "rpc": [
     "check_rate_limit"
-   ],
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
    ],
    "env": [
     "OPENROUTER_API_KEY",
@@ -130406,10 +130405,22 @@
   }
  },
  "git": {
-  "sha": "7f992f2049dc88a31e64ecd475e738ce94695e38",
+  "sha": "022cbf01d89f42b75553da3ac5eda93637e19b1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "022cbf0",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/audit-edge-baseline.json",
+     "scripts/audit-edge-functions.ts",
+     "supabase/functions/analyze-live-utterance/index.ts"
+    ]
+   },
    {
     "sha": "7f992f2",
     "date": "2026-11-29",
@@ -130831,25 +130842,28 @@
      "supabase/functions/rls-audit/index.ts",
      "supabase/functions/voip-failover-notifier/index.ts"
     ]
-   },
-   {
-    "sha": "dacbc54",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "infra: cabecalhos de seguranca no deploy da Vercel (etapa 025) (#425)",
-    "files": [
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    25
+    26
    ],
    [
     "docs/agentes/banco.md",
     3
+   ],
+   [
+    "scripts/audit-edge-baseline.json",
+    2
+   ],
+   [
+    "scripts/audit-edge-functions.ts",
+    2
+   ],
+   [
+    "supabase/functions/analyze-live-utterance/index.ts",
+    2
    ],
    [
     "supabase/functions/check-queue-metrics/index.ts",
@@ -130909,18 +130923,6 @@
    ],
    [
     "src/pages/CallFlowDesigner.tsx",
-    1
-   ],
-   [
-    "src/pages/Voicemail.tsx",
-    1
-   ],
-   [
-    "src/components/admin/extensions/ExtensionStatusBadge.tsx",
-    1
-   ],
-   [
-    "src/components/calls/UnifiedSoftphone.tsx",
     1
    ]
   ]

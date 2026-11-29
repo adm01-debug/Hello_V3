@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f992f2049dc88a31e64ecd475e738ce94695e38",
+  "commit": "022cbf01d89f42b75553da3ac5eda93637e19b1c",
   "branch": "main",
-  "data_commit": "2026-11-29T00:04:28-03:00",
+  "data_commit": "2026-11-29T00:21:04-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "022cbf0",
+    "data": "2026-11-29",
+    "assunto": "fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)"
+   },
    {
     "sha": "7f992f2",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "db3eef4",
     "data": "2026-11-28",
     "assunto": "chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)"
-   },
-   {
-    "sha": "5203559",
-    "data": "2026-11-28",
-    "assunto": "chore: gate permanente dos triggers do tempo de espera (etapa 069) (#436)"
    }
   ],
   "arquivos_mudados_7d": 2009,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 203
+    "mudancas": 204
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 203
+    "mudancas": 204
    },
    {
     "arquivo": "package-lock.json",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "arquivo": "src/hooks/useCadences.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/CommandPalette.tsx",
+    "arquivo": "src/hooks/useContacts.ts",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1917,
   "arquivos_codigo": 1420,
-  "linhas_codigo": 189166,
+  "linhas_codigo": 189197,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -384,7 +384,7 @@
   },
   "scripts/audit-edge-functions.ts": {
    "arquivos": 1,
-   "linhas": 296
+   "linhas": 326
   },
   "scripts/check-audit-baseline.mjs": {
    "arquivos": 1,
@@ -528,7 +528,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 25106
+   "linhas": 25107
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -654,7 +654,7 @@
   "console_log": 203,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 5,
+  "todos": 6,
   "arquivos_acima_500_linhas": 7
  },
  "todos": [
@@ -669,6 +669,12 @@
    "linha": 222,
    "tipo": "TODO",
    "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(l); return m ? { linha: i + 1, tipo: m[1], texto: m[2]"
+  },
+  {
+   "arquivo": "scripts/audit-edge-functions.ts",
+   "linha": 200,
+   "tipo": "TODO",
+   "texto": "fetch, inclusive os de destino constante"
   },
   {
    "arquivo": "src/hooks/__tests__/useGamification.coverage.test.tsx",

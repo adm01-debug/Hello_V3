@@ -146,7 +146,7 @@
    "nome": "analyze-live-utterance",
    "entrada": "supabase/functions/analyze-live-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 224,
+   "linhas": 225,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -173,6 +173,7 @@
    "usa_shared": [
     "cors.ts",
     "rate-limit.ts",
+    "resilience.ts",
     "validate.ts"
    ],
    "chamada_pelo_front": [

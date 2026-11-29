@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)",
    "docs: levantar o que as páginas de marketing prometem e o sistema não faz (#470)",
    "fix: recarregar a página quando o chunk some depois de um deploy (etapa 274) (#469)",
    "fix: confirmacao nomeando o alvo antes de excluir (etapa 278) (#468)",
-   "fix: um so texto por status de agente (etapa 276) (#466)",
-   "feat: tela de acesso negado que diz o que fazer (etapa 279) (#464)"
+   "fix: um so texto por status de agente (etapa 276) (#466)"
   ]
  },
  "pr_template": null,

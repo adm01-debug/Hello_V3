@@ -1,17 +1,17 @@
 # Graph Report - Hello_V3  (2026-11-29)
 
 ## Corpus Check
-- 1946 files · ~1,146,360 words
+- 1946 files · ~1,146,567 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 4, .lock 3, .example 1)
 
 ## Summary
-- 10938 nodes · 28702 edges · 892 communities (518 shown, 374 thin omitted)
+- 10938 nodes · 28704 edges · 892 communities (518 shown, 374 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1910 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7f992f20`
+- Built from commit: `022cbf01`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -797,7 +797,7 @@ Cohesion: 0.03
 Nodes (97): Componentes UI, ADR-025 — Onda 10: Diagnóstico de Rede & VoIP, Arquivos, Consequências, Contexto, Decisão, Decisão, Type Safety (+89 more)
 
 ### Community 13 - "validate.ts"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (53): A-129 — 37 das 94 edges usam o corpo do request sem nenhuma validação, AssistSignal, Segment, talkRatioStatus, handler(), KbRecord, recordKb(), BlockedIpData (+45 more)
 
 ### Community 14 - "dependencies"
