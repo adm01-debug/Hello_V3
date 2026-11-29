@@ -188,7 +188,7 @@ export function useSendMessage() {
       // Postgrest devolve 0 linhas com `error: null`, e o envio pareceria ok.
       const { data: updatedConversation, error: updateError } = await supabase
         .from('conversations')
-        .update(updates)
+        .update(updates as never)
         .eq('id', params.conversationId)
         .select('id');
       if (updateError) {

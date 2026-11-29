@@ -69,7 +69,7 @@ export function useCrmFieldSuggestions(callSessionId?: string) {
         if (allowed.includes(field)) {
           const { error: contactErr } = await supabase
             .from('contacts')
-            .update({ [field]: value })
+            .update({ [field]: value } as never)
             .eq('id', contactId);
           if (contactErr) throw contactErr;
         }
