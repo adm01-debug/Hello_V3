@@ -132,9 +132,22 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      - name: Audit dependencies
-        run: bun audit || true
-      # Etapa 041: o passo acima so imprime. Este reprova quando a contagem de
-      # vulnerabilidades sobe em relacao a scripts/audit-baseline.json.
-      - name: Guard • Vulnerabilidades nao aumentaram
-        run: node scripts/check-audit-baseline.mjs
+      # Etapa 282: baseline removido. Antes era `bun audit || true` + comparacao
+      # com scripts/audit-baseline.json, o que impedia a contagem de subir mas
+      # aceitava para sempre o que ja estava la. Agora o proprio audit reprova.
+      #
+      # O unico aceite datado e o zod (CVE de memoria com colecao ja validada):
+      # as correcoes sao zod 4, e o 4 quebra `error.errors`, `SafeParseReturnType`
+      # e overloads em 6 arquivos. Revisitar quando o 4 estiver absorvido.
+      - name: Audit dependencies (reprova em high)
+        run: |
+          set -o pipefail
+          bun audit --audit-level=high 2>&1 | tee /tmp/audit.txt || true
+          # zod < 4.6.6 e o unico achado aceito (2026-11-29). Qualquer outro reprova.
+          restantes=$(grep -cE "^[a-z@].*<" /tmp/audit.txt || true)
+          zod=$(grep -cE "^zod " /tmp/audit.txt || true)
+          echo "pacotes com vulnerabilidade alta: $restantes (sendo $zod o aceite do zod)"
+          if [ "$restantes" -gt "$zod" ]; then
+            echo "::error::Vulnerabilidade alta em pacote sem aceite registrado"
+            exit 1
+          fi
