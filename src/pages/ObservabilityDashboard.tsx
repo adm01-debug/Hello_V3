@@ -83,9 +83,9 @@ export default function ObservabilityDashboard() {
         </div>
         <div className="flex gap-2">
           <Badge variant="outline" className={
-            overallStatus === 'healthy' ? 'border-green-500 text-green-600' :
-              overallStatus === 'degraded' ? 'border-yellow-500 text-yellow-600' :
-                'border-red-500 text-red-600'
+            overallStatus === 'healthy' ? 'border-green-500 text-green-600 dark:text-green-400' :
+              overallStatus === 'degraded' ? 'border-yellow-500 text-yellow-600 dark:text-yellow-400' :
+                'border-red-500 text-red-600 dark:text-red-400'
           }>
             {statusIcons[overallStatus]}
             <span className="ml-1 capitalize">{overallStatus}</span>

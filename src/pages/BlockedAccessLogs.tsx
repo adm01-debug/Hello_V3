@@ -117,7 +117,7 @@ const BlockedAccessLogs = () => {
                 <PieChart>
                   <Pie data={countryStats} cx="50%" cy="50%" labelLine={false}
                     label={({ country, percent }: { country?: string; percent?: number }) => `${country} (${((percent ?? 0) * 100).toFixed(0)}%)`}
-                    outerRadius={100} fill="#8884d8" dataKey="count" nameKey="country">
+                    outerRadius={100} fill="hsl(var(--chart-1))" dataKey="count" nameKey="country">
                     {countryStats.map((_, index) => (<Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />))}
                   </Pie>
                   <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px' }} />

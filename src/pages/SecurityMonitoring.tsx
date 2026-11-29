@@ -218,7 +218,7 @@ function LoginAttemptsPanel() {
                 {attempts.map(a => (
                   <TableRow key={a.id} className={!a.success ? 'bg-destructive/5' : ''}>
                     <TableCell className="font-mono text-sm">{a.email}</TableCell>
-                    <TableCell>{a.success ? <Badge className="bg-emerald-500/15 text-emerald-600 gap-1"><CheckCircle2 className="h-3 w-3" />Sucesso</Badge> : <Badge variant="destructive" className="gap-1"><XCircle className="h-3 w-3" />Falha</Badge>}</TableCell>
+                    <TableCell>{a.success ? <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 gap-1"><CheckCircle2 className="h-3 w-3" />Sucesso</Badge> : <Badge variant="destructive" className="gap-1"><XCircle className="h-3 w-3" />Falha</Badge>}</TableCell>
                     <TableCell className="font-mono text-xs text-muted-foreground">{a.ip_address || '—'}</TableCell>
                     <TableCell className="text-xs text-muted-foreground max-w-[200px] truncate">{a.user_agent || '—'}</TableCell>
                     <TableCell className="text-sm text-muted-foreground">{safeFormatDatePtBR(a.created_at, "dd/MM/yyyy HH:mm:ss")}</TableCell>

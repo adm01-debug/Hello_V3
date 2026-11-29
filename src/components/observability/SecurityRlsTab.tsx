@@ -80,7 +80,7 @@ export function SecurityRlsTab({ rlsStatus, loading, search, onSearchChange }: P
                   </TableCell>
                   <TableCell>
                     {row.rls_enabled ? (
-                      <Badge variant="outline" className="text-emerald-600 border-emerald-200 bg-emerald-50">Protegido</Badge>
+                      <Badge variant="outline" className="text-emerald-600 dark:text-emerald-400 border-emerald-200 bg-emerald-50">Protegido</Badge>
                     ) : (
                       <Badge variant="outline" className="text-destructive border-destructive/20 bg-destructive/5">ALTO RISCO</Badge>
                     )}

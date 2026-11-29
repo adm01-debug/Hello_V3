@@ -271,7 +271,7 @@ export default function QRProvisioning() {
               <CardContent className="flex flex-col items-center justify-center space-y-6">
                 {generated && isValid ? (
                   <>
-                    <div id="qr-code-svg" className="rounded-2xl border-4 border-primary/20 bg-white p-6">
+                    <div id="qr-code-svg" className="rounded-2xl border-4 border-primary/20 bg-white p-6 dark:bg-muted">
                       <QRCodeSVG
                         value={provisioningData}
                         size={240}

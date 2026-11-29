@@ -60,7 +60,7 @@ export function WeeklyRanking() {
   const getRankIcon = (index: number) => {
     if (index === 0) return <Trophy className="h-5 w-5 text-warning" />;
     if (index === 1) return <Medal className="h-5 w-5 text-gray-400" />;
-    if (index === 2) return <Award className="h-5 w-5 text-amber-600" />;
+    if (index === 2) return <Award className="h-5 w-5 text-amber-600 dark:text-amber-400" />;
     return <span className="text-sm font-bold text-muted-foreground">{index + 1}º</span>;
   };
 
