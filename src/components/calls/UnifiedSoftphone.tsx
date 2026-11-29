@@ -10,6 +10,7 @@ import { SipConnectionStatus } from './SipConnectionStatus';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { rotuloStatusAgente } from '@/lib/blf';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { type CallSession } from '@/hooks/useMultiChannelCall';
@@ -263,9 +264,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
                         currentAgent.status === 'busy' ? "bg-destructive" :
                         currentAgent.status === 'away' ? "bg-warning" : "bg-muted-foreground"
                       )} />
-                      {currentAgent.name} ({currentAgent.status === 'available' ? 'Disponível' :
-                        currentAgent.status === 'busy' ? 'Ocupado' :
-                        currentAgent.status === 'away' ? 'Ausente' : 'Offline'})
+                      {currentAgent.name} ({rotuloStatusAgente(currentAgent.status)})
                     </>
                   ) : channels.find(ch => ch.id === activeChannel)?.description}
                 </CardDescription>
