@@ -59,12 +59,17 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe.
 - `pgxfvjmuubtbowutlide` e `doufsxqlfjyuvxuezpln` — bancos de **outros sistemas**, alcançáveis pelos MCPs
   desta sessão. Nunca aplicar migration neles a partir deste repo.
 
-### 🔴 Chave `service_role` de produção versionada
+### ✅ Chave `service_role` de produção — **removida do versionamento**
 
-Sete scripts contêm um JWT com `role=service_role` e `ref=cfmlmcdyjuotqobjapng` (decodificado do payload,
-verificado nesta sessão): `scripts/check-data.mjs`, `scripts/test-api-direct.mjs`,
-`scripts/test-auth-flow.mjs`, `scripts/test-authenticated-queries.mjs`, `scripts/test-call-volume-rpc.mjs`,
-`scripts/test-dashboard-rpcs.mjs`, `scripts/test-validate-ip.mjs`. Oito scripts usam
+**Estado medido em 29/11/2026 (etapa 288):** nenhum script carrega mais um JWT `service_role` de produção.
+O `grep` por `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9` em `scripts/` acha apenas **fixtures dos próprios
+detectores** (`scripts/ai-context/cenarios.mjs:120` e `scripts/audit-edge-functions.ts:127`), que usam um
+payload fictício (`"sub":"1234567890"`) para testar a detecção.
+
+Histórico (mantido porque a revogação continua válida): sete scripts — `check-data.mjs`,
+`test-api-direct.mjs`, `test-auth-flow.mjs`, `test-authenticated-queries.mjs`, `test-call-volume-rpc.mjs`,
+`test-dashboard-rpcs.mjs`, `test-validate-ip.mjs` — carregavam um JWT com `role=service_role` e
+`ref=cfmlmcdyjuotqobjapng`.
 `rejectUnauthorized: false`.
 
 - Essa chave **ignora toda a RLS**. Está no histórico do Git: apagar o arquivo **não** revoga a chave —

@@ -34,9 +34,9 @@ Ler quando precisar saber onde fica algo antes de buscar por texto.
 | `supabase/.temp/` | **8 arquivos versionados** com `project-ref`, `organization_id`, **`pooler-url`** (host, porta e usuário do pooler) e versões exatas de GoTrue/Postgres/Storage/REST. Fingerprinting; não acrescente nada aqui |
 | `tests/e2e/` | **os únicos specs que um runner alcança** (`playwright.config.ts:4`): `auth`, `workflow`, `performance`, `webhook-audit-ndjson`, + `helpers/adminSession.ts` |
 | `e2e/` | 7 specs (`calls`, `dashboard`, `extensions-management`, `login`, `observability`, `security-lockout`, `sip-flow`, 330 linhas) **sem runner nenhum** — `testDir` não aponta para cá |
-| `scripts/` | 19 arquivos flat. **Só 2 são usados** (o CI chama `codemod-safe-number.mjs` e `guard-edge-numeric.mjs`); os outros 17 são órfãos e 7 carregam JWT `service_role` de produção |
+| `scripts/` | 19 arquivos flat. **Só 2 são usados** (o CI chama `codemod-safe-number.mjs` e `guard-edge-numeric.mjs`); os outros 17 são órfãos. **Nenhum carrega JWT `service_role`** (medido 29/11/2026, etapa 288 — o que o grep acha são fixtures dos detectores) |
 | `scripts/ci/` | guardas do CI mantidos à mão: `check-claude-md-integrity.mjs` (vigia `AGENTS.md` + `docs/agentes/`) |
-| `coverage/` + `covout/` | **466 arquivos versionados** (23% dos 2.016 rastreados) — saída de build do Istanbul/v8, com o código-fonte duplicado dentro de HTML. Ruído em todo `git grep`: ao buscar por texto, exclua as duas pastas |
+| `coverage/` + `covout/` | **0 arquivos versionados** (medido 29/11/2026: `git ls-files coverage covout` vazio — os dois estão no `.gitignore`). Excluí-las do `git grep` não custa nada e continua sendo boa prática |
 | ~~`i18n.json`~~ + ~~`public/locales/`~~ | **Removidos na etapa 269.** Declaravam 3 locales sem nenhum consumidor (nem lib de i18n no `package.json`) e a interface é hardcoded em pt-BR. Localização da interface **não existe** — ver ADR-016. A tradução de conversas (`useLiveTranslation`, `TranslationCenter`, edge `translate-utterance`) é outra feature e continua |
 
 ## Automações
@@ -60,8 +60,9 @@ instala mais pacotes que `bun install` em ambiente sem credencial da Lovable.
 - testes unitários só do que tocou: `npx vitest run <caminho>`; suíte inteira `npx vitest run`.
   Cobertura mede **só `src/lib/**` e `src/hooks/**`** (`vitest.config.ts:21`) com thresholds 75/75/70/75 —
   os 473 arquivos de `components/` + `pages/` ficam fora da métrica.
-- E2E: `bunx playwright test`. **Hoje não sobe:** `playwright.config.ts:11,23` espera `localhost:5173` e
-  `vite.config.ts:14` serve em **8080**.
+- E2E: `bunx playwright test`. **Roda e passa no CI** (medido 29/11/2026, etapa 288): `playwright.config.ts:11,21-23`
+  sobe `vite preview --port 5173` e usa `baseURL` na **mesma** 5173 — sem conflito. A 8080 é do `bun run dev`,
+  que aponta para produção e não é usada pelo E2E.
 - edges: `deno test -A supabase/functions/` (sem `deno.json`, imports resolvem por URL remota).
 - guards do CI antes da PR: `node scripts/ci/check-claude-md-integrity.mjs`,
   `node scripts/codemod-safe-number.mjs --check`, `node scripts/guard-edge-numeric.mjs --check`.
