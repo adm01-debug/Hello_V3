@@ -171,5 +171,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.voip_trunks](tables/public/voip_trunks.md) | table | sim | 5 | 24 | não |  |
 | [public.webauthn_challenges](tables/public/webauthn_challenges.md) | table | sim | 5 | 6 | não |  |
 | [public.webhook_flush_metrics](tables/public/webhook_flush_metrics.md) | table | sim | 2 | 10 | não |  |
+| [public.webhook_inbox](tables/public/webhook_inbox.md) | table | sim | 0 | 12 | não | Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa. |
 | [public.webhook_secrets](tables/public/webhook_secrets.md) | table | sim | 1 | 5 | não |  |
 | [public.whisper_messages](tables/public/whisper_messages.md) | table | sim | 4 | 7 | não |  |

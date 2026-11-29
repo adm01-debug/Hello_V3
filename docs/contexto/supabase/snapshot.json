@@ -23874,6 +23874,162 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "webhook_inbox",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "text"
+      },
+      {
+        "comment": "Id do evento no provedor de origem. Junto com provider forma a chave de idempotencia.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event_type",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "payload",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'received'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "attempts",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_error",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "received_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "processed_at",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "webhook_secrets",
         "type": "uuid"
       },
@@ -32288,6 +32444,58 @@
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
+        "name": "webhook_inbox_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "provider",
+          "event_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (provider, event_id)",
+        "name": "webhook_inbox_provider_event_unique",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['received'::text, 'queued'::text, 'processed'::text, 'failed'::text, 'ignored'::text]))",
+        "name": "webhook_inbox_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "webhook_inbox",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
         "name": "webhook_secrets_pkey",
         "on_delete": null,
         "on_update": null,
@@ -32435,6 +32643,15 @@
           "jobid": 80,
           "jobname": "cron-watchdog-hourly",
           "schedule": "5 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": " SELECT public.purge_webhook_inbox(30); ",
+          "database": "postgres",
+          "jobid": 83,
+          "jobname": "purge-webhook-inbox",
+          "schedule": "20 4 * * *",
           "username": "postgres"
         }
       ]
@@ -36116,6 +36333,38 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_dias integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "83:purge-webhook-inbox"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4b8ea3c3bbdb24ca",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "purge_webhook_inbox",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [],
@@ -37359,6 +37608,68 @@
         "returns": "void",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_provider text, p_event_id text, p_event_type text, p_payload jsonb, p_crm_action text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Recebe um evento de webhook de forma idempotente (etapa 226). created=false no reenvio. Com p_crm_action, enfileira em crm_sync_queue na mesma transacao.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d2c4fe8c28b1f785",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "webhook_inbox_receive",
+        "owner": "postgres",
+        "returns": "TABLE(inbox_id uuid, created boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.webhook_inbox.webhook_inbox_touch"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4f1ef9ef88ccb664",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "webhook_inbox_touch",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       }
@@ -40666,6 +40977,12 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "webhook_flush_metrics"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "webhook_inbox"
         },
         {
           "grantee": "anon",
@@ -48510,6 +48827,64 @@
       },
       {
         "columns": [
+          "received_at"
+        ],
+        "definition": "CREATE INDEX idx_webhook_inbox_received_at ON public.webhook_inbox USING btree (received_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_webhook_inbox_received_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "webhook_inbox"
+      },
+      {
+        "columns": [
+          "status",
+          "received_at"
+        ],
+        "definition": "CREATE INDEX idx_webhook_inbox_status_received ON public.webhook_inbox USING btree (status, received_at) WHERE (status = ANY (ARRAY['received'::text, 'failed'::text]))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_webhook_inbox_status_received",
+        "predicate": "(status = ANY (ARRAY['received'::text, 'failed'::text]))",
+        "schema": "public",
+        "table": "webhook_inbox"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX webhook_inbox_pkey ON public.webhook_inbox USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "webhook_inbox_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "webhook_inbox"
+      },
+      {
+        "columns": [
+          "provider",
+          "event_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX webhook_inbox_provider_event_unique ON public.webhook_inbox USING btree (provider, event_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "webhook_inbox_provider_event_unique",
+        "predicate": null,
+        "schema": "public",
+        "table": "webhook_inbox"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX webhook_secrets_pkey ON public.webhook_secrets USING btree (id)",
@@ -48588,6 +48963,12 @@
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.schema_migrations",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.webhook_inbox",
         "severity": "MÉDIA"
       },
       {
@@ -58771,6 +59152,21 @@
         "schema": "public"
       },
       {
+        "comment": "Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "webhook_inbox",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -60033,6 +60429,17 @@
         "status": "enabled",
         "table": "webhook_flush_metrics",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER webhook_inbox_touch BEFORE UPDATE ON webhook_inbox FOR EACH ROW EXECUTE FUNCTION webhook_inbox_touch()",
+        "events": "UPDATE",
+        "function": "public.webhook_inbox_touch",
+        "level": "ROW",
+        "name": "webhook_inbox_touch",
+        "schema": "public",
+        "status": "enabled",
+        "table": "webhook_inbox",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER enforce_bucket_name_length_trigger BEFORE INSERT OR UPDATE OF name ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.enforce_bucket_name_length()",

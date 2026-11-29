@@ -546,6 +546,10 @@ Uso e tamanho em `stats.md`.
 | public.webhook_flush_metrics | idx_webhook_flush_metrics_endpoint_hash_created_at | btree | endpoint_hash, created_at | não | sim | `(endpoint_hash IS NOT NULL)` |
 | public.webhook_flush_metrics | idx_webhook_flush_metrics_user_id | btree | user_id | não | sim |  |
 | public.webhook_flush_metrics | webhook_flush_metrics_pkey | btree | id | sim | sim |  |
+| public.webhook_inbox | idx_webhook_inbox_received_at | btree | received_at | não | sim |  |
+| public.webhook_inbox | idx_webhook_inbox_status_received | btree | status, received_at | não | sim | `(status = ANY (ARRAY['received'::text, 'failed'::text]))` |
+| public.webhook_inbox | webhook_inbox_pkey | btree | id | sim | sim |  |
+| public.webhook_inbox | webhook_inbox_provider_event_unique | btree | provider, event_id | sim | sim |  |
 | public.webhook_secrets | webhook_secrets_pkey | btree | id | sim | sim |  |
 | public.webhook_secrets | webhook_secrets_provider_key | btree | provider | sim | sim |  |
 | public.whisper_messages | idx_whisper_messages_call_session_id | btree | call_session_id | não | sim |  |

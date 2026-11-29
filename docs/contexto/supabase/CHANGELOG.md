@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 02:19 UTC
+
+- **colunas** adicionado (12): `public.webhook_inbox.attempts`, `public.webhook_inbox.created_at`, `public.webhook_inbox.event_id`, `public.webhook_inbox.event_type`, `public.webhook_inbox.id`, `public.webhook_inbox.last_error`, `public.webhook_inbox.payload`, `public.webhook_inbox.processed_at`, `public.webhook_inbox.provider`, `public.webhook_inbox.received_at`, `public.webhook_inbox.status`, `public.webhook_inbox.updated_at`
+- **constraints** adicionado (3): `public.webhook_inbox.webhook_inbox_pkey`, `public.webhook_inbox.webhook_inbox_provider_event_unique`, `public.webhook_inbox.webhook_inbox_status_check`
+- **cron jobs** adicionado (1): `83:purge-webhook-inbox`
+- **functions** adicionado (3): `public.purge_webhook_inbox(p_dias integer)`, `public.webhook_inbox_receive(p_provider text, p_event_id text, p_event_type text, p_payload jsonb, p_crm_action text)`, `public.webhook_inbox_touch()`
+- **grants** adicionado (1): `public.webhook_inbox:service_role`
+- **indexes** adicionado (4): `public.idx_webhook_inbox_received_at`, `public.idx_webhook_inbox_status_received`, `public.webhook_inbox_pkey`, `public.webhook_inbox_provider_event_unique`
+- **lints** adicionado (1): `rls_no_policies:public.webhook_inbox`
+- **tabelas** adicionado (1): `public.webhook_inbox`
+- **triggers** adicionado (1): `public.webhook_inbox.webhook_inbox_touch`
+
 ## 2026-11-29 01:15 UTC
 
 - **cron jobs** adicionado (1): `80:cron-watchdog-hourly`
