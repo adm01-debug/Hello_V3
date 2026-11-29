@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: latest
 
@@ -45,6 +45,12 @@ jobs:
 
       - name: Guard • .env.example reflete o código
         run: node scripts/ci/check-env-example.mjs
+
+      # O timestamp do nome e a chave de versao no ledger do CLI: duplicado
+      # aplica so um dos dois sem erro; timestamp no futuro aplica fora de
+      # ordem. Nenhum dos dois casos aparece em log nenhum.
+      - name: Guard • Timestamps de migration
+        run: node scripts/ci/check-migrations.mjs
 
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
@@ -85,6 +91,10 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.x
+
       # O download de dependencia remota do Deno estava derrubando o job sem
       # nenhuma mudanca de codigo: um cache intermediario do esm.sh servia
       # outro hash (d55f6734 em vez do a92d005e do deno.lock) e o Deno abortava
@@ -96,9 +106,6 @@ jobs:
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           shopt -s nullglob
           # Todos os .ts de supabase/functions/, inclusive __tests__ e *.test.ts:
           # os testes importam deno.land/std por caminho proprio, entao aquecer
@@ -126,21 +133,19 @@ jobs:
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           deno test -A --cached-only supabase/functions/
 
       # `deno test` nao faz typecheck. Sem este passo, erro de tipo em edge
       # function (ex.: propriedade inexistente em opcao de retry) passa o CI
       # e so quebra em producao.
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.x
+
       - name: Edge Function Type-check (Deno)
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           shopt -s nullglob
           : > /tmp/files.txt
           for f in supabase/functions/*/index.ts supabase/functions/_shared/*.ts; do
@@ -173,7 +178,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: latest
       - name: Audit dependencies
