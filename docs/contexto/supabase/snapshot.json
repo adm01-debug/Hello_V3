@@ -36349,8 +36349,13 @@
       {
         "args": "p_dias integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261129240000_webhook_inbox.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "83:purge-webhook-inbox"
           ],
@@ -37648,8 +37653,13 @@
       {
         "args": "p_provider text, p_event_id text, p_event_type text, p_payload jsonb, p_crm_action text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/webhook-handler/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37678,8 +37688,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261129240000_webhook_inbox.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [

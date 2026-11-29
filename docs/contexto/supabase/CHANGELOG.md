@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 13:11 UTC
+
+- **functions** alterado (3): `public.purge_webhook_inbox(p_dias integer)`, `public.webhook_inbox_receive(p_provider text, p_event_id text, p_event_type text, p_payload jsonb, p_crm_action text)`, `public.webhook_inbox_touch()`
+
 ## 2026-11-29 11:11 UTC
 
 - **functions** alterado (8): `public.assert_voip_trunk_admin()`, `public.check_cron_health()`, `public.check_queue_health()`, `public.get_call_volume_stats()`, `public.queue_health_rows()`, `public.voip_trunk_secret_delete(p_nome text)`, `public.voip_trunk_secret_read(p_nome text)`, `public.voip_trunk_secret_upsert(p_nome text, p_valor text, p_descricao text)`
