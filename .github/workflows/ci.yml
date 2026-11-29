@@ -110,7 +110,13 @@ jobs:
             # repetia a resolucao do mesmo grafo 227 vezes e, quando um
             # resolve dependencia pesada (esm.sh do supabase-js), o runner
             # estourava o tempo e o passo abortava sem dizer o motivo.
-            if deno cache "${alvos[@]}" >/tmp/deno-cache.log 2>&1; then
+            # --no-lock: o deno.lock versionado congelou o hash do esm.sh no dia
+            # em que foi gerado. O CDN recompila os .mjs de tempos em tempos e
+            # o hash muda sem o pacote mudar de versao, entao o lock vira uma
+            # bomba-relogio (quebrava aqui com d55f6734 x a92d005e). Para o
+            # warm-up o lock nao serve de nada: o que importa e ter o grafo em
+            # cache para os testes rodarem com --cached-only logo depois.
+            if deno cache --no-lock "${alvos[@]}" >/tmp/deno-cache.log 2>&1; then
               ok=1
             else
               ok=0
