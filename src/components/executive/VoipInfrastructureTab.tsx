@@ -17,8 +17,8 @@ export function VoipInfrastructureTab() {
 
   const getStatusBadge = (status: string | undefined) => {
     switch (status) {
-      case 'healthy': return <Badge variant="default" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">Saudável</Badge>;
-      case 'degraded': return <Badge variant="outline" className="text-amber-600 border-amber-500/20 bg-amber-500/5">Degradado</Badge>;
+      case 'healthy': return <Badge variant="default" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">Saudável</Badge>;
+      case 'degraded': return <Badge variant="outline" className="text-amber-600 dark:text-amber-400 border-amber-500/20 bg-amber-500/5">Degradado</Badge>;
       case 'offline': return <Badge variant="destructive">Offline</Badge>;
       default: return <Badge variant="secondary">Desconhecido</Badge>;
     }
@@ -123,7 +123,7 @@ export function VoipInfrastructureTab() {
                   </TableCell>
                   <TableCell>
                     {(trunk.failover_count || 0) > 0 ? (
-                      <Badge variant="secondary" className="bg-amber-100 text-amber-700 hover:bg-amber-100">
+                      <Badge variant="secondary" className="bg-amber-100 text-amber-700 dark:text-amber-400 hover:bg-amber-100">
                         {trunk.failover_count}
                       </Badge>
                     ) : '0'}

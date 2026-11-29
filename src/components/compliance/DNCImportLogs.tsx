@@ -8,7 +8,7 @@ import { Upload, CheckCircle2, XCircle, Clock, FileText, AlertTriangle } from 'l
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 
 const statusConfig: Record<string, { label: string; icon: React.ElementType; className: string }> = {
-  completed: { label: 'Concluída', icon: CheckCircle2, className: 'bg-emerald-500/15 text-emerald-600' },
+  completed: { label: 'Concluída', icon: CheckCircle2, className: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
   failed: { label: 'Falha', icon: XCircle, className: 'bg-destructive/15 text-destructive' },
   processing: { label: 'Processando', icon: Clock, className: 'bg-warning/15 text-warning' },
   pending: { label: 'Pendente', icon: Clock, className: 'bg-muted text-muted-foreground' },
@@ -69,7 +69,7 @@ export function DNCImportLogs() {
                         </Badge>
                       </TableCell>
                       <TableCell className="font-medium">{log.total_records}</TableCell>
-                      <TableCell className="text-emerald-600 font-medium">{log.imported_records}</TableCell>
+                      <TableCell className="text-emerald-600 dark:text-emerald-400 font-medium">{log.imported_records}</TableCell>
                       <TableCell className="text-warning font-medium">{log.duplicate_records}</TableCell>
                       <TableCell>
                         {log.failed_records > 0 ? (

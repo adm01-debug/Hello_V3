@@ -22,7 +22,7 @@ function pipelineDeltaBadge(delta: number) {
   const tone = pipelineTrendDeltaTone(delta);
   const Icon = tone === "up" ? TrendingUp : tone === "down" ? TrendingDown : Minus;
   const className =
-    tone === "up" ? "text-green-600" : tone === "down" ? "text-red-600" : "text-muted-foreground";
+    tone === "up" ? "text-green-600 dark:text-green-400" : tone === "down" ? "text-red-600 dark:text-red-400" : "text-muted-foreground";
   return (
     <span className={`flex items-center gap-1 text-sm font-medium ${className}`}>
       <Icon className="h-4 w-4" />
