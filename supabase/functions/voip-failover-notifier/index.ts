@@ -17,9 +17,9 @@ export const handler = async (req: Request): Promise<Response> => {
 
     // Endpoint interno: usa service_role e grava notificacao para terceiros.
     // Sem esta checagem qualquer anonimo poderia injetar notificacoes nos agentes.
-    // Aceita duas provas: o token dedicado VOIP_FAILOVER_CRON_TOKEN (comparacao em
+    // Aceita duas provas: o token dedicado FAILOVER_NOTIFY_TOKEN (comparacao em
     // tempo constante) ou o service_role como bearer (uso legado do cron).
-    const porToken = await requireCronToken(req, "VOIP_FAILOVER_CRON_TOKEN");
+    const porToken = await requireCronToken(req, "FAILOVER_NOTIFY_TOKEN");
     if (porToken !== true) {
       const expected = `Bearer ${supabaseKey}`;
       if (authHeader !== expected) {
