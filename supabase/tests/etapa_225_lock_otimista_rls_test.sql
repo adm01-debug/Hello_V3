@@ -117,7 +117,7 @@ BEGIN
   END IF;
 
   -- (5) o trigger usa dblink com role de privilegio minimo, nao service_role
-  SELECT count(*) INTO v_confl FROM vault.secrets
+  SELECT count(*) INTO v_confl FROM vault.decrypted_secrets
    WHERE name = 'optimistic_lock_dblink_dsn'
      AND decrypted_secret LIKE '%user=optimistic_lock_writer%';
   IF v_confl <> 1 THEN
