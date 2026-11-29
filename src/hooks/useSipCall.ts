@@ -5,6 +5,7 @@ import JsSIP from 'jssip';
 import type { RTCSession } from 'jssip/lib/RTCSession';
 import type { UAConfiguration, CallOptions } from 'jssip/lib/UA';
 import { logger } from '@/lib/logger';
+import { getIceServers } from '@/lib/webrtc-config';
 import { useVoipQualityMonitor } from './useVoipQualityMonitor';
 import { useQualityTrendAnalyzer } from './useQualityTrendAnalyzer';
 import { useVoipAutoRemediation } from './useVoipAutoRemediation';
@@ -274,13 +275,15 @@ export interface SipCallState {
     if (!ua.isRegistered()) { toast.error('SIP não registrado. Tente reconectar.'); return false; }
 
     try {
+      // Etapa 024: credencial TURN efemera (1 h) da edge, nunca do bundle.
+      const iceServers = await getIceServers();
       const cleanNumber = phoneNumber.replace(/\D/g, '');
       setState(prev => ({ ...prev, status: 'calling', phoneNumber: cleanNumber, duration: 0, error: null }));
       log.info(`Calling ${cleanNumber}`);
 
       const callOptions: CallOptions = {
         mediaConstraints: { audio: true, video: false },
-        pcConfig: { iceServers: [{ urls: ['stun:stun.l.google.com:19302'] }] },
+        pcConfig: { iceServers },
         rtcOfferConstraints: { offerToReceiveAudio: true, offerToReceiveVideo: false },
       };
 
@@ -324,9 +327,10 @@ export interface SipCallState {
 
     try {
       const from = session.remote_identity?.uri?.user ?? '';
+      const iceServers = await getIceServers();
       session.answer({
         mediaConstraints: { audio: true, video: false },
-        pcConfig: { iceServers: [{ urls: ['stun:stun.l.google.com:19302'] }] },
+        pcConfig: { iceServers },
       });
       sessionRef.current = session;
       incomingRef.current = null;
