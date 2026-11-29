@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, optional } from '../_shared/validate.ts';
+import { validate, string, optional } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 Deno.serve(async (req) => {

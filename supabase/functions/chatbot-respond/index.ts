@@ -5,7 +5,7 @@ import { mesmaString } from '../_shared/constant-time.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 import { createErrorResponse } from '../_shared/validator.ts';
 import { ChatbotRespondSchema } from './schema.ts';
-import { uuid } from '../_shared/validate.ts';
+import { uuid } from '../_shared/validator.ts';
 
 interface ChatbotPayload {
   conversation_id: string;

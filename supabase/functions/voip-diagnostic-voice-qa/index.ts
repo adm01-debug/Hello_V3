@@ -4,7 +4,7 @@
 // pergunta ao Lovable AI Gateway com system prompt PT-BR.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, optional } from '../_shared/validate.ts';
+import { validate, string, oneOf, optional } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { fetchComPrazo } from '../_shared/resilience.ts';
 

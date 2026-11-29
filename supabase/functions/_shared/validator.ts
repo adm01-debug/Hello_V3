@@ -3,6 +3,21 @@ import { buildCorsHeaders } from "./cors.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { trackMetric } from "./observability.ts";
 
+// Um unico modulo de validacao para as edge functions. Os helpers declarativos
+// (string/optional/oneOf/validate) nasceram em _shared/validator.ts; ficam aqui
+// para nao existirem duas geracoes do mesmo utilitario. Os 34 consumidores
+// antigos continuam importando o mesmo contrato { ok, data } | { ok, errors }.
+export {
+  string,
+  uuid,
+  number,
+  boolean,
+  optional,
+  array,
+  oneOf,
+  validate,
+} from "./validate-schema.ts";
+
 export type ValidationError = {
   field: string;
   error: string;

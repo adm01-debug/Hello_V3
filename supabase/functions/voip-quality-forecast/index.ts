@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, number } from "../_shared/validate.ts";
+import { validate, number } from "../_shared/validator.ts";
 
 export interface QualitySample {
   created_at: string;

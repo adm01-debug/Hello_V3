@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { optional, string, validate } from "../_shared/validate.ts";
+import { optional, string, validate } from "../_shared/validator.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");

@@ -4,7 +4,7 @@
 // JWT obrigatório, CORS centralizado, validação via _shared/validate.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf } from '../_shared/validate.ts';
+import { validate, oneOf } from '../_shared/validator.ts';
 import { internalErrorResponse } from '../_shared/errors.ts';
 
 interface AlertRow {

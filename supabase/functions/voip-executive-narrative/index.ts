@@ -3,7 +3,7 @@
 // Agrega KPIs, top recomendações e padrões; usa Lovable AI para a narrativa.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf, optional } from '../_shared/validate.ts';
+import { validate, oneOf, optional } from '../_shared/validator.ts';
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
