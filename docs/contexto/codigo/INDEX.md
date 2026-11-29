@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0e58c69778989dc4cd71da57f781a472a16a7594` (2026-11-29T04:48:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `54d5a632738866b2042191db350528b6d3c6f33f` (2026-11-29T04:48:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1350), SQL (330), Markdown (127), JavaScript (33), JSON (17), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1350), SQL (331), Markdown (127), JavaScript (33), JSON (17), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1885 |
+| arquivos_total | 1886 |
 | arquivos_codigo | 1387 |
 | linhas_codigo | 185348 |
 | rotas | 108 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 203 |
 | edge_functions | 99 |
 | tabelas | 173 |
-| migrations | 280 |
+| migrations | 281 |
 | cron_jobs | 16 |
 | testes | 481 |
 | workflows | 6 |
@@ -377,13 +377,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10806 nós · 28442 arestas · 878 comunidades · grafo do commit `0e58c697`
+- 10807 nós · 28442 arestas · 879 comunidades · grafo do commit `54d5a632`
 - comunidades maiores: lucide-react (296), client.ts (228), vitest (224), usePageTitle (178), badge.tsx (162), utils.ts (158), traceHeaders (149), react (138), useAuthContext (119), @tanstack/react-query (112), validator.ts (104), cn (99)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (207)
+- docs/qa/05-PROGRESSO.md (208)
 - package-lock.json (22)
 - docs/agentes/banco.md (12)
 - src/components/calls/UnifiedSoftphone.tsx (12)
@@ -439,6 +439,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-29 `54d5a63` fix: revogar de anon o EXECUTE de match_kb_articles, que mantinha a sonda de RLS vermelha (#487)
+- 2026-11-29 `a308973` docs(qa): marcar as etapas 285 e 295 como cumpridas com a evidencia (#488)
 - 2026-11-29 `0e58c69` chore: remover os 17 modulos de seguranca do cliente sem importador (etapa 295) (#483)
 - 2026-11-29 `7968b5a` feat: .env.example documenta as 53 variaveis que o codigo le, com guard no CI (#477)
 - 2026-11-29 `f21e844` refactor: um unico validador de edge function e fim da coerceo crua (#476)
@@ -452,8 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `6f524ff` feat: tela de acesso negado que diz o que fazer (etapa 279) (#464)
 - 2026-11-28 `05fd631` feat: contrato de erro unico nas edges (etapa 213) (#461)
 - 2026-11-28 `57f9960` chore: remove do .env.example as variaveis de uma stack que nao existe (etapa 291) (#457)
-- 2026-11-28 `fefa88d` fix: correlacao sempre presente entre tela, edge e log (#455)
-- 2026-11-28 `3a4ef72` docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

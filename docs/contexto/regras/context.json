@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0e58c69778989dc4cd71da57f781a472a16a7594",
+  "sha": "54d5a632738866b2042191db350528b6d3c6f33f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 07:49 UTC",
-  "files_total": 1931,
-  "code_files": 1718,
-  "code_lines": 210121
+  "generated_at": "2026-11-29 07:50 UTC",
+  "files_total": 1932,
+  "code_files": 1719,
+  "code_lines": 210173
  },
  "version": "1.3.2",
- "facts_hash": "a545122752c15f51",
+ "facts_hash": "a38d34669503ee28",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 695,
    ".ts": 655,
-   ".sql": 330,
+   ".sql": 331,
    ".mjs": 31,
    ".py": 5,
    ".js": 2
@@ -26812,6 +26812,7 @@
    "supabase/migrations/20261128150000_claim_next_dialer_contact.sql",
    "supabase/migrations/20261128170000_hold_time_from_events.sql",
    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+   "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
@@ -36242,8 +36243,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 280,
-   "lines": 18096,
+   "files": 281,
+   "lines": 18141,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36335,7 +36336,7 @@
   {
    "module": "supabase/tests",
    "files": 48,
-   "lines": 6466,
+   "lines": 6473,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -87426,6 +87427,7 @@
    "supabase/migrations/20261128100000_cadence_tick_motor.sql",
    "supabase/migrations/20261128110000_crm_sync_queue_cron.sql",
    "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql",
+   "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
@@ -126901,6 +126903,11 @@
    "path": "supabase/migrations/20261129150000_queue_metrics_cron.sql",
    "lines": 58
   },
+  "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql": {
+   "path": "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
+   "lines": 45,
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -127167,7 +127174,7 @@
   },
   "supabase/tests/revoke_anon_role_helpers_rls_test.sql": {
    "path": "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
-   "lines": 235,
+   "lines": 242,
    "is_test": true,
    "uses_service_role": true
   },
@@ -127377,10 +127384,29 @@
   }
  },
  "git": {
-  "sha": "0e58c69778989dc4cd71da57f781a472a16a7594",
+  "sha": "54d5a632738866b2042191db350528b6d3c6f33f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "54d5a63",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: revogar de anon o EXECUTE de match_kb_articles, que mantinha a sonda de RLS vermelha (#487)",
+    "files": [
+     "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
+     "supabase/tests/revoke_anon_role_helpers_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "a308973",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs(qa): marcar as etapas 285 e 295 como cumpridas com a evidencia (#488)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "0e58c69",
     "date": "2026-11-29",
@@ -127851,26 +127877,6 @@
      "docs/qa/05-PROGRESSO.md",
      "src/components/calls/MeetingSummaryCard.tsx",
      "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx"
-    ]
-   },
-   {
-    "sha": "7af904e",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: tempo de espera dos eventos entra na main com os triggers já em producao (etapa 069) (#437)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261123030000_hold_time_from_events.sql",
-     "supabase/migrations/20261128170000_hold_time_from_events.sql"
-    ]
-   },
-   {
-    "sha": "db3eef4",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)",
-    "files": [
-     "supabase/tests/hold_time_from_events_rls_test.sql"
     ]
    }
   ],

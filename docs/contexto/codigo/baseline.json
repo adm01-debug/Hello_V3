@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0e58c69778989dc4cd71da57f781a472a16a7594",
+  "commit": "54d5a632738866b2042191db350528b6d3c6f33f",
   "branch": "main",
-  "data_commit": "2026-11-29T04:48:47-03:00",
+  "data_commit": "2026-11-29T04:48:57-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "54d5a63",
+    "data": "2026-11-29",
+    "assunto": "fix: revogar de anon o EXECUTE de match_kb_articles, que mantinha a sonda de RLS vermelha (#487)"
+   },
+   {
+    "sha": "a308973",
+    "data": "2026-11-29",
+    "assunto": "docs(qa): marcar as etapas 285 e 295 como cumpridas com a evidencia (#488)"
+   },
    {
     "sha": "0e58c69",
     "data": "2026-11-29",
@@ -121,19 +131,9 @@
     "sha": "b9da951",
     "data": "2026-11-28",
     "assunto": "docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)"
-   },
-   {
-    "sha": "e79d6e3",
-    "data": "2026-11-28",
-    "assunto": "chore: concluir etapa 160 — nenhum hook dormente a ligar ou remover (#442)"
-   },
-   {
-    "sha": "17ea145",
-    "data": "2026-11-28",
-    "assunto": "chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)"
    }
   ],
-  "arquivos_mudados_7d": 2013,
+  "arquivos_mudados_7d": 2014,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 207
+    "mudancas": 208
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 207
+    "mudancas": 208
    },
    {
     "arquivo": "package-lock.json",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/estado/funcionalidades-planejadas.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Cadences.tsx",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1885,
+  "arquivos_total": 1886,
   "arquivos_codigo": 1387,
   "linhas_codigo": 185348,
   "rotas": 108,
@@ -326,7 +326,7 @@
   "hooks": 203,
   "edge_functions": 99,
   "tabelas": 173,
-  "migrations": 280,
+  "migrations": 281,
   "cron_jobs": 16,
   "testes": 481,
   "workflows": 6,
