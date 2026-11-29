@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ErrorBoundary, ehFalhaDeChunk, tentarRecarregarPorChunk } from '../ErrorBoundary';
+import { ErrorBoundary } from '../ErrorBoundary';
+import { ehFalhaDeChunk, tentarRecarregarPorChunk } from '@/lib/chunk-reload';
 
 vi.mock('@/lib/error-tracking', () => ({ reportError: vi.fn() }));
 

@@ -4,44 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { logger } from '@/lib/logger';
 import { reportError } from '@/lib/error-tracking';
+import { ehFalhaDeChunk, tentarRecarregarPorChunk } from '@/lib/chunk-reload';
+import { ChunkOutdatedFallback } from './ChunkOutdatedFallback';
 
 const log = logger.create('ErrorBoundary');
-
-/**
- * Falha de carregamento de chunk: acontece quando um deploy novo troca os
- * arquivos com hash e o chunk que o usuário tinha em memória deixa de existir.
- * Renderizar de novo não resolve — só baixar o HTML novo resolve.
- */
-export function ehFalhaDeChunk(error: Error | null | undefined): boolean {
-  if (!error) return false;
-  const msg = error.message ?? '';
-  return (
-    error.name === 'ChunkLoadError' ||
-    /Loading chunk \d+ failed/i.test(msg) ||
-    /Loading CSS chunk/i.test(msg) ||
-    /Failed to fetch dynamically imported module/i.test(msg) ||
-    /Importing a module script failed/i.test(msg) ||
-    /error loading dynamically imported module/i.test(msg)
-  );
-}
-
-const CHAVE_RECARGA = 'chunk-reload-em';
-
-/**
- * Recarrega uma única vez por minuto. Se o chunk continuar falhando depois da
- * recarga, um recarregamento automático em loop esconderia o erro real.
- */
-export function tentarRecarregarPorChunk(): boolean {
-  try {
-    const ultima = Number(sessionStorage.getItem(CHAVE_RECARGA) ?? 0);
-    if (Date.now() - ultima < 60_000) return false;
-    sessionStorage.setItem(CHAVE_RECARGA, String(Date.now()));
-  } catch {
-    // sessionStorage indisponível (modo restrito): recarrega mesmo assim
-  }
-  window.location.reload();
-  return true;
-}
 
 interface Props {
   children: ReactNode;
@@ -112,30 +78,7 @@ export class ErrorBoundary extends Component<Props, State> {
       );
     }
 
-    if (ehFalhaDeChunk(this.state.error)) {
-      return (
-        <div className="min-h-[400px] flex items-center justify-center p-6 bg-background" role="alert">
-          <Card className="max-w-md w-full border-2 shadow-lg">
-            <CardHeader className="text-center pb-2">
-              <div className="mx-auto w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
-                <RefreshCw className="h-9 w-9 text-muted-foreground" aria-hidden="true" />
-              </div>
-              <CardTitle className="text-2xl font-bold text-foreground">O sistema foi atualizado</CardTitle>
-            </CardHeader>
-            <CardContent className="text-center space-y-6">
-              <p className="text-base text-muted-foreground leading-relaxed">
-                Uma versão nova do Lalamove está disponível. Recarregue a página para continuar
-                de onde parou — nenhum dado seu foi perdido.
-              </p>
-              <Button onClick={() => window.location.reload()} className="w-full" aria-label="Recarregar a página">
-                <RefreshCw className="h-4 w-4 mr-2" aria-hidden="true" />
-                Recarregar a página
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      );
-    }
+    if (ehFalhaDeChunk(this.state.error)) return <ChunkOutdatedFallback />;
 
     return (
       <div className="min-h-[400px] flex items-center justify-center p-6 bg-background" role="alert">
