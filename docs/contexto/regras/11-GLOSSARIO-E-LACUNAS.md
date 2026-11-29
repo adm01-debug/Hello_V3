@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf9ba90a97` · branch `main` · 2026-11-29 10:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1c6de6491a` · branch `main` · 2026-11-29 10:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -19,7 +19,7 @@
 | `agent_skills` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `agent_trunk_assignments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `agent_weekly_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `agents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `agents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `barge_in_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -241,9 +241,9 @@
 | `ExecutivePeriod` (TS) | day \| week \| month |  | `src/hooks/useVoipExecutiveSummary.ts` |
 | `AlertsSummaryPeriod` (TS) | day \| week \| month |  | `src/hooks/useVoipQualityAlertsSummary.ts` |
 | `QualityLabel` (TS) | excellent \| good \| fair \| poor \| unknown |  | `src/hooks/useVoipQualityMonitor.ts` |
-| `RecommendationOutcome` (TS) | applied \| snoozed \| dismissed \| auto_applied |  | `src/hooks/useVoipRecommendationActions.ts` |
+| `RecommendationOutcome` (TS) | applied \| snoozed \| dismissed \| auto_applied \| suggested |  | `src/hooks/useVoipRecommendationActions.ts` |
 | `HistoryPeriod` (TS) | day \| week \| month |  | `src/hooks/useVoipRecommendationHistory.ts` |
-| `HistoryOutcome` (TS) | applied \| snoozed \| dismissed \| auto_applied |  | `src/hooks/useVoipRecommendationHistory.ts` |
+| `HistoryOutcome` (TS) | applied \| snoozed \| dismissed \| auto_applied \| suggested |  | `src/hooks/useVoipRecommendationHistory.ts` |
 | `InsightsPeriod` (TS) | week \| month |  | `src/hooks/useVoipRecommendationInsights.ts` |
 | `RecPeriod` (TS) | day \| week |  | `src/hooks/useVoipRecommendations.ts` |
 | `RecSeverity` (TS) | info \| warning \| critical |  | `src/hooks/useVoipRecommendations.ts` |

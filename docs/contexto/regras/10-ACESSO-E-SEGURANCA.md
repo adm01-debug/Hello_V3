@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf9ba90a97` · branch `main` · 2026-11-29 10:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1c6de6491a` · branch `main` · 2026-11-29 10:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -196,24 +196,24 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 151 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 152 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
 - `scripts/audit-edge-functions.ts`
-- `scripts/check-data.mjs`
-- `scripts/check-rls.mjs`
+- `scripts/diagnostico/check-data.mjs`
+- `scripts/diagnostico/check-rls.mjs`
+- `scripts/diagnostico/test-api-direct.mjs`
+- `scripts/diagnostico/test-auth-flow.mjs`
+- `scripts/diagnostico/test-authenticated-queries.mjs`
+- `scripts/diagnostico/test-call-volume-rpc.mjs`
+- `scripts/diagnostico/test-dashboard-rpcs.mjs`
+- `scripts/diagnostico/test-rls-access.mjs`
+- `scripts/diagnostico/test-validate-ip.mjs`
 - `scripts/inventario/gerar-banco.mjs`
 - `scripts/inventario/gerar-catalogo-edges.mjs`
 - `scripts/regras_negocio/generate.py`
 - `scripts/supabase_snapshot/snapshot.py`
-- `scripts/test-api-direct.mjs`
-- `scripts/test-auth-flow.mjs`
-- `scripts/test-authenticated-queries.mjs`
-- `scripts/test-call-volume-rpc.mjs`
-- `scripts/test-dashboard-rpcs.mjs`
-- `scripts/test-rls-access.mjs`
-- `scripts/test-validate-ip.mjs`
 - `supabase/functions/_shared/__tests__/rate-limit.test.ts`
 - `supabase/functions/_shared/cron-db-token.ts`
 - `supabase/functions/_shared/hmac.ts`
@@ -341,14 +341,14 @@
 - `supabase/migrations/20261128110000_crm_sync_queue_cron.sql`
 - `supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql`
 - `supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql`
+- `supabase/migrations/20261129220000_queue_health_watchdog.sql`
 - `supabase/tests/crm_sync_queue_cron_rls_test.sql`
 - `supabase/tests/hold_time_from_events_rls_test.sql`
 - `supabase/tests/increment_weekly_stats_rpc_rls_test.sql`
 - `supabase/tests/login_lockout_acl_rls_test.sql`
 - `supabase/tests/redaction_log_rls_test.sql`
 - `supabase/tests/revoke_anon_role_helpers_rls_test.sql`
-- `supabase/tests/role_helpers_stable_rls_test.sql`
-- … +1 (lista completa em `context.json`)
+- … +2 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -368,6 +368,7 @@
 - `check_ip_allowed`
 - `check_ip_in_cidr`
 - `check_login_lockout`
+- `check_queue_health`
 - `check_rate_limit`
 - `check_rls_enabled`
 - `check_suspicious_activity`
@@ -421,6 +422,7 @@
 - `notify_webhook_failure_spike`
 - `prevent_role_escalation`
 - `process_audit_log`
+- `queue_health_rows`
 - `recalc_deal_health`
 - `record_failed_login`
 - `record_successful_login`
@@ -477,13 +479,13 @@ Middleware matcher (Next.js): nenhum
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `edge_function_url`, `cadence_tick`, `token_cron_valido` |
 | grant | service_role | all | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `index_drop_audit`, `webhook_flush_metrics`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `deal_pipeline_snapshots`, `client_errors` |
-| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `trigger_auto_scorecard`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health` |
+| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `trigger_auto_scorecard`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `queue_health_rows`, `check_queue_health` |
 | grant | service_role | select | `index_usage`, `unused_indexes`, `migration_status`, `schema_migrations`, `migration_rollbacks` |
 | revoke | PUBLIC | all | `log_index_drop_copy`, `expire_parked_calls`, `cron_health_rows`, `is_own_call_session` |
 | revoke | PUBLIC | execute | `get_dashboard_stats`, `get_queue_stats`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `cleanup_old_logs`, `log_rls_event` |
 | revoke | PUBLIC, anon | all | `calculate_predictive_pace`, `recalc_deal_health`, `get_cron_health`, `get_cron_health` |
 | revoke | PUBLIC, anon | execute | `apply_migration`, `audit_role_change`, `audit_table_change`, `bridge_voip_alert_to_notification`, `check_suspicious_activity`, `check_table_bloat`, `cleanup_old_data`, `cleanup_old_logs`, `enforce_optimistic_lock`, `ensure_single_default_filter`, `get_call_queues_overview`, `handle_kb_article_change`, `handle_kb_article_history`, `handle_new_user`, `log_critical_rls_event` … +59 |
-| revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido` |
+| revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health` |
 | revoke | PUBLIC, anon, authenticated | execute | `trigger_auto_scorecard` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `cron_health_rows` |
 | revoke | anon | all | `financial_impact_daily`, `cadence_step_runs` |

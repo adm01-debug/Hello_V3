@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 281,
+ "migrations": 284,
  "seeds": [],
  "avisos": [
   "30 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -65,6 +65,7 @@
   "check_ip_allowed",
   "check_ip_in_cidr",
   "check_login_lockout",
+  "check_queue_health",
   "check_rate_limit",
   "check_rls_enabled",
   "check_suspicious_activity",
@@ -123,6 +124,7 @@
   "prevent_active_call_deletion",
   "prevent_role_escalation",
   "process_audit_log",
+  "queue_health_rows",
   "recalc_deal_health",
   "recalc_hold_time_from_events",
   "record_failed_login",
@@ -1047,7 +1049,7 @@
   {
    "nome": "cron-watchdog-hourly",
    "agenda": "5 * * * *",
-   "migration": "20261126170000_cron_watchdog.sql"
+   "migration": "20261129220000_queue_health_watchdog.sql"
   },
   {
    "nome": "daily-cleanup-old-logs",
@@ -2540,7 +2542,7 @@
     },
     "max_concurrent_calls": {
      "tipo": "integer",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "1",
      "ref": null
@@ -2614,7 +2616,7 @@
     "user_id->auth"
    ],
    "criada_em": "20250102000000_hello_production.sql",
-   "usada_no_front": 11,
+   "usada_no_front": 12,
    "usada_em_edges": [
     "chat-widget-session",
     "email-inbound",

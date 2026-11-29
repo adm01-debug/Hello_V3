@@ -29,9 +29,9 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
+   "scripts/diagnostico (12)",
    "scripts/inventario (7)",
-   "scripts/regras_negocio (3)",
-   "scripts/ai-context (2)"
+   "scripts/regras_negocio (3)"
   ],
   "docs": [
    "(raiz) (5)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "test: resgata os 29 testes E2E orfaos que nunca rodavam (etapa 285) (#482)",
-   "ci: deno test e deno check so usam o deno.lock, o que mata o flake de integrity check (#484)",
-   "fix: revogar de anon o EXECUTE de match_kb_articles, que mantinha a sonda de RLS vermelha (#487)",
-   "docs(qa): marcar as etapas 285 e 295 como cumpridas com a evidencia (#488)",
-   "chore: remover os 17 modulos de seguranca do cliente sem importador (etapa 295) (#483)"
+   "fix: auto-remediacao passa a gravar sugestao em vez de aplicada (etapa 177) (#443)",
+   "feat: fecha a conferencia da onda 3 e agenda o alerta de fila (etapa 150) (#447)",
+   "feat: respeitar o max_concurrent_calls do agente (etapa 118) (#452)",
+   "feat: vigia das filas internas reaproveitando o cron horario (etapa 232) (#458)",
+   "docs: registrar as etapas 290 e 292 como cumpridas, com a evidencia de cada achado (#479)"
   ]
  },
  "pr_template": null,

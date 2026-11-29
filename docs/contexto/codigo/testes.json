@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 481,
+ "total": 482,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
@@ -1422,11 +1422,11 @@
   {
    "arquivo": "src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 324,
+   "linhas": 365,
    "testa": [
     "src/hooks/useMultiChannelCall.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx",
@@ -3772,11 +3772,11 @@
   {
    "arquivo": "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 120,
+   "linhas": 138,
    "testa": [
     "supabase/functions/voip-recommendation-insights/index.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/voip-recommendation-simulate/__tests__/index.test.ts",
@@ -3987,6 +3987,7 @@
   "supabase/tests/etapa_124_estados_rls_test.sql",
   "supabase/tests/etapa_150_conferencia_rls_test.sql",
   "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+  "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
   "supabase/tests/etapa_254_volumes_rls_test.sql",
   "supabase/tests/geo_tables_retroativo_rls_test.sql",
   "supabase/tests/geo_write_policies_rls_test.sql",

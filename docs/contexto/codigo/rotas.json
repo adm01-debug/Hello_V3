@@ -95,6 +95,7 @@
     "useVoipQualityMonitor"
    ],
    "tabelas": [
+    "agents",
     "bitrix_departments",
     "bitrix_users",
     "call_analyses",
@@ -1949,6 +1950,7 @@
     "useVoipQualityMonitor"
    ],
    "tabelas": [
+    "agents",
     "bitrix_departments",
     "bitrix_users",
     "call_analyses",

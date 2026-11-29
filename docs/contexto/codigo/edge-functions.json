@@ -2808,7 +2808,7 @@
    "nome": "voip-anomaly-remediation",
    "entrada": "supabase/functions/voip-anomaly-remediation/index.ts",
    "arquivos": 1,
-   "linhas": 252,
+   "linhas": 256,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2905,7 +2905,7 @@
    "nome": "voip-diagnostic-voice-qa",
    "entrada": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
    "arquivos": 1,
-   "linhas": 196,
+   "linhas": 198,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2945,7 +2945,7 @@
    "nome": "voip-executive-narrative",
    "entrada": "supabase/functions/voip-executive-narrative/index.ts",
    "arquivos": 1,
-   "linhas": 165,
+   "linhas": 167,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3223,7 +3223,7 @@
    "nome": "voip-recommendation-insights",
    "entrada": "supabase/functions/voip-recommendation-insights/index.ts",
    "arquivos": 1,
-   "linhas": 216,
+   "linhas": 223,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

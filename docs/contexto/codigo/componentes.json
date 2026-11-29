@@ -3010,7 +3010,7 @@
     "RecommendationHistoryDrawer"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 199,
    "dominio": "components/network",
    "hooks_locais": [
     "useVoipRecommendationHistory"

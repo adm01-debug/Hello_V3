@@ -3044,9 +3044,10 @@
    "hooks_exportados": [
     "useMultiChannelCall"
    ],
-   "linhas": 416,
+   "linhas": 450,
    "dominio": "hooks",
    "tabelas": [
+    "agents",
     "call_sessions",
     "hold_events"
    ],
@@ -3059,7 +3060,8 @@
     "useCallTimers",
     "useCallTransfer",
     "useCallback",
-    "useEffect"
+    "useEffect",
+    "useState"
    ],
    "canais_realtime": [],
    "usado_por": 17,
@@ -4897,7 +4899,7 @@
    "hooks_exportados": [
     "useVoipRecommendationInsights"
    ],
-   "linhas": 51,
+   "linhas": 57,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

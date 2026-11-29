@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 38,
+ "total": 34,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -41,22 +41,6 @@
    "orfao": false
   },
   {
-   "arquivo": "scripts/apply-call-volume-fix.mjs",
-   "descricao": "ATENCAO: executa scripts/fix-get-call-volume-stats.sql (CREATE OR REPLACE FUNCTION) no banco apontado. Nao assume host de producao.",
-   "linhas": 47,
-   "env": [
-    "DB_HOST",
-    "DB_NAME",
-    "DB_PASSWORD",
-    "DB_PORT",
-    "DB_USER",
-    "SUPABASE_DB_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
    "arquivo": "scripts/audit-edge-functions.ts",
    "descricao": "* Auditoria estática das Edge Functions.",
    "linhas": 326,
@@ -92,50 +76,6 @@
    "orfao": false
   },
   {
-   "arquivo": "scripts/check-cfmlmc-db.mjs",
-   "descricao": null,
-   "linhas": 111,
-   "env": [
-    "DB_HOST",
-    "DB_NAME",
-    "DB_PASSWORD",
-    "DB_PORT",
-    "DB_USER",
-    "SUPABASE_DB_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/check-data.mjs",
-   "descricao": null,
-   "linhas": 71,
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/check-rls.mjs",
-   "descricao": null,
-   "linhas": 87,
-   "env": [
-    "DB_HOST",
-    "DB_NAME",
-    "DB_PASSWORD",
-    "DB_PORT",
-    "DB_USER",
-    "SUPABASE_DB_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
    "arquivo": "scripts/ci/check-claude-md-integrity.mjs",
    "descricao": "* Garante que as instrucoes para agentes nao foram apagadas ou esvaziadas por outra sessao",
    "linhas": 123,
@@ -165,38 +105,6 @@
    "orfao": false
   },
   {
-   "arquivo": "scripts/clean-hold-events.mjs",
-   "descricao": "ATENCAO: apaga TODOS os registros de public.hold_events do banco apontado. Nao assume host de producao.",
-   "linhas": 78,
-   "env": [
-    "DB_HOST",
-    "DB_NAME",
-    "DB_PASSWORD",
-    "DB_PORT",
-    "DB_USER",
-    "SUPABASE_DB_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/cleanup-and-count.mjs",
-   "descricao": "ATENCAO: apaga usuarios de teste em auth.users (email LIKE 'test%@gmail.com') e as identidades orfas em auth.identities do banco apontado. Nao assume host de producao.",
-   "linhas": 84,
-   "env": [
-    "DB_HOST",
-    "DB_NAME",
-    "DB_PASSWORD",
-    "DB_PORT",
-    "DB_USER",
-    "SUPABASE_DB_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
    "arquivo": "scripts/codemod-safe-number.mjs",
    "descricao": "* Codemod: reescreve chamadas nativas de parseInt/parseFloat/Number.parseInt/Number.parseFloat",
    "linhas": 231,
@@ -208,18 +116,9 @@
    "orfao": false
   },
   {
-   "arquivo": "scripts/fix-get-call-volume-stats.sql",
+   "arquivo": "scripts/diagnostico/check-cfmlmc-db.mjs",
    "descricao": null,
-   "linhas": 43,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/fix-user-profile.mjs",
-   "descricao": "ATENCAO: grava em public.user_profiles e public.user_roles (INSERT ... ON CONFLICT DO UPDATE) do banco apontado. Nao assume host de producao.",
-   "linhas": 91,
+   "linhas": 111,
    "env": [
     "DB_HOST",
     "DB_NAME",
@@ -233,9 +132,158 @@
    "orfao": false
   },
   {
-   "arquivo": "scripts/full-audit.sh",
+   "arquivo": "scripts/diagnostico/check-data.mjs",
+   "descricao": null,
+   "linhas": 71,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/check-rls.mjs",
+   "descricao": null,
+   "linhas": 87,
+   "env": [
+    "DB_HOST",
+    "DB_NAME",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_USER",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/full-audit.sh",
    "descricao": "1. Lint and Type-check Skip lint/type-check in this sandbox if it's too slow or noisy",
    "linhas": 27,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/inspect-schema.mjs",
+   "descricao": null,
+   "linhas": 71,
+   "env": [
+    "DB_HOST",
+    "DB_NAME",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_USER",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-api-direct.mjs",
+   "descricao": "Testa exatamente as chamadas que o frontend faz via supabase-js client 1. SELECT como ANON (sem login) - geralmente bloqueado por RLS",
+   "linhas": 31,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-auth-flow.mjs",
+   "descricao": "Simula login real do ti@promobrindes e testa queries do frontend",
+   "linhas": 66,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TI_PASSWORD"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-authenticated-queries.mjs",
+   "descricao": "Login do ti@promobrindes (já confirmado) e teste das queries Como não tenho a senha do ti@promobrindes, vou usar um truque:",
+   "linhas": 95,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-call-volume-rpc.mjs",
+   "descricao": "1. Service role (bypassa RLS)",
+   "linhas": 47,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-dashboard-rpcs.mjs",
+   "descricao": null,
+   "linhas": 28,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-rls-access.mjs",
+   "descricao": "Teste via cliente postgres direto simulando o que o frontend faz via Supabase JS client",
+   "linhas": 84,
+   "env": [
+    "DB_HOST",
+    "DB_NAME",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_USER",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-validate-ip.mjs",
+   "descricao": "Test validate-ip com JWT válido de usuário autenticado 1. Tentar gerar magic link ou token anônimo de admin",
+   "linhas": 51,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/fix-get-call-volume-stats.sql",
+   "descricao": null,
+   "linhas": 43,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -261,22 +309,6 @@
    "workflows": [
     "ci.yml"
    ],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/inspect-schema.mjs",
-   "descricao": null,
-   "linhas": 71,
-   "env": [
-    "DB_HOST",
-    "DB_NAME",
-    "DB_PASSWORD",
-    "DB_PORT",
-    "DB_USER",
-    "SUPABASE_DB_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
    "orfao": false
   },
   {
@@ -407,102 +439,6 @@
    "workflows": [
     "contexto.yml"
    ],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/test-api-direct.mjs",
-   "descricao": "Testa exatamente as chamadas que o frontend faz via supabase-js client 1. SELECT como ANON (sem login) - geralmente bloqueado por RLS",
-   "linhas": 31,
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/test-auth-flow.mjs",
-   "descricao": "Simula login real do ti@promobrindes e testa queries do frontend",
-   "linhas": 66,
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL",
-    "TI_PASSWORD"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/test-authenticated-queries.mjs",
-   "descricao": "Login do ti@promobrindes (já confirmado) e teste das queries Como não tenho a senha do ti@promobrindes, vou usar um truque:",
-   "linhas": 95,
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/test-call-volume-rpc.mjs",
-   "descricao": "1. Service role (bypassa RLS)",
-   "linhas": 47,
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/test-dashboard-rpcs.mjs",
-   "descricao": null,
-   "linhas": 28,
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/test-rls-access.mjs",
-   "descricao": "Teste via cliente postgres direto simulando o que o frontend faz via Supabase JS client",
-   "linhas": 84,
-   "env": [
-    "DB_HOST",
-    "DB_NAME",
-    "DB_PASSWORD",
-    "DB_PORT",
-    "DB_USER",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_DB_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/test-validate-ip.mjs",
-   "descricao": "Test validate-ip com JWT válido de usuário autenticado 1. Tentar gerar magic link ou token anônimo de admin",
-   "linhas": 51,
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "npm_scripts": [],
-   "workflows": [],
    "orfao": false
   }
  ]

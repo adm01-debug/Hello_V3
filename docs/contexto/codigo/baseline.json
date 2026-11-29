@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bf9ba90a97ad914ad428a5e602e3aabfb5c15e5b",
+  "commit": "1c6de6491a66317630c6e11926295875216cd056",
   "branch": "main",
-  "data_commit": "2026-11-29T07:19:10-03:00",
+  "data_commit": "2026-11-29T07:20:12-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "1c6de64",
+    "data": "2026-11-29",
+    "assunto": "fix: auto-remediacao passa a gravar sugestao em vez de aplicada (etapa 177) (#443)"
+   },
+   {
+    "sha": "24e217d",
+    "data": "2026-11-29",
+    "assunto": "feat: fecha a conferencia da onda 3 e agenda o alerta de fila (etapa 150) (#447)"
+   },
+   {
+    "sha": "b04143e",
+    "data": "2026-11-29",
+    "assunto": "feat: respeitar o max_concurrent_calls do agente (etapa 118) (#452)"
+   },
+   {
+    "sha": "fb3c59b",
+    "data": "2026-11-29",
+    "assunto": "feat: vigia das filas internas reaproveitando o cron horario (etapa 232) (#458)"
+   },
+   {
+    "sha": "41a0ed0",
+    "data": "2026-11-29",
+    "assunto": "docs: registrar as etapas 290 e 292 como cumpridas, com a evidencia de cada achado (#479)"
+   },
+   {
+    "sha": "dc2e5dc",
+    "data": "2026-11-29",
+    "assunto": "chore: separa os scripts de diagnostico e remove os destrutivos orfaos (#481)"
+   },
    {
     "sha": "bf9ba90",
     "data": "2026-11-29",
@@ -101,47 +131,17 @@
     "sha": "3a4ef72",
     "data": "2026-11-28",
     "assunto": "docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)"
-   },
-   {
-    "sha": "d8532ab",
-    "data": "2026-11-28",
-    "assunto": "feat: valida a transicao de status da conversa (etapa 124) (#453)"
-   },
-   {
-    "sha": "f5da45a",
-    "data": "2026-11-28",
-    "assunto": "chore: sonda os volumes das listas longas"
-   },
-   {
-    "sha": "629492e",
-    "data": "2026-11-28",
-    "assunto": "fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao (etapa 228) (#451)"
-   },
-   {
-    "sha": "7b5d232",
-    "data": "2026-11-28",
-    "assunto": "fix: reagenda o retorno pelo retry_delay_minutes da campanha (etapa 120) (#448)"
-   },
-   {
-    "sha": "31cd1ea",
-    "data": "2026-11-28",
-    "assunto": "fix: so repetir chamada ao Bitrix quando a falha e transitoria e a acao e leitura (etapa 215) (#450)"
-   },
-   {
-    "sha": "15de51e",
-    "data": "2026-11-28",
-    "assunto": "feat: liga as acoes de triagem da analise de IA (#446)"
    }
   ],
-  "arquivos_mudados_7d": 2021,
+  "arquivos_mudados_7d": 2038,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 295
+    "mudancas": 296
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 208
+    "mudancas": 212
    },
    {
     "pasta": "src/lib/__tests__",
@@ -172,11 +172,11 @@
     "mudancas": 33
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 31
+    "pasta": "src/components/admin",
+    "mudancas": 30
    },
    {
-    "pasta": "src/components/admin",
+    "pasta": "src/pages/admin",
     "mudancas": 30
    },
    {
@@ -184,7 +184,7 @@
     "mudancas": 28
    },
    {
-    "pasta": "src/components/contacts",
+    "pasta": "src/components/network",
     "mudancas": 27
    },
    {
@@ -192,18 +192,22 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 26
+    "pasta": "src/components/contacts",
+    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 208
+    "mudancas": 212
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 22
+   },
+   {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -214,8 +218,8 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 12
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
@@ -223,10 +227,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
@@ -262,10 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Contacts.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/PhoneDialer.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/Cadences.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Contacts.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1886,
-  "arquivos_codigo": 1387,
-  "linhas_codigo": 185226,
+  "arquivos_total": 1887,
+  "arquivos_codigo": 1383,
+  "linhas_codigo": 185042,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 203,
   "edge_functions": 99,
   "tabelas": 173,
-  "migrations": 281,
+  "migrations": 284,
   "cron_jobs": 16,
-  "testes": 481,
+  "testes": 482,
   "workflows": 6,
-  "scripts": 38,
-  "docs_md": 127
+  "scripts": 34,
+  "docs_md": 128
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -350,10 +350,6 @@
    "arquivos": 3,
    "linhas": 1461
   },
-  "scripts/apply-call-volume-fix.mjs": {
-   "arquivos": 1,
-   "linhas": 47
-  },
   "scripts/audit-edge-functions.ts": {
    "arquivos": 1,
    "linhas": 326
@@ -366,37 +362,17 @@
    "arquivos": 1,
    "linhas": 104
   },
-  "scripts/check-cfmlmc-db.mjs": {
-   "arquivos": 1,
-   "linhas": 111
-  },
-  "scripts/check-data.mjs": {
-   "arquivos": 1,
-   "linhas": 71
-  },
-  "scripts/check-rls.mjs": {
-   "arquivos": 1,
-   "linhas": 87
-  },
   "scripts/ci": {
    "arquivos": 2,
    "linhas": 236
-  },
-  "scripts/clean-hold-events.mjs": {
-   "arquivos": 1,
-   "linhas": 78
-  },
-  "scripts/cleanup-and-count.mjs": {
-   "arquivos": 1,
-   "linhas": 84
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
    "linhas": 231
   },
-  "scripts/fix-user-profile.mjs": {
-   "arquivos": 1,
-   "linhas": 91
+  "scripts/diagnostico": {
+   "arquivos": 11,
+   "linhas": 742
   },
   "scripts/guard-edge-numeric.mjs": {
    "arquivos": 1,
@@ -405,10 +381,6 @@
   "scripts/guard-supabase-error.mjs": {
    "arquivos": 1,
    "linhas": 241
-  },
-  "scripts/inspect-schema.mjs": {
-   "arquivos": 1,
-   "linhas": 71
   },
   "scripts/inventario": {
    "arquivos": 6,
@@ -422,41 +394,13 @@
    "arquivos": 2,
    "linhas": 2717
   },
-  "scripts/test-api-direct.mjs": {
-   "arquivos": 1,
-   "linhas": 31
-  },
-  "scripts/test-auth-flow.mjs": {
-   "arquivos": 1,
-   "linhas": 66
-  },
-  "scripts/test-authenticated-queries.mjs": {
-   "arquivos": 1,
-   "linhas": 95
-  },
-  "scripts/test-call-volume-rpc.mjs": {
-   "arquivos": 1,
-   "linhas": 47
-  },
-  "scripts/test-dashboard-rpcs.mjs": {
-   "arquivos": 1,
-   "linhas": 28
-  },
-  "scripts/test-rls-access.mjs": {
-   "arquivos": 1,
-   "linhas": 84
-  },
-  "scripts/test-validate-ip.mjs": {
-   "arquivos": 1,
-   "linhas": 51
-  },
   "src/App.tsx": {
    "arquivos": 1,
    "linhas": 139
   },
   "src/components": {
    "arquivos": 394,
-   "linhas": 46709
+   "linhas": 46711
   },
   "src/contexts": {
    "arquivos": 5,
@@ -468,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 45847
+   "linhas": 45928
   },
   "src/integrations": {
    "arquivos": 3,
@@ -496,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 227,
-   "linhas": 25159
+   "linhas": 25192
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -553,16 +497,16 @@
    "linhas": 457
   },
   {
+   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "linhas": 450
+  },
+  {
    "arquivo": "src/hooks/useSipCall.ts",
    "linhas": 422
   },
   {
    "arquivo": "src/hooks/useContacts.ts",
    "linhas": 417
-  },
-  {
-   "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "linhas": 416
   },
   {
    "arquivo": "src/pages/Settings.tsx",
@@ -619,7 +563,7 @@
  ],
  "qualidade": {
   "any": 13,
-  "console_log": 204,
+  "console_log": 170,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

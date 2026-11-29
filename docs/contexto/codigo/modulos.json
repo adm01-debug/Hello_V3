@@ -1225,6 +1225,7 @@
     "sip-config"
    ],
    "tabelas": [
+    "agents",
     "bitrix_departments",
     "bitrix_users",
     "call_analyses",
@@ -2289,7 +2290,7 @@
    "modulo": "components/network",
    "arquivos": 17,
    "testes": 1,
-   "linhas": 3101,
+   "linhas": 3103,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3519,6 +3520,7 @@
     "generate-meeting-summary"
    ],
    "tabelas": [
+    "agents",
     "bitrix_departments",
     "bitrix_users",
     "call_analyses",
@@ -3605,7 +3607,7 @@
    "modulo": "hooks",
    "arquivos": 177,
    "testes": 0,
-   "linhas": 23204,
+   "linhas": 23244,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

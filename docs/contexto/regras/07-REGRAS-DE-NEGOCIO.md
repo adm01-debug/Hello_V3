@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf9ba90a97` · branch `main` · 2026-11-29 10:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1c6de6491a` · branch `main` · 2026-11-29 10:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -375,6 +375,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `agents` | `status` | default 'offline' |
 | `agents` | `created_at` | default now() |
 | `agents` | `updated_at` | default now() |
+| `agents` | `max_concurrent_calls` | default 1 |
 | `agents` | `extension` | obrigatório |
 | `agents` | `version` | obrigatório |
 | `call_sessions` | `id` | PK; default gen_random_uuid() |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_roles` | `role` | default 'agent' |
 | `user_roles` | `is_active` | default true |
 | `user_roles` | `created_at` | default now() |
-| `permissions` | `id` | PK; default gen_random_uuid() |
-| … +1094 linhas — lista completa em `context.json` | | |
+| … +1096 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1108,9 +1108,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ExecutivePeriod | day \| week \| month | `src/hooks/useVoipExecutiveSummary.ts` |
 | AlertsSummaryPeriod | day \| week \| month | `src/hooks/useVoipQualityAlertsSummary.ts` |
 | QualityLabel | excellent \| good \| fair \| poor \| unknown | `src/hooks/useVoipQualityMonitor.ts` |
-| RecommendationOutcome | applied \| snoozed \| dismissed \| auto_applied | `src/hooks/useVoipRecommendationActions.ts` |
+| RecommendationOutcome | applied \| snoozed \| dismissed \| auto_applied \| suggested | `src/hooks/useVoipRecommendationActions.ts` |
 | HistoryPeriod | day \| week \| month | `src/hooks/useVoipRecommendationHistory.ts` |
-| HistoryOutcome | applied \| snoozed \| dismissed \| auto_applied | `src/hooks/useVoipRecommendationHistory.ts` |
+| HistoryOutcome | applied \| snoozed \| dismissed \| auto_applied \| suggested | `src/hooks/useVoipRecommendationHistory.ts` |
 | InsightsPeriod | week \| month | `src/hooks/useVoipRecommendationInsights.ts` |
 | RecPeriod | day \| week | `src/hooks/useVoipRecommendations.ts` |
 | RecSeverity | info \| warning \| critical | `src/hooks/useVoipRecommendations.ts` |
@@ -1802,7 +1802,7 @@ _nenhum item encontrado_
   ```
 - **computeTotals(items: ActionRow[])** — `supabase/functions/voip-recommendation-insights/index.ts`
   ```
-  return { applied: items.filter(i => i.outcome === 'applied').length, autoApplied: items.filter(i => i.outcome === 'auto_applied').length, snoozed: items.filter(i => i.outcome === 'snoozed').length, dismissed: items.filter(i => i.outcome === 'dismissed').length, };
+  return { applied: items.filter(i => i.outcome === 'applied').length, autoApplied: items.filter(i => i.outcome === 'auto_applied').length, suggested: items.filter(i => i.outcome === 'suggested').length, snoozed: items.filter(i => i.outcome === 'snoozed').length, dismissed: items.filter(i => i.outcome === 'dismissed').length, };
   ```
 - **computePeak(sessions: SessionRow[])** — `supabase/functions/voip-recommendations/index.ts`
   ```
@@ -2190,6 +2190,7 @@ _nenhum item encontrado_
 | `WHEN v_row.state = 'nunca_executou' THEN interval '24 hours'` | `supabase/migrations/20261126170000_cron_watchdog.sql` |
 | `WHERE d.start_time > now() - interval '14 days'` | `supabase/migrations/20261126170000_cron_watchdog.sql` |
 | `WHERE d.start_time > now() - interval '24 hours'` | `supabase/migrations/20261126170000_cron_watchdog.sql` |
+| `AND created_at > now() - interval '6 hours'` | `supabase/migrations/20261129220000_queue_health_watchdog.sql` |
 
 ### H.3 Limites de paginação
 
@@ -2318,33 +2319,25 @@ _nenhum item encontrado_
 
 | Mensagem | Arquivo |
 |---|---|
-| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/apply-call-volume-fix.mjs` |
-| Defina DB_HOST (ou SUPABASE_DB_URL) — este script nao assume producao como padrao. | `scripts/apply-call-volume-fix.mjs` |
-| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/check-cfmlmc-db.mjs` |
-| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/check-data.mjs` |
-| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/check-rls.mjs` |
-| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/clean-hold-events.mjs` |
-| Defina DB_HOST (ou SUPABASE_DB_URL) — este script nao assume producao como padrao. | `scripts/clean-hold-events.mjs` |
-| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/cleanup-and-count.mjs` |
-| Defina DB_HOST (ou SUPABASE_DB_URL) — este script nao assume producao como padrao. | `scripts/cleanup-and-count.mjs` |
-| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/fix-user-profile.mjs` |
-| Defina DB_HOST (ou SUPABASE_DB_URL) — este script nao assume producao como padrao. | `scripts/fix-user-profile.mjs` |
-| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/inspect-schema.mjs` |
-| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/test-api-direct.mjs` |
-| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/test-api-direct.mjs` |
-| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/test-auth-flow.mjs` |
-| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/test-auth-flow.mjs` |
-| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/test-authenticated-queries.mjs` |
-| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/test-authenticated-queries.mjs` |
-| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/test-call-volume-rpc.mjs` |
-| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/test-call-volume-rpc.mjs` |
-| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/test-dashboard-rpcs.mjs` |
-| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/test-dashboard-rpcs.mjs` |
-| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/test-rls-access.mjs` |
-| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/test-rls-access.mjs` |
-| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/test-validate-ip.mjs` |
-| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/test-validate-ip.mjs` |
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
+| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/diagnostico/check-cfmlmc-db.mjs` |
+| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/diagnostico/check-data.mjs` |
+| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/diagnostico/check-rls.mjs` |
+| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/diagnostico/inspect-schema.mjs` |
+| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/diagnostico/test-api-direct.mjs` |
+| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/diagnostico/test-api-direct.mjs` |
+| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/diagnostico/test-auth-flow.mjs` |
+| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/diagnostico/test-auth-flow.mjs` |
+| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/diagnostico/test-authenticated-queries.mjs` |
+| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/diagnostico/test-authenticated-queries.mjs` |
+| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/diagnostico/test-call-volume-rpc.mjs` |
+| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/diagnostico/test-call-volume-rpc.mjs` |
+| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/diagnostico/test-dashboard-rpcs.mjs` |
+| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/diagnostico/test-dashboard-rpcs.mjs` |
+| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/diagnostico/test-rls-access.mjs` |
+| Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/diagnostico/test-rls-access.mjs` |
+| Credencial ausente: defina SUPABASE_ANON_KEY no ambiente. | `scripts/diagnostico/test-validate-ip.mjs` |
+| Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/diagnostico/test-validate-ip.mjs` |
 | --entrada exige o caminho do arquivo com a resposta do banco.sql | `scripts/inventario/gerar-banco.mjs` |
 | Management API ${caminho} respondeu HTTP ${res.status} | `scripts/inventario/gerar-banco.mjs` |
 | SUPABASE_PROJECT_REF=${ref} nao e o banco oficial (${PROJETO_OFICIAL}). | `scripts/inventario/gerar-banco.mjs` |
@@ -2618,7 +2611,15 @@ _nenhum item encontrado_
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
-| … +248 linhas — lista completa em `context.json` | |
+| Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
+| Qualidade da chamada degradando | `src/hooks/useQualityTrendAnalyzer.ts` |
+| Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
+| Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
+| Erro ao verificar metas | `src/hooks/useQueueMetrics.ts` |
+| Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
+| Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
+| Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
+| … +240 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2669,7 +2670,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3460 testes em 424 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3465 testes em 424 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2719,6 +2720,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/safe-number.test.ts` | 15 | safe-number · safeParseInt · PBT: nunca retorna NaN, mesmo com entrada hostil · PBT: números válidos são truncados · PBT: respeita min/max clamp … |
 | `src/lib/__tests__/security-alerts-webhook.test.ts` | 15 | security-alerts-webhook · isValidHttpUrl · aceita http/https e rejeita esquemas inválidos · persistência (URL / retries) … |
 | `src/lib/__tests__/voipRecommendationCoaching.coverage.test.ts` | 15 | voipRecommendationCoaching · schedules a coaching check with mosBefore captured · does not schedule duplicates for the same recommendation · captures null mosBefore when supabase returns empty data … |
+| `src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx` | 14 | limite de chamadas simultaneas do agente (etapa 118) · respeita max_concurrent_calls = 1 do agente em vez do 3 do navegador · cai no teto de 3 quando o agente nao informa o limite · nao aceita limite acima do teto absoluto … |
 | `src/hooks/__tests__/useReauth.coverage.test.tsx` | 14 | useReauth · needsReauth true sem verificação prévia · requestReauth marca isRequired · verifyWithPassword sucesso atualiza lastVerified e dispensa reauth … |
 | `src/lib/__tests__/dnc-reconcile.test.ts` | 14 | normalizarTelefone · leva o numero BR para a forma canonica +55 · cai para digitos quando nao da para reconhecer a forma BR · reconciliarDNC … |
 | `src/lib/__tests__/safe-date.test.ts` | 14 | safe-date · entradas hostis nunca lançam · PBT: qualquer string arbitrária é tolerada · PBT: qualquer número (inclui NaN, ±Infinity, valores fora do range) é tolerado · null / undefined /  … |
@@ -2768,7 +2770,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useIPWhitelist.coverage.test.tsx` | 10 | useIPWhitelist · does not fetch when not admin · fetches data when admin · publishes the read error instead of an empty list … |
 | `src/hooks/__tests__/useLiveTranslation.coverage.test.tsx` | 10 | useLiveTranslation · returns initial state · does nothing without callSessionId or empty text · queues short utterances below minWords without invoking … |
 | `src/hooks/__tests__/useMeetingSummary.coverage.test.tsx` | 10 | useMeetingSummary · loads summary and runs generate/update/share · disabled when no callSessionId · generate handles skipped response … |
-| `src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx` | 10 | useMultiChannelCall · initiates calls, enforces MAX_SIMULTANEOUS_CALLS, switches and ends · updateCallStatus active starts timer, toggles mute/hold/recording, addTranscript · handles no-op branches when no active call id … |
 | `src/hooks/__tests__/useReauth.grant.test.tsx` | 10 | Reauth grant persistido (HMAC) · grava grant assinado no sessionStorage apos verificar · rehidrata lastVerified em nova montagem (nao exige reauth) · descarta grant com assinatura invalida … |
 | `src/hooks/__tests__/useRecordings.coverage.test.tsx` | 10 | useRecordings · fetches recordings and filters · handles fetch error · pagina as gravacoes em blocos de 50 e carrega a proxima pagina … |
 | `src/hooks/__tests__/useScorecards.coverage.test.tsx` | 10 | useScorecards · loads templates and criteria without callSessionId · exposes the template read error instead of an empty model list · clears the template error on the next successful read … |
@@ -2779,6 +2780,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook-validation.property.test.ts` | 10 | validateWebhookConfig — property-based (fast-check) · draft canônico válido nunca bloqueia (sem errors) · qualquer inteiro fora de faixa produz erro no campo · espaços em URL sempre produzem erro em url … |
 | `src/lib/__tests__/utils.test.ts` | 10 | cn (classname utility) · merges class names · handles conditional classes · handles undefined and null … |
 | `supabase/functions/enforce-sla/__tests__/index.test.ts` | 10 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
+| `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 10 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/ui/__tests__/search-input.test.tsx` | 9 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
@@ -2806,7 +2808,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/auth_test.ts` | 9 | auth: requireUser sem header Authorization devolve 401 · auth: requireUser com header que nao e Bearer devolve 401 · auth: header Bearer vazio devolve 401 · auth: erro de credencial devolve o envelope com CORS da origem do chamador … |
 | `supabase/functions/_shared/__tests__/resilience.test.ts` | 9 | retry: sucesso na primeira tentativa não dorme · retry: exponencial sem jitter é determinístico · retry: respeita shouldRetry (não repete em 4xx) · retry: repete em 429 e 5xx … |
 | `supabase/functions/compute-deal-health/__tests__/index.test.ts` | 9 | compute-deal-health: recencyScore decresce 5 pts/dia, mín 0 · compute-deal-health: recencyScore = 100 quando hoje · compute-deal-health: sentimentScore neutro = 50 · compute-deal-health: sentimentScore 100% positivo = 100 … |
-| `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 9 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `supabase/functions/webauthn-authenticate/__tests__/verify.test.ts` | 9 | verify: assercao legitima e aceita e devolve signCount · verify: assinatura de OUTRA chave e rejeitada · verify: desafio diferente e rejeitado (replay) · verify: origem estranha e rejeitada (phishing) … |
 | `src/components/executive/__tests__/DealPipelineTrendCard.test.tsx` | 8 | DealPipelineTrendCard · mostra carregamento enquanto a serie nao chega · explica quando ainda nao existe retrato no periodo · mostra erro com opcao de tentar de novo … |
 | `src/components/knowledge/__tests__/ArticleHistoryCard.test.tsx` | 8 | ArticleHistoryCard · mostra carregamento enquanto a leitura nao termina · explica o vazio em vez de deixar a area muda · mostra erro e permite tentar de novo … |
@@ -3181,6 +3182,9 @@ _nenhum item encontrado_
 | * mínimo de palavras para disparar tradução */ | `src/hooks/useLiveTranslation.ts` |
 | * A RPC falhou: não sabemos se a conta está bloqueada. Quem consome deve recusar a tentativa. */ | `src/hooks/useLoginLockout.ts` |
 | rate limit por IP (lido do request, não do corpo) e chama as RPCs com | `src/hooks/useLoginLockout.ts` |
+| * Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`, | `src/hooks/useMultiChannelCall.ts` |
+| nao a regra. Sem agente configurado, vale o teto. | `src/hooks/useMultiChannelCall.ts` |
+| Etapa 118: limite do agente logado, recarregado quando ele troca. | `src/hooks/useMultiChannelCall.ts` |
 | Fire-and-forget de proposito: CRM fora do ar nao pode derrubar a ligacao, e | `src/hooks/useMultiChannelCall.ts` |
 | Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio. | `src/hooks/useNotifications.ts` |
 | Devolve `null` quando a discagem foi bloqueada (compliance, limite de | `src/hooks/usePredictiveDialer.ts` |
