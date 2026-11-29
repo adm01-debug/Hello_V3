@@ -25,7 +25,7 @@ serve(async (req) => {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")
   if (!supabaseUrl || !anonKey || !serviceKey) {
-    return new Response(JSON.stringify({ error: "Configuração ausente" }), {
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "Configuração ausente" }), {
       status: 500,
       headers: { ...cors, 'Content-Type': 'application/json' },
     })
@@ -36,7 +36,7 @@ serve(async (req) => {
   })
   const { data: userData, error: userError } = await supabase.auth.getUser()
   if (userError || !userData?.user) {
-    return new Response(JSON.stringify({ error: "Não autorizado" }), {
+    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Não autorizado" }), {
       status: 401,
       headers: { ...cors, 'Content-Type': 'application/json' },
     })
@@ -58,7 +58,7 @@ serve(async (req) => {
     isAdmin = !!roleRow
   }
   if (!isAdmin) {
-    return new Response(JSON.stringify({ error: "Acesso restrito a administradores" }), {
+    return new Response(JSON.stringify({ code: "FORBIDDEN", error: "Acesso restrito a administradores" }), {
       status: 403,
       headers: { ...cors, 'Content-Type': 'application/json' },
     })

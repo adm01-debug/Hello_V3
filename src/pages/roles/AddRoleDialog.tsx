@@ -7,7 +7,7 @@ import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ROLE_LABELS } from './types';
+import { ROLE_LABELS, ROLES_ATRIBUIVEIS } from './types';
 
 interface Props {
   onAdd: (email: string, role: string) => Promise<boolean>;
@@ -65,7 +65,7 @@ export function AddRoleDialog({ onAdd }: Props) {
                 <SelectValue placeholder="Selecione a role" />
               </SelectTrigger>
               <SelectContent>
-                {Object.entries(ROLE_LABELS).map(([value, { label, icon: Icon }]) => (
+                {ROLES_ATRIBUIVEIS.map((value) => [value, ROLE_LABELS[value]] as const).map(([value, { label, icon: Icon }]) => (
                   <SelectItem key={value} value={value}>
                     <div className="flex items-center gap-2">
                       <Icon className="h-4 w-4" />

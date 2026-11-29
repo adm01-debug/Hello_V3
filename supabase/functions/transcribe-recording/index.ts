@@ -15,7 +15,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -29,7 +29,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -40,7 +40,7 @@ serve(async (req) => {
     const { recordingId, filePath } = bodyParsed.data!;
     
     if (!recordingId || !filePath || typeof recordingId !== 'string' || typeof filePath !== 'string') {
-      return new Response(JSON.stringify({ error: 'Dados inválidos' }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -50,7 +50,7 @@ serve(async (req) => {
 
     if (!ELEVENLABS_API_KEY) {
       console.error('ELEVENLABS_API_KEY not configured');
-      return new Response(JSON.stringify({ error: 'Serviço não configurado' }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço não configurado' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -64,7 +64,7 @@ serve(async (req) => {
 
     if (downloadError || !fileData) {
       console.error('Failed to download file:', downloadError);
-      return new Response(JSON.stringify({ error: 'Arquivo não encontrado' }), {
+      return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Arquivo não encontrado' }), {
         status: 404,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -74,7 +74,7 @@ serve(async (req) => {
     // de resposta sao proporcionais ao tamanho (A-129 / etapa 048).
     const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
     if (fileData.size > MAX_AUDIO_BYTES) {
-      return new Response(JSON.stringify({ error: 'Arquivo maior que o limite de 25MB' }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Arquivo maior que o limite de 25MB' }), {
         status: 413,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -97,7 +97,7 @@ serve(async (req) => {
       );
     } catch (err) {
       console.error('ElevenLabs resilient error:', err);
-      return new Response(JSON.stringify({ error: 'Erro no serviço de transcrição', circuit_open: true }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Erro no serviço de transcrição', circuit_open: true }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -105,7 +105,7 @@ serve(async (req) => {
 
     if (!response.ok) {
       console.error('ElevenLabs API error:', response.status);
-      return new Response(JSON.stringify({ error: 'Erro no serviço de transcrição' }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Erro no serviço de transcrição' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });

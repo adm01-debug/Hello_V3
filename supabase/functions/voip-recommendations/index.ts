@@ -4,7 +4,7 @@
 // JWT obrigatório, CORS centralizado, validação via _shared/validate.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf } from '../_shared/validate.ts';
+import { validate, oneOf } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 const PERIOD_DAYS: Record<string, number> = { day: 1, week: 7 };
@@ -204,7 +204,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -214,14 +214,14 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const url = new URL(req.url);
     const params = { period: url.searchParams.get('period') ?? 'week' };
     const validation = validate(params, { period: oneOf('day', 'week') } as never);
     if (!validation.ok) {
-      return new Response(JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
     }
 
     const period = params.period as 'day' | 'week';
@@ -242,7 +242,7 @@ Deno.serve(async (req) => {
     ]);
 
     if (qualityRes.error) {
-      return new Response(JSON.stringify({ error: qualityRes.error.message, requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: qualityRes.error.message, requestId }), { status: 500, headers });
     }
 
     const quality = (qualityRes.data ?? []) as QualityRow[];

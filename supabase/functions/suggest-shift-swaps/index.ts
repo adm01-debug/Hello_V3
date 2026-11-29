@@ -9,7 +9,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
     const url = Deno.env.get('SUPABASE_URL')!;
@@ -19,12 +19,12 @@ serve(async (req) => {
     const admin = createClient(url, service);
 
     const { data: { user }, error: authErr } = await supabase.auth.getUser();
-    if (authErr || !user) return new Response(JSON.stringify({ error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+    if (authErr || !user) return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
 
     // Valida role
     const { data: profile } = await admin.from('user_roles').select('role').eq('user_id', user.id).in('role', ['admin', 'supervisor']).eq('is_active', true);
     if (!profile || profile.length === 0) {
-      return new Response(JSON.stringify({ error: 'Acesso negado' }), { status: 403, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Acesso negado' }), { status: 403, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
     // Busca shifts próximos 7 dias + weekly stats

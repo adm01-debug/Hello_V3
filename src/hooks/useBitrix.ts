@@ -15,6 +15,12 @@ import {
   tripOpen,
   cooldownRemainingMs,
 } from '@/lib/bitrix/circuit-breaker';
+import {
+  ehAcaoDeEscrita,
+  statusTransitorio,
+  statusDoErro,
+  esperaDaTentativa,
+} from '@/lib/bitrix/retry';
 
 export interface BitrixContact {
   ID: string;
@@ -102,16 +108,27 @@ export const useBitrix = () => {
         }
 
         lastError = error;
-        if (attempt < maxRetries) {
-          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        const { status, retryAfterMs } = await statusDoErro(error);
+        const podeRepetir = attempt < maxRetries
+          && !ehAcaoDeEscrita(action)
+          && statusTransitorio(status);
+        if (podeRepetir) {
+          await new Promise(r => setTimeout(r, esperaDaTentativa(attempt, retryAfterMs)));
           continue;
         }
+        break;
       } catch (err) {
         lastError = err;
-        if (attempt < maxRetries) {
-          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        // Falha de rede (sem resposta HTTP) e transitoria; escrita segue sem repetir.
+        const { status, retryAfterMs } = await statusDoErro(err);
+        const podeRepetir = attempt < maxRetries
+          && !ehAcaoDeEscrita(action)
+          && (status === null || statusTransitorio(status));
+        if (podeRepetir) {
+          await new Promise(r => setTimeout(r, esperaDaTentativa(attempt, retryAfterMs)));
           continue;
         }
+        break;
       }
     }
 

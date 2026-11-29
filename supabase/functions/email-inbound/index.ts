@@ -3,6 +3,9 @@ import { buildCorsHeaders } from '../_shared/cors.ts';
 import { createErrorResponse } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { EmailInboundSchema } from './schema.ts';
+import { verifyHmac } from '../_shared/webhook-signature.ts';
+
+const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE') === 'true';
 
 
 export async function handler(req: Request): Promise<Response> {
@@ -11,18 +14,37 @@ export async function handler(req: Request): Promise<Response> {
 
   try {
     if (req.method !== 'POST') {
-      return new Response(JSON.stringify({ error: 'Método não permitido' }), {
+      return new Response(JSON.stringify({ code: "METHOD_NOT_ALLOWED", error: 'Método não permitido' }), {
         status: 405,
         headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
-    const raw = await req.json();
+    // Le o corpo cru uma unica vez: JSON.stringify(json) muda espacos e ordem
+    // de chaves e o HMAC do provedor nunca bateria.
+    const texto = await req.text();
+    let raw: any;
+    try {
+      raw = JSON.parse(texto);
+    } catch {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Corpo nao e JSON valido' }), {
+        status: 400,
+        headers: { ...cors, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const assinatura = await verifyHmac(req, texto, 'EMAIL_WEBHOOK_SECRET');
+    if (assinaturaObrigatoria() && assinatura !== 'valid' && assinatura !== 'not_configured') {
+      return new Response(
+        JSON.stringify({ code: 'invalid_signature', error: 'Assinatura do webhook invalida' }),
+        { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } }
+      );
+    }
 
     // Contrato historico desta edge (400/422), preservado para o provedor de e-mail.
     if (!raw?.from || !raw?.subject) {
       return new Response(
-        JSON.stringify({ error: 'Campos obrigatórios: from, subject' }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Campos obrigatórios: from, subject' }),
         { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
       );
     }
@@ -31,7 +53,7 @@ export async function handler(req: Request): Promise<Response> {
     // 5xx e cada volta criava uma conversa nova. Melhor recusar na entrada.
     if (!raw.message_id) {
       return new Response(
-        JSON.stringify({ error: 'Campo obrigatório: message_id (idempotência)' }),
+        JSON.stringify({ code: "VALIDATION_ERROR", error: 'Campo obrigatório: message_id (idempotência)' }),
         { status: 422, headers: { ...cors, 'Content-Type': 'application/json' } }
       );
     }

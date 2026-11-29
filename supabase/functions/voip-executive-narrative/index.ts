@@ -3,7 +3,7 @@
 // Agrega KPIs, top recomendações e padrões; usa Lovable AI para a narrativa.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf, optional } from '../_shared/validate.ts';
+import { validate, oneOf, optional } from '../_shared/validator.ts';
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
@@ -39,13 +39,13 @@ Deno.serve(async (req) => {
 
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed', requestId }), { status: 405, headers });
+    return new Response(JSON.stringify({ code: "METHOD_NOT_ALLOWED", error: 'Method not allowed', requestId }), { status: 405, headers });
   }
 
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -55,7 +55,7 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const body = await req.json().catch(() => ({}));
@@ -64,7 +64,7 @@ Deno.serve(async (req) => {
       format: optional(oneOf('markdown', 'plain')),
     });
     if (!validation.ok) {
-      return new Response(JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
     }
 
     const period = validation.data.period as 'week' | 'month';
@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
 
     const apiKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!apiKey) {
-      return new Response(JSON.stringify({ error: 'AI gateway não configurado', requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'AI gateway não configurado', requestId }), { status: 500, headers });
     }
 
     const kpiBlock = [
@@ -139,13 +139,13 @@ Deno.serve(async (req) => {
       }),
     }); } catch (err) {
       console.error('[voip-executive-narrative] IA sem resposta no prazo:', err);
-      return new Response(JSON.stringify({ error: 'Serviço de IA indisponível', requestId }), { status: 503, headers });
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível', requestId }), { status: 503, headers });
     }
 
     if (!aiRes.ok) {
       const text = await aiRes.text().catch(() => '');
       console.error('[voip-executive-narrative] AI gateway error', aiRes.status, text.slice(0, 200));
-      return new Response(JSON.stringify({ error: 'Serviço de IA indisponível', requestId }), { status: 503, headers });
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível', requestId }), { status: 503, headers });
     }
 
     const aiJson = await aiRes.json();

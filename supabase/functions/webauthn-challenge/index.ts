@@ -5,7 +5,7 @@
 // `user_id` e NOT NULL e nao existe desafio orfao.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, optional } from "../_shared/validate.ts";
+import { validate, string, optional } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 

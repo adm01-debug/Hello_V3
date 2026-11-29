@@ -37,7 +37,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Missing authorization header' }),
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Missing authorization header' }),
         { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
@@ -49,7 +49,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Unauthorized' }),
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }),
         { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
@@ -158,7 +158,7 @@ serve(async (req) => {
     }), { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
   } catch (error) {
     log('error', 'sip-config exception', { error: (error as Error).message });
-    return new Response(JSON.stringify({ error: (error as Error).message }),
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: (error as Error).message }),
       { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
   }
 });

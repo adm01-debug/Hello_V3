@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, optional, number } from "../_shared/validate.ts";
+import { validate, string, optional, number } from "../_shared/validator.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 export async function handler(req: Request): Promise<Response> {
@@ -10,7 +10,7 @@ export async function handler(req: Request): Promise<Response> {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -24,7 +24,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -42,7 +42,7 @@ export async function handler(req: Request): Promise<Response> {
     });
 
     if (!parsed.ok) {
-      return new Response(JSON.stringify({ error: 'Invalid input', details: parsed.errors }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid input', details: parsed.errors }), {
         status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -93,7 +93,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const { data, error, count } = await q;
     if (error) {
-      return new Response(JSON.stringify({ error: error.message }), {
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message }), {
         status: 500, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }

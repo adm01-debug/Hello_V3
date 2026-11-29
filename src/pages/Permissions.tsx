@@ -152,7 +152,9 @@ export default function Permissions() {
     return acc;
   }, {} as Record<string, Permission[]>);
 
-  const roles = ['admin', 'supervisor', 'agent', 'viewer'];
+  // `viewer` fora da matriz: nao e atribuivel e nenhuma policy o distingue de `agent`
+  // (etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa.
+  const roles = ['admin', 'supervisor', 'agent'];
 
   if (isLoading) {
     return (

@@ -37,6 +37,7 @@ export interface CadenceEnrollment {
 }
 
 const CADENCES_PAGE_SIZE = 50;
+const ENROLLMENTS_PAGE_SIZE = 200;
 
 export function useCadences() {
   const [cadences, setCadences] = useState<Cadence[]>([]);
@@ -225,7 +226,9 @@ export function useCadenceEnrollments(agentName?: string) {
   const [loading, setLoading] = useState(true);
 
   const fetchEnrollments = useCallback(() => {
-    let q = supabase.from("cadence_enrollments").select("*").order("next_action_at", { ascending: true });
+    // A-102 / etapa 156: sem limite a lista de inscricoes cresce indefinidamente na tela.
+    let q = supabase.from("cadence_enrollments").select("*").order("next_action_at", { ascending: true })
+      .range(0, ENROLLMENTS_PAGE_SIZE - 1);
     if (agentName) q = q.eq("agent_name", agentName);
     return q.then(({ data, error }) => {
       if (error) logger.error("useCadenceEnrollments", error);

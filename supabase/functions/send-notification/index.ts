@@ -1,5 +1,5 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, uuid, optional, oneOf } from "../_shared/validate.ts";
+import { validate, string, uuid, optional, oneOf } from "../_shared/validator.ts";
 import { requireRole } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -35,7 +35,7 @@ export async function handler(req: Request): Promise<Response> {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: "Não autorizado" }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Não autorizado" }), { status: 401, headers });
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -47,20 +47,20 @@ export async function handler(req: Request): Promise<Response> {
     });
     const { data: { user }, error: authError } = await supabaseAuth.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: "Não autorizado" }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Não autorizado" }), { status: 401, headers });
     }
 
     // Validate input with schema
     const body = await req.json();
     const parsed = validate(body, notificationSchema);
     if (!parsed.ok) {
-      return new Response(JSON.stringify({ error: "Dados inválidos", details: parsed.errors }), { status: 400, headers });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "Dados inválidos", details: parsed.errors }), { status: 400, headers });
     }
 
     const payload = parsed.data;
 
     if (contemHtml(payload.title) || contemHtml(payload.message)) {
-      return new Response(JSON.stringify({ error: "Texto da notificação não pode conter HTML" }), { status: 400, headers });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "Texto da notificação não pode conter HTML" }), { status: 400, headers });
     }
 
     // Um agente comum só notifica a si mesmo; avisar outra pessoa exige papel de staff (E011).
@@ -140,10 +140,10 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     console.error("Failed to send notification after retries:", lastError);
-    return new Response(JSON.stringify({ error: "Falha ao enviar notificação" }), { status: 500, headers });
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "Falha ao enviar notificação" }), { status: 500, headers });
   } catch (err) {
     console.error("send-notification error:", err);
-    return new Response(JSON.stringify({ error: "Erro interno do servidor" }), { status: 500, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "Erro interno do servidor" }), { status: 500, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } });
   }
 }
 

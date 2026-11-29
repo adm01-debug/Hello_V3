@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, optional, boolean } from '../_shared/validate.ts';
+import { validate, string, oneOf, optional, boolean } from '../_shared/validator.ts';
 import { clientIpFromHeaders } from "../_shared/client-ip.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
@@ -11,7 +11,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Missing auth' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Missing auth' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const supabase = createClient(
@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const body = await req.json();
@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
     });
 
     if (!result.ok) {
-      return new Response(JSON.stringify({ error: 'Validation failed', details: result.errors }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Validation failed', details: result.errors }), {
         status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -55,7 +55,7 @@ Deno.serve(async (req) => {
     const { data: isAdmin } = await supabase.rpc('is_admin_user', { _user_id: user.id });
 
     if (!isAdmin || !profile) {
-      return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Forbidden' }), { status: 403, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const granted = data.granted ?? true;
@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
       .single();
 
     if (error) {
-      return new Response(JSON.stringify({ error: error.message }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     // Best-effort: o consentimento ja esta gravado; negar o direito do titular

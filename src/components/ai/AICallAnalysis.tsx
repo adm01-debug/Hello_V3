@@ -9,6 +9,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { useScheduledCallbacks } from '@/hooks/useScheduledCallbacks';
+import {
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 interface AnalysisResult {
   summary: string;
@@ -64,6 +70,12 @@ export function AICallAnalysis() {
   const [transcript, setTranscript] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
+  // Etapa 164: triagem da chamada analisada. Fica na sessão (o componente trabalha sobre
+  // transcrição colada, sem call_session_id) e some quando a transcrição muda.
+  const [triage, setTriage] = useState<'resolved' | 'follow_up' | null>(null);
+  const [followUpOpen, setFollowUpOpen] = useState(false);
+  const [followUp, setFollowUp] = useState({ name: '', phone: '', when: '', notes: '' });
+  const { createCallback } = useScheduledCallbacks();
 
   const handleAnalyze = async () => {
     if (!transcript.trim()) {
@@ -114,6 +126,47 @@ export function AICallAnalysis() {
   const loadExample = (index: number) => {
     setTranscript(exampleTranscripts[index].transcript);
     setAnalysis(null);
+    setTriage(null);
+  };
+
+  const marcarResolvido = () => {
+    if (triage === 'resolved') return;
+    setTriage('resolved');
+    toast.success('Chamada marcada como resolvida');
+  };
+
+  const abrirFollowUp = () => {
+    if (triage === 'follow_up') {
+      toast.info('Esta chamada já tem um retorno agendado');
+      return;
+    }
+    // Data/hora padrão: amanhã no mesmo horário — o analista ajusta se precisar.
+    const amanha = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    amanha.setMinutes(amanha.getMinutes() - amanha.getTimezoneOffset());
+    setFollowUp({ name: '', phone: '', when: amanha.toISOString().slice(0, 16), notes: '' });
+    setFollowUpOpen(true);
+  };
+
+  const agendarFollowUp = async () => {
+    if (!followUp.name.trim() || !followUp.phone.trim() || !followUp.when) {
+      toast.error('Preencha nome, telefone e data do retorno');
+      return;
+    }
+    const quando = new Date(followUp.when);
+    if (Number.isNaN(quando.getTime())) {
+      toast.error('Data do retorno inválida');
+      return;
+    }
+    const criado = await createCallback({
+      caller_name: followUp.name.trim(),
+      caller_phone: followUp.phone.trim(),
+      scheduled_at: quando.toISOString(),
+      notes: followUp.notes.trim() || `Follow-up da análise de IA (${analysis?.keyTopics.join(', ') ?? 'sem tópicos'})`,
+      priority: 'high',
+    });
+    if (!criado) return; // o hook já mostrou o erro; não marcamos a triagem como feita
+    setTriage('follow_up');
+    setFollowUpOpen(false);
   };
 
   const getSentimentIcon = (sentiment: string) => {
@@ -352,21 +405,92 @@ Cliente: Preciso de suporte técnico..."
                 </div>
 
                 {/* Quick Actions */}
-                <div className="flex gap-2 pt-4">
-                  <Button variant="outline" size="sm" className="gap-2">
+                <div className="flex flex-wrap items-center gap-2 pt-4">
+                  <Button
+                    variant={triage === 'resolved' ? 'default' : 'outline'}
+                    size="sm"
+                    className="gap-2"
+                    onClick={marcarResolvido}
+                    disabled={triage === 'resolved'}
+                    aria-pressed={triage === 'resolved'}
+                  >
                     <ThumbsUp className="h-4 w-4" />
-                    Marcar como resolvido
+                    {triage === 'resolved' ? 'Resolvida' : 'Marcar como resolvido'}
                   </Button>
-                  <Button variant="outline" size="sm" className="gap-2">
+                  <Button
+                    variant={triage === 'follow_up' ? 'default' : 'outline'}
+                    size="sm"
+                    className="gap-2"
+                    onClick={abrirFollowUp}
+                    aria-pressed={triage === 'follow_up'}
+                  >
                     <ThumbsDown className="h-4 w-4" />
                     Requer follow-up
                   </Button>
+                  {triage === 'follow_up' && (
+                    <Badge variant="secondary" className="gap-1">
+                      Retorno agendado
+                    </Badge>
+                  )}
                 </div>
               </TabsContent>
             </Tabs>
           )}
         </CardContent>
       </Card>
+
+      <Dialog open={followUpOpen} onOpenChange={setFollowUpOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Agendar retorno ao cliente</DialogTitle>
+            <DialogDescription>
+              Cria um chamado em “Retornos agendados” com a data escolhida.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="space-y-1">
+              <Label htmlFor="followup-nome">Nome do contato</Label>
+              <Input
+                id="followup-nome"
+                value={followUp.name}
+                onChange={(e) => setFollowUp((f) => ({ ...f, name: e.target.value }))}
+                placeholder="Quem pediu o retorno"
+              />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="followup-telefone">Telefone</Label>
+              <Input
+                id="followup-telefone"
+                value={followUp.phone}
+                onChange={(e) => setFollowUp((f) => ({ ...f, phone: e.target.value }))}
+                placeholder="DDD + número"
+              />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="followup-quando">Quando</Label>
+              <Input
+                id="followup-quando"
+                type="datetime-local"
+                value={followUp.when}
+                onChange={(e) => setFollowUp((f) => ({ ...f, when: e.target.value }))}
+              />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="followup-notas">Observações</Label>
+              <Input
+                id="followup-notas"
+                value={followUp.notes}
+                onChange={(e) => setFollowUp((f) => ({ ...f, notes: e.target.value }))}
+                placeholder="O que precisa ser tratado no retorno"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setFollowUpOpen(false)}>Cancelar</Button>
+            <Button onClick={agendarFollowUp}>Agendar retorno</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

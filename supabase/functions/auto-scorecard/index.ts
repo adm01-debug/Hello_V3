@@ -4,6 +4,16 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
+import { requireUser, requireCronToken } from "../_shared/auth.ts";
+
+/**
+ * Chamador aceito: trigger via pg_net (`AUTO_SCORECARD_CRON_TOKEN`) ou usuario logado.
+ * A funcao roda com service_role; sem prova de chamador a chamada e recusada.
+ */
+async function chamadorAutorizado(req: Request): Promise<boolean> {
+  if (await requireCronToken(req, 'AUTO_SCORECARD_CRON_TOKEN') === true) return true;
+  return !((await requireUser(req)) instanceof Response);
+}
 
 interface Criterion {
   id: string;
@@ -31,6 +41,8 @@ function json(payload: unknown, status = 200): Response {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
+    if (!(await chamadorAutorizado(req))) return json({ error: 'Unauthorized' }, 401);
+
     const body = await req.json().catch(() => ({}));
     const callSessionId: string | undefined = body.call_session_id ?? body.callSessionId;
     if (!callSessionId) return json({ error: 'call_session_id required' }, 400);

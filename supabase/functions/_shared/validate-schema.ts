@@ -21,8 +21,17 @@ export function uuid(): Validator<string> {
 
 export function number(opts?: { min?: number; max?: number }): Validator<number> {
   return (value) => {
-    const n = typeof value === 'number' ? value : Number(value);
-    if (isNaN(n)) return { ok: false, error: 'Expected number' };
+    // Number(value) aceitava '' -> 0, true -> 1, [] -> 0: coerceo crua de input
+    // externo. Agora so passa numero de verdade ou string numerica estrita.
+    let n: number;
+    if (typeof value === 'number') {
+      n = value;
+    } else if (typeof value === 'string' && value.trim() !== '') {
+      n = Number(value);
+    } else {
+      return { ok: false, error: 'Expected number' };
+    }
+    if (!Number.isFinite(n)) return { ok: false, error: 'Expected number' };
     if (opts?.min !== undefined && n < opts.min) return { ok: false, error: `Min value ${opts.min}` };
     if (opts?.max !== undefined && n > opts.max) return { ok: false, error: `Max value ${opts.max}` };
     return { ok: true, data: n };

@@ -14,7 +14,7 @@ serve(async (req) => {
 
   try {
     const authHeader = req.headers.get('Authorization');
-    if (!authHeader) return new Response(JSON.stringify({ error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+    if (!authHeader) return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
 
     const url = Deno.env.get('SUPABASE_URL')!;
     const anon = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -23,11 +23,11 @@ serve(async (req) => {
     const admin = createClient(url, service);
 
     const { data: { user }, error } = await supabase.auth.getUser();
-    if (error || !user) return new Response(JSON.stringify({ error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+    if (error || !user) return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
 
     const { data: profile } = await admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').eq('is_active', true).maybeSingle();
     if (!profile) {
-      return new Response(JSON.stringify({ error: 'Apenas admin' }), { status: 403, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Apenas admin' }), { status: 403, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
     const validation = await validateBody(req, ExportDataLakeBodySchema, buildCorsHeaders(req), { endpoint: 'export-data-lake' });
@@ -40,17 +40,17 @@ serve(async (req) => {
     const validFormats: Format[] = ['csv', 'ndjson', 'parquet'];
 
     if (!validDatasets.includes(dataset) || !validFormats.includes(format)) {
-      return new Response(JSON.stringify({ error: 'dataset/format inválido' }), { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'dataset/format inválido' }), { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
     if (format === 'parquet') {
-      return new Response(JSON.stringify({ error: 'Parquet ainda não suportado. Use csv ou ndjson.' }), { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Parquet ainda não suportado. Use csv ou ndjson.' }), { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
     // Cria registro
     const { data: expRow, error: expErr } = await admin.from('data_lake_exports').insert({
       requested_by: user.id, dataset, format, since_date: since, status: 'processing',
     }).select().single();
-    if (expErr || !expRow) return new Response(JSON.stringify({ error: expErr?.message ?? 'insert falhou' }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+    if (expErr || !expRow) return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: expErr?.message ?? 'insert falhou' }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
 
     // Executa query
     let query = admin.from(dataset).select('*').limit(50000);
@@ -59,7 +59,7 @@ serve(async (req) => {
 
     if (qErr || !rows) {
       await admin.from('data_lake_exports').update({ status: 'failed', error_message: qErr?.message ?? 'query falhou' }).eq('id', expRow.id);
-      return new Response(JSON.stringify({ error: qErr?.message ?? 'query falhou' }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: qErr?.message ?? 'query falhou' }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
     const content = format === 'csv' ? toCsv(rows as Record<string, unknown>[]) : rows.map((r) => JSON.stringify(r)).join('\n');
@@ -69,7 +69,7 @@ serve(async (req) => {
     });
     if (upErr) {
       await admin.from('data_lake_exports').update({ status: 'failed', error_message: upErr.message }).eq('id', expRow.id);
-      return new Response(JSON.stringify({ error: upErr.message }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: upErr.message }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
     await admin.from('data_lake_exports').update({

@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, array, number, optional, oneOf } from "../_shared/validate.ts";
+import { validate, string, array, number, optional, oneOf } from "../_shared/validator.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 interface Segment {
@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     });
 
     if (!parsed.ok) {
-      return new Response(JSON.stringify({ error: 'Invalid input', details: parsed.errors }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid input', details: parsed.errors }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }

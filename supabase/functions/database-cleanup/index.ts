@@ -10,7 +10,7 @@ Deno.serve(async (req) => {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       return new Response(
-        JSON.stringify({ error: "Missing authorization header" }),
+        JSON.stringify({ code: "UNAUTHORIZED", error: "Missing authorization header" }),
         { status: 401, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
       );
     }
@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
     const { data: { user }, error: authError } = await userClient.auth.getUser();
     if (authError || !user) {
       return new Response(
-        JSON.stringify({ error: "Unauthorized" }),
+        JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }),
         { status: 401, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
       );
     }
@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
 
     if (!roleData) {
       return new Response(
-        JSON.stringify({ error: "Admin access required" }),
+        JSON.stringify({ code: "FORBIDDEN", error: "Admin access required" }),
         { status: 403, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
       );
     }
@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     console.error("Database cleanup error:", err);
     return new Response(
-      JSON.stringify({ error: "Internal server error" }),
+      JSON.stringify({ code: "INTERNAL_ERROR", error: "Internal server error" }),
       { status: 500, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
     );
   }

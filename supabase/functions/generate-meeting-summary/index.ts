@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: "Não autorizado" }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Não autorizado" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
     const openRouterKey = Deno.env.get("OPENROUTER_API_KEY");
 
     if (!openRouterKey) {
-      return new Response(JSON.stringify({ error: "OPENROUTER_API_KEY não configurada" }), {
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "OPENROUTER_API_KEY não configurada" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -105,7 +105,7 @@ Deno.serve(async (req) => {
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) {
-      return new Response(JSON.stringify({ error: "Sessão inválida" }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Sessão inválida" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -117,7 +117,7 @@ Deno.serve(async (req) => {
     const rl = await checkRateLimitDB(ip, "generate-meeting-summary", userId);
     if (!rl.allowed) {
       return new Response(
-        JSON.stringify({ error: "Limite de requisições atingido", retryAfter: rl.retryAfter }),
+        JSON.stringify({ code: "RATE_LIMITED", error: "Limite de requisições atingido", retryAfter: rl.retryAfter }),
         { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
@@ -127,7 +127,7 @@ Deno.serve(async (req) => {
     const callSessionId: string | undefined = bodyParsed.data!.callSessionId;
     const force: boolean = bodyParsed.data!.force === true;
     if (!callSessionId) {
-      return new Response(JSON.stringify({ error: "callSessionId obrigatório" }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "callSessionId obrigatório" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
     ]);
 
     if (sessionRes.error || !sessionRes.data) {
-      return new Response(JSON.stringify({ error: "Sessão não encontrada" }), {
+      return new Response(JSON.stringify({ code: "NOT_FOUND", error: "Sessão não encontrada" }), {
         status: 404,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -169,7 +169,7 @@ Deno.serve(async (req) => {
     const transcripts = transcriptsRes.data ?? [];
 
     if (transcripts.length === 0) {
-      return new Response(JSON.stringify({ error: "Sem transcrição disponível" }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "Sem transcrição disponível" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -224,7 +224,7 @@ Gere o resumo estruturado chamando a função save_meeting_summary.`;
         .from("meeting_summaries")
         .update({ status: "failed", error_message: "Timeout IA" })
         .eq("call_session_id", callSessionId);
-      return new Response(JSON.stringify({ error: "Serviço de IA indisponível" }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }), {
         status: 503,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -237,7 +237,7 @@ Gere o resumo estruturado chamando a função save_meeting_summary.`;
         .from("meeting_summaries")
         .update({ status: "failed", error_message: `AI ${aiResp.status}` })
         .eq("call_session_id", callSessionId);
-      return new Response(JSON.stringify({ error: "Serviço de IA indisponível" }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }), {
         status: 503,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -250,7 +250,7 @@ Gere o resumo estruturado chamando a função save_meeting_summary.`;
         .from("meeting_summaries")
         .update({ status: "failed", error_message: "Sem tool call" })
         .eq("call_session_id", callSessionId);
-      return new Response(JSON.stringify({ error: "Resposta inválida da IA" }), {
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "Resposta inválida da IA" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -286,7 +286,7 @@ Gere o resumo estruturado chamando a função save_meeting_summary.`;
 
     if (saveErr) {
       console.error("save error", saveErr);
-      return new Response(JSON.stringify({ error: "Falha ao salvar" }), {
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "Falha ao salvar" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

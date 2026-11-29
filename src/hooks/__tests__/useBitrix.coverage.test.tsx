@@ -258,6 +258,25 @@ describe('useBitrix', () => {
     vi.useRealTimers();
   });
 
+  it('nao repete createLead quando a falha e do servidor (etapa 215)', async () => {
+    setInvoke({ data: null, error: { message: 'boom', context: { status: 500 } } });
+    const { result } = renderHook(() => useBitrix());
+    await act(async () => {
+      await result.current.createLead({ TITLE: 'Lead unico' });
+    });
+    // escrita sem idempotencia: uma unica chamada, mesmo com 500
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('nao repete consulta quando o erro nao e transitorio', async () => {
+    setInvoke({ data: null, error: { message: 'sem permissao', context: { status: 403 } } });
+    const { result } = renderHook(() => useBitrix());
+    await act(async () => {
+      await result.current.checkConfiguration();
+    });
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+  });
+
   it('callBitrixApi handles thrown errors with retry', async () => {
     vi.useFakeTimers();
     invokeThrows = true;

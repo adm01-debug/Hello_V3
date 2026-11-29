@@ -32,7 +32,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: "Missing authorization" }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Missing authorization" }), {
         status: 401, headers: { ...cors, "Content-Type": "application/json" },
       });
     }
@@ -45,7 +45,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
         status: 401, headers: { ...cors, "Content-Type": "application/json" },
       });
     }
@@ -56,7 +56,7 @@ serve(async (req) => {
     if (!adminCheck) {
       const { data: userRole } = await supabase.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').eq('is_active', true).maybeSingle();
       if (!userRole) {
-        return new Response(JSON.stringify({ error: "Forbidden", rpcError: rpcError?.message }), {
+        return new Response(JSON.stringify({ code: "FORBIDDEN", error: "Forbidden", rpcError: rpcError?.message }), {
           status: 403, headers: { ...cors, "Content-Type": "application/json" },
         });
       }

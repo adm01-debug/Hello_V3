@@ -34,7 +34,7 @@ serve(async (req) => {
     // A rejeicao vale mesmo sem a trilha; a falha fica registrada no log da funcao.
     if (auditError) console.error('webhook-handler: falha ao auditar assinatura invalida', auditError);
 
-    return new Response(JSON.stringify({ error: 'Invalid signature', request_id: requestId }), {
+    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Invalid signature', request_id: requestId }), {
       status: 401,
       headers: { ...cors, 'Content-Type': 'application/json', 'x-request-id': requestId }
     });
@@ -44,7 +44,7 @@ serve(async (req) => {
   try {
     rawPayload = await req.json();
   } catch {
-    return new Response(JSON.stringify({ error: 'Invalid JSON', request_id: requestId }), {
+    return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid JSON', request_id: requestId }), {
       status: 400,
       headers: { ...cors, 'Content-Type': 'application/json', 'x-request-id': requestId }
     });

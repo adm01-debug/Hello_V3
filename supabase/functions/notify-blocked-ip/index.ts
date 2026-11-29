@@ -3,7 +3,7 @@ import { createErrorResponse } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { requireUser } from "../_shared/auth.ts";
 import { escapeHtml } from "../_shared/html.ts";
-import { optional, string, uuid, validate } from "../_shared/validate.ts";
+import { optional, string, uuid, validate } from "../_shared/validator.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 import { fetchComPrazo } from "../_shared/resilience.ts";
 

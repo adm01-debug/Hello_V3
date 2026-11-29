@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
     const rl = await checkRateLimitDB(clientIpFromHeaders(req.headers) ?? "0.0.0.0", "validate-geo");
     if (!rl.allowed) {
       return new Response(
-        JSON.stringify({ error: "Limite excedido, tente novamente em instantes." }),
+        JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido, tente novamente em instantes." }),
         { status: 429, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
       );
     }
@@ -45,7 +45,12 @@ Deno.serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Get IP and country from headers
-    const cfCountry = req.headers.get('cf-ipcountry');
+    // A borda ja informa o pais: Vercel manda `x-vercel-ip-country`, Cloudflare
+    // manda `cf-ipcountry`. Usar isso primeiro evita a consulta externa — que
+    // so existe em HTTP no plano gratuito, ou seja, decidia o login em claro.
+    const cfCountry = (req.headers.get('x-vercel-ip-country')
+      || req.headers.get('cf-ipcountry')
+      || '').toUpperCase() || null;
     
     // Header e controlado pelo cliente: o valor so pode chegar na URL do provedor
     // de geo e no log de acesso depois de validado como IP literal.
@@ -71,9 +76,12 @@ Deno.serve(async (req) => {
     let region = '';
     let city = '';
 
-    if (!countryCode && clientIp) {
+    // Ultimo recurso quando a borda nao informa o pais. So HTTPS: pela versao
+    // gratuita em HTTP a resposta que decide o login viajava em claro.
+    const geoKey = Deno.env.get('IP_API_KEY');
+    if (!countryCode && clientIp && geoKey) {
       try {
-        const geoResponse = await fetchComPrazo(`http://ip-api.com/json/${clientIp}?fields=status,country,countryCode,regionName,city`);
+        const geoResponse = await fetchComPrazo(`https://pro.ip-api.com/json/${clientIp}?key=${geoKey}&fields=status,country,countryCode,regionName,city`);
         if (geoResponse.ok) {
           const geoData = await geoResponse.json();
           if (geoData.status === 'success') {

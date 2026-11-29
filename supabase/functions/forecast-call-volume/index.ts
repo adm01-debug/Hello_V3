@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), { status: 401, headers: corsHeaders });
     }
 
     const supabase = createClient(
@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
 
     const { data: userData, error: authErr } = await supabase.auth.getUser();
     if (authErr || !userData?.user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), { status: 401, headers: corsHeaders });
     }
 
     // Buscar últimos 28 dias de call_sessions
@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
       .limit(10000);
 
     if (error) {
-      return new Response(JSON.stringify({ error: error.message }), { status: 500, headers: corsHeaders });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message }), { status: 500, headers: corsHeaders });
     }
 
     // Agregar por dia da semana × hora
@@ -79,6 +79,6 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
-    return new Response(JSON.stringify({ error: String(err) }), { status: 500, headers: corsHeaders });
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err) }), { status: 500, headers: corsHeaders });
   }
 });

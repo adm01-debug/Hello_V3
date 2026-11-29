@@ -52,8 +52,21 @@ function stripLineComments(src: string): string {
   return src
     .split("\n")
     .map((line) => {
-      const idx = line.indexOf("//");
-      return idx === -1 ? line : line.slice(0, idx);
+      // Etapa 283: cortar no primeiro `//` cegava a auditoria em toda linha com
+      // URL — `fetch("https://...` virava `fetch("https:`. Agora o `//` só conta
+      // quando está fora de string/template.
+      let quote: string | null = null;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (quote) {
+          if (c === "\\") i++;
+          else if (c === quote) quote = null;
+          continue;
+        }
+        if (c === '"' || c === "'" || c === "`") { quote = c; continue; }
+        if (c === "/" && line[i + 1] === "/") return line.slice(0, i);
+      }
+      return line;
     })
     .join("\n");
 }
@@ -157,12 +170,18 @@ for (const file of entrypoints) {
   const validatesCaller =
     /auth\.getUser\s*\(/.test(code) ||
     /jwtVerify|verifyJwt/.test(code) ||
-    /HMAC|hmac/.test(code) ||
+    /HMAC|hmac|verifyHmac/.test(code) ||
     /checkRateLimit/.test(code) ||
+    /requireUser|requireRole|requireCronToken/.test(code) ||
     /isCron|CRON_SECRET|SERVICE_ROLE_KEY\s*\)\s*\.includes/.test(code);
   const declaredPublic = /edge-public-ok/.test(raw);
-  if (usesServiceRole && !validatesCaller && !declaredPublic) {
-    report("warn", "R3-auth", rel, "service_role sem validar o chamador (`// edge-public-ok` silencia)");
+  // Caminho de cron com token compartilhado (Bearer <*_CRON_TOKEN>) e comparacao
+  // em tempo constante ja e validacao de chamador; sem isto o guard acusa edges
+  // que checam o token por nome de variavel, nao por constante literal.
+  const cronTokenCheck = /_CRON_TOKEN/.test(code) && /mesmaString|timingSafeEqual/.test(code);
+  if (usesServiceRole && !validatesCaller && !cronTokenCheck && !declaredPublic) {
+    // Etapa 044: achado de autorizacao reprova o CI, nao so avisa.
+    report("error", "R3-auth", rel, "service_role sem validar o chamador (`// edge-public-ok` silencia)");
   }
 
   // R4 — CORS centralizado.
@@ -176,10 +195,27 @@ for (const file of entrypoints) {
     report("info", "R5-numeric", rel, "coerção numérica sem parseNumericSafely");
   }
 
-  // R6 — fetch de saída sem guarda anti-SSRF.
+  // R7 — fetch de saída sem guarda anti-SSRF.
+  //
+  // Etapa 283: a regra contava TODO fetch, inclusive os de destino constante
+  // (`https://openrouter.ai/...`), que nao podem ser SSRF porque o atacante nao
+  // escolhe o host. Isso gerava 23 falsos positivos no baseline. Agora o destino
+  // e classificado: literal => nao e SSRF; variavel => precisa de guarda.
+  // `https://${Deno.env.get('X')}/...` conta como literal, porque a origem e
+  // configuracao do servidor, nao entrada do usuario.
   const fetches = code.match(/fetch\s*\(/g)?.length ?? 0;
-  if (fetches > 0 && !/assertSafeOutboundUrl|allowed-hosts/.test(code)) {
-    report("info", "R7-ssrf", rel, `${fetches} fetch(es) sem assertSafeOutboundUrl`);
+  const chamadas = [...code.matchAll(/fetch(?:ComPrazo)?\s*\(\s*([^,\n]{1,160})/g)].map((m) => m[1].trim());
+  const semGuarda = chamadas.filter((alvo) => {
+    // literal simples
+    if (/^["'`]https:\/\//.test(alvo)) return false;
+    // template com host constante na frente, mesmo que tenha ${...} no meio
+    if (/^`https:\/\/[^`$]*/.test(alvo) && !/^`\$\{/.test(alvo)) return false;
+    // `https://${Deno.env.get(...)}/...` — host vem do ambiente do servidor
+    if (/^`https:\/\/\$\{\s*Deno\.env\.get\(/.test(alvo)) return false;
+    return true;
+  });
+  if (semGuarda.length > 0 && !/assertSafeOutboundUrl|allowed-hosts/.test(code)) {
+    report("info", "R7-ssrf", rel, `${semGuarda.length} fetch(es) com destino variável sem assertSafeOutboundUrl: ${semGuarda[0].slice(0, 60)}`);
   }
 
   // R7 — OPTIONS precisa responder, senão o preflight CORS quebra.

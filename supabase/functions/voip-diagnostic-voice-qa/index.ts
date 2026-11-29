@@ -4,7 +4,7 @@
 // pergunta ao Lovable AI Gateway com system prompt PT-BR.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, optional } from '../_shared/validate.ts';
+import { validate, string, oneOf, optional } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { fetchComPrazo } from '../_shared/resilience.ts';
 
@@ -57,13 +57,13 @@ Deno.serve(async (req) => {
 
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed', requestId }), { status: 405, headers });
+    return new Response(JSON.stringify({ code: "METHOD_NOT_ALLOWED", error: 'Method not allowed', requestId }), { status: 405, headers });
   }
 
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const body = await req.json().catch(() => ({}));
@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
       period: optional(oneOf('day', 'week', 'month')),
     });
     if (!validation.ok) {
-      return new Response(JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
     }
 
     const period = (validation.data.period ?? 'week') as 'day' | 'week' | 'month';
@@ -138,7 +138,7 @@ Deno.serve(async (req) => {
 
     const apiKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!apiKey) {
-      return new Response(JSON.stringify({ error: 'AI gateway não configurado', requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'AI gateway não configurado', requestId }), { status: 500, headers });
     }
 
     let aiRes: Response;
@@ -154,18 +154,18 @@ Deno.serve(async (req) => {
       }),
     }); } catch (err) {
       console.error('[voip-diagnostic-voice-qa] IA sem resposta no prazo:', err);
-      return new Response(JSON.stringify({ error: 'Serviço de IA indisponível', requestId }), { status: 503, headers });
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível', requestId }), { status: 503, headers });
     }
 
     if (aiRes.status === 429) {
-      return new Response(JSON.stringify({ error: 'Limite de requisições atingido. Tente novamente em instantes.', requestId }), { status: 429, headers });
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisições atingido. Tente novamente em instantes.', requestId }), { status: 429, headers });
     }
     if (aiRes.status === 402) {
-      return new Response(JSON.stringify({ error: 'Créditos de IA esgotados. Adicione créditos no workspace.', requestId }), { status: 402, headers });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Créditos de IA esgotados. Adicione créditos no workspace.', requestId }), { status: 402, headers });
     }
     if (!aiRes.ok) {
       const text = await aiRes.text().catch(() => '');
-      return new Response(JSON.stringify({ error: 'Falha no AI Gateway', detail: text.slice(0, 200), requestId }), { status: 502, headers });
+      return new Response(JSON.stringify({ code: "UPSTREAM_ERROR", error: 'Falha no AI Gateway', detail: text.slice(0, 200), requestId }), { status: 502, headers });
     }
 
     const aiJson = await aiRes.json();

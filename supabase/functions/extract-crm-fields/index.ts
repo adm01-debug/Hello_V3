@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, optional } from "../_shared/validate.ts";
+import { validate, string, optional } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 
@@ -12,7 +12,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -24,21 +24,21 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
     const rl = await checkRateLimitDB(getClientIp(req), 'extract-crm-fields', user.id);
     if (!rl.allowed) {
-      return new Response(JSON.stringify({ error: 'Limite excedido' }), {
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
     const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
     if (!OPENROUTER_API_KEY) {
-      return new Response(JSON.stringify({ error: 'Serviço indisponível' }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
         status: 503, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -51,7 +51,7 @@ serve(async (req) => {
     });
 
     if (!parsed.ok) {
-      return new Response(JSON.stringify({ error: 'Dados inválidos', details: parsed.errors }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos', details: parsed.errors }), {
         status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -118,14 +118,14 @@ serve(async (req) => {
       }),
     }); } catch (err) {
       console.error('[extract-crm-fields] IA sem resposta no prazo:', err);
-      return new Response(JSON.stringify({ error: 'Serviço de IA indisponível' }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), {
         status: 503, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
     if (!aiResp.ok) {
       console.error('[extract-crm-fields] AI gateway error', aiResp.status);
-      return new Response(JSON.stringify({ error: 'Serviço de IA indisponível' }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), {
         status: 503, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -167,7 +167,7 @@ serve(async (req) => {
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: 'Erro interno', message: String(e) }), {
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno', message: String(e) }), {
       status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
     });
   }

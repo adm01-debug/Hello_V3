@@ -15,7 +15,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -29,7 +29,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -43,7 +43,7 @@ serve(async (req) => {
       .rpc('is_admin_user', { _user_id: user.id });
 
     if (!isAdmin) {
-      return new Response(JSON.stringify({ error: 'Acesso negado' }), {
+      return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Acesso negado' }), {
         status: 403,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -54,7 +54,7 @@ serve(async (req) => {
     const { agentId } = bodyParsed.data!;
     
     if (!agentId || typeof agentId !== 'string') {
-      return new Response(JSON.stringify({ error: 'Dados inválidos' }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -67,7 +67,7 @@ serve(async (req) => {
       .maybeSingle();
 
     if (agentError || !agent) {
-      return new Response(JSON.stringify({ error: 'Agente não encontrado' }), {
+      return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Agente não encontrado' }), {
         status: 404,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -117,7 +117,7 @@ serve(async (req) => {
     // Use Lovable AI for analysis
     const openRouterApiKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!openRouterApiKey) {
-      return new Response(JSON.stringify({ error: 'Serviço indisponível' }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -196,7 +196,7 @@ Gere 3 recomendações e até 6 feedbacks com timestamp (apenas se houver transc
 
     if (!aiResponse.ok) {
       console.error('AI API error:', aiResponse.status);
-      return new Response(JSON.stringify({ error: 'Serviço indisponível' }), {
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -273,7 +273,7 @@ Gere 3 recomendações e até 6 feedbacks com timestamp (apenas se houver transc
 
   } catch (error: unknown) {
     console.error('Error in generate-coaching function:', error);
-    return new Response(JSON.stringify({ error: 'Erro interno' }), {
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }), {
       status: 500,
       headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
     });
