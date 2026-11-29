@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { fetchComPrazo } from '../_shared/resilience.ts';
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validate, string, optional, number } from "../_shared/validate.ts";
@@ -148,7 +149,7 @@ Intents possíveis: technical_question, discount_request, buying_signal, churn_r
 
 Retorne intent="none" se nada relevante for detectado.`;
 
-    const aiResp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const aiResp = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -158,7 +159,7 @@ Retorne intent="none" se nada relevante for detectado.`;
           { role: 'user', content: `Contexto recente:\n${recentContext.slice(-1500)}\n\nÚltima fala (${speaker}):\n"${latestUtterance.slice(0, 800)}"` },
         ],
       }),
-    });
+    }, 12_000);
 
     if (aiResp.ok) {
       const aiJson = await aiResp.json();
