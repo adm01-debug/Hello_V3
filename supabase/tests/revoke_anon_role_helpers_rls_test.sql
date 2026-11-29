@@ -210,6 +210,7 @@ do $$
 declare
   v_anon int;
   v_papel int;
+  v_txt text;
 begin
   select count(*) into v_anon
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -226,7 +227,13 @@ begin
     raise exception 'FALHA 6: % funcao(oes) SECURITY DEFINER de papel ainda executaveis por anon', v_papel;
   end if;
   if v_anon > 190 then
-    raise exception 'FALHA 6: anon ainda executa % funcoes de public (esperado <= 190, eram 198)', v_anon;
+    -- Lista as funcoes para nao gastar outro run so para descobrir qual abriu.
+    select string_agg(format('%s(%s)%s', p.proname, pg_get_function_identity_arguments(p.oid),
+                             case when p.prosecdef then ' [SECURITY DEFINER]' else '' end), ', ' order by p.proname)
+      into v_txt
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'EXECUTE');
+    raise exception 'FALHA 6: anon ainda executa % funcoes de public (esperado <= 190, eram 198). Funcoes: %', v_anon, v_txt;
   end if;
 
   raise notice '6/6 ok: anon executa % funcoes de public (eram 198) e nenhuma SECURITY DEFINER de papel', v_anon;
