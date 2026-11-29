@@ -43,6 +43,9 @@ jobs:
       - name: Guard • Gravações cegas no cliente Supabase
         run: node scripts/guard-supabase-error.mjs --check
 
+      - name: Guard • .env.example reflete o código
+        run: node scripts/ci/check-env-example.mjs
+
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
 
