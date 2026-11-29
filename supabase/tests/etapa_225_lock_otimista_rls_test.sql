@@ -26,18 +26,29 @@ DECLARE
   v_tabela  text;
   v_faltou  text[];
 BEGIN
-  -- (0) o trigger existe nas tabelas que o contrato lista
-  SELECT array_agg(t)
+  -- (0) TOOODA tabela que TEM a coluna version tem de ter o trigger. Nao e uma lista
+  --     fixa: se aparecer uma tabela nova com version e sem trigger, o lock esta pela metade.
+  SELECT array_agg(c.relname)
     INTO v_faltou
-    FROM unnest(ARRAY['deals', 'contacts', 'agents', 'cadences', 'playbooks']) AS t
-   WHERE NOT EXISTS (
-     SELECT 1 FROM pg_trigger tg
-     JOIN pg_class c ON c.oid = tg.tgrelid
-     WHERE c.relname = t AND tg.tgname LIKE '%optimistic_lock%' AND NOT tg.tgisinternal
-   );
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    JOIN pg_attribute a ON a.attrelid = c.oid AND a.attname = 'version' AND NOT a.attisdropped
+   WHERE n.nspname = 'public' AND c.relkind = 'r'
+     AND NOT EXISTS (
+       SELECT 1 FROM pg_trigger tg
+       WHERE tg.tgrelid = c.oid AND tg.tgname LIKE '%optimistic_lock%' AND NOT tg.tgisinternal
+     );
 
   IF v_faltou IS NOT NULL THEN
-    RAISE EXCEPTION 'ETAPA_225: sem trigger de lock otimista em %', v_faltou;
+    RAISE EXCEPTION 'ETAPA_225: coluna version sem trigger de lock otimista em %', v_faltou;
+  END IF;
+
+  SELECT count(*) INTO v_confl FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    JOIN pg_attribute a ON a.attrelid = c.oid AND a.attname = 'version' AND NOT a.attisdropped
+   WHERE n.nspname = 'public' AND c.relkind = 'r';
+  IF v_confl < 3 THEN
+    RAISE EXCEPTION 'ETAPA_225: esperava ao menos 3 tabelas com version, achei %', v_confl;
   END IF;
 
   -- (1) update com a version CERTA grava e incrementa exatamente 1
