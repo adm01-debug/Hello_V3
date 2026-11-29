@@ -90,7 +90,11 @@ jobs:
           curl -fsSL https://deno.land/install.sh | sh
           export DENO_INSTALL="$HOME/.deno"
           export PATH="$DENO_INSTALL/bin:$PATH"
-          deno test -A supabase/functions/
+          # --cached-only: o CI usa exatamente o que esta no deno.lock e nunca
+          # revalida o CDN. Sem isso, um cache intermediario do esm.sh com hash
+          # diferente (d55f6734 vs a92d005e do lock) derruba o job inteiro com
+          # "Integrity check failed" mesmo sem nenhuma mudanca de codigo.
+          deno test -A --cached-only supabase/functions/
 
       # `deno test` nao faz typecheck. Sem este passo, erro de tipo em edge
       # function (ex.: propriedade inexistente em opcao de retry) passa o CI
@@ -109,7 +113,7 @@ jobs:
           echo "types a verificar: $(wc -l < /tmp/files.txt)"
           # 8 em paralelo: sequencial levava >30min nas 96 edges
           xargs -a /tmp/files.txt -P 8 -I{} sh -c \
-            'deno check --quiet "{}" 2>/tmp/err.$$$$.log || { echo "::error file={}::falha no type-check Deno"; cat /tmp/err.$$$$.log; exit 255; }' \
+            'deno check --cached-only --quiet "{}" 2>/tmp/err.$$$$.log || { echo "::error file={}::falha no type-check Deno"; cat /tmp/err.$$$$.log; exit 255; }' \
             && echo "type-check OK" || exit 1
 
       - name: Build
