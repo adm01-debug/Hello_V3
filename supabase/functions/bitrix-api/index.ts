@@ -38,7 +38,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
      if (!authHeader) {
-       return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
          status: 401,
          headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
        });
@@ -52,7 +52,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
 
      const { data: { user }, error: authError } = await supabase.auth.getUser();
      if (authError || !user) {
-       return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
          status: 401,
          headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
        });
@@ -78,7 +78,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
         rawBody = await req.json();
       } catch {
         return new Response(
-          JSON.stringify({ error: 'JSON inválido' }),
+          JSON.stringify({ code: "BAD_REQUEST", error: 'JSON inválido' }),
           { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
         );
       }
@@ -90,7 +90,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
       });
       if (!envelope.ok) {
         return new Response(
-          JSON.stringify({ error: 'Dados inválidos', issues: envelope.error.flatten(), request_id: requestId }),
+          JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos', issues: envelope.error.flatten(), request_id: requestId }),
           { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json', 'x-request-id': requestId } }
         );
       }
@@ -104,7 +104,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
       );
       if (!paramsResult.ok) {
         return new Response(
-          JSON.stringify({ error: 'Parâmetros inválidos', issues: paramsResult.error.flatten(), request_id: requestId }),
+          JSON.stringify({ code: "BAD_REQUEST", error: 'Parâmetros inválidos', issues: paramsResult.error.flatten(), request_id: requestId }),
           { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json', 'x-request-id': requestId } }
         );
       }
@@ -122,7 +122,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
       }
 
       return new Response(
-        JSON.stringify({ error: 'Serviço não configurado', configured: false }),
+        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço não configurado', configured: false }),
         { status: 503, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -162,7 +162,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
         break;
       default:
         return new Response(
-          JSON.stringify({ error: 'Ação não suportada' }),
+          JSON.stringify({ code: "BAD_REQUEST", error: 'Ação não suportada' }),
           { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
         );
     }
@@ -229,7 +229,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
       }
 
       return new Response(
-        JSON.stringify({ error: message, configured: true, circuit_open: isCircuitOpen }),
+        JSON.stringify({ code: "BAD_REQUEST", error: message, configured: true, circuit_open: isCircuitOpen }),
         {
           status: isCircuitOpen ? 503 : isTimeout ? 504 : 502,
           headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
@@ -247,7 +247,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
     } catch {
       console.error('Bitrix API returned non-JSON response');
       return new Response(
-        JSON.stringify({ error: 'Configuração inválida do webhook', configured: false }),
+        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Configuração inválida do webhook', configured: false }),
         { status: 503, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -255,7 +255,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
     if (!response.ok) {
       console.error('Bitrix HTTP error:', response.status, data);
       return new Response(
-        JSON.stringify({ error: 'Erro na integração', configured: true }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Erro na integração', configured: true }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -263,7 +263,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
     if (data.error) {
       console.error('Bitrix API error:', data.error);
       return new Response(
-        JSON.stringify({ error: 'Erro na integração' }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Erro na integração' }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -276,7 +276,7 @@ function buildWebhookBaseUrl(rawWebhookUrl: string | undefined): URL | null {
    } catch (error) {
      console.error('Error in bitrix-api function:', error);
      return new Response(
-       JSON.stringify({ error: 'Erro interno' }),
+       JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }),
        { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
      );
    }

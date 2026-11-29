@@ -130,13 +130,13 @@ Deno.serve(async (req) => {
 
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed', requestId }), { status: 405, headers });
+    return new Response(JSON.stringify({ code: "METHOD_NOT_ALLOWED", error: 'Method not allowed', requestId }), { status: 405, headers });
   }
 
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -146,14 +146,14 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     let body: unknown;
     try {
       body = await req.json();
     } catch {
-      return new Response(JSON.stringify({ error: 'Invalid JSON', requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid JSON', requestId }), { status: 400, headers });
     }
 
     const v = validate(body, {
@@ -164,7 +164,7 @@ Deno.serve(async (req) => {
     } as never);
 
     if (!v.ok) {
-      return new Response(JSON.stringify({ error: 'Invalid params', details: v.errors, requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: v.errors, requestId }), { status: 400, headers });
     }
 
     const { recommendationId, mos, jitter, packetLoss } = v.data as {
@@ -187,7 +187,7 @@ Deno.serve(async (req) => {
     ]);
 
     if (qualityRes.error) {
-      return new Response(JSON.stringify({ error: qualityRes.error.message, requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: qualityRes.error.message, requestId }), { status: 500, headers });
     }
 
     const quality = (qualityRes.data ?? []) as QualityRow[];

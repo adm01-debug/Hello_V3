@@ -111,7 +111,7 @@ Deno.serve(async (req) => {
 
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed', request_id: requestId }), {
+    return new Response(JSON.stringify({ code: "METHOD_NOT_ALLOWED", error: 'Method not allowed', request_id: requestId }), {
       status: 405,
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
     });
@@ -120,7 +120,7 @@ Deno.serve(async (req) => {
   try {
     const auth = req.headers.get('Authorization');
     if (!auth?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', request_id: requestId }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', request_id: requestId }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
       });
@@ -136,7 +136,7 @@ Deno.serve(async (req) => {
     });
     if (!parsed.ok) {
       return new Response(
-        JSON.stringify({ error: 'Invalid params', details: parsed.errors, request_id: requestId }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: parsed.errors, request_id: requestId }),
         {
           status: 400,
           headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
@@ -155,7 +155,7 @@ Deno.serve(async (req) => {
 
     const { data: userData } = await supabase.auth.getUser();
     if (!userData?.user) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', request_id: requestId }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', request_id: requestId }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
       });
@@ -221,7 +221,7 @@ Deno.serve(async (req) => {
 
     if (insertErr) {
       return new Response(
-        JSON.stringify({ error: insertErr.message, request_id: requestId }),
+        JSON.stringify({ code: "INTERNAL_ERROR", error: insertErr.message, request_id: requestId }),
         {
           status: 500,
           headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
@@ -243,7 +243,7 @@ Deno.serve(async (req) => {
       },
     );
   } catch (err) {
-    return new Response(JSON.stringify({ error: String(err), request_id: requestId }), {
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err), request_id: requestId }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
     });

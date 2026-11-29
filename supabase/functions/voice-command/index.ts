@@ -13,7 +13,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" },
       });
@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
     ).auth.getUser();
 
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" },
       });
@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
     const { audio } = bodyParsed.data!;
     if (!audio) {
-      return new Response(JSON.stringify({ error: "Audio data required" }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "Audio data required" }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" },
       });
@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     const openRouterApiKey = Deno.env.get("OPENROUTER_API_KEY");
     if (!openRouterApiKey) {
       return new Response(
-        JSON.stringify({ error: "AI service not configured" }),
+        JSON.stringify({ code: "INTERNAL_ERROR", error: "AI service not configured" }),
         { status: 500, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
       );
     }
@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
     }); } catch (err) {
       console.error("[voice-command] IA sem resposta no prazo:", err);
       return new Response(
-        JSON.stringify({ error: "Serviço de IA indisponível" }),
+        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }),
         { status: 503, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
       );
     }
@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
     if (!response.ok) {
       console.error("[voice-command] AI gateway error", response.status);
       return new Response(
-        JSON.stringify({ error: "Serviço de IA indisponível" }),
+        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }),
         { status: 503, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
       );
     }
@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     console.error("Voice command error:", err);
     return new Response(
-      JSON.stringify({ error: "Internal server error" }),
+      JSON.stringify({ code: "INTERNAL_ERROR", error: "Internal server error" }),
       { status: 500, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
     );
   }

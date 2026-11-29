@@ -14,7 +14,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -28,7 +28,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -44,7 +44,7 @@ serve(async (req) => {
     
     // Validate input
     if (!body.callSessionId || typeof body.callSessionId !== 'string') {
-      return new Response(JSON.stringify({ error: 'Dados inválidos' }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -107,7 +107,7 @@ serve(async (req) => {
   } catch (error: unknown) {
     console.error('Error in check-alerts:', error);
     return new Response(
-      JSON.stringify({ error: 'Erro interno' }),
+      JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }),
       { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
   }

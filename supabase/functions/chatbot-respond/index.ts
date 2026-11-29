@@ -31,14 +31,14 @@ export async function handler(req: Request): Promise<Response> {
     // Contrato historico desta edge (400), preservado para nao quebrar o chamador.
     if (!raw.conversation_id || !raw.user_message) {
       return new Response(
-        JSON.stringify({ error: 'conversation_id e user_message obrigatórios' }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'conversation_id e user_message obrigatórios' }),
         { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
       );
     }
 
     const convId = uuid()(raw.conversation_id);
     if (!convId.ok) {
-      return new Response(JSON.stringify({ error: 'conversation_id invalido' }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'conversation_id invalido' }), {
         status: 400,
         headers: { ...cors, 'Content-Type': 'application/json' },
       });
@@ -75,7 +75,7 @@ export async function handler(req: Request): Promise<Response> {
         .maybeSingle();
 
       if (!session) {
-        return new Response(JSON.stringify({ error: 'visitor_token invalido' }), {
+        return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'visitor_token invalido' }), {
           status: 401,
           headers: { ...cors, 'Content-Type': 'application/json' },
         });
@@ -83,7 +83,7 @@ export async function handler(req: Request): Promise<Response> {
 
       const daSessao = String(session.conversation_id || '').toLowerCase();
       if (!daSessao || !mesmaString(daSessao, body.conversation_id.toLowerCase())) {
-        return new Response(JSON.stringify({ error: 'Conversa nao pertence a esta sessao' }), {
+        return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Conversa nao pertence a esta sessao' }), {
           status: 403,
           headers: { ...cors, 'Content-Type': 'application/json' },
         });
@@ -96,7 +96,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const rl = await checkRateLimitDB(getClientIp(req), 'chatbot-respond', actorUserId);
     if (!rl.allowed) {
-      return new Response(JSON.stringify({ error: 'Limite de requisicoes excedido' }), {
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisicoes excedido' }), {
         status: 429,
         headers: { ...cors, 'Content-Type': 'application/json' },
       });
@@ -213,7 +213,7 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
     }); } catch (err) {
       console.error('[chatbot-respond] IA sem resposta no prazo:', err);
       return new Response(
-        JSON.stringify({ error: 'Serviço de IA indisponível' }),
+        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }),
         { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } }
       );
     }
@@ -222,7 +222,7 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
       // 402/429 do provedor nao sao erro do cliente: para nos e indisponibilidade.
       console.error('[chatbot-respond] AI gateway error', aiResp.status);
       return new Response(
-        JSON.stringify({ error: 'Serviço de IA indisponível' }),
+        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }),
         { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } }
       );
     }

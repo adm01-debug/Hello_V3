@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
       return new Response(
-        JSON.stringify({ error: 'Authorization required' }),
+        JSON.stringify({ code: "UNAUTHORIZED", error: 'Authorization required' }),
         { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     const { data: { user: adminUser }, error: userError } = await userClient.auth.getUser();
     if (userError || !adminUser) {
       return new Response(
-        JSON.stringify({ error: 'Invalid user session' }),
+        JSON.stringify({ code: "UNAUTHORIZED", error: 'Invalid user session' }),
         { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
 
     if (!isAdmin) {
       return new Response(
-        JSON.stringify({ error: 'Admin privileges required' }),
+        JSON.stringify({ code: "FORBIDDEN", error: 'Admin privileges required' }),
         { status: 403, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
 
     if (!requestId || action !== 'approve') {
       return new Response(
-        JSON.stringify({ error: 'Invalid request' }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid request' }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -71,14 +71,14 @@ Deno.serve(async (req) => {
 
     if (fetchError || !resetRequest) {
       return new Response(
-        JSON.stringify({ error: 'Reset request not found' }),
+        JSON.stringify({ code: "NOT_FOUND", error: 'Reset request not found' }),
         { status: 404, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
 
     if (resetRequest.status !== 'pending') {
       return new Response(
-        JSON.stringify({ error: 'Request already processed' }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Request already processed' }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
       if (expireErr) console.error('approve-password-reset: falha ao marcar pedido como expirado', expireErr);
 
       return new Response(
-        JSON.stringify({ error: 'Request has expired' }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Request has expired' }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -108,7 +108,7 @@ Deno.serve(async (req) => {
     if (linkError) {
       console.error('Error generating reset link:', linkError);
       return new Response(
-        JSON.stringify({ error: 'Failed to generate reset link' }),
+        JSON.stringify({ code: "INTERNAL_ERROR", error: 'Failed to generate reset link' }),
         { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -127,7 +127,7 @@ Deno.serve(async (req) => {
       // Essencial: sem isso o pedido continua pendente e o painel mente sobre a aprovacao.
       console.error('approve-password-reset: falha ao aprovar o pedido', approveErr);
       return new Response(
-        JSON.stringify({ error: 'Failed to approve request' }),
+        JSON.stringify({ code: "INTERNAL_ERROR", error: 'Failed to approve request' }),
         { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }

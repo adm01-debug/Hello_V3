@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
     const token = authHeader.replace('Bearer ', '');
     const { data: claims, error: authError } = await supabase.auth.getClaims(token);
     if (authError || !claims?.claims) {
-      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const url = new URL(req.url);
@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
     const validation = validate(params, { period: oneOf('day', 'week', 'month') } as never);
     if (!validation.ok) {
       return new Response(
-        JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }),
+        JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }),
         { status: 400, headers },
       );
     }
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
       .limit(5000);
 
     if (error) {
-      return new Response(JSON.stringify({ error: error.message, requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, requestId }), { status: 500, headers });
     }
 
     const rows = (data ?? []) as AlertRow[];

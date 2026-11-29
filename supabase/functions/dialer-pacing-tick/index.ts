@@ -39,7 +39,7 @@ async function exigirPermissao(
   cors: Record<string, string>,
 ): Promise<Response | null> {
   const negar = (status: number, msg: string) =>
-    new Response(JSON.stringify({ error: msg }), {
+    new Response(JSON.stringify({ code: "BAD_REQUEST", error: msg }), {
       status,
       headers: { ...cors, "Content-Type": "application/json" },
     });

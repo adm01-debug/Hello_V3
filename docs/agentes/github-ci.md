@@ -5,15 +5,17 @@ forma estranha.
 
 ## Escrita no GitHub
 
-- Repo `adm01-debug/Hello_V3` (grafia canônica; a API aceita `hello_v3`), branch `main`, **privado**.
+- Repo `adm01-debug/Hello_V3` (grafia canônica; a API aceita `hello_v3`), branch `main`, **público** (medido
+  29/11/2026, etapa 288: `gh repo view --json isPrivate` = `false`). Segredo commitado é público imediatamente.
 - **Escrita: somente MCP `GITHUB - MCP - FOREVER`** (`github_push_files`). O MCP padrão do GitHub retorna
   403 em write. `github_push_files` sobrescreve o arquivo — mande o conteúdo integral com apenas a mudança
   semântica, e confira depois que o arquivo remoto bate com o que você testou. Ele aceita `files` e `delete`
   no mesmo commit (1 commit atômico).
 - Commits: `<tipo>(<escopo>): <assunto>` com assunto ≥ 10 caracteres e sem ponto final, em PT-BR, imperativo.
   **Não há hook `commit-msg` nem husky neste repo** — o padrão é cobrado por revisão. Os prefixos de branch válidos são `fix`, `feat`, `chore`, `docs` e `ci` (não há `infra` neste repo — use `ci:` ou `chore:` no commit e na branch).
-- Sessão na nuvem: o repo é **privado**, então leitura por `raw.githubusercontent.com` **não** funciona sem
-  token, e `git push` volta 403 do proxy quando o repo não está entre as fontes autorizadas da sessão —
+- Sessão na nuvem: o repo é **público**, então leitura por `raw.githubusercontent.com` **funciona sem
+  token** (medido 29/11/2026, etapa 288); ainda assim `git push` volta 403 do proxy quando o repo não está
+  entre as fontes autorizadas da sessão —
   escreva pelo MCP. Para listar PRs abertas com os arquivos que tocam numa chamada só, use `github_graphql`
   (`pullRequests(states:OPEN){ nodes { number files { nodes { path } } } }`):
   `github_list_pull_requests` devolve o repositório inteiro em cada nó e estoura o contexto.
@@ -27,7 +29,7 @@ forma estranha.
 
 | Campo | Estado canônico (medido 2026-11-08) | Como verificar |
 |---|---|---|
-| Visibilidade | **privado** | `github_get_repo` / `github_graphql` → `isPrivate: true` |
+| Visibilidade | **público** | `gh repo view --json isPrivate` → `false` (medido 29/11/2026, etapa 288) |
 | Branch default | `main` | idem |
 | Branch protection em `main` | **nenhuma** — a API responde `404 Branch not protected` | `github_get_branch_protection` |
 | Required status checks | **nenhum** | consequência do acima |

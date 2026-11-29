@@ -15,7 +15,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -29,7 +29,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -40,7 +40,7 @@ serve(async (req) => {
     if (!ELEVENLABS_API_KEY) {
       console.error("ELEVENLABS_API_KEY not configured");
       return new Response(
-        JSON.stringify({ error: "Serviço não configurado" }),
+        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço não configurado" }),
         { status: 503, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -57,7 +57,7 @@ serve(async (req) => {
     if (!resolvedAgentId || typeof resolvedAgentId !== 'string') {
       console.error("No agent ID provided and no default configured");
       return new Response(
-        JSON.stringify({ error: "Agent ID não configurado. Configure ELEVENLABS_AGENT_ID ou forneça um agentId." }),
+        JSON.stringify({ code: "BAD_REQUEST", error: "Agent ID não configurado. Configure ELEVENLABS_AGENT_ID ou forneça um agentId." }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -72,7 +72,7 @@ serve(async (req) => {
     if (!response.ok) {
       console.error("ElevenLabs API error:", response.status);
       return new Response(
-        JSON.stringify({ error: "Erro no serviço de voz" }),
+        JSON.stringify({ code: "INTERNAL_ERROR", error: "Erro no serviço de voz" }),
         { status: response.status, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -86,7 +86,7 @@ serve(async (req) => {
   } catch (error) {
     console.error("Error in elevenlabs-conversation-token:", error);
     return new Response(
-      JSON.stringify({ error: "Erro interno" }),
+      JSON.stringify({ code: "INTERNAL_ERROR", error: "Erro interno" }),
       { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
   }

@@ -11,7 +11,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), { status: 401, headers: corsHeaders });
     }
 
     const supabase = createClient(
@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
 
     const { data: userData, error: authErr } = await supabase.auth.getUser();
     if (authErr || !userData?.user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), { status: 401, headers: corsHeaders });
     }
 
     const validation = await validateBody(req, ComputeAdherenceBodySchema, buildCorsHeaders(req), { endpoint: 'compute-adherence' });
@@ -90,6 +90,6 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
-    return new Response(JSON.stringify({ error: String(err) }), { status: 500, headers: corsHeaders });
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err) }), { status: 500, headers: corsHeaders });
   }
 });

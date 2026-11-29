@@ -60,13 +60,13 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
          });
       const { data: { user } } = await userClient.auth.getUser();
       if (!user) {
-        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
           status: 401, headers: { ...cors, "Content-Type": "application/json" },
         });
       }
       const { data: isAdmin } = await userClient.rpc("is_admin_user", { _user_id: user.id });
       if (!isAdmin) {
-        return new Response(JSON.stringify({ error: "Forbidden" }), {
+        return new Response(JSON.stringify({ code: "FORBIDDEN", error: "Forbidden" }), {
           status: 403, headers: { ...cors, "Content-Type": "application/json" },
         });
       }
@@ -174,7 +174,7 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
       status: 200, headers: { ...cors, "Content-Type": "application/json" },
     });
   } catch (e) {
-     return new Response(JSON.stringify({ error: (e as Error).message }), {
+     return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: (e as Error).message }), {
        status: 500, headers: { ...cors, "Content-Type": "application/json" },
      });
    }

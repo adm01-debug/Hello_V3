@@ -12,7 +12,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -24,14 +24,14 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
     const rl = await checkRateLimitDB(getClientIp(req), 'enroll-voice', user.id);
     if (!rl.allowed) {
-      return new Response(JSON.stringify({ error: 'Limite excedido' }), {
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -42,7 +42,7 @@ serve(async (req) => {
       label: optional(string({ max: 64 })),
     });
     if (!labelParsed.ok) {
-      return new Response(JSON.stringify({ error: 'Dados inválidos', details: labelParsed.errors }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos', details: labelParsed.errors }), {
         status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -54,7 +54,7 @@ serve(async (req) => {
       samples = [body.embedding as number[]];
     }
     if (samples.length === 0 || !samples.every((s) => Array.isArray(s) && s.length >= 8 && s.length <= 1024)) {
-      return new Response(JSON.stringify({ error: 'Embedding inválido (8-1024 dims)' }), {
+      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Embedding inválido (8-1024 dims)' }), {
         status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -100,7 +100,7 @@ serve(async (req) => {
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: 'Erro interno', message: String(e) }), {
+    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno', message: String(e) }), {
       status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
     });
   }

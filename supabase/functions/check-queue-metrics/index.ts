@@ -24,7 +24,7 @@ serve(async (req) => {
     // JWT verification
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Authorization header required' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Authorization header required' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -46,7 +46,7 @@ serve(async (req) => {
       ? { data: { user: null }, error: null }
       : await userClient.auth.getUser();
     if (!viaCron && (authError || !user)) {
-      return new Response(JSON.stringify({ error: 'Invalid or expired token' }), {
+      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Invalid or expired token' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });

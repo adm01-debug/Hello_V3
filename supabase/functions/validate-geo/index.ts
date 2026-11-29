@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
     const rl = await checkRateLimitDB(clientIpFromHeaders(req.headers) ?? "0.0.0.0", "validate-geo");
     if (!rl.allowed) {
       return new Response(
-        JSON.stringify({ error: "Limite excedido, tente novamente em instantes." }),
+        JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido, tente novamente em instantes." }),
         { status: 429, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
       );
     }
