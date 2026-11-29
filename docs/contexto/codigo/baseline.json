@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fefa88d14f725e7f31d1036e5afd1a9d09a52085",
+  "commit": "57f996084f63b8268c5a388caea85b16c9059249",
   "branch": "main",
-  "data_commit": "2026-11-28T21:12:59-03:00",
+  "data_commit": "2026-11-28T21:48:02-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "57f9960",
+    "data": "2026-11-28",
+    "assunto": "chore: remove do .env.example as variaveis de uma stack que nao existe (etapa 291) (#457)"
+   },
    {
     "sha": "fefa88d",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "a9ce923",
     "data": "2026-11-28",
     "assunto": "docs: documentar qual trilha serve producao (etapa 030) (#426)"
-   },
-   {
-    "sha": "4439619",
-    "data": "2026-11-28",
-    "assunto": "chore: registrar etapas 013 e 014 como parciais no progresso (#424)"
    }
   ],
   "arquivos_mudados_7d": 1996,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 196
+    "mudancas": 197
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 196
+    "mudancas": 197
    },
    {
     "arquivo": "package-lock.json",
@@ -214,15 +214,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/estado/funcionalidades-planejadas.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "docs/estado/funcionalidades-planejadas.md",
     "mudancas": 10
    },
    {

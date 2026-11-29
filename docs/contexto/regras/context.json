@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fefa88d14f725e7f31d1036e5afd1a9d09a52085",
+  "sha": "57f996084f63b8268c5a388caea85b16c9059249",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 00:16 UTC",
+  "generated_at": "2026-11-29 00:49 UTC",
   "files_total": 1950,
   "code_files": 1740,
   "code_lines": 213085
@@ -130543,10 +130543,20 @@
   }
  },
  "git": {
-  "sha": "fefa88d14f725e7f31d1036e5afd1a9d09a52085",
+  "sha": "57f996084f63b8268c5a388caea85b16c9059249",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "57f9960",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: remove do .env.example as variaveis de uma stack que nao existe (etapa 291) (#457)",
+    "files": [
+     ".env.example",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "fefa88d",
     "date": "2026-11-28",
@@ -130869,22 +130879,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "75dedd1",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump vitest from 4.1.10 to 4.1.11 (#414)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    21
    ],
    [
     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
@@ -130903,12 +130903,8 @@
     2
    ],
    [
-    "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
-    2
+    ".env.example",
+    1
    ],
    [
     "src/lib/__tests__/tracing.coverage.test.ts",
@@ -130960,6 +130956,10 @@
    ],
    [
     "supabase/config.toml",
+    1
+   ],
+   [
+    "supabase/functions/check-queue-metrics/index.ts",
     1
    ]
   ]
