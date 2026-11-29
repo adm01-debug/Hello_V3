@@ -92,13 +92,15 @@ BEGIN
     RAISE EXCEPTION 'ETAPA_225: conflito nao foi auditado (% antes, % depois)', v_antes, v_confl;
   END IF;
 
-  -- (3) version e NOT NULL: o cliente NAO consegue omitir a versao. E isso que fecha
-  --     o buraco do "caso contrario" — sem versao nao ha escrita, entao nao ha update cego.
+  -- (3) update SEM version: recusado. Aceitar aqui era escrita cega — o trigger
+  --     preenchia OLD.version + 1 e sobrescrevia o registro de outra pessoa.
   BEGIN
     UPDATE public.contacts SET name = 'Sonda 225 sem version', version = NULL WHERE id = v_id;
     RAISE EXCEPTION 'ETAPA_225: aceitou version nula, o update cego esta aberto';
-  EXCEPTION
-    WHEN not_null_violation THEN NULL;
+  EXCEPTION WHEN others THEN
+    IF SQLERRM <> 'OPTIMISTIC_LOCK_CONFLICT' THEN
+      RAISE EXCEPTION 'ETAPA_225: update sem version deu o erro errado: %', SQLERRM;
+    END IF;
   END;
 
   SELECT version INTO v_apos FROM public.contacts WHERE id = v_id;
