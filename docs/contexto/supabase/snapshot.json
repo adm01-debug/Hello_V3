@@ -32827,8 +32827,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.voip_trunk_secret_delete",
@@ -33230,9 +33235,13 @@
             {
               "file": "supabase/migrations/20261126190000_cron_watchdog_privilegios.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "80:cron-watchdog-hourly"
           ],
@@ -33464,8 +33473,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "80:cron-watchdog-hourly"
           ],
@@ -34337,10 +34351,6 @@
         "callers": {
           "code": [
             {
-              "file": "scripts/apply-call-volume-fix.mjs",
-              "hits": 1
-            },
-            {
               "file": "src/hooks/useDashboardData.ts",
               "hits": 1
             },
@@ -34349,7 +34359,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36371,8 +36381,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.check_queue_health"
@@ -37528,8 +37543,13 @@
       {
         "args": "p_nome text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/_shared/sip-secret.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37558,8 +37578,13 @@
       {
         "args": "p_nome text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/_shared/sip-secret.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37588,8 +37613,13 @@
       {
         "args": "p_nome text, p_valor text, p_descricao text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/_shared/sip-secret.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

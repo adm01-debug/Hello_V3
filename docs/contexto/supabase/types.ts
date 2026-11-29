@@ -7463,7 +7463,7 @@ export type Database = {
           category: string
           id: string
           notes: string | null
-          outcome: string
+          outcome: 'applied' | 'auto_applied' | 'dismissed' | 'snoozed' | 'suggested'
           recommendation_id: string
           severity: string
           user_id: string
@@ -7475,7 +7475,7 @@ export type Database = {
           category: string
           id?: string
           notes?: string | null
-          outcome: string
+          outcome: 'applied' | 'auto_applied' | 'dismissed' | 'snoozed' | 'suggested'
           recommendation_id: string
           severity: string
           user_id: string

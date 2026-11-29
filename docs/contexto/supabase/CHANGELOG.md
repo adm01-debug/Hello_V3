@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 11:11 UTC
+
+- **functions** alterado (8): `public.assert_voip_trunk_admin()`, `public.check_cron_health()`, `public.check_queue_health()`, `public.get_call_volume_stats()`, `public.queue_health_rows()`, `public.voip_trunk_secret_delete(p_nome text)`, `public.voip_trunk_secret_read(p_nome text)`, `public.voip_trunk_secret_upsert(p_nome text, p_valor text, p_descricao text)`
+
 ## 2026-11-29 08:16 UTC
 
 - **functions** alterado (1): `public.match_kb_articles(query_embedding vector, match_threshold double precision, match_count integer, filter_category_id uuid)`
