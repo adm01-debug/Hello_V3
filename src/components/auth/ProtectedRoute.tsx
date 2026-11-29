@@ -35,7 +35,15 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   }
 
   if (requiredRoles && requiredRoles.length > 0 && !hasRole(requiredRoles)) {
-    return <Navigate to="/unauthorized" replace />;
+    // Etapa 279: a tela de "sem permissão" precisa dizer o que fazer. Ela recebe
+    // qual tela foi tentada e qual papel abriria a porta — nunca a lista toda.
+    return (
+      <Navigate
+        to="/unauthorized"
+        state={{ fromPath: location.pathname, requiredRoles }}
+        replace
+      />
+    );
   }
 
   return <>{children}</>;
