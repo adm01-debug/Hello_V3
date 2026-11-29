@@ -136,7 +136,8 @@
     "zod": "^3.25.76",
     "browserslist": "^4.28.7",
     "minimatch@>=9": "^10.0.1",
-    "brace-expansion@>=4": "^5.0.8"
+    "brace-expansion@>=4": "^5.0.8",
+    "dompurify": "3.3.3"
   },
   "resolutions": {
     "picomatch": "^4.0.4",
