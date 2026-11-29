@@ -3123,6 +3123,9 @@
    "src/lib/logger.ts",
    "src/lib/ringtone-presets.ts"
   ],
+  "src/lib/labels.ts": [
+   "src/hooks/useAuth.ts"
+  ],
   "src/lib/meeting-summary-utils.ts": [
    "src/hooks/useMeetingSummary.ts"
   ],
@@ -4362,7 +4365,9 @@
   ],
   "src/pages/Unauthorized.tsx": [
    "src/components/ui/button.tsx",
-   "src/hooks/usePageTitle.ts"
+   "src/contexts/AuthContext.tsx",
+   "src/hooks/usePageTitle.ts",
+   "src/lib/labels.ts"
   ],
   "src/pages/VerifyEmail.tsx": [
    "src/components/ui/button.tsx",

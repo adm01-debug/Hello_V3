@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 967,
- "arestas": 3860,
+ "nos": 968,
+ "arestas": 3863,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 252
+   "importado_por": 253
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -77,12 +77,12 @@
    "importado_por": 41
   },
   {
-   "arquivo": "supabase/functions/_shared/resilience.ts",
+   "arquivo": "src/contexts/AuthContext.tsx",
    "importado_por": 35
   },
   {
-   "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 34
+   "arquivo": "supabase/functions/_shared/resilience.ts",
+   "importado_por": 35
   },
   {
    "arquivo": "supabase/functions/_shared/validate.ts",
@@ -153,12 +153,12 @@
    "importado_por": 16
   },
   {
-   "arquivo": "supabase/functions/_shared/ai-body-schemas.ts",
+   "arquivo": "src/hooks/useAuth.ts",
    "importado_por": 13
   },
   {
-   "arquivo": "src/hooks/useAuth.ts",
-   "importado_por": 12
+   "arquivo": "supabase/functions/_shared/ai-body-schemas.ts",
+   "importado_por": 13
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",

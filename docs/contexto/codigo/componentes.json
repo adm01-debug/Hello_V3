@@ -687,7 +687,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 43,
+   "linhas": 51,
    "dominio": "components/auth",
    "hooks_locais": [
     "useAuthContext",
@@ -4187,7 +4187,7 @@
     "ButtonProps"
    ],
    "export_default": null,
-   "linhas": 94,
+   "linhas": 96,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -5150,7 +5150,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -7353,9 +7353,10 @@
     "Unauthorized"
    ],
    "export_default": "Unauthorized",
-   "linhas": 34,
+   "linhas": 95,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuthContext",
     "usePageTitle"
    ],
    "tabelas": [],

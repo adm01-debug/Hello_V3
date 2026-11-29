@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05fd6318f9` · branch `main` · 2026-11-29 02:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f524ffcb5` · branch `main` · 2026-11-29 02:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2717,7 +2717,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3906 testes em 435 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3919 testes em 438 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2962,6 +2962,7 @@ _nenhum item encontrado_
 | `src/hooks/telemetry/__tests__/useTelemetry.coverage.test.tsx` | 6 | useTelemetry · registra observadores de web-vitals quando há usuário · não registra quando não há usuário · envia métrica ao supabase (sucesso) … |
 | `src/lib/__tests__/dialer-filter-storage.test.ts` | 6 | dialer-filter-storage · sanitiza qualquer entrada para um filtro válido · round-trip: o que é salvo é o que é lido · escopos distintos nunca compartilham valor … |
 | `src/lib/__tests__/dialer-tag-filter.test.ts` | 6 | filtro rápido por etiqueta (PBT) · resultado é sempre subconjunto ordenado da lista original · filtro  · filtrar por uma etiqueta existente retorna apenas itens equivalentes … |
+| `src/lib/__tests__/labels.test.ts` | 6 | labels (etapa 279) · traduz os quatro papeis do sistema · papel desconhecido ou ausente nao deixa a tela muda · lista de papeis vira frase natural … |
 | `src/lib/__tests__/security-alerts-webhook-history.property.test.ts` | 6 | security-alerts-webhook-history (PBT) · respeita cap MAX_ENTRIES e mantém ordem do mais recente para o mais antigo · descarta entradas corrompidas no storage sem lançar · truncateResponseSnippet nunca retorna string maior que o input + marcador … |
 | `src/lib/__tests__/webrtc-config.test.ts` | 6 | getIceServers · retorna STUN servers padrão sem TURN quando envs ausentes · inclui TURN quando todas as envs estão presentes · não inclui TURN quando falta uma das credenciais … |
 | `src/lib/audio/__tests__/deviceTest.test.ts` | 6 | deviceTest · explica a recusa de permissão e não vaza stream · mede o nível e libera o microfone ao parar · avisa quando não há microfone disponível … |
@@ -3018,10 +3019,9 @@ _nenhum item encontrado_
 | `src/pages/__tests__/IPWhitelist.test.tsx` | 5 | IPWhitelist · alerts when the whitelist could not be read · shows the genuine empty state when the read succeeded · does not present an empty user table as  … |
 | `src/pages/__tests__/SLAPolicies.enforce.test.tsx` | 5 | SLAPolicies — enforcement e violacoes (etapas 151 e 179) · o botao de verificacao dispara o enforcement · mostra as violacoes por canal, so os canais com violacao · lista as conversas em violacao … |
 | `src/pages/__tests__/Status.test.tsx` | 5 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
+| `src/pages/__tests__/Unauthorized.test.tsx` | 5 | Unauthorized (etapa 279) · diz qual tela foi tentada, qual perfil abre e qual o usuario tem · oferece caminho de volta ao painel · sem state continua util e nao mostra caminho cru … |
 | `supabase/functions/_shared/__tests__/rate-limit.test.ts` | 5 | rate-limit: DB liberado devolve allowed · rate-limit: DB bloqueando devolve allowed=false com motivo · rate-limit: erro do banco segue fail-open por padrao · rate-limit: erro do banco nega quando onError=deny … |
-| `supabase/functions/analyze-call/__tests__/upstream-falha.test.ts` | 5 | analyze-call: caminho feliz devolve a analise estruturada · analyze-call: IA sem prazo devolve 503 AI_UNAVAILABLE sem gravar nada · analyze-call: 500 do provedor devolve 503 AI_SERVICE_UNAVAILABLE · analyze-call: 429 do provedor devolve 503 AI_SERVICE_UNAVAILABLE … |
-| `supabase/functions/chatbot-respond/__tests__/index.test.ts` | 5 | chatbot-respond: sem visitor_token e sem sessao devolve 401 · chatbot-respond: corpo sem conversation_id devolve 400 · chatbot-respond: conversation_id que nao e UUID devolve 400 · chatbot-respond: user_message acima do teto devolve 422 com o campo apontado … |
-| … +135 linhas — lista completa em `context.json` | | |
+| … +138 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3197,6 +3197,7 @@ _nenhum item encontrado_
 |---|---|
 | Envia apenas os primeiros 5 caracteres (k-anonymity) | `src/components/auth/PasswordStrength.tsx` |
 | Requer mínimo de 8 caracteres e caractere especial como obrigatórios | `src/components/auth/PasswordStrength.tsx` |
+| Etapa 279: a tela de "sem permissão" precisa dizer o que fazer. Ela recebe | `src/components/auth/ProtectedRoute.tsx` |
 | A-212: "Ignorar" nao pode chamar markUsed — o botao registrava a sugestao como | `src/components/calls/NextBestActionPanel.tsx` |
 | sipCall é estável (criado uma vez); setDbSessionId usa apenas um ref interno | `src/components/calls/UnifiedSoftphone.tsx` |
 | Sem call aqui o motivo ja foi dito ao operador: limite de linhas no | `src/components/calls/UnifiedSoftphone.tsx` |

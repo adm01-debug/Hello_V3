@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 492,
+ "total": 495,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 425
+  "unit": 428
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 418
+   "arquivos": 421
   },
   {
    "padrao": "tests/",
@@ -566,6 +566,15 @@
     "src/components/supervisor/panel/types.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/button.test.tsx",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [
+    "src/components/ui/button.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/ui/__tests__/search-input.test.tsx",
@@ -2505,6 +2514,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/lib/__tests__/labels.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "src/lib/labels.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/language-detection.test.ts",
    "tipo": "unit",
    "linhas": 46,
@@ -3320,6 +3338,15 @@
     "src/pages/Trackers.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/Unauthorized.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/pages/Unauthorized.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
@@ -4173,6 +4200,7 @@
   "src/components/recordings/TranscriptionDialog.tsx": 1,
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
   "src/components/supervisor/panel/types.ts": 1,
+  "src/components/ui/button.tsx": 1,
   "src/components/ui/search-input.tsx": 1,
   "src/components/ui/sidebar.tsx": 1,
   "src/components/ui/tooltip.tsx": 2,
@@ -4368,6 +4396,7 @@
   "src/lib/health-score.ts": 2,
   "src/lib/holdReminderSounds.ts": 1,
   "src/lib/incoming-call-alert.ts": 1,
+  "src/lib/labels.ts": 1,
   "src/lib/language-detection.ts": 1,
   "src/lib/logger.ts": 9,
   "src/lib/meeting-summary-utils.ts": 1,
@@ -4445,6 +4474,7 @@
   "src/pages/Status.tsx": 1,
   "src/pages/SuccessPlans.tsx": 1,
   "src/pages/Trackers.tsx": 1,
+  "src/pages/Unauthorized.tsx": 1,
   "src/pages/VideoConference.tsx": 1,
   "src/pages/admin/ClientErrors.tsx": 1,
   "src/pages/admin/SloDashboard.tsx": 1,
@@ -4570,7 +4600,6 @@
    "src/pages/TopicDetection.tsx",
    "src/pages/TranslationCenter.tsx",
    "src/pages/TwoFactorAuth.tsx",
-   "src/pages/Unauthorized.tsx",
    "src/pages/VerifyEmail.tsx",
    "src/pages/VirtualFax.tsx",
    "src/pages/VoiceSecurity.tsx",

@@ -367,7 +367,7 @@
    "modulo": "components/auth",
    "arquivos": 8,
    "testes": 3,
-   "linhas": 1174,
+   "linhas": 1182,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3219,8 +3219,8 @@
   {
    "modulo": "components/ui",
    "arquivos": 56,
-   "testes": 1,
-   "linhas": 5502,
+   "testes": 2,
+   "linhas": 5504,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4930,9 +4930,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 55,
+   "arquivos": 56,
    "testes": 0,
-   "linhas": 6868,
+   "linhas": 6942,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5338,7 +5338,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 80,
+   "testes": 81,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5880,7 +5880,7 @@
    "modulo": "pages",
    "arquivos": 94,
    "testes": 0,
-   "linhas": 17872,
+   "linhas": 17933,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6699,7 +6699,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 24,
+   "testes": 25,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

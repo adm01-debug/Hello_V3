@@ -4894,19 +4894,39 @@
    "arquivo": "src/pages/Unauthorized.tsx",
    "definida_em": "src/routes/publicRoutes.tsx",
    "hooks": [
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
+    "useCallback",
+    "useContext",
     "useEffect",
-    "usePageTitle"
+    "useLocation",
+    "useMemo",
+    "usePageTitle",
+    "useRef"
    ],
    "hooks_locais": [
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
     "usePageTitle"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "user_profiles",
+    "user_roles"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 3
+   "arquivos_puxados": 13
   },
   {
    "protegida": false,

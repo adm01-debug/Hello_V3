@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05fd6318f9e539baf039a248d19be11a0aed0ca8",
+  "sha": "6f524ffcb5518ebb7b6b0f169b0486a7a3e19d71",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 02:05 UTC",
-  "files_total": 1953,
-  "code_files": 1742,
-  "code_lines": 213370
+  "generated_at": "2026-11-29 02:25 UTC",
+  "files_total": 1957,
+  "code_files": 1746,
+  "code_lines": 213623
  },
  "version": "1.3.2",
- "facts_hash": "77a4305785fd7aa2",
+ "facts_hash": "1c1cad6b9bf6e000",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -176,8 +176,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 690,
-   ".ts": 685,
+   ".tsx": 692,
+   ".ts": 687,
    ".sql": 330,
    ".mjs": 30,
    ".py": 5,
@@ -30954,10 +30954,13 @@
     "path": "",
     "file": "src/pages/Unauthorized.tsx",
     "component": "Unauthorized",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "user_profiles",
+     "user_roles"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 3
+    "deps_count": 13
    },
    {
     "path": "",
@@ -33803,7 +33806,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 390,
+  "components_count": 391,
   "hooks": [
    {
     "name": "useContacts",
@@ -35020,8 +35023,8 @@
   },
   {
    "module": "src/components",
-   "files": 390,
-   "lines": 46492,
+   "files": 391,
+   "lines": 46521,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35599,8 +35602,8 @@
   },
   {
    "module": "src/lib",
-   "files": 191,
-   "lines": 22837,
+   "files": 193,
+   "lines": 22945,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -35629,6 +35632,7 @@
     "health-score.ts: HealthInputs, HealthResult, computeHealth, healthTier",
     "holdReminderSounds.ts: createNotificationSound, createUrgentSound, formatHoldTime, ReminderInterval, HoldAlertThreshold, REMINDER_INTERVALS",
     "incoming-call-alert.ts: RING_ON_MS, RING_CYCLE_MS, RingtoneOptions, startRingtone, previewRingtone, showIncomingNotification",
+    "labels.ts: rotuloPapel, rotuloPapeis, rotuloRota",
     "language-detection.ts: SupportedLang, SUPPORTED_LANGS, detectLanguage, langLabel, langFlag, toLocale",
     "logger.ts: generateRequestId, setRequestId, getRequestId, clearRequestId, withRequestId, logger",
     "meeting-summary-utils.ts: isValidActionItem, isValidParticipantSentiment, serializeSummaryAsText",
@@ -35647,8 +35651,7 @@
     "security-alerts-presets.ts: AlertFilterPreset, loadPresets, addPreset, removePreset",
     "security-alerts-webhook-history.ts: WebhookAttemptDetail, WebhookHistoryEntry, loadWebhookHistory, appendWebhookHistory, clearWebhookHistory, truncateResponseSnippet",
     "security-alerts-webhook-queue.ts: QueuedWebhook, loadWebhookQueue, clearWebhookQueue, removeFromWebhookQueue, subscribeWebhookQueue, enqueueWebhook",
-    "security-alerts-webhook-validation.ts: WEBHOOK_URL_MAX_LENGTH, WEBHOOK_SECRET_MIN_LENGTH, WEBHOOK_SECRET_MAX_LENGTH, WebhookDraft, WebhookField, WebhookValidationResult",
-    "security-alerts-webhook.ts: WEBHOOK_MAX_ATTEMPTS_MIN, WEBHOOK_MAX_ATTEMPTS_MAX, WEBHOOK_MAX_ATTEMPTS_DEFAULT, WEBHOOK_BASE_DELAY_MIN, WEBHOOK_BASE_DELAY_MAX, WEBHOOK_BASE_DELAY_DEFAULT"
+    "security-alerts-webhook-validation.ts: WEBHOOK_URL_MAX_LENGTH, WEBHOOK_SECRET_MIN_LENGTH, WEBHOOK_SECRET_MAX_LENGTH, WebhookDraft, WebhookField, WebhookValidationResult"
    ],
    "docs": [
     "agent-assist-utils.ts: Utilitários puros para Real-Time Agent Assist. Sem efeitos colaterais — fáceis de testar.",
@@ -35707,6 +35710,7 @@
     "src/lib/health-score.ts",
     "src/lib/holdReminderSounds.ts",
     "src/lib/incoming-call-alert.ts",
+    "src/lib/labels.ts",
     "src/lib/language-detection.ts",
     "src/lib/logger.ts",
     "src/lib/meeting-summary-utils.ts",
@@ -35765,14 +35769,13 @@
     "src/lib/__tests__/error-boundaries.test.tsx",
     "src/lib/__tests__/error-message.test.ts",
     "src/lib/__tests__/error-tracking.test.ts",
-    "src/lib/__tests__/errorReporter.test.ts",
-    "src/lib/__tests__/executive-dashboard-utils.test.ts"
+    "src/lib/__tests__/errorReporter.test.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 162,
-   "lines": 24778,
+   "files": 163,
+   "lines": 24894,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -44564,6 +44567,10 @@
    {
     "file": "src/components/auth/PasswordStrength.tsx",
     "text": "Requer mínimo de 8 caracteres e caractere especial como obrigatórios"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.tsx",
+    "text": "Etapa 279: a tela de \"sem permissão\" precisa dizer o que fazer. Ela recebe"
    },
    {
     "file": "src/components/calls/NextBestActionPanel.tsx",
@@ -61029,6 +61036,14 @@
     "name": "continua montado ao reabrir depois de fechar"
    },
    {
+    "file": "src/components/ui/__tests__/button.test.tsx",
+    "name": "Button asChild"
+   },
+   {
+    "file": "src/components/ui/__tests__/button.test.tsx",
+    "name": "entrega o filho como link real, com o texto visivel"
+   },
+   {
     "file": "src/components/ui/__tests__/search-input.test.tsx",
     "name": "SearchInput"
    },
@@ -69397,6 +69412,30 @@
     "name": "load helpers swallow errors"
    },
    {
+    "file": "src/lib/__tests__/labels.test.ts",
+    "name": "labels (etapa 279)"
+   },
+   {
+    "file": "src/lib/__tests__/labels.test.ts",
+    "name": "traduz os quatro papeis do sistema"
+   },
+   {
+    "file": "src/lib/__tests__/labels.test.ts",
+    "name": "papel desconhecido ou ausente nao deixa a tela muda"
+   },
+   {
+    "file": "src/lib/__tests__/labels.test.ts",
+    "name": "lista de papeis vira frase natural"
+   },
+   {
+    "file": "src/lib/__tests__/labels.test.ts",
+    "name": "nomeia as telas conhecidas"
+   },
+   {
+    "file": "src/lib/__tests__/labels.test.ts",
+    "name": "rota desconhecida vira nome legivel, nao caminho cru"
+   },
+   {
     "file": "src/lib/__tests__/language-detection.test.ts",
     "name": "language-detection"
    },
@@ -73731,6 +73770,26 @@
    {
     "file": "src/pages/__tests__/Trackers.matches.test.tsx",
     "name": "lista os acertos e leva ao detalhe da chamada no historico"
+   },
+   {
+    "file": "src/pages/__tests__/Unauthorized.test.tsx",
+    "name": "Unauthorized (etapa 279)"
+   },
+   {
+    "file": "src/pages/__tests__/Unauthorized.test.tsx",
+    "name": "diz qual tela foi tentada, qual perfil abre e qual o usuario tem"
+   },
+   {
+    "file": "src/pages/__tests__/Unauthorized.test.tsx",
+    "name": "oferece caminho de volta ao painel"
+   },
+   {
+    "file": "src/pages/__tests__/Unauthorized.test.tsx",
+    "name": "sem state continua util e nao mostra caminho cru"
+   },
+   {
+    "file": "src/pages/__tests__/Unauthorized.test.tsx",
+    "name": "usuario nao identificado recebe o botao de entrar, nao o de painel"
    },
    {
     "file": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
@@ -95865,9 +95924,12 @@
   },
   "src/components/auth/ProtectedRoute.tsx": {
    "path": "src/components/auth/ProtectedRoute.tsx",
-   "lines": 43,
+   "lines": 51,
    "exports": [
     "function ProtectedRoute"
+   ],
+   "rule_comments": [
+    "Etapa 279: a tela de \"sem permissão\" precisa dizer o que fazer. Ela recebe"
    ]
   },
   "src/components/auth/ReauthDialog.tsx": {
@@ -100280,7 +100342,7 @@
   },
   "src/components/ui/button.tsx": {
    "path": "src/components/ui/button.tsx",
-   "lines": 94,
+   "lines": 96,
    "exports": [
     "interface ButtonProps"
    ],
@@ -100576,6 +100638,15 @@
   "src/components/ui/use-toast.ts": {
    "path": "src/components/ui/use-toast.ts",
    "lines": 4
+  },
+  "src/components/ui/__tests__/button.test.tsx": {
+   "path": "src/components/ui/__tests__/button.test.tsx",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "Button asChild",
+    "entrega o filho como link real, com o texto visivel"
+   ]
   },
   "src/components/ui/__tests__/search-input.test.tsx": {
    "path": "src/components/ui/__tests__/search-input.test.tsx",
@@ -112902,6 +112973,16 @@
    ],
    "doc": "Alerta de chamada recebida: toque (WebAudio) + notificação nativa. Implementação defensiva: qualquer API ausente (AudioContext, Notification) degrada silenciosamente, pois o discador precisa funcionar em navegadores restritos, SSR/JSDOM e contextos sem permissão de áudio/notificações."
   },
+  "src/lib/labels.ts": {
+   "path": "src/lib/labels.ts",
+   "lines": 74,
+   "exports": [
+    "function rotuloPapel",
+    "function rotuloPapeis",
+    "function rotuloRota"
+   ],
+   "doc": "Etapa 279 — texto que o usuario le. Um papel do sistema chamado `supervisor` aparece como \"Supervisor\" em toda a interface, e o caminho que ele tentou abrir aparece com nome legivel, nao como `/audit-logs`. Fonte unica: o que estiver aqui e o que todas as telas mostram."
+  },
   "src/lib/language-detection.ts": {
    "path": "src/lib/language-detection.ts",
    "lines": 77,
@@ -114840,6 +114921,19 @@
     "loadSavedAlertsEnabled returns default and parses",
     "saveToStorage swallows errors",
     "load helpers swallow errors"
+   ]
+  },
+  "src/lib/__tests__/labels.test.ts": {
+   "path": "src/lib/__tests__/labels.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "labels (etapa 279)",
+    "traduz os quatro papeis do sistema",
+    "papel desconhecido ou ausente nao deixa a tela muda",
+    "lista de papeis vira frase natural",
+    "nomeia as telas conhecidas",
+    "rota desconhecida vira nome legivel, nao caminho cru"
    ]
   },
   "src/lib/__tests__/language-detection.test.ts": {
@@ -119378,7 +119472,7 @@
   },
   "src/pages/Unauthorized.tsx": {
    "path": "src/pages/Unauthorized.tsx",
-   "lines": 34,
+   "lines": 95,
    "exports": [
     "function Unauthorized"
    ]
@@ -119860,6 +119954,18 @@
     "Trackers - acertos dos trackers (etapa 157)",
     "mostra o estado vazio explicando que falta transcricao no periodo",
     "lista os acertos e leva ao detalhe da chamada no historico"
+   ]
+  },
+  "src/pages/__tests__/Unauthorized.test.tsx": {
+   "path": "src/pages/__tests__/Unauthorized.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "Unauthorized (etapa 279)",
+    "diz qual tela foi tentada, qual perfil abre e qual o usuario tem",
+    "oferece caminho de volta ao painel",
+    "sem state continua util e nao mostra caminho cru",
+    "usuario nao identificado recebe o botao de entrar, nao o de painel"
    ]
   },
   "src/pages/__tests__/VideoConference.duploClique.test.tsx": {
@@ -130186,10 +130292,26 @@
   }
  },
  "git": {
-  "sha": "05fd6318f9e539baf039a248d19be11a0aed0ca8",
+  "sha": "6f524ffcb5518ebb7b6b0f169b0486a7a3e19d71",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6f524ff",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: tela de acesso negado que diz o que fazer (etapa 279) (#464)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/auth/ProtectedRoute.tsx",
+     "src/components/ui/__tests__/button.test.tsx",
+     "src/components/ui/button.tsx",
+     "src/lib/__tests__/labels.test.ts",
+     "src/lib/labels.ts",
+     "src/pages/Unauthorized.tsx",
+     "src/pages/__tests__/Unauthorized.test.tsx"
+    ]
+   },
    {
     "sha": "05fd631",
     "date": "2026-11-28",
@@ -130597,21 +130719,12 @@
     "files": [
      ".github/workflows/contexto.yml"
     ]
-   },
-   {
-    "sha": "7584b14",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 (#407)",
-    "files": [
-     ".github/workflows/inventario-estado-semanal.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    22
+    23
    ],
    [
     "docs/agentes/banco.md",
@@ -130646,6 +130759,34 @@
     2
    ],
    [
+    "src/components/auth/ProtectedRoute.tsx",
+    1
+   ],
+   [
+    "src/components/ui/__tests__/button.test.tsx",
+    1
+   ],
+   [
+    "src/components/ui/button.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/labels.test.ts",
+    1
+   ],
+   [
+    "src/lib/labels.ts",
+    1
+   ],
+   [
+    "src/pages/Unauthorized.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/Unauthorized.test.tsx",
+    1
+   ],
+   [
     "AGENTS.md",
     1
    ],
@@ -130659,34 +130800,6 @@
    ],
    [
     "docs/qa/06-ONDA5-FECHAMENTO.md",
-    1
-   ],
-   [
-    "src/hooks/useLDAPSync.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/edgeError.test.ts",
-    1
-   ],
-   [
-    "src/lib/edgeError.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-contact-profile/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-live-utterance/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-sentiment/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-talk-ratio/index.ts",
     1
    ]
   ]

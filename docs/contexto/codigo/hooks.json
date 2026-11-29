@@ -332,7 +332,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -1067,12 +1067,13 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_arquivos": [
     "src/components/dialer/phone/SyncHistoryPanel.tsx",
     "src/contexts/AuthContext.tsx",
     "src/hooks/auth/index.ts",
     "src/hooks/useNotifications.ts",
+    "src/lib/labels.ts",
     "src/pages/CallPark.tsx",
     "src/pages/CallQueues.tsx",
     "src/pages/NotificationCenter.tsx",
