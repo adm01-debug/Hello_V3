@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 496,
+ "total": 497,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 429
+  "unit": 430
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 422
+   "arquivos": 423
   },
   {
    "padrao": "tests/",
@@ -367,6 +367,15 @@
     "src/hooks/useCoachingTrack.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/components/compliance/HolidaysManager.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/compliance/dnc/__tests__/DNCTable.test.tsx",
@@ -4184,6 +4193,7 @@
   "src/components/calls/softphone/TabContents.tsx": 1,
   "src/components/calls/softphone/constants.tsx": 1,
   "src/components/coaching/CoachingAssignmentsPanel.tsx": 1,
+  "src/components/compliance/HolidaysManager.tsx": 1,
   "src/components/compliance/dnc/DNCTable.tsx": 1,
   "src/components/compliance/dnc/EditDNCDialog.tsx": 1,
   "src/components/compliance/dnc/ImportDNCDialog.tsx": 1,

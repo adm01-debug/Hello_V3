@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "29e3fe635611f8f47f3d64e08b097773d52d575f",
+  "commit": "f428fb9cf9ecb668a91fdc6215425e4d0b059565",
   "branch": "main",
-  "data_commit": "2026-11-28T23:38:31-03:00",
+  "data_commit": "2026-11-28T23:54:39-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f428fb9",
+    "data": "2026-11-28",
+    "assunto": "fix: confirmacao nomeando o alvo antes de excluir (etapa 278) (#468)"
+   },
    {
     "sha": "29e3fe6",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "8c24d46",
     "data": "2026-11-28",
     "assunto": "feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)"
-   },
-   {
-    "sha": "59c9ef5",
-    "data": "2026-11-28",
-    "assunto": "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)"
    }
   ],
-  "arquivos_mudados_7d": 2004,
+  "arquivos_mudados_7d": 2005,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 200
+    "mudancas": 201
    },
    {
     "pasta": "src/components/calls",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 31
+    "mudancas": 33
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 200
+    "mudancas": 201
    },
    {
     "arquivo": "package-lock.json",
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/estado/funcionalidades-planejadas.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 9
    },
@@ -252,6 +248,10 @@
    {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/estado/funcionalidades-planejadas.md",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1912,
-  "arquivos_codigo": 1416,
-  "linhas_codigo": 188904,
+  "arquivos_total": 1913,
+  "arquivos_codigo": 1417,
+  "linhas_codigo": 189022,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 173,
   "migrations": 280,
   "cron_jobs": 16,
-  "testes": 496,
+  "testes": 497,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 125
@@ -487,8 +487,8 @@
    "linhas": 450
   },
   "src/components": {
-   "arquivos": 391,
-   "linhas": 46522
+   "arquivos": 392,
+   "linhas": 46598
   },
   "src/contexts": {
    "arquivos": 5,
@@ -516,7 +516,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 24894
+   "linhas": 24936
   },
   "src/routes": {
    "arquivos": 4,
@@ -645,7 +645,7 @@
    "linhas": 371
   },
   {
-   "arquivo": "src/pages/PhoneDialer.tsx",
+   "arquivo": "src/pages/CallFlowDesigner.tsx",
    "linhas": 371
   }
  ],

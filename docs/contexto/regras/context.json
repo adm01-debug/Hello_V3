@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "29e3fe635611f8f47f3d64e08b097773d52d575f",
+  "sha": "f428fb9cf9ecb668a91fdc6215425e4d0b059565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 02:39 UTC",
-  "files_total": 1958,
-  "code_files": 1747,
-  "code_lines": 213677
+  "generated_at": "2026-11-29 02:55 UTC",
+  "files_total": 1959,
+  "code_files": 1748,
+  "code_lines": 213795
  },
  "version": "1.3.2",
- "facts_hash": "a08029f4cf77158d",
+ "facts_hash": "36dedf94b1e590bb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -176,7 +176,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 692,
+   ".tsx": 693,
    ".ts": 688,
    ".sql": 330,
    ".mjs": 30,
@@ -29802,7 +29802,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 13
    },
    {
     "path": "",
@@ -31016,7 +31016,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "/login",
@@ -33806,7 +33806,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 391,
+  "components_count": 392,
   "hooks": [
    {
     "name": "useContacts",
@@ -35023,8 +35023,8 @@
   },
   {
    "module": "src/components",
-   "files": 391,
-   "lines": 46522,
+   "files": 392,
+   "lines": 46598,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35775,7 +35775,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 24894,
+   "lines": 24936,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -60616,6 +60616,18 @@
    {
     "file": "src/components/coaching/__tests__/CoachingAssignmentsPanel.rules.test.tsx",
     "name": "sem regra conhecida, orienta a rodar a geração"
+   },
+   {
+    "file": "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx",
+    "name": "HolidaysManager — confirmação de exclusão (etapa 278)"
+   },
+   {
+    "file": "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx",
+    "name": "o botão de excluir abre diálogo nomeando o feriado, sem apagar direto"
+   },
+   {
+    "file": "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx",
+    "name": "cancelar não apaga nada"
    },
    {
     "file": "src/components/compliance/dnc/__tests__/DNCTable.test.tsx",
@@ -97089,7 +97101,7 @@
   },
   "src/components/compliance/HolidaysManager.tsx": {
    "path": "src/components/compliance/HolidaysManager.tsx",
-   "lines": 170,
+   "lines": 193,
    "exports": [
     "function HolidaysManager"
    ],
@@ -97114,6 +97126,16 @@
    },
    "errors": [
     "Erro ao adicionar feriado"
+   ]
+  },
+  "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx": {
+   "path": "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "HolidaysManager — confirmação de exclusão (etapa 278)",
+    "o botão de excluir abre diálogo nomeando o feriado, sem apagar direto",
+    "cancelar não apaga nada"
    ]
   },
   "src/components/compliance/calling-hours/RegionFormDialog.tsx": {
@@ -117810,7 +117832,7 @@
   },
   "src/pages/CallFlowDesigner.tsx": {
    "path": "src/pages/CallFlowDesigner.tsx",
-   "lines": 351,
+   "lines": 371,
    "exports": [
     "function CallFlowDesigner"
    ],
@@ -119669,7 +119691,7 @@
   },
   "src/pages/Voicemail.tsx": {
    "path": "src/pages/Voicemail.tsx",
-   "lines": 195,
+   "lines": 217,
    "exports": [
     "function VoicemailPage"
    ],
@@ -130294,10 +130316,23 @@
   }
  },
  "git": {
-  "sha": "29e3fe635611f8f47f3d64e08b097773d52d575f",
+  "sha": "f428fb9cf9ecb668a91fdc6215425e4d0b059565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f428fb9",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: confirmacao nomeando o alvo antes de excluir (etapa 278) (#468)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/compliance/HolidaysManager.tsx",
+     "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx",
+     "src/pages/CallFlowDesigner.tsx",
+     "src/pages/Voicemail.tsx"
+    ]
+   },
    {
     "sha": "29e3fe6",
     "date": "2026-11-28",
@@ -130711,27 +130746,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "051c711",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: zerar os 7 erros de lint que o bump do typescript-eslint expos na main (#423)",
-    "files": [
-     "src/components/ui/command.tsx",
-     "src/components/ui/textarea.tsx",
-     "src/hooks/__tests__/use-mobile.coverage.test.tsx",
-     "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
-     "src/hooks/__tests__/useSecurityNotifications.coverage.test.tsx",
-     "src/hooks/useHoldReminder.ts",
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    24
+    25
    ],
    [
     "docs/agentes/banco.md",
@@ -130766,6 +130786,22 @@
     2
    ],
    [
+    "src/components/compliance/HolidaysManager.tsx",
+    1
+   ],
+   [
+    "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx",
+    1
+   ],
+   [
+    "src/pages/CallFlowDesigner.tsx",
+    1
+   ],
+   [
+    "src/pages/Voicemail.tsx",
+    1
+   ],
+   [
     "src/components/admin/extensions/ExtensionStatusBadge.tsx",
     1
    ],
@@ -130791,22 +130827,6 @@
    ],
    [
     "src/components/ui/__tests__/button.test.tsx",
-    1
-   ],
-   [
-    "src/components/ui/button.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/labels.test.ts",
-    1
-   ],
-   [
-    "src/lib/labels.ts",
-    1
-   ],
-   [
-    "src/pages/Unauthorized.tsx",
     1
    ]
   ]

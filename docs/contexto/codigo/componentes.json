@@ -1467,7 +1467,7 @@
     "HolidaysManager"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 193,
    "dominio": "components/compliance",
    "hooks_locais": [],
    "tabelas": [
@@ -4081,7 +4081,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -5833,7 +5833,7 @@
     "CallFlowDesigner"
    ],
    "export_default": "CallFlowDesigner",
-   "linhas": 351,
+   "linhas": 371,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -7424,7 +7424,7 @@
     "VoicemailPage"
    ],
    "export_default": "VoicemailPage",
-   "linhas": 195,
+   "linhas": 217,
    "dominio": "pages",
    "hooks_locais": [
     "useDebouncedSearchParam",

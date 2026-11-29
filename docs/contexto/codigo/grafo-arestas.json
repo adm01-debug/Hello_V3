@@ -709,6 +709,7 @@
    "src/lib/safe-date.ts"
   ],
   "src/components/compliance/HolidaysManager.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3418,6 +3419,7 @@
    "src/pages/call-analytics/TopTopicsList.tsx"
   ],
   "src/pages/CallFlowDesigner.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4418,6 +4420,7 @@
    "src/lib/safe-date.ts"
   ],
   "src/pages/Voicemail.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
