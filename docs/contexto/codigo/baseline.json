@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f524ffcb5518ebb7b6b0f169b0486a7a3e19d71",
+  "commit": "29e3fe635611f8f47f3d64e08b097773d52d575f",
   "branch": "main",
-  "data_commit": "2026-11-28T23:24:58-03:00",
+  "data_commit": "2026-11-28T23:38:31-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "29e3fe6",
+    "data": "2026-11-28",
+    "assunto": "fix: um so texto por status de agente (etapa 276) (#466)"
+   },
    {
     "sha": "6f524ff",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "59c9ef5",
     "data": "2026-11-28",
     "assunto": "feat: discador preditivo dispara a chamada SIP de verdade (etapa 078) (#390)"
-   },
-   {
-    "sha": "bd7359b",
-    "data": "2026-11-28",
-    "assunto": "fix: edge com service_role sem autorizacao reprova o CI (etapa 044) (#430)"
    }
   ],
-  "arquivos_mudados_7d": 2003,
+  "arquivos_mudados_7d": 2004,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 199
+    "mudancas": 200
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "pasta": "src/components/ui",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/components/dialer",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 199
+    "mudancas": 200
    },
    {
     "arquivo": "package-lock.json",
@@ -210,19 +210,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/estado/funcionalidades-planejadas.md",
     "mudancas": 10
    },
    {
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/estado/funcionalidades-planejadas.md",
     "mudancas": 9
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/audits/pendencias-2026-07.md",
+    "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1911,
-  "arquivos_codigo": 1415,
-  "linhas_codigo": 188850,
+  "arquivos_total": 1912,
+  "arquivos_codigo": 1416,
+  "linhas_codigo": 188904,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 173,
   "migrations": 280,
   "cron_jobs": 16,
-  "testes": 495,
+  "testes": 496,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 125
@@ -488,7 +488,7 @@
   },
   "src/components": {
    "arquivos": 391,
-   "linhas": 46521
+   "linhas": 46522
   },
   "src/contexts": {
    "arquivos": 5,
@@ -507,8 +507,8 @@
    "linhas": 8351
   },
   "src/lib": {
-   "arquivos": 193,
-   "linhas": 22945
+   "arquivos": 194,
+   "linhas": 22998
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -626,11 +626,15 @@
   },
   {
    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-   "linhas": 381
+   "linhas": 380
   },
   {
    "arquivo": "src/components/coaching/CoachingPanel.tsx",
    "linhas": 378
+  },
+  {
+   "arquivo": "src/lib/blf.ts",
+   "linhas": 372
   },
   {
    "arquivo": "supabase/functions/ldap-sync/index.ts",
@@ -643,10 +647,6 @@
   {
    "arquivo": "src/pages/PhoneDialer.tsx",
    "linhas": 371
-  },
-  {
-   "arquivo": "src/pages/TopicDetection.tsx",
-   "linhas": 370
   }
  ],
  "qualidade": {

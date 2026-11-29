@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f524ffcb5` · branch `main` · 2026-11-29 02:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `29e3fe6356` · branch `main` · 2026-11-29 02:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2717,7 +2717,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3919 testes em 438 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3924 testes em 439 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3008,6 +3008,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useVoipMonitoringSettings.coverage.test.tsx` | 5 | useVoipMonitoringSettings (coverage) · loads settings successfully · updates existing settings (id present) · inserts when no existing settings … |
 | `src/hooks/__tests__/useVoipRecommendationHistory.coverage.test.tsx` | 5 | useVoipRecommendationHistory · returns data on success with default options · passes custom period and limit · errors when invoke returns error … |
 | `src/lib/__tests__/bitrix-sync-status.test.ts` | 5 | normalizarSyncStatus · traduz o vocabulario da edge · preserva o vocabulario do front · cai em pendente para nulo, vazio e valor desconhecido … |
+| `src/lib/__tests__/blfLabels.test.ts` | 5 | vocabulário de status (etapa 276) · busy tem UM texto, o mesmo do painel de ramais · available, away e offline também vêm do dicionário de lâmpadas · não sobrou o rótulo antigo divergente … |
 | `src/lib/__tests__/favorite-sync-labels.test.ts` | 5 | maskPhone · preserva apenas os últimos dígitos · nunca vaza mais de 4 dígitos (PBT) · describeFavorite … |
 | `src/lib/__tests__/navigation-progress-store.test.ts` | 5 | navigation-progress-store · starts idle · reports loading between start and finish and notifies subscribers · only stops loading when every concurrent navigation finished … |
 | `src/lib/__tests__/predictive-pace.property.test.ts` | 5 | calculatePredictivePace — property-based (1000 runs) · sugestão sempre dentro de [minPace, maxPace] · sem agentes livres → suggested = minPace · abandono acima do alvo → nunca sobe o pace … |
@@ -3020,8 +3021,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/SLAPolicies.enforce.test.tsx` | 5 | SLAPolicies — enforcement e violacoes (etapas 151 e 179) · o botao de verificacao dispara o enforcement · mostra as violacoes por canal, so os canais com violacao · lista as conversas em violacao … |
 | `src/pages/__tests__/Status.test.tsx` | 5 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `src/pages/__tests__/Unauthorized.test.tsx` | 5 | Unauthorized (etapa 279) · diz qual tela foi tentada, qual perfil abre e qual o usuario tem · oferece caminho de volta ao painel · sem state continua util e nao mostra caminho cru … |
-| `supabase/functions/_shared/__tests__/rate-limit.test.ts` | 5 | rate-limit: DB liberado devolve allowed · rate-limit: DB bloqueando devolve allowed=false com motivo · rate-limit: erro do banco segue fail-open por padrao · rate-limit: erro do banco nega quando onError=deny … |
-| … +138 linhas — lista completa em `context.json` | | |
+| … +139 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

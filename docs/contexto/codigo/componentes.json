@@ -183,7 +183,7 @@
     "TrunkHealthBadge"
    ],
    "export_default": null,
-   "linhas": 39,
+   "linhas": 40,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1151,7 +1151,7 @@
     "UnifiedSoftphone"
    ],
    "export_default": null,
-   "linhas": 381,
+   "linhas": 380,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAgentStatus",
@@ -1768,7 +1768,7 @@
     "AgentsList"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 130,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAgentsListData"

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 495,
+ "total": 496,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 428
+  "unit": 429
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 421
+   "arquivos": 422
   },
   {
    "padrao": "tests/",
@@ -2266,6 +2266,15 @@
    "casos": 17
   },
   {
+   "arquivo": "src/lib/__tests__/blfLabels.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/lib/blf.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/__tests__/call-park.test.ts",
    "tipo": "unit",
    "linhas": 319,
@@ -4374,7 +4383,7 @@
   "src/lib/audit/index.ts": 2,
   "src/lib/bitrix/retry.ts": 1,
   "src/lib/bitrix/sync-log.ts": 1,
-  "src/lib/blf.ts": 1,
+  "src/lib/blf.ts": 2,
   "src/lib/call-park.ts": 1,
   "src/lib/call-queue.ts": 1,
   "src/lib/conversations/transitions.ts": 1,

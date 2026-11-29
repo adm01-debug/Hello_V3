@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f524ffcb5518ebb7b6b0f169b0486a7a3e19d71",
+  "sha": "29e3fe635611f8f47f3d64e08b097773d52d575f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 02:25 UTC",
-  "files_total": 1957,
-  "code_files": 1746,
-  "code_lines": 213623
+  "generated_at": "2026-11-29 02:39 UTC",
+  "files_total": 1958,
+  "code_files": 1747,
+  "code_lines": 213677
  },
  "version": "1.3.2",
- "facts_hash": "1c1cad6b9bf6e000",
+ "facts_hash": "a08029f4cf77158d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 692,
-   ".ts": 687,
+   ".ts": 688,
    ".sql": 330,
    ".mjs": 30,
    ".py": 5,
@@ -29930,7 +29930,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -30273,7 +30273,7 @@
      "get_dashboard_stats",
      "get_queue_stats"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -35024,7 +35024,7 @@
   {
    "module": "src/components",
    "files": 391,
-   "lines": 46521,
+   "lines": 46522,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35602,8 +35602,8 @@
   },
   {
    "module": "src/lib",
-   "files": 193,
-   "lines": 22945,
+   "files": 194,
+   "lines": 22998,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -35614,7 +35614,7 @@
    "exports": [
     "a11y-clickable.ts: clickableRowProps, activateOnKey",
     "agent-assist-utils.ts: IntentType, MinimalSignal, INTENT_LABELS, INTENT_COLORS, matchesKeywords, buildRecentContext",
-    "blf.ts: LAMP_STATES, LampState, LAMP_LABELS, LAMP_PRIORITY, BlfAgentRow, BlfSessionRow",
+    "blf.ts: LAMP_STATES, LampState, LAMP_LABELS, AGENT_STATUS_LABELS, AgentStatusKey, rotuloStatusAgente",
     "call-park.ts: PARK_TIMEOUT_ACTIONS, ParkTimeoutAction, PARK_TIMEOUT_ACTION_LABELS, ACTIONS_REQUIRING_TARGET, PARKED_CALL_STATUSES, ParkedCallStatus",
     "call-queue.ts: QUEUE_STRATEGIES, QueueStrategy, OVERFLOW_ACTIONS, OverflowAction, QUEUE_LIMITS, CallQueueDraft",
     "device-identity.ts: MAX_DEVICE_LABEL_LENGTH, FALLBACK_DEVICE_LABEL, sanitizeDeviceLabel, detectDeviceLabel, getCurrentDeviceLabel, setCurrentDeviceLabel",
@@ -35752,6 +35752,7 @@
     "src/lib/__tests__/agent-assist.pbt.test.ts",
     "src/lib/__tests__/bitrix-sync-status.test.ts",
     "src/lib/__tests__/blf.test.ts",
+    "src/lib/__tests__/blfLabels.test.ts",
     "src/lib/__tests__/call-park.test.ts",
     "src/lib/__tests__/call-queue.test.ts",
     "src/lib/__tests__/callHistoryCsv.test.ts",
@@ -35768,8 +35769,7 @@
     "src/lib/__tests__/encryption-webauthn.test.ts",
     "src/lib/__tests__/error-boundaries.test.tsx",
     "src/lib/__tests__/error-message.test.ts",
-    "src/lib/__tests__/error-tracking.test.ts",
-    "src/lib/__tests__/errorReporter.test.ts"
+    "src/lib/__tests__/error-tracking.test.ts"
    ]
   },
   {
@@ -53622,24 +53622,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/calls/UnifiedSoftphone.tsx",
-    "field": "status",
-    "value": "available",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/calls/UnifiedSoftphone.tsx",
-    "field": "status",
-    "value": "busy",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/calls/UnifiedSoftphone.tsx",
-    "field": "status",
-    "value": "away",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/calls/live-transcription/useLiveTranscription.ts",
     "field": "state",
     "value": "recording",
@@ -67446,6 +67428,26 @@
    {
     "file": "src/lib/__tests__/blf.test.ts",
     "name": "mascaramento nunca vaza mais que 4 dígitos"
+   },
+   {
+    "file": "src/lib/__tests__/blfLabels.test.ts",
+    "name": "vocabulário de status (etapa 276)"
+   },
+   {
+    "file": "src/lib/__tests__/blfLabels.test.ts",
+    "name": "busy tem UM texto, o mesmo do painel de ramais"
+   },
+   {
+    "file": "src/lib/__tests__/blfLabels.test.ts",
+    "name": "available, away e offline também vêm do dicionário de lâmpadas"
+   },
+   {
+    "file": "src/lib/__tests__/blfLabels.test.ts",
+    "name": "não sobrou o rótulo antigo divergente"
+   },
+   {
+    "file": "src/lib/__tests__/blfLabels.test.ts",
+    "name": "rotuloStatusAgente traduz e trata ausente/desconhecido"
    },
    {
     "file": "src/lib/__tests__/call-park.test.ts",
@@ -95369,7 +95371,7 @@
   },
   "src/components/admin/extensions/ExtensionStatusBadge.tsx": {
    "path": "src/components/admin/extensions/ExtensionStatusBadge.tsx",
-   "lines": 39,
+   "lines": 40,
    "exports": [
     "function ExtensionStatusBadge",
     "function TrunkHealthBadge"
@@ -96531,7 +96533,7 @@
   },
   "src/components/calls/UnifiedSoftphone.tsx": {
    "path": "src/components/calls/UnifiedSoftphone.tsx",
-   "lines": 381,
+   "lines": 380,
    "exports": [
     "function UnifiedSoftphone"
    ],
@@ -96588,21 +96590,6 @@
     {
      "field": "status",
      "value": "error",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "available",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "busy",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "away",
      "kind": "compara"
     },
     {
@@ -97707,7 +97694,7 @@
   },
   "src/components/dashboard/AgentsList.tsx": {
    "path": "src/components/dashboard/AgentsList.tsx",
-   "lines": 129,
+   "lines": 130,
    "status_values": [
     {
      "field": "status",
@@ -112456,11 +112443,14 @@
   },
   "src/lib/blf.ts": {
    "path": "src/lib/blf.ts",
-   "lines": 345,
+   "lines": 372,
    "exports": [
     "const LAMP_STATES",
     "type LampState",
     "const LAMP_LABELS",
+    "const AGENT_STATUS_LABELS",
+    "type AgentStatusKey",
+    "function rotuloStatusAgente",
     "const LAMP_PRIORITY",
     "interface BlfAgentRow",
     "interface BlfSessionRow",
@@ -114174,6 +114164,18 @@
     "ordenação é estável quanto à prioridade dos estados",
     "resumo soma exatamente o total e nunca extrapola 100% de ocupação",
     "mascaramento nunca vaza mais que 4 dígitos"
+   ]
+  },
+  "src/lib/__tests__/blfLabels.test.ts": {
+   "path": "src/lib/__tests__/blfLabels.test.ts",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "vocabulário de status (etapa 276)",
+    "busy tem UM texto, o mesmo do painel de ramais",
+    "available, away e offline também vêm do dicionário de lâmpadas",
+    "não sobrou o rótulo antigo divergente",
+    "rotuloStatusAgente traduz e trata ausente/desconhecido"
    ]
   },
   "src/lib/__tests__/call-park.test.ts": {
@@ -130292,10 +130294,24 @@
   }
  },
  "git": {
-  "sha": "6f524ffcb5518ebb7b6b0f169b0486a7a3e19d71",
+  "sha": "29e3fe635611f8f47f3d64e08b097773d52d575f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "29e3fe6",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: um so texto por status de agente (etapa 276) (#466)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/admin/extensions/ExtensionStatusBadge.tsx",
+     "src/components/calls/UnifiedSoftphone.tsx",
+     "src/components/dashboard/AgentsList.tsx",
+     "src/lib/__tests__/blfLabels.test.ts",
+     "src/lib/blf.ts"
+    ]
+   },
    {
     "sha": "6f524ff",
     "date": "2026-11-28",
@@ -130710,21 +130726,12 @@
      "src/hooks/useHoldReminder.ts",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "5fbfe77",
-    "date": "2026-11-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump actions/download-artifact from 7.0.0 to 8.0.2 (#405)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    23
+    24
    ],
    [
     "docs/agentes/banco.md",
@@ -130759,6 +130766,26 @@
     2
    ],
    [
+    "src/components/admin/extensions/ExtensionStatusBadge.tsx",
+    1
+   ],
+   [
+    "src/components/calls/UnifiedSoftphone.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/AgentsList.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/blfLabels.test.ts",
+    1
+   ],
+   [
+    "src/lib/blf.ts",
+    1
+   ],
+   [
     "src/components/auth/ProtectedRoute.tsx",
     1
    ],
@@ -130780,26 +130807,6 @@
    ],
    [
     "src/pages/Unauthorized.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/Unauthorized.test.tsx",
-    1
-   ],
-   [
-    "AGENTS.md",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
-    1
-   ],
-   [
-    "docs/qa/06-ONDA5-FECHAMENTO.md",
     1
    ]
   ]

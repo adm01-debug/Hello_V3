@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f524ffcb5518ebb7b6b0f169b0486a7a3e19d71` (2026-11-28T23:24:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `29e3fe635611f8f47f3d64e08b097773d52d575f` (2026-11-28T23:38:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1379), SQL (330), Markdown (125), JavaScript (32), JSON (17), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1380), SQL (330), Markdown (125), JavaScript (32), JSON (17), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1911 |
-| arquivos_codigo | 1415 |
-| linhas_codigo | 188850 |
+| arquivos_total | 1912 |
+| arquivos_codigo | 1416 |
+| linhas_codigo | 188904 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 173 |
 | migrations | 280 |
 | cron_jobs | 16 |
-| testes | 495 |
+| testes | 496 |
 | workflows | 6 |
 | scripts | 37 |
 | docs_md | 125 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (320), src/pages (129), src/contexts (5)
 - hooks: src/hooks (183), src/components (12), src/contexts (5)
 - servicos_logica: src/lib (96), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (421), tests/ (9), e2e/ (7)
+- testes: co-localizado (__tests__) (422), tests/ (9), e2e/ (7)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/inventario (7), scripts/regras_negocio (3), scripts/ai-context (2)
@@ -378,22 +378,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/__tests__/security-advanced.test.ts:203, src/lib/__tests__/security-advanced.test.ts:208, src/lib/__tests__/security-advanced.test.ts:213
 
 ## Grafo de código (graphify)
-- 10915 nós · 28610 arestas · 905 comunidades · grafo do commit `6f524ffc`
-- comunidades maiores: lucide-react (309), client.ts (211), react (210), cn (206), vitest (199), traceHeaders (150), usePageTitle (146), CallDetailDialog.tsx (145), buildCorsHeaders (142), @tanstack/react-query (141), badge.tsx (115), 5. Em uso por rota (101)
+- 10919 nós · 28630 arestas · 893 comunidades · grafo do commit `29e3fe63`
+- comunidades maiores: lucide-react (305), vitest (246), react (219), button.tsx (212), cn (208), protectedRoutes.tsx (207), traceHeaders (162), buildCorsHeaders (151), 5. Em uso por rota (129), usePageTitle (114), @tanstack/react-query (114), badge.tsx (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (199)
+- docs/qa/05-PROGRESSO.md (200)
 - package-lock.json (22)
 - docs/agentes/banco.md (12)
+- src/components/calls/UnifiedSoftphone.tsx (12)
 - src/hooks/useMultiChannelCall.ts (12)
-- src/components/calls/UnifiedSoftphone.tsx (11)
 - .github/workflows/migrations.yml (10)
-- docs/estado/funcionalidades-planejadas.md (10)
 - package.json (10)
 - src/integrations/supabase/types.ts (10)
 - docs/agentes/mapa-repo.md (9)
+- docs/estado/funcionalidades-planejadas.md (9)
 - docs/qa/03-ACHADOS.md (9)
 - src/components/calls/ActiveCallBar.tsx (9)
 - src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (9)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `29e3fe6` fix: um so texto por status de agente (etapa 276) (#466)
 - 2026-11-28 `6f524ff` feat: tela de acesso negado que diz o que fazer (etapa 279) (#464)
 - 2026-11-28 `05fd631` feat: contrato de erro unico nas edges (etapa 213) (#461)
 - 2026-11-28 `57f9960` chore: remove do .env.example as variaveis de uma stack que nao existe (etapa 291) (#457)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `5852ddd` fix: limitar as inscricoes de cadencia e registrar 152 (etapa 156) (#445)
 - 2026-11-28 `b9da951` docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)
 - 2026-11-28 `e79d6e3` chore: concluir etapa 160 — nenhum hook dormente a ligar ou remover (#442)
-- 2026-11-28 `17ea145` chore: registrar 014 concluida no codigo e o fechamento da PR 421 (#441)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

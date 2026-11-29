@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (421)",
+   "co-localizado (__tests__) (422)",
    "tests/ (9)",
    "e2e/ (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: um so texto por status de agente (etapa 276) (#466)",
    "feat: tela de acesso negado que diz o que fazer (etapa 279) (#464)",
    "feat: contrato de erro unico nas edges (etapa 213) (#461)",
    "chore: remove do .env.example as variaveis de uma stack que nao existe (etapa 291) (#457)",
-   "fix: correlacao sempre presente entre tela, edge e log (#455)",
-   "docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)"
+   "fix: correlacao sempre presente entre tela, edge e log (#455)"
   ]
  },
  "pr_template": null,

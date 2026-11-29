@@ -608,6 +608,8 @@
    "arquivo": "src/lib/blf.ts",
    "camada": "lib",
    "exports": [
+    "AGENT_STATUS_LABELS",
+    "AgentStatusKey",
     "BlfAgentRow",
     "BlfLamp",
     "BlfParkedRow",
@@ -623,12 +625,13 @@
     "filterLamps",
     "formatElapsed",
     "maskPhone",
+    "rotuloStatusAgente",
     "safeText",
     "sortLamps",
     "summarizeLamps"
    ],
    "export_default": null,
-   "linhas": 345,
+   "linhas": 372,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -637,13 +640,16 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 7,
    "usado_por_modulos": [
+    "components/admin",
     "components/blf",
+    "components/calls",
+    "components/dashboard",
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

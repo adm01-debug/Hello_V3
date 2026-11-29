@@ -83,6 +83,7 @@
   "src/components/admin/extensions/ExtensionStatusBadge.tsx": [
    "src/components/ui/badge.tsx",
    "src/hooks/useExtensionsOverview.ts",
+   "src/lib/blf.ts",
    "src/lib/utils.ts"
   ],
   "src/components/admin/extensions/ExtensionsFilters.tsx": [
@@ -550,6 +551,7 @@
    "src/hooks/useWavoipCall.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/audio/deviceTest.ts",
+   "src/lib/blf.ts",
    "src/lib/elevenlabs-stub.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts"
@@ -946,6 +948,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useDashboardData.ts",
+   "src/lib/blf.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/CallVolumeChart.tsx": [
