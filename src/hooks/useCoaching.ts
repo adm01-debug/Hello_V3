@@ -72,6 +72,8 @@ export function useCoaching(agentId?: string) {
   };
 
   const updateStatus = async (id: string, status: CoachingRecommendation['status']) => {
+    // O tipo gerado recusa excesso de propriedade; o cast e o mesmo que os
+    // outros hooks usam para montar update parcial dinamico.
     const updates: Record<string, string> = { status };
     
     if (status === 'in_progress') {
@@ -82,7 +84,7 @@ export function useCoaching(agentId?: string) {
 
     const { error } = await supabase
       .from('coaching_recommendations')
-      .update(updates)
+      .update(updates as never)
       .eq('id', id);
 
     if (error) {

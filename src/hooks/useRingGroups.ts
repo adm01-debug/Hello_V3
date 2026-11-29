@@ -209,7 +209,7 @@ export function useRingGroups() {
       if (patch.is_enabled !== undefined) payload.is_enabled = patch.is_enabled;
       if (Object.keys(payload).length === 0) return;
 
-      const { error } = await supabase.from('ring_group_members').update(payload).eq('id', id);
+      const { error } = await supabase.from('ring_group_members').update(payload as never).eq('id', id);
       if (error) throw error;
     },
     onSuccess: () => invalidate(),
