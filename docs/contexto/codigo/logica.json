@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 103,
+ "total": 104,
  "por_camada": {
   "data": 1,
   "integrations": 3,
-  "lib": 96,
+  "lib": 97,
   "python": 3
  },
  "arquivos": [
@@ -734,6 +734,30 @@
     "components/queues",
     "hooks",
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/chunk-reload/index.ts",
+   "camada": "lib",
+   "exports": [
+    "ehFalhaDeChunk",
+    "tentarRecarregarPorChunk"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/error-boundary"
    ],
    "coberto_por_testes": 1,
    "orfao": false

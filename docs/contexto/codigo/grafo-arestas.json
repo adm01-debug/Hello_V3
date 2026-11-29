@@ -1143,9 +1143,15 @@
    "src/lib/voice-preferences.ts",
    "src/lib/voice-speech.ts"
   ],
+  "src/components/error-boundary/ChunkOutdatedFallback.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx"
+  ],
   "src/components/error-boundary/ErrorBoundary.tsx": [
+   "src/components/error-boundary/ChunkOutdatedFallback.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/chunk-reload/index.ts",
    "src/lib/error-tracking.ts",
    "src/lib/logger.ts"
   ],

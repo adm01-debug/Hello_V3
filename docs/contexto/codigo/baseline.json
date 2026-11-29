@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f428fb9cf9ecb668a91fdc6215425e4d0b059565",
+  "commit": "77ed28c278ea7c871d9e1f7cb4ab28bba19953a3",
   "branch": "main",
-  "data_commit": "2026-11-28T23:54:39-03:00",
+  "data_commit": "2026-11-29T00:04:20-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "77ed28c",
+    "data": "2026-11-29",
+    "assunto": "fix: recarregar a página quando o chunk some depois de um deploy (etapa 274) (#469)"
+   },
    {
     "sha": "f428fb9",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "87aebf9",
     "data": "2026-11-28",
     "assunto": "docs: registra a etapa 044 no progresso (#433)"
-   },
-   {
-    "sha": "8c24d46",
-    "data": "2026-11-28",
-    "assunto": "feat: papel viewer deixa de ser oferecido na interface (etapa 091) (#431)"
    }
   ],
-  "arquivos_mudados_7d": 2005,
+  "arquivos_mudados_7d": 2008,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 201
+    "mudancas": 202
    },
    {
     "pasta": "src/components/calls",
@@ -184,22 +184,22 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 27
-   },
-   {
     "pasta": "src/components/executive",
     "mudancas": 26
    },
    {
     "pasta": "src/components/network",
     "mudancas": 26
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 201
+    "mudancas": 202
    },
    {
     "arquivo": "package-lock.json",
@@ -254,14 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/layout/CommandPalette.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
@@ -296,6 +288,14 @@
    {
     "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/layout/CommandPalette.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1913,
-  "arquivos_codigo": 1417,
-  "linhas_codigo": 189022,
+  "arquivos_total": 1916,
+  "arquivos_codigo": 1420,
+  "linhas_codigo": 189166,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 84,
-  "componentes": 456,
+  "modulos": 85,
+  "componentes": 457,
   "hooks": 203,
   "edge_functions": 99,
   "tabelas": 173,
   "migrations": 280,
   "cron_jobs": 16,
-  "testes": 497,
+  "testes": 498,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 125
@@ -487,8 +487,8 @@
    "linhas": 450
   },
   "src/components": {
-   "arquivos": 392,
-   "linhas": 46598
+   "arquivos": 394,
+   "linhas": 46706
   },
   "src/contexts": {
    "arquivos": 5,
@@ -507,8 +507,8 @@
    "linhas": 8351
   },
   "src/lib": {
-   "arquivos": 194,
-   "linhas": 22998
+   "arquivos": 195,
+   "linhas": 23034
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 456,
+ "total": 457,
  "orfaos": 13,
  "nomes_duplicados": {
   "KpiCards": [
@@ -2169,13 +2169,27 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/error-boundary/ChunkOutdatedFallback.tsx",
+   "exports": [
+    "ChunkOutdatedFallback"
+   ],
+   "export_default": null,
+   "linhas": 30,
+   "dominio": "components/error-boundary",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/error-boundary/ErrorBoundary.tsx",
    "exports": [
     "ErrorBoundary",
     "SectionBoundary"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 136,
    "dominio": "components/error-boundary",
    "hooks_locais": [],
    "tabelas": [],
@@ -4192,7 +4206,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 252,
+   "usado_por": 253,
    "orfao": false
   },
   {
@@ -4227,7 +4241,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 239,
+   "usado_por": 240,
    "orfao": false
   },
   {

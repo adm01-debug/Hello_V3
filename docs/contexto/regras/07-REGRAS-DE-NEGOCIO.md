@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f428fb9cf9` · branch `main` · 2026-11-29 02:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `77ed28c278` · branch `main` · 2026-11-29 03:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2025,6 +2025,7 @@ _nenhum item encontrado_
 | `MAX_BUFFER` | `100` | `src/lib/web-vitals.ts` |
 | `SPARK_HOURS` | `24` | `src/lib/webhook-health-utils.ts` |
 | `AUTO_REFRESH_MS` | `30` | `src/lib/webhook-health-utils.ts` |
+| `CHAVE_RECARGA` | `'chunk-reload-em'` | `src/lib/chunk-reload/index.ts` |
 | `MIN_DIGITOS` | `8` | `src/lib/dnc/reconcile.ts` |
 | `LOTE_CONSULTA` | `200` | `src/lib/dnc/reconcile.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/export/index.ts` |
@@ -2465,6 +2466,7 @@ _nenhum item encontrado_
 | Não foi possível copiar o número | `src/components/dashboard/RecentCalls.tsx` |
 | Erro ao priorizar contato | `src/components/dialer/PredictiveDialerPanel.tsx` |
 | Não foi possível exportar o histórico | `src/components/dialer/phone/SyncHistoryPanel.tsx` |
+| >       <Card className= | `src/components/error-boundary/ChunkOutdatedFallback.tsx` |
 | >           <div className= | `src/components/error-boundary/ErrorBoundary.tsx` |
 | >         <Card className= | `src/components/error-boundary/ErrorBoundary.tsx` |
 | Não foi possível encerrar a sessão | `src/components/layout/CommandPalette.tsx` |
@@ -2665,8 +2667,7 @@ _nenhum item encontrado_
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
-| Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| … +248 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2717,7 +2718,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3927 testes em 440 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3936 testes em 441 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2836,6 +2837,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/utils.test.ts` | 10 | cn (classname utility) · merges class names · handles conditional classes · handles undefined and null … |
 | `supabase/functions/enforce-sla/__tests__/index.test.ts` | 10 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
 | `e2e/dashboard.spec.ts` | 9 | Dashboard · Unauthenticated · should redirect to login when not authenticated · Authenticated … |
+| `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/ui/__tests__/search-input.test.tsx` | 9 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 9 | useAccounts coverage · handles load error · create success · create error returns null … |
@@ -3020,8 +3022,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/IPWhitelist.test.tsx` | 5 | IPWhitelist · alerts when the whitelist could not be read · shows the genuine empty state when the read succeeded · does not present an empty user table as  … |
 | `src/pages/__tests__/SLAPolicies.enforce.test.tsx` | 5 | SLAPolicies — enforcement e violacoes (etapas 151 e 179) · o botao de verificacao dispara o enforcement · mostra as violacoes por canal, so os canais com violacao · lista as conversas em violacao … |
 | `src/pages/__tests__/Status.test.tsx` | 5 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
-| `src/pages/__tests__/Unauthorized.test.tsx` | 5 | Unauthorized (etapa 279) · diz qual tela foi tentada, qual perfil abre e qual o usuario tem · oferece caminho de volta ao painel · sem state continua util e nao mostra caminho cru … |
-| … +140 linhas — lista completa em `context.json` | | |
+| … +141 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1320,13 +1320,13 @@
   },
   {
    "modulo": "components/error-boundary",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 131,
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 166,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -1349,7 +1349,8 @@
    ],
    "depende_de_modulos": [
     "components/ui",
-    "lib"
+    "lib",
+    "lib/chunk-reload"
    ],
    "pacotes_externos": [
     "lucide-react"
@@ -5471,6 +5472,36 @@
     "integrations/supabase",
     "lib"
    ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "lib/chunk-reload",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 36,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/error-boundary"
+   ],
+   "depende_de_modulos": [],
    "pacotes_externos": []
   },
   {

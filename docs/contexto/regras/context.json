@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f428fb9cf9ecb668a91fdc6215425e4d0b059565",
+  "sha": "77ed28c278ea7c871d9e1f7cb4ab28bba19953a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 02:55 UTC",
-  "files_total": 1959,
-  "code_files": 1748,
-  "code_lines": 213795
+  "generated_at": "2026-11-29 03:04 UTC",
+  "files_total": 1962,
+  "code_files": 1751,
+  "code_lines": 213939
  },
  "version": "1.3.2",
- "facts_hash": "36dedf94b1e590bb",
+ "facts_hash": "51b16c3df7264398",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -176,8 +176,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 693,
-   ".ts": 688,
+   ".tsx": 695,
+   ".ts": 689,
    ".sql": 330,
    ".mjs": 30,
    ".py": 5,
@@ -30273,7 +30273,7 @@
      "get_dashboard_stats",
      "get_queue_stats"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -33806,7 +33806,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 392,
+  "components_count": 394,
   "hooks": [
    {
     "name": "useContacts",
@@ -35023,8 +35023,8 @@
   },
   {
    "module": "src/components",
-   "files": 392,
-   "lines": 46598,
+   "files": 394,
+   "lines": 46706,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35602,8 +35602,8 @@
   },
   {
    "module": "src/lib",
-   "files": 194,
-   "lines": 22998,
+   "files": 195,
+   "lines": 23034,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -42587,6 +42587,10 @@
    {
     "file": "src/components/dialer/phone/SyncHistoryPanel.tsx",
     "msg": "Não foi possível exportar o histórico"
+   },
+   {
+    "file": "src/components/error-boundary/ChunkOutdatedFallback.tsx",
+    "msg": ">\n      <Card className="
    },
    {
     "file": "src/components/error-boundary/ErrorBoundary.tsx",
@@ -52953,6 +52957,11 @@
     "value": "30"
    },
    {
+    "file": "src/lib/chunk-reload/index.ts",
+    "name": "CHAVE_RECARGA",
+    "value": "'chunk-reload-em'"
+   },
+   {
     "file": "src/lib/dnc/reconcile.ts",
     "name": "MIN_DIGITOS",
     "value": "8"
@@ -60828,6 +60837,42 @@
    {
     "file": "src/components/dialer/phone/__tests__/phone-dialer.test.ts",
     "name": "retorna none para texto irreconhecível"
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "ehFalhaDeChunk"
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "reconhece os formatos de erro de chunk dos navegadores"
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "não confunde erro comum de aplicação com falha de chunk"
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "tentarRecarregarPorChunk"
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "recarrega na primeira vez"
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "não recarrega de novo dentro de 1 minuto (sem loop)"
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "ErrorBoundary com falha de chunk"
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "mostra "
+   },
+   {
+    "file": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    "name": "erro comum continua na tela de erro normal"
    },
    {
     "file": "src/components/executive/__tests__/ConversationIntelligenceCard.test.tsx",
@@ -98208,9 +98253,19 @@
     "retorna none para texto irreconhecível"
    ]
   },
+  "src/components/error-boundary/ChunkOutdatedFallback.tsx": {
+   "path": "src/components/error-boundary/ChunkOutdatedFallback.tsx",
+   "lines": 30,
+   "exports": [
+    "function ChunkOutdatedFallback"
+   ],
+   "errors": [
+    ">\n      <Card className="
+   ]
+  },
   "src/components/error-boundary/ErrorBoundary.tsx": {
    "path": "src/components/error-boundary/ErrorBoundary.tsx",
-   "lines": 131,
+   "lines": 136,
    "exports": [
     "class ErrorBoundary",
     "function SectionBoundary"
@@ -98225,6 +98280,26 @@
      "value": "react-component",
      "kind": "escreve"
     }
+   ]
+  },
+  "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx": {
+   "path": "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "errors": [
+    "Cannot read properties of undefined",
+    "Failed to fetch dynamically imported module: /assets/Agenda-abc123.js"
+   ],
+   "tests": [
+    "ehFalhaDeChunk",
+    "reconhece os formatos de erro de chunk dos navegadores",
+    "não confunde erro comum de aplicação com falha de chunk",
+    "tentarRecarregarPorChunk",
+    "recarrega na primeira vez",
+    "não recarrega de novo dentro de 1 minuto (sem loop)",
+    "ErrorBoundary com falha de chunk",
+    "mostra ",
+    "erro comum continua na tela de erro normal"
    ]
   },
   "src/components/executive/AgentAssistDashboardCard.tsx": {
@@ -116511,6 +116586,21 @@
     "espera cresce e respeita o teto, mas obedece ao Retry-After"
    ]
   },
+  "src/lib/chunk-reload/index.ts": {
+   "path": "src/lib/chunk-reload/index.ts",
+   "lines": 36,
+   "exports": [
+    "function ehFalhaDeChunk",
+    "function tentarRecarregarPorChunk"
+   ],
+   "params": [
+    {
+     "name": "CHAVE_RECARGA",
+     "value": "'chunk-reload-em'"
+    }
+   ],
+   "doc": "Falha de carregamento de chunk: acontece quando um deploy novo troca os arquivos com hash e o chunk que o usuário tinha em memória deixa de existir. Renderizar de novo não resolve — só baixar o HTML novo resolve."
+  },
   "src/lib/conversations/transitions.ts": {
    "path": "src/lib/conversations/transitions.ts",
    "lines": 65,
@@ -130316,10 +130406,23 @@
   }
  },
  "git": {
-  "sha": "f428fb9cf9ecb668a91fdc6215425e4d0b059565",
+  "sha": "77ed28c278ea7c871d9e1f7cb4ab28bba19953a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "77ed28c",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: recarregar a página quando o chunk some depois de um deploy (etapa 274) (#469)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/error-boundary/ChunkOutdatedFallback.tsx",
+     "src/components/error-boundary/ErrorBoundary.tsx",
+     "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+     "src/lib/chunk-reload/index.ts"
+    ]
+   },
    {
     "sha": "f428fb9",
     "date": "2026-11-28",
@@ -130737,15 +130840,6 @@
      "docs/agentes/trilha-de-producao.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "4439619",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: registrar etapas 013 e 014 como parciais no progresso (#424)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -130786,6 +130880,22 @@
     2
    ],
    [
+    "src/components/error-boundary/ChunkOutdatedFallback.tsx",
+    1
+   ],
+   [
+    "src/components/error-boundary/ErrorBoundary.tsx",
+    1
+   ],
+   [
+    "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
+    1
+   ],
+   [
+    "src/lib/chunk-reload/index.ts",
+    1
+   ],
+   [
     "src/components/compliance/HolidaysManager.tsx",
     1
    ],
@@ -130811,22 +130921,6 @@
    ],
    [
     "src/components/dashboard/AgentsList.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/blfLabels.test.ts",
-    1
-   ],
-   [
-    "src/lib/blf.ts",
-    1
-   ],
-   [
-    "src/components/auth/ProtectedRoute.tsx",
-    1
-   ],
-   [
-    "src/components/ui/__tests__/button.test.tsx",
     1
    ]
   ]
