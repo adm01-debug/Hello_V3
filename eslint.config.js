@@ -72,6 +72,17 @@ export default tseslint.config(
     rules: {
       ...sharedRules,
       ...reactHooks.configs.recommended.rules,
+      // eslint-plugin-react-hooks 7 traz as regras do React Compiler. São úteis,
+      // mas acusam 174 erros em código que já roda em produção (setstate dentro
+      // de efeito é o padrão de vários hooks de sincronização deste repo).
+      // Corrigir isso é refatoração própria, não pode vir de carona num bump
+      // feito para consertar uma vulnerabilidade transitiva.
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/immutability": "off",
+      "react-hooks/purity": "off",
+      "react-hooks/static-components": "off",
+      "react-hooks/refs": "off",
+      "react-hooks/preserve-manual-memoization": "off",
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       ...a11yRules,
     },
