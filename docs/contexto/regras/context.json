@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "022cbf01d89f42b75553da3ac5eda93637e19b1c",
+  "sha": "a09baeba05f84d951a7d17f65180fc5678ce68b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 03:22 UTC",
-  "files_total": 1963,
-  "code_files": 1751,
-  "code_lines": 213970
+  "generated_at": "2026-11-29 04:17 UTC",
+  "files_total": 1955,
+  "code_files": 1743,
+  "code_lines": 212660
  },
  "version": "1.3.2",
- "facts_hash": "b0fc1b7f080263d8",
+ "facts_hash": "39b746c710e06e7f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 695,
-   ".ts": 689,
+   ".ts": 681,
    ".sql": 330,
    ".mjs": 30,
    ".py": 5,
@@ -34783,7 +34783,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 452,
+   "lines": 456,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -34989,34 +34989,6 @@
     "src/App.tsx",
     "src/main.tsx",
     "src/vite-env.d.ts"
-   ]
-  },
-  {
-   "module": "src/__tests__",
-   "files": 7,
-   "lines": 450,
-   "tables": [],
-   "exports": [],
-   "docs": [
-    "audit-logs.test.ts: RLS — audit_logs: somente admin lê. INSERT permitido apenas via função `log_audit_event` (security definer) ou usuários autenticados pela RPC. SELECT direto por agent/supervisor deve retornar permission denied.",
-    "contacts.test.ts: RLS Declarativa — tabela `contacts` Matriz de permissões por role: agent (SELECT/INSERT/UPDATE), supervisor/admin (full), DELETE restrito a admin.",
-    "deals.test.ts: RLS Declarativa — tabela `deals` Garante que agente vê apenas próprias deals (owner_agent_name = get_user_agent_name()), enquanto supervisor/admin enxergam todas. Mocks PostgREST por role.",
-    "learning-completions.test.ts: RLS Declarativa — `learning_completions` Agente registra apenas próprias conclusões (agent_name = get_user_agent_name()). Supervisor/admin podem visualizar todas para coaching.",
-    "rate-limit-logs.test.ts: RLS — rate_limit_logs: gravados pela função `check_rate_limit` (security definer). Leitura restrita a admin para análise forense.",
-    "rls-policies.test.ts: Suite de testes RLS — valida que as políticas de segurança comportam-se corretamente por papel (agent / supervisor / admin) usando mocks do PostgREST. Estratégia: - Mockamos `supabase.from(...).select/insert/update/delete` retornando o erro PostgREST que ocorreria caso a policy negue (code 42501 / \" …"
-   ],
-   "deps": [
-    "vitest"
-   ],
-   "imports_modules": [],
-   "file_list": [
-    "src/__tests__/rls/audit-logs.test.ts",
-    "src/__tests__/rls/contacts.test.ts",
-    "src/__tests__/rls/deals.test.ts",
-    "src/__tests__/rls/learning-completions.test.ts",
-    "src/__tests__/rls/rate-limit-logs.test.ts",
-    "src/__tests__/rls/rls-policies.test.ts",
-    "src/__tests__/rls/storage-recordings.test.ts"
    ]
   },
   {
@@ -35282,8 +35254,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 360,
-   "lines": 46711,
+   "files": 359,
+   "lines": 45847,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35465,8 +35437,7 @@
    "docs": [
     "usePageVisibility.ts: usePageVisibility — retorna `true` quando a aba está visível. Fonte: Page Visibility API (document.visibilityState). Uso típico: const isVisible = usePageVisibility(); useEffect(() => { if (!isVisible) return; // subscribe... }, [isVisible]); SSR-safe: assume visível quando `document` não existe.",
     "useVoicePreferences.ts: Preferências do assistente de voz sincronizadas com o perfil do usuário. Estratégia local-first: o estado local responde imediatamente e a persistência remota (`public.user_profiles`) acontece em segundo plano. O histórico de comandos é fundido entre estação local e perfil, para que um agente veja s …",
-    "useFinancialImpact.property.test.ts: Property-based tests para os helpers puros do módulo Financial Impact. Invariantes cobertos: linearidade de summarize, aditividade parcial, coerência de ROI/CAC/lucro e propriedades de `pct` (identidade, simetria de sinal, robustez a previous=0, monotonicidade).",
-    "useSecurityHardening.test.ts: Security Hardening Verification Tests Validates all security improvements implemented: - RLS policy hardening (active agent checks, role restrictions) - Storage policy enforcement (auth required for call-recordings) - Realtime channel restrictions (sensitive tables removed) - Privilege escalation pr …"
+    "useFinancialImpact.property.test.ts: Property-based tests para os helpers puros do módulo Financial Impact. Invariantes cobertos: linearidade de summarize, aditividade parcial, coerência de ROI/CAC/lucro e propriedades de `pct` (identidade, simetria de sinal, robustez a previous=0, monotonicidade)."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -59941,238 +59912,6 @@
     "name": "supervisor panel lista chamadas ativas com atualização realtime"
    },
    {
-    "file": "src/__tests__/rls/audit-logs.test.ts",
-    "name": "RLS — audit_logs (imutabilidade + admin-only read)"
-   },
-   {
-    "file": "src/__tests__/rls/audit-logs.test.ts",
-    "name": "admin pode ler logs de auditoria"
-   },
-   {
-    "file": "src/__tests__/rls/audit-logs.test.ts",
-    "name": "admin pode inserir via função RPC"
-   },
-   {
-    "file": "src/__tests__/rls/audit-logs.test.ts",
-    "name": "admin NÃO pode atualizar logs (imutabilidade)"
-   },
-   {
-    "file": "src/__tests__/rls/audit-logs.test.ts",
-    "name": "admin NÃO pode deletar logs (imutabilidade)"
-   },
-   {
-    "file": "src/__tests__/rls/audit-logs.test.ts",
-    "name": "supervisor não tem acesso direto à tabela"
-   },
-   {
-    "file": "src/__tests__/rls/audit-logs.test.ts",
-    "name": "agent não tem acesso direto à tabela"
-   },
-   {
-    "file": "src/__tests__/rls/audit-logs.test.ts",
-    "name": "usuário anônimo é bloqueado em qualquer operação"
-   },
-   {
-    "file": "src/__tests__/rls/contacts.test.ts",
-    "name": "RLS — contacts (matriz por role)"
-   },
-   {
-    "file": "src/__tests__/rls/contacts.test.ts",
-    "name": "%s pode SELECT contacts"
-   },
-   {
-    "file": "src/__tests__/rls/contacts.test.ts",
-    "name": "%s pode INSERT contacts"
-   },
-   {
-    "file": "src/__tests__/rls/contacts.test.ts",
-    "name": "%s pode UPDATE contacts"
-   },
-   {
-    "file": "src/__tests__/rls/contacts.test.ts",
-    "name": "apenas admin pode DELETE contacts"
-   },
-   {
-    "file": "src/__tests__/rls/deals.test.ts",
-    "name": "RLS — deals"
-   },
-   {
-    "file": "src/__tests__/rls/deals.test.ts",
-    "name": "agent enxerga apenas próprias deals"
-   },
-   {
-    "file": "src/__tests__/rls/deals.test.ts",
-    "name": "supervisor enxerga todas"
-   },
-   {
-    "file": "src/__tests__/rls/deals.test.ts",
-    "name": "admin enxerga todas"
-   },
-   {
-    "file": "src/__tests__/rls/deals.test.ts",
-    "name": "agent NÃO pode atualizar deal de outro agente"
-   },
-   {
-    "file": "src/__tests__/rls/deals.test.ts",
-    "name": "agent pode atualizar própria deal"
-   },
-   {
-    "file": "src/__tests__/rls/deals.test.ts",
-    "name": "admin pode atualizar qualquer deal"
-   },
-   {
-    "file": "src/__tests__/rls/learning-completions.test.ts",
-    "name": "RLS — learning_completions"
-   },
-   {
-    "file": "src/__tests__/rls/learning-completions.test.ts",
-    "name": "agente só vê próprias conclusões"
-   },
-   {
-    "file": "src/__tests__/rls/learning-completions.test.ts",
-    "name": "supervisor vê todas"
-   },
-   {
-    "file": "src/__tests__/rls/learning-completions.test.ts",
-    "name": "agente NÃO pode inserir conclusão de outro agente"
-   },
-   {
-    "file": "src/__tests__/rls/learning-completions.test.ts",
-    "name": "agente pode inserir própria conclusão"
-   },
-   {
-    "file": "src/__tests__/rls/learning-completions.test.ts",
-    "name": "admin pode inserir em nome de qualquer agente (correção manual)"
-   },
-   {
-    "file": "src/__tests__/rls/rate-limit-logs.test.ts",
-    "name": "RLS — rate_limit_logs (admin-only forensics)"
-   },
-   {
-    "file": "src/__tests__/rls/rate-limit-logs.test.ts",
-    "name": "admin pode ler logs de rate limit"
-   },
-   {
-    "file": "src/__tests__/rls/rate-limit-logs.test.ts",
-    "name": "supervisor não pode ler"
-   },
-   {
-    "file": "src/__tests__/rls/rate-limit-logs.test.ts",
-    "name": "agent não pode ler"
-   },
-   {
-    "file": "src/__tests__/rls/rate-limit-logs.test.ts",
-    "name": "anônimo é totalmente bloqueado"
-   },
-   {
-    "file": "src/__tests__/rls/rate-limit-logs.test.ts",
-    "name": "INSERT direto é bloqueado (uso obrigatório da RPC)"
-   },
-   {
-    "file": "src/__tests__/rls/rate-limit-logs.test.ts",
-    "name": "apenas admin pode purgar logs antigos"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "RLS — call_sessions"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "agent vê apenas as próprias sessões"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "supervisor lê todas as sessões da equipe"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "admin tem acesso total (delete incluído)"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "agente não pode deletar sessões"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "RLS — meeting_summaries (hardened na Onda 1)"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "INSERT bloqueado para agentes"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "INSERT permitido para supervisor"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "INSERT permitido para admin"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "RLS — call_playlists (shared_with enforcement)"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "agente acessa apenas playlists próprias ou compartilhadas"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "agente não pode editar playlist alheia"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "RLS — user_roles (escalation prevention)"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "agente não consegue se promover (insert/update bloqueados)"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "supervisor não pode alterar papéis (apenas admin)"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "admin gerencia roles livremente"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "Storage — bucket call-recordings (ownership por path)"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "agente faz upload apenas no próprio prefixo"
-   },
-   {
-    "file": "src/__tests__/rls/rls-policies.test.ts",
-    "name": "admin pode fazer upload em qualquer prefixo"
-   },
-   {
-    "file": "src/__tests__/rls/storage-recordings.test.ts",
-    "name": "Storage — call-recordings (ownership por path)"
-   },
-   {
-    "file": "src/__tests__/rls/storage-recordings.test.ts",
-    "name": "bucket é privado: anônimo é bloqueado"
-   },
-   {
-    "file": "src/__tests__/rls/storage-recordings.test.ts",
-    "name": "agente lê apenas próprias gravações"
-   },
-   {
-    "file": "src/__tests__/rls/storage-recordings.test.ts",
-    "name": "agente faz upload apenas no próprio prefixo"
-   },
-   {
-    "file": "src/__tests__/rls/storage-recordings.test.ts",
-    "name": "supervisor lê qualquer gravação"
-   },
-   {
-    "file": "src/__tests__/rls/storage-recordings.test.ts",
-    "name": "apenas admin pode deletar gravações"
-   },
-   {
     "file": "src/components/accounts/__tests__/AccountJourneyControl.test.tsx",
     "name": "AccountJourneyControl"
    },
@@ -65279,326 +65018,6 @@
    {
     "file": "src/hooks/__tests__/useSecurityDashboard.coverage.test.tsx",
     "name": "exposes session manager and mfa fields"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Security Hardening Verification"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "RLS Policy Hardening"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have is_active_agent function concept for agent status verification"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should enforce agent-scoped access for call_transcriptions"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should enforce agent-scoped access for contact_interactions"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should block inactive agents from accessing transcriptions"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should allow admins/supervisors full access regardless of agent status"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict whisper_messages UPDATE to own messages"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict number_porting_requests to admins/supervisors"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict ip_whitelist to admin only"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict rate_limit_settings to admin only"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Storage Policy Enforcement"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should require authentication for call-recordings access"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict call-recordings to admins/supervisors for upload/delete"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should allow agents to read only their own recordings"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have UPDATE policy for call-recordings"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Realtime Channel Restrictions"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have removed "
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have 19 tables removed from Realtime"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should not broadcast sensitive security data via Realtime"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should not broadcast private user data via Realtime"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Privilege Escalation Prevention"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should prevent non-admin users from changing their role"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should force role=agent on new user creation"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should not allow role field to be set to admin on registration"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have RESTRICTIVE policy on user_profiles UPDATE"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Brute Force Protection"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should lock account after 5 failed attempts"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should implement exponential backoff for lockout duration"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should reset lockout after successful login"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should record IP address with failed attempts"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should display countdown timer during lockout"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should show remaining attempts before lockout"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Rate Limiting"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should enforce sliding window rate limiting"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should return remaining request count"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have persistent rate limiting via database RPC"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should block IP after exceeding rate limit"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Audit Log Integrity"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should block direct INSERT into audit_logs"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should only allow audit inserts via log_audit_event RPC"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should capture user identity from JWT in audit logs"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Token Security"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict password_reset_tokens INSERT to authenticated users"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict email_verification_tokens INSERT to authenticated users"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should scope token INSERT to own user_id only"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict webauthn_challenges DELETE to authenticated users"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Log Table Protection (SECURITY DEFINER Only)"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should block direct INSERT into "
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have 6 log tables with blocked direct INSERT"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should use SECURITY DEFINER functions for log writes"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Sensitive Table INSERT Restrictions"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict consent_history INSERT to admins/supervisors"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict security_alerts INSERT to admins/supervisors"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict manager_alerts INSERT to admins/supervisors"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict contact_alerts INSERT to admins/supervisors"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict goal_violations INSERT to admins/supervisors"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict hold_events INSERT to own agent or admins"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict call_alerts UPDATE to admins/supervisors"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Hot Desking Security"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should restrict station UPDATE to own station or admins"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Input Sanitization Pipeline"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should sanitize HTML entities"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should strip HTML tags"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should sanitize email addresses"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should sanitize phone numbers"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should sanitize search queries"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should validate URLs"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "HTTPS Enforcement"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have shouldEnforceHTTPS logic"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should not enforce HTTPS on localhost"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "HSTS Headers"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should build correct HSTS header"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have 1 year max-age in default config"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Database Security Functions"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have all SECURITY DEFINER functions defined"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have "
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "Login Page Security Features"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should have IP detection on login page"
-   },
-   {
-    "file": "src/hooks/__tests__/useSecurityHardening.test.ts",
-    "name": "should block login when IP is not authorized"
    },
    {
     "file": "src/hooks/__tests__/useSecurityHooks.test.ts",
@@ -93653,7 +93072,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 41,
+   "lines": 45,
    "exports": [
     "default defineConfig"
    ]
@@ -95134,172 +94553,6 @@
    "path": "src/vite-env.d.ts",
    "lines": 2,
    "doc": "/ <reference types=\"vite/client\" />"
-  },
-  "src/__tests__/rls/audit-logs.test.ts": {
-   "path": "src/__tests__/rls/audit-logs.test.ts",
-   "lines": 52,
-   "is_test": true,
-   "role_checks": [
-    "admin",
-    "anon"
-   ],
-   "rule_comments": [
-    "* RLS — audit_logs: somente admin lê. INSERT permitido apenas via função",
-    "SELECT direto por agent/supervisor deve retornar permission denied.",
-    "supervisor/agent: nada permitido (apenas via RPC log_audit_event)"
-   ],
-   "doc": "RLS — audit_logs: somente admin lê. INSERT permitido apenas via função `log_audit_event` (security definer) ou usuários autenticados pela RPC. SELECT direto por agent/supervisor deve retornar permission denied.",
-   "tests": [
-    "RLS — audit_logs (imutabilidade + admin-only read)",
-    "admin pode ler logs de auditoria",
-    "admin pode inserir via função RPC",
-    "admin NÃO pode atualizar logs (imutabilidade)",
-    "admin NÃO pode deletar logs (imutabilidade)",
-    "supervisor não tem acesso direto à tabela",
-    "agent não tem acesso direto à tabela",
-    "usuário anônimo é bloqueado em qualquer operação"
-   ]
-  },
-  "src/__tests__/rls/contacts.test.ts": {
-   "path": "src/__tests__/rls/contacts.test.ts",
-   "lines": 38,
-   "is_test": true,
-   "doc": "RLS Declarativa — tabela `contacts` Matriz de permissões por role: agent (SELECT/INSERT/UPDATE), supervisor/admin (full), DELETE restrito a admin.",
-   "tests": [
-    "RLS — contacts (matriz por role)",
-    "%s pode SELECT contacts",
-    "%s pode INSERT contacts",
-    "%s pode UPDATE contacts",
-    "apenas admin pode DELETE contacts"
-   ]
-  },
-  "src/__tests__/rls/deals.test.ts": {
-   "path": "src/__tests__/rls/deals.test.ts",
-   "lines": 66,
-   "is_test": true,
-   "role_checks": [
-    "agent"
-   ],
-   "rule_comments": [
-    "Garante que agente vê apenas próprias deals (owner_agent_name = get_user_agent_name()),"
-   ],
-   "doc": "RLS Declarativa — tabela `deals` Garante que agente vê apenas próprias deals (owner_agent_name = get_user_agent_name()), enquanto supervisor/admin enxergam todas. Mocks PostgREST por role.",
-   "tests": [
-    "RLS — deals",
-    "agent enxerga apenas próprias deals",
-    "supervisor enxerga todas",
-    "admin enxerga todas",
-    "agent NÃO pode atualizar deal de outro agente",
-    "agent pode atualizar própria deal",
-    "admin pode atualizar qualquer deal"
-   ]
-  },
-  "src/__tests__/rls/learning-completions.test.ts": {
-   "path": "src/__tests__/rls/learning-completions.test.ts",
-   "lines": 48,
-   "is_test": true,
-   "role_checks": [
-    "agent"
-   ],
-   "rule_comments": [
-    "Agente registra apenas próprias conclusões (agent_name = get_user_agent_name())."
-   ],
-   "doc": "RLS Declarativa — `learning_completions` Agente registra apenas próprias conclusões (agent_name = get_user_agent_name()). Supervisor/admin podem visualizar todas para coaching.",
-   "calc_fns": [
-    {
-     "name": "canInsert",
-     "params": "role: Role, payloadAgent: string, sessionAgent: string",
-     "body": "if (role === 'agent') return payloadAgent === sessionAgent; return true;"
-    }
-   ],
-   "tests": [
-    "RLS — learning_completions",
-    "agente só vê próprias conclusões",
-    "supervisor vê todas",
-    "agente NÃO pode inserir conclusão de outro agente",
-    "agente pode inserir própria conclusão",
-    "admin pode inserir em nome de qualquer agente (correção manual)"
-   ]
-  },
-  "src/__tests__/rls/rate-limit-logs.test.ts": {
-   "path": "src/__tests__/rls/rate-limit-logs.test.ts",
-   "lines": 51,
-   "is_test": true,
-   "role_checks": [
-    "admin"
-   ],
-   "rule_comments": [
-    "SELECT: apenas admin"
-   ],
-   "doc": "RLS — rate_limit_logs: gravados pela função `check_rate_limit` (security definer). Leitura restrita a admin para análise forense.",
-   "tests": [
-    "RLS — rate_limit_logs (admin-only forensics)",
-    "admin pode ler logs de rate limit",
-    "supervisor não pode ler",
-    "agent não pode ler",
-    "anônimo é totalmente bloqueado",
-    "INSERT direto é bloqueado (uso obrigatório da RPC)",
-    "apenas admin pode purgar logs antigos"
-   ]
-  },
-  "src/__tests__/rls/rls-policies.test.ts": {
-   "path": "src/__tests__/rls/rls-policies.test.ts",
-   "lines": 139,
-   "is_test": true,
-   "role_checks": [
-    "admin",
-    "supervisor"
-   ],
-   "rule_comments": [
-    "PostgREST que ocorreria caso a policy negue (code 42501 / \"permission denied\")."
-   ],
-   "doc": "Suite de testes RLS — valida que as políticas de segurança comportam-se corretamente por papel (agent / supervisor / admin) usando mocks do PostgREST. Estratégia: - Mockamos `supabase.from(...).select/insert/update/delete` retornando o erro PostgREST que ocorreria caso a policy negue (code 42501 / \" …",
-   "tests": [
-    "RLS — call_sessions",
-    "agent vê apenas as próprias sessões",
-    "supervisor lê todas as sessões da equipe",
-    "admin tem acesso total (delete incluído)",
-    "agente não pode deletar sessões",
-    "RLS — meeting_summaries (hardened na Onda 1)",
-    "INSERT bloqueado para agentes",
-    "INSERT permitido para supervisor",
-    "INSERT permitido para admin",
-    "RLS — call_playlists (shared_with enforcement)",
-    "agente acessa apenas playlists próprias ou compartilhadas",
-    "agente não pode editar playlist alheia",
-    "RLS — user_roles (escalation prevention)",
-    "agente não consegue se promover (insert/update bloqueados)",
-    "supervisor não pode alterar papéis (apenas admin)",
-    "admin gerencia roles livremente",
-    "Storage — bucket call-recordings (ownership por path)",
-    "agente faz upload apenas no próprio prefixo",
-    "admin pode fazer upload em qualquer prefixo"
-   ]
-  },
-  "src/__tests__/rls/storage-recordings.test.ts": {
-   "path": "src/__tests__/rls/storage-recordings.test.ts",
-   "lines": 56,
-   "is_test": true,
-   "role_checks": [
-    "admin",
-    "anon",
-    "supervisor"
-   ],
-   "rule_comments": [
-    "- ownership: agente acessa apenas arquivos do próprio prefixo (`<user_id>/...`)",
-    "- upload: agente apenas no próprio prefixo",
-    "- delete: somente admin",
-    "agent: apenas próprio prefixo"
-   ],
-   "doc": "RLS — Storage bucket `call-recordings`: - bucket privado (não público) - ownership: agente acessa apenas arquivos do próprio prefixo (`<user_id>/...`) - admin/supervisor: leitura total - upload: agente apenas no próprio prefixo - delete: somente admin",
-   "tests": [
-    "Storage — call-recordings (ownership por path)",
-    "bucket é privado: anônimo é bloqueado",
-    "agente lê apenas próprias gravações",
-    "agente faz upload apenas no próprio prefixo",
-    "supervisor lê qualquer gravação",
-    "apenas admin pode deletar gravações"
-   ]
   },
   "src/components/SearchInput.tsx": {
    "path": "src/components/SearchInput.tsx",
@@ -111276,214 +110529,6 @@
     "manual loadSecurityData call",
     "falha de leitura publica erro e nao fabrica pontuacao",
     "exposes session manager and mfa fields"
-   ]
-  },
-  "src/hooks/__tests__/useSecurityHardening.test.ts": {
-   "path": "src/hooks/__tests__/useSecurityHardening.test.ts",
-   "lines": 864,
-   "is_test": true,
-   "params": [
-    {
-     "name": "AUTH_TIMEOUT",
-     "value": "10000"
-    }
-   ],
-   "role_checks": [
-    "admin",
-    "role"
-   ],
-   "rule_comments": [
-    "- Storage policy enforcement (auth required for call-recordings)",
-    "RESTRICTIVE policy: role must equal current role OR user is admin"
-   ],
-   "doc": "Security Hardening Verification Tests Validates all security improvements implemented: - RLS policy hardening (active agent checks, role restrictions) - Storage policy enforcement (auth required for call-recordings) - Realtime channel restrictions (sensitive tables removed) - Privilege escalation pr …",
-   "calc_fns": [
-    {
-     "name": "canUpdate",
-     "params": "msg: { agent_name: string }",
-     "body": "msg.agent_name === currentAgent;"
-    },
-    {
-     "name": "canViewPorting",
-     "params": "role: string",
-     "body": "['admin', 'supervisor'].includes(role);"
-    },
-    {
-     "name": "canViewIPWhitelist",
-     "params": "role: string",
-     "body": "role === 'admin';"
-    },
-    {
-     "name": "canViewRateLimitSettings",
-     "params": "role: string",
-     "body": "role === 'admin';"
-    },
-    {
-     "name": "canManageRecordings",
-     "params": "role: string",
-     "body": "['admin', 'supervisor'].includes(role);"
-    },
-    {
-     "name": "canUpdateRecording",
-     "params": "role: string, isAuth: boolean",
-     "body": ""
-    },
-    {
-     "name": "canUpdateProfile",
-     "params": "newRole: string, currentRole: string, isAdmin: boolean",
-     "body": "return newRole === currentRole || isAdmin;"
-    },
-    {
-     "name": "shouldLock",
-     "params": "attempts: number",
-     "body": "attempts >= maxAttempts;"
-    },
-    {
-     "name": "calculateLockDuration",
-     "params": "attempts: number",
-     "body": "if (attempts < 5) return 0; return Math.min(Math.pow(2, attempts - 5), 30) * 60; // seconds"
-    },
-    {
-     "name": "canInsertToken",
-     "params": "authUid: string, tokenUserId: string",
-     "body": "authUid === tokenUserId;"
-    },
-    {
-     "name": "canInsertConsent",
-     "params": "role: string",
-     "body": "['admin', 'supervisor'].includes(role);"
-    },
-    {
-     "name": "canInsertAlert",
-     "params": "role: string",
-     "body": "['admin', 'supervisor'].includes(role);"
-    },
-    {
-     "name": "canInsertManagerAlert",
-     "params": "role: string",
-     "body": "['admin', 'supervisor'].includes(role);"
-    },
-    {
-     "name": "canInsertContactAlert",
-     "params": "role: string",
-     "body": "['admin', 'supervisor'].includes(role);"
-    },
-    {
-     "name": "canInsertGoalViolation",
-     "params": "role: string",
-     "body": "['admin', 'supervisor'].includes(role);"
-    },
-    {
-     "name": "canInsertHoldEvent",
-     "params": "agentName: string, currentAgent: string, isAdmin: boolean",
-     "body": "return isAdmin || agentName === currentAgent;"
-    },
-    {
-     "name": "canUpdateCallAlert",
-     "params": "role: string",
-     "body": "['admin', 'supervisor'].includes(role);"
-    },
-    {
-     "name": "canUpdateStation",
-     "params": "stationUser: string | null, currentUser: string, isAdmin: boolean",
-     "body": "return isAdmin || stationUser === currentUser;"
-    },
-    {
-     "name": "shouldEnforceHTTPS",
-     "params": "hostname: string, protocol: string",
-     "body": "const isLocalhost = hostname === \"localhost\" || hostname === \"127.0.0.1\"; const isHTTPS = protocol === \"https:\"; return !isLocalhost && !isHTTPS;"
-    },
-    {
-     "name": "shouldCleanup",
-     "params": "error: string",
-     "body": "error.includes('bad_jwt');"
-    }
-   ],
-   "temporal": [
-    "const AUTH_TIMEOUT = 10000;",
-    "const DEFAULT_HSTS_CONFIG = { maxAge: 31536000, includeSubDomains: true, preload: true };"
-   ],
-   "tests": [
-    "Security Hardening Verification",
-    "RLS Policy Hardening",
-    "should have is_active_agent function concept for agent status verification",
-    "should enforce agent-scoped access for call_transcriptions",
-    "should enforce agent-scoped access for contact_interactions",
-    "should block inactive agents from accessing transcriptions",
-    "should allow admins/supervisors full access regardless of agent status",
-    "should restrict whisper_messages UPDATE to own messages",
-    "should restrict number_porting_requests to admins/supervisors",
-    "should restrict ip_whitelist to admin only",
-    "should restrict rate_limit_settings to admin only",
-    "Storage Policy Enforcement",
-    "should require authentication for call-recordings access",
-    "should restrict call-recordings to admins/supervisors for upload/delete",
-    "should allow agents to read only their own recordings",
-    "should have UPDATE policy for call-recordings",
-    "Realtime Channel Restrictions",
-    "should have removed ",
-    "should have 19 tables removed from Realtime",
-    "should not broadcast sensitive security data via Realtime",
-    "should not broadcast private user data via Realtime",
-    "Privilege Escalation Prevention",
-    "should prevent non-admin users from changing their role",
-    "should force role=agent on new user creation",
-    "should not allow role field to be set to admin on registration",
-    "should have RESTRICTIVE policy on user_profiles UPDATE",
-    "Brute Force Protection",
-    "should lock account after 5 failed attempts",
-    "should implement exponential backoff for lockout duration",
-    "should reset lockout after successful login",
-    "should record IP address with failed attempts",
-    "should display countdown timer during lockout",
-    "should show remaining attempts before lockout",
-    "Rate Limiting",
-    "should enforce sliding window rate limiting",
-    "should return remaining request count",
-    "should have persistent rate limiting via database RPC",
-    "should block IP after exceeding rate limit",
-    "Audit Log Integrity",
-    "should block direct INSERT into audit_logs",
-    "should only allow audit inserts via log_audit_event RPC",
-    "should capture user identity from JWT in audit logs",
-    "Token Security",
-    "should restrict password_reset_tokens INSERT to authenticated users",
-    "should restrict email_verification_tokens INSERT to authenticated users",
-    "should scope token INSERT to own user_id only",
-    "should restrict webauthn_challenges DELETE to authenticated users",
-    "Log Table Protection (SECURITY DEFINER Only)",
-    "should block direct INSERT into ",
-    "should have 6 log tables with blocked direct INSERT",
-    "should use SECURITY DEFINER functions for log writes",
-    "Sensitive Table INSERT Restrictions",
-    "should restrict consent_history INSERT to admins/supervisors",
-    "should restrict security_alerts INSERT to admins/supervisors",
-    "should restrict manager_alerts INSERT to admins/supervisors",
-    "should restrict contact_alerts INSERT to admins/supervisors",
-    "should restrict goal_violations INSERT to admins/supervisors",
-    "should restrict hold_events INSERT to own agent or admins",
-    "should restrict call_alerts UPDATE to admins/supervisors",
-    "Hot Desking Security",
-    "should restrict station UPDATE to own station or admins",
-    "Input Sanitization Pipeline",
-    "should sanitize HTML entities",
-    "should strip HTML tags",
-    "should sanitize email addresses",
-    "should sanitize phone numbers",
-    "should sanitize search queries",
-    "should validate URLs",
-    "HTTPS Enforcement",
-    "should have shouldEnforceHTTPS logic",
-    "should not enforce HTTPS on localhost",
-    "HSTS Headers",
-    "should build correct HSTS header",
-    "should have 1 year max-age in default config",
-    "Database Security Functions",
-    "should have all SECURITY DEFINER functions defined",
-    "should have ",
-    "Login Page Security Features",
-    "should have IP detection on login page",
-    "should block login when IP is not authorized"
    ]
   },
   "src/hooks/__tests__/useSecurityHooks.test.ts": {
@@ -130405,10 +129450,28 @@
   }
  },
  "git": {
-  "sha": "022cbf01d89f42b75553da3ac5eda93637e19b1c",
+  "sha": "a09baeba05f84d951a7d17f65180fc5678ce68b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a09baeb",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/__tests__/rls/audit-logs.test.ts",
+     "src/__tests__/rls/contacts.test.ts",
+     "src/__tests__/rls/deals.test.ts",
+     "src/__tests__/rls/learning-completions.test.ts",
+     "src/__tests__/rls/rate-limit-logs.test.ts",
+     "src/__tests__/rls/rls-policies.test.ts",
+     "src/__tests__/rls/storage-recordings.test.ts",
+     "src/hooks/__tests__/useSecurityHardening.test.ts",
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "022cbf0",
     "date": "2026-11-29",
@@ -130822,26 +129885,6 @@
      "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
      "src/hooks/usePredictiveDialer.ts"
     ]
-   },
-   {
-    "sha": "bd7359b",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: edge com service_role sem autorizacao reprova o CI (etapa 044) (#430)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/audit-edge-baseline.json",
-     "scripts/audit-edge-functions.ts",
-     "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
-     "supabase/functions/_shared/webhook-signature.ts",
-     "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
-     "supabase/functions/auto-scorecard/index.ts",
-     "supabase/functions/email-inbound/__tests__/index.test.ts",
-     "supabase/functions/email-inbound/index.ts",
-     "supabase/functions/health-check/index.ts",
-     "supabase/functions/rls-audit/index.ts",
-     "supabase/functions/voip-failover-notifier/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -130854,14 +129897,6 @@
     3
    ],
    [
-    "scripts/audit-edge-baseline.json",
-    2
-   ],
-   [
-    "scripts/audit-edge-functions.ts",
-    2
-   ],
-   [
     "supabase/functions/analyze-live-utterance/index.ts",
     2
    ],
@@ -130870,15 +129905,7 @@
     2
    ],
    [
-    "supabase/functions/email-inbound/index.ts",
-    2
-   ],
-   [
     "supabase/functions/validate-geo/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/voip-failover-notifier/index.ts",
     2
    ],
    [
@@ -130894,35 +129921,51 @@
     2
    ],
    [
+    "src/__tests__/rls/audit-logs.test.ts",
+    1
+   ],
+   [
+    "src/__tests__/rls/contacts.test.ts",
+    1
+   ],
+   [
+    "src/__tests__/rls/deals.test.ts",
+    1
+   ],
+   [
+    "src/__tests__/rls/learning-completions.test.ts",
+    1
+   ],
+   [
+    "src/__tests__/rls/rate-limit-logs.test.ts",
+    1
+   ],
+   [
+    "src/__tests__/rls/rls-policies.test.ts",
+    1
+   ],
+   [
+    "src/__tests__/rls/storage-recordings.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useSecurityHardening.test.ts",
+    1
+   ],
+   [
+    "vitest.config.ts",
+    1
+   ],
+   [
+    "scripts/audit-edge-baseline.json",
+    1
+   ],
+   [
+    "scripts/audit-edge-functions.ts",
+    1
+   ],
+   [
     "docs/qa/06-PAGINAS-PUBLICAS.md",
-    1
-   ],
-   [
-    "src/components/error-boundary/ChunkOutdatedFallback.tsx",
-    1
-   ],
-   [
-    "src/components/error-boundary/ErrorBoundary.tsx",
-    1
-   ],
-   [
-    "src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx",
-    1
-   ],
-   [
-    "src/lib/chunk-reload/index.ts",
-    1
-   ],
-   [
-    "src/components/compliance/HolidaysManager.tsx",
-    1
-   ],
-   [
-    "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx",
-    1
-   ],
-   [
-    "src/pages/CallFlowDesigner.tsx",
     1
    ]
   ]

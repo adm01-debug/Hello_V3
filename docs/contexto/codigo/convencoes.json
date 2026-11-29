@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (424)",
+   "co-localizado (__tests__) (416)",
    "tests/ (9)",
    "e2e/ (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)",
    "fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)",
    "docs: levantar o que as páginas de marketing prometem e o sistema não faz (#470)",
    "fix: recarregar a página quando o chunk some depois de um deploy (etapa 274) (#469)",
-   "fix: confirmacao nomeando o alvo antes de excluir (etapa 278) (#468)",
-   "fix: um so texto por status de agente (etapa 276) (#466)"
+   "fix: confirmacao nomeando o alvo antes de excluir (etapa 278) (#468)"
   ]
  },
  "pr_template": null,

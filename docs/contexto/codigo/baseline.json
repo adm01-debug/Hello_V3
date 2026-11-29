@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "022cbf01d89f42b75553da3ac5eda93637e19b1c",
+  "commit": "a09baeba05f84d951a7d17f65180fc5678ce68b5",
   "branch": "main",
-  "data_commit": "2026-11-29T00:21:04-03:00",
+  "data_commit": "2026-11-29T01:17:23-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a09baeb",
+    "data": "2026-11-29",
+    "assunto": "chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)"
+   },
    {
     "sha": "022cbf0",
     "data": "2026-11-29",
@@ -126,22 +131,17 @@
     "sha": "7af904e",
     "data": "2026-11-28",
     "assunto": "fix: tempo de espera dos eventos entra na main com os triggers já em producao (etapa 069) (#437)"
-   },
-   {
-    "sha": "db3eef4",
-    "data": "2026-11-28",
-    "assunto": "chore: medir o corpo do trigger do tempo de espera, nao so o nome (etapa 069) (#440)"
    }
   ],
   "arquivos_mudados_7d": 2009,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 294
+    "mudancas": 295
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 204
+    "mudancas": 205
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 204
+    "mudancas": 205
    },
    {
     "arquivo": "package-lock.json",
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/data-lake-flush/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/email-inbound/index.ts",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Cadences.tsx",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1917,
-  "arquivos_codigo": 1420,
-  "linhas_codigo": 189197,
+  "arquivos_total": 1909,
+  "arquivos_codigo": 1412,
+  "linhas_codigo": 187887,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 85,
+  "modulos": 84,
   "componentes": 457,
   "hooks": 203,
   "edge_functions": 99,
   "tabelas": 173,
   "migrations": 280,
   "cron_jobs": 16,
-  "testes": 498,
+  "testes": 490,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 126
@@ -482,10 +482,6 @@
    "arquivos": 1,
    "linhas": 139
   },
-  "src/__tests__": {
-   "arquivos": 7,
-   "linhas": 450
-  },
   "src/components": {
    "arquivos": 394,
    "linhas": 46706
@@ -499,8 +495,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 360,
-   "linhas": 46711
+   "arquivos": 359,
+   "linhas": 45847
   },
   "src/integrations": {
    "arquivos": 3,
@@ -544,7 +540,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 41
+   "linhas": 45
   }
  },
  "maiores_arquivos": [

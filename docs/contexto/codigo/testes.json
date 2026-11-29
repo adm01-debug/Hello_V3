@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 498,
+ "total": 490,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 431
+  "unit": 423
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 424
+   "arquivos": 416
   },
   {
    "padrao": "tests/",
@@ -108,55 +108,6 @@
    "linhas": 897,
    "testa": [],
    "casos": 0
-  },
-  {
-   "arquivo": "src/__tests__/rls/audit-logs.test.ts",
-   "tipo": "unit",
-   "linhas": 52,
-   "testa": [],
-   "casos": 7
-  },
-  {
-   "arquivo": "src/__tests__/rls/contacts.test.ts",
-   "tipo": "unit",
-   "linhas": 38,
-   "testa": [],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/__tests__/rls/deals.test.ts",
-   "tipo": "unit",
-   "linhas": 66,
-   "testa": [],
-   "casos": 6
-  },
-  {
-   "arquivo": "src/__tests__/rls/learning-completions.test.ts",
-   "tipo": "unit",
-   "linhas": 48,
-   "testa": [],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/__tests__/rls/rate-limit-logs.test.ts",
-   "tipo": "unit",
-   "linhas": 51,
-   "testa": [],
-   "casos": 6
-  },
-  {
-   "arquivo": "src/__tests__/rls/rls-policies.test.ts",
-   "tipo": "unit",
-   "linhas": 139,
-   "testa": [],
-   "casos": 14
-  },
-  {
-   "arquivo": "src/__tests__/rls/storage-recordings.test.ts",
-   "tipo": "unit",
-   "linhas": 56,
-   "testa": [],
-   "casos": 5
   },
   {
    "arquivo": "src/components/accounts/__tests__/AccountJourneyControl.test.tsx",
@@ -1788,13 +1739,6 @@
     "src/hooks/useSecurityDashboard.ts"
    ],
    "casos": 8
-  },
-  {
-   "arquivo": "src/hooks/__tests__/useSecurityHardening.test.ts",
-   "tipo": "unit",
-   "linhas": 864,
-   "testa": [],
-   "casos": 77
   },
   {
    "arquivo": "src/hooks/__tests__/useSecurityHooks.test.ts",
