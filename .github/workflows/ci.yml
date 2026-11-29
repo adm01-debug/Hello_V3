@@ -49,6 +49,9 @@ jobs:
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
 
+      - name: Guard • Formatação sem locale explícito
+        run: node scripts/ci/check-locale-format.mjs
+
       - name: Lint
         run: bun run lint
         continue-on-error: false
@@ -106,10 +109,16 @@ jobs:
           mapfile -t alvos < <(find supabase/functions -name '*.ts' -type f)
           echo "arquivos a aquecer: ${#alvos[@]}"
           for tentativa in 1 2 3; do
-            ok=1
-            for f in "${alvos[@]}"; do
-              deno cache "$f" >/dev/null 2>&1 || ok=0
-            done
+            # Um unico `deno cache` para todos os arquivos: um por arquivo
+            # repetia a resolucao do mesmo grafo 227 vezes e, quando o esm.sh
+            # nao respondia, o passo abortava sem dizer o motivo.
+            if deno cache "${alvos[@]}" >/tmp/deno-cache.log 2>&1; then
+              ok=1
+            else
+              ok=0
+              echo "--- deno cache falhou (tentativa $tentativa) ---"
+              tail -30 /tmp/deno-cache.log
+            fi
             # O runner do GitHub ja traz um cache global do Deno com uma copia
             # divergente do esm.sh (hash d55f6734 em vez do a92d005e do lock).
             # O cache vai para DENO_DIR, um diretorio proprio apagado a cada
