@@ -106,10 +106,22 @@ jobs:
           mapfile -t alvos < <(find supabase/functions -name '*.ts' -type f)
           echo "arquivos a aquecer: ${#alvos[@]}"
           for tentativa in 1 2 3; do
-            ok=1
-            for f in "${alvos[@]}"; do
-              deno cache "$f" >/dev/null 2>&1 || ok=0
-            done
+            # Um unico `deno cache` com todos os arquivos: um por arquivo
+            # repetia a resolucao do mesmo grafo 227 vezes e, quando um
+            # resolve dependencia pesada (esm.sh do supabase-js), o runner
+            # estourava o tempo e o passo abortava sem dizer o motivo.
+            # --no-lock: o deno.lock versionado congelou o hash do esm.sh no dia
+            # em que foi gerado. O CDN recompila os .mjs de tempos em tempos e
+            # o hash muda sem o pacote mudar de versao, entao o lock vira uma
+            # bomba-relogio. Para o warm-up o lock nao serve de nada: o que
+            # importa e ter o grafo em cache para os testes com --cached-only.
+            if deno cache --no-lock "${alvos[@]}" >/tmp/deno-cache.log 2>&1; then
+              ok=1
+            else
+              ok=0
+              echo "--- deno cache falhou (tentativa $tentativa) ---"
+              tail -30 /tmp/deno-cache.log
+            fi
             # O runner do GitHub ja traz um cache global do Deno com uma copia
             # divergente do esm.sh (hash d55f6734 em vez do a92d005e do lock).
             # O cache vai para DENO_DIR, um diretorio proprio apagado a cada
@@ -129,7 +141,9 @@ jobs:
           curl -fsSL https://deno.land/install.sh | sh
           export DENO_INSTALL="$HOME/.deno"
           export PATH="$DENO_INSTALL/bin:$PATH"
-          deno test -A --cached-only supabase/functions/
+          # --no-lock pelo mesmo motivo do warm-up: o lock versionado congelou
+          # o hash de um .mjs do esm.sh que o CDN ja recompilou.
+          deno test -A --cached-only --no-lock supabase/functions/
 
       # `deno test` nao faz typecheck. Sem este passo, erro de tipo em edge
       # function (ex.: propriedade inexistente em opcao de retry) passa o CI
