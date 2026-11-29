@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci: deno test e deno check so usam o deno.lock, o que mata o flake de integrity check (#484)",
    "fix: revogar de anon o EXECUTE de match_kb_articles, que mantinha a sonda de RLS vermelha (#487)",
    "docs(qa): marcar as etapas 285 e 295 como cumpridas com a evidencia (#488)",
    "chore: remover os 17 modulos de seguranca do cliente sem importador (etapa 295) (#483)",
-   "feat: .env.example documenta as 53 variaveis que o codigo le, com guard no CI (#477)",
-   "refactor: um unico validador de edge function e fim da coerceo crua (#476)"
+   "feat: .env.example documenta as 53 variaveis que o codigo le, com guard no CI (#477)"
   ]
  },
  "pr_template": null,

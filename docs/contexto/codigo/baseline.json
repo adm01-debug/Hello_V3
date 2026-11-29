@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "54d5a632738866b2042191db350528b6d3c6f33f",
+  "commit": "a25c8838bdb80ba29030646f8cb7045ed50ed7ef",
   "branch": "main",
-  "data_commit": "2026-11-29T04:48:57-03:00",
+  "data_commit": "2026-11-29T05:09:32-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a25c883",
+    "data": "2026-11-29",
+    "assunto": "ci: deno test e deno check so usam o deno.lock, o que mata o flake de integrity check (#484)"
+   },
    {
     "sha": "54d5a63",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "5852ddd",
     "data": "2026-11-28",
     "assunto": "fix: limitar as inscricoes de cadencia e registrar 152 (etapa 156) (#445)"
-   },
-   {
-    "sha": "b9da951",
-    "data": "2026-11-28",
-    "assunto": "docs: fluxo real de verificação de e-mail, medido em produção (etapa 171) (#444)"
    }
   ],
   "arquivos_mudados_7d": 2014,
@@ -254,6 +254,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
@@ -276,10 +280,6 @@
    {
     "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",

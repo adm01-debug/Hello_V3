@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "54d5a632738866b2042191db350528b6d3c6f33f",
+  "sha": "a25c8838bdb80ba29030646f8cb7045ed50ed7ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 07:50 UTC",
+  "generated_at": "2026-11-29 08:10 UTC",
   "files_total": 1932,
   "code_files": 1719,
   "code_lines": 210173
@@ -127384,10 +127384,19 @@
   }
  },
  "git": {
-  "sha": "54d5a632738866b2042191db350528b6d3c6f33f",
+  "sha": "a25c8838bdb80ba29030646f8cb7045ed50ed7ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a25c883",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "ci: deno test e deno check so usam o deno.lock, o que mata o flake de integrity check (#484)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "54d5a63",
     "date": "2026-11-29",
@@ -127867,27 +127876,20 @@
      "supabase/functions/whatsapp-inbound/hmac_test.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ]
-   },
-   {
-    "sha": "6e2f4c7",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: traduzir resumo da chamada pela edge translate-summary (etapa 161) (#439)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/calls/MeetingSummaryCard.tsx",
-     "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    25
+    24
    ],
    [
     "supabase/functions/analyze-live-utterance/index.ts",
     3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     ".env.example",
@@ -127955,10 +127957,6 @@
    ],
    [
     "supabase/functions/voip-anomaly-remediation/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/voip-capacity-forecast/index.ts",
     2
    ]
   ]
