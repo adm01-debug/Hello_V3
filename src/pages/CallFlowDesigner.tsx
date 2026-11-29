@@ -12,6 +12,7 @@ import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { Plus, Phone, Voicemail, Users, Clock, ArrowRight, GitBranch, Trash2, Play, PhoneForwarded, PhoneOff, Music, MoveRight, GripVertical } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
 interface FlowNode {
   id: string;
@@ -319,12 +320,31 @@ export default function CallFlowDesigner() {
                     />
                     <span className="text-sm">{activeFlow.is_active ? 'Ativo' : 'Inativo'}</span>
                   </div>
-                  <Button 
-                    variant="destructive" size="sm"
-                    onClick={() => deleteFlow.mutate(activeFlow.id)}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="destructive" size="sm" aria-label={`Excluir o fluxo ${activeFlow.name}`}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Excluir este fluxo de chamada?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          O fluxo <strong>{activeFlow.name}</strong> e o seu desenho serão apagados.
+                          Ligações que passam por ele deixam de ser encaminhadas por essas regras.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                        <AlertDialogAction
+                          onClick={() => deleteFlow.mutate(activeFlow.id)}
+                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        >
+                          Excluir
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               </CardHeader>
               <CardContent>
