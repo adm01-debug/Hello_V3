@@ -20,7 +20,7 @@ BEGIN
       SELECT 1 FROM public.notifications
       WHERE source_type = 'queue_health'
         AND source_id = v_row.fila
-        AND created_at > now() + interval '1 second'
+        AND created_at > now() - interval '6 hours'
     );
 
     v_detalhe := CASE v_row.estado

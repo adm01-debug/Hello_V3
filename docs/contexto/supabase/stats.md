@@ -6,8 +6,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 54.9 MB |
-| schema public | 25.7 MB |
+| tamanho | 55.1 MB |
+| schema public | 25.8 MB |
 
 
 ## Tabelas (ordenadas por tamanho)
@@ -15,166 +15,166 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
 | public.performance_metrics | ~34.7k | 13.0 MB | 9.5 MB | 3.5 MB | 0 | ~40 | ~30 | 2026-11-28 |
-| public.rate_limit_logs | ~7.5k | 2.5 MB | 1.1 MB | 1.4 MB | ~140 | ~30 | ~15.9k | 2026-11-26 |
-| public.audit_logs | ~340 | 584.0 KB | 280.0 KB | 264.0 KB | 6 | ~590 | ~3.1k | 2026-11-29 |
-| public.call_sessions | ~100 | 344.0 KB | 16.0 KB | 288.0 KB | ~70 | ~5.6k | ~27.6k | 2026-11-28 |
-| public.call_control_audit_logs | ~100 | 312.0 KB | 176.0 KB | 96.0 KB | ~40 | ~20 | 1 | 2026-11-29 |
-| public.notifications | ~130 | 288.0 KB | 136.0 KB | 112.0 KB | ~80 | ~6.8k | ~2.9k | 2026-11-28 |
-| public.contacts | ~100 | 208.0 KB | 24.0 KB | 152.0 KB | ~50 | ~15.6k | ~930 |  |
-| public.kb_articles | 0 | 192.0 KB | 8.0 KB | 160.0 KB | ~50 | ~260 | ~90 | 2026-11-28 |
-| public.voip_trunk_usage_metrics | 3 | 160.0 KB | 8.0 KB | 144.0 KB | 0 | ~260 | 0 |  |
-| public.login_attempts | 9 | 144.0 KB | 8.0 KB | 96.0 KB | ~10 | ~20 | 0 | 2026-11-29 |
-| public.cadence_enrollments | 0 | 128.0 KB | 8.0 KB | 96.0 KB | ~20 | ~1.1k | ~300 | 2026-11-29 |
-| public.call_quality_metrics | 4 | 128.0 KB | 8.0 KB | 112.0 KB | ~40 | ~10.6k | ~400 |  |
-| public.coaching_assignments | 4 | 128.0 KB | 8.0 KB | 80.0 KB | ~30 | ~140 | ~30 | 2026-11-28 |
-| public.conversations | 0 | 128.0 KB | 8.0 KB | 112.0 KB | 3 | ~1.1k | ~970 |  |
+| public.rate_limit_logs | ~7.5k | 2.5 MB | 1.1 MB | 1.4 MB | ~160 | ~30 | ~15.9k | 2026-11-26 |
+| public.audit_logs | ~340 | 624.0 KB | 320.0 KB | 264.0 KB | ~80 | ~590 | ~3.3k | 2026-11-29 |
+| public.call_sessions | ~100 | 344.0 KB | 16.0 KB | 288.0 KB | ~30 | ~5.7k | ~27.8k | 2026-11-29 |
+| public.call_control_audit_logs | ~100 | 312.0 KB | 176.0 KB | 96.0 KB | 9 | ~20 | 1 | 2026-11-29 |
+| public.notifications | ~140 | 280.0 KB | 128.0 KB | 112.0 KB | ~20 | ~6.9k | ~3.1k | 2026-11-29 |
+| public.contacts | ~100 | 264.0 KB | 24.0 KB | 200.0 KB | 3 | ~15.7k | ~1.1k | 2026-11-29 |
+| public.kb_articles | 0 | 192.0 KB | 8.0 KB | 160.0 KB | 8 | ~270 | ~90 | 2026-11-29 |
+| public.voip_trunk_usage_metrics | 3 | 160.0 KB | 8.0 KB | 144.0 KB | 0 | ~280 | 0 |  |
+| public.login_attempts | 9 | 144.0 KB | 8.0 KB | 96.0 KB | ~40 | ~20 | 0 | 2026-11-29 |
+| public.cadence_enrollments | 0 | 128.0 KB | 8.0 KB | 96.0 KB | ~40 | ~1.4k | ~300 | 2026-11-29 |
+| public.call_quality_metrics | 4 | 128.0 KB | 8.0 KB | 112.0 KB | ~40 | ~10.7k | ~410 |  |
+| public.coaching_assignments | 4 | 128.0 KB | 8.0 KB | 80.0 KB | ~40 | ~160 | ~30 | 2026-11-28 |
+| public.conversations | 0 | 128.0 KB | 8.0 KB | 112.0 KB | 3 | ~1.1k | ~990 |  |
 | public.deals | ~100 | 128.0 KB | 16.0 KB | 80.0 KB | 3 | ~1.3k | ~20 |  |
-| public.dialer_queue | 0 | 128.0 KB | 8.0 KB | 96.0 KB | ~40 | ~400 | ~80 | 2026-11-29 |
-| public.user_roles | 5 | 120.0 KB | 8.0 KB | 80.0 KB | ~40 | ~2M | 8 | 2026-11-28 |
-| public.account_lockouts | 1 | 112.0 KB | 8.0 KB | 64.0 KB | ~20 | ~470 | ~550 | 2026-11-28 |
-| public.conversation_messages | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~10 | ~220 | 7 | 2026-11-29 |
-| public.dnc_list | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~20 | ~8.5k | ~580 | 2026-11-29 |
+| public.dialer_queue | 0 | 120.0 KB | 0 B | 96.0 KB | 0 | ~440 | ~120 | 2026-11-29 |
+| public.user_roles | 5 | 120.0 KB | 8.0 KB | 80.0 KB | ~20 | ~2M | 8 | 2026-11-29 |
+| public.account_lockouts | 1 | 112.0 KB | 8.0 KB | 64.0 KB | ~50 | ~490 | ~580 | 2026-11-28 |
+| public.conversation_messages | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~30 | ~240 | 7 | 2026-11-29 |
+| public.dnc_list | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~50 | ~8.6k | ~620 | 2026-11-29 |
 | public.geo_access_logs | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 6 | ~20 | 6 |  |
-| public.parked_calls | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 3 | ~40 | ~50 |  |
-| public.crm_sync_queue | 0 | 104.0 KB | 24.0 KB | 48.0 KB | ~210 | ~1.1k | ~420 | 2026-11-29 |
+| public.parked_calls | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 3 | ~40 | ~60 |  |
 | public.saved_filters | 0 | 104.0 KB | 8.0 KB | 88.0 KB | 1 | ~10 | ~20 |  |
 | public.accounts | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~10 | ~810 | ~40 |  |
 | public.chat_sessions | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~20 | 1 |  |
-| public.client_errors | 0 | 96.0 KB | 8.0 KB | 64.0 KB | 2 | ~140 | ~520 | 2026-11-29 |
+| public.client_errors | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~150 | ~570 | 2026-11-29 |
 | public.consent_records | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 3 | ~3.1k | 0 |  |
-| public.hold_events | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~40 | ~8.2k | ~10 | 2026-11-28 |
-| public.learning_completions | 0 | 96.0 KB | 8.0 KB | 64.0 KB | 3 | ~20 | ~210 | 2026-11-29 |
-| public.live_assist_signals | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~790 | ~30 |  |
-| public.optimistic_lock_conflicts | ~10 | 96.0 KB | 8.0 KB | 48.0 KB | ~40 | ~8.3k | ~9.2k | 2026-11-22 |
-| public.playlist_items | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 2 | ~20 | ~30 |  |
-| public.survey_responses | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~10 | ~30 | ~30 |  |
-| public.agent_weekly_stats | 4 | 88.0 KB | 8.0 KB | 48.0 KB | ~30 | ~470 | ~770 | 2026-11-29 |
+| public.hold_events | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~10 | ~8.3k | ~10 | 2026-11-29 |
+| public.learning_completions | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~20 | ~230 | 2026-11-29 |
+| public.live_assist_signals | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~790 | ~40 |  |
+| public.optimistic_lock_conflicts | ~10 | 96.0 KB | 8.0 KB | 48.0 KB | ~50 | ~8.4k | ~9.2k | 2026-11-22 |
+| public.playlist_items | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 2 | ~20 | ~40 |  |
+| public.survey_responses | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~10 | ~30 | ~40 |  |
+| public.agent_weekly_stats | 4 | 88.0 KB | 8.0 KB | 48.0 KB | ~20 | ~520 | ~840 | 2026-11-29 |
 | public.active_sessions | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~20 | ~10 |  |
 | public.agent_shifts | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 2 | ~20 | 7 |  |
-| public.agents | 1 | 80.0 KB | 8.0 KB | 32.0 KB | 2 | ~500.4k | 0 | 2026-11-29 |
-| public.cadence_steps | 0 | 80.0 KB | 8.0 KB | 48.0 KB | 3 | ~470 | ~190 | 2026-11-29 |
-| public.call_scorecards | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 3 | ~110 | ~120 |  |
-| public.crm_field_suggestions | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~20 | ~30 |  |
+| public.agents | 1 | 80.0 KB | 8.0 KB | 32.0 KB | ~30 | ~505.1k | 0 | 2026-11-29 |
+| public.cadence_steps | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~40 | ~600 | ~190 | 2026-11-29 |
+| public.call_scorecards | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 3 | ~120 | ~140 |  |
+| public.crm_field_suggestions | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~20 | ~40 |  |
 | public.data_lake_exports | ~50 | 80.0 KB | 8.0 KB | 32.0 KB | 3 | ~220 | 0 | 2026-11-27 |
 | public.entity_versions | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 2 | ~30 | 4 |  |
 | public.geo_restrictions | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~20 | ~40 | ~120 | 2026-11-28 |
-| public.holidays | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | 0 | ~830 | ~40 | 2026-11-29 |
-| public.kb_article_history | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~50 | ~220 | ~40 | 2026-11-28 |
-| public.redaction_log | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~40 | ~310 | 4 | 2026-11-26 |
+| public.holidays | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | ~30 | ~910 | ~40 | 2026-11-29 |
+| public.kb_article_history | 0 | 80.0 KB | 8.0 KB | 48.0 KB | 8 | ~230 | ~40 | 2026-11-29 |
+| public.redaction_log | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~40 | ~330 | 4 | 2026-11-26 |
 | public.rls_audit_logs | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 5 | ~640 | 0 |  |
-| public.user_profiles | 5 | 80.0 KB | 8.0 KB | 32.0 KB | ~20 | ~533.2k | ~11.8k | 2026-11-29 |
-| public.agent_badges | 0 | 72.0 KB | 8.0 KB | 64.0 KB | 9 | ~30 | ~210 |  |
+| public.user_profiles | 5 | 80.0 KB | 8.0 KB | 32.0 KB | ~30 | ~537.7k | ~12.2k | 2026-11-29 |
+| public.agent_badges | 0 | 72.0 KB | 8.0 KB | 64.0 KB | 9 | ~30 | ~230 |  |
 | public.call_queues | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~20 | 0 |  |
-| public.meeting_summaries | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~70 | ~830 |  |
+| public.crm_sync_queue | 0 | 72.0 KB | 0 B | 48.0 KB | 0 | ~1.2k | ~480 | 2026-11-29 |
+| public.meeting_summaries | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~70 | ~840 |  |
 | public.bot_conversations | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~20 | 1 |  |
-| public.cadence_step_runs | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~40 | ~20 | 2026-11-28 |
+| public.cadence_step_runs | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~50 | ~20 | 2026-11-29 |
 | public.call_key_moments | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~790 | ~40 |  |
 | public.call_park_orbits | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~40 | 0 |  |
-| public.call_recordings | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~50 | ~30 |  |
-| public.calling_hours_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~190 | ~9.2k |  |
-| public.churn_risk_signals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~30 | ~1.5k |  |
-| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~10 | ~210 | ~10.3k | 2026-11-28 |
-| public.geo_settings | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~40 | ~150 | ~20 | 2026-11-28 |
-| public.schema_migrations | 0 | 64.0 KB | 16.0 KB | 16.0 KB | 0 | ~180 | ~150 |  |
+| public.call_recordings | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~50 | ~40 |  |
+| public.calling_hours_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~200 | ~9.3k |  |
+| public.churn_risk_signals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~30 | ~1.6k |  |
+| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~320 | ~10.3k | 2026-11-28 |
+| public.geo_settings | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~50 | ~160 | ~20 | 2026-11-28 |
+| public.schema_migrations | 0 | 64.0 KB | 16.0 KB | 16.0 KB | 0 | ~200 | ~150 |  |
 | public.scorecard_responses | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~20 | 4 |  |
 | public.time_off_requests | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~20 | 5 |  |
 | public.voip_trunk_health_checks | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~30 | 1 |  |
 | public.voip_trunks | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~30 | 0 |  |
-| public.webhook_secrets | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~140 | ~210 | 2026-11-26 |
-| public.call_transcripts_searchable | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~30 |  |
-| public.deal_pipeline_snapshots | 3 | 56.0 KB | 8.0 KB | 16.0 KB | 8 | ~1.1k | ~410 | 2026-11-29 |
+| public.webhook_secrets | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~150 | ~220 | 2026-11-26 |
+| public.call_transcripts_searchable | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~40 |  |
+| public.deal_pipeline_snapshots | 3 | 56.0 KB | 8.0 KB | 16.0 KB | ~30 | ~1.1k | ~440 | 2026-11-29 |
 | public.index_drop_audit | ~40 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~20 | 0 |  |
-| public.shift_swap_suggestions | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~420 |  |
-| public.user_preferences | 0 | 56.0 KB | 8.0 KB | 32.0 KB | 2 | ~170 | ~520 | 2026-11-29 |
+| public.shift_swap_suggestions | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~460 |  |
+| public.user_preferences | 0 | 56.0 KB | 8.0 KB | 32.0 KB | ~10 | ~180 | ~540 | 2026-11-29 |
 | public.agent_goals | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~800 | 1 |  |
 | public.agent_ring_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~20 | 0 |  |
-| public.bitrix_departments | 0 | 48.0 KB | 8.0 KB | 16.0 KB | ~20 | ~350 | ~50 | 2026-11-28 |
-| public.cadences | 0 | 48.0 KB | 8.0 KB | 16.0 KB | 3 | ~950 | ~420 | 2026-11-29 |
+| public.bitrix_departments | 0 | 48.0 KB | 8.0 KB | 16.0 KB | 3 | ~400 | ~50 | 2026-11-29 |
+| public.cadences | 0 | 48.0 KB | 8.0 KB | 16.0 KB | ~40 | ~1.2k | ~420 | 2026-11-29 |
 | public.call_playlists | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 5 | ~30 | 7 |  |
-| public.call_summaries | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~910 | ~116.4k |  |
+| public.call_summaries | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~920 | ~117.3k |  |
 | public.compliance_rules | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~30 | 1 |  |
-| public.compliance_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | ~8.1k |  |
-| public.contact_alerts | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~13.4k |  |
+| public.compliance_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | ~8.2k |  |
+| public.contact_alerts | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~13.5k |  |
 | public.contact_interactions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~400 | ~40 |  |
-| public.learning_modules | 0 | 48.0 KB | 8.0 KB | 16.0 KB | 2 | ~30 | ~200 | 2026-11-29 |
-| public.scheduled_callbacks | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~14.7k |  |
+| public.learning_modules | 0 | 48.0 KB | 8.0 KB | 16.0 KB | 7 | ~40 | ~210 | 2026-11-29 |
+| public.scheduled_callbacks | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~14.8k |  |
 | public.scorecard_criteria | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~20 | 6 |  |
 | public.agent_skills | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
-| public.agent_trunk_assignments | 0 | 40.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~210 |  |
+| public.agent_trunk_assignments | 0 | 40.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~230 |  |
 | public.blocked_access_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~20 |  |
-| public.call_alerts | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~26.7k |  |
-| public.call_transcriptions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~800 |  |
-| public.call_translations | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~800 |  |
+| public.call_alerts | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~26.9k |  |
+| public.call_transcriptions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~810 |  |
+| public.call_translations | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~810 |  |
 | public.contact_engagement_patterns | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~790 | 0 |  |
-| public.dialer_favorites | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~1.5k |  |
+| public.dialer_favorites | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~1.6k |  |
 | public.email_tickets | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 1 |  |
-| public.fraud_signals | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~30 |  |
+| public.fraud_signals | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~40 |  |
 | public.kb_article_views | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 1 |  |
 | public.objection_library | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
-| public.renewals | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~770 |  |
+| public.renewals | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~780 |  |
 | public.ring_groups | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
-| public.tracker_matches | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~30 |  |
+| public.tracker_matches | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~40 |  |
 | public.user_passkeys | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~50 |  |
 | public.voip_quality_alerts | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~40 |  |
 | public.webhook_flush_metrics | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~650 |  |
-| public.agent_devices | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~70 | 1 |  |
+| public.agent_devices | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~80 | 1 |  |
 | public.badges | 0 | 32.0 KB | 8.0 KB | 16.0 KB | ~20 | ~40 | ~10 |  |
 | public.battle_card_triggers | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 1 |  |
-| public.call_queue_members | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~210 |  |
+| public.call_queue_members | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~230 |  |
 | public.call_records | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 5 | 0 |  |
-| public.coaching_timestamps | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~30 |  |
+| public.coaching_timestamps | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~40 |  |
 | public.consent_history | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.deal_revenue_snapshots | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 3 |  |
-| public.email_verification_tokens | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~10 |  |
+| public.email_verification_tokens | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~10 |  |
 | public.goal_violations | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.kb_categories | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
-| public.live_sentiment_snapshots | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~30 |  |
-| public.password_reset_requests | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 0 |  |
-| public.password_reset_tokens | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~20 |  |
+| public.live_sentiment_snapshots | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~40 |  |
+| public.password_reset_requests | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | 0 |  |
+| public.password_reset_tokens | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~20 |  |
 | public.queue_audio_prompts | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.queue_skill_requirements | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.rate_limit_alerts | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~30 |  |
-| public.ring_group_members | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~210 |  |
+| public.ring_group_members | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~230 |  |
 | public.scorecard_templates | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~20 | 5 |  |
 | public.success_plans | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 1 |  |
 | public.surveys | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 6 | ~30 | ~20 |  |
 | public.system_settings | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~20 | ~10 |  |
 | public.toll_free_numbers | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.user_allowed_ips | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~10 |  |
-| public.user_mfa_settings | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~16.1k |  |
+| public.user_mfa_settings | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~16.2k |  |
 | public.virtual_fax | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.voice_prints | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~4.9k | ~20 |  |
 | public.voip_recommendation_actions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 4 |  |
 | public.webauthn_challenges | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~10 |  |
 | public.account_journey_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 2 |  |
-| public.barge_in_sessions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~4.7k | ~30 |  |
-| public.call_analyses | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~30 |  |
-| public.coaching_recommendations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~210 |  |
+| public.barge_in_sessions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~4.7k | ~40 |  |
+| public.call_analyses | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~40 |  |
+| public.coaching_recommendations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~230 |  |
 | public.cultural_hints | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.customer_journey_stages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.ip_whitelist | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
-| public.manager_alerts | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~30 |  |
+| public.manager_alerts | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~40 |  |
 | public.notification_preferences | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~7.1k |  |
 | public.permissions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 2 |  |
 | public.queue_items | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 4 | 0 |  |
-| public.rate_limit_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~7.8k | 1 |  |
+| public.rate_limit_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~7.9k | 1 |  |
 | public.role_permissions | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~30 | 0 |  |
 | public.routing_rules | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.skills | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.sla_policies | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 3 |  |
 | public.success_plan_milestones | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
-| public.topic_detections | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~30 |  |
+| public.topic_detections | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~40 |  |
 | public.user_ip_restrictions | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~20 |  |
-| public.whisper_messages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~2.4k | ~30 |  |
+| public.whisper_messages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~2.4k | ~40 |  |
 | public.battle_cards | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
 | public.bitrix_users | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
 | public.call_flows | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 1 |  |
-| public.dashboard_goals | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~800 | 0 |  |
+| public.dashboard_goals | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~810 | 0 |  |
 | public.dnc_import_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
 | public.hot_desking_stations | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
 | public.migration_rollbacks | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 8 | 0 |  |
 | public.number_porting_requests | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
-| public.security_alerts | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
+| public.security_alerts | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~30 | 0 |  |
 | public.shift_templates | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
 | public.topic_trends | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
 | public.trackers | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
@@ -216,21 +216,21 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~300 | ~1.7M | 5692.30 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
-| authenticator | ~650 | ~508.3k | 780.78 | `SELECT name FROM pg_timezone_names` |
+| postgres | ~300 | ~1.7M | 5693.44 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
+| authenticator | ~650 | ~510.1k | 781.20 | `SELECT name FROM pg_timezone_names` |
 | postgres | 2 | ~264.9k | 132452.35 | `SELECT count(*) FROM information_schema.column_privileges cp WHERE grantee NOT IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) AND NOT EXISTS (SELECT $16 FROM information_schema.role_table_grants g WHERE g.table_` |
 | postgres | 2 | ~263k | 131503.84 | `SELECT table_schema, table_name, column_name, grantee, privilege_type FROM information_schema.column_privileges cp WHERE grantee NOT IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) AND NOT EXISTS (SELECT $16 FROM` |
-| service_role | ~7.8k | ~190.7k | 24.38 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_ip_address", "_endpoint", "_user_id" FROM json_to_record(pgrst_payload.json_data) AS _("_ip_address" tex` |
-| authenticator | ~650 | ~148.1k | 227.08 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
-| authenticated | ~36.5k | ~145k | 3.97 | `WITH pgrst_source AS (INSERT INTO "public"."performance_metrics"("metric_name", "metric_value", "navigation_type", "rating", "url", "user_agent", "user_id") SELECT "pgrst_body"."metric_name", "pgrst_body"."metric_value",` |
+| service_role | ~7.8k | ~190.8k | 24.33 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_ip_address", "_endpoint", "_user_id" FROM json_to_record(pgrst_payload.json_data) AS _("_ip_address" tex` |
+| authenticator | ~650 | ~148.7k | 227.43 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
+| authenticated | ~36.7k | ~147.4k | 4.02 | `WITH pgrst_source AS (INSERT INTO "public"."performance_metrics"("metric_name", "metric_value", "navigation_type", "rating", "url", "user_agent", "user_id") SELECT "pgrst_body"."metric_name", "pgrst_body"."metric_value",` |
 | postgres | 1 | ~117.3k | 117288.34 | `SELECT table_schema, table_name, column_name, grantee, privilege_type FROM information_schema.column_privileges cp WHERE grantee NOT IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) AND table_schema NOT IN ($16,$1` |
-| authenticated | ~6.8k | ~113.7k | 16.66 | `WITH pgrst_source AS ( SELECT "public"."contacts".* FROM "public"."contacts" ORDER BY "public"."contacts"."updated_at" DESC , "public"."contacts"."id" DESC LIMIT $1 OFFSET $2 ) , pgrst_source_count AS (SELECT $3 FROM "pu` |
+| authenticated | ~6.9k | ~114.7k | 16.67 | `WITH pgrst_source AS ( SELECT "public"."contacts".* FROM "public"."contacts" ORDER BY "public"."contacts"."updated_at" DESC , "public"."contacts"."id" DESC LIMIT $1 OFFSET $2 ) , pgrst_source_count AS (SELECT $3 FROM "pu` |
 | postgres | ~5.7k | ~88.6k | 15.49 | `SELECT net.http_post( url := $1, headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
-| postgres | ~300 | ~76.4k | 255.50 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| postgres | ~300 | ~61.4k | 205.22 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| postgres | ~4.3k | ~60.5k | 13.93 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
-| authenticator | ~650 | ~51.1k | 78.92 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $3), oid) AS base_type FROM pg_type UNIO` |
-| authenticated | ~2.3k | ~44.4k | 19.08 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."get_call_volume_stats"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_result_set, $4 AS page_total, coalesce(json_agg(_postgrest_t.pgrst` |
+| postgres | ~300 | ~76.7k | 255.64 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~300 | ~61.4k | 204.69 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| postgres | ~4.4k | ~61.1k | 13.94 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
+| authenticator | ~650 | ~51.2k | 78.85 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $3), oid) AS base_type FROM pg_type UNIO` |
+| authenticated | ~2.3k | ~45k | 19.25 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."get_call_volume_stats"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_result_set, $4 AS page_total, coalesce(json_agg(_postgrest_t.pgrst` |
 
 
 ## Conexões
@@ -239,6 +239,6 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | authenticator | idle | 2 |
 | pgbouncer | idle | 1 |
 | postgres | active | 1 |
-| postgres | idle | 1 |
+| postgres | idle | 2 |
 | supabase_admin | idle | 2 |
 | supabase_admin |  | 1 |

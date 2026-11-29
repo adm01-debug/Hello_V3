@@ -32432,7 +32432,7 @@
           "active": true,
           "command": " SELECT public.check_cron_health(); SELECT public.check_queue_health(); ",
           "database": "postgres",
-          "jobid": 79,
+          "jobid": 80,
           "jobname": "cron-watchdog-hourly",
           "schedule": "5 * * * *",
           "username": "postgres"
@@ -33017,7 +33017,7 @@
           ],
           "code_total_files": 2,
           "cron": [
-            "79:cron-watchdog-hourly"
+            "80:cron-watchdog-hourly"
           ],
           "db": [],
           "triggers": [],
@@ -33250,7 +33250,7 @@
           "code": [],
           "code_total_files": 0,
           "cron": [
-            "79:cron-watchdog-hourly"
+            "80:cron-watchdog-hourly"
           ],
           "db": [],
           "triggers": [],
@@ -33261,7 +33261,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1c8d63e44e27af2b",
+        "definition_sha": "65ee830170122a71",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -33776,12 +33776,12 @@
           ],
           "views": []
         },
-        "comment": "Trigger BEFORE UPDATE de locking otimista. Se NEW.version divergir de OLD.version, grava o conflito em optimistic_lock_conflicts via dblink (conexao separada, sobrevive ao rollback do RAISE) com fallback local, e lanca OPTIMISTIC_LOCK_CONFLICT.",
+        "comment": "Trigger BEFORE UPDATE de locking otimista. Sem version no NEW (NULL) ou com version divergente, grava o conflito em optimistic_lock_conflicts (dblink com role minimo, fallback local) e lanca OPTIMISTIC_LOCK_CONFLICT. No caminho feliz faz NEW.version = OLD.version + 1. Etapa 225: a versao passou a ser obrigatoria — aceitar NULL aqui era escrita cega.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2c590530f3b9afd8",
+        "definition_sha": "76d18a9d0643273d",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,

@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 01:15 UTC
+
+- **cron jobs** adicionado (1): `80:cron-watchdog-hourly`
+- **cron jobs** removido (1): `79:cron-watchdog-hourly`
+- **functions** alterado (3): `public.check_cron_health()`, `public.check_queue_health()`, `public.enforce_optimistic_lock()`
+
 ## 2026-11-29 00:37 UTC
 
 - **cron jobs** adicionado (1): `79:cron-watchdog-hourly`
