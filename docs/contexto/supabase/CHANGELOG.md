@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 13:15 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_03`
+
 ## 2026-11-29 13:11 UTC
 
 - **functions** alterado (3): `public.purge_webhook_inbox(p_dias integer)`, `public.webhook_inbox_receive(p_provider text, p_event_id text, p_event_type text, p_payload jsonb, p_crm_action text)`, `public.webhook_inbox_touch()`

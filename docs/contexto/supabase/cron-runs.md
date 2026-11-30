@@ -16,9 +16,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 12:20:00 | succeeded | 0.03 | 1 row |
-| 2026-11-30 12:19:00 | succeeded | 0.01 | 1 row |
-| 2026-11-30 12:18:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 13:15:00 | succeeded | 0.01 | 1 row |
+| 2026-11-30 13:14:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 13:13:00 | succeeded | 0.02 | 1 row |
 
 
 ## 14 · cleanup-lock-conflicts-weekly
@@ -59,27 +59,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 12:20:00 | succeeded | 0.01 | 0 rows |
-| 2026-11-30 12:15:00 | succeeded | 0.02 | 0 rows |
-| 2026-11-30 12:10:00 | succeeded | 0.01 | 0 rows |
+| 2026-11-30 13:15:00 | succeeded | 0.01 | 0 rows |
+| 2026-11-30 13:10:00 | succeeded | 0.00 | 0 rows |
+| 2026-11-30 13:05:00 | succeeded | 0.04 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 12:15:00 | succeeded | 0.07 | 1 row |
-| 2026-11-30 12:00:00 | succeeded | 0.04 | 1 row |
-| 2026-11-30 11:45:00 | succeeded | 0.05 | 1 row |
+| 2026-11-30 13:15:00 | succeeded | 0.06 | 1 row |
+| 2026-11-30 13:00:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 12:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-30 13:05:00 | succeeded | 0.88 | 1 row |
 | 2026-11-30 12:05:00 | succeeded | 0.73 | 1 row |
 | 2026-11-30 11:05:00 | succeeded | 0.85 | 1 row |
-| 2026-11-30 10:05:00 | succeeded | 0.80 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
