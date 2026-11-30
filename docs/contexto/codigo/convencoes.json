@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#492)",
    "feat: webhook-handler processa o evento que valida (etapa 226) (#460)",
    "fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)",
    "feat: credencial TURN efemera em vez de VITE_TURN no bundle (etapa 024) (#434)",
-   "feat: senha do tronco SIP no Vault com RPC checando papel (etapa 020) (#435)",
-   "fix: auto-remediacao passa a gravar sugestao em vez de aplicada (etapa 177) (#443)"
+   "feat: senha do tronco SIP no Vault com RPC checando papel (etapa 020) (#435)"
   ]
  },
  "pr_template": null,

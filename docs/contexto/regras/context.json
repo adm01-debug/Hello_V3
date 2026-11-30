@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7270d4c592ad8293232bc4c97a13bd09234c661c",
+  "sha": "925b3d8b5b259202c032b81ed571bafa05d1c597",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-29 12:58 UTC",
+  "generated_at": "2026-11-30 14:15 UTC",
   "files_total": 1939,
   "code_files": 1725,
   "code_lines": 211124
@@ -128341,10 +128341,19 @@
   }
  },
  "git": {
-  "sha": "7270d4c592ad8293232bc4c97a13bd09234c661c",
+  "sha": "925b3d8b5b259202c032b81ed571bafa05d1c597",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "925b3d8",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#492)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "7270d4c",
     "date": "2026-11-29",
@@ -128862,26 +128871,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "d8532ab",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: valida a transicao de status da conversa (etapa 124) (#453)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useConversations.coverage.test.tsx",
-     "src/hooks/useConversations.ts",
-     "src/lib/conversations/__tests__/transitions.test.ts",
-     "src/lib/conversations/transitions.ts",
-     "supabase/tests/etapa_124_estados_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    22
+    21
    ],
    [
     ".env.example",
@@ -128906,6 +128901,10 @@
    [
     "supabase/functions/analyze-live-utterance/index.ts",
     3
+   ],
+   [
+    "AGENTS.md",
+    2
    ],
    [
     "supabase/functions/webhook-handler/index.ts",
@@ -128953,10 +128952,6 @@
    ],
    [
     "supabase/functions/chatbot-respond/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/detect-key-moments/index.ts",
     2
    ]
   ]
