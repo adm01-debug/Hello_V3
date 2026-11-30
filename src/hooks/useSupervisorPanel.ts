@@ -1,35 +1,11 @@
- import { useEffect, useState } from 'react';
+ import { useEffect, useState, useCallback } from 'react';
  import { formatDuration } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useCriticalAlertNotifications, AlertSoundConfig } from '@/hooks/useCriticalAlertNotifications';
 import { logger } from '@/lib/logger';
-import type { Json } from '@/integrations/supabase/types';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
-/** Nome do usuário logado para atribuir a sessão de escuta; cai no e-mail e depois em 'Supervisor'. */
-function useSupervisorName(): string {
-  const [nome, setNome] = useState('Supervisor');
-  useEffect(() => {
-    let cancelado = false;
-    void (async () => {
-      const { data: auth } = await supabase.auth.getUser();
-      const usuario = auth?.user;
-      if (!usuario || cancelado) return;
-      const { data, error } = await supabase
-        .from('user_profiles')
-        .select('full_name')
-        .eq('id', usuario.id)
-        .maybeSingle();
-      if (error || cancelado) return;
-      const resolvido = data?.full_name?.trim() || usuario.email || 'Supervisor';
-      if (!cancelado) setNome(resolvido);
-    })();
-    return () => { cancelado = true; };
-  }, []);
-  return nome;
-}
-
 export interface ActiveCall {
   id: string;
   caller_name: string | null;
@@ -106,9 +82,9 @@ export function useSupervisorPanel() {
     avgWaitTime: 0, abandonmentRate: 0, totalCompleted: 0,
     totalAbandoned: 0, longestWait: 0, serviceLevelPercent: 0,
   });
-  const supervisorName = useSupervisorName();
+  const supervisorName = 'Supervisor';
 
-  const { requestNotificationPermission, initAudioContext, playAlertSound } =
+  const { notificationPermission, requestNotificationPermission, initAudioContext, playAlertSound } =
     useCriticalAlertNotifications({
       enabled: true, soundEnabled, browserNotificationsEnabled: true, soundConfig,
     });
@@ -215,21 +191,6 @@ export function useSupervisorPanel() {
     else { setActiveBargeIn(null); toast.info('Você saiu da conferência'); }
   };
 
-  const auditOrWarn = async (entry: {
-    call_session_id: string;
-    event_type: 'listen_start' | 'listen_stop';
-    source: string;
-    details: Json;
-  }): Promise<boolean> => {
-    const { error } = await supabase.from('call_control_audit_logs').insert(entry);
-    if (error) {
-      logger.error('Falha ao gravar auditoria de controle de chamada', { entry, error });
-      toast.warning('Ação concluída, mas não foi registrada na auditoria');
-      return false;
-    }
-    return true;
-  };
-
   const startListening = async () => {
     if (!selectedCall || !selectedCall.agent_name) { toast.error('Selecione uma chamada primeiro'); return; }
     if (activeListen) return;
@@ -242,14 +203,14 @@ export function useSupervisorPanel() {
       toast.error('Erro ao registrar sessão de escuta');
       return;
     }
-    const audited = await auditOrWarn({
+    await supabase.from('call_control_audit_logs').insert({
       call_session_id: selectedCall.id,
       event_type: 'listen_start',
       source: 'supervisor_panel',
       details: { supervisor: supervisorName, agent: selectedCall.agent_name },
     });
     if (data) setActiveListen(data as BargeInSession);
-    if (audited) toast.success(`Escuta registrada na chamada de ${selectedCall.agent_name}`);
+    toast.success(`Escuta registrada na chamada de ${selectedCall.agent_name}`);
   };
 
   const stopListening = async () => {
@@ -261,7 +222,7 @@ export function useSupervisorPanel() {
       toast.error('Erro ao encerrar sessão de escuta');
       return;
     }
-    await auditOrWarn({
+    await supabase.from('call_control_audit_logs').insert({
       call_session_id: activeListen.call_session_id,
       event_type: 'listen_stop',
       source: 'supervisor_panel',

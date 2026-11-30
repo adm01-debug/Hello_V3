@@ -4,8 +4,7 @@
 // JWT obrigatório, CORS centralizado, validação via _shared/validate.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf } from '../_shared/validator.ts';
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { validate, oneOf } from '../_shared/validate.ts';
 
 const PERIOD_DAYS: Record<string, number> = { day: 1, week: 7, month: 30 };
 
@@ -65,7 +64,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -75,7 +74,7 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const url = new URL(req.url);
@@ -88,7 +87,7 @@ Deno.serve(async (req) => {
       limit: oneOf('10', '25', '50', '100'),
     } as never);
     if (!validation.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
     }
 
     const period = params.period as 'day' | 'week' | 'month';
@@ -104,7 +103,7 @@ Deno.serve(async (req) => {
       .limit(limit);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ error: error.message, requestId }), { status: 500, headers });
     }
 
     const items = (data ?? []) as ActionRow[];
@@ -119,6 +118,7 @@ Deno.serve(async (req) => {
       requestId,
     }), { status: 200, headers });
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), headers, { fn: 'voip-recommendation-history' });
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    return new Response(JSON.stringify({ error: message, requestId }), { status: 500, headers });
   }
 });

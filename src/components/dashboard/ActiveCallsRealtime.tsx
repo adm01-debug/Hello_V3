@@ -10,7 +10,7 @@ import { useActiveCallsRealtime } from '@/hooks/useActiveCallsRealtime';
 
 export const ActiveCallsRealtime = () => {
   const {
-    loading, filteredCalls, agents, statusCounts, error,
+    loading, filteredCalls, agents, statusCounts,
     selectedAgent, setSelectedAgent, selectedHoldStatus, setSelectedHoldStatus,
     soundEnabled, toggleSound, isCallOnHold, getHoldDuration, getHoldSeverity,
   } = useActiveCallsRealtime();
@@ -63,20 +63,15 @@ export const ActiveCallsRealtime = () => {
             )}
           </div>
           <div className="flex items-center gap-2">
-            <TooltipProvider><Tooltip><TooltipTrigger asChild><Button aria-label={soundEnabled ? 'Desligar o som das chamadas' : 'Ligar o som das chamadas'} aria-pressed={soundEnabled} variant="ghost" size="icon" onClick={toggleSound} className={soundEnabled ? 'text-primary' : 'text-muted-foreground'}>{soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}</Button></TooltipTrigger><TooltipContent><p>{soundEnabled ? 'Desativar som' : 'Ativar som'}</p></TooltipContent></Tooltip></TooltipProvider>
+            <TooltipProvider><Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" onClick={toggleSound} className={soundEnabled ? 'text-primary' : 'text-muted-foreground'}>{soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}</Button></TooltipTrigger><TooltipContent><p>{soundEnabled ? 'Desativar som' : 'Ativar som'}</p></TooltipContent></Tooltip></TooltipProvider>
             <Select value={selectedHoldStatus} onValueChange={setSelectedHoldStatus}><SelectTrigger className="w-[140px]"><Pause className="h-4 w-4 mr-2" /><SelectValue placeholder="Status" /></SelectTrigger><SelectContent><SelectItem value="all">Todos</SelectItem><SelectItem value="on_hold">Em Espera</SelectItem><SelectItem value="in_call">Em Chamada</SelectItem></SelectContent></Select>
             {agents.length > 0 && (<Select value={selectedAgent} onValueChange={setSelectedAgent}><SelectTrigger className="w-[180px]"><Filter className="h-4 w-4 mr-2" /><SelectValue placeholder="Filtrar por agente" /></SelectTrigger><SelectContent><SelectItem value="all">Todos os agentes</SelectItem>{agents.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}</SelectContent></Select>)}
           </div>
         </div>
       </CardHeader>
       <CardContent>
-        {error && (
-          <p role="alert" className="mb-3 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
-            Não foi possível ler as chamadas ativas no banco: {error}
-          </p>
-        )}
         {filteredCalls.length === 0 ? (
-          <div className="text-center py-8 text-muted-foreground"><Phone className="h-12 w-12 mx-auto mb-3 opacity-20" /><p>{error ? 'Sem dados para mostrar enquanto a leitura falha' : selectedAgent === 'all' ? 'Nenhuma chamada ativa' : `Nenhuma chamada para ${selectedAgent}`}</p></div>
+          <div className="text-center py-8 text-muted-foreground"><Phone className="h-12 w-12 mx-auto mb-3 opacity-20" /><p>{selectedAgent === 'all' ? 'Nenhuma chamada ativa' : `Nenhuma chamada para ${selectedAgent}`}</p></div>
         ) : (
           <div className="space-y-3">
             {filteredCalls.map(call => {

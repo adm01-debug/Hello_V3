@@ -32,33 +32,6 @@ export const LAMP_LABELS: Record<LampState, string> = {
   offline: 'Offline',
 };
 
-/**
- * Etapa 276 — um só texto por conceito.
- *
- * `busy` é o mesmo estado no ramal (`ExtensionStatusBadge`) e no agente
- * (`AgentsList`); antes um dizia "Ocupado" e o outro "Em chamada". A fonte
- * passa a ser `LAMP_LABELS.talking`, para que o painel de ramais, o dashboard
- * de agentes e o softphone nunca discordem. Mesmo raciocínio para `online`,
- * que era "Online" num lugar e "Disponível" em outro.
- */
-export const AGENT_STATUS_LABELS = {
-  available: LAMP_LABELS.available,
-  busy: LAMP_LABELS.talking,
-  away: LAMP_LABELS.away,
-  offline: LAMP_LABELS.offline,
-} as const;
-
-export type AgentStatusKey = keyof typeof AGENT_STATUS_LABELS;
-
-/** Texto do status do agente; valor desconhecido não deixa a tela muda. */
-export function rotuloStatusAgente(status: string | null | undefined): string {
-  if (!status) return AGENT_STATUS_LABELS.offline;
-  return (
-    AGENT_STATUS_LABELS[status as AgentStatusKey] ??
-    status.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
-  );
-}
-
 /** Ordem de exibição: estados críticos primeiro. */
 export const LAMP_PRIORITY: Record<LampState, number> = {
   ringing: 0,

@@ -10,7 +10,7 @@ Deno.serve(async (req) => {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: "Missing authorization header" }),
+        JSON.stringify({ error: "Missing authorization header" }),
         { status: 401, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
       );
     }
@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
     const { data: { user }, error: authError } = await userClient.auth.getUser();
     if (authError || !user) {
       return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }),
+        JSON.stringify({ error: "Unauthorized" }),
         { status: 401, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
       );
     }
@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
 
     if (!roleData) {
       return new Response(
-        JSON.stringify({ code: "FORBIDDEN", error: "Admin access required" }),
+        JSON.stringify({ error: "Admin access required" }),
         { status: 403, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
       );
     }
@@ -77,14 +77,13 @@ Deno.serve(async (req) => {
       triggered_by: user.email,
     };
 
-    const { error: backupAuditErr } = await supabase.from("audit_logs").insert({
+    await supabase.from("audit_logs").insert({
       user_id: user.id,
       user_email: user.email,
       action: "database_backup",
       resource_type: "system",
       details: backupMetadata,
     });
-    if (backupAuditErr) console.error('database-backup: falha ao auditar backup', backupAuditErr);
 
     return new Response(
       JSON.stringify({ success: true, backup: backupMetadata }),
@@ -93,7 +92,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     console.error("Database backup error:", err);
     return new Response(
-      JSON.stringify({ code: "INTERNAL_ERROR", error: "Internal server error" }),
+      JSON.stringify({ error: "Internal server error" }),
       { status: 500, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
     );
   }

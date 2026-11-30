@@ -1,5 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Phone, Plus, Users, Target, TrendingUp, List, MoreHorizontal, Trash2, CheckCircle, XCircle, Voicemail, PhoneMissed, PhoneOff, RotateCcw, SkipForward, Loader2 } from 'lucide-react';
+import {
+  Phone, Plus, Users, Target, TrendingUp, PhoneCall, List,
+  MoreHorizontal, Trash2, CheckCircle, XCircle, Voicemail,
+  PhoneMissed, PhoneOff, RotateCcw, SkipForward,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,7 +19,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 import { ptBR } from 'date-fns/locale';
 import { usePredictiveDialer, DialerCampaign, DialerQueueItem } from '@/hooks/usePredictiveDialer';
-import { useDNCCompliance } from '@/hooks/useDNCCompliance';
 import { CreateCampaignDialog } from './CreateCampaignDialog';
 import { DialerControlPanel } from './DialerControlPanel';
 import { toast } from 'sonner';
@@ -65,7 +68,7 @@ const formatTimer = (seconds: number) => {
 const getProgressPercent = (c: DialerCampaign) => c.total_contacts ? Math.round((c.completed_contacts / c.total_contacts) * 100) : 0;
 const getSuccessRate = (c: DialerCampaign) => c.completed_contacts ? Math.round((c.successful_contacts / c.completed_contacts) * 100) : 0;
 
-function QueueItemCard({ item, index, onRemove, onPrioritize, statusColor }: { item: DialerQueueItem; index: number; onRemove: () => void; onPrioritize: () => void; statusColor: string }) {
+function QueueItemCard({ item, index, onRemove, statusColor }: { item: DialerQueueItem; index: number; onRemove: () => void; statusColor: string }) {
   return (
     <div className="flex items-center justify-between rounded-lg border p-3">
       <div className="flex items-center gap-3">
@@ -76,9 +79,9 @@ function QueueItemCard({ item, index, onRemove, onPrioritize, statusColor }: { i
         <Badge className={`text-xs ${statusColor}`}>{item.status === 'pending' ? 'Pendente' : item.status === 'dialing' ? 'Discando' : item.status}</Badge>
         {item.attempts > 0 && <Badge variant="outline" className="text-xs">{item.attempts}x</Badge>}
         <DropdownMenu>
-          <DropdownMenuTrigger asChild><Button aria-label="Mais opções da campanha" variant="ghost" size="icon" className="h-8 w-8"><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
+          <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8"><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={onPrioritize}><SkipForward className="h-4 w-4 mr-2" />Priorizar</DropdownMenuItem>
+            <DropdownMenuItem><SkipForward className="h-4 w-4 mr-2" />Priorizar</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive" onClick={onRemove}><Trash2 className="h-4 w-4 mr-2" />Remover</DropdownMenuItem>
           </DropdownMenuContent>
@@ -89,10 +92,7 @@ function QueueItemCard({ item, index, onRemove, onPrioritize, statusColor }: { i
 }
 
 export function PredictiveDialerPanel() {
-  // A barreira de DNC/horario e injetada no discador: sem isto o laco
-  // automatico discaria para a fila inteira sem nenhuma checagem.
-  const { preDialCheck } = useDNCCompliance();
-  const { campaigns, queue, isDialing, currentCall, endActiveCall, isLoading, fetchQueue, startCampaign, pauseCampaign, completeCall, deleteCampaign, removeFromQueue, setPriority, setActiveCampaign } = usePredictiveDialer(preDialCheck);
+  const { campaigns, queue, isDialing, currentCall, fetchQueue, startCampaign, pauseCampaign, completeCall, deleteCampaign, removeFromQueue, setActiveCampaign } = usePredictiveDialer();
   const [selectedCampaignId, setSelectedCampaignId] = useState<string>('');
   const [callTimer, setCallTimer] = useState(0);
 
@@ -116,21 +116,8 @@ export function PredictiveDialerPanel() {
 
    const handleCompleteCall = async (result: 'answered' | 'no_answer' | 'busy' | 'voicemail' | 'wrong_number' | 'callback', notes?: string) => {
     if (!currentCall) return;
-    // Etapa 078: a chamada de telefonia e encerrada depois que o desfecho e
-    // gravado (completeCall faz isso); aqui fica o caminho de pausar a
-    // campanha no meio da chamada.
-    await completeCall(currentCall.id, result, notes, callTimer);
+     await completeCall(currentCall.id, result, notes, callTimer);
     toast.success('Chamada registrada');
-  };
-
-  const handlePrioritize = async (item: DialerQueueItem) => {
-    const highest = queue.reduce((max, q) => Math.max(max, q.priority ?? 0), 0);
-    const ok = await setPriority(item.id, highest + 1);
-    if (!ok) { toast.error('Erro ao priorizar contato'); return; }
-    toast.success(`${item.name || item.phone} é o próximo da fila`);
-    // A lista le do banco ordenada por priority: sem recarregar, a nova ordem
-    // nao apareceria mesmo com o update gravado.
-    if (selectedCampaignId) await fetchQueue(selectedCampaignId);
   };
 
   return (
@@ -162,7 +149,7 @@ export function PredictiveDialerPanel() {
           <DialerControlPanel
             currentCall={currentCall} isDialing={isDialing} callTimer={callTimer}
             campaignId={selectedCampaign.id} pendingCount={pendingQueue.length}
-            onStartCampaign={startCampaign} onPauseCampaign={(id) => { void pauseCampaign(id).then(() => endActiveCall(true)); }} onCompleteCall={handleCompleteCall}
+            onStartCampaign={startCampaign} onPauseCampaign={pauseCampaign} onCompleteCall={handleCompleteCall}
           />
 
           <Card className="lg:col-span-2">
@@ -173,7 +160,7 @@ export function PredictiveDialerPanel() {
                 <TabsContent value="pending" className="mt-4">
                   <ScrollArea className="h-[350px]">
                     {pendingQueue.length === 0 ? (<div className="flex flex-col items-center justify-center py-12 text-muted-foreground"><Users className="h-12 w-12 mb-4 opacity-50" /><p className="text-sm">Fila vazia</p></div>)
-                    : (<div className="space-y-2">{pendingQueue.map((item, i) => (<QueueItemCard key={item.id} item={item} index={i + 1} onRemove={() => removeFromQueue(item.id)} onPrioritize={() => handlePrioritize(item)} statusColor={getQueueStatusColor(item.status)} />))}</div>)}
+                    : (<div className="space-y-2">{pendingQueue.map((item, i) => (<QueueItemCard key={item.id} item={item} index={i + 1} onRemove={() => removeFromQueue(item.id)} statusColor={getQueueStatusColor(item.status)} />))}</div>)}
                   </ScrollArea>
                 </TabsContent>
                 <TabsContent value="completed" className="mt-4">
@@ -198,11 +185,7 @@ export function PredictiveDialerPanel() {
           <CardHeader><CardTitle>Todas as Campanhas</CardTitle></CardHeader>
           <CardContent>
             {campaigns.length === 0 ? (
-              isLoading ? (
-                <div className="flex flex-col items-center justify-center py-12 text-muted-foreground"><Loader2 className="h-8 w-8 mb-4 animate-spin opacity-50" /><p className="text-sm">Carregando campanhas…</p></div>
-              ) : (
-                <div className="flex flex-col items-center justify-center py-12 text-muted-foreground"><Phone className="h-12 w-12 mb-4 opacity-50" /><p className="text-sm">Nenhuma campanha criada</p><CreateCampaignDialog trigger={<Button className="mt-4 gap-2"><Plus className="h-4 w-4" />Criar Primeira Campanha</Button>} /></div>
-              )
+              <div className="flex flex-col items-center justify-center py-12 text-muted-foreground"><Phone className="h-12 w-12 mb-4 opacity-50" /><p className="text-sm">Nenhuma campanha criada</p><CreateCampaignDialog trigger={<Button className="mt-4 gap-2"><Plus className="h-4 w-4" />Criar Primeira Campanha</Button>} /></div>
             ) : (
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {campaigns.map(c => (
@@ -214,7 +197,7 @@ export function PredictiveDialerPanel() {
                       <div className="flex items-center justify-between text-xs text-muted-foreground"><span>{c.completed_contacts}/{c.total_contacts} contatos</span><span>Criada {safeFormatDistanceToNow(c.created_at, { addSuffix: true, locale: ptBR })}</span></div>
                       <div className="flex justify-end mt-3">
                         <DropdownMenu>
-                          <DropdownMenuTrigger asChild><Button aria-label="Mais opções da chamada" variant="ghost" size="icon" className="h-8 w-8" onClick={e => e.stopPropagation()}><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
+                          <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8" onClick={e => e.stopPropagation()}><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
                           <DropdownMenuContent><DropdownMenuItem className="text-destructive" onClick={(e) => { e.stopPropagation(); deleteCampaign(c.id); }}><Trash2 className="h-4 w-4 mr-2" />Excluir</DropdownMenuItem></DropdownMenuContent>
                         </DropdownMenu>
                       </div>

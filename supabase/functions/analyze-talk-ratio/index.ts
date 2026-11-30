@@ -1,7 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, array, number, optional, oneOf } from "../_shared/validator.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { corsHeaders } from "../_shared/cors.ts";
+import { validate, string, array, number, optional, oneOf } from "../_shared/validate.ts";
 
 interface Segment {
   speaker: string;
@@ -10,29 +9,7 @@ interface Segment {
   role?: 'agent' | 'customer';
 }
 
-export type TalkRatioStatus = 'agent_low' | 'agent_high' | 'optimal' | 'insufficient_data';
-
-/**
- * Classifica o talk ratio. Chamada sem áudio não tem razão para avaliar: antes
- * `agentTime / totalDuration` dava NaN, as duas comparações falhavam e o
- * resultado caía em "optimal" — elogiava a chamada sem áudio.
- */
-export function talkRatioStatus(
-  agentTime: number,
-  totalSpeech: number,
-  totalDuration: number,
-): TalkRatioStatus {
-  if (!Number.isFinite(totalDuration) || totalDuration <= 0) return 'insufficient_data';
-  if (!Number.isFinite(totalSpeech) || totalSpeech <= 0) return 'insufficient_data';
-  const ratio = agentTime / totalDuration;
-  if (!Number.isFinite(ratio)) return 'insufficient_data';
-  if (ratio < 0.4) return 'agent_low';
-  if (ratio > 0.6) return 'agent_high';
-  return 'optimal';
-}
-
 Deno.serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   try {
@@ -50,7 +27,7 @@ Deno.serve(async (req) => {
     });
 
     if (!parsed.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid input', details: parsed.errors }), {
+      return new Response(JSON.stringify({ error: 'Invalid input', details: parsed.errors }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
@@ -121,7 +98,8 @@ Deno.serve(async (req) => {
       interruptions,
       benchmark: {
         idealAgentRatio: [0.4, 0.6],
-        status: talkRatioStatus(agentTime, totalSpeech, totalDuration),
+        status: agentTime / totalDuration < 0.4 ? 'agent_low'
+              : agentTime / totalDuration > 0.6 ? 'agent_high' : 'optimal',
       },
     };
 
@@ -130,6 +108,8 @@ Deno.serve(async (req) => {
     });
   } catch (err) {
     console.error('[analyze-talk-ratio] error:', err);
-    return internalErrorResponse(err, getCorrelationId(req), corsHeaders, { fn: 'analyze-talk-ratio' });
+    return new Response(JSON.stringify({ error: err instanceof Error ? err.message : 'Internal error' }), {
+      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
   }
 });

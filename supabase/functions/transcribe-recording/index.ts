@@ -2,8 +2,6 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { resilientFetch } from "../_shared/resilience.ts";
-import { validateBody } from "../_shared/validator.ts";
-import { TranscribeRecordingBodySchema } from "../_shared/ai-body-schemas.ts";
 
 
 serve(async (req) => {
@@ -15,7 +13,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -29,18 +27,17 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
 
-    const bodyParsed = await validateBody(req, TranscribeRecordingBodySchema, buildCorsHeaders(req), { endpoint: 'transcribe-recording' });
-    if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const { recordingId, filePath } = bodyParsed.data!;
+    const body = await req.json();
+    const { recordingId, filePath } = body;
     
     if (!recordingId || !filePath || typeof recordingId !== 'string' || typeof filePath !== 'string') {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
+      return new Response(JSON.stringify({ error: 'Dados inválidos' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -50,7 +47,7 @@ serve(async (req) => {
 
     if (!ELEVENLABS_API_KEY) {
       console.error('ELEVENLABS_API_KEY not configured');
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço não configurado' }), {
+      return new Response(JSON.stringify({ error: 'Serviço não configurado' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -64,18 +61,8 @@ serve(async (req) => {
 
     if (downloadError || !fileData) {
       console.error('Failed to download file:', downloadError);
-      return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Arquivo não encontrado' }), {
+      return new Response(JSON.stringify({ error: 'Arquivo não encontrado' }), {
         status: 404,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
-    }
-
-    // Teto de tamanho: o arquivo inteiro e enviado para o STT, entao o custo e o tempo
-    // de resposta sao proporcionais ao tamanho (A-129 / etapa 048).
-    const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
-    if (fileData.size > MAX_AUDIO_BYTES) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Arquivo maior que o limite de 25MB' }), {
-        status: 413,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
@@ -93,11 +80,11 @@ serve(async (req) => {
         'elevenlabs:stt',
         'https://api.elevenlabs.io/v1/speech-to-text',
         { method: 'POST', headers: { 'xi-api-key': ELEVENLABS_API_KEY }, body: formData },
-        { retry: { retries: 2, baseDelayMs: 500 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } },
+        { retry: { retries: 2, baseMs: 500 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } },
       );
     } catch (err) {
       console.error('ElevenLabs resilient error:', err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Erro no serviço de transcrição', circuit_open: true }), {
+      return new Response(JSON.stringify({ error: 'Erro no serviço de transcrição', circuit_open: true }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -105,7 +92,7 @@ serve(async (req) => {
 
     if (!response.ok) {
       console.error('ElevenLabs API error:', response.status);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Erro no serviço de transcrição' }), {
+      return new Response(JSON.stringify({ error: 'Erro no serviço de transcrição' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -161,9 +148,7 @@ serve(async (req) => {
       }
 
       if (transcriptionEntries.length > 0) {
-        const { error: entriesErr } = await supabaseAdmin.from('call_transcriptions').insert(transcriptionEntries);
-        // Essencial: sem os trechos a transcricao fica inutilizavel na tela.
-        if (entriesErr) throw entriesErr;
+        await supabaseAdmin.from('call_transcriptions').insert(transcriptionEntries);
       }
     }
 

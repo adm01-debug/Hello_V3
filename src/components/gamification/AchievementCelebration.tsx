@@ -47,7 +47,6 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
     }, 5000);
 
     return () => clearTimeout(timer);
-    // Motivo: `handleClose` vem de prop e muda de identidade; incluido, o timer de 5s reiniciaria a cada render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -96,7 +95,7 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
         )}
       >
         {/* Close button */}
-        <Button aria-label="Fechar a comemoração"
+        <Button
           variant="ghost"
           size="icon"
           className="absolute top-2 right-2"

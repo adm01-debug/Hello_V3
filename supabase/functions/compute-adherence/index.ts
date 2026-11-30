@@ -1,17 +1,17 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { ComputeAdherenceBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-request-id, x-correlation-id, x-trace-id, x-trace-operation",
+};
 
 Deno.serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
     }
 
     const supabase = createClient(
@@ -22,12 +22,10 @@ Deno.serve(async (req) => {
 
     const { data: userData, error: authErr } = await supabase.auth.getUser();
     if (authErr || !userData?.user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
     }
 
-    const validation = await validateBody(req, ComputeAdherenceBodySchema, buildCorsHeaders(req), { endpoint: 'compute-adherence' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const body = validation.data!;
+    const body = await req.json().catch(() => ({}));
     const date = body.date || new Date().toISOString().split("T")[0];
 
     // Buscar shifts do dia
@@ -90,6 +88,6 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err) }), { status: 500, headers: corsHeaders });
+    return new Response(JSON.stringify({ error: String(err) }), { status: 500, headers: corsHeaders });
   }
 });

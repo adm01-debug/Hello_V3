@@ -1,12 +1,8 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { useCallTimers } from './useCallTimers';
 import { useCallTransfer } from './useCallTransfer';
-import { useCallSession } from './useCallSession';
-import { useBitrix, type BitrixCallData } from './useBitrix';
-import { useAuthContext } from '@/contexts/AuthContext';
 
 const log = logger.create('MultiChannelCall');
 export type CallChannel = 'webrtc' | 'wavoip' | 'sip';
@@ -41,8 +37,6 @@ export interface CallSession {
   transferTarget?: TransferTarget;
   transcripts: Array<{ role: 'user' | 'agent' | 'system'; text: string; timestamp: Date }>;
   dbSessionId?: string;
-  /** Etapa 081: CALL_ID do Bitrix, devolvido por telephony.externalcall.register. */
-  bitrixCallId?: string;
   agentName?: string;
 }
 
@@ -67,87 +61,20 @@ export interface ChannelConfig {
 
 const MAX_SIMULTANEOUS_CALLS = 3;
 
-/**
- * Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`,
- * default 1). A constante acima fica como teto absoluto — defesa em profundidade,
- * nao a regra. Sem agente configurado, vale o teto.
- */
-function limiteDoAgente(maxDoAgente: number | null | undefined): number {
-  if (typeof maxDoAgente !== 'number' || !Number.isFinite(maxDoAgente)) return MAX_SIMULTANEOUS_CALLS;
-  return Math.min(Math.max(1, Math.trunc(maxDoAgente)), MAX_SIMULTANEOUS_CALLS);
-}
-
-/** Coluna so existe depois da migration 20261129200000: erro de coluna ausente nao derruba a chamada. */
-async function lerLimiteDoAgente(agentId: string | null | undefined): Promise<number> {
-  if (!agentId) return MAX_SIMULTANEOUS_CALLS;
-  const { data, error } = await supabase
-    .from('agents')
-    .select('max_concurrent_calls')
-    .eq('id', agentId)
-    .maybeSingle();
-  if (error) return MAX_SIMULTANEOUS_CALLS;
-  const bruto = (data as { max_concurrent_calls?: number } | null)?.max_concurrent_calls;
-  return limiteDoAgente(bruto);
-}
-
-/** Checagem de compliance (DNC + horario legal) antes de discar. */
-export type PreDialCheck = (
-  phone: string,
-  regionCode?: string,
-) => Promise<{ canDial: boolean; reasons: string[] }>;
-
-export interface InitiateCallOptions {
-  /**
-   * Chamada recebida: DNC e horario legal governam a discagem, nao o
-   * atendimento. Sem isto, um telefone da DNC nao conseguiria nem atender.
-   */
-  skipComplianceCheck?: boolean;
-}
-
 const AVAILABLE_CHANNELS: ChannelConfig[] = [
-  { id: 'webrtc', name: 'WebRTC', enabled: false, configured: false, icon: 'Radio', description: 'Chamadas via navegador com IA (requer configuração)' },
-  { id: 'wavoip', name: 'Wavoip', enabled: false, configured: false, icon: 'MessageCircle', description: 'Chamadas via WhatsApp (requer configuração)' },
+  { id: 'webrtc', name: 'WebRTC', enabled: true, configured: true, icon: 'Radio', description: 'Chamadas via navegador com IA' },
+  { id: 'wavoip', name: 'Wavoip', enabled: false, configured: false, icon: 'MessageCircle', description: 'Chamadas via WhatsApp' },
   { id: 'sip', name: 'SIP Genérico', enabled: true, configured: true, icon: 'Headphones', description: 'Servidor SIP próprio (Bitrix)' },
 ];
 
-/**
- * Etapa 081: o CALL_ID volta do Bitrix como numero (`{ CALL_ID: 123 }`) e, em
- * algumas versoes, dentro de `result`. Sem normalizar, o id se perde e o
- * `telephony.externalcall.finish` nunca casa com o registro.
- */
-export function extrairCallIdBitrix(resposta: unknown): string | null {
-  if (!resposta || typeof resposta !== 'object') return null;
-  const corpo = resposta as Record<string, unknown>;
-  const interno = corpo.result;
-  const bruto = corpo.CALL_ID
-    ?? (interno && typeof interno === 'object' ? (interno as Record<string, unknown>).CALL_ID : undefined);
-  if (bruto === null || bruto === undefined || bruto === '') return null;
-  return String(bruto);
-}
-
-export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
-  const [activeChannel, setActiveChannel] = useState<CallChannel>('sip');
+export function useMultiChannelCall() {
+  const [activeChannel, setActiveChannel] = useState<CallChannel>('webrtc');
   const [activeCalls, setActiveCalls] = useState<CallSession[]>([]);
   const [activeCallId, setActiveCallId] = useState<string | null>(null);
   const [callHistory, setCallHistory] = useState<CallSession[]>([]);
   const [channels, setChannels] = useState<ChannelConfig[]>(AVAILABLE_CHANNELS);
   const [conference, setConference] = useState<ConferenceCall | null>(null);
   const conferenceDurationRef = useRef<number | null>(null);
-
-  const { startSession, endSession, currentSession, addAnalysis: addCallAnalysis, addTranscript: addDbTranscript } = useCallSession();
-  const { profile } = useAuthContext();
-  const { registerCall, finishCall } = useBitrix();
-
-  // Etapa 118: limite do agente logado, recarregado quando ele troca.
-  const agentId = profile?.agent_id ?? null;
-  const [limiteDeChamadas, setLimiteDeChamadas] = useState(MAX_SIMULTANEOUS_CALLS);
-  useEffect(() => {
-    let vivo = true;
-    lerLimiteDoAgente(agentId).then((limite) => {
-      if (vivo) setLimiteDeChamadas(limite);
-    });
-    return () => { vivo = false; };
-  }, [agentId]);
 
   const { startDurationTimer, stopDurationTimer, startHoldTimer, stopHoldTimer, stopAllTimers } = useCallTimers(setActiveCalls);
   const { transferCall, completeTransfer, cancelTransfer } = useCallTransfer(
@@ -156,36 +83,8 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
 
   const currentCall = activeCalls.find(c => c.id === activeCallId) || null;
 
-  const initiateCall = useCallback(async (
-    channel: CallChannel,
-    phoneNumber?: string,
-    contactName?: string,
-    options?: InitiateCallOptions,
-  ): Promise<CallSession | null> => {
-    if (activeCalls.length >= limiteDeChamadas) return null;
-
-    // Barreira de compliance no ponto unico por onde a discagem passa. Antes
-    // o bloqueio existia so em PhoneDialer, e /calls discava para numero da
-    // DNC e fora do horario legal sem nenhuma checagem.
-    if (phoneNumber && !options?.skipComplianceCheck && preDialCheck) {
-      try {
-        const { canDial, reasons } = await preDialCheck(phoneNumber);
-        if (!canDial) {
-          log.warn(`Discagem bloqueada por compliance: ${reasons.join(' · ')}`);
-          toast.error('Chamada bloqueada por compliance', { description: reasons.join(' · ') });
-          return null;
-        }
-      } catch (error) {
-        // Etapa 035: fail-closed. Antes este catch liberava a discagem --
-        // bastava a checagem falhar para ligar para qualquer numero.
-        log.error('preDialCheck falhou; discagem bloqueada', error);
-        toast.error('Chamada bloqueada por compliance', {
-          description: 'Não foi possível verificar a lista DNC e o horário legal. Tente novamente.',
-        });
-        return null;
-      }
-    }
-
+  const initiateCall = useCallback((channel: CallChannel, phoneNumber?: string, contactName?: string): CallSession | null => {
+    if (activeCalls.length >= MAX_SIMULTANEOUS_CALLS) return null;
     const newCall: CallSession = {
       id: `call-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, channel, status: 'connecting', direction: 'outbound',
       phoneNumber, contactName, startedAt: new Date(), duration: 0, totalHoldTime: 0,
@@ -195,121 +94,36 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
     setActiveCallId(newCall.id);
     setActiveChannel(channel);
     return newCall;
-  }, [activeCalls.length, preDialCheck, limiteDeChamadas]);
+  }, [activeCalls.length]);
 
   const switchToCall = useCallback((callId: string) => {
     const call = activeCalls.find(c => c.id === callId);
     if (call) { setActiveCallId(callId); setActiveChannel(call.channel); }
   }, [activeCalls]);
 
-  // Etapa 081: a ponte que da nome ao produto ("Bitrix Call Connect"). Ao atender,
-  // registra a chamada no CRM do cliente e guarda o CALL_ID em call_sessions.
-  // Fire-and-forget de proposito: CRM fora do ar nao pode derrubar a ligacao, e
-  // registerCall ja cai na fila crm_sync_queue quando falha (etapas 082-084).
-  const registrarChamadaNoBitrix = useCallback(async (
-    chamadaLocalId: string,
-    dbSessionId: string,
-    phoneNumber: string | undefined,
-    direction: CallDirection,
-  ) => {
-    // Sem numero nao ha o que registrar no CRM.
-    if (!phoneNumber) return;
-    try {
-      const dados: BitrixCallData = {
-        PHONE_NUMBER: phoneNumber,
-        TYPE: direction === 'inbound' ? 2 : 1,
-        CRM_CREATE: 1,
-        SHOW: 0,
-      };
-      const resposta = await registerCall(dados);
-      const callIdBitrix = extrairCallIdBitrix(resposta);
-      if (!callIdBitrix) {
-        log.warn('Bitrix nao devolveu CALL_ID ao registrar a chamada', { chamadaLocalId });
-        return;
-      }
-      setActiveCalls(prev => prev.map(c => c.id === chamadaLocalId ? { ...c, bitrixCallId: callIdBitrix } : c));
-      const { error } = await supabase.from('call_sessions')
-        .update({ bitrix_call_id: callIdBitrix })
-        .eq('id', dbSessionId);
-      if (error) log.error('Falha ao gravar bitrix_call_id em call_sessions', error);
-    } catch (e) {
-      log.error('registrarChamadaNoBitrix falhou', e);
-    }
-  }, [registerCall]);
-
   const updateCallStatus = useCallback((status: CallStatus, callId?: string) => {
     const targetId = callId || activeCallId;
     if (!targetId) return;
-
-    // E058: grava call_sessions quando a chamada é atendida (transição qualquer → active)
-    if (status === 'active') {
-      setActiveCalls(prev => {
-        const call = prev.find(c => c.id === targetId);
-        if (call && call.status !== 'active' && !call.dbSessionId) {
-          void (async () => {
-            const session = await startSession(
-              call.contactName ?? 'Cliente',
-              call.phoneNumber ?? '',
-              profile?.full_name ?? undefined,
-            );
-            if (session) {
-              setActiveCalls(p => p.map(c => c.id === targetId ? { ...c, dbSessionId: session.id, agentName: profile?.full_name ?? undefined } : c));
-              // Etapa 081: registra a chamada no CRM do cliente (nao bloqueia o atendimento)
-              void registrarChamadaNoBitrix(targetId, session.id, call.phoneNumber, call.direction);
-            } else {
-              log.error('startSession returned null — call_sessions não gravado');
-            }
-          })();
-        }
-        return prev;
-      });
-    }
-
     setActiveCalls(prev => prev.map(call => {
       if (call.id !== targetId) return call;
       if (status === 'active' && call.status !== 'active') startDurationTimer(targetId);
       return { ...call, status };
     }));
-  }, [activeCallId, startDurationTimer, startSession, profile, registrarChamadaNoBitrix]);
+  }, [activeCallId, startDurationTimer]);
 
   const endCall = useCallback((callId?: string) => {
     const targetId = callId || activeCallId;
     if (!targetId) return;
     stopDurationTimer(targetId);
     const ended = activeCalls.find(c => c.id === targetId);
-    if (ended) {
-      setCallHistory(prev => [{ ...ended, status: 'ended' as CallStatus }, ...prev].slice(0, 50));
-
-      // E059: fecha a chamada no banco — só se a sessão ainda não foi encerrada
-      // (currentSession === null indica que ActiveCallBar já chamou endSession com resumo)
-      if (ended.dbSessionId && currentSession) {
-        const wasAnswered = ended.status === 'active' || ended.status === 'on-hold' ||
-          ended.status === 'conference' || ended.status === 'transferring';
-        const wasRinging = ended.status === 'ringing';
-        const finalStatus = wasAnswered ? 'completed' : wasRinging ? 'missed' : 'abandoned';
-        // E059: o desfecho vai para o banco, nao so para o log — a taxa de
-        // abandono e o nivel de servico (etapas 103/104) dependem dele.
-        void endSession(ended.duration, undefined, finalStatus).catch(err => {
-          log.error(`endSession falhou (${finalStatus}):`, err);
-        });
-        // Etapa 081: fecha a chamada no CRM com duracao e desfecho (200 atendida,
-        // 304 nao atendida). Sem CALL_ID nao existe o que fechar -- o registro
-        // segue pendente na fila e o log diz por que.
-        if (ended.bitrixCallId) {
-          void finishCall(ended.bitrixCallId, Math.max(0, Math.round(ended.duration)), finalStatus === 'completed' ? '200' : '304')
-            .catch(err => log.error('finishCall falhou', err));
-        } else {
-          log.warn('Chamada sem bitrixCallId: telephony.externalcall.finish nao enviado', { callId: targetId });
-        }
-      }
-    }
+    if (ended) setCallHistory(prev => [{ ...ended, status: 'ended' as CallStatus }, ...prev].slice(0, 50));
     setActiveCalls(prev => {
       const remaining = prev.filter(c => c.id !== targetId);
       if (remaining.length > 0 && activeCallId === targetId) { setActiveCallId(remaining[0].id); setActiveChannel(remaining[0].channel); }
       else if (remaining.length === 0) setActiveCallId(null);
       return remaining;
     });
-  }, [activeCallId, activeCalls, stopDurationTimer, endSession, currentSession, finishCall]);
+  }, [activeCallId, activeCalls, stopDurationTimer]);
 
   const endAllCalls = useCallback(() => {
     stopAllTimers();
@@ -323,33 +137,15 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
   }, [activeCallId]);
 
   // Persist hold event to database
-  const persistHoldEvent = useCallback(async (_callId: string, callSessionId: string | undefined, agentName: string | undefined, action: 'start' | 'end', durationSeconds?: number) => {
-    // E066: sem dbSessionId a chamada ainda não foi gravada — não persiste hold_event órfão
-    if (!callSessionId) {
-      log.error('persistHoldEvent: callSessionId ausente, hold_event não gravado');
-      return;
-    }
+  const persistHoldEvent = useCallback(async (callId: string, callSessionId: string | undefined, agentName: string | undefined, action: 'start' | 'end', durationSeconds?: number) => {
     try {
       if (action === 'start') {
-        const { error: holdError } = await supabase.from('hold_events').insert({ call_session_id: callSessionId, agent_name: agentName || null, started_at: new Date().toISOString() });
-        // Sem o hold gravado a duração de espera do relatório perde este trecho.
-        if (holdError) log.error('persistHoldEvent: falha ao gravar o hold', holdError);
+        await supabase.from('hold_events').insert({ call_session_id: callSessionId || null, agent_name: agentName || null, started_at: new Date().toISOString() });
       } else {
-        const { data: ev, error: evError } = await supabase.from('hold_events').select('id').eq('call_session_id', callSessionId).is('ended_at', null).order('started_at', { ascending: false }).limit(1).maybeSingle();
-        if (evError) {
-          // Sem a leitura do hold aberto ele fica sem ended_at e a duração de espera
-          // do relatório vira lixo: registrar em vez de descartar.
-          log.error('persistHoldEvent: falha ao localizar o hold aberto', evError);
-        } else if (ev) {
-          const { error: closeError } = await supabase.from('hold_events').update({ ended_at: new Date().toISOString(), duration_seconds: durationSeconds || 0 }).eq('id', ev.id);
-          if (closeError) log.error('persistHoldEvent: falha ao fechar o hold', closeError);
-        }
+        const { data: ev } = await supabase.from('hold_events').select('id').eq('call_session_id', callSessionId ?? '').is('ended_at', null).order('started_at', { ascending: false }).limit(1).maybeSingle();
+        if (ev) await supabase.from('hold_events').update({ ended_at: new Date().toISOString(), duration_seconds: durationSeconds || 0 }).eq('id', ev.id);
       }
-    } catch (error) {
-      // Rede caindo no meio: o hold pode ficar sem ended_at e o calculo de espera
-      // do relatorio tolera isso (ver comentarios acima). Nao interrompe a chamada.
-      log.error('Error persisting hold event:', error);
-    }
+    } catch (error) { log.error('Error persisting hold event:', error); }
   }, []);
 
   const toggleHold = useCallback((callId?: string) => {
@@ -438,12 +234,10 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
 
   return {
     activeChannel, currentCall, activeCalls, activeCallId, callHistory, channels, conference,
-    isInCall: activeCalls.length > 0, canAddCall: activeCalls.length < limiteDeChamadas, maxCalls: limiteDeChamadas,
+    isInCall: activeCalls.length > 0, canAddCall: activeCalls.length < MAX_SIMULTANEOUS_CALLS, maxCalls: MAX_SIMULTANEOUS_CALLS,
     setActiveChannel, initiateCall, switchToCall, updateCallStatus, endCall, endAllCalls,
     toggleMute, toggleHold, toggleRecording, addTranscript, configureChannel, getCallById,
     startConference, addToConference, removeFromConference, endConference, getCallsAvailableForConference, toggleConferenceRecording,
     transferCall, completeTransfer, cancelTransfer, setCallDbSession,
-    // Passthrough de useCallSession para consumo via CallContext (evita múltiplas instâncias)
-    currentSession, endDbSession: endSession, addCallAnalysis, addDbTranscript,
   };
 }

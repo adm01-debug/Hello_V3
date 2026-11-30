@@ -1,6 +1,6 @@
- import { describe, it } from "vitest";
+ import { describe, it, expect } from "vitest";
  import * as fc from "fast-check";
- import { rankSignals, matchesKeywords } from "../agent-assist-utils";
+ import { rankSignals, matchesKeywords, MinimalSignal } from "../agent-assist-utils";
  
  describe("Agent Assist PBT (Property-Based Testing)", () => {
    it("rankSignals: priority always dominates confidence", () => {
@@ -66,15 +66,11 @@
    });
  
    it("matchesKeywords: handles composite keywords regardless of order", () => {
-     // Exclui strings whitespace-only: matchesKeywords filtra tokens vazios
-     // (split(/\s+/).filter(Boolean)) e retorna false, o que tornaria a
-     // propriedade abaixo falsa para palavras compostas só de espaços.
-     const nonBlank = fc.string({ minLength: 1 }).filter((s) => s.trim().length > 0);
      fc.assert(
        fc.property(
-         nonBlank,
-         nonBlank,
-         nonBlank,
+         fc.string({ minLength: 1 }),
+         fc.string({ minLength: 1 }),
+         fc.string({ minLength: 1 }),
          (word1, word2, noise) => {
            const compositeKw = `${word1} ${word2}`;
            const text = `${noise} ${word2} ${noise} ${word1} ${noise}`;

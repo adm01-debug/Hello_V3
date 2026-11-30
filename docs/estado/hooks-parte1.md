@@ -121,7 +121,7 @@ Legenda da coluna *Consumidor*: arquivo de produção (fora de `__tests__`) que 
 
 | Funcionalidade | Classificação | Evidência (arquivo:linha) | Consumidor | Tabela/edge fn | O que falta |
 |---|---|---|---|---|---|
-| useAgentRanking — `createTestData` | ✅ IMPLEMENTADO_TOTAL (PR #120) | `src/hooks/useAgentRanking.ts:262` (`createTestData`), `:269-295` (`Math.random()` em cascata), `:274` insert em `call_sessions`, `:288` insert em `call_summaries`, `:292` insert em `call_analyses`; exposto no retorno em `:312`; **botão em produção** em `src/pages/AgentRanking.tsx:47` (`onClick={createTestData}`, rótulo "Criar Dados"), **sem gating** de `import.meta.env`/`NODE_ENV`; teste que legitima em `src/hooks/__tests__/useAgentRanking.coverage.test.tsx:159-167` | `src/pages/AgentRanking.tsx` + 6 componentes de ranking | `call_sessions`, `call_summaries`, `call_analyses`, `agent_goals`, `call_alerts` | **RESOLVIDO (PR #120):** `createTestData` gateado por `import.meta.env.DEV` e botão "Criar Dados" só em DEV; produção sem o caminho de fabricação (tree-shake confirmado no bundle). O restante do hook (fetch/goals) está íntegro |
+| useAgentRanking — `createTestData` | 🟨 IMPLEMENTADO_PARCIAL | `src/hooks/useAgentRanking.ts:262` (`createTestData`), `:269-295` (`Math.random()` em cascata), `:274` insert em `call_sessions`, `:288` insert em `call_summaries`, `:292` insert em `call_analyses`; exposto no retorno em `:312`; **botão em produção** em `src/pages/AgentRanking.tsx:47` (`onClick={createTestData}`, rótulo "Criar Dados"), **sem gating** de `import.meta.env`/`NODE_ENV`; teste que legitima em `src/hooks/__tests__/useAgentRanking.coverage.test.tsx:159-167` | `src/pages/AgentRanking.tsx` + 6 componentes de ranking | `call_sessions`, `call_summaries`, `call_analyses`, `agent_goals`, `call_alerts` | Remover `createTestData` do caminho de produção (ou gatear por env/role); o restante do hook (fetch/goals) está íntegro |
 
 ### C) Testes-espelho — nenhum caminho de execução até `src/`
 
@@ -138,15 +138,9 @@ lógica localmente dentro do próprio `describe` e asseveram sobre a cópia. Tes
 | useGamificationAndCallbacks.test.ts (318 l.) | ⬛ MORTO_OU_ABANDONADO | `:1` só `vitest`; cálculo de `weekStart` copiado em `:8-11`; describes `:3,185,273` | — | nenhuma | Importar `@/hooks/useGamification` (existe, 308 l., 6 consumidores) |
 | useEdgeFunctions.test.ts (290 l.) | ⬛ MORTO_OU_ABANDONADO | `:1` importa só `vitest`; rate limiter reconstruído com `Map` local em `:6-17`; 9 describes (`:4,62,76,90,121,179,213,248,266`) | — | nenhuma (não toca `supabase/functions/`) | Testar as edge functions reais em `supabase/functions/` |
 | useEdgeFunctionIntegrity.test.ts (265 l.) | ⬛ MORTO_OU_ABANDONADO | `:1` só `vitest`; "Edge Function: check-contact-alerts" em `:3` apenas monta objetos literais (`:5-8`); 7 describes | — | nenhuma | Idem acima — o nome promete integridade de edge function e não abre nenhuma |
-| useBusinessLogic.test.ts (256 l.) | 🟨 IMPLEMENTADO_PARCIAL | Importa a SUT em `:39` (`await import("@/hooks/useRealtimeHoldAlerts")`) mas so verifica `toBeDefined()` - nao exercita comportamento. Os outros 9 describes (`:36,83,112,123,159,200,221`) testam logica reescrita no proprio arquivo, nao o hook | `useRealtimeHoldAlerts.ts` (so existencia) | nenhuma | Substituir os 9 describes por assercao sobre o hook real |
+| useBusinessLogic.test.ts (256 l.) | ⬛ MORTO_OU_ABANDONADO | `vi.mock('@/integrations/supabase/client')` em `:4-34` **sem nenhum import de SUT** → mock nunca é injetado em nada; describes locais em `:36,83,112,123,159,200,221` | — | nenhuma (mock morto) | Importar os hooks que o mock pretende servir |
 | useCallSession.test.ts (128 l.) | ⬛ MORTO_OU_ABANDONADO | `vi.mock` de supabase em `:3-16` sem import do hook; `:20` (`const session = {status:'active'}; expect(session.status).toBe('active')`) | — | nenhuma (mock morto) | Já existe `useCallSession.coverage.test.tsx` que faz o certo — este é redundante e falso |
 | useCoachingAndRecording.test.ts (255 l.) | ⬛ MORTO_OU_ABANDONADO | `:1` só `vitest`; `validStatuses` literal em `:5`; describes `:3,104,210` | — | nenhuma | Importar `@/hooks/useCoaching`, `useCallRecording`, `useConferenceRecording` |
-
-> **Auditoria de 22/11/2026 (confirmada por codigo):** dos 11 testes acima, 10 nao importam
-> nenhum hook de `@/hooks/` (`grep -c "@/hooks/"` = 0) e testam logica reescrita
-> localmente (ex.: `phone.replace(/\D/g,"")`) - passam mesmo se o hook quebrar.
-> `useBusinessLogic.test.ts` e o unico que importa a SUT (`:39`), mas so checa
-> `toBeDefined()`. O achado e valido: os 11 sao testes de fachada.
 
 ### D) Hooks completos, porém sem consumidor em produção (fio solto)
 
@@ -168,14 +162,7 @@ Tabelas/edge functions **existem** (conferido em `src/integrations/supabase/type
 
 ## Achados graves
 
-### 1. ✅ RESOLVIDO (PR #120) — Botão em produção grava dados fabricados com `Math.random()` em tabelas reais
-
-> **Status (22/11, PR #120):** `createTestData` agora é gateado por `import.meta.env.DEV`
-> (`useAgentRanking.ts:265`) e o botão "Criar Dados" só renderiza em DEV (`AgentRanking.tsx:47`).
-> Na build de produção o caminho de fabricação é **removido por tree-shake** (verificado no bundle
-> de produção: nem `"Criar Dados"` nem `"Dados de teste criados"` aparecem em `dist/`). O teste que
-> certificava a fabricação foi preservado porque exercita o caminho DEV (`import.meta.env.DEV=true`
-> em vitest), sem risco em produção.
+### 1. 🔴 CRÍTICO — Botão em produção grava dados fabricados com `Math.random()` em tabelas reais
 
 `src/hooks/useAgentRanking.ts:262-306` define `createTestData()`, que em laço gera de 5 a 14
 chamadas por agente para 6 nomes fixos (`'Lucas Ferreira', 'Ana Carolina Silva', …`,
@@ -195,12 +182,11 @@ de `import.meta.env`, `NODE_ENV` ou `DEV` no arquivo inteiro. Qualquer usuário 
 `useCallHistory`, `useAlerts` e `useActiveCallsRealtime`. Ou seja, o dado fictício não fica contido
 no ranking: propaga-se para o dashboard executivo, relatórios e histórico de chamadas.
 
-**Agravante de auditoria (resolvido):** o teste `src/hooks/__tests__/useAgentRanking.coverage.test.tsx:159-167`
+**Agravante de auditoria:** o teste `src/hooks/__tests__/useAgentRanking.coverage.test.tsx:159-167`
 (`'createTestData inserts rows and toasts success'`) **fixa `Math.random` em 0.5**
 (`vi.spyOn(Math,'random').mockReturnValue(0.5)`, linha 160) e assevera que o toast de sucesso foi
-emitido. Isto é, a suíte **certificava a fabricação como comportamento correto** e travaria qualquer
-tentativa de remoção. Após o gate de DEV (PR #120), o teste segue válido porque exercita o caminho
-DEV (`import.meta.env.DEV=true` em vitest), e a fabricação não alcança produção.
+emitido. Isto é, a suíte **certifica a fabricação como comportamento correto** e travará qualquer
+tentativa de remoção.
 
 ### 2. 🔴 31,4% do lote (3.462 de 11.029 linhas) são testes-espelho que não tocam código de produção
 

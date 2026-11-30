@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-
-import { Users, PhoneCall } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Users, PhoneCall, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 interface BargeInSession {
@@ -72,7 +72,6 @@ export const BargeInNotification = ({ agentName }: BargeInNotificationProps) => 
     return () => {
       supabase.removeChannel(channel);
     };
-    // Motivo: assinatura de canal realtime; refazer o efeito a cada render derrubaria e reassinaria o canal.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agentName]);
 

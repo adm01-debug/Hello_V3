@@ -1,5 +1,6 @@
 import { Users, X, Mic, MicOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
  import { cn, formatDuration } from '@/lib/utils';
 import { CallSession, ConferenceCall } from '@/hooks/useMultiChannelCall';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -59,8 +60,8 @@ export function ConferenceSection({
               <span>{call.contactName || call.phoneNumber || 'Chamada'}</span>
               {call.isRecording && <div className="h-1.5 w-1.5 rounded-full bg-destructive animate-pulse" />}
             </div>
-            <Button variant="ghost" size="icon" className="h-6 w-6" aria-label={`Remover ${call.contactName || call.phoneNumber || 'a chamada'} da conferência`} onClick={() => onRemoveFromConference(call.id)}>
-              <X className="h-3 w-3" aria-hidden="true" />
+            <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => onRemoveFromConference(call.id)}>
+              <X className="h-3 w-3" />
             </Button>
           </div>
         ))}

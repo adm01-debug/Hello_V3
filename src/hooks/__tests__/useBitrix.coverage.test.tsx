@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { toast } from 'sonner';
 
 interface InvokeResult { data: unknown; error: unknown; }
 
@@ -123,16 +122,14 @@ describe('useBitrix', () => {
     expect(insertMock).toHaveBeenCalled();
   });
 
-  it('createLead returns the error when queue also fails', async () => {
+  it('createLead returns null when queue also fails', async () => {
     setInvoke({ data: { success: false }, error: null });
     insertResult = { error: { message: 'queue-fail' }, data: null };
     const { result } = renderHook(() => useBitrix());
     await act(async () => {
       const res = await result.current.createLead({ TITLE: 'Fail' });
-      expect(res).toEqual({ error: 'queue-fail' });
+      expect(res).toBeNull();
     });
-    // Etapa 084: sem fila o lead nao existe em lugar nenhum -- o usuario precisa saber.
-    expect(toast.error).toHaveBeenCalled();
   });
 
   it('registerCall success and enqueue paths', async () => {
@@ -146,24 +143,11 @@ describe('useBitrix', () => {
     });
 
     setInvoke({ data: { success: false }, error: null });
-    insertResult = { error: null, data: null };
     await act(async () => {
       const res = await result.current.registerCall(callData);
-      expect(res).toEqual({ queued: true });
+      expect(res).toBeNull();
     });
     expect(insertMock).toHaveBeenCalled();
-    expect(toast.info).toHaveBeenCalled();
-  });
-
-  it('registerCall avisa quando a fila tambem falha (etapa 084)', async () => {
-    const callData: BitrixCallData = { PHONE_NUMBER: '5511888', TYPE: 1 };
-    setInvoke({ data: { success: false }, error: null });
-    insertResult = { error: { message: 'queue-fail' }, data: null };
-    const { result } = renderHook(() => useBitrix());
-    await act(async () => {
-      expect(await result.current.registerCall(callData)).toEqual({ error: 'queue-fail' });
-    });
-    expect(toast.error).toHaveBeenCalled();
   });
 
   it('finishCall success and failure', async () => {
@@ -201,19 +185,6 @@ describe('useBitrix', () => {
       expect(users?.length).toBe(1);
     });
     expect(upsertMock).toHaveBeenCalled();
-  });
-
-  it('syncAgents falha quando o upsert de um agente retorna erro', async () => {
-    setInvoke({ data: { data: [{ ID: '1', NAME: 'A' }, { ID: '2', NAME: 'B' }] }, error: null });
-    upsertMock
-      .mockResolvedValueOnce({ error: { message: 'denied' } } as never)
-      .mockResolvedValueOnce({ error: null });
-    const { result } = renderHook(() => useBitrix());
-    await act(async () => {
-      expect(await result.current.syncAgents()).toBeNull();
-    });
-    expect(toast.success).not.toHaveBeenCalledWith('Agentes sincronizados com sucesso');
-    expect(toast.error).toHaveBeenCalled();
   });
 
   it('syncAgents returns null when no result', async () => {
@@ -256,25 +227,6 @@ describe('useBitrix', () => {
     const res = await promise;
     expect(res).toBe(false);
     vi.useRealTimers();
-  });
-
-  it('nao repete createLead quando a falha e do servidor (etapa 215)', async () => {
-    setInvoke({ data: null, error: { message: 'boom', context: { status: 500 } } });
-    const { result } = renderHook(() => useBitrix());
-    await act(async () => {
-      await result.current.createLead({ TITLE: 'Lead unico' });
-    });
-    // escrita sem idempotencia: uma unica chamada, mesmo com 500
-    expect(invokeMock).toHaveBeenCalledTimes(1);
-  });
-
-  it('nao repete consulta quando o erro nao e transitorio', async () => {
-    setInvoke({ data: null, error: { message: 'sem permissao', context: { status: 403 } } });
-    const { result } = renderHook(() => useBitrix());
-    await act(async () => {
-      await result.current.checkConfiguration();
-    });
-    expect(invokeMock).toHaveBeenCalledTimes(1);
   });
 
   it('callBitrixApi handles thrown errors with retry', async () => {

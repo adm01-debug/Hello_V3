@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { EmptyErrorState } from '@/components/ui/empty-state';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,6 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Shield, Plus, Trash2, Globe, User, AlertTriangle, Clock, Network } from 'lucide-react';
 
+import { ptBR } from 'date-fns/locale';
 import { useIPWhitelist } from '@/hooks/useIPWhitelist';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
@@ -22,7 +22,7 @@ export default function IPWhitelist() {
   const { hasRole } = useAuthContext();
   const isAdmin = hasRole(['admin']);
   const {
-    globalIPs, userRestrictions, blockedLogs, users, userIPs, error,
+    globalIPs, userRestrictions, blockedLogs, users, loading, userIPs,
     addGlobalIP, removeGlobalIP, toggleUserRestriction, fetchUserIPs, addUserIP, removeUserIP,
   } = useIPWhitelist(isAdmin);
 
@@ -32,24 +32,15 @@ export default function IPWhitelist() {
   const [newIP, setNewIP] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [isCIDR, setIsCIDR] = useState(false);
-  const [savingIP, setSavingIP] = useState(false);
 
   const handleAddGlobalIP = async () => {
-    if (savingIP) return;
-    setSavingIP(true);
-    try {
-      const ok = await addGlobalIP(newIP, newDescription, isCIDR);
-      if (ok) { setNewIP(''); setNewDescription(''); setIsCIDR(false); setAddIPDialogOpen(false); }
-    } finally { setSavingIP(false); }
+    const ok = await addGlobalIP(newIP, newDescription, isCIDR);
+    if (ok) { setNewIP(''); setNewDescription(''); setIsCIDR(false); setAddIPDialogOpen(false); }
   };
 
   const handleAddUserIP = async () => {
-    if (savingIP) return;
-    setSavingIP(true);
-    try {
-      const ok = await addUserIP(selectedUserId, newIP, newDescription, isCIDR);
-      if (ok) { setNewIP(''); setNewDescription(''); setIsCIDR(false); setAddUserIPDialogOpen(false); }
-    } finally { setSavingIP(false); }
+    const ok = await addUserIP(selectedUserId, newIP, newDescription, isCIDR);
+    if (ok) { setNewIP(''); setNewDescription(''); setIsCIDR(false); setAddUserIPDialogOpen(false); }
   };
 
   if (!isAdmin) {
@@ -75,14 +66,6 @@ export default function IPWhitelist() {
         </div>
       </div>
 
-      {error && (
-        <EmptyErrorState
-          title="Não foi possível carregar a whitelist"
-          description={error}
-          hint="Não conclua que não existe restrição configurada: esta tela não conseguiu ler as tabelas. Recarregue antes de mexer em qualquer regra de acesso."
-        />
-      )}
-
       <Tabs defaultValue="global" className="space-y-4">
         <TabsList>
           <TabsTrigger value="global" className="flex items-center gap-2"><Globe className="h-4 w-4" />IPs Globais</TabsTrigger>
@@ -103,17 +86,13 @@ export default function IPWhitelist() {
                     <div className="space-y-2"><Label>Descrição (opcional)</Label><Input placeholder="Ex: Escritório principal" value={newDescription} onChange={(e) => setNewDescription(e.target.value)} /></div>
                     <div className="flex items-center space-x-2"><Switch checked={isCIDR} onCheckedChange={setIsCIDR} /><Label>Range CIDR</Label><Badge variant="outline" className="ml-2"><Network className="h-3 w-3 mr-1" />{isCIDR ? 'Range de rede' : 'IP único'}</Badge></div>
                   </div>
-                  <DialogFooter><Button variant="outline" onClick={() => setAddIPDialogOpen(false)}>Cancelar</Button><Button onClick={handleAddGlobalIP} disabled={savingIP}>Adicionar</Button></DialogFooter>
+                  <DialogFooter><Button variant="outline" onClick={() => setAddIPDialogOpen(false)}>Cancelar</Button><Button onClick={handleAddGlobalIP}>Adicionar</Button></DialogFooter>
                 </DialogContent>
               </Dialog>
             </CardHeader>
             <CardContent>
               {globalIPs.length === 0 ? (
-                error ? (
-                  <div className="text-center py-8 text-destructive"><AlertTriangle className="h-12 w-12 mx-auto mb-4 opacity-60" /><p>Não foi possível carregar os IPs — a lista não está vazia por falta de cadastro.</p></div>
-                ) : (
-                  <div className="text-center py-8 text-muted-foreground"><Globe className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhum IP na whitelist global.</p></div>
-                )
+                <div className="text-center py-8 text-muted-foreground"><Globe className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhum IP na whitelist global.</p></div>
               ) : (
                 <Table>
                   <TableHeader><TableRow><TableHead>IP / CIDR</TableHead><TableHead>Descrição</TableHead><TableHead>Tipo</TableHead><TableHead>Adicionado em</TableHead><TableHead className="w-[80px]">Ações</TableHead></TableRow></TableHeader>
@@ -124,7 +103,7 @@ export default function IPWhitelist() {
                         <TableCell>{ip.description || '-'}</TableCell>
                         <TableCell><Badge variant={ip.is_cidr ? 'default' : 'secondary'}>{ip.is_cidr ? 'CIDR' : 'IP'}</Badge></TableCell>
                         <TableCell>{safeFormatDatePtBR(ip.created_at, 'dd/MM/yyyy HH:mm')}</TableCell>
-                        <TableCell><Button aria-label="Remover o IP da lista global" variant="ghost" size="icon" onClick={() => removeGlobalIP(ip.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell>
+                        <TableCell><Button variant="ghost" size="icon" onClick={() => removeGlobalIP(ip.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -141,9 +120,7 @@ export default function IPWhitelist() {
               <Table>
                 <TableHeader><TableRow><TableHead>Usuário</TableHead><TableHead>Email</TableHead><TableHead>Restrição Ativa</TableHead><TableHead>IPs Específicos</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
                 <TableBody>
-                  {users.length === 0 ? (
-                    <TableRow><TableCell colSpan={5} className={`text-center py-4 ${error ? 'text-destructive' : 'text-muted-foreground'}`}>{error ? 'Não foi possível carregar os usuários.' : 'Nenhum usuário cadastrado.'}</TableCell></TableRow>
-                  ) : users.map((user) => {
+                  {users.map((user) => {
                     const restriction = userRestrictions.find(r => r.user_id === user.id);
                     return (
                       <TableRow key={user.id}>
@@ -166,7 +143,7 @@ export default function IPWhitelist() {
                 <div className="grid grid-cols-3 gap-4">
                   <div className="space-y-2"><Label>Novo IP</Label><Input placeholder={isCIDR ? "192.168.1.0/24" : "192.168.1.100"} value={newIP} onChange={(e) => setNewIP(e.target.value)} /></div>
                   <div className="space-y-2"><Label>Descrição</Label><Input placeholder="Ex: Casa" value={newDescription} onChange={(e) => setNewDescription(e.target.value)} /></div>
-                  <div className="space-y-2"><Label>Tipo</Label><div className="flex items-center gap-2 h-10"><Switch checked={isCIDR} onCheckedChange={setIsCIDR} /><span className="text-sm">{isCIDR ? 'CIDR' : 'IP'}</span><Button size="sm" onClick={handleAddUserIP} disabled={savingIP}><Plus className="h-4 w-4" /></Button></div></div>
+                  <div className="space-y-2"><Label>Tipo</Label><div className="flex items-center gap-2 h-10"><Switch checked={isCIDR} onCheckedChange={setIsCIDR} /><span className="text-sm">{isCIDR ? 'CIDR' : 'IP'}</span><Button size="sm" onClick={handleAddUserIP}><Plus className="h-4 w-4" /></Button></div></div>
                 </div>
                 <div className="border rounded-lg">
                   <Table>
@@ -179,7 +156,7 @@ export default function IPWhitelist() {
                           <TableCell className="font-mono">{ip.ip_address}</TableCell>
                           <TableCell>{ip.description || '-'}</TableCell>
                           <TableCell><Badge variant={ip.is_cidr ? 'default' : 'secondary'}>{ip.is_cidr ? 'CIDR' : 'IP'}</Badge></TableCell>
-                          <TableCell><Button aria-label="Remover o IP do usuário" variant="ghost" size="icon" onClick={() => removeUserIP(ip.id, selectedUserId)}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell>
+                          <TableCell><Button variant="ghost" size="icon" onClick={() => removeUserIP(ip.id, selectedUserId)}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -195,7 +172,7 @@ export default function IPWhitelist() {
             <CardHeader><CardTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive" />Tentativas de Acesso Bloqueadas</CardTitle></CardHeader>
             <CardContent>
               {blockedLogs.length === 0 ? (
-                <div className={`text-center py-8 ${error ? 'text-destructive' : 'text-muted-foreground'}`}>{error ? <AlertTriangle className="h-12 w-12 mx-auto mb-4 opacity-60" /> : <Shield className="h-12 w-12 mx-auto mb-4 opacity-50" />}<p>{error ? 'Não foi possível carregar os acessos bloqueados.' : 'Nenhuma tentativa bloqueada.'}</p></div>
+                <div className="text-center py-8 text-muted-foreground"><Shield className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhuma tentativa bloqueada.</p></div>
               ) : (
                 <Table>
                   <TableHeader><TableRow><TableHead>Data/Hora</TableHead><TableHead>Usuário</TableHead><TableHead>IP</TableHead><TableHead>Motivo</TableHead><TableHead>User Agent</TableHead></TableRow></TableHeader>

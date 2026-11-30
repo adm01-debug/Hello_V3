@@ -1,9 +1,14 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
-import { validateBody } from '../_shared/validator.ts';
-import { TranslateUtteranceBodySchema } from '../_shared/ai-body-schemas.ts';
+
+interface Body {
+  callSessionId: string;
+  text: string;
+  speaker: 'agent' | 'customer';
+  sourceLang?: string;
+  targetLang: string;
+  segmentId?: string;
+}
 
 const SUPPORTED = ['pt','en','es','fr','it','de','ja','zh'];
 
@@ -15,7 +20,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const supabase = createClient(
@@ -25,45 +30,45 @@ Deno.serve(async (req) => {
     );
     const { data: userData } = await supabase.auth.getUser();
     if (!userData?.user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const bodyParsed = await validateBody(req, TranslateUtteranceBodySchema, cors, { endpoint: 'translate-utterance' });
-    if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const body = bodyParsed.data!;
+    const body = (await req.json()) as Body;
     if (!body?.callSessionId || !body?.text || !body?.targetLang) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'callSessionId, text e targetLang obrigatórios' }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'callSessionId, text e targetLang obrigatórios' }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
     if (!SUPPORTED.includes(body.targetLang)) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: `Idioma não suportado: ${body.targetLang}` }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: `Idioma não suportado: ${body.targetLang}` }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const apiKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!apiKey) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'OPENROUTER_API_KEY not configured' }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'OPENROUTER_API_KEY not configured' }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const sourceLangHint = body.sourceLang ?? 'auto';
     const sys = `Você é um tradutor profissional para call centers. Responda APENAS com a tradução, sem comentários, sem aspas, sem prefixos. Preserve nomes próprios, números e tom.`;
     const usr = `Idioma de origem: ${sourceLangHint}\nIdioma de destino: ${body.targetLang}\nTexto: ${body.text}`;
 
-    let aiRes: Response;
-    try { aiRes = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    const aiRes = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: 'google/gemini-2.5-flash-lite',
         messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
       }),
-    }); } catch (err) {
-      console.error('[translate-utterance] IA sem resposta no prazo:', err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
+    });
 
+    if (aiRes.status === 429) {
+      return new Response(JSON.stringify({ error: 'Rate limit excedido, tente novamente.' }), { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
+    }
+    if (aiRes.status === 402) {
+      return new Response(JSON.stringify({ error: 'Créditos esgotados.' }), { status: 402, headers: { ...cors, 'Content-Type': 'application/json' } });
+    }
     if (!aiRes.ok) {
       const t = await aiRes.text();
-      console.error('[translate-utterance] AI gateway error', aiRes.status, t);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+      console.error('AI error', aiRes.status, t);
+      return new Response(JSON.stringify({ error: 'AI gateway error' }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const json = await aiRes.json();
@@ -89,6 +94,7 @@ Deno.serve(async (req) => {
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
   } catch (e) {
-    return internalErrorResponse(e, getCorrelationId(req), cors, { fn: 'translate-utterance' });
+    console.error('translate-utterance error', e);
+    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'Unknown error' }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
   }
 });

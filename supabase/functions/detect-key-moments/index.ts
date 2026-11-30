@@ -1,7 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { optional, string, validate } from "../_shared/validator.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { corsHeaders } from "../_shared/cors.ts";
+import { optional, string, validate } from "../_shared/validate.ts";
 
 const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
 
@@ -33,7 +32,6 @@ Tipos:
 - positive: Momento positivo (entusiasmo, elogio)`;
 
 Deno.serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -47,7 +45,7 @@ Deno.serve(async (req) => {
   try {
     if (!OPENROUTER_API_KEY) {
       return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: "OPENROUTER_API_KEY not configured" }),
+        JSON.stringify({ error: "OPENROUTER_API_KEY not configured" }),
         {
           status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -64,7 +62,7 @@ Deno.serve(async (req) => {
 
     if (!parsed.ok) {
       return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: "Invalid input", details: parsed.errors }),
+        JSON.stringify({ error: "Invalid input", details: parsed.errors }),
         {
           status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -104,7 +102,7 @@ Deno.serve(async (req) => {
       const errText = await aiResp.text();
       console.error("[detect-key-moments] AI error:", aiResp.status, errText);
       return new Response(
-        JSON.stringify({ code: "UPSTREAM_ERROR", error: "AI request failed", status: aiResp.status }),
+        JSON.stringify({ error: "AI request failed", status: aiResp.status }),
         {
           status: 502,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -157,7 +155,15 @@ Deno.serve(async (req) => {
     );
   } catch (err) {
     console.error("[detect-key-moments] error:", err);
-    return internalErrorResponse(err, getCorrelationId(req), corsHeaders, { fn: 'detect-key-moments' });
+    return new Response(
+      JSON.stringify({
+        error: err instanceof Error ? err.message : "Internal error",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
+    );
   }
 });
 
@@ -170,7 +176,7 @@ async function exigirSessao(
 ): Promise<Response | null> {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader) {
-    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
+    return new Response(JSON.stringify({ error: "Nao autorizado" }), {
       status: 401,
       headers: { ...headers, "Content-Type": "application/json" },
     });
@@ -182,7 +188,7 @@ async function exigirSessao(
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();
   if (error || !user) {
-    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
+    return new Response(JSON.stringify({ error: "Nao autorizado" }), {
       status: 401,
       headers: { ...headers, "Content-Type": "application/json" },
     });

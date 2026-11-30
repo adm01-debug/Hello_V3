@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v4
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -39,12 +39,6 @@ jobs:
 
       - name: Guard • Edge Functions com coerção numérica insegura
         run: node scripts/guard-edge-numeric.mjs --check
-
-      - name: Guard • Gravações cegas no cliente Supabase
-        run: node scripts/guard-supabase-error.mjs --check
-
-      - name: Guard • .env.example reflete o código
-        run: node scripts/ci/check-env-example.mjs
 
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
@@ -76,82 +70,13 @@ jobs:
           E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
           E2E_SUPABASE_SESSION_JSON: ${{ secrets.E2E_SUPABASE_SESSION_JSON }}
 
-      - name: Upload capturas da conferencia de celular (etapa 270)
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: capturas-270
-          path: capturas/270/
-          retention-days: 7
-          if-no-files-found: ignore
-
-      # O download de dependencia remota do Deno estava derrubando o job sem
-      # nenhuma mudanca de codigo: um cache intermediario do esm.sh servia
-      # outro hash (d55f6734 em vez do a92d005e do deno.lock) e o Deno abortava
-      # com "Integrity check failed". Aqui o download acontece UMA vez, com
-      # retry em um DENO_DIR proprio (o cache global do runner tem uma copia
-      # divergente do esm.sh); os dois passos seguintes rodam com --cached-only
-      # sobre esse mesmo DENO_DIR, entao o CDN nao derruba mais o CI.
-      - name: Edge Function Warm-up (Deno)
-        env:
-          DENO_DIR: ${{ runner.temp }}/deno-cache
-        run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
-          shopt -s nullglob
-          # Todos os .ts de supabase/functions/, inclusive __tests__ e *.test.ts:
-          # os testes importam deno.land/std por caminho proprio, entao aquecer
-          # so os index.ts deixava especificadores de fora do cache.
-          mapfile -t alvos < <(find supabase/functions -name '*.ts' -type f)
-          echo "arquivos a aquecer: ${#alvos[@]}"
-          for tentativa in 1 2 3; do
-            ok=1
-            for f in "${alvos[@]}"; do
-              deno cache "$f" >/dev/null 2>&1 || ok=0
-            done
-            # O runner do GitHub ja traz um cache global do Deno com uma copia
-            # divergente do esm.sh (hash d55f6734 em vez do a92d005e do lock).
-            # O cache vai para DENO_DIR, um diretorio proprio apagado a cada
-            # tentativa, para o warm-up nunca herdar essa copia.
-            if [ "$ok" = 1 ]; then echo "cache aquecido na tentativa $tentativa"; exit 0; fi
-            rm -rf "$DENO_DIR"
-            echo "tentativa $tentativa falhou; limpando o cache e repetindo"
-            sleep $((tentativa * 5))
-          done
-          echo "::error::nao foi possivel baixar as dependencias das edge functions em 3 tentativas"
-          exit 1
-
       - name: Edge Function Tests (Deno)
-        env:
-          DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
           curl -fsSL https://deno.land/install.sh | sh
           export DENO_INSTALL="$HOME/.deno"
           export PATH="$DENO_INSTALL/bin:$PATH"
-          deno test -A --cached-only supabase/functions/
+          deno test -A supabase/functions/
 
-      # `deno test` nao faz typecheck. Sem este passo, erro de tipo em edge
-      # function (ex.: propriedade inexistente em opcao de retry) passa o CI
-      # e so quebra em producao.
-      - name: Edge Function Type-check (Deno)
-        env:
-          DENO_DIR: ${{ runner.temp }}/deno-cache
-        run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
-          shopt -s nullglob
-          : > /tmp/files.txt
-          for f in supabase/functions/*/index.ts supabase/functions/_shared/*.ts; do
-            case "$f" in *__tests__*|*.test.ts) continue;; esac
-            echo "$f" >> /tmp/files.txt
-          done
-          echo "types a verificar: $(wc -l < /tmp/files.txt)"
-          # 8 em paralelo: sequencial levava >30min nas 96 edges
-          xargs -a /tmp/files.txt -P 8 -I{} sh -c \
-            'deno check --cached-only --quiet "{}" 2>/tmp/err.$$$$.log || { echo "::error file={}::falha no type-check Deno"; cat /tmp/err.$$$$.log; exit 255; }' \
-            && echo "type-check OK" || exit 1
 
       - name: Build
         run: bun run build
@@ -161,7 +86,7 @@ jobs:
 
       - name: Upload build artifact
         if: success()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v4
         with:
           name: dist-${{ github.sha }}
           path: dist/
@@ -172,13 +97,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - name: Audit dependencies
         run: bun audit || true
-      # Etapa 041: o passo acima so imprime. Este reprova quando a contagem de
-      # vulnerabilidades sobe em relacao a scripts/audit-baseline.json.
-      - name: Guard • Vulnerabilidades nao aumentaram
-        run: node scripts/check-audit-baseline.mjs

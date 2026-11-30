@@ -14,15 +14,13 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function Skills() {
   usePageTitle('Habilidades');
-  const { skills, agentSkills, createSkill } = useSkills();
+  const { skills, agentSkills, createSkill, upsertAgentSkill } = useSkills();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: '', category: 'general', description: '' });
-  const [creating, setCreating] = useState(false);
 
   const handleCreate = () => {
-    if (creating || !form.name.trim()) return;
-    setCreating(true);
-    createSkill({ ...form, is_active: true }, { onSettled: () => setCreating(false) });
+    if (!form.name.trim()) return;
+    createSkill({ ...form, is_active: true });
     setForm({ name: '', category: 'general', description: '' });
     setOpen(false);
   };
@@ -59,7 +57,7 @@ export default function Skills() {
                 <div><Label>Categoria</Label><Input value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} /></div>
                 <div><Label>Descrição</Label><Input value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /></div>
               </div>
-              <DialogFooter><Button onClick={handleCreate} disabled={creating}>Criar</Button></DialogFooter>
+              <DialogFooter><Button onClick={handleCreate}>Criar</Button></DialogFooter>
             </DialogContent>
           </Dialog>
 

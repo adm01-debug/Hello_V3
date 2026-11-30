@@ -28,11 +28,7 @@ export const lovable = {
       }
 
       try {
-        // setSession resolve com { error } em vez de lancar.
-        const { error } = (await supabase.auth.setSession(result.tokens)) ?? {};
-        if (error) {
-          return { error: error instanceof Error ? error : new Error(String(error)) };
-        }
+        await supabase.auth.setSession(result.tokens);
       } catch (e) {
         return { error: e instanceof Error ? e : new Error(String(e)) };
       }

@@ -1,27 +1,27 @@
-import { Suspense, lazy, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Radio, MessageCircle, Headphones, Info, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { 
+  Phone, 
+  Radio,
+  MessageCircle,
+  Headphones,
+  Info,
+  ExternalLink
+} from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { UnifiedSoftphone } from '@/components/calls/UnifiedSoftphone';
 import { NetworkStatusBadge } from '@/components/calls/NetworkStatusBadge';
 import { SipConnectionStatus } from '@/components/calls/SipConnectionStatus';
+import { LiveTranslationPanel } from '@/components/translation/LiveTranslationPanel';
 import { useSipCall } from '@/hooks/useSipCall';
 import { toast } from 'sonner';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
-// O painel so aparece durante a chamada e concentra o maior peso da rota (hooks de
-// traducao/hints + scroll-area): carrega sob demanda para o chunk da pagina caber no
-// orcamento de bundle (scripts/check-bundle-budget.mjs).
-const LiveTranslationPanel = lazy(() =>
-  import('@/components/translation/LiveTranslationPanel').then((m) => ({ default: m.LiveTranslationPanel })),
-);
-
 const Calls = () => {
   usePageTitle('Chamadas');
   const sip = useSipCall();
-  const navigate = useNavigate();
 
   const [callStats] = useState({
     today: 12,
@@ -45,7 +45,7 @@ const Calls = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Softphone Principal */}
         <div>
           <UnifiedSoftphone 
@@ -62,9 +62,7 @@ const Calls = () => {
         <div className="space-y-6">
           {/* Tradução em tempo real durante chamada */}
           {sip.isInCall && (
-            <Suspense fallback={null}>
-              <LiveTranslationPanel callSessionId={sip.callId ?? undefined} />
-            </Suspense>
+            <LiveTranslationPanel callSessionId={sip.callId ?? undefined} />
           )}
 
           {/* Stats rápidas */}
@@ -73,7 +71,7 @@ const Calls = () => {
               <CardTitle className="text-lg">Estatísticas de Hoje</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
+              <div className="grid grid-cols-4 gap-4 text-center">
                 <div>
                   <p className="text-2xl font-bold text-primary">{callStats.today}</p>
                   <p className="text-xs text-muted-foreground">Total</p>
@@ -102,12 +100,12 @@ const Calls = () => {
             </CardHeader>
             <CardContent className="space-y-3">
               {/* WebRTC / SIP */}
-              <div className={`flex flex-wrap items-center gap-3 p-3 rounded-lg border ${sip.isRegistered ? 'bg-success/5 border-success/20' : ''}`}>
+              <div className={`flex items-center gap-3 p-3 rounded-lg border ${sip.isRegistered ? 'bg-success/5 border-success/20' : ''}`}>
                 <div className="p-2 rounded-lg bg-info/10">
                   <Radio className="h-5 w-5 text-info" />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
                     <p className="font-medium">WebRTC / SIP</p>
                     <Badge
                       variant={sip.isRegistered ? 'default' : sip.error ? 'destructive' : 'outline'}
@@ -123,7 +121,7 @@ const Calls = () => {
                   </p>
                 </div>
                 {!sip.isRegistered && (
-                  <Button variant="outline" size="sm" className="gap-1 max-md:h-11" onClick={() => window.location.assign('/admin/voip-trunks')}>
+                  <Button variant="outline" size="sm" className="gap-1" onClick={() => window.location.assign('/admin/voip-trunks')}>
                     <ExternalLink className="h-3 w-3" />
                     Configurar
                   </Button>
@@ -131,28 +129,32 @@ const Calls = () => {
               </div>
 
               {/* Wavoip */}
-              <div className="flex flex-wrap items-center gap-3 p-3 rounded-lg border">
+              <div className="flex items-center gap-3 p-3 rounded-lg border">
                 <div className="p-2 rounded-lg bg-success/10">
                   <MessageCircle className="h-5 w-5 text-success" />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
                     <p className="font-medium">Wavoip</p>
                     <Badge variant="outline" className="text-xs">Pendente</Badge>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Chamadas de voz via WhatsApp — integração ainda não disponível
+                    Chamadas de voz via WhatsApp
                   </p>
                 </div>
+                <Button variant="outline" size="sm" className="gap-1">
+                  <ExternalLink className="h-3 w-3" />
+                  Configurar
+                </Button>
               </div>
 
               {/* SIP */}
-              <div className="flex flex-wrap items-center gap-3 p-3 rounded-lg border">
+              <div className="flex items-center gap-3 p-3 rounded-lg border">
                 <div className="p-2 rounded-lg bg-pending/10">
                   <Headphones className="h-5 w-5 text-pending" />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
                     <p className="font-medium">SIP Genérico</p>
                     <Badge variant="outline" className="text-xs">Pendente</Badge>
                   </div>
@@ -160,12 +162,7 @@ const Calls = () => {
                     Servidor SIP próprio ou operadora
                   </p>
                 </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="gap-1 max-md:h-11"
-                  onClick={() => navigate('/admin/voip-trunks')}
-                >
+                <Button variant="outline" size="sm" className="gap-1">
                   <ExternalLink className="h-3 w-3" />
                   Configurar
                 </Button>

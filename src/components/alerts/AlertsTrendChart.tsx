@@ -26,6 +26,13 @@ interface ChartDataPoint {
   total: number;
 }
 
+interface TypeChartDataPoint {
+  type: string;
+  typeLabel: string;
+  count: number;
+  fill: string;
+}
+
 export function AlertsTrendChart() {
   const [callAlerts, setCallAlerts] = useState<AlertData[]>([]);
   const [contactAlerts, setContactAlerts] = useState<AlertData[]>([]);
@@ -36,7 +43,6 @@ export function AlertsTrendChart() {
 
   useEffect(() => {
     fetchAlerts();
-    // Motivo: `fetchAlerts` e recriada a cada render; incluida no array o efeito buscaria em laco.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange]);
 

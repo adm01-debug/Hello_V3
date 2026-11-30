@@ -2,8 +2,6 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { validateBody } from '../_shared/validator.ts';
-import { GenerateSummaryBodySchema } from '../_shared/ai-body-schemas.ts';
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -12,7 +10,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -22,19 +20,17 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const rl = await checkRateLimitDB(getClientIp(req), 'generate-summary', user.id);
     if (!rl.allowed) {
-      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido', retryAfter: rl.retryAfter }), {
+      return new Response(JSON.stringify({ error: 'Limite excedido', retryAfter: rl.retryAfter }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json', 'Retry-After': String(rl.retryAfter ?? 60) }
       });
     }
 
-    const bodyParsed = await validateBody(req, GenerateSummaryBodySchema, cors, { endpoint: 'generate-summary' });
-    if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const body = bodyParsed.data!;
+    const body = await req.json();
     const callInfo = body?.callInfo;
 
     if (!callInfo?.transcripts || !Array.isArray(callInfo.transcripts) || callInfo.transcripts.length === 0) {
@@ -46,7 +42,7 @@ serve(async (req) => {
 
     const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
     if (!OPENROUTER_API_KEY) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço indisponível" }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: "Serviço indisponível" }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const transcriptText = callInfo.transcripts
@@ -71,8 +67,8 @@ serve(async (req) => {
     }, { retry: { retries: 2, baseDelayMs: 400 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } });
 
     if (!response.ok) {
-      if (response.status === 429) return new Response(JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido" }), { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço indisponível" }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+      if (response.status === 429) return new Response(JSON.stringify({ error: "Limite excedido" }), { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: "Serviço indisponível" }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const data = await response.json();
@@ -94,6 +90,6 @@ serve(async (req) => {
 
     return new Response(JSON.stringify(normalized), { headers: { ...cors, 'Content-Type': 'application/json' } });
   } catch {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "Erro interno" }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ error: "Erro interno" }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
   }
 });

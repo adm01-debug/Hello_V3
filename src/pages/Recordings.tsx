@@ -1,10 +1,12 @@
-import { Play, Pause, Download, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Calendar, Clock, Users, Trash2, FileText, ChevronDown } from 'lucide-react';
+import { Play, Pause, Download, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Calendar, Clock, Users, Trash2, FileText } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { SearchInput } from '@/components/ui/search-input';
 import { Slider } from '@/components/ui/slider';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+ import { format } from 'date-fns';
+ import { ptBR } from 'date-fns/locale';
  import { formatDuration } from '@/lib/utils';
 import { useRecordings } from '@/hooks/useRecordings';
 import { TranscriptionDialog } from '@/components/recordings/TranscriptionDialog';
@@ -24,7 +26,7 @@ export default function Recordings() {
   usePageTitle('Gravações');
 
   const {
-    recordings, allRecordingsCount, totalCount, hasMore, loadingMore, loadMore, loading, searchTerm, setSearchTerm,
+    recordings, allRecordingsCount, loading, searchTerm, setSearchTerm,
     playingId, isPlaying, currentTime, duration, volume, setVolume, isMuted, setIsMuted,
     transcribing, analyzingSentiment, transcriptionDialog, setTranscriptionDialog, currentTranscription,
     currentRecording, handlePlay, handleSeek, handleSkip, handleDownload, handleDelete, handleTranscribe, handleAnalyzeSentiment,
@@ -48,7 +50,7 @@ export default function Recordings() {
           <h1 className="text-3xl font-bold text-foreground">Gravações</h1>
           <p className="text-muted-foreground">Gerencie e reproduza gravações de chamadas</p>
         </div>
-        <Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} gravações</Badge>
+        <Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount} gravações</Badge>
       </div>
 
       {playingId && currentRecording && (
@@ -56,11 +58,11 @@ export default function Recordings() {
           <CardContent className="p-4">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <Button aria-label="Voltar 10 segundos" variant="ghost" size="icon" onClick={() => handleSkip(-10)}><SkipBack className="h-4 w-4" /></Button>
-                <Button aria-label={playingId === currentRecording?.id && isPlaying ? 'Pausar a gravação' : 'Reproduzir a gravação'} variant="default" size="icon" className="h-12 w-12" onClick={() => handlePlay(currentRecording)}>
+                <Button variant="ghost" size="icon" onClick={() => handleSkip(-10)}><SkipBack className="h-4 w-4" /></Button>
+                <Button variant="default" size="icon" className="h-12 w-12" onClick={() => handlePlay(currentRecording)}>
                   {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
                 </Button>
-                <Button aria-label="Avançar 10 segundos" variant="ghost" size="icon" onClick={() => handleSkip(10)}><SkipForward className="h-4 w-4" /></Button>
+                <Button variant="ghost" size="icon" onClick={() => handleSkip(10)}><SkipForward className="h-4 w-4" /></Button>
               </div>
               <div className="flex-1 space-y-1">
                 <div className="flex items-center justify-between text-sm text-muted-foreground">
@@ -71,7 +73,7 @@ export default function Recordings() {
                 <Slider value={[currentTime]} max={duration || 100} step={0.1} onValueChange={handleSeek} className="cursor-pointer" />
               </div>
               <div className="flex items-center gap-2">
-                <Button aria-label={isMuted ? 'Ativar o som' : 'Silenciar o som'} aria-pressed={isMuted} variant="ghost" size="icon" onClick={() => setIsMuted(!isMuted)}>{isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}</Button>
+                <Button variant="ghost" size="icon" onClick={() => setIsMuted(!isMuted)}>{isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}</Button>
                 <Slider value={[isMuted ? 0 : volume]} max={1} step={0.1} onValueChange={(v) => setVolume(v[0])} className="w-24" />
               </div>
             </div>
@@ -114,33 +116,20 @@ export default function Recordings() {
                     <TableCell>{recording.conference_id ? <Badge variant="outline" className="font-mono text-xs">{recording.conference_id.slice(0, 8)}...</Badge> : <span className="text-muted-foreground">-</span>}</TableCell>
                     <TableCell>
                       <div className="flex items-center justify-end gap-2">
-                        <Button aria-label={playingId === recording.id && isPlaying ? 'Pausar a gravação' : 'Reproduzir a gravação'} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={playingId === recording.id && isPlaying ? 'text-primary' : ''}>
+                        <Button variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={playingId === recording.id && isPlaying ? 'text-primary' : ''}>
                           {playingId === recording.id && isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                         </Button>
-                        <Button aria-label="Transcrever a gravação" variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id} title="Transcrever gravação">
+                        <Button variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id} title="Transcrever gravação">
                           {transcribing === recording.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
                         </Button>
-                        <Button aria-label="Baixar a gravação" variant="ghost" size="icon" onClick={() => handleDownload(recording)}><Download className="h-4 w-4" /></Button>
-                        <Button aria-label="Excluir a gravação" variant="ghost" size="icon" onClick={() => handleDelete(recording)} className="text-destructive hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => handleDownload(recording)}><Download className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => handleDelete(recording)} className="text-destructive hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
                       </div>
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          )}
-          {recordings.length > 0 && hasMore && (
-            <div className="flex flex-col items-center gap-2 pt-4">
-              <Button variant="outline" onClick={loadMore} disabled={loadingMore}>
-                {loadingMore ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : <ChevronDown className="mr-2 h-4 w-4" aria-hidden="true" />}
-                Carregar mais gravações
-              </Button>
-              <p className="text-xs text-muted-foreground">
-                {searchTerm
-                  ? 'A busca considera apenas as gravações já carregadas.'
-                  : `Mostrando ${allRecordingsCount}${totalCount ? ` de ${totalCount}` : ''} gravações, das mais recentes para as mais antigas.`}
-              </p>
-            </div>
           )}
         </CardContent>
       </Card>

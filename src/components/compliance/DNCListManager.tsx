@@ -9,11 +9,10 @@ import { safeFormatDate } from '@/lib/safe-date';
 import { DNCStats } from './dnc/DNCStats';
 import { AddDNCDialog } from './dnc/AddDNCDialog';
 import { ImportDNCDialog } from './dnc/ImportDNCDialog';
-import { ReconcileDNCDialog } from './dnc/ReconcileDNCDialog';
 import { DNCTable } from './dnc/DNCTable';
 
 export function DNCListManager() {
-  const { dncList, isLoadingDNC, addToDNC, removeFromDNC, updateDNC, isAddingToDNC, isUpdatingDNC, bulkImportDNC } = useDNCCompliance();
+  const { dncList, isLoadingDNC, addToDNC, removeFromDNC, isAddingToDNC, bulkImportDNC } = useDNCCompliance();
   const [searchTerm, setSearchTerm] = useState('');
 
   const filteredList = dncList.filter(item =>
@@ -57,10 +56,7 @@ export function DNCListManager() {
 
             <div className="flex gap-2">
               <ImportDNCDialog
-                onImport={(phones, reason) => bulkImportDNC(phones, reason, 'bulk_import')}
-              />
-              <ReconcileDNCDialog
-                onResend={(phones) => bulkImportDNC(phones, 'reconcile', 'reconcile')}
+                onImport={async (phones, reason) => { await bulkImportDNC(phones, reason, 'bulk_import'); }}
               />
               <Button variant="outline" size="sm" onClick={handleExport}>
                 <Download className="h-4 w-4 mr-2" />
@@ -85,13 +81,7 @@ export function DNCListManager() {
             />
           </div>
 
-          <DNCTable
-            items={filteredList}
-            isLoading={isLoadingDNC}
-            onRemove={removeFromDNC}
-            onUpdate={updateDNC}
-            isUpdating={isUpdatingDNC}
-          />
+          <DNCTable items={filteredList} isLoading={isLoadingDNC} onRemove={removeFromDNC} />
 
           {filteredList.length > 50 && (
             <p className="text-sm text-muted-foreground text-center mt-4">

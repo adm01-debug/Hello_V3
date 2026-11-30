@@ -2,6 +2,7 @@
  import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from 'web-vitals';
  import { supabase } from '@/integrations/supabase/client';
  import { useAuthContext } from '@/contexts/AuthContext';
+ import { logger } from '@/lib/logger';
  
  export function useTelemetry() {
    const { user } = useAuthContext();
@@ -31,8 +32,6 @@
            console.warn('[Telemetry] Failed to send metric:', error.message);
          }
        } catch (err) {
-         // Este catch so pega excecao sincrona (o builder resolve com { error }).
-         // Telemetria e acessoria: nao pode quebrar a pagina do usuario.
          console.error('[Telemetry] Error:', err);
        }
      };

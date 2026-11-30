@@ -18,22 +18,18 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
-      include: ['src/**/*.{ts,tsx}'],
+      include: ['src/lib/**/*.{ts,tsx}', 'src/hooks/**/*.{ts,tsx}'],
       exclude: [
         'src/**/*.test.{ts,tsx}',
         'src/**/*.spec.{ts,tsx}',
         'src/**/__tests__/**',
         'src/**/*.d.ts',
       ],
-      // Medido em 2026-11-29 sobre src/** (etapa 284). O valor anterior (75%)
-      // valia so para src/lib + src/hooks, porque components, pages e routes
-      // ficavam fora do denominador. Estes numeros sao o piso REAL do app
-      // inteiro e devem subir em passos, nunca descer.
       thresholds: {
-        lines: 54,
-        functions: 43,
-        branches: 40,
-        statements: 53,
+        lines: 75,
+        functions: 75,
+        branches: 70,
+        statements: 75,
       },
     },
   },

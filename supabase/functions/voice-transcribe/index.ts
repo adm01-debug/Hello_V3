@@ -1,7 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
 
 
 serve(async (req) => {
@@ -13,7 +12,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -27,7 +26,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -36,7 +35,7 @@ serve(async (req) => {
     const ELEVENLABS_API_KEY = Deno.env.get('ELEVENLABS_API_KEY');
     if (!ELEVENLABS_API_KEY) {
       console.error('ELEVENLABS_API_KEY not configured');
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço não configurado' }), {
+      return new Response(JSON.stringify({ error: 'Serviço não configurado' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -46,7 +45,7 @@ serve(async (req) => {
     const audioFile = formData.get('audio') as File;
 
     if (!audioFile) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Arquivo de áudio é obrigatório' }), {
+      return new Response(JSON.stringify({ error: 'Arquivo de áudio é obrigatório' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -61,15 +60,15 @@ serve(async (req) => {
     apiFormData.append('diarize', 'true');
     apiFormData.append('tag_audio_events', 'false');
 
-    const response = await fetchComPrazo('https://api.elevenlabs.io/v1/speech-to-text', {
+    const response = await fetch('https://api.elevenlabs.io/v1/speech-to-text', {
       method: 'POST',
       headers: { 'xi-api-key': ELEVENLABS_API_KEY },
       body: apiFormData,
-    }, 60_000);
+    });
 
     if (!response.ok) {
       console.error('ElevenLabs API error:', response.status);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Erro no serviço de transcrição' }), {
+      return new Response(JSON.stringify({ error: 'Erro no serviço de transcrição' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -125,7 +124,7 @@ serve(async (req) => {
     });
   } catch (error) {
     console.error('Transcription error:', error);
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }), {
+    return new Response(JSON.stringify({ error: 'Erro interno' }), {
       status: 500,
       headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
     });

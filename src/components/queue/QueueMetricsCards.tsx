@@ -1,4 +1,4 @@
-import { Phone, Pause, Clock, PhoneOff, TrendingUp, TrendingDown, Gauge, CheckCircle, Users } from 'lucide-react';
+import { Phone, Pause, Clock, PhoneOff, TrendingUp, TrendingDown, Gauge, CheckCircle, Users, Activity } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -24,7 +24,7 @@ export function QueueMetricsCards({ metrics, formatTime }: Props) {
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-4">
         <Card className="glass">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">

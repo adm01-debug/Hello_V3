@@ -1,37 +1,24 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validateBody } from "../_shared/validator.ts";
-import { ScoreCallBodySchema } from "../_shared/ai-body-schemas.ts";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-request-id, x-correlation-id, x-trace-id, x-trace-operation",
+};
+
+interface Body { callSessionId: string; templateId: string }
 
 Deno.serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
-
-function json(b: unknown, status = 200) {
-  return new Response(JSON.stringify(b), {
-    status, headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
-}
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) return json({ error: "Missing auth" }, 401);
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
 
-    // Valida o JWT de fato. Checar so a presenca do header permitia que
-    // qualquer string passasse e a funcao operasse com service_role,
-    // expondo dados que a RLS esconderia.
-    const { data: authData, error: authError } = await createClient(supabaseUrl, serviceKey)
-      .auth.getUser(authHeader.replace("Bearer ", ""));
-    if (authError || !authData?.user) return json({ error: "Unauthorized" }, 401);
-
-    const supabase = createClient(supabaseUrl, serviceKey);
-
-    const bodyParsed = await validateBody(req, ScoreCallBodySchema, corsHeaders, { endpoint: 'score-call' });
-    if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const { callSessionId, templateId } = bodyParsed.data!;
+    const { callSessionId, templateId } = (await req.json()) as Body;
     if (!callSessionId || !templateId) return json({ error: "callSessionId and templateId required" }, 400);
 
     const { data: session } = await supabase
@@ -89,7 +76,11 @@ Responda em JSON: {"responses":[{"criterion_id":"<id>","score":<num>,"comment":"
     const validIds = new Set(criteria.map((c) => c.id));
     const validResponses = responses.filter((r) => validIds.has(r.criterion_id));
 
-    const { total, max } = computeWeightedTotal(validResponses, criteria);
+    const total = validResponses.reduce((s, r) => {
+      const crit = criteria.find((c) => c.id === r.criterion_id)!;
+      return s + Number(r.score) * Number(crit.weight); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
+    }, 0);
+    const max = criteria.reduce((s, c) => s + c.max_score * Number(c.weight), 0); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
 
     const { data: scorecard, error: scErr } = await supabase
       .from("call_scorecards").insert({
@@ -105,7 +96,7 @@ Responda em JSON: {"responses":[{"criterion_id":"<id>","score":<num>,"comment":"
     if (scErr) return json({ error: scErr.message }, 500);
 
     if (validResponses.length) {
-      const { error: responsesErr } = await supabase.from("scorecard_responses").insert(
+      await supabase.from("scorecard_responses").insert(
         validResponses.map((r) => ({
           scorecard_id: scorecard.id,
           criterion_id: r.criterion_id,
@@ -113,10 +104,6 @@ Responda em JSON: {"responses":[{"criterion_id":"<id>","score":<num>,"comment":"
           comment: r.comment ?? null,
         })),
       );
-      if (responsesErr) {
-        console.error('score-call: falha ao gravar respostas do scorecard', responsesErr);
-        return json({ error: responsesErr.message }, 500);
-      }
     }
 
     return json({ scorecard, responses: validResponses });
@@ -126,23 +113,8 @@ Responda em JSON: {"responses":[{"criterion_id":"<id>","score":<num>,"comment":"
   }
 });
 
-/**
- * Soma ponderada das respostas do scorecard, limitando a nota de cada resposta
- * ao max_score do critério — a IA pode devolver nota acima do máximo (A-029).
- * Mesma regra de clamp de auto-scorecard/index.ts.
- */
-export function computeWeightedTotal(
-  responses: Array<{ criterion_id: string; score: number }>,
-  criteria: Array<{ id: string; max_score: number; weight: number }>,
-): { total: number; max: number } {
-  const byId = new Map(criteria.map((c) => [c.id, c]));
-  let total = 0;
-  for (const r of responses) {
-    const crit = byId.get(r.criterion_id);
-    if (!crit) continue;
-    const clamped = Math.max(0, Math.min(Number(crit.max_score), Number(r.score) || 0)); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-    total += clamped * Number(crit.weight); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-  }
-  const max = criteria.reduce((s, c) => s + Number(c.max_score) * Number(c.weight), 0); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-  return { total, max };
+function json(b: unknown, status = 200) {
+  return new Response(JSON.stringify(b), {
+    status, headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
 }

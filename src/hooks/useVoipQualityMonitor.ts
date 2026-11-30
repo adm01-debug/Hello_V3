@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
-import { classifyMos } from '@/lib/metrics/mos';
 
 const log = logger.create('VoipQuality');
 
@@ -50,7 +49,11 @@ function calculateMos(rttMs: number, jitterMs: number, lossPct: number): number 
 }
 
 function labelFromMos(mos: number | null): QualityLabel {
-  return classifyMos(mos);
+  if (mos == null) return 'unknown';
+  if (mos >= 4.3) return 'excellent';
+  if (mos >= 4.0) return 'good';
+  if (mos >= 3.6) return 'fair';
+  return 'poor';
 }
 
 export function useVoipQualityMonitor(
@@ -173,13 +176,9 @@ export function useVoipQualityMonitor(
         quality_label: labelFromMos(mosAvg),
         raw_samples: s.slice(-30) as unknown as Record<string, unknown>[],
       };
-      const { error: metricsError } = await supabase.from('call_quality_metrics').insert(payload as never);
-      // Métrica de qualidade pode ser perdida sem interromper a chamada.
-      if (metricsError) log.error('Failed to persist quality metrics', metricsError);
-      else log.info('Quality metrics persisted', { samples: s.length, mosAvg });
+      await supabase.from('call_quality_metrics').insert(payload as never);
+      log.info('Quality metrics persisted', { samples: s.length, mosAvg });
     } catch (err) {
-      // Mesmo caso do insert acima: metrica de qualidade pode ser perdida
-      // sem interromper a chamada em andamento.
       log.error('Failed to persist quality metrics', err);
     }
   }, [options.persistOnEnd, options.callSessionId, options.agentName, options.channel]);

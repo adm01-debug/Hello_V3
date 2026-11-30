@@ -1,8 +1,10 @@
-import { Activity, RefreshCw, CheckCircle, AlertTriangle, AlertCircle, Target, Settings, Zap, History } from 'lucide-react';
+import { Activity, Users, Clock, PhoneOff, TrendingUp, TrendingDown, RefreshCw, Phone, Pause, CheckCircle, AlertTriangle, AlertCircle, Gauge, Target, Settings, Zap, History } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
 import { format } from 'date-fns';
 import { DashboardGoalsSettings } from '@/components/dashboard/DashboardGoalsSettings';
 import { GoalViolationsHistory } from '@/components/dashboard/GoalViolationsHistory';
@@ -11,7 +13,6 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { QueueMetricsCards } from '@/components/queue/QueueMetricsCards';
 import { QueueGoalsTab } from '@/components/queue/QueueGoalsTab';
 import { QueueRealtimeCharts } from '@/components/queue/QueueRealtimeCharts';
-import { EmptyErrorState } from '@/components/ui/empty-state';
 
 const QueueMetricsDashboard = () => {
   usePageTitle('Métricas de Fila');
@@ -35,12 +36,12 @@ const QueueMetricsDashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Dashboard de Métricas</h1>
           <p className="text-muted-foreground mt-1">Monitoramento em tempo real da fila</p>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex items-center gap-4">
           <div className="text-sm text-muted-foreground">Última atualização: {format(q.lastUpdate, 'HH:mm:ss')}</div>
           <Button onClick={q.runGoalsCheck} disabled={q.checkingGoals} size="sm" variant="outline">
             <Zap className={`h-4 w-4 mr-2 ${q.checkingGoals ? 'animate-pulse' : ''}`} />Verificar Metas
@@ -51,21 +52,8 @@ const QueueMetricsDashboard = () => {
         </div>
       </div>
 
-      {q.error && (
-        <EmptyErrorState
-          title="Não foi possível carregar as métricas"
-          description={q.error}
-          hint={
-            q.hasLoaded
-              ? `Os números abaixo são da última leitura bem-sucedida (${format(q.lastUpdate, 'HH:mm:ss')}) e não foram atualizados desde então.`
-              : 'Nenhuma leitura bem-sucedida até agora — por isso nenhum número é exibido aqui, nem zero.'
-          }
-          onRetry={q.fetchMetrics}
-        />
-      )}
-
       <Tabs value={q.activeTab} onValueChange={q.setActiveTab}>
-        <TabsList className="w-full justify-start overflow-x-auto">
+        <TabsList>
           <TabsTrigger value="dashboard" className="flex items-center gap-2"><Activity className="h-4 w-4" />Dashboard</TabsTrigger>
           <TabsTrigger value="goals" className="flex items-center gap-2">
             <Target className="h-4 w-4" />Metas
@@ -101,12 +89,8 @@ const QueueMetricsDashboard = () => {
               </CardContent>
             </Card>
           )}
-          {q.hasLoaded && (
-            <>
-              <QueueMetricsCards metrics={q.metrics} formatTime={q.formatTime} />
-              <QueueRealtimeCharts realtimeData={q.realtimeData} metrics={q.metrics} />
-            </>
-          )}
+          <QueueMetricsCards metrics={q.metrics} formatTime={q.formatTime} />
+          <QueueRealtimeCharts realtimeData={q.realtimeData} metrics={q.metrics} />
         </TabsContent>
 
         <TabsContent value="goals" className="space-y-6">

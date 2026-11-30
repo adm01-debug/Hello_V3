@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { format, subDays, startOfDay, endOfDay } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import { logger } from '@/lib/logger';
 import { safeFormatDate, safeFormatDatePtBR } from "@/lib/safe-date";
 import { safeParseInt } from '@/lib/safe-number';
@@ -81,7 +82,6 @@ export function useGoalViolations() {
 
   useEffect(() => {
     fetchViolations();
-    // Motivo: `fetchViolations` e recriada a cada render; `dateRange` ja cobre a mudanca real.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange]);
 
@@ -89,7 +89,6 @@ export function useGoalViolations() {
     const channel = supabase.channel('goal-violations')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'goal_violations' }, () => fetchViolations())
       .subscribe();
-    // Motivo: assinatura de canal realtime; refazer o efeito a cada render derrubaria a subscription.
     return () => { supabase.removeChannel(channel); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange]);

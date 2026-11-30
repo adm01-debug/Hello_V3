@@ -5,8 +5,7 @@
 // JWT obrigatório, CORS centralizado, validação via _shared/validate.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf } from '../_shared/validator.ts';
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { validate, oneOf } from '../_shared/validate.ts';
 
 const PERIOD_DAYS: Record<string, number> = { day: 1, week: 7, month: 30 };
 const CONCURRENT_CAP = 3;
@@ -44,45 +43,31 @@ function slaPct(rows: QualityRow[]): number | null {
 }
 
 export interface HealthBreakdown {
-  sla_score: number | null;   // 0-100
-  mos_score: number | null;   // 0-100 (MOS 1-5 → normalizado)
-  alerts_score: number | null; // 0-100 (penalty por alertas não-reconhecidos)
-  capacity_score: number | null; // 0-100 (penalty por exceder cap)
+  sla_score: number;        // 0-100
+  mos_score: number;        // 0-100 (MOS 1-5 → normalizado)
+  alerts_score: number;     // 0-100 (penalty por alertas não-reconhecidos)
+  capacity_score: number;   // 0-100 (penalty por exceder cap)
 }
 
-/**
- * Calcula o score ponderado SÓ sobre as dimensões que têm amostra.
- * Cobertura < 2 => score null (sem medição suficiente). null propaga.
- */
-export function computeHealthScore(b: HealthBreakdown): number | null {
-  const dims: Array<[number | null, number]> = [
-    [b.sla_score, 0.4],
-    [b.mos_score, 0.3],
-    [b.alerts_score, 0.2],
-    [b.capacity_score, 0.1],
-  ];
-  const measured = dims.filter(([v]) => v !== null) as Array<[number, number]>;
-  if (measured.length < 2) return null;
-  const weightSum = measured.reduce((s, [, w]) => s + w, 0);
-  const score = measured.reduce((s, [v, w]) => s + v * w, 0) / weightSum;
+export function computeHealthScore(b: HealthBreakdown): number {
+  const score = 0.4 * b.sla_score + 0.3 * b.mos_score + 0.2 * b.alerts_score + 0.1 * b.capacity_score;
   return Math.round(Math.max(0, Math.min(100, score)));
 }
 
-export function normalizeMos(mosAvg: number | null): number | null {
-  if (mosAvg === null) return null; // sem dado => sem medição
+export function normalizeMos(mosAvg: number | null): number {
+  if (mosAvg === null) return 75; // neutro quando sem dados
   // MOS 1-5 → 0-100, com MOS=4 valendo 80
   return Math.round(Math.max(0, Math.min(100, ((mosAvg - 1) / 4) * 100)));
 }
 
-export function normalizeAlerts(unackCount: number, totalCalls: number): number | null {
-  if (totalCalls === 0) return null; // sem chamadas => sem medição
+export function normalizeAlerts(unackCount: number, totalCalls: number): number {
+  if (totalCalls === 0) return 100;
   const ratio = unackCount / Math.max(totalCalls, 1);
   // 0% alertas = 100, 10%+ = 0
   return Math.round(Math.max(0, Math.min(100, 100 - ratio * 1000)));
 }
 
-export function normalizeCapacity(peakConcurrent: number, hasSessions: boolean): number | null {
-  if (!hasSessions) return null; // sem sessões => sem medição
+export function normalizeCapacity(peakConcurrent: number): number {
   if (peakConcurrent <= CONCURRENT_CAP * 0.6) return 100;
   if (peakConcurrent >= CONCURRENT_CAP) return 30;
   // linear entre 60% e 100% do cap
@@ -141,7 +126,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -151,14 +136,14 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const url = new URL(req.url);
     const params = { period: url.searchParams.get('period') ?? 'week' };
     const validation = validate(params, { period: oneOf('day', 'week', 'month') } as never);
     if (!validation.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
     }
 
     const period = params.period as 'day' | 'week' | 'month';
@@ -179,7 +164,7 @@ Deno.serve(async (req) => {
         .gte('started_at', since).limit(2000),
     ]);
 
-    if (qualityRes.error) return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: qualityRes.error.message, requestId }), { status: 500, headers });
+    if (qualityRes.error) return new Response(JSON.stringify({ error: qualityRes.error.message, requestId }), { status: 500, headers });
 
     const allQuality = (qualityRes.data ?? []) as QualityRow[];
     const current = allQuality.filter(r => r.created_at >= since);
@@ -193,25 +178,19 @@ Deno.serve(async (req) => {
     const currentMos = avg(current.map(r => r.mos_avg).filter((v): v is number => v !== null));
     const unackAlerts = alerts.filter(a => !a.acknowledged_at).length;
     const peak = computePeakConcurrent(sessions);
-    const hasSessions = sessions.length > 0;
 
-    // Sem fallback otimista: dimensão sem amostra é null, e null propaga.
     const breakdown: HealthBreakdown = {
-      sla_score: currentSla,
+      sla_score: currentSla ?? 75,
       mos_score: normalizeMos(currentMos),
       alerts_score: normalizeAlerts(unackAlerts, current.length),
-      capacity_score: normalizeCapacity(peak, hasSessions),
+      capacity_score: normalizeCapacity(peak),
     };
     const healthScore = computeHealthScore(breakdown);
-    const measuredDims = [breakdown.sla_score, breakdown.mos_score, breakdown.alerts_score, breakdown.capacity_score]
-      .filter((v) => v !== null).length;
 
     return new Response(JSON.stringify({
       period,
       since,
       health_score: healthScore,
-      label: healthScore === null ? 'sem medição suficiente' : undefined,
-      coverage: measuredDims,
       breakdown,
       sla: {
         current_pct: currentSla,
@@ -233,6 +212,7 @@ Deno.serve(async (req) => {
       requestId,
     }), { status: 200, headers });
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), headers, { fn: 'voip-executive-summary' });
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    return new Response(JSON.stringify({ error: message, requestId }), { status: 500, headers });
   }
 });

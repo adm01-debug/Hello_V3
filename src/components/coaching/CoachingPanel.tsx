@@ -13,14 +13,14 @@ import {
   RefreshCw,
   Lightbulb
 } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useCoaching } from '@/hooks/useCoaching';
+import { useCoaching, CoachingRecommendation } from '@/hooks/useCoaching';
 import { useAgentStatus } from '@/hooks/useAgentStatus';
 import { useAuditLog } from '@/hooks/useAuditLog';
 import { cn } from '@/lib/utils';
@@ -66,7 +66,6 @@ export function CoachingPanel() {
     if (currentAgent?.id && !selectedAgentId) {
       setSelectedAgentId(currentAgent.id);
     }
-    // Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAgent]);
 
@@ -87,7 +86,6 @@ export function CoachingPanel() {
         logCoachingAccess(rec.id, agents.find(a => a.id === selectedAgentId)?.name);
       });
     }
-    // Motivo: `recommendations`, `agents` e `logCoachingAccess` tem identidade nova a cada render; incluidos, o log de auditoria se repetiria em laco.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recommendations.length, selectedAgentId]);
 

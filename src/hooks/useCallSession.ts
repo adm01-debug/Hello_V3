@@ -1,8 +1,6 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
-import * as pendingCallWrites from '@/lib/pendingCallWrites';
-import type { EndedCallStatus } from '@/lib/pendingCallWrites';
 
 const log = logger.create('CallSession');
 
@@ -69,9 +67,6 @@ export function useCallSession() {
     if (!currentSession || pendingTranscriptsRef.current.length === 0) return;
     const transcriptsToSave = [...pendingTranscriptsRef.current];
     pendingTranscriptsRef.current = [];
-    // Empilha em allTranscriptsRef ANTES do insert para que runPostCallIntelligence
-    // sempre tenha acesso a todos os dados mesmo se o flush falhar (E063)
-    allTranscriptsRef.current.push(...transcriptsToSave);
     try {
       const { error } = await supabase.from('call_transcriptions').insert(
         transcriptsToSave.map((t) => ({
@@ -80,9 +75,9 @@ export function useCallSession() {
         }))
       );
       if (error) throw error;
+      allTranscriptsRef.current.push(...transcriptsToSave);
       log.info(`Saved ${transcriptsToSave.length} transcripts`);
     } catch (error) {
-      // Nada e perdido: os trechos voltam para a fila e sao reenviados (E072).
       log.error('Error saving transcripts', error);
       pendingTranscriptsRef.current = [...transcriptsToSave, ...pendingTranscriptsRef.current];
     }
@@ -135,16 +130,12 @@ export function useCallSession() {
 
     // Populate searchable transcripts (trigger keeps tsvector updated).
     try {
-      // O builder do Postgrest resolve com `{ error }` — await sozinho não lança em
-      // erro de banco, então o catch abaixo só pegaria falha de rede.
-      const { error } = await supabase.from('call_transcripts_searchable').upsert({
+      await supabase.from('call_transcripts_searchable').upsert({
         call_session_id: sessionId,
         full_text: fullText,
         agent_name: agentName ?? null,
         duration_seconds: durationSeconds,
       }, { onConflict: 'call_session_id' });
-      // Índice de busca pode degradar sem interromper a chamada.
-      if (error) log.error('Failed to populate searchable transcripts', error);
     } catch (e) {
       log.error('Failed to populate searchable transcripts', e);
     }
@@ -176,14 +167,13 @@ export function useCallSession() {
   const endSession = useCallback(async (durationSeconds: number, summary?: {
     summary: string; mainTopics: string[]; overallSentiment: string;
     customerSatisfaction: number; agentPerformance: number; nextSteps: string[];
-  }, finalStatus: EndedCallStatus = 'completed'): Promise<{ ok: boolean; reason?: string }> => {
-    if (!currentSession) return { ok: false, reason: 'sem sessão ativa' };
+  }) => {
+    if (!currentSession) return;
     setIsSaving(true);
-    let result: { ok: boolean; reason?: string } = { ok: false };
     try {
       await Promise.all([saveTranscripts(), saveAnalyses()]);
       const { error: sessionError } = await supabase.from('call_sessions')
-        .update({ ended_at: new Date().toISOString(), duration_seconds: durationSeconds, status: finalStatus })
+        .update({ ended_at: new Date().toISOString(), duration_seconds: durationSeconds, status: 'completed' })
         .eq('id', currentSession.id);
       if (sessionError) throw sessionError;
 
@@ -200,50 +190,15 @@ export function useCallSession() {
       await runPostCallIntelligence(currentSession.id, currentSession.agentName, durationSeconds);
 
       log.info('Call session ended', { sessionId: currentSession.id });
-      result = { ok: true };
     } catch (error) {
       log.error('Error ending call session', error);
-      // E072: enfileira para retentativa na próxima carga ou quando a conexão voltar
-      pendingCallWrites.enqueue({ sessionId: currentSession.id, durationSeconds, status: finalStatus });
-      result = { ok: false, reason: (error as Error).message };
     } finally {
-      // Limpeza do estado sempre acontece — independente de sucesso ou falha (E071)
       setIsSaving(false);
       setCurrentSession(null);
       allTranscriptsRef.current = [];
       if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
     }
-    return result;
   }, [currentSession, saveTranscripts, saveAnalyses, runPostCallIntelligence]);
-
-  // E072: retenta gravações que falharam (ao montar e quando a conexão voltar)
-  const retryPending = useCallback(async () => {
-    if (pendingCallWrites.count() === 0) return;
-    if (!navigator.onLine) return;
-    let item = pendingCallWrites.dequeue();
-    while (item) {
-      log.info('Retentando encerramento pendente', { sessionId: item.sessionId });
-      try {
-        const { error } = await supabase.from('call_sessions')
-          .update({ status: item.status ?? 'completed', duration_seconds: item.durationSeconds })
-          .eq('id', item.sessionId)
-          .is('ended_at', null);
-        if (error) throw error;
-        log.info('Encerramento pendente salvo', { sessionId: item.sessionId });
-      } catch (e) {
-        log.error('Falha ao retentar encerramento pendente', e);
-        pendingCallWrites.enqueue({ sessionId: item.sessionId, durationSeconds: item.durationSeconds });
-        break;
-      }
-      item = pendingCallWrites.dequeue();
-    }
-  }, []);
-
-  useEffect(() => {
-    void retryPending();
-    window.addEventListener('online', retryPending);
-    return () => window.removeEventListener('online', retryPending);
-  }, [retryPending]);
 
   return { currentSession, isSaving, startSession, endSession, addTranscript, addAnalysis };
 }

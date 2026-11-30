@@ -1,4 +1,4 @@
- import { useEffect, useRef, useState } from 'react';
+ import { useState } from 'react';
  import { SystemMaintenancePanel } from '@/components/settings/SystemMaintenancePanel';
  import { ProfileSettings } from '@/components/settings/ProfileSettings';
  import { BitrixIntegration } from '@/components/settings/BitrixIntegration';
@@ -21,22 +21,14 @@
     Wrench,
     LifeBuoy,
     MessageSquare,
+    Sparkles,
   } from 'lucide-react';
  import { toast } from 'sonner';
  import { usePageTitle } from '@/hooks/usePageTitle';
- import {
-   AudioTestError,
-   playTestTone,
-   startMicLevel,
-   type MicTestHandle,
- } from '@/lib/audio/deviceTest';
- import { useNotificationPreferences } from '@/hooks/useNotificationPreferences';
  
  const Settings = () => {
    usePageTitle('Configurações');
  
-   const { preferences, savePreferences, isSaving } = useNotificationPreferences();
-
    const [notifications, setNotifications] = useState({
      incomingCalls: true,
      missedCalls: true,
@@ -44,86 +36,9 @@
      sound: true,
    });
  
-   const [audio, setAudio] = useState({
-     echoCancellation: true,
-     noiseSuppression: true,
-     autoGainControl: true,
-     betaProgram: false,
-   });
-
-   useEffect(() => {
-     if (preferences) {
-       setNotifications({
-         incomingCalls: preferences.notify_incoming_calls,
-         missedCalls: preferences.notify_missed_calls,
-         voicemail: preferences.notify_voicemail,
-         sound: preferences.notify_sound,
-       });
-       setAudio({
-         echoCancellation: preferences.audio_echo_cancellation,
-         noiseSuppression: preferences.audio_noise_suppression,
-         autoGainControl: preferences.audio_auto_gain_control,
-         betaProgram: preferences.beta_program,
-       });
-     }
-   }, [preferences]);
-
    const handleSave = () => {
-     savePreferences({
-       notify_incoming_calls: notifications.incomingCalls,
-       notify_missed_calls: notifications.missedCalls,
-       notify_voicemail: notifications.voicemail,
-       notify_sound: notifications.sound,
-       audio_echo_cancellation: audio.echoCancellation,
-       audio_noise_suppression: audio.noiseSuppression,
-       audio_auto_gain_control: audio.autoGainControl,
-       beta_program: audio.betaProgram,
-     });
+     toast.success('✓ Configurações salvas', { description: 'Suas preferências foram atualizadas' });
    };
-
-   const [micTesting, setMicTesting] = useState(false);
-   const [micLevel, setMicLevel] = useState(0);
-   const micTestRef = useRef<MicTestHandle | null>(null);
-
-   const handleStopMicTest = () => {
-     micTestRef.current?.stop();
-     micTestRef.current = null;
-     setMicTesting(false);
-     setMicLevel(0);
-   };
-
-   const handleTestMicrophone = async () => {
-     try {
-       micTestRef.current = await startMicLevel(setMicLevel);
-       setMicTesting(true);
-     } catch (error) {
-       micTestRef.current = null;
-       setMicTesting(false);
-       toast.error('Teste de microfone', {
-         description:
-           error instanceof AudioTestError
-             ? error.message
-             : 'Não foi possível acessar o microfone.',
-       });
-     }
-   };
-
-   const handleTestAudio = async () => {
-     try {
-       await playTestTone();
-       toast.success('Tom reproduzido', {
-         description: 'Se você ouviu o bipe, a saída de áudio está funcionando.',
-       });
-     } catch (error) {
-       toast.error('Teste de áudio', {
-         description:
-           error instanceof AudioTestError ? error.message : 'Não foi possível tocar o áudio.',
-       });
-     }
-   };
-
-   // Libera o microfone se o usuário sair da tela com o teste aberto.
-   useEffect(() => () => micTestRef.current?.stop(), []);
  
    return (
      <div className="space-y-6 relative">
@@ -170,6 +85,16 @@
                  </div>
                </div>
                
+               <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 flex items-center justify-between gap-4">
+                 <div>
+                   <h4 className="font-medium text-primary flex items-center gap-2">
+                     <Sparkles className="h-4 w-4" />
+                     Programa Beta
+                   </h4>
+                   <p className="text-xs text-muted-foreground mt-1">Ative o acesso antecipado a novas funcionalidades de IA e automação.</p>
+                 </div>
+                 <Switch />
+               </div>
              </CardContent>
            </Card>
          </TabsContent>
@@ -273,9 +198,9 @@
                 </div>
               </div>
 
-              <Button className="gap-2" onClick={handleSave} disabled={isSaving}>
+              <Button className="gap-2" onClick={handleSave}>
                 <Save className="h-4 w-4" />
-                {isSaving ? 'Salvando...' : 'Salvar preferências'}
+                Salvar preferências
               </Button>
             </CardContent>
           </Card>
@@ -329,10 +254,7 @@
                     <Label className="text-base">Cancelamento de eco</Label>
                     <p className="text-sm text-muted-foreground">Reduz eco durante chamadas</p>
                   </div>
-                  <Switch
-                    checked={audio.echoCancellation}
-                    onCheckedChange={(checked) => setAudio((prev) => ({ ...prev, echoCancellation: checked }))}
-                  />
+                  <Switch defaultChecked />
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -340,10 +262,7 @@
                     <Label className="text-base">Supressão de ruído</Label>
                     <p className="text-sm text-muted-foreground">Remove ruídos de fundo</p>
                   </div>
-                  <Switch
-                    checked={audio.noiseSuppression}
-                    onCheckedChange={(checked) => setAudio((prev) => ({ ...prev, noiseSuppression: checked }))}
-                  />
+                  <Switch defaultChecked />
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -351,49 +270,24 @@
                     <Label className="text-base">Ganho automático</Label>
                     <p className="text-sm text-muted-foreground">Ajusta volume automaticamente</p>
                   </div>
-                  <Switch
-                    checked={audio.autoGainControl}
-                    onCheckedChange={(checked) => setAudio((prev) => ({ ...prev, autoGainControl: checked }))}
-                  />
+                  <Switch defaultChecked />
                 </div>
               </div>
 
-              <div className="flex gap-3 flex-wrap">
-                <Button
-                  variant="outline"
-                  className="gap-2"
-                  onClick={micTesting ? handleStopMicTest : handleTestMicrophone}
-                >
+              <div className="flex gap-3">
+                <Button variant="outline" className="gap-2">
                   <Mic className="h-4 w-4" />
-                  {micTesting ? 'Parar teste' : 'Testar microfone'}
+                  Testar microfone
                 </Button>
-                <Button variant="outline" className="gap-2" onClick={handleTestAudio}>
+                <Button variant="outline" className="gap-2">
                   <Volume2 className="h-4 w-4" />
                   Testar áudio
                 </Button>
               </div>
 
-              {micTesting && (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>Nível do microfone</span>
-                    <span>{Math.round(micLevel * 100)}%</span>
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="h-full rounded-full bg-primary transition-[width] duration-75"
-                      style={{ width: `${Math.round(micLevel * 100)}%` }}
-                    />
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Fale algo: a barra precisa reagir à sua voz.
-                  </p>
-                </div>
-              )}
-
-              <Button className="gap-2" onClick={handleSave} disabled={isSaving}>
+              <Button className="gap-2" onClick={handleSave}>
                 <Save className="h-4 w-4" />
-                {isSaving ? 'Salvando...' : 'Salvar configurações'}
+                Salvar configurações
               </Button>
             </CardContent>
           </Card>

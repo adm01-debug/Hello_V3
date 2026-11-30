@@ -1,8 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, optional, boolean } from '../_shared/validator.ts';
-import { clientIpFromHeaders } from "../_shared/client-ip.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { validate, string, oneOf, optional, boolean } from '../_shared/validate.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -11,7 +9,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Missing auth' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'Missing auth' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const supabase = createClient(
@@ -22,7 +20,7 @@ Deno.serve(async (req) => {
 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const body = await req.json();
@@ -37,25 +35,23 @@ Deno.serve(async (req) => {
     });
 
     if (!result.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Validation failed', details: result.errors }), {
+      return new Response(JSON.stringify({ error: 'Validation failed', details: result.errors }), {
         status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
     const data = result.data;
-    const ipAddress = clientIpFromHeaders(req.headers);
+    const ipAddress = req.headers.get('x-forwarded-for')?.split(',')[0] ?? null;
     const userAgent = req.headers.get('user-agent') ?? null;
 
     const { data: profile } = await supabase
       .from('user_profiles')
-      .select('email')
+      .select('email, role')
       .eq('id', user.id)
-      .maybeSingle();
+      .single();
 
-    const { data: isAdmin } = await supabase.rpc('is_admin_user', { _user_id: user.id });
-
-    if (!isAdmin || !profile) {
-      return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Forbidden' }), { status: 403, headers: { ...cors, 'Content-Type': 'application/json' } });
+    if (!profile || !['admin', 'supervisor'].includes(profile.role)) {
+      return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const granted = data.granted ?? true;
@@ -81,23 +77,22 @@ Deno.serve(async (req) => {
       .single();
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: error.message }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    // Best-effort: o consentimento ja esta gravado; negar o direito do titular
-    // porque a trilha falhou seria pior que a lacuna de auditoria (que fica no log).
-    const { error: auditError } = await supabase.rpc('log_audit_event', {
+    await supabase.rpc('log_audit_event', {
       p_action: granted ? 'consent_granted' : 'consent_revoked',
       p_resource_type: 'consent_record',
       p_resource_id: inserted.id,
       p_details: { channel: data.channel, consent_type: data.consent_type, contact_id: data.contact_id },
     });
-    if (auditError) console.error('record-consent: falha ao auditar consentimento', auditError);
 
     return new Response(JSON.stringify({ success: true, record: inserted }), {
       status: 200, headers: { ...cors, 'Content-Type': 'application/json' },
     });
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), cors, { fn: 'record-consent' });
+    return new Response(JSON.stringify({ error: err instanceof Error ? err.message : String(err) }), {
+      status: 500, headers: { ...cors, 'Content-Type': 'application/json' },
+    });
   }
 });

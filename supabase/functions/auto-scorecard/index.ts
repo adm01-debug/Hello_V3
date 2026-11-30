@@ -1,19 +1,7 @@
 // Auto-Scorecard — Gera scorecard automático via IA para chamadas com resumo
 // Invocado por trigger em call_summaries (pg_net) ou manualmente.
-import { buildCorsHeaders } from "../_shared/cors.ts";
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
-import { requireUser, requireCronToken } from "../_shared/auth.ts";
-
-/**
- * Chamador aceito: trigger via pg_net (`AUTO_SCORECARD_CRON_TOKEN`) ou usuario logado.
- * A funcao roda com service_role; sem prova de chamador a chamada e recusada.
- */
-async function chamadorAutorizado(req: Request): Promise<boolean> {
-  if (await requireCronToken(req, 'AUTO_SCORECARD_CRON_TOKEN') === true) return true;
-  return !((await requireUser(req)) instanceof Response);
-}
 
 interface Criterion {
   id: string;
@@ -29,20 +17,10 @@ interface AIScore {
   comment: string;
 }
 
-export const handler = async (req: Request): Promise<Response> => {
-  const corsHeaders = buildCorsHeaders(req);
-
-function json(payload: unknown, status = 200): Response {
-  return new Response(JSON.stringify(payload), {
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    status,
-  });
-}
+Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
-    if (!(await chamadorAutorizado(req))) return json({ error: 'Unauthorized' }, 401);
-
     const body = await req.json().catch(() => ({}));
     const callSessionId: string | undefined = body.call_session_id ?? body.callSessionId;
     if (!callSessionId) return json({ error: 'call_session_id required' }, 400);
@@ -100,8 +78,7 @@ function json(payload: unknown, status = 200): Response {
     if (!OPENROUTER_API_KEY) return json({ error: 'AI key missing' }, 500);
 
     const prompt = buildPrompt(summaryRow, criteria as Criterion[]);
-    let aiRes: Response;
-    try { aiRes = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    const aiRes = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${OPENROUTER_API_KEY}`,
@@ -115,16 +92,12 @@ function json(payload: unknown, status = 200): Response {
         ],
         response_format: { type: 'json_object' },
       }),
-    }); } catch (err) {
-      console.error('[auto-scorecard] IA sem resposta no prazo:', err);
-      return json({ error: 'Serviço de IA indisponível' }, 503);
-    }
+    });
 
     if (!aiRes.ok) {
       const errBody = await aiRes.text();
       console.error(`[auto-scorecard] AI failed [${aiRes.status}]: ${errBody}`);
-      // Status e corpo do provedor ficam no log; o cliente nao recebe o erro do terceiro.
-      return json({ error: 'Serviço de IA indisponível' }, 503);
+      return json({ error: 'AI request failed', status: aiRes.status, details: errBody }, aiRes.status);
     }
 
     const aiData = await aiRes.json();
@@ -177,8 +150,7 @@ function json(payload: unknown, status = 200): Response {
       })),
     );
     if (respErr) {
-      const { error: rollbackErr } = await supabase.from('call_scorecards').delete().eq('id', card.id);
-      if (rollbackErr) console.error('auto-scorecard: falha ao desfazer scorecard apos falha nas respostas', rollbackErr);
+      await supabase.from('call_scorecards').delete().eq('id', card.id);
       throw respErr;
     }
 
@@ -191,13 +163,11 @@ function json(payload: unknown, status = 200): Response {
       criteria_scored: validScores.length,
     });
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), buildCorsHeaders(req), {
-      fn: 'auto-scorecard',
-    });
+    const message = err instanceof Error ? err.message : String(err);
+    console.error('[auto-scorecard] error:', message);
+    return json({ error: message }, 500);
   }
-};
-
-Deno.serve(handler);
+});
 
 function buildPrompt(summary: {
   summary: string | null;
@@ -222,3 +192,9 @@ function safeParse(s: string): { scores?: AIScore[]; feedback?: string } | null 
   try { return JSON.parse(s); } catch { return null; }
 }
 
+function json(payload: unknown, status = 200): Response {
+  return new Response(JSON.stringify(payload), {
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    status,
+  });
+}

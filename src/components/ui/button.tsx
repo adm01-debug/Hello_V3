@@ -67,9 +67,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : "button";
     
     if (asChild) {
-      // Slot exige exatamente um filho (o elemento que recebe os estilos) e o
-      // repassa como children; sem children o link dentro do Button sumia.
-      return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>{children}</Comp>;
+      return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
     }
     
     return (

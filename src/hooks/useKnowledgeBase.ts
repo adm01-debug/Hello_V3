@@ -1,6 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { KB_ARTICLE_HISTORY_QUERY_KEY } from '@/hooks/useKbArticleHistory';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
 
@@ -81,8 +80,6 @@ export function useKbCategories() {
            if (error) throw error;
            return (data ?? []) as unknown as KbArticle[];
          } catch (err) {
-           // Fallback intencional: a busca por palavra-chave logo abaixo cobre
-           // o caso (embedding indisponivel, edge fora, RPC recusada).
            logger.error('Semantic search failed, falling back to keyword search', err);
          }
        }
@@ -156,10 +153,6 @@ export function useUpsertArticle() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['kb-articles'] });
-      // O artigo aberto vem de useKbArticle -> ['kb-article', id]; sem isso a tela segue com o texto antigo.
-      queryClient.invalidateQueries({ queryKey: ['kb-article'] });
-      // O trigger kb_article_history_trigger grava a versao; sem isso o historico so apareceria no reload.
-      queryClient.invalidateQueries({ queryKey: KB_ARTICLE_HISTORY_QUERY_KEY });
       toast.success('Artigo salvo');
     },
     onError: (err) => {

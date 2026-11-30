@@ -1,9 +1,15 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { CheckAlertsBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
 
+
+interface AlertCheckRequest {
+  callSessionId: string;
+  sentiment?: string;
+  satisfaction?: number;
+  urgency?: string;
+  callerName?: string;
+}
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -14,7 +20,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -28,7 +34,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -38,13 +44,11 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
-    const validation = await validateBody(req, CheckAlertsBodySchema, buildCorsHeaders(req), { endpoint: 'check-alerts' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const body = validation.data!;
+    const body: AlertCheckRequest = await req.json();
     
     // Validate input
     if (!body.callSessionId || typeof body.callSessionId !== 'string') {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
+      return new Response(JSON.stringify({ error: 'Dados inválidos' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -107,7 +111,7 @@ serve(async (req) => {
   } catch (error: unknown) {
     console.error('Error in check-alerts:', error);
     return new Response(
-      JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }),
+      JSON.stringify({ error: 'Erro interno' }),
       { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
   }

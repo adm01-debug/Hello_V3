@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CloudDownload,
   Loader2,
@@ -8,36 +8,29 @@ import {
   Users,
 } from 'lucide-react';
 import { SearchInput } from '@/components/ui/search-input';
-import { EmptyState } from '@/components/ui/empty-state';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
-import { useNavigate } from 'react-router-dom';
 import { useContacts, type Contact } from '@/hooks/useContacts';
 import { ContactDetailSheet } from '@/components/contacts/ContactDetailSheet';
 import { CreateContactDialog } from '@/components/contacts/CreateContactDialog';
 import { ContactGrid } from '@/components/contacts/ContactGrid';
-import { ContactFilters } from '@/components/contacts/ContactFilters';
-import { SavedFiltersBar } from '@/components/contacts/SavedFiltersBar';
 import {
+  ContactFilters,
   defaultContactFilters,
   type ContactFiltersState,
-} from '@/components/contacts/contactFiltersState';
-import { ContactPagination } from '@/components/contacts/ContactPagination';
-import { type PageSize } from '@/components/contacts/pagination';
+} from '@/components/contacts/ContactFilters';
+import {
+  ContactPagination,
+  type PageSize,
+} from '@/components/contacts/ContactPagination';
 import { useBitrixSync } from '@/components/contacts/useBitrixSync';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
-import { dialerUrl } from '@/lib/dialerLink';
 
 const DEFAULT_PAGE_SIZE: PageSize = 24;
-
-interface ContactsSavedFilter {
-  search: string;
-  filters: ContactFiltersState;
-}
 
 const Contacts = () => {
   usePageTitle('Contatos');
@@ -56,17 +49,7 @@ const Contacts = () => {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(DEFAULT_PAGE_SIZE);
 
-  const { contacts, isLoading, totalCount, hasMore, loadingMore, loadMore, fetchContacts, deleteContact, createContact } = useContacts();
-  const navigate = useNavigate();
-  const applySavedFilter = useCallback(
-    (preset: ContactsSavedFilter) => {
-      setSearch(preset.search);
-      setFilters(preset.filters);
-      setPage(1);
-    },
-    [setSearch],
-  );
-
+  const { contacts, isLoading, fetchContacts, deleteContact, createContact } = useContacts();
   const { syncWithBitrix, isSyncing, bitrixLoading } = useBitrixSync({
     contacts,
     createContact,
@@ -157,15 +140,7 @@ const Contacts = () => {
     );
 
   const handleCall = (contact: Contact) => {
-    // Sem telefone o card/detalhe ainda mostra "Ligar": avisa em vez de abrir o discador vazio.
-    if (!contact.phone) {
-      toast.info(`Sem telefone cadastrado para ${contact.name}`);
-      return;
-    }
-    // O audio sai do SIP do discador (unica instancia que registra o ramal),
-    // entao "Ligar" leva o numero para la em vez de criar um estado de chamada
-    // sem audio nenhum.
-    navigate(dialerUrl(contact.phone, contact.name, { autoDial: true }));
+    toast.info(`Ligando para ${contact.name}...`);
   };
 
   const handleContactClick = (contact: Contact) => {
@@ -190,8 +165,6 @@ const Contacts = () => {
     onToggleFavorite: toggleFavorite,
     onSelect: handleContactClick,
     onCall: handleCall,
-    onEdit: handleEdit,
-    onDelete: handleDelete,
   };
 
   const showPagination = total > pageSize;
@@ -253,12 +226,6 @@ const Contacts = () => {
         <ContactFilters contacts={contacts} value={filters} onChange={setFilters} />
       </div>
 
-      <SavedFiltersBar<ContactsSavedFilter>
-        entityType="contacts"
-        current={{ search, filters }}
-        onApply={applySavedFilter}
-      />
-
       <Tabs
         value={tab}
         onValueChange={(v) => setTab(v as 'all' | 'favorites' | 'bitrix')}
@@ -316,28 +283,23 @@ const Contacts = () => {
                     Sincronizar agora
                   </Button>
                 </>
-              ) : search || filters !== defaultContactFilters ? (
+              ) : (
                 <>
                   <Users className="mx-auto h-12 w-12 text-muted-foreground/30 mb-3" />
                   <p className="text-muted-foreground">Nenhum contato encontrado</p>
-                  <Button
-                    variant="link"
-                    className="mt-2 text-primary"
-                    onClick={() => {
-                      setSearch('');
-                      setFilters(defaultContactFilters);
-                    }}
-                  >
-                    Limpar busca e filtros
-                  </Button>
+                  {(search || filters !== defaultContactFilters) && (
+                    <Button
+                      variant="link"
+                      className="mt-2 text-primary"
+                      onClick={() => {
+                        setSearch('');
+                        setFilters(defaultContactFilters);
+                      }}
+                    >
+                      Limpar busca e filtros
+                    </Button>
+                  )}
                 </>
-              ) : (
-                <EmptyState
-                  iconType="contacts"
-                  title="Nenhum contato encontrado"
-                  description="Sua agenda está vazia. Crie o primeiro contato ou sincronize com o Bitrix24 — o contato fica disponível no discador e nas campanhas."
-                  action={{ label: "Criar contato", onClick: () => setShowCreateDialog(true) }}
-                />
               )}
             </div>
           ) : (
@@ -351,16 +313,6 @@ const Contacts = () => {
                   onPageChange={setPage}
                   onPageSizeChange={setPageSize}
                 />
-              )}
-              {hasMore && (
-                <div className="text-center">
-                  <Button variant="outline" size="sm" onClick={loadMore} disabled={loadingMore}>
-                    {loadingMore ? 'Carregando...' : 'Carregar mais contatos'}
-                  </Button>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {contacts.length} de {totalCount ?? contacts.length} contatos carregados — busca, filtros e favoritos consideram apenas o que ja foi carregado.
-                  </p>
-                </div>
               )}
             </>
           )}

@@ -4,9 +4,6 @@ import { logger } from '@/lib/logger';
 
 const log = logger.create('CallRecording');
 
-// Teto explicito para nao depender do corte silencioso de 1000 linhas do PostgREST.
-const RECORDINGS_LIMIT = 200;
-
 interface SaveRecordingOptions {
   callSessionId?: string;
   conferenceId?: string;
@@ -56,19 +53,11 @@ export function useCallRecording() {
           const filePath = `recordings/${fileName}`;
           const { error: uploadError } = await supabase.storage.from('call-recordings').upload(filePath, blob);
           if (uploadError) throw uploadError;
-          const { error: recordError } = await supabase.from('call_recordings').insert({
+          await supabase.from('call_recordings').insert({
             file_path: filePath, call_session_id: options?.callSessionId || null,
             conference_id: options?.conferenceId || null, participant_count: options?.participantCount || null,
             duration_seconds: null, file_size_bytes: blob.size,
           });
-          if (recordError) {
-            // O áudio está no storage, mas o registro da gravação não existe: sem a
-            // linha em `call_recordings` a chamada fica sem o registro legal do
-            // atendimento. Devolver o caminho aqui faria a tela anunciar sucesso.
-            log.error(`Gravação enviada mas não registrada em call_recordings (${filePath})`, recordError);
-            resolve(null);
-            return;
-          }
           resolve(filePath);
         } catch (err) {
           log.error('Save failed', err);
@@ -83,7 +72,7 @@ export function useCallRecording() {
   }, []);
 
   const getRecordings = useCallback(async (sessionOrConferenceId?: string): Promise<Recording[]> => {
-    let query = supabase.from('call_recordings').select('*').order('recorded_at', { ascending: false }).limit(RECORDINGS_LIMIT);
+    let query = supabase.from('call_recordings').select('*').order('recorded_at', { ascending: false });
     if (sessionOrConferenceId) query = query.or(`call_session_id.eq.${sessionOrConferenceId},conference_id.eq.${sessionOrConferenceId}`);
     const { data } = await query;
     return (data || []) as Recording[];

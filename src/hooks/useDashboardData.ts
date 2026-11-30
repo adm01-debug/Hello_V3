@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { useMemo } from 'react';
 import { logger } from '@/lib/logger';
-import { usePageVisibility } from '@/hooks/usePageVisibility';
 
 const dashboardLog = logger.create('useDashboardData');
 
@@ -50,7 +50,6 @@ interface QueueStats {
 }
 
  export function useDashboardStats() {
-   const isVisible = usePageVisibility();
    return useQuery<DashboardStats>({
      queryKey: ['dashboard-stats'],
      queryFn: async () => {
@@ -61,12 +60,11 @@ interface QueueStats {
         }
        return data as unknown as DashboardStats;
      },
-     refetchInterval: isVisible ? 15000 : false, // Faster refresh for real-time feel
+     refetchInterval: 15000, // Faster refresh for real-time feel
    });
  }
 
  export function useAgentsListData() {
-   const isVisible = usePageVisibility();
    return useQuery<(AgentRow & { active_call_started_at?: string; active_call_caller?: string })[]>({
      queryKey: ['agents-list'],
      queryFn: async () => {
@@ -77,12 +75,11 @@ interface QueueStats {
         }
        return (data as unknown as (AgentRow & { active_call_started_at?: string; active_call_caller?: string })[]) || [];
      },
-     refetchInterval: isVisible ? 10000 : false,
+     refetchInterval: 10000,
    });
  }
 
 export function useRecentCallsData() {
-  const isVisible = usePageVisibility();
   return useQuery<CallSessionRow[]>({
     queryKey: ['recent-calls'],
     queryFn: async () => {
@@ -94,12 +91,11 @@ export function useRecentCallsData() {
       if (error) throw error;
       return data || [];
     },
-    refetchInterval: isVisible ? 15000 : false,
+    refetchInterval: 15000,
   });
 }
 
  export function useCallVolumeData() {
-   const isVisible = usePageVisibility();
    return useQuery<HourlyVolume[]>({
      queryKey: ['call-volume'],
      queryFn: async () => {
@@ -107,12 +103,11 @@ export function useRecentCallsData() {
        if (error) throw error;
        return data as unknown as HourlyVolume[];
      },
-     refetchInterval: isVisible ? 60000 : false,
+     refetchInterval: 60000,
    });
  }
 
 export function useQueueStatsData() {
-  const isVisible = usePageVisibility();
   return useQuery<QueueStats>({
     queryKey: ['queue-stats'],
      queryFn: async () => {
@@ -120,7 +115,7 @@ export function useQueueStatsData() {
        if (error) throw error;
        return data as unknown as QueueStats;
      },
-    refetchInterval: isVisible ? 15000 : false,
+    refetchInterval: 15000,
   });
 }
 

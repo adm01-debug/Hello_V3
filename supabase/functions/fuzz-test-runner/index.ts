@@ -2,8 +2,6 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
 import fc from "https://esm.sh/fast-check"
 import { buildCorsHeaders } from "../_shared/cors.ts"
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { fetchComPrazo } from '../_shared/resilience.ts';
 
 // Alvos permitidos: apenas Edge Functions deste projeto. Um `target` arbitrário
 // permitiria usar a função como proxy de requisições para qualquer host.
@@ -25,7 +23,7 @@ serve(async (req) => {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")
   if (!supabaseUrl || !anonKey || !serviceKey) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "Configuração ausente" }), {
+    return new Response(JSON.stringify({ error: "Configuração ausente" }), {
       status: 500,
       headers: { ...cors, 'Content-Type': 'application/json' },
     })
@@ -36,7 +34,7 @@ serve(async (req) => {
   })
   const { data: userData, error: userError } = await supabase.auth.getUser()
   if (userError || !userData?.user) {
-    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Não autorizado" }), {
+    return new Response(JSON.stringify({ error: "Não autorizado" }), {
       status: 401,
       headers: { ...cors, 'Content-Type': 'application/json' },
     })
@@ -52,13 +50,12 @@ serve(async (req) => {
       .from("user_roles")
       .select("role")
       .eq("user_id", userData.user.id)
-      .eq("role", "admin")
-      .eq("is_active", true)
+      .in("role", ["admin", "super_admin", "owner"])
       .maybeSingle()
     isAdmin = !!roleRow
   }
   if (!isAdmin) {
-    return new Response(JSON.stringify({ code: "FORBIDDEN", error: "Acesso restrito a administradores" }), {
+    return new Response(JSON.stringify({ error: "Acesso restrito a administradores" }), {
       status: 403,
       headers: { ...cors, 'Content-Type': 'application/json' },
     })
@@ -106,7 +103,7 @@ serve(async (req) => {
         ? hostileNumericSamples[i % hostileNumericSamples.length]
         : fc.sample(fc.anything(), 1)[0]
 
-      const res = await fetchComPrazo(endpoint, {
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -137,6 +134,9 @@ serve(async (req) => {
     )
 
   } catch (error) {
-    return internalErrorResponse(error, getCorrelationId(req), cors, { fn: 'fuzz-test-runner' });
+    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : String(error) }), {
+      status: 500,
+      headers: { ...cors, 'Content-Type': 'application/json' }
+    })
   }
 })

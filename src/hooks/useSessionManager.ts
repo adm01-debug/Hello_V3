@@ -32,7 +32,7 @@ interface ActiveSession {
 
 export function useSessionManager() {
   const { user, session } = useAuthContext();
-  const { checkAndNotifyNewDevice } = useDeviceDetection();
+  const { checkAndNotifyNewDevice, getDeviceInfo: detectDeviceInfo, getLocationInfo } = useDeviceDetection();
   const [sessions, setSessions] = useState<ActiveSession[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
@@ -130,14 +130,11 @@ export function useSessionManager() {
     if (!currentSessionId) return;
 
     try {
-      const { error } = await supabase
+      await supabase
         .from('active_sessions')
         .update({ last_activity_at: new Date().toISOString() })
         .eq('id', currentSessionId);
-      if (error) logger.warn('Falha ao atualizar atividade da sessão', error);
     } catch (error) {
-      // Heartbeat: no pior caso a sessao parece inativa mais cedo e o agente reloga.
-      // Nada foi perdido e avisar na tela seria ruido.
       logger.error('Error updating activity:', error);
     }
   }, [currentSessionId]);
@@ -152,13 +149,8 @@ export function useSessionManager() {
       if (error) throw error;
 
       if (sessionId === currentSessionId) {
-        const { error: signOutError } = (await supabase.auth.signOut()) ?? {};
-        if (signOutError) {
-          logger.error('Falha ao encerrar a sessão no dispositivo', signOutError);
-          toast.warning('Sessão revogada no servidor, mas este navegador não confirmou a saída. Saia novamente para encerrar aqui.');
-        } else {
-          toast.success('Sessão encerrada');
-        }
+        await supabase.auth.signOut();
+        toast.success('Sessão encerrada');
       } else {
         toast.success('Sessão revogada');
         await loadSessions();

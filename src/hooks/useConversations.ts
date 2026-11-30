@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
-import { canTransition } from '@/lib/conversations/transitions';
 
 export type ConversationChannel = 'voice' | 'whatsapp' | 'email' | 'chat' | 'sms';
 export type ConversationStatus = 'open' | 'pending' | 'resolved' | 'closed' | 'snoozed';
@@ -166,7 +165,7 @@ export function useSendMessage() {
       if (error) throw error;
 
       // Atualizar last_message_at e first_response_at se ainda não houver
-      const { data: conv, error: convError } = await supabase
+      const { data: conv } = await supabase
         .from('conversations')
         .select('first_response_at')
         .eq('id', params.conversationId)
@@ -175,39 +174,15 @@ export function useSendMessage() {
       const updates: Record<string, unknown> = {
         last_message_at: new Date().toISOString(),
       };
-      if (convError) {
-        // Sem leitura confiável não há como saber se já houve resposta: gravar
-        // first_response_at aqui apagaria o histórico real do SLA.
-        logger.error('useSendMessage.firstResponseCheck', {
-          err: convError,
-          conversationId: params.conversationId,
-        });
-      } else if (!conv?.first_response_at && !params.isPrivateNote) {
+      if (!conv?.first_response_at && !params.isPrivateNote) {
         updates.first_response_at = new Date().toISOString();
       }
-      // `.select()` no update é a defesa contra RLS sem policy: nesse caso o
-      // Postgrest devolve 0 linhas com `error: null`, e o envio pareceria ok.
-      const { data: updatedConversation, error: updateError } = await supabase
-        .from('conversations')
-        .update(updates)
-        .eq('id', params.conversationId)
-        .select('id');
-      if (updateError) {
-        logger.error('useSendMessage.conversationUpdate', {
-          err: updateError,
-          conversationId: params.conversationId,
-        });
-      }
-      return { conversationUpdated: !updateError && (updatedConversation?.length ?? 0) > 0 };
+      await supabase.from('conversations').update(updates).eq('id', params.conversationId);
     },
-    onSuccess: ({ conversationUpdated }, params) => {
+    onSuccess: (_, params) => {
       queryClient.invalidateQueries({ queryKey: ['conversation-messages', params.conversationId] });
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
-      if (conversationUpdated) {
-        toast.success('Mensagem enviada');
-      } else {
-        toast.warning('Mensagem enviada, mas a conversa não foi atualizada na lista. Recarregue antes de continuar.');
-      }
+      toast.success('Mensagem enviada');
     },
     onError: (err) => {
       logger.error('useSendMessage.error', { err });
@@ -219,31 +194,12 @@ export function useSendMessage() {
 export function useUpdateConversation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (params: { id: string; updates: Partial<Conversation>; motivoReabertura?: string }) => {
-      // Etapa 124: valida a transicao antes de enviar — update generico deixava
-      // uma conversa encerrada voltar para qualquer estado, pulando etapas.
-      if (params.updates.status !== undefined) {
-        const { data: atual } = await supabase
-          .from('conversations')
-          .select('status')
-          .eq('id', params.id)
-          .maybeSingle();
-        const check = canTransition(
-          (atual as { status?: string } | null)?.status,
-          String(params.updates.status),
-          params.motivoReabertura,
-        );
-        if (!check.ok) throw new Error(check.motivo ?? 'Transicao de status nao permitida');
-      }
-      const { data: updatedConversation, error } = await supabase
+    mutationFn: async (params: { id: string; updates: Partial<Conversation> }) => {
+      const { error } = await supabase
         .from('conversations')
         .update(params.updates)
-        .eq('id', params.id)
-        .select('id');
+        .eq('id', params.id);
       if (error) throw error;
-      if (!updatedConversation || updatedConversation.length === 0) {
-        throw new Error('Conversa não atualizada: sem permissão ou conversa inexistente');
-      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
@@ -251,9 +207,7 @@ export function useUpdateConversation() {
     },
     onError: (err) => {
       logger.error('useUpdateConversation.error', { err });
-      // Motivo da recusa vai para a tela: antes era sempre "Falha ao atualizar".
-      const mensagem = err instanceof Error ? err.message : 'Falha ao atualizar';
-      toast.error('Falha ao atualizar', { description: mensagem });
+      toast.error('Falha ao atualizar');
     },
   });
 }

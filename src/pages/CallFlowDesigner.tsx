@@ -10,9 +10,12 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
-import { Plus, Phone, Voicemail, Users, Clock, ArrowRight, GitBranch, Trash2, Play, PhoneForwarded, PhoneOff, Music, MoveRight, GripVertical } from 'lucide-react';
+import { 
+  Plus, Phone, Voicemail, Users, Clock, ArrowRight, 
+  MessageSquare, GitBranch, Trash2, Save, Play, Pause,
+  PhoneForwarded, PhoneOff, Music, MoveRight, GripVertical
+} from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
 interface FlowNode {
   id: string;
@@ -70,10 +73,10 @@ function FlowNodeCard({ node, onDelete, onConnect }: {
         <p className="text-xs opacity-60">{nodeType.label}</p>
       </div>
       <div className="flex items-center gap-1">
-        <Button aria-label="Conectar este bloco" variant="ghost" size="icon" className="h-7 w-7" onClick={() => onConnect(node.id)}>
+        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => onConnect(node.id)}>
           <MoveRight className="h-3.5 w-3.5" />
         </Button>
-        <Button aria-label="Excluir este bloco" variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => onDelete(node.id)}>
+        <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => onDelete(node.id)}>
           <Trash2 className="h-3.5 w-3.5" />
         </Button>
       </div>
@@ -159,7 +162,7 @@ function FlowCanvas({ flow, onUpdate }: { flow: CallFlow; onUpdate: (data: { nod
                 <div key={edge.id} className="flex items-center gap-2 ml-8 my-1">
                   <ArrowRight className="h-4 w-4 text-muted-foreground" />
                   <span className="text-xs text-muted-foreground">→ {targetNode?.label || 'Desconhecido'}</span>
-                  <Button aria-label="Excluir esta conexão" variant="ghost" size="icon" className="h-5 w-5" onClick={() => deleteEdge(edge.id)}>
+                  <Button variant="ghost" size="icon" className="h-5 w-5" onClick={() => deleteEdge(edge.id)}>
                     <Trash2 className="h-3 w-3" />
                   </Button>
                 </div>
@@ -320,31 +323,12 @@ export default function CallFlowDesigner() {
                     />
                     <span className="text-sm">{activeFlow.is_active ? 'Ativo' : 'Inativo'}</span>
                   </div>
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant="destructive" size="sm" aria-label={`Excluir o fluxo ${activeFlow.name}`}>
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Excluir este fluxo de chamada?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          O fluxo <strong>{activeFlow.name}</strong> e o seu desenho serão apagados.
-                          Ligações que passam por ele deixam de ser encaminhadas por essas regras.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                        <AlertDialogAction
-                          onClick={() => deleteFlow.mutate(activeFlow.id)}
-                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                        >
-                          Excluir
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  <Button 
+                    variant="destructive" size="sm"
+                    onClick={() => deleteFlow.mutate(activeFlow.id)}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
                 </div>
               </CardHeader>
               <CardContent>

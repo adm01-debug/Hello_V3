@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Sparkles, AlertTriangle, ShieldAlert, MessageSquare, ThumbsUp, X, Check } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -38,15 +38,9 @@ function severityClasses(intent: string, severity?: string) {
 }
 
 export function NextBestActionPanel({ callSessionId, className }: NextBestActionPanelProps) {
-  const { signals, markUsed, isAnalyzing, isLoading, error } = useLiveAssist(callSessionId);
+  const { signals, markUsed, isAnalyzing } = useLiveAssist(callSessionId);
 
   const ranked = useMemo(() => rankSignals(dedupeSignals(signals, 30)).slice(0, 6), [signals]);
-  // A-212: "Ignorar" nao pode chamar markUsed — o botao registrava a sugestao como
-  // usada e alimentava o aprendizado com o sinal errado. O descarte e local nesta
-  // sessao: live_assist_signals so tem was_used, entao persistir o descarte exige
-  // coluna nova (DDL).
-  const [dispensadas, setDispensadas] = useState<Set<string>>(new Set());
-  const visiveis = ranked.filter((s) => !dispensadas.has(s.id));
 
   if (!callSessionId) return null;
 
@@ -58,24 +52,18 @@ export function NextBestActionPanel({ callSessionId, className }: NextBestAction
           <span className="text-sm font-semibold">Next-Best-Action</span>
         </div>
         <Badge variant="outline" className="text-xs">
-          {visiveis.length} sinal{visiveis.length === 1 ? '' : 's'}
+          {ranked.length} sinal{ranked.length === 1 ? '' : 's'}
         </Badge>
       </div>
 
-      {error ? (
-        <p role="alert" className="text-xs text-destructive py-3 text-center">
-          Não foi possível carregar as sugestões: {error instanceof Error ? error.message : String(error)}
-        </p>
-      ) : visiveis.length === 0 ? (
+      {ranked.length === 0 ? (
         <p className="text-xs text-muted-foreground py-3 text-center">
-          {isLoading || isAnalyzing
-            ? 'Aguardando análise da conversa...'
-            : 'Nenhuma sugestão para esta conversa até agora.'}
+          Aguardando análise da conversa...
         </p>
       ) : (
         <ScrollArea className="h-44 pr-2">
           <div className="space-y-2">
-            {visiveis.map((s: LiveAssistSignal) => {
+            {ranked.map((s: LiveAssistSignal) => {
               const Icon = ICONS[s.intent] ?? Sparkles;
               const sev = (s.metadata as Record<string, unknown>)?.severity as string | undefined;
               return (
@@ -97,7 +85,7 @@ export function NextBestActionPanel({ callSessionId, className }: NextBestAction
                     </div>
                     {!s.was_used && (
                       <div className="flex gap-1 shrink-0">
-                        <Button aria-label="Marcar a sugestão como usada"
+                        <Button
                           size="icon"
                           variant="ghost"
                           className="h-5 w-5"
@@ -106,12 +94,12 @@ export function NextBestActionPanel({ callSessionId, className }: NextBestAction
                         >
                           <Check className="h-3 w-3" />
                         </Button>
-                        <Button aria-label="Ignorar a sugestão"
+                        <Button
                           size="icon"
                           variant="ghost"
                           className="h-5 w-5"
                           title="Ignorar"
-                          onClick={() => setDispensadas((prev) => new Set(prev).add(s.id))}
+                          onClick={() => markUsed(s.id)}
                         >
                           <X className="h-3 w-3" />
                         </Button>

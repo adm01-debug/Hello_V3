@@ -1,40 +1,25 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { ComputeDealHealthBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-request-id, x-correlation-id, x-trace-id, x-trace-operation",
+};
 
 interface Body { dealId: string }
 
 Deno.serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
-
-function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status, headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
-}
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) return json({ error: "Missing auth" }, 401);
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
 
-    // Valida o JWT de fato. Checar so a presenca do header permitia que
-    // qualquer string passasse e a funcao operasse com service_role,
-    // expondo dados que a RLS esconderia.
-    const { data: authData, error: authError } = await createClient(supabaseUrl, serviceKey)
-      .auth.getUser(authHeader.replace("Bearer ", ""));
-    if (authError || !authData?.user) return json({ error: "Unauthorized" }, 401);
-
-    const supabase = createClient(supabaseUrl, serviceKey);
-
-    const validation = await validateBody(req, ComputeDealHealthBodySchema, buildCorsHeaders(req), { endpoint: 'compute-deal-health' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const { dealId } = validation.data!;
+    const { dealId } = (await req.json()) as Body;
     if (!dealId) return json({ error: "dealId required" }, 400);
 
     const { data: deal, error: dealErr } = await supabase
@@ -97,12 +82,11 @@ function json(body: unknown, status = 200) {
       days_since_last_call: Math.round(recencyDays),
     };
 
-    const { error: dealHealthErr } = await supabase.from("deals").update({
+    await supabase.from("deals").update({
       health_score: healthScore,
       health_factors: factors,
       health_updated_at: new Date().toISOString(),
     }).eq("id", dealId);
-    if (dealHealthErr) console.error('compute-deal-health: falha ao gravar saude do negocio', dealHealthErr);
 
     return json({ healthScore, factors });
   } catch (e) {
@@ -112,3 +96,8 @@ function json(body: unknown, status = 200) {
 });
 
 function avg(arr: number[]) { return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0; }
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status, headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}

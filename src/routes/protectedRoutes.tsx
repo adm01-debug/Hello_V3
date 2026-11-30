@@ -1,6 +1,5 @@
 import { lazy } from "react";
 import type { UserRole } from "@/hooks/useAuth";
-import { CallHistoryAlias } from "@/routes/CallHistoryAlias";
 
 const Index = lazy(() => import("@/pages/Index"));
 const PhoneDialer = lazy(() => import("@/pages/PhoneDialer"));
@@ -80,7 +79,6 @@ const Inbox = lazy(() => import("@/pages/Inbox"));
 const Knowledge = lazy(() => import("@/pages/Knowledge"));
 const RoutingRules = lazy(() => import("@/pages/RoutingRules"));
 const SLAPolicies = lazy(() => import("@/pages/SLAPolicies"));
-const SlaViolations = lazy(() => import("@/pages/SlaViolations"));
 const ConcurrencyConflicts = lazy(() => import("@/pages/ConcurrencyConflicts"));
 const VoipTrunksAdmin = lazy(() => import("@/pages/admin/VoipTrunksAdmin"));
 const ExtensionsAdmin = lazy(() => import("@/pages/admin/ExtensionsAdmin"));
@@ -92,16 +90,14 @@ const DataExport = lazy(() => import("@/pages/admin/DataExport"));
 const DatabaseHealth = lazy(() => import("@/pages/admin/DatabaseHealth"));
 const SecurityAlerts = lazy(() => import("@/pages/admin/SecurityAlerts"));
 const WebhookHealth = lazy(() => import("@/pages/admin/WebhookHealth"));
-const ClientErrors = lazy(() => import("@/pages/admin/ClientErrors"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
 const PredictiveDialer = lazy(() => import("@/pages/PredictiveDialer"));
 const VoiceQuality = lazy(() => import("@/pages/admin/VoiceQuality"));
-const Scorecards = lazy(() => import("@/pages/Scorecards"));
 const SloDashboard = lazy(() => import("@/pages/admin/SloDashboard"));
 
 export interface RouteConfig {
   path: string;
-  element: React.ComponentType | React.LazyExoticComponent<React.ComponentType>;
+  element: React.LazyExoticComponent<React.ComponentType>;
   roles?: UserRole[];
 }
 
@@ -116,7 +112,7 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/blf", element: BlfBoard },
   { path: "/contacts/insights", element: ContactInsights },
    { path: "/history", element: CallHistory },
-  { path: "/call-history", element: CallHistoryAlias },
+  { path: "/call-history", element: CallHistory },
   { path: "/analytics", element: CallAnalytics },
   { path: "/alerts", element: Alerts },
   { path: "/alert-history", element: AlertHistory },
@@ -161,7 +157,6 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/knowledge", element: Knowledge },
   { path: "/routing-rules", element: RoutingRules, roles: ["supervisor", "admin"] },
   { path: "/sla-policies", element: SLAPolicies, roles: ["supervisor", "admin"] },
-  { path: "/sla-violations", element: SlaViolations, roles: ["supervisor", "admin"] },
 
   // Supervisor + Admin
   { path: "/queue-dashboard", element: QueueMetricsDashboard, roles: ["supervisor", "admin"] },
@@ -172,7 +167,6 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/dialer", element: Dialer, roles: ["supervisor", "admin"] },
   { path: "/dialer/predictive", element: PredictiveDialer, roles: ["supervisor", "admin"] },
   { path: "/admin/voice-quality", element: VoiceQuality, roles: ["supervisor", "admin"] },
-  { path: "/scorecards", element: Scorecards, roles: ["supervisor", "admin"] },
   { path: "/compliance", element: Compliance, roles: ["supervisor", "admin"] },
   { path: "/outbound-compliance", element: OutboundCompliance, roles: ["supervisor", "admin"] },
   { path: "/call-flow-designer", element: CallFlowDesigner, roles: ["supervisor", "admin"] },
@@ -206,14 +200,7 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/admin/security-alerts", element: SecurityAlerts, roles: ["admin"] },
   { path: "/admin/webhook-health", element: WebhookHealth, roles: ["admin"] },
   { path: "/admin/slo", element: SloDashboard, roles: ["admin"] },
-  { path: "/admin/client-errors", element: ClientErrors, roles: ["admin", "supervisor"] },
 
   // Catch-all
   { path: "*", element: NotFound },
 ];
-
-// Mapa path -> papéis exigidos, derivado da própria tabela de rotas.
-// Exporta só strings (sem arrastar os componentes lazy() para o bundle).
-export const routeRoles: Record<string, UserRole[] | undefined> = Object.fromEntries(
-  protectedRoutes.map((route) => [route.path, route.roles])
-);

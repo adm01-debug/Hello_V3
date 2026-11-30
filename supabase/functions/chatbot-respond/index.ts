@@ -1,106 +1,35 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { requireUser } from '../_shared/auth.ts';
-import { mesmaString } from '../_shared/constant-time.ts';
-import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
-import { createErrorResponse } from '../_shared/validator.ts';
-import { ChatbotRespondSchema } from './schema.ts';
-import { uuid } from '../_shared/validator.ts';
 
 interface ChatbotPayload {
   conversation_id: string;
   user_message: string;
   visitor_token?: string;
 }
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-
 
  const DEFAULT_THRESHOLD = 0.7;
 const MODEL = 'google/gemini-2.5-flash';
 
-export async function handler(req: Request): Promise<Response> {
+Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
   const startTime = Date.now();
 
   try {
-    const raw = (await req.json()) as Partial<ChatbotPayload>;
+    const body = (await req.json()) as ChatbotPayload;
 
-    // Contrato historico desta edge (400), preservado para nao quebrar o chamador.
-    if (!raw.conversation_id || !raw.user_message) {
+    if (!body.conversation_id || !body.user_message) {
       return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: 'conversation_id e user_message obrigatórios' }),
+        JSON.stringify({ error: 'conversation_id e user_message obrigatórios' }),
         { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
       );
     }
-
-    const convId = uuid()(raw.conversation_id);
-    if (!convId.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'conversation_id invalido' }), {
-        status: 400,
-        headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
-
-    // Tetos de tamanho e tipos: 422 com `fields` apontando o campo (A-129).
-    const schemaCheck = ChatbotRespondSchema.safeParse(raw);
-    if (!schemaCheck.success) {
-      return createErrorResponse(
-        'Dados inválidos',
-        'VALIDATION_ERROR',
-        schemaCheck.error.errors.map((e) => ({ field: e.path.join('.'), error: e.message })),
-        422,
-        cors,
-      );
-    }
-    const body = schemaCheck.data;
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     );
-
-    // A-014: quem chega pelo widget prova a posse da conversa com o visitor_token da sessao
-    // anonima; quem ja esta logado (Inbox) atende a conversa como equipe.
-    let actorUserId: string | undefined;
-    const visitorToken = typeof body.visitor_token === 'string' ? body.visitor_token.trim() : '';
-
-    if (visitorToken) {
-      const { data: session } = await supabase
-        .from('chat_sessions')
-        .select('visitor_token, conversation_id')
-        .eq('visitor_token', visitorToken)
-        .maybeSingle();
-
-      if (!session) {
-        return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'visitor_token invalido' }), {
-          status: 401,
-          headers: { ...cors, 'Content-Type': 'application/json' },
-        });
-      }
-
-      const daSessao = String(session.conversation_id || '').toLowerCase();
-      if (!daSessao || !mesmaString(daSessao, body.conversation_id.toLowerCase())) {
-        return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Conversa nao pertence a esta sessao' }), {
-          status: 403,
-          headers: { ...cors, 'Content-Type': 'application/json' },
-        });
-      }
-    } else {
-      const auth = await requireUser(req);
-      if (auth instanceof Response) return auth;
-      actorUserId = auth.user.id;
-    }
-
-    const rl = await checkRateLimitDB(getClientIp(req), 'chatbot-respond', actorUserId);
-    if (!rl.allowed) {
-      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisicoes excedido' }), {
-        status: 429,
-        headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
 
     const apiKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!apiKey) throw new Error('OPENROUTER_API_KEY não configurada');
@@ -167,8 +96,7 @@ ${kbContext}
 
 Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
 
-    let aiResp: Response;
-    try { aiResp = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    const aiResp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -210,21 +138,22 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
         ],
         tool_choice: { type: 'function', function: { name: 'respond_to_user' } },
       }),
-    }); } catch (err) {
-      console.error('[chatbot-respond] IA sem resposta no prazo:', err);
-      return new Response(
-        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }),
-        { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } }
-      );
-    }
+    });
 
     if (!aiResp.ok) {
-      // 402/429 do provedor nao sao erro do cliente: para nos e indisponibilidade.
-      console.error('[chatbot-respond] AI gateway error', aiResp.status);
-      return new Response(
-        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }),
-        { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } }
-      );
+      if (aiResp.status === 429) {
+        return new Response(
+          JSON.stringify({ error: 'Limite de requisições excedido, tente em instantes.' }),
+          { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } }
+        );
+      }
+      if (aiResp.status === 402) {
+        return new Response(
+          JSON.stringify({ error: 'Créditos esgotados. Adicione créditos no workspace Lovable AI.' }),
+          { status: 402, headers: { ...cors, 'Content-Type': 'application/json' } }
+        );
+      }
+      throw new Error(`AI gateway error: ${aiResp.status}`);
     }
 
     const aiData = await aiResp.json();
@@ -236,7 +165,7 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
      const shouldHandoff = parsed.handoff || parsed.confidence < activeThreshold;
 
     // Inserir mensagem do bot na conversa
-    const { error: botMsgErr } = await supabase.from('conversation_messages').insert({
+    await supabase.from('conversation_messages').insert({
       conversation_id: body.conversation_id,
       direction: 'outbound',
       sender_type: 'bot',
@@ -246,11 +175,8 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
       metadata: { intent: parsed.intent, confidence: parsed.confidence },
     });
 
-    // Essencial: sem a mensagem o cliente nunca recebe a resposta.
-    if (botMsgErr) throw botMsgErr;
-
     // Auditar interação
-    const { error: auditErr } = await supabase.from('bot_conversations').insert({
+    await supabase.from('bot_conversations').insert({
       conversation_id: body.conversation_id,
       user_message: body.user_message,
       bot_response: parsed.response,
@@ -262,16 +188,12 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
       response_time_ms: responseTimeMs,
       model_used: MODEL,
     });
-    if (auditErr) console.error('chatbot-respond: falha ao gravar auditoria do bot', auditErr);
 
     if (shouldHandoff) {
-      // A resposta ja foi entregue: devolver 500 aqui faria o chamador reenviar e duplicar
-      // a mensagem. A falha fica registrada e a conversa permanece com o bot.
-      const { error: handoffErr } = await supabase
+      await supabase
         .from('conversations')
         .update({ status: 'pending', priority: 'high' })
         .eq('id', body.conversation_id);
-      if (handoffErr) console.error('chatbot-respond: falha ao marcar handoff', handoffErr);
     }
 
     return new Response(
@@ -286,8 +208,9 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
     );
   } catch (error) {
     console.error('chatbot-respond error:', error);
-    return internalErrorResponse(error, getCorrelationId(req), cors, { fn: 'chatbot-respond' });
+    return new Response(
+      JSON.stringify({ error: error instanceof Error ? error.message : 'Erro interno' }),
+      { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } }
+    );
   }
-}
-
-Deno.serve(handler);
+});

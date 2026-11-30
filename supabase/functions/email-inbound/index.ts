@@ -1,101 +1,44 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { createErrorResponse } from '../_shared/validator.ts';
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { EmailInboundSchema } from './schema.ts';
-import { verifyHmac } from '../_shared/webhook-signature.ts';
 
-const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE') === 'true';
+interface EmailInboundPayload {
+  from: string;
+  from_name?: string;
+  to: string[];
+  cc?: string[];
+  subject: string;
+  body_text?: string;
+  body_html?: string;
+  message_id?: string;
+  in_reply_to?: string;
+  headers?: Record<string, string>;
+}
 
-
-export async function handler(req: Request): Promise<Response> {
+Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
   try {
     if (req.method !== 'POST') {
-      return new Response(JSON.stringify({ code: "METHOD_NOT_ALLOWED", error: 'Método não permitido' }), {
+      return new Response(JSON.stringify({ error: 'Método não permitido' }), {
         status: 405,
         headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
-    // Le o corpo cru uma unica vez: JSON.stringify(json) muda espacos e ordem
-    // de chaves e o HMAC do provedor nunca bateria.
-    const texto = await req.text();
-    let raw: any;
-    try {
-      raw = JSON.parse(texto);
-    } catch {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Corpo nao e JSON valido' }), {
-        status: 400,
-        headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
+    const body = (await req.json()) as EmailInboundPayload;
 
-    const assinatura = await verifyHmac(req, texto, 'EMAIL_WEBHOOK_SECRET');
-    if (assinaturaObrigatoria() && assinatura !== 'valid' && assinatura !== 'not_configured') {
+    if (!body.from || !body.subject) {
       return new Response(
-        JSON.stringify({ code: 'invalid_signature', error: 'Assinatura do webhook invalida' }),
-        { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // Contrato historico desta edge (400/422), preservado para o provedor de e-mail.
-    if (!raw?.from || !raw?.subject) {
-      return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: 'Campos obrigatórios: from, subject' }),
+        JSON.stringify({ error: 'Campos obrigatórios: from, subject' }),
         { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
       );
     }
-
-    // Sem message_id nao existe chave de deduplicacao: o provedor reentrega em
-    // 5xx e cada volta criava uma conversa nova. Melhor recusar na entrada.
-    if (!raw.message_id) {
-      return new Response(
-        JSON.stringify({ code: "VALIDATION_ERROR", error: 'Campo obrigatório: message_id (idempotência)' }),
-        { status: 422, headers: { ...cors, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // Tetos de tamanho e tipos: 422 com `fields` apontando o campo (A-129).
-    const parsed = EmailInboundSchema.safeParse(raw);
-    if (!parsed.success) {
-      return createErrorResponse(
-        'Dados inválidos',
-        'VALIDATION_ERROR',
-        parsed.error.errors.map((e) => ({ field: e.path.join('.'), error: e.message })),
-        422,
-        cors,
-      );
-    }
-    const body = parsed.data;
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     );
-
-    // Reentrega do provedor: o ticket ja existe, entao devolvemos 200 para ele
-    // parar de reenviar (5xx aqui e o que alimentava o laco).
-    const { data: existingTicket, error: existingErr } = await supabase
-      .from('email_tickets')
-      .select('conversation_id')
-      .eq('message_id', body.message_id)
-      .maybeSingle();
-
-    if (existingErr) throw existingErr;
-
-    if (existingTicket) {
-      return new Response(
-        JSON.stringify({
-          success: true,
-          idempotent_replay: true,
-          conversation_id: existingTicket.conversation_id,
-        }),
-        { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } }
-      );
-    }
 
     // Threading: tenta encontrar ticket existente por in_reply_to → conversation_id
     let conversationId: string | null = null;
@@ -178,12 +121,10 @@ export async function handler(req: Request): Promise<Response> {
       if (convErr) throw convErr;
       conversationId = newConv.id;
     } else {
-      // Best-effort: last_message_at/status sao derivaveis das mensagens ja gravadas abaixo.
-      const { error: touchErr } = await supabase
+      await supabase
         .from('conversations')
         .update({ last_message_at: new Date().toISOString(), status: 'open' })
         .eq('id', conversationId);
-      if (touchErr) console.error('email-inbound: falha ao atualizar conversa existente', touchErr);
     }
 
     // Inserir ticket de email
@@ -201,29 +142,10 @@ export async function handler(req: Request): Promise<Response> {
       headers: body.headers || {},
     });
 
-    if (ticketErr) {
-      // 23505 = unique_violation em email_tickets.message_id: duas entregas
-      // simultaneas passaram pelo pre-check. Trata como replay para nao gerar laco.
-      if ((ticketErr as { code?: string }).code === '23505') {
-        const { data: raced } = await supabase
-          .from('email_tickets')
-          .select('conversation_id')
-          .eq('message_id', body.message_id)
-          .maybeSingle();
-        return new Response(
-          JSON.stringify({
-            success: true,
-            idempotent_replay: true,
-            conversation_id: raced?.conversation_id ?? conversationId,
-          }),
-          { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } }
-        );
-      }
-      throw ticketErr;
-    }
+    if (ticketErr) throw ticketErr;
 
     // Inserir mensagem na conversa
-    const { error: messageErr } = await supabase.from('conversation_messages').insert({
+    await supabase.from('conversation_messages').insert({
       conversation_id: conversationId,
       direction: 'inbound',
       sender_type: 'contact',
@@ -234,15 +156,15 @@ export async function handler(req: Request): Promise<Response> {
       metadata: { message_id: body.message_id, subject: body.subject },
     });
 
-    if (messageErr) throw messageErr;
-
     return new Response(
       JSON.stringify({ success: true, conversation_id: conversationId }),
       { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } }
     );
   } catch (error) {
-    return internalErrorResponse(error, getCorrelationId(req), cors, { fn: 'email-inbound' });
+    console.error('email-inbound error:', error);
+    return new Response(
+      JSON.stringify({ error: error instanceof Error ? error.message : 'Erro interno' }),
+      { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } }
+    );
   }
-}
-
-Deno.serve(handler);
+});

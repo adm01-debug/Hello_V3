@@ -112,22 +112,6 @@ describe('useVoicePrints', () => {
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Falha na verificação'));
   });
 
-  it('invalida a lista depois de verificar (o banco grava last_verified_at)', async () => {
-    invokeMock.mockResolvedValue({ data: { enrolled: true, match: true, confidence: 88 }, error: null });
-    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    const invalidateSpy = vi.spyOn(qc, 'invalidateQueries');
-    const localWrapper = ({ children }: { children: React.ReactNode }) => (
-      <QueryClientProvider client={qc}>{children}</QueryClientProvider>
-    );
-
-    const { result } = renderHook(() => useVoicePrints(), { wrapper: localWrapper });
-    await waitFor(() => expect(result.current.voicePrints.length).toBe(1));
-    await act(async () => { await result.current.verify({}); });
-
-    const keys = invalidateSpy.mock.calls.map((c) => JSON.stringify((c[0] as { queryKey?: unknown })?.queryKey));
-    expect(keys).toContain(JSON.stringify(['voice-prints']));
-  });
-
   it('removes a voice print', async () => {
     const { result } = renderHook(() => useVoicePrints(), { wrapper });
     await waitFor(() => expect(result.current.voicePrints.length).toBe(1));
@@ -178,18 +162,6 @@ describe('useRedactCall', () => {
     await act(async () => { await result.current.mutateAsync('cs1'); });
     expect(invokeMock).toHaveBeenCalledWith('redact-sensitive-audio', expect.anything());
     await waitFor(() => expect(toast.success).toHaveBeenCalled());
-  });
-
-  it('invalida o historico de redacoes depois de redatar', async () => {
-    invokeMock.mockResolvedValue({ data: { matches: 1, patterns: {}, segments_count: 1 }, error: null });
-    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    const spy = vi.spyOn(qc, 'invalidateQueries');
-    const localWrapper = ({ children }: { children: React.ReactNode }) => (
-      <QueryClientProvider client={qc}>{children}</QueryClientProvider>
-    );
-    const { result } = renderHook(() => useRedactCall(), { wrapper: localWrapper });
-    await act(async () => { await result.current.mutateAsync('cs1'); });
-    expect(spy).toHaveBeenCalledWith({ queryKey: ['redaction-log'] });
   });
 
   it('redact error path triggers toast.error', async () => {

@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  import { AlertCircle, AlertTriangle, Bell, CheckCircle, Clock, Info, X } from 'lucide-react';
  import { formatDurationFriendly } from '@/lib/utils';
 
+import { ptBR } from 'date-fns/locale';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 
 export interface HoldAlertRow {
@@ -106,7 +107,7 @@ export function HoldAlertsTable({ alerts, isLoading, onMarkAsRead }: Props) {
                     </TableCell>
                     <TableCell>
                       {!alert.is_read && (
-                        <Button aria-label="Marcar o alerta de espera como lido" size="icon" variant="ghost" onClick={() => onMarkAsRead(alert.id)} title="Marcar como lido">
+                        <Button size="icon" variant="ghost" onClick={() => onMarkAsRead(alert.id)} title="Marcar como lido">
                           <X className="h-4 w-4" />
                         </Button>
                       )}

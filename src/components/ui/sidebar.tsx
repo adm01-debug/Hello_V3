@@ -192,9 +192,6 @@ const Sidebar = React.forwardRef<
         )}
       />
       <div
-        // role="navigation": sem ele a sidebar de desktop e uma div sem papel
-        // semantico, e leitores de tela / testes so a encontram por classe.
-        role="navigation"
         className={cn(
           "fixed inset-y-0 z-10 hidden h-svh w-[--sidebar-width] transition-[left,right,width] duration-200 ease-linear md:flex",
           side === "left"
@@ -230,7 +227,7 @@ const SidebarTrigger = React.forwardRef<React.ElementRef<typeof Button>, React.C
         data-sidebar="trigger"
         variant="ghost"
         size="icon"
-        className={cn("h-7 w-7 max-md:h-11 max-md:w-11 max-md:shrink-0", className)}
+        className={cn("h-7 w-7", className)}
         onClick={(event) => {
           onClick?.(event);
           toggleSidebar();

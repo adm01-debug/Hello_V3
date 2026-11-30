@@ -1,11 +1,13 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-request-id, x-correlation-id, x-trace-id, x-trace-operation",
+};
 
 serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -32,12 +34,12 @@ serve(async (req) => {
         .from("call_quality_metrics")
         .insert({
           agent_name: "Load Test Bot",
-          channel: "SIP",
+          channel: "SIP/test-trunk",
           mos_avg: 4.2 + (Math.random() * 0.5),
           jitter_avg_ms: 10 + (Math.random() * 20),
           packet_loss_pct: Math.random() * 2,
           rtt_avg_ms: 50 + (Math.random() * 30),
-          quality_label: "good",
+          quality_label: "Good",
         })
         .select();
 
@@ -62,11 +64,10 @@ serve(async (req) => {
 
     // Limpeza: as amostras do teste nao podem se acumular no historico de qualidade.
     if (metrics.length) {
-      const { error: cleanupErr } = await supabaseClient.from("call_quality_metrics").delete().in(
+      await supabaseClient.from("call_quality_metrics").delete().in(
         "id",
         metrics,
       );
-      if (cleanupErr) console.error('voip-load-test: falha ao limpar amostras do teste de carga', cleanupErr);
     }
 
     const totalTime = performance.now() - startTime;
@@ -89,7 +90,15 @@ serve(async (req) => {
       },
     );
   } catch (error) {
-    return internalErrorResponse(error, getCorrelationId(req), corsHeaders, { fn: 'voip-load-test' });
+    return new Response(
+      JSON.stringify({
+        error: error instanceof Error ? error.message : "erro desconhecido",
+      }),
+      {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 500,
+      },
+    );
   }
 });
 
@@ -101,7 +110,7 @@ async function exigirAdmin(
   headers: Record<string, string>,
 ): Promise<Response | null> {
   const negar = (status: number, msg: string) =>
-    new Response(JSON.stringify({ code: "BAD_REQUEST", error: msg }), {
+    new Response(JSON.stringify({ error: msg }), {
       status,
       headers: { ...headers, "Content-Type": "application/json" },
     });
@@ -120,8 +129,12 @@ async function exigirAdmin(
   if (error || !user) return negar(401, "Nao autorizado");
 
   const admin = createClient(supabaseUrl, serviceKey);
-  const { data: isAdmin } = await admin.rpc("is_admin_user", { _user_id: user.id });
-  if (!isAdmin) {
+  const { data: profile } = await admin
+    .from("user_profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (!profile || !["admin", "supervisor"].includes(profile.role)) {
     return negar(403, "Acesso negado");
   }
   return null;

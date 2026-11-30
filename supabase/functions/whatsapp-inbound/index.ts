@@ -1,16 +1,12 @@
-// edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC
-// (etapa 013), não por JWT de usuário.
+// edge-public-ok — webhook do provedor de WhatsApp; autenticidade garantida pelo
+// contrato de payload versionado (v1/v2), não por JWT de usuário.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validateBody, createErrorResponse } from '../_shared/validator.ts';
-import { verifyHmac } from '../_shared/webhook-signature.ts';
-
-const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_WAVOIP_SIGNATURE') === 'true';
 import { WhatsAppInboundV1Schema, WhatsAppInboundV2Schema } from './schema.ts';
-import { detectReplay, normalizePhone, isDuplicateMessageError } from './idempotency.ts';
-import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
+import { detectReplay, normalizePhone } from './idempotency.ts';
 
-export async function handler(req: Request): Promise<Response> {
+Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
@@ -22,18 +18,11 @@ export async function handler(req: Request): Promise<Response> {
     const url = new URL(req.url);
     const version = url.searchParams.get('v') || 'v1';
 
-    // Corpo cru lido uma vez: HMAC do provedor so bate sobre os bytes originais.
-    const rawBody = await req.text();
-    const assinatura = await verifyHmac(req, rawBody, 'WAVOIP_WEBHOOK_SECRET');
-    if (assinaturaObrigatoria() && assinatura !== 'valid' && assinatura !== 'not_configured') {
-      return createErrorResponse('Assinatura do webhook inválida', 'invalid_signature', undefined, 401, cors);
-    }
-
     let validationResult;
     if (version === 'v2') {
-      validationResult = await validateBody(req, WhatsAppInboundV2Schema, cors, { rawBody });
+      validationResult = await validateBody(req, WhatsAppInboundV2Schema, cors);
     } else {
-      validationResult = await validateBody(req, WhatsAppInboundV1Schema, cors, { rawBody });
+      validationResult = await validateBody(req, WhatsAppInboundV1Schema, cors);
     }
 
     if (validationResult.errorResponse) return validationResult.errorResponse;
@@ -85,12 +74,11 @@ export async function handler(req: Request): Promise<Response> {
     const messageContent = 'message' in body ? body.message : '';
     const normalizedPhone = normalizePhone(fromPhone);
 
-    // Encontrar contato existente por telefone. `in` recebe array (o cliente
-    // escapa cada valor) em vez de montar a gramatica do filtro por concatenacao.
+    // Encontrar contato existente por telefone
     const { data: contact } = await supabase
       .from('contacts')
       .select('id')
-      .in('phone', [...new Set([fromPhone, normalizedPhone])])
+      .or(`phone.eq.${fromPhone},phone.eq.${normalizedPhone}`)
       .maybeSingle();
 
 
@@ -153,15 +141,13 @@ export async function handler(req: Request): Promise<Response> {
       if (convErr) throw convErr;
       conversationId = newConv.id;
     } else {
-      // Best-effort: a mensagem logo abaixo e a fonte da verdade.
-      const { error: touchErr } = await supabase
+      await supabase
         .from('conversations')
         .update({
           last_message_at: new Date().toISOString(),
           status: 'open',
         })
         .eq('id', conversationId);
-      if (touchErr) console.error('whatsapp-inbound: falha ao atualizar conversa existente', touchErr);
     }
 
     // Inserir mensagem
@@ -179,28 +165,7 @@ export async function handler(req: Request): Promise<Response> {
         metadata: { message_id: body.message_id, timestamp: body.timestamp, version },
       });
 
-    if (msgErr) {
-      // Corrida entre reentregas: as duas passam pela leitura de dedup acima e a
-      // segunda é barrada pelo índice único (etapa 017). Reentrega é 200, não 500 —
-      // devolver 5xx faria o provedor insistir para sempre.
-      if (isDuplicateMessageError(msgErr) && externalMessageId) {
-        const { data: stored } = await supabase
-          .from('conversation_messages')
-          .select('id, conversation_id')
-          .eq('metadata->>message_id', externalMessageId)
-          .limit(1)
-          .maybeSingle();
-
-        const conflictReplay = detectReplay(version, stored ?? null, conversationByExternalId);
-        if (conflictReplay) {
-          return new Response(JSON.stringify(conflictReplay), {
-            status: 200,
-            headers: { ...cors, 'Content-Type': 'application/json' },
-          });
-        }
-      }
-      throw msgErr;
-    }
+    if (msgErr) throw msgErr;
 
     return new Response(
       JSON.stringify({ success: true, conversation_id: conversationId, version }),
@@ -208,13 +173,7 @@ export async function handler(req: Request): Promise<Response> {
     );
   } catch (error) {
     console.error('whatsapp-inbound error:', error);
-    const correlationId = getCorrelationId(req);
-    console.error('[whatsapp-inbound] erro interno', { correlation_id: correlationId, error });
-    return createErrorResponse(GENERIC_INTERNAL_MESSAGE, 'INTERNAL_ERROR', undefined, 500, cors);
+    return createErrorResponse(error instanceof Error ? error.message : 'Erro interno', 'INTERNAL_ERROR', undefined, 500, cors);
   }
-}
+});
 
-
-
-// Deno.serve so quando executado como funcao (os testes importam o handler).
-if (import.meta.main) Deno.serve(handler);

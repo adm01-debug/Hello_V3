@@ -1,15 +1,5 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { clientIpFromHeaders } from "../_shared/client-ip.ts";
-import { checkRateLimitDB } from "../_shared/rate-limit.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-
-// A-021: conta inexistente, pedido pendente, pedido criado e falha ao listar usuarios
-// respondem o mesmo corpo (status 200); distinguir os casos descobria quais emails existem.
-const RESPOSTA_GENERICA = {
-  success: true,
-  message: 'Se o email existir, uma solicitação será enviada para aprovação.',
-};
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -21,22 +11,12 @@ Deno.serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o
-    // auth.admin.listUsers() abaixo podia ser martelado por anonimos.
-    const rl = await checkRateLimitDB(clientIpFromHeaders(req.headers) ?? "0.0.0.0", "request-password-reset");
-    if (!rl.allowed) {
-      return new Response(
-        JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido, tente novamente em instantes." }),
-        { status: 429, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
-      );
-    }
-
     const body = await req.json();
     const { email } = body;
 
     if (!email || typeof email !== 'string' || email.length > 255) {
       return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: 'Valid email is required' }),
+        JSON.stringify({ error: 'Valid email is required' }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -44,8 +24,10 @@ Deno.serve(async (req) => {
     // Sanitize email
     const sanitizedEmail = email.trim().toLowerCase();
 
-    // Get IP address (validado como literal antes de gravar em auditoria)
-    const clientIp = clientIpFromHeaders(req.headers);
+    // Get IP address
+    const forwardedFor = req.headers.get('x-forwarded-for');
+    const realIp = req.headers.get('x-real-ip');
+    const clientIp = realIp || (forwardedFor ? forwardedFor.split(',')[0].trim() : null);
 
     // Find user by email
     const { data: users, error: userError } = await supabase.auth.admin.listUsers();
@@ -53,7 +35,10 @@ Deno.serve(async (req) => {
     if (userError) {
       console.error('Error listing users:', userError);
       return new Response(
-        JSON.stringify(RESPOSTA_GENERICA),
+        JSON.stringify({ 
+          success: true, 
+          message: 'Se o email existir, uma solicitação será enviada para aprovação.'
+        }),
         { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -62,7 +47,10 @@ Deno.serve(async (req) => {
     
     if (!user) {
       return new Response(
-        JSON.stringify(RESPOSTA_GENERICA),
+        JSON.stringify({ 
+          success: true, 
+          message: 'Se o email existir, uma solicitação será enviada para aprovação.'
+        }),
         { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -78,7 +66,10 @@ Deno.serve(async (req) => {
 
     if (existingRequest) {
       return new Response(
-        JSON.stringify(RESPOSTA_GENERICA),
+        JSON.stringify({ 
+          success: true, 
+          message: 'Já existe uma solicitação pendente. Aguarde a aprovação de um administrador.'
+        }),
         { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -98,13 +89,13 @@ Deno.serve(async (req) => {
     if (insertError) {
       console.error('Error creating reset request:', insertError);
       return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: 'Failed to create reset request' }),
+        JSON.stringify({ error: 'Failed to create reset request' }),
         { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
 
     // Create security alert for admins
-    const { error: alertError } = await supabase.from('security_alerts').insert({
+    await supabase.from('security_alerts').insert({
       alert_type: 'password_reset_request',
       severity: 'info',
       title: 'Nova Solicitação de Reset de Senha',
@@ -116,16 +107,21 @@ Deno.serve(async (req) => {
         user_agent: req.headers.get('user-agent')
       }
     });
-    // Best-effort: o pedido de reset ja existe; o alerta e aviso ao admin.
-    if (alertError) console.error('request-password-reset: falha ao criar alerta de seguranca', alertError);
 
     return new Response(
-      JSON.stringify(RESPOSTA_GENERICA),
+      JSON.stringify({ 
+        success: true, 
+        message: 'Solicitação enviada. Um administrador irá revisar e aprovar seu pedido.'
+      }),
       { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
 
   } catch (error: unknown) {
     console.error('Error in request-password-reset:', error);
-    return internalErrorResponse(error, getCorrelationId(req), buildCorsHeaders(req), { fn: 'request-password-reset' });
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    return new Response(
+      JSON.stringify({ error: errorMessage }),
+      { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
+    );
   }
 });

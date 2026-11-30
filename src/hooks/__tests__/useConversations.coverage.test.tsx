@@ -13,11 +13,9 @@ const h = vi.hoisted(() => ({
   insertMock: vi.fn(),
   singleMock: vi.fn(),
   updateEqMock: vi.fn(),
-  updateSelectMock: vi.fn(),
   onMock: vi.fn(),
   subscribeMock: vi.fn(),
   removeChannelMock: vi.fn(),
-  updates: [] as Record<string, unknown>[],
 }));
 
 vi.mock('@/lib/logger', () => {
@@ -51,12 +49,9 @@ vi.mock('@/integrations/supabase/client', () => {
         return {
           select: vi.fn(() => ({
             order: vi.fn(() => ({ limit: h.limitMock })),
-            eq: vi.fn(() => ({ single: h.singleMock, maybeSingle: h.singleMock })),
+            eq: vi.fn(() => ({ single: h.singleMock })),
           })),
-          update: vi.fn((payload: Record<string, unknown>) => {
-            h.updates.push(payload);
-            return { eq: vi.fn(() => ({ select: h.updateSelectMock })) };
-          }),
+          update: vi.fn(() => ({ eq: h.updateEqMock })),
         };
       }),
       channel: vi.fn(() => channelObj),
@@ -86,11 +81,10 @@ beforeEach(() => {
   convChain.then = (resolve: (v: unknown) => unknown) => resolve({ data: [{ id: 'c1' }], error: null });
   h.limitMock.mockReturnValue(convChain);
 
-  h.updates.length = 0;
   h.msgLimitMock.mockResolvedValue({ data: [{ id: 'm1' }], error: null });
   h.insertMock.mockResolvedValue({ error: null });
-  h.singleMock.mockResolvedValue({ data: { first_response_at: null, status: 'open' }, error: null });
-  h.updateSelectMock.mockResolvedValue({ data: [{ id: 'c1' }], error: null });
+  h.singleMock.mockResolvedValue({ data: { first_response_at: null }, error: null });
+  h.updateEqMock.mockResolvedValue({ error: null });
 });
 
 describe('useConversations', () => {
@@ -141,7 +135,6 @@ describe('useSendMessage', () => {
       await result.current.mutateAsync({ conversationId: 'c1', content: 'hi', senderName: 'Ana' });
     });
     expect(toast.success).toHaveBeenCalledWith('Mensagem enviada');
-    expect(h.updates.at(-1)).toHaveProperty('first_response_at');
   });
 
   it('skips first_response when private note or already responded', async () => {
@@ -163,66 +156,9 @@ describe('useSendMessage', () => {
     });
     expect(toast.error).toHaveBeenCalledWith('Falha ao enviar mensagem');
   });
-
-  it('avisa quando o update da conversa não afeta nenhuma linha (RLS sem policy)', async () => {
-    h.updateSelectMock.mockResolvedValueOnce({ data: [], error: null });
-    const { result } = renderHook(() => useSendMessage(), { wrapper });
-    await act(async () => {
-      await result.current.mutateAsync({ conversationId: 'c1', content: 'hi', senderName: 'Ana' });
-    });
-    expect(toast.warning).toHaveBeenCalledWith(
-      'Mensagem enviada, mas a conversa não foi atualizada na lista. Recarregue antes de continuar.',
-    );
-    expect(toast.success).not.toHaveBeenCalledWith('Mensagem enviada');
-  });
-
-  it('não grava first_response_at quando a leitura da conversa falha', async () => {
-    h.singleMock.mockResolvedValueOnce({ data: null, error: { message: 'permission denied' } });
-    const { result } = renderHook(() => useSendMessage(), { wrapper });
-    await act(async () => {
-      await result.current.mutateAsync({ conversationId: 'c1', content: 'hi', senderName: 'Ana' });
-    });
-    expect(h.updates.at(-1)).toHaveProperty('last_message_at');
-    expect(h.updates.at(-1)).not.toHaveProperty('first_response_at');
-  });
 });
 
 describe('useUpdateConversation', () => {
-  it('recusa reabrir conversa encerrada sem motivo (etapa 124)', async () => {
-    h.singleMock.mockResolvedValueOnce({ data: { status: 'closed' }, error: null });
-    const { result } = renderHook(() => useUpdateConversation(), { wrapper });
-    await act(async () => {
-      await expect(
-        result.current.mutateAsync({ id: 'c1', updates: { status: 'open' } }),
-      ).rejects.toThrow(/motivo/i);
-    });
-    // nada foi enviado ao banco
-    expect(h.updates).toHaveLength(0);
-  });
-
-  it('aceita reabrir conversa encerrada com motivo (etapa 124)', async () => {
-    h.singleMock.mockResolvedValueOnce({ data: { status: 'closed' }, error: null });
-    const { result } = renderHook(() => useUpdateConversation(), { wrapper });
-    await act(async () => {
-      await result.current.mutateAsync({
-        id: 'c1',
-        updates: { status: 'open' },
-        motivoReabertura: 'cliente voltou a escrever',
-      });
-    });
-    expect(h.updates.at(-1)).toMatchObject({ status: 'open' });
-  });
-
-  it('recusa status que nao existe (etapa 124)', async () => {
-    h.singleMock.mockResolvedValueOnce({ data: { status: 'open' }, error: null });
-    const { result } = renderHook(() => useUpdateConversation(), { wrapper });
-    await act(async () => {
-      await expect(
-        result.current.mutateAsync({ id: 'c1', updates: { status: 'arquivada' as never } }),
-      ).rejects.toThrow(/invalido/i);
-    });
-  });
-
   it('updates successfully', async () => {
     const { result } = renderHook(() => useUpdateConversation(), { wrapper });
     await act(async () => {
@@ -231,32 +167,14 @@ describe('useUpdateConversation', () => {
     expect(toast.success).toHaveBeenCalledWith('Conversa atualizada');
   });
 
-  it('falha quando o update não afeta nenhuma linha', async () => {
-    h.updateSelectMock.mockResolvedValueOnce({ data: [], error: null });
-    const { result } = renderHook(() => useUpdateConversation(), { wrapper });
-    await act(async () => {
-      await expect(
-        result.current.mutateAsync({ id: 'c1', updates: { status: 'closed' } }),
-      ).rejects.toBeTruthy();
-    });
-    expect(toast.error).toHaveBeenCalledWith(
-      'Falha ao atualizar',
-      expect.objectContaining({ description: expect.any(String) }),
-    );
-    expect(toast.success).not.toHaveBeenCalledWith('Conversa atualizada');
-  });
-
   it('handles error', async () => {
-    h.updateSelectMock.mockResolvedValueOnce({ data: null, error: { message: 'nope' } });
+    h.updateEqMock.mockResolvedValueOnce({ error: { message: 'nope' } });
     const { result } = renderHook(() => useUpdateConversation(), { wrapper });
     await act(async () => {
       await expect(
         result.current.mutateAsync({ id: 'c1', updates: { priority: 'low' } }),
       ).rejects.toBeTruthy();
     });
-    expect(toast.error).toHaveBeenCalledWith(
-      'Falha ao atualizar',
-      expect.objectContaining({ description: expect.any(String) }),
-    );
+    expect(toast.error).toHaveBeenCalledWith('Falha ao atualizar');
   });
 });

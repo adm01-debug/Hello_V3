@@ -4,8 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { logger } from '@/lib/logger';
 import { reportError } from '@/lib/error-tracking';
-import { ehFalhaDeChunk, tentarRecarregarPorChunk } from '@/lib/chunk-reload';
-import { ChunkOutdatedFallback } from './ChunkOutdatedFallback';
 
 const log = logger.create('ErrorBoundary');
 
@@ -46,7 +44,6 @@ export class ErrorBoundary extends Component<Props, State> {
       metadata: { section, componentStack: errorInfo.componentStack },
     });
     this.props.onError?.(error, errorInfo);
-    if (!this.props.compact) tentarRecarregarPorChunk();
   }
 
   handleRetry = () => this.setState({ hasError: false, error: null });
@@ -77,8 +74,6 @@ export class ErrorBoundary extends Component<Props, State> {
         </div>
       );
     }
-
-    if (ehFalhaDeChunk(this.state.error)) return <ChunkOutdatedFallback />;
 
     return (
       <div className="min-h-[400px] flex items-center justify-center p-6 bg-background" role="alert">

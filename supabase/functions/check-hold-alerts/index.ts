@@ -11,7 +11,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
@@ -24,7 +24,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
@@ -46,15 +46,10 @@ serve(async (req) => {
       });
     }
 
-    // E067: janela de 24h — holds mais antigos são dados corrompidos, não alertas operacionais
-    const windowHours = settingsData?.window_hours ?? 24;
-    const windowStart = new Date(Date.now() - windowHours * 3600 * 1000).toISOString();
-
     const { data: activeHolds, error: holdsError } = await supabaseAdmin
       .from('hold_events')
       .select('id, call_session_id, started_at, agent_name, call_sessions(caller_name)')
-      .is('ended_at', null)
-      .gte('started_at', windowStart);
+      .is('ended_at', null);
 
     if (holdsError) throw holdsError;
 
@@ -110,8 +105,7 @@ serve(async (req) => {
     }
 
     if (alerts.length > 0) {
-      const { error: holdAlertsErr } = await supabaseAdmin.from('call_alerts').insert(alerts);
-      if (holdAlertsErr) console.error('check-hold-alerts: falha ao criar alertas de espera', holdAlertsErr);
+      await supabaseAdmin.from('call_alerts').insert(alerts);
     }
 
     return new Response(JSON.stringify({ success: true, activeHoldsChecked: activeHolds?.length || 0, alertsCreated: alerts.length }), {
@@ -119,7 +113,7 @@ serve(async (req) => {
     });
   } catch (error) {
     console.error('Error:', error);
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }), {
+    return new Response(JSON.stringify({ error: 'Erro interno' }), {
       status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
     });
   }

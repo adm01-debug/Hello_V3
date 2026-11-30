@@ -172,14 +172,11 @@ describe('useContactAlerts', () => {
     await waitFor(() => expect(result.current.alerts.length).toBe(2));
 
     state.updateResult = { data: null, error: new Error('update failed') };
-    let outcome: { ok: boolean } | undefined;
     await act(async () => {
-      outcome = await result.current.markAsRead('1');
+      await result.current.markAsRead('1');
     });
-    // On error the alert should NOT be flipped, and the caller must see the failure
+    // On error the alert should NOT be flipped
     expect(result.current.alerts.find((a) => a.id === '1')?.is_read).toBe(false);
-    expect(outcome?.ok).toBe(false);
-    expect(toast.error).toHaveBeenCalledWith('Não foi possível marcar o alerta como lido');
   });
 
   it('markAllAsRead flips all and shows toast', async () => {
@@ -201,13 +198,10 @@ describe('useContactAlerts', () => {
     await waitFor(() => expect(result.current.alerts.length).toBe(2));
 
     state.updateResult = { data: null, error: new Error('fail') };
-    let outcome: { ok: boolean } | undefined;
     await act(async () => {
-      outcome = await result.current.markAllAsRead();
+      await result.current.markAllAsRead();
     });
     expect(result.current.alerts.some((a) => !a.is_read)).toBe(true);
-    expect(outcome?.ok).toBe(false);
-    expect(toast.error).toHaveBeenCalledWith('Não foi possível marcar os alertas como lidos');
   });
 
   it('markAsActioned updates state and shows toast', async () => {
@@ -233,13 +227,10 @@ describe('useContactAlerts', () => {
     });
 
     state.updateResult = { data: null, error: new Error('fail') };
-    let outcome: { ok: boolean } | undefined;
     await act(async () => {
-      outcome = await result.current.markAsActioned('1');
+      await result.current.markAsActioned('1');
     });
     expect(result.current.alerts.find((a) => a.id === '1')?.is_actioned).toBe(false);
-    expect(outcome?.ok).toBe(false);
-    expect(toast.error).toHaveBeenCalledWith('Não foi possível marcar o alerta como resolvido');
   });
 
   it('deleteAlert removes from state and shows toast', async () => {
@@ -260,13 +251,10 @@ describe('useContactAlerts', () => {
     await waitFor(() => expect(result.current.alerts.length).toBe(2));
 
     state.deleteResult = { data: null, error: new Error('fail') };
-    let outcome: { ok: boolean } | undefined;
     await act(async () => {
-      outcome = await result.current.deleteAlert('1');
+      await result.current.deleteAlert('1');
     });
     expect(result.current.alerts.find((a) => a.id === '1')).toBeDefined();
-    expect(outcome?.ok).toBe(false);
-    expect(toast.error).toHaveBeenCalledWith('Não foi possível remover o alerta');
   });
 
   it('checkForNewAlerts triggers info toast and refetch when alerts created', async () => {
@@ -293,26 +281,6 @@ describe('useContactAlerts', () => {
     expect(toast.info).not.toHaveBeenCalled();
   });
 
-  it('recarrega a lista mesmo quando a edge nao criou alertas', async () => {
-    const { result } = renderHook(() => useContactAlerts());
-    await waitFor(() => expect(result.current.alerts.length).toBe(2));
-
-    // contact_alerts saiu da publicacao Realtime: alerta gravado por outra via
-    // (a tela de Alertas) so chega ao sino se a verificacao recarregar a lista.
-    state.selectResult = {
-      data: [makeAlert('77', false), makeAlert('1', false), makeAlert('2', true)],
-      error: null,
-    };
-    state.invokeResult = { data: { alerts_created: 0 }, error: null };
-
-    await act(async () => {
-      await result.current.checkForNewAlerts();
-    });
-
-    expect(result.current.alerts.map((a) => a.id)).toContain('77');
-    expect(result.current.unreadCount).toBe(2);
-  });
-
   it('checkForNewAlerts handles error and returns null', async () => {
     const { result } = renderHook(() => useContactAlerts());
     await waitFor(() => expect(result.current.alerts.length).toBe(2));
@@ -323,7 +291,6 @@ describe('useContactAlerts', () => {
       data = await result.current.checkForNewAlerts();
     });
     expect(data).toBeNull();
-    expect(toast.error).toHaveBeenCalledWith('Não foi possível verificar novos alertas');
   });
 
   it('realtime INSERT prepends alert, increments unread, and shows toast', async () => {

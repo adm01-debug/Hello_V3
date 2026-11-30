@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Calendar, CalendarDays, Plus, CheckCircle2, XCircle, Clock3 } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -29,9 +30,8 @@ export default function Scheduling() {
   const [weekStart, setWeekStart] = useState(getWeekStart());
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ agent_name: '', shift_date: '', start_time: '09:00', end_time: '18:00', break_minutes: 60 });
-  const [creating, setCreating] = useState(false);
   const { shifts, templates, isLoading, createShift, deleteShift } = useShifts(weekStart);
-  const { requests, review } = useTimeOff();
+  const { requests, create: createTimeOff, review } = useTimeOff();
 
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(weekStart); d.setDate(d.getDate() + i);
@@ -39,8 +39,7 @@ export default function Scheduling() {
   });
 
   const handleCreate = () => {
-    if (creating || !form.agent_name || !form.shift_date) return;
-    setCreating(true);
+    if (!form.agent_name || !form.shift_date) return;
     const start = new Date(`${form.shift_date}T${form.start_time}:00`).toISOString();
     const end = new Date(`${form.shift_date}T${form.end_time}:00`).toISOString();
     createShift({
@@ -52,7 +51,7 @@ export default function Scheduling() {
       template_id: null,
       status: 'scheduled',
       notes: null,
-    }, { onSettled: () => setCreating(false) });
+    });
     setOpen(false);
   };
 
@@ -94,7 +93,7 @@ export default function Scheduling() {
                   </div>
                   <div><Label>Intervalo (min)</Label><Input type="number" value={form.break_minutes} onChange={e => setForm({ ...form, break_minutes: Number(e.target.value) })} /></div>
                 </div>
-                <DialogFooter><Button onClick={handleCreate} disabled={creating}>Criar</Button></DialogFooter>
+                <DialogFooter><Button onClick={handleCreate}>Criar</Button></DialogFooter>
               </DialogContent>
             </Dialog>
           </div>

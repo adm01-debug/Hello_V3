@@ -4,8 +4,7 @@
 // validação Zod-like via _shared/validate, tracing via x-request-id.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string as vstring, oneOf } from '../_shared/validator.ts';
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { validate, string as vstring, oneOf } from '../_shared/validate.ts';
 
 interface QualityRow {
   mos_avg: number | null;
@@ -57,7 +56,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers: baseHeaders });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers: baseHeaders });
     }
 
     const supabase = createClient(
@@ -68,7 +67,7 @@ Deno.serve(async (req) => {
     const token = authHeader.replace('Bearer ', '');
     const { data: claims, error: authError } = await supabase.auth.getClaims(token);
     if (authError || !claims?.claims) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers: baseHeaders });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers: baseHeaders });
     }
 
     const url = new URL(req.url);
@@ -78,7 +77,7 @@ Deno.serve(async (req) => {
     } as never);
     if (!validation.ok) {
       return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }),
+        JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }),
         { status: 400, headers: baseHeaders },
       );
     }
@@ -96,7 +95,7 @@ Deno.serve(async (req) => {
       .limit(2000);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, requestId }), { status: 500, headers: baseHeaders });
+      return new Response(JSON.stringify({ error: error.message, requestId }), { status: 500, headers: baseHeaders });
     }
 
     const rows = (data ?? []) as QualityRow[];
@@ -114,6 +113,7 @@ Deno.serve(async (req) => {
       { status: 200, headers: baseHeaders },
     );
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), baseHeaders, { fn: 'voip-sla-report' });
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    return new Response(JSON.stringify({ error: message, requestId }), { status: 500, headers: baseHeaders });
   }
 });

@@ -19,8 +19,7 @@ export function PasskeyLogin({ onSuccess, showEmailField = true }: PasskeyLoginP
   }
 
   const handlePasskeyLogin = async () => {
-    if (!email.trim()) return;
-    const result = await authenticateWithPasskey(email.trim());
+    const result = await authenticateWithPasskey(email || undefined);
     if (result.success && onSuccess) {
       onSuccess();
     }
@@ -30,7 +29,7 @@ export function PasskeyLogin({ onSuccess, showEmailField = true }: PasskeyLoginP
     <div className="space-y-4">
       {showEmailField && (
         <div className="space-y-2">
-          <Label htmlFor="passkey-email">Email</Label>
+          <Label htmlFor="passkey-email">Email (opcional)</Label>
           <Input
             id="passkey-email"
             type="email"
@@ -39,7 +38,7 @@ export function PasskeyLogin({ onSuccess, showEmailField = true }: PasskeyLoginP
             onChange={(e) => setEmail(e.target.value)}
           />
           <p className="text-xs text-muted-foreground">
-            Use o e-mail da conta para buscar suas passkeys registradas
+            Deixe em branco para usar qualquer passkey registrada neste dispositivo
           </p>
         </div>
       )}

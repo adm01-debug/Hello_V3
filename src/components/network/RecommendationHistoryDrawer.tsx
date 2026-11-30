@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { History, Download, Filter } from 'lucide-react';
+import { History, Download, Filter, X } from 'lucide-react';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -14,7 +14,6 @@ import { safeToLocaleDateString, safeToLocaleString } from "@/lib/safe-date";
 const OUTCOME_LABEL: Record<HistoryOutcome, string> = {
   applied: 'Aplicada',
   auto_applied: 'Auto-aplicada',
-  suggested: 'Sugerida (não executada)',
   snoozed: 'Adiada',
   dismissed: 'Dispensada',
 };
@@ -22,7 +21,6 @@ const OUTCOME_LABEL: Record<HistoryOutcome, string> = {
 const OUTCOME_COLOR: Record<HistoryOutcome, string> = {
   applied: 'bg-primary/10 text-primary border-primary/30',
   auto_applied: 'bg-success/10 text-success border-success/30',
-  suggested: 'bg-warning/10 text-warning-foreground border-warning/30',
   snoozed: 'bg-warning/10 text-warning border-warning/30',
   dismissed: 'bg-muted/40 text-muted-foreground border-border',
 };

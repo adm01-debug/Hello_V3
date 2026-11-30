@@ -1,32 +1,11 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
 import { DashboardGoal } from '@/components/dashboard/DashboardGoalsSettings';
 import { logger } from '@/lib/logger';
-import { usePageVisibility } from '@/hooks/usePageVisibility';
 
 import { safeFormatDate } from "@/lib/safe-date";
-import { mensagemDeErro } from '@/lib/error-message';
-
-// Estados em que a chamada está em curso. Já era o vocabulário usado no índice
-// parcial idx_call_sessions_status (20260326203635) e no useBlfBoard.
-// 'waiting' nunca existiu em call_sessions — a contagem "em espera" ficava
-// permanentemente zerada no dashboard.
-const CHAMADA_EM_CURSO = ['active', 'ringing', 'on_hold'] as const;
-
-// E244: o painel consultava o banco a cada 5 s E a cada evento de realtime sem
-// agrupamento (3 consultas por leitura). Em pico de call center isso virava
-// centenas de consultas por minuto justamente na hora de maior carga. O realtime
-// passa a ser a fonte principal, com 1 s de agrupamento por rajada; o poll fica
-// so como rede de seguranca para quando o canal cair.
-const SAFETY_POLL_MS = 60_000;
-const REALTIME_DEBOUNCE_MS = 1_000;
-// Aviso de meta e sobre TRANSICAO, nao sobre estado: enquanto a metrica segue
-// critica nao repetimos o toast. O intervalo minimo existe para o caso de a
-// metrica oscilar em cima do limiar e o supervisor receber um toast por oscilacao.
-const GOAL_NOTIFY_COOLDOWN_MS = 15 * 60 * 1000;
-
 export interface QueueMetrics {
   activeCalls: number;
   waitingCalls: number;
@@ -65,16 +44,6 @@ export function useQueueMetrics() {
   const [goalStatuses, setGoalStatuses] = useState<GoalStatus[]>([]);
   const [activeTab, setActiveTab] = useState('dashboard');
   const [checkingGoals, setCheckingGoals] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [hasLoaded, setHasLoaded] = useState(false);
-
-  const isVisible = usePageVisibility();
-  const isVisibleRef = useRef(isVisible);
-  const realtimeDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // Ultimo estado conhecido de cada meta, em ref e nao em estado: guardar isso
-  // em useState recriaria o laco de re-render da etapa 245 (cada leitura mudaria
-  // o estado, o que refaria o efeito que agenda a proxima leitura).
-  const goalStateRef = useRef<Map<string, { status: 'ok' | 'warning' | 'critical'; notifiedAt: number; alarmed: boolean }>>(new Map());
 
   const fetchGoals = async () => {
     const { data, error } = await supabase.from('dashboard_goals').select('*').eq('is_active', true);
@@ -103,61 +72,24 @@ export function useQueueMetrics() {
   const checkAndNotifyGoals = useCallback((currentMetrics: QueueMetrics) => {
     const statuses = goals.map(goal => checkGoalStatus(goal, currentMetrics));
     setGoalStatuses(statuses);
-    const agora = Date.now();
     statuses.forEach(({ goal, status }) => {
-      const anterior = goalStateRef.current.get(goal.id);
-      const mudou = anterior === undefined ? status !== 'ok' : anterior.status !== status;
-      // O estado novo e guardado ANTES de decidir o aviso: se o aviso for barrado
-      // pelo intervalo minimo, ele nao pode reaparecer no ciclo seguinte.
-      // `alarmed` marca que existe um aviso em aberto para esta meta — e o que
-      // permite avisar a volta ao normal sem repetir o alarme sem motivo.
-      const alarmed = anterior?.alarmed ?? false;
-      goalStateRef.current.set(goal.id, { status, notifiedAt: anterior?.notifiedAt ?? 0, alarmed });
-      if (!mudou) return;
-
-      if (status === 'ok') {
-        // A volta ao normal tambem e informacao: sem ela o supervisor nao sabe
-        // se o problema passou ou se simplesmente parou de ser avisado.
-        if (!alarmed) return;
-        toast.success(`Meta normalizada: ${goal.name}`, { description: 'A métrica voltou ao nível esperado.', duration: 5000 });
-        goalStateRef.current.set(goal.id, { status, notifiedAt: agora, alarmed: false });
-        return;
-      }
-
-      // No maximo um alarme por meta a cada 15 min: e o que impede a metrica que
-      // oscila em cima do limiar de virar uma fila de toasts.
-      if (anterior && agora - anterior.notifiedAt < GOAL_NOTIFY_COOLDOWN_MS) return;
       if (status === 'critical' && goal.notify_on_critical) {
         toast.error(`Meta Crítica: ${goal.name}`, { description: 'A métrica está em nível crítico!', duration: 10000 });
       } else if (status === 'warning' && goal.notify_on_warning) {
         toast.warning(`Meta em Aviso: ${goal.name}`, { description: 'A métrica está abaixo do esperado.', duration: 5000 });
-      } else {
-        return;
       }
-      goalStateRef.current.set(goal.id, { status, notifiedAt: agora, alarmed: true });
     });
   }, [goals, checkGoalStatus]);
 
   const fetchMetrics = useCallback(async () => {
     try {
-      const { data: activeCalls, error: activeCallsError } = await supabase.from('call_sessions').select('status').in('status', [...CHAMADA_EM_CURSO]);
-      const { data: agents, error: agentsError } = await supabase.from('agents').select('status');
+      const { data: activeCalls } = await supabase.from('call_sessions').select('*').eq('status', 'active');
+      const { data: agents } = await supabase.from('agents').select('status');
       const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-      const { data: recentCalls, error: recentCallsError } = await supabase.from('call_sessions').select('duration_seconds, hold_time_seconds, status').gte('created_at', oneHourAgo);
+      const { data: recentCalls } = await supabase.from('call_sessions').select('duration_seconds, hold_time_seconds, status').gte('created_at', oneHourAgo);
 
-      // Falha de leitura devolve data null. Com o `|| 0` antigo o painel
-      // anunciava "0 chamadas, 0 agentes" — indistinguivel de um dia calmo.
-      // Se qualquer uma das tres consultas falhar, nao calculamos nada.
-      const falhaLeitura = activeCallsError || agentsError || recentCallsError;
-      if (falhaLeitura) {
-        logger.error('Erro ao ler metricas da fila:', falhaLeitura);
-        setError(mensagemDeErro(falhaLeitura));
-        return;
-      }
-      setError(null);
-
-      const active = activeCalls?.filter(c => c.status === 'active' || c.status === 'ringing').length || 0;
-      const waiting = activeCalls?.filter(c => c.status === 'on_hold').length || 0;
+      const active = activeCalls?.length || 0;
+      const waiting = activeCalls?.filter(c => c.status === 'waiting')?.length || 0;
       const agentsAvailable = agents?.filter(a => a.status === 'available')?.length || 0;
       const agentsBusy = agents?.filter(a => a.status === 'busy' || a.status === 'on_call')?.length || 0;
       const agentsOnBreak = agents?.filter(a => a.status === 'break' || a.status === 'away')?.length || 0;
@@ -168,13 +100,8 @@ export function useQueueMetrics() {
       const avgWaitTime = completedCalls.length > 0
         ? completedCalls.reduce((acc, c) => acc + (c.hold_time_seconds || 0), 0) / completedCalls.length : 0;
 
-      // Definição única da taxa de abandono, igual à das edges check-goals e
-      // check-queue-metrics: abandonada/missed sobre (completadas + abandonadas).
-      // Antes o denominador era recentCalls.length, que inclui chamadas ainda em
-      // curso — e cada abandonada aparecia duas vezes, porque a coleção já as
-      // continha e o código somava de novo.
-      const abandonedCalls = recentCalls?.filter(c => c.status === 'abandoned' || c.status === 'missed').length || 0;
-      const totalCalls = completedCalls.length + abandonedCalls;
+      const abandonedCalls = recentCalls?.filter(c => c.status === 'abandoned')?.length || 0;
+      const totalCalls = (recentCalls?.length || 0) + abandonedCalls;
       const abandonmentRate = totalCalls > 0 ? (abandonedCalls / totalCalls) * 100 : 0;
       const answeredQuickly = completedCalls.filter(c => (c.hold_time_seconds || 0) < 20).length;
       const serviceLevel = completedCalls.length > 0 ? (answeredQuickly / completedCalls.length) * 100 : 100;
@@ -187,7 +114,6 @@ export function useQueueMetrics() {
       };
       setMetrics(newMetrics);
       setLastUpdate(new Date());
-      setHasLoaded(true);
       if (goals.length > 0) checkAndNotifyGoals(newMetrics);
 
       setRealtimeData(prev => {
@@ -200,7 +126,6 @@ export function useQueueMetrics() {
       });
     } catch (error) {
       logger.error('Error fetching metrics:', error);
-      setError(mensagemDeErro(error));
     } finally {
       setLoading(false);
     }
@@ -208,35 +133,14 @@ export function useQueueMetrics() {
 
   useEffect(() => { fetchGoals(); }, []);
 
-  // Aba oculta nao precisa de numeros frescos (ninguem esta olhando); ao voltar a
-  // ficar visivel, lemos uma vez para nao exibir dado velho.
-  useEffect(() => {
-    const estavaOculta = !isVisibleRef.current;
-    isVisibleRef.current = isVisible;
-    if (estavaOculta && isVisible) fetchMetrics();
-  }, [isVisible, fetchMetrics]);
-
   useEffect(() => {
     fetchMetrics();
-    const interval = setInterval(() => { if (isVisibleRef.current) fetchMetrics(); }, SAFETY_POLL_MS);
-    // Uma rajada de eventos (varias chamadas mudando de status em sequencia)
-    // produz uma unica leitura depois de 1 s de silencio.
-    const agendarLeitura = () => {
-      if (realtimeDebounceRef.current) clearTimeout(realtimeDebounceRef.current);
-      realtimeDebounceRef.current = setTimeout(() => {
-        realtimeDebounceRef.current = null;
-        if (isVisibleRef.current) fetchMetrics();
-      }, REALTIME_DEBOUNCE_MS);
-    };
+    const interval = setInterval(fetchMetrics, 5000);
     const channel = supabase.channel('queue-metrics')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'call_sessions' }, agendarLeitura)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'agents' }, agendarLeitura)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'call_sessions' }, () => fetchMetrics())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'agents' }, () => fetchMetrics())
       .subscribe();
-    return () => {
-      clearInterval(interval);
-      if (realtimeDebounceRef.current) clearTimeout(realtimeDebounceRef.current);
-      supabase.removeChannel(channel);
-    };
+    return () => { clearInterval(interval); supabase.removeChannel(channel); };
   }, [fetchMetrics]);
 
   const runGoalsCheck = async () => {
@@ -271,7 +175,6 @@ export function useQueueMetrics() {
 
   return {
     metrics, realtimeData, loading, lastUpdate, goals, goalStatuses,
-    error, hasLoaded,
     activeTab, setActiveTab, checkingGoals,
     fetchMetrics, fetchGoals, runGoalsCheck,
     formatTime, formatGoalValue, criticalGoals, warningGoals,

@@ -63,11 +63,7 @@ export async function apiAddToQueue(items: AddToQueueInput[]): Promise<void> {
 }
 
 export async function apiUpdateCampaignTotal(campaignId: string, total: number): Promise<void> {
-  const { error } = await supabase
-    .from('dialer_campaigns')
-    .update({ total_contacts: total })
-    .eq('id', campaignId);
-  if (error) throw error;
+  await supabase.from('dialer_campaigns').update({ total_contacts: total }).eq('id', campaignId);
 }
 
 export async function apiStartCampaign(campaignId: string): Promise<DialerCampaign> {
@@ -89,45 +85,38 @@ export async function apiPauseCampaign(campaignId: string): Promise<void> {
   if (error) throw error;
 }
 
-/**
- * Etapa 079 (A-057): reivindica o proximo contato em **uma** operacao no banco
- * (`claim_next_dialer_contact`). Antes eram duas idas — SELECT `pending` e
- * depois UPDATE `dialing` sem condicao de status — e duas abas/dois agentes na
- * mesma campanha pegavam o **mesmo** contato, ligando duas vezes para o mesmo
- * cliente. `attempts` tambem passou a ser `attempts + 1` no SQL: antes vinha do
- * objeto em memoria e duas tentativas simultaneas viravam uma.
- */
-export async function apiClaimNextContact(campaignId: string): Promise<DialerQueueItem | null> {
-  const { data, error } = await supabase.rpc('claim_next_dialer_contact', {
-    p_campaign_id: campaignId,
-  });
+export async function apiGetNextContact(campaignId: string): Promise<DialerQueueItem | null> {
+  const now = new Date().toISOString();
+  const { data, error } = await supabase
+    .from('dialer_queue')
+    .select('*')
+    .eq('campaign_id', campaignId)
+    .eq('status', 'pending')
+    .or(`next_attempt_at.is.null,next_attempt_at.lte.${now}`)
+    .order('priority', { ascending: false })
+    .order('created_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
   if (error) throw error;
-  const rows = (data ?? []) as unknown as DialerQueueItem[];
-  return rows[0] ?? null;
+  return (data as DialerQueueItem | null) ?? null;
 }
 
-/**
- * Contato pulado pela barreira de compliance. Fica com rastro auditavel em
- * `dialer_queue` (a coluna `result` guarda o motivo) e sai da fila de discagem,
- * em vez de sumir sem registro.
- */
-export async function apiMarkSkipped(item: DialerQueueItem, reason: string): Promise<void> {
-  const { error } = await supabase
+export async function apiMarkDialing(item: DialerQueueItem): Promise<void> {
+  await supabase
     .from('dialer_queue')
     .update({
-      status: 'skipped',
-      result: `compliance: ${reason}`,
+      status: 'dialing',
+      last_attempt_at: new Date().toISOString(),
+      attempts: item.attempts + 1,
     })
     .eq('id', item.id);
-  if (error) throw error;
 }
 
 export async function apiUpdateQueueItem(
   id: string,
   patch: Partial<DialerQueueItem>,
 ): Promise<void> {
-  const { error } = await supabase.from('dialer_queue').update(patch).eq('id', id);
-  if (error) throw error;
+  await supabase.from('dialer_queue').update(patch).eq('id', id);
 }
 
 export async function apiUpdateCampaignStats(
@@ -135,11 +124,10 @@ export async function apiUpdateCampaignStats(
   completed: number,
   successful: number,
 ): Promise<void> {
-  const { error } = await supabase
+  await supabase
     .from('dialer_campaigns')
     .update({ completed_contacts: completed, successful_contacts: successful })
     .eq('id', campaignId);
-  if (error) throw error;
 }
 
 export async function apiDeleteCampaign(campaignId: string): Promise<void> {

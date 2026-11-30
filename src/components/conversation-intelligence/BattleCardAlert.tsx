@@ -6,7 +6,6 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
-import { useLockedWrite } from '@/hooks/useLockedWrite';
 import type { BattleCard } from '@/hooks/useBattleCardDetection';
 
 const log = logger.create('BattleCardAlert');
@@ -21,7 +20,6 @@ interface Props {
 
 export function BattleCardAlert({ card, onDismiss, callSessionId, agentName, autoDismissMs = 30000 }: Props) {
   const [marked, setMarked] = useState(false);
-  const { runLocked, isLocked } = useLockedWrite();
 
   useEffect(() => {
     setMarked(false);
@@ -30,11 +28,10 @@ export function BattleCardAlert({ card, onDismiss, callSessionId, agentName, aut
     return () => clearTimeout(t);
   }, [card, onDismiss, autoDismissMs]);
 
-  const markAsUsed = () => {
+  const markAsUsed = async () => {
     if (!card || !callSessionId) { setMarked(true); return; }
-    return runLocked('battle-card-used', async () => {
-      if (marked) return;
-      const { error } = await supabase.from('coaching_timestamps').insert({
+    try {
+      await supabase.from('coaching_timestamps').insert({
         call_session_id: callSessionId,
         agent_name: agentName || null,
         timestamp_seconds: 0,
@@ -43,17 +40,12 @@ export function BattleCardAlert({ card, onDismiss, callSessionId, agentName, aut
         severity: 'info',
         message: `Battle card "${card.competitor_name}" utilizado pelo agente.`,
       });
-      if (error) {
-        log.error('Falha ao registrar uso', error);
-        toast.error('Não foi possível registrar uso');
-        return;
-      }
       setMarked(true);
       toast.success('Battle card marcado como usado');
-    }).catch((e) => {
+    } catch (e) {
       log.error('Falha ao registrar uso', e);
       toast.error('Não foi possível registrar uso');
-    });
+    }
   };
 
   if (!card) return null;
@@ -129,7 +121,7 @@ export function BattleCardAlert({ card, onDismiss, callSessionId, agentName, aut
             size="sm"
             variant={marked ? 'outline' : 'default'}
             onClick={markAsUsed}
-            disabled={marked || isLocked('battle-card-used')}
+            disabled={marked}
             className="flex-1"
           >
             <ThumbsUp className="h-3.5 w-3.5 mr-1.5" />

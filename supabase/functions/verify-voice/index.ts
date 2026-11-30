@@ -3,8 +3,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { cosineSimilarity, verifyVerdict } from "../_shared/voice-utils.ts";
-import { validateBody } from "../_shared/validator.ts";
-import { VerifyVoiceBodySchema } from "../_shared/ai-body-schemas.ts";
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -13,7 +11,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -25,26 +23,24 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
     const rl = await checkRateLimitDB(getClientIp(req), 'verify-voice', user.id);
     if (!rl.allowed) {
-      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), {
+      return new Response(JSON.stringify({ error: 'Limite excedido' }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
-    const bodyParsed = await validateBody(req, VerifyVoiceBodySchema, cors, { endpoint: 'verify-voice' });
-    if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const body = bodyParsed.data!;
+    const body = await req.json();
     const sample: number[] | undefined = Array.isArray(body.embedding) && !Array.isArray(body.embedding[0])
       ? body.embedding as number[]
       : undefined;
     if (!sample || sample.length < 8 || sample.length > 1024) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Embedding inválido (8-1024 dims)' }), {
+      return new Response(JSON.stringify({ error: 'Embedding inválido (8-1024 dims)' }), {
         status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -89,7 +85,7 @@ serve(async (req) => {
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
   } catch (e) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno', message: String(e) }), {
+    return new Response(JSON.stringify({ error: 'Erro interno', message: String(e) }), {
       status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
     });
   }

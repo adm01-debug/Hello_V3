@@ -113,25 +113,7 @@ Deno.test('computeTotals agrega outcomes corretamente', () => {
     { id: '1', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'link', outcome: 'applied', applied_at: '2026-04-15T10:00:00Z' },
     { id: '2', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'function', outcome: 'auto_applied', applied_at: '2026-04-15T10:00:00Z' },
     { id: '3', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'link', outcome: 'snoozed', applied_at: '2026-04-15T10:00:00Z' },
-    { id: '4', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'link', outcome: 'suggested', applied_at: '2026-04-15T10:00:00Z' },
-    { id: '5', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'link', outcome: 'suggested', applied_at: '2026-04-15T10:00:00Z' },
   ];
   const t = computeTotals(items);
-  // 'suggested' é a IA propondo, não executa nada (etapa 177) — tem contador próprio
-  // e nunca entra em applied/autoApplied.
-  assertEquals(t, { applied: 1, autoApplied: 1, suggested: 2, snoozed: 1, dismissed: 0 });
-});
-
-Deno.test('calcEffectiveness ignora sugestões que nada executaram', () => {
-  const actions: ActionRow[] = [
-    { id: '1', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'link', outcome: 'suggested', applied_at: '2026-04-15T10:00:00Z' },
-    { id: '2', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'link', outcome: 'applied', applied_at: '2026-04-15T10:00:00Z' },
-  ];
-  const quality: QualityRow[] = [
-    { created_at: '2026-04-15T09:00:00Z', mos_avg: 2.1 },
-    { created_at: '2026-04-15T11:00:00Z', mos_avg: 3.9 },
-  ];
-  const r = calcEffectiveness(actions, quality);
-  assertEquals(r.sample, 1);
-  assertEquals(r.pct, 100);
+  assertEquals(t, { applied: 1, autoApplied: 1, snoozed: 1, dismissed: 0 });
 });

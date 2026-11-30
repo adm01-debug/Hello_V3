@@ -2,17 +2,16 @@ import { useState } from 'react';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { SearchInput } from '@/components/ui/search-input';
 import { toast } from 'sonner';
- import { Voicemail, Check, Clock, Phone, AlertTriangle, Trash2, MailOpen, Mail } from 'lucide-react';
+ import { Voicemail, Play, Check, Clock, Phone, AlertTriangle, Trash2, MailOpen, Mail } from 'lucide-react';
  import { formatDuration } from '@/lib/utils';
 
 import { ptBR } from 'date-fns/locale';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
 interface VoicemailMessage {
@@ -177,34 +176,13 @@ export default function VoicemailPage() {
                 </div>
                 <div className="flex items-center gap-1">
                   {!msg.is_read && (
-                    <Button aria-label="Marcar como lida" variant="ghost" size="icon" className="h-8 w-8" onClick={() => markRead.mutate(msg.id)}>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => markRead.mutate(msg.id)}>
                       <Check className="h-4 w-4" />
                     </Button>
                   )}
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button aria-label={`Excluir a mensagem de ${msg.caller_name || msg.caller_phone}`} variant="ghost" size="icon" className="h-8 w-8 text-destructive">
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Excluir esta mensagem?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          A mensagem de <strong>{msg.caller_name || msg.caller_phone}</strong> será apagada e não poderá ser recuperada.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                        <AlertDialogAction
-                          onClick={() => deleteMessage.mutate(msg.id)}
-                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                        >
-                          Excluir
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => deleteMessage.mutate(msg.id)}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
                 </div>
               </div>
             </CardContent>

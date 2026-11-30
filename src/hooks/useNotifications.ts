@@ -44,7 +44,7 @@ const DEFAULT_PREFERENCES: NotificationPreferences = {
   quiet_hours_enabled: false,
   quiet_hours_start: '22:00',
   quiet_hours_end: '08:00',
-  categories: { system: true, call: true, security: true, coaching: true, gamification: true, cadence: true },
+  categories: { system: true, call: true, security: true, coaching: true, gamification: true },
 };
 
 // Use typed table references from generated types
@@ -163,7 +163,7 @@ export function useNotifications() {
       }
       audioRef.current.play().catch(() => {});
     } catch {
-      // Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio.
+      // Silently fail
     }
   }, [preferences.sound_enabled]);
 

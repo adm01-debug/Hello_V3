@@ -1,5 +1,4 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { EmptyErrorState, EmptyState } from '@/components/ui/empty-state';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -10,7 +9,7 @@ import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
 
 export default function SuccessPlans() {
   usePageTitle('Planos de Sucesso');
-  const { plans, milestones, loading, error, toggleMilestone } = useSuccessPlans();
+  const { plans, milestones, loading, toggleMilestone } = useSuccessPlans();
 
   return (
     <NeonPageLayout>
@@ -21,13 +20,10 @@ export default function SuccessPlans() {
 
       {loading ? (
         <p className="text-muted-foreground">Carregando...</p>
-      ) : error ? (
-        <EmptyErrorState
-          title="Não foi possível carregar os planos de sucesso"
-          description={error}
-        />
       ) : plans.length === 0 ? (
-        <EmptyState iconType="analytics" title="Nenhum plano de sucesso ainda" description="Crie um plano para acompanhar marcos e objetivos por conta." />
+        <Card><CardContent className="pt-6">
+          <p className="text-muted-foreground text-center py-8">Nenhum plano de sucesso ainda</p>
+        </CardContent></Card>
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {plans.map((p) => {
@@ -49,7 +45,7 @@ export default function SuccessPlans() {
                   <div className="space-y-2">
                     {ms.map((m) => (
                       <div key={m.id} className="flex items-center gap-2 text-sm">
-                        <Button aria-label={m.status === 'completed' ? 'Desmarcar o marco como concluído' : 'Marcar o marco como concluído'} aria-pressed={m.status === 'completed'} variant="ghost" size="icon" className="h-6 w-6"
+                        <Button variant="ghost" size="icon" className="h-6 w-6"
                           onClick={() => toggleMilestone(m.id, m.status === 'completed' ? 'pending' : 'completed')}>
                           {m.status === 'completed'
                             ? <CheckCircle2 className="h-4 w-4 text-emerald-500" />

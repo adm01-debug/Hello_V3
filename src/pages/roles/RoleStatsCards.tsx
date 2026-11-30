@@ -13,14 +13,9 @@ export function RoleStatsCards({ userRoles }: Props) {
     viewer: userRoles.filter((r) => r.role === 'viewer' && r.is_active).length,
   };
 
-  // `viewer` nao e atribuivel (etapa 091); o card so aparece se sobrou alguma linha legada.
-  const papeis = Object.entries(ROLE_LABELS).filter(
-    ([role]) => role !== 'viewer' || roleStats.viewer > 0,
-  );
-
   return (
     <div className="grid gap-4 md:grid-cols-4">
-      {papeis.map(([role, { label, icon: Icon, color }]) => (
+      {Object.entries(ROLE_LABELS).map(([role, { label, icon: Icon, color }]) => (
         <Card key={role}>
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">

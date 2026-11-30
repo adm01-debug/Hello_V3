@@ -58,9 +58,6 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
     clearHistory,
   } = useVoicePreferences();
   const textInputRef = useRef<HTMLInputElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const returnFocusRef = useRef<HTMLElement | null>(null);
-  const devolverFocoRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
   const ttsEnabledRef = useRef(ttsEnabled);
   ttsEnabledRef.current = ttsEnabled;
@@ -174,46 +171,6 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
     return () => window.clearTimeout(timer);
   }, [open, isBooting]);
 
-  // Foco no dialogo: sem isso o Tab continuava percorrendo a tela atras do
-  // overlay e, ao fechar, o foco ficava perdido no body.
-  useEffect(() => {
-    if (!open) return;
-    const anterior = document.activeElement;
-    returnFocusRef.current = anterior instanceof HTMLElement ? anterior : null;
-    containerRef.current?.focus();
-    // Se um re-render trocar o elemento focado, o foco cai no body e o Tab
-    // seguinte escaparia do dialogo: puxa de volta para dentro.
-    const onFocusIn = (event: FocusEvent) => {
-      const container = containerRef.current;
-      const alvo = event.target;
-      if (!container || !(alvo instanceof Node) || container.contains(alvo)) return;
-      if (alvo === anterior) return;
-      const primeiro = container.querySelector<HTMLElement>(
-        'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
-      );
-      (primeiro ?? container).focus();
-    };
-    document.addEventListener('focusin', onFocusIn);
-    return () => {
-      document.removeEventListener('focusin', onFocusIn);
-      devolverFocoRef.current = returnFocusRef.current;
-      returnFocusRef.current = null;
-      const alvo = devolverFocoRef.current;
-      if (alvo && document.contains(alvo)) alvo.focus();
-    };
-  }, [open]);
-
-  // O conteudo do dialogo so sai do DOM quando a animacao de fechamento termina e o
-  // foco pode ficar preso dentro dele ou perdido no body. Devolver ao gatilho neste
-  // ponto e o ultimo momento possivel: nada mais mexe no foco depois do desmonte.
-  useEffect(() => {
-    if (open || isClosing) return;
-    const alvo = devolverFocoRef.current;
-    if (!alvo) return;
-    devolverFocoRef.current = null;
-    if (document.contains(alvo) && document.activeElement !== alvo) alvo.focus();
-  }, [open, isClosing]);
-
   // Atalhos de teclado
   useEffect(() => {
     if (!open) return;
@@ -224,40 +181,7 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
       }
       const target = event.target;
       const typing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-      const emControle =
-        target instanceof HTMLElement &&
-        target.closest('button,a[href],input,textarea,select,[role="button"],[role="tab"]') !== null;
-      if (event.key === 'Tab') {
-        const container = containerRef.current;
-        if (!container) return;
-        const focaveis = Array.from(
-          container.querySelectorAll<HTMLElement>(
-            'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
-          ),
-        // offsetParent e null para tudo dentro de um container fixed, entao a
-        // visibilidade tem que ser medida por layout.
-        ).filter((el) => el.getClientRects().length > 0);
-        if (focaveis.length === 0) {
-          event.preventDefault();
-          container.focus();
-          return;
-        }
-        const primeiro = focaveis[0];
-        const ultimo = focaveis[focaveis.length - 1];
-        const atual = document.activeElement;
-        if (event.shiftKey && (atual === primeiro || atual === container || !container.contains(atual))) {
-          event.preventDefault();
-          ultimo.focus();
-        } else if (!event.shiftKey && (atual === ultimo || atual === container || !container.contains(atual))) {
-          event.preventDefault();
-          primeiro.focus();
-        }
-        return;
-      }
-      // Espaco num controle focado pertence ao controle (WCAG 2.1.1): sem
-      // esta guarda o dialogo tratava o espaco e o botao tambem, alternando
-      // o microfone duas vezes - ou seja, nenhuma.
-      if (event.key === ' ' && !typing && !emControle) {
+      if (event.key === ' ' && !typing) {
         event.preventDefault();
         toggleListening();
       }
@@ -289,16 +213,14 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
     <AnimatePresence>
       {open && (
         <motion.div
-          ref={containerRef}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-50 outline-none"
+          className="fixed inset-0 z-50"
           role="dialog"
           aria-modal="true"
           aria-label="Assistente de Voz"
-          tabIndex={-1}
         >
           {/* Fundo glass pulsante */}
           <motion.div
@@ -366,10 +288,7 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
                   }
                   tabIndex={0}
                   onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      toggleListening();
-                    }
+                    if (event.key === 'Enter' || event.key === ' ') toggleListening();
                   }}
                 >
                   <VoiceOrb phase={phase} isBooting={showBooting} />

@@ -67,7 +67,7 @@ export default function DataExport() {
             </div>
           </div>
           <div className="flex gap-2">
-            <Button aria-label="Atualizar a lista" variant="outline" size="icon" onClick={() => refetch()} title="Atualizar">
+            <Button variant="outline" size="icon" onClick={() => refetch()} title="Atualizar">
               <RefreshCw className="h-4 w-4" />
             </Button>
             <Button onClick={() => create.mutate({ dataset, format })} disabled={create.isPending}>

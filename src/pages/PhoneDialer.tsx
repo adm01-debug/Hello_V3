@@ -1,17 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Sparkles, Radio, Headphones, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { type CallChannel } from '@/hooks/useMultiChannelCall';
-import { useCallContext } from '@/contexts/CallContext';
+import { useMultiChannelCall, type CallChannel } from '@/hooks/useMultiChannelCall';
 import { useCallHistory } from '@/hooks/useCallHistory';
 import { useSipCall } from '@/hooks/useSipCall';
 import { useDialerFavorites } from '@/hooks/useDialerFavorites';
-import { useDNCCompliance } from '@/hooks/useDNCCompliance';
 import { PhoneFrame } from '@/components/dialer/phone/PhoneFrame';
 import { PhoneDialpad } from '@/components/dialer/phone/PhoneDialpad';
 import { PhoneCallScreen } from '@/components/dialer/phone/PhoneCallScreen';
@@ -44,11 +42,9 @@ const STATUS_LABEL: Record<string, string> = {
 const PhoneDialer = () => {
   usePageTitle('Discador');
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const call = useCallContext();
-  const { sessions, isLoading, error: historyError } = useCallHistory();
+  const call = useMultiChannelCall();
+  const { sessions, isLoading } = useCallHistory();
   const sip = useSipCall();
-  const { preDialCheck } = useDNCCompliance();
   const { favorites: savedFavorites, isFavorite, toggleFavorite, moveFavorite, setFavoriteTag } =
     useDialerFavorites();
 
@@ -60,7 +56,6 @@ const PhoneDialer = () => {
 
   const current = call.currentCall;
   const incomingSessionIdRef = useRef<string | null>(null);
-  const dialingRef = useRef(false);
 
   /**
    * Espelha convites SIP entrantes no estado multicanal para que a tela de
@@ -69,27 +64,15 @@ const PhoneDialer = () => {
   useEffect(() => {
     const incoming = sip.incomingCall;
     if (incoming && !incomingSessionIdRef.current) {
-      // Marca a linha antes do await: sem isso um re-render durante a criacao
-      // da sessao abriria uma segunda sessao para o mesmo convite.
-      incomingSessionIdRef.current = 'pendente';
-      void (async () => {
-        const session = await call.initiateCall(
-          'sip',
-          incoming.from || 'desconhecido',
-          incoming.displayName ?? undefined,
-          // Chamada recebida: DNC e horario legal valem para discar, nao para atender.
-          { skipComplianceCheck: true },
-        );
-        if (!session) {
-          // Sem linha livre: rejeita para não deixar o chamador em espera indefinida.
-          incomingSessionIdRef.current = null;
-          sip.rejectCall();
-          toast.warning('Chamada recebida recusada', { description: 'Limite de linhas simultâneas atingido.' });
-          return;
-        }
-        incomingSessionIdRef.current = session.id;
-        call.updateCallStatus('ringing', session.id);
-      })();
+      const session = call.initiateCall('sip', incoming.from || 'desconhecido', incoming.displayName ?? undefined);
+      if (!session) {
+        // Sem linha livre: rejeita para não deixar o chamador em espera indefinida.
+        sip.rejectCall();
+        toast.warning('Chamada recebida recusada', { description: 'Limite de linhas simultâneas atingido.' });
+        return;
+      }
+      incomingSessionIdRef.current = session.id;
+      call.updateCallStatus('ringing', session.id);
     }
     if (!incoming && incomingSessionIdRef.current) {
       const pendingId = incomingSessionIdRef.current;
@@ -145,60 +128,30 @@ const PhoneDialer = () => {
 
 
   const startCall = useCallback(
-    async (rawNumber: string, contactName?: string) => {
-      // Reentrância: dois toques rápidos no "ligar" passariam pelo pre-dial check antes do estado
-      // de chamada mudar e abririam duas sessões. O ref bloqueia a segunda chamada na hora.
-      if (dialingRef.current) return;
+    (rawNumber: string, contactName?: string) => {
       const number = sanitizeDialInput(rawNumber);
       if (!isDialable(number)) {
         toast.error('Número inválido', { description: 'Informe pelo menos 3 dígitos.' });
         return;
       }
-
-      dialingRef.current = true;
-      try {
-        // Bloqueia discagem violando DNC ou fora da janela de horário permitida.
-        const { canDial, reasons } = await preDialCheck(number);
-        if (!canDial) {
-          toast.error('Chamada bloqueada por compliance', { description: reasons.join(' · ') });
-          return;
-        }
-
-        const session = await call.initiateCall(call.activeChannel, number, contactName);
-        if (!session) {
-          toast.error('Limite de chamadas simultâneas atingido');
-          return;
-        }
-        setLastDialed(number);
-        // Gesto do usuário: momento válido para pedir permissão de notificação.
-        void ensureNotificationPermission();
-        call.updateCallStatus('ringing', session.id);
-        if (call.activeChannel === 'sip') {
-          void sip.startCall(number).then((ok) => {
-            if (!ok) call.endCall(session.id);
-          });
-        }
-        toast.success('Chamada iniciada', { description: `Canal ${call.activeChannel.toUpperCase()}` });
-      } finally {
-        dialingRef.current = false;
+      const session = call.initiateCall(call.activeChannel, number, contactName);
+      if (!session) {
+        toast.error('Limite de chamadas simultâneas atingido');
+        return;
       }
+      setLastDialed(number);
+      // Gesto do usuário: momento válido para pedir permissão de notificação.
+      void ensureNotificationPermission();
+      call.updateCallStatus('ringing', session.id);
+      if (call.activeChannel === 'sip') {
+        void sip.startCall(number).then((ok) => {
+          if (!ok) call.endCall(session.id);
+        });
+      }
+      toast.success('Chamada iniciada', { description: `Canal ${call.activeChannel.toUpperCase()}` });
     },
-    [call, sip, preDialCheck],
+    [call, sip],
   );
-
-  // Discagem pedida por outra tela (contato, retorno de ligacao): /?number=...&nome=...&auto=1
-  const prefillConsumidoRef = useRef(false);
-  useEffect(() => {
-    if (prefillConsumidoRef.current) return;
-    const number = searchParams.get('number');
-    if (!number) return;
-    prefillConsumidoRef.current = true;
-    const nome = searchParams.get('nome') ?? undefined;
-    setInput(sanitizeDialInput(number));
-    if (searchParams.get('auto') === '1') void startCall(number, nome);
-    // Tira os parametros da URL: F5 ou re-render nao rediscam.
-    setSearchParams({}, { replace: true });
-  }, [searchParams, setSearchParams, startCall]);
 
   const handleVoiceIntent = useCallback(
     (intent: VoiceIntent) => {
@@ -261,14 +214,14 @@ const PhoneDialer = () => {
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Discador</h1>
           <p className="text-sm text-muted-foreground">Faça chamadas por teclado ou por voz</p>
         </div>
-        <Button type="button" variant="outline" className="max-md:h-11" onClick={() => setAssistantOpen(true)}>
+        <Button type="button" variant="outline" onClick={() => setAssistantOpen(true)}>
           <Sparkles className="mr-2 h-4 w-4" />
           Assistente de voz
         </Button>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
-        <PhoneFrame className="min-w-0">
+        <PhoneFrame>
           {current ? (
             <PhoneCallScreen
               phoneNumber={current.phoneNumber ?? ''}
@@ -305,7 +258,7 @@ const PhoneDialer = () => {
                     onClick={() => call.setActiveChannel(id)}
                     aria-pressed={call.activeChannel === id}
                     className={cn(
-                      'flex items-center gap-1.5 rounded-full border border-border/50 px-3 py-1.5 text-xs transition-colors max-md:h-11',
+                      'flex items-center gap-1.5 rounded-full border border-border/50 px-3 py-1.5 text-xs transition-colors',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       call.activeChannel === id
                         ? 'bg-primary text-primary-foreground'
@@ -328,12 +281,11 @@ const PhoneDialer = () => {
           )}
         </PhoneFrame>
 
-        <div className="min-h-[400px] min-w-0">
+        <div className="min-h-[400px]">
           <PhoneQuickAccess
             recents={recents}
             favorites={favorites}
             isLoading={isLoading}
-            error={historyError}
             onSelect={(phone, name) => {
               setInput(sanitizeDialInput(phone));
               if (name) toast.info(name, { description: 'Número carregado no discador' });

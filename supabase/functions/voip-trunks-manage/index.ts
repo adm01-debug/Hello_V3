@@ -1,14 +1,26 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { VoipTrunksManageBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
 
-// Etapa 020: a senha do tronco vai para o Vault (ver _shared/sip-secret.ts), não mais
-// para a coluna XOR. `sip_password_encrypted` só é escrito se o Vault não estiver
-// disponível, para não perder a senha digitada pelo admin.
-import { gravarNoVault, xorCifrar } from "../_shared/sip-secret.ts";
+// Cifragem simétrica simples (XOR + base64) usando segredo do servidor.
+// Nunca trafega senha em claro fora do Edge.
+const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "fallback-key";
+
+function encrypt(plain: string): string {
+  const bytes = new TextEncoder().encode(plain);
+  const key = new TextEncoder().encode(SECRET);
+  const out = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
+  return btoa(String.fromCharCode(...out));
+}
+
+function decrypt(cipher: string): string {
+  const bytes = Uint8Array.from(atob(cipher), c => c.charCodeAt(0));
+  const key = new TextEncoder().encode(SECRET);
+  const out = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
+  return new TextDecoder().decode(out);
+}
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -17,7 +29,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Missing authorization" }), {
+      return new Response(JSON.stringify({ error: "Missing authorization" }), {
         status: 401, headers: { ...cors, "Content-Type": "application/json" },
       });
     }
@@ -30,7 +42,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401, headers: { ...cors, "Content-Type": "application/json" },
       });
     }
@@ -39,17 +51,15 @@ serve(async (req) => {
     // Use fallback check if RPC is not found or fails
     const adminCheck = !rpcError && isAdmin;
     if (!adminCheck) {
-      const { data: userRole } = await supabase.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').eq('is_active', true).maybeSingle();
+      const { data: userRole } = await supabase.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle();
       if (!userRole) {
-        return new Response(JSON.stringify({ code: "FORBIDDEN", error: "Forbidden", rpcError: rpcError?.message }), {
+        return new Response(JSON.stringify({ error: "Forbidden", rpcError: rpcError?.message }), {
           status: 403, headers: { ...cors, "Content-Type": "application/json" },
         });
       }
     }
 
-    const validation = await validateBody(req, VoipTrunksManageBodySchema, buildCorsHeaders(req), { endpoint: 'voip-trunks-manage' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const body = validation.data!;
+    const body = await req.json().catch(() => ({}));
     const action = body.action as string;
 
     if (action === "list") {
@@ -61,17 +71,6 @@ serve(async (req) => {
       return json({ trunks: data }, cors);
     }
 
-    const admin = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const guardarSenha = async (trunkId: string, senha: string): Promise<Record<string, unknown>> => {
-      try {
-        await gravarNoVault(admin, trunkId, senha);
-        return {};
-      } catch (err) {
-        console.error('voip-trunks-manage: Vault indisponivel, caindo no formato legado', err);
-        return { sip_password_encrypted: xorCifrar(senha) };
-      }
-    };
-
     if (action === "create") {
       const { name, provider, sip_server, sip_username, sip_password, sip_realm, transport, max_channels, priority, is_active, notes } = body;
       if (!name || !sip_server || !sip_username || !sip_password) {
@@ -79,6 +78,7 @@ serve(async (req) => {
       }
       const { data, error } = await supabase.from("voip_trunks").insert({
         name, provider: provider ?? "generic", sip_server, sip_username,
+        sip_password_encrypted: encrypt(sip_password),
         sip_realm: sip_realm ?? null,
         transport: transport ?? "wss",
         max_channels: max_channels ?? 10,
@@ -86,20 +86,14 @@ serve(async (req) => {
         is_active: is_active ?? true,
         notes: notes ?? null,
         created_by: user.id,
-      }).select("id, name").single();
+      }).select().single();
       if (error) throw error;
-
-      const senhaNoCofre = await guardarSenha(data.id, sip_password);
-      if (Object.keys(senhaNoCofre).length > 0) {
-        await supabase.from("voip_trunks").update(senhaNoCofre).eq("id", data.id);
-      }
-      const { error: auditCreateErr } = await supabase.from('call_control_audit_logs').insert({
+      await supabase.from('call_control_audit_logs').insert({
         call_session_id: 'system-trunk-mgmt',
         event_type: 'create',
         source: 'trunk-manage-function',
         details: { resource_type: "voip_trunk", resource_id: data.id, name, provider },
       });
-      if (auditCreateErr) console.error('voip-trunks-manage: falha ao auditar criacao de tronco', auditCreateErr);
       return json({ trunk: data }, cors);
     }
 
@@ -108,20 +102,16 @@ serve(async (req) => {
       if (!id || version === undefined) return json({ error: "id e version obrigatórios" }, cors, 400);
       const updates: Record<string, unknown> = { ...rest, version };
       delete updates.action;
-      const senhaNova = typeof sip_password === "string" && sip_password.length > 0
-        ? await guardarSenha(String(id), sip_password)
-        : {};
-      Object.assign(updates, senhaNova);
+      if (sip_password) updates.sip_password_encrypted = encrypt(sip_password);
       const { data, error } = await supabase.from("voip_trunks")
         .update(updates).eq("id", id).select().single();
       if (error) throw error;
-      const { error: auditUpdateErr } = await supabase.from('call_control_audit_logs').insert({
+      await supabase.from('call_control_audit_logs').insert({
         call_session_id: 'system-trunk-mgmt',
         event_type: 'update',
         source: 'trunk-manage-function',
         details: { resource_type: "voip_trunk", resource_id: id, fields: Object.keys(rest) },
       });
-      if (auditUpdateErr) console.error('voip-trunks-manage: falha ao auditar atualizacao de tronco', auditUpdateErr);
       return json({ trunk: data }, cors);
     }
 
@@ -130,13 +120,12 @@ serve(async (req) => {
       if (!id) return json({ error: "id obrigatório" }, cors, 400);
       const { error } = await supabase.from("voip_trunks").delete().eq("id", id);
       if (error) throw error;
-      const { error: auditDeleteErr } = await supabase.from('call_control_audit_logs').insert({
+      await supabase.from('call_control_audit_logs').insert({
         call_session_id: 'system-trunk-mgmt',
         event_type: 'delete',
         source: 'trunk-manage-function',
         details: { resource_type: "voip_trunk", resource_id: id },
       });
-      if (auditDeleteErr) console.error('voip-trunks-manage: falha ao auditar remocao de tronco', auditDeleteErr);
       return json({ ok: true }, cors);
     }
 
@@ -181,9 +170,8 @@ serve(async (req) => {
       const { agent_id, trunk_id, is_primary } = body;
       if (!agent_id || !trunk_id) return json({ error: "agent_id e trunk_id obrigatórios" }, cors, 400);
       if (is_primary) {
-        const { error: primaryResetErr } = await supabase.from("agent_trunk_assignments")
+        await supabase.from("agent_trunk_assignments")
           .update({ is_primary: false }).eq("agent_id", agent_id);
-        if (primaryResetErr) console.error('voip-trunks-manage: falha ao limpar tronco primario anterior', primaryResetErr);
       }
       const { data, error } = await supabase.from("agent_trunk_assignments")
         .insert({ agent_id, trunk_id, is_primary: !!is_primary, created_by: user.id })
@@ -202,7 +190,8 @@ serve(async (req) => {
 
     return json({ error: "Ação inválida" }, cors, 400);
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), buildCorsHeaders(req), { fn: 'voip-trunks-manage' });
+    const message = err instanceof Error ? err.message : "Erro desconhecido";
+    return json({ error: message }, buildCorsHeaders(req), 500);
   }
 });
 
@@ -212,3 +201,4 @@ function json(payload: unknown, cors: HeadersInit, status = 200) {
   });
 }
 
+export { encrypt, decrypt };

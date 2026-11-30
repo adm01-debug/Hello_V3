@@ -1,9 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
-import { createErrorResponse } from '../_shared/validator.ts';
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { ChatWidgetSessionSchema } from './schema.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -14,7 +11,7 @@ Deno.serve(async (req) => {
     // é por IP, já que não há usuário autenticado nem visitor_token antes do 'create'.
     const rl = await checkRateLimitDB(getClientIp(req), 'chat-widget-session');
     if (!rl.allowed) {
-      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), {
+      return new Response(JSON.stringify({ error: 'Limite excedido' }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
@@ -24,19 +21,7 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     );
 
-    // Corpo ausente ou invalido continua sendo sessao nova: o widget pode chamar sem body.
-    const raw = await req.json().catch(() => ({}));
-    const parsed = ChatWidgetSessionSchema.safeParse(raw ?? {});
-    if (!parsed.success) {
-      return createErrorResponse(
-        'Dados inválidos',
-        'VALIDATION_ERROR',
-        parsed.error.errors.map((e) => ({ field: e.path.join('.'), error: e.message })),
-        422,
-        cors,
-      );
-    }
-    const body = parsed.data;
+    const body = await req.json().catch(() => ({}));
     const action = body.action || 'create';
 
     if (action === 'create') {
@@ -70,7 +55,7 @@ Deno.serve(async (req) => {
     if (action === 'send_message') {
       if (!body.visitor_token || !body.message) {
         return new Response(
-          JSON.stringify({ code: "BAD_REQUEST", error: 'visitor_token e message são obrigatórios' }),
+          JSON.stringify({ error: 'visitor_token e message são obrigatórios' }),
           { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
         );
       }
@@ -82,7 +67,7 @@ Deno.serve(async (req) => {
         .maybeSingle();
 
       if (!session) {
-        return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Sessão inválida' }), {
+        return new Response(JSON.stringify({ error: 'Sessão inválida' }), {
           status: 404,
           headers: { ...cors, 'Content-Type': 'application/json' },
         });
@@ -123,23 +108,19 @@ Deno.serve(async (req) => {
         if (convErr) throw convErr;
         conversationId = newConv.id;
 
-        // Essencial: sem o vinculo a proxima mensagem abriria uma conversa duplicada.
-        const { error: linkErr } = await supabase
+        await supabase
           .from('chat_sessions')
           .update({ conversation_id: conversationId, last_seen_at: new Date().toISOString() })
           .eq('id', session.id);
-        if (linkErr) throw linkErr;
       } else {
-        const { error: seenErr } = await supabase
+        await supabase
           .from('chat_sessions')
           .update({ last_seen_at: new Date().toISOString() })
           .eq('id', session.id);
-        if (seenErr) console.error('chat-widget-session: falha ao atualizar last_seen_at', seenErr);
-        const { error: touchErr } = await supabase
+        await supabase
           .from('conversations')
           .update({ last_message_at: new Date().toISOString(), status: 'open' })
           .eq('id', conversationId);
-        if (touchErr) console.error('chat-widget-session: falha ao atualizar conversa', touchErr);
       }
 
       const { error: msgErr } = await supabase.from('conversation_messages').insert({
@@ -188,11 +169,15 @@ Deno.serve(async (req) => {
       });
     }
 
-    return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Ação inválida' }), {
+    return new Response(JSON.stringify({ error: 'Ação inválida' }), {
       status: 400,
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
   } catch (error) {
-    return internalErrorResponse(error, getCorrelationId(req), cors, { fn: 'chat-widget-session' });
+    console.error('chat-widget-session error:', error);
+    return new Response(
+      JSON.stringify({ error: error instanceof Error ? error.message : 'Erro interno' }),
+      { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } }
+    );
   }
 });

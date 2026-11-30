@@ -41,7 +41,7 @@ const state = {
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: vi.fn((_table: string) => {
+    from: vi.fn((table: string) => {
       const builder: Record<string, unknown> = {};
       builder.select = vi.fn().mockReturnValue(builder);
       builder.eq = vi.fn().mockReturnValue(builder);
@@ -114,7 +114,6 @@ describe('useSLA', () => {
     expect(result.current.data?.breached).toBe(1);
     expect(result.current.data?.byChannel.whatsapp.total).toBe(2);
     expect(result.current.data?.byChannel.unknown.total).toBe(1);
-    expect(result.current.data?.breaches.map((b) => b.id)).toEqual(['c1']);
   });
 
   it('useSlaCompliance error path', async () => {

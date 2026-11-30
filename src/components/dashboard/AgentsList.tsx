@@ -4,13 +4,12 @@
  import { Skeleton } from '@/components/ui/skeleton';
  import { cn, formatDuration } from '@/lib/utils';
  import { useState, useEffect } from 'react';
-import { AGENT_STATUS_LABELS } from '@/lib/blf';
 
 const statusConfig: Record<string, { label: string; color: string }> = {
-  available: { label: AGENT_STATUS_LABELS.available, color: 'bg-success' },
-  busy: { label: AGENT_STATUS_LABELS.busy, color: 'bg-warning' },
-  away: { label: AGENT_STATUS_LABELS.away, color: 'bg-muted-foreground' },
-  offline: { label: AGENT_STATUS_LABELS.offline, color: 'bg-destructive' },
+  available: { label: 'Disponível', color: 'bg-success' },
+  busy: { label: 'Em chamada', color: 'bg-warning' },
+  away: { label: 'Ausente', color: 'bg-muted-foreground' },
+  offline: { label: 'Offline', color: 'bg-destructive' },
 };
 
 const getInitials = (name: string): string => {

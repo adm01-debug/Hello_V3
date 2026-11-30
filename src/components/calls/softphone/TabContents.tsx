@@ -1,10 +1,9 @@
-import { Phone, History, PhoneIncoming, PhoneOutgoing } from 'lucide-react';
+import { Phone, History, PhoneIncoming, PhoneOutgoing, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import type { CallSession, CallChannel } from '@/hooks/useMultiChannelCall';
 import { channelIcons, formatCallDuration, getInitials } from './constants';
-import { activateOnKey } from "../../../lib/a11y-clickable";
 
 interface ContactsTabProps {
   quickContacts: Array<{ id: string; name: string; phone: string; favorite: boolean; company?: string }>;
@@ -60,10 +59,7 @@ export function HistoryTab({ callHistory, onSelectNumber }: HistoryTabProps) {
         {callHistory.map((call) => {
           const CallIcon = channelIcons[call.channel];
           return (
-<div
-      role="button"
-      tabIndex={0}
-      onKeyDown={activateOnKey}
+            <div
               key={call.id}
               className="flex items-center gap-3 p-3 rounded-lg border hover:bg-accent/50 cursor-pointer"
               onClick={() => call.phoneNumber && onSelectNumber(call.phoneNumber)}
@@ -85,21 +81,7 @@ export function HistoryTab({ callHistory, onSelectNumber }: HistoryTabProps) {
                   {formatCallDuration(call.duration)}
                 </p>
               </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 max-md:h-11 max-md:w-11"
-                aria-label={
-                  call.phoneNumber
-                    ? `Ligar de volta para ${call.contactName || call.phoneNumber}`
-                    : 'Chamada sem número registrado'
-                }
-                disabled={!call.phoneNumber}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (call.phoneNumber) onSelectNumber(call.phoneNumber);
-                }}
-              >
+              <Button variant="ghost" size="icon" className="h-8 w-8">
                 <Phone className="h-4 w-4" />
               </Button>
             </div>

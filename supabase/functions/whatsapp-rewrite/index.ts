@@ -1,10 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, optional } from "../_shared/validator.ts";
+import { validate, string, optional } from "../_shared/validate.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 
 type Tone = "profissional" | "amigavel" | "conciso" | "empatico";
 
@@ -22,7 +20,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Não autorizado" }), {
+      return new Response(JSON.stringify({ error: "Não autorizado" }), {
         status: 401,
         headers: { ...cors, "Content-Type": "application/json" },
       });
@@ -36,7 +34,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Não autorizado" }), {
+      return new Response(JSON.stringify({ error: "Não autorizado" }), {
         status: 401,
         headers: { ...cors, "Content-Type": "application/json" },
       });
@@ -44,7 +42,7 @@ serve(async (req) => {
 
     const rl = await checkRateLimitDB(getClientIp(req), "whatsapp-rewrite", user.id);
     if (!rl.allowed) {
-      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido" }), {
+      return new Response(JSON.stringify({ error: "Limite excedido" }), {
         status: 429,
         headers: { ...cors, "Content-Type": "application/json" },
       });
@@ -59,7 +57,7 @@ serve(async (req) => {
 
     if (!parsed.ok) {
       return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: "Dados inválidos", details: parsed.errors }),
+        JSON.stringify({ error: "Dados inválidos", details: parsed.errors }),
         { status: 400, headers: { ...cors, "Content-Type": "application/json" } },
       );
     }
@@ -71,7 +69,7 @@ serve(async (req) => {
 
     const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
     if (!OPENROUTER_API_KEY) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço indisponível" }), {
+      return new Response(JSON.stringify({ error: "Serviço indisponível" }), {
         status: 503,
         headers: { ...cors, "Content-Type": "application/json" },
       });
@@ -82,8 +80,7 @@ serve(async (req) => {
       ? `Contexto do atendimento: ${context}\n\nMensagem original:\n${message}`
       : `Mensagem original:\n${message}`;
 
-    let response: Response;
-    try { response = await fetchComPrazo("https://openrouter.ai/api/v1/chat/completions", {
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${OPENROUTER_API_KEY}`,
@@ -96,28 +93,33 @@ serve(async (req) => {
           { role: "user", content: userPrompt },
         ],
       }),
-    }); } catch (err) {
-      console.error("[whatsapp-rewrite] IA sem resposta no prazo:", err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }), {
-        status: 503,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
+    });
 
     if (!response.ok) {
       const errText = await response.text();
-      console.error("[whatsapp-rewrite] AI gateway error", response.status, errText.slice(0, 300));
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }), {
-        status: 503,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
+      if (response.status === 429) {
+        return new Response(JSON.stringify({ error: "Limite de IA excedido" }), {
+          status: 429,
+          headers: { ...cors, "Content-Type": "application/json" },
+        });
+      }
+      if (response.status === 402) {
+        return new Response(JSON.stringify({ error: "Créditos de IA insuficientes" }), {
+          status: 402,
+          headers: { ...cors, "Content-Type": "application/json" },
+        });
+      }
+      return new Response(
+        JSON.stringify({ error: "Falha na IA", details: errText.slice(0, 300) }),
+        { status: 502, headers: { ...cors, "Content-Type": "application/json" } },
+      );
     }
 
     const data = await response.json();
     const rewritten = (data?.choices?.[0]?.message?.content ?? "").toString().trim();
 
     if (!rewritten) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_ERROR", error: "Resposta vazia da IA" }), {
+      return new Response(JSON.stringify({ error: "Resposta vazia da IA" }), {
         status: 502,
         headers: { ...cors, "Content-Type": "application/json" },
       });
@@ -128,8 +130,8 @@ serve(async (req) => {
       { status: 200, headers: { ...cors, "Content-Type": "application/json" } },
     );
   } catch (error) {
-    console.error("[whatsapp-rewrite] error:", error);
-    return new Response(JSON.stringify({ code: 'internal_error', message: GENERIC_INTERNAL_MESSAGE, correlation_id: getCorrelationId(req) }), {
+    const msg = error instanceof Error ? error.message : "Erro desconhecido";
+    return new Response(JSON.stringify({ error: "Erro interno", details: msg }), {
       status: 500,
       headers: { ...cors, "Content-Type": "application/json" },
     });

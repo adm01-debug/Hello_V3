@@ -1,7 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, optional } from '../_shared/validator.ts';
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { validate, string, optional } from '../_shared/validate.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -108,7 +107,7 @@ Deno.serve(async (req) => {
       computed_at: now.toISOString(),
     }, 200, cors);
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), cors, { fn: 'score-call-attempt' });
+    return json({ error: err instanceof Error ? err.message : String(err) }, 500, cors);
   }
 });
 

@@ -7,8 +7,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 
+import { ptBR } from 'date-fns/locale';
 import { useVoicePrints, useFraudSignals, useRedactCall, type VerifyResult } from '@/hooks/useVoiceBiometrics';
-import { RedactionLogCard } from '@/components/voice-security/RedactionLogCard';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 
@@ -127,7 +127,7 @@ export default function VoiceSecurity() {
                         </p>
                       )}
                     </div>
-                    <Button aria-label="Excluir esta frase-chave" size="icon" variant="ghost" onClick={() => remove(vp.id)} title="Remover">
+                    <Button size="icon" variant="ghost" onClick={() => remove(vp.id)} title="Remover">
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </div>
@@ -213,7 +213,6 @@ export default function VoiceSecurity() {
               </div>
             )}
           </Card>
-          <RedactionLogCard />
         </TabsContent>
       </Tabs>
     </div>

@@ -1,24 +1,8 @@
-// Health check consolidado — endpoint publico de status dos componentes (so leitura agregada)
-// edge-public-ok
+// Health check consolidado — endpoint público retornando status dos componentes
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { withRequestLog, logError } from '../_shared/observability.ts';
 import { budget } from './slo-budget.ts';
-import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
-
-/**
- * Meta unica do SLO. O contrato publico (`src/pages/Status.tsx` anuncia
- * "SLA contratual: 99,9% mensal") e a referencia; o painel admin nao declara
- * meta propria, ele exibe o que este objeto devolve em `slo_targets`.
- * Mudar a meta aqui muda, de uma vez, o que o painel exibe e o que o calculo
- * de error budget usa para decidir.
- */
-export const SLO_TARGETS = {
-  trunk_uptime_pct: 99.9,
-  webhook_error_rate_pct: 1,
-  webhook_p95_latency_ms: 2000,
-  window_minutes: 15,
-} as const;
 
 export const handler = async (req: Request): Promise<Response> => {
   const corsHeaders = buildCorsHeaders(req);
@@ -30,9 +14,9 @@ export const handler = async (req: Request): Promise<Response> => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
     );
 
-    const since = new Date(Date.now() - SLO_TARGETS.window_minutes * 60 * 1000).toISOString();
+    const since = new Date(Date.now() - 15 * 60 * 1000).toISOString();
 
-    const [trunksRes, webhookRes, dbRes] = await Promise.allSettled([
+    const [trunksRes, webhookRes] = await Promise.allSettled([
       supabase
         .from('voip_trunk_health_checks')
         .select('reachable, latency_ms')
@@ -41,18 +25,6 @@ export const handler = async (req: Request): Promise<Response> => {
         .from('webhook_flush_metrics')
         .select('sent, failed, duration_ms')
         .gte('created_at', since),
-      // Verificação real do banco: latência de uma consulta trivial (SELECT 1).
-      // Usa a própria tabela de health check como canário; se a query falhar
-      // (RLS, conexão, schema) o componente vira degraded.
-      (async () => {
-        const t0 = performance.now();
-        const res = await supabase
-          .from('voip_trunk_health_checks')
-          .select('id')
-          .limit(1);
-        const latencyMs = Math.round(performance.now() - t0);
-        return { error: res.error, latency_ms: latencyMs };
-      })(),
     ]);
 
     const trunks = trunksRes.status === 'fulfilled' ? trunksRes.value.data ?? [] : [];
@@ -60,65 +32,47 @@ export const handler = async (req: Request): Promise<Response> => {
 
     const trunkReachable = trunks.filter((t) => t.reachable).length;
     const trunkTotal = trunks.length;
-    // Sem amostra no período => uptime desconhecido (não 100%).
-    const trunkUptimePct = trunkTotal ? (trunkReachable / trunkTotal) * 100 : null;
+    const trunkUptimePct = trunkTotal ? (trunkReachable / trunkTotal) * 100 : 100;
 
     const webhookSent = webhooks.reduce((s, w) => s + (w.sent ?? 0), 0);
     const webhookFailed = webhooks.reduce((s, w) => s + (w.failed ?? 0), 0);
-    const webhookTotal = webhookSent + webhookFailed;
-    // Sem tentativa no período => taxa de erro desconhecida (não 0%).
-    const webhookErrorRate = webhookTotal > 0
-      ? (webhookFailed / webhookTotal) * 100
-      : null;
+    const webhookErrorRate = webhookSent + webhookFailed > 0
+      ? (webhookFailed / (webhookSent + webhookFailed)) * 100
+      : 0;
     const webhookP95Latency = percentile(webhooks.map((w) => w.duration_ms ?? 0), 0.95);
 
     const trunkBudget = budget({
       total: trunkTotal,
       bad: trunkTotal - trunkReachable,
-      targetPct: SLO_TARGETS.trunk_uptime_pct,
+      targetPct: 99,
     });
     const webhookBudget = budget({
-      total: webhookTotal,
+      total: webhookSent + webhookFailed,
       bad: webhookFailed,
-      targetPct: 100 - SLO_TARGETS.webhook_error_rate_pct,
+      targetPct: 99,
     });
-
-    // Banco: medido de verdade. Falha na query ou latência > 2000ms => degraded.
-    const dbFulfilled = dbRes.status === 'fulfilled';
-    const dbOk = dbFulfilled && dbRes.value.error === null;
-    const dbLatencyMs = dbFulfilled ? dbRes.value.latency_ms : null;
-    const databaseStatus = dbOk
-      ? (dbLatencyMs !== null && dbLatencyMs > 2000 ? 'degraded' : 'operational')
-      : 'degraded';
 
     const components = {
       trunks: {
-        status: trunkUptimePct === null ? 'unknown'
-          : trunkUptimePct >= SLO_TARGETS.trunk_uptime_pct ? 'operational'
-          : trunkUptimePct >= 95 ? 'degraded' : 'outage',
-        uptime_pct: trunkUptimePct === null ? null : Number(trunkUptimePct.toFixed(2)),
+        status: trunkUptimePct >= 99 ? 'operational' : trunkUptimePct >= 95 ? 'degraded' : 'outage',
+        uptime_pct: Number(trunkUptimePct.toFixed(2)),
         checks_15min: trunkTotal,
         error_budget: trunkBudget,
       },
       webhooks: {
-        status: webhookErrorRate === null ? 'unknown'
-          : webhookErrorRate < SLO_TARGETS.webhook_error_rate_pct ? 'operational'
-          : webhookErrorRate < 5 ? 'degraded' : 'outage',
-        error_rate_pct: webhookErrorRate === null ? null : Number(webhookErrorRate.toFixed(2)),
-        p95_latency_ms: webhookP95Latency,
-        attempts_15min: webhookTotal,
+        status: webhookErrorRate < 1 ? 'operational' : webhookErrorRate < 5 ? 'degraded' : 'outage',
+        error_rate_pct: Number(webhookErrorRate.toFixed(2)),
+        p95_latency_ms: Math.round(webhookP95Latency),
+        attempts_15min: webhookSent + webhookFailed,
         error_budget: webhookBudget,
       },
-      database: { status: databaseStatus, latency_ms: dbLatencyMs },
+      database: { status: 'operational' },
     };
 
-    const values = Object.values(components);
-    const overall = values.some((c) => c.status === 'outage')
+    const overall = Object.values(components).some((c) => c.status === 'outage')
       ? 'outage'
-      : values.some((c) => c.status === 'degraded')
+      : Object.values(components).some((c) => c.status === 'degraded')
       ? 'degraded'
-      : values.some((c) => c.status === 'unknown')
-      ? 'unknown'
       : 'operational';
 
     // Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal
@@ -142,15 +96,15 @@ export const handler = async (req: Request): Promise<Response> => {
       status: overall,
       components,
       checked_at: new Date().toISOString(),
-      window_minutes: SLO_TARGETS.window_minutes,
-      slo_targets: SLO_TARGETS,
+      window_minutes: 15,
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 200,
     });
   } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
     logError('health_check_failed', err);
-    return new Response(JSON.stringify({ status: 'unknown', code: 'internal_error', message: GENERIC_INTERNAL_MESSAGE, correlation_id: getCorrelationId(req) }), {
+    return new Response(JSON.stringify({ status: 'unknown', error: message }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 500,
     });

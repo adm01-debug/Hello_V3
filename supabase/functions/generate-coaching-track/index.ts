@@ -1,15 +1,11 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { mesmaString } from "../_shared/constant-time.ts";
 import {
   buildTrackCandidates,
   CallSession,
-  COACHING_RULES,
   TrackResult,
-  WINDOW_DAYS,
 } from "./track-engine.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 interface TrackRow {
   id: string;
@@ -53,16 +49,20 @@ serve(async (req) => {
       }
 
       // Somente supervisor/admin podem disparar geracao em massa.
-      const { data: isAdmin } = await admin.rpc("is_admin_user", { _user_id: user.id });
-      if (!isAdmin) {
+      const { data: profile } = await admin
+        .from("user_profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (!profile || !["supervisor", "admin"].includes(profile.role)) {
         return json({ error: "Acesso negado" }, 403, req);
       }
       userId = user.id;
     }
 
-    const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();
+    const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
 
-    // Lê chamadas completas da janela de análise com os resumos (fonte real dos scores).
+    // Lê chamadas completas das últimas 14d com os resumos (fonte real dos scores).
     const { data: sessions, error: sessErr } = await admin
       .from("call_sessions")
       .select(
@@ -147,13 +147,23 @@ serve(async (req) => {
       tracks_created: tracks.length,
       assignments: tracks,
       skipped,
-      rules: COACHING_RULES,
     };
     return json(result, 200, req);
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), buildCorsHeaders(req), { fn: 'generate-coaching-track' });
+    return json(
+      { error: err instanceof Error ? err.message : "unknown" },
+      500,
+      req,
+    );
   }
 });
+
+function mesmaString(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
 
 function json(payload: unknown, status: number, req: Request): Response {
   return new Response(JSON.stringify(payload), {

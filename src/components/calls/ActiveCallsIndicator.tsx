@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, PhoneOff, Pause, Play, Users, Bell, Merge, X, PhoneForwarded, Clock, VolumeX, Check } from 'lucide-react';
+import { Phone, PhoneOff, Pause, Play, Users, Bell, Merge, X, PhoneForwarded, Clock, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
  import { cn, formatDuration } from '@/lib/utils';
@@ -24,8 +24,6 @@ interface ActiveCallsIndicatorProps {
   onRemoveFromConference: (callId: string) => void;
   onEndConference: () => void;
   onTransferCall: (callId: string, target: TransferTarget, transferType: TransferType) => void;
-  onCompleteTransfer: (callId: string) => void;
-  onCancelTransfer: (callId: string) => void;
   onToggleConferenceRecording?: () => void;
 }
 
@@ -33,8 +31,7 @@ const channelLabels: Record<CallChannel, string> = { webrtc: 'WebRTC', wavoip: '
 
 export function ActiveCallsIndicator({
   activeCalls, activeCallId, conference, onSwitchCall, onEndCall, onToggleHold,
-  onStartConference, onAddToConference, onRemoveFromConference, onEndConference, onTransferCall,
-  onCompleteTransfer, onCancelTransfer, onToggleConferenceRecording
+  onStartConference, onAddToConference, onRemoveFromConference, onEndConference, onTransferCall, onToggleConferenceRecording
 }: ActiveCallsIndicatorProps) {
   const holdReminder = useHoldReminder(activeCalls);
   const [selectedForConference, setSelectedForConference] = useState<string[]>([]);
@@ -75,10 +72,8 @@ export function ActiveCallsIndicator({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button variant="ghost" size="icon" className={cn("h-7 w-7", holdReminder.isEnabled ? "text-primary" : "text-muted-foreground")}
-                      aria-label={holdReminder.isEnabled ? 'Desativar lembrete sonoro' : 'Ativar lembrete sonoro'}
-                      aria-pressed={holdReminder.isEnabled}
                       onClick={(e) => { e.stopPropagation(); holdReminder.initAudio(); holdReminder.toggleReminder(); }}>
-                      {holdReminder.isEnabled ? <Bell className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
+                      {holdReminder.isEnabled ? <Bell className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>{holdReminder.isEnabled ? 'Desativar lembrete sonoro' : 'Ativar lembrete sonoro'}</TooltipContent>
@@ -100,7 +95,7 @@ export function ActiveCallsIndicator({
             <div className="p-2 bg-primary/5 border border-primary/20 rounded-md space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-primary">Selecione chamadas para mesclar:</span>
-                <Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Fechar a seleção de chamadas" onClick={() => { setSelectedForConference([]); setIsSelectingForConference(false); }}><X className="h-3 w-3" aria-hidden="true" /></Button>
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => { setSelectedForConference([]); setIsSelectingForConference(false); }}><X className="h-3 w-3" /></Button>
               </div>
               <Button variant="default" size="sm" className="w-full gap-1" disabled={selectedForConference.length < 2} onClick={handleStartConference}>
                 <Merge className="h-3 w-3" />Mesclar ({selectedForConference.length})
@@ -118,20 +113,7 @@ export function ActiveCallsIndicator({
             <div key={call.id} className={cn("flex items-center justify-between p-3 rounded-lg border transition-colors",
               call.id === activeCallId ? "bg-primary/10 border-primary/30" : "bg-muted/50 hover:bg-muted",
               call.isOnHold && "opacity-60", call.isInConference && "border-success/30 bg-success/5")}>
-              <div
-                className="flex items-center gap-3 cursor-pointer flex-1"
-                role="button"
-                tabIndex={isSelectingForConference ? -1 : 0}
-                aria-label={`Alternar para a chamada de ${call.contactName || call.phoneNumber || 'contato'}`}
-                onClick={() => !isSelectingForConference && onSwitchCall(call.id)}
-                onKeyDown={(e) => {
-                  if (isSelectingForConference) return;
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onSwitchCall(call.id);
-                  }
-                }}
-              >
+              <div className="flex items-center gap-3 cursor-pointer flex-1" onClick={() => !isSelectingForConference && onSwitchCall(call.id)}>
                 {isSelectingForConference && !call.isInConference ? (
                   <Checkbox checked={selectedForConference.includes(call.id)} onCheckedChange={() => setSelectedForConference(prev => prev.includes(call.id) ? prev.filter(id => id !== call.id) : [...prev, call.id])} onClick={(e) => e.stopPropagation()} />
                 ) : (
@@ -156,20 +138,12 @@ export function ActiveCallsIndicator({
               </div>
               {!isSelectingForConference && !call.isInConference && (
                 <div className="flex items-center gap-1">
-                  <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); setTransferCallId(call.id); setTransferDialogOpen(true); }} disabled={call.isTransferring} aria-label="Transferir chamada"><PhoneForwarded className="h-3.5 w-3.5" aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>Transferir</TooltipContent></Tooltip>
-                  <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={call.isOnHold ? 'Retomar a chamada' : 'Colocar a chamada em espera'} aria-pressed={call.isOnHold} onClick={(e) => { e.stopPropagation(); onToggleHold(call.id); }}>{call.isOnHold ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}</Button>
-                  <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" aria-label="Encerrar a chamada" onClick={(e) => { e.stopPropagation(); onEndCall(call.id); }}><PhoneOff className="h-3.5 w-3.5" aria-hidden="true" /></Button>
+                  <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); setTransferCallId(call.id); setTransferDialogOpen(true); }} disabled={call.isTransferring}><PhoneForwarded className="h-3.5 w-3.5" /></Button></TooltipTrigger><TooltipContent>Transferir</TooltipContent></Tooltip>
+                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); onToggleHold(call.id); }}>{call.isOnHold ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}</Button>
+                  <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" onClick={(e) => { e.stopPropagation(); onEndCall(call.id); }}><PhoneOff className="h-3.5 w-3.5" /></Button>
                 </div>
               )}
-              {call.isTransferring && (
-                <div className="flex items-center gap-1">
-                  <Badge variant="outline" className="text-xs animate-pulse">
-                    {call.transferTarget?.name ? `Transferindo para ${call.transferTarget.name}` : 'Transferindo...'}
-                  </Badge>
-                  <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-7 w-7 text-success hover:text-success" aria-label="Confirmar a transferência" onClick={(e) => { e.stopPropagation(); onCompleteTransfer(call.id); }}><Check className="h-3.5 w-3.5" aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>Confirmar transferência</TooltipContent></Tooltip>
-                  <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Cancelar a transferência" onClick={(e) => { e.stopPropagation(); onCancelTransfer(call.id); }}><X className="h-3.5 w-3.5" aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>Cancelar transferência</TooltipContent></Tooltip>
-                </div>
-              )}
+              {call.isTransferring && <Badge variant="outline" className="text-xs animate-pulse">Transferindo...</Badge>}
             </div>
           ))}
         </div>

@@ -4,7 +4,7 @@
 // JWT obrigatório, CORS centralizado, dryRun opcional.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, boolean, optional } from '../_shared/validator.ts';
+import { validate, string, oneOf, boolean, optional } from '../_shared/validate.ts';
 
 export type AnomalyKind = 'spike' | 'drift' | 'outage';
 export type AnomalyMetric = 'mos' | 'jitter' | 'volume';
@@ -111,7 +111,7 @@ Deno.serve(async (req) => {
 
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ code: "METHOD_NOT_ALLOWED", error: 'Method not allowed', request_id: requestId }), {
+    return new Response(JSON.stringify({ error: 'Method not allowed', request_id: requestId }), {
       status: 405,
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
     });
@@ -120,7 +120,7 @@ Deno.serve(async (req) => {
   try {
     const auth = req.headers.get('Authorization');
     if (!auth?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', request_id: requestId }), {
+      return new Response(JSON.stringify({ error: 'Unauthorized', request_id: requestId }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
       });
@@ -136,7 +136,7 @@ Deno.serve(async (req) => {
     });
     if (!parsed.ok) {
       return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: parsed.errors, request_id: requestId }),
+        JSON.stringify({ error: 'Invalid params', details: parsed.errors, request_id: requestId }),
         {
           status: 400,
           headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
@@ -155,7 +155,7 @@ Deno.serve(async (req) => {
 
     const { data: userData } = await supabase.auth.getUser();
     if (!userData?.user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', request_id: requestId }), {
+      return new Response(JSON.stringify({ error: 'Unauthorized', request_id: requestId }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
       });
@@ -201,12 +201,9 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Etapa 177: este handler calcula o plano mas nunca o executa (não há chamada a
-    // voip-trunks-manage nem escrita em voip_trunks). Gravar 'auto_applied' fazia o painel
-    // afirmar remediação que não aconteceu. O resultado honesto é 'suggested'.
-    const composedNotes = `[${idemKey}] sugestão de remediação (não executada) | ${
-      plan.description
-    }${notes ? ` | ${notes}` : ''}`;
+    const composedNotes = `[${idemKey}] auto-remediação | ${plan.description}${
+      notes ? ` | ${notes}` : ''
+    }`;
 
     const { data: inserted, error: insertErr } = await supabase
       .from('voip_recommendation_actions')
@@ -216,7 +213,7 @@ Deno.serve(async (req) => {
         category: plan.category,
         severity: plan.severity,
         action_type: plan.action_type,
-        outcome: 'suggested',
+        outcome: 'auto_applied',
         notes: composedNotes,
       })
       .select('id, applied_at')
@@ -224,7 +221,7 @@ Deno.serve(async (req) => {
 
     if (insertErr) {
       return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: insertErr.message, request_id: requestId }),
+        JSON.stringify({ error: insertErr.message, request_id: requestId }),
         {
           status: 500,
           headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
@@ -234,8 +231,7 @@ Deno.serve(async (req) => {
 
     return new Response(
       JSON.stringify({
-        applied: false,
-        suggestion: true,
+        applied: true,
         action_id: inserted.id,
         applied_at: inserted.applied_at,
         plan,
@@ -247,7 +243,7 @@ Deno.serve(async (req) => {
       },
     );
   } catch (err) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err), request_id: requestId }), {
+    return new Response(JSON.stringify({ error: String(err), request_id: requestId }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
     });

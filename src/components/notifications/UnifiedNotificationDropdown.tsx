@@ -1,6 +1,10 @@
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
  import { useState, useMemo } from 'react';
- import { Bell, BellRing, Settings2, Users, Phone, Check, RefreshCw, ExternalLink, Inbox, type LucideIcon } from 'lucide-react';
+ import {
+   Bell, BellRing, Settings2, Users, Phone,
+   Check, Trash2, ChevronRight, RefreshCw, Loader2,
+   FlaskConical, ExternalLink, type LucideIcon
+ } from 'lucide-react';
  import { Button } from '@/components/ui/button';
  import { Badge } from '@/components/ui/badge';
  import { ScrollArea } from '@/components/ui/scroll-area';
@@ -10,11 +14,11 @@ import { safeFormatDistanceToNow } from "@/lib/safe-date";
    PopoverTrigger,
  } from '@/components/ui/popover';
  import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+ import { formatDistanceToNow } from 'date-fns';
+ import { ptBR } from 'date-fns/locale';
  import { useRealtimeHoldAlerts } from '@/hooks/useRealtimeHoldAlerts';
-import { ptBR } from 'date-fns/locale';
-import { activateOnKey } from "../../lib/a11y-clickable";
+ import { useContactAlerts } from '@/hooks/useContactAlerts';
  import { useAlerts } from '@/hooks/useAlerts';
- import { useNotifications } from '@/hooks/useNotifications';
  import { useNavigate } from 'react-router-dom';
  import { cn } from '@/lib/utils';
  
@@ -28,12 +32,9 @@ import { activateOnKey } from "../../lib/a11y-clickable";
    // Call & Contact Alerts
    const allAlerts = useAlerts();
  
-   // Notificações persistidas da tabela `notifications` (mesma fonte da página /notifications)
-   const userNotifications = useNotifications();
-
    const totalUnread = useMemo(() => {
-     return systemAlerts.unreadCount + allAlerts.callUnreadCount + allAlerts.contactUnreadCount + userNotifications.unreadCount;
-   }, [systemAlerts.unreadCount, allAlerts.callUnreadCount, allAlerts.contactUnreadCount, userNotifications.unreadCount]);
+     return systemAlerts.unreadCount + allAlerts.callUnreadCount + allAlerts.contactUnreadCount;
+   }, [systemAlerts.unreadCount, allAlerts.callUnreadCount, allAlerts.contactUnreadCount]);
  
    return (
      <Popover open={open} onOpenChange={setOpen}>
@@ -41,7 +42,7 @@ import { activateOnKey } from "../../lib/a11y-clickable";
          <Button 
            variant="ghost" 
            size="icon" 
-           className="relative hover:bg-primary/10 transition-all group max-md:h-11 max-md:w-11"
+           className="relative hover:bg-primary/10 transition-all group"
            aria-label={`Notificações${totalUnread > 0 ? ` - ${totalUnread} não lidas` : ''}`}
          >
            {totalUnread > 0 ? (
@@ -74,7 +75,6 @@ import { activateOnKey } from "../../lib/a11y-clickable";
                  await allAlerts.markAllCallAlertsAsRead();
                  // useAlerts doesn't have markAllContactAlertsAsRead yet, but we can do batch
                  await allAlerts.batchMarkContactAlertsAsRead();
-                 await userNotifications.markAllAsRead();
                }}
              >
                <Check className="h-3.5 w-3.5 mr-1" /> Marcar lidos
@@ -83,14 +83,7 @@ import { activateOnKey } from "../../lib/a11y-clickable";
          </div>
  
          <Tabs defaultValue="system" className="w-full">
-           <TabsList className="w-full grid grid-cols-4 bg-muted/20 border-b border-border/30 h-11 rounded-none p-0">
-             <TabsTrigger value="all" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-primary/5 gap-1.5 text-xs">
-               <Inbox className="h-3.5 w-3.5" />
-               Todas
-               {userNotifications.unreadCount > 0 && (
-                 <Badge variant="secondary" className="h-4 px-1 text-[10px] ml-0.5">{userNotifications.unreadCount}</Badge>
-               )}
-             </TabsTrigger>
+           <TabsList className="w-full grid grid-cols-3 bg-muted/20 border-b border-border/30 h-11 rounded-none p-0">
              <TabsTrigger value="system" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-primary/5 gap-2 text-xs">
                <Settings2 className="h-3.5 w-3.5" />
                Sistema
@@ -115,30 +108,6 @@ import { activateOnKey } from "../../lib/a11y-clickable";
            </TabsList>
  
            <ScrollArea className="h-[400px]">
-             <TabsContent value="all" className="m-0 p-2 space-y-2">
-               {userNotifications.notifications.length === 0 ? (
-                 <EmptyState icon={Inbox} message="Nenhuma notificação" />
-               ) : (
-                 userNotifications.notifications.map((notification) => (
-                   <NotificationItem
-                     key={notification.id}
-                     title={notification.title}
-                     message={notification.message}
-                     time={notification.created_at}
-                     isRead={notification.is_read}
-                     severity={notification.severity}
-                     onRead={() => userNotifications.markAsRead(notification.id)}
-                     onClick={() => {
-                       userNotifications.markAsRead(notification.id);
-                       setOpen(false);
-                       if (notification.action_url) navigate(notification.action_url);
-                       else navigate('/notifications');
-                     }}
-                   />
-                 ))
-               )}
-             </TabsContent>
-
              <TabsContent value="system" className="m-0 p-2 space-y-2">
                {systemAlerts.recentAlerts.length === 0 ? (
                  <EmptyState icon={Settings2} message="Nenhum alerta de sistema" />
@@ -254,10 +223,7 @@ import { activateOnKey } from "../../lib/a11y-clickable";
    };
  
    return (
-<div
-      role="button"
-      tabIndex={0}
-      onKeyDown={activateOnKey}
+     <div 
        className={cn(
          "flex flex-col gap-1 p-3 rounded-lg border border-border/40 transition-all hover:border-primary/30 cursor-pointer relative overflow-hidden group",
          !isRead ? "bg-primary/5" : "bg-card"

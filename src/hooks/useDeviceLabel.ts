@@ -94,7 +94,8 @@ export function useDeviceLabel() {
     return () => {
       cancelled = true;
     };
-  }, [persist]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /** Aplica o apelido localmente (imediato) e replica no perfil. */
   const updateLabel = useCallback(

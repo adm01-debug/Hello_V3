@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuditLog } from '@/hooks/useAuditLog';
 import { logger } from '@/lib/logger';
@@ -49,7 +49,6 @@ export function useCallHistory() {
   const { logCallTranscriptionAccess, logCallAnalysisAccess, logDataExport } = useAuditLog();
   const [sessions, setSessions] = useState<SessionWithSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSession, setSelectedSession] = useState<SessionWithSummary | null>(null);
   const [sessionTranscripts, setSessionTranscripts] = useState<Transcription[]>([]);
@@ -75,14 +74,15 @@ export function useCallHistory() {
     return Array.from(topics).sort();
   }, [sessions]);
 
-  const requestIdRef = useRef(0);
+  useEffect(() => { 
+    setPage(0);
+    setSessions([]);
+    fetchSessions(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery, statusFilter, sentimentFilter]);
 
-  const fetchSessions = useCallback(async (pageToFetch: number = 0) => {
-    // Cada busca recebe um id. Resposta de busca que nao e mais a vigente e descartada:
-    // trocar o filtro durante um "carregar mais" nao pode anexar a pagina antiga na lista nova.
-    const requestId = ++requestIdRef.current;
+  const fetchSessions = async (pageToFetch: number = 0) => {
     setIsLoading(true);
-    setError(null);
     try {
       const { data, error } = await supabase.rpc('get_call_history_with_summaries', {
         p_limit: PAGE_SIZE,
@@ -93,7 +93,6 @@ export function useCallHistory() {
       });
 
       if (error) throw error;
-      if (requestId !== requestIdRef.current) return;
 
       type CallHistoryRow = CallSession & {
         overall_sentiment?: string | null;
@@ -118,19 +117,11 @@ export function useCallHistory() {
       setHasMore(mappedData.length === PAGE_SIZE);
       setPage(pageToFetch);
     } catch (error) {
-      if (requestId !== requestIdRef.current) return;
       logger.error('Error fetching sessions:', error);
-      setError(error instanceof Error ? error.message : 'Falha ao carregar o histórico de chamadas');
     } finally {
-      if (requestId === requestIdRef.current) setIsLoading(false);
+      setIsLoading(false);
     }
-  }, [searchQuery, statusFilter, sentimentFilter]);
-
-  useEffect(() => {
-    setPage(0);
-    setSessions([]);
-    fetchSessions(0);
-  }, [fetchSessions]);
+  };
 
   const loadMore = () => {
     if (!isLoading && hasMore) {
@@ -196,7 +187,6 @@ export function useCallHistory() {
       if (topicFilter && !(session.summary?.main_topics || []).some(t => t.toLowerCase().includes(topicFilter.toLowerCase()))) return false;
       return true;
     });
-    // Motivo: `getDateRange` e recriada a cada render; os campos de data ja estao no array.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessions, searchQuery, dateRangePreset, customDateFrom, customDateTo, sentimentFilter, durationFilter, topicFilter]);
 
@@ -227,7 +217,7 @@ export function useCallHistory() {
   };
 
   return {
-    sessions: filteredSessions, isLoading, error, searchQuery, setSearchQuery,
+    sessions: filteredSessions, isLoading, searchQuery, setSearchQuery,
     selectedSession, setSelectedSession, sessionTranscripts, sessionAnalyses, sessionSummary,
     isLoadingDetails, showFilters, setShowFilters, dateRangePreset, setDateRangePreset,
     customDateFrom, setCustomDateFrom, customDateTo, setCustomDateTo,

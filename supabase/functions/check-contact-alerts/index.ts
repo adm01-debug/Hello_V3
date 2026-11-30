@@ -11,7 +11,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
@@ -24,7 +24,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
@@ -72,7 +72,7 @@ serve(async (req) => {
         });
       }
 
-      if (['negativo', 'piorando'].includes((profile.sentiment_trend ?? '').toLowerCase()) && 
+      if (['negativo', 'piorando'].includes(profile.sentiment_trend?.toLowerCase()) && 
           !recentAlertKeys.has(`${contact.id}-sentiment_negative`)) {
         alertsToCreate.push({
           contact_id: contact.id, alert_type: 'sentiment_negative', severity: 'warning',
@@ -83,8 +83,7 @@ serve(async (req) => {
     }
 
     if (alertsToCreate.length > 0) {
-      const { error: alertsErr } = await supabaseAdmin.from('contact_alerts').insert(alertsToCreate);
-      if (alertsErr) console.error('check-contact-alerts: falha ao criar alertas de contato', alertsErr);
+      await supabaseAdmin.from('contact_alerts').insert(alertsToCreate);
     }
 
     return new Response(JSON.stringify({ success: true, contacts_checked: contacts.length, alerts_created: alertsToCreate.length }), {
@@ -92,7 +91,7 @@ serve(async (req) => {
     });
   } catch (error) {
     console.error('Error:', error);
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }), {
+    return new Response(JSON.stringify({ error: 'Erro interno' }), {
       status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
     });
   }

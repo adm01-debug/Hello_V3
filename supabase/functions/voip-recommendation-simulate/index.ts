@@ -8,11 +8,10 @@
 // JWT obrigatório, CORS centralizado, validação Zod-like via _shared/validate.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, number, optional } from '../_shared/validator.ts';
-import { MOS_THRESHOLDS } from '../_shared/mos.ts';
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { validate, string, number, optional } from '../_shared/validate.ts';
 
 const BASELINE_DAYS = 7;
+const POOR_MOS_THRESHOLD = 3.6;
 
 export interface QualityRow {
   mos_avg: number | null;
@@ -75,7 +74,7 @@ export function projectImpact(
     : null;
 
   const poorAlerts = alerts.filter(a =>
-    (a.mos_at_alert ?? 5) < MOS_THRESHOLDS.poor
+    (a.mos_at_alert ?? 5) < POOR_MOS_THRESHOLD
   ).length;
 
   const dMos = delta.mos ?? 0;
@@ -90,7 +89,7 @@ export function projectImpact(
   // Alertas evitados: aqueles cujo mos_at_alert + dMos passaria do threshold.
   const alertsAvoided = alerts.filter(a => {
     const m = a.mos_at_alert ?? 5;
-    return m < MOS_THRESHOLDS.poor && (m + dMos) >= MOS_THRESHOLDS.poor;
+    return m < POOR_MOS_THRESHOLD && (m + dMos) >= POOR_MOS_THRESHOLD;
   }).length;
 
   const uniqueAgents = new Set(
@@ -99,8 +98,8 @@ export function projectImpact(
 
   // Usuários impactados: % das amostras cujo MOS estava abaixo do threshold
   // e seria recuperado pela projeção.
-  const sub = validMos.filter(q => (q.mos_avg ?? 5) < MOS_THRESHOLDS.poor);
-  const recovered = sub.filter(q => ((q.mos_avg ?? 0) + dMos) >= MOS_THRESHOLDS.poor).length;
+  const sub = validMos.filter(q => (q.mos_avg ?? 5) < POOR_MOS_THRESHOLD);
+  const recovered = sub.filter(q => ((q.mos_avg ?? 0) + dMos) >= POOR_MOS_THRESHOLD).length;
   const affectedUsersPct = validMos.length === 0
     ? 0
     : Math.round((recovered / validMos.length) * 100);
@@ -130,13 +129,13 @@ Deno.serve(async (req) => {
 
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ code: "METHOD_NOT_ALLOWED", error: 'Method not allowed', requestId }), { status: 405, headers });
+    return new Response(JSON.stringify({ error: 'Method not allowed', requestId }), { status: 405, headers });
   }
 
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -146,14 +145,14 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     let body: unknown;
     try {
       body = await req.json();
     } catch {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid JSON', requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ error: 'Invalid JSON', requestId }), { status: 400, headers });
     }
 
     const v = validate(body, {
@@ -164,7 +163,7 @@ Deno.serve(async (req) => {
     } as never);
 
     if (!v.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: v.errors, requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ error: 'Invalid params', details: v.errors, requestId }), { status: 400, headers });
     }
 
     const { recommendationId, mos, jitter, packetLoss } = v.data as {
@@ -187,7 +186,7 @@ Deno.serve(async (req) => {
     ]);
 
     if (qualityRes.error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: qualityRes.error.message, requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ error: qualityRes.error.message, requestId }), { status: 500, headers });
     }
 
     const quality = (qualityRes.data ?? []) as QualityRow[];
@@ -212,6 +211,7 @@ Deno.serve(async (req) => {
 
     return new Response(JSON.stringify(result), { status: 200, headers });
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), headers, { fn: 'voip-recommendation-simulate' });
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    return new Response(JSON.stringify({ error: message, requestId }), { status: 500, headers });
   }
 });

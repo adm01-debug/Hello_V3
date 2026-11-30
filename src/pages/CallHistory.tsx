@@ -1,6 +1,6 @@
  import { Filter, X, Calendar, Clock, Tag, TrendingUp, TrendingDown, Minus, Download, Phone } from 'lucide-react';
  import { SearchInput } from '@/components/ui/search-input';
- import { Card, CardContent } from '@/components/ui/card';
+ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -8,21 +8,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar as CalendarComponent } from '@/components/ui/calendar';
  import { format } from 'date-fns';
-import { useEffect, useMemo, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo } from 'react';
 import { useCallHistory, DateRangePreset, SentimentFilter, DurationFilter } from '@/hooks/useCallHistory';
 import { CallSessionsList } from '@/components/call-history/CallSessionsList';
 import { CallDetailDialog } from '@/components/call-history/CallDetailDialog';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
-import { toast } from 'sonner';
-import { downloadCallHistoryCsv } from '@/lib/export/callHistoryCsv';
 
 export default function CallHistory() {
   usePageTitle('Histórico de Chamadas');
 
    const {
-     sessions, isLoading, error, searchQuery, setSearchQuery,
+     sessions, isLoading, searchQuery, setSearchQuery,
      selectedSession, setSelectedSession, sessionTranscripts, sessionAnalyses, sessionSummary,
      isLoadingDetails, showFilters, setShowFilters, dateRangePreset, setDateRangePreset,
      customDateFrom, setCustomDateFrom, customDateTo, setCustomDateTo,
@@ -42,19 +39,6 @@ export default function CallHistory() {
      if (debouncedSearch !== searchQuery) setSearchQuery(debouncedSearch);
    }, [debouncedSearch, searchQuery, setSearchQuery]);
 
-   // Deep link vindo dos "acertos" dos trackers (`/history?session=<id>`): abre a chamada.
-   const [searchParams] = useSearchParams();
-   const sessionParam = searchParams.get('session');
-   const deepLinkHandledRef = useRef(false);
-
-   useEffect(() => {
-     if (!sessionParam || deepLinkHandledRef.current || isLoading) return;
-     deepLinkHandledRef.current = true;
-     if (selectedSession?.id === sessionParam) return;
-     const target = (sessions ?? []).find((s) => s.id === sessionParam);
-     if (target) handleSessionClick(target);
-     else toast.error('Chamada não encontrada no histórico');
-   }, [sessionParam, isLoading, sessions, selectedSession?.id, handleSessionClick]);
  
    const stats = useMemo(() => {
      const s = sessions || [];
@@ -69,31 +53,21 @@ export default function CallHistory() {
      <div className="space-y-6 relative">
        <div className="fixed inset-0 pointer-events-none gradient-mesh-intense opacity-30" />
        <div className="relative space-y-6">
-         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
+         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
            <div>
              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gradient">Histórico de Chamadas</h1>
              <p className="text-muted-foreground">Visualize transcrições e análises detalhadas</p>
            </div>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" onClick={() => fetchSessions(0)}>Atualizar</Button>
-              <Button variant="neon" size="sm" className="gap-2"
-                onClick={() => {
-                  if (!sessions || sessions.length === 0) {
-                    toast.info('Nenhuma chamada para exportar');
-                    return;
-                  }
-                  const n = downloadCallHistoryCsv(sessions);
-                  toast.success(`${n} chamada(s) exportada(s)`);
-                }}
-                disabled={!sessions || sessions.length === 0}
-              >
+              <Button variant="neon" size="sm" className="gap-2">
                 <Download className="h-4 w-4" /> Exportar
               </Button>
             </div>
          </div>
  
          {/* KPI Cards */}
-         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+         <div className="grid gap-4 grid-cols-1 sm:grid-cols-3">
            <Card variant="neon-interactive">
              <CardContent className="p-4">
                <p className="text-xs uppercase tracking-wider text-muted-foreground">Total (filtros)</p>
@@ -115,7 +89,7 @@ export default function CallHistory() {
          </div>
 
       <div className="space-y-4">
-        <div className="flex flex-wrap gap-4">
+        <div className="flex gap-4">
           <SearchInput
             value={searchInput}
             onValueChange={setSearchInput}
@@ -218,7 +192,7 @@ export default function CallHistory() {
         )}
       </div>
 
-      <CallSessionsList sessions={sessions} isLoading={isLoading} error={error} activeFiltersCount={activeFiltersCount} onSessionClick={handleSessionClick} onClearFilters={clearFilters} onLoadMore={loadMore} hasMore={hasMore} />
+      <CallSessionsList sessions={sessions} isLoading={isLoading} activeFiltersCount={activeFiltersCount} onSessionClick={handleSessionClick} onClearFilters={clearFilters} onLoadMore={loadMore} hasMore={hasMore} />
 
        <CallDetailDialog selectedSession={selectedSession} onClose={() => setSelectedSession(null)}
          isLoadingDetails={isLoadingDetails} sessionTranscripts={sessionTranscripts}

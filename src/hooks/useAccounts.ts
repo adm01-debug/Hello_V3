@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
@@ -23,64 +23,30 @@ export interface Account {
   notes: string | null;
   tags: string[] | null;
   metadata: Record<string, unknown>;
-  version: number;
   created_at: string;
   updated_at: string;
 }
 
-const ACCOUNTS_PAGE_SIZE = 50;
-
 export function useAccounts() {
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [loading, setLoading] = useState(true);
-  const [totalCount, setTotalCount] = useState<number | null>(null);
-  const [hasMore, setHasMore] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const pageRef = useRef(0);
-
-  // Paginas de 50: sem range() o PostgREST corta em 1000 linhas em silencio e a
-  // tela mostra o resultado como se fosse a carteira inteira.
-  const fetchPage = useCallback(async (pageToFetch: number) => {
-    const from = pageToFetch * ACCOUNTS_PAGE_SIZE;
-    try {
-      const { data, error, count } = await supabase
-        .from('accounts')
-        .select('*', pageToFetch === 0 ? { count: 'exact' } : undefined)
-        // Desempate por id: sem ordem estavel a paginacao repete/pula linha.
-        .order('updated_at', { ascending: false })
-        .order('id', { ascending: false })
-        .range(from, from + ACCOUNTS_PAGE_SIZE - 1);
-      if (error) throw error;
-      const rows = (data ?? []) as unknown as Account[];
-      if (pageToFetch === 0 && typeof count === 'number') setTotalCount(count);
-      setHasMore(rows.length === ACCOUNTS_PAGE_SIZE);
-      setAccounts((prev) => (pageToFetch === 0 ? rows : [...prev, ...rows]));
-    } catch (err) {
-      logger.error('useAccounts load failed', err);
-      toast.error('Falha ao carregar contas');
-    }
-  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
-    pageRef.current = 0;
     try {
-      await fetchPage(0);
+      const { data, error } = await supabase
+        .from('accounts')
+        .select('*')
+        .order('updated_at', { ascending: false });
+      if (error) throw error;
+      setAccounts((data ?? []) as unknown as Account[]);
+    } catch (err) {
+      logger.error('useAccounts load failed', err);
+      toast.error('Falha ao carregar contas');
     } finally {
       setLoading(false);
     }
-  }, [fetchPage]);
-
-  const loadMore = useCallback(async () => {
-    if (!hasMore || loadingMore) return;
-    setLoadingMore(true);
-    try {
-      pageRef.current += 1;
-      await fetchPage(pageRef.current);
-    } finally {
-      setLoadingMore(false);
-    }
-  }, [fetchPage, hasMore, loadingMore]);
+  }, []);
 
   const create = useCallback(async (payload: Partial<Account>) => {
     try {
@@ -102,29 +68,16 @@ export function useAccounts() {
 
   const update = useCallback(async (id: string, patch: Partial<Account>) => {
     try {
-      // Lock otimista: o gatilho só compara version quando a coluna é enviada.
-      const payload: Record<string, unknown> = { ...patch };
-      if (payload.version === undefined) {
-        const current = accounts.find((a) => a.id === id);
-        if (current && typeof current.version === 'number') payload.version = current.version;
-      }
       const { error } = await supabase
-        .from('accounts').update(payload as never).eq('id', id);
-      if (error) {
-        if (error.message?.includes('OPTIMISTIC_LOCK_CONFLICT')) {
-          toast.error('Esta conta foi alterada por outro usuário. Recarregando...');
-          await load();
-          return;
-        }
-        throw error;
-      }
+        .from('accounts').update(patch as never).eq('id', id);
+      if (error) throw error;
       toast.success('Conta atualizada');
       await load();
     } catch (err) {
       logger.error('update account failed', err);
       toast.error('Falha ao atualizar conta');
     }
-  }, [accounts, load]);
+  }, [load]);
 
   const recomputeHealth = useCallback(async (id: string) => {
     try {
@@ -157,8 +110,5 @@ export function useAccounts() {
 
   useEffect(() => { load(); }, [load]);
 
-  return {
-    accounts, loading, totalCount, hasMore, loadingMore, loadMore,
-    refresh: load, create, update, recomputeHealth, detectChurn,
-  };
+  return { accounts, loading, refresh: load, create, update, recomputeHealth, detectChurn };
 }

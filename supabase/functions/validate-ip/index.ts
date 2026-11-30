@@ -1,8 +1,5 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { clientIpFromHeaders } from "../_shared/client-ip.ts";
-import { ipMatchesAny } from "../_shared/ip-range.ts";
-import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -18,7 +15,7 @@ Deno.serve(async (req) => {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
       return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: 'Authorization required' }),
+        JSON.stringify({ error: 'Authorization required' }),
         { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -29,7 +26,7 @@ Deno.serve(async (req) => {
     const { data: { user }, error: authError } = await userClient.auth.getUser();
     if (authError || !user) {
       return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: 'Invalid user session' }),
+        JSON.stringify({ error: 'Invalid user session' }),
         { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -37,9 +34,12 @@ Deno.serve(async (req) => {
     const userId = user.id;
     const userEmail = user.email || '';
 
-    // Header e controlado pelo cliente: sem validação, a whitelist de IP é
-    // anulável por quem sabe forjar x-forwarded-for.
-    const clientIp = clientIpFromHeaders(req.headers);
+    // Get IP from various headers (proxy support)
+    const forwardedFor = req.headers.get('x-forwarded-for');
+    const realIp = req.headers.get('x-real-ip');
+    const cfConnectingIp = req.headers.get('cf-connecting-ip');
+    
+    const clientIp = cfConnectingIp || realIp || (forwardedFor ? forwardedFor.split(',')[0].trim() : null);
 
     // Create service client for admin queries
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
@@ -59,31 +59,60 @@ Deno.serve(async (req) => {
       );
     }
     
-    // Uma consulta por lista. Antes cada faixa cadastrada custava uma ida ao
-    // banco (`check_ip_in_cidr` em laco) no caminho que libera o acesso.
+    // Check if IP is in global whitelist
+    const { data: globalWhitelist } = await supabase
+      .from('ip_whitelist')
+      .select('*');
+    
     let isAllowed = false;
-
-    if (clientIp) {
-      const { data: globalWhitelist } = await supabase
-        .from('ip_whitelist')
-        .select('ip_address, is_cidr');
-
-      isAllowed = ipMatchesAny(clientIp, globalWhitelist);
+    
+    if (globalWhitelist && clientIp) {
+      for (const entry of globalWhitelist) {
+        if (entry.is_cidr) {
+          const { data: cidrCheck } = await supabase.rpc('check_ip_in_cidr', {
+            p_ip: clientIp,
+            p_cidr: entry.ip_address
+          });
+          if (cidrCheck) {
+            isAllowed = true;
+            break;
+          }
+        } else if (entry.ip_address === clientIp) {
+          isAllowed = true;
+          break;
+        }
+      }
     }
-
+    
     // If not in global, check user-specific whitelist
     if (!isAllowed && clientIp) {
       const { data: userWhitelist } = await supabase
         .from('user_allowed_ips')
-        .select('ip_address, is_cidr')
+        .select('*')
         .eq('user_id', userId);
-
-      isAllowed = ipMatchesAny(clientIp, userWhitelist);
+      
+      if (userWhitelist) {
+        for (const entry of userWhitelist) {
+          if (entry.is_cidr) {
+            const { data: cidrCheck } = await supabase.rpc('check_ip_in_cidr', {
+              p_ip: clientIp,
+              p_cidr: entry.ip_address
+            });
+            if (cidrCheck) {
+              isAllowed = true;
+              break;
+            }
+          } else if (entry.ip_address === clientIp) {
+            isAllowed = true;
+            break;
+          }
+        }
+      }
     }
     
     // Log blocked access
     if (!isAllowed) {
-      const { error: ipBlockErr } = await supabase
+      await supabase
         .from('blocked_access_logs')
         .insert({
           user_id: userId,
@@ -92,7 +121,6 @@ Deno.serve(async (req) => {
           reason: 'IP not in whitelist',
           user_agent: req.headers.get('user-agent')
         });
-      if (ipBlockErr) console.error('validate-ip: falha ao registrar bloqueio por IP', ipBlockErr);
       
       return new Response(
         JSON.stringify({ 
@@ -110,8 +138,9 @@ Deno.serve(async (req) => {
     
   } catch (error: unknown) {
     console.error('IP validation error:', error);
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return new Response(
-      JSON.stringify({ code: 'internal_error', message: GENERIC_INTERNAL_MESSAGE, correlation_id: getCorrelationId(req) }),
+      JSON.stringify({ error: 'Internal server error', details: errorMessage }),
       { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
   }

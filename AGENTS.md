@@ -19,24 +19,17 @@ Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo 
 - Uma tarefa por vez, cada uma com sua branch/PR. Outro bug → "Próximos passos". Travou → reporte o erro
   exato e pare; não contorne regra. Releia o pedido antes de concluir.
 - Tokens: leia só o trecho necessário; `ESTADO_ATUAL.md` e `docs/estado/` antes de buscar por texto (e
-  exclua `coverage/` e `covout/` do grep — **medido em 29/11/2026: `git ls-files coverage covout` devolve
-  0 arquivos**, os dois já estão no `.gitignore`, então a exclusão só custa nada); exploração ampla →
+  exclua `coverage/` e `covout/` do grep — são 466 arquivos de build versionados); exploração ampla →
   subagente; nenhuma tool "por garantia"; não gere código que não será aplicado.
 - Segredos nunca em código, commit ou resposta — só em env/secret do serviço (edge: `supabase secrets set`
-  ou painel). Nunca imprima nem commite `.env`, JWT de `service_role` ou chave de API. **Medido em
-  29/11/2026: nenhum script de `scripts/` carrega JWT `service_role` de produção** — o que o `grep` acha
-  ali são fixtures de teste dos próprios detectores (`cenarios.mjs:120`, `audit-edge-functions.ts:127`),
-  não credenciais. Se algum aparecer, trate como incidente e o mesmo vale para `check-data.mjs`.
+  ou painel). Nunca imprima nem commite `.env`, JWT de `service_role` ou chave de API. **Sete scripts em
+  `scripts/` já carregam um JWT `service_role` de produção versionado** (`docs/agentes/banco.md`): não copie
+  esse padrão, não execute esses scripts.
 
 ## Bugs e funcionalidades
 - Diagnóstico antes de patch: logs e estado real, ponto exato (arquivo:linha), causa; várias causas → liste
   todas, corrija a pedida.
 - Antes da PR: `bun run type-check`, `npx eslint <arquivos>` e `npx vitest run <caminho>` do que tocou.
-  A suíte roda **sem** `.env` e sem configuração manual: `src/test/setup.ts` preenche
-  `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` com valores obviamente falsos
-  (`https://test.invalid`) quando faltam, então nenhum teste aponta para produção por engano.
-  Localmente, 4 arquivos ainda falham na coleta com `zod` chegando `undefined` sob o runtime do
-  Bun (`z.object`/`z.string`); não é regressão — a `main` está verde nesses mesmos arquivos.
   Só erro seu conta; erro herdado da `main` → "Próximos passos". **A `main` está com CI vermelho desde
   2026-07-26, por uma linha** (`docs/agentes/github-ci.md`): CI vermelho na sua PR não prova que você
   quebrou algo — confira qual passo falhou antes de qualquer patch.
@@ -64,9 +57,7 @@ Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo 
   `Próximos passos: nada pendente neste escopo.`
 
 ## Fluxo Git — detalhe em `docs/agentes/github-ci.md`
-- Repo `adm01-debug/Hello_V3`, `main`, **público** (medido em 29/11/2026: `gh repo view --json isPrivate`
-  = `false`). Consequência direta para segredos: **qualquer** credencial commitada é pública no instante
-  seguinte ao push, e histórico já publicado não se apaga apenas removendo o arquivo. Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`**
+- Repo `adm01-debug/Hello_V3`, `main`, **privado**. Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`**
   (`github_push_files`: `files` + `delete` num commit); `git push`/`gh` só em repo autorizado na sessão.
 - Nunca commite em `main`. Só escreva em branch que **você** criou nesta sessão; branch alheia ou já
   existente é somente leitura. Antes do push, confira que o último commit é seu.
@@ -78,10 +69,7 @@ Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo 
   nem husky** — o padrão é cobrado por revisão, não por máquina.
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
 - `main` **não tem branch protection** nem required check: nada no servidor impede merge com CI vermelho, e
-  `delete_branch_on_merge` é `false` (apague a branch à mão). A disciplina é sua. **Consequência medida em
-  29/11/2026 (A-043):** `gh api repos/.../branches/main/protection` responde `Branch not protected` (404),
-  então o guard `check-claude-md-integrity.mjs` — que é inócuo em push direto para `main` (A-044) — não tem
-  uma segunda barreira atrás dele. Nunca commite em `main`; a branch é a única proteção que existe.
+  `delete_branch_on_merge` é `false` (apague a branch à mão). A disciplina é sua.
 - Mergeie sem aprovação (squash, apague a branch) PR sua pronta: CI verde ou vermelho só por erro herdado,
   sem conflito, escopo comum (front, edge, docs, config). **Deixe aberta e chame o dono**: DDL/migration em
   produção; `.github/workflows/`, segredos, `.env*`; deleção de dado, arquitetura ou custo; conflito com PR
@@ -114,9 +102,8 @@ Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo 
   conferir a trilha certa. `_shared/cors.ts:20` libera **qualquer**
   `*.lovable.app`. `LOVABLE_API_KEY` (AI Gateway) é secret de edge, nunca no front.
 - **Edge Functions** — `docs/agentes/edge-functions.md` ao criar/alterar função em `supabase/functions/`.
-  98 diretórios, 94 com `index.ts`; `supabase/config.toml` versiona **8** `verify_jwt` (medido em
-  29/11/2026: `grep -c verify_jwt supabase/config.toml` = 8), então a exposição real das outras está
-  fora do repositório e só se confirma no painel.
+  98 diretórios, 94 com `index.ts`; `supabase/config.toml` versiona **um só** `verify_jwt`, então a
+  exposição real das outras 93 não está no repositório.
 - **Telefonia (SIP/WebRTC/WhatsApp)** — `docs/agentes/telefonia-voip.md` ao mexer em chamada, softphone,
   ramal, fila ou métrica de chamada. `jssip` é real; Wavoip e ElevenLabs são stub.
 - **GitHub/CI** — `docs/agentes/github-ci.md` ao mexer em `.github/workflows/`, settings, ou quando um
@@ -129,15 +116,9 @@ Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo 
   `lovable-deploy.md` antes de mexer em dependência.
 - `bun run type-check` (cobre só `src/`); `npx eslint <arquivos>` (ignora `supabase/**` e `scripts/`); 
   `npx vitest run <caminho>`; `deno test -A supabase/functions/`; `bun run dev` → **8080**, apontando para
-  **produção**. `bunx playwright test` **roda no CI e passa** (medido em 29/11/2026): o
-  `playwright.config.ts:11,21-23` sobe `vite preview` na 5173, a mesma porta do `baseURL`, sem conflito.
+  **produção**. `bunx playwright test` hoje **não sobe** (porta 5173 ≠ 8080).
 - Guards antes da PR: `node scripts/ci/check-claude-md-integrity.mjs`,
-  `node scripts/codemod-safe-number.mjs --check`, `node scripts/guard-edge-numeric.mjs --check`,
-  `node scripts/guard-supabase-error.mjs --check`.
-- Orçamento de bundle: `node scripts/check-bundle-budget.mjs` (roda no job de CI) falha quando um
-  chunk passa do limite de `scripts/bundle-budget.json`. Os limites são fixados **à mão** a partir da
-  meta de produto (ver `_meta` no arquivo: <200 kB gzip por rota); `--update` regrava o baseline e
-  regravá-lo exige justificativa na PR.
+  `node scripts/codemod-safe-number.mjs --check`, `node scripts/guard-edge-numeric.mjs --check`.
 - **Proibido `parseInt`/`parseFloat`/`Number.parseInt`/`Number.parseFloat`** em `src/` — use
   `@/lib/safe-number`. É `error` no ESLint e o primeiro guard do CI.
 - Automação nova em `scripts/<nome>/` com README; nunca em `supabase/` (o CLI é dono) nem `src/` (entra no

@@ -24,7 +24,7 @@ Supabase. Ao criar função nova, **versione o `verify_jwt` dela** em `supabase/
 | Arquivo | Para que serve |
 |---|---|
 | `cors.ts` | `buildCorsHeaders(req)` — **use esta**; `corsHeaders` é depreciado e sempre devolve `localhost:8086` (detalhe em `lovable-deploy.md`) |
-| `validator.ts` | **o único validador** (etapa 286). Tem `validateBody` (Zod, envelope `{ code, message, fields }`, 422) e, reexportados, os helpers declarativos `string`/`uuid`/`number`/`boolean`/`optional`/`array`/`oneOf`/`validate` (contrato `{ ok, data }` ou `{ ok, errors }`). Importe sempre daqui — `validate.ts` foi apagado e o `deno check` reprova quem tentar usá-lo |
+| `validate.ts` · `validator.ts` | validadores de payload escritos à mão (4 exports em `validator.ts`) |
 | `numeric-schemas.ts` (12 exports) · `external-payload-schemas.ts` | schemas Zod numéricos e de payload externo, com testes Deno ao lado |
 | `hmac.ts` | assinatura/validação HMAC de webhook |
 | `rate-limit.ts` (3 exports) | limite de taxa |
@@ -32,10 +32,10 @@ Supabase. Ao criar função nova, **versione o `verify_jwt` dela** em `supabase/
 | `observability.ts` | log estruturado com request id |
 | `voice-utils.ts` | utilidades de áudio/voz |
 
-`_shared/` **é pulado inteiro** pelo guard `scripts/guard-edge-numeric.mjs:51`, então uma coerção crua aqui
-não aparece em gate nenhum. A violação que existia (`Number(value)` aceitava `''` → 0 e `true` → 1) foi
-corrigida na etapa 286 e tem teste em `_shared/__tests__/validate-schema_test.ts` — se você mexer em
-`_shared`, rode `deno test -A supabase/functions/`.
+`_shared/` **é pulado inteiro** pelo guard `scripts/guard-edge-numeric.mjs:51` — e isso já esconde uma
+violação viva: `_shared/validate.ts:24` faz `const n = typeof value === 'number' ? value : Number(value)`,
+coerção crua de input externo no validador que dezenas de funções usam. Mexer em `_shared` não é coberto por
+gate: teste à mão.
 
 ## Padrão de uma função nova
 
@@ -64,7 +64,7 @@ corrigida na etapa 286 e tem teste em `_shared/__tests__/validate-schema_test.ts
 | `wavoip-call` | Exige `WAVOIP_TOKEN` e **nunca o usa**; respostas constantes. | ver `telefonia-voip.md` |
 | `elevenlabs-stub.ts` | `status: 'disconnected'` / `isSpeaking: false` constantes, consumido em produção. | `src/lib/elevenlabs-stub.ts:12-13` |
 | `check-hold-alerts` | `.is('ended_at', null)` gera alerta que nunca cessa porque o fio de dados de hold está quebrado. | `check-hold-alerts/index.ts:52`; ver `telefonia-voip.md` |
-| Sem chamador identificado | `fuzz-test-runner`, `global-load-test`, `rls-audit`, `sync-crm-queue`, `translate-summary` | `ESTADO_ATUAL.md` §3 R10 |
+| Sem chamador identificado | `cleanup-lock-conflicts`, `fuzz-test-runner`, `generate-coaching-track`, `global-load-test`, `rls-audit`, `sync-crm-queue`, `translate-summary` | `ESTADO_ATUAL.md` §3 R10 |
 
 **Regra:** corrija o que foi pedido. Achou outro item desta tabela no caminho → "Próximos passos", não
 "aproveitei e também". Adicionar auth a `search-calls` muda o contrato de quem a chama hoje: é mudança de

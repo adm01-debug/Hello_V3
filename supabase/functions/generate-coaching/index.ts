@@ -2,8 +2,6 @@ import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validateBody } from '../_shared/validator.ts';
-import { GenerateCoachingBodySchema } from '../_shared/ai-body-schemas.ts';
 
 
 serve(async (req) => {
@@ -15,7 +13,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -29,7 +27,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -39,22 +37,24 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
-    const { data: isAdmin } = await supabaseAdmin
-      .rpc('is_admin_user', { _user_id: user.id });
+    const { data: profile } = await supabaseAdmin
+      .from('user_profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single();
 
-    if (!isAdmin) {
-      return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Acesso negado' }), {
+    if (!profile || !['supervisor', 'admin'].includes(profile.role)) {
+      return new Response(JSON.stringify({ error: 'Acesso negado' }), {
         status: 403,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
 
-    const bodyParsed = await validateBody(req, GenerateCoachingBodySchema, buildCorsHeaders(req), { endpoint: 'generate-coaching' });
-    if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const { agentId } = bodyParsed.data!;
+    const body = await req.json();
+    const { agentId } = body;
     
     if (!agentId || typeof agentId !== 'string') {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
+      return new Response(JSON.stringify({ error: 'Dados inválidos' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -67,7 +67,7 @@ serve(async (req) => {
       .maybeSingle();
 
     if (agentError || !agent) {
-      return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Agente não encontrado' }), {
+      return new Response(JSON.stringify({ error: 'Agente não encontrado' }), {
         status: 404,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -117,7 +117,7 @@ serve(async (req) => {
     // Use Lovable AI for analysis
     const openRouterApiKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!openRouterApiKey) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
+      return new Response(JSON.stringify({ error: 'Serviço indisponível' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -196,7 +196,7 @@ Gere 3 recomendações e até 6 feedbacks com timestamp (apenas se houver transc
 
     if (!aiResponse.ok) {
       console.error('AI API error:', aiResponse.status);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
+      return new Response(JSON.stringify({ error: 'Serviço indisponível' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -273,7 +273,7 @@ Gere 3 recomendações e até 6 feedbacks com timestamp (apenas se houver transc
 
   } catch (error: unknown) {
     console.error('Error in generate-coaching function:', error);
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }), {
+    return new Response(JSON.stringify({ error: 'Erro interno' }), {
       status: 500,
       headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
     });

@@ -1,14 +1,13 @@
-// edge-stub-ok: NÃO implementa a API Wavoip. Os 4 `case` devolvem objetos fabricados sem
-// nenhum fetch, então a UI do softphone mostra "conectado/chamando" sem nenhuma chamada real
-// existir. WAVOIP_TOKEN não está configurado em produção e o contrato da API externa não tem
-// documentação no repo — implementar sem isso exigiria inventar o protocolo. Achado do
-// audit-edge-functions R9; reconhecer o stub é melhor que fingir funcionamento.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { WavoipCallBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
 
+
+interface WavoipCallRequest {
+  action: 'start' | 'end' | 'status' | 'connect';
+  whatsappId?: string;
+  callId?: string;
+}
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -19,7 +18,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -33,7 +32,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -49,9 +48,7 @@ serve(async (req) => {
       );
     }
 
-    const validation = await validateBody(req, WavoipCallBodySchema, buildCorsHeaders(req), { endpoint: 'wavoip-call' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const body = validation.data!;
+    const body: WavoipCallRequest = await req.json();
     
     if (!body.action || typeof body.action !== 'string') {
       return new Response(

@@ -1,38 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { fetchComPrazo } from "../_shared/resilience.ts";
+import { corsHeaders } from "../_shared/cors.ts";
 
-const GRAPH_URL = "https://graph.microsoft.com/v1.0";
-
-// O gateway de conectores do Lovable deixou de existir. Esta edge passa a falar
-// direto com o Microsoft Graph usando um app registration (client credentials).
-async function obterTokenGraph(): Promise<string | null> {
-  const tenant = Deno.env.get("MS_TENANT_ID");
-  const clientId = Deno.env.get("MS_CLIENT_ID");
-  const clientSecret = Deno.env.get("MS_CLIENT_SECRET");
-  if (!tenant || !clientId || !clientSecret) return null;
-
-  const resp = await fetchComPrazo(
-    `https://login.microsoftonline.com/${tenant}/oauth2/v2.0/token`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        grant_type: "client_credentials",
-        client_id: clientId,
-        client_secret: clientSecret,
-        scope: "https://graph.microsoft.com/.default",
-      }),
-    },
-    8_000,
-  );
-  if (!resp.ok) {
-    throw new Error(`Falha ao autenticar no Graph [${resp.status}]`);
-  }
-  const data = await resp.json();
-  return data.access_token ?? null;
-}
+const GATEWAY_URL = "https://connector-gateway.lovable.dev/microsoft_teams";
 
 interface TeamsRecording {
   id: string;
@@ -44,7 +13,6 @@ interface TeamsRecording {
 }
 
 Deno.serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -56,42 +24,37 @@ Deno.serve(async (req) => {
   if (negado) return negado;
 
   try {
-    let token: string | null;
-    try {
-      token = await obterTokenGraph();
-    } catch (e) {
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    const TEAMS_API_KEY = Deno.env.get("MICROSOFT_TEAMS_API_KEY");
+    if (!LOVABLE_API_KEY) {
       return new Response(
-        JSON.stringify({
-          error: "Falha na autenticacao com o Microsoft Graph",
-          code: 'internal_error',
-          correlation_id: getCorrelationId(req),
-        }),
+        JSON.stringify({ error: "LOVABLE_API_KEY not configured" }),
         {
-          status: 502,
+          status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         },
       );
     }
-    if (!token) {
+    if (!TEAMS_API_KEY) {
       return new Response(
         JSON.stringify({
-          error: "Microsoft Teams nao configurado",
-          detail:
-            "Defina os secrets MS_TENANT_ID, MS_CLIENT_ID e MS_CLIENT_SECRET para habilitar a importacao de gravacoes do Teams.",
-          configurado: false,
+          error:
+            "Microsoft Teams not connected. Please connect via Connectors.",
         }),
         {
-          status: 503,
+          status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         },
       );
     }
 
-    // Token app-only nao resolve /me; usar /groups (Application permission Group.Read.All)
-    const teamsResp = await fetchComPrazo(
-      `${GRAPH_URL}/groups?$select=id,displayName&$top=20`,
-      { headers: { "Authorization": `Bearer ${token}` } },
-    );
+    // Fetch recent recordings from joined teams
+    const teamsResp = await fetch(`${GATEWAY_URL}/me/joinedTeams`, {
+      headers: {
+        "Authorization": `Bearer ${LOVABLE_API_KEY}`,
+        "X-Connection-Api-Key": TEAMS_API_KEY,
+      },
+    });
 
     if (!teamsResp.ok) {
       const errText = await teamsResp.text();
@@ -135,8 +98,7 @@ Deno.serve(async (req) => {
         if (insErr) errors.push(insErr.message);
         else imported++;
       } catch (e) {
-        console.error('[teams-fetch-recordings] falha ao importar gravacao', e);
-        errors.push('Falha ao importar esta gravacao');
+        errors.push(e instanceof Error ? e.message : String(e));
       }
     }
 
@@ -156,7 +118,15 @@ Deno.serve(async (req) => {
     );
   } catch (err) {
     console.error("[teams-fetch-recordings] error:", err);
-    return internalErrorResponse(err, getCorrelationId(req), corsHeaders, { fn: 'teams-fetch-recordings' });
+    return new Response(
+      JSON.stringify({
+        error: err instanceof Error ? err.message : "Internal error",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
+    );
   }
 });
 
@@ -169,7 +139,7 @@ async function exigirSessao(
 ): Promise<Response | null> {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader) {
-    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
+    return new Response(JSON.stringify({ error: "Nao autorizado" }), {
       status: 401,
       headers: { ...headers, "Content-Type": "application/json" },
     });
@@ -181,7 +151,7 @@ async function exigirSessao(
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();
   if (error || !user) {
-    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
+    return new Response(JSON.stringify({ error: "Nao autorizado" }), {
       status: 401,
       headers: { ...headers, "Content-Type": "application/json" },
     });

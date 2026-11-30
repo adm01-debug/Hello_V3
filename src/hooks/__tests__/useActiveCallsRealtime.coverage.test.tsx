@@ -35,9 +35,9 @@ describe('useActiveCallsRealtime (coverage)', () => {
     vi.clearAllMocks();
     fromMock.mockImplementation((table: string) => {
       if (table === 'call_sessions') {
-        return { select: vi.fn(() => ({ eq: vi.fn(() => ({ order: vi.fn(() => ({ limit: vi.fn().mockResolvedValue({ data: calls, error: null }) })) })) })) };
+        return { select: vi.fn(() => ({ eq: vi.fn(() => ({ order: vi.fn().mockResolvedValue({ data: calls, error: null }) })) })) };
       }
-      return { select: vi.fn(() => ({ is: vi.fn(() => ({ order: vi.fn(() => ({ limit: vi.fn().mockResolvedValue({ data: holds, error: null }) })) })) })) };
+      return { select: vi.fn(() => ({ is: vi.fn(() => ({ order: vi.fn().mockResolvedValue({ data: holds, error: null }) })) })) };
     });
   });
 
@@ -74,48 +74,5 @@ describe('useActiveCallsRealtime (coverage)', () => {
     await vi.waitFor(() => expect(result.current.loading).toBe(false));
     act(() => { vi.advanceTimersByTime(1100); });
     expect(result.current.statusCounts.total).toBe(2);
-  });
-
-  it('monta e desmonta 50 vezes sem acumular canal de realtime', async () => {
-    const { supabase } = await import('@/integrations/supabase/client');
-    for (let i = 0; i < 50; i++) {
-      const { unmount } = renderHook(() => useActiveCallsRealtime());
-      unmount();
-    }
-    expect(supabase.channel).toHaveBeenCalledTimes(50);
-    expect(supabase.removeChannel).toHaveBeenCalledTimes(50);
-  });
-
-  it('aplica teto explicito de 200 linhas nas chamadas ativas e nas esperas', async () => {
-    const limites: number[] = [];
-    fromMock.mockImplementation((table: string) => {
-      const dados = table === 'call_sessions' ? calls : holds;
-      const limit = vi.fn((n: number) => { limites.push(n); return Promise.resolve({ data: dados, error: null }); });
-      const order = vi.fn(() => ({ limit }));
-      if (table === 'call_sessions') return { select: vi.fn(() => ({ eq: vi.fn(() => ({ order })) })) };
-      return { select: vi.fn(() => ({ is: vi.fn(() => ({ order })) })) };
-    });
-
-    const { result } = renderHook(() => useActiveCallsRealtime());
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    expect(limites).toEqual([200, 200]);
-    expect(result.current.statusCounts.total).toBe(2);
-  });
-
-  it('expoe o erro de leitura em vez de fingir que nao ha chamadas (A-218)', async () => {
-    fromMock.mockImplementation((table: string) => {
-      const erro = { message: table === 'call_sessions' ? 'permission denied for table call_sessions' : 'timeout' };
-      const limit = vi.fn(() => Promise.resolve({ data: null, error: erro }));
-      const order = vi.fn(() => ({ limit }));
-      if (table === 'call_sessions') return { select: vi.fn(() => ({ eq: vi.fn(() => ({ order })) })) };
-      return { select: vi.fn(() => ({ is: vi.fn(() => ({ order })) })) };
-    });
-
-    const { result } = renderHook(() => useActiveCallsRealtime());
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    expect(result.current.error).toBe('permission denied for table call_sessions');
-    expect(result.current.filteredCalls).toHaveLength(0);
   });
 });

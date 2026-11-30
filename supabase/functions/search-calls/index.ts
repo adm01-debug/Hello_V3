@@ -1,34 +1,11 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, optional, number } from "../_shared/validator.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { corsHeaders } from "../_shared/cors.ts";
+import { validate, string, optional, number } from "../_shared/validate.ts";
 
-export async function handler(req: Request): Promise<Response> {
-  const cors = buildCorsHeaders(req);
-  if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   try {
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
-        status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
-
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    // Cliente com a chave anonima + o JWT do chamador: a RLS volta a valer, e a
-    // busca passa a devolver apenas as chamadas que aquele agente pode ver.
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
-      global: { headers: { Authorization: authHeader } },
-    });
-
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
-        status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
-
     const body = await req.json();
     const parsed = validate(body, {
       query: string({ min: 1, max: 200 }),
@@ -42,10 +19,18 @@ export async function handler(req: Request): Promise<Response> {
     });
 
     if (!parsed.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid input', details: parsed.errors }), {
-        status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
+      return new Response(JSON.stringify({ error: 'Invalid input', details: parsed.errors }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const authHeader = req.headers.get('Authorization');
+
+    const supabase = createClient(supabaseUrl, serviceKey, {
+      global: { headers: { Authorization: authHeader || '' } },
+    });
 
     const { query, agentName, dateFrom, dateTo, minDurationSeconds, momentType } = parsed.data;
     const limit = parsed.data.limit ?? 20;
@@ -60,7 +45,7 @@ export async function handler(req: Request): Promise<Response> {
 
     if (!tsQuery) {
       return new Response(JSON.stringify({ results: [], count: 0 }), {
-        headers: { ...cors, 'Content-Type': 'application/json' }, status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200,
       });
     }
 
@@ -73,7 +58,7 @@ export async function handler(req: Request): Promise<Response> {
       sessionIdsFromMoments = Array.from(new Set((km || []).map((m: { call_session_id: string }) => m.call_session_id)));
       if (sessionIdsFromMoments.length === 0) {
         return new Response(JSON.stringify({ results: [], count: 0 }), {
-          headers: { ...cors, 'Content-Type': 'application/json' }, status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200,
         });
       }
     }
@@ -93,8 +78,8 @@ export async function handler(req: Request): Promise<Response> {
 
     const { data, error, count } = await q;
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message }), {
-        status: 500, headers: { ...cors, 'Content-Type': 'application/json' },
+      return new Response(JSON.stringify({ error: error.message }), {
+        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
@@ -126,12 +111,12 @@ export async function handler(req: Request): Promise<Response> {
     });
 
     return new Response(JSON.stringify({ results, count: count ?? results.length, offset, limit }), {
-      headers: { ...cors, 'Content-Type': 'application/json' }, status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200,
     });
   } catch (err) {
     console.error('[search-calls] error:', err);
-    return internalErrorResponse(err, getCorrelationId(req), cors, { fn: 'search-calls' });
+    return new Response(JSON.stringify({ error: err instanceof Error ? err.message : 'Internal error' }), {
+      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
   }
-}
-
-Deno.serve(handler);
+});

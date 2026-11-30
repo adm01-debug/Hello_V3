@@ -26,7 +26,6 @@ import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
-import { activateOnKey } from "../../lib/a11y-clickable";
 export function ContactAlertsDropdown() {
   const navigate = useNavigate();
   const { 
@@ -37,8 +36,7 @@ export function ContactAlertsDropdown() {
     markAllAsRead, 
     markAsActioned,
     deleteAlert,
-    checkForNewAlerts,
-    fetchAlerts
+    checkForNewAlerts 
   } = useContactAlerts();
   const [isChecking, setIsChecking] = useState(false);
   const [open, setOpen] = useState(false);
@@ -82,16 +80,9 @@ export function ContactAlertsDropdown() {
   };
 
   return (
-    <Popover
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        // Sem Realtime na tabela, abrir o sino revalida a lista.
-        if (next) void fetchAlerts();
-      }}
-    >
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button aria-label="Alertas de contatos" variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative">
           <Bell className="h-5 w-5" />
           {unreadCount > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground">
@@ -110,7 +101,7 @@ export function ContactAlertsDropdown() {
             )}
           </div>
           <div className="flex gap-1">
-            <Button aria-label="Verificar os alertas dos contatos" 
+            <Button 
               variant="ghost" 
               size="icon" 
               className="h-8 w-8"
@@ -157,11 +148,7 @@ export function ContactAlertsDropdown() {
           ) : (
             <div className="divide-y">
               {alerts.map((alert) => (
-<div
-      role="button"
-      tabIndex={0}
-      aria-label={`Abrir o contato do alerta ${alert.title}`}
-      onKeyDown={activateOnKey}
+                <div
                   key={alert.id}
                   className={cn(
                     'p-3 transition-colors hover:bg-muted/50 cursor-pointer',
@@ -209,7 +196,7 @@ export function ContactAlertsDropdown() {
                     </div>
                     <div className="flex flex-col gap-1">
                       {!alert.is_actioned && (
-                        <Button aria-label="Marcar o alerta como tratado"
+                        <Button
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6"
@@ -221,7 +208,7 @@ export function ContactAlertsDropdown() {
                           <Check className="h-3 w-3" />
                         </Button>
                       )}
-                      <Button aria-label="Excluir o alerta"
+                      <Button
                         variant="ghost"
                         size="icon"
                         className="h-6 w-6 text-destructive"

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 
@@ -50,11 +50,9 @@ export function useTrunkUsageReporter() {
       });
       if (error) throw error;
     } catch (err) {
-      // E070: falha de rateio de custo é erro, não aviso
-      log.error('Falha ao registrar uso de trunk', err);
+      log.warn('Falha ao registrar uso de trunk', err);
     }
   }, []);
 
-  // Objeto estavel: os consumidores usam `usageReporter` como dependencia de efeito.
-  return useMemo(() => ({ startTracking, endTracking }), [startTracking, endTracking]);
+  return { startTracking, endTracking };
 }

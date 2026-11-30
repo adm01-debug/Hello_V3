@@ -7,8 +7,7 @@
 // JWT obrigatório, CORS centralizado, validação via _shared/validate.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf } from '../_shared/validator.ts';
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { validate, oneOf } from '../_shared/validate.ts';
 
 const PERIOD_DAYS: Record<string, number> = { week: 7, month: 30 };
 const EFFECTIVENESS_WINDOW_MS = 2 * 60 * 60 * 1000; // 2h
@@ -38,13 +37,7 @@ export interface InsightsResponse {
   topProblematic: Array<{ category: string; unresolved: number; severity: string }>;
   pendingSnoozed: number;
   heatmap: Array<{ dow: number; hour: number; count: number }>;
-  totals: {
-    applied: number;
-    autoApplied: number;
-    suggested: number;
-    snoozed: number;
-    dismissed: number;
-  };
+  totals: { applied: number; autoApplied: number; snoozed: number; dismissed: number };
   requestId: string;
 }
 
@@ -133,7 +126,6 @@ export function computeTotals(items: ActionRow[]) {
   return {
     applied: items.filter(i => i.outcome === 'applied').length,
     autoApplied: items.filter(i => i.outcome === 'auto_applied').length,
-    suggested: items.filter(i => i.outcome === 'suggested').length,
     snoozed: items.filter(i => i.outcome === 'snoozed').length,
     dismissed: items.filter(i => i.outcome === 'dismissed').length,
   };
@@ -149,7 +141,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -159,14 +151,14 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const url = new URL(req.url);
     const params = { period: url.searchParams.get('period') ?? 'week' };
     const validation = validate(params, { period: oneOf('week', 'month') } as never);
     if (!validation.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
+      return new Response(JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
     }
 
     const period = params.period as 'week' | 'month';
@@ -189,7 +181,7 @@ Deno.serve(async (req) => {
     ]);
 
     if (actionsRes.error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: actionsRes.error.message, requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ error: actionsRes.error.message, requestId }), { status: 500, headers });
     }
 
     const actions = (actionsRes.data ?? []) as ActionRow[];
@@ -217,6 +209,7 @@ Deno.serve(async (req) => {
 
     return new Response(JSON.stringify(body), { status: 200, headers });
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), headers, { fn: 'voip-recommendation-insights' });
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    return new Response(JSON.stringify({ error: message, requestId }), { status: 500, headers });
   }
 });

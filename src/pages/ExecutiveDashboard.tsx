@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { Calendar, RefreshCw } from 'lucide-react';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -23,14 +23,6 @@ import { MultilingualDashboardCard } from '@/components/executive/MultilingualDa
 import { OmnichannelCard } from '@/components/executive/OmnichannelCard';
 import { PendingFollowupsCard } from '@/components/executive/PendingFollowupsCard';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { EmptyErrorState } from '@/components/ui/empty-state';
-
-// O cartao de serie historica concentra hook + barras e nao precisa estar no bundle
-// inicial do dashboard: carrega sob demanda para a rota caber no orcamento
-// (scripts/check-bundle-budget.mjs), mesmo padrao do LiveTranslationPanel em Calls.
-const DealPipelineTrendCard = lazy(() =>
-  import('@/components/executive/DealPipelineTrendCard').then((m) => ({ default: m.DealPipelineTrendCard })),
-);
 
 export default function ExecutiveDashboard() {
   usePageTitle('Dashboard Executivo');
@@ -38,7 +30,7 @@ export default function ExecutiveDashboard() {
   const [period, setPeriod] = useState<PeriodType>('week');
   const {
     metrics, callsByDay, satisfactionTrend, sentimentData,
-    topAgents, goalsComparison, holdByAgent, isLoading, error, lastUpdate, refetch,
+    topAgents, goalsComparison, holdByAgent, isLoading, lastUpdate,
   } = useExecutiveDashboardData(period);
 
   if (isLoading) {
@@ -49,36 +41,23 @@ export default function ExecutiveDashboard() {
     );
   }
 
-  if (error) {
-    return (
-      <div className="container mx-auto p-6">
-        <EmptyErrorState
-          title="Não foi possível carregar o dashboard"
-          description="A leitura das métricas falhou — os números não foram zerados para não parecer que não houve chamada."
-          hint={error}
-          onRetry={() => void refetch()}
-        />
-      </div>
-    );
-  }
-
   return (
     <div className="container mx-auto p-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-3xl font-bold">Dashboard Executivo</h1>
           <p className="text-muted-foreground">Visão consolidada de todas as métricas do call center</p>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <RefreshCw className="h-4 w-4 animate-pulse text-green-500" />
             <span>Atualizado: {format(lastUpdate, 'HH:mm:ss', { locale: ptBR })}</span>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-muted-foreground" />
             <Select value={period} onValueChange={(v) => setPeriod(v as PeriodType)}>
-              <SelectTrigger className="w-[180px] max-w-full">
+              <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Selecione o período" />
               </SelectTrigger>
               <SelectContent>
@@ -98,9 +77,6 @@ export default function ExecutiveDashboard() {
 
       <ConversationIntelligenceCard />
       <ForecastCard />
-      <Suspense fallback={null}>
-        <DealPipelineTrendCard />
-      </Suspense>
       <CustomerSuccessCard />
       <VolumeForecastCard />
       <MeetingSummaryDashboardCard />

@@ -7,7 +7,7 @@ import { Trophy, Target, Medal } from "lucide-react";
 import { useGamification } from "@/hooks/useGamification";
 
 export function GamificationDashboard() {
-  const { badges, agentBadges, isLoading } = useGamification();
+  const { badges, agentBadges } = useGamification();
 
   return (
     <div className="space-y-6">
@@ -44,7 +44,7 @@ export function GamificationDashboard() {
         </TabsContent>
 
         <TabsContent value="badges">
-          <BadgesShowcase badges={badges} agentBadges={agentBadges} isLoading={isLoading} />
+          <BadgesShowcase badges={badges} agentBadges={agentBadges} />
         </TabsContent>
 
         <TabsContent value="goals">

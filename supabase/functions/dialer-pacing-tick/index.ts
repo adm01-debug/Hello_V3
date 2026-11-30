@@ -1,11 +1,10 @@
 // Tick do discador preditivo — invocado por pg_cron a cada minuto ou manualmente.
-import { buildCorsHeaders } from "../_shared/cors.ts";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { mesmaString } from "../_shared/constant-time.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+
+const CORS = corsHeaders as Record<string, string>;
 
 Deno.serve(async (req) => {
-  const CORS = buildCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: CORS });
   }
@@ -13,7 +12,7 @@ Deno.serve(async (req) => {
   const url = Deno.env.get("SUPABASE_URL")!;
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-  const negado = await exigirPermissao(req, url, service, CORS);
+  const negado = await exigirPermissao(req, url, service);
   if (negado) return negado;
 
   try {
@@ -26,7 +25,11 @@ Deno.serve(async (req) => {
       status: 200,
     });
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), CORS, { fn: 'dialer-pacing-tick' });
+    const message = err instanceof Error ? err.message : String(err);
+    return new Response(JSON.stringify({ error: message }), {
+      headers: { ...CORS, "Content-Type": "application/json" },
+      status: 500,
+    });
   }
 });
 
@@ -36,12 +39,11 @@ async function exigirPermissao(
   req: Request,
   supabaseUrl: string,
   serviceKey: string,
-  cors: Record<string, string>,
 ): Promise<Response | null> {
   const negar = (status: number, msg: string) =>
-    new Response(JSON.stringify({ code: "BAD_REQUEST", error: msg }), {
+    new Response(JSON.stringify({ error: msg }), {
       status,
-      headers: { ...cors, "Content-Type": "application/json" },
+      headers: { ...CORS, "Content-Type": "application/json" },
     });
 
   const authHeader = req.headers.get("Authorization");
@@ -59,9 +61,20 @@ async function exigirPermissao(
   if (error || !user) return negar(401, "Nao autorizado");
 
   const admin = createClient(supabaseUrl, serviceKey);
-  const { data: isAdmin } = await admin.rpc("is_admin_user", { _user_id: user.id });
-  if (!isAdmin) {
+  const { data: profile } = await admin
+    .from("user_profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (!profile || !["admin", "supervisor"].includes(profile.role)) {
     return negar(403, "Acesso negado");
   }
   return null;
+}
+
+function mesmaString(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
 }

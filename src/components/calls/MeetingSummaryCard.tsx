@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -8,19 +8,13 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Sparkles, RefreshCw, Copy, Edit3, Save, X, AlertCircle,
-  CheckCircle2, ListChecks, MessageSquareQuote, ArrowRight, Smile, Meh, Frown, Languages,
+  CheckCircle2, ListChecks, MessageSquareQuote, ArrowRight, Smile, Meh, Frown,
 } from 'lucide-react';
-import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
-import { useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { logger } from '@/lib/logger';
 import { useMeetingSummary, type ActionItem, type ParticipantSentiment } from '@/hooks/useMeetingSummary';
-import { SUPPORTED_LANGS, langLabel } from '@/lib/language-detection';
 
+import { ptBR } from 'date-fns/locale';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 
 interface Props {
@@ -38,30 +32,10 @@ const priorityColor = (p: ActionItem['priority']) =>
   p === 'medium' ? 'bg-warning/15 text-warning border-warning/30' :
   'bg-muted text-muted-foreground border-border';
 
-const IDIOMA_VAZIO = '__nenhum__';
-
-interface ResumoTraduzido {
-  summary?: string;
-  main_topics?: string[];
-  next_steps?: string[];
-}
-
 export function MeetingSummaryCard({ callSessionId, className }: Props) {
   const { summary, isLoading, isGenerating, generate, updateContent } = useMeetingSummary(callSessionId);
   const [editing, setEditing] = useState(false);
   const [draftSummary, setDraftSummary] = useState('');
-  // Etapa 161: a edge `translate-summary` estava pronta e sem consumidor. Traduz o
-  // resumo que a tela mostra, com o mesmo seletor de idiomas da tradução ao vivo.
-  const queryClient = useQueryClient();
-  const [traduzindoPara, setTraduzindoPara] = useState<string | null>(null);
-  const [idiomaTraduzido, setIdiomaTraduzido] = useState<string | null>(null);
-  const [traducao, setTraducao] = useState<ResumoTraduzido | null>(null);
-
-  const assinaturaAtual = `${summary?.id ?? ''}|${summary?.generated_at ?? ''}|${summary?.summary ?? ''}`;
-  useEffect(() => {
-    setIdiomaTraduzido(null);
-    setTraducao(null);
-  }, [assinaturaAtual]);
 
   if (isLoading) {
     return (
@@ -118,30 +92,6 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
     setEditing(false);
   };
 
-  const traduzirResumo = async (idioma: string) => {
-    setTraduzindoPara(idioma);
-    try {
-      const { data, error } = await supabase.functions.invoke('translate-summary', {
-        body: { callSessionId, targetLang: idioma },
-      });
-      if (error) throw error;
-      if (!data?.translation) throw new Error(data?.error ?? 'tradução vazia');
-      setTraducao(data.translation as ResumoTraduzido);
-      setIdiomaTraduzido(idioma);
-      // A edge grava em call_summaries.translated_summary: invalida para a próxima
-      // abertura já vir com o cache e não gastar crédito de novo.
-      queryClient.invalidateQueries({ queryKey: ['meeting-summary', callSessionId] });
-      toast.success(`Resumo traduzido para ${langLabel(idioma)}`);
-    } catch (e) {
-      logger.error('MeetingSummaryCard: falha ao traduzir resumo', e);
-      toast.error('Não foi possível traduzir o resumo', {
-        description: 'Tente novamente em instantes.',
-      });
-    } finally {
-      setTraduzindoPara(null);
-    }
-  };
-
   return (
     <Card className={cn('bg-card/50 backdrop-blur border-primary/20 overflow-hidden', className)}>
       <div className="flex items-center justify-between p-4 border-b border-border/40 bg-gradient-to-r from-primary/5 to-transparent">
@@ -162,26 +112,6 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
               <AlertCircle className="h-3 w-3" /> Follow-up
             </Badge>
           )}
-          <Select
-            // Sentinela em vez de `undefined`: alternar controlado/não-controlado
-            // no Radix gera aviso e perde o placeholder.
-            value={idiomaTraduzido ?? IDIOMA_VAZIO}
-            onValueChange={(v) => { if (v !== IDIOMA_VAZIO) traduzirResumo(v); }}
-          >
-            <SelectTrigger
-              className="h-8 w-[150px] text-xs gap-1.5"
-              aria-label="Traduzir o resumo"
-              disabled={traduzindoPara !== null}
-            >
-              <Languages className={cn('h-3.5 w-3.5 shrink-0', traduzindoPara && 'animate-pulse')} />
-              <SelectValue placeholder={traduzindoPara ? 'Traduzindo…' : 'Traduzir'} />
-            </SelectTrigger>
-            <SelectContent>
-              {SUPPORTED_LANGS.map((l) => (
-                <SelectItem key={l.code} value={l.code}>{l.flag} {l.label}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
           <Button size="sm" variant="ghost" onClick={copyAll} title="Copiar">
             <Copy className="h-4 w-4" />
           </Button>
@@ -220,37 +150,9 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
             </div>
           ) : (
             <>
-              {idiomaTraduzido && traducao ? (
-                <div className="space-y-2 rounded-md border border-primary/20 bg-primary/5 p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-primary flex items-center gap-1.5">
-                      <Languages className="h-3 w-3" /> {langLabel(idiomaTraduzido)}
-                    </span>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-6 px-2 text-xs"
-                      onClick={() => { setIdiomaTraduzido(null); setTraducao(null); }}
-                    >
-                      <X className="h-3 w-3" /> Original
-                    </Button>
-                  </div>
-                  <ScrollArea className="max-h-64">
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap">{traducao.summary}</p>
-                  </ScrollArea>
-                  {traducao.main_topics && traducao.main_topics.length > 0 && (
-                    <ul className="list-disc pl-4 space-y-0.5">
-                      {traducao.main_topics.map((t, i) => (
-                        <li key={i} className="text-xs text-muted-foreground">{t}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ) : (
-                <ScrollArea className="max-h-64">
-                  <p className="text-sm leading-relaxed whitespace-pre-wrap">{summary.summary}</p>
-                </ScrollArea>
-              )}
+              <ScrollArea className="max-h-64">
+                <p className="text-sm leading-relaxed whitespace-pre-wrap">{summary.summary}</p>
+              </ScrollArea>
               <div className="flex justify-end">
                 <Button size="sm" variant="ghost" className="gap-1.5" onClick={() => { setDraftSummary(summary.summary ?? ''); setEditing(true); }}>
                   <Edit3 className="h-3 w-3" /> Editar

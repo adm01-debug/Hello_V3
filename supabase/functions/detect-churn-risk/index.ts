@@ -1,8 +1,6 @@
 // Detect churn risk signals deterministically + persist + bump churn score
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { AccountIdBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
 
 interface DetectedSignal {
   signal_type: string;
@@ -19,11 +17,9 @@ Deno.serve(async (req: Request) => {
   if (negado) return negado;
 
   try {
-    const validation = await validateBody(req, AccountIdBodySchema, buildCorsHeaders(req), { endpoint: 'detect-churn-risk' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const { account_id } = validation.data!;
+    const { account_id } = await req.json().catch(() => ({}));
     if (!account_id || typeof account_id !== "string") {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "account_id required" }), {
+      return new Response(JSON.stringify({ error: "account_id required" }), {
         status: 400,
         headers: { ...cors, "Content-Type": "application/json" },
       });
@@ -114,7 +110,7 @@ Deno.serve(async (req: Request) => {
         .eq("is_active", true)
         .maybeSingle();
       if (existing) continue;
-      const { error: signalErr } = await supabase.from("churn_risk_signals").insert({
+      await supabase.from("churn_risk_signals").insert({
         account_id,
         signal_type: sig.signal_type,
         severity: sig.severity,
@@ -122,7 +118,6 @@ Deno.serve(async (req: Request) => {
         description: sig.description,
         evidence: sig.evidence,
       });
-      if (signalErr) console.error('detect-churn-risk: falha ao gravar sinal de churn', signalErr);
       createdCount++;
     }
 
@@ -138,7 +133,7 @@ Deno.serve(async (req: Request) => {
     );
 
     const status = churnScore >= 70 ? "at_risk" : "active";
-    const { error: churnErr } = await supabase
+    await supabase
       .from("accounts")
       .update({
         churn_risk_score: churnScore,
@@ -146,7 +141,6 @@ Deno.serve(async (req: Request) => {
         updated_at: new Date().toISOString(),
       })
       .eq("id", account_id);
-    if (churnErr) console.error('detect-churn-risk: falha ao gravar score de churn', churnErr);
 
     return new Response(
       JSON.stringify({
@@ -158,7 +152,7 @@ Deno.serve(async (req: Request) => {
       { headers: { ...cors, "Content-Type": "application/json" } },
     );
   } catch (e) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: (e as Error).message }), {
+    return new Response(JSON.stringify({ error: (e as Error).message }), {
       status: 500,
       headers: { ...cors, "Content-Type": "application/json" },
     });
@@ -174,7 +168,7 @@ async function exigirSessao(
 ): Promise<Response | null> {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader) {
-    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
+    return new Response(JSON.stringify({ error: "Nao autorizado" }), {
       status: 401,
       headers: { ...headers, "Content-Type": "application/json" },
     });
@@ -186,7 +180,7 @@ async function exigirSessao(
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();
   if (error || !user) {
-    return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
+    return new Response(JSON.stringify({ error: "Nao autorizado" }), {
       status: 401,
       headers: { ...headers, "Content-Type": "application/json" },
     });

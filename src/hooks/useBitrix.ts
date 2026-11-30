@@ -15,12 +15,6 @@ import {
   tripOpen,
   cooldownRemainingMs,
 } from '@/lib/bitrix/circuit-breaker';
-import {
-  ehAcaoDeEscrita,
-  statusTransitorio,
-  statusDoErro,
-  esperaDaTentativa,
-} from '@/lib/bitrix/retry';
 
 export interface BitrixContact {
   ID: string;
@@ -108,27 +102,16 @@ export const useBitrix = () => {
         }
 
         lastError = error;
-        const { status, retryAfterMs } = await statusDoErro(error);
-        const podeRepetir = attempt < maxRetries
-          && !ehAcaoDeEscrita(action)
-          && statusTransitorio(status);
-        if (podeRepetir) {
-          await new Promise(r => setTimeout(r, esperaDaTentativa(attempt, retryAfterMs)));
+        if (attempt < maxRetries) {
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
           continue;
         }
-        break;
       } catch (err) {
         lastError = err;
-        // Falha de rede (sem resposta HTTP) e transitoria; escrita segue sem repetir.
-        const { status, retryAfterMs } = await statusDoErro(err);
-        const podeRepetir = attempt < maxRetries
-          && !ehAcaoDeEscrita(action)
-          && (status === null || statusTransitorio(status));
-        if (podeRepetir) {
-          await new Promise(r => setTimeout(r, esperaDaTentativa(attempt, retryAfterMs)));
+        if (attempt < maxRetries) {
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
           continue;
         }
-        break;
       }
     }
 
@@ -150,9 +133,8 @@ export const useBitrix = () => {
         throw new Error('Bitrix24 não retornou dados de usuários');
       }
       const users = result.data;
-      let failedUsers = 0;
       for (const user of users) {
-        const { error: upsertError } = await supabase.from('bitrix_users').upsert({
+        await supabase.from('bitrix_users').upsert({
           id: user.ID,
           name: user.NAME,
           last_name: user.LAST_NAME,
@@ -161,13 +143,6 @@ export const useBitrix = () => {
           personal_phone: user.PERSONAL_PHONE,
           active: user.ACTIVE === 'Y'
         });
-        if (upsertError) {
-          failedUsers += 1;
-          logger.error('Falha ao salvar agente do Bitrix:', upsertError);
-        }
-      }
-      if (failedUsers > 0) {
-        throw new Error(`${failedUsers} de ${users.length} agentes não foram salvos`);
       }
       await markSyncSuccess(attemptId);
       toast.success('Agentes sincronizados com sucesso');
@@ -193,20 +168,12 @@ export const useBitrix = () => {
         throw new Error('Bitrix24 não retornou departamentos');
       }
       const departments = result.data;
-      let failedDepartments = 0;
       for (const dept of departments) {
-        const { error: upsertError } = await supabase.from('bitrix_departments').upsert({
+        await supabase.from('bitrix_departments').upsert({
           id: dept.ID,
           name: dept.NAME,
           parent_id: dept.PARENT
         });
-        if (upsertError) {
-          failedDepartments += 1;
-          logger.error('Falha ao salvar departamento do Bitrix:', upsertError);
-        }
-      }
-      if (failedDepartments > 0) {
-        throw new Error(`${failedDepartments} de ${departments.length} departamentos não foram salvos`);
       }
       await markSyncSuccess(attemptId);
       toast.success('Departamentos sincronizados');
@@ -270,12 +237,7 @@ export const useBitrix = () => {
        return { queued: true };
      }
  
-     // Sem a fila o lead nao existe em lugar nenhum: avisar em vez de sumir calado.
-     logger.error('Falha ao enfileirar lead para o Bitrix:', queueError);
-     toast.error('Lead não salvo', {
-       description: 'O Bitrix24 está fora do ar e a fila de sincronização recusou o registro. Cadastre o lead novamente em instantes.',
-     });
-     return { error: queueError.message };
+     return null;
    }, [callBitrixApi]);
 
   const getDeals = useCallback(async (filter?: Record<string, unknown>) => {
@@ -297,24 +259,13 @@ export const useBitrix = () => {
      }
  
      // Enfileirar registro de chamada se falhar
-     const { error: queueError } = await supabase.from('crm_sync_queue').insert({
+     await supabase.from('crm_sync_queue').insert({
        action: 'register_call',
        payload: callData as unknown as Json,
        status: 'pending'
      });
-     if (queueError) {
-       // Sem a fila, o registro da chamada se perde: o chamador recebe null como falha.
-       logger.error('Falha ao enfileirar registro de chamada:', queueError);
-       toast.error('Chamada não registrada no Bitrix24', {
-         description: 'O Bitrix24 está fora do ar e a fila de sincronização recusou o registro.',
-       });
-       return { error: queueError.message };
-     }
-
-     toast.info('Chamada agendada para sincronização', {
-       description: 'O Bitrix24 está temporariamente instável. Registraremos a chamada em breve.',
-     });
-     return { queued: true };
+ 
+     return null;
    }, [callBitrixApi]);
 
   const finishCall = useCallback(async (callId: string, duration: number, statusCode: string = '200') => {

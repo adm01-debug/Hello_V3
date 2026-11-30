@@ -2,10 +2,9 @@
 // Agrega alertas de qualidade VoIP (voip_quality_alerts) por período.
 // Retorna contagem por tipo, top 5 usuários afetados, MOS médio nos alertas.
 // JWT obrigatório, CORS centralizado, validação via _shared/validate.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf } from '../_shared/validator.ts';
-import { internalErrorResponse } from '../_shared/errors.ts';
+import { validate, oneOf } from '../_shared/validate.ts';
 
 interface AlertRow {
   user_id: string;
@@ -27,7 +26,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const supabase = createClient(
@@ -38,7 +37,7 @@ Deno.serve(async (req) => {
     const token = authHeader.replace('Bearer ', '');
     const { data: claims, error: authError } = await supabase.auth.getClaims(token);
     if (authError || !claims?.claims) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+      return new Response(JSON.stringify({ error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
     const url = new URL(req.url);
@@ -46,7 +45,7 @@ Deno.serve(async (req) => {
     const validation = validate(params, { period: oneOf('day', 'week', 'month') } as never);
     if (!validation.ok) {
       return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }),
+        JSON.stringify({ error: 'Invalid params', details: validation.errors, requestId }),
         { status: 400, headers },
       );
     }
@@ -62,7 +61,7 @@ Deno.serve(async (req) => {
       .limit(5000);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, requestId }), { status: 500, headers });
+      return new Response(JSON.stringify({ error: error.message, requestId }), { status: 500, headers });
     }
 
     const rows = (data ?? []) as AlertRow[];
@@ -101,7 +100,7 @@ Deno.serve(async (req) => {
       { status: 200, headers },
     );
   } catch (err) {
-    // `requestId` desta funcao ja e o id de correlacao (header ou gerado).
-    return internalErrorResponse(err, requestId, headers, { fn: 'voip-quality-alerts-summary' });
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    return new Response(JSON.stringify({ error: message, requestId }), { status: 500, headers });
   }
 });

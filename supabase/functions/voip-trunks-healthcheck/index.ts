@@ -2,7 +2,6 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { assertSafeOutboundUrl, SsrfBlockedError } from "../_shared/allowed-hosts.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
 
 // Health check WSS/TCP simulado via fetch HEAD/HTTP. Para WSS, fazemos GET HTTP no host.
 async function checkTrunk(server: string, transport: string): Promise<{ reachable: boolean; latency_ms: number; error?: string }> {
@@ -60,13 +59,13 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
          });
       const { data: { user } } = await userClient.auth.getUser();
       if (!user) {
-        return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
           status: 401, headers: { ...cors, "Content-Type": "application/json" },
         });
       }
       const { data: isAdmin } = await userClient.rpc("is_admin_user", { _user_id: user.id });
       if (!isAdmin) {
-        return new Response(JSON.stringify({ code: "FORBIDDEN", error: "Forbidden" }), {
+        return new Response(JSON.stringify({ error: "Forbidden" }), {
           status: 403, headers: { ...cors, "Content-Type": "application/json" },
         });
       }
@@ -111,7 +110,7 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
  
             if (!swapError) {
               // Registra evento de failover no tronco falho
-              const { error: failoverCountErr } = await supabase
+              await supabase
                 .from("voip_trunks")
                 .update({ 
                   failover_count: (trunk.failover_count || 0) + 1,
@@ -119,17 +118,14 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
                   failover_reason: "Offline status detected by auto-healthcheck"
                 })
                 .eq("id", trunk.id);
-              if (failoverCountErr) console.error('voip-trunks-healthcheck: falha ao atualizar contador de failover', failoverCountErr);
                 
                console.log(`Failover completed successfully from ${trunk.name} to ${backupTrunk.name}`);
                
-               // Dispara a notificação para os agentes. O bearer é o token dedicado
-               // (etapa 023); sem ele o notifier aceita só a service_role, uso legado.
-               const tokenFailover = Deno.env.get('FAILOVER_NOTIFY_TOKEN');
-               const aviso = fetchComPrazo(`${supabaseUrl}/functions/v1/voip-failover-notifier`, {
+               // Dispara notificação assíncrona para os agentes
+               fetch(`${supabaseUrl}/functions/v1/voip-failover-notifier`, {
                  method: 'POST',
                  headers: {
-                   'Authorization': `Bearer ${tokenFailover ?? supabaseKey}`,
+                   'Authorization': `Bearer ${supabaseKey}`,
                    'Content-Type': 'application/json'
                  },
                  body: JSON.stringify({
@@ -137,10 +133,7 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
                    backup_trunk_id: backupTrunk.id,
                    reason: "Healthcheck failed (offline)"
                  })
-               });
-               // `await`: a função não pode encerrar antes do aviso sair (o runtime
-               // cancelaria o fetch em voo e os agentes ficariam sem notificação).
-               await aviso.catch(err => console.error("Error triggering notification:", err));
+               }).catch(err => console.error("Error triggering notification:", err));
             } else {
               console.error(`Failover failed during DB update:`, swapError);
             }
@@ -179,7 +172,7 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
       status: 200, headers: { ...cors, "Content-Type": "application/json" },
     });
   } catch (e) {
-     return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: (e as Error).message }), {
+     return new Response(JSON.stringify({ error: (e as Error).message }), {
        status: 500, headers: { ...cors, "Content-Type": "application/json" },
      });
    }

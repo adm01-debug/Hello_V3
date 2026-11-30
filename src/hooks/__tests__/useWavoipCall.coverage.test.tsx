@@ -80,7 +80,7 @@ describe('useWavoipCall', () => {
     expect(mockToast.error).toHaveBeenCalledWith('Número de telefone é obrigatório');
   });
 
-  it('startCall success stays calling without simulating active call', async () => {
+  it('startCall success transitions calling -> active and runs duration timer', async () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useWavoipCall());
     // mount config check resolves
@@ -96,13 +96,18 @@ describe('useWavoipCall', () => {
     expect(result.current.status).toBe('calling');
     expect(result.current.callId).toBe('call-1');
 
-    // E100: canal wavoip nao configurado (stub) — nao simula chamada ativa nem cronometro
+    // advance the 2000ms connection delay -> active + duration timer starts
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(5000);
+      await vi.advanceTimersByTimeAsync(2000);
     });
-    expect(result.current.status).toBe('calling');
+    expect(result.current.status).toBe('active');
     expect(result.current.isInCall).toBe(true);
-    expect(result.current.duration).toBe(0);
+
+    // advance duration timer ticks
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(3000);
+    });
+    expect(result.current.duration).toBeGreaterThanOrEqual(3);
 
     vi.useRealTimers();
   });

@@ -13,9 +13,7 @@ let insertResult: QueryResult = { data: { id: 'new' }, error: null };
 const makeQuery = (table: string) => {
   const q: Record<string, unknown> = {
     select: vi.fn(() => q),
-    order: vi.fn(() => q),
-    range: vi.fn(() => q),
-    in: vi.fn(() => q),
+    order: vi.fn(() => (table === 'cadence_enrollments' ? q : Promise.resolve(responses[table]))),
     eq: vi.fn(() => q),
     insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn(() => Promise.resolve(insertResult)) })) })),
     then: (res: (v: QueryResult) => unknown) => Promise.resolve(responses[table]).then(res),

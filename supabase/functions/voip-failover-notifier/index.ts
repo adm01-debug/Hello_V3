@@ -1,39 +1,18 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { VoipFailoverNotifierBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
-import { requireCronToken } from "../_shared/auth.ts";
 
 export const handler = async (req: Request): Promise<Response> => {
   const cors = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
   try {
+    const authHeader = req.headers.get("Authorization") ?? "";
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const authHeader = req.headers.get("Authorization") ?? "";
-
-    // Endpoint interno: usa service_role e grava notificacao para terceiros.
-    // Sem esta checagem qualquer anonimo poderia injetar notificacoes nos agentes.
-    // Aceita duas provas: o token dedicado FAILOVER_NOTIFY_TOKEN (comparacao em
-    // tempo constante) ou o service_role como bearer (uso legado do cron).
-    const porToken = await requireCronToken(req, "FAILOVER_NOTIFY_TOKEN");
-    if (porToken !== true) {
-      const expected = `Bearer ${supabaseKey}`;
-      if (authHeader !== expected) {
-        return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
-          status: 401, headers: { ...cors, "Content-Type": "application/json" }
-        });
-      }
-    }
-
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const validation = await validateBody(req, VoipFailoverNotifierBodySchema, buildCorsHeaders(req), { endpoint: 'voip-failover-notifier' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const { failed_trunk_id, backup_trunk_id, reason } = validation.data!;
+    const { failed_trunk_id, backup_trunk_id, reason } = await req.json();
 
     // 1. Busca detalhes dos troncos
     const { data: failedTrunk } = await supabase.from("voip_trunks").select("name").eq("id", failed_trunk_id).single();
@@ -58,15 +37,16 @@ export const handler = async (req: Request): Promise<Response> => {
         metadata: { failed_trunk_id, backup_trunk_id }
       }));
 
-      const { error: notifyInsertErr } = await supabase.from("notifications").insert(notifications);
-      if (notifyInsertErr) console.error('voip-failover-notifier: falha ao criar notificacoes de failover', notifyInsertErr);
+      await supabase.from("notifications").insert(notifications);
     }
 
     return new Response(JSON.stringify({ success: true, notified_count: agentIds.length }), {
       headers: { ...cors, "Content-Type": "application/json" }
     });
   } catch (e) {
-    return internalErrorResponse(e, getCorrelationId(req), cors, { fn: 'voip-failover-notifier' });
+    return new Response(JSON.stringify({ error: e.message }), {
+      status: 500, headers: { ...cors, "Content-Type": "application/json" }
+    });
   }
 };
 

@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
-import { MOS_THRESHOLDS, isPoorMos } from '@/lib/metrics/mos';
 
 const log = logger.create('QualityTrend');
 
@@ -12,7 +11,7 @@ interface TrendOptions {
   callSessionId?: string | null;
   jitterMs?: number | null;
   rttMs?: number | null;
-  /** Callback invocado quando degradação severa é detectada (inclinação ≤ -0.15 com MOS em faixa ruim) */
+  /** Callback invocado quando degradação severa é detectada (slope ≤ -0.15 e MOS < 3.5) */
   onSevereDegradation?: (info: { mos: number; slope: number }) => void;
 }
 
@@ -58,9 +57,9 @@ export function useQualityTrendAnalyzer(
     }
     const slope = den === 0 ? 0 : num / den;
 
-    const stillAcceptable = currentMos >= MOS_THRESHOLDS.poor;
+    const stillAcceptable = currentMos >= 3.6;
     const degrading = slope <= -0.15 && stillAcceptable;
-    const severe = slope <= -0.15 && isPoorMos(currentMos);
+    const severe = slope <= -0.15 && currentMos < 3.5;
 
     if (degrading && !warnedRef.current) {
       warnedRef.current = true;
@@ -109,9 +108,8 @@ async function persistAlert(payload: {
       user_id: userId,
       ...payload,
     });
-    // Alerta de qualidade que nao grava e alerta que ninguem recebe: erro, nao aviso (mesma logica da E193).
-    if (error) log.error('Falha ao persistir alerta', error);
+    if (error) log.warn('Falha ao persistir alerta', error);
   } catch (e) {
-    log.error('Erro inesperado ao persistir alerta', e);
+    log.warn('Erro inesperado ao persistir alerta', e);
   }
 }

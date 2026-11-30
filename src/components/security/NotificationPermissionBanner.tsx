@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSecurityNotifications } from '@/hooks/useSecurityNotifications';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Bell, X } from 'lucide-react';
+import { Bell, BellOff, X } from 'lucide-react';
 
 export function NotificationPermissionBanner() {
   const { isSupported, permission, requestPermission } = useSecurityNotifications();
@@ -43,7 +43,7 @@ export function NotificationPermissionBanner() {
       <Bell className="h-4 w-4 text-primary" />
       <AlertTitle className="flex items-center justify-between">
         <span>Ativar Notificações de Segurança</span>
-        <Button aria-label="Dispensar o aviso de notificações"
+        <Button
           variant="ghost"
           size="icon"
           className="h-6 w-6"

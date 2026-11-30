@@ -7,9 +7,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
-import { Loader2, Shield, Key, Users, Phone, FileText, Settings, Lock, Eye, Save } from 'lucide-react';
+import {
+  Loader2, Shield, Key, Users, Phone, FileText, Settings,
+  Lock, Eye, Edit, Trash2, Plus, Save
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
@@ -53,7 +57,7 @@ export default function Permissions() {
   const [saving, setSaving] = useState(false);
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [rolePermissions, setRolePermissions] = useState<RolePermission[]>([]);
-  const [selectedRole] = useState('admin');
+  const [selectedRole, setSelectedRole] = useState('admin');
   const [changes, setChanges] = useState<Map<string, boolean>>(new Map());
 
   useEffect(() => {
@@ -152,9 +156,7 @@ export default function Permissions() {
     return acc;
   }, {} as Record<string, Permission[]>);
 
-  // `viewer` fora da matriz: nao e atribuivel e nenhuma policy o distingue de `agent`
-  // (etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa.
-  const roles = ['admin', 'supervisor', 'agent'];
+  const roles = ['admin', 'supervisor', 'agent', 'viewer'];
 
   if (isLoading) {
     return (

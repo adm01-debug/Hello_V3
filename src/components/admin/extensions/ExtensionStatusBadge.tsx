@@ -1,12 +1,11 @@
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { AgentStatus } from '@/hooks/useExtensionsOverview';
-import { AGENT_STATUS_LABELS } from '@/lib/blf';
 
 const MAP: Record<AgentStatus, { label: string; cls: string }> = {
-  available: { label: AGENT_STATUS_LABELS.available, cls: 'bg-success/15 text-success border-success/30 shadow-[0_0_8px_hsl(var(--success)/0.3)]' },
-  busy: { label: AGENT_STATUS_LABELS.busy, cls: 'bg-destructive/15 text-destructive border-destructive/30 shadow-[0_0_8px_hsl(var(--destructive)/0.3)]' },
-  away: { label: AGENT_STATUS_LABELS.away, cls: 'bg-warning/15 text-warning border-warning/30' },
+  available: { label: 'Disponível', cls: 'bg-success/15 text-success border-success/30 shadow-[0_0_8px_hsl(var(--success)/0.3)]' },
+  busy: { label: 'Ocupado', cls: 'bg-destructive/15 text-destructive border-destructive/30 shadow-[0_0_8px_hsl(var(--destructive)/0.3)]' },
+  away: { label: 'Ausente', cls: 'bg-warning/15 text-warning border-warning/30' },
   offline: { label: 'Offline', cls: 'bg-muted text-muted-foreground border-border' },
   inactive: { label: 'Inativo', cls: 'bg-muted text-muted-foreground border-border opacity-60' },
 };

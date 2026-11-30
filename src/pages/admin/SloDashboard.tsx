@@ -17,34 +17,24 @@ interface ErrorBudget {
 interface HealthResponse {
   status: 'operational' | 'degraded' | 'outage' | 'unknown';
   components: {
-    trunks: { status: string; uptime_pct: number | null; checks_15min: number; error_budget?: ErrorBudget };
+    trunks: { status: string; uptime_pct: number; checks_15min: number; error_budget?: ErrorBudget };
     webhooks: {
       status: string;
-      error_rate_pct: number | null;
+      error_rate_pct: number;
       p95_latency_ms: number;
       attempts_15min: number;
       error_budget?: ErrorBudget;
     };
-    database: { status: string; latency_ms?: number | null };
+    database: { status: string };
   };
   checked_at: string;
   window_minutes: number;
-  slo_targets?: SloTargets;
 }
 
-interface SloTargets {
-  trunk_uptime_pct: number;
-  webhook_error_rate_pct: number;
-  webhook_p95_latency_ms: number;
-  window_minutes?: number;
-}
-
-// Só é usado se a edge ainda não devolver `slo_targets` (versão antiga em
-// produção durante o deploy). A meta real vem do servidor: uma fonte só.
-const TARGETS_PADRAO: SloTargets = {
-  trunk_uptime_pct: 99.9,
-  webhook_error_rate_pct: 1,
-  webhook_p95_latency_ms: 2000,
+const SLO_TARGETS = {
+  trunk_uptime: 99.9,
+  webhook_error_rate: 1.0,
+  webhook_p95_ms: 2000,
 };
 
 export default function SloDashboard() {
@@ -62,8 +52,6 @@ export default function SloDashboard() {
     refetchInterval: 30_000,
   });
 
-  const targets: SloTargets = data?.slo_targets ?? TARGETS_PADRAO;
-
   return (
     <div className="container mx-auto p-6 space-y-6">
       <header>
@@ -72,9 +60,8 @@ export default function SloDashboard() {
           SLO Dashboard
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Objetivos de nível de serviço em janela de {targets.window_minutes ?? 15} min. Metas:
-          uptime trunks &ge; {targets.trunk_uptime_pct}%, erro webhook &lt; {targets.webhook_error_rate_pct}%,
-          latência p95 &lt; {(targets.webhook_p95_latency_ms / 1000).toFixed(0)}s.
+          Objetivos de nível de serviço em janela de 15 min. Metas: uptime trunks &ge; 99.9%,
+          erro webhook &lt; 1%, latência p95 &lt; 2s.
         </p>
       </header>
 
@@ -103,28 +90,28 @@ export default function SloDashboard() {
             <SloCard
               title="Uptime Trunks VoIP"
               icon={<Activity className="h-4 w-4" />}
-              value={data.components.trunks.uptime_pct === null ? null : `${data.components.trunks.uptime_pct.toFixed(2)}%`}
-              target={`${targets.trunk_uptime_pct}%`}
-              progress={data.components.trunks.uptime_pct ?? 0}
-              healthy={data.components.trunks.uptime_pct !== null && data.components.trunks.uptime_pct >= targets.trunk_uptime_pct}
+              value={`${data.components.trunks.uptime_pct.toFixed(2)}%`}
+              target={`${SLO_TARGETS.trunk_uptime}%`}
+              progress={data.components.trunks.uptime_pct}
+              healthy={data.components.trunks.uptime_pct >= SLO_TARGETS.trunk_uptime}
               subtitle={`${data.components.trunks.checks_15min} health checks / 15min`}
             />
             <SloCard
               title="Erro Webhooks"
               icon={<AlertCircle className="h-4 w-4" />}
-              value={data.components.webhooks.error_rate_pct === null ? null : `${data.components.webhooks.error_rate_pct.toFixed(2)}%`}
-              target={`< ${targets.webhook_error_rate_pct}%`}
-              progress={100 - Math.min(100, (data.components.webhooks.error_rate_pct ?? 0) * 20)}
-              healthy={data.components.webhooks.error_rate_pct !== null && data.components.webhooks.error_rate_pct < targets.webhook_error_rate_pct}
+              value={`${data.components.webhooks.error_rate_pct.toFixed(2)}%`}
+              target={`< ${SLO_TARGETS.webhook_error_rate}%`}
+              progress={100 - Math.min(100, data.components.webhooks.error_rate_pct * 20)}
+              healthy={data.components.webhooks.error_rate_pct < SLO_TARGETS.webhook_error_rate}
               subtitle={`${data.components.webhooks.attempts_15min} tentativas / 15min`}
             />
             <SloCard
               title="Latência webhook p95"
               icon={<Clock className="h-4 w-4" />}
               value={`${data.components.webhooks.p95_latency_ms}ms`}
-              target={`< ${targets.webhook_p95_latency_ms}ms`}
-              progress={100 - Math.min(100, (data.components.webhooks.p95_latency_ms / targets.webhook_p95_latency_ms) * 100)}
-              healthy={data.components.webhooks.p95_latency_ms < targets.webhook_p95_latency_ms}
+              target={`< ${SLO_TARGETS.webhook_p95_ms}ms`}
+              progress={100 - Math.min(100, (data.components.webhooks.p95_latency_ms / SLO_TARGETS.webhook_p95_ms) * 100)}
+              healthy={data.components.webhooks.p95_latency_ms < SLO_TARGETS.webhook_p95_ms}
               subtitle="Janela 15min"
             />
           </div>
@@ -166,7 +153,7 @@ export default function SloDashboard() {
 function SloCard(props: {
   title: string;
   icon: React.ReactNode;
-  value: string | null;
+  value: string;
   target: string;
   progress: number;
   healthy: boolean;
@@ -182,7 +169,7 @@ function SloCard(props: {
       </CardHeader>
       <CardContent className="space-y-2">
         <div className="flex items-baseline justify-between">
-          <span className="text-2xl font-bold">{props.value ?? '—'}</span>
+          <span className="text-2xl font-bold">{props.value}</span>
           <span className="text-xs text-muted-foreground">meta {props.target}</span>
         </div>
         <Progress value={Math.max(0, Math.min(100, props.progress))} />

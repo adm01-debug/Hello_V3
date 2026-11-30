@@ -1,6 +1,6 @@
  import { useSortable } from '@dnd-kit/sortable';
  import { CSS } from '@dnd-kit/utilities';
- import { GripVertical as DragHandle, X } from 'lucide-react';
+ import { GripVertical as DragHandle, X, Eye, EyeOff } from 'lucide-react';
  import { Button } from '@/components/ui/button';
  import { cn } from '@/lib/utils';
  
@@ -40,7 +40,7 @@
      >
        {isEditing && (
          <div className="absolute -top-3 -right-3 z-10 flex gap-1">
-           <Button aria-label="Reordenar o widget"
+           <Button
              variant="secondary"
              size="icon"
              className="h-8 w-8 rounded-full shadow-lg border border-border/50 cursor-grab active:cursor-grabbing"
@@ -49,7 +49,7 @@
            >
              <DragHandle className="h-4 w-4" />
            </Button>
-           <Button aria-label="Remover o widget"
+           <Button
              variant="destructive"
              size="icon"
              className="h-8 w-8 rounded-full shadow-lg border border-destructive/20"

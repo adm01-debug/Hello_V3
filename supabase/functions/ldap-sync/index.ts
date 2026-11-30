@@ -2,9 +2,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Client } from "https://esm.sh/ldapts@9.3.1";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { LdapSyncBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
 
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "fallback-key";
 const SETTINGS_KEY = "ldap_config";
@@ -177,14 +174,12 @@ serve(async (req) => {
     let isAdmin = !rpcError && isAdminRpc === true;
     if (!isAdmin) {
       const { data: roleRow } = await admin
-        .from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").eq("is_active", true).maybeSingle();
+        .from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle();
       isAdmin = !!roleRow;
     }
     if (!isAdmin) return json({ error: "Acesso restrito a administradores" }, cors, 403);
 
-    const validation = await validateBody(req, LdapSyncBodySchema, buildCorsHeaders(req), { endpoint: 'ldap-sync' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const body = validation.data!;
+    const body = await req.json().catch(() => ({}));
     const action = (body.action as string) ?? "get-config";
 
     if (action === "get-config") {
@@ -232,7 +227,7 @@ serve(async (req) => {
         );
         return json({ ok: true, entriesVisible: searchEntries.length, latencyMs: Date.now() - started }, cors);
       } catch (error) {
-        return json({ ok: false, code: 'internal_error', message: GENERIC_INTERNAL_MESSAGE, correlation_id: getCorrelationId(req) }, cors);
+        return json({ ok: false, error: error instanceof Error ? error.message : String(error) }, cors);
       } finally {
         if (client) await client.unbind().catch(() => {});
       }
@@ -352,7 +347,7 @@ serve(async (req) => {
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         await recordAudit(admin, user.id, user.email ?? null, "error", counters, Date.now() - started, message);
-        return json({ ok: false, code: 'internal_error', message: GENERIC_INTERNAL_MESSAGE, correlation_id: getCorrelationId(req), ...counters }, cors, 502);
+        return json({ ok: false, error: message, ...counters }, cors, 502);
       } finally {
         if (client) await client.unbind().catch(() => {});
       }
@@ -366,6 +361,6 @@ serve(async (req) => {
     return json({ error: `Ação desconhecida: ${action}` }, cors, 400);
   } catch (error) {
     console.error("ldap-sync error:", error);
-    return internalErrorResponse(error, getCorrelationId(req), cors, { fn: 'ldap-sync' });
+    return json({ error: "Erro interno", detail: error instanceof Error ? error.message : String(error) }, cors, 500);
   }
 });

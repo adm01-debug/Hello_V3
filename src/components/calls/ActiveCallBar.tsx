@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { 
   Phone, 
   PhoneOff, 
@@ -6,9 +6,11 @@ import {
   MicOff, 
   Pause, 
   Play,
+  PhoneForwarded,
+  Volume2,
+  MoreHorizontal,
   Bot,
   FileText,
-  Fingerprint,
   Loader2
 } from 'lucide-react';
  import { Button } from '@/components/ui/button';
@@ -17,14 +19,24 @@ import { LiveCallAnalysis } from '@/components/ai/LiveCallAnalysis';
 import { LiveTranscription } from '@/components/calls/LiveTranscription';
 import { NextBestActionPanel } from '@/components/calls/NextBestActionPanel';
 import { CrmSuggestionsCard } from '@/components/calls/CrmSuggestionsCard';
-import { useCallContext } from '@/contexts/CallContext';
+import { useCallSession } from '@/hooks/useCallSession';
 import { useLiveAssist } from '@/hooks/useLiveAssist';
-import { useLiveVoiceVerification } from '@/hooks/useVoiceBiometrics';
 import { useContacts } from '@/hooks/useContacts';
 import { buildRecentContext } from '@/lib/agent-assist-utils';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+
+interface ActiveCall {
+  id: string;
+  contactName: string;
+  contactPhone: string;
+  type: 'incoming' | 'outgoing';
+  status: 'ringing' | 'connected' | 'hold' | 'transferring';
+  startTime: Date;
+  duration: number;
+  muted: boolean;
+}
 
 interface TranscriptEntry {
   id: string;
@@ -48,27 +60,39 @@ interface AnalysisEntry {
 }
 
 export function ActiveCallBar() {
+  const [call, setCall] = useState<ActiveCall | null>(null);
+  const [duration, setDuration] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [onHold, setOnHold] = useState(false);
   const [showAIAnalysis, setShowAIAnalysis] = useState(false);
   const [showTranscription, setShowTranscription] = useState(false);
   const [transcripts, setTranscripts] = useState<TranscriptEntry[]>([]);
   const [isEnding, setIsEnding] = useState(false);
   const [endedSessionId, setEndedSessionId] = useState<string | null>(null);
   const [endedContactId, setEndedContactId] = useState<string | null>(null);
-
-  const { activeCalls, activeCallId, endCall, toggleHold, toggleMute, currentSession, endDbSession, addCallAnalysis, addDbTranscript } = useCallContext();
-  // call é derivado do contexto compartilhado — sem estado local
-  const rawCall = activeCalls.find(c => c.id === activeCallId) ?? null;
-  const duration = rawCall?.duration ?? 0;
+  
+  const { currentSession, isSaving, startSession, endSession, addTranscript, addAnalysis } = useCallSession();
   const { findOrCreateContact, addContactInteraction } = useContacts();
   const { analyze: analyzeLive } = useLiveAssist(currentSession?.id);
-  // E155: verificação de voz ao vivo — o veredito vale só para a sessão atual
-  const { run: verifyVoice, isVerifying, lastVerdict } = useLiveVoiceVerification(currentSession?.id);
 
-  // startSession é chamado por useMultiChannelCall.updateCallStatus (E058) — não duplicar aqui
+  // Start session when call connects
+  useEffect(() => {
+    if (call && call.status === 'connected' && !currentSession) {
+      startSession(call.contactName, call.contactPhone, 'Agente Demo');
+    }
+  }, [call, currentSession, startSession]);
+
+  useEffect(() => {
+    if (!call || call.status !== 'connected') return;
+    
+    const interval = setInterval(() => {
+      setDuration(prev => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [call]);
 
   const handleTranscript = useCallback((entry: TranscriptEntry) => {
-    // Persiste no banco via useCallSession (flush em batch a cada 5s)
-    addDbTranscript(entry);
     setTranscripts(prev => {
       const next = [...prev, entry];
       if (currentSession?.id) {
@@ -82,13 +106,14 @@ export function ActiveCallBar() {
       }
       return next;
     });
-  }, [addDbTranscript, analyzeLive, currentSession]);
+    addTranscript(entry);
+  }, [addTranscript, analyzeLive, currentSession]);
 
   const handleAnalysis = useCallback((analysis: AnalysisEntry) => {
-    addCallAnalysis(analysis);
-  }, [addCallAnalysis]);
+    addAnalysis(analysis);
+  }, [addAnalysis]);
 
-  if (!rawCall) {
+  if (!call) {
     if (endedSessionId) {
       return (
         <div className="border-b border-border bg-card px-6 py-3">
@@ -98,18 +123,6 @@ export function ActiveCallBar() {
     }
     return null;
   }
-
-  // Mapeamento de campos para compatibilidade com JSX existente
-  const call = {
-    ...rawCall,
-    contactPhone: rawCall.phoneNumber,
-    type: rawCall.direction === 'inbound' ? 'incoming' as const : 'outgoing' as const,
-  };
-  // E066: a espera vive no estado da chamada (contexto) para gravar hold_events —
-  // estado local aqui só animava a barra e nunca chegava ao banco.
-  const onHold = call.isOnHold;
-  // Mesmo caso do mute: estado local aqui só trocava o ícone, sem silenciar o áudio.
-  const muted = call.isMuted;
 
   const handleHangup = async () => {
     if (currentSession) {
@@ -150,12 +163,7 @@ export function ActiveCallBar() {
           }
         }
         
-        // endDbSession usa a mesma instância do useCallSession que registrou o startSession (via contexto)
-        const saveResult = await endDbSession(duration, summary);
-
-        // Remove a chamada do estado compartilhado; endCall não chamará endSession novamente
-        // porque currentSession já é null após endDbSession
-        endCall(activeCallId!);
+        await endSession(duration, summary);
 
         // Save interaction to contact + dispara extração CRM em background
         let contactIdSnapshot: string | null = null;
@@ -193,40 +201,33 @@ export function ActiveCallBar() {
         setEndedSessionId(sessionIdSnapshot);
         setEndedContactId(contactIdSnapshot);
 
-        // E071: exibe toast correto de acordo com o resultado da gravação
-        if (saveResult.ok) {
-          toast.success(summary ? 'Chamada salva com resumo no histórico' : 'Chamada salva no histórico');
-        } else {
-          toast.error('A chamada foi encerrada, mas não foi possível salvar o histórico');
-          logger.error('endDbSession falhou:', saveResult.reason);
-        }
+        toast.success('Chamada salva com resumo no histórico');
       } catch (error) {
         logger.error('Error ending call:', error);
-        endCall(activeCallId!);
-        toast.error('A chamada foi encerrada, mas não foi possível salvar o histórico');
+        await endSession(duration);
+        toast.success('Chamada salva no histórico');
       } finally {
         setIsEnding(false);
       }
-    } else {
-      // Sem sessão no banco — só remove do estado compartilhado
-      endCall(activeCallId!);
     }
+    setCall(null);
     setShowAIAnalysis(false);
     setShowTranscription(false);
     setTranscripts([]);
+    setDuration(0);
   };
 
   return (
     <>
       <div className={cn(
         'relative border-b border-border bg-card px-6 py-3 animate-fade-in',
-        call.status === 'active' && 'bg-success/5 border-success/20',
+        call.status === 'connected' && 'bg-success/5 border-success/20',
         onHold && 'bg-warning/5 border-warning/20'
       )}>
         {/* Pulse indicator */}
         <div className={cn(
           'absolute left-0 top-0 h-full w-1',
-          call.status === 'active' && !onHold && 'bg-success',
+          call.status === 'connected' && !onHold && 'bg-success',
           onHold && 'bg-warning animate-pulse',
           call.status === 'ringing' && 'bg-primary animate-pulse'
         )} />
@@ -236,7 +237,7 @@ export function ActiveCallBar() {
           <div className="flex items-center gap-4">
             <div className={cn(
               'flex h-10 w-10 items-center justify-center rounded-full',
-              call.status === 'active' && !onHold && 'bg-success/20 text-success',
+              call.status === 'connected' && !onHold && 'bg-success/20 text-success',
               onHold && 'bg-warning/20 text-warning',
               call.status === 'ringing' && 'bg-primary/20 text-primary animate-ring'
             )}>
@@ -263,24 +264,6 @@ export function ActiveCallBar() {
                   <>
                     <span>•</span>
                     <span className="text-warning">Em espera</span>
-                  </>
-                )}
-                {lastVerdict && (
-                  <>
-                    <span>•</span>
-                    <span
-                      className={cn(
-                        lastVerdict.match === false && 'text-destructive',
-                        lastVerdict.match === true && 'text-success',
-                        lastVerdict.match === undefined && 'text-muted-foreground',
-                      )}
-                    >
-                      {lastVerdict.match === true
-                        ? `Voz confere${typeof lastVerdict.confidence === 'number' ? ` (${lastVerdict.confidence}%)` : ''}`
-                        : lastVerdict.match === false
-                          ? 'Voz não confere'
-                          : 'Voz não cadastrada'}
-                    </span>
                   </>
                 )}
               </div>
@@ -319,33 +302,34 @@ export function ActiveCallBar() {
 
             <div className="mx-2 h-6 w-px bg-border" />
 
-            <Button aria-label={muted ? 'Ativar o microfone' : 'Silenciar o microfone'} aria-pressed={muted}
+            <Button
               variant="ghost"
               size="icon"
-              onClick={() => toggleMute(call.id)}
+              onClick={() => setMuted(!muted)}
               className={cn(muted && 'bg-destructive/10 text-destructive hover:bg-destructive/20 hover:text-destructive')}
             >
               {muted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
             </Button>
 
-            <Button aria-label={onHold ? 'Retomar a chamada' : 'Colocar a chamada em espera'} aria-pressed={onHold}
+            <Button
               variant="ghost"
               size="icon"
-              onClick={() => toggleHold(call.id)}
+              onClick={() => setOnHold(!onHold)}
               className={cn(onHold && 'bg-warning/10 text-warning hover:bg-warning/20 hover:text-warning')}
             >
               {onHold ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </Button>
 
-            <Button
-              aria-label="Verificar a voz do cliente nesta chamada"
-              variant="ghost"
-              size="icon"
-              onClick={() => void verifyVoice()}
-              disabled={!currentSession?.id || isVerifying}
-              className={cn(lastVerdict?.match === false && 'bg-destructive/10 text-destructive hover:bg-destructive/20 hover:text-destructive')}
-            >
-              {isVerifying ? <Loader2 className="h-4 w-4 animate-spin" /> : <Fingerprint className="h-4 w-4" />}
+            <Button variant="ghost" size="icon">
+              <Volume2 className="h-4 w-4" />
+            </Button>
+
+            <Button variant="ghost" size="icon">
+              <PhoneForwarded className="h-4 w-4" />
+            </Button>
+
+            <Button variant="ghost" size="icon">
+              <MoreHorizontal className="h-4 w-4" />
             </Button>
 
             <div className="mx-2 h-6 w-px bg-border" />
@@ -370,24 +354,22 @@ export function ActiveCallBar() {
 
       {/* Live Transcription Panel */}
       <LiveTranscription
-        isActive={showTranscription && call.status === 'active'}
+        isActive={showTranscription && call.status === 'connected'}
         onTranscript={handleTranscript}
       />
 
       {/* Live AI Analysis Panel - Now connected to transcripts */}
-      {/* callSessionId/callStartedAt sao obrigatorios para o snapshot de sentimento */}
+      {/* Live AI Analysis Panel - Now connected to transcripts */}
       <LiveCallAnalysis
-        isActive={showAIAnalysis && call.status === 'active'}
-        contactName={call.contactName ?? 'Cliente'}
+        isActive={showAIAnalysis && call.status === 'connected'}
+        contactName={call.contactName}
         onClose={() => setShowAIAnalysis(false)}
         transcripts={transcripts}
-        callSessionId={currentSession?.id}
-        callStartedAt={currentSession?.startedAt}
         onAnalysis={handleAnalysis}
       />
 
       {/* Real-time Agent Assist (Next-Best-Action) */}
-      {currentSession?.id && call.status === 'active' && (
+      {currentSession?.id && call.status === 'connected' && (
         <div className="border-b border-border bg-card/40 px-6 py-2">
           <NextBestActionPanel callSessionId={currentSession.id} agentName={currentSession.agentName} />
         </div>

@@ -1,5 +1,8 @@
-import { useRef, useState, type RefObject } from 'react';
-import { PhoneIncoming, PhoneOutgoing, Mic, MicOff, Pause, Play, Volume2, VolumeX, PhoneForwarded, PhoneOff, Circle, AudioLines, Zap, Activity, Smile, Meh, Frown, Check, X } from 'lucide-react';
+import {
+   PhoneIncoming, PhoneOutgoing, Mic, MicOff, Pause, Play,
+   Volume2, VolumeX, PhoneForwarded, PhoneOff, Circle, AudioLines,
+   Zap, Activity, Smile, Frown, Meh
+} from 'lucide-react';
 
 import { useVoiceCommand } from '@/hooks/useVoiceCommand';
 import { Button } from '@/components/ui/button';
@@ -7,23 +10,9 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
- import type { CallSession, CallChannel, TransferTarget, TransferType } from '@/hooks/useMultiChannelCall';
+ import type { CallSession, CallChannel } from '@/hooks/useMultiChannelCall';
  import { VoipQualityIndicator } from '../VoipQualityIndicator';
-import { AudioOutputSelector } from '../AudioOutputSelector';
-import { useAudioOutputDevices } from '@/hooks/useAudioOutputDevices';
-import { TransferCallDialog } from '../TransferCallDialog';
 import { channelIcons, formatCallDuration } from './constants';
-
-const sentimentVisual: Record<
-  'positive' | 'neutral' | 'negative' | 'mixed',
-  { label: string; icon: JSX.Element }
-> = {
-  positive: { label: 'Positivo', icon: <Smile className="h-3 w-3 text-success" /> },
-  neutral: { label: 'Neutro', icon: <Meh className="h-3 w-3 text-muted-foreground" /> },
-  negative: { label: 'Negativo', icon: <Frown className="h-3 w-3 text-destructive" /> },
-  mixed: { label: 'Misto', icon: <Activity className="h-3 w-3 text-warning" /> },
-};
-import { useLiveSentiment } from '@/hooks/useLiveSentiment';
 
 interface ActiveCallDisplayProps {
   currentCall: CallSession;
@@ -36,33 +25,17 @@ interface ActiveCallDisplayProps {
   onVolumeToggle: () => void;
   onRecordToggle: () => void;
    onEndCall: () => void;
-   onTransferCall: (callId: string, target: TransferTarget, transferType: TransferType) => void;
-   onCompleteTransfer: (callId: string) => void;
-   onCancelTransfer: (callId: string) => void;
    pc?: RTCPeerConnection | null;
-   remoteAudioRef?: RefObject<HTMLAudioElement | null>;
 }
 
 export function ActiveCallDisplay({
   currentCall, activeChannel, channelName, isSpeaking, volume,
-   onMuteToggle, onHoldToggle, onVolumeToggle, onRecordToggle, onEndCall,
-   onTransferCall, onCompleteTransfer, onCancelTransfer, pc, remoteAudioRef,
+   onMuteToggle, onHoldToggle, onVolumeToggle, onRecordToggle, onEndCall, pc,
 }: ActiveCallDisplayProps) {
-  const [transferDialogOpen, setTransferDialogOpen] = useState(false);
-  const fallbackAudioRef = useRef<HTMLAudioElement | null>(null);
-  // Saída de áudio da chamada (fone/alto-falante) — só onde o navegador suporta setSinkId.
-  const audioOutput = useAudioOutputDevices(remoteAudioRef ?? fallbackAudioRef);
   const ChannelIcon = channelIcons[activeChannel];
   const { isListening, isProcessing, lastCommand, startListening, stopListening } = useVoiceCommand();
 
-  // Humor real da chamada: usa o último snapshot gravado em `live_sentiment_snapshots`
-  // pela análise de transcrição. Sem snapshot não há como afirmar sentimento — a UI
-  // mostra "sem análise" em vez de um "Positivo" inventado.
-  const { snapshots } = useLiveSentiment(currentCall.dbSessionId);
-  const latestSentiment = snapshots.length > 0 ? snapshots[snapshots.length - 1] : undefined;
-
   return (
-    <>
     <div className={cn(
       "p-4 border-b transition-colors",
       currentCall.status === 'active'
@@ -93,16 +66,8 @@ export function ActiveCallDisplay({
            
            {/* VoIP Quality Indicator */}
            {activeChannel === 'sip' && (
-             <div className="mt-1 space-y-1">
+             <div className="mt-1">
                <VoipQualityIndicator pc={pc || null} callSessionId={currentCall.dbSessionId} />
-               {audioOutput.supported && (
-                 <AudioOutputSelector
-                   supported={audioOutput.supported}
-                   devices={audioOutput.devices}
-                   selectedSinkId={audioOutput.selectedSinkId}
-                   onChange={audioOutput.setSinkId}
-                 />
-               )}
              </div>
            )}
         </div>
@@ -118,35 +83,18 @@ export function ActiveCallDisplay({
             {currentCall.status === 'on-hold' && 'Em espera'}
           </Badge>
           
-          {/* Humor do cliente — vem de live_sentiment_snapshots, não é fixo */}
+          {/* Sentiment Indicator (Mock/placeholder for real sentiment) */}
           {currentCall.status === 'active' && (
             <div className="flex items-center gap-1 mt-1 justify-end">
               <span className="text-[10px] uppercase font-bold text-muted-foreground">Humor</span>
-              {latestSentiment ? (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Badge variant="outline" className="h-5 px-1 bg-background/50 gap-1">
-                      {sentimentVisual[latestSentiment.sentiment].icon}
-                      <span className="text-[10px] font-medium">{sentimentVisual[latestSentiment.sentiment].label}</span>
-                    </Badge>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>Sentimento do cliente: {sentimentVisual[latestSentiment.sentiment].label}</p>
-                    {latestSentiment.emotion && <p className="text-xs text-muted-foreground">Emoção: {latestSentiment.emotion}</p>}
-                    {latestSentiment.score !== null && <p className="text-xs text-muted-foreground">Score: {latestSentiment.score}</p>}
-                  </TooltipContent>
-                </Tooltip>
-              ) : (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Badge variant="outline" className="h-5 px-1 bg-background/50 gap-1 text-muted-foreground">
-                      <Activity className="h-3 w-3" />
-                      <span className="text-[10px] font-medium">Sem análise</span>
-                    </Badge>
-                  </TooltipTrigger>
-                  <TooltipContent>Nenhuma análise de sentimento registrada para esta chamada ainda</TooltipContent>
-                </Tooltip>
-              )}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Badge variant="outline" className="h-5 px-1 bg-background/50">
+                    <Smile className="h-3 w-3 text-success" />
+                  </Badge>
+                </TooltipTrigger>
+                <TooltipContent>Sentimento do cliente: Positivo</TooltipContent>
+              </Tooltip>
             </div>
           )}
         </div>
@@ -170,6 +118,7 @@ export function ActiveCallDisplay({
         </div>
       </div>
 
+
       {currentCall.transcripts.length > 0 && (
         <ScrollArea className="h-24 rounded border bg-background/50 p-2">
           {currentCall.transcripts.slice(-5).map((t, i) => (
@@ -192,7 +141,7 @@ export function ActiveCallDisplay({
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button aria-label={currentCall.isMuted ? 'Ativar o microfone' : 'Silenciar o microfone'} aria-pressed={currentCall.isMuted} variant="outline" size="icon"
+            <Button variant="outline" size="icon"
               className={cn("h-11 w-11 rounded-full", currentCall.isMuted && "bg-destructive/10 text-destructive border-destructive/30")}
               onClick={onMuteToggle}
             >
@@ -204,7 +153,7 @@ export function ActiveCallDisplay({
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button aria-label={currentCall.isOnHold ? 'Retomar a chamada' : 'Colocar a chamada em espera'} aria-pressed={currentCall.isOnHold} variant="outline" size="icon"
+            <Button variant="outline" size="icon"
               className={cn("h-11 w-11 rounded-full", currentCall.isOnHold && "bg-warning/10 text-warning border-warning/30")}
               onClick={onHoldToggle}
             >
@@ -216,7 +165,7 @@ export function ActiveCallDisplay({
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button aria-label={volume > 0 ? 'Desligar o alto-falante' : 'Ligar o alto-falante'} aria-pressed={volume === 0} variant="outline" size="icon"
+            <Button variant="outline" size="icon"
               className={cn("h-11 w-11 rounded-full", volume === 0 && "bg-muted")}
               onClick={onVolumeToggle}
             >
@@ -228,7 +177,7 @@ export function ActiveCallDisplay({
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button aria-label={currentCall.isRecording ? 'Parar a gravação' : 'Iniciar a gravação'} aria-pressed={currentCall.isRecording} variant="outline" size="icon"
+            <Button variant="outline" size="icon"
               className={cn("h-11 w-11 rounded-full", currentCall.isRecording && "bg-destructive/10 text-destructive border-destructive/30")}
               onClick={onRecordToggle}
             >
@@ -240,7 +189,7 @@ export function ActiveCallDisplay({
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button aria-label={isListening ? 'Parar o comando de voz' : 'Comando de voz'} aria-pressed={isListening} variant="outline" size="icon"
+            <Button variant="outline" size="icon"
               className={cn("h-11 w-11 rounded-full", (isListening || isProcessing) && "bg-primary/10 text-primary border-primary/30")}
               onClick={isListening ? stopListening : startListening}
               disabled={isProcessing}
@@ -251,59 +200,19 @@ export function ActiveCallDisplay({
           <TooltipContent>{isListening ? 'Parar comando de voz' : isProcessing ? 'Processando...' : 'Comando de voz'}</TooltipContent>
         </Tooltip>
 
-        {currentCall.isTransferring ? (
-          <>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button aria-label="Confirmar a transferência" variant="outline" size="icon" className="h-11 w-11 rounded-full text-success border-success/40"
-                  onClick={() => onCompleteTransfer(currentCall.id)}
-                >
-                  <Check className="h-5 w-5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Confirmar transferência</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button aria-label="Cancelar a transferência" variant="outline" size="icon" className="h-11 w-11 rounded-full"
-                  onClick={() => onCancelTransfer(currentCall.id)}
-                >
-                  <X className="h-5 w-5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Cancelar transferência</TooltipContent>
-            </Tooltip>
-          </>
-        ) : (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button aria-label="Transferir a chamada" variant="outline" size="icon" className="h-11 w-11 rounded-full"
-                onClick={() => setTransferDialogOpen(true)}
-              >
-                <PhoneForwarded className="h-5 w-5" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Transferir</TooltipContent>
-          </Tooltip>
-        )}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="outline" size="icon" className="h-11 w-11 rounded-full">
+              <PhoneForwarded className="h-5 w-5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Transferir</TooltipContent>
+        </Tooltip>
 
-        <Button aria-label="Encerrar a chamada" variant="destructive" size="icon" className="h-11 w-11 rounded-full" onClick={onEndCall}>
+        <Button variant="destructive" size="icon" className="h-11 w-11 rounded-full" onClick={onEndCall}>
           <PhoneOff className="h-5 w-5" />
         </Button>
       </div>
     </div>
-
-    <TransferCallDialog
-      open={transferDialogOpen}
-      onOpenChange={setTransferDialogOpen}
-      callId={currentCall.id}
-      callerName={currentCall.contactName || currentCall.phoneNumber}
-      onTransfer={(callId, target, type) => {
-        onTransferCall(callId, target, type);
-        // Transferência assistida: aguarda confirmação explícita (via botão do botão no estado isTransferring)
-        // Transferência cega: também exige confirmação explícita — ver useCallTransfer.ts:7-11
-      }}
-    />
-    </>
   );
 }

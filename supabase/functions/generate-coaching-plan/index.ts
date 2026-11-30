@@ -1,10 +1,6 @@
 // Coaching Copilot — Gera plano semanal de coaching baseado nas últimas chamadas do agente
-import { buildCorsHeaders } from "../_shared/cors.ts";
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { validateBody } from "../_shared/validator.ts";
-import { GenerateCoachingPlanBodySchema } from "../_shared/ai-body-schemas.ts";
 
 interface CallSummary {
   agent_performance_score: number | null;
@@ -13,14 +9,6 @@ interface CallSummary {
 }
 
 Deno.serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
-
-function json(payload: unknown, status = 200): Response {
-  return new Response(JSON.stringify(payload), {
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    status,
-  });
-}
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
@@ -38,9 +26,7 @@ function json(payload: unknown, status = 200): Response {
     const { data: auth, error: authErr } = await supabase.auth.getClaims(token);
     if (authErr || !auth?.claims) return json({ error: 'Unauthorized' }, 401);
 
-    const bodyParsed = await validateBody(req, GenerateCoachingPlanBodySchema, corsHeaders, { endpoint: 'generate-coaching-plan' });
-    if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const { agent_name } = bodyParsed.data!;
+    const { agent_name } = await req.json().catch(() => ({}));
     if (!agent_name || typeof agent_name !== 'string') {
       return json({ error: 'agent_name required' }, 400);
     }
@@ -83,8 +69,7 @@ ${summaries.slice(0, 10).map((s, i) => `${i + 1}. ${s.summary?.slice(0, 300)}`).
 
 Responda em Markdown estruturado, tom motivador e direto.`;
 
-    let aiRes: Response;
-    try { aiRes = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    const aiRes = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${OPENROUTER_API_KEY}`,
@@ -94,15 +79,11 @@ Responda em Markdown estruturado, tom motivador e direto.`;
         model: 'google/gemini-2.5-flash',
         messages: [{ role: 'user', content: prompt }],
       }),
-    }); } catch (err) {
-      console.error('[generate-coaching-plan] IA sem resposta no prazo:', err);
-      return json({ error: 'Serviço de IA indisponível' }, 503);
-    }
+    });
 
     if (!aiRes.ok) {
       const body = await aiRes.text();
-      console.error(`[generate-coaching-plan] AI failed [${aiRes.status}]: ${body}`);
-      return json({ error: 'Serviço de IA indisponível' }, 503);
+      return json({ error: 'AI request failed', status: aiRes.status, details: body }, aiRes.status);
     }
 
     const aiData = await aiRes.json();
@@ -115,7 +96,8 @@ Responda em Markdown estruturado, tom motivador e direto.`;
       generated_at: new Date().toISOString(),
     });
   } catch (err) {
-    return internalErrorResponse(err, getCorrelationId(req), corsHeaders, { fn: 'generate-coaching-plan' });
+    const message = err instanceof Error ? err.message : String(err);
+    return json({ error: message }, 500);
   }
 });
 
@@ -124,3 +106,9 @@ function avg(nums: number[]): number {
   return valid.length ? valid.reduce((s, v) => s + v, 0) / valid.length : 0;
 }
 
+function json(payload: unknown, status = 200): Response {
+  return new Response(JSON.stringify(payload), {
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    status,
+  });
+}

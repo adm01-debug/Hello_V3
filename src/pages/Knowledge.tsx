@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { BookOpen, Plus, Search, FileText, Eye, ThumbsUp, ThumbsDown } from 'lucide-react';
+import { useState } from 'react';
+import { BookOpen, Plus, Search, FileText, Eye, ThumbsUp } from 'lucide-react';
 import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card } from '@/components/ui/card';
@@ -8,13 +8,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ArticleHistoryCard } from '@/components/knowledge/ArticleHistoryCard';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { useKbCategories, useKbArticles, useKbArticle, useUpsertArticle, useRecordKbView, type KbArticle } from '@/hooks/useKnowledgeBase';
+import { useKbCategories, useKbArticles, useUpsertArticle, type KbArticle } from '@/hooks/useKnowledgeBase';
 import { useAuthContext } from '@/contexts/AuthContext';
 
 import { ptBR } from 'date-fns/locale';
@@ -28,7 +27,6 @@ export default function Knowledge() {
   const [search, setSearch] = useState('');
   const [categoryId, setCategoryId] = useState<string>('all');
   const [editing, setEditing] = useState<Partial<KbArticle> | null>(null);
-  const [viewingId, setViewingId] = useState<string | null>(null);
 
   const { data: categories = [] } = useKbCategories();
   const { data: articles = [], isLoading } = useKbArticles({
@@ -38,25 +36,6 @@ export default function Knowledge() {
   });
 
   const upsert = useUpsertArticle();
-  // Detalhe do artigo: a lista só trazia o excerpt, então nem agente nem editor liam o conteúdo.
-  const articleQuery = useKbArticle(viewingId);
-  const recordView = useRecordKbView();
-  const [viewLoggedFor, setViewLoggedFor] = useState<string | null>(null);
-  const [feedbackGiven, setFeedbackGiven] = useState(false);
-
-  // A leitura do artigo nunca era contada: o contador ficava zerado para sempre.
-  useEffect(() => {
-    if (!viewingId || viewLoggedFor === viewingId || !articleQuery.data) return;
-    setViewLoggedFor(viewingId);
-    setFeedbackGiven(false);
-    recordView.mutate({ articleId: viewingId });
-  }, [viewingId, viewLoggedFor, articleQuery.data, recordView]);
-
-  const handleFeedback = (wasHelpful: boolean) => {
-    if (!viewingId || feedbackGiven) return;
-    setFeedbackGiven(true);
-    recordView.mutate({ articleId: viewingId, wasHelpful });
-  };
 
   const handleSave = () => {
     if (!editing?.title || !editing?.content) return;
@@ -135,7 +114,7 @@ export default function Knowledge() {
                key={a.id}
                variant="neon-interactive"
                className="p-4"
-               onClick={() => (isEditor ? setEditing(a) : setViewingId(a.id))}
+               onClick={() => isEditor && setEditing(a)}
              >
               <div className="flex items-start justify-between gap-2 mb-2">
                 <h3 className="font-semibold line-clamp-2">{a.title}</h3>
@@ -164,15 +143,6 @@ export default function Knowledge() {
                   ))}
                 </div>
               )}
-              <Button
-                variant="ghost"
-                size="sm"
-                className="mt-2 w-full justify-start gap-1 text-xs"
-                aria-label={`Ler artigo ${a.title}`}
-                onClick={(e) => { e.stopPropagation(); setViewingId(a.id); }}
-              >
-                <Eye className="h-3 w-3" /> Ler artigo
-              </Button>
             </Card>
           ))}
         </div>
@@ -251,99 +221,6 @@ export default function Knowledge() {
               Salvar
             </Button>
           </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={!!viewingId} onOpenChange={(o) => !o && setViewingId(null)}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
-          <DialogHeader>
-            <DialogTitle>{articleQuery.data?.title ?? 'Artigo da base'}</DialogTitle>
-            <DialogDescription>
-              {articleQuery.data?.excerpt ?? 'Leitura do artigo selecionado na base de conhecimento.'}
-            </DialogDescription>
-          </DialogHeader>
-
-          {articleQuery.isLoading ? (
-            <div className="space-y-2" aria-busy="true" aria-label="Carregando artigo">
-              <Skeleton className="h-4 w-2/3" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-5/6" />
-            </div>
-          ) : articleQuery.isError ? (
-            <div className="space-y-3">
-              <p className="text-sm text-destructive">Não foi possível carregar o artigo.</p>
-              <Button variant="outline" size="sm" onClick={() => void articleQuery.refetch()}>
-                Tentar de novo
-              </Button>
-            </div>
-          ) : !articleQuery.data ? (
-            <EmptyState
-              icon={<FileText />}
-              title="Artigo não encontrado"
-              description="Ele pode ter sido removido ou arquivado."
-            />
-          ) : (
-            <>
-              <ScrollArea className="flex-1 pr-3">
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={articleQuery.data.status === 'published' ? 'default' : 'outline'} className="text-[10px]">
-                      {articleQuery.data.status}
-                    </Badge>
-                    {articleQuery.data.tags?.map((t) => (
-                      <Badge key={t} variant="outline" className="text-[10px] h-4 px-1.5">
-                        {t}
-                      </Badge>
-                    ))}
-                  </div>
-                  <p className="text-sm whitespace-pre-wrap leading-relaxed">{articleQuery.data.content}</p>
-                  <ArticleHistoryCard articleId={articleQuery.data.id} />
-                </div>
-              </ScrollArea>
-              <DialogFooter className="sm:justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground">Foi útil?</span>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    aria-label="Marcar artigo como útil"
-                    disabled={feedbackGiven}
-                    onClick={() => handleFeedback(true)}
-                    className="gap-1"
-                  >
-                    <ThumbsUp className="h-3.5 w-3.5" /> Sim
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    aria-label="Marcar artigo como não útil"
-                    disabled={feedbackGiven}
-                    onClick={() => handleFeedback(false)}
-                    className="gap-1"
-                  >
-                    <ThumbsDown className="h-3.5 w-3.5" /> Não
-                  </Button>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" onClick={() => setViewingId(null)}>
-                    Fechar
-                  </Button>
-                  {isEditor && (
-                    <Button
-                      onClick={() => {
-                        const article = articleQuery.data;
-                        if (!article) return;
-                        setViewingId(null);
-                        setEditing(article);
-                      }}
-                    >
-                      Editar artigo
-                    </Button>
-                  )}
-                </div>
-              </DialogFooter>
-            </>
-          )}
         </DialogContent>
       </Dialog>
     </NeonPageLayout>

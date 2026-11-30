@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { format, subDays, subWeeks, subMonths, isAfter } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import { logger } from '@/lib/logger';
 import { safeFormatDate, safeFormatDatePtBR } from "@/lib/safe-date";
 
@@ -71,7 +72,6 @@ export function useCallAnalytics() {
     const sessionIds = new Set(filteredSessions.map(s => s.id));
     const filteredSummaries = summaries.filter(s => sessionIds.has(s.call_session_id));
     return { sessions: filteredSessions, summaries: filteredSummaries };
-    // Motivo: `getDateRangeStart` e recriada a cada render; `dateRange` ja cobre a mudanca real.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessions, summaries, dateRange]);
 

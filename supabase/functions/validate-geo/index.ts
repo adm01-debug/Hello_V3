@@ -1,10 +1,5 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { clientIpFromHeaders } from "../_shared/client-ip.ts";
-import { checkRateLimitDB } from "../_shared/rate-limit.ts";
-import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
-import { decideGeoAccess } from './decide.ts';
-import { fetchComPrazo } from '../_shared/resilience.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -12,16 +7,6 @@ Deno.serve(async (req) => {
   }
 
   try {
-    // Endpoint publico (chamado antes do login para checar geo do acesso). Sem
-    // limite, cada request anonimo consumia uma chamada ao provedor externo.
-    const rl = await checkRateLimitDB(clientIpFromHeaders(req.headers) ?? "0.0.0.0", "validate-geo");
-    if (!rl.allowed) {
-      return new Response(
-        JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido, tente novamente em instantes." }),
-        { status: 429, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
-      );
-    }
-
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabaseAnon = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -45,16 +30,12 @@ Deno.serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Get IP and country from headers
-    // A borda ja informa o pais: Vercel manda `x-vercel-ip-country`, Cloudflare
-    // manda `cf-ipcountry`. Usar isso primeiro evita a consulta externa — que
-    // so existe em HTTP no plano gratuito, ou seja, decidia o login em claro.
-    const cfCountry = (req.headers.get('x-vercel-ip-country')
-      || req.headers.get('cf-ipcountry')
-      || '').toUpperCase() || null;
+    const forwardedFor = req.headers.get('x-forwarded-for');
+    const realIp = req.headers.get('x-real-ip');
+    const cfConnectingIp = req.headers.get('cf-connecting-ip');
+    const cfCountry = req.headers.get('cf-ipcountry');
     
-    // Header e controlado pelo cliente: o valor so pode chegar na URL do provedor
-    // de geo e no log de acesso depois de validado como IP literal.
-    const clientIp = clientIpFromHeaders(req.headers);
+    const clientIp = cfConnectingIp || realIp || (forwardedFor ? forwardedFor.split(',')[0].trim() : null);
 
     // Check if geo blocking is enabled
     const { data: settings } = await supabase
@@ -76,12 +57,9 @@ Deno.serve(async (req) => {
     let region = '';
     let city = '';
 
-    // Ultimo recurso quando a borda nao informa o pais. So HTTPS: pela versao
-    // gratuita em HTTP a resposta que decide o login viajava em claro.
-    const geoKey = Deno.env.get('IP_API_KEY');
-    if (!countryCode && clientIp && geoKey) {
+    if (!countryCode && clientIp) {
       try {
-        const geoResponse = await fetchComPrazo(`https://pro.ip-api.com/json/${clientIp}?key=${geoKey}&fields=status,country,countryCode,regionName,city`);
+        const geoResponse = await fetch(`http://ip-api.com/json/${clientIp}?fields=status,country,countryCode,regionName,city`);
         if (geoResponse.ok) {
           const geoData = await geoResponse.json();
           if (geoData.status === 'success') {
@@ -103,42 +81,24 @@ Deno.serve(async (req) => {
       );
     }
 
-    // A coluna `restriction_type` so aceita 'allowed'/'blocked' (CHECK no banco); o
-    // modo escolhido na tela decide qual das duas listas governa o acesso. Filtrar
-    // por 'allow' (valor que o CHECK recusa) deixava a lista sempre vazia.
-    const { data: restrictedCountries } = await supabase
+    // Check if country is in allowlist
+    const { data: allowedCountries } = await supabase
       .from('geo_restrictions')
       .select('country_code')
-      .eq('restriction_type', settings.mode === 'blocklist' ? 'blocked' : 'allowed');
+      .eq('restriction_type', 'allow');
 
-    const decision = decideGeoAccess(
-      settings.mode,
-      countryCode,
-      (restrictedCountries ?? []).map((c) => c.country_code),
-    );
+    const isAllowed = allowedCountries?.some(c => c.country_code === countryCode) ?? false;
 
-    // Modo desconhecido em geo_settings.mode: recusa explicita + log, nunca um
-    // `else` silencioso que escolhe um modo por conta propria.
-    if (decision.verdict === 'invalid_mode') {
-      console.error('validate-geo: modo de bloqueio geografico invalido; acesso recusado', {
-        mode: settings.mode,
-      });
+    if (!allowedCountries || allowedCountries.length === 0) {
       return new Response(
-        JSON.stringify({ allowed: false, reason: decision.reason, country: countryCode, countryName }),
-        { status: 403, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
-    }
-
-    if (decision.verdict === 'not_configured' || decision.verdict === 'unknown_country') {
-      return new Response(
-        JSON.stringify({ allowed: true, reason: decision.reason }),
+        JSON.stringify({ allowed: true, reason: 'Allowlist not configured' }),
         { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
 
-    if (decision.allowed) {
+    if (isAllowed) {
       if (settings.log_blocked_attempts) {
-        const { error: geoAllowErr } = await supabase.from('geo_access_logs').insert({
+        await supabase.from('geo_access_logs').insert({
           action: 'allowed',
           ip_address: clientIp || 'unknown',
           country_code: countryCode,
@@ -148,9 +108,8 @@ Deno.serve(async (req) => {
           user_id: userId,
           user_email: userEmail,
           user_agent: req.headers.get('user-agent'),
-          reason: decision.logReason
+          reason: 'Country in allowlist'
         });
-        if (geoAllowErr) console.error('validate-geo: falha ao registrar acesso permitido', geoAllowErr);
       }
 
       return new Response(
@@ -159,9 +118,9 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Bloqueado: fora da allowlist ou dentro da blocklist.
+    // Country not in allowlist - block
     if (settings.log_blocked_attempts) {
-      const { error: geoBlockErr } = await supabase.from('geo_access_logs').insert({
+      await supabase.from('geo_access_logs').insert({
         action: 'blocked',
         ip_address: clientIp || 'unknown',
         country_code: countryCode,
@@ -171,13 +130,12 @@ Deno.serve(async (req) => {
         user_id: userId,
         user_email: userEmail,
         user_agent: req.headers.get('user-agent'),
-        reason: decision.logReason
+        reason: 'Country not in allowlist'
       });
-      if (geoBlockErr) console.error('validate-geo: falha ao registrar acesso bloqueado', geoBlockErr);
     }
 
     if (settings.notify_on_block) {
-      const { error: geoNotifyErr } = await supabase.from('security_alerts').insert({
+      await supabase.from('security_alerts').insert({
         alert_type: 'geo_blocked',
         severity: 'warning',
         title: 'Acesso Geográfico Bloqueado',
@@ -192,13 +150,12 @@ Deno.serve(async (req) => {
           region
         }
       });
-      if (geoNotifyErr) console.error('validate-geo: falha ao criar alerta geografico', geoNotifyErr);
     }
 
     return new Response(
       JSON.stringify({ 
         allowed: false, 
-        reason: decision.reason,
+        reason: 'País não permitido',
         country: countryCode,
         countryName
       }),
@@ -207,9 +164,9 @@ Deno.serve(async (req) => {
 
   } catch (error: unknown) {
     console.error('Geo validation error:', error);
-    // Falha aberta por decisao de negocio: nao bloqueia o usuario se a checagem cair.
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return new Response(
-      JSON.stringify({ allowed: true, code: 'internal_error', message: GENERIC_INTERNAL_MESSAGE, correlation_id: getCorrelationId(req) }),
+      JSON.stringify({ allowed: true, error: errorMessage }),
       { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
   }

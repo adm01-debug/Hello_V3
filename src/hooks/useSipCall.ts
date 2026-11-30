@@ -5,7 +5,6 @@ import JsSIP from 'jssip';
 import type { RTCSession } from 'jssip/lib/RTCSession';
 import type { UAConfiguration, CallOptions } from 'jssip/lib/UA';
 import { logger } from '@/lib/logger';
-import { getIceServers } from '@/lib/webrtc-config';
 import { useVoipQualityMonitor } from './useVoipQualityMonitor';
 import { useQualityTrendAnalyzer } from './useQualityTrendAnalyzer';
 import { useVoipAutoRemediation } from './useVoipAutoRemediation';
@@ -55,8 +54,6 @@ export interface SipCallState {
   const remoteAudioRef = useRef<HTMLAudioElement | null>(null);
   const serverRef = useRef<string>('');
   const [activePc, setActivePc] = useState<RTCPeerConnection | null>(null);
-  // E070: ref para o UUID real da sessão no banco (evita closure obsoleta e id sintético)
-  const dbSessionIdRef = useRef<string | null>(null);
   const usageReporter = useTrunkUsageReporter();
 
   // Monitora qualidade VoIP em tempo real e persiste em call_quality_metrics ao final da chamada
@@ -136,21 +133,6 @@ export interface SipCallState {
       if (error || !data?.configured) {
         const errMsg = data?.error || 'Credenciais SIP não configuradas';
         setState(prev => ({ ...prev, status: 'error', isConfigured: false, error: errMsg }));
-        return false;
-      }
-
-      // Etapa 020: a senha vem do cofre do servidor. Sem ela (tronco sem credencial
-      // gravada), avisa aqui em vez de falhar mais adiante no registro SIP.
-      if (data.connectable === false || (!data.password && data.credential_source !== 'secret')) {
-        setState(prev => ({
-          ...prev,
-          status: 'error',
-          isConfigured: false,
-          error: 'Linha sem credencial no servidor — peça ao administrador para regravar a senha do tronco',
-        }));
-        toast.error('Linha sem credencial', {
-          description: 'O servidor não encontrou a senha deste tronco. Regrave a senha em Configurações › VoIP.',
-        });
         return false;
       }
 
@@ -262,7 +244,8 @@ export interface SipCallState {
       toast.error(errMsg);
       return false;
     }
-  }, [usageReporter]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const startCall = useCallback(async (phoneNumber: string): Promise<boolean> => {
     if (!uaRef.current || !state.isRegistered) {
@@ -275,15 +258,13 @@ export interface SipCallState {
     if (!ua.isRegistered()) { toast.error('SIP não registrado. Tente reconectar.'); return false; }
 
     try {
-      // Etapa 024: credencial TURN efemera (1 h) da edge, nunca do bundle.
-      const iceServers = await getIceServers();
       const cleanNumber = phoneNumber.replace(/\D/g, '');
       setState(prev => ({ ...prev, status: 'calling', phoneNumber: cleanNumber, duration: 0, error: null }));
       log.info(`Calling ${cleanNumber}`);
 
       const callOptions: CallOptions = {
         mediaConstraints: { audio: true, video: false },
-        pcConfig: { iceServers },
+        pcConfig: { iceServers: [{ urls: ['stun:stun.l.google.com:19302'] }] },
         rtcOfferConstraints: { offerToReceiveAudio: true, offerToReceiveVideo: false },
       };
 
@@ -300,11 +281,10 @@ export interface SipCallState {
         if (session.connection) setActivePc(session.connection);
       });
       session.on('confirmed', () => { log.debug('Call confirmed'); attachRemoteStream(session); if (session.connection) setActivePc(session.connection); });
-      // E070: usa dbSessionIdRef para evitar closure obsoleta e id sintético
-      session.on('ended', (e: { cause?: string }) => { log.debug('Call ended', { cause: e?.cause }); stopDurationTimer(); void usageReporter.endTracking(dbSessionIdRef.current); dbSessionIdRef.current = null; sessionRef.current = null; setActivePc(null); setState(prev => ({ ...prev, status: state.isRegistered ? 'registered' : 'disconnected', callId: null, phoneNumber: null })); });
+      session.on('ended', (e: { cause?: string }) => { log.debug('Call ended', { cause: e?.cause }); stopDurationTimer(); void usageReporter.endTracking(state.callId); sessionRef.current = null; setActivePc(null); setState(prev => ({ ...prev, status: state.isRegistered ? 'registered' : 'disconnected', callId: null, phoneNumber: null })); });
       session.on('failed', (e: { cause?: string }) => {
         log.error('Call failed', { cause: e?.cause });
-        stopDurationTimer(); void usageReporter.endTracking(dbSessionIdRef.current); dbSessionIdRef.current = null; sessionRef.current = null; setActivePc(null);
+        stopDurationTimer(); void usageReporter.endTracking(state.callId); sessionRef.current = null; setActivePc(null);
         const cause = e?.cause || 'Chamada falhou';
         setState(prev => ({ ...prev, status: state.isRegistered ? 'registered' : 'disconnected', callId: null, phoneNumber: null, error: cause }));
         toast.error(`Chamada falhou: ${cause}`);
@@ -317,7 +297,8 @@ export interface SipCallState {
       toast.error(errMsg);
       return false;
     }
-  }, [state.isRegistered, connect, startDurationTimer, stopDurationTimer, attachRemoteStream, usageReporter]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.isRegistered, connect, startDurationTimer, stopDurationTimer, attachRemoteStream]);
 
   /** Atende o convite entrante pendente. Retorna false quando não há convite válido. */
   const answerCall = useCallback(async (): Promise<boolean> => {
@@ -327,10 +308,9 @@ export interface SipCallState {
 
     try {
       const from = session.remote_identity?.uri?.user ?? '';
-      const iceServers = await getIceServers();
       session.answer({
         mediaConstraints: { audio: true, video: false },
-        pcConfig: { iceServers },
+        pcConfig: { iceServers: [{ urls: ['stun:stun.l.google.com:19302'] }] },
       });
       sessionRef.current = session;
       incomingRef.current = null;
@@ -347,9 +327,6 @@ export interface SipCallState {
       session.on('confirmed', () => { attachRemoteStream(session); if (session.connection) setActivePc(session.connection); });
       const finish = (cause?: string) => {
         stopDurationTimer();
-        // E070: usa dbSessionIdRef (UUID real) em vez de id sintético capturado
-        void usageReporter.endTracking(dbSessionIdRef.current);
-        dbSessionIdRef.current = null;
         sessionRef.current = null;
         setActivePc(null);
         setState(prev => ({
@@ -373,7 +350,7 @@ export interface SipCallState {
       toast.error('Falha ao atender a chamada');
       return false;
     }
-  }, [attachRemoteStream, startDurationTimer, stopDurationTimer, usageReporter]);
+  }, [attachRemoteStream, startDurationTimer, stopDurationTimer]);
 
   /** Rejeita o convite entrante pendente com 603 Decline. */
   const rejectCall = useCallback(() => {
@@ -422,9 +399,6 @@ export interface SipCallState {
 
   useEffect(() => { return () => { disconnect(); }; }, [disconnect]);
 
-   // E070: exposto para que o pai injete o UUID real do banco antes do fim da chamada
-   const setDbSessionId = (id: string | null) => { dbSessionIdRef.current = id; };
-
    return {
      ...state,
      ...controls,
@@ -432,9 +406,6 @@ export interface SipCallState {
      hasIncomingCall: state.incomingCall !== null,
       quality,
       pc: activePc,
-      // elemento <audio> do áudio remoto, exposto para o seletor de saída (setSinkId)
-      remoteAudioRef,
       connect, disconnect, startCall, endCall, answerCall, rejectCall, toggleMute, toggleHold, sendDTMF,
-      setDbSessionId,
    };
 }

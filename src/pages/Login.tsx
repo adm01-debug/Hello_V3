@@ -17,7 +17,6 @@ import { isWebAuthnSupported } from '@/lib/webauthn/webauthn-utils';
 import { lovable } from '@/integrations/lovable/index';
 import { motion } from 'framer-motion';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { logger } from '@/lib/logger';
 
 export default function Login() {
   usePageTitle('Login');
@@ -76,11 +75,6 @@ export default function Login() {
     e.preventDefault();
     const currentLockout = await checkLockout(email);
     if (currentLockout.locked) { toast.error('Conta temporariamente bloqueada', { description: `Tente novamente em ${formatRemainingTime(currentLockout.remainingSeconds || 60)}` }); return; }
-    if (currentLockout.unknown) {
-      logger.error('LoginLockout: não foi possível verificar o bloqueio da conta; tentativa recusada', { email });
-      toast.error('Não foi possível verificar a segurança da conta', { description: 'Tente novamente em instantes.', duration: 8000 });
-      return;
-    }
     setIsLoading(true); setIpBlocked(false);
     try {
       const { data, error } = await signIn(email, password);
@@ -93,11 +87,10 @@ export default function Login() {
       if (data?.user) {
         const ipResult = await validateIP();
         if (!ipResult.allowed) {
-          // A edge exige sessão autenticada: avisar antes do signOut (E010)
-          try { await supabase.functions.invoke('notify-blocked-ip', { body: { user_id: data.user.id, ip: ipInfo?.ip || 'Não detectado', email, country: ipInfo?.country, city: ipInfo?.city, userAgent: navigator.userAgent, timestamp: new Date().toISOString() } }); } catch {
+          await signOut(); setIpBlocked(true);
+          try { await supabase.functions.invoke('notify-blocked-ip', { body: { ip: ipInfo?.ip || 'Não detectado', email, country: ipInfo?.country, city: ipInfo?.city, userAgent: navigator.userAgent, timestamp: new Date().toISOString() } }); } catch {
             // best-effort notification; ignore failures so blocking still proceeds
           }
-          await signOut(); setIpBlocked(true);
           toast.error('Acesso bloqueado', { description: 'Seu IP não está autorizado para acessar o sistema.', duration: 10000 }); return;
         }
         await recordSuccessfulLogin(email, ipInfo?.ip);
@@ -176,7 +169,7 @@ export default function Login() {
             Entrar com Google
           </Button>
 
-          {isWebAuthnSupported() && <PasskeyLogin onSuccess={() => navigate(from, { replace: true })}  />}
+          {isWebAuthnSupported() && <PasskeyLogin onSuccess={() => navigate(from, { replace: true })} showEmailField={false} />}
 
           <p className="text-center text-sm text-muted-foreground">Não tem uma conta?{' '}<Link to="/register" className="text-primary hover:text-primary-hover font-semibold transition-colors">Registre-se</Link></p>
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground/50 pt-2"><Shield className="h-3 w-3" /><span>Conexão segura · Dados criptografados</span></div>

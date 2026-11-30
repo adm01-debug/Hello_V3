@@ -4,7 +4,6 @@ import { toast } from 'sonner';
 import { format, subDays, eachDayOfInterval } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { logger } from '@/lib/logger';
-import { mensagemDeErro } from '@/lib/error-message';
 import { safeFormatDate } from "@/lib/safe-date";
 
 export interface AgentStats {
@@ -52,7 +51,6 @@ export function useAgentRanking() {
   const [agentGoals, setAgentGoals] = useState<Map<string, AgentGoals>>(new Map());
   const [notifiedAgents, setNotifiedAgents] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<string>('score');
   const [period, setPeriod] = useState<string>('all');
   const [editingGoals, setEditingGoals] = useState<AgentGoals | null>(null);
@@ -62,7 +60,6 @@ export function useAgentRanking() {
     fetchAgentStats();
     fetchPerformanceHistory();
     fetchAgentGoals();
-    // Motivo: `fetchAgentStats` e recriada a cada render; incluida no array o efeito buscaria em laco.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [period]);
 
@@ -70,7 +67,6 @@ export function useAgentRanking() {
     if (agents.length > 0 && agentGoals.size >= 0) {
       checkGoalAchievements();
     }
-    // Motivo: `checkGoalAchievements` e recriada a cada render e grava metas; incluida no array o efeito rodaria em laco.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agents, agentGoals]);
 
@@ -82,7 +78,6 @@ export function useAgentRanking() {
         case 'performance': return b.avgPerformance - a.avgPerformance;
         default: return b.score - a.score;
       }
-    // Motivo: o efeito escreve em `agents`; inclui-lo no array criaria laco de ordenacao.
     });
     setAgents(sorted);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -108,37 +103,17 @@ export function useAgentRanking() {
           className: "bg-success/10 border-success/20",
         });
 
-        // O alerta de meta e uma notificacao do agente, nao um alerta de chamada: pendurar em
-        // call_alerts exigia escolher uma chamada qualquer so para satisfazer a FK
-        // (call_alerts.call_session_id) e, sem nenhuma chamada, o alerta era descartado.
-        const { data: auth, error: authError } = await supabase.auth.getUser();
-        const userId = auth?.user?.id;
+        const { data: session } = await supabase
+          .from('call_sessions').select('id').eq('agent_name', agent.name).limit(1).maybeSingle();
 
-        if (authError || !userId) {
-          logger.error('Error resolving user for goals notification:', authError);
-        } else {
-          const { error: notifyError } = await supabase.from('notifications').insert({
-            user_id: userId,
-            title: `🎉 ${agent.name} atingiu todas as metas!`,
-            message: `Parabéns! O agente ${agent.name} completou todas as metas: ${agent.totalCalls} chamadas, ${agent.avgSatisfaction.toFixed(1)} satisfação, ${agent.avgPerformance.toFixed(1)} performance.`,
-            type: 'success',
-            category: 'gamification',
+        if (session) {
+          await supabase.from('call_alerts').insert({
+            call_session_id: session.id,
+            alert_type: 'goals_achieved',
             severity: 'info',
-            source_type: 'agent_ranking',
-            source_id: agent.name,
-            metadata: {
-              agent_name: agent.name,
-              total_calls: agent.totalCalls,
-              avg_satisfaction: agent.avgSatisfaction,
-              avg_performance: agent.avgPerformance,
-            },
-            action_url: '/ranking',
+            title: `${agent.name} atingiu todas as metas!`,
+            message: `Parabéns! O agente ${agent.name} completou todas as metas: ${agent.totalCalls} chamadas, ${agent.avgSatisfaction.toFixed(1)} satisfação, ${agent.avgPerformance.toFixed(1)} performance.`,
           });
-
-          if (notifyError) {
-            logger.error('Error creating goals notification:', notifyError);
-            toast.error('Meta atingida, mas a notificação não foi registrada');
-          }
         }
       }
     }
@@ -162,9 +137,7 @@ export function useAgentRanking() {
     }, { onConflict: 'agent_name' });
 
     if (error) { toast.error('Erro ao salvar metas'); logger.error('Error saving goals:', error); return; }
-    toast.success('Metas salvas', {
-      description: `${editingGoals.agent_name}: ${editingGoals.calls_target} chamadas, nota ${editingGoals.satisfaction_target}, performance ${editingGoals.performance_target}`,
-    });
+    toast.success('Metas salvas com sucesso!');
     fetchAgentGoals();
     setGoalsDialogOpen(false);
     setEditingGoals(null);
@@ -187,22 +160,10 @@ export function useAgentRanking() {
     }
 
     const { data: sessions, error: sessionsError } = await sessionsQuery;
-    if (sessionsError) { logger.error('Error fetching sessions:', sessionsError); setError(mensagemDeErro(sessionsError)); toast.error('Erro ao carregar dados dos agentes'); setIsLoading(false); return; }
+    if (sessionsError) { logger.error('Error fetching sessions:', sessionsError); toast.error('Erro ao carregar dados dos agentes'); setIsLoading(false); return; }
 
-    const [{ data: summaries, error: summariesError }, { data: sessionIds, error: sessionIdsError }] = await Promise.all([
-      supabase.from('call_summaries').select('call_session_id, customer_satisfaction, agent_performance_score'),
-      supabase.from('call_sessions').select('id, agent_name'),
-    ]);
-    // Ranking vazio por falha de leitura vira "nenhum agente produziu nada".
-    if (summariesError || sessionIdsError) {
-      const falha = summariesError ?? sessionIdsError;
-      logger.error('Error fetching ranking complements:', falha);
-      setError(mensagemDeErro(falha));
-      toast.error('Erro ao carregar dados dos agentes');
-      setIsLoading(false);
-      return;
-    }
-    setError(null);
+    const { data: summaries } = await supabase.from('call_summaries').select('call_session_id, customer_satisfaction, agent_performance_score');
+    const { data: sessionIds } = await supabase.from('call_sessions').select('id, agent_name');
     const sessionAgentMap = new Map(sessionIds?.map(s => [s.id, s.agent_name]) || []);
 
     const agentMap = new Map<string, { totalCalls: number; totalDuration: number; completedCalls: number; satisfactionSum: number; satisfactionCount: number; performanceSum: number; performanceCount: number }>();
@@ -299,10 +260,6 @@ export function useAgentRanking() {
   };
 
   const createTestData = async () => {
-    // Ferramenta de desenvolvimento: só pode gravar dados fabricados em DEV.
-    // Em produção isso contaminaria call_sessions/call_summaries/call_analyses
-    // e propagaria para o dashboard executivo e relatórios.
-    if (!import.meta.env.DEV) return;
     const agentNames = ['Lucas Ferreira', 'Ana Carolina Silva', 'Pedro Santos', 'Mariana Costa', 'João Oliveira', 'Beatriz Almeida'];
     const sentiments = ['positive', 'neutral', 'negative'];
     const topics = ['Suporte Técnico', 'Cobrança', 'Vendas', 'Cancelamento', 'Dúvidas', 'Reclamação'];
@@ -326,24 +283,22 @@ export function useAgentRanking() {
           if (session && status === 'completed') {
             const satisfaction = Math.floor(Math.random() * 5) + 5;
             const performance = Math.floor(Math.random() * 4) + 6;
-            const { error: summaryError } = await supabase.from('call_summaries').insert({
+            await supabase.from('call_summaries').insert({
               call_session_id: session.id, summary: `Atendimento realizado por ${agentName}. Cliente atendido com sucesso.`,
               overall_sentiment: sentiments[Math.floor(Math.random() * sentiments.length)],
               customer_satisfaction: satisfaction, agent_performance_score: performance,
               main_topics: [topics[Math.floor(Math.random() * topics.length)]], next_steps: ['Acompanhar caso', 'Enviar documentação'],
             });
-            if (summaryError) logger.error('Error creating test summary:', summaryError);
-            const { error: analysisError } = await supabase.from('call_analyses').insert({
+            await supabase.from('call_analyses').insert({
               call_session_id: session.id, sentiment: sentiments[Math.floor(Math.random() * sentiments.length)],
               emotion: ['satisfied', 'neutral', 'frustrated'][Math.floor(Math.random() * 3)],
               urgency: ['low', 'medium', 'high'][Math.floor(Math.random() * 3)],
               suggestion: 'Manter padrão de atendimento', message_analyzed: 'Análise da chamada completa',
             });
-            if (analysisError) logger.error('Error creating test analysis:', analysisError);
           }
         }
       }
-      toast.success('Dados de teste criados');
+      toast.success('Dados de teste criados com sucesso!');
       fetchAgentStats();
     } catch (error) {
       logger.error('Error creating test data:', error);
@@ -352,7 +307,7 @@ export function useAgentRanking() {
   };
 
   return {
-    agents, performanceData, isLoading, error, sortBy, setSortBy, period, setPeriod,
+    agents, performanceData, isLoading, sortBy, setSortBy, period, setPeriod,
     editingGoals, setEditingGoals, goalsDialogOpen, setGoalsDialogOpen,
     getGoalsForAgent, saveGoals, createTestData,
   };

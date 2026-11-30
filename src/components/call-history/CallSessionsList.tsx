@@ -3,17 +3,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn, formatDuration } from '@/lib/utils';
-import { EmptyErrorState, EmptyState } from '@/components/ui/empty-state';
 
+import { ptBR } from 'date-fns/locale';
 import { SessionWithSummary } from '@/hooks/useCallHistory';
 import { VirtualList } from '@/components/ui/VirtualList';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
-import { activateOnKey } from "../../lib/a11y-clickable";
 
 interface Props {
   sessions: SessionWithSummary[];
   isLoading: boolean;
-  error?: string | null;
   activeFiltersCount: number;
   onSessionClick: (session: SessionWithSummary) => void;
   onClearFilters: () => void;
@@ -36,12 +34,9 @@ const getSentimentBadge = (sentiment: string | null | undefined) => {
   );
 };
 
-export function CallSessionsList({ sessions, isLoading, error, activeFiltersCount, onSessionClick, onClearFilters, onLoadMore, hasMore }: Props) {
+export function CallSessionsList({ sessions, isLoading, activeFiltersCount, onSessionClick, onClearFilters, onLoadMore, hasMore }: Props) {
   const renderSessionItem = (session: SessionWithSummary) => (
-<div
-      role="button"
-      tabIndex={0}
-      onKeyDown={activateOnKey}
+    <div 
       className="flex items-center justify-between rounded-lg border border-border p-4 hover:bg-accent/50 cursor-pointer transition-colors mb-2 bg-card" 
       onClick={() => onSessionClick(session)}
     >
@@ -96,29 +91,12 @@ export function CallSessionsList({ sessions, isLoading, error, activeFiltersCoun
       <CardContent>
         {isLoading ? (
           <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>
-        ) : error ? (
-          <EmptyErrorState
-            title="Não foi possível carregar as chamadas"
-            description="A leitura do histórico falhou — não é o mesmo que não haver chamada."
-            hint={error}
-            size="sm"
-          />
         ) : sessions.length === 0 ? (
-          activeFiltersCount > 0 ? (
-            <EmptyState
-              iconType="calls"
-              title="Nenhuma chamada com esses filtros"
-              description="Não há atendimento no período e nos filtros selecionados. O histórico completo continua disponível."
-              action={{ label: "Limpar filtros", onClick: onClearFilters, variant: "outline" }}
-            />
-          ) : (
-            <EmptyState
-              iconType="calls"
-              title="Nenhuma chamada no período"
-              description="As chamadas aparecem aqui assim que a primeira ligação termina — o histórico é gravado no fim do atendimento."
-              hint="Se você já atendeu, confira o período selecionado acima."
-            />
-          )
+          <div className="flex flex-col items-center justify-center py-12 text-center">
+            <Phone className="h-12 w-12 text-muted-foreground/50 mb-4" />
+            <p className="text-muted-foreground">{activeFiltersCount > 0 ? 'Nenhuma chamada encontrada com os filtros aplicados' : 'Nenhuma chamada encontrada'}</p>
+            {activeFiltersCount > 0 && <button className="text-primary underline text-sm mt-2" onClick={onClearFilters}>Limpar filtros</button>}
+          </div>
         ) : (
           <div className="space-y-4">
             <VirtualList

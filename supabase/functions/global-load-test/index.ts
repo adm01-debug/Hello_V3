@@ -1,11 +1,13 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { buildCorsHeaders } from "../_shared/cors.ts";
-import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-request-id, x-correlation-id, x-trace-id, x-trace-operation",
+};
 
 serve(async (req) => {
-  const corsHeaders = buildCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -100,7 +102,15 @@ serve(async (req) => {
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (error) {
-    return internalErrorResponse(error, getCorrelationId(req), corsHeaders, { fn: 'global-load-test' });
+    return new Response(
+      JSON.stringify({
+        error: error instanceof Error ? error.message : "erro desconhecido",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
+    );
   }
 });
 
@@ -112,7 +122,7 @@ async function exigirAdmin(
   headers: Record<string, string>,
 ): Promise<Response | null> {
   const negar = (status: number, msg: string) =>
-    new Response(JSON.stringify({ code: "BAD_REQUEST", error: msg }), {
+    new Response(JSON.stringify({ error: msg }), {
       status,
       headers: { ...headers, "Content-Type": "application/json" },
     });
@@ -131,8 +141,12 @@ async function exigirAdmin(
   if (error || !user) return negar(401, "Nao autorizado");
 
   const admin = createClient(supabaseUrl, serviceKey);
-  const { data: isAdmin } = await admin.rpc("is_admin_user", { _user_id: user.id });
-  if (!isAdmin) {
+  const { data: profile } = await admin
+    .from("user_profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (!profile || !["admin", "supervisor"].includes(profile.role)) {
     return negar(403, "Acesso negado");
   }
   return null;

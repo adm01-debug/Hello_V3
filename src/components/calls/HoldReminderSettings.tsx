@@ -1,4 +1,4 @@
-import { Volume2, AlertTriangle, BellRing, Clock } from 'lucide-react';
+import { Bell, VolumeX, Volume2, AlertTriangle, BellRing, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
  import { cn, formatDuration } from '@/lib/utils';
@@ -24,8 +24,9 @@ interface HoldReminderSettingsProps {
   initAudio: () => void;
 }
 
-export function HoldReminderSettings({ interval, alertThreshold, alertsEnabled, activeAlerts,
-  browserNotificationsEnabled, callsOnHold, toggleAlerts,
+export function HoldReminderSettings({
+  isEnabled, interval, alertThreshold, alertsEnabled, activeAlerts,
+  browserNotificationsEnabled, callsOnHold, toggleReminder, toggleAlerts,
   changeInterval, changeAlertThreshold, clearAlerts, requestBrowserNotifications, initAudio
 }: HoldReminderSettingsProps) {
   if (callsOnHold.length === 0) return null;
@@ -52,7 +53,7 @@ export function HoldReminderSettings({ interval, alertThreshold, alertsEnabled, 
         <div className="flex items-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button aria-label={alertsEnabled ? 'Desativar o lembrete sonoro de espera' : 'Ativar o lembrete sonoro de espera'} aria-pressed={alertsEnabled} variant="ghost" size="icon" className={cn("h-5 w-5", alertsEnabled ? "text-destructive" : "text-muted-foreground")}
+              <Button variant="ghost" size="icon" className={cn("h-5 w-5", alertsEnabled ? "text-destructive" : "text-muted-foreground")}
                 onClick={(e) => { e.stopPropagation(); initAudio(); toggleAlerts(); }}>
                 {alertsEnabled ? <AlertTriangle className="h-3 w-3" /> : <BellRing className="h-3 w-3" />}
               </Button>

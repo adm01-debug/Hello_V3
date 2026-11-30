@@ -2,7 +2,6 @@
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
-import { parseEdgeErrorFromContext } from '@/lib/edgeError';
 import {
   DEFAULT_LDAP_CONFIG,
   type LDAPConfig,
@@ -25,9 +24,15 @@ interface SyncResult {
 async function invokeLdap<T>(body: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.functions.invoke('ldap-sync', { body });
   if (error) {
-    // Etapa 213: leitor unico — aceita o envelope novo e o { error } legado.
-    const parsed = await parseEdgeErrorFromContext(error);
-    throw new Error(parsed.message);
+    let message = error.message;
+    const context = (error as { context?: { json?: () => Promise<{ error?: string }> } }).context;
+    if (context?.json) {
+      try {
+        const parsed = await context.json();
+        if (parsed?.error) message = parsed.error;
+      } catch { /* mantém a mensagem original */ }
+    }
+    throw new Error(message);
   }
   return data as T;
 }

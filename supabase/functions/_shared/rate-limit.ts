@@ -10,32 +10,15 @@ export interface RateLimitResult {
   reason?: string;
 }
 
-export interface RateLimitOptions {
-  /**
-   * Comportamento quando o banco nao responde.
-   * `allow` (default) preserva a disponibilidade; `deny` protege endpoints que
-   * gastam dinheiro (credito de IA, cota de e-mail) contra oscilacao do banco.
-   */
-  onError?: 'allow' | 'deny';
-}
-
 /**
  * Check rate limit using persistent DB function.
- * Falls back to allowing if DB is unreachable (fail-open for availability),
- * exceto quando `options.onError === 'deny'`.
+ * Falls back to allowing if DB is unreachable (fail-open for availability).
  */
 export async function checkRateLimitDB(
   ipAddress: string,
   endpoint: string,
-  userId?: string,
-  options: RateLimitOptions = {}
+  userId?: string
 ): Promise<RateLimitResult> {
-  const onError = options.onError ?? 'allow';
-  const onFailure = (): RateLimitResult =>
-    onError === 'deny'
-      ? { allowed: false, reason: 'rate_limit_unavailable', retryAfter: 60 }
-      : { allowed: true };
-
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -49,7 +32,7 @@ export async function checkRateLimitDB(
 
     if (error) {
       console.error('[rate-limit] DB check failed:', error.message);
-      return onFailure();
+      return { allowed: true }; // fail-open
     }
 
     if (!data.allowed) {
@@ -72,7 +55,7 @@ export async function checkRateLimitDB(
     };
   } catch (err) {
     console.error('[rate-limit] Unexpected error:', err);
-    return onFailure();
+    return { allowed: true }; // fail-open
   }
 }
 

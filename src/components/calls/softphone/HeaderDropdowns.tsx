@@ -49,7 +49,7 @@ export function AgentSelector({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2 max-md:h-11">
+        <Button variant="outline" size="sm" className="gap-2">
           {currentAgent ? (
             <>
               <span className={statusDot(currentAgent.status)} />
@@ -107,7 +107,7 @@ export function ChannelSelector({ channels, activeChannel, isInCall, onSetChanne
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2 max-md:h-11">
+        <Button variant="outline" size="sm" className="gap-2">
           <Badge variant="secondary" className="text-xs">
             {channels.find(ch => ch.id === activeChannel)?.name}
           </Badge>
@@ -126,7 +126,7 @@ export function ChannelSelector({ channels, activeChannel, isInCall, onSetChanne
               <Icon className={cn("h-4 w-4", channelColors[channel.id])} />
               <span>{channel.name}</span>
               {!channel.configured && (
-                <Badge variant="outline" className="ml-auto text-xs">Requer config</Badge>
+                <Badge variant="outline" className="ml-auto text-xs">Config</Badge>
               )}
             </DropdownMenuItem>
           );

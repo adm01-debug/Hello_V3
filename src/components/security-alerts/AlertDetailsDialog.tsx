@@ -1,4 +1,5 @@
 
+import { ptBR } from "date-fns/locale";
 import { Link } from "react-router-dom";
 import { Archive, CheckCircle2, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -12,12 +13,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  type SecurityNotification,
-} from "@/components/security-alerts/VirtualTimeline";
-import {
   normalizeSeverity,
   severityBadgeVariant,
-} from "@/components/security-alerts/severity";
+  type SecurityNotification,
+} from "@/components/security-alerts/VirtualTimeline";
 
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 interface AlertDetailsDialogProps {

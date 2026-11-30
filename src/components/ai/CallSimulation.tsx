@@ -172,7 +172,7 @@ export function CallSimulation() {
 
           {/* Controls */}
           <div className="flex items-center justify-center gap-2">
-            <Button aria-label="Reiniciar a simulação"
+            <Button
               variant="outline"
               size="icon"
               onClick={handleReset}

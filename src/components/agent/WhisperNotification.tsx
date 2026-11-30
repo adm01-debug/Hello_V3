@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -14,10 +14,6 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
-import { activateOnKey } from "../../lib/a11y-clickable";
-import { logger } from '@/lib/logger';
-
-const log = logger.create('WhisperNotification');
 interface WhisperMessage {
   id: string;
   supervisor_name: string;
@@ -36,6 +32,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
   const [latestWhisper, setLatestWhisper] = useState<WhisperMessage | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const playNotificationSound = () => {
     // Create a simple notification sound using Web Audio API
@@ -99,21 +96,14 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
     return () => {
       supabase.removeChannel(channel);
     };
-    // Motivo: assinatura de canal realtime; refazer o efeito a cada render derrubaria e reassinaria o canal.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agentName]);
 
   const markAsRead = async (whisperId: string) => {
-    const { error } = await supabase
+    await supabase
       .from('whisper_messages')
       .update({ is_read: true })
       .eq('id', whisperId);
-
-    if (error) {
-      // Mantem o aviso na tela: se nao foi gravado, ele volta no proximo carregamento.
-      log.error('Falha ao marcar sussurro como lido', error);
-      return;
-    }
 
     setWhispers(prev => prev.filter(w => w.id !== whisperId));
     
@@ -127,15 +117,10 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
 
   const markAllAsRead = async () => {
     const ids = whispers.map(w => w.id);
-    const { error } = await supabase
+    await supabase
       .from('whisper_messages')
       .update({ is_read: true })
       .in('id', ids);
-
-    if (error) {
-      log.error('Falha ao marcar todos os sussurros como lidos', error);
-      return;
-    }
 
     setWhispers([]);
     setShowNotification(false);
@@ -157,10 +142,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
   return (
     <div className="fixed bottom-4 right-4 z-50 animate-fade-in">
       <Card className="w-80 shadow-lg border-primary/20 bg-card/95 backdrop-blur-sm">
-<div
-      role="button"
-      tabIndex={0}
-      onKeyDown={activateOnKey}
+        <div 
           className="flex items-center justify-between p-3 bg-primary/10 rounded-t-lg cursor-pointer"
           onClick={() => setIsExpanded(!isExpanded)}
         >
@@ -181,7 +163,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
             ) : (
               <ChevronUp className="h-4 w-4" />
             )}
-            <Button aria-label="Marcar todos os sussurros como lidos"
+            <Button
               variant="ghost"
               size="icon"
               className="h-6 w-6"
@@ -206,7 +188,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
                     {latestWhisper.supervisor_name} • {formatTime(latestWhisper.created_at)}
                   </span>
                 </div>
-                <Button aria-label="Marcar o sussurro como lido"
+                <Button
                   variant="ghost"
                   size="icon"
                   className="h-6 w-6"
@@ -232,7 +214,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
                       <span className="text-xs text-muted-foreground">
                         {whisper.supervisor_name} • {formatTime(whisper.created_at)}
                       </span>
-                      <Button aria-label="Marcar o sussurro como lido"
+                      <Button
                         variant="ghost"
                         size="icon"
                         className="h-5 w-5"

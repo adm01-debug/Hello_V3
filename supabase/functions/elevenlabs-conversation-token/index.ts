@@ -1,9 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { ElevenLabsTokenBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
 
 
 serve(async (req) => {
@@ -15,7 +12,7 @@ serve(async (req) => {
     // Verify authentication
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -29,7 +26,7 @@ serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
+      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
         status: 401,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
@@ -40,14 +37,12 @@ serve(async (req) => {
     if (!ELEVENLABS_API_KEY) {
       console.error("ELEVENLABS_API_KEY not configured");
       return new Response(
-        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço não configurado" }),
+        JSON.stringify({ error: "Serviço não configurado" }),
         { status: 503, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
 
-    const validation = await validateBody(req, ElevenLabsTokenBodySchema, buildCorsHeaders(req), { endpoint: 'elevenlabs-conversation-token' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const body = validation.data!;
+    const body = await req.json();
     const { agentId, useDefaultAgent } = body;
 
     // Allow either explicit agentId or useDefaultAgent flag
@@ -57,22 +52,21 @@ serve(async (req) => {
     if (!resolvedAgentId || typeof resolvedAgentId !== 'string') {
       console.error("No agent ID provided and no default configured");
       return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: "Agent ID não configurado. Configure ELEVENLABS_AGENT_ID ou forneça um agentId." }),
+        JSON.stringify({ error: "Agent ID não configurado. Configure ELEVENLABS_AGENT_ID ou forneça um agentId." }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
-    const response = await fetchComPrazo(
+    const response = await fetch(
       `https://api.elevenlabs.io/v1/convai/conversation/get-signed-url?agent_id=${encodeURIComponent(resolvedAgentId)}`,
       {
         headers: { "xi-api-key": ELEVENLABS_API_KEY },
-      },
-      8_000,
+      }
     );
 
     if (!response.ok) {
       console.error("ElevenLabs API error:", response.status);
       return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: "Erro no serviço de voz" }),
+        JSON.stringify({ error: "Erro no serviço de voz" }),
         { status: response.status, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -86,7 +80,7 @@ serve(async (req) => {
   } catch (error) {
     console.error("Error in elevenlabs-conversation-token:", error);
     return new Response(
-      JSON.stringify({ code: "INTERNAL_ERROR", error: "Erro interno" }),
+      JSON.stringify({ error: "Erro interno" }),
       { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
   }
