@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "925b3d8b5b259202c032b81ed571bafa05d1c597",
+  "sha": "5936048f787ad3b4fafb386337fbb85b8e3ff745",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-11-30 14:15 UTC",
+  "generated_at": "2026-12-01 12:26 UTC",
   "files_total": 1939,
   "code_files": 1725,
   "code_lines": 211124
@@ -128341,10 +128341,20 @@
   }
  },
  "git": {
-  "sha": "925b3d8b5b259202c032b81ed571bafa05d1c597",
+  "sha": "5936048f787ad3b4fafb386337fbb85b8e3ff745",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5936048",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#493)",
+    "files": [
+     "bun.lock",
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "925b3d8",
     "date": "2026-11-30",
@@ -128862,21 +128872,12 @@
      "src/lib/tracing.ts",
      "supabase/functions/_shared/errors.ts"
     ]
-   },
-   {
-    "sha": "3a4ef72",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: fecha a etapa 254 pela medicao (paginacao ja resolve) (#454)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    20
    ],
    [
     ".env.example",

@@ -1,4 +1,4 @@
-# Graph Report - Hello_V3  (2026-11-30)
+# Graph Report - Hello_V3  (2026-12-01)
 
 ## Corpus Check
 - 1922 files · ~1,142,856 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `925b3d8b`
+- Built from commit: `5936048f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
