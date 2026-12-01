@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5936048f787ad3b4fafb386337fbb85b8e3ff745",
+  "commit": "c591ac2b24830ba15140c51d57afa658d6a41233",
   "branch": "main",
-  "data_commit": "2026-12-01T09:10:21-03:00",
+  "data_commit": "2026-12-01T09:51:28-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c591ac2",
+    "data": "2026-12-01",
+    "assunto": "test(e2e): lockout usa e-mail único por execução (#494)"
+   },
    {
     "sha": "5936048",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "77ed28c",
     "data": "2026-11-29",
     "assunto": "fix: recarregar a página quando o chunk some depois de um deploy (etapa 274) (#469)"
-   },
-   {
-    "sha": "f428fb9",
-    "data": "2026-11-28",
-    "assunto": "fix: confirmacao nomeando o alvo antes de excluir (etapa 278) (#468)"
    }
   ],
-  "arquivos_mudados_7d": 650,
+  "arquivos_mudados_7d": 641,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1893,
   "arquivos_codigo": 1386,
-  "linhas_codigo": 185496,
+  "linhas_codigo": 185501,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -448,7 +448,7 @@
   },
   "tests/e2e": {
    "arquivos": 16,
-   "linhas": 1388
+   "linhas": 1393
   },
   "vite.config.ts": {
    "arquivos": 1,

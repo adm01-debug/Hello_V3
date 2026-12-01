@@ -3916,7 +3916,7 @@
   {
    "arquivo": "tests/e2e/legado/security-lockout.spec.ts",
    "tipo": "e2e",
-   "linhas": 17,
+   "linhas": 22,
    "testa": [],
    "casos": 1
   },
