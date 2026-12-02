@@ -6,7 +6,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 66.6 MB |
+| tamanho | 66.7 MB |
 | schema public | 32.3 MB |
 
 
@@ -17,7 +17,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.performance_metrics | ~45.5k | 18.8 MB | 14.3 MB | 4.4 MB | 0 | ~60 | ~30 | 2026-12-01 |
 | public.rate_limit_logs | ~9.1k | 2.9 MB | 1.3 MB | 1.5 MB | ~160 | ~30 | ~18.8k | 2026-11-26 |
 | public.audit_logs | ~340 | 584.0 KB | 280.0 KB | 264.0 KB | ~40 | ~660 | ~4.4k | 2026-11-29 |
-| public.notifications | ~260 | 424.0 KB | 224.0 KB | 160.0 KB | ~60 | ~9k | ~4.8k | 2026-11-29 |
+| public.notifications | ~260 | 432.0 KB | 232.0 KB | 160.0 KB | ~60 | ~9k | ~4.8k | 2026-11-29 |
 | public.call_sessions | ~100 | 344.0 KB | 16.0 KB | 288.0 KB | ~30 | ~7.1k | ~36.7k | 2026-11-29 |
 | public.call_control_audit_logs | ~100 | 312.0 KB | 176.0 KB | 96.0 KB | ~30 | ~20 | 1 | 2026-11-29 |
 | public.contacts | ~100 | 264.0 KB | 24.0 KB | 200.0 KB | ~30 | ~21.8k | ~1.5k | 2026-11-29 |
@@ -65,7 +65,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.webhook_inbox | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~50 | 6 | ~100 |  |
 | public.agent_badges | 0 | 72.0 KB | 8.0 KB | 64.0 KB | 9 | ~30 | ~310 |  |
 | public.call_queues | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~20 | 0 |  |
-| public.crm_sync_queue | 0 | 72.0 KB | 0 B | 48.0 KB | 0 | ~2.5k | ~600 | 2026-11-30 |
+| public.crm_sync_queue | 0 | 72.0 KB | 0 B | 48.0 KB | 0 | ~2.6k | ~600 | 2026-11-30 |
 | public.meeting_summaries | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~90 | ~1.2k |  |
 | public.bot_conversations | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~20 | 1 |  |
 | public.cadence_step_runs | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~70 | ~20 | 2026-11-29 |
@@ -74,7 +74,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.call_recordings | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~60 | ~60 |  |
 | public.calling_hours_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~40 | ~220 | ~13k |  |
 | public.churn_risk_signals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~30 | ~2.2k |  |
-| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~50 | ~5.5k | ~10.3k | 2026-11-28 |
+| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~50 | ~5.6k | ~10.3k | 2026-11-28 |
 | public.geo_settings | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~30 | ~180 | ~20 | 2026-11-29 |
 | public.schema_migrations | ~50 | 64.0 KB | 16.0 KB | 16.0 KB | 0 | ~260 | ~160 |  |
 | public.scorecard_responses | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~20 | 4 |  |
@@ -217,7 +217,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~380 | ~2.2M | 5782.45 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
+| postgres | ~380 | ~2.2M | 5783.98 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
 | authenticator | ~660 | ~513.1k | 782.09 | `SELECT name FROM pg_timezone_names` |
 | postgres | 2 | ~264.9k | 132452.35 | `SELECT count(*) FROM information_schema.column_privileges cp WHERE grantee NOT IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) AND NOT EXISTS (SELECT $16 FROM information_schema.role_table_grants g WHERE g.table_` |
 | postgres | 2 | ~263k | 131503.84 | `SELECT table_schema, table_name, column_name, grantee, privilege_type FROM information_schema.column_privileges cp WHERE grantee NOT IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) AND NOT EXISTS (SELECT $16 FROM` |
@@ -225,13 +225,13 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | authenticated | ~49.1k | ~201k | 4.09 | `WITH pgrst_source AS (INSERT INTO "public"."performance_metrics"("metric_name", "metric_value", "navigation_type", "rating", "url", "user_agent", "user_id") SELECT "pgrst_body"."metric_name", "pgrst_body"."metric_value",` |
 | authenticated | ~9.9k | ~165.3k | 16.68 | `WITH pgrst_source AS ( SELECT "public"."contacts".* FROM "public"."contacts" ORDER BY "public"."contacts"."updated_at" DESC , "public"."contacts"."id" DESC LIMIT $1 OFFSET $2 ) , pgrst_source_count AS (SELECT $3 FROM "pu` |
 | authenticator | ~660 | ~149.7k | 227.86 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
-| postgres | ~9.4k | ~131.9k | 14.06 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
+| postgres | ~9.5k | ~133.3k | 14.03 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
 | postgres | 1 | ~117.3k | 117288.34 | `SELECT table_schema, table_name, column_name, grantee, privilege_type FROM information_schema.column_privileges cp WHERE grantee NOT IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) AND table_schema NOT IN ($16,$1` |
-| postgres | ~380 | ~102k | 266.37 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| postgres | ~140 | ~95k | 664.13 | `SELECT public.check_cron_health()` |
+| postgres | ~380 | ~102.6k | 266.51 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~140 | ~96.9k | 668.60 | `SELECT public.check_cron_health()` |
 | postgres | ~5.7k | ~88.6k | 15.49 | `SELECT net.http_post( url := $1, headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
-| postgres | ~380 | ~88k | 229.70 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| postgres | ~380 | ~72.3k | 188.72 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~380 | ~88.6k | 230.11 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| postgres | ~380 | ~73.5k | 190.91 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
 
 
 ## Conexões
