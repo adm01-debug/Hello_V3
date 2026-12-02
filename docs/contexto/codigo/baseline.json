@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c591ac2b24830ba15140c51d57afa658d6a41233",
+  "commit": "20696ea1bce53b0c42510ca8574e5e8af568983a",
   "branch": "main",
-  "data_commit": "2026-12-01T09:51:28-03:00",
+  "data_commit": "2026-12-02T18:11:22-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "20696ea",
+    "data": "2026-12-02",
+    "assunto": "ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)"
+   },
    {
     "sha": "c591ac2",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "7f992f2",
     "data": "2026-11-29",
     "assunto": "docs: levantar o que as páginas de marketing prometem e o sistema não faz (#470)"
-   },
-   {
-    "sha": "77ed28c",
-    "data": "2026-11-29",
-    "assunto": "fix: recarregar a página quando o chunk some depois de um deploy (etapa 274) (#469)"
    }
   ],
-  "arquivos_mudados_7d": 641,
+  "arquivos_mudados_7d": 473,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -246,16 +246,16 @@
     "mudancas": 9
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useAgentRanking.ts",

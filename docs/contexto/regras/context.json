@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c591ac2b24830ba15140c51d57afa658d6a41233",
+  "sha": "20696ea1bce53b0c42510ca8574e5e8af568983a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-01 13:18 UTC",
+  "generated_at": "2026-12-02 21:12 UTC",
   "files_total": 1939,
   "code_files": 1725,
   "code_lines": 211129
@@ -128341,10 +128341,19 @@
   }
  },
  "git": {
-  "sha": "c591ac2b24830ba15140c51d57afa658d6a41233",
+  "sha": "20696ea1bce53b0c42510ca8574e5e8af568983a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "20696ea",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "c591ac2",
     "date": "2026-12-01",
@@ -128860,26 +128869,20 @@
      "supabase/functions/webhook-handler/index.ts",
      "supabase/functions/whatsapp-rewrite/index.ts"
     ]
-   },
-   {
-    "sha": "57f9960",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: remove do .env.example as variaveis de uma stack que nao existe (etapa 291) (#457)",
-    "files": [
-     ".env.example",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    19
+   ],
+   [
+    ".github/workflows/ci.yml",
+    3
    ],
    [
     ".env.example",
-    4
+    3
    ],
    [
     "supabase/functions/voip-anomaly-remediation/index.ts",
@@ -128935,10 +128938,6 @@
    ],
    [
     "supabase/functions/voip-trunks-manage/index.ts",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
     2
    ],
    [

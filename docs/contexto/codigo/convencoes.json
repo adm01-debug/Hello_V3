@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)",
    "test(e2e): lockout usa e-mail único por execução (#494)",
    "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#493)",
    "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#492)",
-   "feat: webhook-handler processa o evento que valida (etapa 226) (#460)",
-   "fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)"
+   "feat: webhook-handler processa o evento que valida (etapa 226) (#460)"
   ]
  },
  "pr_template": null,
