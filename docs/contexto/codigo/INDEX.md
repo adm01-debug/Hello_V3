@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `20696ea1bce53b0c42510ca8574e5e8af568983a` (2026-12-02T18:11:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `430c3ad11c8e4a98a5a2606668ae38e6da02f35e` (2026-12-03T12:20:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1353), SQL (338), Markdown (128), JavaScript (29), JSON (17), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1353), SQL (339), Markdown (128), JavaScript (29), JSON (17), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1893 |
+| arquivos_total | 1894 |
 | arquivos_codigo | 1386 |
 | linhas_codigo | 185501 |
 | rotas | 108 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 174 |
 | migrations | 286 |
 | cron_jobs | 17 |
-| testes | 483 |
+| testes | 484 |
 | workflows | 6 |
 | scripts | 34 |
 | docs_md | 128 |
@@ -379,27 +379,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10844 nós · 28541 arestas · 892 comunidades · grafo do commit `20696ea1`
+- 10845 nós · 28541 arestas · 893 comunidades · grafo do commit `430c3ad1`
 - comunidades maiores: lucide-react (347), vitest (197), react (196), client.ts (195), cn (191), usePageTitle.ts (154), protectedRoutes.tsx (144), usePageTitle (141), buildCorsHeaders (138), CallDetailDialog.tsx (122), @tanstack/react-query (114), validator.ts (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (216)
+- docs/qa/05-PROGRESSO.md (217)
 - package-lock.json (23)
-- src/hooks/useMultiChannelCall.ts (13)
 - docs/agentes/banco.md (12)
-- src/components/calls/UnifiedSoftphone.tsx (11)
+- .github/workflows/migrations.yml (11)
+- src/hooks/useMultiChannelCall.ts (11)
 - src/integrations/supabase/types.ts (11)
-- .github/workflows/migrations.yml (10)
 - package.json (10)
+- src/components/calls/UnifiedSoftphone.tsx (10)
 - docs/agentes/mapa-repo.md (9)
 - docs/qa/03-ACHADOS.md (9)
 - src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (9)
 - src/hooks/usePredictiveDialer.ts (9)
 - .github/workflows/ci.yml (8)
-- src/components/calls/ActiveCallBar.tsx (8)
 - supabase/functions/chatbot-respond/index.ts (8)
+- src/components/calls/ActiveCallBar.tsx (7)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -441,6 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `430c3ad` test: sonda de concorrencia real do claim do discador (etapa 224) (#456)
+- 2026-12-03 `38e7ded` infra: documentar a protecao da main (etapa 042) (#429)
 - 2026-12-02 `20696ea` ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)
 - 2026-12-01 `c591ac2` test(e2e): lockout usa e-mail único por execução (#494)
 - 2026-12-01 `5936048` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#493)
@@ -454,8 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `b04143e` feat: respeitar o max_concurrent_calls do agente (etapa 118) (#452)
 - 2026-11-29 `fb3c59b` feat: vigia das filas internas reaproveitando o cron horario (etapa 232) (#458)
 - 2026-11-29 `41a0ed0` docs: registrar as etapas 290 e 292 como cumpridas, com a evidencia de cada achado (#479)
-- 2026-11-29 `dc2e5dc` chore: separa os scripts de diagnostico e remove os destrutivos orfaos (#481)
-- 2026-11-29 `bf9ba90` test: resgata os 29 testes E2E orfaos que nunca rodavam (etapa 285) (#482)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

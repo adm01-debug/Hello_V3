@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "20696ea1bce53b0c42510ca8574e5e8af568983a",
+  "commit": "430c3ad11c8e4a98a5a2606668ae38e6da02f35e",
   "branch": "main",
-  "data_commit": "2026-12-02T18:11:22-03:00",
+  "data_commit": "2026-12-03T12:20:34-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "430c3ad",
+    "data": "2026-12-03",
+    "assunto": "test: sonda de concorrencia real do claim do discador (etapa 224) (#456)"
+   },
+   {
+    "sha": "38e7ded",
+    "data": "2026-12-03",
+    "assunto": "infra: documentar a protecao da main (etapa 042) (#429)"
+   },
    {
     "sha": "20696ea",
     "data": "2026-12-02",
@@ -121,27 +131,17 @@
     "sha": "a09baeb",
     "data": "2026-11-29",
     "assunto": "chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)"
-   },
-   {
-    "sha": "022cbf0",
-    "data": "2026-11-29",
-    "assunto": "fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)"
-   },
-   {
-    "sha": "7f992f2",
-    "data": "2026-11-29",
-    "assunto": "docs: levantar o que as páginas de marketing prometem e o sistema não faz (#470)"
    }
   ],
-  "arquivos_mudados_7d": 473,
+  "arquivos_mudados_7d": 377,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 295
+    "mudancas": 294
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 216
+    "mudancas": 217
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 86
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -164,11 +164,11 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 34
+    "pasta": "src/components/compliance",
+    "mudancas": 33
    },
    {
-    "pasta": "src/components/compliance",
+    "pasta": "src/pages/__tests__",
     "mudancas": 33
    },
    {
@@ -199,22 +199,22 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 216
+    "mudancas": 217
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 23
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 11
    },
    {
@@ -222,11 +222,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 10
    },
    {
@@ -250,19 +250,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useAgentRanking.ts",
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/PhoneDialer.tsx",
+    "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/hooks/useCadences.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1893,
+  "arquivos_total": 1894,
   "arquivos_codigo": 1386,
   "linhas_codigo": 185501,
   "rotas": 108,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 286,
   "cron_jobs": 17,
-  "testes": 483,
+  "testes": 484,
   "workflows": 6,
   "scripts": 34,
   "docs_md": 128

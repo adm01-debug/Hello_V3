@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "20696ea1bce53b0c42510ca8574e5e8af568983a",
+  "sha": "430c3ad11c8e4a98a5a2606668ae38e6da02f35e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-02 21:12 UTC",
-  "files_total": 1939,
-  "code_files": 1725,
-  "code_lines": 211129
+  "generated_at": "2026-12-03 15:21 UTC",
+  "files_total": 1940,
+  "code_files": 1726,
+  "code_lines": 211268
  },
  "version": "1.3.2",
- "facts_hash": "ca2c9a5d28bee51e",
+ "facts_hash": "fdb955fa3ed4b08c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 695,
    ".ts": 658,
-   ".sql": 338,
+   ".sql": 339,
    ".mjs": 27,
    ".py": 5,
    ".js": 2
@@ -27119,6 +27119,7 @@
    "supabase/tests/etapa_124_estados_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
    "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
@@ -36815,8 +36816,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 50,
-   "lines": 6737,
+   "files": 51,
+   "lines": 6876,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36839,6 +36840,7 @@
     "supabase/tests/etapa_124_estados_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
@@ -127873,6 +127875,14 @@
    "lines": 22,
    "is_test": true
   },
+  "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql": {
+   "path": "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+   "lines": 139,
+   "is_test": true,
+   "temporal": [
+    "select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'"
+   ]
+  },
   "supabase/tests/etapa_226_webhook_inbox_rls_test.sql": {
    "path": "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
    "lines": 112,
@@ -128341,10 +128351,28 @@
   }
  },
  "git": {
-  "sha": "20696ea1bce53b0c42510ca8574e5e8af568983a",
+  "sha": "430c3ad11c8e4a98a5a2606668ae38e6da02f35e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "430c3ad",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "test: sonda de concorrencia real do claim do discador (etapa 224) (#456)",
+    "files": [
+     ".github/workflows/migrations.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "38e7ded",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "infra: documentar a protecao da main (etapa 042) (#429)",
+    "files": []
+   },
    {
     "sha": "20696ea",
     "date": "2026-12-02",
@@ -128759,122 +128787,12 @@
      "src/lib/__tests__/blfLabels.test.ts",
      "src/lib/blf.ts"
     ]
-   },
-   {
-    "sha": "6f524ff",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: tela de acesso negado que diz o que fazer (etapa 279) (#464)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/components/ui/__tests__/button.test.tsx",
-     "src/components/ui/button.tsx",
-     "src/lib/__tests__/labels.test.ts",
-     "src/lib/labels.ts",
-     "src/pages/Unauthorized.tsx",
-     "src/pages/__tests__/Unauthorized.test.tsx"
-    ]
-   },
-   {
-    "sha": "05fd631",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: contrato de erro unico nas edges (etapa 213) (#461)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/banco.md",
-     "docs/agentes/github-ci.md",
-     "docs/agentes/mapa-repo.md",
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-ONDA5-FECHAMENTO.md",
-     "src/hooks/useLDAPSync.ts",
-     "src/lib/__tests__/edgeError.test.ts",
-     "src/lib/edgeError.ts",
-     "supabase/functions/analyze-contact-profile/index.ts",
-     "supabase/functions/analyze-live-utterance/index.ts",
-     "supabase/functions/analyze-sentiment/index.ts",
-     "supabase/functions/analyze-talk-ratio/index.ts",
-     "supabase/functions/approve-password-reset/index.ts",
-     "supabase/functions/bitrix-api/index.ts",
-     "supabase/functions/chat-widget-session/index.ts",
-     "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/check-alerts/index.ts",
-     "supabase/functions/check-contact-alerts/index.ts",
-     "supabase/functions/check-goals/index.ts",
-     "supabase/functions/check-hold-alerts/index.ts",
-     "supabase/functions/check-queue-metrics/index.ts",
-     "supabase/functions/cleanup-lock-conflicts/index.ts",
-     "supabase/functions/compute-account-health/index.ts",
-     "supabase/functions/compute-adherence/index.ts",
-     "supabase/functions/database-backup/index.ts",
-     "supabase/functions/database-cleanup/index.ts",
-     "supabase/functions/detect-churn-risk/index.ts",
-     "supabase/functions/detect-key-moments/index.ts",
-     "supabase/functions/dialer-pacing-tick/index.ts",
-     "supabase/functions/elevenlabs-conversation-token/index.ts",
-     "supabase/functions/email-inbound/index.ts",
-     "supabase/functions/enforce-sla/index.ts",
-     "supabase/functions/enroll-voice/index.ts",
-     "supabase/functions/export-data-lake/index.ts",
-     "supabase/functions/extract-crm-fields/index.ts",
-     "supabase/functions/forecast-call-volume/index.ts",
-     "supabase/functions/fuzz-test-runner/index.ts",
-     "supabase/functions/generate-coaching/index.ts",
-     "supabase/functions/generate-meeting-summary/index.ts",
-     "supabase/functions/generate-summary/index.ts",
-     "supabase/functions/global-load-test/index.ts",
-     "supabase/functions/login-attempt/index.ts",
-     "supabase/functions/ocr-virtual-fax/index.ts",
-     "supabase/functions/process-digest/index.ts",
-     "supabase/functions/realtime-analysis/index.ts",
-     "supabase/functions/record-consent/index.ts",
-     "supabase/functions/redact-sensitive-audio/index.ts",
-     "supabase/functions/request-password-reset/index.ts",
-     "supabase/functions/search-calls/index.ts",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/functions/send-survey/index.ts",
-     "supabase/functions/sip-config/index.ts",
-     "supabase/functions/suggest-shift-swaps/index.ts",
-     "supabase/functions/sync-crm-queue/index.ts",
-     "supabase/functions/teams-fetch-recordings/index.ts",
-     "supabase/functions/transcribe-recording/index.ts",
-     "supabase/functions/translate-summary/index.ts",
-     "supabase/functions/translate-utterance/index.ts",
-     "supabase/functions/validate-geo/index.ts",
-     "supabase/functions/validate-ip/index.ts",
-     "supabase/functions/verify-voice/index.ts",
-     "supabase/functions/voice-command/index.ts",
-     "supabase/functions/voice-transcribe/index.ts",
-     "supabase/functions/voip-anomaly-detector/index.ts",
-     "supabase/functions/voip-anomaly-remediation/index.ts",
-     "supabase/functions/voip-capacity-forecast/index.ts",
-     "supabase/functions/voip-capacity-recommendations/index.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-     "supabase/functions/voip-executive-narrative/index.ts",
-     "supabase/functions/voip-executive-summary/index.ts",
-     "supabase/functions/voip-failover-notifier/index.ts",
-     "supabase/functions/voip-load-test/index.ts",
-     "supabase/functions/voip-quality-alerts-summary/index.ts",
-     "supabase/functions/voip-quality-forecast/index.ts",
-     "supabase/functions/voip-quality-heatmap/index.ts",
-     "supabase/functions/voip-recommendation-history/index.ts",
-     "supabase/functions/voip-recommendation-insights/index.ts",
-     "supabase/functions/voip-recommendation-simulate/index.ts",
-     "supabase/functions/voip-recommendations/index.ts",
-     "supabase/functions/voip-sla-report/index.ts",
-     "supabase/functions/voip-trunks-healthcheck/index.ts",
-     "supabase/functions/voip-trunks-manage/index.ts",
-     "supabase/functions/wavoip-call/index.ts",
-     "supabase/functions/webhook-handler/index.ts",
-     "supabase/functions/whatsapp-rewrite/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    18
    ],
    [
     ".github/workflows/ci.yml",
@@ -128885,35 +128803,7 @@
     3
    ],
    [
-    "supabase/functions/voip-anomaly-remediation/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/voip-executive-narrative/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/voip-recommendation-insights/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/analyze-live-utterance/index.ts",
-    3
-   ],
-   [
     "tests/e2e/legado/security-lockout.spec.ts",
-    2
-   ],
-   [
-    "AGENTS.md",
-    2
-   ],
-   [
-    "supabase/functions/webhook-handler/index.ts",
     2
    ],
    [
@@ -128921,36 +128811,64 @@
     2
    ],
    [
-    "supabase/functions/voip-failover-notifier/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/voip-trunks-healthcheck/index.ts",
-    2
-   ],
-   [
     "src/hooks/useSipCall.ts",
     2
    ],
    [
-    "supabase/functions/sip-config/index.ts",
+    "supabase/functions/voip-anomaly-remediation/index.ts",
     2
    ],
    [
-    "supabase/functions/voip-trunks-manage/index.ts",
+    "supabase/functions/voip-diagnostic-voice-qa/index.ts",
     2
    ],
    [
-    "supabase/functions/analyze-contact-profile/index.ts",
+    "supabase/functions/voip-executive-narrative/index.ts",
     2
    ],
    [
-    "supabase/functions/analyze-sentiment/index.ts",
+    "supabase/functions/voip-recommendation-insights/index.ts",
     2
    ],
    [
-    "supabase/functions/analyze-talk-ratio/index.ts",
+    "supabase/functions/analyze-live-utterance/index.ts",
     2
+   ],
+   [
+    ".github/workflows/migrations.yml",
+    1
+   ],
+   [
+    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+    1
+   ],
+   [
+    "bun.lock",
+    1
+   ],
+   [
+    "package-lock.json",
+    1
+   ],
+   [
+    "AGENTS.md",
+    1
+   ],
+   [
+    "supabase/config.toml",
+    1
+   ],
+   [
+    "supabase/functions/webhook-handler/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261129240000_webhook_inbox.sql",
+    1
+   ],
+   [
+    "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
+    1
    ]
   ]
  }
