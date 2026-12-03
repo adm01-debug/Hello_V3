@@ -29,18 +29,24 @@ for (const arquivo of arquivos) {
   if (!porTimestamp.has(ts)) porTimestamp.set(ts, []);
   porTimestamp.get(ts).push(arquivo);
 
-  const data = new Date(
-    Number(ts.slice(0, 4)),
-    Number(ts.slice(4, 6)) - 1,
-    Number(ts.slice(6, 8)),
-    Number(ts.slice(8, 10)),
-    Number(ts.slice(10, 12)),
-    Number(ts.slice(12, 14)),
-  );
-  if (Number.isNaN(data.getTime())) {
-    erros.push(`timestamp invalido: ${arquivo}`);
+  const ano = Number(ts.slice(0, 4));
+  const mes = Number(ts.slice(4, 6));
+  const dia = Number(ts.slice(6, 8));
+  const hora = Number(ts.slice(8, 10));
+  const min = Number(ts.slice(10, 12));
+  const seg = Number(ts.slice(12, 14));
+  const data = new Date(Date.UTC(ano, mes - 1, dia, hora, min, seg));
+  // Hora >= 24 e convencao deste repo (25 migrations usam 24:00 ate 37:00 para
+  // sequenciar dentro do mesmo dia); o aplicador ordena pelo nome, nao pela data.
+  const ehConvencaoSequencial = hora >= 24 && min === 0 && seg === 0;
+  const dataBase = new Date(Date.UTC(ano, mes - 1, dia));
+  const dataExiste =
+    dataBase.getUTCFullYear() === ano && dataBase.getUTCMonth() === mes - 1 && dataBase.getUTCDate() === dia;
+  const relogioValido = ehConvencaoSequencial || (hora < 24 && min < 60 && seg < 60);
+  if (!dataExiste || !relogioValido) {
+    erros.push(`timestamp invalido (nao e uma data real): ${arquivo}`);
   } else if (data.getTime() > agora.getTime() + 86_400_000) {
-    erros.push(`timestamp no futuro (${ts}): ${arquivo}`);
+    erros.push(`timestamp no futuro — o CLI aplica fora de ordem (${ts}): ${arquivo}`);
   }
 }
 
