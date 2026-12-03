@@ -4,6 +4,7 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import { useDeviceDetection } from '@/hooks/useDeviceDetection';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { fetchGeoInfo } from '@/lib/geo';
 
 const SESSION_DURATION_HOURS = 24;
 const REFRESH_THRESHOLD_MINUTES = 30;
@@ -55,17 +56,14 @@ export function useSessionManager() {
     if (!user || !session) return null;
 
     try {
-      // Get IP and location
-      let ipInfo = { ip: 'unknown', city: '', country: '', countryCode: '' };
-      try {
-        const response = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(5000) });
-        if (response.ok) {
-          const data = await response.json();
-          ipInfo = { ip: data.ip || 'unknown', city: data.city || '', country: data.country_name || '', countryCode: data.country_code || '' };
-        }
-      } catch {
-        // Silently fail IP detection
-      }
+      // IP e localizacao pela edge (etapa 228), nunca por provedor externo no navegador
+      const geo = await fetchGeoInfo();
+      const ipInfo = {
+        ip: geo.ip || 'unknown',
+        city: geo.city || '',
+        country: geo.country || '',
+        countryCode: geo.countryCode || '',
+      };
 
       const expiresAt = new Date();
       expiresAt.setHours(expiresAt.getHours() + SESSION_DURATION_HOURS);
