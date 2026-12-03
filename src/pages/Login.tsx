@@ -18,6 +18,7 @@ import { lovable } from '@/integrations/lovable/index';
 import { motion } from 'framer-motion';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { logger } from '@/lib/logger';
+import { fetchGeoInfo } from '@/lib/geo';
 
 export default function Login() {
   usePageTitle('Login');
@@ -53,16 +54,13 @@ export default function Login() {
   }, [lockoutStatus?.locked, lockoutStatus?.remainingSeconds, email, checkLockout]);
 
   useEffect(() => {
-    const fetchIPInfo = async () => {
-      try {
-        const response = await fetch('https://ipapi.co/json/');
-        const data = await response.json();
-        if (data?.ip) setIpInfo({ ip: data.ip, country: data.country_name || 'Desconhecido', city: data.city || 'Desconhecido', countryCode: data.country_code || '' });
-        else { const fb = await fetch('https://api.ipify.org?format=json'); const fbd = await fb.json(); setIpInfo({ ip: fbd.ip, country: 'Desconhecido', city: 'Desconhecido', countryCode: '' }); }
-      } catch { setIpInfo({ ip: 'Não detectado', country: 'Desconhecido', city: 'Desconhecido', countryCode: '' }); }
-      finally { setIpLoading(false); }
-    };
-    fetchIPInfo();
+    // Etapa 228: o IP e o pais vem da edge `validate-geo` (o mesmo caminho que decide
+    // o bloqueio geografico). A consulta direta a um provedor externo mandava o IP de
+    // toda pessoa que abria o login para um terceiro e dependia da rede do usuario.
+    // Sem argumento: a edge usa o IP do proprio request (o mesmo que ela valida).
+    fetchGeoInfo()
+      .then((geo) => setIpInfo({ ip: geo.ip || 'Não detectado', country: geo.country || 'Desconhecido', city: geo.city || 'Desconhecido', countryCode: geo.countryCode || '' }))
+      .finally(() => setIpLoading(false));
   }, []);
 
   useEffect(() => {

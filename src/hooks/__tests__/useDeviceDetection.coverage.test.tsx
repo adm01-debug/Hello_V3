@@ -20,10 +20,7 @@ describe('useDeviceDetection', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     sessionsRes = { data: [], error: null };
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({
-      ok: true,
-      json: () => Promise.resolve({ ip: '1.2.3.4', country_name: 'BR', city: 'SP', country_code: 'BR' }),
-    } as unknown as Response)));
+    invoke.mockResolvedValue({ data: { ip: '1.2.3.4', country: 'BR', countryName: 'Brasil' }, error: null });
   });
 
   it('returns device info helpers', () => {
@@ -47,7 +44,9 @@ describe('useDeviceDetection', () => {
     sessionsRes = { data: [], error: null };
     const { result } = renderHook(() => useDeviceDetection());
     await act(async () => { await result.current.checkAndNotifyNewDevice('u1', 'e@x.com'); });
-    expect(invoke).not.toHaveBeenCalled();
+    // `validate-geo` e chamado para obter o IP (etapa 228); o aviso de novo
+    // dispositivo e que nao pode disparar.
+    expect(invoke).not.toHaveBeenCalledWith('notify-new-device', expect.anything());
   });
 
   it('handles supabase query error', async () => {
@@ -59,7 +58,7 @@ describe('useDeviceDetection', () => {
   });
 
   it('handles location fetch failure', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('net'))));
+    invoke.mockRejectedValueOnce(new Error('net'));
     const { result } = renderHook(() => useDeviceDetection());
     const loc = await result.current.getLocationInfo();
     expect(loc.ip).toBe('Unknown');
