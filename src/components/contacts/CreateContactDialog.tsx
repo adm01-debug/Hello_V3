@@ -26,13 +26,18 @@ import { useContacts, Contact, CreateContactInput } from '@/hooks/useContacts';
 import { contactInputSchema } from '@/lib/validation/contact-schema';
 
 // Schema do formulário: derivado do schema canônico, com `tags` como string CSV
-const contactSchema = contactInputSchema
+const formInputSchema = contactInputSchema
   .pick({ name: true, phone: true, email: true, company: true, position: true, notes: true })
   .extend({
     tags: z.string().max(400, 'Lista de tags muito longa').optional(),
   });
 
-type ContactFormData = z.infer<typeof contactSchema>;
+type ContactFormData = z.infer<typeof formInputSchema>;
+
+// O formulário guarda string vazia nos campos opcionais; o schema canônico as
+// transforma em `undefined` na saída, então o tipo de entrada precisa ser o
+// anterior à transformação para casar com o `defaultValues` e com `Control`.
+type ContactFormInput = z.input<typeof formInputSchema>;
 
 interface CreateContactDialogProps {
   open: boolean;
@@ -50,8 +55,8 @@ export function CreateContactDialog({
   const { createContact, updateContact } = useContacts();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const form = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
+  const form = useForm<ContactFormInput, unknown, ContactFormData>({
+    resolver: zodResolver(formInputSchema),
     defaultValues: {
       name: editContact?.name || '',
       phone: editContact?.phone || '',

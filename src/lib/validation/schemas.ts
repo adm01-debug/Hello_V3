@@ -52,8 +52,8 @@ export const contactSchema = z.object({
   tags: z.array(z.string()).nullable(),
   external_id: z.string().nullable(),
   source: z.string().nullable(),
-  preferences: z.record(z.unknown()).nullable(),
-  personality_insights: z.record(z.unknown()).nullable(),
+  preferences: z.record(z.string(), z.unknown()).nullable(),
+  personality_insights: z.record(z.string(), z.unknown()).nullable(),
   created_at: z.string(),
   updated_at: z.string(),
 });

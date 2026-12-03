@@ -17,14 +17,13 @@ export * from '@/lib/validation/contact-schema';
 export * from '@/lib/validation/voip-trunk';
 export * from '@/lib/validation/auth';
 
-import type { SafeParseReturnType } from 'zod';
 
 /**
  * Converte o resultado de um safeParse em Record<campo, mensagem>.
  * Compatível com forms controlados que exibem erros por campo nativo.
  */
-export function zodFormErrors<T>(
-  result: SafeParseReturnType<T, T>,
+export function zodFormErrors(
+  result: { success: true } | { success: false; error: { issues: Array<{ path: PropertyKey[]; message: string }> } },
 ): Record<string, string> {
   if (result.success) return {};
   const errs: Record<string, string> = {};
