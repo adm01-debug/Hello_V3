@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "430c3ad11c8e4a98a5a2606668ae38e6da02f35e",
+  "commit": "4bd41d9f1741eeb748d991eb99d8e3de9ecda4df",
   "branch": "main",
-  "data_commit": "2026-12-03T12:20:34-03:00",
+  "data_commit": "2026-12-03T12:21:53-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4bd41d9",
+    "data": "2026-12-03",
+    "assunto": "infra: supabase/setup-cli pinado por SHA em vez da tag movel v1 (#486)"
+   },
+   {
+    "sha": "5f90d93",
+    "data": "2026-12-03",
+    "assunto": "fix: gerador de rotas resolve componente importado por nome e inventario volta a zero problemas (#478)"
+   },
+   {
+    "sha": "f797f45",
+    "data": "2026-12-03",
+    "assunto": "fix: tema escuro legivel em 16 pontos e guard de cor (etapa 275) (#465)"
+   },
    {
     "sha": "430c3ad",
     "data": "2026-12-03",
@@ -116,24 +131,9 @@
     "sha": "7968b5a",
     "data": "2026-11-29",
     "assunto": "feat: .env.example documenta as 53 variaveis que o codigo le, com guard no CI (#477)"
-   },
-   {
-    "sha": "f21e844",
-    "data": "2026-11-29",
-    "assunto": "refactor: um unico validador de edge function e fim da coerceo crua (#476)"
-   },
-   {
-    "sha": "401f498",
-    "data": "2026-11-29",
-    "assunto": "docs: etapa 288 cumprida, com a evidencia de cada uma das 5 afirmacoes (#475)"
-   },
-   {
-    "sha": "a09baeb",
-    "data": "2026-11-29",
-    "assunto": "chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)"
    }
   ],
-  "arquivos_mudados_7d": 377,
+  "arquivos_mudados_7d": 396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 217
+    "mudancas": 215
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 84
+    "mudancas": 81
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 33
+    "mudancas": 35
    },
    {
     "pasta": "src/pages/__tests__",
@@ -184,22 +184,22 @@
     "mudancas": 28
    },
    {
+    "pasta": "src/components/executive",
+    "mudancas": 28
+   },
+   {
     "pasta": "src/components/network",
     "mudancas": 27
    },
    {
     "pasta": "src/components/contacts",
     "mudancas": 25
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 217
+    "mudancas": 215
    },
    {
     "arquivo": "package-lock.json",
@@ -214,10 +214,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
@@ -226,8 +222,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -235,6 +235,10 @@
    },
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
    },
    {
@@ -246,16 +250,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
-    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useAgentRanking.ts",
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1894,
-  "arquivos_codigo": 1386,
-  "linhas_codigo": 185501,
+  "arquivos_total": 1896,
+  "arquivos_codigo": 1388,
+  "linhas_codigo": 185657,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 174,
   "migrations": 286,
   "cron_jobs": 17,
-  "testes": 484,
+  "testes": 485,
   "workflows": 6,
-  "scripts": 34,
+  "scripts": 35,
   "docs_md": 128
  },
  "por_pasta": {
@@ -363,8 +363,8 @@
    "linhas": 104
   },
   "scripts/ci": {
-   "arquivos": 2,
-   "linhas": 236
+   "arquivos": 3,
+   "linhas": 286
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -383,8 +383,8 @@
    "linhas": 241
   },
   "scripts/inventario": {
-   "arquivos": 6,
-   "linhas": 1279
+   "arquivos": 7,
+   "linhas": 1385
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -563,7 +563,7 @@
  ],
  "qualidade": {
   "any": 15,
-  "console_log": 170,
+  "console_log": 171,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

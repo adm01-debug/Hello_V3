@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 34,
+ "total": 35,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -83,6 +83,17 @@
     "AGENTS_MD_BASE",
     "CLAUDE_MD_BASE"
    ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-dark-theme.mjs",
+   "descricao": "* Etapa 275 — o tema escuro nao pode esconder informacao.",
+   "linhas": 50,
+   "env": [],
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
@@ -372,7 +383,7 @@
   {
    "arquivo": "scripts/inventario/gerar-rotas.mjs",
    "descricao": "* Inventario das rotas do front -> inventario/estado/rotas.json (fonte de consulta dos agentes).",
-   "linhas": 332,
+   "linhas": 363,
    "env": [],
    "npm_scripts": [
     "inventario:rotas"

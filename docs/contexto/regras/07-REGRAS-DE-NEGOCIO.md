@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `430c3ad11c` · branch `main` · 2026-12-03 15:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bd41d9f17` · branch `main` · 2026-12-03 15:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2684,7 +2684,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3467 testes em 424 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3471 testes em 425 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2980,6 +2980,7 @@ _nenhum item encontrado_
 | `supabase/functions/webauthn-challenge/__tests__/index.test.ts` | 5 | webauthn-challenge: OPTIONS devolve preflight CORS vazio · webauthn-challenge: sem e-mail responde 400 · webauthn-challenge: e-mail vazio responde 400 · webauthn-challenge: payload invalido responde 400, nunca 500 … |
 | `tests/e2e/auth.spec.ts` | 5 | Authentication Flow · should redirect to login when not authenticated · should show login form elements · Dashboard and Critical Lists … |
 | `tests/e2e/legado/calls.spec.ts` | 5 | Fluxo de chamadas · /calls carrega o softphone unificado · /call-history carrega · /analytics carrega … |
+| `scripts/inventario/__tests__/gerar-rotas.test.mjs` | 4 | import nomeado simples e com apelido viram entrada no mapa · import default e namespace viram entrada no mapa · rota com componente importado por nome resolve o arquivo · so a pagina que nenhuma rota alcanca entra em paginas_orfas |
 | `src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` | 4 | AICallAnalysis — acoes de triagem (etapa 164) · marcar como resolvido persiste o estado e desabilita o botao · requer follow-up sem telefone nao cria retorno · requer follow-up cria o retorno agendado com os dados preenchidos |
 | `src/components/auth/__tests__/SessionExpiredDialog.test.tsx` | 4 | sessão expirada · mantém o formulário preenchido e reautentica sem sair da tela · mostra o erro de credencial e mantém o diálogo aberto · renova sozinho quando o refresh token ainda vale |
 | `src/components/call-history/__tests__/CallSessionsList.test.tsx` | 4 | CallSessionsList · avisa que a leitura falhou em vez de dizer que nao ha chamada · explica o vazio quando a leitura funcionou · com filtros aplicados, diz que o filtro esconde resultados e oferece limpar |
@@ -2987,8 +2988,7 @@ _nenhum item encontrado_
 | `src/components/calls/softphone/__tests__/ActiveCallDisplay.saidaAudio.test.tsx` | 4 | ActiveCallDisplay — saída de áudio da chamada · oferece a escolha de saída na chamada SIP e aplica o sink no áudio remoto · não mostra o seletor fora da chamada SIP · não mostra o seletor quando o navegador não suporta trocar a saída |
 | `src/components/calls/softphone/__tests__/DialpadTab.a11y.test.tsx` | 4 | DialpadTab - rótulo acessível no apagar (A-123) · expõe  · ConferenceSection - rótulo acessível ao remover participante (A-123) · identifica o participante que será removido |
 | `src/components/coaching/__tests__/CoachingAssignmentsPanel.rules.test.tsx` | 4 | CoachingAssignmentsPanel - regra do coaching automático (A-131) · explica a regra com os números que vieram da edge · mostra a contagem atual de cada agente que ficou de fora · sem regra conhecida, orienta a rodar a geração |
-| `src/components/compliance/dnc/__tests__/EditDNCDialog.test.tsx` | 4 | EditDNCDialog (etapa 175) · grava observacao e validade mantendo o motivo atual · validade em branco remove o prazo e observacao vazia vira nulo · explica que o autor da remocao e registrado automaticamente |
-| … +124 linhas — lista completa em `context.json` | | |
+| … +125 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

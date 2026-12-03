@@ -6,7 +6,7 @@
    "TypeScript (1353)",
    "SQL (339)",
    "Markdown (128)",
-   "JavaScript (29)",
+   "JavaScript (31)",
    "JSON (17)",
    "YAML (7)",
    "Python (5)",
@@ -139,6 +139,7 @@
     "scripts/check-audit-baseline.mjs",
     "scripts/check-bundle-budget.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-dark-theme.mjs",
     "scripts/ci/check-env-example.mjs",
     "scripts/codemod-safe-number.mjs",
     "scripts/guard-edge-numeric.mjs",
@@ -831,7 +832,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 30
+    "ocorrencias": 31
    },
    {
     "papel": "user",
