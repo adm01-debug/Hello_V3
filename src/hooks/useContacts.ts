@@ -171,7 +171,7 @@ export const useContacts = () => {
     const { contactInputSchema, mapContactError } = await import('@/lib/validation/contact-schema');
     const parsed = contactInputSchema.safeParse(input);
     if (!parsed.success) {
-      const first = parsed.error.errors[0];
+      const first = parsed.error.issues[0];
       const field = first?.path.join('.') || 'campo';
       toast.error('Dados inválidos', { description: `${field}: ${first?.message ?? 'inválido'}` });
       return null;
@@ -229,7 +229,7 @@ export const useContacts = () => {
     const { contactInputSchema, mapContactError } = await import('@/lib/validation/contact-schema');
     const parsed = contactInputSchema.partial().safeParse(rest);
     if (!parsed.success) {
-      const first = parsed.error.errors[0];
+      const first = parsed.error.issues[0];
       const field = first?.path.join('.') || 'campo';
       toast.error('Dados inválidos', { description: `${field}: ${first?.message ?? 'inválido'}` });
       return null;

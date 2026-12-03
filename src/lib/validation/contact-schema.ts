@@ -17,7 +17,7 @@ const optionalTrimmed = (max: number) =>
 
 export const contactInputSchema = z.object({
   name: z
-    .string({ required_error: 'Nome é obrigatório' })
+    .string({ error: 'Nome é obrigatório' })
     .trim()
     .min(1, 'Nome é obrigatório')
     .max(120, 'Nome deve ter no máximo 120 caracteres'),
