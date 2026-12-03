@@ -8130,6 +8130,7 @@ export type Database = {
         Returns: string
       }
       reset_public_index_stats: { Args: never; Returns: Json }
+      reorder_dialer_favorites: { Args: { p_changes: Json }; Returns: number }
       rollback_migration: {
         Args: { p_reason: string; p_version: string }
         Returns: boolean

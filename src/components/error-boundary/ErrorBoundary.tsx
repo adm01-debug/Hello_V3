@@ -46,7 +46,10 @@ export class ErrorBoundary extends Component<Props, State> {
       metadata: { section, componentStack: errorInfo.componentStack },
     });
     this.props.onError?.(error, errorInfo);
-    if (!this.props.compact) tentarRecarregarPorChunk();
+    // Só falha de chunk justifica recarregar: o arquivo com hash antigo não
+    // existe mais depois do deploy. Recarregar em erro comum escondia o defeito
+    // (a página voltava, quebrava de novo e o usuário não via a causa) — etapa 274.
+    if (!this.props.compact && ehFalhaDeChunk(error)) tentarRecarregarPorChunk();
   }
 
   handleRetry = () => this.setState({ hasError: false, error: null });
