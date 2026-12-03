@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 457,
+ "total": 458,
  "orfaos": 13,
  "nomes_duplicados": {
   "KpiCards": [
@@ -28,7 +28,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 139,
+   "linhas": 133,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -2189,12 +2189,12 @@
     "SectionBoundary"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 139,
    "dominio": "components/error-boundary",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -2823,7 +2823,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -2833,6 +2833,20 @@
    ],
    "export_default": null,
    "linhas": 26,
+   "dominio": "components/navigation",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/navigation/RouteSuspenseFallback.tsx",
+   "exports": [
+    "RouteSuspenseFallback"
+   ],
+   "export_default": null,
+   "linhas": 75,
    "dominio": "components/navigation",
    "hooks_locais": [],
    "tabelas": [],
@@ -4439,7 +4453,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {

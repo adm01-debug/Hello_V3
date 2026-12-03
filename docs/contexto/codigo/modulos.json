@@ -1297,7 +1297,7 @@
    "modulo": "components/error-boundary",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 166,
+   "linhas": 169,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1320,6 +1320,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/navigation",
     "pages"
    ],
    "depende_de_modulos": [
@@ -2143,7 +2144,8 @@
     "log_audit_event",
     "log_index_drop_copy",
     "match_kb_articles",
-    "record_trunk_usage"
+    "record_trunk_usage",
+    "reorder_dialer_favorites"
    ],
    "buckets": [
     "call-recordings",
@@ -2253,13 +2255,13 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 4,
-   "testes": 0,
-   "linhas": 113,
+   "arquivos": 5,
+   "testes": 1,
+   "linhas": 188,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 4,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -2270,7 +2272,9 @@
    "env": [],
    "flags": [],
    "papeis": [
-    "progressbar"
+    "alert",
+    "progressbar",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -2281,6 +2285,7 @@
     "components/layout"
    ],
    "depende_de_modulos": [
+    "components/error-boundary",
     "components/ui",
     "lib"
    ],
@@ -3610,7 +3615,7 @@
    "modulo": "hooks",
    "arquivos": 177,
    "testes": 0,
-   "linhas": 23265,
+   "linhas": 23271,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4273,7 +4278,8 @@
     "increment_weekly_stats",
     "log_audit_event",
     "match_kb_articles",
-    "record_trunk_usage"
+    "record_trunk_usage",
+    "reorder_dialer_favorites"
    ],
    "buckets": [
     "call-recordings",
@@ -4543,7 +4549,8 @@
      "increment_weekly_stats",
      "log_audit_event",
      "match_kb_articles",
-     "record_trunk_usage"
+     "record_trunk_usage",
+     "reorder_dialer_favorites"
     ]
    },
    "importado_por_outros_modulos": [
@@ -4844,7 +4851,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 8308,
+   "linhas": 8309,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5175,7 +5182,8 @@
     "increment_weekly_stats",
     "log_audit_event",
     "match_kb_articles",
-    "record_trunk_usage"
+    "record_trunk_usage",
+    "reorder_dialer_favorites"
    ],
    "buckets": [
     "call-recordings"
@@ -6494,7 +6502,8 @@
     "increment_weekly_stats",
     "log_audit_event",
     "match_kb_articles",
-    "record_trunk_usage"
+    "record_trunk_usage",
+    "reorder_dialer_favorites"
    ],
    "buckets": [
     "call-recordings"
@@ -7552,7 +7561,8 @@
     "log_audit_event",
     "log_index_drop_copy",
     "match_kb_articles",
-    "record_trunk_usage"
+    "record_trunk_usage",
+    "reorder_dialer_favorites"
    ],
    "buckets": [
     "call-recordings",

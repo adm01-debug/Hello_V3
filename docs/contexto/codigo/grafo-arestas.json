@@ -16,8 +16,8 @@
    "src/components/gamification/AchievementNotificationProvider.tsx",
    "src/components/layout/AppLayout.tsx",
    "src/components/layout/GlobalServices.tsx",
-   "src/components/navigation/NavigationProgressMarker.tsx",
-   "src/components/ui/skeleton-loader.tsx",
+   "src/components/navigation/NavigationProgress.tsx",
+   "src/components/navigation/RouteSuspenseFallback.tsx",
    "src/components/ui/sonner.tsx",
    "src/components/ui/toaster.tsx",
    "src/components/ui/tooltip.tsx",
@@ -1407,6 +1407,12 @@
   ],
   "src/components/navigation/NavigationProgressMarker.tsx": [
    "src/lib/navigation-progress-store.ts"
+  ],
+  "src/components/navigation/RouteSuspenseFallback.tsx": [
+   "src/components/error-boundary/ErrorBoundary.tsx",
+   "src/components/navigation/NavigationProgressMarker.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton-loader.tsx"
   ],
   "src/components/network/AgentQualityRanking.tsx": [
    "src/components/ui/badge.tsx",

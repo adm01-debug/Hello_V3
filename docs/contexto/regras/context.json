@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dcac66ea2f9e3e4ba85b1deeb5cbd86fefdd125f",
+  "sha": "62eb68276f21b284b087839caaf16264a3fd5227",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-03 21:03 UTC",
-  "files_total": 1942,
-  "code_files": 1731,
-  "code_lines": 211571
+  "generated_at": "2026-12-03 23:58 UTC",
+  "files_total": 1945,
+  "code_files": 1734,
+  "code_lines": 211829
  },
  "version": "1.3.2",
- "facts_hash": "be9cf087aaba85f5",
+ "facts_hash": "34a577f65fdb0fb3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -176,9 +176,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 695,
+   ".tsx": 697,
    ".ts": 658,
-   ".sql": 339,
+   ".sql": 340,
    ".mjs": 32,
    ".py": 5,
    ".js": 2
@@ -23257,6 +23257,26 @@
      "webhook_inbox"
     ]
    },
+   "reorder_dialer_favorites": {
+    "args": "p_changes jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_user_id uuid := auth.uid(); v_total integer := 0; v_updated integer := 0; v_item jsonb; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_changes IS NULL OR jsonb_typeof(p_changes) <> 'array' THEN RAISE EXCEPTION 'p_changes precisa ser um array JSON' USING ERRCODE = '22023'; END IF; v_total := jsonb_array_length(p_changes); IF v_total = 0 THEN RETURN 0; END IF; IF v_total > 50 THEN RAISE EXCEPTION 'reordenação limitada a 50 itens' USING ERRCODE = '22023'; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(p_changes) LOOP IF jsonb_typeof(v_item -> 'position') <> 'number' OR (v_item ->> 'position')::int < 0 THEN RAISE EXCE …",
+    "raises": [
+     "not authenticated",
+     "p_changes precisa ser um array JSON",
+     "reordenação limitada a 50 itens",
+     "position inválida",
+     "favorito % não pertence ao usuário"
+    ],
+    "tables": [
+     "dialer_favorites",
+     "jsonb_array_elements"
+    ]
+   },
    "graphql": {
     "args": "",
     "returns": "?",
@@ -27114,6 +27134,7 @@
    "supabase/migrations/20261129200000_agents_max_concurrent_calls.sql",
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
    "supabase/migrations/20261129240000_webhook_inbox.sql",
+   "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
@@ -29849,6 +29870,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reorder_dialer_favorites",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reorder_dialer_favorites",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
    }
   ],
   "raises": [
@@ -30061,6 +30098,31 @@
     "function": "purge_webhook_inbox",
     "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "p_changes precisa ser um array JSON",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "reordenação limitada a 50 itens",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "position inválida",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "favorito % não pertence ao usuário",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
    }
   ],
   "seed": [
@@ -31029,7 +31091,8 @@
      "check_dnc",
      "get_call_history_with_summaries",
      "log_audit_event",
-     "record_trunk_usage"
+     "record_trunk_usage",
+     "reorder_dialer_favorites"
     ],
     "deps_count": 78
    },
@@ -34163,6 +34226,13 @@
     "file": "scripts/ai-context/cenarios.mjs"
    },
    {
+    "path": "/*",
+    "component": "AchievementNotificationProvider",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "/a",
     "component": "A",
     "guard": "",
@@ -34290,6 +34360,13 @@
    },
    {
     "path": "path",
+    "component": "RouteSuspenseFallback",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "path",
     "component": "ErrorBoundary",
     "guard": "ProtectedRoute",
     "roles": [],
@@ -34350,7 +34427,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 394,
+  "components_count": 396,
   "hooks": [
    {
     "name": "useContacts",
@@ -35486,7 +35563,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 188,
+   "lines": 182,
    "tables": [
     "webhook_flush_metrics"
    ],
@@ -35498,7 +35575,6 @@
    ],
    "deps": [
     "@tanstack/react-query",
-    "react",
     "react-dom",
     "react-router-dom"
    ],
@@ -35519,8 +35595,8 @@
   },
   {
    "module": "src/components",
-   "files": 394,
-   "lines": 46711,
+   "files": 396,
+   "lines": 46849,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35781,7 +35857,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 45949,
+   "lines": 46011,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36073,7 +36149,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 8351,
+   "lines": 8352,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -36737,8 +36813,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 286,
-   "lines": 18680,
+   "files": 287,
+   "lines": 18743,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40507,6 +40583,9 @@
    ],
    "record_trunk_usage": [
     "src/hooks/useTrunkUsageReporter.ts"
+   ],
+   "reorder_dialer_favorites": [
+    "src/hooks/useDialerFavorites.ts"
    ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -45076,6 +45155,10 @@
     "text": "entrada (etapa 251) e segue sendo carregada apenas pelas rotas lazy que a usam."
    },
    {
+    "file": "src/components/navigation/RouteSuspenseFallback.tsx",
+    "text": "antigo não existe mais no servidor. Este limite dá uma segunda chance (rede"
+   },
+   {
     "file": "src/components/network/AgentQualityRanking.tsx",
     "text": "Total alerts (não distribuímos por agente — apenas total para contexto)"
    },
@@ -45130,6 +45213,10 @@
    {
     "file": "src/hooks/useDebouncedSearchParam.ts",
     "text": "* - Digitar rapidamente atualiza `inputValue` imediatamente e enfileira apenas"
+   },
+   {
+    "file": "src/hooks/useDialerFavorites.ts",
+    "text": "salva, ele não pode afirmar que foi (etapa 207)."
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
@@ -52954,6 +53041,11 @@
     "file": "src/components/knowledge/ArticleHistoryCard.tsx",
     "name": "DATE_MASK",
     "value": "\"dd/MM/yyyy '"
+   },
+   {
+    "file": "src/components/navigation/RouteSuspenseFallback.tsx",
+    "name": "TENTATIVAS_MAXIMAS",
+    "value": "2"
    },
    {
     "file": "src/components/network/VoipRecommendationsPanel.tsx",
@@ -61145,6 +61237,26 @@
     "name": "nenhum item de menu aponta para rota inexistente nem se repete"
    },
    {
+    "file": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+    "name": "RouteSuspenseFallback"
+   },
+   {
+    "file": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+    "name": "renderiza a rota quando o chunk carrega"
+   },
+   {
+    "file": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+    "name": "sinaliza navegação em andamento enquanto o chunk está pendente"
+   },
+   {
+    "file": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+    "name": "chunk que falha não fica em skeleton eterno: mostra erro explícito, com no máximo 1 recarga automática"
+   },
+   {
+    "file": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+    "name": "erro que não é de chunk continua no erro padrão, sem recarregar"
+   },
+   {
     "file": "src/components/network/__tests__/QualityForecastCard.test.tsx",
     "name": "QualityForecastCard — recomendacao de capacity registra leitura (E178)"
    },
@@ -63455,6 +63567,14 @@
    {
     "file": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
     "name": "restaura a ordem anterior quando a reordenação falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
+    "name": "não registra histórico de reordenação quando a gravação falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
+    "name": "registra histórico uma única vez quando a reordenação é salva"
    },
    {
     "file": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
@@ -83052,6 +83172,26 @@
      "webhook_inbox"
     ]
    },
+   "reorder_dialer_favorites": {
+    "args": "p_changes jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_user_id uuid := auth.uid(); v_total integer := 0; v_updated integer := 0; v_item jsonb; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_changes IS NULL OR jsonb_typeof(p_changes) <> 'array' THEN RAISE EXCEPTION 'p_changes precisa ser um array JSON' USING ERRCODE = '22023'; END IF; v_total := jsonb_array_length(p_changes); IF v_total = 0 THEN RETURN 0; END IF; IF v_total > 50 THEN RAISE EXCEPTION 'reordenação limitada a 50 itens' USING ERRCODE = '22023'; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(p_changes) LOOP IF jsonb_typeof(v_item -> 'position') <> 'number' OR (v_item ->> 'position')::int < 0 THEN RAISE EXCE …",
+    "raises": [
+     "not authenticated",
+     "p_changes precisa ser um array JSON",
+     "reordenação limitada a 50 itens",
+     "position inválida",
+     "favorito % não pertence ao usuário"
+    ],
+    "tables": [
+     "dialer_favorites",
+     "jsonb_array_elements"
+    ]
+   },
    "graphql": {
     "args": "",
     "returns": "?",
@@ -83286,6 +83426,31 @@
     "function": "purge_webhook_inbox",
     "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "p_changes precisa ser um array JSON",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "reordenação limitada a 50 itens",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "position inválida",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "reorder_dialer_favorites",
+    "msg": "favorito % não pertence ao usuário",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
    }
   ],
   "db_generated": [],
@@ -88231,6 +88396,7 @@
    "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
    "supabase/migrations/20261129240000_webhook_inbox.sql",
+   "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
@@ -90869,6 +91035,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reorder_dialer_favorites",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reorder_dialer_favorites",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
    }
   ],
   "guards": [
@@ -90902,6 +91084,13 @@
    }
   ],
   "protected_routes": [
+   {
+    "path": "/*",
+    "component": "AchievementNotificationProvider",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
    {
     "path": "/app",
     "component": "Shell",
@@ -93970,11 +94159,23 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 139,
+   "lines": 133,
    "exports": [
     "default App"
    ],
    "routes": [
+    {
+     "path": "path",
+     "component": "RouteSuspenseFallback",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/*",
+     "component": "AchievementNotificationProvider",
+     "guard": "ProtectedRoute",
+     "roles": []
+    },
     {
      "path": "path",
      "component": "ErrorBoundary",
@@ -96975,7 +97176,7 @@
   },
   "src/components/error-boundary/ErrorBoundary.tsx": {
    "path": "src/components/error-boundary/ErrorBoundary.tsx",
-   "lines": 136,
+   "lines": 139,
    "exports": [
     "class ErrorBoundary",
     "function SectionBoundary"
@@ -97706,6 +97907,39 @@
    ],
    "rule_comments": [
     "entrada (etapa 251) e segue sendo carregada apenas pelas rotas lazy que a usam."
+   ]
+  },
+  "src/components/navigation/RouteSuspenseFallback.tsx": {
+   "path": "src/components/navigation/RouteSuspenseFallback.tsx",
+   "lines": 75,
+   "exports": [
+    "function RouteSuspenseFallback"
+   ],
+   "params": [
+    {
+     "name": "TENTATIVAS_MAXIMAS",
+     "value": "2"
+    }
+   ],
+   "rule_comments": [
+    "antigo não existe mais no servidor. Este limite dá uma segunda chance (rede"
+   ]
+  },
+  "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx": {
+   "path": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "errors": [
+    ")).toBeInTheDocument());\n    expect(screen.queryByRole(",
+    "Cannot read properties of undefined",
+    "Failed to fetch dynamically imported module: /assets/X-abc.js"
+   ],
+   "tests": [
+    "RouteSuspenseFallback",
+    "renderiza a rota quando o chunk carrega",
+    "sinaliza navegação em andamento enquanto o chunk está pendente",
+    "chunk que falha não fica em skeleton eterno: mostra erro explícito, com no máximo 1 recarga automática",
+    "erro que não é de chunk continua no erro padrão, sem recarregar"
    ]
   },
   "src/components/network/AgentQualityRanking.tsx": {
@@ -102774,7 +103008,7 @@
   },
   "src/hooks/useDialerFavorites.ts": {
    "path": "src/hooks/useDialerFavorites.ts",
-   "lines": 268,
+   "lines": 274,
    "exports": [
     "interface DialerFavorite",
     "function useDialerFavorites"
@@ -102795,10 +103029,6 @@
     {
      "table": "dialer_favorites",
      "op": "update"
-    },
-    {
-     "table": "dialer_favorites",
-     "op": "update"
     }
    ],
    "table_cols": {
@@ -102810,6 +103040,9 @@
      "tag"
     ]
    },
+   "rpc": [
+    "reorder_dialer_favorites"
+   ],
    "errors": [
     "Limite de ${MAX_FAVORITES} favoritos atingido",
     "Não foi possível remover o favorito",
@@ -102822,6 +103055,9 @@
      "name": "MAX_FAVORITES",
      "value": "12"
     }
+   ],
+   "rule_comments": [
+    "salva, ele não pode afirmar que foi (etapa 207)."
    ],
    "hooks": [
     "useDialerFavorites"
@@ -109025,11 +109261,13 @@
   },
   "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx": {
    "path": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
-   "lines": 108,
+   "lines": 164,
    "is_test": true,
    "tests": [
     "useDialerFavorites — rollback das mutações otimistas",
     "restaura a ordem anterior quando a reordenação falha",
+    "não registra histórico de reordenação quando a gravação falha",
+    "registra histórico uma única vez quando a reordenação é salva",
     "restaura a etiqueta anterior quando a gravação da etiqueta falha"
    ]
   },
@@ -110988,7 +111226,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8288,
+   "lines": 8289,
    "exports": [
     "type Json",
     "type Database",
@@ -127881,6 +128119,11 @@
    "lines": 167,
    "uses_service_role": true
   },
+  "supabase/migrations/20261203230000_reorder_dialer_favorites.sql": {
+   "path": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
+   "lines": 63,
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -128462,10 +128705,27 @@
   }
  },
  "git": {
-  "sha": "dcac66ea2f9e3e4ba85b1deeb5cbd86fefdd125f",
+  "sha": "62eb68276f21b284b087839caaf16264a3fd5227",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "62eb682",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/App.tsx",
+     "src/components/error-boundary/ErrorBoundary.tsx",
+     "src/components/navigation/RouteSuspenseFallback.tsx",
+     "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+     "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
+     "src/hooks/useDialerFavorites.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+    ]
+   },
    {
     "sha": "dcac66e",
     "date": "2026-12-03",
@@ -128847,22 +129107,12 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "54d5a63",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: revogar de anon o EXECUTE de match_kb_articles, que mantinha a sonda de RLS vermelha (#487)",
-    "files": [
-     "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
-     "supabase/tests/revoke_anon_role_helpers_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    14
    ],
    [
     "bun.lock",
@@ -128871,6 +129121,10 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "package.json",
@@ -128917,27 +129171,23 @@
     2
    ],
    [
-    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
-    2
-   ],
-   [
     "src/hooks/useSipCall.ts",
     2
    ],
    [
-    "tsconfig.app.json",
+    "src/App.tsx",
     1
    ],
    [
-    "tsconfig.node.json",
+    "src/components/error-boundary/ErrorBoundary.tsx",
     1
    ],
    [
-    "bun.lockb",
+    "src/components/navigation/RouteSuspenseFallback.tsx",
     1
    ],
    [
-    "eslint.config.js",
+    "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
     1
    ]
   ]

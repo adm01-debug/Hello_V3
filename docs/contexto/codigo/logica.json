@@ -370,7 +370,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8288,
+   "linhas": 8289,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1594,7 +1594,7 @@
    "usado_por_modulos": [
     "components/navigation"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

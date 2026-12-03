@@ -120,7 +120,8 @@
     "check_dnc",
     "get_call_history_with_summaries",
     "log_audit_event",
-    "record_trunk_usage"
+    "record_trunk_usage",
+    "reorder_dialer_favorites"
    ],
    "edges": [
     "analyze-talk-ratio",

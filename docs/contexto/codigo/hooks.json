@@ -2236,12 +2236,14 @@
    "hooks_exportados": [
     "useDialerFavorites"
    ],
-   "linhas": 268,
+   "linhas": 274,
    "dominio": "hooks",
    "tabelas": [
     "dialer_favorites"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "reorder_dialer_favorites"
+   ],
    "edges": [],
    "hooks_internos": [
     "useCallback",

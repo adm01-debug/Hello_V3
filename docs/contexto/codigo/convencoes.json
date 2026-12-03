@@ -7,7 +7,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (321)",
+   "src/components (322)",
    "src/pages (129)",
    "src/contexts (5)"
   ],
@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (408)",
+   "co-localizado (__tests__) (409)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (457)"
+  ".tsx (458)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)",
    "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)",
    "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)",
    "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)",
-   "chore: guard dos timestamps de migration (etapa 289) (#503)",
-   "fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)"
+   "chore: guard dos timestamps de migration (etapa 289) (#503)"
   ]
  },
  "pr_template": null,

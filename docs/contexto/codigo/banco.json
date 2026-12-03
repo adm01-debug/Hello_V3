@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 286,
+ "migrations": 287,
  "seeds": [],
  "avisos": [
   "30 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -133,6 +133,7 @@
   "record_failed_login",
   "record_successful_login",
   "record_trunk_usage",
+  "reorder_dialer_favorites",
   "reset_public_index_stats",
   "rollback_migration",
   "snapshot_deals_daily",
@@ -22334,6 +22335,11 @@
   },
   {
    "nome": "record_trunk_usage",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "reorder_dialer_favorites",
    "definida": true,
    "usada_em": 1
   },

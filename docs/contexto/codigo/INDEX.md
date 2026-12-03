@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dcac66ea2f9e3e4ba85b1deeb5cbd86fefdd125f` (2026-12-03T18:03:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62eb68276f21b284b087839caaf16264a3fd5227` (2026-12-03T20:57:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1353), SQL (339), Markdown (128), JavaScript (34), JSON (15), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1355), SQL (340), Markdown (128), JavaScript (34), JSON (15), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1896 |
-| arquivos_codigo | 1391 |
-| linhas_codigo | 185804 |
+| arquivos_total | 1899 |
+| arquivos_codigo | 1393 |
+| linhas_codigo | 185999 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
 | itens_menu | 98 |
 | modulos | 83 |
-| componentes | 457 |
+| componentes | 458 |
 | hooks | 203 |
 | edge_functions | 100 |
 | tabelas | 174 |
-| migrations | 286 |
+| migrations | 287 |
 | cron_jobs | 17 |
-| testes | 485 |
+| testes | 486 |
 | workflows | 6 |
 | scripts | 38 |
 | docs_md | 128 |
 
 ## Onde ficam as coisas
 - telas: src/pages (107), src/routes (1)
-- componentes: src/components (321), src/pages (129), src/contexts (5)
+- componentes: src/components (322), src/pages (129), src/contexts (5)
 - hooks: src/hooks (183), src/components (12), src/contexts (5)
 - servicos_logica: src/lib (80), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (408), tests/ (16), co-localizado (*.test) (5)
+- testes: co-localizado (__tests__) (409), tests/ (16), co-localizado (*.test) (5)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/diagnostico (12), scripts/inventario (7), scripts/ci (6)
@@ -81,6 +81,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/executive | 0 | 0 | 18 | 29 | 6 | 22 |
 | components/gamification | 0 | 0 | 7 | 3 | 0 | 5 |
 | components/layout | 0 | 0 | 9 | 238 | 71 | 156 |
+| components/navigation | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/network | 0 | 0 | 17 | 16 | 12 | 3 |
 | components/observability | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/queue-alerts | 0 | 0 | 8 | 1 | 0 | 1 |
@@ -379,8 +380,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10825 nós · 28546 arestas · 891 comunidades · grafo do commit `dcac66ea`
-- comunidades maiores: lucide-react (291), client.ts (214), badge.tsx (196), cn (196), vitest (193), traceHeaders (147), protectedRoutes.tsx (136), react (127), select.tsx (126), validator.ts (113), @tanstack/react-query (113), useAuthContext (109)
+- 10843 nós · 28577 arestas · 895 comunidades · grafo do commit `62eb6827`
+- comunidades maiores: client.ts (286), lucide-react (280), vitest (234), react (196), traceHeaders (169), badge.tsx (166), usePageTitle.ts (139), utils.ts (122), Onda 6 — Performance (236–258, 23 etapas) (116), buildCorsHeaders (113), useAuthContext (113), cn (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -389,8 +390,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (23)
 - docs/agentes/banco.md (12)
 - package.json (12)
+- src/integrations/supabase/types.ts (12)
 - .github/workflows/migrations.yml (11)
-- src/integrations/supabase/types.ts (11)
 - .github/workflows/ci.yml (9)
 - bun.lock (9)
 - docs/agentes/mapa-repo.md (9)
@@ -441,6 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `62eb682` feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)
 - 2026-12-03 `dcac66e` chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)
 - 2026-12-03 `0b8128c` chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)
 - 2026-12-03 `0e48c24` chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)
@@ -455,7 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `430c3ad` test: sonda de concorrencia real do claim do discador (etapa 224) (#456)
 - 2026-12-03 `38e7ded` infra: documentar a protecao da main (etapa 042) (#429)
 - 2026-12-02 `20696ea` ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)
-- 2026-12-01 `c591ac2` test(e2e): lockout usa e-mail único por execução (#494)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

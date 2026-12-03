@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 485,
+ "total": 486,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 415
+  "unit": 416
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 408
+   "arquivos": 409
   },
   {
    "padrao": "tests/",
@@ -456,6 +456,16 @@
     "src/routes/protectedRoutes.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/navigation/RouteSuspenseFallback.tsx",
+    "src/lib/navigation-progress-store.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/network/__tests__/QualityForecastCard.test.tsx",
@@ -1127,11 +1137,11 @@
   {
    "arquivo": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 164,
    "testa": [
     "src/hooks/useDialerFavorites.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useDNCCompliance.coverage.test.tsx",
@@ -4080,6 +4090,7 @@
   "src/components/gamification/WeeklyRanking.tsx": 1,
   "src/components/knowledge/ArticleHistoryCard.tsx": 1,
   "src/components/layout/AppSidebar.tsx": 1,
+  "src/components/navigation/RouteSuspenseFallback.tsx": 1,
   "src/components/network/QualityForecastCard.tsx": 1,
   "src/components/notification-center/useNotificationCenter.ts": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
@@ -4289,7 +4300,7 @@
   "src/lib/metrics/mos.ts": 1,
   "src/lib/metrics/queue.ts": 1,
   "src/lib/mfa/index.ts": 3,
-  "src/lib/navigation-progress-store.ts": 1,
+  "src/lib/navigation-progress-store.ts": 2,
   "src/lib/notifications/index.ts": 4,
   "src/lib/outbound-scoring.ts": 1,
   "src/lib/password/index.ts": 2,
