@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0e48c249e652daab559febd9e646f80a1e6f9f26",
+  "commit": "0b8128cb343a6f4bac4064afaab7c8366b802f1e",
   "branch": "main",
-  "data_commit": "2026-12-03T15:30:56-03:00",
+  "data_commit": "2026-12-03T16:29:30-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0b8128c",
+    "data": "2026-12-03",
+    "assunto": "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)"
+   },
    {
     "sha": "0e48c24",
     "data": "2026-12-03",
@@ -126,18 +131,13 @@
     "sha": "41a0ed0",
     "data": "2026-11-29",
     "assunto": "docs: registrar as etapas 290 e 292 como cumpridas, com a evidencia de cada achado (#479)"
-   },
-   {
-    "sha": "dc2e5dc",
-    "data": "2026-11-29",
-    "assunto": "chore: separa os scripts de diagnostico e remove os destrutivos orfaos (#481)"
    }
   ],
   "arquivos_mudados_7d": 417,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 292
+    "mudancas": 291
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -188,12 +188,12 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/contacts",
+    "pasta": "src/components/network",
     "mudancas": 25
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 25
+    "pasta": "src/components/contacts",
+    "mudancas": 24
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1898,
+  "arquivos_total": 1896,
   "arquivos_codigo": 1391,
-  "linhas_codigo": 185797,
+  "linhas_codigo": 185798,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -452,7 +452,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 32
+   "linhas": 33
   },
   "vitest.config.ts": {
    "arquivos": 1,

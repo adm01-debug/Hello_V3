@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)",
    "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)",
    "chore: guard dos timestamps de migration (etapa 289) (#503)",
    "fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)",
-   "feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)",
-   "fix: bun.lock alinhado ao package.json da main (#496)"
+   "feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)"
   ]
  },
  "pr_template": null,
@@ -77,9 +77,7 @@
   "strict": true,
   "noImplicitAny": true,
   "tsconfigs": [
-   "tsconfig.app.json",
-   "tsconfig.json",
-   "tsconfig.node.json"
+   "tsconfig.json"
   ]
  }
 }

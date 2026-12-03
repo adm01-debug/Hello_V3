@@ -7,7 +7,7 @@
    "SQL (339)",
    "Markdown (128)",
    "JavaScript (34)",
-   "JSON (17)",
+   "JSON (15)",
    "YAML (7)",
    "Python (5)",
    "Shell (2)"
@@ -110,9 +110,7 @@
   "postcss.config.js",
   "supabase/config.toml",
   "tailwind.config.ts",
-  "tsconfig.app.json",
   "tsconfig.json",
-  "tsconfig.node.json",
   "vercel.json",
   "vite.config.ts",
   "vitest.config.ts"
