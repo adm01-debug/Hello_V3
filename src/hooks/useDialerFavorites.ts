@@ -130,23 +130,36 @@ export function useDialerFavorites() {
   });
 
   const reorderMutation = useMutation({
-    mutationFn: async ({ changes }: { changes: Array<{ id: string; position: number }>; reordered: DialerFavorite[] }) => {
+    mutationFn: async ({
+      changes,
+    }: {
+      changes: Array<{ id: string; position: number }>;
+      reordered: DialerFavorite[];
+      moved: DialerFavorite | null;
+      total: number;
+    }) => {
       if (changes.length === 0) return;
-      // Atualizações individuais mantêm a RLS por linha e evitam upsert
-      // (que exigiria reenviar user_id/phone e poderia colidir com a unicidade).
-      const results = await Promise.all(
-        changes.map(({ id, position }) =>
-          supabase.from('dialer_favorites').update({ position }).eq('id', id),
-        ),
-      );
-      const failed = results.find((result) => result.error);
-      if (failed?.error) throw failed.error;
+      // Uma única chamada transacional (etapa 207): com N updates paralelos, uma
+      // falha parcial deixava o banco com ordem diferente da tela.
+      const { error } = await supabase.rpc('reorder_dialer_favorites', {
+        p_changes: changes,
+      });
+      if (error) throw error;
     },
     onMutate: async ({ reordered }) => {
       await queryClient.cancelQueries({ queryKey: QUERY_KEY });
       const previous = queryClient.getQueryData<DialerFavorite[]>(QUERY_KEY);
       queryClient.setQueryData<DialerFavorite[]>(QUERY_KEY, reordered);
       return { previous };
+    },
+    onSuccess: (_result, { moved, total }) => {
+      trackFavoriteChange(
+        userIdRef.current,
+        'Ordem dos favoritos',
+        moved
+          ? `${describeFavorite(moved.label, moved.phone)} → posição ${moved.position + 1}`
+          : `${total} posição(ões) atualizada(s)`,
+      );
     },
     onError: (error: unknown, _variables, context) => {
       // Rollback pelo valor anterior: refetch pode falhar ou demorar e a ordem errada ficaria na tela.
@@ -213,16 +226,9 @@ export function useDialerFavorites() {
       // `from`/`to` já foram saneados por `reorderFavorites`; recuperamos o
       // item efetivamente movido pela diferença entre as duas listas.
       const moved = reordered.find((favorite, index) => favorites[index]?.id !== favorite.id) ?? null;
-      trackFavoriteChange(
-        userIdRef.current,
-        'Ordem dos favoritos',
-        moved
-          ? `${describeFavorite(moved.label, moved.phone)} → posição ${
-              reordered.findIndex((favorite) => favorite.id === moved.id) + 1
-            }`
-          : `${changes.length} posição(ões) atualizada(s)`,
-      );
-      reorderMutation.mutate({ changes, reordered });
+      // O histórico só é gravado no `onSuccess` da mutação: se a ordem não for
+      // salva, ele não pode afirmar que foi (etapa 207).
+      reorderMutation.mutate({ changes, reordered, moved, total: changes.length });
     },
     [favorites, userIdRef, reorderMutation],
   );
