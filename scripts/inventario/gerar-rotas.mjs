@@ -190,6 +190,37 @@ export function lerLazy(texto) {
   return mapa;
 }
 
+/**
+ * Import NOMEADO de componente: `import { CallHistoryAlias } from '@/routes/CallHistoryAlias'`.
+ * Sem isto, toda rota cujo `element` vem de um export nomeado (nao de `const X = lazy(...)`)
+ * era reportada como `rota_sem_arquivo`, e a pagina real virava "orfa". Casa tambem o
+ * `import { X as Y }` (o componente da rota e o apelido local `Y`).
+ */
+export function lerImportNomeado(texto) {
+  const mapa = {};
+  for (const m of texto.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g)) {
+    for (const bruto of m[1].split(',')) {
+      const partes = bruto.trim().match(/^(\w+)(?:\s+as\s+(\w+))?$/);
+      if (!partes) continue;
+      const local = partes[2] || partes[1];
+      if (!(local in mapa)) mapa[local] = m[2];
+    }
+  }
+  return mapa;
+}
+
+/** Import default e por namespace: `import X from '...'` e `import * as X from '...'`. */
+export function lerImportDireto(texto) {
+  const mapa = {};
+  for (const m of texto.matchAll(/^import\s+(\w+)\s*(?:,\s*\{[^}]*\})?\s+from\s+['"]([^'"]+)['"]/gm)) {
+    if (!(m[1] in mapa)) mapa[m[1]] = m[2];
+  }
+  for (const m of texto.matchAll(/import\s*\*\s*as\s+(\w+)\s+from\s+['"]([^'"]+)['"]/g)) {
+    if (!(m[1] in mapa)) mapa[m[1]] = m[2];
+  }
+  return mapa;
+}
+
 /** Entradas `{ path, element, roles }` do array exportado `nome`. */
 export function lerEntradas(texto, nome) {
   const i = texto.indexOf(`export const ${nome}`);
@@ -223,7 +254,7 @@ export function lerRotas(raiz) {
     const caminhoAbs = path.join(raiz, fonte.arquivo);
     if (!fs.existsSync(caminhoAbs)) continue;
     const texto = fs.readFileSync(caminhoAbs, 'utf8');
-    const lazy = lerLazy(texto);
+    const lazy = { ...lerImportDireto(texto), ...lerImportNomeado(texto), ...lerLazy(texto) };
     for (const e of lerEntradas(texto, fonte.lista)) {
       const esp = lazy[e.componente];
       const alvo = esp ? resolverImport(raiz, caminhoAbs, esp) : null;

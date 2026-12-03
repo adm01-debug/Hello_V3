@@ -123,11 +123,13 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
                 
                console.log(`Failover completed successfully from ${trunk.name} to ${backupTrunk.name}`);
                
-               // Dispara notificação assíncrona para os agentes
-               fetchComPrazo(`${supabaseUrl}/functions/v1/voip-failover-notifier`, {
+               // Dispara a notificação para os agentes. O bearer é o token dedicado
+               // (etapa 023); sem ele o notifier aceita só a service_role, uso legado.
+               const tokenFailover = Deno.env.get('FAILOVER_NOTIFY_TOKEN');
+               const aviso = fetchComPrazo(`${supabaseUrl}/functions/v1/voip-failover-notifier`, {
                  method: 'POST',
                  headers: {
-                   'Authorization': `Bearer ${supabaseKey}`,
+                   'Authorization': `Bearer ${tokenFailover ?? supabaseKey}`,
                    'Content-Type': 'application/json'
                  },
                  body: JSON.stringify({
@@ -135,7 +137,10 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
                    backup_trunk_id: backupTrunk.id,
                    reason: "Healthcheck failed (offline)"
                  })
-               }).catch(err => console.error("Error triggering notification:", err));
+               });
+               // `await`: a função não pode encerrar antes do aviso sair (o runtime
+               // cancelaria o fetch em voo e os agentes ficariam sem notificação).
+               await aviso.catch(err => console.error("Error triggering notification:", err));
             } else {
               console.error(`Failover failed during DB update:`, swapError);
             }

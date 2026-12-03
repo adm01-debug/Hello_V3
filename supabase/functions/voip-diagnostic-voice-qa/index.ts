@@ -111,6 +111,7 @@ Deno.serve(async (req) => {
     const unackAlerts = alerts.filter(a => !a.acknowledged_at).length;
     const criticalAlerts = alerts.filter(a => a.alert_type === 'poor' || a.alert_type === 'offline').length;
     const appliedActions = actions.filter(a => a.outcome === 'applied' || a.outcome === 'auto_applied').length;
+    const suggestedActions = actions.filter(a => a.outcome === 'suggested').length;
 
     // Top categorias
     const catMap = new Map<string, number>();
@@ -175,6 +176,7 @@ Deno.serve(async (req) => {
     if (mosAvg !== null) citations.push({ type: 'metric', label: `MOS médio ${mosAvg}`, ref: '#quality-heatmap' });
     if (criticalAlerts > 0) citations.push({ type: 'alert', label: `${criticalAlerts} alertas críticos`, ref: '#quality-alerts' });
     if (appliedActions > 0) citations.push({ type: 'action', label: `${appliedActions} ações aplicadas` });
+    if (suggestedActions > 0) citations.push({ type: 'action', label: `${suggestedActions} sugestões geradas` });
     for (const a of worstAgents) citations.push({ type: 'recommendation', label: `${a.name}: MOS ${a.mos.toFixed(2)}`, ref: '#agent-ranking' });
 
     const confidence: VoiceQAResponse['confidence'] =

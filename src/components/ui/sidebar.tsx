@@ -192,6 +192,9 @@ const Sidebar = React.forwardRef<
         )}
       />
       <div
+        // role="navigation": sem ele a sidebar de desktop e uma div sem papel
+        // semantico, e leitores de tela / testes so a encontram por classe.
+        role="navigation"
         className={cn(
           "fixed inset-y-0 z-10 hidden h-svh w-[--sidebar-width] transition-[left,right,width] duration-200 ease-linear md:flex",
           side === "left"

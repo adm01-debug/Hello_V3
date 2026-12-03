@@ -153,9 +153,12 @@ jobs:
               ...(recusados.length > 0 ? [`- recusados: ${recusados.join(', ')} — aprovar na aba Actions`] : []),
             ].join('\n')).write();
 
+      # Sem o `continue-on-error` que havia aqui: o repositório tinha `allow_auto_merge: false`,
+      # o `gh` falhava em todo run, o erro era engolido e o PR semanal abria e nunca mesclava —
+      # a documentação de estado automática parava de atualizar em silêncio (A-051). O auto-merge
+      # foi ligado no repositório em 29/11; agora, se este passo falhar, o run fica vermelho.
       - name: Habilitar auto-merge no PR do inventário
         if: steps.pull-request.outputs.pull-request-number != ''
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ steps.pull-request.outputs.pull-request-number }}
