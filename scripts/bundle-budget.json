@@ -56,16 +56,16 @@
       "gzip_kb": 200
     },
     "index.js": {
-      "gzip_kb": 285,
-      "raw_kb": 950
+      "gzip_kb": 334.9,
+      "raw_kb": 1111.0
     },
     "jspdf.es.min.js": {
       "gzip_kb": 136,
       "raw_kb": 415
     },
     "CartesianChart.js": {
-      "gzip_kb": 108,
-      "raw_kb": 352
+      "gzip_kb": 116.9,
+      "raw_kb": 401.0
     },
     "NetworkDiagnostics.js": {
       "gzip_kb": 66,
@@ -108,8 +108,8 @@
       "raw_kb": 66
     },
     "calendar.js": {
-      "gzip_kb": 17,
-      "raw_kb": 54
+      "gzip_kb": 20.6,
+      "raw_kb": 69.4
     },
     "Compliance.js": {
       "gzip_kb": 13,

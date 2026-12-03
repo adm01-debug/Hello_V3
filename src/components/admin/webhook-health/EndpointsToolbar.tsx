@@ -69,7 +69,7 @@ export function EndpointsToolbar({
         variant="ghost"
         className="h-7 px-2 text-xs"
         onClick={onRefresh}
-        title={lastRefresh ? `Última atualização: ${lastRefresh.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : "Atualizar agora"}
+        title={lastRefresh ? `Última atualização: ${lastRefresh.toLocaleTimeString()}` : "Atualizar agora"}
       >
         <span className={fetching ? "inline-block animate-spin" : "inline-block"}>↻</span>
       </Button>

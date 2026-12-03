@@ -92,7 +92,7 @@ export const QualityTrunkDashboard = () => {
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                   <XAxis dataKey="created_at" hide />
                   <YAxis domain={[0, 5]} />
-                  <Tooltip labelFormatter={(val) => safeToLocaleTimeString(val)} />
+                  <Tooltip labelFormatter={(val) => safeToLocaleTimeString(String(val))} />
                   <Area type="monotone" dataKey="mos_avg" stroke="hsl(var(--primary))" fill="hsl(var(--primary)/0.2)" />
                 </AreaChart>
               </ResponsiveContainer>

@@ -166,7 +166,7 @@ const ContactInsights = () => {
                       <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
                       <XAxis dataKey="date" tickFormatter={(v) => safeToLocaleDateString(v, 'pt-BR', { day: '2-digit', month: '2-digit' })} fontSize={12} />
                       <YAxis fontSize={12} />
-                      <Tooltip labelFormatter={(v) => safeToLocaleDateString(v, 'pt-BR')} />
+                      <Tooltip labelFormatter={(v) => safeToLocaleDateString(String(v), 'pt-BR')} />
                       <Line type="monotone" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} name="Interações" />
                     </LineChart>
                   </ResponsiveContainer>
