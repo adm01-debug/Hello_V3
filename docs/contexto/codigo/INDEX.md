@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `248f500d0f8a4b76c426fc858cbe03907753a365` (2026-12-03T14:46:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0e48c249e652daab559febd9e646f80a1e6f9f26` (2026-12-03T15:30:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1353), SQL (339), Markdown (128), JavaScript (33), JSON (17), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1353), SQL (339), Markdown (128), JavaScript (34), JSON (17), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -35,8 +35,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | item | qtd |
 |---|---|
 | arquivos_total | 1898 |
-| arquivos_codigo | 1390 |
-| linhas_codigo | 185759 |
+| arquivos_codigo | 1391 |
+| linhas_codigo | 185797 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 17 |
 | testes | 485 |
 | workflows | 6 |
-| scripts | 37 |
+| scripts | 38 |
 | docs_md | 128 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (__tests__) (408), tests/ (16), co-localizado (*.test) (5)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/diagnostico (12), scripts/inventario (7), scripts/ci (5)
+- scripts: scripts/diagnostico (12), scripts/inventario (7), scripts/ci (6)
 - docs: (raiz) (5), docs (3), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"kebab-case (55%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -373,33 +373,33 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 13 — ex.: src/components/SearchInput.tsx, src/components/ui/animations.tsx, src/components/ui/breadcrumb.tsx
 - componentes_com_nome_duplicado: 4 — ex.: KpiCards, SearchInput, Skeleton
-- scripts_orfaos: 0
+- scripts_orfaos: 1 — ex.: scripts/ci/check-migrations.mjs
 - env_usadas_nao_declaradas: 1 — ex.: DEV
 - ciclos_de_import: 1
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10864 nós · 28584 arestas · 910 comunidades · grafo do commit `248f500d`
-- comunidades maiores: card.tsx (287), client.ts (207), react (202), vitest (189), traceHeaders (133), lucide-react (127), tabs.tsx (127), cors.ts (117), @tanstack/react-query (109), sonner (109), cn (107), 5. Em uso por rota (103)
+- 10867 nós · 28587 arestas · 902 comunidades · grafo do commit `0e48c249`
+- comunidades maiores: lucide-react (344), client.ts (272), vitest (230), cn (213), react (207), 5. Em uso por rota (192), usePageTitle.ts (170), @tanstack/react-query (119), safe-date.ts (110), Tabela de funcionalidades (108), Rotas protegidas sem `roles:` (etapa 090) (103), Onda 6 — Performance (236–258, 23 etapas) (103)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (213)
+- docs/qa/05-PROGRESSO.md (210)
 - package-lock.json (23)
 - docs/agentes/banco.md (12)
 - .github/workflows/migrations.yml (11)
+- package.json (11)
 - src/integrations/supabase/types.ts (11)
-- package.json (10)
-- src/hooks/useMultiChannelCall.ts (10)
 - .github/workflows/ci.yml (9)
 - docs/agentes/mapa-repo.md (9)
 - docs/qa/03-ACHADOS.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (9)
+- src/hooks/useMultiChannelCall.ts (9)
 - src/hooks/usePredictiveDialer.ts (9)
+- bun.lock (8)
 - supabase/functions/chatbot-respond/index.ts (8)
-- bun.lock (7)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -441,6 +441,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `0e48c24` chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)
+- 2026-12-03 `0794bed` chore: guard dos timestamps de migration (etapa 289) (#503)
+- 2026-12-03 `266df9d` fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)
 - 2026-12-03 `248f500` feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)
 - 2026-12-03 `a79e924` fix: bun.lock alinhado ao package.json da main (#496)
 - 2026-12-03 `5f9cd5e` ci: warm-up do Deno em um unico deno cache e com o erro visivel (#489)
@@ -453,9 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `c591ac2` test(e2e): lockout usa e-mail único por execução (#494)
 - 2026-12-01 `5936048` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#493)
 - 2026-11-30 `925b3d8` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#492)
-- 2026-11-29 `7270d4c` feat: webhook-handler processa o evento que valida (etapa 226) (#460)
-- 2026-11-29 `6216e62` fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)
-- 2026-11-29 `a23a89a` feat: credencial TURN efemera em vez de VITE_TURN no bundle (etapa 024) (#434)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

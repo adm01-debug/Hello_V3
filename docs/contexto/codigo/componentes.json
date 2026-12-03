@@ -6020,7 +6020,7 @@
     "Contacts"
    ],
    "export_default": "Contacts",
-   "linhas": 393,
+   "linhas": 406,
    "dominio": "pages",
    "hooks_locais": [
     "useBitrixSync",

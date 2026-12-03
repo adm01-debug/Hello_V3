@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "lazy": 109
+  "lazy": 111
  },
  "urls": [
   {
@@ -6225,8 +6225,10 @@
   "Coaching": "src/pages/Coaching.tsx",
   "Compliance": "src/pages/Compliance.tsx",
   "ConcurrencyConflicts": "src/pages/ConcurrencyConflicts.tsx",
+  "ContactDetailSheet": "src/components/contacts/ContactDetailSheet.tsx",
   "ContactInsights": "src/pages/ContactInsights.tsx",
   "Contacts": "src/pages/Contacts.tsx",
+  "CreateContactDialog": "src/components/contacts/CreateContactDialog.tsx",
   "DataExport": "src/pages/admin/DataExport.tsx",
   "DatabaseHealth": "src/pages/admin/DatabaseHealth.tsx",
   "DealPipelineTrendCard": "src/components/executive/DealPipelineTrendCard.tsx",

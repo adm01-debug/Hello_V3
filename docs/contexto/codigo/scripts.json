@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 37,
+ "total": 38,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -102,13 +102,9 @@
   },
   {
    "arquivo": "scripts/ci/check-env-example.mjs",
-   "descricao": "* Guard do `.env.example` (etapa 290 do plano de QA).",
-   "linhas": 113,
-   "env": [
-    "A",
-    "DEV",
-    "NOME"
-   ],
+   "descricao": "Etapa 290 (A-097) — toda variavel de ambiente lida em runtime tem que estar no .env.example. Sem isso, quem recria o ambiente nao sabe o que configurar e a funcionalidade falha em silencio.",
+   "linhas": 68,
+   "env": [],
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
@@ -123,6 +119,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-migrations.mjs",
+   "descricao": "* Guard das migrations de supabase/migrations/ (etapa 289, A-094/A-122).",
+   "linhas": 57,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/ci/check-verify-jwt.mjs",

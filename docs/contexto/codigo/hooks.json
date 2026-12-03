@@ -1632,7 +1632,7 @@
    "hooks_exportados": [
     "useCoaching"
    ],
-   "linhas": 152,
+   "linhas": 154,
    "dominio": "hooks",
    "tabelas": [
     "coaching_recommendations"

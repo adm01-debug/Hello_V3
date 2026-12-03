@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `248f500d0f` · branch `main` · 2026-12-03 17:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e48c249e6` · branch `main` · 2026-12-03 18:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3163,6 +3163,7 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
+| Corrigir isso é refatoração própria, não pode vir de carona num bump | `eslint.config.js` |
 | Envia apenas os primeiros 5 caracteres (k-anonymity) | `src/components/auth/PasswordStrength.tsx` |
 | Requer mínimo de 8 caracteres e caractere especial como obrigatórios | `src/components/auth/PasswordStrength.tsx` |
 | Etapa 279: a tela de "sem permissão" precisa dizer o que fazer. Ela recebe | `src/components/auth/ProtectedRoute.tsx` |
