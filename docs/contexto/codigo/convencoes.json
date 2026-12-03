@@ -31,7 +31,7 @@
   "scripts": [
    "scripts/diagnostico (12)",
    "scripts/inventario (7)",
-   "scripts/ci (3)"
+   "scripts/ci (5)"
   ],
   "docs": [
    "(raiz) (5)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)",
+   "fix: bun.lock alinhado ao package.json da main (#496)",
+   "ci: warm-up do Deno em um unico deno cache e com o erro visivel (#489)",
    "infra: supabase/setup-cli pinado por SHA em vez da tag movel v1 (#486)",
-   "fix: gerador de rotas resolve componente importado por nome e inventario volta a zero problemas (#478)",
-   "fix: tema escuro legivel em 16 pontos e guard de cor (etapa 275) (#465)",
-   "test: sonda de concorrencia real do claim do discador (etapa 224) (#456)",
-   "infra: documentar a protecao da main (etapa 042) (#429)"
+   "fix: gerador de rotas resolve componente importado por nome e inventario volta a zero problemas (#478)"
   ]
  },
  "pr_template": null,

@@ -4,15 +4,26 @@
  "pasta": "supabase/functions",
  "total": 100,
  "verify_jwt_false": [
+  "approve-password-reset",
+  "auto-scorecard",
+  "chat-widget-session",
   "check-queue-metrics",
   "cleanup-lock-conflicts",
   "cleanup-recordings",
   "data-lake-flush",
   "dialer-pacing-tick",
+  "email-inbound",
+  "fuzz-test-runner",
   "generate-coaching-track",
+  "health-check",
+  "ldap-sync",
   "login-attempt",
+  "request-password-reset",
   "sync-crm-queue",
-  "webhook-handler"
+  "webauthn-authenticate",
+  "webauthn-challenge",
+  "webhook-handler",
+  "whatsapp-inbound"
  ],
  "shared": [
   "supabase/functions/_shared/__tests__/allowed-hosts.test.ts",
@@ -260,7 +271,7 @@
    "entrada": "supabase/functions/approve-password-reset/index.ts",
    "arquivos": 1,
    "linhas": 161,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -298,7 +309,7 @@
    "entrada": "supabase/functions/auto-scorecard/index.ts",
    "arquivos": 1,
    "linhas": 225,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -374,7 +385,7 @@
    "entrada": "supabase/functions/chat-widget-session/index.ts",
    "arquivos": 3,
    "linhas": 243,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -401,7 +412,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -1150,7 +1161,7 @@
    "entrada": "supabase/functions/email-inbound/index.ts",
    "arquivos": 3,
    "linhas": 305,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"
@@ -1180,7 +1191,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 1
   },
   {
@@ -1442,7 +1453,7 @@
    "entrada": "supabase/functions/fuzz-test-runner/index.ts",
    "arquivos": 1,
    "linhas": 143,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -1468,7 +1479,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -1711,7 +1722,7 @@
    "entrada": "supabase/functions/health-check/index.ts",
    "arquivos": 2,
    "linhas": 251,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -1747,7 +1758,7 @@
    "entrada": "supabase/functions/ldap-sync/index.ts",
    "arquivos": 1,
    "linhas": 372,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -2077,7 +2088,7 @@
    "entrada": "supabase/functions/request-password-reset/index.ts",
    "arquivos": 1,
    "linhas": 132,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -3512,7 +3523,7 @@
    "entrada": "supabase/functions/webauthn-authenticate/index.ts",
    "arquivos": 2,
    "linhas": 405,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -3552,7 +3563,7 @@
    "entrada": "supabase/functions/webauthn-challenge/index.ts",
    "arquivos": 1,
    "linhas": 85,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -3622,7 +3633,7 @@
    "entrada": "supabase/functions/whatsapp-inbound/index.ts",
    "arquivos": 6,
    "linhas": 562,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"
@@ -3651,7 +3662,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 1
   },
   {

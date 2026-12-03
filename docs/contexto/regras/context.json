@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4bd41d9f1741eeb748d991eb99d8e3de9ecda4df",
+  "sha": "248f500d0f8a4b76c426fc858cbe03907753a365",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-03 15:22 UTC",
-  "files_total": 1942,
-  "code_files": 1728,
-  "code_lines": 211424
+  "generated_at": "2026-12-03 17:48 UTC",
+  "files_total": 1944,
+  "code_files": 1730,
+  "code_lines": 211526
  },
  "version": "1.3.2",
- "facts_hash": "f80fef25acd9f5ca",
+ "facts_hash": "e93c41e85cef4d9a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -179,22 +179,33 @@
    ".tsx": 695,
    ".ts": 658,
    ".sql": 339,
-   ".mjs": 29,
+   ".mjs": 31,
    ".py": 5,
    ".js": 2
   },
   "monorepo_packages": [],
   "supabase_config": {
    "functions_no_jwt": [
+    "approve-password-reset",
+    "auto-scorecard",
+    "chat-widget-session",
+    "check-queue-metrics",
     "cleanup-lock-conflicts",
     "cleanup-recordings",
-    "dialer-pacing-tick",
-    "check-queue-metrics",
-    "generate-coaching-track",
     "data-lake-flush",
+    "dialer-pacing-tick",
+    "email-inbound",
+    "fuzz-test-runner",
+    "generate-coaching-track",
+    "health-check",
+    "ldap-sync",
     "login-attempt",
+    "request-password-reset",
     "sync-crm-queue",
-    "webhook-handler"
+    "webauthn-authenticate",
+    "webauthn-challenge",
+    "webhook-handler",
+    "whatsapp-inbound"
    ],
    "auth": {}
   },
@@ -31658,7 +31669,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
      "password_reset_requests"
@@ -31682,7 +31693,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
      "call_scorecards",
@@ -31733,7 +31744,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "agents",
      "audit_logs",
@@ -32294,7 +32305,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "agents",
      "audit_logs",
@@ -32498,7 +32509,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "user_roles"
     ],
@@ -32677,7 +32688,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "voip_trunk_health_checks",
      "webhook_flush_metrics"
@@ -32700,7 +32711,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
      "contacts",
@@ -32925,7 +32936,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "password_reset_requests",
      "rate_limit_logs",
@@ -33926,7 +33937,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
      "rate_limit_logs",
@@ -33960,7 +33971,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
      "rate_limit_logs",
@@ -34009,7 +34020,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "agents",
      "audit_logs",
@@ -35360,8 +35371,8 @@
   },
   {
    "module": "scripts",
-   "files": 37,
-   "lines": 10522,
+   "files": 39,
+   "lines": 10624,
    "tables": [
     "a",
     "contacts",
@@ -35447,6 +35458,8 @@
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-dark-theme.mjs",
     "scripts/ci/check-env-example.mjs",
+    "scripts/ci/check-locale-format.mjs",
+    "scripts/ci/check-verify-jwt.mjs",
     "scripts/diagnostico/check-cfmlmc-db.mjs",
     "scripts/diagnostico/check-data.mjs",
     "scripts/diagnostico/check-rls.mjs",
@@ -88325,15 +88338,26 @@
    "webhook_inbox_receive"
   ],
   "public_functions": [
+   "approve-password-reset",
+   "auto-scorecard",
+   "chat-widget-session",
+   "check-queue-metrics",
    "cleanup-lock-conflicts",
    "cleanup-recordings",
-   "dialer-pacing-tick",
-   "check-queue-metrics",
-   "generate-coaching-track",
    "data-lake-flush",
+   "dialer-pacing-tick",
+   "email-inbound",
+   "fuzz-test-runner",
+   "generate-coaching-track",
+   "health-check",
+   "ldap-sync",
    "login-attempt",
+   "request-password-reset",
    "sync-crm-queue",
-   "webhook-handler"
+   "webauthn-authenticate",
+   "webauthn-challenge",
+   "webhook-handler",
+   "whatsapp-inbound"
   ],
   "auth_config": {},
   "grants": [
@@ -93215,6 +93239,32 @@
     "NOME"
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/check-locale-format.mjs": {
+   "path": "scripts/ci/check-locale-format.mjs",
+   "lines": 49,
+   "params": [
+    {
+     "name": "RAIZ",
+     "value": "'src'"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/check-verify-jwt.mjs": {
+   "path": "scripts/ci/check-verify-jwt.mjs",
+   "lines": 53,
+   "params": [
+    {
+     "name": "FUNCTIONS_DIR",
+     "value": "'supabase/functions'"
+    },
+    {
+     "name": "CONFIG",
+     "value": "'supabase/config.toml'"
+    }
+   ],
+   "doc": "!/usr/bin/env node Etapa 054: toda edge function precisa ter o verify_jwt declarado. O default implicito (true) foi a causa de anos de 401 silencioso em edges chamadas por pg_cron (bearer opaco) e por webhook de terceiro."
   },
   "scripts/diagnostico/check-cfmlmc-db.mjs": {
    "path": "scripts/diagnostico/check-cfmlmc-db.mjs",
@@ -128405,10 +128455,46 @@
   }
  },
  "git": {
-  "sha": "4bd41d9f1741eeb748d991eb99d8e3de9ecda4df",
+  "sha": "248f500d0f8a4b76c426fc858cbe03907753a365",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "248f500",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/check-locale-format.mjs",
+     "scripts/ci/check-verify-jwt.mjs",
+     "scripts/inventario/gerar-catalogo-edges.mjs",
+     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
+     "src/components/ui/chart.tsx",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/admin/database-health/BloatCard.tsx",
+     "src/pages/admin/database-health/SlowQueriesCard.tsx",
+     "src/pages/admin/database-health/TopTablesCard.tsx",
+     "supabase/config.toml"
+    ]
+   },
+   {
+    "sha": "a79e924",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix: bun.lock alinhado ao package.json da main (#496)",
+    "files": [
+     "bun.lock"
+    ]
+   },
+   {
+    "sha": "5f9cd5e",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "ci: warm-up do Deno em um unico deno cache e com o erro visivel (#489)",
+    "files": []
+   },
    {
     "sha": "4bd41d9",
     "date": "2026-12-03",
@@ -128808,52 +128894,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "a09baeb",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: remove os 8 testes-espelho restantes e mede cobertura real (#473)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/__tests__/rls/audit-logs.test.ts",
-     "src/__tests__/rls/contacts.test.ts",
-     "src/__tests__/rls/deals.test.ts",
-     "src/__tests__/rls/learning-completions.test.ts",
-     "src/__tests__/rls/rate-limit-logs.test.ts",
-     "src/__tests__/rls/rls-policies.test.ts",
-     "src/__tests__/rls/storage-recordings.test.ts",
-     "src/hooks/__tests__/useSecurityHardening.test.ts",
-     "vitest.config.ts"
-    ]
-   },
-   {
-    "sha": "022cbf0",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: auditoria de edges enxergava URL cortada e acusava 23 falsos SSRF (#472)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/audit-edge-baseline.json",
-     "scripts/audit-edge-functions.ts",
-     "supabase/functions/analyze-live-utterance/index.ts"
-    ]
-   },
-   {
-    "sha": "7f992f2",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs: levantar o que as páginas de marketing prometem e o sistema não faz (#470)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-PAGINAS-PUBLICAS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    16
+    14
    ],
    [
     ".github/workflows/ci.yml",
@@ -128862,6 +128908,14 @@
    [
     ".env.example",
     3
+   ],
+   [
+    "supabase/config.toml",
+    2
+   ],
+   [
+    "bun.lock",
+    2
    ],
    [
     "tests/e2e/legado/security-lockout.spec.ts",
@@ -128892,43 +128946,35 @@
     2
    ],
    [
-    "supabase/functions/analyze-live-utterance/index.ts",
-    2
-   ],
-   [
-    ".github/workflows/deploy-edge-functions.yml",
+    "docs/edge-functions/README.md",
     1
    ],
    [
-    ".github/workflows/inventario-estado-semanal.yml",
+    "scripts/ci/check-locale-format.mjs",
     1
    ],
    [
-    "inventario/estado/rotas.json",
+    "scripts/ci/check-verify-jwt.mjs",
     1
    ],
    [
-    "scripts/inventario/__tests__/gerar-rotas.test.mjs",
+    "scripts/inventario/gerar-catalogo-edges.mjs",
     1
    ],
    [
-    "scripts/inventario/gerar-rotas.mjs",
+    "src/components/admin/webhook-health/EndpointsToolbar.tsx",
     1
    ],
    [
-    "scripts/ci/check-dark-theme.mjs",
+    "src/components/ui/chart.tsx",
     1
    ],
    [
-    "src/components/compliance/ConsentHistoryViewer.tsx",
+    "src/pages/RateLimitDashboard.tsx",
     1
    ],
    [
-    "src/components/compliance/DNCImportLogs.tsx",
-    1
-   ],
-   [
-    "src/components/executive/DashboardCharts.tsx",
+    "src/pages/admin/database-health/BloatCard.tsx",
     1
    ]
   ]

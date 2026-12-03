@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bd41d9f17` · branch `main` · 2026-12-03 15:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `248f500d0f` · branch `main` · 2026-12-03 17:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -448,15 +448,26 @@
 
 ## Edge functions públicas (sem JWT — qualquer um chama)
 
+- `approve-password-reset`
+- `auto-scorecard`
+- `chat-widget-session`
+- `check-queue-metrics`
 - `cleanup-lock-conflicts`
 - `cleanup-recordings`
-- `dialer-pacing-tick`
-- `check-queue-metrics`
-- `generate-coaching-track`
 - `data-lake-flush`
+- `dialer-pacing-tick`
+- `email-inbound`
+- `fuzz-test-runner`
+- `generate-coaching-track`
+- `health-check`
+- `ldap-sync`
 - `login-attempt`
+- `request-password-reset`
 - `sync-crm-queue`
+- `webauthn-authenticate`
+- `webauthn-challenge`
 - `webhook-handler`
+- `whatsapp-inbound`
 
 ## Rotas protegidas no front
 

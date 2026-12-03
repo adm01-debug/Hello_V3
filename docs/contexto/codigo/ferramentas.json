@@ -6,7 +6,7 @@
    "TypeScript (1353)",
    "SQL (339)",
    "Markdown (128)",
-   "JavaScript (31)",
+   "JavaScript (33)",
    "JSON (17)",
    "YAML (7)",
    "Python (5)",
@@ -771,15 +771,26 @@
    "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
   ],
   "webhooks_recebidos": [
+   "approve-password-reset",
+   "auto-scorecard",
+   "chat-widget-session",
    "check-queue-metrics",
    "cleanup-lock-conflicts",
    "cleanup-recordings",
    "data-lake-flush",
    "dialer-pacing-tick",
+   "email-inbound",
+   "fuzz-test-runner",
    "generate-coaching-track",
+   "health-check",
+   "ldap-sync",
    "login-attempt",
+   "request-password-reset",
    "sync-crm-queue",
-   "webhook-handler"
+   "webauthn-authenticate",
+   "webauthn-challenge",
+   "webhook-handler",
+   "whatsapp-inbound"
   ],
   "realtime": [
    "active-calls-realtime",
