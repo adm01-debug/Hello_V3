@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b8128cb343a6f4bac4064afaab7c8366b802f1e` (2026-12-03T16:29:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dcac66ea2f9e3e4ba85b1deeb5cbd86fefdd125f` (2026-12-03T18:03:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1896 |
 | arquivos_codigo | 1391 |
-| linhas_codigo | 185798 |
+| linhas_codigo | 185804 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -379,8 +379,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10828 nós · 28550 arestas · 914 comunidades · grafo do commit `0b8128cb`
-- comunidades maiores: lucide-react (266), client.ts (260), vitest (245), react (209), usePageTitle (177), cn (171), traceHeaders (155), CallDetailDialog.tsx (149), badge.tsx (143), buildCorsHeaders (136), @tanstack/react-query (134), useAuthContext (116)
+- 10825 nós · 28546 arestas · 891 comunidades · grafo do commit `dcac66ea`
+- comunidades maiores: lucide-react (291), client.ts (214), badge.tsx (196), cn (196), vitest (193), traceHeaders (147), protectedRoutes.tsx (136), react (127), select.tsx (126), validator.ts (113), @tanstack/react-query (113), useAuthContext (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -388,17 +388,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (210)
 - package-lock.json (23)
 - docs/agentes/banco.md (12)
+- package.json (12)
 - .github/workflows/migrations.yml (11)
-- package.json (11)
 - src/integrations/supabase/types.ts (11)
 - .github/workflows/ci.yml (9)
+- bun.lock (9)
 - docs/agentes/mapa-repo.md (9)
 - docs/qa/03-ACHADOS.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (9)
 - src/hooks/useMultiChannelCall.ts (9)
 - src/hooks/usePredictiveDialer.ts (9)
-- bun.lock (8)
 - supabase/functions/chatbot-respond/index.ts (8)
 
 ## Workflows
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `dcac66e` chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)
 - 2026-12-03 `0b8128c` chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)
 - 2026-12-03 `0e48c24` chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)
 - 2026-12-03 `0794bed` chore: guard dos timestamps de migration (etapa 289) (#503)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `38e7ded` infra: documentar a protecao da main (etapa 042) (#429)
 - 2026-12-02 `20696ea` ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)
 - 2026-12-01 `c591ac2` test(e2e): lockout usa e-mail único por execução (#494)
-- 2026-12-01 `5936048` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#493)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

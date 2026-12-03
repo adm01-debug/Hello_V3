@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)",
    "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)",
    "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)",
    "chore: guard dos timestamps de migration (etapa 289) (#503)",
-   "fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)",
-   "feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)"
+   "fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)"
   ]
  },
  "pr_template": null,

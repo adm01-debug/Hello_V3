@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0b8128cb343a6f4bac4064afaab7c8366b802f1e",
+  "commit": "dcac66ea2f9e3e4ba85b1deeb5cbd86fefdd125f",
   "branch": "main",
-  "data_commit": "2026-12-03T16:29:30-03:00",
+  "data_commit": "2026-12-03T18:03:18-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "dcac66e",
+    "data": "2026-12-03",
+    "assunto": "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)"
+   },
    {
     "sha": "0b8128c",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "fb3c59b",
     "data": "2026-11-29",
     "assunto": "feat: vigia das filas internas reaproveitando o cron horario (etapa 232) (#458)"
-   },
-   {
-    "sha": "41a0ed0",
-    "data": "2026-11-29",
-    "assunto": "docs: registrar as etapas 290 e 292 como cumpridas, com a evidencia de cada achado (#479)"
    }
   ],
-  "arquivos_mudados_7d": 417,
+  "arquivos_mudados_7d": 376,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -210,11 +210,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 11
+    "arquivo": "package.json",
+    "mudancas": 12
    },
    {
-    "arquivo": "package.json",
+    "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 11
    },
    {
@@ -223,6 +223,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 9
    },
    {
@@ -248,10 +252,6 @@
    {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/chatbot-respond/index.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1896,
   "arquivos_codigo": 1391,
-  "linhas_codigo": 185798,
+  "linhas_codigo": 185804,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -452,7 +452,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 33
+   "linhas": 39
   },
   "vitest.config.ts": {
    "arquivos": 1,
