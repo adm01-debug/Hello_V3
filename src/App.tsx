@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -16,11 +15,11 @@ import { SessionExpiredDialog } from "@/components/auth/SessionExpiredDialog";
 import { isSessionExpiredError, notifySessionExpired } from "@/lib/session-expiry";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { SkeletonDashboard } from "@/components/ui/skeleton-loader";
 import { ErrorBoundary } from "@/components/error-boundary/ErrorBoundary";
 import { publicRoutes } from "@/routes/publicRoutes";
 import { protectedRoutes } from "@/routes/protectedRoutes";
-import { NavigationProgressMarker } from "@/components/navigation/NavigationProgressMarker";
+import { NavigationProgress } from "@/components/navigation/NavigationProgress";
+import { RouteSuspenseFallback } from "@/components/navigation/RouteSuspenseFallback";
 
 // Ponto único de erro de autenticação: qualquer consulta ou mutação que volte
 // com 401/JWT vencido abre o diálogo de reautenticação em vez de mostrar um
@@ -49,15 +48,6 @@ const queryClient = new QueryClient({
   },
 });
 
-function PageFallback() {
-  return (
-    <>
-      <NavigationProgressMarker />
-      <SkeletonDashboard />
-    </>
-  );
-}
-
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
@@ -70,6 +60,10 @@ const App = () => (
                           <SessionExpiryProvider>
               <CallProvider>
               <ReauthProvider>
+              {/* Barra de progresso também nas telas públicas: o AppLayout fica
+                  atrás do ProtectedRoute, então login/landing navegavam sem sinal
+                  nenhum enquanto o chunk da rota era baixado (etapa 274). */}
+              <NavigationProgress />
               <Routes>
                 {/* Public routes */}
                 {publicRoutes.map(({ path, element: Element }) => (
@@ -77,9 +71,9 @@ const App = () => (
                     key={path}
                     path={path}
                     element={
-                      <Suspense fallback={<PageFallback />}>
+                      <RouteSuspenseFallback>
                         <Element />
-                      </Suspense>
+                      </RouteSuspenseFallback>
                     }
                   />
                 ))}
@@ -95,7 +89,7 @@ const App = () => (
                             do roteador, rodava tambem nas paginas publicas. */}
                         <GlobalServices />
                         <AppLayout>
-                          <Suspense fallback={<PageFallback />}>
+                          <RouteSuspenseFallback>
                             <Routes>
                               {protectedRoutes.map(({ path, element: Element, roles }) => (
                                 <Route
@@ -115,7 +109,7 @@ const App = () => (
                                 />
                               ))}
                             </Routes>
-                          </Suspense>
+                          </RouteSuspenseFallback>
                         </AppLayout>
                       </AchievementNotificationProvider>
                     </ProtectedRoute>
