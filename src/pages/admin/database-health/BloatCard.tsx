@@ -31,7 +31,7 @@ export function BloatCard({ isLoading, bloat }: Props) {
                 <div>
                   <div className="font-mono text-sm">{b.relname}</div>
                   <div className="text-xs text-muted-foreground">
-                    {b.dead_tuples.toLocaleString('pt-BR')} dead / {b.live_tuples.toLocaleString('pt-BR')} live
+                    {b.dead_tuples.toLocaleString()} dead / {b.live_tuples.toLocaleString()} live
                   </div>
                 </div>
                 <Badge variant="destructive">{b.dead_ratio}%</Badge>

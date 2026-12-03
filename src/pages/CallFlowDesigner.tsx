@@ -216,7 +216,7 @@ export default function CallFlowDesigner() {
       if (data.flow_data) updatePayload.flow_data = data.flow_data;
       if (data.is_active !== undefined) updatePayload.is_active = data.is_active;
       
-      const { error } = await supabase.from('call_flows').update(updatePayload).eq('id', id);
+      const { error } = await supabase.from('call_flows').update(updatePayload as never).eq('id', id);
       if (error) throw error;
     },
     onSuccess: () => {

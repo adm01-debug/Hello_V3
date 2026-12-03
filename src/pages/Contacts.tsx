@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CloudDownload,
   Loader2,
@@ -16,8 +16,15 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { useContacts, type Contact } from '@/hooks/useContacts';
-import { ContactDetailSheet } from '@/components/contacts/ContactDetailSheet';
-import { CreateContactDialog } from '@/components/contacts/CreateContactDialog';
+// Os dois so aparecem quando o usuario abre ou cria um contato, e concentram
+// Radix Dialog/Sheet + react-hook-form: carregados sob demanda para o chunk da
+// rota caber no orcamento (scripts/check-bundle-budget.mjs).
+const ContactDetailSheet = lazy(() =>
+  import('@/components/contacts/ContactDetailSheet').then((m) => ({ default: m.ContactDetailSheet })),
+);
+const CreateContactDialog = lazy(() =>
+  import('@/components/contacts/CreateContactDialog').then((m) => ({ default: m.CreateContactDialog })),
+);
 import { ContactGrid } from '@/components/contacts/ContactGrid';
 import { ContactFilters } from '@/components/contacts/ContactFilters';
 import { SavedFiltersBar } from '@/components/contacts/SavedFiltersBar';
@@ -367,24 +374,30 @@ const Contacts = () => {
         </TabsContent>
       </Tabs>
 
-      <ContactDetailSheet
-        contact={selectedContact}
-        open={showDetail}
-        onOpenChange={setShowDetail}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onCall={handleCall}
-      />
+      <Suspense fallback={null}>
+        {showDetail && (
+          <ContactDetailSheet
+            contact={selectedContact}
+            open={showDetail}
+            onOpenChange={setShowDetail}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+            onCall={handleCall}
+          />
+        )}
 
-      <CreateContactDialog
-        open={showCreateDialog}
-        onOpenChange={(open) => {
-          setShowCreateDialog(open);
-          if (!open) setEditContact(null);
-        }}
-        editContact={editContact}
-        onSuccess={() => fetchContacts()}
-      />
+        {showCreateDialog && (
+          <CreateContactDialog
+            open={showCreateDialog}
+            onOpenChange={(open) => {
+              setShowCreateDialog(open);
+              if (!open) setEditContact(null);
+            }}
+            editContact={editContact}
+            onSuccess={() => fetchContacts()}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };
