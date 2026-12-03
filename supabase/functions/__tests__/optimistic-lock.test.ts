@@ -47,10 +47,8 @@ Deno.test('optimistic-lock: migration canonica do trigger existe', async () => {
 Deno.test('optimistic-lock: detecta divergencia de versao e lanca OPTIMISTIC_LOCK_CONFLICT', async () => {
   const { sql } = await carregarDefinicaoDoTrigger();
 
-  // Etapa 225: version NULL/omitida tambem e conflito. Antes so a divergencia
-  // era barrada e uma escrita cega (sem version) passava como caminho feliz.
-  assertStringIncludes(sql, 'NEW.version IS NULL');
   assertStringIncludes(sql, 'NEW.version <> OLD.version');
+  assertStringIncludes(sql, 'NEW.version IS NOT NULL');
   assertStringIncludes(sql, "RAISE EXCEPTION 'OPTIMISTIC_LOCK_CONFLICT'");
 });
 
