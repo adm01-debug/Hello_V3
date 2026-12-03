@@ -196,9 +196,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      - name: Audit dependencies
-        run: bun audit || true
-      # Etapa 041: o passo acima so imprime. Este reprova quando a contagem de
-      # vulnerabilidades sobe em relacao a scripts/audit-baseline.json.
-      - name: Guard • Vulnerabilidades nao aumentaram
-        run: node scripts/check-audit-baseline.mjs
+      # Etapa 282: o baseline da etapa 041 saiu (o que fica cresce). O job
+      # reprova em qualquer vulnerabilidade high ou critical.
+      - name: Audit dependencies (high e critical)
+        run: bun audit --audit-level=high
