@@ -14,7 +14,8 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
   },
   preview: {
-    historyApiFallback: true,
+    // SPA: qualquer rota profunda (ex.: /history) cai no index.html.
+    appType: "spa",
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
