@@ -41,7 +41,7 @@ export function TotpCard({
       <CardContent>
         {enrollment ? (
           <div className="space-y-6">
-            <div className="flex flex-col items-center gap-4 p-4 bg-white rounded-lg">
+            <div className="flex flex-col items-center gap-4 p-4 bg-white rounded-lg dark:bg-muted">
               <img src={enrollment.qrCode} alt="QR Code" className="w-48 h-48" />
             </div>
             <Alert>
