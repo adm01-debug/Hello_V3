@@ -29,7 +29,7 @@ export function SlowQueriesCard({ isLoading, queries }: Props) {
                   {q.query}
                 </pre>
                 <div className="flex flex-wrap gap-2 text-xs">
-                  <Badge variant="secondary">{q.calls.toLocaleString()} calls</Badge>
+                  <Badge variant="secondary">{q.calls.toLocaleString('pt-BR')} calls</Badge>
                   <Badge variant="outline">média {q.mean_ms} ms</Badge>
                   <Badge variant="outline">máx {q.max_ms} ms</Badge>
                   <Badge>total {q.total_ms} ms</Badge>
