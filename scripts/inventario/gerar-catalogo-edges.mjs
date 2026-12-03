@@ -74,7 +74,7 @@ for (const slug of slugs) {
     src: rg(padrao, ['src']).length,
     migrations: rg(`functions/v1/${q}\\b`, ['supabase/migrations']).length,
     outras: rg(`functions/v1/${q}\\b|['"\`]${q}['"\`]`, ['supabase/functions']).filter((p) => !p.startsWith(`supabase/functions/${slug}/`)).length,
-    e2e: rg(q, ['e2e']).length,
+    e2e: rg(q, ['tests/e2e']).length,
   };
   const totalChamadores = chamadores.src + chamadores.migrations + chamadores.outras;
   if (totalChamadores === 0) semChamador += 1;
@@ -129,7 +129,7 @@ out.push('| **Auth** | `publico` = não lê JWT; `autenticado` = `auth.getUser()
 out.push('| **service_role** | o código usa `SUPABASE_SERVICE_ROLE_KEY` (bypassa RLS) |');
 out.push('| **Zod** | o corpo é validado por schema (`validateBody`/Zod) |');
 out.push('| **rate** | aplica `checkRateLimit*` |');
-out.push('| **Chamadores** | `src` / `mig` / `edge` / `e2e` = onde a função é invocada |');
+out.push('| **Chamadores** | `src` / `mig` / `edge` / `e2e` (`e2e/` e `tests/e2e`) = onde a função é invocada |');
 out.push('| **Segredos** | variáveis lidas além das três do Supabase |');
 out.push('');
 out.push('## Catálogo');
