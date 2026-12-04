@@ -153,8 +153,17 @@ SQL
 SQL
 
   shim auth_funcoes <<'SQL'
+    -- Espelha o auth.uid() do Supabase: le request.jwt.claim.sub e cai para o
+    -- campo sub de request.jwt.claims, que e o que as sondas de concorrencia
+    -- (dblink) definem. Sem esse fallback, toda funcao que exige sessao
+    -- (claim_next_dialer_contact) devolve vazio em banco recem-criado.
     create or replace function auth.uid() returns uuid
-      language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+      language sql stable as $$
+        select coalesce(
+          nullif(current_setting('request.jwt.claim.sub', true), ''),
+          nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'
+        )::uuid
+      $$;
     create or replace function auth.jwt() returns jsonb
       language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
     create or replace function auth.role() returns text
