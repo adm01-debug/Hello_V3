@@ -2893,6 +2893,7 @@
    "edges": [
     "login-attempt",
     "notify-blocked-ip",
+    "validate-geo",
     "validate-ip",
     "webauthn-authenticate",
     "webauthn-challenge"
@@ -2902,7 +2903,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -4218,7 +4219,8 @@
    ],
    "rpcs": [],
    "edges": [
-    "notify-new-device"
+    "notify-new-device",
+    "validate-geo"
    ],
    "canais_realtime": [
     "blocked-access-notifications",
@@ -4230,7 +4232,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -4388,14 +4390,15 @@
    ],
    "rpcs": [],
    "edges": [
-    "notify-new-device"
+    "notify-new-device",
+    "validate-geo"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,

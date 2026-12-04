@@ -17,7 +17,7 @@
    "src/contexts (5)"
   ],
   "servicos_logica": [
-   "src/lib (80)",
+   "src/lib (81)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)",
-   "feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)",
-   "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)",
-   "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)",
-   "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)"
+   "feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)",
+   "docs(qa): fechamento da onda 7 e achados A-134 a A-144 registrados (etapa 281) (#519)",
+   "docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)",
+   "fix(docs): remove etapas duplicadas e vazadas do 05-PROGRESSO e reabre a 280 (#521)",
+   "feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)"
   ]
  },
  "pr_template": null,

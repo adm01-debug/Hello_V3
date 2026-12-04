@@ -2188,7 +2188,7 @@
    "hooks_exportados": [
     "useDeviceDetection"
    ],
-   "linhas": 159,
+   "linhas": 149,
    "dominio": "hooks",
    "tabelas": [
     "active_sessions"
@@ -4010,7 +4010,7 @@
    "hooks_exportados": [
     "useSessionManager"
    ],
-   "linhas": 259,
+   "linhas": 257,
    "dominio": "hooks",
    "tabelas": [
     "active_sessions"

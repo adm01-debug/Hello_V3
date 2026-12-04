@@ -2569,6 +2569,7 @@
   ],
   "src/hooks/useDeviceDetection.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/geo.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useDeviceLabel.ts": [
@@ -2890,6 +2891,7 @@
    "src/contexts/AuthContext.tsx",
    "src/hooks/useDeviceDetection.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/geo.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useShiftSwapSuggestions.ts": [
@@ -3133,6 +3135,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/error-tracking.ts",
    "src/lib/tracing.ts"
+  ],
+  "src/lib/geo.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/lib/holdReminderSounds.ts": [
    "src/lib/safe-number.ts"
@@ -3803,6 +3809,7 @@
    "src/hooks/usePageTitle.ts",
    "src/integrations/lovable/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/geo.ts",
    "src/lib/logger.ts",
    "src/lib/webauthn/webauthn-utils.ts"
   ],

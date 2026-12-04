@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "def3e5a65043455cfafcda0f4f31619473396598",
+  "commit": "92d5cfe7c62d307effb458b6e26966982793486c",
   "branch": "main",
-  "data_commit": "2026-12-03T21:57:38-03:00",
+  "data_commit": "2026-12-04T01:08:57-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "92d5cfe",
+    "data": "2026-12-04",
+    "assunto": "feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)"
+   },
+   {
+    "sha": "5c61f1c",
+    "data": "2026-12-04",
+    "assunto": "docs(qa): fechamento da onda 7 e achados A-134 a A-144 registrados (etapa 281) (#519)"
+   },
+   {
+    "sha": "39e17ec",
+    "data": "2026-12-03",
+    "assunto": "docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)"
+   },
+   {
+    "sha": "8cacd86",
+    "data": "2026-12-03",
+    "assunto": "fix(docs): remove etapas duplicadas e vazadas do 05-PROGRESSO e reabre a 280 (#521)"
+   },
    {
     "sha": "def3e5a",
     "data": "2026-12-03",
@@ -111,29 +131,9 @@
     "sha": "6216e62",
     "data": "2026-11-29",
     "assunto": "fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)"
-   },
-   {
-    "sha": "a23a89a",
-    "data": "2026-11-29",
-    "assunto": "feat: credencial TURN efemera em vez de VITE_TURN no bundle (etapa 024) (#434)"
-   },
-   {
-    "sha": "a72646a",
-    "data": "2026-11-29",
-    "assunto": "feat: senha do tronco SIP no Vault com RPC checando papel (etapa 020) (#435)"
-   },
-   {
-    "sha": "1c6de64",
-    "data": "2026-11-29",
-    "assunto": "fix: auto-remediacao passa a gravar sugestao em vez de aplicada (etapa 177) (#443)"
-   },
-   {
-    "sha": "24e217d",
-    "data": "2026-11-29",
-    "assunto": "feat: fecha a conferencia da onda 3 e agenda o alerta de fila (etapa 150) (#447)"
    }
   ],
-  "arquivos_mudados_7d": 371,
+  "arquivos_mudados_7d": 383,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "package-lock.json",
@@ -206,11 +206,11 @@
     "mudancas": 23
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 12
+    "arquivo": "package.json",
+    "mudancas": 13
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 12
    },
    {
@@ -223,18 +223,18 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 9
    },
    {
@@ -254,15 +254,19 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useAgentRanking.ts",
-    "mudancas": 7
+    "arquivo": "supabase/functions/validate-geo/index.ts",
+    "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
+    "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
    {
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "supabase/functions/email-inbound/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1902,
   "arquivos_codigo": 1396,
-  "linhas_codigo": 186151,
+  "linhas_codigo": 186104,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -330,8 +330,8 @@
   "cron_jobs": 17,
   "testes": 487,
   "workflows": 6,
-  "scripts": 38,
-  "docs_md": 128
+  "scripts": 37,
+  "docs_md": 129
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -353,10 +353,6 @@
   "scripts/audit-edge-functions.ts": {
    "arquivos": 1,
    "linhas": 326
-  },
-  "scripts/check-audit-baseline.mjs": {
-   "arquivos": 1,
-   "linhas": 74
   },
   "scripts/check-bundle-budget.mjs": {
    "arquivos": 1,
@@ -400,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 396,
-   "linhas": 46849
+   "linhas": 46854
   },
   "src/contexts": {
    "arquivos": 5,
@@ -412,15 +408,15 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 46011
+   "linhas": 45998
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8423
   },
   "src/lib": {
-   "arquivos": 168,
-   "linhas": 20396
+   "arquivos": 169,
+   "linhas": 20431
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 24949
+   "linhas": 24947
   },
   "src/routes": {
    "arquivos": 4,
@@ -440,7 +436,7 @@
   },
   "supabase/functions": {
    "arquivos": 232,
-   "linhas": 25642
+   "linhas": 25644
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -563,7 +559,7 @@
  ],
  "qualidade": {
   "any": 15,
-  "console_log": 174,
+  "console_log": 169,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

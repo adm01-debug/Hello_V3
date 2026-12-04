@@ -1602,7 +1602,7 @@
     "CreateContactDialog"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 237,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useContacts"
@@ -6377,7 +6377,7 @@
     "Login"
    ],
    "export_default": "Login",
-   "linhas": 188,
+   "linhas": 186,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",

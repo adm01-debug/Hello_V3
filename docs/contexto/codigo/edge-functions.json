@@ -2639,7 +2639,7 @@
    "nome": "validate-geo",
    "entrada": "supabase/functions/validate-geo/index.ts",
    "arquivos": 2,
-   "linhas": 333,
+   "linhas": 335,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2670,7 +2670,8 @@
     "resilience.ts"
    ],
    "chamada_pelo_front": [
-    "src/hooks/useGeoBlocking.ts"
+    "src/hooks/useGeoBlocking.ts",
+    "src/lib/geo.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

@@ -1128,7 +1128,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDeviceDetection.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 76,
+   "linhas": 75,
    "testa": [
     "src/hooks/useDeviceDetection.ts"
    ],

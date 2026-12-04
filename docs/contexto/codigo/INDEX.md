@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `def3e5a65043455cfafcda0f4f31619473396598` (2026-12-03T21:57:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `92d5cfe7c62d307effb458b6e26966982793486c` (2026-12-04T01:08:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1358), SQL (340), Markdown (128), JavaScript (34), JSON (15), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1359), SQL (340), Markdown (129), JavaScript (33), JSON (14), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1902 |
 | arquivos_codigo | 1396 |
-| linhas_codigo | 186151 |
+| linhas_codigo | 186104 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -50,14 +50,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 17 |
 | testes | 487 |
 | workflows | 6 |
-| scripts | 38 |
-| docs_md | 128 |
+| scripts | 37 |
+| docs_md | 129 |
 
 ## Onde ficam as coisas
 - telas: src/pages (107), src/routes (1)
 - componentes: src/components (322), src/pages (129), src/contexts (5)
 - hooks: src/hooks (183), src/components (12), src/contexts (5)
-- servicos_logica: src/lib (80), src/integrations (3), scripts/regras_negocio (2)
+- servicos_logica: src/lib (81), src/integrations (3), scripts/regras_negocio (2)
 - testes: co-localizado (__tests__) (410), tests/ (16), co-localizado (*.test) (5)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
@@ -94,7 +94,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | contexts | 0 | 0 | 5 | 16 | 4 | 15 |
 | hooks | 0 | 0 | 177 | 222 | 59 | 133 |
 | hooks/auth | 0 | 0 | 5 | 5 | 0 | 2 |
-| lib | 0 | 0 | 56 | 123 | 33 | 78 |
+| lib | 0 | 0 | 57 | 123 | 34 | 78 |
 | lib/validation | 0 | 0 | 5 | 7 | 1 | 0 |
 | pages | 88 | 94 | 94 | 202 | 71 | 146 |
 | pages/admin | 10 | 10 | 18 | 40 | 4 | 20 |
@@ -300,7 +300,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `translate-summary` — tabelas: call_summaries; chamada por 1 arquivo(s) do front
 - `translate-utterance` — tabelas: call_translations; chamada por 1 arquivo(s) do front
 - `turn-credentials` — tabelas: -; chamada por 1 arquivo(s) do front
-- `validate-geo` — tabelas: geo_access_logs, geo_restrictions, geo_settings, security_alerts; chamada por 1 arquivo(s) do front
+- `validate-geo` — tabelas: geo_access_logs, geo_restrictions, geo_settings, security_alerts; chamada por 2 arquivo(s) do front
 - `validate-ip` — tabelas: blocked_access_logs, ip_whitelist, user_allowed_ips, user_ip_restrictions; chamada por 1 arquivo(s) do front
 - `verify-voice` — tabelas: call_sessions, fraud_signals, voice_prints; chamada por 1 arquivo(s) do front
 - `voice-command` — tabelas: -; chamada por 1 arquivo(s) do front
@@ -352,7 +352,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
-- hosts mais citados: openrouter.ai, hello-v3.vercel.app, cfmlmcdyjuotqobjapng.supabase.co, mock.supabase.co, lovable.dev, exemplo.test, api.elevenlabs.io, api.resend.com, ex.com, ipapi.co, exemplo.com, id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app, x.supabase.co, a.com, api.acme.io
+- hosts mais citados: openrouter.ai, hello-v3.vercel.app, cfmlmcdyjuotqobjapng.supabase.co, mock.supabase.co, lovable.dev, exemplo.test, api.elevenlabs.io, api.resend.com, ex.com, exemplo.com, id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app, x.supabase.co, a.com, api.acme.io, api.bitrix24.com.br
 - webhooks recebidos: approve-password-reset, auto-scorecard, chat-widget-session, check-queue-metrics, cleanup-lock-conflicts, cleanup-recordings, data-lake-flush, dialer-pacing-tick, email-inbound, fuzz-test-runner, generate-coaching-track, health-check, ldap-sync, login-attempt, request-password-reset, sync-crm-queue, webauthn-authenticate, webauthn-challenge, webhook-handler, whatsapp-inbound
 - env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE, WEBHOOK_ENFORCE_WAVOIP_SIGNATURE
 
@@ -380,27 +380,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10851 nós · 28606 arestas · 886 comunidades · grafo do commit `def3e5a6`
-- comunidades maiores: lucide-react (273), vitest (271), react (241), cn (215), button.tsx (203), protectedRoutes.tsx (203), client.ts (189), @tanstack/react-query (132), validator.ts (126), safe-date.ts (100), react-router-dom (99), ONDA 2 — Fluxos principais quebrados (056–100) (96)
+- 10868 nós · 28630 arestas · 934 comunidades · grafo do commit `92d5cfe7`
+- comunidades maiores: client.ts (276), lucide-react (269), vitest (221), cn (215), 5. Em uso por rota (157), usePageTitle (153), protectedRoutes.tsx (151), react (146), traceHeaders (143), safe-date.ts (131), validator.ts (115), Onda 6 — Performance (236–258, 23 etapas) (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (210)
 - package-lock.json (23)
+- package.json (13)
 - docs/agentes/banco.md (12)
-- package.json (12)
 - src/integrations/supabase/types.ts (12)
 - .github/workflows/migrations.yml (11)
-- .github/workflows/ci.yml (9)
-- bun.lock (9)
+- .github/workflows/ci.yml (10)
+- bun.lock (10)
+- docs/qa/03-ACHADOS.md (10)
 - docs/agentes/mapa-repo.md (9)
-- docs/qa/03-ACHADOS.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (9)
 - src/hooks/useMultiChannelCall.ts (9)
 - src/hooks/usePredictiveDialer.ts (9)
-- supabase/functions/chatbot-respond/index.ts (8)
+- src/hooks/useContacts.ts (8)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -438,10 +438,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/CONTEXTO-PARA-AGENTES.md` — Contexto para agentes de IA — leia ANTES de qualquer tarefa (41 linhas)
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/estado (19), docs/pendencias (12), docs/qa (12), docs/agentes (8), docs/audits (2), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
+- subpastas de docs/: docs/adr (53), docs/estado (19), docs/qa (13), docs/pendencias (12), docs/agentes (8), docs/audits (2), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
 
 
 ## Últimos commits
+- 2026-12-04 `92d5cfe` feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)
+- 2026-12-04 `5c61f1c` docs(qa): fechamento da onda 7 e achados A-134 a A-144 registrados (etapa 281) (#519)
+- 2026-12-03 `39e17ec` docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)
+- 2026-12-03 `8cacd86` fix(docs): remove etapas duplicadas e vazadas do 05-PROGRESSO e reabre a 280 (#521)
 - 2026-12-03 `def3e5a` feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)
 - 2026-12-03 `62eb682` feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)
 - 2026-12-03 `dcac66e` chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)
@@ -453,10 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `a79e924` fix: bun.lock alinhado ao package.json da main (#496)
 - 2026-12-03 `5f9cd5e` ci: warm-up do Deno em um unico deno cache e com o erro visivel (#489)
 - 2026-12-03 `4bd41d9` infra: supabase/setup-cli pinado por SHA em vez da tag movel v1 (#486)
-- 2026-12-03 `5f90d93` fix: gerador de rotas resolve componente importado por nome e inventario volta a zero problemas (#478)
-- 2026-12-03 `f797f45` fix: tema escuro legivel em 16 pontos e guard de cor (etapa 275) (#465)
-- 2026-12-03 `430c3ad` test: sonda de concorrencia real do claim do discador (etapa 224) (#456)
-- 2026-12-03 `38e7ded` infra: documentar a protecao da main (etapa 042) (#429)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

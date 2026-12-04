@@ -948,7 +948,7 @@
    "modulo": "components/contacts",
    "arquivos": 14,
    "testes": 2,
-   "linhas": 1701,
+   "linhas": 1706,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3615,7 +3615,7 @@
    "modulo": "hooks",
    "arquivos": 177,
    "testes": 0,
-   "linhas": 23271,
+   "linhas": 23259,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4918,9 +4918,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 56,
+   "arquivos": 57,
    "testes": 0,
-   "linhas": 7003,
+   "linhas": 7038,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5083,6 +5083,7 @@
     "translate-summary",
     "translate-utterance",
     "turn-credentials",
+    "validate-geo",
     "voice-command",
     "voice-transcribe",
     "voip-trunks-manage",
@@ -5243,7 +5244,8 @@
    ],
    "diretos": {
     "edges": [
-     "turn-credentials"
+     "turn-credentials",
+     "validate-geo"
     ],
     "tabelas": [
      "call_quality_metrics",
@@ -5321,8 +5323,7 @@
     "jspdf-autotable",
     "papaparse",
     "sonner",
-    "tailwind-merge",
-    "zod"
+    "tailwind-merge"
    ]
   },
   {
@@ -5872,7 +5873,7 @@
    "modulo": "pages",
    "arquivos": 94,
    "testes": 0,
-   "linhas": 17988,
+   "linhas": 17986,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",

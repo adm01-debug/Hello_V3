@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1358)",
+   "TypeScript (1359)",
    "SQL (340)",
-   "Markdown (128)",
-   "JavaScript (34)",
-   "JSON (15)",
+   "Markdown (129)",
+   "JavaScript (33)",
+   "JSON (14)",
    "YAML (7)",
    "Python (5)",
    "Shell (2)"
@@ -81,7 +81,7 @@
    "tailwindcss": "^3.4.1",
    "tailwindcss-animate": "^1.0.7",
    "vite": "^7.3.8",
-   "zod": "^3.22.4"
+   "zod": "^4.6.6"
   },
   "engines": {
    "node": ">=20.0.0",
@@ -131,7 +131,6 @@
    "permissoes": [],
    "scripts_usados": [
     "scripts/audit-edge-functions.ts",
-    "scripts/check-audit-baseline.mjs",
     "scripts/check-bundle-budget.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-dark-theme.mjs",
@@ -372,11 +371,11 @@
    "arquivos_md": 19
   },
   {
-   "pasta": "docs/pendencias",
-   "arquivos_md": 12
+   "pasta": "docs/qa",
+   "arquivos_md": 13
   },
   {
-   "pasta": "docs/qa",
+   "pasta": "docs/pendencias",
    "arquivos_md": 12
   },
   {
@@ -579,7 +578,7 @@
    {
     "pacote": "zod",
     "servico": "zod",
-    "versao": "^3.22.4"
+    "versao": "^4.6.6"
    }
   ],
   "hosts_externos": [
@@ -620,10 +619,6 @@
     "arquivos": 3
    },
    {
-    "host": "ipapi.co",
-    "arquivos": 3
-   },
-   {
     "host": "exemplo.com",
     "arquivos": 2
    },
@@ -645,10 +640,6 @@
    },
    {
     "host": "api.bitrix24.com.br",
-    "arquivos": 1
-   },
-   {
-    "host": "api.ipify.org",
     "arquivos": 1
    },
    {

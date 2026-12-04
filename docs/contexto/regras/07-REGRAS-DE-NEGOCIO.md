@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `def3e5a650` · branch `main` · 2026-12-04 01:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92d5cfe7c6` · branch `main` · 2026-12-04 04:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1207,7 +1207,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   - Regras cruzadas (refine): “As senhas não coincidem”
 - **contactInputSchema** (`src/lib/validation/contact-schema.ts`, z.object):
   ```ts
-  { name: z .string({ required_error: 'Nome é obrigatório' }) .trim() .min(1, 'Nome é obrigatório') .max(120, 'Nome deve ter no máximo 120 caracteres'), phone: z .string() .trim() .max(20, 'Telefone deve ter no máximo 20 caracteres') .optional() .or(z.literal('')) .transform((v) => (v && v.length > 0 ? v : undefined)) .refine( (v) => { if (!v) return true; // aceita E.164 ou BR normalizável if (isE164(v)) return true; return normalizeBrPhone(v) !== null || stripNonDigits(v).length >= 8; }, { message: 'Telefone inválido' } ), email: z .string() .trim() .max(254, 'Email muito longo') .email('Email inválido') .optional() .or(z.literal('')) .transform((v) => (v && v.length > 0 ? v.toLowerCase() : undefined)), company: optionalTrimmed(120), position: optionalTrimmed(120), notes: optionalTrimmed(2 …
+  { name: z .string({ error: 'Nome é obrigatório' }) .trim() .min(1, 'Nome é obrigatório') .max(120, 'Nome deve ter no máximo 120 caracteres'), phone: z .string() .trim() .max(20, 'Telefone deve ter no máximo 20 caracteres') .optional() .or(z.literal('')) .transform((v) => (v && v.length > 0 ? v : undefined)) .refine( (v) => { if (!v) return true; // aceita E.164 ou BR normalizável if (isE164(v)) return true; return normalizeBrPhone(v) !== null || stripNonDigits(v).length >= 8; }, { message: 'Telefone inválido' } ), email: z .string() .trim() .max(254, 'Email muito longo') .email('Email inválido') .optional() .or(z.literal('')) .transform((v) => (v && v.length > 0 ? v.toLowerCase() : undefined)), company: optionalTrimmed(120), position: optionalTrimmed(120), notes: optionalTrimmed(2000), tag …
   ```
   - Regras cruzadas (refine): “Telefone inválido”
 - **uuidSchema** (`src/lib/validation/schemas.ts`, z.string):
@@ -1244,7 +1244,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **contactSchema** (`src/lib/validation/schemas.ts`, z.object):
   ```ts
-  { id: uuidSchema, name: z.string().min(1), phone: z.string().nullable(), email: z.string().nullable(), company: z.string().nullable(), position: z.string().nullable(), notes: z.string().nullable(), tags: z.array(z.string()).nullable(), external_id: z.string().nullable(), source: z.string().nullable(), preferences: z.record(z.unknown()).nullable(), personality_insights: z.record(z.unknown()).nullable(), created_at: z.string(), updated_at: z.string(), }
+  { id: uuidSchema, name: z.string().min(1), phone: z.string().nullable(), email: z.string().nullable(), company: z.string().nullable(), position: z.string().nullable(), notes: z.string().nullable(), tags: z.array(z.string()).nullable(), external_id: z.string().nullable(), source: z.string().nullable(), preferences: z.record(z.string(), z.unknown()).nullable(), personality_insights: z.record(z.string(), z.unknown()).nullable(), created_at: z.string(), updated_at: z.string(), }
   ```
 - **createContactSchema** (`src/lib/validation/schemas.ts`, z.object):
   ```ts
@@ -3099,6 +3099,7 @@ _nenhum item encontrado_
 | `notify_on_warning` | `src/integrations/supabase/types.ts` |
 | `notify_sound` | `src/integrations/supabase/types.ts` |
 | `notify_voicemail` | `src/integrations/supabase/types.ts` |
+| `invoke(` | `src/lib/geo.ts` |
 | `enqueue(` | `src/lib/pendingCallWrites.ts` |
 | `notifySessionExpired` | `src/lib/session-expiry.ts` |
 | `invoke(` | `src/lib/tracing.ts` |
