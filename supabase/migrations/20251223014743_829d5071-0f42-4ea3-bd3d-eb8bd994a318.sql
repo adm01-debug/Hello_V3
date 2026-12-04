@@ -1,5 +1,5 @@
 -- Tabela de alertas de contatos
-CREATE TABLE public.contact_alerts (
+CREATE TABLE IF NOT EXISTS public.contact_alerts (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   contact_id UUID NOT NULL REFERENCES public.contacts(id) ON DELETE CASCADE,
   alert_type TEXT NOT NULL, -- buying_signal, sentiment_negative, sentiment_declining, low_engagement, vip_inactive
@@ -15,30 +15,34 @@ CREATE TABLE public.contact_alerts (
 );
 
 -- Índices para busca eficiente
-CREATE INDEX idx_contact_alerts_contact ON public.contact_alerts(contact_id);
-CREATE INDEX idx_contact_alerts_type ON public.contact_alerts(alert_type);
-CREATE INDEX idx_contact_alerts_unread ON public.contact_alerts(is_read) WHERE is_read = false;
-CREATE INDEX idx_contact_alerts_created ON public.contact_alerts(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_contact_alerts_contact ON public.contact_alerts(contact_id);
+CREATE INDEX IF NOT EXISTS idx_contact_alerts_type ON public.contact_alerts(alert_type);
+CREATE INDEX IF NOT EXISTS idx_contact_alerts_unread ON public.contact_alerts(is_read) WHERE is_read = false;
+CREATE INDEX IF NOT EXISTS idx_contact_alerts_created ON public.contact_alerts(created_at DESC);
 
 -- Habilitar RLS
 ALTER TABLE public.contact_alerts ENABLE ROW LEVEL SECURITY;
 
 -- Políticas de acesso
+DROP POLICY IF EXISTS "Allow public read on contact_alerts" ON public.contact_alerts;
 CREATE POLICY "Allow public read on contact_alerts" 
 ON public.contact_alerts 
 FOR SELECT 
 USING (true);
 
+DROP POLICY IF EXISTS "Allow public insert on contact_alerts" ON public.contact_alerts;
 CREATE POLICY "Allow public insert on contact_alerts" 
 ON public.contact_alerts 
 FOR INSERT 
 WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public update on contact_alerts" ON public.contact_alerts;
 CREATE POLICY "Allow public update on contact_alerts" 
 ON public.contact_alerts 
 FOR UPDATE 
 USING (true);
 
+DROP POLICY IF EXISTS "Allow public delete on contact_alerts" ON public.contact_alerts;
 CREATE POLICY "Allow public delete on contact_alerts" 
 ON public.contact_alerts 
 FOR DELETE 

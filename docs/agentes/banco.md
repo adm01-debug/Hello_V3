@@ -437,3 +437,64 @@ O plano descrevia `supabase/migrations/20250102000000_performance_indexes.sql` c
 **Conclusão:** não há migration a criar — criar índice "por garantia" pioraria o problema oposto (o linter
 aponta ~250 `unused_index`). A etapa 137 fecha como correção de registro, e a 243 (índices faltantes medidos pelo
 uso real) não herda pendência daqui.
+---
+
+## Migrations reaplicáveis (etapa 134)
+
+Medido com `scripts/ci/apply-migrations.sh` sobre a imagem oficial
+`supabase/postgres:17.4.1.069`, em banco vazio:
+
+| Execução | Aplicadas | Falharam | Tabelas em `public` |
+| --- | --- | --- | --- |
+| 1ª (banco novo) | 289 | 0 | 170 |
+| 2ª (mesmo banco) | 289 | 0 | 170 |
+| 3ª (mesmo banco) | 289 | 0 | 170 |
+
+Produção tem 171 tabelas. A única que o repositório não recria é
+`retencao_execucoes`, criada pela migration da etapa 255 (PR #556).
+Nenhuma tabela sobra.
+
+### Como rodar
+
+```bash
+docker run -d --name mig134_pg -e POSTGRES_PASSWORD=postgres supabase/postgres:17.4.1.069
+IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' mig134_pg)
+export PGPASSWORD=postgres LC_MESSAGES=C LANG=C
+export DATABASE_URL="postgres://supabase_admin:postgres@${IP}:5432/postgres?sslmode=disable"
+export DATABASE_URL_USUARIO=supabase_admin RELATORIO=/tmp/mig.log
+bash scripts/ci/apply-migrations.sh
+```
+
+Alvo tem de ser o banco **`postgres`**: `pg_cron` e `pg_net` só podem ser
+criadas nele.
+
+### Regras que os arquivos seguem
+
+- `CREATE TABLE`, `CREATE INDEX`, `CREATE POLICY` e `CREATE TRIGGER`:
+  sempre `IF NOT EXISTS` ou `DROP … IF EXISTS` antes.
+- `ALTER TABLE … ADD COLUMN`: sempre `IF NOT EXISTS`.
+- `ON CONFLICT DO NOTHING` exige unique — sem ele o arquivo aborta no 2º run.
+  Prefira `WHERE NOT EXISTS`.
+- `ALTER PUBLICATION … ADD TABLE`: guardar com `pg_publication_tables`.
+- `CREATE EXTENSION pg_net`: sem `WITH SCHEMA`; o schema pertence à extensão.
+- `pg_stat_statements`: as colunas são `total_exec_time`, `mean_exec_time`,
+  `max_exec_time` (renomeadas no PG13). É view de extensão: não aceita índice.
+- Objeto que nasce em migration posterior: guardar com `to_regclass` /
+  `to_regprocedure` e, se for `CREATE`, dentro de `DO $$ … END $$`.
+
+### Conhecidamente sem correspondência em produção
+
+Estes objetos são referenciados no código mas **não existem** no banco de
+produção (medido em 2026-12-04). Por isso as referências ficam guardadas:
+
+- `public.calls` — 4 triggers mortos, todos em `DO` com `to_regclass`.
+- `public.users.deleted_at` — não existe; o trigger de cascade foi removido
+  e a função segue disponível.
+
+### Bootstrap
+
+`apply-migrations.sh` tem 12 `shim` que imitam o que a plataforma Supabase
+fornece (extensões, roles, schemas, auth, storage, vault, realtime, cron,
+pg_net). Shim que falha imprime `AVISO bootstrap/<nome>` — não engole erro.
+O seed de `vault.secrets` insere por `WHERE NOT EXISTS` porque a tabela da
+extensão não tem unique em `name`.

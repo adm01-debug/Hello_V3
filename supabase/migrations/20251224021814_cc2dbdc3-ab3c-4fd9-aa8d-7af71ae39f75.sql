@@ -1,5 +1,5 @@
 -- Create table for whisper messages between supervisors and agents
-CREATE TABLE public.whisper_messages (
+CREATE TABLE IF NOT EXISTS public.whisper_messages (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   call_session_id UUID NOT NULL REFERENCES public.call_sessions(id) ON DELETE CASCADE,
   supervisor_name TEXT NOT NULL,
@@ -13,21 +13,25 @@ CREATE TABLE public.whisper_messages (
 ALTER TABLE public.whisper_messages ENABLE ROW LEVEL SECURITY;
 
 -- Create policies for public access (since no auth)
+DROP POLICY IF EXISTS "Allow public insert on whisper_messages" ON public.whisper_messages;
 CREATE POLICY "Allow public insert on whisper_messages" 
 ON public.whisper_messages 
 FOR INSERT 
 WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public read on whisper_messages" ON public.whisper_messages;
 CREATE POLICY "Allow public read on whisper_messages" 
 ON public.whisper_messages 
 FOR SELECT 
 USING (true);
 
+DROP POLICY IF EXISTS "Allow public update on whisper_messages" ON public.whisper_messages;
 CREATE POLICY "Allow public update on whisper_messages" 
 ON public.whisper_messages 
 FOR UPDATE 
 USING (true);
 
+DROP POLICY IF EXISTS "Allow public delete on whisper_messages" ON public.whisper_messages;
 CREATE POLICY "Allow public delete on whisper_messages" 
 ON public.whisper_messages 
 FOR DELETE 

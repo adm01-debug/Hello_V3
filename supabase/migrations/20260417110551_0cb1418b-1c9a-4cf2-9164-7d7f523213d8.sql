@@ -3,7 +3,7 @@
 -- ============================================================
 
 -- 1. live_assist_signals: sinais detectados ao vivo durante a call
-CREATE TABLE public.live_assist_signals (
+CREATE TABLE IF NOT EXISTS public.live_assist_signals (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   call_session_id UUID NOT NULL REFERENCES public.call_sessions(id) ON DELETE CASCADE,
   agent_name TEXT,
@@ -20,12 +20,13 @@ CREATE TABLE public.live_assist_signals (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_live_assist_signals_session ON public.live_assist_signals(call_session_id, created_at DESC);
-CREATE INDEX idx_live_assist_signals_agent ON public.live_assist_signals(agent_name, created_at DESC);
-CREATE INDEX idx_live_assist_signals_intent ON public.live_assist_signals(intent);
+CREATE INDEX IF NOT EXISTS idx_live_assist_signals_session ON public.live_assist_signals(call_session_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_live_assist_signals_agent ON public.live_assist_signals(agent_name, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_live_assist_signals_intent ON public.live_assist_signals(intent);
 
 ALTER TABLE public.live_assist_signals ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Agentes veem seus próprios sinais" ON public.live_assist_signals;
 CREATE POLICY "Agentes veem seus próprios sinais"
   ON public.live_assist_signals FOR SELECT
   USING (
@@ -33,10 +34,12 @@ CREATE POLICY "Agentes veem seus próprios sinais"
     OR agent_name = get_user_agent_name()
   );
 
+DROP POLICY IF EXISTS "Sistema/usuários autenticados podem inserir sinais" ON public.live_assist_signals;
 CREATE POLICY "Sistema/usuários autenticados podem inserir sinais"
   ON public.live_assist_signals FOR INSERT
   WITH CHECK (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Agente pode marcar sinal como usado" ON public.live_assist_signals;
 CREATE POLICY "Agente pode marcar sinal como usado"
   ON public.live_assist_signals FOR UPDATE
   USING (
@@ -44,12 +47,13 @@ CREATE POLICY "Agente pode marcar sinal como usado"
     OR agent_name = get_user_agent_name()
   );
 
+DROP POLICY IF EXISTS "Admin/supervisor podem deletar sinais" ON public.live_assist_signals;
 CREATE POLICY "Admin/supervisor podem deletar sinais"
   ON public.live_assist_signals FOR DELETE
   USING (is_admin_or_supervisor());
 
 -- 2. objection_library: biblioteca curada de objeções e respostas recomendadas
-CREATE TABLE public.objection_library (
+CREATE TABLE IF NOT EXISTS public.objection_library (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   objection_type TEXT NOT NULL, -- price, timing, competitor, authority, need, trust
   trigger_keywords TEXT[] NOT NULL DEFAULT '{}',
@@ -68,26 +72,29 @@ CREATE TABLE public.objection_library (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_objection_library_type ON public.objection_library(objection_type) WHERE is_active = true;
-CREATE INDEX idx_objection_library_keywords ON public.objection_library USING GIN(trigger_keywords);
+CREATE INDEX IF NOT EXISTS idx_objection_library_type ON public.objection_library(objection_type) WHERE is_active = true;
+CREATE INDEX IF NOT EXISTS idx_objection_library_keywords ON public.objection_library USING GIN(trigger_keywords);
 
 ALTER TABLE public.objection_library ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Todos autenticados leem biblioteca de objeções" ON public.objection_library;
 CREATE POLICY "Todos autenticados leem biblioteca de objeções"
   ON public.objection_library FOR SELECT
   USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admin/supervisor gerenciam biblioteca de objeções" ON public.objection_library;
 CREATE POLICY "Admin/supervisor gerenciam biblioteca de objeções"
   ON public.objection_library FOR ALL
   USING (is_admin_or_supervisor())
   WITH CHECK (is_admin_or_supervisor());
 
+DROP TRIGGER IF EXISTS trg_objection_library_updated_at ON objection_library;
 CREATE TRIGGER trg_objection_library_updated_at
   BEFORE UPDATE ON public.objection_library
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
 -- 3. compliance_rules: regras de compliance para guardrails ao vivo
-CREATE TABLE public.compliance_rules (
+CREATE TABLE IF NOT EXISTS public.compliance_rules (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   rule_name TEXT NOT NULL,
   rule_type TEXT NOT NULL, -- forbidden_word, required_disclaimer, promise, sensitive_data
@@ -103,25 +110,28 @@ CREATE TABLE public.compliance_rules (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_compliance_rules_active ON public.compliance_rules(rule_type) WHERE is_active = true;
+CREATE INDEX IF NOT EXISTS idx_compliance_rules_active ON public.compliance_rules(rule_type) WHERE is_active = true;
 
 ALTER TABLE public.compliance_rules ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Todos autenticados leem regras de compliance" ON public.compliance_rules;
 CREATE POLICY "Todos autenticados leem regras de compliance"
   ON public.compliance_rules FOR SELECT
   USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admin/supervisor gerenciam regras de compliance" ON public.compliance_rules;
 CREATE POLICY "Admin/supervisor gerenciam regras de compliance"
   ON public.compliance_rules FOR ALL
   USING (is_admin_or_supervisor())
   WITH CHECK (is_admin_or_supervisor());
 
+DROP TRIGGER IF EXISTS trg_compliance_rules_updated_at ON compliance_rules;
 CREATE TRIGGER trg_compliance_rules_updated_at
   BEFORE UPDATE ON public.compliance_rules
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
 -- 4. crm_field_suggestions: sugestões de auto-fill para CRM extraídas durante a call
-CREATE TABLE public.crm_field_suggestions (
+CREATE TABLE IF NOT EXISTS public.crm_field_suggestions (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   call_session_id UUID NOT NULL REFERENCES public.call_sessions(id) ON DELETE CASCADE,
   contact_id UUID REFERENCES public.contacts(id) ON DELETE CASCADE,
@@ -138,28 +148,33 @@ CREATE TABLE public.crm_field_suggestions (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_crm_suggestions_session ON public.crm_field_suggestions(call_session_id);
-CREATE INDEX idx_crm_suggestions_contact ON public.crm_field_suggestions(contact_id);
-CREATE INDEX idx_crm_suggestions_status ON public.crm_field_suggestions(status);
+CREATE INDEX IF NOT EXISTS idx_crm_suggestions_session ON public.crm_field_suggestions(call_session_id);
+CREATE INDEX IF NOT EXISTS idx_crm_suggestions_contact ON public.crm_field_suggestions(contact_id);
+CREATE INDEX IF NOT EXISTS idx_crm_suggestions_status ON public.crm_field_suggestions(status);
 
 ALTER TABLE public.crm_field_suggestions ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Usuários autenticados leem sugestões CRM" ON public.crm_field_suggestions;
 CREATE POLICY "Usuários autenticados leem sugestões CRM"
   ON public.crm_field_suggestions FOR SELECT
   USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Sistema/usuários autenticados criam sugestões" ON public.crm_field_suggestions;
 CREATE POLICY "Sistema/usuários autenticados criam sugestões"
   ON public.crm_field_suggestions FOR INSERT
   WITH CHECK (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Usuários autenticados revisam sugestões" ON public.crm_field_suggestions;
 CREATE POLICY "Usuários autenticados revisam sugestões"
   ON public.crm_field_suggestions FOR UPDATE
   USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admin/supervisor deletam sugestões" ON public.crm_field_suggestions;
 CREATE POLICY "Admin/supervisor deletam sugestões"
   ON public.crm_field_suggestions FOR DELETE
   USING (is_admin_or_supervisor());
 
+DROP TRIGGER IF EXISTS trg_crm_field_suggestions_updated_at ON crm_field_suggestions;
 CREATE TRIGGER trg_crm_field_suggestions_updated_at
   BEFORE UPDATE ON public.crm_field_suggestions
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
@@ -176,7 +191,8 @@ VALUES
   ('Disclaimer de gravação', 'required_disclaimer', 'esta chamada está sendo gravada|chamada gravada', 'info',
    'Lembre o cliente que a chamada está sendo gravada (LGPD).', 'lgpd', 'agent'),
   ('Promessa de desconto sem aprovação', 'promise', 'eu te dou \d+%|posso fechar com \d+% off', 'warning',
-   'Confirme com supervisor antes de prometer descontos personalizados.', 'pricing', 'agent');
+   'Confirme com supervisor antes de prometer descontos personalizados.', 'pricing', 'agent')
+ON CONFLICT DO NOTHING;
 
 -- 6. Seed inicial de objeções comuns
 INSERT INTO public.objection_library (objection_type, trigger_keywords, objection_example, recommended_response, talking_points, category)
@@ -205,4 +221,5 @@ VALUES
    'Nunca ouvi falar da sua empresa.',
    'Justo. Trabalhamos com [3 logos relevantes] desde [ano]. Temos [certificação]. Quer que eu te conecte com um cliente similar para uma referência?',
    ARRAY['Logos sociais prova', 'Certificações', 'Referência cliente'],
-   'sales');
+   'sales')
+ON CONFLICT DO NOTHING;

@@ -1,5 +1,5 @@
 -- Create audit_logs table for tracking access to sensitive data
-CREATE TABLE public.audit_logs (
+CREATE TABLE IF NOT EXISTS public.audit_logs (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   user_email text,
@@ -14,21 +14,23 @@ CREATE TABLE public.audit_logs (
 );
 
 -- Create index for efficient querying
-CREATE INDEX idx_audit_logs_user_id ON public.audit_logs(user_id);
-CREATE INDEX idx_audit_logs_resource_type ON public.audit_logs(resource_type);
-CREATE INDEX idx_audit_logs_created_at ON public.audit_logs(created_at DESC);
-CREATE INDEX idx_audit_logs_action ON public.audit_logs(action);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_user_id ON public.audit_logs(user_id);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_resource_type ON public.audit_logs(resource_type);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_created_at ON public.audit_logs(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_action ON public.audit_logs(action);
 
 -- Enable RLS
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 
 -- Only admins can view audit logs
+DROP POLICY IF EXISTS "Admins can view audit_logs" ON public.audit_logs;
 CREATE POLICY "Admins can view audit_logs"
 ON public.audit_logs
 FOR SELECT
 USING (get_user_role() = 'admin');
 
 -- System can insert audit logs (using service role)
+DROP POLICY IF EXISTS "System can insert audit_logs" ON public.audit_logs;
 CREATE POLICY "System can insert audit_logs"
 ON public.audit_logs
 FOR INSERT

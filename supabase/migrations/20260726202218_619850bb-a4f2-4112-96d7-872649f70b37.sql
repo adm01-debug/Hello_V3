@@ -1,5 +1,5 @@
 -- ============ Órbitas de estacionamento ============
-CREATE TABLE public.call_park_orbits (
+CREATE TABLE IF NOT EXISTS public.call_park_orbits (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
   description TEXT,
@@ -21,7 +21,7 @@ CREATE TABLE public.call_park_orbits (
 );
 
 -- ============ Chamadas estacionadas ============
-CREATE TABLE public.parked_calls (
+CREATE TABLE IF NOT EXISTS public.parked_calls (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   orbit_id UUID NOT NULL REFERENCES public.call_park_orbits(id) ON DELETE CASCADE,
   slot_number INTEGER NOT NULL,
@@ -47,15 +47,15 @@ CREATE TABLE public.parked_calls (
 );
 
 -- Uma única chamada ativa por vaga (índice parcial = trava de corrida no banco)
-CREATE UNIQUE INDEX parked_calls_active_slot_uniq
+CREATE UNIQUE INDEX IF NOT EXISTS parked_calls_active_slot_uniq
   ON public.parked_calls (orbit_id, slot_number)
   WHERE status = 'parked';
 
-CREATE INDEX idx_parked_calls_status ON public.parked_calls (status, expires_at);
-CREATE INDEX idx_parked_calls_orbit ON public.parked_calls (orbit_id);
-CREATE INDEX idx_parked_calls_session ON public.parked_calls (call_session_id);
-CREATE INDEX idx_parked_calls_parked_by ON public.parked_calls (parked_by);
-CREATE INDEX idx_call_park_orbits_active ON public.call_park_orbits (is_active);
+CREATE INDEX IF NOT EXISTS idx_parked_calls_status ON public.parked_calls (status, expires_at);
+CREATE INDEX IF NOT EXISTS idx_parked_calls_orbit ON public.parked_calls (orbit_id);
+CREATE INDEX IF NOT EXISTS idx_parked_calls_session ON public.parked_calls (call_session_id);
+CREATE INDEX IF NOT EXISTS idx_parked_calls_parked_by ON public.parked_calls (parked_by);
+CREATE INDEX IF NOT EXISTS idx_call_park_orbits_active ON public.call_park_orbits (is_active);
 
 -- ============ GRANTs ============
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.call_park_orbits TO authenticated;
@@ -67,21 +67,37 @@ GRANT ALL ON public.parked_calls TO service_role;
 ALTER TABLE public.call_park_orbits ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.parked_calls ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "park_orbits_select_auth" ON public.call_park_orbits;
+DROP POLICY IF EXISTS "park_orbits_select_auth" ON public.call_park_orbits;
 CREATE POLICY "park_orbits_select_auth" ON public.call_park_orbits
   FOR SELECT TO authenticated USING (true);
+DROP POLICY IF EXISTS "park_orbits_insert_admin" ON public.call_park_orbits;
+DROP POLICY IF EXISTS "park_orbits_insert_admin" ON public.call_park_orbits;
 CREATE POLICY "park_orbits_insert_admin" ON public.call_park_orbits
   FOR INSERT TO authenticated WITH CHECK (public.is_admin_or_supervisor());
+DROP POLICY IF EXISTS "park_orbits_update_admin" ON public.call_park_orbits;
+DROP POLICY IF EXISTS "park_orbits_update_admin" ON public.call_park_orbits;
 CREATE POLICY "park_orbits_update_admin" ON public.call_park_orbits
   FOR UPDATE TO authenticated USING (public.is_admin_or_supervisor()) WITH CHECK (public.is_admin_or_supervisor());
+DROP POLICY IF EXISTS "park_orbits_delete_admin" ON public.call_park_orbits;
+DROP POLICY IF EXISTS "park_orbits_delete_admin" ON public.call_park_orbits;
 CREATE POLICY "park_orbits_delete_admin" ON public.call_park_orbits
   FOR DELETE TO authenticated USING (public.is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "parked_calls_select_auth" ON public.parked_calls;
+DROP POLICY IF EXISTS "parked_calls_select_auth" ON public.parked_calls;
 CREATE POLICY "parked_calls_select_auth" ON public.parked_calls
   FOR SELECT TO authenticated USING (true);
+DROP POLICY IF EXISTS "parked_calls_insert_auth" ON public.parked_calls;
+DROP POLICY IF EXISTS "parked_calls_insert_auth" ON public.parked_calls;
 CREATE POLICY "parked_calls_insert_auth" ON public.parked_calls
   FOR INSERT TO authenticated WITH CHECK (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "parked_calls_update_auth" ON public.parked_calls;
+DROP POLICY IF EXISTS "parked_calls_update_auth" ON public.parked_calls;
 CREATE POLICY "parked_calls_update_auth" ON public.parked_calls
   FOR UPDATE TO authenticated USING (auth.uid() IS NOT NULL) WITH CHECK (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "parked_calls_delete_admin" ON public.parked_calls;
+DROP POLICY IF EXISTS "parked_calls_delete_admin" ON public.parked_calls;
 CREATE POLICY "parked_calls_delete_admin" ON public.parked_calls
   FOR DELETE TO authenticated USING (public.is_admin_or_supervisor());
 
@@ -123,6 +139,8 @@ BEGIN
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_validate_park_orbit ON call_park_orbits;
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='trg_validate_park_orbit') THEN DROP TRIGGER "trg_validate_park_orbit" ON call_park_orbits; END IF; END $$;
 CREATE TRIGGER trg_validate_park_orbit
   BEFORE INSERT OR UPDATE ON public.call_park_orbits
   FOR EACH ROW EXECUTE FUNCTION public.validate_park_orbit();
@@ -162,6 +180,8 @@ BEGIN
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_validate_parked_call ON parked_calls;
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='trg_validate_parked_call') THEN DROP TRIGGER "trg_validate_parked_call" ON parked_calls; END IF; END $$;
 CREATE TRIGGER trg_validate_parked_call
   BEFORE INSERT OR UPDATE ON public.parked_calls
   FOR EACH ROW EXECUTE FUNCTION public.validate_parked_call();
@@ -188,5 +208,8 @@ REVOKE ALL ON FUNCTION public.expire_parked_calls() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.expire_parked_calls() TO authenticated, service_role;
 
 -- Órbita padrão
+-- ON CONFLICT DO NOTHING exige unique: sem ele o trigger de sobreposicao
+-- aborta o 2o run. Guarda por EXISTS.
 INSERT INTO public.call_park_orbits (name, description, slot_start, slot_end)
-VALUES ('Estacionamento padrão', 'Vagas 701 a 710 para transferência assistida entre agentes', 701, 710);
+SELECT 'Estacionamento padrão', 'Vagas 701 a 710 para transferência assistida entre agentes', 701, 710
+ WHERE NOT EXISTS (SELECT 1 FROM public.call_park_orbits WHERE name = 'Estacionamento padrão');

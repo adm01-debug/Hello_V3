@@ -63,8 +63,16 @@ CREATE TABLE IF NOT EXISTS public.agents (
 -- Índices
 -- Garante coluna favoritos em contatos (defensivo / preview idempotente)
 ALTER TABLE public.contacts ADD COLUMN IF NOT EXISTS favorite BOOLEAN DEFAULT FALSE;
-CREATE INDEX IF NOT EXISTS idx_contacts_phone ON public.contacts(phone);
-CREATE INDEX IF NOT EXISTS idx_contacts_favorite ON public.contacts(favorite) WHERE favorite = true;
+DO $$ BEGIN
+  IF to_regclass('public.contacts') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_contacts_phone ON public.contacts(phone);
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regclass('public.contacts') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_contacts_favorite ON public.contacts(favorite) WHERE favorite = true;
+  END IF;
+END $$;
 CREATE INDEX IF NOT EXISTS idx_calls_timestamp ON public.call_records(timestamp DESC);
 CREATE INDEX IF NOT EXISTS idx_calls_contact ON public.call_records(contact_id);
 CREATE INDEX IF NOT EXISTS idx_queue_status ON public.queue_items(status);

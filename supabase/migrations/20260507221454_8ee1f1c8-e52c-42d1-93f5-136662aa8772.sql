@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS public.kb_article_history (
 
 -- RLS para histórico
 ALTER TABLE public.kb_article_history ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Apenas admin e supervisor veem historico" ON public.kb_article_history;
 CREATE POLICY "Apenas admin e supervisor veem historico" ON public.kb_article_history FOR SELECT USING (is_admin_or_supervisor());
 
 -- Trigger para registrar mudanças
@@ -61,6 +62,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
+DROP TRIGGER IF EXISTS kb_article_history_trigger ON kb_articles;
 CREATE TRIGGER kb_article_history_trigger
 AFTER INSERT OR UPDATE ON public.kb_articles
 FOR EACH ROW EXECUTE FUNCTION public.handle_kb_article_history();
