@@ -56,7 +56,9 @@ export function OmnichannelCard() {
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Abertas</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-success">{compliance?.compliancePct ?? 100}%</div>
+            <div className="text-2xl font-bold text-success">
+              {compliance?.compliancePct != null ? `${compliance.compliancePct}%` : '—'}
+            </div>
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">SLA 7d</div>
           </div>
           <div>

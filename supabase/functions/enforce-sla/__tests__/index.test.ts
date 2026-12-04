@@ -4,7 +4,7 @@
  * independente da ordem devolvida pelo banco.
  */
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { pickPolicy } from "../index.ts";
+import { pickPolicy, STATUS_AVALIADOS } from "../index.ts";
 
 interface Policy {
   channel: string;
@@ -100,4 +100,11 @@ Deno.test("enforce-sla: idempotente — não recalcula se já tem due", () => {
   const updates: Record<string, unknown> = {};
   if (!conv.sla_first_response_due_at) updates.sla_first_response_due_at = "would-set";
   assertEquals(Object.keys(updates).length, 0);
+});
+Deno.test("enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)", () => {
+  // Adiar ou fechar tirava a conversa da avaliacao antes de a violacao ser
+  // registrada: a atrasada sumia do numerador e a conformidade subia sozinha.
+  assertEquals([...STATUS_AVALIADOS].sort(), ["closed", "open", "pending", "snoozed"]);
+  assert(!STATUS_AVALIADOS.includes("resolved" as never));
+  assert(!STATUS_AVALIADOS.includes("archived" as never));
 });
