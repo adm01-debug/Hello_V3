@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0006edfc4a6311413318b9db2e2ccef1bfe54a9f` (2026-12-04T06:27:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b083ba86b23f3ad7a85d0e837daaa0dfa0ccc0e0` (2026-12-04T09:49:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1363), SQL (348), Markdown (129), JavaScript (33), JSON (14), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1363), SQL (353), Markdown (129), JavaScript (33), JSON (14), YAML (7), Python (5), Shell (3)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1914 |
+| arquivos_total | 1920 |
 | arquivos_codigo | 1400 |
 | linhas_codigo | 186683 |
 | rotas | 108 |
@@ -45,12 +45,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 458 |
 | hooks | 203 |
 | edge_functions | 100 |
-| tabelas | 174 |
-| migrations | 292 |
+| tabelas | 173 |
+| migrations | 297 |
 | cron_jobs | 17 |
 | testes | 492 |
 | workflows | 6 |
-| scripts | 37 |
+| scripts | 38 |
 | docs_md | 129 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (__tests__) (412), tests/ (16), co-localizado (*.test) (5)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/diagnostico (12), scripts/inventario (7), scripts/ci (6)
+- scripts: scripts/diagnostico (12), scripts/ci (7), scripts/inventario (7)
 - docs: (raiz) (5), docs (3), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"kebab-case (53%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -380,20 +380,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10923 nós · 28727 arestas · 925 comunidades · grafo do commit `0006edfc`
-- comunidades maiores: lucide-react (350), client.ts (277), vitest (272), cn (250), react (245), safe-date.ts (214), @tanstack/react-query (196), 5. Em uso por rota (172), usePageTitle (152), Rotas protegidas sem `roles:` (etapa 090) (133), validator.ts (121), Onda 6 — Performance (236–258, 23 etapas) (114)
+- 10908 nós · 28683 arestas · 927 comunidades · grafo do commit `b083ba86`
+- comunidades maiores: card.tsx (325), cn (260), protectedRoutes.tsx (242), client.ts (232), vitest (223), react (177), traceHeaders (148), select.tsx (143), buildCorsHeaders (138), getCorrelationId (125), @tanstack/react-query (119), usePageTitle (117)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (207)
 - package-lock.json (21)
-- docs/agentes/banco.md (13)
+- docs/agentes/banco.md (14)
 - src/integrations/supabase/types.ts (13)
 - .github/workflows/migrations.yml (11)
+- docs/qa/03-ACHADOS.md (11)
 - package.json (11)
 - .github/workflows/ci.yml (10)
-- docs/qa/03-ACHADOS.md (10)
 - docs/agentes/mapa-repo.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (9)
@@ -442,6 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `b083ba8` fix(banco): migrations aplicáveis e reaplicáveis do zero (289/289) (#557)
 - 2026-12-04 `0006edf` feat(status): agrega as duas consultas da pagina publica no banco (etapa 240) (#539)
 - 2026-12-04 `c1d29e7` fix(geo): nao deixa ligar o bloqueio geografico com lista vazia (etapa 142) (#547)
 - 2026-12-04 `a972108` feat(compliance): aplica as tres regras e padroniza o intervalo em segundos (etapas 121 e 123) (#548)
@@ -456,7 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `92d5cfe` feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)
 - 2026-12-04 `5c61f1c` docs(qa): fechamento da onda 7 e achados A-134 a A-144 registrados (etapa 281) (#519)
 - 2026-12-03 `39e17ec` docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)
-- 2026-12-03 `8cacd86` fix(docs): remove etapas duplicadas e vazadas do 05-PROGRESSO e reabre a 280 (#521)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

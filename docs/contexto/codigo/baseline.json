@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0006edfc4a6311413318b9db2e2ccef1bfe54a9f",
+  "commit": "b083ba86b23f3ad7a85d0e837daaa0dfa0ccc0e0",
   "branch": "main",
-  "data_commit": "2026-12-04T06:27:24-03:00",
+  "data_commit": "2026-12-04T09:49:47-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b083ba8",
+    "data": "2026-12-04",
+    "assunto": "fix(banco): migrations aplicáveis e reaplicáveis do zero (289/289) (#557)"
+   },
    {
     "sha": "0006edf",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "a79e924",
     "data": "2026-12-03",
     "assunto": "fix: bun.lock alinhado ao package.json da main (#496)"
-   },
-   {
-    "sha": "5f9cd5e",
-    "data": "2026-12-03",
-    "assunto": "ci: warm-up do Deno em um unico deno cache e com o erro visivel (#489)"
    }
   ],
-  "arquivos_mudados_7d": 405,
+  "arquivos_mudados_7d": 530,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -218,15 +218,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/qa/03-ACHADOS.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 10
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1914,
+  "arquivos_total": 1920,
   "arquivos_codigo": 1400,
   "linhas_codigo": 186683,
   "rotas": 108,
@@ -325,12 +325,12 @@
   "componentes": 458,
   "hooks": 203,
   "edge_functions": 100,
-  "tabelas": 174,
-  "migrations": 292,
+  "tabelas": 173,
+  "migrations": 297,
   "cron_jobs": 17,
   "testes": 492,
   "workflows": 6,
-  "scripts": 37,
+  "scripts": 38,
   "docs_md": 129
  },
  "por_pasta": {

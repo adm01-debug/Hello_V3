@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0006edfc4a` · branch `main` · 2026-12-04 09:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b083ba86b2` · branch `main` · 2026-12-04 12:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -32,8 +32,8 @@
 | `audit_logs` | enabled | public: get_user_role() = 'admin' | public: false<br>authenticated: false | — | authenticated: false |
 | `badges` | enabled | public: true<br>public: auth.uid() IS NOT NULL<br>public: public.get_user_role() = 'admin' | public: true<br>public: public.get_user_role() = 'admin' | public: public.get_user_role() = 'admin' | public: public.get_user_role() = 'admin' |
 | `barge_in_sessions` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() OR supervisor_name = get_user_agent_name() OR agent_name = get_user_agent_name() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() |
-| `battle_card_triggers` | enabled | public: auth.uid() IS NOT NULL<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
-| `battle_cards` | enabled | public: auth.uid() IS NOT NULL AND is_active = true OR is_admin_or_supervisor()<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
+| `battle_card_triggers` | não encontrado | public: auth.uid() IS NOT NULL<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
+| `battle_cards` | não encontrado | public: auth.uid() IS NOT NULL AND is_active = true OR is_admin_or_supervisor()<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `bitrix_departments` | enabled | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') |
 | `bitrix_users` | enabled | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') |
 | `blocked_access_logs` | enabled | public: get_user_role() = 'admin' | authenticated: is_admin_or_supervisor() | — | — |
@@ -46,19 +46,19 @@
 | `call_analyses` | enabled | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use | public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
 | `call_control_audit_logs` | enabled | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'supervisor'))<br>authenticated: public.is_admin()<br>public: is_admin_or_supervisor() OR source = (auth.jwt() ->> 'email') | authenticated: public.is_admin()<br>authenticated: public.is_admin_or_supervisor() OR (source = ((SELECT auth.jwt()) ->> 'email')) OR (source = ((SELECT auth.uid()))::text) | authenticated: public.is_admin() | authenticated: public.is_admin() |
 | `call_flows` | enabled | public: is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
-| `call_key_moments` | enabled | public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_key_moments.call_session_id AND can_ac | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_key_moments.call_session_id AND | — | authenticated: is_admin_or_supervisor() |
+| `call_key_moments` | não encontrado | public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_key_moments.call_session_id AND can_ac | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_key_moments.call_session_id AND | sem RLS | authenticated: is_admin_or_supervisor() |
 | `call_park_orbits` | enabled | authenticated: true | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `call_playlists` | enabled | authenticated: is_admin_or_supervisor() OR owner_agent_name = get_user_agent_name() OR (is_shared = true AND get_user_agent_name() = ANY (sh | authenticated: is_admin_or_supervisor() OR owner_agent_name = get_user_agent_name() | public: owner_agent_name = get_user_agent_name() OR is_admin_or_supervisor() | public: owner_agent_name = get_user_agent_name() OR is_admin_or_supervisor() |
 | `call_quality_metrics` | enabled | public: public.is_admin_or_supervisor() OR public.get_user_agent_name() = agent_name<br>authenticated: public.is_admin()<br>public: is_admin() OR is_supervisor() OR (agent_name = get_user_agent_name()) | public: public.is_admin_or_supervisor() OR public.get_user_agent_name() = agent_name OR agent_name IS NULL<br>authenticated: public.is_admin() | public: public.is_admin_or_supervisor() OR public.get_user_agent_name() = agent_name<br>authenticated: public.is_admin() | public: public.is_admin_or_supervisor()<br>authenticated: public.is_admin() |
 | `call_queue_members` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `call_queues` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
-| `call_recordings` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_recordings.call_session_id AND cs.agen | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use | public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() |
+| `call_recordings` | não encontrado | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_recordings.call_session_id AND cs.agen | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use | public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() |
 | `call_records` | enabled | authenticated: public.is_admin_or_supervisor()<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `call_scorecards` | enabled | public: agent_name = get_user_agent_name() OR is_admin_or_supervisor()<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `call_sessions` | enabled | authenticated: public.is_admin()<br>public: is_admin_or_supervisor() OR agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() OR is_active_agent(agent_name)<br>authenticated: public.is_admin() | public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()<br>authenticated: public.is_admin() | public: public.is_admin_or_supervisor()<br>authenticated: public.is_admin() |
 | `call_summaries` | enabled | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use | public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
 | `call_transcriptions` | enabled | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_ | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_ | public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
-| `call_transcripts_searchable` | enabled | public: is_admin_or_supervisor() OR can_access_agent_data(agent_name) | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_transcripts_searchable.call_ses | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_transcripts_searchable.call_ses | — |
+| `call_transcripts_searchable` | não encontrado | public: is_admin_or_supervisor() OR can_access_agent_data(agent_name) | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_transcripts_searchable.call_ses | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_transcripts_searchable.call_ses | sem RLS |
 | `call_translations` | enabled | public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_translations.call_session_id AND can_a | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_translations.call_session_id AN | — | authenticated: is_admin_or_supervisor() |
 | `calling_hours_config` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `chat_sessions` | enabled | public: is_admin_or_supervisor()<br>public: conversation_id IS NOT NULL AND EXISTS ( SELECT 1 FROM public.conversations c WHERE c.id = chat_sessions.conversation_id AND c.assig<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
@@ -66,14 +66,14 @@
 | `client_errors` | enabled | authenticated: public.is_admin_or_supervisor() | authenticated: (SELECT auth.uid()) = user_id | authenticated: public.is_admin_or_supervisor() | — |
 | `coaching_assignments` | enabled | authenticated: is_admin_or_supervisor() OR get_user_agent_name() = agent_name | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() OR get_user_agent_name() = agent_name | authenticated: is_admin_or_supervisor() |
 | `coaching_recommendations` | enabled | public: true<br>public: is_admin_or_supervisor() OR agent_id = get_user_agent_id() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: is_admin_or_supervisor() OR agent_id = get_user_agent_id() | public: true<br>public: public.is_admin_or_supervisor() |
-| `coaching_timestamps` | enabled | public: is_admin_or_supervisor() OR can_access_agent_data(agent_name) | authenticated: is_admin_or_supervisor() | — | public: is_admin_or_supervisor() |
+| `coaching_timestamps` | não encontrado | public: is_admin_or_supervisor() OR can_access_agent_data(agent_name) | authenticated: is_admin_or_supervisor() | sem RLS | public: is_admin_or_supervisor() |
 | `compliance_rules` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `compliance_settings` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `consent_history` | enabled | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | — | — |
 | `consent_records` | enabled | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_user(auth.uid()) |
 | `contact_alerts` | enabled | public: true<br>public: is_admin_or_supervisor() | public: true<br>authenticated: is_admin_or_supervisor() | public: true<br>public: is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() |
 | `contact_engagement_patterns` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_user(auth.uid()) | public: is_admin_user(auth.uid()) | public: is_admin_user(auth.uid()) | public: is_admin_user(auth.uid()) |
-| `contact_interactions` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR (agent_name = get_user_agent_name() AND is_active_agent(agent_name)) | public: true<br>public: public.is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() OR is_active_agent(agent_name) | public: true<br>public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
+| `contact_interactions` | enabled | public: true<br>authenticated: public.is_admin_or_supervisor()<br>authenticated: public.is_admin_or_supervisor() or (agent_name = public.get_user_agent_name() and public.is_active_agent(agent_name)) | public: true<br>authenticated: public.is_admin_or_supervisor()<br>authenticated: public.is_admin_or_supervisor() or public.is_active_agent(agent_name) | public: true<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `contacts` | enabled | public: true<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.contact_interactions ci WHERE ci.contact_id = contacts.id AND ci.agent_nam | public: true<br>public: is_admin_or_supervisor() | public: true<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.contact_interactions ci WHERE ci.contact_id = contacts.id AND ci.agent_nam | public: true<br>public: public.is_admin_or_supervisor() |
 | `conversation_messages` | enabled | public: is_admin_or_supervisor()<br>public: EXISTS ( SELECT 1 FROM public.conversations c WHERE c.id = conversation_messages.conversation_id AND c.assigned_agent_name = get_use<br>public: is_admin_or_supervisor()<br>public: EXISTS ( SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.assigned_agent_name = ( SELECT full_name FROM publi | public: is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.conversations c WHERE c.id = conversation_messages.conversation_id AND c.a | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `conversations` | enabled | public: is_admin_or_supervisor()<br>public: assigned_agent_name = get_user_agent_name()<br>public: is_admin_or_supervisor()<br>public: auth.uid() = id OR EXISTS ( SELECT 1 FROM public.user_profiles WHERE id = auth.uid() AND role IN ('admin', 'supervisor') ) | public: is_admin_or_supervisor() | public: is_admin_or_supervisor()<br>public: assigned_agent_name = get_user_agent_name() | public: is_admin_or_supervisor() |
@@ -118,7 +118,7 @@
 | `learning_completions` | enabled | authenticated: is_admin_or_supervisor() OR get_user_agent_name() = agent_name | authenticated: get_user_agent_name() = agent_name OR is_admin_or_supervisor() | authenticated: public.get_user_agent_name() = agent_name | authenticated: is_admin_or_supervisor() |
 | `learning_modules` | enabled | authenticated: is_active OR is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() |
 | `live_assist_signals` | enabled | public: is_admin_or_supervisor() OR agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() | public: is_admin_or_supervisor() OR agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() |
-| `live_sentiment_snapshots` | enabled | public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = live_sentiment_snapshots.call_session_id AN | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = live_sentiment_snapshots.call_sessio | — | — |
+| `live_sentiment_snapshots` | não encontrado | public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = live_sentiment_snapshots.call_session_id AN | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = live_sentiment_snapshots.call_sessio | sem RLS | sem RLS |
 | `login_attempts` | enabled | authenticated: is_admin_or_supervisor() | authenticated: false<br>public: false | authenticated: false | authenticated: false |
 | `manager_alerts` | enabled | public: is_admin_or_supervisor() | public: is_admin_or_supervisor()<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `meeting_summaries` | enabled | public: public.is_admin_or_supervisor()<br>public: EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = meeting_summaries.call_session_id AND cs.agent_name = public.get_user_a | public: EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = meeting_summaries.call_session_id AND cs.agent_name = public.get_user_a<br>authenticated: is_admin_or_supervisor() | public: public.is_admin_or_supervisor()<br>public: EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = meeting_summaries.call_session_id AND cs.agent_name = public.get_user_a | public: public.is_admin_user(auth.uid()) |
@@ -197,7 +197,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 156 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 157 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -329,6 +329,7 @@
 - `supabase/migrations/20261123000000_fix_anon_rpc_exposure.sql`
 - `supabase/migrations/20261123000100_fix_anon_rls_helper_exposure.sql`
 - `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql`
+- `supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql`
 - `supabase/migrations/20261126090001_rate_limit_logs_revoke_anon_write.sql`
 - `supabase/migrations/20261126100000_edge_function_urls_from_vault.sql`
 - `supabase/migrations/20261126101000_revoke_anon_login_rpcs.sql`
@@ -348,8 +349,7 @@
 - `supabase/migrations/20261129240000_webhook_inbox.sql`
 - `supabase/migrations/20261203230000_reorder_dialer_favorites.sql`
 - `supabase/tests/crm_sync_queue_cron_rls_test.sql`
-- `supabase/tests/hold_time_from_events_rls_test.sql`
-- … +6 (lista completa em `context.json`)
+- … +7 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -504,23 +504,21 @@ Middleware matcher (Next.js): nenhum
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `edge_function_url`, `cadence_tick`, `token_cron_valido` |
 | grant | service_role | all | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `index_drop_audit`, `webhook_flush_metrics`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `deal_pipeline_snapshots`, `client_errors` … +1 |
-| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `trigger_auto_scorecard`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows` … +3 |
-| grant | service_role | select | `index_usage`, `unused_indexes`, `migration_status`, `schema_migrations`, `migration_rollbacks` |
+| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows`, `check_queue_health` … +2 |
+| grant | service_role | select | `schema_migrations`, `migration_rollbacks` |
 | revoke | PUBLIC | all | `log_index_drop_copy`, `expire_parked_calls`, `cron_health_rows`, `is_own_call_session`, `reorder_dialer_favorites`, `status_trunk_daily`, `status_webhook_daily`, `dialer_queue_espelha_campanha` |
 | revoke | PUBLIC | execute | `get_dashboard_stats`, `get_queue_stats`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `cleanup_old_logs`, `log_rls_event` |
 | revoke | PUBLIC, anon | all | `calculate_predictive_pace`, `recalc_deal_health`, `get_cron_health`, `get_cron_health` |
-| revoke | PUBLIC, anon | execute | `apply_migration`, `audit_role_change`, `audit_table_change`, `bridge_voip_alert_to_notification`, `check_suspicious_activity`, `check_table_bloat`, `cleanup_old_data`, `cleanup_old_logs`, `enforce_optimistic_lock`, `ensure_single_default_filter`, `get_call_queues_overview`, `handle_kb_article_change`, `handle_kb_article_history`, `handle_new_user`, `log_critical_rls_event` … +59 |
+| revoke | PUBLIC, anon | execute | `get_user_roles`, `get_profile_role`, `has_permission`, `add_to_dnc`, `check_dnc`, `check_calling_hours`, `check_ip_allowed`, `get_auth_agent_id`, `sync_profile_role_from_user_roles`, `is_admin_user`, `has_role` |
 | revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health`, `webhook_inbox_receive`, `purge_webhook_inbox` |
-| revoke | PUBLIC, anon, authenticated | execute | `trigger_auto_scorecard` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `cron_health_rows` |
 | revoke | anon | all | `financial_impact_daily`, `cadence_step_runs` |
 | revoke | anon | execute | `cleanup_old_logs` |
 | revoke | anon | update, delete | `rate_limit_logs` |
 | revoke | anon, PUBLIC | execute | `get_agent_financial_leaderboard`, `get_agent_financial_leaderboard` |
-| revoke | anon, authenticated | all | `index_usage`, `unused_indexes`, `migration_status`, `schema_migrations`, `migration_rollbacks`, `webhook_inbox` |
+| revoke | anon, authenticated | all | `schema_migrations`, `migration_rollbacks`, `index_usage`, `unused_indexes`, `migration_status`, `webhook_inbox` |
 | revoke | anon, authenticated | execute | `cleanup_old_data`, `check_all_tables_rls_status`, `cleanup_expired_challenges`, `check_all_tables_rls_status`, `cleanup_old_data`, `cleanup_expired_challenges`, `check_rls_enabled` |
 | revoke | anon, authenticated, service_role | all | `cron_health_rows` |
-| revoke | authenticated | execute | `apply_migration`, `audit_role_change`, `audit_table_change`, `bridge_voip_alert_to_notification`, `check_suspicious_activity`, `check_table_bloat`, `cleanup_old_data`, `cleanup_old_logs`, `enforce_optimistic_lock`, `ensure_single_default_filter`, `handle_kb_article_change`, `handle_kb_article_history`, `handle_new_user`, `log_critical_rls_event`, `notify_bloat_hotspots` … +24 |
 | revoke | authenticated | insert, update, delete, truncate, references, trigger | `cadence_step_runs` |
 | revoke | public | all | `get_agent_financial_leaderboard` |
 | revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete` |
@@ -532,12 +530,19 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
+| `battle_card_triggers` | acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useBattleCardDetection.ts`<br>`src/pages/BattleCards.tsx` |
+| `battle_cards` | acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useBattleCardDetection.ts`<br>`src/pages/BattleCards.tsx` |
+| `call_key_moments` | acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/components/executive/ConversationIntelligenceCard.tsx`<br>`src/hooks/useKeyMoments.ts` |
+| `call_recordings` | acessada do front (3 arquivo(s)) sem RLS (não encontrado) | `src/components/call-history/CallDetailDialog.tsx`<br>`src/hooks/useCallRecording.ts`<br>`src/hooks/useRecordings.ts` |
+| `call_transcripts_searchable` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCallSession.ts` |
+| `coaching_timestamps` | acessada do front (3 arquivo(s)) sem RLS (não encontrado) | `src/components/call-history/CallDetailDialog.tsx`<br>`src/components/conversation-intelligence/BattleCardAlert.tsx`<br>`src/components/conversation-intelligence/CoachingTimeline.tsx` |
 | `financial_impact_daily` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useFinancialImpact.ts` |
 | `geo_access_logs` | front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | `geo_restrictions` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | `geo_restrictions` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | `geo_settings` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | `geo_settings` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
+| `live_sentiment_snapshots` | acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/components/ai/live-call/useLiveInsights.ts`<br>`src/hooks/useLiveSentiment.ts` |
 
 ## Multi-tenancy
 

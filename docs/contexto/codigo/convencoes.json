@@ -30,8 +30,8 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/diagnostico (12)",
-   "scripts/inventario (7)",
-   "scripts/ci (6)"
+   "scripts/ci (7)",
+   "scripts/inventario (7)"
   ],
   "docs": [
    "(raiz) (5)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): migrations aplicáveis e reaplicáveis do zero (289/289) (#557)",
    "feat(status): agrega as duas consultas da pagina publica no banco (etapa 240) (#539)",
    "fix(geo): nao deixa ligar o bloqueio geografico com lista vazia (etapa 142) (#547)",
    "feat(compliance): aplica as tres regras e padroniza o intervalo em segundos (etapas 121 e 123) (#548)",
-   "docs(banco): registra que os indices da etapa 137 nao existem no repo (#549)",
-   "fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)"
+   "docs(banco): registra que os indices da etapa 137 nao existem no repo (#549)"
   ]
  },
  "pr_template": null,

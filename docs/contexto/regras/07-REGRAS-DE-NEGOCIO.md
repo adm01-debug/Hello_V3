@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0006edfc4a` · branch `main` · 2026-12-04 09:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b083ba86b2` · branch `main` · 2026-12-04 12:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -91,7 +91,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `call_summaries` | Admins can manage call_summaries | ALL | public | permissive | `public.is_admin_or_supervisor()` |  |
 | `call_alerts` | Admins can delete call_alerts | DELETE | public | permissive | `public.is_admin_or_supervisor()` |  |
 | `contacts` | Admins can delete contacts | DELETE | public | permissive | `public.is_admin_or_supervisor()` |  |
-| `contact_interactions` | Admins can manage contact_interactions | ALL | public | permissive | `public.is_admin_or_supervisor()` |  |
 | `contact_alerts` | Admins can delete contact_alerts | DELETE | public | permissive | `public.is_admin_or_supervisor()` |  |
 | `whisper_messages` | Supervisors can insert whisper_messages | INSERT | public | permissive |  | `public.is_admin_or_supervisor()` |
 | `whisper_messages` | Admins can delete whisper_messages | DELETE | public | permissive | `public.is_admin_or_supervisor()` |  |
@@ -211,7 +210,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_profiles` | Users view own profile | SELECT | authenticated | permissive | `auth.uid() = id` |  |
 | `user_profiles` | Admins supervisors view all profiles | SELECT | authenticated | permissive | `public.is_admin_or_supervisor()` |  |
 | `user_profiles` | Admins manage all profiles | ALL | authenticated | permissive | `public.is_admin_user(auth.uid())` |  |
-| `contact_interactions` | Role-based view contact_interactions | SELECT | public | permissive | `is_admin_or_supervisor() OR (agent_name = get_user_agent_name() AND is_active_agent(agent_name))` |  |
 | `call_transcriptions` | Role-based view call_transcriptions | SELECT | public | permissive | `is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_name = get_user_agent_name() ) AND is_active_agent(get_user_agent_name()))` |  |
 | `call_transcriptions` | Validated insert call_transcriptions | INSERT | public | permissive |  | `is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_name = get_user_agent_name() ) AND is_active_agent(get_user_agent_name()))` |
 | `storage.objects` | Authenticated admins can read call-recordings | SELECT | public | permissive | `bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND is_admin_or_supervisor()` |  |
@@ -255,7 +253,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `toll_free_numbers` | Admins can view toll free numbers | SELECT | authenticated | permissive | `is_admin_or_supervisor()` |  |
 | `topic_detections` | Scoped view topic detections | SELECT | authenticated | permissive | `is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_user_agent_name() )` |  |
 | `call_sessions` | Agents can insert own call sessions | INSERT | authenticated | permissive |  | `is_admin_or_supervisor() OR is_active_agent(agent_name)` |
-| `contact_interactions` | Agents can insert own interactions | INSERT | authenticated | permissive |  | `is_admin_or_supervisor() OR is_active_agent(agent_name)` |
 | `video_conferences` | Admins can view video conferences | SELECT | authenticated | permissive | `is_admin_or_supervisor()` |  |
 | `video_conferences` | Admins can insert video conferences | INSERT | authenticated | permissive |  | `is_admin_or_supervisor()` |
 | `call_alerts` | Admins and supervisors can update call_alerts | UPDATE | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
@@ -311,6 +308,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `playlist_items` | Manage items of own playlists | ALL | public | permissive | `EXISTS (SELECT 1 FROM public.call_playlists p WHERE p.id = playlist_id AND (p.owner_agent_name = get_user_agent_name() OR is_admin_or_supervisor()))` | `EXISTS (SELECT 1 FROM public.call_playlists p WHERE p.id = playlist_id AND (p.owner_agent_name = get_user_agent_name() OR is_admin_or_supervisor()))` |
 | `deals` | Authenticated create deals | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND ( is_admin_or_supervisor() OR owner_agent_name IS NULL OR owner_agent_name = get_user_agent_name() )` |
 | `cadence_enrollments` | Authenticated insert enrollments | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND (is_admin_or_supervisor() OR agent_name = get_user_agent_name())` |
+| `tracker_matches` | Supervisors insert matches | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
+| `accounts` | Admin/supervisor full access on accounts | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
+| `accounts` | CSM can view their accounts | SELECT | authenticated | permissive | `csm_agent_name = get_user_agent_name()` |  |
 | … +246 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -413,11 +413,12 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `agent_goals` | `created_at` | default now() |
 | `agent_goals` | `updated_at` | default now() |
 | `contact_interactions` | `id` | PK; default gen_random_uuid() |
-| `contact_interactions` | `contact_id` | obrigatório; FK → contacts.id ON DELETE CASCADE |
-| `contact_interactions` | `call_session_id` | FK → call_sessions.id ON DELETE SET NULL |
+| `contact_interactions` | `contact_id` | obrigatório; FK → contacts.id on delete cascade |
+| `contact_interactions` | `call_session_id` | FK → call_sessions.id on delete set null |
 | `contact_interactions` | `interaction_type` | default 'call' |
-| `contact_interactions` | `metadata` | default '{}' |
+| `contact_interactions` | `metadata` | default '{}'::jsonb |
 | `contact_interactions` | `created_at` | default now() |
+| `contact_interactions` | `(tabela)` | constraint contact_interactions_interaction_type_check check (interaction_type = any (array['call','email','meeting','whatsapp','note','task','survey','visit'])) |
 | `contact_alerts` | `id` | PK; default gen_random_uuid() |
 | `contact_alerts` | `contact_id` | obrigatório; FK → contacts.id ON DELETE CASCADE |
 | `contact_alerts` | `alert_type` | obrigatório |
@@ -434,7 +435,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `call_recordings` | `recorded_at` | default now() |
 | `call_recordings` | `participant_count` | default 1 |
 | `call_recordings` | `created_at` | default now() |
-| `call_recordings` | `source` | default 'internal' |
+| `call_recordings` | `source` | obrigatório |
 | `hold_events` | `id` | PK; default gen_random_uuid() |
 | `hold_events` | `call_session_id` | FK → call_sessions.id ON DELETE CASCADE |
 | `hold_events` | `started_at` | obrigatório |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `blocked_access_logs` | `created_at` | default now() |
 | `user_roles` | `id` | PK; default gen_random_uuid() |
 | `user_roles` | `user_id` | único; FK → users.id ON DELETE CASCADE |
-| `user_roles` | `role` | default 'agent' |
-| … +1110 linhas — lista completa em `context.json` | | |
+| … +1111 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -625,18 +625,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 |---|---|---|---|---|
 | trigger_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_saved_filters_updated_at` |  |
 | trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default = true` |
-| users_audit_trigger | AFTER INSERT OR UPDATE OR DELETE | `users` | `audit_trigger_func` |  |
-| calls_audit_trigger | AFTER INSERT OR UPDATE OR DELETE | `calls` | `audit_trigger_func` |  |
 | users_update_timestamp | BEFORE UPDATE | `users` | `update_timestamp` |  |
 | contacts_update_timestamp | BEFORE UPDATE | `contacts` | `update_timestamp` |  |
-| calls_update_timestamp | BEFORE UPDATE | `calls` | `update_timestamp` |  |
 | users_email_validation | BEFORE INSERT OR UPDATE | `users` | `validate_email` |  |
 | contacts_email_validation | BEFORE INSERT OR UPDATE | `contacts` | `validate_email` | `NEW.email IS NOT NULL` |
 | contacts_phone_validation | BEFORE INSERT OR UPDATE | `contacts` | `validate_phone` | `NEW.phone IS NOT NULL` |
-| prevent_active_call_deletion_trigger | BEFORE DELETE | `calls` | `prevent_active_call_deletion` |  |
-| calculate_call_duration_trigger | BEFORE INSERT OR UPDATE | `calls` | `calculate_call_duration` |  |
-| cascade_user_deletion_trigger | AFTER UPDATE | `users` | `cascade_user_deletion` | `NEW.deleted_at IS NOT NULL AND OLD.deleted_at IS NULL` |
-| notify_critical_event_trigger | AFTER INSERT | `audit_logs` | `notify_critical_event` |  |
 | update_agent_goals_updated_at | BEFORE UPDATE | `agent_goals` | `update_updated_at_column` |  |
 | update_contacts_updated_at | BEFORE UPDATE | `contacts` | `update_updated_at_column` |  |
 | update_agents_updated_at | BEFORE UPDATE | `agents` | `update_updated_at_column` |  |
@@ -724,7 +717,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | shift_swap_updated_at | BEFORE UPDATE | `shift_swap_suggestions` | `update_updated_at_column` |  |
 | trg_notify_suspicious_index_drop_activity | AFTER INSERT | `index_drop_audit` | `notify_suspicious_index_drop_activity` |  |
 | trg_webhook_failure_spike | AFTER INSERT | `webhook_flush_metrics` | `notify_webhook_failure_spike` |  |
-| trg_interactions_recalc_deals | AFTER INSERT | `contact_interactions` | `trg_recalc_deals_on_interaction` |  |
 | trg_auto_scorecard | AFTER INSERT | `call_summaries` | `trigger_auto_scorecard` |  |
 | trg_audit_user_roles | AFTER INSERT OR UPDATE OR DELETE | `user_roles` | `audit_role_change` |  |
 | trg_audit_role_permissions | AFTER INSERT OR UPDATE OR DELETE | `role_permissions` | `audit_role_change` |  |
@@ -749,6 +741,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | geo_restrictions_protege_ultimo | BEFORE DELETE | `geo_restrictions` | `geo_restrictions_protege_ultimo` |  |
 | dialer_queue_espelha_campanha_ins | AFTER INSERT | `dialer_queue` | `dialer_queue_espelha_campanha` |  |
 | dialer_queue_espelha_campanha_upd | AFTER UPDATE OF STATUS | `dialer_queue` | `dialer_queue_espelha_campanha` | `NEW.status IS DISTINCT FROM OLD.status` |
+| trg_interactions_recalc_deals | AFTER INSERT | `contact_interactions` | `trg_recalc_deals_on_interaction` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1571,7 +1564,7 @@ _nenhum item encontrado_
 | View | SELECT |
 |---|---|
 | `migration_status` | `SELECT sm.version, sm.name, sm.applied_at, sm.applied_by, sm.execution_time_ms, sm.success, CASE WHEN mr.id IS NOT NULL THEN 'Rolled Back' ELSE 'Applied' END AS status FROM schema_migrations sm LEFT JOIN migration_rollbacks mr ON sm.version = mr.version ORDER BY sm.version DESC` |
-| `slow_queries` | `SELECT query, calls, total_time / 1000 AS total_seconds, mean_time / 1000 AS avg_seconds, max_time / 1000 AS max_seconds FROM pg_stat_statements WHERE mean_time > 100 ORDER BY mean_time DESC LIMIT 50` |
+| `slow_queries` | `SELECT query, calls, total_exec_time / 1000 AS total_seconds, mean_exec_time / 1000 AS avg_seconds, max_exec_time / 1000 AS max_seconds FROM pg_stat_statements WHERE mean_exec_time > 100 ORDER BY mean_exec_time DESC LIMIT 50` |
 | `financial_impact_daily` | `WITH calls_daily AS ( SELECT date_trunc('day', started_at)::date AS day, COUNT(*) AS total_calls, COALESCE(SUM(duration_seconds), 0) AS total_seconds, COALESCE(SUM(duration_seconds * 15 / 60), 0) AS estimated_cost_cents FROM public.call_sessions WHERE started_at > now() - interval '90 days' GROUP BY …` |
 | `index_usage` | `SELECT schemaname, relname AS tablename, indexrelname AS indexname, idx_scan AS index_scans, idx_tup_read AS tuples_read, idx_tup_fetch AS tuples_fetched, pg_size_pretty(pg_relation_size(indexrelid)) AS index_size FROM pg_stat_user_indexes ORDER BY idx_scan DESC` |
 | `unused_indexes` | `SELECT schemaname, relname AS tablename, indexrelname AS indexname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS index_size FROM pg_stat_user_indexes WHERE idx_scan = 0 AND indexrelname NOT LIKE 'pk_%' AND indexrelname NOT LIKE '%_pkey' ORDER BY pg_relation_size(indexrelid) DESC` |

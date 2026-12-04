@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0006edfc4a` · branch `main` · 2026-12-04 09:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b083ba86b2` · branch `main` · 2026-12-04 12:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -64,7 +64,7 @@
 | `consent_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `contact_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `contact_engagement_patterns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `contact_interactions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `contact_interactions` | Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134. | 13 colunas | migration |
 | `contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `conversation_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
@@ -362,12 +362,19 @@
 | tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-banco.mjs`<br>`scripts/inventario/gerar-repo.mjs` |
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| rls | `battle_card_triggers`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useBattleCardDetection.ts`<br>`src/pages/BattleCards.tsx` |
+| rls | `battle_cards`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useBattleCardDetection.ts`<br>`src/pages/BattleCards.tsx` |
+| rls | `call_key_moments`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/components/executive/ConversationIntelligenceCard.tsx`<br>`src/hooks/useKeyMoments.ts` |
+| rls | `call_recordings`: acessada do front (3 arquivo(s)) sem RLS (não encontrado) | `src/components/call-history/CallDetailDialog.tsx`<br>`src/hooks/useCallRecording.ts`<br>`src/hooks/useRecordings.ts` |
+| rls | `call_transcripts_searchable`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCallSession.ts` |
+| rls | `coaching_timestamps`: acessada do front (3 arquivo(s)) sem RLS (não encontrado) | `src/components/call-history/CallDetailDialog.tsx`<br>`src/components/conversation-intelligence/BattleCardAlert.tsx`<br>`src/components/conversation-intelligence/CoachingTimeline.tsx` |
 | rls | `financial_impact_daily`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useFinancialImpact.ts` |
 | rls | `geo_access_logs`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | rls | `geo_restrictions`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | rls | `geo_restrictions`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | rls | `geo_settings`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | rls | `geo_settings`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
+| rls | `live_sentiment_snapshots`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/components/ai/live-call/useLiveInsights.ts`<br>`src/hooks/useLiveSentiment.ts` |
 | edge | edge function `a` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
 | edge | edge function `b` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
 | edge | edge function `c` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
@@ -403,8 +410,6 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/export-data-lake/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/global-load-test/index.ts` |
 | segurança | função `check_rls_enabled` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260515172240_fa26b542-4abd-4df6-8bf6-37088ffbe1cb.sql` |
-| segurança | função `process_audit_log` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260522152441_40b20906-baeb-4a9d-b7eb-d230a616e845.sql` |
-| segurança | função `log_critical_rls_event` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260522194835_bedfae5d-959f-47e1-be6a-e9bb2bbe380e.sql` |
 | segurança | função `log_rls_event` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260522202120_9602a6a5-b48f-402b-a194-f1c009763fbc.sql` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
@@ -460,7 +465,7 @@
 - `cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 173/178 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 172/178 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

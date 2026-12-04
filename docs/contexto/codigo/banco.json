@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 292,
+ "migrations": 297,
  "seeds": [],
  "avisos": [
-  "30 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "32 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -183,13 +183,6 @@
    "funcao": "enforce_optimistic_lock"
   },
   {
-   "nome": "update_accounts_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "accounts",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "update_agent_goals_updated_at",
    "quando": "before",
    "evento": "update",
@@ -302,13 +295,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "trg_validate_park_orbit",
-   "quando": "before",
-   "evento": "insert or update",
-   "tabela": "call_park_orbits",
-   "funcao": "validate_park_orbit"
-  },
-  {
    "nome": "trg_playlists_updated",
    "quando": "before",
    "evento": "update",
@@ -344,13 +330,6 @@
    "funcao": "validate_call_queue"
   },
   {
-   "nome": "trg_validate_queue_audio_slots",
-   "quando": "before",
-   "evento": "insert or update",
-   "tabela": "call_queues",
-   "funcao": "validate_queue_audio_slots"
-  },
-  {
    "nome": "audit_call_recordings_delete",
    "quando": "before",
    "evento": "delete",
@@ -379,25 +358,11 @@
    "funcao": "update_transcript_search_vector"
   },
   {
-   "nome": "update_calling_hours_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "calling_hours_config",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "calculate_call_duration_trigger",
    "quando": "before",
    "evento": "insert or update",
    "tabela": "calls",
    "funcao": "calculate_call_duration"
-  },
-  {
-   "nome": "calls_audit_trigger",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "calls",
-   "funcao": "audit_trigger_func"
   },
   {
    "nome": "calls_update_timestamp",
@@ -425,13 +390,6 @@
    "quando": "before",
    "evento": "update",
    "tabela": "compliance_rules",
-   "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "update_compliance_settings_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "compliance_settings",
    "funcao": "update_updated_at_column"
   },
   {
@@ -498,13 +456,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "update_conversations_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "conversations",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "trg_crm_field_suggestions_updated_at",
    "quando": "before",
    "evento": "update",
@@ -523,13 +474,6 @@
    "quando": "before",
    "evento": "update",
    "tabela": "cultural_hints",
-   "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "update_journey_stages_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "customer_journey_stages",
    "funcao": "update_updated_at_column"
   },
   {
@@ -594,13 +538,6 @@
    "evento": "update",
    "tabela": "dnc_list",
    "funcao": "dnc_track_removal"
-  },
-  {
-   "nome": "update_dnc_list_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "dnc_list",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "update_fraud_signals_updated_at",
@@ -673,20 +610,6 @@
    "funcao": "handle_kb_article_history"
   },
   {
-   "nome": "kb_articles_search_vector_trigger",
-   "quando": "before",
-   "evento": "insert or update",
-   "tabela": "kb_articles",
-   "funcao": "update_kb_article_search_vector"
-  },
-  {
-   "nome": "update_kb_categories_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "kb_categories",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "trg_learning_modules_updated",
    "quando": "before",
    "evento": "update",
@@ -729,13 +652,6 @@
    "funcao": "notify_lock_conflict_hotspot"
   },
   {
-   "nome": "trg_validate_parked_call",
-   "quando": "before",
-   "evento": "insert or update",
-   "tabela": "parked_calls",
-   "funcao": "validate_parked_call"
-  },
-  {
    "nome": "audit_permissions_changes",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -750,13 +666,6 @@
    "funcao": "enforce_optimistic_lock"
   },
   {
-   "nome": "trg_queue_audio_prompts_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "queue_audio_prompts",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "update_queue_metrics_settings_updated_at",
    "quando": "before",
    "evento": "update",
@@ -769,13 +678,6 @@
    "evento": "update",
    "tabela": "rate_limit_settings",
    "funcao": "update_security_updated_at"
-  },
-  {
-   "nome": "update_renewals_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "renewals",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_ring_group_members_updated_at",
@@ -804,13 +706,6 @@
    "evento": "insert or update or delete",
    "tabela": "role_permissions",
    "funcao": "audit_role_change"
-  },
-  {
-   "nome": "update_routing_rules_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "routing_rules",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trigger_saved_filters_updated_at",
@@ -862,39 +757,11 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "update_sla_policies_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "sla_policies",
-   "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "update_milestones_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "success_plan_milestones",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "enforce_optimistic_lock_success_plans",
    "quando": "before",
    "evento": "update",
    "tabela": "success_plans",
    "funcao": "enforce_optimistic_lock"
-  },
-  {
-   "nome": "update_success_plans_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "success_plans",
-   "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "update_surveys_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "surveys",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_time_off_updated",
@@ -953,13 +820,6 @@
    "funcao": "prevent_role_escalation"
   },
   {
-   "nome": "update_user_profiles_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "user_profiles",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "audit_user_roles_changes",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -986,20 +846,6 @@
    "evento": "update",
    "tabela": "user_roles",
    "funcao": "update_security_updated_at"
-  },
-  {
-   "nome": "cascade_user_deletion_trigger",
-   "quando": "after",
-   "evento": "update",
-   "tabela": "users",
-   "funcao": "cascade_user_deletion"
-  },
-  {
-   "nome": "users_audit_trigger",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "users",
-   "funcao": "audit_trigger_func"
   },
   {
    "nome": "users_email_validation",
@@ -1596,8 +1442,7 @@
     "detect-churn-risk"
    ],
    "triggers": [
-    "enforce_optimistic_lock_accounts",
-    "update_accounts_updated_at"
+    "enforce_optimistic_lock_accounts"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -2608,13 +2453,6 @@
      "default": null,
      "ref": null
     },
-    "skills": {
-     "tipo": "text[]",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "status": {
      "tipo": "text",
      "nn": false,
@@ -2666,9 +2504,7 @@
     }
    ],
    "indices": [],
-   "fks": [
-    "user_id->auth"
-   ],
+   "fks": [],
    "criada_em": "20250102000000_hello_production.sql",
    "usada_no_front": 12,
    "usada_em_edges": [
@@ -2818,11 +2654,6 @@
     {
      "nome": "idx_audit_logs_resource_type_created",
      "colunas": "resource_type, created_at DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_audit_logs_user_date",
-     "colunas": "user_id, created_at DESC",
      "unico": false
     },
     {
@@ -4714,9 +4545,7 @@
    "criada_em": "20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql",
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "trg_validate_park_orbit"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -5408,8 +5237,7 @@
    "usada_em_edges": [],
    "triggers": [
     "trg_call_queues_updated_at",
-    "trg_validate_call_queue",
-    "trg_validate_queue_audio_slots"
+    "trg_validate_call_queue"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -6682,9 +6510,7 @@
    "usada_em_edges": [
     "enforce-sla"
    ],
-   "triggers": [
-    "update_calling_hours_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -7718,9 +7544,7 @@
    "criada_em": "20260103145030_b2c1f366-245b-4264-9139-4def0d930fd6.sql",
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "update_compliance_settings_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -8362,7 +8186,7 @@
      "ref": "contacts"
     },
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -8384,7 +8208,7 @@
     },
     "id": {
      "tipo": "uuid",
-     "nn": true,
+     "nn": false,
      "pk": true,
      "default": "gen_random_uuid()",
      "ref": null
@@ -8400,7 +8224,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'{}'",
+     "default": "'{}'::jsonb",
      "ref": null
     },
     "sentiment": {
@@ -8437,7 +8261,7 @@
     {
      "nome": "Admins can manage contact_interactions",
      "comando": "all",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -8449,7 +8273,7 @@
     {
      "nome": "Role-based view contact_interactions",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -8466,7 +8290,7 @@
     },
     {
      "nome": "idx_contact_interactions_created",
-     "colunas": "created_at DESC",
+     "colunas": "created_at desc",
      "unico": false
     },
     {
@@ -9097,9 +8921,7 @@
     "enforce-sla",
     "whatsapp-inbound"
    ],
-   "triggers": [
-    "update_conversations_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -9591,9 +9413,7 @@
    "criada_em": "20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "update_journey_stages_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -10886,8 +10706,7 @@
    "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
-    "trg_dnc_track_removal",
-    "update_dnc_list_updated_at"
+    "trg_dnc_track_removal"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -12760,8 +12579,7 @@
     "embed-kb-article"
    ],
    "triggers": [
-    "kb_article_history_trigger",
-    "kb_articles_search_vector_trigger"
+    "kb_article_history_trigger"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -12867,9 +12685,7 @@
    "criada_em": "20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "update_kb_categories_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -13793,11 +13609,6 @@
     }
    ],
    "indices": [
-    {
-     "nome": "idx_meeting_summaries_call_session_id",
-     "colunas": "call_session_id",
-     "unico": false
-    },
     {
      "nome": "idx_meeting_summaries_edited_by",
      "colunas": "edited_by",
@@ -14782,9 +14593,7 @@
    "criada_em": "20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql",
    "usada_no_front": 2,
    "usada_em_edges": [],
-   "triggers": [
-    "trg_validate_parked_call"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -15201,30 +15010,6 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "pg_stat_statements": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [
-    {
-     "nome": "idx_queries_calls",
-     "colunas": "calls DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_queries_duration",
-     "colunas": "mean_time DESC",
-     "unico": false
-    }
-   ],
-   "fks": [],
-   "criada_em": null,
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
-  },
   "playbooks": {
    "colunas": {
     "version": {
@@ -15456,9 +15241,7 @@
    "criada_em": "20260726201157_da4cb47a-5f61-4783-9786-eb99a7ee6bfc.sql",
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "trg_queue_audio_prompts_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -16359,9 +16142,7 @@
    "criada_em": "20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
    "usada_no_front": 2,
    "usada_em_edges": [],
-   "triggers": [
-    "update_renewals_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -16862,9 +16643,7 @@
    "criada_em": "20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "update_routing_rules_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -18039,9 +17818,7 @@
    "usada_em_edges": [
     "enforce-sla"
    ],
-   "triggers": [
-    "update_sla_policies_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -18294,9 +18071,7 @@
    "criada_em": "20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "update_milestones_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -18455,8 +18230,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
-    "enforce_optimistic_lock_success_plans",
-    "update_success_plans_updated_at"
+    "enforce_optimistic_lock_success_plans"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -18722,9 +18496,7 @@
    "usada_em_edges": [
     "send-survey"
    ],
-   "triggers": [
-    "update_surveys_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -20187,8 +19959,7 @@
    "triggers": [
     "audit_user_profiles_change",
     "audit_user_profiles_changes",
-    "prevent_role_escalation_trigger",
-    "update_user_profiles_updated_at"
+    "prevent_role_escalation_trigger"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -20340,8 +20111,6 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
-    "cascade_user_deletion_trigger",
-    "users_audit_trigger",
     "users_email_validation",
     "users_update_timestamp"
    ],
