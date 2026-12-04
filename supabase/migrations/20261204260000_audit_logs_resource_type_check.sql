@@ -48,7 +48,7 @@ BEGIN
         'extension_bulk','password_reset_request','system_maintenance','webhook',
         'voip_trunk','integration','user_roles','system','contacts',
         'user_profiles','voip_trunks','call_recordings','edge_function',
-        'cadences','voice_prints'
+        'cadences','voice_prints','agents'
       ));
   END IF;
 END $$;
@@ -117,3 +117,66 @@ BEGIN
     RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
 END;
 $function$;
+
+-- `process_audit_log` (instalada em `agents` e `contacts`) tem o mesmo defeito:
+-- grava `TG_TABLE_NAME` como `resource_type`. Em producao ela nunca estourou
+-- porque `agents`/`contacts` estao na lista do CHECK — mas escrever numa tabela
+-- fora da lista derruba a gravacao do usuario junto com o log.
+--
+-- Os dois plurais ja estao na lista do CHECK, entao o corpo abaixo e o mesmo de
+-- `20260522152441`, so com a traducao explicita e um fallback seguro.
+CREATE OR REPLACE FUNCTION public.process_audit_log()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_user_id UUID;
+    v_resource_type TEXT;
+    v_details JSONB;
+BEGIN
+    BEGIN
+        v_user_id := auth.uid();
+    EXCEPTION WHEN OTHERS THEN
+        v_user_id := NULL;
+    END;
+
+    IF (TG_OP = 'DELETE') THEN
+        v_details := jsonb_build_object('old_data', row_to_json(OLD));
+    ELSIF (TG_OP = 'UPDATE') THEN
+        v_details := jsonb_build_object(
+            'old_data', row_to_json(OLD),
+            'new_data', row_to_json(NEW)
+        );
+    ELSE
+        v_details := jsonb_build_object('new_data', row_to_json(NEW));
+    END IF;
+
+    v_resource_type := CASE TG_TABLE_NAME
+        WHEN 'agents'   THEN 'agents'
+        WHEN 'contacts' THEN 'contacts'
+        ELSE 'system'
+    END;
+
+    INSERT INTO public.audit_logs (
+        user_id,
+        action,
+        resource_type,
+        resource_id,
+        details,
+        created_at
+    ) VALUES (
+        v_user_id,
+        TG_OP,
+        v_resource_type,
+        CASE
+            WHEN TG_OP = 'DELETE' THEN OLD.id::text
+            ELSE NEW.id::text
+        END,
+        v_details,
+        NOW()
+    );
+
+    IF (TG_OP = 'DELETE') THEN
+        RETURN OLD;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
