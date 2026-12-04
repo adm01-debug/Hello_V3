@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b083ba86b23f3ad7a85d0e837daaa0dfa0ccc0e0",
+  "sha": "f7be58831dc1211a9a9351114a35d2ad1b51c7ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 12:55 UTC",
-  "files_total": 1966,
-  "code_files": 1754,
-  "code_lines": 215870
+  "generated_at": "2026-12-04 16:26 UTC",
+  "files_total": 1969,
+  "code_files": 1756,
+  "code_lines": 216072
  },
  "version": "1.3.2",
- "facts_hash": "5dbf95701ae21991",
+ "facts_hash": "9b8f13e5f2df68fe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,8 +178,8 @@
   "languages": {
    ".tsx": 697,
    ".ts": 666,
-   ".sql": 353,
-   ".mjs": 31,
+   ".sql": 354,
+   ".mjs": 32,
    ".py": 5,
    ".js": 2
   },
@@ -23327,6 +23327,36 @@
      "dialer_campaigns"
     ]
    },
+   "ldap_bind_password_upsert": {
+    "args": "p_valor text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_nome constant text := 'ldap_bind_password'; v_id bigint; begin perform public.assert_voip_trunk_admin(); if p_valor is null or length(p_valor) = 0 then raise exception 'ldap_bind_password_upsert: senha vazia' using errcode = '22023'; end if; select id into v_id from vault.secrets where name = v_nome; if v_id is null then perform vault.create_secret(p_valor, v_nome, 'Senha de bind do LDAP (etapa 022)'); else perform vault.update_secret(v_id, p_valor, v_nome, 'Senha de bind do LDAP (etapa 022)'); end if; return v_nome; end;",
+    "raises": [
+     "ldap_bind_password_upsert: senha vazia"
+    ],
+    "tables": [
+     "v_id",
+     "vault"
+    ]
+   },
+   "ldap_bind_password_read": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_valor text; begin perform public.assert_voip_trunk_admin(); select decrypted_secret into v_valor from vault.decrypted_secrets where name = 'ldap_bind_password'; return v_valor; end;",
+    "raises": [],
+    "tables": [
+     "v_valor",
+     "vault"
+    ]
+   },
    "graphql": {
     "args": "",
     "returns": "?",
@@ -26955,6 +26985,7 @@
    "supabase/migrations/20261204270000_cadence_steps_step_type_check.sql",
    "supabase/migrations/20261204280000_drop_redundant_indexes.sql",
    "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
+   "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -28886,6 +28917,38 @@
     "objkind": "function",
     "roles": "PUBLIC",
     "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ldap_bind_password_upsert",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ldap_bind_password_read",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ldap_bind_password_upsert",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ldap_bind_password_read",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
    }
   ],
   "raises": [
@@ -29133,6 +29196,11 @@
     "function": "geo_restrictions_protege_ultimo",
     "msg": "Desligue o bloqueio geografico antes de remover o ultimo pais da lista",
     "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+   },
+   {
+    "function": "ldap_bind_password_upsert",
+    "msg": "ldap_bind_password_upsert: senha vazia",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
    }
   ],
   "seed": [
@@ -31941,7 +32009,8 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "Servidor LDAP e Base DN são obrigatórios"
+     "Servidor LDAP e Base DN são obrigatórios",
+     "vault: ${error.message ?? error}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -34597,8 +34666,8 @@
   },
   {
    "module": "scripts",
-   "files": 39,
-   "lines": 10596,
+   "files": 40,
+   "lines": 10719,
    "tables": [
     "a",
     "contacts",
@@ -34705,6 +34774,7 @@
     "scripts/inventario/gerar-rotas.mjs",
     "scripts/inventario/mudou-conteudo.mjs",
     "scripts/inventario/__tests__/gerar-rotas.test.mjs",
+    "scripts/migracao-vault-trunks/migrar.mjs",
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
@@ -35009,7 +35079,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 46111,
+   "lines": 46106,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35739,7 +35809,7 @@
   {
    "module": "supabase/functions",
    "files": 232,
-   "lines": 25654,
+   "lines": 25666,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -35969,8 +36039,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 297,
-   "lines": 21735,
+   "files": 298,
+   "lines": 21807,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39313,6 +39383,7 @@
     "scripts/diagnostico/check-rls.mjs",
     "scripts/diagnostico/inspect-schema.mjs",
     "scripts/diagnostico/test-rls-access.mjs",
+    "scripts/migracao-vault-trunks/migrar.mjs",
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_PROJECT_REF": [
@@ -39327,6 +39398,7 @@
     "scripts/diagnostico/test-call-volume-rpc.mjs",
     "scripts/diagnostico/test-dashboard-rpcs.mjs",
     "scripts/diagnostico/test-validate-ip.mjs",
+    "scripts/migracao-vault-trunks/migrar.mjs",
     "supabase/functions/_shared/hmac.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/sip-secret.ts",
@@ -39720,6 +39792,12 @@
     "supabase/functions/voip-load-test/index.ts",
     "supabase/functions/voip-trunks-healthcheck/index.ts",
     "supabase/functions/voip-trunks-manage/index.ts"
+   ],
+   "ldap_bind_password_read": [
+    "supabase/functions/ldap-sync/index.ts"
+   ],
+   "ldap_bind_password_upsert": [
+    "supabase/functions/ldap-sync/index.ts"
    ],
    "log_audit_event": [
     "src/components/settings/SystemMaintenancePanel.tsx",
@@ -41014,7 +41092,7 @@
     "file": "supabase/functions/_shared/numeric-body-schemas.ts",
     "name": "LdapConfigSchema",
     "kind": "object",
-    "body": "{ serverUrl: z.string().max(255).optional(), port: z.string().max(10).optional(), baseDn: z.string().max(500).optional(), bindDn: z.string().max(500).optional(), passwordEncrypted: z.string().max(4_096).optional(), useTLS: z.boolean().optional(), searchFilter: z.string().max(500).optional(), syncInterval: z.string().max(50).optional(), fieldMapping: z.record(z.string().max(200)).optional(), }",
+    "body": "{ serverUrl: z.string().max(255).optional(), port: z.string().max(10).optional(), baseDn: z.string().max(500).optional(), bindDn: z.string().max(500).optional(), passwordEncrypted: z.string().max(4_096).optional(), password: z.string().max(4_096).optional(), useTLS: z.boolean().optional(), searchFilter: z.string().max(500).optional(), syncInterval: z.string().max(50).optional(), fieldMapping: z.record(z.string().max(200)).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -43994,6 +44072,10 @@
    {
     "file": "supabase/functions/ldap-sync/index.ts",
     "msg": "Servidor LDAP e Base DN são obrigatórios"
+   },
+   {
+    "file": "supabase/functions/ldap-sync/index.ts",
+    "msg": "vault: ${error.message ?? error}"
    },
    {
     "file": "supabase/functions/teams-fetch-recordings/index.ts",
@@ -53011,6 +53093,11 @@
     "file": "supabase/functions/ldap-sync/index.ts",
     "name": "LDAP_TIMEOUT_MS",
     "value": "15000"
+   },
+   {
+    "file": "supabase/functions/ldap-sync/index.ts",
+    "name": "NOME_SEGREDO_LDAP",
+    "value": "\"ldap_bind_password\""
    },
    {
     "file": "supabase/functions/notify-blocked-ip/index.ts",
@@ -82525,6 +82612,36 @@
      "dialer_campaigns"
     ]
    },
+   "ldap_bind_password_upsert": {
+    "args": "p_valor text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_nome constant text := 'ldap_bind_password'; v_id bigint; begin perform public.assert_voip_trunk_admin(); if p_valor is null or length(p_valor) = 0 then raise exception 'ldap_bind_password_upsert: senha vazia' using errcode = '22023'; end if; select id into v_id from vault.secrets where name = v_nome; if v_id is null then perform vault.create_secret(p_valor, v_nome, 'Senha de bind do LDAP (etapa 022)'); else perform vault.update_secret(v_id, p_valor, v_nome, 'Senha de bind do LDAP (etapa 022)'); end if; return v_nome; end;",
+    "raises": [
+     "ldap_bind_password_upsert: senha vazia"
+    ],
+    "tables": [
+     "v_id",
+     "vault"
+    ]
+   },
+   "ldap_bind_password_read": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_valor text; begin perform public.assert_voip_trunk_admin(); select decrypted_secret into v_valor from vault.decrypted_secrets where name = 'ldap_bind_password'; return v_valor; end;",
+    "raises": [],
+    "tables": [
+     "v_valor",
+     "vault"
+    ]
+   },
    "graphql": {
     "args": "",
     "returns": "?",
@@ -82794,6 +82911,11 @@
     "function": "geo_restrictions_protege_ultimo",
     "msg": "Desligue o bloqueio geografico antes de remover o ultimo pais da lista",
     "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+   },
+   {
+    "function": "ldap_bind_password_upsert",
+    "msg": "ldap_bind_password_upsert: senha vazia",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
    }
   ],
   "db_generated": [],
@@ -87670,6 +87792,7 @@
    "scripts/diagnostico/test-validate-ip.mjs",
    "scripts/inventario/gerar-banco.mjs",
    "scripts/inventario/gerar-catalogo-edges.mjs",
+   "scripts/migracao-vault-trunks/migrar.mjs",
    "scripts/regras_negocio/generate.py",
    "scripts/supabase_snapshot/snapshot.py",
    "supabase/functions/_shared/__tests__/rate-limit.test.ts",
@@ -87805,6 +87928,7 @@
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
    "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
+   "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
@@ -87877,6 +88001,8 @@
    "is_admin_user",
    "is_own_call_session",
    "is_supervisor",
+   "ldap_bind_password_read",
+   "ldap_bind_password_upsert",
    "log_audit_event",
    "log_critical_rls_event",
    "log_index_drop_copy",
@@ -89648,6 +89774,38 @@
     "objkind": "function",
     "roles": "PUBLIC",
     "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ldap_bind_password_upsert",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ldap_bind_password_read",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ldap_bind_password_upsert",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ldap_bind_password_read",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
    }
   ],
   "guards": [
@@ -92475,6 +92633,16 @@
     "rota com componente importado por nome resolve o arquivo",
     "so a pagina que nenhuma rota alcanca entra em paginas_orfas"
    ]
+  },
+  "scripts/migracao-vault-trunks/migrar.mjs": {
+   "path": "scripts/migracao-vault-trunks/migrar.mjs",
+   "lines": 123,
+   "env": [
+    "SUPABASE_DB_URL",
+    "SUPABASE_SERVICE_ROLE_KEY"
+   ],
+   "doc": "!/usr/bin/env node Etapa 021 (A-070) — move as senhas de tronco SIP do XOR antigo para o Vault. A senha antiga esta em voip_trunks.sip_password_encrypted (XOR base64 com a SUPABASE_SERVICE_ROLE_KEY como chave). Decifrar exige a chave viva, por isso este script e rodado pelo dono e nao por migration …",
+   "uses_service_role": true
   },
   "scripts/regras_negocio/generate.py": {
    "path": "scripts/regras_negocio/generate.py",
@@ -102695,7 +102863,7 @@
   },
   "src/hooks/useLDAPSync.ts": {
    "path": "src/hooks/useLDAPSync.ts",
-   "lines": 172,
+   "lines": 167,
    "exports": [
     "function useLDAPSync"
    ],
@@ -118192,7 +118360,7 @@
   },
   "supabase/functions/_shared/numeric-body-schemas.ts": {
    "path": "supabase/functions/_shared/numeric-body-schemas.ts",
-   "lines": 130,
+   "lines": 131,
    "exports": [
     "const ExportDataLakeBodySchema",
     "const ForecastDealsBodySchema",
@@ -118328,7 +118496,7 @@
     {
      "name": "LdapConfigSchema",
      "kind": "object",
-     "body": "{ serverUrl: z.string().max(255).optional(), port: z.string().max(10).optional(), baseDn: z.string().max(500).optional(), bindDn: z.string().max(500).optional(), passwordEncrypted: z.string().max(4_096).optional(), useTLS: z.boolean().optional(), searchFilter: z.string().max(500).optional(), syncInterval: z.string().max(50).optional(), fieldMapping: z.record(z.string().max(200)).optional(), }",
+     "body": "{ serverUrl: z.string().max(255).optional(), port: z.string().max(10).optional(), baseDn: z.string().max(500).optional(), bindDn: z.string().max(500).optional(), passwordEncrypted: z.string().max(4_096).optional(), password: z.string().max(4_096).optional(), useTLS: z.boolean().optional(), searchFilter: z.string().max(500).optional(), syncInterval: z.string().max(50).optional(), fieldMapping: z.record(z.string().max(200)).optional(), }",
      "refines": [],
      "chain": []
     },
@@ -122385,7 +122553,7 @@
   },
   "supabase/functions/ldap-sync/index.ts": {
    "path": "supabase/functions/ldap-sync/index.ts",
-   "lines": 372,
+   "lines": 383,
    "tables": [
     {
      "table": "system_settings",
@@ -122443,7 +122611,9 @@
     ]
    },
    "rpc": [
-    "is_admin_user"
+    "is_admin_user",
+    "ldap_bind_password_read",
+    "ldap_bind_password_upsert"
    ],
    "env": [
     "LDAP_ALLOW_SELF_SIGNED",
@@ -122452,7 +122622,8 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "Servidor LDAP e Base DN são obrigatórios"
+    "Servidor LDAP e Base DN são obrigatórios",
+    "vault: ${error.message ?? error}"
    ],
    "params": [
     {
@@ -122462,6 +122633,10 @@
     {
      "name": "LDAP_TIMEOUT_MS",
      "value": "15000"
+    },
+    {
+     "name": "NOME_SEGREDO_LDAP",
+     "value": "\"ldap_bind_password\""
     }
    ],
    "status_values": [
@@ -126903,6 +127078,11 @@
    "path": "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
    "lines": 45
   },
+  "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql": {
+   "path": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
+   "lines": 72,
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -127505,10 +127685,42 @@
   }
  },
  "git": {
-  "sha": "b083ba86b23f3ad7a85d0e837daaa0dfa0ccc0e0",
+  "sha": "f7be58831dc1211a9a9351114a35d2ad1b51c7ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f7be588",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)",
+    "files": [
+     "scripts/migracao-vault-trunks/README.md",
+     "scripts/migracao-vault-trunks/migrar.mjs",
+     "src/hooks/useLDAPSync.ts",
+     "supabase/functions/_shared/numeric-body-schemas.ts",
+     "supabase/functions/ldap-sync/index.ts",
+     "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+    ]
+   },
+   {
+    "sha": "ae1dace",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(qa): etapa 006 medida e fechada (token de cron ja exigido) (#566)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "f8a48de",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(progresso): etapas 024, 025 e 026 entregues (#560)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "b083ba8",
     "date": "2026-12-04",
@@ -127983,55 +128195,6 @@
     "files": [
      ".github/workflows/deploy-edge-functions.yml"
     ]
-   },
-   {
-    "sha": "5f90d93",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: gerador de rotas resolve componente importado por nome e inventario volta a zero problemas (#478)",
-    "files": [
-     ".github/workflows/inventario-estado-semanal.yml",
-     "inventario/estado/rotas.json",
-     "scripts/inventario/__tests__/gerar-rotas.test.mjs",
-     "scripts/inventario/gerar-rotas.mjs"
-    ]
-   },
-   {
-    "sha": "f797f45",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: tema escuro legivel em 16 pontos e guard de cor (etapa 275) (#465)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/check-dark-theme.mjs",
-     "src/components/compliance/ConsentHistoryViewer.tsx",
-     "src/components/compliance/DNCImportLogs.tsx",
-     "src/components/executive/DashboardCharts.tsx",
-     "src/components/executive/DealPipelineTrendCard.tsx",
-     "src/components/executive/VoipInfrastructureTab.tsx",
-     "src/components/gamification/WeeklyRanking.tsx",
-     "src/components/notification-center/constants.ts",
-     "src/components/observability/SecurityRlsTab.tsx",
-     "src/components/ranking/AgentRankingTable.tsx",
-     "src/pages/BlockedAccessLogs.tsx",
-     "src/pages/GeoBlocking.tsx",
-     "src/pages/ObservabilityDashboard.tsx",
-     "src/pages/QRProvisioning.tsx",
-     "src/pages/SecurityMonitoring.tsx",
-     "src/pages/two-factor/TotpCard.tsx"
-    ]
-   },
-   {
-    "sha": "430c3ad",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "test: sonda de concorrencia real do claim do discador (etapa 224) (#456)",
-    "files": [
-     ".github/workflows/migrations.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -128068,15 +128231,7 @@
     2
    ],
    [
-    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-    2
-   ],
-   [
     "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/pages/GeoBlocking.tsx",
     2
    ],
    [
@@ -128100,10 +128255,6 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "src/hooks/useContacts.ts",
     2
    ],
@@ -128113,6 +128264,18 @@
    ],
    [
     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
+    2
+   ],
+   [
+    "src/components/ui/chart.tsx",
+    2
+   ],
+   [
+    "src/pages/RateLimitDashboard.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/database-health/BloatCard.tsx",
     2
    ]
   ]

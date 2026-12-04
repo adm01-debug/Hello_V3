@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b083ba86b2` · branch `main` · 2026-12-04 12:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7be58831d` · branch `main` · 2026-12-04 16:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -796,6 +796,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reorder_dialer_favorites` | favorito % não pertence ao usuário | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `geo_settings_exige_lista` | Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
 | `geo_restrictions_protege_ultimo` | Desligue o bloqueio geografico antes de remover o ultimo pais da lista | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
+| `ldap_bind_password_upsert` | ldap_bind_password_upsert: senha vazia | `supabase/migrations/20261204300000_ldap_bind_secret_vault.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1442,7 +1443,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **LdapConfigSchema** (`supabase/functions/_shared/numeric-body-schemas.ts`, z.object):
   ```ts
-  { serverUrl: z.string().max(255).optional(), port: z.string().max(10).optional(), baseDn: z.string().max(500).optional(), bindDn: z.string().max(500).optional(), passwordEncrypted: z.string().max(4_096).optional(), useTLS: z.boolean().optional(), searchFilter: z.string().max(500).optional(), syncInterval: z.string().max(50).optional(), fieldMapping: z.record(z.string().max(200)).optional(), }
+  { serverUrl: z.string().max(255).optional(), port: z.string().max(10).optional(), baseDn: z.string().max(500).optional(), bindDn: z.string().max(500).optional(), passwordEncrypted: z.string().max(4_096).optional(), password: z.string().max(4_096).optional(), useTLS: z.boolean().optional(), searchFilter: z.string().max(500).optional(), syncInterval: z.string().max(50).optional(), fieldMapping: z.record(z.string().max(200)).optional(), }
   ```
 - **LdapSyncBodySchema** (`supabase/functions/_shared/numeric-body-schemas.ts`, z.object):
   ```ts
@@ -2035,6 +2036,7 @@ _nenhum item encontrado_
 | `DEFAULT_MIN_SAMPLES` | `10` | `supabase/functions/health-check/slo-budget.ts` |
 | `MAX_ENTRIES` | `5000` | `supabase/functions/ldap-sync/index.ts` |
 | `LDAP_TIMEOUT_MS` | `15000` | `supabase/functions/ldap-sync/index.ts` |
+| `NOME_SEGREDO_LDAP` | `"ldap_bind_password"` | `supabase/functions/ldap-sync/index.ts` |
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-blocked-ip/index.ts` |
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-new-device/index.ts` |
 | `MAX_FAX_BYTES` | `20` | `supabase/functions/ocr-virtual-fax/index.ts` |
@@ -2638,7 +2640,7 @@ _nenhum item encontrado_
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
 | Erro ao desbloquear IP | `src/hooks/useRateLimitData.ts` |
-| … +242 linhas — lista completa em `context.json` | |
+| … +243 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

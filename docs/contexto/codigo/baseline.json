@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b083ba86b23f3ad7a85d0e837daaa0dfa0ccc0e0",
+  "commit": "f7be58831dc1211a9a9351114a35d2ad1b51c7ab",
   "branch": "main",
-  "data_commit": "2026-12-04T09:49:47-03:00",
+  "data_commit": "2026-12-04T13:24:16-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f7be588",
+    "data": "2026-12-04",
+    "assunto": "feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)"
+   },
+   {
+    "sha": "ae1dace",
+    "data": "2026-12-04",
+    "assunto": "docs(qa): etapa 006 medida e fechada (token de cron ja exigido) (#566)"
+   },
+   {
+    "sha": "f8a48de",
+    "data": "2026-12-04",
+    "assunto": "chore(progresso): etapas 024, 025 e 026 entregues (#560)"
+   },
    {
     "sha": "b083ba8",
     "data": "2026-12-04",
@@ -116,32 +131,17 @@
     "sha": "0794bed",
     "data": "2026-12-03",
     "assunto": "chore: guard dos timestamps de migration (etapa 289) (#503)"
-   },
-   {
-    "sha": "266df9d",
-    "data": "2026-12-03",
-    "assunto": "fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)"
-   },
-   {
-    "sha": "248f500",
-    "data": "2026-12-03",
-    "assunto": "feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)"
-   },
-   {
-    "sha": "a79e924",
-    "data": "2026-12-03",
-    "assunto": "fix: bun.lock alinhado ao package.json da main (#496)"
    }
   ],
-  "arquivos_mudados_7d": 530,
+  "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 292
+    "mudancas": 290
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 207
+    "mudancas": 206
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 80
+    "mudancas": 79
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "src/lib/security",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 207
+    "mudancas": 206
    },
    {
     "arquivo": "package-lock.json",
@@ -234,15 +234,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 9
    },
    {
@@ -258,7 +250,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1920,
-  "arquivos_codigo": 1400,
-  "linhas_codigo": 186683,
+  "arquivos_total": 1923,
+  "arquivos_codigo": 1401,
+  "linhas_codigo": 186813,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 173,
-  "migrations": 297,
+  "migrations": 298,
   "cron_jobs": 17,
   "testes": 492,
   "workflows": 6,
-  "scripts": 38,
-  "docs_md": 129
+  "scripts": 39,
+  "docs_md": 130
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -382,6 +382,10 @@
    "arquivos": 7,
    "linhas": 1419
   },
+  "scripts/migracao-vault-trunks": {
+   "arquivos": 1,
+   "linhas": 123
+  },
   "scripts/regras_negocio": {
    "arquivos": 3,
    "linhas": 2539
@@ -408,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 46111
+   "linhas": 46106
   },
   "src/integrations": {
    "arquivos": 4,
@@ -436,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 232,
-   "linhas": 25654
+   "linhas": 25666
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -537,6 +541,10 @@
    "linhas": 383
   },
   {
+   "arquivo": "supabase/functions/ldap-sync/index.ts",
+   "linhas": 383
+  },
+  {
    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
    "linhas": 380
   },
@@ -549,17 +557,13 @@
    "linhas": 372
   },
   {
-   "arquivo": "supabase/functions/ldap-sync/index.ts",
-   "linhas": 372
-  },
-  {
    "arquivo": "src/components/ui/empty-state.tsx",
    "linhas": 371
   }
  ],
  "qualidade": {
-  "any": 15,
-  "console_log": 169,
+  "any": 18,
+  "console_log": 176,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

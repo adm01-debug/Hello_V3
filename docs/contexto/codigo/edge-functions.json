@@ -1759,7 +1759,7 @@
    "nome": "ldap-sync",
    "entrada": "supabase/functions/ldap-sync/index.ts",
    "arquivos": 1,
-   "linhas": 372,
+   "linhas": 383,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1771,7 +1771,9 @@
     "user_roles"
    ],
    "rpcs": [
-    "is_admin_user"
+    "is_admin_user",
+    "ldap_bind_password_read",
+    "ldap_bind_password_upsert"
    ],
    "env": [
     "LDAP_ALLOW_SELF_SIGNED",

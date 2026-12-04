@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 297,
+ "migrations": 298,
  "seeds": [],
  "avisos": [
   "32 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -114,6 +114,8 @@
   "is_admin_user",
   "is_own_call_session",
   "is_supervisor",
+  "ldap_bind_password_read",
+  "ldap_bind_password_upsert",
   "log_audit_event",
   "log_critical_rls_event",
   "log_index_drop_copy",
@@ -22123,6 +22125,16 @@
    "nome": "is_admin_user",
    "definida": true,
    "usada_em": 11
+  },
+  {
+   "nome": "ldap_bind_password_read",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "ldap_bind_password_upsert",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "log_audit_event",

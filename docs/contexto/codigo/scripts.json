@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 38,
+ "total": 39,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -423,6 +423,18 @@
    "workflows": [
     "inventario-estado-semanal.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/migracao-vault-trunks/migrar.mjs",
+   "descricao": "Etapa 021 (A-070) — move as senhas de tronco SIP do XOR antigo para o Vault. A senha antiga esta em voip_trunks.sip_password_encrypted (XOR base64 com a",
+   "linhas": 123,
+   "env": [
+    "SUPABASE_DB_URL",
+    "SUPABASE_SERVICE_ROLE_KEY"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {

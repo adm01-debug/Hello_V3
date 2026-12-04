@@ -2806,7 +2806,7 @@
    "hooks_exportados": [
     "useLDAPSync"
    ],
-   "linhas": 172,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
