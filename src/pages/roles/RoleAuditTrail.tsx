@@ -18,6 +18,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { lerTodasAsPaginas } from '@/lib/exportacao-paginada';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
 interface AuditEntry {
@@ -163,11 +164,15 @@ export function RoleAuditTrail() {
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      const { data, error } = await buildBase()
-        .order('created_at', { ascending: false })
-        .limit(5000);
-      if (error) throw error;
-      const csv = toCsv((data ?? []) as AuditEntry[]);
+      // Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de
+      // "a trilha". Agora usa o leitor paginado comum (paginas de 1.000, teto
+      // do PostgREST) e para no total real do filtro.
+      const data = await lerTodasAsPaginas<AuditEntry>(() =>
+        buildBase()
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false }),
+      );
+      const csv = toCsv(data);
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');

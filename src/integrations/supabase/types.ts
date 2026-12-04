@@ -7998,6 +7998,49 @@ export type Database = {
       get_call_queues_overview: { Args: never; Returns: Json }
       get_call_volume_stats: { Args: never; Returns: Json }
       get_dashboard_stats: { Args: never; Returns: Json }
+      agent_quality_ranking: {
+        Args: { p_since: string }
+        Returns: {
+          agent_name: string
+          total_calls: number
+          mos_avg: number | null
+          sla_pct: number | null
+          alerts_count: number
+          alerts_per_agent: number
+        }[]
+      }
+      security_alert_sources: {
+        Args: { p_since: string }
+        Returns: { source_type: string; total: number }[]
+      }
+      get_contact_interaction_metrics: {
+        Args: { p_days?: number }
+        Returns: Json
+      }
+      get_optimistic_lock_stats: {
+        Args: { p_since: string; p_table?: string | null }
+        Returns: Json
+      }
+      get_sla_compliance: {
+        Args: { p_days?: number }
+        Returns: {
+          channel: string | null
+          total: number
+          breached: number
+          compliance_pct: number | null
+        }[]
+      }
+      get_webhook_flush_daily: {
+        Args: { p_days?: number }
+        Returns: {
+          day: string
+          sent: number
+          failed: number
+          avg_age_ms: number | null
+          avg_duration_ms: number | null
+          runs: number
+        }[]
+      }
       get_cron_health: {
         Args: never
         Returns: {

@@ -94,19 +94,13 @@ export function useSecurityAlertNotifications({
   const availableSourcesQuery = useQuery({
     queryKey: ["admin-security-alerts-sources-30d", sinceIso],
     queryFn: async (): Promise<string[]> => {
-      const { data, error } = await supabase
-        .from("notifications")
-        .select("source_type")
-        .eq("category", "security")
-        .gte("created_at", sinceIso)
-        .not("source_type", "is", null)
-        .limit(5000);
+      // Etapa 238: 5.000 linhas so para descobrir quais fontes existem, e o
+      // PostgREST corta antes disso. Agora o banco devolve as origens distintas
+      // da janela (uma linha por origem) via `security_alert_sources`.
+      const { data, error } = await supabase.rpc('security_alert_sources', { p_since: sinceIso });
       if (error) throw error;
-      const set = new Set<string>();
-      for (const row of (data ?? []) as Array<{ source_type: string | null }>) {
-        if (row.source_type) set.add(row.source_type);
-      }
-      return Array.from(set).sort();
+      const linhas = (data ?? []) as Array<{ source_type: string | null }>;
+      return Array.from(new Set(linhas.map((l) => l.source_type).filter((x): x is string => !!x))).sort();
     },
     staleTime: 5 * 60_000,
   });
