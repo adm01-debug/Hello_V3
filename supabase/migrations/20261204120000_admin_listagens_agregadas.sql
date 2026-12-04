@@ -18,46 +18,6 @@
 --
 -- Sem alteracao de dado. Reverter = `DROP FUNCTION` das tres.
 
--- 1) Ranking de qualidade por agente (24 h) ---------------------------------
---
--- Mesma conta que o navegador fazia: media de `mos_avg`, % de qualidade
--- excelente/bom e total de chamadas, por `agent_name`.
-CREATE OR REPLACE FUNCTION public.get_agent_quality_ranking(p_hours integer DEFAULT 24)
-RETURNS TABLE (
-  agent_name text,
-  total_calls bigint,
-  mos_avg numeric,
-  sla_pct numeric
-)
-LANGUAGE plpgsql
-STABLE SECURITY DEFINER
-SET search_path = public
-AS $$
-BEGIN
-  IF NOT public.is_admin_or_supervisor() THEN
-    RAISE EXCEPTION 'apenas administradores e supervisores veem o ranking de qualidade'
-      USING ERRCODE = '42501';
-  END IF;
-
-  RETURN QUERY
-    SELECT q.agent_name::text,
-           count(*)::bigint AS total_calls,
-           round(avg(coalesce(q.mos_avg, 0)), 2) AS mos_avg,
-           round(
-             100.0 * count(*) FILTER (WHERE q.quality_label IN ('excellent', 'good'))
-             / greatest(count(*), 1), 1
-           ) AS sla_pct
-    FROM public.call_quality_metrics q
-    WHERE q.created_at >= now() - make_interval(hours => greatest(coalesce(p_hours, 24), 1))
-      AND q.agent_name IS NOT NULL
-    GROUP BY q.agent_name
-    ORDER BY 3 DESC NULLS LAST, 1;
-END;
-$$;
-
-REVOKE ALL ON FUNCTION public.get_agent_quality_ranking(integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.get_agent_quality_ranking(integer) TO authenticated;
-
 -- 2) Conformidade de SLA (janela em dias) -----------------------------------
 --
 -- Antes: 2.000 conversas para o navegador somar violacoes. O `total` agora e
@@ -252,3 +212,94 @@ $$;
 
 REVOKE ALL ON FUNCTION public.get_webhook_flush_daily(integer) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.get_webhook_flush_daily(integer) TO authenticated;
+
+-- Absorvidas da PR #513 (mesma etapa, outra sessao): o ranking por agente
+-- (com a contagem de alertas do periodo) e as origens distintas de alerta de
+-- seguranca que a tela usa como filtro. Nomes mantidos como estavam la para o
+-- front e o gate SQL continuarem valendo.
+CREATE OR REPLACE FUNCTION public.agent_quality_ranking(p_since timestamptz)
+RETURNS TABLE (
+  agent_name text,
+  total_calls bigint,
+  mos_avg numeric,
+  sla_pct numeric,
+  alerts_count bigint,
+  alerts_per_agent bigint
+)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_total_alertas bigint;
+  v_agentes bigint;
+BEGIN
+  IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
+       OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN
+    RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501';
+  END IF;
+
+  SELECT count(*) INTO v_total_alertas
+    FROM public.voip_quality_alerts a
+   WHERE a.created_at >= p_since;
+
+  RETURN QUERY
+  WITH por_agente AS (
+    SELECT m.agent_name AS nome,
+           count(*) AS chamadas,
+           round(avg(m.mos_avg), 2) AS mos,
+           round(100.0 * count(*) FILTER (
+             WHERE m.quality_label IN ('excellent', 'good')
+           ) / count(*), 1) AS sla
+      FROM public.call_quality_metrics m
+     WHERE m.created_at >= p_since
+       AND m.agent_name IS NOT NULL
+     GROUP BY m.agent_name
+  )
+  SELECT p.nome,
+         p.chamadas,
+         p.mos,
+         p.sla,
+         v_total_alertas,
+         (SELECT count(*) FROM por_agente)
+    FROM por_agente p;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.agent_quality_ranking(timestamptz) FROM PUBLIC;
+-- O Supabase concede EXECUTE a anon/authenticated por ALTER DEFAULT PRIVILEGES
+-- (furo encontrado no gate da etapa 231): revogar so de PUBLIC nao basta.
+REVOKE ALL ON FUNCTION public.agent_quality_ranking(timestamptz) FROM anon;
+GRANT EXECUTE ON FUNCTION public.agent_quality_ranking(timestamptz) TO authenticated;
+
+-- 2. Origem distinta das notificacoes de seguranca em 30 dias (antes: 5.000
+--    linhas so para montar a lista de opcoes do filtro). Mesma autorizacao da
+--    policy de leitura da tabela: admin ou supervisor.
+CREATE OR REPLACE FUNCTION public.security_alert_sources(p_since timestamptz)
+RETURNS TABLE (source_type text, total bigint)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
+       OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN
+    RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501';
+  END IF;
+
+  RETURN QUERY
+  SELECT n.source_type, count(*)
+    FROM public.notifications n
+   WHERE n.category = 'security'
+     AND n.created_at >= p_since
+     AND n.source_type IS NOT NULL
+   GROUP BY n.source_type
+   ORDER BY n.source_type;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.security_alert_sources(timestamptz) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.security_alert_sources(timestamptz) FROM anon;
+GRANT EXECUTE ON FUNCTION public.security_alert_sources(timestamptz) TO authenticated;

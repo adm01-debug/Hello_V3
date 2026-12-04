@@ -14,10 +14,6 @@ import {
 import { safeFormatDate } from "@/lib/safe-date";
 const ALL_SOURCES = "__all__";
 const PAGE_SIZE = 50;
-/** Teto do PostgREST por resposta para a varredura de fontes. */
-const ALERT_SOURCES_PAGE = 1000;
-/** Guarda de sanidade para a varredura de fontes da janela de 30 dias. */
-const ALERT_SOURCES_MAX_ROWS = 20000;
 const severityRank: Record<Severity, number> = { critical: 0, warning: 1, info: 2 };
 
 type Cursor = { createdAt: string; id: string } | null;
@@ -99,25 +95,12 @@ export function useSecurityAlertNotifications({
     queryKey: ["admin-security-alerts-sources-30d", sinceIso],
     queryFn: async (): Promise<string[]> => {
       // Etapa 238: 5.000 linhas so para descobrir quais fontes existem, e o
-      // PostgREST corta antes disso. Paginado ate o fim da janela.
-      const set = new Set<string>();
-      for (let inicio = 0; inicio < ALERT_SOURCES_MAX_ROWS; inicio += ALERT_SOURCES_PAGE) {
-        const { data, error } = await supabase
-          .from("notifications")
-          .select("source_type")
-          .eq("category", "security")
-          .gte("created_at", sinceIso)
-          .not("source_type", "is", null)
-          .order("id", { ascending: true })
-          .range(inicio, inicio + ALERT_SOURCES_PAGE - 1);
-        if (error) throw error;
-        const lote = (data ?? []) as Array<{ source_type: string | null }>;
-        for (const row of lote) {
-          if (row.source_type) set.add(row.source_type);
-        }
-        if (lote.length < ALERT_SOURCES_PAGE) break;
-      }
-      return Array.from(set).sort();
+      // PostgREST corta antes disso. Agora o banco devolve as origens distintas
+      // da janela (uma linha por origem) via `security_alert_sources`.
+      const { data, error } = await supabase.rpc('security_alert_sources', { p_since: sinceIso });
+      if (error) throw error;
+      const linhas = (data ?? []) as Array<{ source_type: string | null }>;
+      return Array.from(new Set(linhas.map((l) => l.source_type).filter((x): x is string => !!x))).sort();
     },
     staleTime: 5 * 60_000,
   });
