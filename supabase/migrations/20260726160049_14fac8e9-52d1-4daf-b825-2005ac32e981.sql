@@ -1,4 +1,4 @@
-CREATE TABLE public.dialer_favorites (
+CREATE TABLE IF NOT EXISTS public.dialer_favorites (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id UUID NOT NULL,
   phone TEXT NOT NULL,
@@ -16,13 +16,15 @@ GRANT ALL ON public.dialer_favorites TO service_role;
 
 ALTER TABLE public.dialer_favorites ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Users manage own dialer favorites" ON public.dialer_favorites;
 CREATE POLICY "Users manage own dialer favorites"
 ON public.dialer_favorites FOR ALL TO authenticated
 USING (auth.uid() = user_id)
 WITH CHECK (auth.uid() = user_id);
 
-CREATE INDEX idx_dialer_favorites_user ON public.dialer_favorites (user_id, position);
+CREATE INDEX IF NOT EXISTS idx_dialer_favorites_user ON public.dialer_favorites (user_id, position);
 
+DROP TRIGGER IF EXISTS update_dialer_favorites_updated_at ON dialer_favorites;
 CREATE TRIGGER update_dialer_favorites_updated_at
 BEFORE UPDATE ON public.dialer_favorites
 FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();

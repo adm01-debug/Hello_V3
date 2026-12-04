@@ -16,10 +16,11 @@ ON CONFLICT (key) DO NOTHING;
 DO $$ 
 BEGIN 
     IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='conversations' AND column_name='handoff_threshold') THEN
-        ALTER TABLE public.conversations ADD COLUMN handoff_threshold FLOAT;
+        ALTER TABLE public.conversations ADD COLUMN IF NOT EXISTS handoff_threshold FLOAT;
     END IF;
 END $$;
 
 -- Habilitar RLS para system_settings (leitura para autenticados)
 ALTER TABLE public.system_settings ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Leitura de configurações para autenticados" ON public.system_settings;
 CREATE POLICY "Leitura de configurações para autenticados" ON public.system_settings FOR SELECT USING (auth.role() = 'authenticated');

@@ -48,14 +48,15 @@ CREATE TABLE IF NOT EXISTS public.queue_items (
 );
 
 -- Tabela de Agentes
+-- Colunas medidas em producao (2026-12-04). Este baseline nasceu com
+-- `user_id`, `email NOT NULL` e `skills`, nenhum dos tres existe em producao:
+-- o vinculo agente -> usuario vive em `user_profiles.agent_id`.
 CREATE TABLE IF NOT EXISTS public.agents (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID REFERENCES auth.users(id),
   name TEXT NOT NULL,
-  email TEXT NOT NULL,
+  email TEXT,
   extension TEXT,
   status TEXT DEFAULT 'offline' CHECK (status IN ('online', 'offline', 'busy', 'away', 'break')),
-  skills TEXT[],
   max_concurrent_calls INTEGER DEFAULT 1,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -63,8 +64,16 @@ CREATE TABLE IF NOT EXISTS public.agents (
 -- Índices
 -- Garante coluna favoritos em contatos (defensivo / preview idempotente)
 ALTER TABLE public.contacts ADD COLUMN IF NOT EXISTS favorite BOOLEAN DEFAULT FALSE;
-CREATE INDEX IF NOT EXISTS idx_contacts_phone ON public.contacts(phone);
-CREATE INDEX IF NOT EXISTS idx_contacts_favorite ON public.contacts(favorite) WHERE favorite = true;
+DO $$ BEGIN
+  IF to_regclass('public.contacts') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_contacts_phone ON public.contacts(phone);
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regclass('public.contacts') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_contacts_favorite ON public.contacts(favorite) WHERE favorite = true;
+  END IF;
+END $$;
 CREATE INDEX IF NOT EXISTS idx_calls_timestamp ON public.call_records(timestamp DESC);
 CREATE INDEX IF NOT EXISTS idx_calls_contact ON public.call_records(contact_id);
 CREATE INDEX IF NOT EXISTS idx_queue_status ON public.queue_items(status);

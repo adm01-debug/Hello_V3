@@ -1,5 +1,5 @@
 -- Create table for tracking login attempts
-CREATE TABLE public.login_attempts (
+CREATE TABLE IF NOT EXISTS public.login_attempts (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   email TEXT NOT NULL,
   ip_address TEXT,
@@ -9,11 +9,11 @@ CREATE TABLE public.login_attempts (
 );
 
 -- Create index for efficient queries
-CREATE INDEX idx_login_attempts_email_created ON public.login_attempts (email, created_at DESC);
-CREATE INDEX idx_login_attempts_ip_created ON public.login_attempts (ip_address, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_login_attempts_email_created ON public.login_attempts (email, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_login_attempts_ip_created ON public.login_attempts (ip_address, created_at DESC);
 
 -- Create table for tracking lockouts
-CREATE TABLE public.account_lockouts (
+CREATE TABLE IF NOT EXISTS public.account_lockouts (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   email TEXT NOT NULL UNIQUE,
   failed_attempts INTEGER NOT NULL DEFAULT 0,
@@ -24,20 +24,22 @@ CREATE TABLE public.account_lockouts (
 );
 
 -- Create index for lockout lookups
-CREATE INDEX idx_account_lockouts_email ON public.account_lockouts (email);
-CREATE INDEX idx_account_lockouts_locked_until ON public.account_lockouts (locked_until);
+CREATE INDEX IF NOT EXISTS idx_account_lockouts_email ON public.account_lockouts (email);
+CREATE INDEX IF NOT EXISTS idx_account_lockouts_locked_until ON public.account_lockouts (locked_until);
 
 -- Enable RLS
 ALTER TABLE public.login_attempts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.account_lockouts ENABLE ROW LEVEL SECURITY;
 
 -- Allow insert from edge functions (service role)
+DROP POLICY IF EXISTS "Service role can manage login_attempts" ON public.login_attempts;
 CREATE POLICY "Service role can manage login_attempts"
   ON public.login_attempts
   FOR ALL
   USING (true)
   WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Service role can manage account_lockouts" ON public.account_lockouts;
 CREATE POLICY "Service role can manage account_lockouts"
   ON public.account_lockouts
   FOR ALL
@@ -168,6 +170,7 @@ END;
 $$;
 
 -- Trigger for updated_at
+DROP TRIGGER IF EXISTS update_account_lockouts_updated_at ON account_lockouts;
 CREATE TRIGGER update_account_lockouts_updated_at
   BEFORE UPDATE ON public.account_lockouts
   FOR EACH ROW

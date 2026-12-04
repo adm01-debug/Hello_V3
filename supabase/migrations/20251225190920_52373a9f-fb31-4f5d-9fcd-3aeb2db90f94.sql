@@ -8,6 +8,7 @@ DROP POLICY IF EXISTS "All authenticated users can view contacts" ON public.cont
 DROP POLICY IF EXISTS "All authenticated users can update contacts" ON public.contacts;
 DROP POLICY IF EXISTS "All authenticated users can insert contacts" ON public.contacts;
 
+DROP POLICY IF EXISTS "Role-based view contacts" ON public.contacts;
 CREATE POLICY "Role-based view contacts" ON public.contacts
 FOR SELECT USING (
   is_admin_or_supervisor() 
@@ -23,6 +24,7 @@ FOR SELECT USING (
   )
 );
 
+DROP POLICY IF EXISTS "Role-based update contacts" ON public.contacts;
 CREATE POLICY "Role-based update contacts" ON public.contacts
 FOR UPDATE USING (
   is_admin_or_supervisor() 
@@ -33,6 +35,7 @@ FOR UPDATE USING (
   )
 );
 
+DROP POLICY IF EXISTS "Authenticated users can insert contacts" ON public.contacts;
 CREATE POLICY "Authenticated users can insert contacts" ON public.contacts
 FOR INSERT WITH CHECK (auth.uid() IS NOT NULL);
 
@@ -41,9 +44,11 @@ FOR INSERT WITH CHECK (auth.uid() IS NOT NULL);
 DROP POLICY IF EXISTS "Admins e supervisores podem ver todos os perfis" ON public.user_profiles;
 DROP POLICY IF EXISTS "Usuários podem ver seu próprio perfil" ON public.user_profiles;
 
+DROP POLICY IF EXISTS "Users view own profile" ON public.user_profiles;
 CREATE POLICY "Users view own profile" ON public.user_profiles
 FOR SELECT USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Admins supervisors view all profiles" ON public.user_profiles;
 CREATE POLICY "Admins supervisors view all profiles" ON public.user_profiles
 FOR SELECT USING (is_admin_or_supervisor());
 
@@ -64,6 +69,7 @@ BEGIN
 END;
 $$;
 
+DROP POLICY IF EXISTS "Validated audit_logs insert" ON public.audit_logs;
 CREATE POLICY "Validated audit_logs insert" ON public.audit_logs
 FOR INSERT WITH CHECK (
   -- Inserção só via função log_audit_event que já valida o usuário
@@ -73,6 +79,7 @@ FOR INSERT WITH CHECK (
 -- 4. SCHEDULED_CALLBACKS: Restringir view de telefones
 DROP POLICY IF EXISTS "Role-based view scheduled_callbacks" ON public.scheduled_callbacks;
 
+DROP POLICY IF EXISTS "Role-based view scheduled_callbacks" ON public.scheduled_callbacks;
 CREATE POLICY "Role-based view scheduled_callbacks" ON public.scheduled_callbacks
 FOR SELECT USING (
   is_admin_or_supervisor() 
@@ -82,6 +89,7 @@ FOR SELECT USING (
 -- 5. CALL_TRANSCRIPTIONS: Validar inserção
 DROP POLICY IF EXISTS "Role-based insert call_transcriptions" ON public.call_transcriptions;
 
+DROP POLICY IF EXISTS "Validated insert call_transcriptions" ON public.call_transcriptions;
 CREATE POLICY "Validated insert call_transcriptions" ON public.call_transcriptions
 FOR INSERT WITH CHECK (
   is_admin_or_supervisor() 
@@ -95,6 +103,7 @@ FOR INSERT WITH CHECK (
 -- 6. CALL_ANALYSES: Validar inserção  
 DROP POLICY IF EXISTS "Role-based insert call_analyses" ON public.call_analyses;
 
+DROP POLICY IF EXISTS "Validated insert call_analyses" ON public.call_analyses;
 CREATE POLICY "Validated insert call_analyses" ON public.call_analyses
 FOR INSERT WITH CHECK (
   is_admin_or_supervisor() 
@@ -108,6 +117,7 @@ FOR INSERT WITH CHECK (
 -- 7. CALL_SUMMARIES: Validar inserção
 DROP POLICY IF EXISTS "Role-based insert call_summaries" ON public.call_summaries;
 
+DROP POLICY IF EXISTS "Validated insert call_summaries" ON public.call_summaries;
 CREATE POLICY "Validated insert call_summaries" ON public.call_summaries
 FOR INSERT WITH CHECK (
   is_admin_or_supervisor() 
@@ -121,6 +131,7 @@ FOR INSERT WITH CHECK (
 -- 8. CALL_RECORDINGS: Validar inserção
 DROP POLICY IF EXISTS "Role-based insert call_recordings" ON public.call_recordings;
 
+DROP POLICY IF EXISTS "Validated insert call_recordings" ON public.call_recordings;
 CREATE POLICY "Validated insert call_recordings" ON public.call_recordings
 FOR INSERT WITH CHECK (
   is_admin_or_supervisor() 
@@ -134,6 +145,7 @@ FOR INSERT WITH CHECK (
 -- 9. CONTACT_INTERACTIONS: Validar inserção
 DROP POLICY IF EXISTS "Role-based insert contact_interactions" ON public.contact_interactions;
 
+DROP POLICY IF EXISTS "Validated insert contact_interactions" ON public.contact_interactions;
 CREATE POLICY "Validated insert contact_interactions" ON public.contact_interactions
 FOR INSERT WITH CHECK (
   is_admin_or_supervisor() 

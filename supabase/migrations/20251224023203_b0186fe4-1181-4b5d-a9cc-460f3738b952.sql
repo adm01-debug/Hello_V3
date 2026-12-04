@@ -1,5 +1,5 @@
 -- Create dialer_campaigns table for managing dialing campaigns
-CREATE TABLE public.dialer_campaigns (
+CREATE TABLE IF NOT EXISTS public.dialer_campaigns (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
   description TEXT,
@@ -20,7 +20,7 @@ CREATE TABLE public.dialer_campaigns (
 );
 
 -- Create dialer_queue table for contacts to be called
-CREATE TABLE public.dialer_queue (
+CREATE TABLE IF NOT EXISTS public.dialer_queue (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   campaign_id UUID NOT NULL REFERENCES public.dialer_campaigns(id) ON DELETE CASCADE,
   contact_id UUID REFERENCES public.contacts(id) ON DELETE SET NULL,
@@ -44,36 +44,46 @@ ALTER TABLE public.dialer_campaigns ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.dialer_queue ENABLE ROW LEVEL SECURITY;
 
 -- Create RLS policies for dialer_campaigns
+DROP POLICY IF EXISTS "Allow public read on dialer_campaigns" ON public.dialer_campaigns;
 CREATE POLICY "Allow public read on dialer_campaigns" 
 ON public.dialer_campaigns FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "Allow public insert on dialer_campaigns" ON public.dialer_campaigns;
 CREATE POLICY "Allow public insert on dialer_campaigns" 
 ON public.dialer_campaigns FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public update on dialer_campaigns" ON public.dialer_campaigns;
 CREATE POLICY "Allow public update on dialer_campaigns" 
 ON public.dialer_campaigns FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "Allow public delete on dialer_campaigns" ON public.dialer_campaigns;
 CREATE POLICY "Allow public delete on dialer_campaigns" 
 ON public.dialer_campaigns FOR DELETE USING (true);
 
 -- Create RLS policies for dialer_queue
+DROP POLICY IF EXISTS "Allow public read on dialer_queue" ON public.dialer_queue;
 CREATE POLICY "Allow public read on dialer_queue" 
 ON public.dialer_queue FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "Allow public insert on dialer_queue" ON public.dialer_queue;
 CREATE POLICY "Allow public insert on dialer_queue" 
 ON public.dialer_queue FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public update on dialer_queue" ON public.dialer_queue;
 CREATE POLICY "Allow public update on dialer_queue" 
 ON public.dialer_queue FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "Allow public delete on dialer_queue" ON public.dialer_queue;
 CREATE POLICY "Allow public delete on dialer_queue" 
 ON public.dialer_queue FOR DELETE USING (true);
 
 -- Create triggers for updated_at
+DROP TRIGGER IF EXISTS update_dialer_campaigns_updated_at ON dialer_campaigns;
 CREATE TRIGGER update_dialer_campaigns_updated_at
 BEFORE UPDATE ON public.dialer_campaigns
 FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
+DROP TRIGGER IF EXISTS update_dialer_queue_updated_at ON dialer_queue;
 CREATE TRIGGER update_dialer_queue_updated_at
 BEFORE UPDATE ON public.dialer_queue
 FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
@@ -83,7 +93,7 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.dialer_campaigns;
 ALTER PUBLICATION supabase_realtime ADD TABLE public.dialer_queue;
 
 -- Create indexes
-CREATE INDEX idx_dialer_queue_campaign_id ON public.dialer_queue(campaign_id);
-CREATE INDEX idx_dialer_queue_status ON public.dialer_queue(status);
-CREATE INDEX idx_dialer_queue_next_attempt ON public.dialer_queue(next_attempt_at);
-CREATE INDEX idx_dialer_campaigns_status ON public.dialer_campaigns(status);
+CREATE INDEX IF NOT EXISTS idx_dialer_queue_campaign_id ON public.dialer_queue(campaign_id);
+CREATE INDEX IF NOT EXISTS idx_dialer_queue_status ON public.dialer_queue(status);
+CREATE INDEX IF NOT EXISTS idx_dialer_queue_next_attempt ON public.dialer_queue(next_attempt_at);
+CREATE INDEX IF NOT EXISTS idx_dialer_campaigns_status ON public.dialer_campaigns(status);

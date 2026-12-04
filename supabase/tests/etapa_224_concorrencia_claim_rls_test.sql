@@ -55,7 +55,7 @@ begin
   select (r).campaign_id into v_campaign
     from dblink('etapa224_seed', format($sql$
       insert into public.dialer_campaigns (id, name, status)
-      values (gen_random_uuid(), 'teste concorrencia 224', 'running')
+      values (gen_random_uuid(), 'teste concorrencia 224', 'active')
       returning id
     $sql$)) as r(campaign_id uuid)
     limit 1;
