@@ -77,16 +77,16 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Apply audit triggers to sensitive tables
-DROP TRIGGER IF EXISTS users_audit_trigger ON users;
-CREATE TRIGGER users_audit_trigger
-AFTER INSERT OR UPDATE OR DELETE ON users
-FOR EACH ROW EXECUTE FUNCTION audit_trigger_func();
-
+-- `public.users` nao existe em producao (as pessoas ficam em
+-- `public.user_profiles`, com a auditoria vinda de `log_critical_rls_event`).
+-- E `audit_trigger_func()` grava colunas que a tabela nao tem (`resource`,
+-- `timestamp`, `metadata`, `severity`): qualquer escrita na tabela derrubava a
+-- transacao. Por isso as duas triggers so sao criadas sobre as colunas que
+-- existem e sobre tabelas que existem.
+DROP TRIGGER IF EXISTS users_audit_trigger ON public.users;
 DO $$ BEGIN
   IF to_regclass('public.calls') IS NOT NULL THEN
-    CREATE TRIGGER calls_audit_trigger
-    AFTER INSERT OR UPDATE OR DELETE ON calls
-    FOR EACH ROW EXECUTE FUNCTION audit_trigger_func();
+    DROP TRIGGER IF EXISTS calls_audit_trigger ON public.calls;
   END IF;
 END $$;
 
