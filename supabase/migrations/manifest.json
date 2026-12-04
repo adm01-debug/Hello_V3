@@ -5,9 +5,16 @@
     "ledger": 279,
     "migrationsNoRepo": 289,
     "recentesForaDoLedger": [
-      "20261128170000", "20261129120000", "20261129140000", "20261129150000",
-      "20261129180000", "20261129200000", "20261129220000", "20261129240000",
-      "20261203230000", "20261204150000"
+      "20261128170000",
+      "20261129120000",
+      "20261129140000",
+      "20261129150000",
+      "20261129180000",
+      "20261129200000",
+      "20261129220000",
+      "20261129240000",
+      "20261203230000",
+      "20261204150000"
     ],
     "comObjetoAusente": {
       "20261129150000_queue_metrics_cron": "nenhum cron job com queue-metrics (dos 10 jobs, nenhum e este)",
@@ -15,39 +22,281 @@
       "20261203230000_reorder_dialer_favorites": "funcao public.reorder_dialer_favorites NAO existe"
     },
     "comObjetoPresente": [
-      "20261128170000", "20261129120000", "20261129140000", "20261129200000",
-      "20261129220000", "20261129240000", "20261204150000"
+      "20261128170000",
+      "20261129120000",
+      "20261129140000",
+      "20261129200000",
+      "20261129220000",
+      "20261129240000",
+      "20261204150000"
     ]
   },
   "migrations": [
     {
+      "arquivo": "20261126140000_client_errors.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "client_errors"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261126170000_cron_watchdog.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "cron_health_rows"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_cron_health"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "check_cron_health"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261126190000_cron_watchdog_privilegios.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127130000_crm_sync_queue_update_policy.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127150000_learning_completions_update_policy.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127160000_policies_to_authenticated_lote1.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127170000_add_missing_fks.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "bitrix_departments",
+          "nome": "bitrix_departments_parent_id_fkey"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "coaching_assignments",
+          "nome": "coaching_assignments_scorecard_id_fkey"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "call_scorecards",
+          "nome": "call_scorecards_reviewer_id_fkey"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261127180000_policies_to_authenticated_restante.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127190000_policies_to_authenticated_lote4.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127200000_revoke_anon_role_helpers.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127210000_role_helpers_stable.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "is_admin"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "is_supervisor"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "is_admin_or_supervisor"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261127220000_polymorphic_pointer_comments.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127223000_hold_events_agent_writable.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "is_own_call_session"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261127230000_unique_conversation_message_id.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127233000_calling_hours_holiday_region_fix.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "check_calling_hours"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261127240000_calling_hours_recurring_comment.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127250000_increment_weekly_stats_rpc.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "increment_weekly_stats"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261127260000_increment_weekly_stats_rpc_null_media_fix.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "increment_weekly_stats"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261127270000_geo_policies_idempotente.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261127280000_is_own_call_session_grants.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261128100000_cadence_tick_motor.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "cadence_step_runs"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "cadence_tick"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261128110000_crm_sync_queue_cron.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "token_cron_valido"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261128123000_crm_sync_queue_cron_guard.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261128130000_crm_sync_queue_enqueue_author.sql",
+      "objetos": [
+        {
+          "tipo": "coluna",
+          "tabela": "crm_sync_queue",
+          "nome": "requested_by"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261128140000_call_sessions_bitrix_call_id.sql",
+      "objetos": [
+        {
+          "tipo": "coluna",
+          "tabela": "call_sessions",
+          "nome": "bitrix_call_id"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261128150000_claim_next_dialer_contact.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "claim_next_dialer_contact"
+        }
+      ]
+    },
+    {
       "arquivo": "20261128170000_hold_time_from_events.sql",
       "objetos": [
-        { "tipo": "funcao", "nome": "recalc_hold_time_from_events" },
-        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time" },
-        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time_ins" },
-        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time_del" }
+        {
+          "tipo": "funcao",
+          "nome": "recalc_hold_time_from_events"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time_ins"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time_del"
+        }
       ]
     },
     {
       "arquivo": "20261129120000_voip_trunk_vault.sql",
       "objetos": [
-        { "tipo": "coluna", "tabela": "voip_trunks", "nome": "vault_secret_name" },
-        { "tipo": "funcao", "nome": "assert_voip_trunk_admin" },
-        { "tipo": "funcao", "nome": "voip_trunk_secret_upsert" },
-        { "tipo": "funcao", "nome": "voip_trunk_secret_read" }
+        {
+          "tipo": "coluna",
+          "tabela": "voip_trunks",
+          "nome": "vault_secret_name"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "assert_voip_trunk_admin"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "voip_trunk_secret_upsert"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "voip_trunk_secret_read"
+        }
       ]
     },
     {
       "arquivo": "20261129140000_voip_outcome_suggested.sql",
       "objetos": [
-        { "tipo": "constraint", "tabela": "voip_recommendation_actions", "nome": "voip_recommendation_actions_outcome_check", "exigeTexto": ["suggested"] }
+        {
+          "tipo": "constraint",
+          "tabela": "voip_recommendation_actions",
+          "nome": "voip_recommendation_actions_outcome_check",
+          "exigeTexto": [
+            "suggested"
+          ]
+        }
       ]
     },
     {
       "arquivo": "20261129150000_queue_metrics_cron.sql",
       "objetos": [
-        { "tipo": "cron", "nome": "queue-metrics-check" }
+        {
+          "tipo": "cron",
+          "nome": "queue-metrics-check"
+        }
       ]
     },
     {
@@ -58,37 +307,392 @@
     {
       "arquivo": "20261129200000_agents_max_concurrent_calls.sql",
       "objetos": [
-        { "tipo": "coluna", "tabela": "agents", "nome": "max_concurrent_calls" },
-        { "tipo": "constraint", "tabela": "agents", "nome": "agents_max_concurrent_calls_check" }
+        {
+          "tipo": "coluna",
+          "tabela": "agents",
+          "nome": "max_concurrent_calls"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "agents",
+          "nome": "agents_max_concurrent_calls_check"
+        }
       ]
     },
     {
       "arquivo": "20261129220000_queue_health_watchdog.sql",
       "objetos": [
-        { "tipo": "funcao", "nome": "queue_health_rows" },
-        { "tipo": "funcao", "nome": "check_queue_health" }
+        {
+          "tipo": "funcao",
+          "nome": "queue_health_rows"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "check_queue_health"
+        }
       ]
     },
     {
       "arquivo": "20261129240000_webhook_inbox.sql",
       "objetos": [
-        { "tipo": "tabela", "nome": "webhook_inbox" },
-        { "tipo": "funcao", "nome": "webhook_inbox_touch" },
-        { "tipo": "trigger", "nome": "webhook_inbox_touch" },
-        { "tipo": "funcao", "nome": "webhook_inbox_receive" }
+        {
+          "tipo": "tabela",
+          "nome": "webhook_inbox"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "webhook_inbox_touch"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "webhook_inbox_touch"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "webhook_inbox_receive"
+        }
       ]
+    },
+    {
+      "arquivo": "20261203210000_call_sessions_created_at_idx.sql",
+      "objetos": []
     },
     {
       "arquivo": "20261203230000_reorder_dialer_favorites.sql",
       "objetos": [
-        { "tipo": "funcao", "nome": "reorder_dialer_favorites" }
+        {
+          "tipo": "funcao",
+          "nome": "reorder_dialer_favorites"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204011000_status_diario_publico.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "status_trunk_daily"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "status_webhook_daily"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204050000_indices_uso_real.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261204060000_indices_trigram_buscas.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261204070000_fuso_melhor_horario.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261204071000_rpc_padroes_chamada.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "call_patterns_by_contact"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204120000_admin_listagens_agregadas.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "get_agent_quality_ranking"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_sla_compliance"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_contact_interaction_metrics"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_optimistic_lock_stats"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_webhook_flush_daily"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "agent_quality_ranking"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "security_alert_sources"
+        }
       ]
     },
     {
       "arquivo": "20261204150000_agents_status_vocabulario.sql",
       "objetos": [
-        { "tipo": "constraint", "tabela": "agents", "nome": "agents_status_check" }
+        {
+          "tipo": "constraint",
+          "tabela": "agents",
+          "nome": "agents_status_check"
+        }
       ]
+    },
+    {
+      "arquivo": "20261204170000_call_scorecards_transicao_status.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "call_scorecards_valida_transicao"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "call_scorecards_valida_transicao"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204180000_geo_bloqueio_exige_lista.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "geo_settings_exige_lista"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "geo_restrictions_protege_ultimo"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204190000_compliance_intervalo_segundos.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261204200000_call_sessions_status_check.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "call_sessions",
+          "nome": "call_sessions_status_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204210000_dialer_queue_status_check.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "dialer_queue",
+          "nome": "dialer_queue_status_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "dialer_campaigns",
+          "nome": "dialer_campaigns_status_check"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "dialer_queue_espelha_campanha"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204220000_check_colunas_governadas.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "audit_logs",
+          "nome": "audit_logs_resource_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "cadence_steps",
+          "nome": "cadence_steps_step_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "compliance_rules",
+          "nome": "compliance_rules_rule_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "dialer_campaigns",
+          "nome": "dialer_campaigns_mode_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "goal_violations",
+          "nome": "goal_violations_metric_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "goal_violations",
+          "nome": "goal_violations_threshold_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "notifications",
+          "nome": "notifications_source_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "voip_recommendation_actions",
+          "nome": "voip_recommendation_actions_action_type_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204230000_check_colunas_tipo_restantes.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "badges",
+          "nome": "badges_requirement_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "call_control_audit_logs",
+          "nome": "call_control_audit_logs_event_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "churn_risk_signals",
+          "nome": "churn_risk_signals_signal_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "contact_interactions",
+          "nome": "contact_interactions_interaction_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "dashboard_goals",
+          "nome": "dashboard_goals_metric_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "fraud_signals",
+          "nome": "fraud_signals_signal_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "objection_library",
+          "nome": "objection_library_objection_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "renewals",
+          "nome": "renewals_renewal_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "surveys",
+          "nome": "surveys_survey_type_check"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "time_off_requests",
+          "nome": "time_off_requests_request_type_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204240000_retencao_logs_em_lotes.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "retencao_execucoes"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204250000_contact_interactions_estrutura_ausente.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261204260000_audit_logs_resource_type_check.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "audit_logs",
+          "nome": "audit_logs_resource_type_check"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "log_critical_rls_event"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "process_audit_log"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204270000_cadence_steps_step_type_check.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "cadence_steps",
+          "nome": "cadence_steps_step_type_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204280000_drop_redundant_indexes.sql",
+      "objetos": []
+    },
+    {
+      "arquivo": "20261204290000_notifications_source_type_vigias.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "notifications",
+          "nome": "notifications_source_type_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204300000_ldap_bind_secret_vault.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "ldap_bind_password_upsert"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ldap_bind_password_read"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204310000_call_scorecards_status_check.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "call_scorecards",
+          "nome": "call_scorecards_status_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204320000_queue_metrics_service_level_threshold.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "queue_metrics_settings",
+          "nome": "queue_metrics_settings_service_level_threshold_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204330000_contact_patterns_timezone.sql",
+      "objetos": []
     }
   ]
 }
