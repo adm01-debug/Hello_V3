@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c5597cefe5a24856cc025f2076d8507fa7518f77",
+  "commit": "7e32a2c744170dfe5079dfecb5d75a32793909f3",
   "branch": "main",
-  "data_commit": "2026-12-04T13:28:35-03:00",
+  "data_commit": "2026-12-04T17:13:29-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7e32a2c",
+    "data": "2026-12-04",
+    "assunto": "fix(banco): etapa 241 derruba o indice de created_at criado por drift"
+   },
    {
     "sha": "c5597ce",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "dcac66e",
     "data": "2026-12-03",
     "assunto": "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)"
-   },
-   {
-    "sha": "0b8128c",
-    "data": "2026-12-03",
-    "assunto": "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)"
    }
   ],
-  "arquivos_mudados_7d": 543,
+  "arquivos_mudados_7d": 544,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 289
+    "mudancas": 288
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -254,15 +254,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 8
    },
    {
     "arquivo": "src/hooks/useAgentRanking.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 7
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1928,
+  "arquivos_total": 1929,
   "arquivos_codigo": 1402,
   "linhas_codigo": 186887,
   "rotas": 108,
@@ -326,7 +326,7 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 173,
-  "migrations": 300,
+  "migrations": 301,
   "cron_jobs": 17,
   "testes": 494,
   "workflows": 6,
