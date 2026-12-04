@@ -5,7 +5,10 @@ import { logger } from '@/lib/logger';
 
 const log = logger.create('AgentStatus');
 
-export type AgentStatus = 'available' | 'busy' | 'away' | 'offline';
+// Etapa 117: o vocabulario mora em `@/lib/agentStatus`, fonte unica usada
+// tambem pelo painel de fila e pela migration do CHECK.
+export type { AgentStatus };
+import type { AgentStatus } from '@/lib/agentStatus';
 
 interface Agent {
   id: string;

@@ -8,6 +8,7 @@ import { usePageVisibility } from '@/hooks/usePageVisibility';
 
 import { safeFormatDate } from "@/lib/safe-date";
 import { mensagemDeErro } from '@/lib/error-message';
+import { estaDisponivel, estaOcupado, normalizarStatus } from '@/lib/agentStatus';
 
 // Estados em que a chamada está em curso. Já era o vocabulário usado no índice
 // parcial idx_call_sessions_status (20260326203635) e no useBlfBoard.
@@ -158,9 +159,11 @@ export function useQueueMetrics() {
 
       const active = activeCalls?.filter(c => c.status === 'active' || c.status === 'ringing').length || 0;
       const waiting = activeCalls?.filter(c => c.status === 'on_hold').length || 0;
-      const agentsAvailable = agents?.filter(a => a.status === 'available')?.length || 0;
-      const agentsBusy = agents?.filter(a => a.status === 'busy' || a.status === 'on_call')?.length || 0;
-      const agentsOnBreak = agents?.filter(a => a.status === 'break' || a.status === 'away')?.length || 0;
+      // Etapa 117: contagem pelo vocabulario unico. Antes contava `on_call` e
+      // `break`, que o app nunca grava, entao essas colunas ficavam em zero.
+      const agentsAvailable = agents?.filter(a => estaDisponivel(a.status))?.length || 0;
+      const agentsBusy = agents?.filter(a => estaOcupado(a.status))?.length || 0;
+      const agentsOnBreak = agents?.filter(a => normalizarStatus(a.status) === 'away')?.length || 0;
 
       const completedCalls = recentCalls?.filter(c => c.status === 'completed') || [];
       const avgHandleTime = completedCalls.length > 0
