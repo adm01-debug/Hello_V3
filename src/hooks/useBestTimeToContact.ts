@@ -11,6 +11,8 @@ export interface EngagementPattern {
   contact_id: string;
   best_hour: number | null;
   best_day_of_week: number | null;
+  /** Fuso em que `best_hour` foi calculado (etapa 116). */
+  timezone?: string | null;
   answer_rate: number;
   total_attempts: number;
   total_answered: number;
