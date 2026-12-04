@@ -79,12 +79,23 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- Passo 3: nenhum CHECK foi criado aqui — restringir e a etapa 139.
--- ---------------------------------------------------------------------------
+-- Passo 3: a restricao e da etapa 139 e agora existe — mas so nas duas
+-- colunas que ela cobre. resource_id, source_id, table_name e record_id
+-- continuam livres (ponteiro polimorfico, valores legitimos demais).
 do $$
 declare
   v_n int;
 begin
+  select count(*) into v_n
+    from pg_constraint c
+   where c.contype = 'c'
+     and c.conname in ('audit_logs_resource_type_check',
+                       'notifications_source_type_check');
+
+  if v_n <> 2 then
+    raise exception 'FALHA 3: esperava os CHECK de resource_type e source_type (etapa 139), achei %', v_n;
+  end if;
+
   select count(*) into v_n
     from pg_constraint c
     join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
@@ -92,13 +103,13 @@ begin
      and c.conrelid in (to_regclass('public.audit_logs'),
                         to_regclass('public.notifications'),
                         to_regclass('public.optimistic_lock_conflicts'))
-     and a.attname in ('resource_type', 'resource_id', 'source_type', 'source_id', 'table_name', 'record_id');
+     and a.attname in ('resource_id', 'source_id', 'table_name', 'record_id');
 
   if v_n <> 0 then
-    raise exception 'FALHA 3: % CHECK foi criado nas colunas da etapa 129 — a restricao pertence a etapa 139', v_n;
+    raise exception 'FALHA 3b: % CHECK restringiu ponteiro polimorfico (id) — isso quebra registros legitimos', v_n;
   end if;
 
-  raise notice '3/3 ok: nenhum CHECK nas seis colunas, como manda o plano (etapa 139 e a dona da restricao)';
+  raise notice '3/3 ok: os CHECK de tipo da etapa 139 existem; os ponteiros polimorficos seguem livres';
 end $$;
 
 rollback;
