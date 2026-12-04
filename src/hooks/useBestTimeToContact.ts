@@ -18,6 +18,8 @@ export interface EngagementPattern {
   last_attempt_at: string | null;
   last_answered_at: string | null;
   computed_at: string;
+  /** Fuso usado no calculo (etapa 116). Ausente = linha antiga, calculada em UTC. */
+  timezone?: string | null;
 }
 
 export function useBestTimeToContact(contactId?: string) {

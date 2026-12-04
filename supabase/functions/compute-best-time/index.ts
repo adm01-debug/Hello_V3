@@ -2,6 +2,9 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, string, optional } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { horaLocal, fusoDaOperacao } from '../_shared/fuso-operacao.ts';
+
+const FUSO_OPERACAO = fusoDaOperacao();
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -54,10 +57,12 @@ Deno.serve(async (req) => {
       let lastAttemptAt: string | null = null;
       let lastAnsweredAt: string | null = null;
 
+      // Etapa 116: `getHours()`/`getDay()` devolvem a hora UTC no Deno, 3 horas
+      // a frente de Brasilia — a "melhor hora" recomendava ligar no horario errado.
       for (const s of sessions) {
-        const d = new Date(s.started_at);
-        const hour = d.getHours();
-        const dow = d.getDay();
+        const local = horaLocal(s.started_at, FUSO_OPERACAO);
+        const hour = local.hora;
+        const dow = local.diaDaSemana;
         const answered = (s.duration_seconds ?? 0) > 5 && s.status !== 'failed';
 
         hourly[hour] = hourly[hour] ?? { attempts: 0, answered: 0 };
@@ -108,6 +113,8 @@ Deno.serve(async (req) => {
         last_attempt_at: lastAttemptAt,
         last_answered_at: lastAnsweredAt,
         computed_at: new Date().toISOString(),
+        // Fuso usado no calculo, para a tela nao precisar adivinhar (etapa 116).
+        timezone: FUSO_OPERACAO,
       };
 
       const { error: upsertErr } = await supabase
