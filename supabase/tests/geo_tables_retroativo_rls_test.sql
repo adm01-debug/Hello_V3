@@ -57,7 +57,7 @@ insert into esperado_pol values
   ('geo_access_logs','Only admins can insert geo access logs','INSERT','','is_admin_or_supervisor'),
   ('geo_access_logs','Admins can delete geo access logs','DELETE','is_admin_or_supervisor',''),
   ('geo_restrictions','Admins can manage geo restrictions','ALL','is_admin_or_supervisor',''),
-  ('geo_restrictions','Authenticated users can read geo restrictions','SELECT','auth.uid',''),
+  ('geo_restrictions','Authenticated users can read geo restrictions','SELECT','auth.uid() IS NOT NULL',''),
   ('geo_settings','Admins can manage geo settings','ALL','is_admin_or_supervisor',''),
   ('geo_settings','Admins supervisors view geo_settings','SELECT','is_admin_or_supervisor','');
 
@@ -193,14 +193,33 @@ begin
     from pg_policies p2
     where p2.schemaname = 'public' and p2.tablename = r.tab and p2.policyname = r.pol;
 
+    -- Etapa 053: comparar o predicado ja normalizado pelo proprio Postgres.
+    -- O texto do pg_policies contra o snapshot de producao divergia por espaco
+    -- em volta dos parenteses (produ: "auth.uid() IS NOT NULL"), nao por regra.
+    -- `auth.` tambem sai: o Postgres grava so `uid()` quando o search_path da
+    -- sessao inclui o schema auth.
+    if p is not null then
+      p.qual := regexp_replace(coalesce(p.qual, ''), '(?<![A-Za-z0-9_])auth\.', '', 'g');
+      p.with_check := regexp_replace(coalesce(p.with_check, ''), '(?<![A-Za-z0-9_])auth\.', '', 'g');
+      p.qual := regexp_replace(coalesce(p.qual, ''), '\s*\(\s*', '(', 'g');
+      p.with_check := regexp_replace(coalesce(p.with_check, ''), '\s*\(\s*', '(', 'g');
+      p.qual := regexp_replace(coalesce(p.qual, ''), '\s+', ' ', 'g');
+      p.with_check := regexp_replace(coalesce(p.with_check, ''), '\s+', ' ', 'g');
+    end if;
+
     if p is null then
       falta := falta || (r.tab || '.' || r.pol || ':ausente');
     elsif p.cmd <> r.cmd or p.roles <> '{authenticated}' then
       falta := falta || (r.tab || '.' || r.pol || ':cmd/roles');
-    elsif r.usando <> '' and p.qual not like '%' || r.usando || '%' then
-      falta := falta || (r.tab || '.' || r.pol || ':using');
-    elsif r.checando <> '' and p.with_check not like '%' || r.checando || '%' then
-      falta := falta || (r.tab || '.' || r.pol || ':with check');
+    else
+      -- o snapshot de producao escreve `auth.uid()`; o catalogo grava `uid()`.
+      r.usando := regexp_replace(r.usando, '(?<![A-Za-z0-9_])auth\.', '', 'g');
+      r.checando := regexp_replace(r.checando, '(?<![A-Za-z0-9_])auth\.', '', 'g');
+      if r.usando <> '' and p.qual not like '%' || r.usando || '%' then
+        falta := falta || (r.tab || '.' || r.pol || ':using');
+      elsif r.checando <> '' and p.with_check not like '%' || r.checando || '%' then
+        falta := falta || (r.tab || '.' || r.pol || ':with check');
+      end if;
     end if;
   end loop;
 
