@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useContacts, Contact, ContactInteraction } from '@/hooks/useContacts';
+import { useContacts, Contact } from '@/hooks/useContacts';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 

@@ -6,7 +6,7 @@ let activeCallsData: unknown[] = [];
 let agentsData: unknown[] = [];
 let recentCallsData: unknown[] = [];
 /** Limiar lido de queue_metrics_settings (etapa 103). */
-let settingsThreshold = 20;
+const settingsThreshold = 20;
 let invokeResult: { data: unknown; error: unknown } = { data: { alertsCreated: 2 }, error: null };
 let readError: string | null = null;
 

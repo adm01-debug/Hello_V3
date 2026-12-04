@@ -26,9 +26,13 @@ const policyRows = [
   },
 ];
 
+// Etapa 112: so conta conversa que tinha prazo e ja venceu. O prazo no passado
+// e implicito nos dados do teste.
+const PRAZO_VENCIDO = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+
 const breachRows = [
-  { id: 'c1', sla_breached: true, status: 'open', channel: 'whatsapp', created_at: '2026-06-10' },
-  { id: 'c3', sla_breached: true, status: 'closed', channel: null, created_at: '2026-06-12' },
+  { id: 'c1', sla_breached: true, status: 'open', channel: 'whatsapp', created_at: '2026-06-10', sla_resolution_due_at: PRAZO_VENCIDO },
+  { id: 'c3', sla_breached: true, status: 'closed', channel: null, created_at: '2026-06-12', sla_resolution_due_at: PRAZO_VENCIDO },
 ];
 
 const complianceRows = [
@@ -55,10 +59,13 @@ vi.mock('@/integrations/supabase/client', () => ({
         data: breachRows,
         error: state.conversationsError,
       });
-      builder.limit = vi.fn().mockResolvedValue({
-        data: policyRows,
-        error: state.policiesError,
-      });
+      // `conversations` responde pelas ocorrencias (etapa 238); as demais tabelas
+      // sao politicas de SLA.
+      builder.limit = vi.fn().mockResolvedValue(
+        _table === 'conversations'
+          ? { data: breachRows, error: state.conversationsError }
+          : { data: policyRows, error: state.policiesError },
+      );
       builder.order = vi.fn((...args: unknown[]) => {
         const campo = String(args[0] ?? '');
         if (campo === 'priority') {
@@ -138,6 +145,7 @@ describe('useSLA', () => {
     expect(result.current.data?.byChannel.whatsapp.total).toBe(2);
     expect(result.current.data?.byChannel.unknown.total).toBe(1);
     expect(result.current.data?.breaches.map((b) => b.id)).toEqual(['c1', 'c3']);
+    expect(result.current.data?.naoAvaliadas).toBe(0);
   });
 
   it('useSlaCompliance error path', async () => {

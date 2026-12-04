@@ -2671,6 +2671,7 @@ export type Database = {
           last_answered_at: string | null
           last_attempt_at: string | null
           total_answered: number
+          timezone: string
           total_attempts: number
           updated_at: string
         }
@@ -2688,6 +2689,7 @@ export type Database = {
           last_answered_at?: string | null
           last_attempt_at?: string | null
           total_answered?: number
+          timezone?: string
           total_attempts?: number
           updated_at?: string
         }
@@ -2705,6 +2707,7 @@ export type Database = {
           last_answered_at?: string | null
           last_attempt_at?: string | null
           total_answered?: number
+          timezone?: string
           total_attempts?: number
           updated_at?: string
         }
@@ -7862,6 +7865,14 @@ export type Database = {
       }
     }
     Functions: {
+      status_trunk_daily: {
+        Args: { p_days?: number }
+        Returns: { dia: string; ok: number; total: number }[]
+      }
+      status_webhook_daily: {
+        Args: { p_days?: number }
+        Returns: { dia: string; ok: number; total: number }[]
+      }
       add_to_dnc: {
         Args: {
           p_expires_at?: string
@@ -8001,8 +8012,7 @@ export type Database = {
       get_call_queues_overview: { Args: never; Returns: Json }
       get_call_volume_stats: { Args: never; Returns: Json }
       get_dashboard_stats: { Args: never; Returns: Json }
-      agent_quality_ranking: {
-        Args: { p_since: string }
+      agent_quality_ranking: { Args: { p_since: string }; Returns: Json }
       get_agent_quality_ranking: {
         Args: { p_hours?: number }
         Returns: {
@@ -8014,20 +8024,9 @@ export type Database = {
           alerts_per_agent: number
         }[]
       }
-      get_agent_quality_ranking: {
-        Args: { p_hours?: number }
-        Returns: {
-          agent_name: string
-          total_calls: number
-          mos_avg: number | null
-          sla_pct: number | null
-        }[]
-      }
       security_alert_sources: {
         Args: { p_since: string }
         Returns: { source_type: string; total: number }[]
-      }
-        }[]
       }
       get_contact_interaction_metrics: {
         Args: { p_days?: number }

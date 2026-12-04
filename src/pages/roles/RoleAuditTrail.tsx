@@ -167,19 +167,11 @@ export function RoleAuditTrail() {
       // Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de
       // "a trilha". Agora vai em paginas de 1.000 (teto do PostgREST por
       // resposta) e para no total real do filtro.
-      const PAGINA_EXPORT = 1000;
-      const todas: AuditEntry[] = [];
-      for (let inicio = 0; inicio < totalCount; inicio += PAGINA_EXPORT) {
-        const { data: pagina, error: erroPagina } = await buildBase()
+      const data = await lerTodasAsPaginas<AuditEntry>(() =>
+        buildBase()
           .order('created_at', { ascending: false })
-          .order('id', { ascending: false })
-          .range(inicio, inicio + PAGINA_EXPORT - 1);
-        if (erroPagina) throw erroPagina;
-        const lote = (pagina ?? []) as AuditEntry[];
-        todas.push(...lote);
-        if (lote.length < PAGINA_EXPORT) break;
-      }
-      const data = todas;
+          .order('id', { ascending: false }),
+      );
       const csv = toCsv(data);
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
