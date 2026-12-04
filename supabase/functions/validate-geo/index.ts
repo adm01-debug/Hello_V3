@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
 
     if (!settings || !settings.enabled) {
       return new Response(
-        JSON.stringify({ allowed: true, reason: 'Geo blocking disabled' }),
+        JSON.stringify({ allowed: true, reason: 'Geo blocking disabled', ip: clientIp ?? null }),
         { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
 
     if (!countryCode) {
       return new Response(
-        JSON.stringify({ allowed: true, reason: 'Country unknown' }),
+        JSON.stringify({ allowed: true, reason: 'Country unknown', ip: clientIp ?? null }),
         { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
@@ -130,8 +130,10 @@ Deno.serve(async (req) => {
     }
 
     if (decision.verdict === 'not_configured' || decision.verdict === 'unknown_country') {
+      // A tela de login precisa do IP para a trava de tentativas e para o alerta de
+      // IP bloqueado; ela nao consulta mais nenhum provedor externo (etapa 228).
       return new Response(
-        JSON.stringify({ allowed: true, reason: decision.reason }),
+        JSON.stringify({ allowed: true, reason: decision.reason, ip: clientIp ?? null, country: countryCode, countryName }),
         { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }

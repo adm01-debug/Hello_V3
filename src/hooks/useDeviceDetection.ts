@@ -1,4 +1,5 @@
 import { logger } from '@/lib/logger';
+import { fetchGeoInfo } from '@/lib/geo';
 
 import { useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -44,24 +45,13 @@ function getDeviceInfo(): DeviceInfo {
 }
 
 async function getLocationInfo(): Promise<LocationInfo> {
-  try {
-    const response = await fetch('https://ipapi.co/json/', { 
-      signal: AbortSignal.timeout(5000) 
-    });
-    if (response.ok) {
-      const data = await response.json();
-      return {
-        ip: data.ip,
-        country: data.country_name,
-        city: data.city,
-        countryCode: data.country_code,
-      };
-    }
-  } catch (error) {
-    logger.create('DeviceDetection').warn('Erro ao obter localização', error);
+  // Etapa 228: servidor, nao um provedor de geolocalizacao consultado pelo navegador.
+  const geo = await fetchGeoInfo();
+  if (!geo.ip) {
+    logger.create('DeviceDetection').warn('Erro ao obter localização', geo);
+    return { ip: 'Unknown' };
   }
-  
-  return { ip: 'Unknown' };
+  return { ip: geo.ip, country: geo.country, city: geo.city, countryCode: geo.countryCode };
 }
 
 function generateDeviceFingerprint(deviceInfo: DeviceInfo): string {
