@@ -1,6 +1,6 @@
 
 -- 1. Tabela de auditoria
-CREATE TABLE public.index_drop_audit (
+CREATE TABLE IF NOT EXISTS public.index_drop_audit (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   index_name TEXT NOT NULL,
   table_name TEXT NOT NULL,
@@ -11,13 +11,14 @@ CREATE TABLE public.index_drop_audit (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_index_drop_audit_created_at ON public.index_drop_audit (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_index_drop_audit_created_at ON public.index_drop_audit (created_at DESC);
 
 GRANT SELECT ON public.index_drop_audit TO authenticated;
 GRANT ALL ON public.index_drop_audit TO service_role;
 
 ALTER TABLE public.index_drop_audit ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins podem ler histórico de DROP INDEX" ON public.index_drop_audit;
 CREATE POLICY "Admins podem ler histórico de DROP INDEX"
   ON public.index_drop_audit
   FOR SELECT

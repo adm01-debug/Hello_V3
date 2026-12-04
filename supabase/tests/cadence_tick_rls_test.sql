@@ -7,7 +7,7 @@
 --   S2 rodar de novo no mesmo instante NAO duplica a notificacao (S1 repetido)
 --   S3 conclui a inscricao quando a sequencia acaba
 --   S4 pausa com motivo quando o agente da inscricao nao tem usuario vinculado
---   S5 pausa com motivo quando o step_type e desconhecido (coluna e text, sem CHECK)
+--   S5 o CHECK de step_type recusa tipo fora de call/whatsapp/task/email
 --   S6 conclui cadencia sem nenhuma etapa (nao fica presa)
 --   S7 nao toca inscricao com next_action_at no futuro
 --   S8 nao toca inscricao cancelada nem pausada
@@ -46,7 +46,16 @@ declare
 begin
   select id into v_user from public.user_profiles order by id limit 1;
   if v_user is null then
-    raise exception 'gate 085: nao existe user_profiles para montar a fixture';
+    -- Banco novo (migrations do zero) nao tem perfis: cria um dentro da
+    -- transacao, revertido no rollback junto com o resto.
+    insert into auth.users (id, instance_id, aud, role, email, encrypted_password,
+                            confirmed_at, created_at, updated_at)
+    values (gen_random_uuid(), '00000000-0000-0000-0000-000000000000',
+            'authenticated', 'authenticated',
+            'gate085-' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 12) || '@example.test',
+            crypt('gate085', gen_salt('bf')), now(), now(), now())
+    returning id into v_user;
+    -- O perfil e criado pela trigger de `auth.users`.
   end if;
 
   insert into public.agents (name, extension)
@@ -56,7 +65,10 @@ begin
   -- Vinculo agente -> usuario (revertido no rollback).
   update public.user_profiles set agent_id = v_agent where id = v_user;
 
-  insert into public.contacts (name) values ('Gate 085 Contato') returning id into v_contato;
+  insert into public.contacts (name, phone)
+  values ('Gate 085 Contato',
+          '+55' || lpad((floor(random() * 90000000000) + 10000000000)::bigint::text, 11, '0'))
+  returning id into v_contato;
 
   -- S1/S2/S3: cadencia de duas etapas.
   insert into public.cadences (name) values ('Gate 085 Duas Etapas') returning id into v_cad;
@@ -74,10 +86,7 @@ begin
   values (v_cad, v_contato, 'Gate 085 Agente Inexistente', 'active', now() - interval '9 years')
   returning id into v_e_sem_agente;
 
-  -- S5: tipo de etapa desconhecido.
   insert into public.cadences (name) values ('Gate 085 Tipo Desconhecido') returning id into v_cad_tipo;
-  insert into public.cadence_steps (cadence_id, step_order, step_type, delay_days, delay_hours)
-  values (v_cad_tipo, 1, 'xpto_gate', 0, 0);
   insert into public.cadence_enrollments (cadence_id, contact_id, agent_name, status, next_action_at)
   values (v_cad_tipo, v_contato, 'Gate 085 Agente', 'active', now() - interval '8 years')
   returning id into v_e_tipo;
@@ -159,15 +168,23 @@ begin
     raise exception 'S4: status=%, motivo=% (esperado paused com motivo)', v_row.status, v_row.paused_reason;
   end if;
 
-  -- ===== S5: tipo desconhecido -> pausa com motivo, sem notificacao =====
-  select status, paused_reason into v_row from public.cadence_enrollments where id = v_e_tipo;
-  if v_row.status <> 'paused' or v_row.paused_reason is null then
-    raise exception 'S5: status=%, motivo=% (esperado paused com motivo)', v_row.status, v_row.paused_reason;
-  end if;
-  select count(*) into v_notif from public.notifications
-   where source_type = 'cadence' and source_id = v_e_tipo::text;
-  if v_notif <> 0 then
-    raise exception 'S5: tipo desconhecido gerou notificacao (% linhas)', v_notif;
+  -- ===== S5: tipo de etapa desconhecido =====
+  -- O CHECK `cadence_steps_step_type_check` recusa tipo fora de
+  -- call/whatsapp/task/email na origem (`20261204270000`), entao o `else` do
+  -- motor (que pausa com o tipo no motivo) so e alcancavel por dado legado.
+  -- O que este passo prova e a barreira: o banco recusa o valor invalido e a
+  -- cadencia sem etapa valida conclui em vez de ficar presa.
+  begin
+    insert into public.cadence_steps (cadence_id, step_order, step_type, delay_days, delay_hours)
+    values (v_cad_tipo, 2, 'xpto_gate', 0, 0);
+    raise exception 'S5: CHECK de step_type nao recusou xpto_gate';
+  exception when check_violation then
+    null;
+  end;
+
+  select status into v_row from public.cadence_enrollments where id = v_e_tipo;
+  if v_row.status <> 'completed' then
+    raise exception 'S5: cadencia sem etapa valida ficou % (esperado completed)', v_row.status;
   end if;
 
   -- ===== S6: cadencia sem etapa conclui, nao fica presa =====

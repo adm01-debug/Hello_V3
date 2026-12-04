@@ -1,3 +1,6 @@
+-- Reaplicavel: os DDL de storage dependem do bucket/objeto existir; sem a
+-- guarda um ambiente sem storage aborta o arquivo e a funcao nunca e criada.
+
 -- Onda D — trigger auto-scorecard + cron data-lake-flush
 CREATE EXTENSION IF NOT EXISTS pg_net;
 CREATE EXTENSION IF NOT EXISTS pg_cron;

@@ -1,5 +1,5 @@
 -- Create queue metrics alert settings table
-CREATE TABLE public.queue_metrics_settings (
+CREATE TABLE IF NOT EXISTS public.queue_metrics_settings (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   enabled BOOLEAN NOT NULL DEFAULT true,
   avg_wait_time_warning INTEGER NOT NULL DEFAULT 45,
@@ -17,17 +17,20 @@ CREATE TABLE public.queue_metrics_settings (
 ALTER TABLE public.queue_metrics_settings ENABLE ROW LEVEL SECURITY;
 
 -- Create policies
+DROP POLICY IF EXISTS "Admins can manage queue_metrics_settings" ON public.queue_metrics_settings;
 CREATE POLICY "Admins can manage queue_metrics_settings" 
 ON public.queue_metrics_settings 
 FOR ALL 
 USING (is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "Authenticated users can view queue_metrics_settings" ON public.queue_metrics_settings;
 CREATE POLICY "Authenticated users can view queue_metrics_settings" 
 ON public.queue_metrics_settings 
 FOR SELECT 
 USING (auth.uid() IS NOT NULL);
 
 -- Add trigger for updated_at
+DROP TRIGGER IF EXISTS update_queue_metrics_settings_updated_at ON queue_metrics_settings;
 CREATE TRIGGER update_queue_metrics_settings_updated_at
 BEFORE UPDATE ON public.queue_metrics_settings
 FOR EACH ROW
@@ -52,4 +55,5 @@ INSERT INTO public.queue_metrics_settings (
   80,
   60,
   5
-);
+)
+ON CONFLICT DO NOTHING;

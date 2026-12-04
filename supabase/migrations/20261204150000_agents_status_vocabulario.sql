@@ -35,17 +35,19 @@ UPDATE public.agents SET status = lower(trim(status))
 -- 3) Default e CHECK.
 ALTER TABLE public.agents ALTER COLUMN status SET DEFAULT 'offline';
 
+-- O CHECK tem de ser RECRIADO, nao so criado quando falta: em qualquer banco
+-- que passou por 20250102000000_hello_production ele ja existe com o
+-- vocabulario antigo ('online','break') e sobrevive a normalizacao acima,
+-- deixando o painel gravar um valor que o front nao conhece.
+ALTER TABLE public.agents DROP CONSTRAINT IF EXISTS agents_status_check;
+
 DO $$
 BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint
-     WHERE conrelid = 'public.agents'::regclass
-       AND conname = 'agents_status_check'
-  ) THEN
-    ALTER TABLE public.agents
-      ADD CONSTRAINT agents_status_check
-      CHECK (status IN ('available', 'busy', 'away', 'offline'));
-  END IF;
+  ALTER TABLE public.agents
+    ADD CONSTRAINT agents_status_check
+    CHECK (status IN ('available', 'busy', 'away', 'offline'));
+EXCEPTION WHEN duplicate_object THEN
+  NULL;
 END $$;
 
 COMMENT ON COLUMN public.agents.status IS

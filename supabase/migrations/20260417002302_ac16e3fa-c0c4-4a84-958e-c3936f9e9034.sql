@@ -38,10 +38,12 @@ CREATE INDEX IF NOT EXISTS idx_meeting_summaries_status
 ALTER TABLE public.meeting_summaries ENABLE ROW LEVEL SECURITY;
 
 -- SELECT: admin/supervisor full; agent vê apenas summaries de chamadas em que participou
+DROP POLICY IF EXISTS "summaries_select_admin_supervisor" ON public.meeting_summaries;
 CREATE POLICY "summaries_select_admin_supervisor"
   ON public.meeting_summaries FOR SELECT
   USING (public.is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "summaries_select_agent_own" ON public.meeting_summaries;
 CREATE POLICY "summaries_select_agent_own"
   ON public.meeting_summaries FOR SELECT
   USING (
@@ -53,10 +55,12 @@ CREATE POLICY "summaries_select_agent_own"
   );
 
 -- INSERT: admin/supervisor + service role (edge function)
+DROP POLICY IF EXISTS "summaries_insert_admin_supervisor" ON public.meeting_summaries;
 CREATE POLICY "summaries_insert_admin_supervisor"
   ON public.meeting_summaries FOR INSERT
   WITH CHECK (public.is_admin_or_supervisor() OR auth.uid() IS NULL);
 
+DROP POLICY IF EXISTS "summaries_insert_agent_own" ON public.meeting_summaries;
 CREATE POLICY "summaries_insert_agent_own"
   ON public.meeting_summaries FOR INSERT
   WITH CHECK (
@@ -68,10 +72,12 @@ CREATE POLICY "summaries_insert_agent_own"
   );
 
 -- UPDATE: admin/supervisor + agente da chamada (edição inline)
+DROP POLICY IF EXISTS "summaries_update_admin_supervisor" ON public.meeting_summaries;
 CREATE POLICY "summaries_update_admin_supervisor"
   ON public.meeting_summaries FOR UPDATE
   USING (public.is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "summaries_update_agent_own" ON public.meeting_summaries;
 CREATE POLICY "summaries_update_agent_own"
   ON public.meeting_summaries FOR UPDATE
   USING (
@@ -83,11 +89,13 @@ CREATE POLICY "summaries_update_agent_own"
   );
 
 -- DELETE: apenas admin
+DROP POLICY IF EXISTS "summaries_delete_admin" ON public.meeting_summaries;
 CREATE POLICY "summaries_delete_admin"
   ON public.meeting_summaries FOR DELETE
   USING (public.is_admin_user(auth.uid()));
 
 -- Trigger updated_at
+DROP TRIGGER IF EXISTS trg_meeting_summaries_updated_at ON meeting_summaries;
 CREATE TRIGGER trg_meeting_summaries_updated_at
   BEFORE UPDATE ON public.meeting_summaries
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();

@@ -6,6 +6,7 @@
 
 -- 1) call_playlists INSERT
 DROP POLICY IF EXISTS "Authenticated create playlists" ON public.call_playlists;
+DROP POLICY IF EXISTS "Owner or admin create playlists" ON public.call_playlists;
 CREATE POLICY "Owner or admin create playlists"
 ON public.call_playlists
 FOR INSERT
@@ -21,12 +22,14 @@ COMMENT ON POLICY "Owner or admin create playlists" ON public.call_playlists IS
 DROP POLICY IF EXISTS "Sistema/usuários autenticados criam sugestões" ON public.crm_field_suggestions;
 DROP POLICY IF EXISTS "Usuários autenticados revisam sugestões" ON public.crm_field_suggestions;
 
+DROP POLICY IF EXISTS "Admin supervisor insert crm suggestions" ON public.crm_field_suggestions;
 CREATE POLICY "Admin supervisor insert crm suggestions"
 ON public.crm_field_suggestions
 FOR INSERT
 TO authenticated
 WITH CHECK (is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "Admin supervisor update crm suggestions" ON public.crm_field_suggestions;
 CREATE POLICY "Admin supervisor update crm suggestions"
 ON public.crm_field_suggestions
 FOR UPDATE
@@ -39,6 +42,7 @@ COMMENT ON POLICY "Admin supervisor insert crm suggestions" ON public.crm_field_
 
 -- 3) call_translations INSERT
 DROP POLICY IF EXISTS "Authenticated can insert translations" ON public.call_translations;
+DROP POLICY IF EXISTS "Owner or admin insert translations" ON public.call_translations;
 CREATE POLICY "Owner or admin insert translations"
 ON public.call_translations
 FOR INSERT

@@ -31,6 +31,7 @@ AS $$
 $$;
 
 -- Policy 1: Users can view their own profile
+DROP POLICY IF EXISTS "Users view own profile" ON public.user_profiles;
 CREATE POLICY "Users view own profile"
 ON public.user_profiles
 FOR SELECT
@@ -38,6 +39,7 @@ TO authenticated
 USING (auth.uid() = id);
 
 -- Policy 2: Admins and supervisors can view all profiles
+DROP POLICY IF EXISTS "Admins supervisors view all profiles" ON public.user_profiles;
 CREATE POLICY "Admins supervisors view all profiles"
 ON public.user_profiles
 FOR SELECT
@@ -45,6 +47,7 @@ TO authenticated
 USING (public.is_admin_or_supervisor());
 
 -- Policy 3: Users can update their own profile (but not change role)
+DROP POLICY IF EXISTS "Users can update own profile" ON public.user_profiles;
 CREATE POLICY "Users can update own profile"
 ON public.user_profiles
 FOR UPDATE
@@ -56,6 +59,7 @@ WITH CHECK (
 );
 
 -- Policy 4: Admins can manage all profiles (insert, update, delete)
+DROP POLICY IF EXISTS "Admins manage all profiles" ON public.user_profiles;
 CREATE POLICY "Admins manage all profiles"
 ON public.user_profiles
 FOR ALL

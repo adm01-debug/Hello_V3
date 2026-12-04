@@ -1,5 +1,5 @@
 -- 1. call_translations
-CREATE TABLE public.call_translations (
+CREATE TABLE IF NOT EXISTS public.call_translations (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   call_session_id UUID NOT NULL REFERENCES public.call_sessions(id) ON DELETE CASCADE,
   segment_id UUID,
@@ -15,11 +15,12 @@ CREATE TABLE public.call_translations (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_call_translations_session ON public.call_translations(call_session_id, created_at);
-CREATE INDEX idx_call_translations_langs ON public.call_translations(source_lang, target_lang);
+CREATE INDEX IF NOT EXISTS idx_call_translations_session ON public.call_translations(call_session_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_call_translations_langs ON public.call_translations(source_lang, target_lang);
 
 ALTER TABLE public.call_translations ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Agent/supervisor/admin can view translations" ON public.call_translations;
 CREATE POLICY "Agent/supervisor/admin can view translations"
 ON public.call_translations FOR SELECT
 USING (
@@ -31,16 +32,18 @@ USING (
   )
 );
 
+DROP POLICY IF EXISTS "Authenticated can insert translations" ON public.call_translations;
 CREATE POLICY "Authenticated can insert translations"
 ON public.call_translations FOR INSERT
 WITH CHECK (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admin can delete translations" ON public.call_translations;
 CREATE POLICY "Admin can delete translations"
 ON public.call_translations FOR DELETE
 USING (is_admin_user(auth.uid()));
 
 -- 2. cultural_hints
-CREATE TABLE public.cultural_hints (
+CREATE TABLE IF NOT EXISTS public.cultural_hints (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   locale TEXT NOT NULL,
   context_type TEXT NOT NULL,
@@ -51,19 +54,22 @@ CREATE TABLE public.cultural_hints (
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_cultural_hints_locale ON public.cultural_hints(locale, is_active);
+CREATE INDEX IF NOT EXISTS idx_cultural_hints_locale ON public.cultural_hints(locale, is_active);
 
 ALTER TABLE public.cultural_hints ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Authenticated can view cultural hints" ON public.cultural_hints;
 CREATE POLICY "Authenticated can view cultural hints"
 ON public.cultural_hints FOR SELECT
 USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admin can manage cultural hints" ON public.cultural_hints;
 CREATE POLICY "Admin can manage cultural hints"
 ON public.cultural_hints FOR ALL
 USING (is_admin_user(auth.uid()))
 WITH CHECK (is_admin_user(auth.uid()));
 
+DROP TRIGGER IF EXISTS update_cultural_hints_updated_at ON cultural_hints;
 CREATE TRIGGER update_cultural_hints_updated_at
 BEFORE UPDATE ON public.cultural_hints
 FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
@@ -85,4 +91,5 @@ INSERT INTO public.cultural_hints (locale, context_type, hint_text, severity) VA
 ('de-DE','formality','Use "Sie" sempre em contexto profissional. Pontualidade é crítica.','warning'),
 ('de-DE','negotiation','Cliente alemão espera fatos e dados precisos. Evite generalizações.','info'),
 ('fr-FR','formality','Use "vous" e cumprimente com "Bonjour Madame/Monsieur".','info'),
-('fr-FR','negotiation','Argumentação lógica e bem estruturada é valorizada. Demonstre expertise.','info');
+('fr-FR','negotiation','Argumentação lógica e bem estruturada é valorizada. Demonstre expertise.','info')
+ON CONFLICT DO NOTHING;

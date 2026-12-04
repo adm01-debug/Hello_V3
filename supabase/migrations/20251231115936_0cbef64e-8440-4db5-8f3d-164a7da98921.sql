@@ -286,10 +286,12 @@ $$;
 -- user_roles
 ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Users can view their own roles" ON public.user_roles;
 CREATE POLICY "Users can view their own roles"
   ON public.user_roles FOR SELECT
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Admins can manage all roles" ON public.user_roles;
 CREATE POLICY "Admins can manage all roles"
   ON public.user_roles FOR ALL
   USING (public.has_role(auth.uid(), 'admin'));
@@ -297,10 +299,12 @@ CREATE POLICY "Admins can manage all roles"
 -- permissions
 ALTER TABLE public.permissions ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Authenticated users can view permissions" ON public.permissions;
 CREATE POLICY "Authenticated users can view permissions"
   ON public.permissions FOR SELECT
   USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admins can manage permissions" ON public.permissions;
 CREATE POLICY "Admins can manage permissions"
   ON public.permissions FOR ALL
   USING (public.has_role(auth.uid(), 'admin'));
@@ -308,10 +312,12 @@ CREATE POLICY "Admins can manage permissions"
 -- role_permissions
 ALTER TABLE public.role_permissions ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Authenticated users can view role_permissions" ON public.role_permissions;
 CREATE POLICY "Authenticated users can view role_permissions"
   ON public.role_permissions FOR SELECT
   USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admins can manage role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins can manage role_permissions"
   ON public.role_permissions FOR ALL
   USING (public.has_role(auth.uid(), 'admin'));
@@ -319,10 +325,12 @@ CREATE POLICY "Admins can manage role_permissions"
 -- rate_limit_logs
 ALTER TABLE public.rate_limit_logs ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can view rate_limit_logs" ON public.rate_limit_logs;
 CREATE POLICY "Admins can view rate_limit_logs"
   ON public.rate_limit_logs FOR SELECT
   USING (is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "System can insert rate_limit_logs" ON public.rate_limit_logs;
 CREATE POLICY "System can insert rate_limit_logs"
   ON public.rate_limit_logs FOR INSERT
   WITH CHECK (true);
@@ -330,10 +338,12 @@ CREATE POLICY "System can insert rate_limit_logs"
 -- rate_limit_settings
 ALTER TABLE public.rate_limit_settings ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage rate_limit_settings" ON public.rate_limit_settings;
 CREATE POLICY "Admins can manage rate_limit_settings"
   ON public.rate_limit_settings FOR ALL
   USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Authenticated can view rate_limit_settings" ON public.rate_limit_settings;
 CREATE POLICY "Authenticated can view rate_limit_settings"
   ON public.rate_limit_settings FOR SELECT
   USING (auth.uid() IS NOT NULL);
@@ -341,18 +351,22 @@ CREATE POLICY "Authenticated can view rate_limit_settings"
 -- user_mfa_settings
 ALTER TABLE public.user_mfa_settings ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Users can view their own MFA settings" ON public.user_mfa_settings;
 CREATE POLICY "Users can view their own MFA settings"
   ON public.user_mfa_settings FOR SELECT
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own MFA settings" ON public.user_mfa_settings;
 CREATE POLICY "Users can update their own MFA settings"
   ON public.user_mfa_settings FOR UPDATE
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can insert their own MFA settings" ON public.user_mfa_settings;
 CREATE POLICY "Users can insert their own MFA settings"
   ON public.user_mfa_settings FOR INSERT
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Admins can view all MFA settings" ON public.user_mfa_settings;
 CREATE POLICY "Admins can view all MFA settings"
   ON public.user_mfa_settings FOR SELECT
   USING (public.has_role(auth.uid(), 'admin'));
@@ -360,14 +374,17 @@ CREATE POLICY "Admins can view all MFA settings"
 -- active_sessions
 ALTER TABLE public.active_sessions ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Users can view their own sessions" ON public.active_sessions;
 CREATE POLICY "Users can view their own sessions"
   ON public.active_sessions FOR SELECT
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can manage their own sessions" ON public.active_sessions;
 CREATE POLICY "Users can manage their own sessions"
   ON public.active_sessions FOR ALL
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Admins can view all sessions" ON public.active_sessions;
 CREATE POLICY "Admins can view all sessions"
   ON public.active_sessions FOR SELECT
   USING (public.has_role(auth.uid(), 'admin'));
@@ -375,6 +392,7 @@ CREATE POLICY "Admins can view all sessions"
 -- password_reset_tokens
 ALTER TABLE public.password_reset_tokens ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "System can manage password_reset_tokens" ON public.password_reset_tokens;
 CREATE POLICY "System can manage password_reset_tokens"
   ON public.password_reset_tokens FOR ALL
   USING (true);
@@ -382,6 +400,7 @@ CREATE POLICY "System can manage password_reset_tokens"
 -- email_verification_tokens
 ALTER TABLE public.email_verification_tokens ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "System can manage email_verification_tokens" ON public.email_verification_tokens;
 CREATE POLICY "System can manage email_verification_tokens"
   ON public.email_verification_tokens FOR ALL
   USING (true);
@@ -389,14 +408,17 @@ CREATE POLICY "System can manage email_verification_tokens"
 -- rate_limit_alerts
 ALTER TABLE public.rate_limit_alerts ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can view rate_limit_alerts" ON public.rate_limit_alerts;
 CREATE POLICY "Admins can view rate_limit_alerts"
   ON public.rate_limit_alerts FOR SELECT
   USING (is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "System can insert rate_limit_alerts" ON public.rate_limit_alerts;
 CREATE POLICY "System can insert rate_limit_alerts"
   ON public.rate_limit_alerts FOR INSERT
   WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Admins can update rate_limit_alerts" ON public.rate_limit_alerts;
 CREATE POLICY "Admins can update rate_limit_alerts"
   ON public.rate_limit_alerts FOR UPDATE
   USING (public.has_role(auth.uid(), 'admin'));
@@ -481,16 +503,19 @@ END;
 $$ LANGUAGE plpgsql SET search_path = public;
 
 DROP TRIGGER IF EXISTS update_user_roles_updated_at ON public.user_roles;
+DROP TRIGGER IF EXISTS update_user_roles_updated_at ON user_roles;
 CREATE TRIGGER update_user_roles_updated_at
   BEFORE UPDATE ON public.user_roles
   FOR EACH ROW EXECUTE FUNCTION public.update_security_updated_at();
 
 DROP TRIGGER IF EXISTS update_user_mfa_settings_updated_at ON public.user_mfa_settings;
+DROP TRIGGER IF EXISTS update_user_mfa_settings_updated_at ON user_mfa_settings;
 CREATE TRIGGER update_user_mfa_settings_updated_at
   BEFORE UPDATE ON public.user_mfa_settings
   FOR EACH ROW EXECUTE FUNCTION public.update_security_updated_at();
 
 DROP TRIGGER IF EXISTS update_rate_limit_settings_updated_at ON public.rate_limit_settings;
+DROP TRIGGER IF EXISTS update_rate_limit_settings_updated_at ON rate_limit_settings;
 CREATE TRIGGER update_rate_limit_settings_updated_at
   BEFORE UPDATE ON public.rate_limit_settings
   FOR EACH ROW EXECUTE FUNCTION public.update_security_updated_at();
