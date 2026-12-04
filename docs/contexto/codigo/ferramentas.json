@@ -7,7 +7,7 @@
    "SQL (358)",
    "Markdown (130)",
    "JavaScript (34)",
-   "JSON (14)",
+   "JSON (13)",
    "YAML (7)",
    "Python (5)",
    "Shell (3)"
@@ -135,9 +135,11 @@
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-dark-theme.mjs",
     "scripts/ci/check-env-example.mjs",
+    "scripts/ci/check-migrations.mjs",
     "scripts/codemod-safe-number.mjs",
     "scripts/guard-edge-numeric.mjs",
-    "scripts/guard-supabase-error.mjs"
+    "scripts/guard-supabase-error.mjs",
+    "scripts/inventario/gerar-catalogo-edges.mjs"
    ],
    "npm_scripts": [
     "build",
@@ -324,7 +326,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Hello V3",
-   "linhas": 169
+   "linhas": 170
   },
   {
    "arquivo": "CLAUDE.md",

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a42b4a1ff9280479a70fef766a4c28c47b377472",
+  "commit": "167db310e7bd9f3b213d50c4d346ad1371851cb3",
   "branch": "main",
-  "data_commit": "2026-12-04T19:52:54-03:00",
+  "data_commit": "2026-12-04T19:54:01-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "167db31",
+    "data": "2026-12-04",
+    "assunto": "feat: guard da fila de migrations no CI (etapa 289) (#531)"
+   },
+   {
+    "sha": "a59117c",
+    "data": "2026-12-04",
+    "assunto": "infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)"
+   },
+   {
+    "sha": "090cbc6",
+    "data": "2026-12-04",
+    "assunto": "infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)"
+   },
    {
     "sha": "a42b4a1",
     "data": "2026-12-04",
@@ -116,21 +131,6 @@
     "sha": "39e17ec",
     "data": "2026-12-03",
     "assunto": "docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)"
-   },
-   {
-    "sha": "8cacd86",
-    "data": "2026-12-03",
-    "assunto": "fix(docs): remove etapas duplicadas e vazadas do 05-PROGRESSO e reabre a 280 (#521)"
-   },
-   {
-    "sha": "def3e5a",
-    "data": "2026-12-03",
-    "assunto": "feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)"
-   },
-   {
-    "sha": "62eb682",
-    "data": "2026-12-03",
-    "assunto": "feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)"
    }
   ],
   "arquivos_mudados_7d": 543,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 79
+    "mudancas": 77
    },
    {
     "pasta": "src/components/ui",
@@ -168,12 +168,12 @@
     "mudancas": 35
    },
    {
-    "pasta": "src/components/compliance",
+    "pasta": "src/pages/__tests__",
     "mudancas": 34
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 34
+    "pasta": "src/components/compliance",
+    "mudancas": 33
    },
    {
     "pasta": "src/components/admin",
@@ -202,10 +202,6 @@
     "mudancas": 205
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 21
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 15
    },
@@ -215,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
@@ -230,16 +226,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 8
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -256,6 +252,10 @@
    {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useAgentRanking.ts",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "deno.lock",
     "mudancas": 6
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1928,
+  "arquivos_total": 1927,
   "arquivos_codigo": 1402,
-  "linhas_codigo": 186829,
+  "linhas_codigo": 186835,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -360,7 +360,7 @@
   },
   "scripts/ci": {
    "arquivos": 6,
-   "linhas": 400
+   "linhas": 406
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,

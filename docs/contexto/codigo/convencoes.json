@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: guard da fila de migrations no CI (etapa 289) (#531)",
+   "infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)",
+   "infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)",
    "infra(ci): instala o Deno por action fixada por SHA e fixa setup-bun (etapa 289, A-122) (#535)",
-   "feat(voip): edge nao usa mais XOR na senha de tronco SIP (etapas 018/019/022) (#576)",
-   "fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)",
-   "fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)",
-   "feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)"
+   "feat(voip): edge nao usa mais XOR na senha de tronco SIP (etapas 018/019/022) (#576)"
   ]
  },
  "pr_template": null,

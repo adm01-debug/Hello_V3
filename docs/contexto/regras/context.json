@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a42b4a1ff9280479a70fef766a4c28c47b377472",
+  "sha": "167db310e7bd9f3b213d50c4d346ad1371851cb3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 23:09 UTC",
+  "generated_at": "2026-12-04 23:12 UTC",
   "files_total": 1974,
   "code_files": 1761,
-  "code_lines": 216232
+  "code_lines": 216238
  },
  "version": "1.3.2",
- "facts_hash": "ee83e65db3d49e94",
+ "facts_hash": "43d10486e2bad6f6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34682,7 +34682,7 @@
   {
    "module": "scripts",
    "files": 40,
-   "lines": 10719,
+   "lines": 10725,
    "tables": [
     "a",
     "contacts",
@@ -92258,7 +92258,7 @@
   },
   "scripts/ci/check-migrations.mjs": {
    "path": "scripts/ci/check-migrations.mjs",
-   "lines": 57,
+   "lines": 63,
    "params": [
     {
      "name": "DIR",
@@ -127748,10 +127748,43 @@
   }
  },
  "git": {
-  "sha": "a42b4a1ff9280479a70fef766a4c28c47b377472",
+  "sha": "167db310e7bd9f3b213d50c4d346ad1371851cb3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "167db31",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: guard da fila de migrations no CI (etapa 289) (#531)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/check-migrations.mjs"
+    ]
+   },
+   {
+    "sha": "a59117c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)",
+    "files": [
+     "AGENTS.md",
+     "bun.lock",
+     "docs/qa/05-PROGRESSO.md",
+     "package-lock.json"
+    ]
+   },
+   {
+    "sha": "090cbc6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "a42b4a1",
     "date": "2026-12-04",
@@ -128219,59 +128252,16 @@
      "tsconfig.node.json",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "0e48c24",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)",
-    "files": [
-     "bun.lock",
-     "bun.lockb",
-     "eslint.config.js",
-     "package.json",
-     "scripts/bundle-budget.json",
-     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
-     "src/components/executive/QualityTrunkDashboard.tsx",
-     "src/components/ui/chart.tsx",
-     "src/hooks/useCoaching.ts",
-     "src/hooks/useContacts.ts",
-     "src/hooks/useConversations.ts",
-     "src/hooks/useCrmFieldSuggestions.ts",
-     "src/hooks/useMultiDeviceRing.ts",
-     "src/hooks/useRingGroups.ts",
-     "src/pages/CallFlowDesigner.tsx",
-     "src/pages/ContactInsights.tsx",
-     "src/pages/Contacts.tsx",
-     "src/pages/RateLimitDashboard.tsx",
-     "src/pages/admin/database-health/BloatCard.tsx",
-     "src/pages/admin/database-health/SlowQueriesCard.tsx",
-     "src/pages/admin/database-health/TopTablesCard.tsx"
-    ]
-   },
-   {
-    "sha": "0794bed",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore: guard dos timestamps de migration (etapa 289) (#503)",
-    "files": [
-     "scripts/ci/check-migrations.mjs"
-    ]
-   },
-   {
-    "sha": "266df9d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)",
-    "files": [
-     "scripts/ci/check-env-example.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    22
+    25
+   ],
+   [
+    ".github/workflows/ci.yml",
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -128280,14 +128270,6 @@
    [
     "bun.lock",
     3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
    ],
    [
     "deno.lock",
@@ -128322,16 +128304,24 @@
     2
    ],
    [
-    "scripts/bundle-budget.json",
-    2
-   ],
-   [
-    "src/hooks/useContacts.ts",
+    "package.json",
     2
    ],
    [
     "vite.config.ts",
     2
+   ],
+   [
+    "scripts/ci/check-migrations.mjs",
+    1
+   ],
+   [
+    "AGENTS.md",
+    1
+   ],
+   [
+    "package-lock.json",
+    1
    ],
    [
     "supabase/functions/_shared/sip-secret.ts",
@@ -128343,10 +128333,6 @@
    ],
    [
     "supabase/functions/sip-config/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/voip-trunks-manage/index.ts",
     1
    ]
   ]
