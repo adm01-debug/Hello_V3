@@ -58,3 +58,18 @@ describe('Status — erro no carregamento (E093)', () => {
     await waitFor(() => expect(screen.getByText(/Não foi possível carregar o status/i)).toBeInTheDocument());
   });
 });
+
+describe('Status — bucket de dia em UTC (etapa 240)', () => {
+  it('conta a amostra de hoje no dia UTC de hoje, nao no dia seguinte', async () => {
+    // Em fuso negativo (Sao Paulo, UTC-3) a chave antiga (meia-noite local)
+    // caia no dia UTC seguinte: a amostra de hoje nao era encontrada e a
+    // pagina dizia "Sem medição no período".
+    const at = new Date().toISOString();
+    tableData.voip_trunk_health_checks = [{ checked_at: at, reachable: true }];
+    tableData.webhook_flush_metrics = [{ created_at: at, sent: 1, failed: 0 }];
+    renderPage();
+    await waitFor(() =>
+      expect(screen.getByText(/Todos os sistemas operacionais/i)).toBeInTheDocument(),
+    );
+  });
+});
