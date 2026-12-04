@@ -415,3 +415,21 @@ As duas tabelas (`password_reset_tokens`, `email_verification_tokens`) podem ser
 0 linhas, 0 referências em `src/` e `supabase/functions/` (fora de `types.ts` e de um teste de RLS que só
 verifica o `GRANT`), e o produto faz o mesmo trabalho pelo GoTrue. A remoção continua sendo DDL da
 etapa 149 — **não foi feita aqui**, conforme o plano.
+
+## Etapa 243 — índices trigram das buscas por substring (levantamento)
+
+Data: **2026-12-03**. `grep -rn "\.ilike(" src/ supabase/functions/` → **4 chamadas**, todas `ILIKE '%termo%'`:
+
+| Onde | Coluna | Índice trigram antes | Depois |
+|---|---|---|---|
+| `src/pages/roles/RoleAuditTrail.tsx:127` | `audit_logs.user_email` | nenhum | `idx_audit_logs_user_email_trgm` |
+| `src/hooks/useClientErrors.ts:67` | `client_errors.route` | só btree `(route, occurred_at DESC)`, que não atende `%termo%` | `idx_client_errors_route_trgm` |
+| `supabase/functions/email-inbound/index.ts:123` | `conversations.subject` | nenhum | `idx_conversations_subject_trgm` |
+| `src/hooks/useMeetingSummary.ts:192` | `meeting_summaries.summary` | nenhum | **sem índice, de propósito** — o resumo é texto longo por chamada e o trigram dobraria o armazenamento da coluna; a busca não é o caminho quente da tela |
+
+`call_sessions` (`caller_name`/`caller_phone`/`agent_name`), `call_transcriptions.text` e `contacts.name`
+já tinham trigram e não foram tocados.
+
+Medido no gate (`supabase/tests/etapa_243_indices_trigram_test.sql`, `postgres:16-alpine`, 50.000 linhas
+por tabela, `analyze` antes): as 3 consultas reais passam de varredura sequencial para o índice GIN e
+devolvem as mesmas linhas. **NÃO VERIFICADO no banco oficial** (inacessível nesta sessão).
