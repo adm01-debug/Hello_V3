@@ -191,9 +191,13 @@ jobs:
           psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 -c "select name from public.schema_migrations" | grep -v '^$' >> /tmp/aplicadas.txt
           # Nome gravado varia: com prefixo de versao, sem prefixo, ou com .sql no fim.
           # Normaliza para comparar com o nome do arquivo sem extensao.
+          # O slug so vale como prova de aplicacao quando vem COM a versao: dois
+          # arquivos diferentes com o mesmo slug (20261205120000_x.sql e
+          # 20261205130000_x.sql) ficariam ambos "aplicados" e o segundo nunca
+          # rodaria — foi o que aconteceu com a etapa 241 em 2026-12-05.
           sed -E 's/\.sql$//' /tmp/aplicadas.txt | sort -u > /tmp/aplicadas_norm.txt
           mv /tmp/aplicadas_norm.txt /tmp/aplicadas.txt
-          sed -E 's/^[0-9]{14}_//' /tmp/aplicadas.txt | sort -u > /tmp/aplicadas_slugs.txt
+          sed -nE 's/^[0-9]{14}_(.+)$/\1/p' /tmp/aplicadas.txt | sort -u > /tmp/aplicadas_slugs.txt
           find supabase/migrations -maxdepth 1 -type f -name '*.sql' -printf '%f\n' | grep -E '^[0-9]{14}_[A-Za-z0-9_-]+\.sql$' | sort > /tmp/arquivos.txt
           sed -E 's/\.sql$//' /tmp/arquivos.txt > /tmp/nomes.txt
           sed -E 's/^([0-9]{14})_.*/\1/' /tmp/arquivos.txt | sort > /tmp/versoes_brutas.txt
