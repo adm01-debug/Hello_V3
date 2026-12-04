@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bec7fa445a0ad40bc143160b211cf2978f59ce4e` (2026-12-04T03:05:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `34cac225e932aba201e3fa579c7aa3cde7b089b5` (2026-12-04T04:53:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1902 |
 | arquivos_codigo | 1396 |
-| linhas_codigo | 186108 |
+| linhas_codigo | 186179 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -380,13 +380,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10868 nós · 28629 arestas · 930 comunidades · grafo do commit `bec7fa44`
-- comunidades maiores: client.ts (276), lucide-react (269), vitest (221), cn (215), 5. Em uso por rota (157), usePageTitle (153), protectedRoutes.tsx (151), react (146), traceHeaders (143), safe-date.ts (131), validator.ts (115), Onda 6 — Performance (236–258, 23 etapas) (110)
+- 10871 nós · 28632 arestas · 921 comunidades · grafo do commit `34cac225`
+- comunidades maiores: lucide-react (329), client.ts (254), vitest (236), react (219), cn (213), 5. Em uso por rota (199), CallDetailDialog.tsx (192), usePageTitle (146), badge.tsx (127), @tanstack/react-query (115), sonner (115), validator.ts (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (209)
+- docs/qa/05-PROGRESSO.md (207)
 - package-lock.json (23)
 - package.json (13)
 - docs/agentes/banco.md (12)
@@ -442,6 +442,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `34cac22` feat(inbox): botao Reabrir com motivo obrigatorio (#546)
+- 2026-12-04 `f550c2d` fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)
 - 2026-12-04 `bec7fa4` fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)
 - 2026-12-04 `09251e4` docs(qa): fechamento da onda 5 com o que passou a ser reportado (etapa 235) (#528)
 - 2026-12-04 `92d5cfe` feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)
@@ -455,8 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `0e48c24` chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)
 - 2026-12-03 `0794bed` chore: guard dos timestamps de migration (etapa 289) (#503)
 - 2026-12-03 `266df9d` fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)
-- 2026-12-03 `248f500` feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)
-- 2026-12-03 `a79e924` fix: bun.lock alinhado ao package.json da main (#496)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

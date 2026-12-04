@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(inbox): botao Reabrir com motivo obrigatorio (#546)",
+   "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)",
    "fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)",
    "docs(qa): fechamento da onda 5 com o que passou a ser reportado (etapa 235) (#528)",
-   "feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)",
-   "docs(qa): fechamento da onda 7 e achados A-134 a A-144 registrados (etapa 281) (#519)",
-   "docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)"
+   "feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)"
   ]
  },
  "pr_template": null,

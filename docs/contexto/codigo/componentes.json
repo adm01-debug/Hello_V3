@@ -6262,7 +6262,7 @@
     "Inbox"
    ],
    "export_default": "Inbox",
-   "linhas": 382,
+   "linhas": 419,
    "dominio": "pages",
    "hooks_locais": [
     "useChatbot",

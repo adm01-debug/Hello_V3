@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bec7fa445a` · branch `main` · 2026-12-04 06:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34cac225e9` · branch `main` · 2026-12-04 08:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -920,7 +920,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `on_call` | compara | `src/hooks/useQueueMetrics.ts` |
 | `status` | `on_hold` | compara | `src/hooks/useQueueMetrics.ts` |
 | `status` | `online` | compara | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/pages/NetworkDiagnostics.tsx` |
-| `status` | `open` | compara, escreve, filtra | `src/components/executive/CustomerSuccessCard.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/hooks/useRenewals.ts`<br>`src/pages/Deals.tsx`<br>`supabase/functions/chat-widget-session/index.ts`<br>… +7 |
+| `status` | `open` | compara, escreve, filtra | `src/components/executive/CustomerSuccessCard.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/hooks/useRenewals.ts`<br>`src/pages/Deals.tsx`<br>`src/pages/Inbox.tsx`<br>… +8 |
 | `status` | `operational` | compara, escreve | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`src/pages/admin/SloDashboard.tsx` |
 | `status` | `optimal` | compara | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `status` | `outage` | compara | `src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
@@ -2370,7 +2370,6 @@ _nenhum item encontrado_
 | format_version ${dado.format_version} desconhecido (esperado 1) | `scripts/inventario/gerar-banco.mjs` |
 | sem --entrada e sem SUPABASE_ACCESS_TOKEN: nada para ler (veja o cabecalho do script). | `scripts/inventario/gerar-banco.mjs` |
 | sem foto independente do banco para conferir a origem: nem supabase/schema-manifest.json nem ${TYPES_TS} | `scripts/inventario/gerar-banco.mjs` |
-| ripgrep falhou (exit ${erro?.status ??  | `scripts/inventario/gerar-catalogo-edges.mjs` |
 | ripgrep (rg) falhou com exit ${status}; o inventário não foi gerado. | `scripts/inventario/gerar-repo.mjs` |
 | ripgrep (rg) não encontrado; o inventário não pode ser gerado com segurança. | `scripts/inventario/gerar-repo.mjs` |
 | O teste offline não permite consultas ao banco | `scripts/supabase_snapshot/test_snapshot.py` |
@@ -2639,7 +2638,8 @@ _nenhum item encontrado_
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
-| … +243 linhas — lista completa em `context.json` | |
+| Erro ao desbloquear IP | `src/hooks/useRateLimitData.ts` |
+| … +242 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

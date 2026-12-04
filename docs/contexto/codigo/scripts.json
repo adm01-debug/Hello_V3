@@ -364,7 +364,7 @@
   {
    "arquivo": "scripts/inventario/gerar-catalogo-edges.mjs",
    "descricao": "* Catalogo publico das edge functions -> docs/edge-functions/README.md",
-   "linhas": 179,
+   "linhas": 213,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

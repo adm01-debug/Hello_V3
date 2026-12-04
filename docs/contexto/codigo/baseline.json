@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bec7fa445a0ad40bc143160b211cf2978f59ce4e",
+  "commit": "34cac225e932aba201e3fa579c7aa3cde7b089b5",
   "branch": "main",
-  "data_commit": "2026-12-04T03:05:51-03:00",
+  "data_commit": "2026-12-04T04:53:37-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "34cac22",
+    "data": "2026-12-04",
+    "assunto": "feat(inbox): botao Reabrir com motivo obrigatorio (#546)"
+   },
+   {
+    "sha": "f550c2d",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)"
+   },
    {
     "sha": "bec7fa4",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "c591ac2",
     "data": "2026-12-01",
     "assunto": "test(e2e): lockout usa e-mail único por execução (#494)"
-   },
-   {
-    "sha": "5936048",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#493)"
-   },
-   {
-    "sha": "925b3d8",
-    "data": "2026-11-30",
-    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#492)"
    }
   ],
-  "arquivos_mudados_7d": 384,
+  "arquivos_mudados_7d": 385,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 209
+    "mudancas": 207
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 209
+    "mudancas": 207
    },
    {
     "arquivo": "package-lock.json",
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/chatbot-respond/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 8
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "supabase/functions/auto-scorecard/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1902,
   "arquivos_codigo": 1396,
-  "linhas_codigo": 186108,
+  "linhas_codigo": 186179,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -380,7 +380,7 @@
   },
   "scripts/inventario": {
    "arquivos": 7,
-   "linhas": 1385
+   "linhas": 1419
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 24947
+   "linhas": 24984
   },
   "src/routes": {
    "arquivos": 4,
@@ -501,6 +501,10 @@
    "linhas": 441
   },
   {
+   "arquivo": "src/pages/Inbox.tsx",
+   "linhas": 419
+  },
+  {
    "arquivo": "src/hooks/useContacts.ts",
    "linhas": 417
   },
@@ -527,10 +531,6 @@
   {
    "arquivo": "src/pages/marketing/Landing.tsx",
    "linhas": 383
-  },
-  {
-   "arquivo": "src/pages/Inbox.tsx",
-   "linhas": 382
   },
   {
    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",

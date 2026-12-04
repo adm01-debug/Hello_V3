@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bec7fa445a0ad40bc143160b211cf2978f59ce4e",
+  "sha": "34cac225e932aba201e3fa579c7aa3cde7b089b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 06:19 UTC",
+  "generated_at": "2026-12-04 08:25 UTC",
   "files_total": 1948,
   "code_files": 1737,
-  "code_lines": 211938
+  "code_lines": 212009
  },
  "version": "1.3.2",
- "facts_hash": "dfe3a0a103c37de9",
+ "facts_hash": "b754970cdc65144f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35578,7 +35578,7 @@
   {
    "module": "scripts",
    "files": 39,
-   "lines": 10562,
+   "lines": 10596,
    "tables": [
     "a",
     "contacts",
@@ -36481,7 +36481,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 24947,
+   "lines": 24984,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -43014,10 +43014,6 @@
    {
     "file": "scripts/inventario/gerar-banco.mjs",
     "msg": "sem foto independente do banco para conferir a origem: nem supabase/schema-manifest.json nem ${TYPES_TS}"
-   },
-   {
-    "file": "scripts/inventario/gerar-catalogo-edges.mjs",
-    "msg": "ripgrep falhou (exit ${erro?.status ?? "
    },
    {
     "file": "scripts/inventario/gerar-repo.mjs",
@@ -57166,6 +57162,24 @@
     "field": "status",
     "value": "resolved",
     "kind": "escreve"
+   },
+   {
+    "file": "src/pages/Inbox.tsx",
+    "field": "status",
+    "value": "open",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/Inbox.tsx",
+    "field": "status",
+    "value": "resolved",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Inbox.tsx",
+    "field": "status",
+    "value": "resolved",
+    "kind": "compara"
    },
    {
     "file": "src/pages/Inbox.tsx",
@@ -84918,6 +84932,7 @@
       "compara:src/components/executive/OmnichannelCard.tsx",
       "compara:src/hooks/useRenewals.ts",
       "escreve:src/pages/Deals.tsx",
+      "escreve:src/pages/Inbox.tsx",
       "escreve:supabase/functions/chat-widget-session/index.ts",
       "escreve:supabase/functions/email-inbound/index.ts",
       "escreve:supabase/functions/generate-coaching-track/track-engine.ts",
@@ -93914,10 +93929,7 @@
   },
   "scripts/inventario/gerar-catalogo-edges.mjs": {
    "path": "scripts/inventario/gerar-catalogo-edges.mjs",
-   "lines": 179,
-   "errors": [
-    "ripgrep falhou (exit ${erro?.status ?? "
-   ],
+   "lines": 213,
    "params": [
     {
      "name": "SAIDA",
@@ -116627,7 +116639,7 @@
   },
   "src/pages/Inbox.tsx": {
    "path": "src/pages/Inbox.tsx",
-   "lines": 382,
+   "lines": 419,
    "exports": [
     "function Inbox"
    ],
@@ -116636,6 +116648,21 @@
      "field": "status",
      "value": "resolved",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "open",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "resolved",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "resolved",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -128932,10 +128959,29 @@
   }
  },
  "git": {
-  "sha": "bec7fa445a0ad40bc143160b211cf2978f59ce4e",
+  "sha": "34cac225e932aba201e3fa579c7aa3cde7b089b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "34cac22",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(inbox): botao Reabrir com motivo obrigatorio (#546)",
+    "files": [
+     "src/pages/Inbox.tsx"
+    ]
+   },
+   {
+    "sha": "f550c2d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "scripts/inventario/gerar-catalogo-edges.mjs"
+    ]
+   },
    {
     "sha": "bec7fa4",
     "date": "2026-12-04",
@@ -129292,47 +129338,12 @@
      "src/lib/webrtc-config.ts",
      "supabase/functions/turn-credentials/index.ts"
     ]
-   },
-   {
-    "sha": "a72646a",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: senha do tronco SIP no Vault com RPC checando papel (etapa 020) (#435)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useSipCall.ts",
-     "supabase/functions/_shared/sip-secret.ts",
-     "supabase/functions/_shared/sip-secret_test.ts",
-     "supabase/functions/sip-config/index.ts",
-     "supabase/functions/voip-trunks-manage/index.ts",
-     "supabase/migrations/20261129120000_voip_trunk_vault.sql"
-    ]
-   },
-   {
-    "sha": "1c6de64",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: auto-remediacao passa a gravar sugestao em vez de aplicada (etapa 177) (#443)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/network/RecommendationHistoryDrawer.tsx",
-     "src/hooks/useVoipRecommendationActions.ts",
-     "src/hooks/useVoipRecommendationHistory.ts",
-     "src/hooks/useVoipRecommendationInsights.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/voip-anomaly-remediation/index.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-     "supabase/functions/voip-executive-narrative/index.ts",
-     "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
-     "supabase/functions/voip-recommendation-insights/index.ts",
-     "supabase/migrations/20261129140000_voip_outcome_suggested.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    17
+    15
    ],
    [
     "bun.lock",
@@ -129347,15 +129358,19 @@
     3
    ],
    [
+    "docs/edge-functions/README.md",
+    2
+   ],
+   [
+    "scripts/inventario/gerar-catalogo-edges.mjs",
+    2
+   ],
+   [
     "scripts/bundle-budget.json",
     2
    ],
    [
     "src/hooks/useContacts.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -129395,8 +129410,8 @@
     2
    ],
    [
-    "src/hooks/useSipCall.ts",
-    2
+    "src/pages/Inbox.tsx",
+    1
    ],
    [
     "src/hooks/useAgentStatus.ts",
@@ -129404,10 +129419,6 @@
    ],
    [
     "docs/qa/06-ONDA5-FECHAMENTO.md",
-    1
-   ],
-   [
-    "scripts/audit-baseline.json",
     1
    ]
   ]
