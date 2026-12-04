@@ -4,37 +4,12 @@ on: [push]
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - name: Provar se as credenciais estao presentes
-        run: |
-          echo "EMAIL_LEN=${#E2E_ADMIN_EMAIL}"
-          echo "PASS_LEN=${#E2E_ADMIN_PASSWORD}"
-          echo "SESSION_LEN=${#E2E_SUPABASE_SESSION_JSON}"
-        env:
-          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
-          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
-          E2E_SUPABASE_SESSION_JSON: ${{ secrets.E2E_SUPABASE_SESSION_JSON }}
-      - name: Testar o login real
-        run: |
-          curl -s -o /tmp/r.json -w "http=%{http_code}\n" -X POST "$VITE_SUPABASE_URL/auth/v1/token?grant_type=password" \
-            -H "apikey: $VITE_SUPABASE_PUBLISHABLE_KEY" \
-            -H "Authorization: Bearer $VITE_SUPABASE_PUBLISHABLE_KEY" \
-            -H "Content-Type: application/json" \
-            --data-raw "$(python3 -c "import json,os;print(json.dumps({'email':os.environ['E2E_ADMIN_EMAIL'],'password':os.environ['E2E_ADMIN_PASSWORD']}))")"
-          python3 -c "import json;d=json.load(open('/tmp/r.json'));print('keys:', sorted(d.keys())[:6]);print('exp_ok:','access_token' in d);print('role:', d.get('user',{}).get('role'))"
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
-          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
-      - name: Rodar so os specs que falham
-        run: |
-          bunx playwright install chromium --with-deps
-          bunx playwright test tests/e2e/legado/observability.spec.ts tests/e2e/legado/dashboard.spec.ts --reporter=list 2>&1 | tail -40
+      - name: Sonda /calls logado
         env:
           CI: true
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
@@ -42,3 +17,37 @@ jobs:
           E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
           E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
           E2E_SUPABASE_SESSION_JSON: ${{ secrets.E2E_SUPABASE_SESSION_JSON }}
+        run: |
+          bunx playwright install chromium --with-deps
+          mkdir -p tests/e2e
+          cat > tests/e2e/zzprobe.spec.ts <<'SPEC'
+import { test } from '@playwright/test';
+import { seedAdminSession } from './helpers/adminSession';
+
+test('probe calls logado', async ({ page, context }) => {
+  const errs: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 220)); });
+  page.on('pageerror', (e) => errs.push('PAGEERROR: ' + e.message.slice(0, 320)));
+  page.on('requestfailed', (r) => errs.push('REQFAIL: ' + r.url().slice(0, 120) + ' ' + (r.failure()?.errorText ?? '')));
+  const seeded = await seedAdminSession(context, page);
+  console.log('SEEDED=' + seeded);
+  await page.goto('/calls');
+  await page.waitForTimeout(9000);
+  console.log('FINAL_URL=' + page.url());
+  const body = (await page.locator('body').innerText().catch(() => '')).replace(/\n+/g, ' | ').slice(0, 600);
+  console.log('BODY=' + body);
+  console.log('HAS_SOFTPHONE=' + /Softphone/i.test(body));
+  console.log('ERRORS=' + JSON.stringify(errs.slice(0, 8)));
+  const ls = await page.evaluate(() => Object.keys(window.localStorage));
+  console.log('LS_KEYS=' + JSON.stringify(ls));
+  console.log('SCREENSHOT');
+  await page.screenshot({ path: 'probe-calls.png', fullPage: true });
+});
+SPEC
+          bunx playwright test tests/e2e/zzprobe.spec.ts --reporter=list 2>&1 | grep -aE "SEEDED=|FINAL_URL=|BODY=|HAS_SOFTPHONE=|ERRORS=|LS_KEYS=|passed|failed" | head -30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-calls
+          path: probe-calls.png
+          if-no-files-found: ignore
