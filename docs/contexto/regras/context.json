@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "34cac225e932aba201e3fa579c7aa3cde7b089b5",
+  "sha": "127b367bc420fc1d36d329a547cccb2911884cd0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 08:25 UTC",
-  "files_total": 1948,
-  "code_files": 1737,
-  "code_lines": 212009
+  "generated_at": "2026-12-04 08:37 UTC",
+  "files_total": 1952,
+  "code_files": 1741,
+  "code_lines": 212199
  },
  "version": "1.3.2",
- "facts_hash": "b754970cdc65144f",
+ "facts_hash": "a2596094fb9de692",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,8 +177,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 697,
-   ".ts": 662,
-   ".sql": 340,
+   ".ts": 664,
+   ".sql": 342,
    ".mjs": 31,
    ".py": 5,
    ".js": 2
@@ -777,7 +777,7 @@
      },
      {
       "name": "status",
-      "type": "TEXT DEFAULT 'offline'",
+      "type": "TEXT SET DEFAULT 'offline'",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
@@ -27135,7 +27135,9 @@
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
    "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
+   "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
+   "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
    "supabase/tests/calling_hours_fail_closed_rls_test.sql",
@@ -30179,7 +30181,8 @@
    "column:voip_recommendation_actions.outcome": "applied = o usuario aplicou de fato; suggested = a IA sugeriu, nada foi executado; auto_applied = legado pre-2026-11-29, ja reclassificado.",
    "column:agents.max_concurrent_calls": "Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface.",
    "table:webhook_inbox": "Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa.",
-   "column:webhook_inbox.event_id": "Id do evento no provedor de origem. Junto com provider forma a chave de idempotencia."
+   "column:webhook_inbox.event_id": "Id do evento no provedor de origem. Junto com provider forma a chave de idempotencia.",
+   "column:agents.status": "Vocabulario unico (etapa 117): available = disponivel para receber chamada; busy = em chamada; away = em pausa; offline = fora. Fonte: src/lib/agentStatus.ts."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -30253,7 +30256,7 @@
     "rpc_transitive": [
      "increment_weekly_stats"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -30353,7 +30356,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -30515,7 +30518,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -30537,7 +30540,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -31222,7 +31225,7 @@
      "check-goals"
     ],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -35989,7 +35992,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 46002,
+   "lines": 46008,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36136,7 +36139,7 @@
     "useAdherence.ts: AdherenceData, useAdherence",
     "useAgentFinancialLeaderboard.ts: AgentLeaderboardRow, useAgentFinancialLeaderboard, agentLeaderboardToCSV",
     "useAgentRanking.ts: AgentStats, AgentGoals, PerformanceDataPoint, DEFAULT_GOALS, AGENT_COLORS, useAgentRanking",
-    "useAgentStatus.ts: AgentStatus, useAgentStatus",
+    "useAgentStatus.ts: useAgentStatus",
     "useAlertHistory.ts: AlertItem, AlertStats, useAlertHistory",
     "useAlertPresets.ts: useAlertPresets",
     "useAlerts.ts: CallAlert, ContactAlert, useAlerts",
@@ -36309,8 +36312,8 @@
   },
   {
    "module": "src/lib",
-   "files": 169,
-   "lines": 20431,
+   "files": 171,
+   "lines": 20526,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -36321,6 +36324,7 @@
    "exports": [
     "a11y-clickable.ts: clickableRowProps, activateOnKey",
     "agent-assist-utils.ts: IntentType, MinimalSignal, INTENT_LABELS, INTENT_COLORS, matchesKeywords, buildRecentContext",
+    "agentStatus.ts: AGENT_STATUSES, AgentStatus, AGENT_STATUS_PADRAO, normalizarStatus, estaOcupado, estaDisponivel",
     "blf.ts: LAMP_STATES, LampState, LAMP_LABELS, AGENT_STATUS_LABELS, AgentStatusKey, rotuloStatusAgente",
     "call-park.ts: PARK_TIMEOUT_ACTIONS, ParkTimeoutAction, PARK_TIMEOUT_ACTION_LABELS, ACTIONS_REQUIRING_TARGET, PARKED_CALL_STATUSES, ParkedCallStatus",
     "call-queue.ts: QUEUE_STRATEGIES, QueueStrategy, OVERFLOW_ACTIONS, OverflowAction, QUEUE_LIMITS, CallQueueDraft",
@@ -36357,8 +36361,7 @@
     "schema.ts: zodFormErrors",
     "security-alerts-export.ts: ExportableAlert, exportAlertsToCsv, exportAlertsToPdf",
     "security-alerts-presets.ts: AlertFilterPreset, loadPresets, addPreset, removePreset",
-    "security-alerts-webhook-history.ts: WebhookAttemptDetail, WebhookHistoryEntry, loadWebhookHistory, appendWebhookHistory, clearWebhookHistory, truncateResponseSnippet",
-    "security-alerts-webhook-queue.ts: QueuedWebhook, loadWebhookQueue, clearWebhookQueue, removeFromWebhookQueue, subscribeWebhookQueue, enqueueWebhook"
+    "security-alerts-webhook-history.ts: WebhookAttemptDetail, WebhookHistoryEntry, loadWebhookHistory, appendWebhookHistory, clearWebhookHistory, truncateResponseSnippet"
    ],
    "docs": [
     "agent-assist-utils.ts: Utilitários puros para Real-Time Agent Assist. Sem efeitos colaterais — fáceis de testar.",
@@ -36398,6 +36401,7 @@
    "file_list": [
     "src/lib/a11y-clickable.ts",
     "src/lib/agent-assist-utils.ts",
+    "src/lib/agentStatus.ts",
     "src/lib/blf.ts",
     "src/lib/call-park.ts",
     "src/lib/call-queue.ts",
@@ -36457,6 +36461,7 @@
     "src/lib/__tests__/accessibility-improvements.test.ts",
     "src/lib/__tests__/agent-assist-utils.test.ts",
     "src/lib/__tests__/agent-assist.pbt.test.ts",
+    "src/lib/__tests__/agentStatus.test.ts",
     "src/lib/__tests__/bitrix-sync-status.test.ts",
     "src/lib/__tests__/blf.test.ts",
     "src/lib/__tests__/blfLabels.test.ts",
@@ -36473,9 +36478,7 @@
     "src/lib/__tests__/dnc-reconcile.test.ts",
     "src/lib/__tests__/edge-cases-stress.test.ts",
     "src/lib/__tests__/edgeError.test.ts",
-    "src/lib/__tests__/error-boundaries.test.tsx",
-    "src/lib/__tests__/error-message.test.ts",
-    "src/lib/__tests__/error-tracking.test.ts"
+    "src/lib/__tests__/error-boundaries.test.tsx"
    ]
   },
   {
@@ -36949,8 +36952,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 287,
-   "lines": 18743,
+   "files": 288,
+   "lines": 18795,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37041,8 +37044,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 51,
-   "lines": 6876,
+   "files": 52,
+   "lines": 6913,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37050,6 +37053,7 @@
    "imports_modules": [],
    "file_list": [
     "supabase/tests/add_missing_fks_rls_test.sql",
+    "supabase/tests/agents_status_vocabulario_rls_test.sql",
     "supabase/tests/cadence_tick_rls_test.sql",
     "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
     "supabase/tests/calling_hours_fail_closed_rls_test.sql",
@@ -42430,11 +42434,6 @@
     "values": "default | midnight | ocean | sunset | forest"
    },
    {
-    "file": "src/hooks/useAgentStatus.ts",
-    "name": "AgentStatus",
-    "values": "available | busy | away | offline"
-   },
-   {
     "file": "src/hooks/useAlertsExport.ts",
     "name": "ExportScope",
     "values": "all | critical | unread"
@@ -42708,6 +42707,11 @@
     "file": "src/lib/agent-assist-utils.ts",
     "name": "IntentType",
     "values": "objection | technical_question | discount_request | buying_signal | churn_risk | compliance_violation | sentiment_alert"
+   },
+   {
+    "file": "src/lib/agentStatus.ts",
+    "name": "AGENT_STATUSES",
+    "values": "'available', 'busy', 'away', 'offline'"
    },
    {
     "file": "src/lib/blf.ts",
@@ -53464,6 +53468,11 @@
     "value": "2000"
    },
    {
+    "file": "src/lib/agentStatus.ts",
+    "name": "AGENT_STATUS_PADRAO",
+    "value": "'offline'"
+   },
+   {
     "file": "src/lib/device-identity.ts",
     "name": "MAX_DEVICE_LABEL_LENGTH",
     "value": "60"
@@ -56213,36 +56222,6 @@
     "file": "src/hooks/useQueueMetrics.ts",
     "field": "status",
     "value": "on_hold",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useQueueMetrics.ts",
-    "field": "status",
-    "value": "available",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useQueueMetrics.ts",
-    "field": "status",
-    "value": "busy",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useQueueMetrics.ts",
-    "field": "status",
-    "value": "on_call",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useQueueMetrics.ts",
-    "field": "status",
-    "value": "break",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useQueueMetrics.ts",
-    "field": "status",
-    "value": "away",
     "kind": "compara"
    },
    {
@@ -67498,6 +67477,30 @@
    {
     "file": "src/lib/__tests__/agent-assist.pbt.test.ts",
     "name": "matchesKeywords: handles composite keywords regardless of order"
+   },
+   {
+    "file": "src/lib/__tests__/agentStatus.test.ts",
+    "name": "agentStatus — vocabulario unico (etapa 117)"
+   },
+   {
+    "file": "src/lib/__tests__/agentStatus.test.ts",
+    "name": "aceita exatamente os quatro status canonicos"
+   },
+   {
+    "file": "src/lib/__tests__/agentStatus.test.ts",
+    "name": "normaliza os valores do vocabulario antigo"
+   },
+   {
+    "file": "src/lib/__tests__/agentStatus.test.ts",
+    "name": "desconhecido vira offline, nunca available"
+   },
+   {
+    "file": "src/lib/__tests__/agentStatus.test.ts",
+    "name": "ignora caixa e espacos"
+   },
+   {
+    "file": "src/lib/__tests__/agentStatus.test.ts",
+    "name": "os contadores do painel nao se sobrepoem"
    },
    {
     "file": "src/lib/__tests__/bitrix-sync-status.test.ts",
@@ -84164,7 +84167,7 @@
      "enum": "",
      "allowed": [],
      "default": "offline",
-     "type": "TEXT DEFAULT 'offline'"
+     "type": "TEXT SET DEFAULT 'offline'"
     },
     {
      "table": "call_sessions",
@@ -84619,7 +84622,6 @@
       "compara:src/components/calls/softphone/HeaderDropdowns.tsx",
       "compara:src/components/dashboard/AgentsList.tsx",
       "compara:src/hooks/useExtensionsAdmin.ts",
-      "compara:src/hooks/useQueueMetrics.ts",
       "compara:supabase/functions/compute-adherence/index.ts",
       "escreve:src/data/mockData.ts",
       "filtra:supabase/functions/chat-widget-session/index.ts",
@@ -84632,7 +84634,6 @@
       "compara:src/components/calls/softphone/HeaderDropdowns.tsx",
       "compara:src/components/dashboard/AgentsList.tsx",
       "compara:src/hooks/useExtensionsAdmin.ts",
-      "compara:src/hooks/useQueueMetrics.ts",
       "compara:supabase/functions/compute-adherence/index.ts",
       "escreve:src/data/mockData.ts"
      ],
@@ -84640,7 +84641,6 @@
       "compara:src/components/admin/extensions/ExtensionStatusBadge.tsx",
       "compara:src/components/calls/UnifiedSoftphone.tsx",
       "compara:src/components/calls/softphone/HeaderDropdowns.tsx",
-      "compara:src/hooks/useQueueMetrics.ts",
       "compara:supabase/functions/compute-adherence/index.ts",
       "escreve:src/data/mockData.ts"
      ],
@@ -85074,12 +85074,6 @@
       "compara:supabase/functions/check-goals/index.ts"
      ],
      "on_hold": [
-      "compara:src/hooks/useQueueMetrics.ts"
-     ],
-     "on_call": [
-      "compara:src/hooks/useQueueMetrics.ts"
-     ],
-     "break": [
       "compara:src/hooks/useQueueMetrics.ts"
      ],
      "no_matches": [
@@ -92370,20 +92364,6 @@
    {
     "kind": "status",
     "msg": "valor `on_hold` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useQueueMetrics.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `on_call` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useQueueMetrics.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `break` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useQueueMetrics.ts"
     ]
@@ -100814,9 +100794,8 @@
   },
   "src/hooks/useAgentStatus.ts": {
    "path": "src/hooks/useAgentStatus.ts",
-   "lines": 184,
+   "lines": 187,
    "exports": [
-    "type AgentStatus",
     "function useAgentStatus"
    ],
    "tables": [
@@ -100843,12 +100822,6 @@
    ],
    "errors": [
     "Erro ao atualizar status"
-   ],
-   "enums": [
-    {
-     "name": "AgentStatus",
-     "values": "available | busy | away | offline"
-    }
    ],
    "status_values": [
     {
@@ -105380,7 +105353,7 @@
   },
   "src/hooks/useQueueMetrics.ts": {
    "path": "src/hooks/useQueueMetrics.ts",
-   "lines": 280,
+   "lines": 283,
    "exports": [
     "interface QueueMetrics",
     "interface RealtimeData",
@@ -105493,31 +105466,6 @@
     {
      "field": "status",
      "value": "on_hold",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "available",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "busy",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "on_call",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "break",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "away",
      "kind": "compara"
     },
     {
@@ -111516,6 +111464,31 @@
     }
    ]
   },
+  "src/lib/agentStatus.ts": {
+   "path": "src/lib/agentStatus.ts",
+   "lines": 60,
+   "exports": [
+    "const AGENT_STATUSES",
+    "type AgentStatus",
+    "const AGENT_STATUS_PADRAO",
+    "function normalizarStatus",
+    "function estaOcupado",
+    "function estaDisponivel",
+    "const AGENT_STATUS_LABEL"
+   ],
+   "enums": [
+    {
+     "name": "AGENT_STATUSES",
+     "values": "'available', 'busy', 'away', 'offline'"
+    }
+   ],
+   "params": [
+    {
+     "name": "AGENT_STATUS_PADRAO",
+     "value": "'offline'"
+    }
+   ]
+  },
   "src/lib/blf.ts": {
    "path": "src/lib/blf.ts",
    "lines": 372,
@@ -113221,6 +113194,19 @@
     "Agent Assist PBT (Property-Based Testing)",
     "rankSignals: priority always dominates confidence",
     "matchesKeywords: handles composite keywords regardless of order"
+   ]
+  },
+  "src/lib/__tests__/agentStatus.test.ts": {
+   "path": "src/lib/__tests__/agentStatus.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "agentStatus — vocabulario unico (etapa 117)",
+    "aceita exatamente os quatro status canonicos",
+    "normaliza os valores do vocabulario antigo",
+    "desconhecido vira offline, nunca available",
+    "ignora caixa e espacos",
+    "os contadores do painel nao se sobrepoem"
    ]
   },
   "src/lib/__tests__/bitrix-sync-status.test.ts": {
@@ -128378,9 +128364,18 @@
    "lines": 63,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204150000_agents_status_vocabulario.sql": {
+   "path": "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
+   "lines": 52
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
+   "is_test": true
+  },
+  "supabase/tests/agents_status_vocabulario_rls_test.sql": {
+   "path": "supabase/tests/agents_status_vocabulario_rls_test.sql",
+   "lines": 37,
    "is_test": true
   },
   "supabase/tests/cadence_tick_rls_test.sql": {
@@ -128959,10 +128954,26 @@
   }
  },
  "git": {
-  "sha": "34cac225e932aba201e3fa579c7aa3cde7b089b5",
+  "sha": "127b367bc420fc1d36d329a547cccb2911884cd0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "127b367",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)",
+    "files": [
+     ".env.example",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useAgentStatus.ts",
+     "src/hooks/useQueueMetrics.ts",
+     "src/lib/__tests__/agentStatus.test.ts",
+     "src/lib/agentStatus.ts",
+     "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
+     "supabase/tests/agents_status_vocabulario_rls_test.sql"
+    ]
+   },
    {
     "sha": "34cac22",
     "date": "2026-12-04",
@@ -129324,20 +129335,6 @@
      "supabase/functions/voip-failover-notifier/index.ts",
      "supabase/functions/voip-trunks-healthcheck/index.ts"
     ]
-   },
-   {
-    "sha": "a23a89a",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: credencial TURN efemera em vez de VITE_TURN no bundle (etapa 024) (#434)",
-    "files": [
-     ".env.example",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useSipCall.ts",
-     "src/lib/__tests__/webrtc-config.test.ts",
-     "src/lib/webrtc-config.ts",
-     "supabase/functions/turn-credentials/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -129356,6 +129353,14 @@
    [
     "package.json",
     3
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "src/hooks/useAgentStatus.ts",
+    2
    ],
    [
     "docs/edge-functions/README.md",
@@ -129406,19 +129411,11 @@
     2
    ],
    [
-    ".env.example",
-    2
-   ],
-   [
-    "src/pages/Inbox.tsx",
+    "src/hooks/useQueueMetrics.ts",
     1
    ],
    [
-    "src/hooks/useAgentStatus.ts",
-    1
-   ],
-   [
-    "docs/qa/06-ONDA5-FECHAMENTO.md",
+    "src/lib/__tests__/agentStatus.test.ts",
     1
    ]
   ]

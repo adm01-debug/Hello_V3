@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "34cac225e932aba201e3fa579c7aa3cde7b089b5",
+  "commit": "127b367bc420fc1d36d329a547cccb2911884cd0",
   "branch": "main",
-  "data_commit": "2026-12-04T04:53:37-03:00",
+  "data_commit": "2026-12-04T04:53:42-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "127b367",
+    "data": "2026-12-04",
+    "assunto": "fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)"
+   },
    {
     "sha": "34cac22",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "20696ea",
     "data": "2026-12-02",
     "assunto": "ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)"
-   },
-   {
-    "sha": "c591ac2",
-    "data": "2026-12-01",
-    "assunto": "test(e2e): lockout usa e-mail único por execução (#494)"
    }
   ],
-  "arquivos_mudados_7d": 385,
+  "arquivos_mudados_7d": 390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 96
+    "mudancas": 97
    },
    {
     "pasta": "src/components/calls",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 6
+   },
+   {
     "arquivo": "AGENTS.md",
     "mudancas": 6
    },
    {
     "arquivo": "src/components/calls/ActiveCallBar.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1902,
-  "arquivos_codigo": 1396,
-  "linhas_codigo": 186179,
+  "arquivos_total": 1906,
+  "arquivos_codigo": 1398,
+  "linhas_codigo": 186280,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 174,
-  "migrations": 287,
+  "migrations": 288,
   "cron_jobs": 17,
-  "testes": 487,
+  "testes": 489,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 129
@@ -408,15 +408,15 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 46002
+   "linhas": 46008
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8423
   },
   "src/lib": {
-   "arquivos": 169,
-   "linhas": 20431
+   "arquivos": 171,
+   "linhas": 20526
   },
   "src/main.tsx": {
    "arquivos": 1,

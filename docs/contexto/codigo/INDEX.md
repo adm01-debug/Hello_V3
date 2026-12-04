@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `34cac225e932aba201e3fa579c7aa3cde7b089b5` (2026-12-04T04:53:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `127b367bc420fc1d36d329a547cccb2911884cd0` (2026-12-04T04:53:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1359), SQL (340), Markdown (129), JavaScript (33), JSON (14), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1361), SQL (342), Markdown (129), JavaScript (33), JSON (14), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1902 |
-| arquivos_codigo | 1396 |
-| linhas_codigo | 186179 |
+| arquivos_total | 1906 |
+| arquivos_codigo | 1398 |
+| linhas_codigo | 186280 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 203 |
 | edge_functions | 100 |
 | tabelas | 174 |
-| migrations | 287 |
+| migrations | 288 |
 | cron_jobs | 17 |
-| testes | 487 |
+| testes | 489 |
 | workflows | 6 |
 | scripts | 37 |
 | docs_md | 129 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (107), src/routes (1)
 - componentes: src/components (322), src/pages (129), src/contexts (5)
 - hooks: src/hooks (183), src/components (12), src/contexts (5)
-- servicos_logica: src/lib (81), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (410), tests/ (16), co-localizado (*.test) (5)
+- servicos_logica: src/lib (82), src/integrations (3), scripts/regras_negocio (2)
+- testes: co-localizado (__tests__) (411), tests/ (16), co-localizado (*.test) (5)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/diagnostico (12), scripts/inventario (7), scripts/ci (6)
 - docs: (raiz) (5), docs (3), .github (1)
-- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"kebab-case (55%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
+- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"kebab-case (54%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -94,7 +94,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | contexts | 0 | 0 | 5 | 16 | 4 | 15 |
 | hooks | 0 | 0 | 177 | 222 | 59 | 133 |
 | hooks/auth | 0 | 0 | 5 | 5 | 0 | 2 |
-| lib | 0 | 0 | 57 | 123 | 34 | 78 |
+| lib | 0 | 0 | 58 | 123 | 34 | 78 |
 | lib/validation | 0 | 0 | 5 | 7 | 1 | 0 |
 | pages | 88 | 94 | 94 | 202 | 71 | 146 |
 | pages/admin | 10 | 10 | 18 | 40 | 4 | 20 |
@@ -380,8 +380,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10871 nós · 28632 arestas · 921 comunidades · grafo do commit `34cac225`
-- comunidades maiores: lucide-react (329), client.ts (254), vitest (236), react (219), cn (213), 5. Em uso por rota (199), CallDetailDialog.tsx (192), usePageTitle (146), badge.tsx (127), @tanstack/react-query (115), sonner (115), validator.ts (104)
+- 10883 nós · 28661 arestas · 916 comunidades · grafo do commit `127b367b`
+- comunidades maiores: lucide-react (349), cn (229), react (195), usePageTitle (179), vitest (173), react-router-dom (157), protectedRoutes.tsx (144), logger.ts (137), client.ts (133), @tanstack/react-query (130), buildCorsHeaders (125), validator.ts (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -442,6 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `127b367` fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)
 - 2026-12-04 `34cac22` feat(inbox): botao Reabrir com motivo obrigatorio (#546)
 - 2026-12-04 `f550c2d` fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)
 - 2026-12-04 `bec7fa4` fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)
@@ -456,7 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `0b8128c` chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)
 - 2026-12-03 `0e48c24` chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)
 - 2026-12-03 `0794bed` chore: guard dos timestamps de migration (etapa 289) (#503)
-- 2026-12-03 `266df9d` fix: guard do .env.example valida as duas direcoes e roda de qualquer diretorio (#499)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -17,12 +17,12 @@
    "src/contexts (5)"
   ],
   "servicos_logica": [
-   "src/lib (81)",
+   "src/lib (82)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (410)",
+   "co-localizado (__tests__) (411)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (55%)",
+  "servicos": "kebab-case (54%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)",
    "feat(inbox): botao Reabrir com motivo obrigatorio (#546)",
    "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)",
    "fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)",
-   "docs(qa): fechamento da onda 5 com o que passou a ser reportado (etapa 235) (#528)",
-   "feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)"
+   "docs(qa): fechamento da onda 5 com o que passou a ser reportado (etapa 235) (#528)"
   ]
  },
  "pr_template": null,

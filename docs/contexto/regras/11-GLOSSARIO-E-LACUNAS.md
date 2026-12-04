@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34cac225e9` · branch `main` · 2026-12-04 08:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `127b367bc4` · branch `main` · 2026-12-04 08:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -201,7 +201,6 @@
 | `ReauthAction` (TS) | change_password \| change_email \| configure_mfa \| admin_action \| delete_account \| export_data \| revoke_sessions |  | `src/contexts/ReauthContext.tsx` |
 | `ThemeMode` (TS) | light \| dark |  | `src/contexts/ThemeContext.tsx` |
 | `ThemeSkin` (TS) | default \| midnight \| ocean \| sunset \| forest |  | `src/contexts/ThemeContext.tsx` |
-| `AgentStatus` (TS) | available \| busy \| away \| offline |  | `src/hooks/useAgentStatus.ts` |
 | `ExportScope` (TS) | all \| critical \| unread |  | `src/hooks/useAlertsExport.ts` |
 | `ExportFormat` (TS) | csv \| pdf |  | `src/hooks/useAlertsExport.ts` |
 | `DateRange` (TS) | week \| month \| 3months \| all |  | `src/hooks/useCallAnalytics.ts` |
@@ -257,6 +256,7 @@
 | `UserRole` (TS) | admin \| supervisor \| agent \| viewer |  | `src/hooks/auth/useAuthState.ts` |
 | `CallResult` (TS) | answered \| no_answer \| busy \| voicemail \| wrong_number \| callback |  | `src/hooks/predictive-dialer/types.ts` |
 | `IntentType` (TS) | objection \| technical_question \| discount_request \| buying_signal \| churn_risk \| compliance_violation \| sentiment_alert |  | `src/lib/agent-assist-utils.ts` |
+| `AGENT_STATUSES` (TS) | 'available', 'busy', 'away', 'offline' |  | `src/lib/agentStatus.ts` |
 | `LAMP_STATES` (TS) | 'talking', 'ringing', 'hold', 'parked', 'available', 'away', 'offline', |  | `src/lib/blf.ts` |
 | `PARK_TIMEOUT_ACTIONS` (TS) | 'return_parker', 'ring_group', 'queue', 'extension', 'voicemail', 'hangup', |  | `src/lib/call-park.ts` |
 | `PARKED_CALL_STATUSES` (TS) | 'parked', 'retrieved', 'expired', 'abandoned' |  | `src/lib/call-park.ts` |
@@ -325,8 +325,6 @@
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useHealthCheck.ts` |
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useHealthCheck.ts` |
 | status | valor `on_hold` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useQueueMetrics.ts` |
-| status | valor `on_call` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useQueueMetrics.ts` |
-| status | valor `break` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useQueueMetrics.ts` |
 | status | valor `no_matches` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRedactionLog.ts` |
 | status | valor `in_negotiation` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRenewals.ts` |
 | status | valor `won` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRenewals.ts` |

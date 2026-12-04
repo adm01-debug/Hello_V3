@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1359)",
-   "SQL (340)",
+   "TypeScript (1361)",
+   "SQL (342)",
    "Markdown (129)",
    "JavaScript (33)",
    "JSON (14)",
@@ -443,6 +443,7 @@
    "MS_CLIENT_SECRET",
    "MS_TENANT_ID",
    "OPENROUTER_API_KEY",
+   "OPERATION_TIME_ZONE",
    "QUEUE_METRICS_CRON_TOKEN",
    "RECORDINGS_CRON_TOKEN",
    "RESEND_API_KEY",

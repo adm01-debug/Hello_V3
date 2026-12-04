@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34cac225e9` · branch `main` · 2026-12-04 08:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `127b367bc4` · branch `main` · 2026-12-04 08:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -875,11 +875,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `agent_high` | compara | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `status` | `agent_low` | escreve | `src/hooks/useTalkRatio.ts`<br>`src/lib/talkRatio.ts` |
 | `status` | `approved` | compara, escreve | `src/hooks/useScorecards.ts`<br>`src/hooks/useShiftSwapSuggestions.ts`<br>`src/hooks/useTimeOff.ts`<br>`src/pages/PasswordResetApproval.tsx`<br>`src/pages/Scheduling.tsx`<br>… +2 |
-| `status` | `available` | compara, escreve, filtra | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +6 |
-| `status` | `away` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/data/mockData.ts`<br>`src/hooks/useQueueMetrics.ts`<br>… +1 |
+| `status` | `available` | compara, escreve, filtra | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +5 |
+| `status` | `away` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/data/mockData.ts`<br>`supabase/functions/compute-adherence/index.ts` |
 | `status` | `beta` | escreve | `src/pages/Marketplace.tsx` |
-| `status` | `break` | compara | `src/hooks/useQueueMetrics.ts` |
-| `status` | `busy` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +3 |
+| `status` | `busy` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +2 |
 | `status` | `calling` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useScheduledCallbacks.ts` |
 | `status` | `checking` | compara, escreve | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts`<br>`src/hooks/useNetworkMonitor.ts` |
@@ -917,7 +916,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `offline` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/network/NetworkStatusIndicator.tsx`<br>`src/hooks/useAgentStatus.ts`<br>`src/hooks/useExtensionsAdmin.ts`<br>… +4 |
 | `status` | `ok` | compara, escreve | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/index.ts`<br>`supabase/functions/data-lake-flush/index.ts` |
 | `status` | `on-hold` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useCallTransfer.ts`<br>`src/hooks/useMultiChannelCall.ts` |
-| `status` | `on_call` | compara | `src/hooks/useQueueMetrics.ts` |
 | `status` | `on_hold` | compara | `src/hooks/useQueueMetrics.ts` |
 | `status` | `online` | compara | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/pages/NetworkDiagnostics.tsx` |
 | `status` | `open` | compara, escreve, filtra | `src/components/executive/CustomerSuccessCard.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/hooks/useRenewals.ts`<br>`src/pages/Deals.tsx`<br>`src/pages/Inbox.tsx`<br>… +8 |
@@ -1081,7 +1079,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ReauthAction | change_password \| change_email \| configure_mfa \| admin_action \| delete_account \| export_data \| revoke_sessions | `src/contexts/ReauthContext.tsx` |
 | ThemeMode | light \| dark | `src/contexts/ThemeContext.tsx` |
 | ThemeSkin | default \| midnight \| ocean \| sunset \| forest | `src/contexts/ThemeContext.tsx` |
-| AgentStatus | available \| busy \| away \| offline | `src/hooks/useAgentStatus.ts` |
 | ExportScope | all \| critical \| unread | `src/hooks/useAlertsExport.ts` |
 | ExportFormat | csv \| pdf | `src/hooks/useAlertsExport.ts` |
 | DateRange | week \| month \| 3months \| all | `src/hooks/useCallAnalytics.ts` |
@@ -1137,6 +1134,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | UserRole | admin \| supervisor \| agent \| viewer | `src/hooks/auth/useAuthState.ts` |
 | CallResult | answered \| no_answer \| busy \| voicemail \| wrong_number \| callback | `src/hooks/predictive-dialer/types.ts` |
 | IntentType | objection \| technical_question \| discount_request \| buying_signal \| churn_risk \| compliance_violation \| sentiment_alert | `src/lib/agent-assist-utils.ts` |
+| AGENT_STATUSES | 'available', 'busy', 'away', 'offline' | `src/lib/agentStatus.ts` |
 | LAMP_STATES | 'talking', 'ringing', 'hold', 'parked', 'available', 'away', 'offline', | `src/lib/blf.ts` |
 | PARK_TIMEOUT_ACTIONS | 'return_parker', 'ring_group', 'queue', 'extension', 'voicemail', 'hangup', | `src/lib/call-park.ts` |
 | PARKED_CALL_STATUSES | 'parked', 'retrieved', 'expired', 'abandoned' | `src/lib/call-park.ts` |
@@ -1940,6 +1938,7 @@ _nenhum item encontrado_
 | `REFRESH_THRESHOLD_MINUTES` | `30` | `src/hooks/useSessionManager.ts` |
 | `SURVEY_COLUMNS` | `'id, name, survey_type, description, questions, is_active'` | `src/hooks/useSurveys.ts` |
 | `COLLECT_INTERVAL_MS` | `2000` | `src/hooks/useVoipQualityMonitor.ts` |
+| `AGENT_STATUS_PADRAO` | `'offline'` | `src/lib/agentStatus.ts` |
 | `MAX_DEVICE_LABEL_LENGTH` | `60` | `src/lib/device-identity.ts` |
 | `FALLBACK_DEVICE_LABEL` | `'Dispositivo desconhecido'` | `src/lib/device-identity.ts` |
 | `MAX_TAG_LENGTH` | `24` | `src/lib/dialer-favorite-tags.ts` |
@@ -2690,7 +2689,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3482 testes em 427 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3488 testes em 428 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2917,6 +2916,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useVoiceCommand.coverage.test.tsx` | 6 | useVoiceCommand (coverage) · processes audio successfully via start/stop · handles transcribe error · handles command error but keeps transcription … |
 | `src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` | 6 | useVoipAutoRemediation · sugere remediação e dispara toast de erro · throttle impede segunda sugestão dentro de 30s · ação reconectar chama reconnect e toast de sucesso … |
 | `src/hooks/telemetry/__tests__/useTelemetry.coverage.test.tsx` | 6 | useTelemetry · registra observadores de web-vitals quando há usuário · não registra quando não há usuário · envia métrica ao supabase (sucesso) … |
+| `src/lib/__tests__/agentStatus.test.ts` | 6 | agentStatus — vocabulario unico (etapa 117) · aceita exatamente os quatro status canonicos · normaliza os valores do vocabulario antigo · desconhecido vira offline, nunca available … |
 | `src/lib/__tests__/dialer-filter-storage.test.ts` | 6 | dialer-filter-storage · sanitiza qualquer entrada para um filtro válido · round-trip: o que é salvo é o que é lido · escopos distintos nunca compartilham valor … |
 | `src/lib/__tests__/dialer-tag-filter.test.ts` | 6 | filtro rápido por etiqueta (PBT) · resultado é sempre subconjunto ordenado da lista original · filtro  · filtrar por uma etiqueta existente retorna apenas itens equivalentes … |
 | `src/lib/__tests__/labels.test.ts` | 6 | labels (etapa 279) · traduz os quatro papeis do sistema · papel desconhecido ou ausente nao deixa a tela muda · lista de papeis vira frase natural … |
@@ -2993,8 +2993,7 @@ _nenhum item encontrado_
 | `src/components/auth/__tests__/SessionExpiredDialog.test.tsx` | 4 | sessão expirada · mantém o formulário preenchido e reautentica sem sair da tela · mostra o erro de credencial e mantém o diálogo aberto · renova sozinho quando o refresh token ainda vale |
 | `src/components/call-history/__tests__/CallSessionsList.test.tsx` | 4 | CallSessionsList · avisa que a leitura falhou em vez de dizer que nao ha chamada · explica o vazio quando a leitura funcionou · com filtros aplicados, diz que o filtro esconde resultados e oferece limpar |
 | `src/components/calls/__tests__/ActiveCallBar.verificacaoVoz.test.tsx` | 4 | ActiveCallBar: verificacao de voz ao vivo (etapa 155) · verifica a voz da sessao ativa e mostra o veredito na barra · avisa na barra quando a voz nao confere com o padrao cadastrado · nao deixa verificar sem sessao de banco gravada |
-| `src/components/calls/softphone/__tests__/ActiveCallDisplay.saidaAudio.test.tsx` | 4 | ActiveCallDisplay — saída de áudio da chamada · oferece a escolha de saída na chamada SIP e aplica o sink no áudio remoto · não mostra o seletor fora da chamada SIP · não mostra o seletor quando o navegador não suporta trocar a saída |
-| … +127 linhas — lista completa em `context.json` | | |
+| … +128 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

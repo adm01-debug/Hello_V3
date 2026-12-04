@@ -2333,6 +2333,7 @@
   ],
   "src/hooks/useAgentStatus.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/agentStatus.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useAlertHistory.ts": [
@@ -2799,6 +2800,7 @@
    "src/components/dashboard/DashboardGoalsSettings.tsx",
    "src/hooks/usePageVisibility.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/agentStatus.ts",
    "src/lib/error-message.ts",
    "src/lib/logger.ts",
    "src/lib/safe-date.ts"

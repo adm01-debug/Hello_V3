@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 487,
+ "total": 489,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 417
+  "unit": 418
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 410
+   "arquivos": 411
   },
   {
    "padrao": "tests/",
@@ -2189,6 +2189,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/lib/__tests__/agentStatus.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/lib/agentStatus.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/bitrix-sync-status.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -4003,6 +4012,7 @@
  ],
  "sql": [
   "supabase/tests/add_missing_fks_rls_test.sql",
+  "supabase/tests/agents_status_vocabulario_rls_test.sql",
   "supabase/tests/cadence_tick_rls_test.sql",
   "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
   "supabase/tests/calling_hours_fail_closed_rls_test.sql",
@@ -4276,6 +4286,7 @@
   "src/integrations/supabase/client.ts": 36,
   "src/lib/a11y-clickable.ts": 1,
   "src/lib/agent-assist-utils.ts": 2,
+  "src/lib/agentStatus.ts": 1,
   "src/lib/audio/deviceTest.ts": 1,
   "src/lib/audit/index.ts": 2,
   "src/lib/bitrix/retry.ts": 1,
