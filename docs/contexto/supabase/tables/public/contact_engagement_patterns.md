@@ -31,6 +31,7 @@
 | 13 | `computed_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 16 | `timezone` | `text` | não | `'America/Sao_Paulo'::text` |  | Fuso em que best_hour/hourly_distribution foram calculados (etapa 116). Padroes antigos, calculados em UTC, ficam com o default e devem ser recalculados. |
 
 
 ## Constraints

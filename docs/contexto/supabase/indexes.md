@@ -53,7 +53,7 @@ Uso e tamanho em `stats.md`.
 | public.audit_logs | idx_audit_logs_created_brin | brin | created_at | não | sim |  |
 | public.audit_logs | idx_audit_logs_resource_type | btree | resource_type | não | sim |  |
 | public.audit_logs | idx_audit_logs_resource_type_created | btree | resource_type, created_at | não | sim |  |
-| public.audit_logs | idx_audit_logs_user_date | btree | user_id, created_at | não | sim |  |
+| public.audit_logs | idx_audit_logs_user_email_trgm | gin | user_email | não | sim |  |
 | public.audit_logs | idx_audit_logs_user_id | btree | user_id | não | sim |  |
 | public.audit_logs | idx_audit_user_timestamp | btree | user_id, created_at | não | sim |  |
 | public.badges | badges_pkey | btree | id | sim | sim |  |
@@ -107,7 +107,7 @@ Uso e tamanho em `stats.md`.
 | public.call_quality_metrics | idx_call_quality_created_at | btree | created_at | não | sim |  |
 | public.call_quality_metrics | idx_call_quality_metrics_call_session_id | btree | call_session_id | não | sim |  |
 | public.call_quality_metrics | idx_call_quality_metrics_created_brin | brin | created_at | não | sim |  |
-| public.call_quality_metrics | idx_cqm_agent | btree | agent_name | não | sim |  |
+| public.call_quality_metrics | idx_cqm_created_agent | btree | created_at, agent_name | não | sim |  |
 | public.call_queue_members | call_queue_members_pkey | btree | id | sim | sim |  |
 | public.call_queue_members | call_queue_members_unique | btree | queue_id, agent_id | sim | sim |  |
 | public.call_queue_members | idx_call_queue_members_agent | btree | agent_id | não | sim |  |
@@ -137,6 +137,7 @@ Uso e tamanho em `stats.md`.
 | public.call_sessions | idx_call_sessions_caller_name_trgm | gin | caller_name | não | sim |  |
 | public.call_sessions | idx_call_sessions_caller_phone_trgm | gin | caller_phone | não | sim |  |
 | public.call_sessions | idx_call_sessions_contact_id | btree | contact_id | não | sim |  |
+| public.call_sessions | idx_call_sessions_created_at | btree | created_at | não | sim |  |
 | public.call_sessions | idx_call_sessions_deal_id | btree | deal_id | não | sim |  |
 | public.call_sessions | idx_call_sessions_status | btree | status | não | sim | `(status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text]))` |
 | public.call_sessions | idx_call_sessions_status_created | btree | status, created_at | não | sim |  |
@@ -170,6 +171,7 @@ Uso e tamanho em `stats.md`.
 | public.client_errors | idx_client_errors_occurred_at | btree | occurred_at | não | sim |  |
 | public.client_errors | idx_client_errors_open | btree | occurred_at | não | sim | `(resolved_at IS NULL)` |
 | public.client_errors | idx_client_errors_route | btree | route, occurred_at | não | sim |  |
+| public.client_errors | idx_client_errors_route_trgm | gin | route | não | sim |  |
 | public.coaching_assignments | coaching_assignments_pkey | btree | id | sim | sim |  |
 | public.coaching_assignments | idx_coaching_assignments_agent | btree | agent_name | não | sim |  |
 | public.coaching_assignments | idx_coaching_assignments_call_session_id | btree | call_session_id | não | sim |  |
@@ -226,6 +228,7 @@ Uso e tamanho em `stats.md`.
 | public.conversations | idx_conversations_contact_id | btree | contact_id | não | sim |  |
 | public.conversations | idx_conversations_last_message | btree | last_message_at | não | sim |  |
 | public.conversations | idx_conversations_status | btree | status | não | sim |  |
+| public.conversations | idx_conversations_subject_trgm | gin | subject | não | sim |  |
 | public.crm_field_suggestions | crm_field_suggestions_pkey | btree | id | sim | sim |  |
 | public.crm_field_suggestions | idx_crm_field_suggestions_call_session_id | btree | call_session_id | não | sim |  |
 | public.crm_field_suggestions | idx_crm_field_suggestions_contact_id | btree | contact_id | não | sim |  |
@@ -341,7 +344,6 @@ Uso e tamanho em `stats.md`.
 | public.login_attempts | login_attempts_pkey | btree | id | sim | sim |  |
 | public.manager_alerts | idx_manager_alerts_call_session_id | btree | call_session_id | não | sim |  |
 | public.manager_alerts | manager_alerts_pkey | btree | id | sim | sim |  |
-| public.meeting_summaries | idx_meeting_summaries_call_session_id | btree | call_session_id | não | sim |  |
 | public.meeting_summaries | idx_meeting_summaries_edited_by | btree | edited_by | não | sim |  |
 | public.meeting_summaries | idx_meeting_summaries_followup | btree | follow_up_required | não | sim | `(follow_up_required = true)` |
 | public.meeting_summaries | idx_meeting_summaries_generated_at | btree | generated_at | não | sim |  |

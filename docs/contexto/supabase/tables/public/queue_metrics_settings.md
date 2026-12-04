@@ -27,6 +27,7 @@
 | 9 | `check_interval_minutes` | `integer` | não | `5` |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `service_level_threshold_seconds` | `integer` | não | `20` |  | Etapa 103: espera maxima, em segundos, para a chamada contar como atendida dentro do nivel de servico. Fonte unica do dashboard, do painel do supervisor e dos alertas. |
 
 
 ## Constraints
@@ -34,6 +35,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | queue_metrics_settings_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| queue_metrics_settings_service_level_threshold_check | CHECK | `CHECK (service_level_threshold_seconds >= 1 AND service_level_threshold_seconds <= 600)` |  |  | sim |
 
 
 ## Índices

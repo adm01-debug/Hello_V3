@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `setting_key` | `text` | não |  |  |  |
-| 3 | `setting_value` | `jsonb` | não |  |  |  |
+| 3 | `setting_value` | `jsonb` | não |  |  | Etapa 123: min_interval_between_calls esta em SEGUNDOS (a tela converte para minutos). |
 | 4 | `description` | `text` | sim |  |  |  |
 | 5 | `updated_by` | `text` | sim |  |  |  |
 | 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |

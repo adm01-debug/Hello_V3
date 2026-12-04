@@ -49,7 +49,7 @@
 | idx_audit_logs_created_brin | brin | created_at | não | sim |  | `CREATE INDEX idx_audit_logs_created_brin ON public.audit_logs USING brin (created_at) WITH (pages_per_range='32')` |
 | idx_audit_logs_resource_type | btree | resource_type | não | sim |  | `CREATE INDEX idx_audit_logs_resource_type ON public.audit_logs USING btree (resource_type)` |
 | idx_audit_logs_resource_type_created | btree | resource_type, created_at | não | sim |  | `CREATE INDEX idx_audit_logs_resource_type_created ON public.audit_logs USING btree (resource_type, created_at DESC)` |
-| idx_audit_logs_user_date | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_audit_logs_user_date ON public.audit_logs USING btree (user_id, created_at DESC)` |
+| idx_audit_logs_user_email_trgm | gin | user_email | não | sim |  | `CREATE INDEX idx_audit_logs_user_email_trgm ON public.audit_logs USING gin (user_email gin_trgm_ops)` |
 | idx_audit_logs_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_audit_logs_user_id ON public.audit_logs USING btree (user_id)` |
 | idx_audit_user_timestamp | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_audit_user_timestamp ON public.audit_logs USING btree (user_id, created_at DESC)` |
 

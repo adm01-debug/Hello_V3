@@ -41,7 +41,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | notifications_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| notifications_source_type_check | CHECK | `CHECK (source_type = ANY (ARRAY['system'::text, 'authentication'::text, 'api_endpoint'::text, 'consent_record'::text, 'password_reset_request'::text, 'extension_bulk'::text, 'webhook'::text, 'voip_trunk'::text, 'integration'::text, 'system_maintenance'::text, 'agent_ranking'::text, 'auto_coaching'::text, 'cadence'::text, 'cron_health'::text, 'idle_index_hotspot'::text, 'optimistic_lock_hotspot'::text]))` |  |  | sim |
+| notifications_source_type_check | CHECK | `CHECK (source_type = ANY (ARRAY['agent_ranking'::text, 'api_endpoint'::text, 'authentication'::text, 'auto_coaching'::text, 'cadence'::text, 'consent_record'::text, 'cron_health'::text, 'extension_bulk'::text, 'idle_index_hotspot'::text, 'integration'::text, 'optimistic_lock_hotspot'::text, 'password_reset_request'::text, 'queue_health'::text, 'suspicious_index_drop_activity'::text, 'system'::text, 'system_maintenance'::text, 'table_bloat_hotspot'::text, 'voip_trunk'::text, 'voip_trunk_offline'::text, 'webhook'::text, 'webhook_failure_spike'::text]))` |  |  | sim |
 
 
 ## Índices

@@ -73,6 +73,7 @@
 | idx_conversations_contact_id | btree | contact_id | não | sim |  | `CREATE INDEX idx_conversations_contact_id ON public.conversations USING btree (contact_id)` |
 | idx_conversations_last_message | btree | last_message_at | não | sim |  | `CREATE INDEX idx_conversations_last_message ON public.conversations USING btree (last_message_at DESC)` |
 | idx_conversations_status | btree | status | não | sim |  | `CREATE INDEX idx_conversations_status ON public.conversations USING btree (status)` |
+| idx_conversations_subject_trgm | gin | subject | não | sim |  | `CREATE INDEX idx_conversations_subject_trgm ON public.conversations USING gin (subject gin_trgm_ops)` |
 
 
 ## Policies (RLS)

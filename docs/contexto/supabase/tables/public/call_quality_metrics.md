@@ -51,7 +51,7 @@
 | idx_call_quality_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_call_quality_created_at ON public.call_quality_metrics USING btree (created_at DESC)` |
 | idx_call_quality_metrics_call_session_id | btree | call_session_id | não | sim |  | `CREATE INDEX idx_call_quality_metrics_call_session_id ON public.call_quality_metrics USING btree (call_session_id)` |
 | idx_call_quality_metrics_created_brin | brin | created_at | não | sim |  | `CREATE INDEX idx_call_quality_metrics_created_brin ON public.call_quality_metrics USING brin (created_at) WITH (pages_per_range='32')` |
-| idx_cqm_agent | btree | agent_name | não | sim |  | `CREATE INDEX idx_cqm_agent ON public.call_quality_metrics USING btree (agent_name)` |
+| idx_cqm_created_agent | btree | created_at, agent_name | não | sim |  | `CREATE INDEX idx_cqm_created_agent ON public.call_quality_metrics USING btree (created_at DESC, agent_name)` |
 
 
 ## Policies (RLS)

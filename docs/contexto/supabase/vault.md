@@ -11,3 +11,5 @@
 | dialer_cron_token | Token do cron do discador preditivo | 2026-11-22 00:52:23.452551+00:00 |
 | edge_functions_base_url | Base das edge functions, usada por public.edge_function_url(slug) | 2026-11-26 00:15:15.447994+00:00 |
 | optimistic_lock_dblink_dsn | Role de privilegio minimo usado pelo trigger enforce_optimistic_lock via dblink | 2026-11-22 02:36:16.535732+00:00 |
+| queue_metrics_cron_token | Token do cron queue-metrics-check (etapa 150) | 2026-12-04 19:12:41.140408+00:00 |
+| sip_trunk_a141b4f8-3f38-4698-90c7-8e0d898ca10f | Tronco Principal Teste - senha SIP (etapa 018/019) | 2026-12-04 12:19:12.596799+00:00 |

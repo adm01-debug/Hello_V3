@@ -92,6 +92,7 @@
 | idx_call_sessions_caller_name_trgm | gin | caller_name | não | sim |  | `CREATE INDEX idx_call_sessions_caller_name_trgm ON public.call_sessions USING gin (caller_name gin_trgm_ops)` |
 | idx_call_sessions_caller_phone_trgm | gin | caller_phone | não | sim |  | `CREATE INDEX idx_call_sessions_caller_phone_trgm ON public.call_sessions USING gin (caller_phone gin_trgm_ops)` |
 | idx_call_sessions_contact_id | btree | contact_id | não | sim |  | `CREATE INDEX idx_call_sessions_contact_id ON public.call_sessions USING btree (contact_id)` |
+| idx_call_sessions_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_call_sessions_created_at ON public.call_sessions USING btree (created_at DESC)` |
 | idx_call_sessions_deal_id | btree | deal_id | não | sim |  | `CREATE INDEX idx_call_sessions_deal_id ON public.call_sessions USING btree (deal_id)` |
 | idx_call_sessions_status | btree | status | não | sim | `(status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text]))` | `CREATE INDEX idx_call_sessions_status ON public.call_sessions USING btree (status) WHERE (status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text]))` |
 | idx_call_sessions_status_created | btree | status, created_at | não | sim |  | `CREATE INDEX idx_call_sessions_status_created ON public.call_sessions USING btree (status, created_at DESC)` |

@@ -20,12 +20,13 @@
 | 2 | `name` | `text` | não |  |  |  |
 | 3 | `extension` | `text` | não |  |  |  |
 | 4 | `email` | `text` | sim |  |  |  |
-| 5 | `status` | `text` | não | `'available'::text` |  |  |
+| 5 | `status` | `text` | não | `'offline'::text` |  | Vocabulario unico (etapa 117): available = disponivel para receber chamada; busy = em chamada; away = em pausa; offline = fora. Fonte: src/lib/agentStatus.ts. |
 | 6 | `avatar_url` | `text` | sim |  |  |  |
 | 7 | `department` | `text` | sim |  |  |  |
 | 8 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 9 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 10 | `version` | `integer` | não | `1` |  |  |
+| 11 | `max_concurrent_calls` | `integer` | não | `1` |  | Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface. |
 
 
 ## Constraints
@@ -33,7 +34,9 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | agents_extension_key | UNIQUE | `UNIQUE (extension)` |  |  | sim |
+| agents_max_concurrent_calls_check | CHECK | `CHECK (max_concurrent_calls >= 1 AND max_concurrent_calls <= 5)` |  |  | sim |
 | agents_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| agents_status_check | CHECK | `CHECK (status = ANY (ARRAY['available'::text, 'busy'::text, 'away'::text, 'offline'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

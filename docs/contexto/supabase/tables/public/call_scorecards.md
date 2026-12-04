@@ -38,6 +38,7 @@
 | call_scorecards_call_session_id_fkey | FOREIGN KEY | `FOREIGN KEY (call_session_id) REFERENCES call_sessions(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | call_scorecards_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | call_scorecards_reviewer_id_fkey | FOREIGN KEY | `FOREIGN KEY (reviewer_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| call_scorecards_status_check | CHECK | `CHECK (status = ANY (ARRAY['draft'::text, 'submitted'::text, 'approved'::text]))` |  |  | sim |
 | call_scorecards_template_id_fkey | FOREIGN KEY | `FOREIGN KEY (template_id) REFERENCES scorecard_templates(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 
 
@@ -86,6 +87,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| call_scorecards_valida_transicao | BEFORE | INSERT OR UPDATE | ROW | enabled | public.call_scorecards_valida_transicao |
 | trg_call_scorecards_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

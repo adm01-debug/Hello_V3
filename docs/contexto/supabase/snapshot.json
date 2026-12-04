@@ -1609,8 +1609,8 @@
         "type": "text"
       },
       {
-        "comment": null,
-        "default": "'available'::text",
+        "comment": "Vocabulario unico (etapa 117): available = disponivel para receber chamada; busy = em chamada; away = em pausa; offline = fora. Fonte: src/lib/agentStatus.ts.",
+        "default": "'offline'::text",
         "generated": null,
         "identity": null,
         "is_enum": false,
@@ -1682,6 +1682,19 @@
         "name": "version",
         "nullable": false,
         "position": 10,
+        "schema": "public",
+        "table": "agents",
+        "type": "integer"
+      },
+      {
+        "comment": "Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface.",
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "max_concurrent_calls",
+        "nullable": false,
+        "position": 11,
         "schema": "public",
         "table": "agents",
         "type": "integer"
@@ -7212,7 +7225,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Etapa 123: min_interval_between_calls esta em SEGUNDOS (a tela converte para minutos).",
         "default": null,
         "generated": null,
         "identity": null,
@@ -8016,6 +8029,19 @@
         "schema": "public",
         "table": "contact_engagement_patterns",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Fuso em que best_hour/hourly_distribution foram calculados (etapa 116). Padroes antigos, calculados em UTC, ficam com o default e devem ser recalculados.",
+        "default": "'America/Sao_Paulo'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "timezone",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "contact_engagement_patterns",
+        "type": "text"
       },
       {
         "comment": null,
@@ -16806,6 +16832,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Etapa 103: espera maxima, em segundos, para a chamada contar como atendida dentro do nivel de servico. Fonte unica do dashboard, do painel do supervisor e dos alertas.",
+        "default": "20",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "service_level_threshold_seconds",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "queue_metrics_settings",
+        "type": "integer"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -23124,7 +23163,7 @@
         "type": "jsonb"
       },
       {
-        "comment": null,
+        "comment": "applied = o usuario aplicou de fato; suggested = a IA sugeriu, nada foi executado; auto_applied = legado pre-2026-11-29, ja reclassificado.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -24917,6 +24956,23 @@
       },
       {
         "columns": [
+          "max_concurrent_calls"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (max_concurrent_calls >= 1 AND max_concurrent_calls <= 5)",
+        "name": "agents_max_concurrent_calls_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "agents",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -24930,6 +24986,23 @@
         "schema": "public",
         "table": "agents",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['available'::text, 'busy'::text, 'away'::text, 'offline'::text]))",
+        "name": "agents_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "agents",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -25473,7 +25546,7 @@
           "step_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (step_type = ANY (ARRAY['call'::text, 'email'::text, 'task'::text]))",
+        "definition": "CHECK (step_type = ANY (ARRAY['call'::text, 'email'::text, 'task'::text, 'whatsapp'::text]))",
         "name": "cadence_steps_step_type_check",
         "on_delete": null,
         "on_update": null,
@@ -26453,6 +26526,23 @@
         "schema": "public",
         "table": "call_scorecards",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['draft'::text, 'submitted'::text, 'approved'::text]))",
+        "name": "call_scorecards_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "call_scorecards",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -28846,6 +28936,23 @@
       },
       {
         "columns": [
+          "call_session_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (call_session_id IS NOT NULL)",
+        "name": "hold_events_exige_chamada",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "hold_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -29607,7 +29714,7 @@
           "source_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (source_type = ANY (ARRAY['system'::text, 'authentication'::text, 'api_endpoint'::text, 'consent_record'::text, 'password_reset_request'::text, 'extension_bulk'::text, 'webhook'::text, 'voip_trunk'::text, 'integration'::text, 'system_maintenance'::text, 'agent_ranking'::text, 'auto_coaching'::text, 'cadence'::text, 'cron_health'::text, 'idle_index_hotspot'::text, 'optimistic_lock_hotspot'::text]))",
+        "definition": "CHECK (source_type = ANY (ARRAY['agent_ranking'::text, 'api_endpoint'::text, 'authentication'::text, 'auto_coaching'::text, 'cadence'::text, 'consent_record'::text, 'cron_health'::text, 'extension_bulk'::text, 'idle_index_hotspot'::text, 'integration'::text, 'optimistic_lock_hotspot'::text, 'password_reset_request'::text, 'queue_health'::text, 'suspicious_index_drop_activity'::text, 'system'::text, 'system_maintenance'::text, 'table_bloat_hotspot'::text, 'voip_trunk'::text, 'voip_trunk_offline'::text, 'webhook'::text, 'webhook_failure_spike'::text]))",
         "name": "notifications_source_type_check",
         "on_delete": null,
         "on_update": null,
@@ -30247,6 +30354,23 @@
         "schema": "public",
         "table": "queue_metrics_settings",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "service_level_threshold_seconds"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (service_level_threshold_seconds >= 1 AND service_level_threshold_seconds <= 600)",
+        "name": "queue_metrics_settings_service_level_threshold_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "queue_metrics_settings",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -32566,7 +32690,7 @@
           "outcome"
         ],
         "deferrable": false,
-        "definition": "CHECK (outcome = ANY (ARRAY['applied'::text, 'snoozed'::text, 'dismissed'::text, 'auto_applied'::text]))",
+        "definition": "CHECK (outcome = ANY (ARRAY['applied'::text, 'snoozed'::text, 'dismissed'::text, 'auto_applied'::text, 'suggested'::text]))",
         "name": "voip_recommendation_actions_outcome_check",
         "on_delete": null,
         "on_update": null,
@@ -33082,9 +33206,18 @@
         },
         {
           "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := 'https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/check-queue-metrics',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'queue_metrics_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
+          "database": "postgres",
+          "jobid": 85,
+          "jobname": "queue-metrics-check",
+          "schedule": "*/5 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
           "command": "\n  select public.retencao_limpar_cron_detalhes(7);\n  select public.retencao_apagar_lote('login_attempts', 90);\n  select public.retencao_apagar_lote('call_quality_metrics', 180);\n  select public.retencao_apagar_lote('voip_trunk_health_checks', 30);\n  select public.retencao_apagar_lote('rls_audit_logs', 30);\n  select public.retencao_apagar_lote('webhook_flush_metrics', 30);\n  ",
           "database": "postgres",
-          "jobid": 84,
+          "jobid": 86,
           "jobname": "retencao-logs-diaria",
           "schedule": "5 4 * * *",
           "username": "postgres"
@@ -33195,10 +33328,45 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_version character varying, p_name character varying, p_checksum character varying",
+        "args": "p_since timestamp with time zone",
         "callers": {
           "code": [],
           "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d50ae8c45bd8f83b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "agent_quality_ranking",
+        "owner": "postgres",
+        "returns": "TABLE(agent_name text, total_calls bigint, mos_avg numeric, sla_pct numeric, alerts_count bigint, alerts_per_agent bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_version character varying, p_name character varying, p_checksum character varying",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -33231,9 +33399,13 @@
             {
               "file": "supabase/functions/dialer-pacing-tick/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -33266,11 +33438,17 @@
             {
               "file": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.ldap_bind_password_read",
+            "public.ldap_bind_password_upsert",
             "public.voip_trunk_secret_delete",
             "public.voip_trunk_secret_read",
             "public.voip_trunk_secret_upsert"
@@ -33305,9 +33483,13 @@
             {
               "file": "supabase/migrations/20260723125329_cfbefc57-81be-44d7-a62b-adf192232b7a.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -33347,9 +33529,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -33390,9 +33576,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -33468,9 +33658,13 @@
             {
               "file": "supabase/migrations/20260722213602_011fe9c6-e570-4180-be7a-d9a276c66f2e.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.apply_predictive_pacing"
@@ -33497,6 +33691,68 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_contact_ids uuid[], p_per_contact integer, p_timezone text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapas 116/248: tentativas e atendimentos por contato/hora/dia no fuso informado. Usada pela edge compute-best-time.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "3e3fb9f4678b690b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "call_patterns_by_contact",
+        "owner": "postgres",
+        "returns": "TABLE(contact_id uuid, hour_bucket integer, day_bucket integer, attempts bigint, answered bigint, last_attempt_at timestamp with time zone, last_answered_at timestamp with time zone, avg_answered_seconds numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.call_scorecards.call_scorecards_valida_transicao"
+          ],
+          "views": []
+        },
+        "comment": "Etapa 125: draft->submitted livre; qualquer outra mudanca de status exige admin/supervisor.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "6c9d3834af4f7963",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "call_scorecards_valida_transicao",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "target_agent_name text",
@@ -33576,9 +33832,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -33766,9 +34026,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.notify_idle_indexes"
@@ -33838,9 +34102,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -33912,9 +34180,13 @@
             {
               "file": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "80:cron-watchdog-hourly"
           ],
@@ -33961,9 +34233,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34000,9 +34276,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34039,9 +34319,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -34084,9 +34368,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.get_database_health_snapshot",
@@ -34165,9 +34453,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34200,9 +34492,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34239,9 +34535,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34467,9 +34767,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [
@@ -34511,9 +34815,13 @@
             {
               "file": "supabase/migrations/20241231000000_saved_filters.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -34578,9 +34886,13 @@
             {
               "file": "src/hooks/useCallPark.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34687,9 +34999,13 @@
             {
               "file": "src/hooks/useAgentFinancialLeaderboard.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34726,9 +35042,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34755,6 +35075,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_hours integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "930a95123911d3f4",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_agent_quality_ranking",
+        "owner": "postgres",
+        "returns": "TABLE(agent_name text, total_calls bigint, mos_avg numeric, sla_pct numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -34765,9 +35115,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34839,9 +35193,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34870,8 +35228,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34908,9 +35271,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34935,6 +35302,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "23e8b09a35548117",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_contact_interaction_metrics",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -34990,9 +35387,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35029,9 +35430,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35050,6 +35455,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "get_database_health_snapshot",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_since timestamp with time zone, p_table text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "575d0b2e7ad63e21",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_optimistic_lock_stats",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -35131,9 +35566,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35160,6 +35599,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e2953b6057fdad8d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_sla_compliance",
+        "owner": "postgres",
+        "returns": "TABLE(channel text, total bigint, breached bigint, compliance_pct numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_limit integer",
         "callers": {
           "code": [
@@ -35170,9 +35639,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35388,7 +35861,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 38,
+          "code_total_files": 39,
           "cron": [],
           "db": [
             "public.can_access_agent_data",
@@ -35540,10 +36013,45 @@
         "volatility": "stable"
       },
       {
-        "args": "",
+        "args": "p_days integer",
         "callers": {
           "code": [],
           "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "567d28d5e46f78f7",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_webhook_flush_daily",
+        "owner": "postgres",
+        "returns": "TABLE(day text, sent bigint, failed bigint, avg_age_ms numeric, avg_duration_ms numeric, runs bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35580,9 +36088,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -35621,9 +36133,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35723,7 +36239,10 @@
           ],
           "code_total_files": 7,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.agent_quality_ranking",
+            "public.security_alert_sources"
+          ],
           "triggers": [],
           "views": []
         },
@@ -35742,6 +36261,66 @@
         "name": "has_role",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_dry_run boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "69626d81bacdad50",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "hold_events_marcar_orfaos",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 068: conta hold_events sem chamada e/ou sem fim. Base para a decisao de limpeza.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "453659c16593c42d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "hold_events_orfaos",
+        "owner": "postgres",
+        "returns": "TABLE(sem_sessao bigint, sem_fim bigint, sem_sessao_e_fim bigint)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -35813,9 +36392,13 @@
             {
               "file": "supabase/migrations/20261127200000_revoke_anon_role_helpers.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36062,11 +36645,16 @@
               "hits": 2
             }
           ],
-          "code_total_files": 89,
+          "code_total_files": 90,
           "cron": [],
           "db": [
+            "public.call_scorecards_valida_transicao",
             "public.can_access_agent_data",
             "public.get_agent_financial_leaderboard",
+            "public.get_agent_quality_ranking",
+            "public.get_sla_compliance",
+            "public.get_webhook_flush_daily",
+            "public.hold_events_marcar_orfaos",
             "public.is_own_call_session"
           ],
           "triggers": [],
@@ -36348,6 +36936,76 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/ldap-sync/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Le a senha de bind LDAP do Vault. So service_role: nenhum cliente precisa dela.",
+        "config": [
+          "search_path=public, vault, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "7dbe477f1abbb157",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ldap_bind_password_read",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_valor text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/ldap-sync/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Guarda a senha de bind LDAP no Vault. Substitui o XOR de ldap-sync (etapa 022).",
+        "config": [
+          "search_path=public, vault, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "234eed92ec5f6e4e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ldap_bind_password_upsert",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_action text, p_resource_type text, p_resource_id text, p_details jsonb",
         "callers": {
           "code": [
@@ -36380,11 +37038,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261127220000_polymorphic_pointer_comments.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.validate_audit_insert"
@@ -36423,9 +37085,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36466,9 +37132,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36501,9 +37171,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36579,9 +37253,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36618,9 +37296,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36657,9 +37339,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36698,9 +37384,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36739,9 +37429,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36780,9 +37474,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36825,9 +37523,13 @@
             {
               "file": "supabase/migrations/20260805130000_fix_user_profiles_recursion.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36866,9 +37568,17 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36978,9 +37688,17 @@
             {
               "file": "supabase/migrations/20260722213827_7ee185db-587f-4046-8507-474be04327a8.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.trg_recalc_deals_on_interaction"
@@ -37136,9 +37854,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37165,6 +37887,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_changes jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useDialerFavorites.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Reordena os favoritos do discador do usuário autenticado em uma única transação (etapa 207).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f505c53024e29c31",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "reorder_dialer_favorites",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -37175,9 +37932,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37209,7 +37970,7 @@
           "code": [],
           "code_total_files": 0,
           "cron": [
-            "84:retencao-logs-diaria"
+            "86:retencao-logs-diaria"
           ],
           "db": [],
           "triggers": [],
@@ -37241,7 +38002,7 @@
           "code": [],
           "code_total_files": 0,
           "cron": [
-            "84:retencao-logs-diaria"
+            "86:retencao-logs-diaria"
           ],
           "db": [],
           "triggers": [],
@@ -37305,8 +38066,13 @@
       {
         "args": "p_version character varying, p_reason text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37333,15 +38099,49 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_since timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4fa322903e6dec97",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "security_alert_sources",
+        "owner": "postgres",
+        "returns": "TABLE(source_type text, total bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
+            },
             {
               "file": "supabase/migrations/20261126120000_deal_pipeline_snapshots.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "56:deal-pipeline-snapshot-daily"
           ],
@@ -37368,6 +38168,76 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_days integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/pages/Status.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "98cf291676ccf091",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "status_trunk_daily",
+        "owner": "postgres",
+        "returns": "TABLE(dia date, ok bigint, total bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_days integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/pages/Status.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f66ce6ea721c42d6",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "status_webhook_daily",
+        "owner": "postgres",
+        "returns": "TABLE(dia date, ok bigint, total bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -37452,9 +38322,17 @@
             {
               "file": "supabase/migrations/20260722213827_7ee185db-587f-4046-8507-474be04327a8.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37489,9 +38367,17 @@
             {
               "file": "supabase/migrations/20260723114001_09502153-d05c-40eb-be5f-f84f78526fb3.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260723114026_7c8c04ab-ff4d-4e6f-bbb0-8a93df42420b.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37530,9 +38416,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37567,9 +38457,13 @@
             {
               "file": "supabase/migrations/20241231000000_saved_filters.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37608,9 +38502,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37651,9 +38549,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37806,7 +38708,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 35,
+          "code_total_files": 36,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37906,9 +38808,13 @@
             {
               "file": "supabase/migrations/20260711153050_e3d3822b-d711-42cf-8514-1f348c336641.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37947,9 +38853,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37982,9 +38892,13 @@
             {
               "file": "supabase/migrations/20260726195450_0ffeebc4-7139-4dfa-8465-d41d8193ea38.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -38019,9 +38933,13 @@
             {
               "file": "supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -38056,9 +38974,13 @@
             {
               "file": "supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -38093,9 +39015,13 @@
             {
               "file": "supabase/migrations/20260726201157_da4cb47a-5f61-4783-9786-eb99a7ee6bfc.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -38130,9 +39056,13 @@
             {
               "file": "supabase/migrations/20260726200037_ddb39a7d-1e45-4c97-be01-1923e0caea6d.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42551,15 +43481,14 @@
       },
       {
         "columns": [
-          "user_id",
-          "created_at"
+          "user_email"
         ],
-        "definition": "CREATE INDEX idx_audit_logs_user_date ON public.audit_logs USING btree (user_id, created_at DESC)",
+        "definition": "CREATE INDEX idx_audit_logs_user_email_trgm ON public.audit_logs USING gin (user_email gin_trgm_ops)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
-        "method": "btree",
-        "name": "idx_audit_logs_user_date",
+        "method": "gin",
+        "name": "idx_audit_logs_user_email_trgm",
         "predicate": null,
         "schema": "public",
         "table": "audit_logs"
@@ -43311,14 +44240,15 @@
       },
       {
         "columns": [
+          "created_at",
           "agent_name"
         ],
-        "definition": "CREATE INDEX idx_cqm_agent ON public.call_quality_metrics USING btree (agent_name)",
+        "definition": "CREATE INDEX idx_cqm_created_agent ON public.call_quality_metrics USING btree (created_at DESC, agent_name)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
-        "name": "idx_cqm_agent",
+        "name": "idx_cqm_created_agent",
         "predicate": null,
         "schema": "public",
         "table": "call_quality_metrics"
@@ -43730,6 +44660,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_call_sessions_contact_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "call_sessions"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_call_sessions_created_at ON public.call_sessions USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_call_sessions_created_at",
         "predicate": null,
         "schema": "public",
         "table": "call_sessions"
@@ -44197,6 +45141,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_client_errors_route",
+        "predicate": null,
+        "schema": "public",
+        "table": "client_errors"
+      },
+      {
+        "columns": [
+          "route"
+        ],
+        "definition": "CREATE INDEX idx_client_errors_route_trgm ON public.client_errors USING gin (route gin_trgm_ops)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "gin",
+        "name": "idx_client_errors_route_trgm",
         "predicate": null,
         "schema": "public",
         "table": "client_errors"
@@ -44980,6 +45938,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_conversations_status",
+        "predicate": null,
+        "schema": "public",
+        "table": "conversations"
+      },
+      {
+        "columns": [
+          "subject"
+        ],
+        "definition": "CREATE INDEX idx_conversations_subject_trgm ON public.conversations USING gin (subject gin_trgm_ops)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "gin",
+        "name": "idx_conversations_subject_trgm",
         "predicate": null,
         "schema": "public",
         "table": "conversations"
@@ -46613,20 +47585,6 @@
         "predicate": null,
         "schema": "public",
         "table": "manager_alerts"
-      },
-      {
-        "columns": [
-          "call_session_id"
-        ],
-        "definition": "CREATE INDEX idx_meeting_summaries_call_session_id ON public.meeting_summaries USING btree (call_session_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_meeting_summaries_call_session_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "meeting_summaries"
       },
       {
         "columns": [
@@ -49792,6 +50750,18 @@
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_preferences.Users can view own preferences",
         "severity": "BAIXA"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.status_trunk_daily(p_days integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.status_webhook_daily(p_days integer)",
+        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -60194,6 +61164,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER call_scorecards_valida_transicao BEFORE INSERT OR UPDATE ON call_scorecards FOR EACH ROW EXECUTE FUNCTION call_scorecards_valida_transicao()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.call_scorecards_valida_transicao",
+        "level": "ROW",
+        "name": "call_scorecards_valida_transicao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "call_scorecards",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_call_scorecards_updated BEFORE UPDATE ON call_scorecards FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -61406,6 +62387,16 @@
         "created_at": "2026-11-22T02:36:16.535732+00:00",
         "description": "Role de privilegio minimo usado pelo trigger enforce_optimistic_lock via dblink",
         "name": "optimistic_lock_dblink_dsn"
+      },
+      {
+        "created_at": "2026-12-04T19:12:41.140408+00:00",
+        "description": "Token do cron queue-metrics-check (etapa 150)",
+        "name": "queue_metrics_cron_token"
+      },
+      {
+        "created_at": "2026-12-04T12:19:12.596799+00:00",
+        "description": "Tronco Principal Teste - senha SIP (etapa 018/019)",
+        "name": "sip_trunk_a141b4f8-3f38-4698-90c7-8e0d898ca10f"
       }
     ],
     "views": [

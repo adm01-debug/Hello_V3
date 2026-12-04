@@ -57,7 +57,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_meeting_summaries_call_session_id | btree | call_session_id | não | sim |  | `CREATE INDEX idx_meeting_summaries_call_session_id ON public.meeting_summaries USING btree (call_session_id)` |
 | idx_meeting_summaries_edited_by | btree | edited_by | não | sim |  | `CREATE INDEX idx_meeting_summaries_edited_by ON public.meeting_summaries USING btree (edited_by)` |
 | idx_meeting_summaries_followup | btree | follow_up_required | não | sim | `(follow_up_required = true)` | `CREATE INDEX idx_meeting_summaries_followup ON public.meeting_summaries USING btree (follow_up_required) WHERE (follow_up_required = true)` |
 | idx_meeting_summaries_generated_at | btree | generated_at | não | sim |  | `CREATE INDEX idx_meeting_summaries_generated_at ON public.meeting_summaries USING btree (generated_at DESC)` |

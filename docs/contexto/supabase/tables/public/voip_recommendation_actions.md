@@ -23,7 +23,7 @@
 | 5 | `severity` | `text` | não |  |  |  |
 | 6 | `action_type` | `text` | não |  |  |  |
 | 7 | `action_payload` | `jsonb` | sim | `'{}'::jsonb` |  |  |
-| 8 | `outcome` | `text` | não |  |  |  |
+| 8 | `outcome` | `text` | não |  |  | applied = o usuario aplicou de fato; suggested = a IA sugeriu, nada foi executado; auto_applied = legado pre-2026-11-29, ja reclassificado. |
 | 9 | `applied_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 10 | `notes` | `text` | sim |  |  |  |
 
@@ -33,7 +33,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | voip_recommendation_actions_action_type_check | CHECK | `CHECK (action_type = ANY (ARRAY['pause_campaign'::text, 'throttle_concurrent_calls'::text, 'add_agents'::text, 'shift_codec'::text, 'force_codec_opus_low'::text, 'preheat_warmup'::text, 'pause_outbound_campaigns'::text, 'notify_supervisor_quality_drift'::text, 'notify_ops_volume_drop'::text, 'acknowledge'::text, 'noop'::text]))` |  |  | sim |
-| voip_recommendation_actions_outcome_check | CHECK | `CHECK (outcome = ANY (ARRAY['applied'::text, 'snoozed'::text, 'dismissed'::text, 'auto_applied'::text]))` |  |  | sim |
+| voip_recommendation_actions_outcome_check | CHECK | `CHECK (outcome = ANY (ARRAY['applied'::text, 'snoozed'::text, 'dismissed'::text, 'auto_applied'::text, 'suggested'::text]))` |  |  | sim |
 | voip_recommendation_actions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
