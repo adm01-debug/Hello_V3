@@ -41,7 +41,12 @@ BEGIN
            AND resource_type <> ALL (v_validos);
     END IF;
 
-    DELETE FROM pg_constraint WHERE conname = 'audit_logs_resource_type_check';
+    -- DDL, nunca DELETE direto em pg_constraint: apagar a linha do catalogo
+    -- deixa pg_depend orfao e a tabela recusa qualquer INSERT com
+    -- "N pg_constraint record(s) missing for relation". Medido em banco
+    -- descartavel em 2026-12-04.
+    ALTER TABLE public.audit_logs
+        DROP CONSTRAINT IF EXISTS audit_logs_resource_type_check;
 
     BEGIN
         ALTER TABLE public.audit_logs
