@@ -415,3 +415,25 @@ As duas tabelas (`password_reset_tokens`, `email_verification_tokens`) podem ser
 0 linhas, 0 referências em `src/` e `supabase/functions/` (fora de `types.ts` e de um teste de RLS que só
 verifica o `GRANT`), e o produto faz o mesmo trabalho pelo GoTrue. A remoção continua sendo DDL da
 etapa 149 — **não foi feita aqui**, conforme o plano.
+
+## Índices que o plano citava e que não existem no repositório (A-109, etapa 137)
+
+O plano descrevia `supabase/migrations/20250102000000_performance_indexes.sql` com 26 blocos
+`DO $$ … IF to_regclass('X') …`, dos quais 15 não criariam nada porque as tabelas `calls`, `users` e
+`transcriptions` não existem. **Medido em 2026-12-04:**
+
+- O arquivo **não existe** neste repositório (288 migrations; nenhuma contém `to_regclass('calls')`,
+  `('users')` ou `('transcriptions')`). O plano foi escrito contra outra versão da árvore.
+- As três tabelas também não existem: `select to_regclass(...)` devolve `null` para as três; os nomes atuais
+  são `call_sessions`, `user_profiles` e `call_transcriptions`.
+- A migration que cobre o assunto de fato é `20261125120000_indices_auditoria_e_busca_contatos.sql`, e ela **já
+  documenta em cabeçalho** o que existia, o que era duplicata (`idx_audit_user_timestamp` ×
+  `idx_audit_logs_user_date` — o primeiro foi removido na etapa 138) e que só `idx_contacts_name_trgm` era novo.
+- Nenhum índice falta nas colunas que o arquivo fantasma citaria: `call_sessions.started_at`,
+  `call_sessions.contact_id`, `call_sessions.agent_name`, `user_profiles.updated_at`,
+  `user_profiles.department`, `call_transcriptions.call_session_id` e `call_transcriptions.created_at` já têm
+  índice composto cobrindo cada uma (medido em `pg_index`).
+
+**Conclusão:** não há migration a criar — criar índice "por garantia" pioraria o problema oposto (o linter
+aponta ~250 `unused_index`). A etapa 137 fecha como correção de registro, e a 243 (índices faltantes medidos pelo
+uso real) não herda pendência daqui.
