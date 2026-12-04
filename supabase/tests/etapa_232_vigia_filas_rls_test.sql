@@ -41,20 +41,14 @@ BEGIN
 
   -- (1b) o vigia so notifica admin: garante um admin no proprio teste,
   -- senao o gate depende de o ambiente ja ter alguem com esse papel.
-  SELECT ur.user_id INTO v_antes FROM public.user_roles ur
+  SELECT ur.user_id INTO v_admin FROM public.user_roles ur
    WHERE ur.role = 'admin' AND COALESCE(ur.is_active, true) LIMIT 1;
-  IF v_antes IS NULL THEN
+  IF v_admin IS NULL THEN
     SELECT p.id INTO v_admin FROM public.user_profiles p LIMIT 1;
     IF v_admin IS NULL THEN
       INSERT INTO auth.users (id, email, confirmed_at)
       VALUES (gen_random_uuid(), 'sonda232_' || replace(gen_random_uuid()::text, '-', '') || '@teste.local', now())
       RETURNING id INTO v_admin;
-      SELECT id INTO v_admin FROM public.user_profiles WHERE id = v_admin;
-      IF FOUND THEN
-        NULL;
-      ELSE
-        INSERT INTO public.user_profiles (id, full_name, role) VALUES (v_admin, 'Sonda 232', 'user');
-      END IF;
     END IF;
     INSERT INTO public.user_roles (user_id, role, is_active)
     VALUES (v_admin, 'admin', true)
