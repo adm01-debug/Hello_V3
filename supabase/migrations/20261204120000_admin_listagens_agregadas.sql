@@ -118,7 +118,9 @@ BEGIN
   END IF;
 
   SELECT jsonb_build_object(
+    'window_days', greatest(coalesce(p_days, 90), 1),
     'total', (SELECT count(*) FROM public.contact_interactions WHERE created_at >= v_desde),
+    'distinct_contacts', (SELECT count(DISTINCT contact_id) FROM public.contact_interactions WHERE created_at >= v_desde),
     'por_tipo', coalesce((
       SELECT jsonb_object_agg(t.interaction_type, t.qtd)
       FROM (

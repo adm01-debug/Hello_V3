@@ -8,6 +8,8 @@ const INTERACTION_METRICS_WINDOW_DAYS = 90;
 
 interface InteractionMetrics {
   total: number;
+  distinct_contacts: number;
+  window_days: number;
   por_tipo: Record<string, number>;
   por_dia: Array<{ date: string; count: number }>;
   sentimento: Record<string, number>;
