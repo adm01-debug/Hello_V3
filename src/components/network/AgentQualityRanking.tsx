@@ -22,12 +22,6 @@ interface AgentRow {
 
 type SortKey = 'agent_name' | 'total_calls' | 'mos_avg' | 'alerts_count' | 'sla_pct';
 
-interface QualityRow {
-  agent_name: string | null;
-  mos_avg: number | null;
-  quality_label: string | null;
-}
-
 export function AgentQualityRanking() {
   const [rows, setRows] = useState<AgentRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,46 +33,26 @@ export function AgentQualityRanking() {
     try {
       const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
 
-      // Métricas agrupadas (last 24h)
-      const { data: metrics, error: mErr } = await supabase
-        .from('call_quality_metrics')
-        .select('agent_name, mos_avg, quality_label')
-        .gte('created_at', since)
-        .not('agent_name', 'is', null)
-        .limit(5000);
-      if (mErr) throw mErr;
+      // Agregacao no banco: antes vinham ate 5.000 linhas de metricas e 5.000
+      // de alertas para calcular media no navegador (etapa 238).
+      const { data, error } = await supabase.rpc('agent_quality_ranking', { p_since: since });
+      if (error) throw error;
 
-      // Alertas agrupados por user (proxy para agente)
-      const { data: alerts, error: aErr } = await supabase
-        .from('voip_quality_alerts')
-        .select('user_id')
-        .gte('created_at', since)
-        .limit(5000);
-      if (aErr) throw aErr;
-
-      const byAgent = new Map<string, { calls: number; mos_sum: number; sla_pass: number }>();
-      for (const r of (metrics ?? []) as QualityRow[]) {
-        if (!r.agent_name) continue;
-        const cur = byAgent.get(r.agent_name) ?? { calls: 0, mos_sum: 0, sla_pass: 0 };
-        cur.calls++;
-        cur.mos_sum += r.mos_avg ?? 0;
-        if (r.quality_label === 'excellent' || r.quality_label === 'good') cur.sla_pass++;
-        byAgent.set(r.agent_name, cur);
-      }
-
-      // Total alerts (não distribuímos por agente — apenas total para contexto)
-      const totalAlerts = (alerts ?? []).length;
-      const alertsPerAgent = byAgent.size > 0 ? Math.round(totalAlerts / byAgent.size) : 0;
-
-      const out: AgentRow[] = Array.from(byAgent.entries()).map(([agent_name, v]) => ({
-        agent_name,
-        total_calls: v.calls,
-        mos_avg: v.calls ? Number((v.mos_sum / v.calls).toFixed(2)) : 0,
-        alerts_count: alertsPerAgent,
-        sla_pct: v.calls ? Number(((v.sla_pass / v.calls) * 100).toFixed(1)) : 0,
-      }));
-
-      setRows(out);
+      setRows(
+        ((data ?? []) as Array<{
+          agent_name: string;
+          total_calls: number;
+          mos_avg: number | null;
+          sla_pct: number | null;
+          alerts_per_agent: number | null;
+        }>).map((r) => ({
+          agent_name: r.agent_name,
+          total_calls: Number(r.total_calls),
+          mos_avg: r.mos_avg === null ? 0 : Number(r.mos_avg),
+          alerts_count: Number(r.alerts_per_agent ?? 0),
+          sla_pct: r.sla_pct === null ? 0 : Number(r.sla_pct),
+        })),
+      );
     } catch (err) {
       log.error('Falha ao carregar ranking', err);
       toast.error('Falha ao carregar ranking de agentes');

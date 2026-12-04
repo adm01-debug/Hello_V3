@@ -94,19 +94,13 @@ export function useSecurityAlertNotifications({
   const availableSourcesQuery = useQuery({
     queryKey: ["admin-security-alerts-sources-30d", sinceIso],
     queryFn: async (): Promise<string[]> => {
-      const { data, error } = await supabase
-        .from("notifications")
-        .select("source_type")
-        .eq("category", "security")
-        .gte("created_at", sinceIso)
-        .not("source_type", "is", null)
-        .limit(5000);
+      // DISTINCT no banco (etapa 238): antes eram 5.000 linhas so para montar
+      // a lista de opcoes do filtro de origem.
+      const { data, error } = await supabase.rpc("security_alert_sources", { p_since: sinceIso });
       if (error) throw error;
-      const set = new Set<string>();
-      for (const row of (data ?? []) as Array<{ source_type: string | null }>) {
-        if (row.source_type) set.add(row.source_type);
-      }
-      return Array.from(set).sort();
+      return ((data ?? []) as Array<{ source_type: string }>)
+        .map((row) => row.source_type)
+        .filter(Boolean);
     },
     staleTime: 5 * 60_000,
   });
