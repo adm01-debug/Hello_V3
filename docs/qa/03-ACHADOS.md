@@ -1194,3 +1194,28 @@ A-134 a A-137 vieram da verificação em navegador feita depois do fechamento da
 Contagem conferida mecanicamente em 2026-11-26: `grep -c "^### A-" 03-ACHADOS.md` → **143**; `grep -oE "\*\*Severidade: [^·*]+" | sort | uniq -c` → **9 Crítica / 60 Alta / 54 Média / 17 Baixa**, mais 1 linha "— (não é defeito)" (A-137) e 2 linhas com severidade dupla (A-069 e A-115, nomeadas na tabela). IDs de A-001 a A-143 sem lacuna. O bloco anterior (merge da #347) declarava 140 IDs quando o arquivo já tinha 141 cabeçalhos; o número foi reconferido por comando e corrigido aqui.
 
 Por confiança: **115 CONFIRMADOS**, **18 com HIPÓTESE** declarada (em 11 deles a hipótese é só sobre o runtime do banco ou sobre a configuração de plataforma, não sobre o código).
+
+---
+
+## Achados gerados pela onda 7 (etapas 270–280)
+
+A onda 7 entrou na interface em vez de só ler o código, e medir produziu achados novos. Ficam registrados
+aqui, numerados em sequência a partir de **A-134**; o fechamento da onda, com o que cada um virou, está em
+`06-ONDA7-FECHAMENTO.md`.
+
+| ID | Achado | Severidade | Origem | Situação |
+| --- | --- | --- | --- | --- |
+| A-134 | Toda página pública consulta `call_quality_metrics` e abre canal de realtime, duas vezes | Baixa | etapa 270 (medição em navegador) | aberto — custo/latência, tratado na reescrita do front público |
+| A-135 | A tela de login chama um terceiro de geolocalização direto do navegador | Média | etapa 270 | resolvido pela etapa 228 (consulta unificada no servidor) |
+| A-136 | Os dois botões de "mostrar senha" do cadastro não têm nome acessível | Média | etapa 270 | resolvido pelas etapas 259–264 |
+| A-137 | Resultado positivo: nenhuma das 10 rotas públicas quebra em largura de celular | — (não é defeito) | etapa 270 | linha de base |
+| A-138 | Nenhum agente nesta configuração consegue verificar deploy, cabeçalhos ou logs de runtime | Baixa | etapas 270/280 (tentativa pela Vercel) | aberto — depende de credencial do dono |
+| A-139 | "Enviar pesquisa" manda um id fixo ("nps") em vez da pesquisa cadastrada | Média | recuperação de trabalho parcial em `/call-library` | aberto |
+| A-140 | O segredo HMAC do webhook de entrada só existia no banco: nenhuma tela cadastrava, e a edge recusa tudo com 401 sem ele | Alta | varredura de tabelas sem tela | aberto |
+| A-141 | O log de auditoria da redação de dados sensíveis era escrito pela edge e não tinha nenhum leitor | Média | varredura de tabelas sem tela | aberto |
+| A-142 | O histórico de versões dos artigos da base de conhecimento era gravado pelo banco e não tinha nenhuma tela | Média | varredura de tabelas sem tela | aberto |
+| A-143 | O retrato diário do pipeline aberto nunca era gravado: a função escrevia em colunas que não existem e escondia a falha | Média | varredura de tabelas sem tela | aberto |
+| A-144 | A lista de não pertinência aceitava remoção sem deixar autor, data nem motivo, e um registro errado não podia ser corrigido | Média | etapa 278 (revisão de ações destrutivas) | aberto |
+
+Contagem desta seção: **11 IDs** (10 defeitos + 1 resultado positivo), de A-134 a A-144, sem lacuna. O total
+do arquivo passa a **154 IDs** (143 anteriores + 11 desta onda).
