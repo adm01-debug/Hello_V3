@@ -197,7 +197,12 @@ function BestTimesTab() {
               {topPatterns.map((p) => (
                 <TableRow key={p.id}>
                   <TableCell className="font-mono text-xs">{p.contact_id.slice(0, 8)}...</TableCell>
-                  <TableCell>{p.best_hour !== null ? `${p.best_hour}h` : '—'}</TableCell>
+                  <TableCell>
+                    {p.best_hour !== null ? `${p.best_hour}h` : '—'}
+                    {p.best_hour !== null && p.timezone ? (
+                      <span className="ml-1 text-xs text-muted-foreground">({p.timezone})</span>
+                    ) : null}
+                  </TableCell>
                   <TableCell>{p.best_day_of_week !== null ? DAY_NAMES[p.best_day_of_week] : '—'}</TableCell>
                   <TableCell>
                     <Badge variant={p.answer_rate > 0.5 ? 'default' : 'outline'}>
