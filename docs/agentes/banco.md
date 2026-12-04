@@ -562,3 +562,27 @@ já tinham trigram e não foram tocados.
 Medido no gate (`supabase/tests/etapa_243_indices_trigram_test.sql`, `postgres:16-alpine`, 50.000 linhas
 por tabela, `analyze` antes): as 3 consultas reais passam de varredura sequencial para o índice GIN e
 devolvem as mesmas linhas. **NÃO VERIFICADO no banco oficial** (inacessível nesta sessão).
+
+
+## Etapa 116 + 248 — melhor horário: fuso da operação e fim do N+1
+
+**Problema (116):** `compute-best-time` calculava hora e dia com `d.getHours()`/`d.getDay()`, que no Deno é UTC — no Brasil toda recomendação saía 3 h adiantada, e `OutboundCompliance.tsx:200` exibia `${p.best_hour}h` como se fosse hora local.
+
+**Problema (248):** o mesmo trecho buscava `.limit(200)` contatos e fazia uma consulta de 500 linhas em `call_sessions` **por contato** — até 200 idas ao banco por execução, agrupadas no TypeScript.
+
+**Solução aplicada (as duas juntas, como o plano pede):**
+
+1. `supabase/migrations/20261204071000_rpc_padroes_chamada.sql` — RPC `call_patterns_by_contact(contact_ids uuid[], per_contact int, timezone text)` que, em **uma** consulta, recorta o histórico por contato (`row_number() <= per_contact`), converte com `AT TIME ZONE` e devolve contagem por `contact_id × hora × dia`, mais `last_attempt_at`, `last_answered_at` e a média de duração das atendidas. `SECURITY DEFINER` + `SET search_path = public`, `EXECUTE` só para `service_role` (`REVOKE … FROM PUBLIC, anon, authenticated`) — o Supabase concede `EXECUTE` a `anon` por privilégio padrão, então o revoke é explícito.
+2. `supabase/migrations/20261204070000_fuso_melhor_horario.sql` — coluna `contact_engagement_patterns.timezone` (fuso IANA usado no cálculo). Nos registros antigos fica `NULL`: os números gravados estão 3 h errados, e a ausência do fuso marca o dado como desatualizado em vez de exibir hora errada.
+3. `supabase/functions/compute-best-time/index.ts` — 3 consultas fixas por execução (contatos, RPC, upsert) em vez de 2 + N; o fuso vem de `OPERATION_TIME_ZONE` (padrão `America/Sao_Paulo`) e é gravado no registro.
+4. `supabase/functions/_shared/call-patterns.ts` — `patternFromRows` monta o registro a partir das linhas da RPC; `aggregateContact` (versão em memória, com `Intl.DateTimeFormat` e `timeZone` explícito) continua existindo como referência testada e é comparada com a RPC no gate.
+5. `src/pages/OutboundCompliance.tsx` — coluna passou a se chamar **“Melhor Hora (BRT)”**, com dica do fuso: a tela não adivinha mais.
+
+**Regra de negócio preservada:** atendida = `duration_seconds > 5` e `status <> 'failed'`; melhor hora/dia = maior taxa com **pelo menos 2 tentativas**, empate fica com a primeira chave numérica (mesmo contrato do código anterior).
+
+**Evidências:**
+- Gate `supabase/tests/etapa_248_padroes_melhor_horario_test.sql` em Postgres 16 descartável: **11/11 ok** — 14 h BRT (17 h UTC) vira hora 14; 23h30 BRT de segunda continua na segunda (0) e não escorrega para terça; 0 s e `no_answer` não contam como atendidas; uma chamada resolve dois contatos; `per_contact` limita o histórico; média só das atendidas; RPC não exposta a `anon`/`authenticated`; coluna `timezone` criada.
+- `deno test -A supabase/functions/_shared/call-patterns_test.ts`: **12 passed / 0 failed** (inclui dia 23h30 virando o dia anterior, meia-noite como hora 0 e a paridade registro-em-memória × registro-da-RPC).
+- `deno check` na edge: ok; `npx tsc --noEmit` e `npx eslint` nos arquivos tocados: sem erro.
+- `deno test -A supabase/functions/` completo: 553 passed, 8 failed — as 8 falhas são pré-existentes na `main` (`check-dnc`, `check-calling-hours`, `check-queue-metrics` tentam `fetch` e o sandbox bloqueia a porta 9).
+- **NÃO VERIFICADO:** aplicação das migrations em produção e recálculo dos padrões reais — o banco oficial continua inacessível nesta sessão (`password authentication failed` nas credenciais). Após aplicar, rodar `compute-best-time` uma vez (ou pelo botão “Recalcular” da tela) regrava todos os padrões com o fuso correto.
