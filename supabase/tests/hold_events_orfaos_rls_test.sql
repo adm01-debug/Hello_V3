@@ -1,32 +1,95 @@
--- Gate da etapa 068: hold_events nao aceita mais evento sem chamada, e a rotina
--- de marcacao e idempotente e exige papel.
+-- Gate da etapa 068 -- prova que hold_events nao aceita mais evento sem chamada (a guarda
+-- passou do codigo para o banco), que a rotina de contagem responde e que a de marcacao e
+-- idempotente e so fecha evento aberto. Transacao revertida.
+
 \set ON_ERROR_STOP on
 
 begin;
 
-select plan(5);
+-- 1. A constraint existe e exige call_session_id.
+do $$
+declare
+  v_def text;
+begin
+  select pg_get_constraintdef(c.oid) into v_def
+    from pg_constraint c
+   where c.conrelid = 'public.hold_events'::regclass
+     and c.conname = 'hold_events_exige_chamada'
+     and c.contype = 'c';
 
--- 1. CHECK existe na tabela
-select has_check('public', 'hold_events', 'hold_events_exige_chamada',
-  'guarda contra evento de espera sem chamada');
+  if v_def is null then
+    raise exception 'FALHA 1: constraint hold_events_exige_chamada ausente';
+  end if;
+  if v_def not like '%call_session_id IS NOT NULL%' then
+    raise exception 'FALHA 1: definicao inesperada: %', v_def;
+  end if;
 
--- 2. a rotina de contagem responde
-select has_function('public', 'hold_events_orfaos', 'conta orfaos');
+  raise notice 'OK 1: %', v_def;
+end $$;
 
--- 3. a rotina de marcacao existe
-select has_function('public', 'hold_events_marcar_orfaos', ARRAY['boolean'], 'marca orfaos');
+-- 2. Insert sem chamada e recusado pelo CHECK (e nao por outra coisa).
+do $$
+declare
+  v_codigo text;
+begin
+  begin
+    insert into public.hold_events (call_session_id, agent_name, started_at)
+    values (null, 'gate-068', now());
+    raise exception 'FALHA 2: insert sem call_session_id foi aceito';
+  exception when check_violation then
+    v_codigo := sqlstate;
+  end;
 
--- 4. sem orfaos, o dry-run devolve 0
-select is(public.hold_events_marcar_orfaos(true), 0, 'sem orfaos, dry-run devolve 0');
+  if v_codigo is distinct from '23514' then
+    raise exception 'FALHA 2: esperava 23514 (check_violation), veio %', coalesce(v_codigo, 'nada');
+  end if;
 
--- 5. insert sem chamada e recusado pelo CHECK
-select throws_ok(
-  $$insert into public.hold_events (call_session_id, agent_name, started_at)
-    values (null, 'teste', now())$$,
-  '23514',
-  null,
-  'insert sem call_session_id e recusado'
-);
+  raise notice 'OK 2: insert sem chamada recusado com 23514';
+end $$;
 
-select * from finish();
+-- 3. As duas rotinas existem e a contagem devolve os tres numeros.
+do $$
+declare
+  v_sem_sessao bigint;
+  v_sem_fim bigint;
+  v_ambos bigint;
+begin
+  if to_regprocedure('public.hold_events_orfaos()') is null then
+    raise exception 'FALHA 3: public.hold_events_orfaos() ausente';
+  end if;
+  if to_regprocedure('public.hold_events_marcar_orfaos(boolean)') is null then
+    raise exception 'FALHA 3: public.hold_events_marcar_orfaos(boolean) ausente';
+  end if;
+
+  select sem_sessao, sem_fim, sem_sessao_e_fim
+    into v_sem_sessao, v_sem_fim, v_ambos
+    from public.hold_events_orfaos();
+
+  raise notice 'OK 3: contagem sem_sessao=% sem_fim=% ambos=%', v_sem_sessao, v_sem_fim, v_ambos;
+end $$;
+
+-- 4. A marcacao e idempotente: sem evento aberto devolve 0 nas duas chamadas.
+do $$
+declare
+  v_abertos integer;
+  v_dry integer;
+  v_real integer;
+  v_depois integer;
+begin
+  select count(*) into v_abertos from public.hold_events where ended_at is null;
+  if v_abertos > 0 then
+    raise exception 'FALHA 4: ha % evento(s) aberto(s) em producao; a marcacao os alteraria dentro deste teste. Decida pela rotina antes de rodar o gate.', v_abertos;
+  end if;
+
+  v_dry := public.hold_events_marcar_orfaos(true);
+  v_real := public.hold_events_marcar_orfaos(false);
+  select count(*) into v_depois from public.hold_events where ended_at is null;
+
+  if v_dry <> 0 or v_real <> 0 or v_depois <> 0 then
+    raise exception 'FALHA 4: sem orfao esperava 0/0/0, veio %/%/%', v_dry, v_real, v_depois;
+  end if;
+
+  raise notice 'OK 4: sem orfao, marcacao devolve 0 e nao altera nada';
+end $$;
+
 rollback;
