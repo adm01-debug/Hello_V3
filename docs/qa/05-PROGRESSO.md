@@ -154,7 +154,7 @@
 - [ ] **105** — Alinhar o freio do discador à meta de abandono configurada — onda 3 — Alta — Banco 🔒
 - [x] **106** — Limitar a nota da IA ao máximo do critério no scorecard — onda 3 — Alta — Edge Function
 - [ ] **107** — Uma fórmula só para o score do scorecard — onda 3 — Alta — Edge Function 🔒
-- [ ] **108** — Um scorecard automático não deve nascer "enviado" — onda 3 — Alta — Edge Function 🔒
+- [x] **108** — Um scorecard automático não deve nascer "enviado" — onda 3 — Alta — Edge Function 🔒
 - [x] **109** — Escolher a política de SLA mais específica, não a primeira — onda 3 — Alta — Edge Function
 - [x] **110** — Enviar `version` nos updates e tirar o lock otimista da inércia — onda 3 — Alta — Hooks
 - [x] **111** — Fazer o SLA respeitar o horário comercial — onda 3 — Alta — Edge Function
