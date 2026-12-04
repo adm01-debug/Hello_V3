@@ -16,7 +16,7 @@
  *   node scripts/inventario/gerar-catalogo-edges.mjs --check   exit 1 se o arquivo commitado esta desatualizado
  * Saida deterministica (sem data): o mesmo codigo gera o mesmo arquivo.
  */
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,14 +27,50 @@ const SAIDA = 'docs/edge-functions/README.md';
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/**
+ * Arquivos de `paths` que casam com `pattern`, por caminho relativo a RAIZ.
+ * Usa o `rg` do sistema, que e o caminho rapido neste repo; quando o binario
+ * nao existe (runner do CI sem ripgrep), faz a mesma busca em Node — sem isso
+ * o guard do catalogo (etapa 287) derrubava o job inteiro com
+ * "ripgrep falhou (exit desconhecido)" em vez de verificar alguma coisa.
+ */
 function rg(pattern, paths) {
+  const regex = new RegExp(pattern);
+  try {
+    execFileSync('rg', ['--version'], { stdio: 'ignore' });
+  } catch {
+    return rgEmNode(regex, paths);
+  }
   try {
     return execFileSync('rg', ['-l', '--no-messages', pattern, ...paths.map((p) => join(RAIZ, p))], { encoding: 'utf8' })
       .split('\n').filter(Boolean).map((f) => f.slice(RAIZ.length));
   } catch (erro) {
     if (erro?.status === 1) return [];
-    throw new Error(`ripgrep falhou (exit ${erro?.status ?? 'desconhecido'})`, { cause: erro });
+    return rgEmNode(regex, paths);
   }
+}
+
+function rgEmNode(regex, paths) {
+  const achados = [];
+  const visitar = (abs) => {
+    let entrada;
+    try {
+      entrada = statSync(abs);
+    } catch {
+      return;
+    }
+    if (entrada.isDirectory()) {
+      for (const nome of readdirSync(abs)) {
+        if (nome === 'node_modules' || nome === '.git') continue;
+        visitar(join(abs, nome));
+      }
+      return;
+    }
+    const rel = abs.slice(RAIZ.length);
+    if (regex.test(readFileSync(abs, 'utf8'))) achados.push(rel);
+  };
+  for (const p of paths) visitar(join(RAIZ, p));
+  return achados;
 }
 
 /** Primeira linha de comentario do arquivo, limpa; null quando nao ha. */
