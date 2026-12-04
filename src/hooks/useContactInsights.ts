@@ -1,7 +1,19 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useContacts, Contact, ContactInteraction } from '@/hooks/useContacts';
+import { useContacts, Contact } from '@/hooks/useContacts';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
+
+/** Janela padrao dos agregados de interacao (mesma dos 90 dias do plano). */
+const INTERACTION_METRICS_WINDOW_DAYS = 90;
+
+interface InteractionMetrics {
+  total: number;
+  distinct_contacts: number;
+  window_days: number;
+  por_tipo: Record<string, number>;
+  por_dia: Array<{ date: string; count: number }>;
+  sentimento: Record<string, number>;
+}
 
 interface PersonalityProfile {
   personality_traits: string[];
@@ -49,26 +61,30 @@ const COLORS = {
 
 export function useContactInsights() {
   const { contacts, isLoading: loadingContacts, fetchContacts } = useContacts();
-  const [allInteractions, setAllInteractions] = useState<ContactInteraction[]>([]);
+  const [interactionMetrics, setInteractionMetrics] = useState<InteractionMetrics | null>(null);
   const [loadingInteractions, setLoadingInteractions] = useState(true);
 
   useEffect(() => {
-    const fetchAllInteractions = async () => {
+    // Etapa 239: antes era `select('*')` em `contact_interactions` sem limite
+    // nem janela — o painel ficava mais lento a cada mes e, passando do teto
+    // do PostgREST, mostrava numero truncado como se fosse completo.
+    // Agora o banco devolve so os agregados da janela (`get_contact_interaction_metrics`).
+    const fetchInteractionMetrics = async () => {
       setLoadingInteractions(true);
       try {
-        const { data, error } = await supabase
-          .from('contact_interactions')
-          .select('*')
-          .order('created_at', { ascending: false });
+        const { data, error } = await supabase.rpc('get_contact_interaction_metrics', {
+          p_days: INTERACTION_METRICS_WINDOW_DAYS,
+        });
         if (error) throw error;
-        setAllInteractions((data || []) as ContactInteraction[]);
+        setInteractionMetrics((data ?? null) as unknown as InteractionMetrics | null);
       } catch (err) {
-        logger.error('Error fetching interactions:', err);
+        logger.error('Error fetching interaction metrics:', err);
+        setInteractionMetrics(null);
       } finally {
         setLoadingInteractions(false);
       }
     };
-    fetchAllInteractions();
+    fetchInteractionMetrics();
   }, []);
 
   const metrics: DashboardMetrics = useMemo(() => {
@@ -103,17 +119,10 @@ export function useContactInsights() {
     const sortByCount = (counts: Record<string, number>) =>
       Object.entries(counts).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 5);
 
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-    const interactionsByDay: Record<string, number> = {};
-    allInteractions.forEach(i => {
-      const date = new Date(i.created_at);
-      if (date >= thirtyDaysAgo) {
-        const key = date.toISOString().split('T')[0];
-        interactionsByDay[key] = (interactionsByDay[key] || 0) + 1;
-      }
-    });
-    const interactionsTrend = Object.entries(interactionsByDay).map(([date, count]) => ({ date, count })).sort((a, b) => a.date.localeCompare(b.date));
+    const interactionsTrend = (interactionMetrics?.por_dia ?? [])
+      .map((d) => ({ date: d.date, count: Number(d.count) }))
+      .slice(-30);
+    const totalInteractions = Number(interactionMetrics?.total ?? 0);
 
     const vipContacts = contactsWithProfile.filter(c => {
       const p = c.personality_insights as unknown as PersonalityProfile;
@@ -128,8 +137,8 @@ export function useContactInsights() {
     return {
       totalContacts: contacts.length,
       contactsWithProfile: contactsWithProfile.length,
-      totalInteractions: allInteractions.length,
-      avgInteractionsPerContact: contacts.length > 0 ? Math.round((allInteractions.length / contacts.length) * 10) / 10 : 0,
+      totalInteractions,
+      avgInteractionsPerContact: contacts.length > 0 ? Math.round((totalInteractions / contacts.length) * 10) / 10 : 0,
       sentimentDistribution: [
         { name: 'Positivo', value: sentimentCounts.positivo + sentimentCounts.melhorando, color: COLORS.positive },
         { name: 'Neutro', value: sentimentCounts.neutro, color: COLORS.neutral },
@@ -154,7 +163,7 @@ export function useContactInsights() {
       vipContacts: vipContacts.slice(0, 5),
       atRiskContacts: atRiskContacts.slice(0, 5),
     };
-  }, [contacts, allInteractions]);
+  }, [contacts, interactionMetrics]);
 
   const isLoading = loadingContacts || loadingInteractions;
   const profileCoverage = metrics.totalContacts > 0 ? Math.round((metrics.contactsWithProfile / metrics.totalContacts) * 100) : 0;
