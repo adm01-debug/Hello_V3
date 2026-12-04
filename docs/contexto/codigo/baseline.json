@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7e32a2c744170dfe5079dfecb5d75a32793909f3",
+  "commit": "1cea0a9a21538547c89e703b75b164daff5fa2e7",
   "branch": "main",
-  "data_commit": "2026-12-04T17:13:29-03:00",
+  "data_commit": "2026-12-04T18:10:40-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "1cea0a9",
+    "data": "2026-12-04",
+    "assunto": "fix(banco): restringe a authenticated as 6 policies que anon ainda avalia"
+   },
    {
     "sha": "7e32a2c",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "62eb682",
     "data": "2026-12-03",
     "assunto": "feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)"
-   },
-   {
-    "sha": "dcac66e",
-    "data": "2026-12-03",
-    "assunto": "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)"
    }
   ],
-  "arquivos_mudados_7d": 544,
+  "arquivos_mudados_7d": 545,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 288
+    "mudancas": 287
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 206
+    "mudancas": 205
    },
    {
     "pasta": "src/lib/__tests__",
@@ -164,12 +164,12 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/components/compliance",
-    "mudancas": 36
-   },
-   {
     "pasta": "src/pages/admin",
     "mudancas": 35
+   },
+   {
+    "pasta": "src/components/compliance",
+    "mudancas": 34
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 206
+    "mudancas": 205
    },
    {
     "arquivo": "package-lock.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 278
    },
    {
     "autor": "dependabot[bot]",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "Joaquim Ataides",
-    "commits": 1
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 1929,
+  "arquivos_total": 1930,
   "arquivos_codigo": 1402,
   "linhas_codigo": 186887,
   "rotas": 108,
@@ -326,7 +326,7 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 173,
-  "migrations": 301,
+  "migrations": 302,
   "cron_jobs": 17,
   "testes": 494,
   "workflows": 6,

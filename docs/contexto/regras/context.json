@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7e32a2c744170dfe5079dfecb5d75a32793909f3",
+  "sha": "1cea0a9a21538547c89e703b75b164daff5fa2e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 20:16 UTC",
-  "files_total": 1975,
-  "code_files": 1762,
-  "code_lines": 216339
+  "generated_at": "2026-12-04 21:13 UTC",
+  "files_total": 1976,
+  "code_files": 1763,
+  "code_lines": 216376
  },
  "version": "1.3.2",
- "facts_hash": "a972b05dd6ef9af8",
+ "facts_hash": "2f1c5bfd740859c7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 697,
    ".ts": 667,
-   ".sql": 359,
+   ".sql": 360,
    ".mjs": 32,
    ".py": 5,
    ".js": 2
@@ -26996,6 +26996,7 @@
    "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
    "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
    "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
+   "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -36053,8 +36054,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 301,
-   "lines": 21931,
+   "files": 302,
+   "lines": 21968,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -127142,6 +127143,10 @@
    "path": "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
    "lines": 49
   },
+  "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql": {
+   "path": "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql",
+   "lines": 37
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -127754,10 +127759,19 @@
   }
  },
  "git": {
-  "sha": "7e32a2c744170dfe5079dfecb5d75a32793909f3",
+  "sha": "1cea0a9a21538547c89e703b75b164daff5fa2e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "1cea0a9",
+    "date": "2026-12-04",
+    "author": "Joaquim Ataides",
+    "subject": "fix(banco): restringe a authenticated as 6 policies que anon ainda avalia",
+    "files": [
+     "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql"
+    ]
+   },
    {
     "sha": "7e32a2c",
     "date": "2026-12-04",
@@ -128259,32 +128273,12 @@
     "files": [
      "scripts/ci/check-env-example.mjs"
     ]
-   },
-   {
-    "sha": "248f500",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/check-locale-format.mjs",
-     "scripts/ci/check-verify-jwt.mjs",
-     "scripts/inventario/gerar-catalogo-edges.mjs",
-     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
-     "src/components/ui/chart.tsx",
-     "src/pages/RateLimitDashboard.tsx",
-     "src/pages/admin/database-health/BloatCard.tsx",
-     "src/pages/admin/database-health/SlowQueriesCard.tsx",
-     "src/pages/admin/database-health/TopTablesCard.tsx",
-     "supabase/config.toml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    23
+    22
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -128331,14 +128325,6 @@
     2
    ],
    [
-    "docs/edge-functions/README.md",
-    2
-   ],
-   [
-    "scripts/inventario/gerar-catalogo-edges.mjs",
-    2
-   ],
-   [
     "scripts/bundle-budget.json",
     2
    ],
@@ -128351,16 +128337,24 @@
     2
    ],
    [
-    "src/components/admin/webhook-health/EndpointsToolbar.tsx",
-    2
+    "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql",
+    1
    ],
    [
-    "src/components/ui/chart.tsx",
-    2
+    "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
+    1
    ],
    [
-    "src/pages/RateLimitDashboard.tsx",
-    2
+    "src/hooks/useBestTimeToContact.ts",
+    1
+   ],
+   [
+    "src/pages/OutboundCompliance.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/business-hours.ts",
+    1
    ]
   ]
  }

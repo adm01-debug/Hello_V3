@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): restringe a authenticated as 6 policies que anon ainda avalia",
    "fix(banco): etapa 241 derruba o indice de created_at criado por drift",
    "fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)",
    "fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)",
-   "feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)",
-   "docs(qa): etapa 006 medida e fechada (token de cron ja exigido) (#566)"
+   "feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)"
   ]
  },
  "pr_template": null,
