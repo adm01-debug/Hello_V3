@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: latest
 
@@ -95,13 +95,21 @@ jobs:
       # retry em um DENO_DIR proprio (o cache global do runner tem uma copia
       # divergente do esm.sh); os dois passos seguintes rodam com --cached-only
       # sobre esse mesmo DENO_DIR, entao o CDN nao derruba mais o CI.
+      #
+      # A instalacao vem da action oficial fixada por SHA (denoland/setup-deno),
+      # no lugar de curl -fsSL https://deno.land/install.sh | sh — script remoto
+      # nao fixado executado a cada run num job que carrega o ambiente `e2e`
+      # (etapa 289 / A-122). O DENO_DIR proprio segue no env de cada passo.
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.9.8
+
       - name: Edge Function Warm-up (Deno)
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           shopt -s nullglob
           # Todos os .ts de supabase/functions/, inclusive __tests__ e *.test.ts:
           # os testes importam deno.land/std por caminho proprio, entao aquecer
@@ -144,9 +152,6 @@ jobs:
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           # --no-lock pelo mesmo motivo do warm-up: o lock versionado congelou
           # o hash de um .mjs do esm.sh que o CDN ja recompilou.
           deno test -A --cached-only --no-lock supabase/functions/
@@ -158,9 +163,6 @@ jobs:
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           shopt -s nullglob
           : > /tmp/files.txt
           for f in supabase/functions/*/index.ts supabase/functions/_shared/*.ts; do
@@ -193,7 +195,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: latest
       - name: Audit dependencies
