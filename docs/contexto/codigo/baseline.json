@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f7be58831dc1211a9a9351114a35d2ad1b51c7ab",
+  "commit": "c0131039b78d367852048cf7ba4fcbe7e7c6fb86",
   "branch": "main",
-  "data_commit": "2026-12-04T13:24:16-03:00",
+  "data_commit": "2026-12-04T13:28:30-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c013103",
+    "data": "2026-12-04",
+    "assunto": "fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)"
+   },
    {
     "sha": "f7be588",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "0e48c24",
     "data": "2026-12-03",
     "assunto": "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)"
-   },
-   {
-    "sha": "0794bed",
-    "data": "2026-12-03",
-    "assunto": "chore: guard dos timestamps de migration (etapa 289) (#503)"
    }
   ],
-  "arquivos_mudados_7d": 535,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 290
+    "mudancas": 289
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dialer",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "src/components/executive",
@@ -234,14 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/hooks/usePredictiveDialer.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 9
    },
@@ -254,6 +246,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/useContacts.ts",
     "mudancas": 8
    },
@@ -262,11 +258,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/hooks/usePredictiveDialer.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/Contacts.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/auto-scorecard/index.ts",
     "mudancas": 7
    },
    {
@@ -286,15 +290,11 @@
     "mudancas": 6
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/calls/ActiveCallBar.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useCadences.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1923,
+  "arquivos_total": 1925,
   "arquivos_codigo": 1401,
-  "linhas_codigo": 186813,
+  "linhas_codigo": 186816,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 173,
-  "migrations": 298,
+  "migrations": 299,
   "cron_jobs": 17,
-  "testes": 492,
+  "testes": 493,
   "workflows": 6,
   "scripts": 39,
   "docs_md": 130
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 232,
-   "linhas": 25666
+   "linhas": 25669
   },
   "tailwind.config.ts": {
    "arquivos": 1,

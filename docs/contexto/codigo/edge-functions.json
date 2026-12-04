@@ -310,7 +310,7 @@
    "nome": "auto-scorecard",
    "entrada": "supabase/functions/auto-scorecard/index.ts",
    "arquivos": 1,
-   "linhas": 225,
+   "linhas": 228,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f7be58831dc1211a9a9351114a35d2ad1b51c7ab",
+  "sha": "c0131039b78d367852048cf7ba4fcbe7e7c6fb86",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 16:26 UTC",
-  "files_total": 1969,
-  "code_files": 1756,
-  "code_lines": 216072
+  "generated_at": "2026-12-04 16:30 UTC",
+  "files_total": 1971,
+  "code_files": 1758,
+  "code_lines": 216143
  },
  "version": "1.3.2",
- "facts_hash": "9b8f13e5f2df68fe",
+ "facts_hash": "6e12e385002564ef",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 697,
    ".ts": 666,
-   ".sql": 354,
+   ".sql": 356,
    ".mjs": 32,
    ".py": 5,
    ".js": 2
@@ -26986,9 +26986,11 @@
    "supabase/migrations/20261204280000_drop_redundant_indexes.sql",
    "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
    "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
+   "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
+   "supabase/tests/call_scorecards_status_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
    "supabase/tests/calling_hours_fail_closed_rls_test.sql",
    "supabase/tests/claim_next_dialer_contact_rls_test.sql",
@@ -35809,7 +35811,7 @@
   {
    "module": "supabase/functions",
    "files": 232,
-   "lines": 25666,
+   "lines": 25669,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36039,8 +36041,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 298,
-   "lines": 21807,
+   "files": 299,
+   "lines": 21842,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36131,8 +36133,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 54,
-   "lines": 7241,
+   "files": 55,
+   "lines": 7274,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36142,6 +36144,7 @@
     "supabase/tests/add_missing_fks_rls_test.sql",
     "supabase/tests/agents_status_vocabulario_rls_test.sql",
     "supabase/tests/cadence_tick_rls_test.sql",
+    "supabase/tests/call_scorecards_status_rls_test.sql",
     "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
     "supabase/tests/calling_hours_fail_closed_rls_test.sql",
     "supabase/tests/claim_next_dialer_contact_rls_test.sql",
@@ -57295,7 +57298,7 @@
    {
     "file": "supabase/functions/auto-scorecard/index.ts",
     "field": "status",
-    "value": "submitted",
+    "value": "draft",
     "kind": "escreve"
    },
    {
@@ -84354,6 +84357,7 @@
       "escreve:src/hooks/useKnowledgeBase.ts",
       "escreve:src/hooks/useScorecards.ts",
       "escreve:src/pages/Knowledge.tsx",
+      "escreve:supabase/functions/auto-scorecard/index.ts",
       "escreve:supabase/functions/score-call/index.ts"
      ],
      "published": [
@@ -84446,8 +84450,7 @@
       "escreve:src/pages/VideoConference.tsx"
      ],
      "submitted": [
-      "compara:src/pages/Scorecards.tsx",
-      "escreve:supabase/functions/auto-scorecard/index.ts"
+      "compara:src/pages/Scorecards.tsx"
      ],
      "loading": [
       "compara:src/pages/VerifyEmail.tsx"
@@ -90996,8 +90999,7 @@
     "kind": "status",
     "msg": "valor `submitted` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/pages/Scorecards.tsx",
-     "escreve:supabase/functions/auto-scorecard/index.ts"
+     "compara:src/pages/Scorecards.tsx"
     ]
    },
    {
@@ -119483,7 +119485,7 @@
   },
   "supabase/functions/auto-scorecard/index.ts": {
    "path": "supabase/functions/auto-scorecard/index.ts",
-   "lines": 225,
+   "lines": 228,
    "exports": [
     "const handler"
    ],
@@ -119600,7 +119602,7 @@
     },
     {
      "field": "status",
-     "value": "submitted",
+     "value": "draft",
      "kind": "escreve"
     },
     {
@@ -127083,6 +127085,10 @@
    "lines": 72,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204310000_call_scorecards_status_check.sql": {
+   "path": "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
+   "lines": 35
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -127107,6 +127113,11 @@
     "values (v_cad_tipo, v_contato, 'Gate 085 Agente', 'active', now() - interval '8 years')",
     "values (v_cad_zero, v_contato, 'Gate 085 Agente', 'active', now() - interval '7 years')"
    ]
+  },
+  "supabase/tests/call_scorecards_status_rls_test.sql": {
+   "path": "supabase/tests/call_scorecards_status_rls_test.sql",
+   "lines": 33,
+   "is_test": true
   },
   "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql": {
    "path": "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
@@ -127685,10 +127696,23 @@
   }
  },
  "git": {
-  "sha": "f7be58831dc1211a9a9351114a35d2ad1b51c7ab",
+  "sha": "c0131039b78d367852048cf7ba4fcbe7e7c6fb86",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c013103",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)",
+    "files": [
+     "deno.lock",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/auto-scorecard/index.ts",
+     "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
+     "supabase/tests/call_scorecards_status_rls_test.sql"
+    ]
+   },
    {
     "sha": "f7be588",
     "date": "2026-12-04",
@@ -128186,21 +128210,12 @@
     "author": "adm01-debug",
     "subject": "ci: warm-up do Deno em um unico deno cache e com o erro visivel (#489)",
     "files": []
-   },
-   {
-    "sha": "4bd41d9",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "infra: supabase/setup-cli pinado por SHA em vez da tag movel v1 (#486)",
-    "files": [
-     ".github/workflows/deploy-edge-functions.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    21
    ],
    [
     "bun.lock",
@@ -128209,6 +128224,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    "deno.lock",
+    2
    ],
    [
     "docs/agentes/banco.md",
@@ -128272,10 +128291,6 @@
    ],
    [
     "src/pages/RateLimitDashboard.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/database-health/BloatCard.tsx",
     2
    ]
   ]
