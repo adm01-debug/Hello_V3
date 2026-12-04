@@ -37,11 +37,14 @@ ALTER TABLE public.bitrix_users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.bitrix_departments ENABLE ROW LEVEL SECURITY;
 
 -- Políticas de acesso para admin
+DROP POLICY IF EXISTS "Admins can manage system settings" ON public.system_settings;
 CREATE POLICY "Admins can manage system settings" ON public.system_settings
     FOR ALL USING (EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin'));
 
+DROP POLICY IF EXISTS "Admins can manage bitrix users" ON public.bitrix_users;
 CREATE POLICY "Admins can manage bitrix users" ON public.bitrix_users
     FOR ALL USING (EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin'));
 
+DROP POLICY IF EXISTS "Admins can manage bitrix departments" ON public.bitrix_departments;
 CREATE POLICY "Admins can manage bitrix departments" ON public.bitrix_departments
     FOR ALL USING (EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin'));

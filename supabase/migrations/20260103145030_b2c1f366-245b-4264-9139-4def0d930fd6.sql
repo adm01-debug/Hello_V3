@@ -4,7 +4,7 @@
 -- =============================================
 
 -- 1. Lista DNC Global
-CREATE TABLE public.dnc_list (
+CREATE TABLE IF NOT EXISTS public.dnc_list (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   phone TEXT NOT NULL,
   phone_normalized TEXT NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE public.dnc_list (
 );
 
 -- 2. Logs de Importação DNC
-CREATE TABLE public.dnc_import_logs (
+CREATE TABLE IF NOT EXISTS public.dnc_import_logs (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   file_name TEXT NOT NULL,
   total_records INTEGER NOT NULL DEFAULT 0,
@@ -36,7 +36,7 @@ CREATE TABLE public.dnc_import_logs (
 );
 
 -- 3. Configuração de Horários de Discagem por Região
-CREATE TABLE public.calling_hours_config (
+CREATE TABLE IF NOT EXISTS public.calling_hours_config (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   region_code TEXT NOT NULL,
   region_name TEXT NOT NULL,
@@ -56,7 +56,7 @@ CREATE TABLE public.calling_hours_config (
 );
 
 -- 4. Feriados Nacionais/Regionais
-CREATE TABLE public.holidays (
+CREATE TABLE IF NOT EXISTS public.holidays (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
   date DATE NOT NULL,
@@ -67,7 +67,7 @@ CREATE TABLE public.holidays (
 );
 
 -- 5. Histórico de Consentimento (LGPD)
-CREATE TABLE public.consent_history (
+CREATE TABLE IF NOT EXISTS public.consent_history (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   contact_id UUID REFERENCES public.contacts(id) ON DELETE CASCADE,
   phone TEXT NOT NULL,
@@ -85,7 +85,7 @@ CREATE TABLE public.consent_history (
 );
 
 -- 6. Configurações de Compliance
-CREATE TABLE public.compliance_settings (
+CREATE TABLE IF NOT EXISTS public.compliance_settings (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   setting_key TEXT NOT NULL UNIQUE,
   setting_value JSONB NOT NULL,
@@ -102,7 +102,8 @@ INSERT INTO public.compliance_settings (setting_key, setting_value, description)
   ('lgpd_consent_required', 'true', 'Exigir consentimento LGPD para marketing'),
   ('max_attempts_per_day', '3', 'Máximo de tentativas por número por dia'),
   ('min_interval_between_calls', '60', 'Intervalo mínimo entre ligações (minutos)'),
-  ('auto_add_complaint_to_dnc', 'true', 'Adicionar automaticamente reclamações à lista DNC');
+  ('auto_add_complaint_to_dnc', 'true', 'Adicionar automaticamente reclamações à lista DNC')
+ON CONFLICT DO NOTHING;
 
 -- Inserir horários padrão Brasil
 INSERT INTO public.calling_hours_config (region_code, region_name, timezone, weekday_start, weekday_end, saturday_start, saturday_end) VALUES
@@ -110,7 +111,8 @@ INSERT INTO public.calling_hours_config (region_code, region_name, timezone, wee
   ('BR-SP', 'São Paulo', 'America/Sao_Paulo', '08:00:00', '21:00:00', '09:00:00', '14:00:00'),
   ('BR-RJ', 'Rio de Janeiro', 'America/Sao_Paulo', '08:00:00', '21:00:00', '09:00:00', '14:00:00'),
   ('BR-AM', 'Amazonas', 'America/Manaus', '08:00:00', '21:00:00', '09:00:00', '14:00:00'),
-  ('BR-AC', 'Acre', 'America/Rio_Branco', '08:00:00', '21:00:00', '09:00:00', '14:00:00');
+  ('BR-AC', 'Acre', 'America/Rio_Branco', '08:00:00', '21:00:00', '09:00:00', '14:00:00')
+ON CONFLICT DO NOTHING;
 
 -- Inserir feriados nacionais 2024/2025
 INSERT INTO public.holidays (name, date, is_national, recurring) VALUES
@@ -125,15 +127,16 @@ INSERT INTO public.holidays (name, date, is_national, recurring) VALUES
   ('Nossa Senhora Aparecida', '2025-10-12', true, true),
   ('Finados', '2025-11-02', true, true),
   ('Proclamação da República', '2025-11-15', true, true),
-  ('Natal', '2025-12-25', true, true);
+  ('Natal', '2025-12-25', true, true)
+ON CONFLICT DO NOTHING;
 
 -- Índices para performance
-CREATE INDEX idx_dnc_phone_normalized ON public.dnc_list(phone_normalized);
-CREATE INDEX idx_dnc_active ON public.dnc_list(is_active) WHERE is_active = true;
-CREATE INDEX idx_consent_contact ON public.consent_history(contact_id);
-CREATE INDEX idx_consent_phone ON public.consent_history(phone);
-CREATE INDEX idx_holidays_date ON public.holidays(date);
-CREATE INDEX idx_calling_hours_region ON public.calling_hours_config(region_code);
+CREATE INDEX IF NOT EXISTS idx_dnc_phone_normalized ON public.dnc_list(phone_normalized);
+CREATE INDEX IF NOT EXISTS idx_dnc_active ON public.dnc_list(is_active) WHERE is_active = true;
+CREATE INDEX IF NOT EXISTS idx_consent_contact ON public.consent_history(contact_id);
+CREATE INDEX IF NOT EXISTS idx_consent_phone ON public.consent_history(phone);
+CREATE INDEX IF NOT EXISTS idx_holidays_date ON public.holidays(date);
+CREATE INDEX IF NOT EXISTS idx_calling_hours_region ON public.calling_hours_config(region_code);
 
 -- Enable RLS
 ALTER TABLE public.dnc_list ENABLE ROW LEVEL SECURITY;
@@ -146,44 +149,68 @@ ALTER TABLE public.compliance_settings ENABLE ROW LEVEL SECURITY;
 -- RLS Policies
 
 -- DNC List: Supervisores podem gerenciar, todos autenticados podem visualizar
+DROP POLICY IF EXISTS "Authenticated can view dnc_list" ON public.dnc_list;
+DROP POLICY IF EXISTS "Authenticated can view dnc_list" ON public.dnc_list;
 CREATE POLICY "Authenticated can view dnc_list" ON public.dnc_list
   FOR SELECT USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Supervisors can manage dnc_list" ON public.dnc_list;
+DROP POLICY IF EXISTS "Supervisors can manage dnc_list" ON public.dnc_list;
 CREATE POLICY "Supervisors can manage dnc_list" ON public.dnc_list
   FOR ALL USING (is_admin_or_supervisor());
 
 -- Import Logs
+DROP POLICY IF EXISTS "Supervisors can view dnc_import_logs" ON public.dnc_import_logs;
+DROP POLICY IF EXISTS "Supervisors can view dnc_import_logs" ON public.dnc_import_logs;
 CREATE POLICY "Supervisors can view dnc_import_logs" ON public.dnc_import_logs
   FOR SELECT USING (is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "Supervisors can insert dnc_import_logs" ON public.dnc_import_logs;
+DROP POLICY IF EXISTS "Supervisors can insert dnc_import_logs" ON public.dnc_import_logs;
 CREATE POLICY "Supervisors can insert dnc_import_logs" ON public.dnc_import_logs
   FOR INSERT WITH CHECK (is_admin_or_supervisor());
 
 -- Calling Hours Config
+DROP POLICY IF EXISTS "Authenticated can view calling_hours_config" ON public.calling_hours_config;
+DROP POLICY IF EXISTS "Authenticated can view calling_hours_config" ON public.calling_hours_config;
 CREATE POLICY "Authenticated can view calling_hours_config" ON public.calling_hours_config
   FOR SELECT USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admins can manage calling_hours_config" ON public.calling_hours_config;
+DROP POLICY IF EXISTS "Admins can manage calling_hours_config" ON public.calling_hours_config;
 CREATE POLICY "Admins can manage calling_hours_config" ON public.calling_hours_config
   FOR ALL USING (is_admin_or_supervisor());
 
 -- Holidays
+DROP POLICY IF EXISTS "Authenticated can view holidays" ON public.holidays;
+DROP POLICY IF EXISTS "Authenticated can view holidays" ON public.holidays;
 CREATE POLICY "Authenticated can view holidays" ON public.holidays
   FOR SELECT USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admins can manage holidays" ON public.holidays;
+DROP POLICY IF EXISTS "Admins can manage holidays" ON public.holidays;
 CREATE POLICY "Admins can manage holidays" ON public.holidays
   FOR ALL USING (is_admin_or_supervisor());
 
 -- Consent History
+DROP POLICY IF EXISTS "Supervisors can view consent_history" ON public.consent_history;
+DROP POLICY IF EXISTS "Supervisors can view consent_history" ON public.consent_history;
 CREATE POLICY "Supervisors can view consent_history" ON public.consent_history
   FOR SELECT USING (is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "Authenticated can insert consent_history" ON public.consent_history;
+DROP POLICY IF EXISTS "Authenticated can insert consent_history" ON public.consent_history;
 CREATE POLICY "Authenticated can insert consent_history" ON public.consent_history
   FOR INSERT WITH CHECK (auth.uid() IS NOT NULL);
 
 -- Compliance Settings
+DROP POLICY IF EXISTS "Authenticated can view compliance_settings" ON public.compliance_settings;
+DROP POLICY IF EXISTS "Authenticated can view compliance_settings" ON public.compliance_settings;
 CREATE POLICY "Authenticated can view compliance_settings" ON public.compliance_settings
   FOR SELECT USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admins can manage compliance_settings" ON public.compliance_settings;
+DROP POLICY IF EXISTS "Admins can manage compliance_settings" ON public.compliance_settings;
 CREATE POLICY "Admins can manage compliance_settings" ON public.compliance_settings
   FOR ALL USING (is_admin_or_supervisor());
 
@@ -336,16 +363,22 @@ END;
 $$;
 
 -- Trigger para atualizar updated_at
+DROP TRIGGER IF EXISTS update_dnc_list_updated_at ON dnc_list;
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='update_dnc_list_updated_at') THEN DROP TRIGGER "update_dnc_list_updated_at" ON dnc_list; END IF; END $$;
 CREATE TRIGGER update_dnc_list_updated_at
   BEFORE UPDATE ON public.dnc_list
   FOR EACH ROW
   EXECUTE FUNCTION public.update_updated_at_column();
 
+DROP TRIGGER IF EXISTS update_calling_hours_updated_at ON calling_hours_config;
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='update_calling_hours_updated_at') THEN DROP TRIGGER "update_calling_hours_updated_at" ON calling_hours_config; END IF; END $$;
 CREATE TRIGGER update_calling_hours_updated_at
   BEFORE UPDATE ON public.calling_hours_config
   FOR EACH ROW
   EXECUTE FUNCTION public.update_updated_at_column();
 
+DROP TRIGGER IF EXISTS update_compliance_settings_updated_at ON compliance_settings;
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='update_compliance_settings_updated_at') THEN DROP TRIGGER "update_compliance_settings_updated_at" ON compliance_settings; END IF; END $$;
 CREATE TRIGGER update_compliance_settings_updated_at
   BEFORE UPDATE ON public.compliance_settings
   FOR EACH ROW

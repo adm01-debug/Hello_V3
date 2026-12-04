@@ -3,6 +3,7 @@
 DROP POLICY IF EXISTS "Authenticated can update call_alerts" ON public.call_alerts;
 DROP POLICY IF EXISTS "Users can update call alerts" ON public.call_alerts;
 
+DROP POLICY IF EXISTS "Admins and supervisors can update call_alerts" ON public.call_alerts;
 CREATE POLICY "Admins and supervisors can update call_alerts"
   ON public.call_alerts
   FOR UPDATE
@@ -11,6 +12,7 @@ CREATE POLICY "Admins and supervisors can update call_alerts"
   WITH CHECK (is_admin_or_supervisor());
 
 -- Agents can only mark their own alerts as read
+DROP POLICY IF EXISTS "Agents can mark own alerts as read" ON public.call_alerts;
 CREATE POLICY "Agents can mark own alerts as read"
   ON public.call_alerts
   FOR UPDATE
@@ -30,6 +32,7 @@ CREATE POLICY "Agents can mark own alerts as read"
 DROP POLICY IF EXISTS "Authenticated can insert goal_violations" ON public.goal_violations;
 DROP POLICY IF EXISTS "Users can insert goal violations" ON public.goal_violations;
 
+DROP POLICY IF EXISTS "Only admins and supervisors can insert goal_violations" ON public.goal_violations;
 CREATE POLICY "Only admins and supervisors can insert goal_violations"
   ON public.goal_violations
   FOR INSERT
@@ -40,6 +43,7 @@ CREATE POLICY "Only admins and supervisors can insert goal_violations"
 DROP POLICY IF EXISTS "Authenticated can view hold_events" ON public.hold_events;
 DROP POLICY IF EXISTS "Users can view hold events" ON public.hold_events;
 
+DROP POLICY IF EXISTS "Admins supervisors and own agent can view hold_events" ON public.hold_events;
 CREATE POLICY "Admins supervisors and own agent can view hold_events"
   ON public.hold_events
   FOR SELECT
@@ -53,6 +57,7 @@ CREATE POLICY "Admins supervisors and own agent can view hold_events"
 DROP POLICY IF EXISTS "Authenticated can insert contact_alerts" ON public.contact_alerts;
 DROP POLICY IF EXISTS "Users can insert contact alerts" ON public.contact_alerts;
 
+DROP POLICY IF EXISTS "Only admins and supervisors can insert contact_alerts" ON public.contact_alerts;
 CREATE POLICY "Only admins and supervisors can insert contact_alerts"
   ON public.contact_alerts
   FOR INSERT
@@ -63,6 +68,7 @@ CREATE POLICY "Only admins and supervisors can insert contact_alerts"
 DROP POLICY IF EXISTS "Authenticated can insert virtual_fax" ON public.virtual_fax;
 DROP POLICY IF EXISTS "Users can create fax" ON public.virtual_fax;
 
+DROP POLICY IF EXISTS "Authenticated users can create own fax records" ON public.virtual_fax;
 CREATE POLICY "Authenticated users can create own fax records"
   ON public.virtual_fax
   FOR INSERT

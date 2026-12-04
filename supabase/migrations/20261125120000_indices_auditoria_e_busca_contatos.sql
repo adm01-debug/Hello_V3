@@ -72,3 +72,17 @@ WHERE idx_scan = 0
 ORDER BY pg_relation_size(indexrelid) DESC;
 
 -- Manutencao: SELECT * FROM index_usage; / SELECT * FROM unused_indexes;
+
+-- ---------------------------------------------------------------------------
+-- Hardening das views de diagnostico.
+-- Estavam em 20261122183000_hardening_revoke_internal_functions.sql, que roda
+-- ANTES deste arquivo: as views ainda nao existiam e o REVOKE abortava o
+-- arquivo inteiro num banco novo. A ordem correta e depois da criacao.
+-- Nenhuma e usada por src/ ou supabase/functions/; seguem para service_role.
+-- ---------------------------------------------------------------------------
+ALTER VIEW public.index_usage SET (security_invoker = true);
+ALTER VIEW public.unused_indexes SET (security_invoker = true);
+ALTER VIEW public.migration_status SET (security_invoker = true);
+REVOKE ALL ON public.index_usage FROM anon, authenticated;
+REVOKE ALL ON public.unused_indexes FROM anon, authenticated;
+REVOKE ALL ON public.migration_status FROM anon, authenticated;

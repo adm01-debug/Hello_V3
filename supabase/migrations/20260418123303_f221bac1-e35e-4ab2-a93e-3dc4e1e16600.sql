@@ -15,6 +15,7 @@ DROP POLICY IF EXISTS "Users can insert own profile with agent role" ON public.u
 -- Admin INSERT policy permanece intocada ("Admins can insert profiles with any role")
 
 -- 3. geo_settings: SELECT explícito para admin/supervisor (evita ambiguidade do ALL policy)
+DROP POLICY IF EXISTS "Admins supervisors view geo_settings" ON public.geo_settings;
 CREATE POLICY "Admins supervisors view geo_settings"
 ON public.geo_settings
 FOR SELECT

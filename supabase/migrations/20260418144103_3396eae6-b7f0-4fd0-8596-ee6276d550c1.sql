@@ -1,5 +1,5 @@
 -- Tabela de métricas de uso por trunk VoIP
-CREATE TABLE public.voip_trunk_usage_metrics (
+CREATE TABLE IF NOT EXISTS public.voip_trunk_usage_metrics (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   trunk_id UUID NOT NULL REFERENCES public.voip_trunks(id) ON DELETE CASCADE,
   agent_id UUID REFERENCES public.agents(id) ON DELETE SET NULL,
@@ -13,13 +13,14 @@ CREATE TABLE public.voip_trunk_usage_metrics (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_trunk_usage_trunk_started ON public.voip_trunk_usage_metrics (trunk_id, started_at DESC);
-CREATE INDEX idx_trunk_usage_agent_started ON public.voip_trunk_usage_metrics (agent_id, started_at DESC);
-CREATE INDEX idx_trunk_usage_failover ON public.voip_trunk_usage_metrics (was_failover, started_at DESC) WHERE was_failover = true;
+CREATE INDEX IF NOT EXISTS idx_trunk_usage_trunk_started ON public.voip_trunk_usage_metrics (trunk_id, started_at DESC);
+CREATE INDEX IF NOT EXISTS idx_trunk_usage_agent_started ON public.voip_trunk_usage_metrics (agent_id, started_at DESC);
+CREATE INDEX IF NOT EXISTS idx_trunk_usage_failover ON public.voip_trunk_usage_metrics (was_failover, started_at DESC) WHERE was_failover = true;
 
 ALTER TABLE public.voip_trunk_usage_metrics ENABLE ROW LEVEL SECURITY;
 
 -- Admins e supervisores podem ver tudo
+DROP POLICY IF EXISTS "Admins/supervisors can view all usage metrics" ON public.voip_trunk_usage_metrics;
 CREATE POLICY "Admins/supervisors can view all usage metrics"
 ON public.voip_trunk_usage_metrics
 FOR SELECT
@@ -27,6 +28,7 @@ TO authenticated
 USING (public.is_admin_or_supervisor());
 
 -- Agentes podem ver suas próprias métricas
+DROP POLICY IF EXISTS "Agents can view their own usage metrics" ON public.voip_trunk_usage_metrics;
 CREATE POLICY "Agents can view their own usage metrics"
 ON public.voip_trunk_usage_metrics
 FOR SELECT
@@ -34,6 +36,7 @@ TO authenticated
 USING (agent_id = public.get_user_agent_id());
 
 -- INSERT via função SECURITY DEFINER (não permitir INSERT direto)
+DROP POLICY IF EXISTS "No direct insert on usage metrics" ON public.voip_trunk_usage_metrics;
 CREATE POLICY "No direct insert on usage metrics"
 ON public.voip_trunk_usage_metrics
 FOR INSERT

@@ -28,17 +28,23 @@ CREATE INDEX IF NOT EXISTS idx_voip_trunks_provider ON public.voip_trunks(provid
 
 ALTER TABLE public.voip_trunks ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "voip_trunks_admin_select" ON public.voip_trunks;
 CREATE POLICY "voip_trunks_admin_select" ON public.voip_trunks FOR SELECT TO authenticated
   USING (public.is_admin_user(auth.uid()));
+DROP POLICY IF EXISTS "voip_trunks_admin_insert" ON public.voip_trunks;
 CREATE POLICY "voip_trunks_admin_insert" ON public.voip_trunks FOR INSERT TO authenticated
   WITH CHECK (public.is_admin_user(auth.uid()));
+DROP POLICY IF EXISTS "voip_trunks_admin_update" ON public.voip_trunks;
 CREATE POLICY "voip_trunks_admin_update" ON public.voip_trunks FOR UPDATE TO authenticated
   USING (public.is_admin_user(auth.uid())) WITH CHECK (public.is_admin_user(auth.uid()));
+DROP POLICY IF EXISTS "voip_trunks_admin_delete" ON public.voip_trunks;
 CREATE POLICY "voip_trunks_admin_delete" ON public.voip_trunks FOR DELETE TO authenticated
   USING (public.is_admin_user(auth.uid()));
 
+DROP TRIGGER IF EXISTS trg_voip_trunks_updated_at ON voip_trunks;
 CREATE TRIGGER trg_voip_trunks_updated_at BEFORE UPDATE ON public.voip_trunks
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+DROP TRIGGER IF EXISTS trg_voip_trunks_optimistic_lock ON voip_trunks;
 CREATE TRIGGER trg_voip_trunks_optimistic_lock BEFORE UPDATE ON public.voip_trunks
   FOR EACH ROW EXECUTE FUNCTION public.enforce_optimistic_lock();
 
@@ -60,12 +66,16 @@ CREATE INDEX IF NOT EXISTS idx_assignments_trunk ON public.agent_trunk_assignmen
 
 ALTER TABLE public.agent_trunk_assignments ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "assignments_admin_all" ON public.agent_trunk_assignments;
 CREATE POLICY "assignments_admin_all" ON public.agent_trunk_assignments FOR ALL TO authenticated
   USING (public.is_admin_user(auth.uid())) WITH CHECK (public.is_admin_user(auth.uid()));
+DROP POLICY IF EXISTS "assignments_agent_select_own" ON public.agent_trunk_assignments;
 CREATE POLICY "assignments_agent_select_own" ON public.agent_trunk_assignments FOR SELECT TO authenticated
   USING (agent_id = public.get_user_agent_id());
 
+DROP TRIGGER IF EXISTS trg_assignments_updated_at ON agent_trunk_assignments;
 CREATE TRIGGER trg_assignments_updated_at BEFORE UPDATE ON public.agent_trunk_assignments
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+DROP TRIGGER IF EXISTS trg_assignments_optimistic_lock ON agent_trunk_assignments;
 CREATE TRIGGER trg_assignments_optimistic_lock BEFORE UPDATE ON public.agent_trunk_assignments
   FOR EACH ROW EXECUTE FUNCTION public.enforce_optimistic_lock();

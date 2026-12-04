@@ -1,5 +1,6 @@
 -- Fix overly permissive RLS on conversations
 DROP POLICY IF EXISTS "Users can view their own conversations" ON public.conversations;
+DROP POLICY IF EXISTS "Users can view their own conversations" ON public.conversations;
 CREATE POLICY "Users can view their own conversations" 
 ON public.conversations 
 FOR SELECT 
@@ -13,6 +14,7 @@ USING (
 
 -- Fix RLS on conversation_messages
 ALTER TABLE public.conversation_messages ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users can view messages of their conversations" ON public.conversation_messages;
 DROP POLICY IF EXISTS "Users can view messages of their conversations" ON public.conversation_messages;
 CREATE POLICY "Users can view messages of their conversations"
 ON public.conversation_messages
@@ -33,6 +35,7 @@ USING (
 -- Ensure agents table is protected
 ALTER TABLE public.agents ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Public can view agents" ON public.agents;
+DROP POLICY IF EXISTS "Users can view agents" ON public.agents;
 CREATE POLICY "Users can view agents"
 ON public.agents
 FOR SELECT

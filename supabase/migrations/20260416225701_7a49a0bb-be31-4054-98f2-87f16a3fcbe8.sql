@@ -1,11 +1,23 @@
+-- Reaplicavel: as tabelas abaixo podem nao existir num banco novo (ou a
+-- criacao original falhou). Cada ALTER vira um DO que so age se a tabela
+-- existir, evitando que o arquivo inteiro aborte.
+
 
 -- ============================================================
 -- 1. ALTER call_recordings: add source column
 -- ============================================================
-ALTER TABLE public.call_recordings
-  ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'internal';
+DO $$ BEGIN
+  IF to_regclass('public.call_recordings') IS NOT NULL THEN
+    ALTER TABLE public.call_recordings
+      ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'internal';
+  END IF;
+END $$;
 
-CREATE INDEX IF NOT EXISTS idx_call_recordings_source ON public.call_recordings(source);
+DO $$ BEGIN
+  IF to_regclass('public.call_recordings') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_call_recordings_source ON public.call_recordings(source);
+  END IF;
+END $$;
 
 -- ============================================================
 -- 2. call_key_moments
@@ -22,11 +34,24 @@ CREATE TABLE IF NOT EXISTS public.call_key_moments (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_key_moments_session ON public.call_key_moments(call_session_id);
-CREATE INDEX IF NOT EXISTS idx_key_moments_type ON public.call_key_moments(moment_type);
+DO $$ BEGIN
+  IF to_regclass('public.call_key_moments') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_key_moments_session ON public.call_key_moments(call_session_id);
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regclass('public.call_key_moments') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_key_moments_type ON public.call_key_moments(moment_type);
+  END IF;
+END $$;
 
-ALTER TABLE public.call_key_moments ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  IF to_regclass('public.call_key_moments') IS NOT NULL THEN
+    ALTER TABLE public.call_key_moments ENABLE ROW LEVEL SECURITY;
+  END IF;
+END $$;
 
+DROP POLICY IF EXISTS "View own or as supervisor key moments" ON public.call_key_moments;
 CREATE POLICY "View own or as supervisor key moments"
 ON public.call_key_moments FOR SELECT
 USING (
@@ -38,10 +63,12 @@ USING (
   )
 );
 
+DROP POLICY IF EXISTS "Authenticated insert key moments" ON public.call_key_moments;
 CREATE POLICY "Authenticated insert key moments"
 ON public.call_key_moments FOR INSERT
 WITH CHECK (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admin/supervisor delete key moments" ON public.call_key_moments;
 CREATE POLICY "Admin/supervisor delete key moments"
 ON public.call_key_moments FOR DELETE
 USING (is_admin_or_supervisor());
@@ -63,17 +90,24 @@ CREATE TABLE IF NOT EXISTS public.battle_cards (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-ALTER TABLE public.battle_cards ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  IF to_regclass('public.battle_cards') IS NOT NULL THEN
+    ALTER TABLE public.battle_cards ENABLE ROW LEVEL SECURITY;
+  END IF;
+END $$;
 
+DROP POLICY IF EXISTS "All authenticated view battle cards" ON public.battle_cards;
 CREATE POLICY "All authenticated view battle cards"
 ON public.battle_cards FOR SELECT
 USING (auth.uid() IS NOT NULL AND is_active = true OR is_admin_or_supervisor());
 
+DROP POLICY IF EXISTS "Admin/supervisor manage battle cards" ON public.battle_cards;
 CREATE POLICY "Admin/supervisor manage battle cards"
 ON public.battle_cards FOR ALL
 USING (is_admin_or_supervisor())
 WITH CHECK (is_admin_or_supervisor());
 
+DROP TRIGGER IF EXISTS update_battle_cards_updated_at ON battle_cards;
 CREATE TRIGGER update_battle_cards_updated_at
 BEFORE UPDATE ON public.battle_cards
 FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
@@ -90,15 +124,29 @@ CREATE TABLE IF NOT EXISTS public.battle_card_triggers (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_battle_card_triggers_card ON public.battle_card_triggers(battle_card_id);
-CREATE INDEX IF NOT EXISTS idx_battle_card_triggers_keyword ON public.battle_card_triggers(keyword);
+DO $$ BEGIN
+  IF to_regclass('public.battle_card_triggers') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_battle_card_triggers_card ON public.battle_card_triggers(battle_card_id);
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regclass('public.battle_card_triggers') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_battle_card_triggers_keyword ON public.battle_card_triggers(keyword);
+  END IF;
+END $$;
 
-ALTER TABLE public.battle_card_triggers ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  IF to_regclass('public.battle_card_triggers') IS NOT NULL THEN
+    ALTER TABLE public.battle_card_triggers ENABLE ROW LEVEL SECURITY;
+  END IF;
+END $$;
 
+DROP POLICY IF EXISTS "All authenticated view triggers" ON public.battle_card_triggers;
 CREATE POLICY "All authenticated view triggers"
 ON public.battle_card_triggers FOR SELECT
 USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admin/supervisor manage triggers" ON public.battle_card_triggers;
 CREATE POLICY "Admin/supervisor manage triggers"
 ON public.battle_card_triggers FOR ALL
 USING (is_admin_or_supervisor())
@@ -118,8 +166,16 @@ CREATE TABLE IF NOT EXISTS public.call_transcripts_searchable (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_transcripts_search_vector ON public.call_transcripts_searchable USING GIN(search_vector);
-CREATE INDEX IF NOT EXISTS idx_transcripts_agent ON public.call_transcripts_searchable(agent_name);
+DO $$ BEGIN
+  IF to_regclass('public.call_transcripts_searchable') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_transcripts_search_vector ON public.call_transcripts_searchable USING GIN(search_vector);
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regclass('public.call_transcripts_searchable') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_transcripts_agent ON public.call_transcripts_searchable(agent_name);
+  END IF;
+END $$;
 
 CREATE OR REPLACE FUNCTION public.update_transcript_search_vector()
 RETURNS TRIGGER
@@ -133,12 +189,18 @@ BEGIN
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_transcript_search_vector ON call_transcripts_searchable;
 CREATE TRIGGER trg_transcript_search_vector
 BEFORE INSERT OR UPDATE OF full_text ON public.call_transcripts_searchable
 FOR EACH ROW EXECUTE FUNCTION public.update_transcript_search_vector();
 
-ALTER TABLE public.call_transcripts_searchable ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  IF to_regclass('public.call_transcripts_searchable') IS NOT NULL THEN
+    ALTER TABLE public.call_transcripts_searchable ENABLE ROW LEVEL SECURITY;
+  END IF;
+END $$;
 
+DROP POLICY IF EXISTS "View transcripts own or supervisor" ON public.call_transcripts_searchable;
 CREATE POLICY "View transcripts own or supervisor"
 ON public.call_transcripts_searchable FOR SELECT
 USING (
@@ -146,10 +208,12 @@ USING (
   OR can_access_agent_data(agent_name)
 );
 
+DROP POLICY IF EXISTS "Authenticated insert transcripts" ON public.call_transcripts_searchable;
 CREATE POLICY "Authenticated insert transcripts"
 ON public.call_transcripts_searchable FOR INSERT
 WITH CHECK (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Authenticated update transcripts" ON public.call_transcripts_searchable;
 CREATE POLICY "Authenticated update transcripts"
 ON public.call_transcripts_searchable FOR UPDATE
 USING (auth.uid() IS NOT NULL);
@@ -169,11 +233,24 @@ CREATE TABLE IF NOT EXISTS public.coaching_timestamps (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_coaching_ts_session ON public.coaching_timestamps(call_session_id);
-CREATE INDEX IF NOT EXISTS idx_coaching_ts_agent ON public.coaching_timestamps(agent_name);
+DO $$ BEGIN
+  IF to_regclass('public.coaching_timestamps') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_coaching_ts_session ON public.coaching_timestamps(call_session_id);
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regclass('public.coaching_timestamps') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_coaching_ts_agent ON public.coaching_timestamps(agent_name);
+  END IF;
+END $$;
 
-ALTER TABLE public.coaching_timestamps ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  IF to_regclass('public.coaching_timestamps') IS NOT NULL THEN
+    ALTER TABLE public.coaching_timestamps ENABLE ROW LEVEL SECURITY;
+  END IF;
+END $$;
 
+DROP POLICY IF EXISTS "View coaching ts own or supervisor" ON public.coaching_timestamps;
 CREATE POLICY "View coaching ts own or supervisor"
 ON public.coaching_timestamps FOR SELECT
 USING (
@@ -181,10 +258,12 @@ USING (
   OR can_access_agent_data(agent_name)
 );
 
+DROP POLICY IF EXISTS "Authenticated insert coaching ts" ON public.coaching_timestamps;
 CREATE POLICY "Authenticated insert coaching ts"
 ON public.coaching_timestamps FOR INSERT
 WITH CHECK (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admin/supervisor delete coaching ts" ON public.coaching_timestamps;
 CREATE POLICY "Admin/supervisor delete coaching ts"
 ON public.coaching_timestamps FOR DELETE
 USING (is_admin_or_supervisor());
@@ -204,11 +283,24 @@ CREATE TABLE IF NOT EXISTS public.live_sentiment_snapshots (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_sentiment_snap_session ON public.live_sentiment_snapshots(call_session_id);
-CREATE INDEX IF NOT EXISTS idx_sentiment_snap_created ON public.live_sentiment_snapshots(created_at);
+DO $$ BEGIN
+  IF to_regclass('public.live_sentiment_snapshots') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_sentiment_snap_session ON public.live_sentiment_snapshots(call_session_id);
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regclass('public.live_sentiment_snapshots') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_sentiment_snap_created ON public.live_sentiment_snapshots(created_at);
+  END IF;
+END $$;
 
-ALTER TABLE public.live_sentiment_snapshots ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  IF to_regclass('public.live_sentiment_snapshots') IS NOT NULL THEN
+    ALTER TABLE public.live_sentiment_snapshots ENABLE ROW LEVEL SECURITY;
+  END IF;
+END $$;
 
+DROP POLICY IF EXISTS "View sentiment snapshots" ON public.live_sentiment_snapshots;
 CREATE POLICY "View sentiment snapshots"
 ON public.live_sentiment_snapshots FOR SELECT
 USING (
@@ -220,6 +312,7 @@ USING (
   )
 );
 
+DROP POLICY IF EXISTS "Authenticated insert sentiment snapshots" ON public.live_sentiment_snapshots;
 CREATE POLICY "Authenticated insert sentiment snapshots"
 ON public.live_sentiment_snapshots FOR INSERT
 WITH CHECK (auth.uid() IS NOT NULL);

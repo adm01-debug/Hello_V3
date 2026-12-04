@@ -15,6 +15,7 @@ AS $$
 $$;
 
 -- FIX: login_attempts - Add deny INSERT for public role
+DROP POLICY IF EXISTS "Deny direct insert login_attempts public" ON public.login_attempts;
 CREATE POLICY "Deny direct insert login_attempts public"
   ON public.login_attempts
   FOR INSERT

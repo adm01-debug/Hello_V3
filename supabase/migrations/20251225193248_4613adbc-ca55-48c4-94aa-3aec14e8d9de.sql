@@ -1,5 +1,5 @@
 -- Tabela para whitelist global de IPs
-CREATE TABLE public.ip_whitelist (
+CREATE TABLE IF NOT EXISTS public.ip_whitelist (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   ip_address text NOT NULL,
   description text,
@@ -10,7 +10,7 @@ CREATE TABLE public.ip_whitelist (
 );
 
 -- Tabela para configurar restrição de IP por usuário
-CREATE TABLE public.user_ip_restrictions (
+CREATE TABLE IF NOT EXISTS public.user_ip_restrictions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   enabled boolean NOT NULL DEFAULT false,
@@ -20,7 +20,7 @@ CREATE TABLE public.user_ip_restrictions (
 );
 
 -- Tabela para IPs permitidos por usuário (opcional, para IPs específicos do usuário)
-CREATE TABLE public.user_allowed_ips (
+CREATE TABLE IF NOT EXISTS public.user_allowed_ips (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   ip_address text NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE public.user_allowed_ips (
 );
 
 -- Tabela para log de tentativas de acesso bloqueadas
-CREATE TABLE public.blocked_access_logs (
+CREATE TABLE IF NOT EXISTS public.blocked_access_logs (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   user_email text,
@@ -48,30 +48,38 @@ ALTER TABLE public.user_allowed_ips ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.blocked_access_logs ENABLE ROW LEVEL SECURITY;
 
 -- Policies para ip_whitelist (apenas admins)
+DROP POLICY IF EXISTS "Admins can manage ip_whitelist" ON public.ip_whitelist;
 CREATE POLICY "Admins can manage ip_whitelist" ON public.ip_whitelist
 FOR ALL USING (get_user_role() = 'admin');
 
+DROP POLICY IF EXISTS "Authenticated can view ip_whitelist" ON public.ip_whitelist;
 CREATE POLICY "Authenticated can view ip_whitelist" ON public.ip_whitelist
 FOR SELECT USING (auth.uid() IS NOT NULL);
 
 -- Policies para user_ip_restrictions (apenas admins podem gerenciar)
+DROP POLICY IF EXISTS "Admins can manage user_ip_restrictions" ON public.user_ip_restrictions;
 CREATE POLICY "Admins can manage user_ip_restrictions" ON public.user_ip_restrictions
 FOR ALL USING (get_user_role() = 'admin');
 
+DROP POLICY IF EXISTS "Users can view own ip_restriction" ON public.user_ip_restrictions;
 CREATE POLICY "Users can view own ip_restriction" ON public.user_ip_restrictions
 FOR SELECT USING (auth.uid() = user_id);
 
 -- Policies para user_allowed_ips (apenas admins)
+DROP POLICY IF EXISTS "Admins can manage user_allowed_ips" ON public.user_allowed_ips;
 CREATE POLICY "Admins can manage user_allowed_ips" ON public.user_allowed_ips
 FOR ALL USING (get_user_role() = 'admin');
 
+DROP POLICY IF EXISTS "Users can view own allowed_ips" ON public.user_allowed_ips;
 CREATE POLICY "Users can view own allowed_ips" ON public.user_allowed_ips
 FOR SELECT USING (auth.uid() = user_id);
 
 -- Policies para blocked_access_logs (apenas admins)
+DROP POLICY IF EXISTS "Admins can view blocked_access_logs" ON public.blocked_access_logs;
 CREATE POLICY "Admins can view blocked_access_logs" ON public.blocked_access_logs
 FOR SELECT USING (get_user_role() = 'admin');
 
+DROP POLICY IF EXISTS "System can insert blocked_access_logs" ON public.blocked_access_logs;
 CREATE POLICY "System can insert blocked_access_logs" ON public.blocked_access_logs
 FOR INSERT WITH CHECK (true);
 
@@ -127,6 +135,7 @@ END;
 $$;
 
 -- Trigger para atualizar updated_at
+DROP TRIGGER IF EXISTS update_user_ip_restrictions_updated_at ON user_ip_restrictions;
 CREATE TRIGGER update_user_ip_restrictions_updated_at
 BEFORE UPDATE ON public.user_ip_restrictions
 FOR EACH ROW
