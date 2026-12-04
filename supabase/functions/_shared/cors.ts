@@ -37,6 +37,9 @@ export function buildCorsHeaders(req?: Request): Record<string, string> {
     'Access-Control-Allow-Headers': ALLOWED_HEADERS,
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Access-Control-Max-Age': '86400',
+    // Sem isto o front nao le o `x-correlation-id` que `comCorrelacao` devolve
+    // no erro (etapa 229) nem o id do retry do `x-request-id`.
+    'Access-Control-Expose-Headers': 'x-correlation-id, x-request-id',
   };
   const origin = getCorsOrigin(req);
   if (origin) headers['Access-Control-Allow-Origin'] = origin;
