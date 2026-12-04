@@ -1,0 +1,44 @@
+name: Diagnostico E2E
+on: [push]
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Provar se as credenciais estao presentes
+        run: |
+          echo "EMAIL_LEN=${#E2E_ADMIN_EMAIL}"
+          echo "PASS_LEN=${#E2E_ADMIN_PASSWORD}"
+          echo "SESSION_LEN=${#E2E_SUPABASE_SESSION_JSON}"
+        env:
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_SUPABASE_SESSION_JSON: ${{ secrets.E2E_SUPABASE_SESSION_JSON }}
+      - name: Testar o login real
+        run: |
+          curl -s -o /tmp/r.json -w "http=%{http_code}\n" -X POST "$VITE_SUPABASE_URL/auth/v1/token?grant_type=password" \
+            -H "apikey: $VITE_SUPABASE_PUBLISHABLE_KEY" \
+            -H "Authorization: Bearer $VITE_SUPABASE_PUBLISHABLE_KEY" \
+            -H "Content-Type: application/json" \
+            --data-raw "$(python3 -c "import json,os;print(json.dumps({'email':os.environ['E2E_ADMIN_EMAIL'],'password':os.environ['E2E_ADMIN_PASSWORD']}))")"
+          python3 -c "import json;d=json.load(open('/tmp/r.json'));print('keys:', sorted(d.keys())[:6]);print('exp_ok:','access_token' in d);print('role:', d.get('user',{}).get('role'))"
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+      - name: Rodar so os specs que falham
+        run: |
+          bunx playwright install chromium --with-deps
+          bunx playwright test tests/e2e/legado/observability.spec.ts tests/e2e/legado/dashboard.spec.ts --reporter=list 2>&1 | tail -40
+        env:
+          CI: true
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_SUPABASE_SESSION_JSON: ${{ secrets.E2E_SUPABASE_SESSION_JSON }}
