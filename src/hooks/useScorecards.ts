@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 import { toast } from "sonner";
 import { mensagemDeErro } from "@/lib/error-message";
+import { canTransitionScorecard } from "@/lib/scorecardTransitions";
 
 export interface ScorecardTemplate {
   id: string;
@@ -84,15 +85,30 @@ export function useScorecards(callSessionId?: string) {
 
   useEffect(() => { refresh(); }, [refresh]);
 
+  // Etapa 125: a transicao e conferida antes de enviar (o trigger do banco
+  // repete a regra do lado do servidor; front sozinho nao conteria).
   const updateStatus = useCallback(async (scorecardId: string, status: CallScorecard["status"]) => {
-    const { error } = await supabase
+    const atual = scorecards.find((s) => s.id === scorecardId)?.status;
+    const check = canTransitionScorecard(atual, status);
+    if (!check.ok) {
+      toast.error("Transição não permitida", { description: check.motivo });
+      return false;
+    }
+    const { data: atualizado, error } = await supabase
       .from("call_scorecards").update({ status, updated_at: new Date().toISOString() })
-      .eq("id", scorecardId);
-    if (error) { toast.error("Erro ao atualizar a avaliação"); logger.error(error.message); return false; }
+      .eq("id", scorecardId)
+      .select("id");
+    if (error) { toast.error("Erro ao atualizar a avaliação", { description: mensagemDeErro(error) }); logger.error(error.message); return false; }
+    // RLS sem policy devolve 0 linhas com error null: sem esta checagem o
+    // botao diria "aprovada" sem ter aprovado nada.
+    if (!atualizado || atualizado.length === 0) {
+      toast.error("Avaliação não atualizada", { description: "Sem permissão ou avaliação inexistente" });
+      return false;
+    }
     toast.success(status === "approved" ? "Avaliação aprovada" : "Avaliação enviada");
     await refresh();
     return true;
-  }, [refresh]);
+  }, [refresh, scorecards]);
 
   const createTemplate = useCallback(async (
     name: string,

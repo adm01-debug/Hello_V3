@@ -73,16 +73,13 @@ export default function SecurityAuditDashboard() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const sinceIso = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
       const [auditRes, rlsRes, flushRes] = await Promise.all([
         supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(200),
         supabase.from('rls_audit_logs').select('*').order('created_at', { ascending: false }).limit(200),
-        supabase
-          .from('webhook_flush_metrics')
-          .select('created_at, sent, failed, oldest_age_ms, duration_ms')
-          .gte('created_at', sinceIso)
-          .order('created_at', { ascending: true })
-          .limit(1000),
+        // Etapa 238: 1.000 linhas de metrica para o navegador agrupar por dia.
+        // O PostgREST cortava em silencio e o grafico perdia dias. Agora a RPC
+        // ja devolve uma linha por dia com a somatoria do periodo.
+        supabase.rpc('get_webhook_flush_daily', { p_days: 14 }),
       ]);
 
       if (auditRes.error) throw auditRes.error;
@@ -91,7 +88,23 @@ export default function SecurityAuditDashboard() {
 
       setAuditLogs((auditRes.data as unknown as AuditLogRow[]) || []);
       setRlsLogs((rlsRes.data as unknown as RlsLogRow[]) || []);
-      setFlushMetrics((flushRes.data as unknown as FlushMetricRow[]) || []);
+      const diarios = (flushRes.data ?? []) as unknown as Array<{
+        day: string;
+        sent: number | string;
+        failed: number | string;
+        avg_age_ms: number | string | null;
+        avg_duration_ms: number | string | null;
+        runs: number | string;
+      }>;
+      setFlushMetrics(
+        diarios.map((d) => ({
+          created_at: d.day,
+          sent: Number(d.sent ?? 0),
+          failed: Number(d.failed ?? 0),
+          oldest_age_ms: Number(d.avg_age_ms ?? 0),
+          duration_ms: Number(d.avg_duration_ms ?? 0),
+        })) as unknown as FlushMetricRow[],
+      );
     } catch (err) {
       logger.error('Error fetching security logs:', err);
       toast.error('Erro ao carregar logs');

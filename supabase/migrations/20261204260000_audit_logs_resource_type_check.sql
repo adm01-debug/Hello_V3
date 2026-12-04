@@ -41,7 +41,10 @@ BEGIN
            AND resource_type <> ALL (v_validos);
     END IF;
 
-    DELETE FROM pg_constraint WHERE conname = 'audit_logs_resource_type_check';
+    -- `DELETE FROM pg_constraint` direto e proibido mesmo para o dono da tabela
+    -- (permission denied for table pg_constraint); o caminho suportado e o DDL.
+    ALTER TABLE public.audit_logs
+        DROP CONSTRAINT IF EXISTS audit_logs_resource_type_check;
 
     BEGIN
         ALTER TABLE public.audit_logs

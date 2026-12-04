@@ -5,6 +5,8 @@ let goalsData: unknown[] = [];
 let activeCallsData: unknown[] = [];
 let agentsData: unknown[] = [];
 let recentCallsData: unknown[] = [];
+/** Limiar lido de queue_metrics_settings (etapa 103). */
+const settingsThreshold = 20;
 let invokeResult: { data: unknown; error: unknown } = { data: { alertsCreated: 2 }, error: null };
 let readError: string | null = null;
 
@@ -27,6 +29,12 @@ vi.mock('@/integrations/supabase/client', () => {
       return b;
     });
     b.gte = vi.fn(() => Promise.resolve({ data: recentCallsData, error: readError ? { message: readError } : null }));
+    // Etapa 103: o hook passou a ler o limiar de queue_metrics_settings com
+    // `.limit(1).maybeSingle()`. Sem estes dois no mock a leitura estourava
+    // "limit is not a function" e TODA metrica caia em zero.
+    b.limit = vi.fn(() => b);
+    b.maybeSingle = vi.fn(() =>
+      Promise.resolve({ data: { service_level_threshold_seconds: settingsThreshold }, error: null }));
     b.then = (resolve: (v: unknown) => void) => {
       if (table === 'agents') return resolve({ data: agentsData, error: readError ? { message: readError } : null });
       return resolve({ data: [], error: null });
@@ -178,7 +186,11 @@ describe('useQueueMetrics', () => {
     recentCallsData = [];
     const { result } = renderHook(() => useQueueMetrics());
     await waitFor(() => expect(result.current.loading).toBe(false));
-    expect(result.current.metrics.serviceLevel).toBe(100);
+    // Etapa 103: o nivel de servico usa a formula unica (`serviceLevel`), que
+    // devolve ausencia de medida quando nao ha amostra. O 100% anterior vinha
+    // do calculo que so olhava as atendidas — com a fila vazia, "100%" dizia
+    // que tudo foi atendido no prazo.
+    expect(result.current.metrics.serviceLevel).toBe(0);
   });
   it('falha de leitura nao vira zero: publica erro e preserva o estado desconhecido', async () => {
     // A-009: com data null o calculo seguia com `|| 0` e o painel anunciava
@@ -227,8 +239,11 @@ describe('useQueueMetrics', () => {
     act(() => { vi.advanceTimersByTime(1000); });
     vi.useRealTimers();
 
-    await waitFor(() => expect(fromMock).toHaveBeenCalledTimes(3));
-    expect(fromMock).toHaveBeenCalledTimes(3);
+    // Uma leitura = chamadas ativas + agentes + ultima hora + limiar do nivel
+    // de servico (etapa 103). O que importa e que a rajada de 10 eventos nao
+    // virou 10 leituras.
+    await waitFor(() => expect(fromMock).toHaveBeenCalledTimes(4));
+    expect(fromMock).toHaveBeenCalledTimes(4);
   });
 
   // E246: o aviso era derivado do estado, entao uma meta critica reaparecia a

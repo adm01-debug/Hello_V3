@@ -520,3 +520,69 @@ fornece (extensões, roles, schemas, auth, storage, vault, realtime, cron,
 pg_net). Shim que falha imprime `AVISO bootstrap/<nome>` — não engole erro.
 O seed de `vault.secrets` insere por `WHERE NOT EXISTS` porque a tabela da
 extensão não tem unique em `name`.
+
+
+## Etapa 242 — índices derivados do uso real (medição)
+
+Data da medição: **2026-12-03**. Banco oficial (`cfmlmcdyjuotqobjapng`) **inacessível** nesta sessão, então
+`pg_stat_user_indexes` e `pg_stat_statements` **não puderam ser lidos em produção** — o `idx_scan` real de
+produção continua **NÃO VERIFICADO**. O que segue é medição em Postgres 16 descartável, 200.000 linhas por
+tabela, volume de linha realista e `analyze` antes de cada plano.
+
+| Tabela: índice | Consulta real que deveria usá-lo | Medição | Decisão |
+|---|---|---|---|
+| `call_quality_metrics`: `idx_cqm_created` | `AgentQualityRanking.tsx:44-46` (`created_at >= since`) | usado: 1.9 ms (7 dias), 6.5 ms (30 dias) em 200k linhas | **mantido** |
+| `call_quality_metrics`: `idx_cqm_agent` | nenhuma consulta filtra só por `agent_name` | nunca escolhido em nenhum plano; custa **1.9 ms por 1.000 gravações** | **removido** |
+| `call_quality_metrics`: `(created_at DESC, agent_name)` | recorte por período + agregação por agente na janela | custa **0.5 ms por 1.000 gravações**; atende o período em `Index Scan` sem varredura sequencial | **criado** (`idx_cqm_created_agent`) |
+| `voip_quality_alerts`: `(created_at DESC, user_id)` | `AgentQualityRanking.tsx:53-55`, alertas dos últimos dias | 7.1 ms via bitmap; 29.0–34.6 ms em varredura sequencial com payload realista | **mantido** |
+| `voip_quality_alerts`: `user_id WHERE acknowledged_at IS NULL` | contagem de alertas não lidos | parcial e pequeno | **mantido** |
+
+Gravação (2.000 linhas nas duas tabelas, mesmo payload): **95 ms com os índices nunca lidos** vs **39 ms com
+apenas os índices que as consultas pedem** — 2,4× de custo em escrita por índice que nunca é lido. A remoção
+dos demais não usados fica para a etapa 294, em lote separado.
+
+Migration: `supabase/migrations/20261204050000_indices_uso_real.sql`. Gate:
+`supabase/tests/etapa_242_indices_uso_real_test.sql` (6 checagens, Postgres 16 descartável).
+
+
+## Etapa 243 — índices trigram das buscas por substring (levantamento)
+
+Data: **2026-12-03**. `grep -rn "\.ilike(" src/ supabase/functions/` → **4 chamadas**, todas `ILIKE '%termo%'`:
+
+| Onde | Coluna | Índice trigram antes | Depois |
+|---|---|---|---|
+| `src/pages/roles/RoleAuditTrail.tsx:127` | `audit_logs.user_email` | nenhum | `idx_audit_logs_user_email_trgm` |
+| `src/hooks/useClientErrors.ts:67` | `client_errors.route` | só btree `(route, occurred_at DESC)`, que não atende `%termo%` | `idx_client_errors_route_trgm` |
+| `supabase/functions/email-inbound/index.ts:123` | `conversations.subject` | nenhum | `idx_conversations_subject_trgm` |
+| `src/hooks/useMeetingSummary.ts:192` | `meeting_summaries.summary` | nenhum | **sem índice, de propósito** — o resumo é texto longo por chamada e o trigram dobraria o armazenamento da coluna; a busca não é o caminho quente da tela |
+
+`call_sessions` (`caller_name`/`caller_phone`/`agent_name`), `call_transcriptions.text` e `contacts.name`
+já tinham trigram e não foram tocados.
+
+Medido no gate (`supabase/tests/etapa_243_indices_trigram_test.sql`, `postgres:16-alpine`, 50.000 linhas
+por tabela, `analyze` antes): as 3 consultas reais passam de varredura sequencial para o índice GIN e
+devolvem as mesmas linhas. **NÃO VERIFICADO no banco oficial** (inacessível nesta sessão).
+
+
+## Etapa 116 + 248 — melhor horário: fuso da operação e fim do N+1
+
+**Problema (116):** `compute-best-time` calculava hora e dia com `d.getHours()`/`d.getDay()`, que no Deno é UTC — no Brasil toda recomendação saía 3 h adiantada, e `OutboundCompliance.tsx:200` exibia `${p.best_hour}h` como se fosse hora local.
+
+**Problema (248):** o mesmo trecho buscava `.limit(200)` contatos e fazia uma consulta de 500 linhas em `call_sessions` **por contato** — até 200 idas ao banco por execução, agrupadas no TypeScript.
+
+**Solução aplicada (as duas juntas, como o plano pede):**
+
+1. `supabase/migrations/20261204071000_rpc_padroes_chamada.sql` — RPC `call_patterns_by_contact(contact_ids uuid[], per_contact int, timezone text)` que, em **uma** consulta, recorta o histórico por contato (`row_number() <= per_contact`), converte com `AT TIME ZONE` e devolve contagem por `contact_id × hora × dia`, mais `last_attempt_at`, `last_answered_at` e a média de duração das atendidas. `SECURITY DEFINER` + `SET search_path = public`, `EXECUTE` só para `service_role` (`REVOKE … FROM PUBLIC, anon, authenticated`) — o Supabase concede `EXECUTE` a `anon` por privilégio padrão, então o revoke é explícito.
+2. `supabase/migrations/20261204070000_fuso_melhor_horario.sql` — coluna `contact_engagement_patterns.timezone` (fuso IANA usado no cálculo). Nos registros antigos fica `NULL`: os números gravados estão 3 h errados, e a ausência do fuso marca o dado como desatualizado em vez de exibir hora errada.
+3. `supabase/functions/compute-best-time/index.ts` — 3 consultas fixas por execução (contatos, RPC, upsert) em vez de 2 + N; o fuso vem de `OPERATION_TIME_ZONE` (padrão `America/Sao_Paulo`) e é gravado no registro.
+4. `supabase/functions/_shared/call-patterns.ts` — `patternFromRows` monta o registro a partir das linhas da RPC; `aggregateContact` (versão em memória, com `Intl.DateTimeFormat` e `timeZone` explícito) continua existindo como referência testada e é comparada com a RPC no gate.
+5. `src/pages/OutboundCompliance.tsx` — coluna passou a se chamar **“Melhor Hora (BRT)”**, com dica do fuso: a tela não adivinha mais.
+
+**Regra de negócio preservada:** atendida = `duration_seconds > 5` e `status <> 'failed'`; melhor hora/dia = maior taxa com **pelo menos 2 tentativas**, empate fica com a primeira chave numérica (mesmo contrato do código anterior).
+
+**Evidências:**
+- Gate `supabase/tests/etapa_248_padroes_melhor_horario_test.sql` em Postgres 16 descartável: **11/11 ok** — 14 h BRT (17 h UTC) vira hora 14; 23h30 BRT de segunda continua na segunda (0) e não escorrega para terça; 0 s e `no_answer` não contam como atendidas; uma chamada resolve dois contatos; `per_contact` limita o histórico; média só das atendidas; RPC não exposta a `anon`/`authenticated`; coluna `timezone` criada.
+- `deno test -A supabase/functions/_shared/call-patterns_test.ts`: **12 passed / 0 failed** (inclui dia 23h30 virando o dia anterior, meia-noite como hora 0 e a paridade registro-em-memória × registro-da-RPC).
+- `deno check` na edge: ok; `npx tsc --noEmit` e `npx eslint` nos arquivos tocados: sem erro.
+- `deno test -A supabase/functions/` completo: 553 passed, 8 failed — as 8 falhas são pré-existentes na `main` (`check-dnc`, `check-calling-hours`, `check-queue-metrics` tentam `fetch` e o sandbox bloqueia a porta 9).
+- **NÃO VERIFICADO:** aplicação das migrations em produção e recálculo dos padrões reais — o banco oficial continua inacessível nesta sessão (`password authentication failed` nas credenciais). Após aplicar, rodar `compute-best-time` uma vez (ou pelo botão “Recalcular” da tela) regrava todos os padrões com o fuso correto.

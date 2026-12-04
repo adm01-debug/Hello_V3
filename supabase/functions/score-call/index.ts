@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
 import { buildCorsHeaders } from "../_shared/cors.ts";
+import { computeScorecard } from "../_shared/scorecard.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { ScoreCallBodySchema } from "../_shared/ai-body-schemas.ts";
 
@@ -89,7 +90,7 @@ Responda em JSON: {"responses":[{"criterion_id":"<id>","score":<num>,"comment":"
     const validIds = new Set(criteria.map((c) => c.id));
     const validResponses = responses.filter((r) => validIds.has(r.criterion_id));
 
-    const { total, max } = computeWeightedTotal(validResponses, criteria);
+    const { total, max } = computeScorecard(validResponses, criteria);
 
     const { data: scorecard, error: scErr } = await supabase
       .from("call_scorecards").insert({
@@ -126,23 +127,3 @@ Responda em JSON: {"responses":[{"criterion_id":"<id>","score":<num>,"comment":"
   }
 });
 
-/**
- * Soma ponderada das respostas do scorecard, limitando a nota de cada resposta
- * ao max_score do critério — a IA pode devolver nota acima do máximo (A-029).
- * Mesma regra de clamp de auto-scorecard/index.ts.
- */
-export function computeWeightedTotal(
-  responses: Array<{ criterion_id: string; score: number }>,
-  criteria: Array<{ id: string; max_score: number; weight: number }>,
-): { total: number; max: number } {
-  const byId = new Map(criteria.map((c) => [c.id, c]));
-  let total = 0;
-  for (const r of responses) {
-    const crit = byId.get(r.criterion_id);
-    if (!crit) continue;
-    const clamped = Math.max(0, Math.min(Number(crit.max_score), Number(r.score) || 0)); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-    total += clamped * Number(crit.weight); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-  }
-  const max = criteria.reduce((s, c) => s + Number(c.max_score) * Number(c.weight), 0); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-  return { total, max };
-}

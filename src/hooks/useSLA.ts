@@ -25,6 +25,40 @@ export interface SlaComplianceRow {
   status: string | null;
   channel: string | null;
   created_at: string;
+  sla_resolution_due_at?: string | null;
+  first_response_at?: string | null;
+}
+
+/**
+ * Situacoes avaliadas pelo `enforce-sla` (etapa 112). Adiar ou fechar nao
+ * apaga um prazo que ja passou, entao a conformidade tambem precisa ve-las.
+ */
+const STATUS_AVALIADOS = ['open', 'pending', 'snoozed', 'closed'];
+
+/** Teto do PostgREST por resposta: a avaliacao da etapa 112 le ate 2.000 conversas. */
+const AMOSTRA_AVALIACAO_SLA = 2000;
+
+const CONSULTAS_SLA = {
+  rpc: (dias: number) =>
+    supabase.rpc('get_sla_compliance', { p_days: dias }) as unknown as PromiseLike<{
+      data: unknown;
+      error: { message: string } | null;
+    }>,
+  conversas: () =>
+    supabase
+      .from('conversations')
+      .select('id, sla_breached, status, channel, created_at, sla_resolution_due_at')
+      .gte('created_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
+      .limit(AMOSTRA_AVALIACAO_SLA) as unknown as PromiseLike<{
+      data: unknown;
+      error: { message: string } | null;
+    }>,
+};
+
+/** A conversa ja passou do prazo de resolucao? (so quem venceu entra na conta) */
+export function venceuPrazo(c: SlaComplianceRow, agora: number): boolean {
+  if (!c.sla_resolution_due_at) return false;
+  return new Date(c.sla_resolution_due_at).getTime() < agora;
 }
 
 export function useSlaPolicies() {
@@ -44,36 +78,92 @@ export function useSlaPolicies() {
   });
 }
 
+/** Ocorrencia recente de violacao; o prazo vem so da amostra, nao do banco. */
+export type SlaComplianceRecente = Omit<SlaComplianceRow, 'sla_resolution_due_at'>;
+
+export interface SlaComplianceByChannel {
+  total: number;
+  breached: number;
+}
+
+export interface SlaComplianceAgregado {
+  total: number;
+  breached: number;
+  compliancePct: number | null;
+  byChannel: Record<string, SlaComplianceByChannel>;
+  breaches: Array<SlaComplianceRow & SlaComplianceRecente>;
+  naoAvaliadas: number;
+}
+
+/**
+ * Conformidade de SLA nos ultimos 7 dias.
+ *
+ * Etapa 238: antes eram ate 2.000 conversas trazidas para o navegador somar.
+ * Passando de 2.000 no periodo, o percentual era calculado sobre uma amostra
+ * arbitraria — errado, nao so lento. Agora o banco entrega a contagem real por
+ * canal (RPC `get_sla_compliance`) e so as ocorrencias recentes vem para a tela.
+ *
+ * Etapa 112 (A-039): entraram na conta apenas as conversas que tinham prazo e
+ * ja venceram. O criterio continua aqui, porque a RPC conta todas as conversas
+ * da janela — sem ele, conversa dentro do prazo voltaria a contar como
+ * cumprida e adiar uma atrasada tiraria a violacao do numerador.
+ */
+export async function consultarComplianceSla(
+  deps = CONSULTAS_SLA,
+  agora = Date.now(),
+): Promise<SlaComplianceAgregado> {
+  const { data: agregado, error: erroAgregado } = await deps.rpc(7);
+  if (erroAgregado) throw erroAgregado;
+
+  const { data: conversas, error: erroConversas } = await deps.conversas();
+  if (erroConversas) throw erroConversas;
+
+  const rows = (conversas ?? []) as SlaComplianceRow[];
+  const avaliadas = rows.filter(
+    (c) => STATUS_AVALIADOS.includes(c.status ?? '') && venceuPrazo(c, agora),
+  );
+  // A RPC conta todas as conversas da janela; a diferenca e o quanto a conta
+  // ainda depende da amostra que o navegador consegue ler.
+  const naoAvaliadas = Math.max(0, rows.length - avaliadas.length);
+
+  const byChannel: Record<string, SlaComplianceByChannel> = {};
+  let total = 0;
+  let breached = 0;
+  for (const linha of (agregado ?? []) as Array<{
+    channel: string | null;
+    total: number | string;
+    breached: number | string;
+    compliance_pct: number | string | null;
+  }>) {
+    const canal = linha.channel ?? 'unknown';
+    byChannel[canal] = {
+      total: Number(linha.total ?? 0),
+      breached: Number(linha.breached ?? 0),
+    };
+    total += byChannel[canal].total;
+    breached += byChannel[canal].breached;
+  }
+
+  // Etapa 112: sem conversa vencida no periodo nao ha o que medir — 100% seria mentira.
+  // Etapa 238: com a amostra inteira na mao, o percentual sai dela (mesmo criterio
+  // da versao anterior); so quando a janela passa da amostra o numero e o do banco.
+  const amostraCompleta = rows.length < AMOSTRA_AVALIACAO_SLA;
+  const compliancePct = amostraCompleta
+    ? avaliadas.length > 0
+      ? Math.round((avaliadas.filter((c) => !c.sla_breached).length / avaliadas.length) * 100)
+      : null
+    : total > 0
+      ? Math.round(((total - breached) / total) * 100)
+      : null;
+
+  const breaches = rows.filter((c) => c.sla_breached);
+  return { total, breached, compliancePct, byChannel, breaches, naoAvaliadas };
+}
+
 export function useSlaCompliance() {
   return useQuery({
     queryKey: ['sla-compliance'],
-    queryFn: async () => {
-      const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-      const { data, error } = await supabase
-        .from('conversations')
-        .select('id, sla_breached, status, channel, created_at')
-        .gte('created_at', since)
-        .limit(2000);
-      if (error) {
-        logger.error('useSlaCompliance.fetch', { error });
-        throw error;
-      }
-      const total = data?.length ?? 0;
-      const rows = (data ?? []) as SlaComplianceRow[];
-      const breaches = rows.filter((c) => c.sla_breached);
-      const breached = breaches.length;
-      const compliancePct = total > 0 ? Math.round(((total - breached) / total) * 100) : 100;
-
-      const byChannel: Record<string, { total: number; breached: number }> = {};
-      for (const c of rows) {
-        const ch = c.channel ?? 'unknown';
-        if (!byChannel[ch]) byChannel[ch] = { total: 0, breached: 0 };
-        byChannel[ch].total++;
-        if (c.sla_breached) byChannel[ch].breached++;
-      }
-
-      return { total, breached, compliancePct, byChannel, breaches };
-    },
+    queryFn: () => consultarComplianceSla(),
   });
 }
 
