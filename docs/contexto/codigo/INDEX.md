@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0131039b78d367852048cf7ba4fcbe7e7c6fb86` (2026-12-04T13:28:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c5597cefe5a24856cc025f2076d8507fa7518f77` (2026-12-04T13:28:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1363), SQL (356), Markdown (130), JavaScript (34), JSON (14), YAML (7), Python (5), Shell (3)
+- linguagens: TypeScript (1364), SQL (358), Markdown (130), JavaScript (34), JSON (14), YAML (7), Python (5), Shell (3)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1925 |
-| arquivos_codigo | 1401 |
-| linhas_codigo | 186816 |
+| arquivos_total | 1928 |
+| arquivos_codigo | 1402 |
+| linhas_codigo | 186887 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 203 |
 | edge_functions | 100 |
 | tabelas | 173 |
-| migrations | 299 |
+| migrations | 300 |
 | cron_jobs | 17 |
-| testes | 493 |
+| testes | 494 |
 | workflows | 6 |
 | scripts | 39 |
 | docs_md | 130 |
@@ -251,7 +251,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `cleanup-recordings` (verify_jwt=false) — tabelas: call_recordings, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `compute-account-health` — tabelas: accounts, call_sessions, call_summaries, churn_risk_signals, survey_responses; chamada por 1 arquivo(s) do front
 - `compute-adherence` — tabelas: agent_shifts, agent_status_history; chamada por 1 arquivo(s) do front
-- `compute-best-time` — tabelas: call_sessions, contact_engagement_patterns, contacts; chamada por 1 arquivo(s) do front
+- `compute-best-time` — tabelas: call_sessions, calling_hours_config, contact_engagement_patterns, contacts; chamada por 1 arquivo(s) do front
 - `compute-deal-health` — tabelas: call_key_moments, call_sessions, call_summaries, deals; chamada por 1 arquivo(s) do front
 - `data-lake-flush` (verify_jwt=false) — tabelas: data_lake_exports, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `database-backup` — tabelas: audit_logs, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -380,8 +380,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10925 nós · 28694 arestas · 937 comunidades · grafo do commit `c0131039`
-- comunidades maiores: card.tsx (303), react (259), usePageTitle (241), cn (238), vitest (229), button.tsx (178), traceHeaders (177), @tanstack/react-query (122), Badge (119), validator.ts (105), safe-date.ts (104), snapshot.py (102)
+- 10932 nós · 28704 arestas · 928 comunidades · grafo do commit `c5597cef`
+- comunidades maiores: lucide-react (291), client.ts (244), vitest (193), traceHeaders (173), CallDetailDialog.tsx (161), useAuthContext (152), react (152), 5. Em uso por rota (118), cn (114), @tanstack/react-query (109), safe-date.ts (104), snapshot.py (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -389,7 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (206)
 - package-lock.json (21)
 - docs/agentes/banco.md (14)
-- src/integrations/supabase/types.ts (13)
+- src/integrations/supabase/types.ts (14)
 - .github/workflows/migrations.yml (11)
 - docs/qa/03-ACHADOS.md (11)
 - package.json (11)
@@ -442,6 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `c5597ce` fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)
 - 2026-12-04 `c013103` fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)
 - 2026-12-04 `f7be588` feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)
 - 2026-12-04 `ae1dace` docs(qa): etapa 006 medida e fechada (token de cron ja exigido) (#566)
@@ -456,7 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `127b367` fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)
 - 2026-12-04 `34cac22` feat(inbox): botao Reabrir com motivo obrigatorio (#546)
 - 2026-12-04 `f550c2d` fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)
-- 2026-12-04 `bec7fa4` fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0131039b78d367852048cf7ba4fcbe7e7c6fb86",
+  "commit": "c5597cefe5a24856cc025f2076d8507fa7518f77",
   "branch": "main",
-  "data_commit": "2026-12-04T13:28:30-03:00",
+  "data_commit": "2026-12-04T13:28:35-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c5597ce",
+    "data": "2026-12-04",
+    "assunto": "fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)"
+   },
    {
     "sha": "c013103",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "0b8128c",
     "data": "2026-12-03",
     "assunto": "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)"
-   },
-   {
-    "sha": "0e48c24",
-    "data": "2026-12-03",
-    "assunto": "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)"
    }
   ],
-  "arquivos_mudados_7d": 537,
+  "arquivos_mudados_7d": 543,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "pasta": "src/lib/security",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1925,
-  "arquivos_codigo": 1401,
-  "linhas_codigo": 186816,
+  "arquivos_total": 1928,
+  "arquivos_codigo": 1402,
+  "linhas_codigo": 186887,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 173,
-  "migrations": 299,
+  "migrations": 300,
   "cron_jobs": 17,
-  "testes": 493,
+  "testes": 494,
   "workflows": 6,
   "scripts": 39,
   "docs_md": 130
@@ -412,11 +412,11 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 46106
+   "linhas": 46108
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8431
+   "linhas": 8434
   },
   "src/lib": {
    "arquivos": 173,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 25027
+   "linhas": 25032
   },
   "src/routes": {
    "arquivos": 4,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 232,
-   "linhas": 25669
+   "arquivos": 233,
+   "linhas": 25730
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8297
+   "linhas": 8300
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

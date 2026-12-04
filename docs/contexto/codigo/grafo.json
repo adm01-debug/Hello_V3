@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 963,
- "arestas": 3881,
+ "nos": 964,
+ "arestas": 3883,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -215,6 +215,7 @@
   "supabase/functions/analyze-call/analyze-call_test.ts",
   "supabase/functions/chat-widget-session/schema_test.ts",
   "supabase/functions/chatbot-respond/schema_test.ts",
+  "supabase/functions/compute-best-time/local-hour_test.ts",
   "supabase/functions/email-inbound/schema_test.ts",
   "supabase/functions/generate-coaching-track/track-engine_test.ts",
   "supabase/functions/whatsapp-inbound/hmac_test.ts",

@@ -836,14 +836,15 @@
   {
    "nome": "compute-best-time",
    "entrada": "supabase/functions/compute-best-time/index.ts",
-   "arquivos": 1,
-   "linhas": 132,
+   "arquivos": 2,
+   "linhas": 193,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "call_sessions",
+    "calling_hours_config",
     "contact_engagement_patterns",
     "contacts"
    ],
@@ -856,6 +857,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "business-hours.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"

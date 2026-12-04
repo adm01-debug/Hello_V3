@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0131039b7` · branch `main` · 2026-12-04 16:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5597cefe5` · branch `main` · 2026-12-04 16:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -63,7 +63,7 @@
 | `consent_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `consent_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `contact_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `contact_engagement_patterns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `contact_engagement_patterns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `contact_interactions` | Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134. | 13 colunas | migration |
 | `contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `conversation_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |

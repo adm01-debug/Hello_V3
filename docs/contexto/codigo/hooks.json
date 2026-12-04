@@ -1139,7 +1139,7 @@
    "hooks_exportados": [
     "useBestTimeToContact"
    ],
-   "linhas": 84,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [
     "contact_engagement_patterns"

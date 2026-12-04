@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0131039b7` · branch `main` · 2026-12-04 16:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5597cefe5` · branch `main` · 2026-12-04 16:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `blocked_access_logs` | `created_at` | default now() |
 | `user_roles` | `id` | PK; default gen_random_uuid() |
 | `user_roles` | `user_id` | único; FK → users.id ON DELETE CASCADE |
-| … +1111 linhas — lista completa em `context.json` | | |
+| … +1112 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -2026,6 +2026,7 @@ _nenhum item encontrado_
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/chatbot-respond/index.ts` |
 | `RETENCAO_DIAS` | `180` | `supabase/functions/cleanup-recordings/index.ts` |
 | `BATCH` | `100` | `supabase/functions/cleanup-recordings/index.ts` |
+| `FUSO_PADRAO` | `'America/Sao_Paulo'` | `supabase/functions/compute-best-time/index.ts` |
 | `PAGE_SIZE` | `1000` | `supabase/functions/data-lake-flush/index.ts` |
 | `MAX_TEXT` | `20` | `supabase/functions/embed-kb-article/index.ts` |
 | `AHT` | `240` | `supabase/functions/forecast-call-volume/index.ts` |

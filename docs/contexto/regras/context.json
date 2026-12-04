@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0131039b78d367852048cf7ba4fcbe7e7c6fb86",
+  "sha": "c5597cefe5a24856cc025f2076d8507fa7518f77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 16:30 UTC",
-  "files_total": 1971,
-  "code_files": 1758,
-  "code_lines": 216143
+  "generated_at": "2026-12-04 16:32 UTC",
+  "files_total": 1974,
+  "code_files": 1761,
+  "code_lines": 216290
  },
  "version": "1.3.2",
- "facts_hash": "6e12e385002564ef",
+ "facts_hash": "5ae574afaf56f0f7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,8 +177,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 697,
-   ".ts": 666,
-   ".sql": 356,
+   ".ts": 667,
+   ".sql": 358,
    ".mjs": 32,
    ".py": 5,
    ".js": 2
@@ -11487,6 +11487,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+     },
+     {
+      "name": "timezone",
+      "type": "text NOT NULL DEFAULT 'America/Sao_Paulo'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204330000_contact_patterns_timezone.sql"
      }
     ],
     "constraints": [],
@@ -26987,6 +26994,7 @@
    "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
    "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
    "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
+   "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -26995,6 +27003,7 @@
    "supabase/tests/calling_hours_fail_closed_rls_test.sql",
    "supabase/tests/claim_next_dialer_contact_rls_test.sql",
    "supabase/tests/client_errors_rls_test.sql",
+   "supabase/tests/contact_patterns_timezone_rls_test.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
    "supabase/tests/crm_sync_queue_update_rls_test.sql",
@@ -29265,7 +29274,8 @@
    "column:dialer_queue.status": "pending = na fila (inclui retentativa agendada em next_attempt_at); dialing = reivindicado pelo RPC claim_next_dialer_contact; completed = desfecho gravado em result; skipped = bloqueado antes de discar (compliance/DNC, motivo em result); failed = erro definitivo. Etapa 148.",
    "column:dialer_queue.result": "Desfecho da ultima tentativa: answered|no_answer|busy|voicemail|wrong_number|callback, ou \"compliance: <motivo>\" quando o item foi pulado antes de discar (etapa 036). Texto livre de proposito.",
    "column:dialer_campaigns.status": "pending = criada sem iniciar; active = discando; paused = parada pelo operador; completed = encerrada. Etapa 148.",
-   "table:contact_interactions": "Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134."
+   "table:contact_interactions": "Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134.",
+   "column:contact_engagement_patterns.timezone": "Fuso em que best_hour/hourly_distribution foram calculados (etapa 116). Padroes antigos, calculados em UTC, ficam com o default e devem ser recalculados."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -31364,6 +31374,7 @@
     "tables": [
      "audit_logs",
      "call_sessions",
+     "calling_hours_config",
      "contact_engagement_patterns",
      "contacts"
     ],
@@ -35081,7 +35092,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 46106,
+   "lines": 46108,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35374,7 +35385,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8431,
+   "lines": 8434,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -35574,7 +35585,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 25027,
+   "lines": 25032,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -35810,8 +35821,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 232,
-   "lines": 25669,
+   "files": 233,
+   "lines": 25730,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -35905,7 +35916,7 @@
     "ai-body-schemas.ts: PROMPT_TEXT_MAX, UTTERANCE_TEXT_MAX, VOICE_COMMAND_TEXT_MAX, ID_MAX, STORAGE_PATH_MAX, ScoreCallBodySchema",
     "allowed-hosts.ts: SsrfBlockedError, OutboundUrlOptions, classifyHost, isHostAllowed, assertSafeOutboundUrl",
     "auth.ts: AuthContext, RoleContext, requireUser, roleAllowed, requireRole, requireCronToken",
-    "business-hours.ts: BusinessSchedule, addBusinessMinutes, scheduleFromRows",
+    "business-hours.ts: BusinessSchedule, offsetMs, addBusinessMinutes, scheduleFromRows",
     "client-ip.ts: isIpLiteral, clientIpFromHeaders",
     "constant-time.ts: mesmaString",
     "cors.ts: getCorsOrigin, buildCorsHeaders",
@@ -36041,8 +36052,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 299,
-   "lines": 21842,
+   "files": 300,
+   "lines": 21882,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36133,8 +36144,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 55,
-   "lines": 7274,
+   "files": 56,
+   "lines": 7310,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36149,6 +36160,7 @@
     "supabase/tests/calling_hours_fail_closed_rls_test.sql",
     "supabase/tests/claim_next_dialer_contact_rls_test.sql",
     "supabase/tests/client_errors_rls_test.sql",
+    "supabase/tests/contact_patterns_timezone_rls_test.sql",
     "supabase/tests/crm_sync_queue_cron_rls_test.sql",
     "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
     "supabase/tests/crm_sync_queue_update_rls_test.sql",
@@ -36823,6 +36835,7 @@
     "select": [
      "src/components/compliance/calling-hours/useCallingHoursManager.ts",
      "src/hooks/useDNCCompliance.ts",
+     "supabase/functions/compute-best-time/index.ts",
      "supabase/functions/enforce-sla/index.ts"
     ],
     "insert": [
@@ -50616,6 +50629,11 @@
     "rule": "default now()"
    },
    {
+    "table": "contact_engagement_patterns",
+    "column": "timezone",
+    "rule": "default 'America/Sao_Paulo'"
+   },
+   {
     "table": "call_translations",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -53046,6 +53064,11 @@
     "file": "supabase/functions/cleanup-recordings/index.ts",
     "name": "BATCH",
     "value": "100"
+   },
+   {
+    "file": "supabase/functions/compute-best-time/index.ts",
+    "name": "FUSO_PADRAO",
+    "value": "'America/Sao_Paulo'"
    },
    {
     "file": "supabase/functions/data-lake-flush/index.ts",
@@ -99809,7 +99832,7 @@
   },
   "src/hooks/useBestTimeToContact.ts": {
    "path": "src/hooks/useBestTimeToContact.ts",
-   "lines": 84,
+   "lines": 86,
    "exports": [
     "interface EngagementPattern",
     "function useBestTimeToContact"
@@ -110016,7 +110039,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8297,
+   "lines": 8300,
    "exports": [
     "type Json",
     "type Database",
@@ -115627,7 +115650,7 @@
   },
   "src/pages/OutboundCompliance.tsx": {
    "path": "src/pages/OutboundCompliance.tsx",
-   "lines": 315,
+   "lines": 320,
    "exports": [
     "function OutboundCompliance"
    ],
@@ -118058,6 +118081,7 @@
    "lines": 183,
    "exports": [
     "interface BusinessSchedule",
+    "function offsetMs",
     "function addBusinessMinutes",
     "function scheduleFromRows"
    ],
@@ -120684,7 +120708,7 @@
   },
   "supabase/functions/compute-best-time/index.ts": {
    "path": "supabase/functions/compute-best-time/index.ts",
-   "lines": 132,
+   "lines": 162,
    "tables": [
     {
      "table": "contacts",
@@ -120697,6 +120721,10 @@
     {
      "table": "contact_engagement_patterns",
      "op": "upsert"
+    },
+    {
+     "table": "calling_hours_config",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -120709,11 +120737,22 @@
      "duration_seconds",
      "started_at",
      "status"
+    ],
+    "calling_hours_config": [
+     "is_active",
+     "region_code",
+     "timezone"
     ]
    },
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "FUSO_PADRAO",
+     "value": "'America/Sao_Paulo'"
+    }
    ],
    "status_values": [
     {
@@ -120727,6 +120766,11 @@
     "500"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/compute-best-time/local-hour_test.ts": {
+   "path": "supabase/functions/compute-best-time/local-hour_test.ts",
+   "lines": 31,
+   "doc": "Etapa 116 (A-033): a hora de parede tem que sair do fuso da operacao. Antes, `getHours()` devolvia UTC: 14 h em Sao Paulo viravam 17 h."
   },
   "supabase/functions/compute-deal-health/index.ts": {
    "path": "supabase/functions/compute-deal-health/index.ts",
@@ -127089,6 +127133,10 @@
    "path": "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
    "lines": 35
   },
+  "supabase/migrations/20261204330000_contact_patterns_timezone.sql": {
+   "path": "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
+   "lines": 40
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -127140,6 +127188,11 @@
   "supabase/tests/client_errors_rls_test.sql": {
    "path": "supabase/tests/client_errors_rls_test.sql",
    "lines": 176,
+   "is_test": true
+  },
+  "supabase/tests/contact_patterns_timezone_rls_test.sql": {
+   "path": "supabase/tests/contact_patterns_timezone_rls_test.sql",
+   "lines": 36,
    "is_test": true
   },
   "supabase/tests/crm_sync_queue_cron_rls_test.sql": {
@@ -127696,10 +127749,27 @@
   }
  },
  "git": {
-  "sha": "c0131039b78d367852048cf7ba4fcbe7e7c6fb86",
+  "sha": "c5597cefe5a24856cc025f2076d8507fa7518f77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c5597ce",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useBestTimeToContact.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/OutboundCompliance.tsx",
+     "supabase/functions/_shared/business-hours.ts",
+     "supabase/functions/compute-best-time/index.ts",
+     "supabase/functions/compute-best-time/local-hour_test.ts",
+     "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
+     "supabase/tests/contact_patterns_timezone_rls_test.sql"
+    ]
+   },
    {
     "sha": "c013103",
     "date": "2026-12-04",
@@ -128203,23 +128273,20 @@
     "files": [
      "bun.lock"
     ]
-   },
-   {
-    "sha": "5f9cd5e",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "ci: warm-up do Deno em um unico deno cache e com o erro visivel (#489)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    22
    ],
    [
     "bun.lock",
     4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "package.json",
@@ -128247,10 +128314,6 @@
    ],
    [
     "supabase/tests/agents_status_vocabulario_rls_test.sql",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
