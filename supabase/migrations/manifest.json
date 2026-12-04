@@ -444,6 +444,11 @@
       ]
     },
     {
+      "arquivo": "20261204160000_drop_redundant_indexes.sql",
+      "objetos": [],
+      "observacao": "Remove dois indices redundantes (etapa 138) e comenta o que fica: nao cria objeto novo para conferir."
+    },
+    {
       "arquivo": "20261204170000_call_scorecards_transicao_status.sql",
       "objetos": [
         {
