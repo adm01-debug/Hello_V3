@@ -49,6 +49,12 @@ jobs:
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
 
+      # O catalogo de docs/edge-functions/README.md e a fonte que o dono e os
+      # agentes leem como estado real; divergencia silenciosa ja custou
+      # classificacao errada de autorizacao (etapa 287 / A-112).
+      - name: Guard • Catálogo de Edge Functions atualizado
+        run: node scripts/inventario/gerar-catalogo-edges.mjs --check
+
       - name: Guard • Cor de texto escura sem par no tema escuro
         run: node scripts/ci/check-dark-theme.mjs
 
