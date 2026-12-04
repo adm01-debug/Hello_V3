@@ -5,6 +5,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { requireUser, requireCronToken } from "../_shared/auth.ts";
+import { computeScorecard } from "../_shared/scorecard.ts";
 
 /**
  * Chamador aceito: trigger via pg_net (`AUTO_SCORECARD_CRON_TOKEN`) ou usuario logado.
@@ -135,19 +136,11 @@ function json(payload: unknown, status = 200): Response {
 
     if (scores.length === 0) return json({ status: 'skipped', reason: 'ai_no_scores' });
 
-    // Normaliza e calcula total ponderado
-    const critMap = new Map((criteria as Criterion[]).map((c) => [c.id, c]));
-    let total = 0;
-    let maxTotal = 0;
-    const validScores: AIScore[] = [];
-    for (const s of scores) {
-      const c = critMap.get(s.criterion_id);
-      if (!c) continue;
-      const clamped = Math.max(0, Math.min(c.max_score, Number(s.score) || 0)); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-      total += clamped * Number(c.weight); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-      maxTotal += c.max_score * Number(c.weight); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-      validScores.push({ criterion_id: c.id, score: clamped, comment: (s.comment ?? '').slice(0, 500) });
-    }
+    // Rubrica unica (etapa 107) — mesma conta de score-call/index.ts.
+    const rubrica = computeScorecard(scores, criteria as Criterion[]);
+    const total = rubrica.total;
+    const maxTotal = rubrica.max;
+    const validScores = rubrica.responses;
 
     if (validScores.length === 0) return json({ status: 'skipped', reason: 'no_valid_scores' });
 
