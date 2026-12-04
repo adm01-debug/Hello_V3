@@ -834,7 +834,7 @@
    "hooks_exportados": [
     "useAgentStatus"
    ],
-   "linhas": 180,
+   "linhas": 184,
    "dominio": "hooks",
    "tabelas": [
     "agents"
@@ -847,7 +847,7 @@
     "useState"
    ],
    "canais_realtime": [
-    "agents-status"
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}"
    ],
    "usado_por": 5,
    "usado_por_arquivos": [

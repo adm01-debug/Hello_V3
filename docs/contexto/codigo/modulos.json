@@ -745,7 +745,7 @@
     "call-recordings"
    ],
    "canais_realtime": [
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "crm-suggestions-${callSessionId}",
     "live-assist-${callSessionId}",
     "meeting-summary-${callSessionId}",
@@ -836,7 +836,7 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "coaching-updates"
    ],
    "env": [
@@ -1530,7 +1530,7 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "badge-achievements",
     "goal-achievements"
    ],
@@ -2156,7 +2156,7 @@
     "admin-security-alerts",
     "agent-bargein-${agentName}",
     "agent-whispers-${agentName}",
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "alerts_page_calls",
     "alerts_page_contacts",
     "audit-logs-realtime",
@@ -3615,7 +3615,7 @@
    "modulo": "hooks",
    "arquivos": 177,
    "testes": 0,
-   "linhas": 23259,
+   "linhas": 23263,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4288,7 +4288,7 @@
    "canais_realtime": [
     "active-calls-realtime",
     "admin-security-alerts",
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "alerts_page_calls",
     "alerts_page_contacts",
     "audit-logs-realtime",
@@ -5195,7 +5195,7 @@
     "active-calls-realtime",
     "agent-bargein-${agentName}",
     "agent-whispers-${agentName}",
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "alerts_page_calls",
     "alerts_page_contacts",
     "coaching-updates",
@@ -6516,7 +6516,7 @@
     "active-calls-realtime",
     "agent-bargein-${agentName}",
     "agent-whispers-${agentName}",
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "alerts_page_calls",
     "alerts_page_contacts",
     "audit-logs-realtime",
@@ -7577,7 +7577,7 @@
     "admin-security-alerts",
     "agent-bargein-${agentName}",
     "agent-whispers-${agentName}",
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "alerts_page_calls",
     "alerts_page_contacts",
     "audit-logs-realtime",

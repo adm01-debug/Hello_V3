@@ -783,7 +783,7 @@
    "admin-security-alerts",
    "agent-bargein-${agentName}",
    "agent-whispers-${agentName}",
-   "agents-status",
+   "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
    "alerts_page_calls",
    "alerts_page_contacts",
    "audit-logs-realtime",

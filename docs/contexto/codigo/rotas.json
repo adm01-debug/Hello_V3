@@ -1069,7 +1069,7 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [
-    "agents-status"
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}"
    ],
    "flags": [],
    "papeis": [],
@@ -1456,7 +1456,7 @@
     "wavoip-call"
    ],
    "canais_realtime": [
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "sentiment-${callSessionId}"
    ],
    "flags": [],
@@ -1534,7 +1534,7 @@
     "generate-coaching-track"
    ],
    "canais_realtime": [
-    "agents-status",
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "coaching-updates"
    ],
    "flags": [],
@@ -3651,7 +3651,7 @@
    ],
    "edges": [],
    "canais_realtime": [
-    "agents-status"
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}"
    ],
    "flags": [],
    "papeis": [

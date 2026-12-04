@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "92d5cfe7c62d307effb458b6e26966982793486c",
+ "commit_do_grafo": "bec7fa445a0ad40bc143160b211cf2978f59ce4e",
  "grafo_atual": true,
  "nos": 10868,
- "arestas": 28630,
- "comunidades_total": 934,
+ "arestas": 28629,
+ "comunidades_total": 930,
  "relacoes": {
   "calls": 2712,
   "cites": 10,
@@ -25,12 +25,12 @@
   "rationale_for": 24,
   "re_exports": 47,
   "reads_from": 142,
-  "references": 2242,
+  "references": 2241,
   "triggers": 118
  },
  "origem": {
   "EXTRACTED": 26683,
-  "INFERRED": 1947
+  "INFERRED": 1946
  },
  "comunidades": [
   {
@@ -290,6 +290,18 @@
   },
   {
    "id": 15,
+   "nome": "generate.py",
+   "nos": 83,
+   "callables": 64,
+   "arquivos": 3,
+   "exemplos_arquivos": [
+    "docs/adr/015-outbound-compliance-predictive.md",
+    "mem/features/outbound-compliance.md",
+    "scripts/regras_negocio/generate.py"
+   ]
+  },
+  {
+   "id": 16,
    "nome": "UnifiedSoftphone.tsx",
    "nos": 81,
    "callables": 46,
@@ -306,7 +318,7 @@
    ]
   },
   {
-   "id": 16,
+   "id": 17,
    "nome": "gerar.mjs",
    "nos": 80,
    "callables": 14,
@@ -316,7 +328,7 @@
    ]
   },
   {
-   "id": 17,
+   "id": 18,
    "nome": "useSipCall",
    "nos": 77,
    "callables": 24,
@@ -333,7 +345,7 @@
    ]
   },
   {
-   "id": 18,
+   "id": 19,
    "nome": "Rotas protegidas sem `roles:` (etapa 090)",
    "nos": 75,
    "callables": 54,
@@ -350,7 +362,7 @@
    ]
   },
   {
-   "id": 19,
+   "id": 20,
    "nome": "QualityForecastCard.tsx",
    "nos": 74,
    "callables": 35,
@@ -367,7 +379,7 @@
    ]
   },
   {
-   "id": 20,
+   "id": 21,
    "nome": "safeFormatDistanceToNow",
    "nos": 73,
    "callables": 38,
@@ -384,7 +396,7 @@
    ]
   },
   {
-   "id": 21,
+   "id": 22,
    "nome": "dependencies",
    "nos": 69,
    "callables": 0,
@@ -394,7 +406,7 @@
    ]
   },
   {
-   "id": 22,
+   "id": 23,
    "nome": "Index.tsx",
    "nos": 68,
    "callables": 36,
@@ -411,7 +423,7 @@
    ]
   },
   {
-   "id": 23,
+   "id": 24,
    "nome": "ONDA 1 — Segurança e risco de perda de dado (001–055)",
    "nos": 66,
    "callables": 5,
@@ -427,7 +439,7 @@
    ]
   },
   {
-   "id": 24,
+   "id": 25,
    "nome": "queue-audio.ts",
    "nos": 65,
    "callables": 39,
@@ -444,7 +456,7 @@
    ]
   },
   {
-   "id": 25,
+   "id": 26,
    "nome": "external-payload-schemas.ts",
    "nos": 63,
    "callables": 37,
@@ -461,7 +473,7 @@
    ]
   },
   {
-   "id": 26,
+   "id": 27,
    "nome": "useAuth",
    "nos": 63,
    "callables": 23,
@@ -478,7 +490,7 @@
    ]
   },
   {
-   "id": 27,
+   "id": 28,
    "nome": "validateBody",
    "nos": 62,
    "callables": 17,
@@ -495,7 +507,7 @@
    ]
   },
   {
-   "id": 28,
+   "id": 29,
    "nome": "package.json",
    "nos": 61,
    "callables": 0,
@@ -508,7 +520,17 @@
    ]
   },
   {
-   "id": 29,
+   "id": 30,
+   "nome": "snapshot.py",
+   "nos": 60,
+   "callables": 43,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "scripts/supabase_snapshot/snapshot.py"
+   ]
+  },
+  {
+   "id": 31,
    "nome": "ref_https",
    "nos": 60,
    "callables": 18,
@@ -525,7 +547,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 32,
    "nome": "skeleton-loader.tsx",
    "nos": 59,
    "callables": 46,
@@ -542,17 +564,7 @@
    ]
   },
   {
-   "id": 31,
-   "nome": "generate.py",
-   "nos": 57,
-   "callables": 50,
-   "arquivos": 1,
-   "exemplos_arquivos": [
-    "scripts/regras_negocio/generate.py"
-   ]
-  },
-  {
-   "id": 32,
+   "id": 33,
    "nome": "usePredictiveDialer.ts",
    "nos": 57,
    "callables": 32,
@@ -569,7 +581,7 @@
    ]
   },
   {
-   "id": 33,
+   "id": 34,
    "nome": "BattleCardAlert.tsx",
    "nos": 56,
    "callables": 26,
@@ -586,7 +598,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 35,
    "nome": "sidebar.tsx",
    "nos": 54,
    "callables": 12,
@@ -603,7 +615,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 36,
    "nome": "_shared/auth.ts",
    "nos": 53,
    "callables": 33,
@@ -620,7 +632,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 37,
    "nome": "PhoneDialer.tsx",
    "nos": 52,
    "callables": 29,
@@ -637,7 +649,7 @@
    ]
   },
   {
-   "id": 37,
+   "id": 38,
    "nome": "supabase/types.ts",
    "nos": 51,
    "callables": 28,
@@ -654,7 +666,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 39,
    "nome": "VoiceAssistantDialog.tsx",
    "nos": 50,
    "callables": 32,
@@ -671,7 +683,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 40,
    "nome": "PhoneQuickAccess.tsx",
    "nos": 50,
    "callables": 33,
@@ -688,7 +700,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 41,
    "nome": "ONDA 3 — Integridade de dados e regras de negócio (101–150)",
    "nos": 49,
    "callables": 0,
@@ -698,7 +710,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 42,
    "nome": "ReauthContext.tsx",
    "nos": 44,
    "callables": 23,
@@ -715,7 +727,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
    "nome": "ONDA 5 — Robustez: erros, estados e concorrência (181–235)",
    "nos": 44,
    "callables": 0,
@@ -725,7 +737,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 44,
    "nome": "20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
    "nos": 43,
    "callables": 0,
@@ -735,7 +747,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 45,
    "nome": "schemas.ts",
    "nos": 42,
    "callables": 16,
@@ -748,7 +760,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 46,
    "nome": ".collect",
    "nos": 41,
    "callables": 39,
@@ -758,7 +770,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 47,
    "nome": "useAgentRanking.ts",
    "nos": 41,
    "callables": 18,
@@ -775,7 +787,17 @@
    ]
   },
   {
-   "id": 47,
+   "id": 48,
+   "nome": "main",
+   "nos": 40,
+   "callables": 36,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "scripts/supabase_snapshot/snapshot.py"
+   ]
+  },
+  {
+   "id": 49,
    "nome": "20260416234921_cc18cae3-c0a2-4ffd-a96e-7bc43be82ec5.sql",
    "nos": 40,
    "callables": 0,
@@ -785,7 +807,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 50,
    "nome": "voip-recommendation-insights/index.ts",
    "nos": 39,
    "callables": 18,
@@ -802,7 +824,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 51,
    "nome": "App.tsx",
    "nos": 39,
    "callables": 20,
@@ -819,7 +841,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 52,
    "nome": "useRingtoneSettings.ts",
    "nos": 39,
    "callables": 20,
@@ -834,7 +856,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 53,
    "nome": "comBackendFalso",
    "nos": 38,
    "callables": 24,
@@ -851,7 +873,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 54,
    "nome": "adr/README.md",
    "nos": 37,
    "callables": 0,
@@ -868,7 +890,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 55,
    "nome": "WebhookConfigDialog.tsx",
    "nos": 36,
    "callables": 13,
@@ -884,7 +906,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 56,
    "nome": "@playwright/test",
    "nos": 36,
    "callables": 13,
@@ -901,7 +923,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 57,
    "nome": "webauthn-authenticate/index.ts",
    "nos": 36,
    "callables": 27,
@@ -918,7 +940,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 58,
    "nome": "20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
    "nos": 36,
    "callables": 0,
@@ -928,7 +950,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 59,
    "nome": "VoipHealthScoreCard",
    "nos": 35,
    "callables": 14,
@@ -945,7 +967,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 60,
    "nome": "useDialerFavorites.ts",
    "nos": 35,
    "callables": 18,
@@ -961,17 +983,24 @@
    ]
   },
   {
-   "id": 59,
-   "nome": "q",
-   "nos": 34,
-   "callables": 31,
-   "arquivos": 1,
+   "id": 61,
+   "nome": "WebhookHealth.tsx",
+   "nos": 35,
+   "callables": 19,
+   "arquivos": 11,
    "exemplos_arquivos": [
-    "scripts/supabase_snapshot/snapshot.py"
+    "src/components/admin/EndpointSparkline.tsx",
+    "src/components/admin/webhook-health/EndpointList.tsx",
+    "src/components/admin/webhook-health/EndpointsToolbar.tsx",
+    "src/components/admin/webhook-health/HealthHeatmap.tsx",
+    "src/components/admin/webhook-health/KpiCards.tsx",
+    "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
+    "src/lib/__tests__/webhook-health-utils.test.ts",
+    "src/lib/security-alerts-export.ts"
    ]
   },
   {
-   "id": 60,
+   "id": 62,
    "nome": "Scorecard — Maturidade Técnica (re-avaliação E2)",
    "nos": 34,
    "callables": 4,
@@ -985,7 +1014,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 63,
    "nome": "safeParseFloat",
    "nos": 34,
    "callables": 27,
@@ -1002,24 +1031,7 @@
    ]
   },
   {
-   "id": 62,
-   "nome": "WebhookHealth.tsx",
-   "nos": 34,
-   "callables": 18,
-   "arquivos": 10,
-   "exemplos_arquivos": [
-    "src/components/admin/EndpointSparkline.tsx",
-    "src/components/admin/webhook-health/EndpointList.tsx",
-    "src/components/admin/webhook-health/EndpointsToolbar.tsx",
-    "src/components/admin/webhook-health/HealthHeatmap.tsx",
-    "src/components/admin/webhook-health/KpiCards.tsx",
-    "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-    "src/lib/__tests__/webhook-health-utils.test.ts",
-    "src/lib/webhook-health-utils.ts"
-   ]
-  },
-  {
-   "id": 63,
+   "id": 64,
    "nome": "test_snapshot.py",
    "nos": 33,
    "callables": 9,
@@ -1031,7 +1043,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 65,
    "nome": "ONDA 2 — Fluxos principais quebrados (056–100)",
    "nos": 33,
    "callables": 0,
@@ -1041,7 +1053,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 66,
    "nome": "ai-body-schemas.ts",
    "nos": 33,
    "callables": 4,
@@ -1058,7 +1070,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 67,
    "nome": "react-router-dom",
    "nos": 32,
    "callables": 9,
@@ -1075,7 +1087,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 68,
    "nome": "resilience.ts",
    "nos": 32,
    "callables": 24,
@@ -1089,7 +1101,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 69,
    "nome": "sync-history.ts",
    "nos": 31,
    "callables": 23,
@@ -1102,7 +1114,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 70,
    "nome": "Onda 5 — Robustez: erros, estados, concorrência (181–235, 55 etapas)",
    "nos": 31,
    "callables": 19,
@@ -1119,7 +1131,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 71,
    "nome": "useBitrix.ts",
    "nos": 31,
    "callables": 23,
@@ -1133,7 +1145,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 72,
    "nome": "security-alerts-webhook-queue.ts",
    "nos": 31,
    "callables": 23,
@@ -1148,7 +1160,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 73,
    "nome": "QualityHeatmap.tsx",
    "nos": 30,
    "callables": 7,
@@ -1165,7 +1177,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 74,
    "nome": "useRealtimeHoldAlerts.ts",
    "nos": 30,
    "callables": 16,
@@ -1182,7 +1194,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 75,
    "nome": "useKnowledgeBase.coverage.test.tsx",
    "nos": 30,
    "callables": 18,
@@ -1199,7 +1211,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 76,
    "nome": "hooks/use-toast.ts",
    "nos": 30,
    "callables": 13,
@@ -1213,7 +1225,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 77,
    "nome": "ring-group.ts",
    "nos": 30,
    "callables": 18,
@@ -1227,7 +1239,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 78,
    "nome": "Auditoria Back-End Sênior — 2026-07-12",
    "nos": 29,
    "callables": 0,
@@ -1237,7 +1249,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 79,
    "nome": "gerar-catalogo-edges.mjs",
    "nos": 29,
    "callables": 8,
@@ -1248,16 +1260,6 @@
     "scripts/inventario/gerar-catalogo-edges.mjs",
     "scripts/inventario/mudou-conteudo.mjs",
     "vite.config.ts"
-   ]
-  },
-  {
-   "id": 79,
-   "nome": "20260711194619_238a08b8-a42e-49cd-8856-32a4c1db5c50.sql",
-   "nos": 29,
-   "callables": 0,
-   "arquivos": 1,
-   "exemplos_arquivos": [
-    "supabase/migrations/20260711194619_238a08b8-a42e-49cd-8856-32a4c1db5c50.sql"
    ]
   }
  ],
@@ -2121,7 +2123,7 @@
   "docs/adr/012-omnichannel-suite.md": "ADR 012 — Suíte Omnichannel (Inbox, Knowledge Base, Roteamento, SLA, Chatbot)",
   "docs/adr/013-real-time-agent-assist.md": "useSipCall",
   "docs/adr/014-voice-biometrics-fraud.md": "ADR-014: Voice Biometrics & Fraud Detection",
-  "docs/adr/015-outbound-compliance-predictive.md": "parse_sql_schema",
+  "docs/adr/015-outbound-compliance-predictive.md": "generate.py",
   "docs/adr/016-multilingual-translation.md": "language-detection.ts",
   "docs/adr/017-security-hardening-and-roadmap-10-10.md": "ADR-017: Security Hardening + Roadmap rumo ao 10/10",
   "docs/adr/018-onda-3-refactor-rls-tracing.md": "ADR-018 — Onda 3: Refatoração, Testes RLS e Tracing Aplicado",
@@ -2210,11 +2212,11 @@
   "docs/qa/00-RESUMO.md": "00 — Resumo para o dono",
   "docs/qa/01-INVENTARIO.md": "01 — Inventário do sistema e registro de cobertura",
   "docs/qa/02-CENARIOS.md": "02 — Matriz de cenários por jornada",
-  "docs/qa/03-ACHADOS.md": "pendingCallWrites.ts",
+  "docs/qa/03-ACHADOS.md": "useWebhookSecrets.test.tsx",
   "docs/qa/04-PLANO.md": "ONDA 6 — Performance (236–258)",
   "docs/qa/05-PROGRESSO.md": "Onda 6 — Performance (236–258, 23 etapas)",
   "docs/qa/06-ONDA3-FECHAMENTO.md": "QualityHeatmap.tsx",
-  "docs/qa/06-ONDA5-FECHAMENTO.md": "Onda 5 — fechamento",
+  "docs/qa/06-ONDA5-FECHAMENTO.md": "Onda 5 — o que o sistema passou a reportar",
   "docs/qa/06-ONDA7-FECHAMENTO.md": "Onda 7 — fechamento",
   "docs/qa/06-PAGINAS-PUBLICAS.md": "Páginas públicas de marketing — o que a página promete × o que o sistema faz",
   "docs/qa/onda-37-relatorio-massivo.md": "useContacts.ts",
@@ -2250,7 +2252,7 @@
   "mem/features/onda-6-hardening.md": "Onda 6 — Hardening Final (pós-10/10)",
   "mem/features/onda-7-manutencao.md": "Onda 7 — Manutenção Contínua",
   "mem/features/onda-8-resiliencia.md": "onda-8-resiliencia.md",
-  "mem/features/outbound-compliance.md": "parse_sql_schema",
+  "mem/features/outbound-compliance.md": "generate.py",
   "mem/features/security-hardening-10-10.md": "Security Hardening + Roadmap 10/10 (ADR-017)",
   "mem/features/voice-security.md": "voice-security.md",
   "mem/features/voip-anomaly-detection.md": "Onda 6 — Performance (236–258, 23 etapas)",
@@ -2315,12 +2317,12 @@
   "scripts/inventario/gerar-rotas.mjs": "gerar-hooks-dormentes.mjs",
   "scripts/inventario/mudou-conteudo.mjs": "gerar-catalogo-edges.mjs",
   "scripts/regras_negocio/README.md": "regras_negocio — regras de negócio para agentes de IA",
-  "scripts/regras_negocio/generate.py": "parse_sql_schema",
+  "scripts/regras_negocio/generate.py": "generate.py",
   "scripts/regras_negocio/indice.py": "test_snapshot.py",
   "scripts/regras_negocio/publish.sh": "publish.sh",
   "scripts/regras_negocio/test_generate.py": "CurrentSqlSourcesTests",
   "scripts/supabase_snapshot/README.md": "supabase-snapshot",
-  "scripts/supabase_snapshot/snapshot.py": "main",
+  "scripts/supabase_snapshot/snapshot.py": "snapshot.py",
   "scripts/supabase_snapshot/test_snapshot.py": "SnapshotCallerFreshnessTests",
   "sonner": "useMeetingSummary.test.ts",
   "src/App.tsx": "error-tracking.ts",
@@ -3011,7 +3013,7 @@
   "src/hooks/useNotificationPreferences.ts": "@tanstack/react-query",
   "src/hooks/useNotifications.ts": "useAuth",
   "src/hooks/useObjectionLibrary.ts": "client.ts",
-  "src/hooks/useOptimisticLockConflicts.ts": "QualityForecastCard.tsx",
+  "src/hooks/useOptimisticLockConflicts.ts": "vitest",
   "src/hooks/usePageTitle.ts": "usePageTitle",
   "src/hooks/usePageVisibility.ts": "Onda 6 — Performance (236–258, 23 etapas)",
   "src/hooks/usePermissions.ts": "client.ts",
@@ -3231,7 +3233,7 @@
   "src/lib/safe-date.ts": "safe-date.ts",
   "src/lib/safe-number.ts": "safe-number.ts",
   "src/lib/schema.ts": "lib/schema.ts",
-  "src/lib/security-alerts-export.ts": "security-alerts-export.ts",
+  "src/lib/security-alerts-export.ts": "WebhookHealth.tsx",
   "src/lib/security-alerts-presets.ts": "security-alerts-presets.ts",
   "src/lib/security-alerts-webhook-history.ts": "security-alerts-webhook-history.ts",
   "src/lib/security-alerts-webhook-queue.ts": "security-alerts-webhook-queue.ts",

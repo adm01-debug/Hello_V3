@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)",
+   "docs(qa): fechamento da onda 5 com o que passou a ser reportado (etapa 235) (#528)",
    "feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)",
    "docs(qa): fechamento da onda 7 e achados A-134 a A-144 registrados (etapa 281) (#519)",
-   "docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)",
-   "fix(docs): remove etapas duplicadas e vazadas do 05-PROGRESSO e reabre a 280 (#521)",
-   "feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)"
+   "docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)"
   ]
  },
  "pr_template": null,
