@@ -84,6 +84,13 @@ select up.id as agente_id
   \quit
 \endif
 
+\if :{?agente_id}
+\else
+  \echo 'PULADO: nao ha usuario sem papel admin/supervisor em user_profiles'
+  rollback;
+  \quit
+\endif
+
 select set_config('request.jwt.claims', json_build_object('sub', :'admin_id')::text, true);
 set local role authenticated;
 
