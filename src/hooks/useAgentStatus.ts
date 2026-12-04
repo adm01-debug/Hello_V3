@@ -100,8 +100,12 @@ export function useAgentStatus() {
   useEffect(() => { fetchAgents(); }, [fetchAgents]);
 
   useEffect(() => {
+    // Nome unico por assinatura: com nome fixo o supabase-js reaproveita o canal
+    // anterior (ja em `subscribed`) quando o efeito reexecuta por troca de
+    // currentAgentId, e o `.on()` seguinte lanca "cannot add postgres_changes
+    // callbacks after subscribe()", derrubando a /calls inteira no ErrorBoundary.
     const channel = supabase
-      .channel('agents-status')
+      .channel(`agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'agents' }, (payload) => {
         log.debug('Realtime update received');
         const updatedAgent = payload.new as Agent;
