@@ -258,8 +258,16 @@ jobs:
             psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 --single-transaction -q \
               -f /tmp/fila.sql
             checksum=$(sha256sum "supabase/migrations/${arquivo}" | cut -d' ' -f1)
-            psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 \
-              -c "select public.apply_migration('${v}', '${arquivo}', '${checksum}')"
+            # apply_migration devolve FALSE sem gravar quando a VERSAO ja esta no
+            # historico (por outro nome). Antes isso saia como "aplicada" e o arquivo
+            # voltava a aparecer como pendente na execucao seguinte, em laco.
+            registrado=$(psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 \
+              -c "select public.apply_migration('${v}', '${arquivo}', '${checksum}')")
+            if [ "$registrado" != "t" ]; then
+              psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 \
+                -c "insert into public.schema_migrations (version, name, checksum, execution_time_ms) values ('${v}', '${arquivo}', '${checksum}', 0) on conflict (version) do nothing"
+              echo "::warning::${arquivo}: versao ${v} ja ocupada por outro nome no historico; registro do arquivo feito direto na tabela"
+            fi
             echo "aplicada: ${arquivo}"
             echo "::endgroup::"
           done
