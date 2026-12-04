@@ -61,6 +61,7 @@ export default function Inbox() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [isPrivateNote, setIsPrivateNote] = useState(false);
+  const [motivoReabertura, setMotivoReabertura] = useState('');
 
   const { data: conversations = [], isLoading } = useConversations({
     channel: filterChannel === 'all' ? undefined : filterChannel,
@@ -246,11 +247,19 @@ export default function Inbox() {
               sending={sendMessage.isPending}
               onAiRespond={handleAiRespond}
               aiPending={chatbot.isPending}
+              motivoReabertura={motivoReabertura}
+              setMotivoReabertura={setMotivoReabertura}
               onResolve={() =>
                 updateConv.mutate({
                   id: selected.id,
                   updates: { status: 'resolved', resolved_at: new Date().toISOString() },
                 })
+              }
+              onReopen={(motivo) =>
+                updateConv.mutate(
+                  { id: selected.id, updates: { status: 'open' }, motivoReabertura: motivo },
+                  { onSuccess: () => setMotivoReabertura('') },
+                )
               }
             />
           )}
@@ -272,9 +281,14 @@ interface ThreadProps {
   onAiRespond: () => void;
   aiPending: boolean;
   onResolve: () => void;
+  onReopen: (motivo: string) => void;
+  motivoReabertura: string;
+  setMotivoReabertura: (v: string) => void;
 }
 
-function ConversationThread({ conversation, messages, draft, setDraft, isPrivateNote, setIsPrivateNote, onSend, sending, onAiRespond, aiPending, onResolve }: ThreadProps) {
+function ConversationThread({ conversation, messages, draft, setDraft, isPrivateNote, setIsPrivateNote, onSend, sending, onAiRespond, aiPending, onResolve,
+  onReopen, motivoReabertura, setMotivoReabertura,
+}: ThreadProps) {
   const Icon = channelIcons[conversation.channel];
   return (
     <>
@@ -303,8 +317,31 @@ function ConversationThread({ conversation, messages, draft, setDraft, isPrivate
               Resolver
             </Button>
           )}
+          {conversation.status === 'resolved' && (
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={!motivoReabertura.trim()}
+              title="Reabrir exige o motivo: a etapa 124 recusa a reabertura sem justificativa"
+              onClick={() => onReopen(motivoReabertura)}
+            >
+              Reabrir
+            </Button>
+          )}
         </div>
       </div>
+
+      {conversation.status === 'resolved' && (
+        <div className="border-b border-border/40 px-3 py-2">
+          <Textarea
+            value={motivoReabertura}
+            onChange={(e) => setMotivoReabertura(e.target.value)}
+            placeholder="Motivo para reabrir a conversa (obrigatório)"
+            rows={2}
+            className="text-xs"
+          />
+        </div>
+      )}
 
       <ScrollArea className="flex-1 p-4">
         <div className="space-y-3">
