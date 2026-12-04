@@ -52,3 +52,37 @@ Páginas auditadas: `src/pages/marketing/{Pricing,VsThreeCPlus,Landing}.tsx` e `
 - [x] cada afirmação ligada a código real ou marcada como divergente, com evidência
 - [x] nenhum texto comercial alterado (decisão do dono)
 - [ ] decisão do dono sobre D-01 a D-05
+
+---
+
+## 4. Reauditoria de 04/12 (etapa 280 retomada) — o que mudou desde o levantamento
+
+Reverifiquei **cada** afirmação contra o código de hoje (`origin/main` `def3e5a6`), não contra as notas da
+primeira passada. Três divergências **caíram** e uma **nova** apareceu:
+
+| # | Estado | Revalidação |
+|---|--------|-------------|
+| D-01 | **Confirmada** | `grep -rn "SSO\|SAML" src/pages/marketing/` → `Pricing.tsx:55` e `:72` prometem no plano Enterprise, e **não existe implementação**: nenhuma migration cria provedor SAML, nenhuma edge ou hook trata SSO (os acertos em `src/App.tsx` e outros arquivos são só a substring "sso" dentro de "progresso"/"processo"). |
+| D-02 | **Confirmada** | `useVoipAutoRemediation.ts` continua chamado apenas de dentro do `useSipCall.ts:70`; `grep` por `.tsx` que o use → **zero**. O cliente paga e nunca vê. |
+| D-03 | **Confirmada** | `Pricing.tsx:52` e `:71` prometem "tradução em tempo real"; `TranslationCenter.tsx` só renderiza `translated_text` já gravado. Tradução durante a chamada não existe. |
+| D-04 | **CAIU** | Medido nas 287 migrations: **168** tabelas de dados com `ENABLE ROW LEVEL SECURITY`. As únicas 2 criadas em `public` sem RLS são `schema_migrations` e `migration_rollbacks` — infraestrutura de controle de migration, sem dado de cliente. "100% das tabelas" continua impreciso, mas a frase defensável já é **verdadeira na prática**; trocar por "Row-Level Security nas tabelas de dados de cliente" é ajuste de redação, não de promessa (segue como recomendação, não como divergência). |
+| D-05 | **Não verificada e não verificável** | "Migre em menos de 48 horas" (`VsThreeCPlus.tsx:153`) não tem medição nem registro de migração no repo. Continua dependendo de você. |
+| D-06 | **Nova** | `/marketplace` lista **"Data Lake (BigQuery / Snowflake) — Export incremental para o seu warehouse"** (`Marketplace.tsx:90-92`). O que existe é outra coisa: `data-lake-flush/index.ts:2` grava **NDJSON no bucket `data-lake-exports` do próprio Supabase**. `grep -rli "bigquery\|snowflake" supabase/functions/` → **zero**. Ou seja: o arquivo sai, mas **nada o entrega** ao BigQuery/Snowflake do cliente. |
+
+### O que **está** sustentado no Marketplace (conferido, não suposto)
+
+| Item da página | Implementação real |
+|----------------|--------------------|
+| Bitrix24 — sincronização bidirecional | edge de sync + `useBitrix.ts` |
+| WhatsApp Business + Wavoip | `wavoip-call`, `whatsapp-inbound` |
+| SIP genérico (Asterisk, FreeSWITCH, 3CX) | `useSipCall.ts` + edge de registro |
+| LDAP / Active Directory | `ldap-sync/index.ts` + `useLDAPSync.ts` |
+| ElevenLabs | `elevenlabs-conversation-token`, `voice-transcribe` |
+| Google Gemini / Lovable AI Gateway | `generate-summary`, `chatbot-respond` |
+
+### Decisão pendente
+
+D-01, D-02, D-03, D-05 e D-06 são **texto comercial** — preço, comparação e promessa. O plano proíbe alterar
+por conta própria. A lista acima é o que precisa da sua palavra; cada item traz a troca sugerida na seção 3
+(D-01 a D-05) e, para a D-06, a sugestão é "Export de chamadas, métricas e transcrições em arquivo NDJSON
+para o seu warehouse" — verdadeiro hoje — ou ligar de fato uma entrega ao BigQuery/Snowflake.
