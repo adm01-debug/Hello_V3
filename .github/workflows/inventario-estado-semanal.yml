@@ -67,6 +67,23 @@ jobs:
           fi
           node scripts/inventario/gerar-banco.mjs
 
+      # Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; DDL aplicada pelo
+      # painel/Lovable fica de fora. Aqui a pergunta e respondida pelo objeto, migration por migration.
+      # Sem os secrets de banco, roda a partir do JSON ja gravado (informa e nao falha).
+      - name: Conferir se as migrations recentes estao aplicadas (pelo objeto)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -n "${SUPABASE_URL:-}" ] && [ -n "${SUPABASE_SECRET_KEY:-}" ]; then
+            node scripts/ci/verificar-schema.mjs --gravar inventario/estado/migrations.json || true
+          elif [ -f inventario/estado/migrations.json ]; then
+            echo "::warning::Secrets de banco ausentes — conferindo a partir do migrations.json do repositorio."
+            node scripts/ci/verificar-schema.mjs --banco inventario/estado/migrations.json || true
+          else
+            echo "::warning::Secrets de banco ausentes e sem migrations.json — conferencia pulada."
+          fi
+
       - name: Inventário do repositório (rotas e edge functions)
         run: |
           node scripts/inventario/gerar-rotas.mjs

@@ -1,0 +1,180 @@
+{
+  "geradoEm": "2026-12-04T08:12:39.372Z",
+  "resumo": {
+    "migrations": 10,
+    "presentes": 4,
+    "ausentes": 5,
+    "semObjeto": 1
+  },
+  "migrations": [
+    {
+      "arquivo": "20261128170000_hold_time_from_events.sql",
+      "veredito": "presente",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "recalc_hold_time_from_events",
+          "presente": true
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time",
+          "presente": true
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time_ins",
+          "presente": true
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time_del",
+          "presente": true
+        }
+      ],
+      "observacao": null
+    },
+    {
+      "arquivo": "20261129120000_voip_trunk_vault.sql",
+      "veredito": "presente",
+      "objetos": [
+        {
+          "tipo": "coluna",
+          "nome": "voip_trunks.vault_secret_name",
+          "presente": true
+        },
+        {
+          "tipo": "funcao",
+          "nome": "assert_voip_trunk_admin",
+          "presente": true
+        },
+        {
+          "tipo": "funcao",
+          "nome": "voip_trunk_secret_upsert",
+          "presente": true
+        },
+        {
+          "tipo": "funcao",
+          "nome": "voip_trunk_secret_read",
+          "presente": true
+        }
+      ],
+      "observacao": null
+    },
+    {
+      "arquivo": "20261129140000_voip_outcome_suggested.sql",
+      "veredito": "ausente",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "nome": "voip_recommendation_actions.voip_recommendation_actions_outcome_check",
+          "presente": false
+        }
+      ],
+      "observacao": null
+    },
+    {
+      "arquivo": "20261129150000_queue_metrics_cron.sql",
+      "veredito": "ausente",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "queue-metrics-check",
+          "presente": false
+        }
+      ],
+      "observacao": null
+    },
+    {
+      "arquivo": "20261129180000_revoke_anon_match_kb_articles.sql",
+      "veredito": "sem-objeto",
+      "objetos": [],
+      "observacao": "Idempotente: REVOKE em funcao ja revogada nao cria nem altera nada. Nao ha objeto exclusivo; o efeito e 'sem GRANT a anon', sem consulta unica que o prove hoje."
+    },
+    {
+      "arquivo": "20261129200000_agents_max_concurrent_calls.sql",
+      "veredito": "ausente",
+      "objetos": [
+        {
+          "tipo": "coluna",
+          "nome": "agents.max_concurrent_calls",
+          "presente": false
+        },
+        {
+          "tipo": "constraint",
+          "nome": "agents.agents_max_concurrent_calls_check",
+          "presente": false
+        }
+      ],
+      "observacao": null
+    },
+    {
+      "arquivo": "20261129220000_queue_health_watchdog.sql",
+      "veredito": "presente",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "queue_health_rows",
+          "presente": true
+        },
+        {
+          "tipo": "funcao",
+          "nome": "check_queue_health",
+          "presente": true
+        }
+      ],
+      "observacao": null
+    },
+    {
+      "arquivo": "20261129240000_webhook_inbox.sql",
+      "veredito": "presente",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "webhook_inbox",
+          "presente": true
+        },
+        {
+          "tipo": "funcao",
+          "nome": "webhook_inbox_touch",
+          "presente": true
+        },
+        {
+          "tipo": "trigger",
+          "nome": "webhook_inbox_touch",
+          "presente": true
+        },
+        {
+          "tipo": "funcao",
+          "nome": "webhook_inbox_receive",
+          "presente": true
+        }
+      ],
+      "observacao": null
+    },
+    {
+      "arquivo": "20261203230000_reorder_dialer_favorites.sql",
+      "veredito": "ausente",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "reorder_dialer_favorites",
+          "presente": false
+        }
+      ],
+      "observacao": null
+    },
+    {
+      "arquivo": "20261204150000_agents_status_vocabulario.sql",
+      "veredito": "ausente",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "nome": "agents.agents_status_check",
+          "presente": false
+        }
+      ],
+      "observacao": null
+    }
+  ]
+}
