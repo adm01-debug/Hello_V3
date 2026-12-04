@@ -7624,7 +7624,6 @@ export type Database = {
           notes: string | null
           priority: number
           provider: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted: string
           sip_realm: string | null
           sip_server: string
           sip_username: string
@@ -7649,7 +7648,6 @@ export type Database = {
           notes?: string | null
           priority?: number
           provider?: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted: string
           sip_realm?: string | null
           sip_server: string
           sip_username: string
@@ -7674,7 +7672,6 @@ export type Database = {
           notes?: string | null
           priority?: number
           provider?: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted?: string
           sip_realm?: string | null
           sip_server?: string
           sip_username?: string
