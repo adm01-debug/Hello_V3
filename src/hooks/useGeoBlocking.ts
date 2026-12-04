@@ -73,11 +73,27 @@ export function useGeoBlocking() {
   const updateSettings = useMutation({
     mutationFn: async (updates: Partial<GeoSettings>) => {
       if (!settings?.id) return;
+      // Etapa 142 (A-068): ligar o bloqueio com a lista do modo vazia era o que
+      // fazia a edge liberar todo mundo com a tela dizendo "ativo". O caso deixa
+      // de existir: nao se liga sem lista. A constraint do banco repete a regra.
+      if (updates.enabled === true) {
+        const modoAlvo = (updates.mode ?? settings.mode) === 'blocklist' ? 'blocklist' : 'allowlist';
+        const tipo = modoAlvo === 'blocklist' ? 'blocked' : 'allowed';
+        if (restrictions.filter((r) => r.restriction_type === tipo).length === 0) {
+          throw new Error(
+            modoAlvo === 'blocklist'
+              ? 'Adicione ao menos um país na blacklist antes de ativar o bloqueio'
+              : 'Adicione ao menos um país na whitelist antes de ativar o bloqueio',
+          );
+        }
+      }
       const { error } = await supabase.from('geo_settings').update(updates).eq('id', settings.id);
       if (error) throw error;
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['geo-settings'] }); toast.success('Configurações atualizadas'); },
-    onError: () => toast.error('Erro ao atualizar configurações'),
+    onError: (err) => toast.error('Configurações não atualizadas', {
+      description: err instanceof Error ? err.message : 'Erro ao atualizar configurações',
+    }),
   });
 
   const addCountry = useMutation({

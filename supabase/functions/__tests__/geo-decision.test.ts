@@ -37,10 +37,12 @@ Deno.test('modo desconhecido recusa em vez de escolher um modo', () => {
   }
 });
 
-Deno.test('lista vazia nao configura nada nos dois modos', () => {
+// Etapa 142 (A-068): com o bloqueio ligado e a lista vazia, o comportamento
+// antigo era liberar todo mundo. Agora recusa nos dois modos.
+Deno.test('lista vazia com bloqueio ligado recusa nos dois modos', () => {
   for (const modo of ['allowlist', 'blocklist'] as const) {
     const d = decideGeoAccess(modo, 'BR', []);
-    assertEquals([d.allowed, d.verdict], [true, 'not_configured']);
+    assertEquals([d.allowed, d.verdict], [false, 'not_configured']);
     assertEquals(d.reason.includes('not configured'), true);
   }
 });
