@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1cea0a9a21` · branch `main` · 2026-12-04 21:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d8e39c66d` · branch `main` · 2026-12-04 22:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2020,7 +2020,6 @@ _nenhum item encontrado_
 | `IPV4_BYTES` | `4` | `supabase/functions/_shared/ip-range.ts` |
 | `IPV6_BYTES` | `16` | `supabase/functions/_shared/ip-range.ts` |
 | `DEFAULT_FETCH_TIMEOUT_MS` | `15` | `supabase/functions/_shared/resilience.ts` |
-| `LEGACY_FALLBACK` | `"fallback-key"` | `supabase/functions/_shared/sip-secret.ts` |
 | `TRUNK` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/_shared/sip-secret_test.ts` |
 | `DEFAULT_THRESHOLD` | `0.7` | `supabase/functions/chatbot-respond/index.ts` |
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/chatbot-respond/index.ts` |
@@ -2641,7 +2640,7 @@ _nenhum item encontrado_
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
 | Erro ao desbloquear IP | `src/hooks/useRateLimitData.ts` |
-| … +243 linhas — lista completa em `context.json` | |
+| … +244 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3330,6 +3329,7 @@ _nenhum item encontrado_
 | * Prazo padrao de uma chamada externa: 15 s. */ | `supabase/functions/_shared/resilience.ts` |
 | * `fetch` com prazo. Sem signal do chamador, uma chamada pendurada aborta em | `supabase/functions/_shared/resilience.ts` |
 | `timeoutMs` em vez de esperar o limite da plataforma. O erro e um | `supabase/functions/_shared/resilience.ts` |
+| Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho | `supabase/functions/_shared/sip-secret_test.ts` |
 | * Lightweight input validation helpers for Edge Functions. | `supabase/functions/_shared/validate-schema.ts` |
 | Provides Zod-like schema validation without external dependencies. | `supabase/functions/_shared/validate-schema.ts` |
 | Um unico modulo de validacao para as edge functions. Os helpers declarativos | `supabase/functions/_shared/validator.ts` |

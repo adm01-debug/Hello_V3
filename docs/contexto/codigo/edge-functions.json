@@ -2343,7 +2343,7 @@
    "nome": "sip-config",
    "entrada": "supabase/functions/sip-config/index.ts",
    "arquivos": 1,
-   "linhas": 166,
+   "linhas": 165,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3456,7 +3456,7 @@
    "nome": "voip-trunks-manage",
    "entrada": "supabase/functions/voip-trunks-manage/index.ts",
    "arquivos": 1,
-   "linhas": 215,
+   "linhas": 217,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

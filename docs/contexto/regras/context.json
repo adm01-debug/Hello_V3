@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1cea0a9a21538547c89e703b75b164daff5fa2e7",
+  "sha": "7d8e39c66d86e9e7cd87683760d84b9230d25678",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 21:13 UTC",
-  "files_total": 1976,
-  "code_files": 1763,
-  "code_lines": 216376
+  "generated_at": "2026-12-04 22:39 UTC",
+  "files_total": 1974,
+  "code_files": 1761,
+  "code_lines": 216232
  },
  "version": "1.3.2",
- "facts_hash": "2f1c5bfd740859c7",
+ "facts_hash": "ee83e65db3d49e94",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 697,
    ".ts": 667,
-   ".sql": 360,
+   ".sql": 358,
    ".mjs": 32,
    ".py": 5,
    ".js": 2
@@ -26995,8 +26995,6 @@
    "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
    "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
    "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
-   "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
-   "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -33200,7 +33198,9 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [],
+    "errors": [
+     "Nao foi possivel gravar a senha do tronco no cofre (Vault). Tente novamente."
+    ],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -35387,7 +35387,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8434,
+   "lines": 8431,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -35824,7 +35824,7 @@
   {
    "module": "supabase/functions",
    "files": 233,
-   "lines": 25730,
+   "lines": 25675,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -35936,7 +35936,7 @@
     "queue-metrics.ts: QueueCallSample, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
-    "sip-secret.ts: VAULT_PREFIX, nomeDoSegredo, idDoNomeDoSegredo, xorDecifrar, xorCifrar, gravarNoVault",
+    "sip-secret.ts: VAULT_PREFIX, nomeDoSegredo, idDoNomeDoSegredo, gravarNoVault, lerDoVault, apagarDoVault",
     "validate-schema.ts: string, uuid, number, boolean, optional, array",
     "validator.ts: ValidationError, StandardErrorResponse, createErrorResponse, validateBody",
     "voice-utils.ts: VoiceFeatures, cosineSimilarity, averageEmbeddings, verifyVerdict, REDACTION_PATTERNS, RedactionMatch",
@@ -36054,8 +36054,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 302,
-   "lines": 21968,
+   "files": 300,
+   "lines": 21882,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39419,7 +39419,6 @@
     "scripts/migracao-vault-trunks/migrar.mjs",
     "supabase/functions/_shared/hmac.ts",
     "supabase/functions/_shared/rate-limit.ts",
-    "supabase/functions/_shared/sip-secret.ts",
     "supabase/functions/_shared/validator.ts",
     "supabase/functions/analyze-contact-profile/index.ts",
     "supabase/functions/analyze-live-utterance/index.ts",
@@ -44116,6 +44115,10 @@
     "msg": "Missing environment variables"
    },
    {
+    "file": "supabase/functions/voip-trunks-manage/index.ts",
+    "msg": "Nao foi possivel gravar a senha do tronco no cofre (Vault). Tente novamente."
+   },
+   {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
     "msg": "Challenge expirado. Tente novamente."
    },
@@ -45006,6 +45009,10 @@
    {
     "file": "supabase/functions/_shared/resilience.ts",
     "text": "`timeoutMs` em vez de esperar o limite da plataforma. O erro e um"
+   },
+   {
+    "file": "supabase/functions/_shared/sip-secret_test.ts",
+    "text": "Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho"
    },
    {
     "file": "supabase/functions/_shared/validate-schema.ts",
@@ -53036,11 +53043,6 @@
     "file": "supabase/functions/_shared/resilience.ts",
     "name": "DEFAULT_FETCH_TIMEOUT_MS",
     "value": "15"
-   },
-   {
-    "file": "supabase/functions/_shared/sip-secret.ts",
-    "name": "LEGACY_FALLBACK",
-    "value": "\"fallback-key\""
    },
    {
     "file": "supabase/functions/_shared/sip-secret_test.ts",
@@ -110041,7 +110043,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8300,
+   "lines": 8297,
    "exports": [
     "type Json",
     "type Database",
@@ -118747,13 +118749,11 @@
   },
   "supabase/functions/_shared/sip-secret.ts": {
    "path": "supabase/functions/_shared/sip-secret.ts",
-   "lines": 112,
+   "lines": 75,
    "exports": [
     "const VAULT_PREFIX",
     "function nomeDoSegredo",
     "function idDoNomeDoSegredo",
-    "function xorDecifrar",
-    "function xorCifrar",
     "function gravarNoVault",
     "function lerDoVault",
     "function apagarDoVault",
@@ -118764,29 +118764,23 @@
     "voip_trunk_secret_read",
     "voip_trunk_secret_upsert"
    ],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY"
-   ],
    "errors": [
     "vault: ${error.message ?? error}"
-   ],
-   "params": [
-    {
-     "name": "LEGACY_FALLBACK",
-     "value": "\"fallback-key\""
-    }
    ],
    "doc": "Etapa 020 — a senha do tronco SIP sai do XOR e vai para o Vault. O esquema antigo (XOR em base64 com a service_role como chave) guardava a senha \"cifrada\" na propria tabela: quem tem service_role le a tabela E a chave, ou seja, nao havia protecao nenhuma. Aqui a senha mora no Vault (pgcrypto, AES-GC …",
    "uses_service_role": true
   },
   "supabase/functions/_shared/sip-secret_test.ts": {
    "path": "supabase/functions/_shared/sip-secret_test.ts",
-   "lines": 129,
+   "lines": 110,
    "params": [
     {
      "name": "TRUNK",
      "value": "\"11111111-2222-3333-4444-555555555555\""
     }
+   ],
+   "rule_comments": [
+    "Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho"
    ]
   },
   "supabase/functions/_shared/validate-schema.ts": {
@@ -123347,7 +123341,7 @@
   },
   "supabase/functions/sip-config/index.ts": {
    "path": "supabase/functions/sip-config/index.ts",
-   "lines": 166,
+   "lines": 165,
    "tables": [
     {
      "table": "user_profiles",
@@ -125145,7 +125139,7 @@
   },
   "supabase/functions/voip-trunks-manage/index.ts": {
    "path": "supabase/functions/voip-trunks-manage/index.ts",
-   "lines": 215,
+   "lines": 217,
    "tables": [
     {
      "table": "user_roles",
@@ -125241,6 +125235,9 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "errors": [
+    "Nao foi possivel gravar a senha do tronco no cofre (Vault). Tente novamente."
    ],
    "status_values": [
     {
@@ -127139,14 +127136,6 @@
    "path": "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
    "lines": 40
   },
-  "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql": {
-   "path": "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
-   "lines": 49
-  },
-  "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql": {
-   "path": "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql",
-   "lines": 37
-  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -127759,27 +127748,22 @@
   }
  },
  "git": {
-  "sha": "1cea0a9a21538547c89e703b75b164daff5fa2e7",
+  "sha": "7d8e39c66d86e9e7cd87683760d84b9230d25678",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
    {
-    "sha": "1cea0a9",
-    "date": "2026-12-04",
-    "author": "Joaquim Ataides",
-    "subject": "fix(banco): restringe a authenticated as 6 policies que anon ainda avalia",
-    "files": [
-     "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql"
-    ]
-   },
-   {
-    "sha": "7e32a2c",
+    "sha": "7d8e39c",
     "date": "2026-12-04",
     "author": "adm01-debug",
-    "subject": "fix(banco): etapa 241 derruba o indice de created_at criado por drift",
+    "subject": "feat(voip): edge nao usa mais XOR na senha de tronco SIP (etapas 018/019/022) (#576)",
     "files": [
      "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql"
+     "src/integrations/supabase/types.ts",
+     "supabase/functions/_shared/sip-secret.ts",
+     "supabase/functions/_shared/sip-secret_test.ts",
+     "supabase/functions/sip-config/index.ts",
+     "supabase/functions/voip-trunks-manage/index.ts"
     ]
    },
    {
@@ -128273,16 +128257,36 @@
     "files": [
      "scripts/ci/check-env-example.mjs"
     ]
+   },
+   {
+    "sha": "248f500",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat: guards de locale, verify_jwt, catalogo de edges e sonda 225 recuperados das branches abertas (#497)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/check-locale-format.mjs",
+     "scripts/ci/check-verify-jwt.mjs",
+     "scripts/inventario/gerar-catalogo-edges.mjs",
+     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
+     "src/components/ui/chart.tsx",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/admin/database-health/BloatCard.tsx",
+     "src/pages/admin/database-health/SlowQueriesCard.tsx",
+     "src/pages/admin/database-health/TopTablesCard.tsx",
+     "supabase/config.toml"
+    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    22
+    23
    ],
    [
     "src/integrations/supabase/types.ts",
-    3
+    4
    ],
    [
     "bun.lock",
@@ -128325,6 +128329,14 @@
     2
    ],
    [
+    "docs/edge-functions/README.md",
+    2
+   ],
+   [
+    "scripts/inventario/gerar-catalogo-edges.mjs",
+    2
+   ],
+   [
     "scripts/bundle-budget.json",
     2
    ],
@@ -128337,24 +128349,16 @@
     2
    ],
    [
-    "supabase/migrations/20261205160000_policies_to_authenticated_faltantes.sql",
-    1
+    "src/components/admin/webhook-health/EndpointsToolbar.tsx",
+    2
    ],
    [
-    "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
-    1
+    "src/components/ui/chart.tsx",
+    2
    ],
    [
-    "src/hooks/useBestTimeToContact.ts",
-    1
-   ],
-   [
-    "src/pages/OutboundCompliance.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/business-hours.ts",
-    1
+    "src/pages/RateLimitDashboard.tsx",
+    2
    ]
   ]
  }
