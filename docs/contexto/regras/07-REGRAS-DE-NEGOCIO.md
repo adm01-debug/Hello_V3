@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `127b367bc4` · branch `main` · 2026-12-04 08:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a40c09938e` · branch `main` · 2026-12-04 09:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -487,6 +487,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `dialer_campaigns` | `updated_at` | default now() |
 | `dialer_campaigns` | `max_pace` | obrigatório |
 | `dialer_campaigns` | `min_pace` | obrigatório |
+| `dialer_campaigns` | `(tabela)` | constraint dialer_campaigns_status_check CHECK (status IN ('pending','active','paused','completed')) |
 | `dialer_queue` | `id` | PK; default gen_random_uuid() |
 | `dialer_queue` | `campaign_id` | obrigatório; FK → dialer_campaigns.id ON DELETE CASCADE |
 | `dialer_queue` | `contact_id` | FK → contacts.id ON DELETE SET NULL |
@@ -496,6 +497,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `dialer_queue` | `attempts` | default 0 |
 | `dialer_queue` | `created_at` | default now() |
 | `dialer_queue` | `updated_at` | default now() |
+| `dialer_queue` | `(tabela)` | constraint dialer_queue_status_check CHECK (status IN ('pending','dialing','completed','skipped','failed')) |
 | `badges` | `id` | PK; default gen_random_uuid() |
 | `badges` | `name` | obrigatório |
 | `badges` | `description` | obrigatório |
@@ -615,9 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_roles` | `id` | PK; default gen_random_uuid() |
 | `user_roles` | `user_id` | único; FK → users.id ON DELETE CASCADE |
 | `user_roles` | `role` | default 'agent' |
-| `user_roles` | `is_active` | default true |
-| `user_roles` | `created_at` | default now() |
-| … +1108 linhas — lista completa em `context.json` | | |
+| … +1110 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -745,6 +745,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_hold_events_recalc_hold_time_ins | AFTER INSERT | `hold_events` | `recalc_hold_time_from_events` | `NEW.ended_at IS NOT NULL` |
 | trg_hold_events_recalc_hold_time_del | AFTER DELETE | `hold_events` | `recalc_hold_time_from_events` |  |
 | webhook_inbox_touch | BEFORE UPDATE | `webhook_inbox` | `webhook_inbox_touch` |  |
+| dialer_queue_espelha_campanha_ins | AFTER INSERT | `dialer_queue` | `dialer_queue_espelha_campanha` |  |
+| dialer_queue_espelha_campanha_upd | AFTER UPDATE OF STATUS | `dialer_queue` | `dialer_queue_espelha_campanha` | `NEW.status IS DISTINCT FROM OLD.status` |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -810,8 +812,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `call_sessions` | `status` | **livre (sem enum/CHECK)** |  |
 | `barge_in_sessions` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `scheduled_callbacks` | `status` | **livre (sem enum/CHECK)** | `pending` |
-| `dialer_campaigns` | `status` | **livre (sem enum/CHECK)** | `paused` |
-| `dialer_queue` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `dialer_campaigns` | `status` | `active`, `completed`, `paused`, `pending` | `paused` |
+| `dialer_queue` | `status` | `completed`, `dialing`, `failed`, `pending`, `skipped` | `pending` |
 | `coaching_recommendations` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `password_reset_requests` | `status` | `approved`, `completed`, `expired`, `pending`, `rejected` | `pending` |
 | `dnc_import_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |

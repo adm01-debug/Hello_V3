@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `127b367bc4` · branch `main` · 2026-12-04 08:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a40c09938e` · branch `main` · 2026-12-04 09:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -316,8 +316,6 @@
 | status | valor `future` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/callbacks/ScheduledCallbacksList.tsx` |
 | status | valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`compara:src/pages/admin/SloDashboard.tsx`<br>`escreve:src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`escreve:src/pages/admin/SloDashboard.tsx` |
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`compara:src/components/executive/VoipInfrastructureTab.tsx`<br>`compara:src/components/observability/HealthTab.tsx`<br>`compara:src/pages/admin/SloDashboard.tsx` |
-| status | valor `dialing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dialer/PredictiveDialerPanel.tsx` |
-| status | valor `paused` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dialer/PredictiveDialerPanel.tsx`<br>`compara:src/pages/Cadences.tsx`<br>`escreve:src/hooks/predictive-dialer/api.ts` |
 | status | valor `down` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/observability/HealthTab.tsx`<br>`compara:src/hooks/useHealthCheck.ts`<br>`escreve:src/hooks/useHealthCheck.ts` |
 | status | valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/queue/QueueGoalsTab.tsx`<br>`compara:src/hooks/useQueueMetrics.ts`<br>`compara:src/pages/QueueMetricsDashboard.tsx`<br>`compara:supabase/functions/check-goals/index.ts` |
 | status | valor `accepted` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useCrmFieldSuggestions.ts` |
@@ -418,8 +416,8 @@
 - `call_sessions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `barge_in_sessions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `scheduled_callbacks.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `dialer_campaigns.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `dialer_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `dialer_campaigns.status` tem valores ['active', 'completed', 'paused', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `dialer_queue.status` tem valores ['completed', 'dialing', 'failed', 'pending', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `coaching_recommendations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `password_reset_requests.status` tem valores ['approved', 'completed', 'expired', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `dnc_import_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.

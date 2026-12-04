@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "127b367bc420fc1d36d329a547cccb2911884cd0",
+  "sha": "a40c09938e0c8c8fe283120bfd8d956e4d3d575d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 08:37 UTC",
-  "files_total": 1952,
-  "code_files": 1741,
-  "code_lines": 212199
+  "generated_at": "2026-12-04 09:26 UTC",
+  "files_total": 1954,
+  "code_files": 1743,
+  "code_lines": 212440
  },
  "version": "1.3.2",
- "facts_hash": "a2596094fb9de692",
+ "facts_hash": "e507bcad9400cbf1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -178,7 +178,7 @@
   "languages": {
    ".tsx": 697,
    ".ts": 664,
-   ".sql": 342,
+   ".sql": 344,
    ".mjs": 31,
    ".py": 5,
    ".js": 2
@@ -2093,7 +2093,9 @@
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint dialer_campaigns_status_check CHECK (status IN ('pending','active','paused','completed'))"
+    ],
     "src": "supabase/migrations/20251224023203_b0186fe4-1181-4b5d-a9cc-460f3738b952.sql",
     "comment": "",
     "origin": "migration"
@@ -2213,7 +2215,9 @@
       "src": "supabase/migrations/20251224023203_b0186fe4-1181-4b5d-a9cc-460f3738b952.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint dialer_queue_status_check CHECK (status IN ('pending','dialing','completed','skipped','failed'))"
+    ],
     "src": "supabase/migrations/20251224023203_b0186fe4-1181-4b5d-a9cc-460f3738b952.sql",
     "comment": "",
     "origin": "migration"
@@ -21577,6 +21581,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "name": "dialer_queue_espelha_campanha_ins",
+    "when": "AFTER INSERT",
+    "table": "dialer_queue",
+    "function": "dialer_queue_espelha_campanha",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
+   },
+   {
+    "name": "dialer_queue_espelha_campanha_upd",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "dialer_queue",
+    "function": "dialer_queue_espelha_campanha",
+    "condition": "NEW.status IS DISTINCT FROM OLD.status",
+    "each": "row",
+    "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
    }
   ],
   "functions": {
@@ -23275,6 +23297,19 @@
     "tables": [
      "dialer_favorites",
      "jsonb_array_elements"
+    ]
+   },
+   "dialer_queue_espelha_campanha": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status_campanha text; BEGIN v_status_campanha := CASE NEW.status WHEN 'pending' THEN 'active' WHEN 'dialing' THEN 'active' WHEN 'skipped' THEN 'active' WHEN 'failed' THEN 'active' WHEN 'completed' THEN 'completed' ELSE NULL END; UPDATE public.dialer_campaigns SET status = v_status_campanha, updated_at = now() WHERE id = NEW.campaign_id AND v_status_campanha IS NOT NULL AND status IN ('active','pending','completed'); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "dialer_campaigns"
     ]
    },
    "graphql": {
@@ -27136,6 +27171,7 @@
    "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
    "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
+   "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -27149,6 +27185,7 @@
    "supabase/tests/cron_credentials_rls_test.sql",
    "supabase/tests/cron_watchdog_rls_test.sql",
    "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
+   "supabase/tests/dialer_queue_status_check_rls_test.sql",
    "supabase/tests/dnc_removal_audit_rls_test.sql",
    "supabase/tests/etapa_124_estados_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
@@ -29888,6 +29925,14 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dialer_queue_espelha_campanha",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
    }
   ],
   "raises": [
@@ -30182,7 +30227,10 @@
    "column:agents.max_concurrent_calls": "Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface.",
    "table:webhook_inbox": "Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa.",
    "column:webhook_inbox.event_id": "Id do evento no provedor de origem. Junto com provider forma a chave de idempotencia.",
-   "column:agents.status": "Vocabulario unico (etapa 117): available = disponivel para receber chamada; busy = em chamada; away = em pausa; offline = fora. Fonte: src/lib/agentStatus.ts."
+   "column:agents.status": "Vocabulario unico (etapa 117): available = disponivel para receber chamada; busy = em chamada; away = em pausa; offline = fora. Fonte: src/lib/agentStatus.ts.",
+   "column:dialer_queue.status": "pending = na fila (inclui retentativa agendada em next_attempt_at); dialing = reivindicado pelo RPC claim_next_dialer_contact; completed = desfecho gravado em result; skipped = bloqueado antes de discar (compliance/DNC, motivo em result); failed = erro definitivo. Etapa 148.",
+   "column:dialer_queue.result": "Desfecho da ultima tentativa: answered|no_answer|busy|voicemail|wrong_number|callback, ou \"compliance: <motivo>\" quando o item foi pulado antes de discar (etapa 036). Texto livre de proposito.",
+   "column:dialer_campaigns.status": "pending = criada sem iniciar; active = discando; paused = parada pelo operador; completed = encerrada. Etapa 148."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -36952,8 +37000,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 288,
-   "lines": 18795,
+   "files": 289,
+   "lines": 18898,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37044,8 +37092,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 52,
-   "lines": 6913,
+   "files": 53,
+   "lines": 7051,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37065,6 +37113,7 @@
     "supabase/tests/cron_credentials_rls_test.sql",
     "supabase/tests/cron_watchdog_rls_test.sql",
     "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
+    "supabase/tests/dialer_queue_status_check_rls_test.sql",
     "supabase/tests/dnc_removal_audit_rls_test.sql",
     "supabase/tests/etapa_124_estados_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
@@ -46976,6 +47025,11 @@
     "rule": "obrigatório"
    },
    {
+    "table": "dialer_campaigns",
+    "column": "(tabela)",
+    "rule": "constraint dialer_campaigns_status_check CHECK (status IN ('pending','active','paused','completed'))"
+   },
+   {
     "table": "dialer_queue",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -47019,6 +47073,11 @@
     "table": "dialer_queue",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "dialer_queue",
+    "column": "(tabela)",
+    "rule": "constraint dialer_queue_status_check CHECK (status IN ('pending','dialing','completed','skipped','failed'))"
    },
    {
     "table": "badges",
@@ -81674,6 +81733,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "name": "dialer_queue_espelha_campanha_ins",
+    "when": "AFTER INSERT",
+    "table": "dialer_queue",
+    "function": "dialer_queue_espelha_campanha",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
+   },
+   {
+    "name": "dialer_queue_espelha_campanha_upd",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "dialer_queue",
+    "function": "dialer_queue_espelha_campanha",
+    "condition": "NEW.status IS DISTINCT FROM OLD.status",
+    "each": "row",
+    "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
    }
   ],
   "db_functions": {
@@ -83374,6 +83451,19 @@
      "jsonb_array_elements"
     ]
    },
+   "dialer_queue_espelha_campanha": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status_campanha text; BEGIN v_status_campanha := CASE NEW.status WHEN 'pending' THEN 'active' WHEN 'dialing' THEN 'active' WHEN 'skipped' THEN 'active' WHEN 'failed' THEN 'active' WHEN 'completed' THEN 'completed' ELSE NULL END; UPDATE public.dialer_campaigns SET status = v_status_campanha, updated_at = now() WHERE id = NEW.campaign_id AND v_status_campanha IS NOT NULL AND status IN ('active','pending','completed'); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "dialer_campaigns"
+    ]
+   },
    "graphql": {
     "args": "",
     "returns": "?",
@@ -84197,7 +84287,12 @@
      "table": "dialer_campaigns",
      "column": "status",
      "enum": "",
-     "allowed": [],
+     "allowed": [
+      "active",
+      "completed",
+      "paused",
+      "pending"
+     ],
      "default": "paused",
      "type": "TEXT NOT NULL DEFAULT 'paused'"
     },
@@ -84205,7 +84300,13 @@
      "table": "dialer_queue",
      "column": "status",
      "enum": "",
-     "allowed": [],
+     "allowed": [
+      "completed",
+      "dialing",
+      "failed",
+      "pending",
+      "skipped"
+     ],
      "default": "pending",
      "type": "TEXT NOT NULL DEFAULT 'pending'"
     },
@@ -88608,6 +88709,7 @@
    "cleanup_old_data",
    "cleanup_old_logs",
    "cron_health_rows",
+   "dialer_queue_espelha_campanha",
    "dnc_track_removal",
    "edge_function_url",
    "enforce_optimistic_lock",
@@ -91225,6 +91327,14 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dialer_queue_espelha_campanha",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
    }
   ],
   "guards": [
@@ -92300,22 +92410,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `dialing` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/dialer/PredictiveDialerPanel.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `paused` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/dialer/PredictiveDialerPanel.tsx",
-     "compara:src/pages/Cadences.tsx",
-     "escreve:src/hooks/predictive-dialer/api.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `down` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/observability/HealthTab.tsx",
@@ -92956,8 +93050,8 @@
    "`call_sessions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`barge_in_sessions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`scheduled_callbacks.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`dialer_campaigns.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`dialer_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`dialer_campaigns.status` tem valores ['active', 'completed', 'paused', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`dialer_queue.status` tem valores ['completed', 'dialing', 'failed', 'pending', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`coaching_recommendations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`password_reset_requests.status` tem valores ['approved', 'completed', 'expired', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`dnc_import_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -128368,6 +128462,10 @@
    "path": "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
    "lines": 52
   },
+  "supabase/migrations/20261204210000_dialer_queue_status_check.sql": {
+   "path": "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
+   "lines": 103
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -128449,6 +128547,11 @@
   "supabase/tests/deal_pipeline_snapshots_rls_test.sql": {
    "path": "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
    "lines": 172,
+   "is_test": true
+  },
+  "supabase/tests/dialer_queue_status_check_rls_test.sql": {
+   "path": "supabase/tests/dialer_queue_status_check_rls_test.sql",
+   "lines": 138,
    "is_test": true
   },
   "supabase/tests/dnc_removal_audit_rls_test.sql": {
@@ -128954,10 +129057,30 @@
   }
  },
  "git": {
-  "sha": "127b367bc420fc1d36d329a547cccb2911884cd0",
+  "sha": "a40c09938e0c8c8fe283120bfd8d956e4d3d575d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a40c099",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
+     "supabase/tests/dialer_queue_status_check_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "3c6444a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(migracoes): o empate de timestamp da etapa 133 nao existe mais (#553)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "127b367",
     "date": "2026-12-04",
@@ -129309,32 +129432,6 @@
     "files": [
      "AGENTS.md"
     ]
-   },
-   {
-    "sha": "7270d4c",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: webhook-handler processa o evento que valida (etapa 226) (#460)",
-    "files": [
-     ".env.example",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/config.toml",
-     "supabase/functions/webhook-handler/index.ts",
-     "supabase/migrations/20261129240000_webhook_inbox.sql",
-     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
-     "supabase/tests/revoke_anon_role_helpers_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "6216e62",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: token dedicado no aviso de failover e aviso que chega (etapa 023) (#432)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/voip-failover-notifier/index.ts",
-     "supabase/functions/voip-trunks-healthcheck/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -129353,10 +129450,6 @@
    [
     "package.json",
     3
-   ],
-   [
-    ".env.example",
-    2
    ],
    [
     "src/hooks/useAgentStatus.ts",
@@ -129407,15 +129500,19 @@
     2
    ],
    [
-    "supabase/config.toml",
-    2
-   ],
-   [
-    "src/hooks/useQueueMetrics.ts",
+    "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
     1
    ],
    [
-    "src/lib/__tests__/agentStatus.test.ts",
+    "supabase/tests/dialer_queue_status_check_rls_test.sql",
+    1
+   ],
+   [
+    ".env.example",
+    1
+   ],
+   [
+    "src/hooks/useQueueMetrics.ts",
     1
    ]
   ]

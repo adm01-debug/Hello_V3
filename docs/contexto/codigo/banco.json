@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 288,
+ "migrations": 289,
  "seeds": [],
  "avisos": [
   "30 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -77,6 +77,7 @@
   "cleanup_old_data",
   "cleanup_old_logs",
   "cron_health_rows",
+  "dialer_queue_espelha_campanha",
   "dnc_track_removal",
   "edge_function_url",
   "enforce_optimistic_lock",
@@ -561,6 +562,20 @@
    "evento": "update",
    "tabela": "dialer_favorites",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "dialer_queue_espelha_campanha_ins",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "dialer_queue",
+   "funcao": "dialer_queue_espelha_campanha"
+  },
+  {
+   "nome": "dialer_queue_espelha_campanha_upd",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "dialer_queue",
+   "funcao": "dialer_queue_espelha_campanha"
   },
   {
    "nome": "update_dialer_queue_updated_at",
@@ -10597,6 +10612,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "dialer_queue_espelha_campanha_ins",
+    "dialer_queue_espelha_campanha_upd",
     "update_dialer_queue_updated_at"
    ],
    "sem_rls": false,

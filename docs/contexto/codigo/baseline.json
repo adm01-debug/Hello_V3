@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "127b367bc420fc1d36d329a547cccb2911884cd0",
+  "commit": "a40c09938e0c8c8fe283120bfd8d956e4d3d575d",
   "branch": "main",
-  "data_commit": "2026-12-04T04:53:42-03:00",
+  "data_commit": "2026-12-04T06:22:32-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a40c099",
+    "data": "2026-12-04",
+    "assunto": "fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)"
+   },
+   {
+    "sha": "3c6444a",
+    "data": "2026-12-04",
+    "assunto": "docs(migracoes): o empate de timestamp da etapa 133 nao existe mais (#553)"
+   },
    {
     "sha": "127b367",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "430c3ad",
     "data": "2026-12-03",
     "assunto": "test: sonda de concorrencia real do claim do discador (etapa 224) (#456)"
-   },
-   {
-    "sha": "38e7ded",
-    "data": "2026-12-03",
-    "assunto": "infra: documentar a protecao da main (etapa 042) (#429)"
-   },
-   {
-    "sha": "20696ea",
-    "data": "2026-12-02",
-    "assunto": "ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)"
    }
   ],
-  "arquivos_mudados_7d": 390,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 68
+    "mudancas": 66
    },
    {
     "pasta": "src/lib/security",
@@ -192,7 +192,7 @@
     "mudancas": 25
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "src/components/network",
     "mudancas": 23
    }
   ],
@@ -203,14 +203,14 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 22
    },
    {
     "arquivo": "docs/agentes/banco.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -226,12 +226,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/qa/03-ACHADOS.md",
-    "mudancas": 10
+    "arquivo": "bun.lock",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1906,
+  "arquivos_total": 1908,
   "arquivos_codigo": 1398,
   "linhas_codigo": 186280,
   "rotas": 108,
@@ -326,9 +326,9 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 174,
-  "migrations": 288,
+  "migrations": 289,
   "cron_jobs": 17,
-  "testes": 489,
+  "testes": 490,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 129
@@ -653,9 +653,7 @@
    "Skeleton",
    "Toaster"
   ],
-  "scripts_orfaos": [
-   "scripts/ci/check-migrations.mjs"
-  ],
+  "scripts_orfaos": [],
   "env_usadas_nao_declaradas": [
    "DEV"
   ],

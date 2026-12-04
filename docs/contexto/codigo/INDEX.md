@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `127b367bc420fc1d36d329a547cccb2911884cd0` (2026-12-04T04:53:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a40c09938e0c8c8fe283120bfd8d956e4d3d575d` (2026-12-04T06:22:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1361), SQL (342), Markdown (129), JavaScript (33), JSON (14), YAML (7), Python (5), Shell (2)
+- linguagens: TypeScript (1361), SQL (344), Markdown (129), JavaScript (33), JSON (14), YAML (7), Python (5), Shell (2)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1906 |
+| arquivos_total | 1908 |
 | arquivos_codigo | 1398 |
 | linhas_codigo | 186280 |
 | rotas | 108 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 203 |
 | edge_functions | 100 |
 | tabelas | 174 |
-| migrations | 288 |
+| migrations | 289 |
 | cron_jobs | 17 |
-| testes | 489 |
+| testes | 490 |
 | workflows | 6 |
 | scripts | 37 |
 | docs_md | 129 |
@@ -374,27 +374,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 13 — ex.: src/components/SearchInput.tsx, src/components/ui/animations.tsx, src/components/ui/breadcrumb.tsx
 - componentes_com_nome_duplicado: 4 — ex.: KpiCards, SearchInput, Skeleton
-- scripts_orfaos: 1 — ex.: scripts/ci/check-migrations.mjs
+- scripts_orfaos: 0
 - env_usadas_nao_declaradas: 1 — ex.: DEV
 - ciclos_de_import: 2
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10883 nós · 28661 arestas · 916 comunidades · grafo do commit `127b367b`
-- comunidades maiores: lucide-react (349), cn (229), react (195), usePageTitle (179), vitest (173), react-router-dom (157), protectedRoutes.tsx (144), logger.ts (137), client.ts (133), @tanstack/react-query (130), buildCorsHeaders (125), validator.ts (112)
+- 10888 nós · 28662 arestas · 909 comunidades · grafo do commit `a40c0993`
+- comunidades maiores: lucide-react (324), client.ts (237), cn (227), vitest (214), react (209), protectedRoutes.tsx (208), traceHeaders (150), safe-date.ts (140), @tanstack/react-query (122), validator.ts (108), 5. Em uso por rota (104), snapshot.py (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (207)
-- package-lock.json (23)
-- package.json (13)
+- package-lock.json (22)
 - docs/agentes/banco.md (12)
+- package.json (12)
 - src/integrations/supabase/types.ts (12)
 - .github/workflows/migrations.yml (11)
 - .github/workflows/ci.yml (10)
-- bun.lock (10)
 - docs/qa/03-ACHADOS.md (10)
+- bun.lock (9)
 - docs/agentes/mapa-repo.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (9)
@@ -442,6 +442,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `a40c099` fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)
+- 2026-12-04 `3c6444a` docs(migracoes): o empate de timestamp da etapa 133 nao existe mais (#553)
 - 2026-12-04 `127b367` fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)
 - 2026-12-04 `34cac22` feat(inbox): botao Reabrir com motivo obrigatorio (#546)
 - 2026-12-04 `f550c2d` fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)
@@ -455,8 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `62eb682` feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)
 - 2026-12-03 `dcac66e` chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)
 - 2026-12-03 `0b8128c` chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)
-- 2026-12-03 `0e48c24` chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)
-- 2026-12-03 `0794bed` chore: guard dos timestamps de migration (etapa 289) (#503)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

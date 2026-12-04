@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)",
+   "docs(migracoes): o empate de timestamp da etapa 133 nao existe mais (#553)",
    "fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)",
    "feat(inbox): botao Reabrir com motivo obrigatorio (#546)",
-   "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)",
-   "fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)",
-   "docs(qa): fechamento da onda 5 com o que passou a ser reportado (etapa 235) (#528)"
+   "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)"
   ]
  },
  "pr_template": null,
