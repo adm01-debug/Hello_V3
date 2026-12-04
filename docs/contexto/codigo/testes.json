@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 490,
+ "total": 492,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 418
+  "unit": 419
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 411
+   "arquivos": 412
   },
   {
    "padrao": "tests/",
@@ -2902,6 +2902,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/compliance/__tests__/discagem.test.ts",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/lib/compliance/discagem.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/lib/conversations/__tests__/transitions.test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -3164,12 +3173,12 @@
   {
    "arquivo": "src/pages/__tests__/Status.test.tsx",
    "tipo": "unit",
-   "linhas": 61,
+   "linhas": 111,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/pages/Status.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/pages/__tests__/SuccessPlans.test.tsx",
@@ -3284,7 +3293,7 @@
   {
    "arquivo": "supabase/functions/__tests__/geo-decision.test.ts",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 68,
    "testa": [
     "supabase/functions/validate-geo/decide.ts"
    ],
@@ -4032,6 +4041,7 @@
   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
   "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
   "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+  "supabase/tests/etapa_240_status_diario_publico_test.sql",
   "supabase/tests/etapa_254_volumes_rls_test.sql",
   "supabase/tests/geo_tables_retroativo_rls_test.sql",
   "supabase/tests/geo_write_policies_rls_test.sql",
@@ -4296,6 +4306,7 @@
   "src/lib/call-park.ts": 1,
   "src/lib/call-queue.ts": 1,
   "src/lib/chunk-reload/index.ts": 1,
+  "src/lib/compliance/discagem.ts": 1,
   "src/lib/conversations/transitions.ts": 1,
   "src/lib/device-identity.ts": 1,
   "src/lib/dialer-favorite-tags.ts": 4,

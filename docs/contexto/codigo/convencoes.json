@@ -17,12 +17,12 @@
    "src/contexts (5)"
   ],
   "servicos_logica": [
-   "src/lib (82)",
+   "src/lib (83)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (411)",
+   "co-localizado (__tests__) (412)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (54%)",
+  "servicos": "kebab-case (53%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)",
-   "docs(migracoes): o empate de timestamp da etapa 133 nao existe mais (#553)",
-   "fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)",
-   "feat(inbox): botao Reabrir com motivo obrigatorio (#546)",
-   "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)"
+   "feat(status): agrega as duas consultas da pagina publica no banco (etapa 240) (#539)",
+   "fix(geo): nao deixa ligar o bloqueio geografico com lista vazia (etapa 142) (#547)",
+   "feat(compliance): aplica as tres regras e padroniza o intervalo em segundos (etapas 121 e 123) (#548)",
+   "docs(banco): registra que os indices da etapa 137 nao existem no repo (#549)",
+   "fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)"
   ]
  },
  "pr_template": null,

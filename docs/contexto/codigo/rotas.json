@@ -106,6 +106,7 @@
     "call_transcripts_searchable",
     "calling_hours_config",
     "compliance_settings",
+    "consent_history",
     "crm_sync_queue",
     "dialer_favorites",
     "dnc_list",
@@ -146,7 +147,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 79
+   "arquivos_puxados": 80
   },
   {
    "protegida": false,
@@ -1427,6 +1428,7 @@
     "call_transcripts_searchable",
     "calling_hours_config",
     "compliance_settings",
+    "consent_history",
     "crm_sync_queue",
     "cultural_hints",
     "dnc_list",
@@ -1465,7 +1467,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 81
   },
   {
    "protegida": false,
@@ -1574,6 +1576,7 @@
     "usePageTitle"
    ],
    "tabelas": [
+    "call_sessions",
     "calling_hours_config",
     "compliance_rules",
     "compliance_settings",
@@ -1594,7 +1597,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": false,
@@ -1964,6 +1967,7 @@
     "call_transcripts_searchable",
     "calling_hours_config",
     "compliance_settings",
+    "consent_history",
     "contact_interactions",
     "contacts",
     "crm_sync_queue",
@@ -1998,7 +2002,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 59
   },
   {
    "protegida": false,
@@ -4660,11 +4664,11 @@
     "useState"
    ],
    "hooks_locais": [],
-   "tabelas": [
-    "voip_trunk_health_checks",
-    "webhook_flush_metrics"
+   "tabelas": [],
+   "rpcs": [
+    "status_trunk_daily",
+    "status_webhook_daily"
    ],
-   "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],

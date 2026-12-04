@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a40c09938e0c8c8fe283120bfd8d956e4d3d575d",
+  "sha": "0006edfc4a6311413318b9db2e2ccef1bfe54a9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 09:26 UTC",
-  "files_total": 1954,
-  "code_files": 1743,
-  "code_lines": 212440
+  "generated_at": "2026-12-04 09:36 UTC",
+  "files_total": 1960,
+  "code_files": 1749,
+  "code_lines": 213122
  },
  "version": "1.3.2",
- "facts_hash": "e507bcad9400cbf1",
+ "facts_hash": "9613dbae7bb4d31d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,8 +177,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 697,
-   ".ts": 664,
-   ".sql": 344,
+   ".ts": 666,
+   ".sql": 348,
    ".mjs": 31,
    ".py": 5,
    ".js": 2
@@ -21583,6 +21583,24 @@
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    },
    {
+    "name": "geo_settings_exige_lista",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "geo_settings",
+    "function": "geo_settings_exige_lista",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+   },
+   {
+    "name": "geo_restrictions_protege_ultimo",
+    "when": "BEFORE DELETE",
+    "table": "geo_restrictions",
+    "function": "geo_restrictions_protege_ultimo",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+   },
+   {
     "name": "dialer_queue_espelha_campanha_ins",
     "when": "AFTER INSERT",
     "table": "dialer_queue",
@@ -23297,6 +23315,64 @@
     "tables": [
      "dialer_favorites",
      "jsonb_array_elements"
+    ]
+   },
+   "status_trunk_daily": {
+    "args": "p_days integer DEFAULT 90",
+    "returns": "TABLE (dia date, ok bigint, total bigint)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT (h.checked_at AT TIME ZONE 'UTC')::date AS dia, count(*) FILTER (WHERE h.reachable) AS ok, count(*) AS total FROM public.voip_trunk_health_checks h WHERE h.checked_at >= (now() - make_interval(days => least(greatest(coalesce(p_days, 90), 1), 365))) GROUP BY 1 ORDER BY 1;",
+    "raises": [],
+    "tables": [
+     "voip_trunk_health_checks"
+    ]
+   },
+   "status_webhook_daily": {
+    "args": "p_days integer DEFAULT 90",
+    "returns": "TABLE (dia date, ok bigint, total bigint)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT (m.created_at AT TIME ZONE 'UTC')::date AS dia, coalesce(sum(greatest(m.sent, 0)), 0)::bigint AS ok, (coalesce(sum(greatest(m.sent, 0)), 0) + coalesce(sum(greatest(m.failed, 0)), 0))::bigint AS total FROM public.webhook_flush_metrics m WHERE m.created_at >= (now() - make_interval(days => least(greatest(coalesce(p_days, 90), 1), 365))) GROUP BY 1 ORDER BY 1;",
+    "raises": [],
+    "tables": [
+     "webhook_flush_metrics"
+    ]
+   },
+   "geo_settings_exige_lista": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.enabled IS TRUE THEN IF NOT EXISTS ( SELECT 1 FROM public.geo_restrictions WHERE restriction_type = CASE WHEN NEW.mode = 'blocklist' THEN 'blocked' ELSE 'allowed' END ) THEN RAISE EXCEPTION 'Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo' USING ERRCODE = '23514'; END IF; END IF; RETURN NEW; END;",
+    "raises": [
+     "Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo"
+    ],
+    "tables": [
+     "geo_restrictions"
+    ]
+   },
+   "geo_restrictions_protege_ultimo": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_mode text; v_enabled boolean; BEGIN SELECT mode, enabled INTO v_mode, v_enabled FROM public.geo_settings LIMIT 1; IF v_enabled IS NOT TRUE THEN RETURN OLD; END IF; IF OLD.restriction_type <> (CASE WHEN v_mode = 'blocklist' THEN 'blocked' ELSE 'allowed' END) THEN RETURN OLD; END IF; IF NOT EXISTS ( SELECT 1 FROM public.geo_restrictions WHERE restriction_type = OLD.restriction_type AND id <> OLD.id ) THEN RAISE EXCEPTION 'Desligue o bloqueio geografico antes de remover o ultimo pais da lista' USING ERRCODE = '23514'; END IF; RETURN OLD; END;",
+    "raises": [
+     "Desligue o bloqueio geografico antes de remover o ultimo pais da lista"
+    ],
+    "tables": [
+     "geo_restrictions",
+     "geo_settings",
+     "v_mode"
     ]
    },
    "dialer_queue_espelha_campanha": {
@@ -27170,7 +27246,10 @@
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
    "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
+   "supabase/migrations/20261204011000_status_diario_publico.sql",
    "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
+   "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
+   "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql",
    "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
@@ -27193,6 +27272,7 @@
    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
    "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+   "supabase/tests/etapa_240_status_diario_publico_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
@@ -29929,6 +30009,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "status_trunk_daily",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "status_trunk_daily",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "status_webhook_daily",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "status_webhook_daily",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "dialer_queue_espelha_campanha",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -30170,6 +30282,16 @@
     "function": "reorder_dialer_favorites",
     "msg": "favorito % não pertence ao usuário",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "geo_settings_exige_lista",
+    "msg": "Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+   },
+   {
+    "function": "geo_restrictions_protege_ultimo",
+    "msg": "Desligue o bloqueio geografico antes de remover o ultimo pais da lista",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
    }
   ],
   "seed": [
@@ -30228,6 +30350,7 @@
    "table:webhook_inbox": "Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa.",
    "column:webhook_inbox.event_id": "Id do evento no provedor de origem. Junto com provider forma a chave de idempotencia.",
    "column:agents.status": "Vocabulario unico (etapa 117): available = disponivel para receber chamada; busy = em chamada; away = em pausa; offline = fora. Fonte: src/lib/agentStatus.ts.",
+   "column:compliance_settings.setting_value": "Etapa 123: min_interval_between_calls esta em SEGUNDOS (a tela converte para minutos).",
    "column:dialer_queue.status": "pending = na fila (inclui retentativa agendada em next_attempt_at); dialing = reivindicado pelo RPC claim_next_dialer_contact; completed = desfecho gravado em result; skipped = bloqueado antes de discar (compliance/DNC, motivo em result); failed = erro definitivo. Etapa 148.",
    "column:dialer_queue.result": "Desfecho da ultima tentativa: answered|no_answer|busy|voicemail|wrong_number|callback, ou \"compliance: <motivo>\" quando o item foi pulado antes de discar (etapa 036). Texto livre de proposito.",
    "column:dialer_campaigns.status": "pending = criada sem iniciar; active = discando; paused = parada pelo operador; completed = encerrada. Etapa 148."
@@ -30541,6 +30664,7 @@
      "call_transcripts_searchable",
      "calling_hours_config",
      "compliance_settings",
+     "consent_history",
      "crm_sync_queue",
      "dnc_list",
      "hold_events",
@@ -30566,7 +30690,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -30595,6 +30719,7 @@
     "file": "src/pages/Compliance.tsx",
     "component": "Compliance",
     "tables_transitive": [
+     "call_sessions",
      "calling_hours_config",
      "compliance_rules",
      "compliance_settings",
@@ -30611,7 +30736,7 @@
      "check_calling_hours",
      "check_dnc"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -30689,6 +30814,7 @@
      "call_transcripts_searchable",
      "calling_hours_config",
      "compliance_settings",
+     "consent_history",
      "contact_interactions",
      "contacts",
      "crm_sync_queue",
@@ -30714,7 +30840,7 @@
      "claim_next_dialer_contact",
      "record_trunk_usage"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -31192,6 +31318,7 @@
      "call_transcripts_searchable",
      "calling_hours_config",
      "compliance_settings",
+     "consent_history",
      "crm_sync_queue",
      "dialer_favorites",
      "dnc_list",
@@ -31220,7 +31347,7 @@
      "record_trunk_usage",
      "reorder_dialer_favorites"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -35779,7 +35906,7 @@
   {
    "module": "src/components",
    "files": 396,
-   "lines": 46854,
+   "lines": 46865,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36040,7 +36167,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 46008,
+   "lines": 46111,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36087,6 +36214,7 @@
     "coaching_recommendations",
     "compliance_rules",
     "compliance_settings",
+    "consent_history",
     "consent_records",
     "contact_alerts",
     "contact_engagement_patterns",
@@ -36332,7 +36460,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8423,
+   "lines": 8431,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -36360,8 +36488,8 @@
   },
   {
    "module": "src/lib",
-   "files": 171,
-   "lines": 20526,
+   "files": 173,
+   "lines": 20754,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -36532,7 +36660,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 24984,
+   "lines": 25027,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -36564,7 +36692,6 @@
     "video_conferences",
     "virtual_fax",
     "voicemail_messages",
-    "voip_trunk_health_checks",
     "webhook_flush_metrics"
    ],
    "exports": [
@@ -36770,7 +36897,7 @@
   {
    "module": "supabase/functions",
    "files": 232,
-   "lines": 25644,
+   "lines": 25654,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -37000,8 +37127,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 289,
-   "lines": 18898,
+   "files": 292,
+   "lines": 19054,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37092,8 +37219,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 53,
-   "lines": 7051,
+   "files": 54,
+   "lines": 7174,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37121,6 +37248,7 @@
     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+    "supabase/tests/etapa_240_status_diario_publico_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
@@ -37677,6 +37805,7 @@
      "src/hooks/useBlfBoard.ts",
      "src/hooks/useCallAnalytics.ts",
      "src/hooks/useCallSession.ts",
+     "src/hooks/useDNCCompliance.ts",
      "src/hooks/useDashboardData.ts",
      "src/hooks/useExecutiveDashboard.ts",
      "src/hooks/useExtensionsOverview.ts",
@@ -37891,7 +38020,8 @@
    },
    "consent_history": {
     "select": [
-     "src/components/compliance/ConsentHistoryViewer.tsx"
+     "src/components/compliance/ConsentHistoryViewer.tsx",
+     "src/hooks/useDNCCompliance.ts"
     ]
    },
    "consent_records": {
@@ -39088,7 +39218,6 @@
    "voip_trunk_health_checks": {
     "select": [
      "src/hooks/useTrunkHealth.ts",
-     "src/pages/Status.tsx",
      "supabase/functions/health-check/index.ts"
     ],
     "insert": [
@@ -39140,7 +39269,6 @@
     ],
     "select": [
      "src/hooks/useWebhookHealthData.ts",
-     "src/pages/Status.tsx",
      "src/pages/admin/SecurityAuditDashboard.tsx",
      "supabase/functions/health-check/index.ts"
     ]
@@ -39445,6 +39573,13 @@
    ],
    "compliance_settings": [
     "setting_key"
+   ],
+   "consent_history": [
+    "consent_given",
+    "expires_at",
+    "phone",
+    "recorded_at",
+    "revoked_at"
    ],
    "consent_records": [
     "created_at",
@@ -40778,6 +40913,12 @@
    ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "status_trunk_daily": [
+    "src/pages/Status.tsx"
+   ],
+   "status_webhook_daily": [
+    "src/pages/Status.tsx"
    ],
    "token_cron_valido": [
     "supabase/functions/_shared/cron-db-token.ts"
@@ -43914,7 +44055,7 @@
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
-    "msg": "Erro ao atualizar configurações"
+    "msg": "Configurações não atualizadas"
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
@@ -45422,6 +45563,10 @@
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
+    "text": "de existir: nao se liga sem lista. A constraint do banco repete a regra."
+   },
+   {
+    "file": "src/hooks/useGeoBlocking.ts",
     "text": "mesmo país não pode estar nas duas listas ao mesmo tempo."
    },
    {
@@ -45831,6 +45976,10 @@
    {
     "file": "src/pages/SecurityMonitoring.tsx",
     "text": "').order('created_at', { ascending: false }).limit(100);"
+   },
+   {
+    "file": "src/pages/Status.tsx",
+    "text": "consulta devolve no maximo 90 linhas em vez de ate 20.000."
    },
    {
     "file": "src/pages/TranslationCenter.tsx",
@@ -72006,6 +72155,46 @@
     "name": "espera cresce e respeita o teto, mas obedece ao Retry-After"
    },
    {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "regras de compliance na discagem (etapas 121 e 123)"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "libera quando nao ha historico nem limite estourado"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "recusa ao atingir o maximo de tentativas do dia"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "recusa quando o intervalo minimo ainda nao passou e diz quanto falta"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "aplica as tres regras juntas sem duplicar motivo"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "distingue consentimento revogado de nunca registrado"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "so o registro mais recente vale: apos um true, um false revoga"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "consentimento expirado nao vale"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "compara telefones por digitos e aceita DDD ausente de um lado"
+   },
+   {
+    "file": "src/lib/compliance/__tests__/discagem.test.ts",
+    "name": "converte a unidade entre tela (minutos) e banco (segundos) — etapa 123"
+   },
+   {
     "file": "src/lib/conversations/__tests__/transitions.test.ts",
     "name": "maquina de estados de conversa (etapa 124)"
    },
@@ -72658,6 +72847,18 @@
     "name": "sai do spinner e mostra mensagem de erro quando a consulta falha"
    },
    {
+    "file": "src/pages/__tests__/Status.test.tsx",
+    "name": "Status — agregacao no banco (etapa 240)"
+   },
+   {
+    "file": "src/pages/__tests__/Status.test.tsx",
+    "name": "consulta as duas RPCs diarias em vez de baixar as tabelas"
+   },
+   {
+    "file": "src/pages/__tests__/Status.test.tsx",
+    "name": "soma ok/total devolvidos pelo banco no percentual do periodo"
+   },
+   {
     "file": "src/pages/__tests__/SuccessPlans.test.tsx",
     "name": "SuccessPlans"
    },
@@ -72883,7 +73084,7 @@
    },
    {
     "file": "supabase/functions/__tests__/geo-decision.test.ts",
-    "name": "lista vazia nao configura nada nos dois modos"
+    "name": "lista vazia com bloqueio ligado recusa nos dois modos"
    },
    {
     "file": "supabase/functions/__tests__/geo-decision.test.ts",
@@ -81735,6 +81936,24 @@
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    },
    {
+    "name": "geo_settings_exige_lista",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "geo_settings",
+    "function": "geo_settings_exige_lista",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+   },
+   {
+    "name": "geo_restrictions_protege_ultimo",
+    "when": "BEFORE DELETE",
+    "table": "geo_restrictions",
+    "function": "geo_restrictions_protege_ultimo",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+   },
+   {
     "name": "dialer_queue_espelha_campanha_ins",
     "when": "AFTER INSERT",
     "table": "dialer_queue",
@@ -83451,6 +83670,64 @@
      "jsonb_array_elements"
     ]
    },
+   "status_trunk_daily": {
+    "args": "p_days integer DEFAULT 90",
+    "returns": "TABLE (dia date, ok bigint, total bigint)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT (h.checked_at AT TIME ZONE 'UTC')::date AS dia, count(*) FILTER (WHERE h.reachable) AS ok, count(*) AS total FROM public.voip_trunk_health_checks h WHERE h.checked_at >= (now() - make_interval(days => least(greatest(coalesce(p_days, 90), 1), 365))) GROUP BY 1 ORDER BY 1;",
+    "raises": [],
+    "tables": [
+     "voip_trunk_health_checks"
+    ]
+   },
+   "status_webhook_daily": {
+    "args": "p_days integer DEFAULT 90",
+    "returns": "TABLE (dia date, ok bigint, total bigint)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT (m.created_at AT TIME ZONE 'UTC')::date AS dia, coalesce(sum(greatest(m.sent, 0)), 0)::bigint AS ok, (coalesce(sum(greatest(m.sent, 0)), 0) + coalesce(sum(greatest(m.failed, 0)), 0))::bigint AS total FROM public.webhook_flush_metrics m WHERE m.created_at >= (now() - make_interval(days => least(greatest(coalesce(p_days, 90), 1), 365))) GROUP BY 1 ORDER BY 1;",
+    "raises": [],
+    "tables": [
+     "webhook_flush_metrics"
+    ]
+   },
+   "geo_settings_exige_lista": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.enabled IS TRUE THEN IF NOT EXISTS ( SELECT 1 FROM public.geo_restrictions WHERE restriction_type = CASE WHEN NEW.mode = 'blocklist' THEN 'blocked' ELSE 'allowed' END ) THEN RAISE EXCEPTION 'Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo' USING ERRCODE = '23514'; END IF; END IF; RETURN NEW; END;",
+    "raises": [
+     "Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo"
+    ],
+    "tables": [
+     "geo_restrictions"
+    ]
+   },
+   "geo_restrictions_protege_ultimo": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_mode text; v_enabled boolean; BEGIN SELECT mode, enabled INTO v_mode, v_enabled FROM public.geo_settings LIMIT 1; IF v_enabled IS NOT TRUE THEN RETURN OLD; END IF; IF OLD.restriction_type <> (CASE WHEN v_mode = 'blocklist' THEN 'blocked' ELSE 'allowed' END) THEN RETURN OLD; END IF; IF NOT EXISTS ( SELECT 1 FROM public.geo_restrictions WHERE restriction_type = OLD.restriction_type AND id <> OLD.id ) THEN RAISE EXCEPTION 'Desligue o bloqueio geografico antes de remover o ultimo pais da lista' USING ERRCODE = '23514'; END IF; RETURN OLD; END;",
+    "raises": [
+     "Desligue o bloqueio geografico antes de remover o ultimo pais da lista"
+    ],
+    "tables": [
+     "geo_restrictions",
+     "geo_settings",
+     "v_mode"
+    ]
+   },
    "dialer_queue_espelha_campanha": {
     "args": "",
     "returns": "trigger",
@@ -83723,6 +84000,16 @@
     "function": "reorder_dialer_favorites",
     "msg": "favorito % não pertence ao usuário",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "function": "geo_settings_exige_lista",
+    "msg": "Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+   },
+   {
+    "function": "geo_restrictions_protege_ultimo",
+    "msg": "Desligue o bloqueio geografico antes de remover o ultimo pais da lista",
+    "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
    }
   ],
   "db_generated": [],
@@ -83824,6 +84111,14 @@
    {
     "file": "src/hooks/useConversations.ts",
     "limit": "500"
+   },
+   {
+    "file": "src/hooks/useDNCCompliance.ts",
+    "limit": "20"
+   },
+   {
+    "file": "src/hooks/useDNCCompliance.ts",
+    "limit": "200"
    },
    {
     "file": "src/hooks/useDashboardData.ts",
@@ -83964,10 +84259,6 @@
    {
     "file": "src/pages/SecurityMonitoring.tsx",
     "limit": "100"
-   },
-   {
-    "file": "src/pages/Status.tsx",
-    "limit": "20000"
    },
    {
     "file": "src/pages/TopicDetection.tsx",
@@ -88714,6 +89005,8 @@
    "edge_function_url",
    "enforce_optimistic_lock",
    "expire_parked_calls",
+   "geo_restrictions_protege_ultimo",
+   "geo_settings_exige_lista",
    "get_agent_financial_leaderboard",
    "get_agent_performance",
    "get_agents_with_active_calls",
@@ -88762,6 +89055,8 @@
    "record_trunk_usage",
    "reset_public_index_stats",
    "snapshot_deals_daily",
+   "status_trunk_daily",
+   "status_webhook_daily",
    "sync_profile_role_from_user_roles",
    "token_cron_valido",
    "trg_recalc_deals_on_interaction",
@@ -91327,6 +91622,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "status_trunk_daily",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "status_trunk_daily",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "status_webhook_daily",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "status_webhook_daily",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204011000_status_diario_publico.sql"
    },
    {
     "kind": "revoke",
@@ -96282,7 +96609,7 @@
   },
   "src/components/compliance/ComplianceSettings.tsx": {
    "path": "src/components/compliance/ComplianceSettings.tsx",
-   "lines": 214,
+   "lines": 225,
    "exports": [
     "function ComplianceSettings"
    ],
@@ -102850,7 +103177,7 @@
   },
   "src/hooks/useDNCCompliance.ts": {
    "path": "src/hooks/useDNCCompliance.ts",
-   "lines": 357,
+   "lines": 444,
    "exports": [
     "interface DNCBulkImportResult",
     "function useDNCCompliance"
@@ -102879,6 +103206,14 @@
     {
      "table": "compliance_settings",
      "op": "update"
+    },
+    {
+     "table": "call_sessions",
+     "op": "select"
+    },
+    {
+     "table": "consent_history",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -102887,6 +103222,18 @@
     ],
     "compliance_settings": [
      "setting_key"
+    ],
+    "call_sessions": [
+     "caller_phone",
+     "created_at",
+     "direction"
+    ],
+    "consent_history": [
+     "consent_given",
+     "expires_at",
+     "phone",
+     "recorded_at",
+     "revoked_at"
     ]
    },
    "rpc": [
@@ -102906,6 +103253,10 @@
    ],
    "hooks": [
     "useDNCCompliance"
+   ],
+   "pagination": [
+    "20",
+    "200"
    ]
   },
   "src/hooks/useDashboardData.ts": {
@@ -103712,7 +104063,7 @@
   },
   "src/hooks/useGeoBlocking.ts": {
    "path": "src/hooks/useGeoBlocking.ts",
-   "lines": 139,
+   "lines": 155,
    "exports": [
     "interface GeoSettings",
     "interface GeoRestriction",
@@ -103760,7 +104111,7 @@
     "validate-geo"
    ],
    "errors": [
-    "Erro ao atualizar configurações",
+    "Configurações não atualizadas",
     "Erro ao remover país",
     "Erro ao validar IP",
     "IP bloqueado",
@@ -103769,6 +104120,7 @@
    "rule_comments": [
     "').limit(1).maybeSingle();",
     "').order('created_at', { ascending: false }).limit(50);",
+    "de existir: nao se liga sem lista. A constraint do banco repete a regra.",
     "mesmo país não pode estar nas duas listas ao mesmo tempo."
    ],
    "hooks": [
@@ -111465,7 +111817,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8289,
+   "lines": 8297,
    "exports": [
     "type Json",
     "type Database",
@@ -115350,6 +115702,39 @@
    ],
    "doc": "Falha de carregamento de chunk: acontece quando um deploy novo troca os arquivos com hash e o chunk que o usuário tinha em memória deixa de existir. Renderizar de novo não resolve — só baixar o HTML novo resolve."
   },
+  "src/lib/compliance/discagem.ts": {
+   "path": "src/lib/compliance/discagem.ts",
+   "lines": 131,
+   "exports": [
+    "interface HistoricoDoNumero",
+    "interface ConsentimentoDoNumero",
+    "interface ResultadoRegras",
+    "function mesmoTelefone",
+    "function comoNumero",
+    "function segundosParaMinutos",
+    "function minutosParaSegundos",
+    "function avaliarRegrasDeDiscagem",
+    "function consentimentoVigente"
+   ],
+   "doc": "Etapa 121 (A-026): as tres regras de compliance que estavam so na tela passam a barrar a discagem. Funcoes puras de proposito — `preDialCheck` esta no caminho critico desde a etapa 034 e um erro aqui so aparece como \"chamada nao sai\", sem stack util. Unidade: `min_interval_between_calls` e **segundo …"
+  },
+  "src/lib/compliance/__tests__/discagem.test.ts": {
+   "path": "src/lib/compliance/__tests__/discagem.test.ts",
+   "lines": 97,
+   "is_test": true,
+   "tests": [
+    "regras de compliance na discagem (etapas 121 e 123)",
+    "libera quando nao ha historico nem limite estourado",
+    "recusa ao atingir o maximo de tentativas do dia",
+    "recusa quando o intervalo minimo ainda nao passou e diz quanto falta",
+    "aplica as tres regras juntas sem duplicar motivo",
+    "distingue consentimento revogado de nunca registrado",
+    "so o registro mais recente vale: apos um true, um false revoga",
+    "consentimento expirado nao vale",
+    "compara telefones por digitos e aceita DDD ausente de um lado",
+    "converte a unidade entre tela (minutos) e banco (segundos) — etapa 123"
+   ]
+  },
   "src/lib/conversations/transitions.ts": {
    "path": "src/lib/conversations/transitions.ts",
    "lines": 65,
@@ -116603,7 +116988,7 @@
   },
   "src/pages/GeoBlocking.tsx": {
    "path": "src/pages/GeoBlocking.tsx",
-   "lines": 136,
+   "lines": 142,
    "exports": [
     "function GeoBlocking"
    ],
@@ -117726,36 +118111,22 @@
   },
   "src/pages/Status.tsx": {
    "path": "src/pages/Status.tsx",
-   "lines": 237,
+   "lines": 224,
    "exports": [
     "function Status"
    ],
-   "tables": [
-    {
-     "table": "voip_trunk_health_checks",
-     "op": "select"
-    },
-    {
-     "table": "webhook_flush_metrics",
-     "op": "select"
-    }
+   "rpc": [
+    "status_trunk_daily",
+    "status_webhook_daily"
    ],
-   "table_cols": {
-    "voip_trunk_health_checks": [
-     "checked_at",
-     "reachable"
-    ],
-    "webhook_flush_metrics": [
-     "created_at",
-     "failed",
-     "sent"
-    ]
-   },
    "params": [
     {
      "name": "DAYS",
      "value": "90"
     }
+   ],
+   "rule_comments": [
+    "consulta devolve no maximo 90 linhas em vez de ate 20.000."
    ],
    "calc_fns": [
     {
@@ -117769,9 +118140,6 @@
    ],
    "percents": [
     "SLA contratual: 99,9% mensal. Métricas alimentadas diretamente pelos health checks internos —"
-   ],
-   "pagination": [
-    "20000"
    ]
   },
   "src/pages/SuccessPlans.tsx": {
@@ -118426,14 +118794,21 @@
   },
   "src/pages/__tests__/Status.test.tsx": {
    "path": "src/pages/__tests__/Status.test.tsx",
-   "lines": 61,
+   "lines": 111,
    "is_test": true,
+   "rule_comments": [
+    "cada uma devolve no maximo uma linha por dia.",
+    "nao pode fechar sobre as variaveis de modulo acima."
+   ],
    "tests": [
     "Status — sem medição (E092)",
     "mostra ",
     "mostra ",
     "Status — erro no carregamento (E093)",
-    "sai do spinner e mostra mensagem de erro quando a consulta falha"
+    "sai do spinner e mostra mensagem de erro quando a consulta falha",
+    "Status — agregacao no banco (etapa 240)",
+    "consulta as duas RPCs diarias em vez de baixar as tabelas",
+    "soma ok/total devolvidos pelo banco no percentual do periodo"
    ]
   },
   "src/pages/__tests__/SuccessPlans.test.tsx": {
@@ -119243,7 +119618,7 @@
   },
   "supabase/functions/__tests__/geo-decision.test.ts": {
    "path": "supabase/functions/__tests__/geo-decision.test.ts",
-   "lines": 66,
+   "lines": 68,
    "is_test": true,
    "doc": "Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
    "tests": [
@@ -119252,7 +119627,7 @@
     "blocklist: pais listado e bloqueado",
     "blocklist: pais fora da lista e permitido",
     "modo desconhecido recusa em vez de escolher um modo",
-    "lista vazia nao configura nada nos dois modos",
+    "lista vazia com bloqueio ligado recusa nos dois modos",
     "pais desconhecido nao bloqueia por falta de dado",
     "comparacao ignora caixa e espacos",
     "allowlist e blocklist dao respostas opostas para a mesma lista"
@@ -125085,7 +125460,7 @@
   },
   "supabase/functions/validate-geo/decide.ts": {
    "path": "supabase/functions/validate-geo/decide.ts",
-   "lines": 116,
+   "lines": 121,
    "exports": [
     "type GeoMode",
     "type GeoVerdict",
@@ -125111,7 +125486,7 @@
   },
   "supabase/functions/validate-geo/index.ts": {
    "path": "supabase/functions/validate-geo/index.ts",
-   "lines": 219,
+   "lines": 222,
    "tables": [
     {
      "table": "geo_settings",
@@ -128458,9 +128833,21 @@
    "lines": 63,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204011000_status_diario_publico.sql": {
+   "path": "supabase/migrations/20261204011000_status_diario_publico.sql",
+   "lines": 47
+  },
   "supabase/migrations/20261204150000_agents_status_vocabulario.sql": {
    "path": "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
    "lines": 52
+  },
+  "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql": {
+   "path": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
+   "lines": 70
+  },
+  "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql": {
+   "path": "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql",
+   "lines": 39
   },
   "supabase/migrations/20261204210000_dialer_queue_status_check.sql": {
    "path": "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
@@ -128605,6 +128992,17 @@
    "temporal": [
     "UPDATE public.crm_sync_queue SET created_at = now() - interval '5 minutes'",
     "VALUES ('sonda_232', '{}'::jsonb, 'pending', now() - interval '3 hours')"
+   ]
+  },
+  "supabase/tests/etapa_240_status_diario_publico_test.sql": {
+   "path": "supabase/tests/etapa_240_status_diario_publico_test.sql",
+   "lines": 123,
+   "is_test": true,
+   "temporal": [
+    "('11111111-1111-1111-1111-111111111111', now() - interval '2 days', true),",
+    "('11111111-1111-1111-1111-111111111111', now() - interval '400 days', true);",
+    "(3, 0, now() - interval '400 days');",
+    "(5, 5, now() - interval '1 day'),"
    ]
   },
   "supabase/tests/etapa_254_volumes_rls_test.sql": {
@@ -129057,10 +129455,64 @@
   }
  },
  "git": {
-  "sha": "a40c09938e0c8c8fe283120bfd8d956e4d3d575d",
+  "sha": "0006edfc4a6311413318b9db2e2ccef1bfe54a9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0006edf",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(status): agrega as duas consultas da pagina publica no banco (etapa 240) (#539)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/integrations/supabase/types.ts",
+     "src/pages/Status.tsx",
+     "src/pages/__tests__/Status.test.tsx",
+     "supabase/migrations/20261204011000_status_diario_publico.sql",
+     "supabase/tests/etapa_240_status_diario_publico_test.sql"
+    ]
+   },
+   {
+    "sha": "c1d29e7",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(geo): nao deixa ligar o bloqueio geografico com lista vazia (etapa 142) (#547)",
+    "files": [
+     "deno.lock",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useGeoBlocking.ts",
+     "src/pages/GeoBlocking.tsx",
+     "supabase/functions/__tests__/geo-decision.test.ts",
+     "supabase/functions/validate-geo/decide.ts",
+     "supabase/functions/validate-geo/index.ts",
+     "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
+    ]
+   },
+   {
+    "sha": "a972108",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(compliance): aplica as tres regras e padroniza o intervalo em segundos (etapas 121 e 123) (#548)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/compliance/ComplianceSettings.tsx",
+     "src/hooks/useDNCCompliance.ts",
+     "src/lib/compliance/__tests__/discagem.test.ts",
+     "src/lib/compliance/discagem.ts",
+     "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql"
+    ]
+   },
+   {
+    "sha": "b043113",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(banco): registra que os indices da etapa 137 nao existem no repo (#549)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "a40c099",
     "date": "2026-12-04",
@@ -129395,61 +129847,32 @@
     "author": "adm01-debug",
     "subject": "infra: documentar a protecao da main (etapa 042) (#429)",
     "files": []
-   },
-   {
-    "sha": "20696ea",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "ci: warm-up do Deno em um único deno cache e sem o deno.lock (destrava o CI da main) (#495)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "c591ac2",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "test(e2e): lockout usa e-mail único por execução (#494)",
-    "files": [
-     "tests/e2e/legado/security-lockout.spec.ts"
-    ]
-   },
-   {
-    "sha": "5936048",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#493)",
-    "files": [
-     "bun.lock",
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "925b3d8",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#492)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    19
    ],
    [
     "bun.lock",
-    5
-   ],
-   [
-    ".github/workflows/ci.yml",
-    3
+    4
    ],
    [
     "package.json",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/pages/GeoBlocking.tsx",
+    2
+   ],
+   [
+    "supabase/functions/validate-geo/index.ts",
+    2
    ],
    [
     "src/hooks/useAgentStatus.ts",
@@ -129465,6 +129888,10 @@
    ],
    [
     "scripts/bundle-budget.json",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
     2
    ],
    [
@@ -129500,19 +129927,7 @@
     2
    ],
    [
-    "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
-    1
-   ],
-   [
-    "supabase/tests/dialer_queue_status_check_rls_test.sql",
-    1
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    "src/hooks/useQueueMetrics.ts",
+    "src/pages/Status.tsx",
     1
    ]
   ]

@@ -719,6 +719,7 @@
     "calling_hours_config",
     "coaching_timestamps",
     "compliance_settings",
+    "consent_history",
     "contact_interactions",
     "contacts",
     "crm_field_suggestions",
@@ -874,7 +875,7 @@
    "modulo": "components/compliance",
    "arquivos": 19,
    "testes": 5,
-   "linhas": 2358,
+   "linhas": 2369,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -889,6 +890,7 @@
    ],
    "edges": [],
    "tabelas": [
+    "call_sessions",
     "calling_hours_config",
     "compliance_rules",
     "compliance_settings",
@@ -934,6 +936,7 @@
     "hooks",
     "integrations/supabase",
     "lib",
+    "lib/compliance",
     "lib/dnc"
    ],
    "pacotes_externos": [
@@ -1238,6 +1241,7 @@
     "call_transcripts_searchable",
     "calling_hours_config",
     "compliance_settings",
+    "consent_history",
     "contact_interactions",
     "contacts",
     "crm_sync_queue",
@@ -3538,6 +3542,7 @@
     "call_transcripts_searchable",
     "calling_hours_config",
     "compliance_settings",
+    "consent_history",
     "crm_sync_queue",
     "dnc_list",
     "hold_events",
@@ -3615,7 +3620,7 @@
    "modulo": "hooks",
    "arquivos": 177,
    "testes": 0,
-   "linhas": 23269,
+   "linhas": 23372,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4173,6 +4178,7 @@
     "coaching_recommendations",
     "compliance_rules",
     "compliance_settings",
+    "consent_history",
     "consent_records",
     "contact_alerts",
     "contact_engagement_patterns",
@@ -4447,6 +4453,7 @@
      "coaching_recommendations",
      "compliance_rules",
      "compliance_settings",
+     "consent_history",
      "consent_records",
      "contact_alerts",
      "contact_engagement_patterns",
@@ -4609,6 +4616,7 @@
     "integrations/supabase",
     "lib",
     "lib/bitrix",
+    "lib/compliance",
     "lib/conversations",
     "lib/export",
     "lib/metrics",
@@ -4851,7 +4859,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 8321,
+   "linhas": 8329,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5122,6 +5130,7 @@
     "coaching_recommendations",
     "coaching_timestamps",
     "compliance_settings",
+    "consent_history",
     "consent_records",
     "contact_alerts",
     "contact_engagement_patterns",
@@ -5490,6 +5499,37 @@
    },
    "importado_por_outros_modulos": [
     "components/error-boundary"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "lib/compliance",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 131,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compliance",
+    "hooks"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": []
@@ -5873,7 +5913,7 @@
    "modulo": "pages",
    "arquivos": 94,
    "testes": 0,
-   "linhas": 18023,
+   "linhas": 18016,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6482,10 +6522,8 @@
     "voicemail_messages",
     "voip_quality_alerts",
     "voip_recommendation_actions",
-    "voip_trunk_health_checks",
     "voip_trunk_usage_metrics",
     "webauthn_challenges",
-    "webhook_flush_metrics",
     "whisper_messages"
    ],
    "rpcs": [
@@ -6507,7 +6545,9 @@
     "log_audit_event",
     "match_kb_articles",
     "record_trunk_usage",
-    "reorder_dialer_favorites"
+    "reorder_dialer_favorites",
+    "status_trunk_daily",
+    "status_webhook_daily"
    ],
    "buckets": [
     "call-recordings"
@@ -6607,13 +6647,13 @@
      "topic_trends",
      "video_conferences",
      "virtual_fax",
-     "voicemail_messages",
-     "voip_trunk_health_checks",
-     "webhook_flush_metrics"
+     "voicemail_messages"
     ],
     "rpcs": [
      "check_all_tables_rls_status",
-     "get_agent_performance"
+     "get_agent_performance",
+     "status_trunk_daily",
+     "status_webhook_daily"
     ]
    },
    "importado_por_outros_modulos": [
@@ -7566,7 +7606,9 @@
     "log_index_drop_copy",
     "match_kb_articles",
     "record_trunk_usage",
-    "reorder_dialer_favorites"
+    "reorder_dialer_favorites",
+    "status_trunk_daily",
+    "status_webhook_daily"
    ],
    "buckets": [
     "call-recordings",

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 89,
+ "total": 90,
  "por_camada": {
   "data": 1,
   "integrations": 3,
-  "lib": 82,
+  "lib": 83,
   "python": 3
  },
  "arquivos": [
@@ -370,7 +370,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8289,
+   "linhas": 8297,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -787,6 +787,38 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/error-boundary"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/compliance/discagem.ts",
+   "camada": "lib",
+   "exports": [
+    "ConsentimentoDoNumero",
+    "HistoricoDoNumero",
+    "ResultadoRegras",
+    "avaliarRegrasDeDiscagem",
+    "comoNumero",
+    "consentimentoVigente",
+    "mesmoTelefone",
+    "minutosParaSegundos",
+    "segundosParaMinutos"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/compliance",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

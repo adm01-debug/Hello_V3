@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 961,
- "arestas": 3879,
+ "nos": 962,
+ "arestas": 3881,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -224,7 +224,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 15,
+   "depende_de": 16,
    "importado_por": 43
   },
   {
@@ -288,6 +288,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/compliance",
+   "depende_de": 6,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/contacts",
    "depende_de": 5,
    "importado_por": 2
@@ -304,11 +309,6 @@
   },
   {
    "modulo": "components/coaching",
-   "depende_de": 5,
-   "importado_por": 1
-  },
-  {
-   "modulo": "components/compliance",
    "depende_de": 5,
    "importado_por": 1
   },

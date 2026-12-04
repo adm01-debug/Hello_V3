@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a40c09938e` · branch `main` · 2026-12-04 09:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0006edfc4a` · branch `main` · 2026-12-04 09:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -745,6 +745,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_hold_events_recalc_hold_time_ins | AFTER INSERT | `hold_events` | `recalc_hold_time_from_events` | `NEW.ended_at IS NOT NULL` |
 | trg_hold_events_recalc_hold_time_del | AFTER DELETE | `hold_events` | `recalc_hold_time_from_events` |  |
 | webhook_inbox_touch | BEFORE UPDATE | `webhook_inbox` | `webhook_inbox_touch` |  |
+| geo_settings_exige_lista | BEFORE INSERT OR UPDATE | `geo_settings` | `geo_settings_exige_lista` |  |
+| geo_restrictions_protege_ultimo | BEFORE DELETE | `geo_restrictions` | `geo_restrictions_protege_ultimo` |  |
 | dialer_queue_espelha_campanha_ins | AFTER INSERT | `dialer_queue` | `dialer_queue_espelha_campanha` |  |
 | dialer_queue_espelha_campanha_upd | AFTER UPDATE OF STATUS | `dialer_queue` | `dialer_queue_espelha_campanha` | `NEW.status IS DISTINCT FROM OLD.status` |
 
@@ -799,6 +801,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reorder_dialer_favorites` | reordenação limitada a 50 itens | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `reorder_dialer_favorites` | position inválida | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `reorder_dialer_favorites` | favorito % não pertence ao usuário | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
+| `geo_settings_exige_lista` | Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
+| `geo_restrictions_protege_ultimo` | Desligue o bloqueio geografico antes de remover o ultimo pais da lista | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2236,6 +2240,8 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useContactAlerts.ts` |
 | 200 | `src/hooks/useConversations.ts` |
 | 500 | `src/hooks/useConversations.ts` |
+| 20 | `src/hooks/useDNCCompliance.ts` |
+| 200 | `src/hooks/useDNCCompliance.ts` |
 | 10 | `src/hooks/useDashboardData.ts` |
 | 30 | `src/hooks/useDataLakeExports.ts` |
 | 20 | `src/hooks/useExtensionAuditHistory.ts` |
@@ -2271,7 +2277,6 @@ _nenhum item encontrado_
 | 100 | `src/pages/Scorecards.tsx` |
 | 50 | `src/pages/Scorecards.tsx` |
 | 100 | `src/pages/SecurityMonitoring.tsx` |
-| 20000 | `src/pages/Status.tsx` |
 | 100 | `src/pages/TopicDetection.tsx` |
 | 20 | `src/pages/TopicDetection.tsx` |
 | 50 | `src/pages/TopicDetection.tsx` |
@@ -2582,7 +2587,7 @@ _nenhum item encontrado_
 | Falha ao atualizar status | `src/hooks/useExtensionsAdmin.ts` |
 | Nada para exportar | `src/hooks/useExtensionsAdmin.ts` |
 | Não foi possível salvar as estatísticas da semana | `src/hooks/useGamification.ts` |
-| Erro ao atualizar configurações | `src/hooks/useGeoBlocking.ts` |
+| Configurações não atualizadas | `src/hooks/useGeoBlocking.ts` |
 | Erro ao remover país | `src/hooks/useGeoBlocking.ts` |
 | Erro ao validar IP | `src/hooks/useGeoBlocking.ts` |
 | IP bloqueado | `src/hooks/useGeoBlocking.ts` |
@@ -2691,7 +2696,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3488 testes em 428 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3501 testes em 429 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2800,6 +2805,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/language-detection.test.ts` | 10 | language-detection · detects Portuguese with diacritics · detects English stopwords · detects Spanish via ñ … |
 | `src/lib/__tests__/security-alerts-webhook-validation.property.test.ts` | 10 | validateWebhookConfig — property-based (fast-check) · draft canônico válido nunca bloqueia (sem errors) · qualquer inteiro fora de faixa produz erro no campo · espaços em URL sempre produzem erro em url … |
 | `src/lib/__tests__/utils.test.ts` | 10 | cn (classname utility) · merges class names · handles conditional classes · handles undefined and null … |
+| `src/lib/compliance/__tests__/discagem.test.ts` | 10 | regras de compliance na discagem (etapas 121 e 123) · libera quando nao ha historico nem limite estourado · recusa ao atingir o maximo de tentativas do dia · recusa quando o intervalo minimo ainda nao passou e diz quanto falta … |
 | `supabase/functions/enforce-sla/__tests__/index.test.ts` | 10 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 10 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
@@ -2851,6 +2857,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook.property.test.ts` | 8 | sendExportWebhook — property-based (fast-check) · URL inválida sempre curto-circuita sem tentativas · 4xx não-retriável (exceto 408/429) ⇒ attempts === 1 · status retriável persistente ⇒ attempts === maxAttempts … |
 | `src/lib/__tests__/voice-command-history.test.ts` | 8 | voice-command-history · sanitiza qualquer entrada sem lançar e respeita o limite de tamanho · nunca excede o número máximo de entradas · faz dedupe case-insensitive mantendo o comando no topo … |
 | `src/lib/__tests__/webrtc-config.test.ts` | 8 | getIceServers · sem TURN configurado devolve so STUN · inclui TURN com a credencial efemera da edge · reaproveita a credencial em cache entre chamadas … |
+| `src/pages/__tests__/Status.test.tsx` | 8 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `src/pages/admin/__tests__/CronHealthCard.test.tsx` | 8 | CronHealthCard · mostra esqueleto enquanto carrega · avisa quando nao ha cron agendado · exibe job saudavel com cadencia e execucoes … |
 | `src/pages/roles/__tests__/useRoles.test.ts` | 8 | useRoles · carrega roles e enriquece com email/nome · mostra erro ao carregar falhar · addRole retorna false quando usuário não existe … |
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 8 | cors: origem de producao (Vercel) e ecoada · cors: origem desconhecida nao recebe Access-Control-Allow-Origin · cors: subdominio arbitrario de lovable.app nao e aceito por padrao · cors: preview da Lovable em uso continua liberado pela lista … |
@@ -2976,7 +2983,6 @@ _nenhum item encontrado_
 | `src/lib/export/__tests__/index.coverage.test.ts` | 5 | export/index · exportToCSV downloads with BOM and formatting · exportToCSV no-ops on empty data · exportToJSON downloads … |
 | `src/pages/__tests__/IPWhitelist.test.tsx` | 5 | IPWhitelist · alerts when the whitelist could not be read · shows the genuine empty state when the read succeeded · does not present an empty user table as  … |
 | `src/pages/__tests__/SLAPolicies.enforce.test.tsx` | 5 | SLAPolicies — enforcement e violacoes (etapas 151 e 179) · o botao de verificacao dispara o enforcement · mostra as violacoes por canal, so os canais com violacao · lista as conversas em violacao … |
-| `src/pages/__tests__/Status.test.tsx` | 5 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `src/pages/__tests__/Unauthorized.test.tsx` | 5 | Unauthorized (etapa 279) · diz qual tela foi tentada, qual perfil abre e qual o usuario tem · oferece caminho de volta ao painel · sem state continua util e nao mostra caminho cru … |
 | `supabase/functions/_shared/__tests__/rate-limit.test.ts` | 5 | rate-limit: DB liberado devolve allowed · rate-limit: DB bloqueando devolve allowed=false com motivo · rate-limit: erro do banco segue fail-open por padrao · rate-limit: erro do banco nega quando onError=deny … |
 | `supabase/functions/_shared/__tests__/validate-schema_test.ts` | 5 | number aceita numero e string numerica · number recusa coercao crua (vazio, booleano, array, NaN) · number recusa Infinity · validate mantem o contrato { ok, errors } … |
@@ -2994,8 +3000,7 @@ _nenhum item encontrado_
 | `src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` | 4 | AICallAnalysis — acoes de triagem (etapa 164) · marcar como resolvido persiste o estado e desabilita o botao · requer follow-up sem telefone nao cria retorno · requer follow-up cria o retorno agendado com os dados preenchidos |
 | `src/components/auth/__tests__/SessionExpiredDialog.test.tsx` | 4 | sessão expirada · mantém o formulário preenchido e reautentica sem sair da tela · mostra o erro de credencial e mantém o diálogo aberto · renova sozinho quando o refresh token ainda vale |
 | `src/components/call-history/__tests__/CallSessionsList.test.tsx` | 4 | CallSessionsList · avisa que a leitura falhou em vez de dizer que nao ha chamada · explica o vazio quando a leitura funcionou · com filtros aplicados, diz que o filtro esconde resultados e oferece limpar |
-| `src/components/calls/__tests__/ActiveCallBar.verificacaoVoz.test.tsx` | 4 | ActiveCallBar: verificacao de voz ao vivo (etapa 155) · verifica a voz da sessao ativa e mostra o veredito na barra · avisa na barra quando a voz nao confere com o padrao cadastrado · nao deixa verificar sem sessao de banco gravada |
-| … +128 linhas — lista completa em `context.json` | | |
+| … +129 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3203,6 +3208,7 @@ _nenhum item encontrado_
 | salva, ele não pode afirmar que foi (etapa 207). | `src/hooks/useDialerFavorites.ts` |
 | ').limit(1).maybeSingle(); | `src/hooks/useGeoBlocking.ts` |
 | ').order('created_at', { ascending: false }).limit(50); | `src/hooks/useGeoBlocking.ts` |
+| de existir: nao se liga sem lista. A constraint do banco repete a regra. | `src/hooks/useGeoBlocking.ts` |
 | mesmo país não pode estar nas duas listas ao mesmo tempo. | `src/hooks/useGeoBlocking.ts` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/hooks/useIPWhitelist.ts` |
 | * mínimo de palavras para disparar tradução */ | `src/hooks/useLiveTranslation.ts` |
@@ -3306,6 +3312,7 @@ _nenhum item encontrado_
 | (etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa. | `src/pages/Permissions.tsx` |
 | Gesto do usuário: momento válido para pedir permissão de notificação. | `src/pages/PhoneDialer.tsx` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/pages/SecurityMonitoring.tsx` |
+| consulta devolve no maximo 90 linhas em vez de ate 20.000. | `src/pages/Status.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/TranslationCenter.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |

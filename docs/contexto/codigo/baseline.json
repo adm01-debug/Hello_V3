@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a40c09938e0c8c8fe283120bfd8d956e4d3d575d",
+  "commit": "0006edfc4a6311413318b9db2e2ccef1bfe54a9f",
   "branch": "main",
-  "data_commit": "2026-12-04T06:22:32-03:00",
+  "data_commit": "2026-12-04T06:27:24-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0006edf",
+    "data": "2026-12-04",
+    "assunto": "feat(status): agrega as duas consultas da pagina publica no banco (etapa 240) (#539)"
+   },
+   {
+    "sha": "c1d29e7",
+    "data": "2026-12-04",
+    "assunto": "fix(geo): nao deixa ligar o bloqueio geografico com lista vazia (etapa 142) (#547)"
+   },
+   {
+    "sha": "a972108",
+    "data": "2026-12-04",
+    "assunto": "feat(compliance): aplica as tres regras e padroniza o intervalo em segundos (etapas 121 e 123) (#548)"
+   },
+   {
+    "sha": "b043113",
+    "data": "2026-12-04",
+    "assunto": "docs(banco): registra que os indices da etapa 137 nao existem no repo (#549)"
+   },
    {
     "sha": "a40c099",
     "data": "2026-12-04",
@@ -111,29 +131,9 @@
     "sha": "5f9cd5e",
     "data": "2026-12-03",
     "assunto": "ci: warm-up do Deno em um unico deno cache e com o erro visivel (#489)"
-   },
-   {
-    "sha": "4bd41d9",
-    "data": "2026-12-03",
-    "assunto": "infra: supabase/setup-cli pinado por SHA em vez da tag movel v1 (#486)"
-   },
-   {
-    "sha": "5f90d93",
-    "data": "2026-12-03",
-    "assunto": "fix: gerador de rotas resolve componente importado por nome e inventario volta a zero problemas (#478)"
-   },
-   {
-    "sha": "f797f45",
-    "data": "2026-12-03",
-    "assunto": "fix: tema escuro legivel em 16 pontos e guard de cor (etapa 275) (#465)"
-   },
-   {
-    "sha": "430c3ad",
-    "data": "2026-12-03",
-    "assunto": "test: sonda de concorrencia real do claim do discador (etapa 224) (#456)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 405,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 66
+    "mudancas": 63
    },
    {
     "pasta": "src/lib/security",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/pages/admin",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/admin",
@@ -203,22 +203,22 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
@@ -228,10 +228,6 @@
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 10
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -254,11 +250,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
+    "arquivo": "supabase/functions/validate-geo/index.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/validate-geo/index.ts",
+    "arquivo": "src/hooks/useContacts.ts",
     "mudancas": 8
    },
    {
@@ -270,15 +270,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/auto-scorecard/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/chatbot-respond/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/email-inbound/index.ts",
     "mudancas": 7
    },
    {
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "src/components/calls/ActiveCallBar.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/dialer/PredictiveDialerPanel.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useCadences.ts",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1908,
-  "arquivos_codigo": 1398,
-  "linhas_codigo": 186280,
+  "arquivos_total": 1914,
+  "arquivos_codigo": 1400,
+  "linhas_codigo": 186683,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 83,
+  "modulos": 84,
   "componentes": 458,
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 174,
-  "migrations": 289,
+  "migrations": 292,
   "cron_jobs": 17,
-  "testes": 490,
+  "testes": 492,
   "workflows": 6,
   "scripts": 37,
   "docs_md": 129
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 396,
-   "linhas": 46854
+   "linhas": 46865
   },
   "src/contexts": {
    "arquivos": 5,
@@ -408,15 +408,15 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 46008
+   "linhas": 46111
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8423
+   "linhas": 8431
   },
   "src/lib": {
-   "arquivos": 171,
-   "linhas": 20526
+   "arquivos": 173,
+   "linhas": 20754
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 24984
+   "linhas": 25027
   },
   "src/routes": {
    "arquivos": 4,
@@ -436,7 +436,7 @@
   },
   "supabase/functions": {
    "arquivos": 232,
-   "linhas": 25644
+   "linhas": 25654
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -458,7 +458,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8289
+   "linhas": 8297
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -495,6 +495,10 @@
   {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
    "linhas": 450
+  },
+  {
+   "arquivo": "src/hooks/useDNCCompliance.ts",
+   "linhas": 444
   },
   {
    "arquivo": "src/hooks/useSipCall.ts",
@@ -550,10 +554,6 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "linhas": 371
-  },
-  {
-   "arquivo": "src/pages/CallFlowDesigner.tsx",
    "linhas": 371
   }
  ],

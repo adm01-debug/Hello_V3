@@ -1316,7 +1316,7 @@
     "ComplianceSettings"
    ],
    "export_default": null,
-   "linhas": 214,
+   "linhas": 225,
    "dominio": "components/compliance",
    "hooks_locais": [
     "useDNCCompliance"
@@ -6173,7 +6173,7 @@
     "GeoBlocking"
    ],
    "export_default": "GeoBlocking",
-   "linhas": 136,
+   "linhas": 142,
    "dominio": "pages",
    "hooks_locais": [
     "useGeoBlocking",
@@ -7197,13 +7197,10 @@
     "Status"
    ],
    "export_default": "Status",
-   "linhas": 237,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [],
-   "tabelas": [
-    "voip_trunk_health_checks",
-    "webhook_flush_metrics"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

@@ -2265,11 +2265,13 @@
    "hooks_exportados": [
     "useDNCCompliance"
    ],
-   "linhas": 357,
+   "linhas": 444,
    "dominio": "hooks",
    "tabelas": [
+    "call_sessions",
     "calling_hours_config",
     "compliance_settings",
+    "consent_history",
     "dnc_list"
    ],
    "rpcs": [
@@ -2516,7 +2518,7 @@
    "hooks_exportados": [
     "useGeoBlocking"
    ],
-   "linhas": 139,
+   "linhas": 155,
    "dominio": "hooks",
    "tabelas": [
     "geo_access_logs",
