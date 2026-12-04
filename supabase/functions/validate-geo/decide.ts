@@ -45,7 +45,7 @@ function normalizarCodigos(lista: readonly string[]): Set<string> {
  * allowlist, `'blocked'` na blocklist), porque a coluna no banco so aceita esses
  * dois valores.
  * - modo desconhecido: recusa explicita (nunca escolhe um modo em silencio).
- * - lista vazia: nao configura nada (comportamento com lista vazia e a etapa 142).
+ * - lista vazia com o bloqueio ligado: recusa (fail-closed, etapa 142).
  * - pais desconhecido: segue o comportamento anterior (nao bloqueia por falta de dado).
  */
 export function decideGeoAccess(
@@ -74,11 +74,16 @@ export function decideGeoAccess(
 
   const lista = normalizarCodigos(configuredCountries);
   if (lista.size === 0) {
+    // Etapa 142 (A-068): lista vazia com o bloqueio ligado deixava passar todo
+    // mundo enquanto a tela dizia "ativo" (fail-open por ausencia de configuracao).
+    // Agora recusa: "ligado" tem que significar ligado. O banco impede salvar
+    // enabled=true com lista vazia (triggers da migration 20261204180000), entao
+    // este ramo so alcanca um estado ja existente ou gravado fora da tela.
     return {
-      allowed: true,
+      allowed: false,
       verdict: 'not_configured',
       reason: mode === 'allowlist' ? 'Allowlist not configured' : 'Blocklist not configured',
-      logReason: 'Country list not configured',
+      logReason: 'Country list not configured; acesso recusado (fail-closed)',
     };
   }
 

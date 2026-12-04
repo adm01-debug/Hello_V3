@@ -69,6 +69,12 @@ export default function GeoBlocking() {
           {settings?.enabled && (
             <div className="p-3 bg-primary/10 rounded-lg flex items-center gap-2"><Check className="h-5 w-5 text-primary" /><span className="text-sm font-medium">Modo {isBlocklist ? 'Blacklist' : 'Whitelist'}: {modeCountries.length} países {isBlocklist ? 'bloqueados' : 'permitidos'}</span></div>
           )}
+          {!settings?.enabled && modeCountries.length === 0 && (
+            <div className="p-3 bg-warning/15 border border-warning/30 rounded-lg flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-warning shrink-0" />
+              <span className="text-sm">A {isBlocklist ? 'blacklist' : 'whitelist'} está vazia. Adicione ao menos um país — o bloqueio não pode ser ativado sem lista, porque não haveria o que aplicar.</span>
+            </div>
+          )}
         </CardContent>
       </Card>
 

@@ -129,7 +129,10 @@ Deno.serve(async (req) => {
       );
     }
 
-    if (decision.verdict === 'not_configured' || decision.verdict === 'unknown_country') {
+    // Etapa 142: `not_configured` (bloqueio ligado, lista vazia) cai no ramo de
+    // recusa abaixo; so `unknown_country` continua liberando (a trava de IP e o
+    // alerta da tela de login dependem do IP mesmo nesse caso).
+    if (decision.verdict === 'unknown_country') {
       // A tela de login precisa do IP para a trava de tentativas e para o alerta de
       // IP bloqueado; ela nao consulta mais nenhum provedor externo (etapa 228).
       return new Response(
@@ -161,7 +164,7 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Bloqueado: fora da allowlist ou dentro da blocklist.
+    // Bloqueado: fora da allowlist, dentro da blocklist ou lista do modo vazia.
     if (settings.log_blocked_attempts) {
       const { error: geoBlockErr } = await supabase.from('geo_access_logs').insert({
         action: 'blocked',
