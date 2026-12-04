@@ -11,7 +11,7 @@ test('probe calls logado', async ({ page, context }) => {
   await page.goto('/calls');
   await page.waitForTimeout(9000);
   console.log('FINAL_URL=' + page.url());
-  const body = (await page.locator('body').innerText().catch(() => '')).replace(/\n+/g, ' | ').slice(0, 700);
+  const body = (await page.locator('body').innerText().catch(() => '')).replace(/\n+/g, ' | ').slice(0, 2000);
   console.log('BODY=' + body);
   console.log('HAS_SOFTPHONE=' + /Softphone/i.test(body));
   console.log('ERRORS=' + JSON.stringify(errs.slice(0, 8)));
