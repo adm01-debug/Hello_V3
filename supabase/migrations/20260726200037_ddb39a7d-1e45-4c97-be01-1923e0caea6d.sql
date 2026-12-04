@@ -1,4 +1,4 @@
-CREATE TABLE public.ring_groups (
+CREATE TABLE IF NOT EXISTS public.ring_groups (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL CHECK (char_length(btrim(name)) BETWEEN 1 AND 120),
   description TEXT CHECK (description IS NULL OR char_length(description) <= 500),
@@ -16,24 +16,26 @@ CREATE TABLE public.ring_groups (
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
-CREATE UNIQUE INDEX ring_groups_extension_key
+CREATE UNIQUE INDEX IF NOT EXISTS ring_groups_extension_key
   ON public.ring_groups (extension) WHERE extension IS NOT NULL;
-CREATE INDEX idx_ring_groups_active ON public.ring_groups (is_active);
-CREATE INDEX idx_ring_groups_name ON public.ring_groups (lower(name));
+CREATE INDEX IF NOT EXISTS idx_ring_groups_active ON public.ring_groups (is_active);
+CREATE INDEX IF NOT EXISTS idx_ring_groups_name ON public.ring_groups (lower(name));
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.ring_groups TO authenticated;
 GRANT ALL ON public.ring_groups TO service_role;
 
 ALTER TABLE public.ring_groups ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "ring_groups_select_authenticated" ON public.ring_groups;
 CREATE POLICY "ring_groups_select_authenticated" ON public.ring_groups
   FOR SELECT TO authenticated USING (true);
+DROP POLICY IF EXISTS "ring_groups_write_staff" ON public.ring_groups;
 CREATE POLICY "ring_groups_write_staff" ON public.ring_groups
   FOR ALL TO authenticated
   USING (public.is_admin_or_supervisor())
   WITH CHECK (public.is_admin_or_supervisor());
 
-CREATE TABLE public.ring_group_members (
+CREATE TABLE IF NOT EXISTS public.ring_group_members (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   group_id UUID NOT NULL REFERENCES public.ring_groups(id) ON DELETE CASCADE,
   agent_id UUID NOT NULL REFERENCES public.agents(id) ON DELETE CASCADE,
@@ -45,16 +47,18 @@ CREATE TABLE public.ring_group_members (
   UNIQUE (group_id, agent_id)
 );
 
-CREATE INDEX idx_ring_group_members_group ON public.ring_group_members (group_id, ring_order);
-CREATE INDEX idx_ring_group_members_agent ON public.ring_group_members (agent_id);
+CREATE INDEX IF NOT EXISTS idx_ring_group_members_group ON public.ring_group_members (group_id, ring_order);
+CREATE INDEX IF NOT EXISTS idx_ring_group_members_agent ON public.ring_group_members (agent_id);
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.ring_group_members TO authenticated;
 GRANT ALL ON public.ring_group_members TO service_role;
 
 ALTER TABLE public.ring_group_members ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "ring_group_members_select_authenticated" ON public.ring_group_members;
 CREATE POLICY "ring_group_members_select_authenticated" ON public.ring_group_members
   FOR SELECT TO authenticated USING (true);
+DROP POLICY IF EXISTS "ring_group_members_write_staff" ON public.ring_group_members;
 CREATE POLICY "ring_group_members_write_staff" ON public.ring_group_members
   FOR ALL TO authenticated
   USING (public.is_admin_or_supervisor())
@@ -87,14 +91,17 @@ BEGIN
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_validate_ring_group ON ring_groups;
 CREATE TRIGGER trg_validate_ring_group
   BEFORE INSERT OR UPDATE ON public.ring_groups
   FOR EACH ROW EXECUTE FUNCTION public.validate_ring_group();
 
+DROP TRIGGER IF EXISTS trg_ring_groups_updated_at ON ring_groups;
 CREATE TRIGGER trg_ring_groups_updated_at
   BEFORE UPDATE ON public.ring_groups
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
+DROP TRIGGER IF EXISTS trg_ring_group_members_updated_at ON ring_group_members;
 CREATE TRIGGER trg_ring_group_members_updated_at
   BEFORE UPDATE ON public.ring_group_members
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();

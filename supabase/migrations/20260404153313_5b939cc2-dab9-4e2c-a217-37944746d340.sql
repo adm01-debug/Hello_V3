@@ -4,6 +4,7 @@ DROP POLICY IF EXISTS "Authenticated can insert notifications" ON public.notific
 
 -- password_reset_requests: restrict to own user_id
 DROP POLICY IF EXISTS "Authenticated can request password reset" ON public.password_reset_requests;
+DROP POLICY IF EXISTS "Users can request own password reset" ON public.password_reset_requests;
 CREATE POLICY "Users can request own password reset"
   ON public.password_reset_requests FOR INSERT TO authenticated
   WITH CHECK (auth.uid() = user_id);

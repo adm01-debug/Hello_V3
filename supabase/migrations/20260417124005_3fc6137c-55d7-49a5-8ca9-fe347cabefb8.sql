@@ -7,6 +7,8 @@
 
 DROP POLICY IF EXISTS "summaries_insert_admin_supervisor" ON public.meeting_summaries;
 
+DROP POLICY IF EXISTS "summaries_insert_admin_supervisor" ON public.meeting_summaries;
+DROP POLICY IF EXISTS "summaries_insert_admin_supervisor" ON public.meeting_summaries;
 CREATE POLICY "summaries_insert_admin_supervisor"
 ON public.meeting_summaries
 FOR INSERT
@@ -16,6 +18,8 @@ WITH CHECK (is_admin_or_supervisor());
 -- 1.2: call_playlists — remover OR (is_shared = true) sem restrição
 DROP POLICY IF EXISTS "View own or shared playlists" ON public.call_playlists;
 
+DROP POLICY IF EXISTS "View own or shared playlists" ON public.call_playlists;
+DROP POLICY IF EXISTS "View own or shared playlists" ON public.call_playlists;
 CREATE POLICY "View own or shared playlists"
 ON public.call_playlists
 FOR SELECT
@@ -31,6 +35,7 @@ DROP POLICY IF EXISTS "Authenticated admins can upload call-recordings" ON stora
 DROP POLICY IF EXISTS "Agents admins supervisors can upload recordings" ON storage.objects;
 
 -- Admins/supervisores podem upar qualquer arquivo no bucket
+DROP POLICY IF EXISTS "Admins supervisors upload call-recordings" ON storage.objects;
 CREATE POLICY "Admins supervisors upload call-recordings"
 ON storage.objects
 FOR INSERT
@@ -41,6 +46,7 @@ WITH CHECK (
 );
 
 -- Agentes só podem upar para sessão própria (file path deve bater com call_session do agente)
+DROP POLICY IF EXISTS "Agents upload own call-recordings" ON storage.objects;
 CREATE POLICY "Agents upload own call-recordings"
 ON storage.objects
 FOR INSERT

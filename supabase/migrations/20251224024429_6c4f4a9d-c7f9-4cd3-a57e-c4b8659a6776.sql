@@ -1,5 +1,5 @@
 -- Create coaching_recommendations table
-CREATE TABLE public.coaching_recommendations (
+CREATE TABLE IF NOT EXISTS public.coaching_recommendations (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   agent_id UUID NOT NULL REFERENCES public.agents(id) ON DELETE CASCADE,
   category TEXT NOT NULL,
@@ -18,15 +18,19 @@ CREATE TABLE public.coaching_recommendations (
 ALTER TABLE public.coaching_recommendations ENABLE ROW LEVEL SECURITY;
 
 -- RLS policies
+DROP POLICY IF EXISTS "Allow public read on coaching_recommendations" ON public.coaching_recommendations;
 CREATE POLICY "Allow public read on coaching_recommendations" 
 ON public.coaching_recommendations FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "Allow public insert on coaching_recommendations" ON public.coaching_recommendations;
 CREATE POLICY "Allow public insert on coaching_recommendations" 
 ON public.coaching_recommendations FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public update on coaching_recommendations" ON public.coaching_recommendations;
 CREATE POLICY "Allow public update on coaching_recommendations" 
 ON public.coaching_recommendations FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "Allow public delete on coaching_recommendations" ON public.coaching_recommendations;
 CREATE POLICY "Allow public delete on coaching_recommendations" 
 ON public.coaching_recommendations FOR DELETE USING (true);
 

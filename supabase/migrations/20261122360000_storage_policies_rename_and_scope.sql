@@ -9,14 +9,17 @@ DROP POLICY IF EXISTS recording_staff_insert ON storage.objects;
 DROP POLICY IF EXISTS recording_staff_delete ON storage.objects;
 DROP POLICY IF EXISTS queue_audio_staff_insert ON storage.objects;
 
+DROP POLICY IF EXISTS "storage_select_authenticated" ON storage.objects;
 CREATE POLICY storage_select_authenticated
   ON storage.objects FOR SELECT TO authenticated
   USING (bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs'));
 
+DROP POLICY IF EXISTS "storage_insert_authenticated" ON storage.objects;
 CREATE POLICY storage_insert_authenticated
   ON storage.objects FOR INSERT TO authenticated
   WITH CHECK (bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs'));
 
+DROP POLICY IF EXISTS "storage_delete_authenticated" ON storage.objects;
 CREATE POLICY storage_delete_authenticated
   ON storage.objects FOR DELETE TO authenticated
   USING (bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs'));

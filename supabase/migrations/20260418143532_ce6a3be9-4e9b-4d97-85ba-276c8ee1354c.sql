@@ -22,12 +22,14 @@ CREATE INDEX IF NOT EXISTS idx_trunk_health_trunk_time
 ALTER TABLE public.voip_trunk_health_checks ENABLE ROW LEVEL SECURITY;
 
 -- Apenas admins leem o histórico
+DROP POLICY IF EXISTS "Admins read trunk health checks" ON public.voip_trunk_health_checks;
 CREATE POLICY "Admins read trunk health checks"
   ON public.voip_trunk_health_checks
   FOR SELECT
   USING (public.is_admin_user(auth.uid()));
 
 -- INSERT bloqueado via RLS — apenas SECURITY DEFINER (edge function service role bypass)
+DROP POLICY IF EXISTS "Service role inserts health checks" ON public.voip_trunk_health_checks;
 CREATE POLICY "Service role inserts health checks"
   ON public.voip_trunk_health_checks
   FOR INSERT
@@ -114,6 +116,7 @@ END;
 $$;
 
 DROP TRIGGER IF EXISTS trg_notify_trunk_offline ON public.voip_trunk_health_checks;
+DROP TRIGGER IF EXISTS trg_notify_trunk_offline ON voip_trunk_health_checks;
 CREATE TRIGGER trg_notify_trunk_offline
   AFTER INSERT ON public.voip_trunk_health_checks
   FOR EACH ROW

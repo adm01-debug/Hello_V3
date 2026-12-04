@@ -7,12 +7,20 @@ CREATE INDEX IF NOT EXISTS idx_blocked_access_logs_user_id ON public.blocked_acc
 CREATE INDEX IF NOT EXISTS idx_cadence_enrollments_contact_id ON public.cadence_enrollments(contact_id);
 CREATE INDEX IF NOT EXISTS idx_cadence_enrollments_deal_id ON public.cadence_enrollments(deal_id);
 CREATE INDEX IF NOT EXISTS idx_call_alerts_call_session_id ON public.call_alerts(call_session_id);
-CREATE INDEX IF NOT EXISTS idx_call_recordings_call_session_id ON public.call_recordings(call_session_id);
+DO $$ BEGIN
+  IF to_regclass('public.call_recordings') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_call_recordings_call_session_id ON public.call_recordings(call_session_id);
+  END IF;
+END $$;
 CREATE INDEX IF NOT EXISTS idx_call_scorecards_template_id ON public.call_scorecards(template_id);
 CREATE INDEX IF NOT EXISTS idx_chat_sessions_conversation_id ON public.chat_sessions(conversation_id);
 CREATE INDEX IF NOT EXISTS idx_coaching_assignments_call_session_id ON public.coaching_assignments(call_session_id);
 CREATE INDEX IF NOT EXISTS idx_coaching_recommendations_agent_id ON public.coaching_recommendations(agent_id);
-CREATE INDEX IF NOT EXISTS idx_contact_interactions_call_session_id ON public.contact_interactions(call_session_id);
+DO $$ BEGIN
+  IF to_regclass('public.contact_interactions') IS NOT NULL THEN
+    CREATE INDEX IF NOT EXISTS idx_contact_interactions_call_session_id ON public.contact_interactions(call_session_id);
+  END IF;
+END $$;
 CREATE INDEX IF NOT EXISTS idx_conversations_account_id ON public.conversations(account_id);
 CREATE INDEX IF NOT EXISTS idx_dialer_queue_contact_id ON public.dialer_queue(contact_id);
 CREATE INDEX IF NOT EXISTS idx_email_verification_tokens_user_id ON public.email_verification_tokens(user_id);

@@ -4,7 +4,7 @@
 -- =====================================================================
 
 -- 1) TABELA PRINCIPAL --------------------------------------------------
-CREATE TABLE public.call_queues (
+CREATE TABLE IF NOT EXISTS public.call_queues (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
   description TEXT,
@@ -56,17 +56,19 @@ GRANT ALL ON public.call_queues TO service_role;
 
 ALTER TABLE public.call_queues ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "call_queues_select_authenticated" ON public.call_queues;
 CREATE POLICY "call_queues_select_authenticated"
   ON public.call_queues FOR SELECT TO authenticated
   USING (true);
 
+DROP POLICY IF EXISTS "call_queues_manage_admin_supervisor" ON public.call_queues;
 CREATE POLICY "call_queues_manage_admin_supervisor"
   ON public.call_queues FOR ALL TO authenticated
   USING (public.is_admin_or_supervisor())
   WITH CHECK (public.is_admin_or_supervisor());
 
 -- 2) MEMBROS DA FILA ---------------------------------------------------
-CREATE TABLE public.call_queue_members (
+CREATE TABLE IF NOT EXISTS public.call_queue_members (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   queue_id UUID NOT NULL REFERENCES public.call_queues(id) ON DELETE CASCADE,
   agent_id UUID NOT NULL REFERENCES public.agents(id) ON DELETE CASCADE,
@@ -82,31 +84,35 @@ GRANT ALL ON public.call_queue_members TO service_role;
 
 ALTER TABLE public.call_queue_members ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "call_queue_members_select_authenticated" ON public.call_queue_members;
 CREATE POLICY "call_queue_members_select_authenticated"
   ON public.call_queue_members FOR SELECT TO authenticated
   USING (true);
 
+DROP POLICY IF EXISTS "call_queue_members_manage_admin_supervisor" ON public.call_queue_members;
 CREATE POLICY "call_queue_members_manage_admin_supervisor"
   ON public.call_queue_members FOR ALL TO authenticated
   USING (public.is_admin_or_supervisor())
   WITH CHECK (public.is_admin_or_supervisor());
 
 -- 3) ÍNDICES -----------------------------------------------------------
-CREATE INDEX idx_call_queues_active_priority
+CREATE INDEX IF NOT EXISTS idx_call_queues_active_priority
   ON public.call_queues (is_active, priority DESC);
-CREATE INDEX idx_call_queues_overflow
+CREATE INDEX IF NOT EXISTS idx_call_queues_overflow
   ON public.call_queues (overflow_queue_id)
   WHERE overflow_queue_id IS NOT NULL;
-CREATE INDEX idx_call_queue_members_queue
+CREATE INDEX IF NOT EXISTS idx_call_queue_members_queue
   ON public.call_queue_members (queue_id, is_active, penalty);
-CREATE INDEX idx_call_queue_members_agent
+CREATE INDEX IF NOT EXISTS idx_call_queue_members_agent
   ON public.call_queue_members (agent_id);
 
 -- 4) TRIGGERS updated_at ----------------------------------------------
+DROP TRIGGER IF EXISTS trg_call_queues_updated_at ON call_queues;
 CREATE TRIGGER trg_call_queues_updated_at
   BEFORE UPDATE ON public.call_queues
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
+DROP TRIGGER IF EXISTS trg_call_queue_members_updated_at ON call_queue_members;
 CREATE TRIGGER trg_call_queue_members_updated_at
   BEFORE UPDATE ON public.call_queue_members
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
@@ -141,6 +147,7 @@ BEGIN
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_validate_call_queue ON call_queues;
 CREATE TRIGGER trg_validate_call_queue
   BEFORE INSERT OR UPDATE ON public.call_queues
   FOR EACH ROW EXECUTE FUNCTION public.validate_call_queue();

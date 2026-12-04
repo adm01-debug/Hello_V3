@@ -1,5 +1,5 @@
 -- Create table for customizable dashboard goals
-CREATE TABLE public.dashboard_goals (
+CREATE TABLE IF NOT EXISTS public.dashboard_goals (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
   metric_type TEXT NOT NULL, -- 'service_level', 'abandonment_rate', 'avg_wait_time', 'avg_handle_time'
@@ -18,17 +18,20 @@ CREATE TABLE public.dashboard_goals (
 ALTER TABLE public.dashboard_goals ENABLE ROW LEVEL SECURITY;
 
 -- Policies
+DROP POLICY IF EXISTS "Authenticated users can view dashboard_goals" ON public.dashboard_goals;
 CREATE POLICY "Authenticated users can view dashboard_goals"
 ON public.dashboard_goals
 FOR SELECT
 USING (auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Supervisors can manage dashboard_goals" ON public.dashboard_goals;
 CREATE POLICY "Supervisors can manage dashboard_goals"
 ON public.dashboard_goals
 FOR ALL
 USING (is_admin_or_supervisor());
 
 -- Trigger for updated_at
+DROP TRIGGER IF EXISTS update_dashboard_goals_updated_at ON dashboard_goals;
 CREATE TRIGGER update_dashboard_goals_updated_at
 BEFORE UPDATE ON public.dashboard_goals
 FOR EACH ROW
@@ -39,4 +42,5 @@ INSERT INTO public.dashboard_goals (name, metric_type, target_value, warning_thr
 ('Nível de Serviço', 'service_level', 80, 75, 60, 'gte'),
 ('Taxa de Abandono', 'abandonment_rate', 5, 10, 20, 'lte'),
 ('Tempo Médio de Espera', 'avg_wait_time', 30, 45, 90, 'lte'),
-('Tempo Médio de Atendimento', 'avg_handle_time', 180, 240, 300, 'lte');
+('Tempo Médio de Atendimento', 'avg_handle_time', 180, 240, 300, 'lte')
+ON CONFLICT DO NOTHING;

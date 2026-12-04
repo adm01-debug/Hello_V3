@@ -1,6 +1,6 @@
 
 -- Call Flow Designer tables
-CREATE TABLE public.call_flows (
+CREATE TABLE IF NOT EXISTS public.call_flows (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
   description TEXT,
@@ -14,11 +14,13 @@ CREATE TABLE public.call_flows (
 
 ALTER TABLE public.call_flows ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage call_flows" ON public.call_flows;
 CREATE POLICY "Admins can manage call_flows" ON public.call_flows FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Authenticated can view call_flows" ON public.call_flows;
 CREATE POLICY "Authenticated can view call_flows" ON public.call_flows FOR SELECT USING (auth.uid() IS NOT NULL);
 
 -- Voicemail messages
-CREATE TABLE public.voicemail_messages (
+CREATE TABLE IF NOT EXISTS public.voicemail_messages (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   caller_name TEXT,
   caller_phone TEXT NOT NULL,
@@ -34,12 +36,15 @@ CREATE TABLE public.voicemail_messages (
 
 ALTER TABLE public.voicemail_messages ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage voicemail" ON public.voicemail_messages;
 CREATE POLICY "Admins can manage voicemail" ON public.voicemail_messages FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Agents can view own voicemail" ON public.voicemail_messages;
 CREATE POLICY "Agents can view own voicemail" ON public.voicemail_messages FOR SELECT USING (is_admin_or_supervisor() OR agent_name = get_user_agent_name());
+DROP POLICY IF EXISTS "System can insert voicemail" ON public.voicemail_messages;
 CREATE POLICY "System can insert voicemail" ON public.voicemail_messages FOR INSERT WITH CHECK (auth.uid() IS NOT NULL);
 
 -- Topic detections for call analysis
-CREATE TABLE public.topic_detections (
+CREATE TABLE IF NOT EXISTS public.topic_detections (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   call_session_id UUID REFERENCES public.call_sessions(id) ON DELETE CASCADE,
   topic TEXT NOT NULL,
@@ -52,12 +57,15 @@ CREATE TABLE public.topic_detections (
 
 ALTER TABLE public.topic_detections ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage topics" ON public.topic_detections;
 CREATE POLICY "Admins can manage topics" ON public.topic_detections FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Authenticated can view topics" ON public.topic_detections;
 CREATE POLICY "Authenticated can view topics" ON public.topic_detections FOR SELECT USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "System can insert topics" ON public.topic_detections;
 CREATE POLICY "System can insert topics" ON public.topic_detections FOR INSERT WITH CHECK (auth.uid() IS NOT NULL);
 
 -- Manager recovery alerts
-CREATE TABLE public.manager_alerts (
+CREATE TABLE IF NOT EXISTS public.manager_alerts (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   call_session_id UUID REFERENCES public.call_sessions(id) ON DELETE CASCADE,
   agent_name TEXT,
@@ -73,11 +81,13 @@ CREATE TABLE public.manager_alerts (
 
 ALTER TABLE public.manager_alerts ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage manager_alerts" ON public.manager_alerts;
 CREATE POLICY "Admins can manage manager_alerts" ON public.manager_alerts FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "System can insert manager_alerts" ON public.manager_alerts;
 CREATE POLICY "System can insert manager_alerts" ON public.manager_alerts FOR INSERT WITH CHECK (auth.uid() IS NOT NULL);
 
 -- Video conferences (UI ready, awaiting infra)
-CREATE TABLE public.video_conferences (
+CREATE TABLE IF NOT EXISTS public.video_conferences (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   title TEXT NOT NULL,
   host_name TEXT,
@@ -96,12 +106,15 @@ CREATE TABLE public.video_conferences (
 
 ALTER TABLE public.video_conferences ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage video_conferences" ON public.video_conferences;
 CREATE POLICY "Admins can manage video_conferences" ON public.video_conferences FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Authenticated can view video_conferences" ON public.video_conferences;
 CREATE POLICY "Authenticated can view video_conferences" ON public.video_conferences FOR SELECT USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "Authenticated can insert video_conferences" ON public.video_conferences;
 CREATE POLICY "Authenticated can insert video_conferences" ON public.video_conferences FOR INSERT WITH CHECK (auth.uid() IS NOT NULL);
 
 -- Hot desking stations
-CREATE TABLE public.hot_desking_stations (
+CREATE TABLE IF NOT EXISTS public.hot_desking_stations (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   station_name TEXT NOT NULL,
   location TEXT,
@@ -117,12 +130,15 @@ CREATE TABLE public.hot_desking_stations (
 
 ALTER TABLE public.hot_desking_stations ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage stations" ON public.hot_desking_stations;
 CREATE POLICY "Admins can manage stations" ON public.hot_desking_stations FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Authenticated can view stations" ON public.hot_desking_stations;
 CREATE POLICY "Authenticated can view stations" ON public.hot_desking_stations FOR SELECT USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "Authenticated can update stations" ON public.hot_desking_stations;
 CREATE POLICY "Authenticated can update stations" ON public.hot_desking_stations FOR UPDATE USING (auth.uid() IS NOT NULL);
 
 -- Virtual fax
-CREATE TABLE public.virtual_fax (
+CREATE TABLE IF NOT EXISTS public.virtual_fax (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   direction TEXT NOT NULL DEFAULT 'outbound',
   from_number TEXT,
@@ -140,12 +156,15 @@ CREATE TABLE public.virtual_fax (
 
 ALTER TABLE public.virtual_fax ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage fax" ON public.virtual_fax;
 CREATE POLICY "Admins can manage fax" ON public.virtual_fax FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Authenticated can view fax" ON public.virtual_fax;
 CREATE POLICY "Authenticated can view fax" ON public.virtual_fax FOR SELECT USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "Authenticated can insert fax" ON public.virtual_fax;
 CREATE POLICY "Authenticated can insert fax" ON public.virtual_fax FOR INSERT WITH CHECK (auth.uid() IS NOT NULL);
 
 -- Number porting requests
-CREATE TABLE public.number_porting_requests (
+CREATE TABLE IF NOT EXISTS public.number_porting_requests (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   phone_number TEXT NOT NULL,
   current_provider TEXT NOT NULL,
@@ -164,11 +183,13 @@ CREATE TABLE public.number_porting_requests (
 
 ALTER TABLE public.number_porting_requests ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage porting" ON public.number_porting_requests;
 CREATE POLICY "Admins can manage porting" ON public.number_porting_requests FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Authenticated can view porting" ON public.number_porting_requests;
 CREATE POLICY "Authenticated can view porting" ON public.number_porting_requests FOR SELECT USING (auth.uid() IS NOT NULL);
 
 -- Toll-free numbers
-CREATE TABLE public.toll_free_numbers (
+CREATE TABLE IF NOT EXISTS public.toll_free_numbers (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   number TEXT NOT NULL UNIQUE,
   friendly_name TEXT,
@@ -183,11 +204,13 @@ CREATE TABLE public.toll_free_numbers (
 
 ALTER TABLE public.toll_free_numbers ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage toll_free" ON public.toll_free_numbers;
 CREATE POLICY "Admins can manage toll_free" ON public.toll_free_numbers FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Authenticated can view toll_free" ON public.toll_free_numbers;
 CREATE POLICY "Authenticated can view toll_free" ON public.toll_free_numbers FOR SELECT USING (auth.uid() IS NOT NULL);
 
 -- Topic trending aggregation
-CREATE TABLE public.topic_trends (
+CREATE TABLE IF NOT EXISTS public.topic_trends (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   topic TEXT NOT NULL,
   period_start TIMESTAMP WITH TIME ZONE NOT NULL,
@@ -201,5 +224,7 @@ CREATE TABLE public.topic_trends (
 
 ALTER TABLE public.topic_trends ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins can manage trends" ON public.topic_trends;
 CREATE POLICY "Admins can manage trends" ON public.topic_trends FOR ALL USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Authenticated can view trends" ON public.topic_trends;
 CREATE POLICY "Authenticated can view trends" ON public.topic_trends FOR SELECT USING (auth.uid() IS NOT NULL);

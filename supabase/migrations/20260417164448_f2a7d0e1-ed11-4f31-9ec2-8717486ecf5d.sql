@@ -1,5 +1,5 @@
 -- Tabela de métricas de qualidade VoIP por chamada
-CREATE TABLE public.call_quality_metrics (
+CREATE TABLE IF NOT EXISTS public.call_quality_metrics (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   call_session_id UUID REFERENCES public.call_sessions(id) ON DELETE CASCADE,
   agent_name TEXT,
@@ -18,13 +18,14 @@ CREATE TABLE public.call_quality_metrics (
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_cqm_call_session ON public.call_quality_metrics(call_session_id);
-CREATE INDEX idx_cqm_agent ON public.call_quality_metrics(agent_name);
-CREATE INDEX idx_cqm_created ON public.call_quality_metrics(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_cqm_call_session ON public.call_quality_metrics(call_session_id);
+CREATE INDEX IF NOT EXISTS idx_cqm_agent ON public.call_quality_metrics(agent_name);
+CREATE INDEX IF NOT EXISTS idx_cqm_created ON public.call_quality_metrics(created_at DESC);
 
 ALTER TABLE public.call_quality_metrics ENABLE ROW LEVEL SECURITY;
 
 -- Agente pode ver apenas suas próprias métricas; admin/supervisor veem todas
+DROP POLICY IF EXISTS "agents_view_own_quality_metrics" ON public.call_quality_metrics;
 CREATE POLICY "agents_view_own_quality_metrics"
   ON public.call_quality_metrics FOR SELECT
   USING (
@@ -32,6 +33,7 @@ CREATE POLICY "agents_view_own_quality_metrics"
     OR public.get_user_agent_name() = agent_name
   );
 
+DROP POLICY IF EXISTS "agents_insert_own_quality_metrics" ON public.call_quality_metrics;
 CREATE POLICY "agents_insert_own_quality_metrics"
   ON public.call_quality_metrics FOR INSERT
   WITH CHECK (
@@ -40,6 +42,7 @@ CREATE POLICY "agents_insert_own_quality_metrics"
     OR agent_name IS NULL
   );
 
+DROP POLICY IF EXISTS "agents_update_own_quality_metrics" ON public.call_quality_metrics;
 CREATE POLICY "agents_update_own_quality_metrics"
   ON public.call_quality_metrics FOR UPDATE
   USING (
@@ -47,10 +50,12 @@ CREATE POLICY "agents_update_own_quality_metrics"
     OR public.get_user_agent_name() = agent_name
   );
 
+DROP POLICY IF EXISTS "admins_delete_quality_metrics" ON public.call_quality_metrics;
 CREATE POLICY "admins_delete_quality_metrics"
   ON public.call_quality_metrics FOR DELETE
   USING (public.is_admin_or_supervisor());
 
+DROP TRIGGER IF EXISTS update_call_quality_metrics_updated_at ON call_quality_metrics;
 CREATE TRIGGER update_call_quality_metrics_updated_at
   BEFORE UPDATE ON public.call_quality_metrics
   FOR EACH ROW

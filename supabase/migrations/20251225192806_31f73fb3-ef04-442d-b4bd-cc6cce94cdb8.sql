@@ -2,7 +2,7 @@
 ALTER TABLE public.audit_logs REPLICA IDENTITY FULL;
 
 -- Criar tabela para alertas de segurança
-CREATE TABLE public.security_alerts (
+CREATE TABLE IF NOT EXISTS public.security_alerts (
   id uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   alert_type text NOT NULL,
   severity text NOT NULL DEFAULT 'warning',
@@ -21,15 +21,19 @@ CREATE TABLE public.security_alerts (
 ALTER TABLE public.security_alerts ENABLE ROW LEVEL SECURITY;
 
 -- Apenas admins podem ver e gerenciar alertas de segurança
+DROP POLICY IF EXISTS "Admins can view security_alerts" ON public.security_alerts;
 CREATE POLICY "Admins can view security_alerts" ON public.security_alerts
 FOR SELECT USING (get_user_role() = 'admin');
 
+DROP POLICY IF EXISTS "Admins can insert security_alerts" ON public.security_alerts;
 CREATE POLICY "Admins can insert security_alerts" ON public.security_alerts
 FOR INSERT WITH CHECK (get_user_role() = 'admin' OR auth.uid() IS NOT NULL);
 
+DROP POLICY IF EXISTS "Admins can update security_alerts" ON public.security_alerts;
 CREATE POLICY "Admins can update security_alerts" ON public.security_alerts
 FOR UPDATE USING (get_user_role() = 'admin');
 
+DROP POLICY IF EXISTS "Admins can delete security_alerts" ON public.security_alerts;
 CREATE POLICY "Admins can delete security_alerts" ON public.security_alerts
 FOR DELETE USING (get_user_role() = 'admin');
 
@@ -107,6 +111,7 @@ END;
 $$;
 
 -- Criar trigger para verificar atividade suspeita
+DROP TRIGGER IF EXISTS check_suspicious_activity_trigger ON audit_logs;
 CREATE TRIGGER check_suspicious_activity_trigger
 AFTER INSERT ON public.audit_logs
 FOR EACH ROW

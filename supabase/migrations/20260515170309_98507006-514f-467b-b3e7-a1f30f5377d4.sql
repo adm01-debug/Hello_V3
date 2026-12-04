@@ -142,16 +142,26 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Exemplo de política para voip_trunks
+DROP POLICY IF EXISTS "Admins have full access to voip_trunks" ON public.voip_trunks;
 CREATE POLICY "Admins have full access to voip_trunks" ON public.voip_trunks
     FOR ALL TO authenticated USING (public.is_admin());
 
 -- Replicar política para as outras tabelas
+DROP POLICY IF EXISTS "Admins have full access to agents" ON public.agents;
 CREATE POLICY "Admins have full access to agents" ON public.agents FOR ALL TO authenticated USING (public.is_admin());
+DROP POLICY IF EXISTS "Admins have full access to agent_trunk_assignments" ON public.agent_trunk_assignments;
 CREATE POLICY "Admins have full access to agent_trunk_assignments" ON public.agent_trunk_assignments FOR ALL TO authenticated USING (public.is_admin());
+DROP POLICY IF EXISTS "Admins have full access to user_profiles" ON public.user_profiles;
 CREATE POLICY "Admins have full access to user_profiles" ON public.user_profiles FOR ALL TO authenticated USING (public.is_admin());
+DROP POLICY IF EXISTS "Admins have full access to user_roles" ON public.user_roles;
 CREATE POLICY "Admins have full access to user_roles" ON public.user_roles FOR ALL TO authenticated USING (public.is_admin());
+DROP POLICY IF EXISTS "Admins have full access to call_sessions" ON public.call_sessions;
 CREATE POLICY "Admins have full access to call_sessions" ON public.call_sessions FOR ALL TO authenticated USING (public.is_admin());
+DROP POLICY IF EXISTS "Admins have full access to hold_events" ON public.hold_events;
 CREATE POLICY "Admins have full access to hold_events" ON public.hold_events FOR ALL TO authenticated USING (public.is_admin());
+DROP POLICY IF EXISTS "Admins have full access to call_control_audit_logs" ON public.call_control_audit_logs;
 CREATE POLICY "Admins have full access to call_control_audit_logs" ON public.call_control_audit_logs FOR ALL TO authenticated USING (public.is_admin());
+DROP POLICY IF EXISTS "Admins have full access to voip_trunk_usage_metrics" ON public.voip_trunk_usage_metrics;
 CREATE POLICY "Admins have full access to voip_trunk_usage_metrics" ON public.voip_trunk_usage_metrics FOR ALL TO authenticated USING (public.is_admin());
+DROP POLICY IF EXISTS "Admins have full access to call_quality_metrics" ON public.call_quality_metrics;
 CREATE POLICY "Admins have full access to call_quality_metrics" ON public.call_quality_metrics FOR ALL TO authenticated USING (public.is_admin());

@@ -1,5 +1,5 @@
 -- Create badges table for badge definitions
-CREATE TABLE public.badges (
+CREATE TABLE IF NOT EXISTS public.badges (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
   description TEXT NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE public.badges (
 );
 
 -- Create agent_badges table for earned badges
-CREATE TABLE public.agent_badges (
+CREATE TABLE IF NOT EXISTS public.agent_badges (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   agent_id UUID NOT NULL REFERENCES public.agents(id) ON DELETE CASCADE,
   badge_id UUID NOT NULL REFERENCES public.badges(id) ON DELETE CASCADE,
@@ -22,7 +22,7 @@ CREATE TABLE public.agent_badges (
 );
 
 -- Create agent_weekly_stats for rankings
-CREATE TABLE public.agent_weekly_stats (
+CREATE TABLE IF NOT EXISTS public.agent_weekly_stats (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   agent_id UUID NOT NULL REFERENCES public.agents(id) ON DELETE CASCADE,
   week_start DATE NOT NULL,
@@ -43,17 +43,25 @@ ALTER TABLE public.agent_badges ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.agent_weekly_stats ENABLE ROW LEVEL SECURITY;
 
 -- RLS policies for badges (public read)
+DROP POLICY IF EXISTS "Allow public read on badges" ON public.badges;
 CREATE POLICY "Allow public read on badges" ON public.badges FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Allow public insert on badges" ON public.badges;
 CREATE POLICY "Allow public insert on badges" ON public.badges FOR INSERT WITH CHECK (true);
 
 -- RLS policies for agent_badges
+DROP POLICY IF EXISTS "Allow public read on agent_badges" ON public.agent_badges;
 CREATE POLICY "Allow public read on agent_badges" ON public.agent_badges FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Allow public insert on agent_badges" ON public.agent_badges;
 CREATE POLICY "Allow public insert on agent_badges" ON public.agent_badges FOR INSERT WITH CHECK (true);
+DROP POLICY IF EXISTS "Allow public delete on agent_badges" ON public.agent_badges;
 CREATE POLICY "Allow public delete on agent_badges" ON public.agent_badges FOR DELETE USING (true);
 
 -- RLS policies for agent_weekly_stats
+DROP POLICY IF EXISTS "Allow public read on agent_weekly_stats" ON public.agent_weekly_stats;
 CREATE POLICY "Allow public read on agent_weekly_stats" ON public.agent_weekly_stats FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Allow public insert on agent_weekly_stats" ON public.agent_weekly_stats;
 CREATE POLICY "Allow public insert on agent_weekly_stats" ON public.agent_weekly_stats FOR INSERT WITH CHECK (true);
+DROP POLICY IF EXISTS "Allow public update on agent_weekly_stats" ON public.agent_weekly_stats;
 CREATE POLICY "Allow public update on agent_weekly_stats" ON public.agent_weekly_stats FOR UPDATE USING (true);
 
 -- Enable realtime
@@ -74,9 +82,11 @@ INSERT INTO public.badges (name, description, icon, category, tier, points, requ
 ('Maratonista', 'Atenda por mais de 5 horas em uma semana', 'clock', 'dedication', 'silver', 50, 'weekly_duration', 18000),
 ('Super Agente', 'Atenda 20 chamadas em um dia', 'zap', 'performance', 'gold', 75, 'daily_calls', 20),
 ('Ranking Top 3', 'Fique entre os 3 melhores da semana', 'medal', 'ranking', 'gold', 100, 'weekly_rank', 3),
-('Campeão Semanal', 'Seja o melhor agente da semana', 'crown', 'ranking', 'platinum', 200, 'weekly_rank', 1);
+('Campeão Semanal', 'Seja o melhor agente da semana', 'crown', 'ranking', 'platinum', 200, 'weekly_rank', 1)
+ON CONFLICT DO NOTHING;
 
 -- Create trigger for updated_at
+DROP TRIGGER IF EXISTS update_agent_weekly_stats_updated_at ON agent_weekly_stats;
 CREATE TRIGGER update_agent_weekly_stats_updated_at
   BEFORE UPDATE ON public.agent_weekly_stats
   FOR EACH ROW
