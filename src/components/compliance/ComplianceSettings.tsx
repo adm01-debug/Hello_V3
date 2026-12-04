@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useDNCCompliance } from '@/hooks/useDNCCompliance';
 import { safeParseInt } from '@/lib/safe-number';
+import { comoNumero, minutosParaSegundos, segundosParaMinutos } from '@/lib/compliance/discagem';
 
 export function ComplianceSettings() {
   const { isLoadingSettings, getSettingValue, updateSetting } = useDNCCompliance();
@@ -166,12 +167,22 @@ export function ComplianceSettings() {
               </p>
             </div>
             <div className="w-24">
+              {/* Etapa 123: o banco grava segundos e a tela mostra minutos. O seed
+                  `20261122310000` gravou 3600 segundos num campo rotulado como
+                  minutos, entao a tela mostrava 3600 num campo de maximo 480. */}
               <Input
                 type="number"
-                min={15}
+                min={1}
                 max={480}
-                value={getSettingValue('min_interval_between_calls', 60)}
-                onChange={(e) => handleNumberSetting('min_interval_between_calls', e.target.value)}
+                value={segundosParaMinutos(
+                  comoNumero(getSettingValue('min_interval_between_calls', 3600), 3600),
+                )}
+                onChange={(e) => {
+                  const minutos = safeParseInt(e.target.value, { min: 1, fallback: 0 });
+                  if (minutos > 0) {
+                    updateSetting({ key: 'min_interval_between_calls', value: minutosParaSegundos(minutos) });
+                  }
+                }}
                 className="text-center"
               />
             </div>
