@@ -154,6 +154,7 @@
    "actions": [
     "actions/checkout",
     "actions/upload-artifact",
+    "denoland/setup-deno",
     "oven-sh/setup-bun"
    ]
   },

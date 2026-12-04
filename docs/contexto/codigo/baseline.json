@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7d8e39c66d86e9e7cd87683760d84b9230d25678",
+  "commit": "a42b4a1ff9280479a70fef766a4c28c47b377472",
   "branch": "main",
-  "data_commit": "2026-12-04T19:32:28-03:00",
+  "data_commit": "2026-12-04T19:52:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a42b4a1",
+    "data": "2026-12-04",
+    "assunto": "infra(ci): instala o Deno por action fixada por SHA e fixa setup-bun (etapa 289, A-122) (#535)"
+   },
    {
     "sha": "7d8e39c",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "62eb682",
     "data": "2026-12-03",
     "assunto": "feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)"
-   },
-   {
-    "sha": "dcac66e",
-    "data": "2026-12-03",
-    "assunto": "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)"
    }
   ],
   "arquivos_mudados_7d": 543,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 288
+    "mudancas": 287
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 206
+    "mudancas": 205
    },
    {
     "pasta": "src/lib/__tests__",
@@ -164,12 +164,12 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/components/compliance",
-    "mudancas": 36
-   },
-   {
     "pasta": "src/pages/admin",
     "mudancas": 35
+   },
+   {
+    "pasta": "src/components/compliance",
+    "mudancas": 34
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 206
+    "mudancas": 205
    },
    {
     "arquivo": "package-lock.json",
@@ -214,6 +214,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 11
    },
@@ -224,10 +228,6 @@
    {
     "arquivo": "package.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
