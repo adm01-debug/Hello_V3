@@ -22,13 +22,16 @@ interface ServiceStatus {
 
 const DAYS = 90;
 
-function groupByDay(rows: { at: string; healthy: boolean }[]): DailySample[] {
+function startOfUtcDay(d: Date): Date {
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+}
+
+function groupByDay(rows: { at: string; ok: number; total: number }[]): DailySample[] {
   const map = new Map<string, DailySample>();
   const now = new Date();
   for (let i = DAYS - 1; i >= 0; i--) {
-    const d = new Date(now);
-    d.setDate(now.getDate() - i);
-    d.setHours(0, 0, 0, 0);
+    const d = startOfUtcDay(now);
+    d.setUTCDate(d.getUTCDate() - i);
     const key = d.toISOString().slice(0, 10);
     map.set(key, { day: key, ok: 0, total: 0 });
   }
@@ -36,8 +39,8 @@ function groupByDay(rows: { at: string; healthy: boolean }[]): DailySample[] {
     const key = row.at.slice(0, 10);
     const bucket = map.get(key);
     if (!bucket) continue;
-    bucket.total += 1;
-    if (row.healthy) bucket.ok += 1;
+    bucket.total += row.total;
+    bucket.ok += row.ok;
   }
   return Array.from(map.values());
 }
@@ -70,42 +73,26 @@ export default function Status() {
   useEffect(() => {
     const load = async () => {
       try {
-        const since = new Date();
-        since.setDate(since.getDate() - DAYS);
-        const sinceIso = since.toISOString();
-
+        // O agrupamento por dia e feito no banco (etapas 240 / A-102): cada
+        // consulta devolve no maximo 90 linhas em vez de ate 20.000.
         const [trunkRes, webhookRes] = await Promise.all([
-          supabase
-            .from("voip_trunk_health_checks")
-            .select("checked_at, reachable")
-            .gte("checked_at", sinceIso)
-            .limit(20000),
-          supabase
-            .from("webhook_flush_metrics")
-            .select("created_at, sent, failed")
-            .gte("created_at", sinceIso)
-            .limit(20000),
+          supabase.rpc("status_trunk_daily", { p_days: DAYS }),
+          supabase.rpc("status_webhook_daily", { p_days: DAYS }),
         ]);
 
         if (trunkRes.error || webhookRes.error) {
           throw new Error(trunkRes.error?.message || webhookRes.error?.message || "Falha ao carregar status");
         }
 
-        const trunkRows = (trunkRes.data ?? []).map((r) => ({
-          at: (r.checked_at as string) ?? new Date().toISOString(),
-          healthy: Boolean(r.reachable),
-        }));
-        const trunkSamples = groupByDay(trunkRows);
+        const toRows = (data: { dia: string; ok: number; total: number }[] | null) =>
+          (data ?? []).map((r) => ({
+            at: `${r.dia}T00:00:00.000Z`,
+            ok: Number(r.ok ?? 0),
+            total: Number(r.total ?? 0),
+          }));
 
-        const webhookRows: { at: string; healthy: boolean }[] = [];
-        for (const r of webhookRes.data ?? []) {
-          const at = (r.created_at as string) ?? new Date().toISOString();
-          const ok = Number(r.sent ?? 0);
-          const err = Number(r.failed ?? 0);
-          for (let i = 0; i < ok; i++) webhookRows.push({ at, healthy: true });
-          for (let i = 0; i < err; i++) webhookRows.push({ at, healthy: false });
-        }
-        const webhookSamples = groupByDay(webhookRows);
+        const trunkSamples = groupByDay(toRows(trunkRes.data));
+        const webhookSamples = groupByDay(toRows(webhookRes.data));
 
         const trunkUptime = computeUptime(trunkSamples);
         const webhookUptime = computeUptime(webhookSamples);
@@ -185,7 +172,7 @@ export default function Status() {
             </p>
           </div>
 
-          <div className="space-y-6">
+                    <div className="space-y-6">
             {services.map((svc) => (
               <Card key={svc.label} className="border-border/60">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
