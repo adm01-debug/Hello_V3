@@ -22,13 +22,16 @@ interface ServiceStatus {
 
 const DAYS = 90;
 
+function startOfUtcDay(d: Date): Date {
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+}
+
 function groupByDay(rows: { at: string; healthy: boolean }[]): DailySample[] {
   const map = new Map<string, DailySample>();
   const now = new Date();
   for (let i = DAYS - 1; i >= 0; i--) {
-    const d = new Date(now);
-    d.setDate(now.getDate() - i);
-    d.setHours(0, 0, 0, 0);
+    const d = startOfUtcDay(now);
+    d.setUTCDate(d.getUTCDate() - i);
     const key = d.toISOString().slice(0, 10);
     map.set(key, { day: key, ok: 0, total: 0 });
   }

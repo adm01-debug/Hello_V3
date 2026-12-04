@@ -35,7 +35,10 @@ describe('Status — sem medição (E092)', () => {
   });
 
   it('mostra "Todos os sistemas operacionais" quando há amostras saudáveis', async () => {
-    tableData.voip_trunk_health_checks = [{ checked_at: new Date().toISOString(), reachable: true }];
+    tableData.voip_trunk_health_checks = [
+      { checked_at: new Date().toISOString(), reachable: true },
+      { checked_at: new Date().toISOString(), reachable: true },
+    ];
     tableData.webhook_flush_metrics = [{ created_at: new Date().toISOString(), sent: 1, failed: 0 }];
     renderPage();
     await waitFor(() => expect(screen.getByText(/Todos os sistemas operacionais/i)).toBeInTheDocument());

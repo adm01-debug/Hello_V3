@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 
-const orderMock = vi.fn();
+// Etapa 239: o hook nao baixa mais contact_interactions linha a linha; ela
+// chama a RPC contact_insights_metrics e recebe os agregados.
+const rpcMock = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: vi.fn(() => ({
-      select: vi.fn().mockReturnThis(),
-      order: (...a: unknown[]) => orderMock(...a),
-    })),
+    from: vi.fn(() => ({ select: vi.fn().mockReturnThis(), order: vi.fn() })),
+    rpc: (...a: unknown[]) => rpcMock(...a),
   },
 }));
 
@@ -52,7 +52,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   contactsState.contacts = [];
   contactsState.isLoading = false;
-  orderMock.mockResolvedValue({ data: [], error: null });
+  rpcMock.mockResolvedValue({ data: null, error: null });
 });
 
 describe('useContactInsights', () => {
@@ -87,13 +87,14 @@ describe('useContactInsights', () => {
       }),
       makeContact('5', {}), // no keys => not "with profile"
     ];
-    orderMock.mockResolvedValue({
-      data: [
-        { id: 'i1', contact_id: '1', interaction_type: 'call', metadata: {}, created_at: now },
-        { id: 'i2', contact_id: '2', interaction_type: 'call', metadata: {}, created_at: now },
-        // old interaction outside 30 day window
-        { id: 'i3', contact_id: '3', interaction_type: 'call', metadata: {}, created_at: '2000-01-01T00:00:00.000Z' },
-      ],
+    rpcMock.mockResolvedValue({
+      data: {
+        total_interactions: 3,
+        distinct_contacts: 3,
+        window_days: 30,
+        trend: [{ date: now.slice(0, 10), count: 2 }],
+        by_type: { call: 3 },
+      },
       error: null,
     });
 
@@ -104,7 +105,9 @@ describe('useContactInsights', () => {
     const m = result.current.metrics;
     expect(m.totalContacts).toBe(5);
     expect(m.totalInteractions).toBe(3);
-    expect(m.avgInteractionsPerContact).toBeGreaterThan(0);
+    expect(m.avgInteractionsPerContact).toBe(0.6);
+    // a RPC e chamada com a janela do painel
+    expect(rpcMock).toHaveBeenCalledWith('contact_insights_metrics', { p_days: 30 });
     // sentiment: positive = positivo + melhorando = 2; negative = negativo + piorando = 2
     expect(m.sentimentDistribution.find(s => s.name === 'Positivo')?.value).toBe(2);
     expect(m.sentimentDistribution.find(s => s.name === 'Negativo')?.value).toBe(2);
@@ -112,14 +115,14 @@ describe('useContactInsights', () => {
     expect(m.relationshipDistribution.find(s => s.name === 'VIP')?.value).toBe(1);
     expect(m.topInterests[0].name).toBe('golf');
     expect(m.allRecommendations.length).toBe(3);
-    expect(m.interactionsTrend.length).toBe(1); // only the 2 recent share today's date
+    expect(m.interactionsTrend).toEqual([{ date: now.slice(0, 10), count: 2 }]);
     expect(m.vipContacts.length).toBeGreaterThanOrEqual(1);
     expect(m.atRiskContacts.length).toBeGreaterThanOrEqual(1);
     expect(result.current.profileCoverage).toBe(80);
   });
 
   it('handles fetch error gracefully', async () => {
-    orderMock.mockResolvedValue({ data: null, error: { message: 'db error' } });
+    rpcMock.mockResolvedValue({ data: null, error: { message: 'db error' } });
     const { result } = renderHook(() => useContactInsights());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.metrics.totalInteractions).toBe(0);

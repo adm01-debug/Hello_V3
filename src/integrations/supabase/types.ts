@@ -7859,6 +7859,10 @@ export type Database = {
       }
     }
     Functions: {
+      contact_insights_metrics: {
+        Args: { p_days?: number }
+        Returns: Json
+      }
       add_to_dnc: {
         Args: {
           p_expires_at?: string
