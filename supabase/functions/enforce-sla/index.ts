@@ -36,13 +36,17 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Conversas abertas sem SLA calculado ainda
+    // Etapa 112 (A-039): o conjunto avaliado e o conjunto medido tem de ser o
+    // mesmo. Antes so `open` e `pending` passavam por aqui; adiar (`snoozed`) ou
+    // fechar (`closed`) tirava a conversa da avaliacao ANTES de a violacao ser
+    // registrada, e ela entrava na conformidade como cumprida. Estar adiada ou
+    // fechada nao desfaz o prazo que ja passou.
     const { data: conversations } = await supabase
       .from("conversations")
       .select(
-        "id, channel, priority, status, created_at, first_response_at, sla_first_response_due_at, sla_resolution_due_at, sla_breached, assigned_agent_name",
+        "id, channel, priority, status, created_at, resolved_at, first_response_at, sla_first_response_due_at, sla_resolution_due_at, sla_breached, assigned_agent_name",
       )
-      .in("status", ["open", "pending"]);
+      .in("status", STATUS_AVALIADOS);
 
     // Horário comercial: só carrega quando alguma política aplicável pede.
     // Sem configuração ativa, `business_hours_only` cai no prazo por tempo
@@ -106,8 +110,12 @@ Deno.serve(async (req) => {
 
       const firstResponseBreached = !conv.first_response_at &&
         firstResponseDue && now > firstResponseDue;
-      const resolutionBreached = conv.status !== "resolved" && resolutionDue &&
-        now > resolutionDue;
+      // Resolucao vencida conta mesmo para conversa ja fechada: quem fechou
+      // depois do prazo violou o SLA. Resolucao ATE o prazo nao viola.
+      const resolvidaNoPrazo = Boolean(conv.resolved_at && resolutionDue) &&
+        new Date(conv.resolved_at as string) <= (resolutionDue as Date);
+      const resolutionBreached = Boolean(resolutionDue && now > resolutionDue) &&
+        !resolvidaNoPrazo;
 
       if ((firstResponseBreached || resolutionBreached) && !conv.sla_breached) {
         updates.sla_breached = true;
@@ -152,6 +160,12 @@ Deno.serve(async (req) => {
     return internalErrorResponse(error, getCorrelationId(req), cors, { fn: 'enforce-sla' });
   }
 });
+
+/**
+ * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapa 112).
+ * Ficam de fora apenas as que ainda nao comecaram a contar para o atendente.
+ */
+export const STATUS_AVALIADOS = ["open", "pending", "snoozed", "closed"] as const;
 
 /**
  * Escolhe a política SLA mais específica para a conversa.
