@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "62eb68276f21b284b087839caaf16264a3fd5227",
+  "commit": "def3e5a65043455cfafcda0f4f31619473396598",
   "branch": "main",
-  "data_commit": "2026-12-03T20:57:55-03:00",
+  "data_commit": "2026-12-03T21:57:38-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "def3e5a",
+    "data": "2026-12-03",
+    "assunto": "feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)"
+   },
    {
     "sha": "62eb682",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "24e217d",
     "data": "2026-11-29",
     "assunto": "feat: fecha a conferencia da onda 3 e agenda o alerta de fila (etapa 150) (#447)"
-   },
-   {
-    "sha": "b04143e",
-    "data": "2026-11-29",
-    "assunto": "feat: respeitar o max_concurrent_calls do agente (etapa 118) (#452)"
    }
   ],
-  "arquivos_mudados_7d": 376,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 97
+    "mudancas": 96
    },
    {
     "pasta": "src/components/calls",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 64
+    "mudancas": 68
    },
    {
     "pasta": "src/lib/security",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1899,
-  "arquivos_codigo": 1393,
-  "linhas_codigo": 185999,
+  "arquivos_total": 1902,
+  "arquivos_codigo": 1396,
+  "linhas_codigo": 186151,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 287,
   "cron_jobs": 17,
-  "testes": 486,
+  "testes": 487,
   "workflows": 6,
   "scripts": 38,
   "docs_md": 128
@@ -415,8 +415,8 @@
    "linhas": 46011
   },
   "src/integrations": {
-   "arquivos": 3,
-   "linhas": 8352
+   "arquivos": 4,
+   "linhas": 8423
   },
   "src/lib": {
    "arquivos": 168,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 230,
-   "linhas": 25561
+   "arquivos": 232,
+   "linhas": 25642
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -663,7 +663,7 @@
   "env_usadas_nao_declaradas": [
    "DEV"
   ],
-  "ciclos_de_import": 1,
+  "ciclos_de_import": 2,
   "possiveis_segredos_no_codigo": []
  },
  "erros_do_gerador": []

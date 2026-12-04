@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "62eb68276f21b284b087839caaf16264a3fd5227",
+  "sha": "def3e5a65043455cfafcda0f4f31619473396598",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-03 23:58 UTC",
-  "files_total": 1945,
-  "code_files": 1734,
-  "code_lines": 211829
+  "generated_at": "2026-12-04 01:25 UTC",
+  "files_total": 1948,
+  "code_files": 1737,
+  "code_lines": 211981
  },
  "version": "1.3.2",
- "facts_hash": "34a577f65fdb0fb3",
+ "facts_hash": "a2e625395d5adc49",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 697,
-   ".ts": 658,
+   ".ts": 661,
    ".sql": 340,
    ".mjs": 32,
    ".py": 5,
@@ -30193,9 +30193,11 @@
      "live_sentiment_snapshots",
      "scheduled_callbacks"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -30208,11 +30210,12 @@
      "customer_journey_stages"
     ],
     "invokes_transitive": [
+     "charge",
      "compute-account-health",
      "detect-churn-risk"
     ],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
@@ -30223,10 +30226,11 @@
      "objection_library"
     ],
     "invokes_transitive": [
-     "analyze-live-utterance"
+     "analyze-live-utterance",
+     "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -30243,11 +30247,13 @@
      "call_summaries",
      "notifications"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [
      "increment_weekly_stats"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -30256,9 +30262,11 @@
     "tables_transitive": [
      "call_alerts"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -30270,10 +30278,11 @@
      "contact_alerts"
     ],
     "invokes_transitive": [
+     "charge",
      "check-contact-alerts"
     ],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -30283,18 +30292,22 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
     "file": "src/pages/BattleCards.tsx",
     "component": "BattleCards",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 14
    },
    {
     "path": "",
@@ -30305,9 +30318,11 @@
      "call_sessions",
      "parked_calls"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -30316,9 +30331,11 @@
     "tables_transitive": [
      "blocked_access_logs"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "",
@@ -30332,9 +30349,11 @@
      "contact_interactions",
      "contacts"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -30344,18 +30363,22 @@
      "call_sessions",
      "call_summaries"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
     "file": "src/pages/CallFlowDesigner.tsx",
     "component": "CallFlowDesigner",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 15
    },
    {
     "path": "",
@@ -30395,11 +30418,12 @@
      "surveys"
     ],
     "invokes_transitive": [
+     "charge",
      "search-calls",
      "send-survey"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -30411,11 +30435,13 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [
      "expire_parked_calls"
     ],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -30428,9 +30454,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -30439,9 +30467,11 @@
     "tables_transitive": [
      "scheduled_callbacks"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -30469,6 +30499,7 @@
     "invokes_transitive": [
      "analyze-talk-ratio",
      "bitrix-api",
+     "charge",
      "detect-key-moments",
      "elevenlabs-conversation-token",
      "generate-meeting-summary",
@@ -30484,7 +30515,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "",
@@ -30498,6 +30529,7 @@
      "user_roles"
     ],
     "invokes_transitive": [
+     "charge",
      "generate-coaching",
      "generate-coaching-plan",
      "generate-coaching-track"
@@ -30505,7 +30537,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -30520,13 +30552,15 @@
      "dnc_list",
      "holidays"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [
      "add_to_dnc",
      "check_calling_hours",
      "check_dnc"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -30535,9 +30569,11 @@
     "tables_transitive": [
      "optimistic_lock_conflicts"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "",
@@ -30547,9 +30583,11 @@
      "contact_interactions",
      "contacts"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -30564,10 +30602,11 @@
      "saved_filters"
     ],
     "invokes_transitive": [
-     "bitrix-api"
+     "bitrix-api",
+     "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -30611,6 +30650,7 @@
     "invokes_transitive": [
      "analyze-talk-ratio",
      "bitrix-api",
+     "charge",
      "detect-key-moments",
      "generate-meeting-summary",
      "sip-config",
@@ -30623,7 +30663,7 @@
      "claim_next_dialer_contact",
      "record_trunk_usage"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -30666,9 +30706,11 @@
     "file": "src/pages/ExternalRecordingsImport.tsx",
     "component": "ExternalRecordingsImport",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 8
+    "deps_count": 10
    },
    {
     "path": "",
@@ -30677,11 +30719,13 @@
     "tables_transitive": [
      "financial_impact_daily"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [
      "get_agent_financial_leaderboard"
     ],
-    "deps_count": 14
+    "deps_count": 16
    },
    {
     "path": "",
@@ -30689,10 +30733,11 @@
     "component": "ForgotPassword",
     "tables_transitive": [],
     "invokes_transitive": [
+     "charge",
      "voip-trunks-manage"
     ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -30705,11 +30750,13 @@
      "agents",
      "badges"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [
      "increment_weekly_stats"
     ],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -30721,28 +30768,33 @@
      "geo_settings"
     ],
     "invokes_transitive": [
+     "charge",
      "validate-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 17
    },
    {
     "path": "",
     "file": "src/pages/HoldAlertSettings.tsx",
     "component": "HoldAlertSettings",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 10
+    "deps_count": 11
    },
    {
     "path": "",
     "file": "src/pages/HoldAlerts.tsx",
     "component": "HoldAlerts",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 19
    },
    {
     "path": "",
@@ -30753,9 +30805,11 @@
      "call_sessions",
      "hold_events"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 10
+    "deps_count": 12
    },
    {
     "path": "",
@@ -30765,9 +30819,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "",
@@ -30781,9 +30837,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -30818,6 +30876,7 @@
      "whisper_messages"
     ],
     "invokes_transitive": [
+     "charge",
      "check-goals"
     ],
     "rpc_transitive": [
@@ -30826,7 +30885,7 @@
      "get_dashboard_stats",
      "get_queue_stats"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -30841,12 +30900,13 @@
      "user_roles"
     ],
     "invokes_transitive": [
+     "charge",
      "embed-kb-article"
     ],
     "rpc_transitive": [
      "match_kb_articles"
     ],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -30854,10 +30914,11 @@
     "component": "LDAPSync",
     "tables_transitive": [],
     "invokes_transitive": [
+     "charge",
      "ldap-sync"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -30869,9 +30930,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -30907,9 +30970,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -30955,18 +31020,22 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
     "file": "src/pages/NumberPorting.tsx",
     "component": "NumberPorting",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 13
    },
    {
     "path": "",
@@ -31024,11 +31093,12 @@
      "webauthn_challenges"
     ],
     "invokes_transitive": [
+     "charge",
      "webauthn-authenticate",
      "webauthn-challenge"
     ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -31038,18 +31108,22 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
     "file": "src/pages/Permissions.tsx",
     "component": "Permissions",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 10
+    "deps_count": 11
    },
    {
     "path": "",
@@ -31078,6 +31152,7 @@
     "invokes_transitive": [
      "analyze-talk-ratio",
      "bitrix-api",
+     "charge",
      "detect-key-moments",
      "generate-meeting-summary",
      "sip-config",
@@ -31094,7 +31169,7 @@
      "record_trunk_usage",
      "reorder_dialer_favorites"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -31102,12 +31177,13 @@
     "component": "PredictiveDialer",
     "tables_transitive": [],
     "invokes_transitive": [
+     "charge",
      "dialer-pacing-tick"
     ],
     "rpc_transitive": [
      "calculate_predictive_pace"
     ],
-    "deps_count": 10
+    "deps_count": 11
    },
    {
     "path": "",
@@ -31125,9 +31201,11 @@
     "tables_transitive": [
      "queue_metrics_settings"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -31140,10 +31218,11 @@
      "goal_violations"
     ],
     "invokes_transitive": [
+     "charge",
      "check-goals"
     ],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -31154,9 +31233,11 @@
      "rate_limit_logs",
      "rate_limit_settings"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "",
@@ -31167,12 +31248,13 @@
     ],
     "invokes_transitive": [
      "analyze-sentiment",
+     "charge",
      "transcribe-recording"
     ],
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -31182,9 +31264,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -31193,9 +31277,11 @@
     "tables_transitive": [
      "renewals"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 9
+    "deps_count": 10
    },
    {
     "path": "",
@@ -31204,14 +31290,16 @@
     "tables_transitive": [
      "call_sessions"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [
      "get_agents_with_active_calls",
      "get_call_volume_stats",
      "get_dashboard_stats",
      "get_queue_stats"
     ],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
@@ -31219,10 +31307,11 @@
     "component": "ResetPassword",
     "tables_transitive": [],
     "invokes_transitive": [
+     "charge",
      "voip-trunks-manage"
     ],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
@@ -31237,9 +31326,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "",
@@ -31250,9 +31341,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -31261,9 +31354,11 @@
     "tables_transitive": [
      "routing_rules"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -31290,10 +31385,11 @@
      "time_off_requests"
     ],
     "invokes_transitive": [
+     "charge",
      "compute-adherence"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -31305,10 +31401,11 @@
      "scorecard_templates"
     ],
     "invokes_transitive": [
+     "charge",
      "score-call"
     ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "",
@@ -31324,10 +31421,11 @@
      "user_roles"
     ],
     "invokes_transitive": [
+     "charge",
      "notify-new-device"
     ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -31339,9 +31437,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -31351,9 +31451,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -31365,10 +31467,11 @@
      "user_roles"
     ],
     "invokes_transitive": [
+     "charge",
      "notify-new-device"
     ],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -31386,12 +31489,13 @@
     ],
     "invokes_transitive": [
      "bitrix-api",
+     "charge",
      "sync-crm-queue"
     ],
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -31401,10 +31505,11 @@
      "shift_swap_suggestions"
     ],
     "invokes_transitive": [
+     "charge",
      "suggest-shift-swaps"
     ],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 15
    },
    {
     "path": "",
@@ -31414,9 +31519,11 @@
      "agent_skills",
      "skills"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -31438,9 +31545,11 @@
     "file": "src/pages/Status.tsx",
     "component": "Status",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 7
+    "deps_count": 9
    },
    {
     "path": "",
@@ -31450,27 +31559,33 @@
      "success_plan_milestones",
      "success_plans"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
     "file": "src/pages/TollFreeNumbers.tsx",
     "component": "TollFreeNumbers",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 6
+    "deps_count": 8
    },
    {
     "path": "",
     "file": "src/pages/TopicDetection.tsx",
     "component": "TopicDetection",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 14
    },
    {
     "path": "",
@@ -31480,18 +31595,22 @@
      "tracker_matches",
      "trackers"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
     "file": "src/pages/TranslationCenter.tsx",
     "component": "TranslationCenter",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 13
    },
    {
     "path": "",
@@ -31502,9 +31621,11 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -31514,27 +31635,33 @@
      "user_profiles",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
     "file": "src/pages/VerifyEmail.tsx",
     "component": "VerifyEmail",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 7
+    "deps_count": 8
    },
    {
     "path": "",
     "file": "src/pages/VideoConference.tsx",
     "component": "VideoConference",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
@@ -31542,10 +31669,11 @@
     "component": "VirtualFax",
     "tables_transitive": [],
     "invokes_transitive": [
+     "charge",
      "ocr-virtual-fax"
     ],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 14
    },
    {
     "path": "",
@@ -31570,9 +31698,11 @@
     "file": "src/pages/Voicemail.tsx",
     "component": "Voicemail",
     "tables_transitive": [],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 14
    },
    {
     "path": "/login",
@@ -36148,8 +36278,8 @@
   },
   {
    "module": "src/integrations",
-   "files": 3,
-   "lines": 8352,
+   "files": 4,
+   "lines": 8423,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -36162,13 +36292,17 @@
    ],
    "deps": [
     "@lovable.dev/cloud-auth-js",
-    "@supabase/supabase-js"
+    "@supabase/supabase-js",
+    "vitest"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "src/lib"
+   ],
    "file_list": [
     "src/integrations/lovable/index.ts",
     "src/integrations/supabase/client.ts",
-    "src/integrations/supabase/types.ts"
+    "src/integrations/supabase/types.ts",
+    "src/integrations/supabase/__tests__/client.correlation.test.ts"
    ]
   },
   {
@@ -36582,8 +36716,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 230,
-   "lines": 25561,
+   "files": 232,
+   "lines": 25642,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36691,7 +36825,7 @@
     "mos.ts: MOS_THRESHOLDS, MosLabel, classifyMos, isPoorMos",
     "numeric-body-schemas.ts: ExportDataLakeBodySchema, ForecastDealsBodySchema, AccountIdBodySchema, ComputeAdherenceBodySchema, ComputeDealHealthBodySchema, CheckAlertsBodySchema",
     "numeric-schemas.ts: finiteNumber, finiteInt, nonNegativeInt, positiveInt, percent, latitude",
-    "observability.ts: logInfo, logError, logRequest, withRequestLog, trackMetric, logStructuredError",
+    "observability.ts: logInfo, logError, logRequest, comCorrelacao, withRequestLog, trackMetric",
     "queue-metrics.ts: QueueCallSample, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
@@ -36741,6 +36875,7 @@
     "supabase/functions/_shared/client-ip_test.ts",
     "supabase/functions/_shared/constant-time.ts",
     "supabase/functions/_shared/cors.ts",
+    "supabase/functions/_shared/cors_test.ts",
     "supabase/functions/_shared/cron-db-token.ts",
     "supabase/functions/_shared/digest.ts",
     "supabase/functions/_shared/digest_test.ts",
@@ -36759,6 +36894,7 @@
     "supabase/functions/_shared/numeric-schemas.ts",
     "supabase/functions/_shared/numeric-schemas_test.ts",
     "supabase/functions/_shared/observability.ts",
+    "supabase/functions/_shared/observability_test.ts",
     "supabase/functions/_shared/queue-metrics.ts",
     "supabase/functions/_shared/queue-metrics_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
@@ -36806,9 +36942,7 @@
     "supabase/functions/chat-widget-session/index.ts",
     "supabase/functions/chat-widget-session/schema.ts",
     "supabase/functions/chat-widget-session/schema_test.ts",
-    "supabase/functions/chatbot-respond/index.ts",
-    "supabase/functions/chatbot-respond/schema.ts",
-    "supabase/functions/chatbot-respond/schema_test.ts"
+    "supabase/functions/chatbot-respond/index.ts"
    ]
   },
   {
@@ -40613,6 +40747,9 @@
    ]
   },
   "invokes": {
+   "a": [
+    "src/integrations/supabase/__tests__/client.correlation.test.ts"
+   ],
    "analyze-contact-profile": [
     "src/components/contacts/ContactDetailSheet.tsx"
    ],
@@ -40629,9 +40766,15 @@
    "approve-password-reset": [
     "src/pages/PasswordResetApproval.tsx"
    ],
+   "b": [
+    "src/integrations/supabase/__tests__/client.correlation.test.ts"
+   ],
    "bitrix-api": [
     "src/hooks/useBitrix.ts",
     "supabase/functions/sync-crm-queue/index.ts"
+   ],
+   "c": [
+    "src/integrations/supabase/__tests__/client.correlation.test.ts"
    ],
    "charge": [
     "src/lib/tracing.ts"
@@ -40731,6 +40874,9 @@
    ],
    "login-attempt": [
     "src/hooks/useLoginLockout.ts"
+   ],
+   "minha-edge": [
+    "src/integrations/supabase/__tests__/client.correlation.test.ts"
    ],
    "notify-blocked-ip": [
     "src/pages/Login.tsx"
@@ -44793,6 +44939,10 @@
    {
     "file": "supabase/functions/_shared/errors.ts",
     "msg": "correlationId e obrigatorio em internalError"
+   },
+   {
+    "file": "supabase/functions/_shared/observability_test.ts",
+    "msg": "falhou"
    },
    {
     "file": "supabase/functions/_shared/sip-secret.ts",
@@ -67035,6 +67185,22 @@
    {
     "file": "src/hooks/telemetry/__tests__/useTelemetry.coverage.test.tsx",
     "name": "lida com exceção lançada pelo insert"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.correlation.test.ts",
+    "name": "client Supabase: correlacao nas chamadas de edge"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.correlation.test.ts",
+    "name": "toda invocacao carrega o x-correlation-id da acao corrente"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.correlation.test.ts",
+    "name": "o id muda quando a acao muda"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.correlation.test.ts",
+    "name": "header explicito do chamador tem precedencia"
    },
    {
     "file": "src/lib/__tests__/a11y-clickable.test.ts",
@@ -92523,6 +92689,27 @@
    },
    {
     "kind": "edge",
+    "msg": "edge function `a` invocada mas não existe em supabase/functions/",
+    "where": [
+     "src/integrations/supabase/__tests__/client.correlation.test.ts"
+    ]
+   },
+   {
+    "kind": "edge",
+    "msg": "edge function `b` invocada mas não existe em supabase/functions/",
+    "where": [
+     "src/integrations/supabase/__tests__/client.correlation.test.ts"
+    ]
+   },
+   {
+    "kind": "edge",
+    "msg": "edge function `c` invocada mas não existe em supabase/functions/",
+    "where": [
+     "src/integrations/supabase/__tests__/client.correlation.test.ts"
+    ]
+   },
+   {
+    "kind": "edge",
     "msg": "edge function `charge` invocada mas não existe em supabase/functions/",
     "where": [
      "src/lib/tracing.ts"
@@ -92554,6 +92741,13 @@
     "msg": "edge function `inexistente` invocada mas não existe em supabase/functions/",
     "where": [
      "scripts/ai-context/cenarios.mjs"
+    ]
+   },
+   {
+    "kind": "edge",
+    "msg": "edge function `minha-edge` invocada mas não existe em supabase/functions/",
+    "where": [
+     "src/integrations/supabase/__tests__/client.correlation.test.ts"
     ]
    },
    {
@@ -111211,7 +111405,7 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 20,
+   "lines": 32,
    "exports": [
     "const supabase"
    ],
@@ -111247,6 +111441,26 @@
     "notify_on_warning",
     "notify_sound",
     "notify_voicemail"
+   ]
+  },
+  "src/integrations/supabase/__tests__/client.correlation.test.ts": {
+   "path": "src/integrations/supabase/__tests__/client.correlation.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "invokes": [
+    "a",
+    "b",
+    "c",
+    "minha-edge"
+   ],
+   "tests": [
+    "client Supabase: correlacao nas chamadas de edge",
+    "toda invocacao carrega o x-correlation-id da acao corrente",
+    "o id muda quando a acao muda",
+    "header explicito do chamador tem precedencia"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/lib/a11y-clickable.ts": {
@@ -119211,7 +119425,7 @@
   },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
-   "lines": 46,
+   "lines": 49,
    "exports": [
     "function getCorsOrigin",
     "function buildCorsHeaders"
@@ -119220,6 +119434,10 @@
     "CORS_EXTRA_ORIGINS"
    ],
    "doc": "Centralized CORS configuration for all Edge Functions Only known origins are echoed back; unknown origins get no CORS header"
+  },
+  "supabase/functions/_shared/cors_test.ts": {
+   "path": "supabase/functions/_shared/cors_test.ts",
+   "lines": 9
   },
   "supabase/functions/_shared/cron-db-token.ts": {
    "path": "supabase/functions/_shared/cron-db-token.ts",
@@ -119666,16 +119884,24 @@
   },
   "supabase/functions/_shared/observability.ts": {
    "path": "supabase/functions/_shared/observability.ts",
-   "lines": 67,
+   "lines": 85,
    "exports": [
     "function logInfo",
     "function logError",
     "function logRequest",
+    "function comCorrelacao",
     "function withRequestLog",
     "function trackMetric",
     "function logStructuredError"
    ],
    "doc": "Observabilidade estruturada para edge functions (JSON em 1 linha). Logs parseáveis por ferramentas de observabilidade (Supabase Logs, Logflare)."
+  },
+  "supabase/functions/_shared/observability_test.ts": {
+   "path": "supabase/functions/_shared/observability_test.ts",
+   "lines": 51,
+   "errors": [
+    "falhou"
+   ]
   },
   "supabase/functions/_shared/queue-metrics.ts": {
    "path": "supabase/functions/_shared/queue-metrics.ts",
@@ -128705,10 +128931,25 @@
   }
  },
  "git": {
-  "sha": "62eb68276f21b284b087839caaf16264a3fd5227",
+  "sha": "def3e5a65043455cfafcda0f4f31619473396598",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "def3e5a",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/integrations/supabase/__tests__/client.correlation.test.ts",
+     "src/integrations/supabase/client.ts",
+     "supabase/functions/_shared/cors.ts",
+     "supabase/functions/_shared/cors_test.ts",
+     "supabase/functions/_shared/observability.ts",
+     "supabase/functions/_shared/observability_test.ts"
+    ]
+   },
    {
     "sha": "62eb682",
     "date": "2026-12-03",
@@ -129098,29 +129339,16 @@
      "tests/e2e/legado/security-lockout.spec.ts",
      "tests/e2e/legado/sip-flow.spec.ts"
     ]
-   },
-   {
-    "sha": "a25c883",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "ci: deno test e deno check so usam o deno.lock, o que mata o flake de integrity check (#484)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
+    15
    ],
    [
     "bun.lock",
     4
-   ],
-   [
-    ".github/workflows/ci.yml",
-    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -129163,6 +129391,10 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
     "tests/e2e/legado/security-lockout.spec.ts",
     2
    ],
@@ -129175,19 +129407,19 @@
     2
    ],
    [
-    "src/App.tsx",
+    "src/integrations/supabase/__tests__/client.correlation.test.ts",
     1
    ],
    [
-    "src/components/error-boundary/ErrorBoundary.tsx",
+    "src/integrations/supabase/client.ts",
     1
    ],
    [
-    "src/components/navigation/RouteSuspenseFallback.tsx",
+    "supabase/functions/_shared/cors.ts",
     1
    ],
    [
-    "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
+    "supabase/functions/_shared/cors_test.ts",
     1
    ]
   ]

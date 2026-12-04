@@ -4850,8 +4850,8 @@
   {
    "modulo": "integrations/supabase",
    "arquivos": 2,
-   "testes": 0,
-   "linhas": 8309,
+   "testes": 1,
+   "linhas": 8321,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4909,7 +4909,9 @@
     "pages/admin",
     "pages/roles"
    ],
-   "depende_de_modulos": [],
+   "depende_de_modulos": [
+    "lib"
+   ],
    "pacotes_externos": [
     "@supabase/supabase-js"
    ]
@@ -5295,6 +5297,7 @@
     "contexts",
     "hooks",
     "hooks/auth",
+    "integrations/supabase",
     "lib/audit",
     "lib/bitrix",
     "lib/dnc",

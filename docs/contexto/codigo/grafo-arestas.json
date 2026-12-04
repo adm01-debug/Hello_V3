@@ -3107,7 +3107,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/integrations/supabase/client.ts": [
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/tracing.ts"
   ],
   "src/lib/audit/index.ts": [
    "src/integrations/supabase/client.ts",
@@ -4835,6 +4836,9 @@
   "supabase/functions/_shared/client-ip_test.ts": [
    "supabase/functions/_shared/client-ip.ts"
   ],
+  "supabase/functions/_shared/cors_test.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
   "supabase/functions/_shared/digest_test.ts": [
    "supabase/functions/_shared/digest.ts"
   ],
@@ -4867,6 +4871,12 @@
   ],
   "supabase/functions/_shared/numeric-schemas_test.ts": [
    "supabase/functions/_shared/numeric-schemas.ts"
+  ],
+  "supabase/functions/_shared/observability.ts": [
+   "supabase/functions/_shared/errors.ts"
+  ],
+  "supabase/functions/_shared/observability_test.ts": [
+   "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/_shared/queue-metrics_test.ts": [
    "supabase/functions/_shared/queue-metrics.ts"

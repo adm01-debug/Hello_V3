@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 958,
- "arestas": 3868,
+ "nos": 960,
+ "arestas": 3872,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 281
+   "importado_por": 282
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 104
+   "importado_por": 105
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/errors.ts",
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -101,6 +101,10 @@
    "importado_por": 28
   },
   {
+   "arquivo": "src/lib/tracing.ts",
+   "importado_por": 26
+  },
+  {
    "arquivo": "src/components/ui/empty-state.tsx",
    "importado_por": 25
   },
@@ -114,10 +118,6 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 24
-  },
-  {
-   "arquivo": "src/lib/tracing.ts",
    "importado_por": 24
   },
   {
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 1,
+  "total": 2,
   "maiores": [
    {
     "tamanho": 3,
@@ -174,6 +174,13 @@
      "src/hooks/useCallTimers.ts",
      "src/hooks/useCallTransfer.ts",
      "src/hooks/useMultiChannelCall.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "supabase/functions/_shared/errors.ts",
+     "supabase/functions/_shared/observability.ts"
     ]
    }
   ]
@@ -223,7 +230,7 @@
   {
    "modulo": "lib",
    "depende_de": 4,
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "modulo": "pages",
@@ -237,7 +244,7 @@
   },
   {
    "modulo": "integrations/supabase",
-   "depende_de": 0,
+   "depende_de": 1,
    "importado_por": 33
   },
   {

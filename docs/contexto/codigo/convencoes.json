@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (409)",
+   "co-localizado (__tests__) (410)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)",
    "feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)",
    "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)",
    "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)",
-   "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)",
-   "chore: guard dos timestamps de migration (etapa 289) (#503)"
+   "chore: bump de 53 pacotes com eslint 9 e react-hooks 7 juntos (#504)"
   ]
  },
  "pr_template": null,

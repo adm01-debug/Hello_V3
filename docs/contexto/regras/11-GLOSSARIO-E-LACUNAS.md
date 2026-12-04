@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62eb68276f` · branch `main` · 2026-12-03 23:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `def3e5a650` · branch `main` · 2026-12-04 01:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -372,11 +372,15 @@
 | rls | `geo_restrictions`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | rls | `geo_settings`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | rls | `geo_settings`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
+| edge | edge function `a` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
+| edge | edge function `b` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
+| edge | edge function `c` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
 | edge | edge function `charge` invocada mas não existe em supabase/functions/ | `src/lib/tracing.ts` |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
+| edge | edge function `minha-edge` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
 | edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
 | edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
