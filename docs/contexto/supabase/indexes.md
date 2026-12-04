@@ -416,6 +416,7 @@ Uso e tamanho em `stats.md`.
 | public.renewals | idx_renewals_due | btree | due_date | não | sim | `(status = 'open'::text)` |
 | public.renewals | idx_renewals_status | btree | status | não | sim |  |
 | public.renewals | renewals_pkey | btree | id | sim | sim |  |
+| public.retencao_execucoes | retencao_execucoes_pkey | btree | id | sim | sim |  |
 | public.ring_group_members | idx_ring_group_members_agent | btree | agent_id | não | sim |  |
 | public.ring_group_members | idx_ring_group_members_group | btree | group_id, ring_order | não | sim |  |
 | public.ring_group_members | ring_group_members_group_id_agent_id_key | btree | group_id, agent_id | sim | sim |  |

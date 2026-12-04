@@ -19,8 +19,8 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `name` | `text` | não |  |  |  |
 | 3 | `description` | `text` | sim |  |  |  |
-| 4 | `status` | `text` | não | `'paused'::text` |  |  |
-| 5 | `mode` | `text` | não | `'predictive'::text` |  |  |
+| 4 | `status` | `text` | não | `'paused'::text` |  | pending = criada sem iniciar; active = discando; paused = parada pelo operador; completed = encerrada. Etapa 148. |
+| 5 | `mode` | `text` | não | `'predictive'::text` |  | Modo de discagem: predictive \| progressive. |
 | 6 | `max_concurrent_calls` | `integer` | não | `3` |  |  |
 | 7 | `call_timeout_seconds` | `integer` | não | `30` |  |  |
 | 8 | `retry_attempts` | `integer` | não | `2` |  |  |
@@ -44,7 +44,9 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| dialer_campaigns_mode_check | CHECK | `CHECK (mode = ANY (ARRAY['predictive'::text, 'progressive'::text]))` |  |  | sim |
 | dialer_campaigns_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| dialer_campaigns_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'active'::text, 'paused'::text, 'completed'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

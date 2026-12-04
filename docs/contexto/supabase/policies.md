@@ -341,6 +341,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.renewals | Admin/supervisor full access on renewals | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.renewals | CSM can update their renewals | UPDATE | PERMISSIVE | authenticated | `(owner_agent_name = get_user_agent_name())` | `(owner_agent_name = get_user_agent_name())` |
 | public.renewals | CSM can view their renewals | SELECT | PERMISSIVE | authenticated | `((owner_agent_name = get_user_agent_name()) OR (EXISTS ( SELECT 1    FROM accounts a   WHERE ((a.id = renewals.account_id) AND (a.csm_agent_name = get_user_agent_name())))))` |  |
+| public.retencao_execucoes | Admin le execucoes de retencao | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |  |
 | public.ring_group_members | ring_group_members_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.ring_group_members | ring_group_members_write_staff | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.ring_groups | ring_groups_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |

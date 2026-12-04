@@ -33,6 +33,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | surveys_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| surveys_survey_type_check | CHECK | `CHECK (survey_type = ANY (ARRAY['nps'::text, 'csat'::text, 'ces'::text, 'custom'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

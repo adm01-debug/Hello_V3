@@ -40,6 +40,7 @@
 | renewals_account_id_fkey | FOREIGN KEY | `FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | renewals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | renewals_probability_check | CHECK | `CHECK (probability >= 0 AND probability <= 100)` |  |  | sim |
+| renewals_renewal_type_check | CHECK | `CHECK (renewal_type = ANY (ARRAY['renewal'::text, 'expansion'::text]))` |  |  | sim |
 
 
 ## Índices

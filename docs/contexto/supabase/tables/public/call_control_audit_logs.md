@@ -28,6 +28,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| call_control_audit_logs_event_type_check | CHECK | `CHECK (event_type = ANY (ARRAY['call_start'::text, 'call_end'::text, 'table_modification'::text, 'create'::text, 'update'::text, 'delete'::text, 'listen_start'::text, 'listen_stop'::text]))` |  |  | sim |
 | call_control_audit_logs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

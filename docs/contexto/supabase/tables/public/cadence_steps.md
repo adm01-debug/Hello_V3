@@ -34,6 +34,7 @@
 |---|---|---|---|---|---|
 | cadence_steps_cadence_id_fkey | FOREIGN KEY | `FOREIGN KEY (cadence_id) REFERENCES cadences(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | cadence_steps_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| cadence_steps_step_type_check | CHECK | `CHECK (step_type = ANY (ARRAY['call'::text, 'email'::text, 'task'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

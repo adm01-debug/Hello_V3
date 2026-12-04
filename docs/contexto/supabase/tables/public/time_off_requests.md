@@ -36,6 +36,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | time_off_requests_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| time_off_requests_request_type_check | CHECK | `CHECK (request_type = ANY (ARRAY['vacation'::text, 'day_off'::text, 'sick_leave'::text, 'personal'::text, 'unpaid'::text]))` |  |  | sim |
 
 
 ## Índices

@@ -37,6 +37,7 @@
 |---|---|---|---|---|---|
 | churn_risk_signals_account_id_fkey | FOREIGN KEY | `FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | churn_risk_signals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| churn_risk_signals_signal_type_check | CHECK | `CHECK (signal_type = ANY (ARRAY['low_usage'::text, 'payment_failure'::text, 'contract_renewal'::text, 'contact_drop'::text, 'support_complaint'::text, 'expansion_opportunity'::text, 'competitor_mention'::text, 'negative_sentiment'::text, 'objection_pattern'::text]))` |  |  | sim |
 
 
 ## Índices

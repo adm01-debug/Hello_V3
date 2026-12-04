@@ -17,7 +17,7 @@
 | # | coluna | tipo | nullable | default | identity/generated | comentário |
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
-| 2 | `objection_type` | `text` | não |  |  |  |
+| 2 | `objection_type` | `text` | não |  |  | Tipo de objecao: price \| timing \| competitor \| authority \| need \| trust (contrato da tabela). |
 | 3 | `trigger_keywords` | `text[]` | não | `'{}'::text[]` |  |  |
 | 4 | `objection_example` | `text` | não |  |  |  |
 | 5 | `recommended_response` | `text` | não |  |  |  |
@@ -38,6 +38,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| objection_library_objection_type_check | CHECK | `CHECK (objection_type = ANY (ARRAY['price'::text, 'timing'::text, 'competitor'::text, 'authority'::text, 'need'::text, 'trust'::text]))` |  |  | sim |
 | objection_library_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

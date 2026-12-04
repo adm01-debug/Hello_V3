@@ -7859,6 +7859,14 @@ export type Database = {
       }
     }
     Functions: {
+      status_trunk_daily: {
+        Args: { p_days?: number }
+        Returns: { dia: string; ok: number; total: number }[]
+      }
+      status_webhook_daily: {
+        Args: { p_days?: number }
+        Returns: { dia: string; ok: number; total: number }[]
+      }
       add_to_dnc: {
         Args: {
           p_expires_at?: string
@@ -8130,6 +8138,7 @@ export type Database = {
         Returns: string
       }
       reset_public_index_stats: { Args: never; Returns: Json }
+      reorder_dialer_favorites: { Args: { p_changes: Json }; Returns: number }
       rollback_migration: {
         Args: { p_reason: string; p_version: string }
         Returns: boolean

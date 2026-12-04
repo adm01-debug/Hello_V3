@@ -34,6 +34,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| dashboard_goals_metric_type_check | CHECK | `CHECK (metric_type = ANY (ARRAY['service_level'::text, 'abandonment_rate'::text, 'avg_wait_time'::text, 'avg_handle_time'::text]))` |  |  | sim |
 | dashboard_goals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

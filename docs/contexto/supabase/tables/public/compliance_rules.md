@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `rule_name` | `text` | não |  |  |  |
-| 3 | `rule_type` | `text` | não |  |  |  |
+| 3 | `rule_type` | `text` | não |  |  | Tipo de regra: forbidden_term \| forbidden_topic \| required_disclaimer \| required_phrase \| required_topic. |
 | 4 | `pattern` | `text` | não |  |  |  |
 | 5 | `severity` | `text` | não | `'warning'::text` |  |  |
 | 6 | `message` | `text` | não |  |  |  |
@@ -36,6 +36,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | compliance_rules_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| compliance_rules_rule_type_check | CHECK | `CHECK (rule_type = ANY (ARRAY['forbidden_term'::text, 'forbidden_topic'::text, 'required_disclaimer'::text, 'required_phrase'::text, 'required_topic'::text]))` |  |  | sim |
 
 
 ## Índices

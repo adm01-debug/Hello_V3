@@ -23,7 +23,7 @@
 | 5 | `category` | `text` | não | `'performance'::text` |  |  |
 | 6 | `tier` | `text` | não | `'bronze'::text` |  |  |
 | 7 | `points` | `integer` | não | `10` |  |  |
-| 8 | `requirement_type` | `text` | não |  |  |  |
+| 8 | `requirement_type` | `text` | não |  |  | Como o badge e conquistado: total_calls \| avg_satisfaction \| weekly_duration \| daily_calls \| weekly_rank. |
 | 9 | `requirement_value` | `integer` | não |  |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 
@@ -33,6 +33,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | badges_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| badges_requirement_type_check | CHECK | `CHECK (requirement_type = ANY (ARRAY['total_calls'::text, 'avg_satisfaction'::text, 'weekly_duration'::text, 'daily_calls'::text, 'weekly_rank'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

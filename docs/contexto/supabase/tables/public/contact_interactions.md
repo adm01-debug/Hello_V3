@@ -1,5 +1,7 @@
 # public.contact_interactions
 
+> Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -37,6 +39,7 @@
 |---|---|---|---|---|---|
 | contact_interactions_call_session_id_fkey | FOREIGN KEY | `FOREIGN KEY (call_session_id) REFERENCES call_sessions(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | contact_interactions_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| contact_interactions_interaction_type_check | CHECK | `CHECK (interaction_type = ANY (ARRAY['call'::text, 'email'::text, 'meeting'::text, 'whatsapp'::text, 'note'::text, 'task'::text, 'survey'::text, 'visit'::text]))` |  |  | sim |
 | contact_interactions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

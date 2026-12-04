@@ -32,7 +32,9 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | goal_violations_goal_id_fkey | FOREIGN KEY | `FOREIGN KEY (goal_id) REFERENCES dashboard_goals(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| goal_violations_metric_type_check | CHECK | `CHECK (metric_type = ANY (ARRAY['service_level'::text, 'abandonment_rate'::text, 'avg_wait_time'::text, 'avg_handle_time'::text]))` |  |  | sim |
 | goal_violations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| goal_violations_threshold_type_check | CHECK | `CHECK (threshold_type = ANY (ARRAY['warning'::text, 'critical'::text]))` |  |  | sim |
 
 
 ## Índices

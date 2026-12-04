@@ -14,3 +14,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 68 | cadence-tick | `*/15 * * * *` | sim | postgres | postgres | ` select public.cadence_tick(200); ` |
 | 80 | cron-watchdog-hourly | `5 * * * *` | sim | postgres | postgres | ` SELECT public.check_cron_health(); SELECT public.check_queue_health(); ` |
 | 83 | purge-webhook-inbox | `20 4 * * *` | sim | postgres | postgres | ` SELECT public.purge_webhook_inbox(30); ` |
+| 84 | retencao-logs-diaria | `5 4 * * *` | sim | postgres | postgres | `   select public.retencao_limpar_cron_detalhes(7);   select public.retencao_apagar_lote('login_attempts', 90);   select public.retencao_apagar_lote('call_quality_metrics', 180);   select public.retencao_apagar_lote('voip_trunk_health_checks', 30);   select public.retencao_apagar_lote('rls_audit_logs', 30);   select public.retencao_apagar_lote('webhook_flush_metrics', 30);   ` |

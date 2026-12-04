@@ -71,6 +71,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| geo_restrictions_protege_ultimo | BEFORE | DELETE | ROW | enabled | public.geo_restrictions_protege_ultimo |
 | update_geo_restrictions_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

@@ -61,7 +61,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.consent_records](tables/public/consent_records.md) | table | sim | 4 | 16 | não |  |
 | [public.contact_alerts](tables/public/contact_alerts.md) | table | sim | 4 | 12 | não |  |
 | [public.contact_engagement_patterns](tables/public/contact_engagement_patterns.md) | table | sim | 2 | 15 | não |  |
-| [public.contact_interactions](tables/public/contact_interactions.md) | table | sim | 3 | 13 | não |  |
+| [public.contact_interactions](tables/public/contact_interactions.md) | table | sim | 3 | 13 | não | Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134. |
 | [public.contacts](tables/public/contacts.md) | table | sim | 4 | 17 | não |  |
 | [public.conversation_messages](tables/public/conversation_messages.md) | table | sim | 5 | 13 | não |  |
 | [public.conversations](tables/public/conversations.md) | table | sim | 5 | 21 | não |  |
@@ -125,6 +125,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.rate_limit_settings](tables/public/rate_limit_settings.md) | table | sim | 2 | 8 | não |  |
 | [public.redaction_log](tables/public/redaction_log.md) | table | sim | 1 | 10 | não |  |
 | [public.renewals](tables/public/renewals.md) | table | sim | 3 | 15 | não |  |
+| [public.retencao_execucoes](tables/public/retencao_execucoes.md) | table | sim | 1 | 4 | não | Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario. |
 | [public.ring_group_members](tables/public/ring_group_members.md) | table | sim | 2 | 8 | não |  |
 | [public.ring_groups](tables/public/ring_groups.md) | table | sim | 2 | 13 | não |  |
 | [public.rls_audit_logs](tables/public/rls_audit_logs.md) | table | sim | 1 | 7 | não |  |

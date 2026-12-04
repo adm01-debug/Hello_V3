@@ -41,6 +41,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | notifications_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| notifications_source_type_check | CHECK | `CHECK (source_type = ANY (ARRAY['system'::text, 'authentication'::text, 'api_endpoint'::text, 'consent_record'::text, 'password_reset_request'::text, 'extension_bulk'::text, 'webhook'::text, 'voip_trunk'::text, 'integration'::text, 'system_maintenance'::text, 'agent_ranking'::text, 'auto_coaching'::text, 'cadence'::text, 'cron_health'::text, 'idle_index_hotspot'::text, 'optimistic_lock_hotspot'::text]))` |  |  | sim |
 
 
 ## Índices

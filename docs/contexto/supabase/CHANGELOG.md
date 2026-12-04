@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 11:01 UTC
+
+- **colunas** adicionado (4): `public.retencao_execucoes.apagadas`, `public.retencao_execucoes.classe`, `public.retencao_execucoes.executado_em`, `public.retencao_execucoes.id`
+- **colunas** alterado (8): `public.badges.requirement_type`, `public.call_sessions.status`, `public.compliance_rules.rule_type`, `public.dialer_campaigns.mode`, `public.dialer_campaigns.status`, `public.dialer_queue.result`, `public.dialer_queue.status`, `public.objection_library.objection_type`
+- **constraints** adicionado (22): `public.audit_logs.audit_logs_resource_type_check`, `public.badges.badges_requirement_type_check`, `public.cadence_steps.cadence_steps_step_type_check`, `public.call_control_audit_logs.call_control_audit_logs_event_type_check`, `public.call_sessions.call_sessions_status_check`, `public.churn_risk_signals.churn_risk_signals_signal_type_check`, `public.compliance_rules.compliance_rules_rule_type_check`, `public.contact_interactions.contact_interactions_interaction_type_check`, `public.dashboard_goals.dashboard_goals_metric_type_check`, `public.dialer_campaigns.dialer_campaigns_mode_check`, `public.dialer_campaigns.dialer_campaigns_status_check`, `public.dialer_queue.dialer_queue_status_check`, `public.fraud_signals.fraud_signals_signal_type_check`, `public.goal_violations.goal_violations_metric_type_check`, `public.goal_violations.goal_violations_threshold_type_check`, `public.notifications.notifications_source_type_check`, `public.objection_library.objection_library_objection_type_check`, `public.renewals.renewals_renewal_type_check`, `public.retencao_execucoes.retencao_execucoes_pkey`, `public.surveys.surveys_survey_type_check`, `public.time_off_requests.time_off_requests_request_type_check`, `public.voip_recommendation_actions.voip_recommendation_actions_action_type_check`
+- **cron jobs** adicionado (1): `84:retencao-logs-diaria`
+- **functions** adicionado (5): `public.dialer_queue_espelha_campanha()`, `public.geo_restrictions_protege_ultimo()`, `public.geo_settings_exige_lista()`, `public.retencao_apagar_lote(p_tabela text, p_prazo_dias integer, p_lote integer)`, `public.retencao_limpar_cron_detalhes(p_prazo_dias integer)`
+- **functions** alterado (4): `public.claim_next_dialer_contact(p_campaign_id uuid)`, `public.log_critical_rls_event()`, `public.process_audit_log()`, `public.trg_recalc_deals_on_interaction()`
+- **grants** adicionado (2): `public.retencao_execucoes:authenticated`, `public.retencao_execucoes:service_role`
+- **indexes** adicionado (1): `public.retencao_execucoes_pkey`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.retencao_execucoes.Admin le execucoes de retencao`
+- **policies (RLS)** adicionado (1): `public.retencao_execucoes.Admin le execucoes de retencao`
+- **tabelas** adicionado (1): `public.retencao_execucoes`
+- **tabelas** alterado (1): `public.contact_interactions`
+- **triggers** adicionado (4): `public.dialer_queue.dialer_queue_espelha_campanha_ins`, `public.dialer_queue.dialer_queue_espelha_campanha_upd`, `public.geo_restrictions.geo_restrictions_protege_ultimo`, `public.geo_settings.geo_settings_exige_lista`
+
 ## 2026-12-02 20:18 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`

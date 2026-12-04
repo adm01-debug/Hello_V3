@@ -38,6 +38,7 @@
 |---|---|---|---|---|---|
 | fraud_signals_call_session_id_fkey | FOREIGN KEY | `FOREIGN KEY (call_session_id) REFERENCES call_sessions(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | fraud_signals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| fraud_signals_signal_type_check | CHECK | `CHECK (signal_type = ANY (ARRAY['voice_mismatch'::text, 'voice_clone_suspect'::text, 'replay_attack'::text, 'background_voice'::text, 'synthetic_audio'::text, 'deepfake_suspect'::text, 'unusual_pattern'::text]))` |  |  | sim |
 
 
 ## Índices

@@ -67,6 +67,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| geo_settings_exige_lista | BEFORE | INSERT OR UPDATE | ROW | enabled | public.geo_settings_exige_lista |
 | update_geo_settings_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

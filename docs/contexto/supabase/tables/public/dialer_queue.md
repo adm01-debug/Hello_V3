@@ -22,11 +22,11 @@
 | 4 | `phone` | `text` | não |  |  |  |
 | 5 | `name` | `text` | sim |  |  |  |
 | 6 | `priority` | `integer` | não | `0` |  |  |
-| 7 | `status` | `text` | não | `'pending'::text` |  |  |
+| 7 | `status` | `text` | não | `'pending'::text` |  | pending = na fila (inclui retentativa agendada em next_attempt_at); dialing = reivindicado pelo RPC claim_next_dialer_contact; completed = desfecho gravado em result; skipped = bloqueado antes de discar (compliance/DNC, motivo em result); failed = erro definitivo. Etapa 148. |
 | 8 | `attempts` | `integer` | não | `0` |  |  |
 | 9 | `last_attempt_at` | `timestamp with time zone` | sim |  |  |  |
 | 10 | `next_attempt_at` | `timestamp with time zone` | sim |  |  |  |
-| 11 | `result` | `text` | sim |  |  |  |
+| 11 | `result` | `text` | sim |  |  | Desfecho da ultima tentativa: answered\|no_answer\|busy\|voicemail\|wrong_number\|callback, ou "compliance: <motivo>" quando o item foi pulado antes de discar (etapa 036). Texto livre de proposito. |
 | 12 | `result_notes` | `text` | sim |  |  |  |
 | 13 | `assigned_agent` | `text` | sim |  |  |  |
 | 14 | `call_duration_seconds` | `integer` | sim |  |  |  |
@@ -41,6 +41,7 @@
 | dialer_queue_campaign_id_fkey | FOREIGN KEY | `FOREIGN KEY (campaign_id) REFERENCES dialer_campaigns(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | dialer_queue_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | dialer_queue_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| dialer_queue_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'dialing'::text, 'completed'::text, 'skipped'::text, 'failed'::text]))` |  |  | sim |
 
 
 ## Índices
@@ -92,6 +93,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| dialer_queue_espelha_campanha_ins | AFTER | INSERT | ROW | enabled | public.dialer_queue_espelha_campanha |
+| dialer_queue_espelha_campanha_upd | AFTER | UPDATE | ROW | enabled | public.dialer_queue_espelha_campanha |
 | update_dialer_queue_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

@@ -24,7 +24,7 @@
 | 5 | `started_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 6 | `ended_at` | `timestamp with time zone` | sim |  |  |  |
 | 7 | `duration_seconds` | `integer` | sim |  |  |  |
-| 8 | `status` | `text` | sim | `'active'::text` |  |  |
+| 8 | `status` | `text` | sim | `'active'::text` |  | Ciclo da chamada: active\|ringing\|on_hold\|completed\|abandoned\|missed\|failed (etapa 147). |
 | 9 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 10 | `contact_id` | `uuid` | sim |  |  |  |
 | 11 | `hold_time_seconds` | `integer` | sim | `0` |  |  |
@@ -42,6 +42,7 @@
 | call_sessions_deal_id_fkey | FOREIGN KEY | `FOREIGN KEY (deal_id) REFERENCES deals(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | call_sessions_direction_check | CHECK | `CHECK (direction = ANY (ARRAY['inbound'::text, 'outbound'::text]))` |  |  | sim |
 | call_sessions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| call_sessions_status_check | CHECK | `CHECK (status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text, 'completed'::text, 'abandoned'::text, 'missed'::text, 'failed'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

@@ -1921,7 +1921,7 @@
         "type": "integer"
       },
       {
-        "comment": null,
+        "comment": "Como o badge e conquistado: total_calls | avg_satisfaction | weekly_duration | daily_calls | weekly_rank.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -5275,7 +5275,7 @@
         "type": "integer"
       },
       {
-        "comment": null,
+        "comment": "Ciclo da chamada: active|ringing|on_hold|completed|abandoned|missed|failed (etapa 147).",
         "default": "'active'::text",
         "generated": null,
         "identity": null,
@@ -7043,7 +7043,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Tipo de regra: forbidden_term | forbidden_topic | required_disclaimer | required_phrase | required_topic.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -10202,7 +10202,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "pending = criada sem iniciar; active = discando; paused = parada pelo operador; completed = encerrada. Etapa 148.",
         "default": "'paused'::text",
         "generated": null,
         "identity": null,
@@ -10215,7 +10215,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Modo de discagem: predictive | progressive.",
         "default": "'predictive'::text",
         "generated": null,
         "identity": null,
@@ -10631,7 +10631,7 @@
         "type": "integer"
       },
       {
-        "comment": null,
+        "comment": "pending = na fila (inclui retentativa agendada em next_attempt_at); dialing = reivindicado pelo RPC claim_next_dialer_contact; completed = desfecho gravado em result; skipped = bloqueado antes de discar (compliance/DNC, motivo em result); failed = erro definitivo. Etapa 148.",
         "default": "'pending'::text",
         "generated": null,
         "identity": null,
@@ -10683,7 +10683,7 @@
         "type": "timestamp with time zone"
       },
       {
-        "comment": null,
+        "comment": "Desfecho da ultima tentativa: answered|no_answer|busy|voicemail|wrong_number|callback, ou \"compliance: <motivo>\" quando o item foi pulado antes de discar (etapa 036). Texto livre de proposito.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -15324,7 +15324,7 @@
         "type": "uuid"
       },
       {
-        "comment": null,
+        "comment": "Tipo de objecao: price | timing | competitor | authority | need | trust (contrato da tabela).",
         "default": null,
         "generated": null,
         "identity": null,
@@ -17583,6 +17583,58 @@
         "position": 15,
         "schema": "public",
         "table": "renewals",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "nextval('retencao_execucoes_id_seq'::regclass)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "retencao_execucoes",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "classe",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "retencao_execucoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "apagadas",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "retencao_execucoes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "executado_em",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "retencao_execucoes",
         "type": "timestamp with time zone"
       },
       {
@@ -24899,6 +24951,23 @@
       },
       {
         "columns": [
+          "resource_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (resource_type = ANY (ARRAY['contact'::text, 'contact_interaction'::text, 'call_session'::text, 'call_transcription'::text, 'call_recording'::text, 'call_analysis'::text, 'call_summary'::text, 'agent'::text, 'user_profile'::text, 'coaching_recommendation'::text, 'scheduled_callback'::text, 'dialer_campaign'::text, 'dialer_queue'::text, 'api_endpoint'::text, 'authentication'::text, 'consent_record'::text, 'extension_bulk'::text, 'password_reset_request'::text, 'system_maintenance'::text, 'webhook'::text, 'voip_trunk'::text, 'integration'::text, 'user_roles'::text, 'system'::text, 'contacts'::text, 'user_profiles'::text, 'voip_trunks'::text, 'call_recordings'::text, 'edge_function'::text, 'agents'::text]))",
+        "name": "audit_logs_resource_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "audit_logs",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "user_id"
         ],
         "deferrable": false,
@@ -24931,6 +25000,23 @@
         "schema": "public",
         "table": "badges",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "requirement_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (requirement_type = ANY (ARRAY['total_calls'::text, 'avg_satisfaction'::text, 'weekly_duration'::text, 'daily_calls'::text, 'weekly_rank'::text]))",
+        "name": "badges_requirement_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "badges",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -25384,6 +25470,23 @@
       },
       {
         "columns": [
+          "step_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (step_type = ANY (ARRAY['call'::text, 'email'::text, 'task'::text]))",
+        "name": "cadence_steps_step_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cadence_steps",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -25469,6 +25572,23 @@
         "schema": "public",
         "table": "call_analyses",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (event_type = ANY (ARRAY['call_start'::text, 'call_end'::text, 'table_modification'::text, 'create'::text, 'update'::text, 'delete'::text, 'listen_start'::text, 'listen_stop'::text]))",
+        "name": "call_control_audit_logs_event_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "call_control_audit_logs",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -26428,6 +26548,23 @@
       },
       {
         "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text, 'completed'::text, 'abandoned'::text, 'missed'::text, 'failed'::text]))",
+        "name": "call_sessions_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "call_sessions",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "call_session_id"
         ],
         "deferrable": false,
@@ -26725,6 +26862,23 @@
         "schema": "public",
         "table": "churn_risk_signals",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "signal_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (signal_type = ANY (ARRAY['low_usage'::text, 'payment_failure'::text, 'contract_renewal'::text, 'contact_drop'::text, 'support_complaint'::text, 'expansion_opportunity'::text, 'competitor_mention'::text, 'negative_sentiment'::text, 'objection_pattern'::text]))",
+        "name": "churn_risk_signals_signal_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "churn_risk_signals",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -27064,6 +27218,23 @@
       },
       {
         "columns": [
+          "rule_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (rule_type = ANY (ARRAY['forbidden_term'::text, 'forbidden_topic'::text, 'required_disclaimer'::text, 'required_phrase'::text, 'required_topic'::text]))",
+        "name": "compliance_rules_rule_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "compliance_rules",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -27361,6 +27532,23 @@
         "schema": "public",
         "table": "contact_interactions",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "interaction_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (interaction_type = ANY (ARRAY['call'::text, 'email'::text, 'meeting'::text, 'whatsapp'::text, 'note'::text, 'task'::text, 'survey'::text, 'visit'::text]))",
+        "name": "contact_interactions_interaction_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_interactions",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -27751,6 +27939,23 @@
       },
       {
         "columns": [
+          "metric_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (metric_type = ANY (ARRAY['service_level'::text, 'abandonment_rate'::text, 'avg_wait_time'::text, 'avg_handle_time'::text]))",
+        "name": "dashboard_goals_metric_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dashboard_goals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -27942,6 +28147,23 @@
       },
       {
         "columns": [
+          "mode"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (mode = ANY (ARRAY['predictive'::text, 'progressive'::text]))",
+        "name": "dialer_campaigns_mode_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dialer_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -27955,6 +28177,23 @@
         "schema": "public",
         "table": "dialer_campaigns",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'active'::text, 'paused'::text, 'completed'::text]))",
+        "name": "dialer_campaigns_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dialer_campaigns",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -28096,6 +28335,23 @@
         "schema": "public",
         "table": "dialer_queue",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'dialing'::text, 'completed'::text, 'skipped'::text, 'failed'::text]))",
+        "name": "dialer_queue_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dialer_queue",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -28348,6 +28604,23 @@
       },
       {
         "columns": [
+          "signal_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (signal_type = ANY (ARRAY['voice_mismatch'::text, 'voice_clone_suspect'::text, 'replay_attack'::text, 'background_voice'::text, 'synthetic_audio'::text, 'deepfake_suspect'::text, 'unusual_pattern'::text]))",
+        "name": "fraud_signals_signal_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fraud_signals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "action"
         ],
         "deferrable": false,
@@ -28486,6 +28759,23 @@
       },
       {
         "columns": [
+          "metric_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (metric_type = ANY (ARRAY['service_level'::text, 'abandonment_rate'::text, 'avg_wait_time'::text, 'avg_handle_time'::text]))",
+        "name": "goal_violations_metric_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "goal_violations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -28499,6 +28789,23 @@
         "schema": "public",
         "table": "goal_violations",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "threshold_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (threshold_type = ANY (ARRAY['warning'::text, 'critical'::text]))",
+        "name": "goal_violations_threshold_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "goal_violations",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -29297,6 +29604,23 @@
       },
       {
         "columns": [
+          "source_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (source_type = ANY (ARRAY['system'::text, 'authentication'::text, 'api_endpoint'::text, 'consent_record'::text, 'password_reset_request'::text, 'extension_bulk'::text, 'webhook'::text, 'voip_trunk'::text, 'integration'::text, 'system_maintenance'::text, 'agent_ranking'::text, 'auto_coaching'::text, 'cadence'::text, 'cron_health'::text, 'idle_index_hotspot'::text, 'optimistic_lock_hotspot'::text]))",
+        "name": "notifications_source_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "notifications",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -29310,6 +29634,23 @@
         "schema": "public",
         "table": "number_porting_requests",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "objection_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (objection_type = ANY (ARRAY['price'::text, 'timing'::text, 'competitor'::text, 'authority'::text, 'need'::text, 'trust'::text]))",
+        "name": "objection_library_objection_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "objection_library",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -30191,6 +30532,40 @@
         "schema": "public",
         "table": "renewals",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "renewal_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (renewal_type = ANY (ARRAY['renewal'::text, 'expansion'::text]))",
+        "name": "renewals_renewal_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "renewals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "retencao_execucoes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "retencao_execucoes",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -31204,6 +31579,23 @@
       },
       {
         "columns": [
+          "survey_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (survey_type = ANY (ARRAY['nps'::text, 'csat'::text, 'ces'::text, 'custom'::text]))",
+        "name": "surveys_survey_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "surveys",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "key"
         ],
         "deferrable": false,
@@ -31234,6 +31626,23 @@
         "schema": "public",
         "table": "time_off_requests",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "request_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (request_type = ANY (ARRAY['vacation'::text, 'day_off'::text, 'sick_leave'::text, 'personal'::text, 'unpaid'::text]))",
+        "name": "time_off_requests_request_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "time_off_requests",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -32137,6 +32546,23 @@
       },
       {
         "columns": [
+          "action_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (action_type = ANY (ARRAY['pause_campaign'::text, 'throttle_concurrent_calls'::text, 'add_agents'::text, 'shift_codec'::text, 'force_codec_opus_low'::text, 'preheat_warmup'::text, 'pause_outbound_campaigns'::text, 'notify_supervisor_quality_drift'::text, 'notify_ops_volume_drop'::text, 'acknowledge'::text, 'noop'::text]))",
+        "name": "voip_recommendation_actions_action_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "voip_recommendation_actions",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "outcome"
         ],
         "deferrable": false,
@@ -32652,6 +33078,15 @@
           "jobid": 83,
           "jobname": "purge-webhook-inbox",
           "schedule": "20 4 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  select public.retencao_limpar_cron_detalhes(7);\n  select public.retencao_apagar_lote('login_attempts', 90);\n  select public.retencao_apagar_lote('call_quality_metrics', 180);\n  select public.retencao_apagar_lote('voip_trunk_health_checks', 30);\n  select public.retencao_apagar_lote('rls_audit_logs', 30);\n  select public.retencao_apagar_lote('webhook_flush_metrics', 30);\n  ",
+          "database": "postgres",
+          "jobid": 84,
+          "jobname": "retencao-logs-diaria",
+          "schedule": "5 4 * * *",
           "username": "postgres"
         }
       ]
@@ -33687,9 +34122,13 @@
             {
               "file": "src/hooks/predictive-dialer/api.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -33869,6 +34308,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.dialer_queue.dialer_queue_espelha_campanha_ins",
+            "public.dialer_queue.dialer_queue_espelha_campanha_upd"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1bb1c35c2994d5e9",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dialer_queue_espelha_campanha",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -34124,6 +34601,80 @@
         "name": "expire_parked_calls",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.geo_restrictions.geo_restrictions_protege_ultimo"
+          ],
+          "views": []
+        },
+        "comment": "Etapa 142: com o bloqueio ativo, remover o ultimo pais da lista do modo e recusado.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b951691f4df373fc",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "geo_restrictions_protege_ultimo",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.geo_settings.geo_settings_exige_lista"
+          ],
+          "views": []
+        },
+        "comment": "Etapa 142: nao permite enabled=true sem pais na lista do modo (allowlist->allowed, blocklist->blocked).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b523973ade9ddf71",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "geo_settings_exige_lista",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -35889,7 +36440,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ada8c80afad54af9",
+        "definition_sha": "34c625610d030d71",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -36331,7 +36882,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "44f57f712bc42203",
+        "definition_sha": "4976f1b08840c1b2",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -36653,6 +37204,70 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_tabela text, p_prazo_dias integer, p_lote integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "84:retencao-logs-diaria"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Retencao em lotes (etapa 255). Tabelas permitidas na lista branca; prazo em dias.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "19eacfe91140f872",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "retencao_apagar_lote",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_prazo_dias integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "84:retencao-logs-diaria"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, cron"
+        ],
+        "definition": null,
+        "definition_sha": "6dd4671b2fa291f8",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "retencao_limpar_cron_detalhes",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -36852,7 +37467,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "dc1af003039429c0",
+        "definition_sha": "0d331b161730f10e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -38012,6 +38627,24 @@
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
           "sequence": "migration_rollbacks_id_seq"
+        },
+        {
+          "grantee": "anon",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "retencao_execucoes_id_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "retencao_execucoes_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "retencao_execucoes_id_seq"
         }
       ],
       "tables": [
@@ -40204,6 +40837,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "renewals"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "retencao_execucoes"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "retencao_execucoes"
         },
         {
           "grantee": "anon",
@@ -47035,6 +47680,20 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX retencao_execucoes_pkey ON public.retencao_execucoes USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "retencao_execucoes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "retencao_execucoes"
+      },
+      {
+        "columns": [
           "agent_id"
         ],
         "definition": "CREATE INDEX idx_ring_group_members_agent ON public.ring_group_members USING btree (agent_id)",
@@ -49108,6 +49767,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.crm_sync_queue.Agente le a propria acao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.retencao_execucoes.Admin le execucoes de retencao",
         "severity": "BAIXA"
       },
       {
@@ -54612,6 +55277,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "Admin le execucoes de retencao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "retencao_execucoes",
+        "using": "(EXISTS ( SELECT 1\n   FROM user_roles\n  WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "ring_group_members_select_authenticated",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -56598,6 +57275,15 @@
         "owned_by": "public.migration_rollbacks.id",
         "schema": "public",
         "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
+        "name": "retencao_execucoes_id_seq",
+        "owned_by": "public.retencao_execucoes.id",
+        "schema": "public",
+        "start_value": 1
       }
     ],
     "server": {
@@ -57521,7 +58207,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -58471,6 +59157,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "renewals",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "retencao_execucoes",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -59746,6 +60447,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER dialer_queue_espelha_campanha_ins AFTER INSERT ON dialer_queue FOR EACH ROW EXECUTE FUNCTION dialer_queue_espelha_campanha()",
+        "events": "INSERT",
+        "function": "public.dialer_queue_espelha_campanha",
+        "level": "ROW",
+        "name": "dialer_queue_espelha_campanha_ins",
+        "schema": "public",
+        "status": "enabled",
+        "table": "dialer_queue",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER dialer_queue_espelha_campanha_upd AFTER UPDATE OF status ON dialer_queue FOR EACH ROW WHEN (new.status IS DISTINCT FROM old.status) EXECUTE FUNCTION dialer_queue_espelha_campanha()",
+        "events": "UPDATE",
+        "function": "public.dialer_queue_espelha_campanha",
+        "level": "ROW",
+        "name": "dialer_queue_espelha_campanha_upd",
+        "schema": "public",
+        "status": "enabled",
+        "table": "dialer_queue",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER update_dialer_queue_updated_at BEFORE UPDATE ON dialer_queue FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -59790,6 +60513,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER geo_restrictions_protege_ultimo BEFORE DELETE ON geo_restrictions FOR EACH ROW EXECUTE FUNCTION geo_restrictions_protege_ultimo()",
+        "events": "DELETE",
+        "function": "public.geo_restrictions_protege_ultimo",
+        "level": "ROW",
+        "name": "geo_restrictions_protege_ultimo",
+        "schema": "public",
+        "status": "enabled",
+        "table": "geo_restrictions",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_geo_restrictions_updated_at BEFORE UPDATE ON geo_restrictions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -59798,6 +60532,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "geo_restrictions",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER geo_settings_exige_lista BEFORE INSERT OR UPDATE ON geo_settings FOR EACH ROW EXECUTE FUNCTION geo_settings_exige_lista()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.geo_settings_exige_lista",
+        "level": "ROW",
+        "name": "geo_settings_exige_lista",
+        "schema": "public",
+        "status": "enabled",
+        "table": "geo_settings",
         "timing": "BEFORE"
       },
       {

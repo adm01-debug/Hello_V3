@@ -372,6 +372,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.renewals | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.renewals | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.renewals | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.retencao_execucoes | authenticated | SELECT |
+| public.retencao_execucoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ring_group_members | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ring_group_members | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ring_group_members | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -553,6 +555,9 @@ _nenhum_
 | public.migration_rollbacks_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.migration_rollbacks_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.migration_rollbacks_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.retencao_execucoes_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.retencao_execucoes_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.retencao_execucoes_id_seq | service_role | USAGE, SELECT, UPDATE |
 
 
 ## Default privileges (aplicam-se a objetos NOVOS)

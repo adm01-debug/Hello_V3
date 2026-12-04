@@ -34,6 +34,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | audit_logs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| audit_logs_resource_type_check | CHECK | `CHECK (resource_type = ANY (ARRAY['contact'::text, 'contact_interaction'::text, 'call_session'::text, 'call_transcription'::text, 'call_recording'::text, 'call_analysis'::text, 'call_summary'::text, 'agent'::text, 'user_profile'::text, 'coaching_recommendation'::text, 'scheduled_callback'::text, 'dialer_campaign'::text, 'dialer_queue'::text, 'api_endpoint'::text, 'authentication'::text, 'consent_record'::text, 'extension_bulk'::text, 'password_reset_request'::text, 'system_maintenance'::text, 'webhook'::text, 'voip_trunk'::text, 'integration'::text, 'user_roles'::text, 'system'::text, 'contacts'::text, 'user_profiles'::text, 'voip_trunks'::text, 'call_recordings'::text, 'edge_function'::text, 'agents'::text]))` |  |  | sim |
 | audit_logs_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
