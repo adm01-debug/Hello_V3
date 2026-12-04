@@ -3,12 +3,14 @@
 -- Remove the WITH CHECK role comparison from the permissive policy
 -- The prevent_role_escalation trigger (SECURITY DEFINER) already reverts unauthorized role changes
 DROP POLICY IF EXISTS "Users can update own profile" ON public.user_profiles;
+DROP POLICY IF EXISTS "Users can update own profile" ON public.user_profiles;
 CREATE POLICY "Users can update own profile"
   ON public.user_profiles FOR UPDATE TO authenticated
   USING (auth.uid() = id)
   WITH CHECK (auth.uid() = id);
 
 -- The RESTRICTIVE policy now just checks admin for role changes
+DROP POLICY IF EXISTS "Prevent self role change" ON public.user_profiles;
 DROP POLICY IF EXISTS "Prevent self role change" ON public.user_profiles;
 CREATE POLICY "Prevent self role change"
   ON public.user_profiles AS RESTRICTIVE
@@ -22,12 +24,15 @@ DROP POLICY IF EXISTS "Deny direct insert login_attempts" ON public.login_attemp
 DROP POLICY IF EXISTS "Deny direct update login_attempts" ON public.login_attempts;
 DROP POLICY IF EXISTS "Deny direct delete login_attempts" ON public.login_attempts;
 
+DROP POLICY IF EXISTS "Block direct insert login_attempts" ON public.login_attempts;
 CREATE POLICY "Block direct insert login_attempts"
   ON public.login_attempts FOR INSERT TO authenticated
   WITH CHECK (false);
+DROP POLICY IF EXISTS "Block direct update login_attempts" ON public.login_attempts;
 CREATE POLICY "Block direct update login_attempts"
   ON public.login_attempts FOR UPDATE TO authenticated
   USING (false);
+DROP POLICY IF EXISTS "Block direct delete login_attempts" ON public.login_attempts;
 CREATE POLICY "Block direct delete login_attempts"
   ON public.login_attempts FOR DELETE TO authenticated
   USING (false);
@@ -35,6 +40,7 @@ CREATE POLICY "Block direct delete login_attempts"
 -- 3. webauthn_challenges: Restrict DELETE to own challenges
 DROP POLICY IF EXISTS "Users can delete expired challenges" ON public.webauthn_challenges;
 DROP POLICY IF EXISTS "Authenticated users can delete expired challenges" ON public.webauthn_challenges;
+DROP POLICY IF EXISTS "Users can delete own expired challenges" ON public.webauthn_challenges;
 CREATE POLICY "Users can delete own expired challenges"
   ON public.webauthn_challenges FOR DELETE TO authenticated
   USING (
@@ -46,9 +52,11 @@ CREATE POLICY "Users can delete own expired challenges"
 DROP POLICY IF EXISTS "Block direct insert audit_logs" ON public.audit_logs;
 DROP POLICY IF EXISTS "Block direct delete audit_logs" ON public.audit_logs;
 
+DROP POLICY IF EXISTS "Block direct insert audit_logs" ON public.audit_logs;
 CREATE POLICY "Block direct insert audit_logs"
   ON public.audit_logs FOR INSERT TO authenticated
   WITH CHECK (false);
+DROP POLICY IF EXISTS "Block direct delete audit_logs" ON public.audit_logs;
 CREATE POLICY "Block direct delete audit_logs"
   ON public.audit_logs FOR DELETE TO authenticated
   USING (false);

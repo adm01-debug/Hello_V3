@@ -72,4 +72,5 @@ VALUES
   ('idx_survey_responses_account','survey_responses','DROP INDEX','execute'),
   ('idx_survey_responses_survey','survey_responses','DROP INDEX','execute'),
   ('idx_tracker_matches_call','tracker_matches','DROP INDEX','execute'),
-  ('idx_tracker_matches_tracker','tracker_matches','DROP INDEX','execute');
+  ('idx_tracker_matches_tracker','tracker_matches','DROP INDEX','execute')
+ON CONFLICT DO NOTHING;

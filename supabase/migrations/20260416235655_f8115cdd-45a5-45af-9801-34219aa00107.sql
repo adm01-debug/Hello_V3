@@ -2,6 +2,7 @@
 -- Tighten journey history insert
 DROP POLICY IF EXISTS "Authenticated can insert journey history" ON public.account_journey_history;
 
+DROP POLICY IF EXISTS "Admin/supervisor or CSM insert journey history" ON public.account_journey_history;
 CREATE POLICY "Admin/supervisor or CSM insert journey history"
   ON public.account_journey_history FOR INSERT TO authenticated
   WITH CHECK (
@@ -16,6 +17,7 @@ CREATE POLICY "Admin/supervisor or CSM insert journey history"
 -- Tighten survey responses insert
 DROP POLICY IF EXISTS "Authenticated can insert responses" ON public.survey_responses;
 
+DROP POLICY IF EXISTS "Admin/supervisor or CSM insert survey responses" ON public.survey_responses;
 CREATE POLICY "Admin/supervisor or CSM insert survey responses"
   ON public.survey_responses FOR INSERT TO authenticated
   WITH CHECK (

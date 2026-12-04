@@ -18,6 +18,7 @@ DECLARE
   v_problema jsonb;
   v_cmd text;
   v_lixo uuid;
+  v_admin uuid;
 BEGIN
   -- (5) permissoes
   IF has_function_privilege('anon', 'public.queue_health_rows()', 'EXECUTE') THEN
@@ -36,6 +37,22 @@ BEGIN
    WHERE q.estado NOT IN ('ok', 'enchendo', 'travada', 'falhas_demais') LIMIT 1;
   IF v_estado IS NOT NULL THEN
     RAISE EXCEPTION 'ETAPA_232: estado invalido %', v_estado;
+  END IF;
+
+  -- (1b) o vigia so notifica admin: garante um admin no proprio teste,
+  -- senao o gate depende de o ambiente ja ter alguem com esse papel.
+  SELECT ur.user_id INTO v_admin FROM public.user_roles ur
+   WHERE ur.role = 'admin' AND COALESCE(ur.is_active, true) LIMIT 1;
+  IF v_admin IS NULL THEN
+    SELECT p.id INTO v_admin FROM public.user_profiles p LIMIT 1;
+    IF v_admin IS NULL THEN
+      INSERT INTO auth.users (id, email, confirmed_at)
+      VALUES (gen_random_uuid(), 'sonda232_' || replace(gen_random_uuid()::text, '-', '') || '@teste.local', now())
+      RETURNING id INTO v_admin;
+    END IF;
+    INSERT INTO public.user_roles (user_id, role, is_active)
+    VALUES (v_admin, 'admin', true)
+    ON CONFLICT DO NOTHING;
   END IF;
 
   -- (2) injeta um item velho: a fila tem de acusar 'travada'

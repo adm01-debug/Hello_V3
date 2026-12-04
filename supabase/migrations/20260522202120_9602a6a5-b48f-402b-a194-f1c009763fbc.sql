@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS public.rls_audit_logs (
 ALTER TABLE public.rls_audit_logs ENABLE ROW LEVEL SECURITY;
 
 -- Only admins/service role can view all logs
+DROP POLICY IF EXISTS "Admins can view RLS audit logs" ON public.rls_audit_logs;
 CREATE POLICY "Admins can view RLS audit logs" ON public.rls_audit_logs
     FOR SELECT USING (auth.jwt() ->> 'role' = 'service_role');
 

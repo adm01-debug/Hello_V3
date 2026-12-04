@@ -4,6 +4,7 @@ DROP POLICY IF EXISTS "Authenticated users can view call_alerts" ON public.call_
 DROP POLICY IF EXISTS "Authenticated users can update call_alerts" ON public.call_alerts;
 
 -- Scoped SELECT: admins/supervisors see all, agents see only their own
+DROP POLICY IF EXISTS "Scoped call_alerts SELECT" ON public.call_alerts;
 CREATE POLICY "Scoped call_alerts SELECT"
   ON public.call_alerts
   FOR SELECT
@@ -19,6 +20,7 @@ CREATE POLICY "Scoped call_alerts SELECT"
 DROP POLICY IF EXISTS "Only admins can insert security alerts" ON public.security_alerts;
 DROP POLICY IF EXISTS "Only admins can insert security_alerts" ON public.security_alerts;
 
+DROP POLICY IF EXISTS "Only admins can insert security_alerts" ON public.security_alerts;
 CREATE POLICY "Only admins can insert security_alerts"
   ON public.security_alerts
   FOR INSERT

@@ -1,5 +1,5 @@
 -- 1. Consent Records
-CREATE TABLE public.consent_records (
+CREATE TABLE IF NOT EXISTS public.consent_records (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   contact_id UUID REFERENCES public.contacts(id) ON DELETE CASCADE,
   phone TEXT,
@@ -18,28 +18,33 @@ CREATE TABLE public.consent_records (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_consent_records_contact ON public.consent_records(contact_id);
-CREATE INDEX idx_consent_records_phone ON public.consent_records(phone);
-CREATE INDEX idx_consent_records_channel_type ON public.consent_records(channel, consent_type);
-CREATE INDEX idx_consent_records_granted ON public.consent_records(granted) WHERE granted = true;
+CREATE INDEX IF NOT EXISTS idx_consent_records_contact ON public.consent_records(contact_id);
+CREATE INDEX IF NOT EXISTS idx_consent_records_phone ON public.consent_records(phone);
+CREATE INDEX IF NOT EXISTS idx_consent_records_channel_type ON public.consent_records(channel, consent_type);
+CREATE INDEX IF NOT EXISTS idx_consent_records_granted ON public.consent_records(granted) WHERE granted = true;
 
 ALTER TABLE public.consent_records ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Admins/supervisors view consent" ON public.consent_records;
 CREATE POLICY "Admins/supervisors view consent" ON public.consent_records
   FOR SELECT USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Admins/supervisors insert consent" ON public.consent_records;
 CREATE POLICY "Admins/supervisors insert consent" ON public.consent_records
   FOR INSERT WITH CHECK (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Admins/supervisors update consent" ON public.consent_records;
 CREATE POLICY "Admins/supervisors update consent" ON public.consent_records
   FOR UPDATE USING (is_admin_or_supervisor());
+DROP POLICY IF EXISTS "Admins delete consent" ON public.consent_records;
 CREATE POLICY "Admins delete consent" ON public.consent_records
   FOR DELETE USING (is_admin_user(auth.uid()));
 
+DROP TRIGGER IF EXISTS update_consent_records_updated_at ON consent_records;
 CREATE TRIGGER update_consent_records_updated_at
   BEFORE UPDATE ON public.consent_records
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
 -- 2. Contact Engagement Patterns
-CREATE TABLE public.contact_engagement_patterns (
+CREATE TABLE IF NOT EXISTS public.contact_engagement_patterns (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   contact_id UUID NOT NULL REFERENCES public.contacts(id) ON DELETE CASCADE UNIQUE,
   best_hour INTEGER CHECK (best_hour >= 0 AND best_hour <= 23),
@@ -57,16 +62,19 @@ CREATE TABLE public.contact_engagement_patterns (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_engagement_patterns_contact ON public.contact_engagement_patterns(contact_id);
-CREATE INDEX idx_engagement_patterns_answer_rate ON public.contact_engagement_patterns(answer_rate DESC);
+CREATE INDEX IF NOT EXISTS idx_engagement_patterns_contact ON public.contact_engagement_patterns(contact_id);
+CREATE INDEX IF NOT EXISTS idx_engagement_patterns_answer_rate ON public.contact_engagement_patterns(answer_rate DESC);
 
 ALTER TABLE public.contact_engagement_patterns ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Authenticated read engagement patterns" ON public.contact_engagement_patterns;
 CREATE POLICY "Authenticated read engagement patterns" ON public.contact_engagement_patterns
   FOR SELECT USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "Admins manage engagement patterns" ON public.contact_engagement_patterns;
 CREATE POLICY "Admins manage engagement patterns" ON public.contact_engagement_patterns
   FOR ALL USING (is_admin_user(auth.uid())) WITH CHECK (is_admin_user(auth.uid()));
 
+DROP TRIGGER IF EXISTS update_engagement_patterns_updated_at ON contact_engagement_patterns;
 CREATE TRIGGER update_engagement_patterns_updated_at
   BEFORE UPDATE ON public.contact_engagement_patterns
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();

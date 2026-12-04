@@ -1,5 +1,6 @@
 
 -- 1. FIX: webauthn_challenges - Add DELETE policy
+DROP POLICY IF EXISTS "Users can delete own challenges" ON public.webauthn_challenges;
 CREATE POLICY "Users can delete own challenges"
   ON public.webauthn_challenges
   FOR DELETE
@@ -9,6 +10,7 @@ CREATE POLICY "Users can delete own challenges"
 -- 2. FIX: video_conferences - Use host_name instead of nonexistent created_by
 DROP POLICY IF EXISTS "Agents can view own conferences" ON public.video_conferences;
 
+DROP POLICY IF EXISTS "Agents can view own conferences" ON public.video_conferences;
 CREATE POLICY "Agents can view own conferences"
   ON public.video_conferences
   FOR SELECT
@@ -19,6 +21,7 @@ CREATE POLICY "Agents can view own conferences"
   );
 
 -- 3. FIX: virtual_fax - Add SELECT for creators
+DROP POLICY IF EXISTS "Users can view own fax records" ON public.virtual_fax;
 CREATE POLICY "Users can view own fax records"
   ON public.virtual_fax
   FOR SELECT
