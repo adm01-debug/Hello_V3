@@ -16,9 +16,8 @@
  *   node scripts/inventario/gerar-catalogo-edges.mjs --check   exit 1 se o arquivo commitado esta desatualizado
  * Saida deterministica (sem data): o mesmo codigo gera o mesmo arquivo.
  */
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import { join } from 'node:path';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
@@ -27,14 +26,49 @@ const SAIDA = 'docs/edge-functions/README.md';
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-function rg(pattern, paths) {
-  try {
-    return execFileSync('rg', ['-l', '--no-messages', pattern, ...paths.map((p) => join(RAIZ, p))], { encoding: 'utf8' })
-      .split('\n').filter(Boolean).map((f) => f.slice(RAIZ.length));
-  } catch (erro) {
-    if (erro?.status === 1) return [];
-    throw new Error(`ripgrep falhou (exit ${erro?.status ?? 'desconhecido'})`, { cause: erro });
+// Busca nativa (equivalente a `rg -l --no-messages`): o runner do GitHub nao
+// traz ripgrep instalado e o guard quebrava com `spawnSync rg ENOENT`.
+const EXTENSOES = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.sql', '.md', '.json', '.yml', '.yaml']);
+const PASTAS_IGNORADAS = new Set(['node_modules', '.git', 'dist', 'build', 'coverage', 'test-results', 'playwright-report']);
+
+function arquivosDe(diretorio) {
+  const pilha = [diretorio];
+  const achados = [];
+  while (pilha.length > 0) {
+    const atual = pilha.pop();
+    for (const entrada of readdirSync(atual, { withFileTypes: true })) {
+      if (entrada.name.startsWith('.') && entrada.name !== '.env.example') continue;
+      const caminho = join(atual, entrada.name);
+      if (entrada.isDirectory()) {
+        if (!PASTAS_IGNORADAS.has(entrada.name)) pilha.push(caminho);
+      } else if (EXTENSOES.has(extname(entrada.name))) {
+        achados.push(caminho);
+      }
+    }
   }
+  return achados;
+}
+
+function rg(pattern, paths) {
+  // Mesma semantica do `rg`: Rust regex nao tem lookaround/backreference, e o
+  // uso aqui so precisa de alternancia, classes e escapes, compativeis com v8.
+  const re = new RegExp(pattern);
+  const resultado = [];
+  for (const relativo of paths) {
+    const base = join(RAIZ, relativo);
+    if (!existsSync(base)) continue;
+    const lista = statSync(base).isDirectory() ? arquivosDe(base) : [base];
+    for (const arquivo of lista) {
+      let conteudo;
+      try {
+        conteudo = readFileSync(arquivo, 'utf8');
+      } catch {
+        continue;
+      }
+      if (re.test(conteudo)) resultado.push(arquivo.slice(RAIZ.length));
+    }
+  }
+  return resultado;
 }
 
 /** Primeira linha de comentario do arquivo, limpa; null quando nao ha. */
