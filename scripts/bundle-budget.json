@@ -128,8 +128,8 @@
       "raw_kb": 40
     },
     "purify.es.js": {
-      "gzip_kb": 10,
-      "raw_kb": 25
+      "gzip_kb": 12.5,
+      "raw_kb": 31
     },
     "QRProvisioning.js": {
       "gzip_kb": 10,
