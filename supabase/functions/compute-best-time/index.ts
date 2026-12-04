@@ -2,6 +2,12 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, string, optional } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { patternFromRows, type PatternRow } from '../_shared/call-patterns.ts';
+
+// Histórico considerado por contato, igual ao `.limit(500)` que existia por contato.
+const SESSIONS_PER_CONTACT = 500;
+// Fuso da operação para hora e dia (etapa 116). A coluna `timezone` guarda o usado.
+const OPERATION_TIME_ZONE = Deno.env.get('OPERATION_TIME_ZONE') ?? 'America/Sao_Paulo';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -34,93 +40,47 @@ Deno.serve(async (req) => {
     const { data: contacts, error: contactsError } = await contactQuery;
     if (contactsError) return json({ error: contactsError.message }, 500, cors);
 
-    let processed = 0;
-    const results: Array<{ contact_id: string; best_hour: number | null; answer_rate: number }> = [];
+    const contactList = contacts ?? [];
+    if (contactList.length === 0) return json({ success: true, processed: 0, results: [] }, 200, cors);
 
-    for (const contact of contacts ?? []) {
-      const { data: sessions } = await supabase
-        .from('call_sessions')
-        .select('started_at, duration_seconds, status')
-        .eq('contact_id', contact.id)
-        .order('started_at', { ascending: false })
-        .limit(500);
+    // Uma consulta agrupada para todos os contatos (antes: uma por contato, até 200).
+    const { data: rows, error: rowsError } = await supabase.rpc('call_patterns_by_contact', {
+      p_contact_ids: contactList.map((c) => c.id),
+      p_per_contact: SESSIONS_PER_CONTACT,
+      p_timezone: OPERATION_TIME_ZONE,
+    });
+    if (rowsError) return json({ error: rowsError.message }, 500, cors);
 
-      if (!sessions || sessions.length === 0) continue;
-
-      const hourly: Record<number, { attempts: number; answered: number }> = {};
-      const daily: Record<number, { attempts: number; answered: number }> = {};
-      let totalAnswered = 0;
-      let totalDuration = 0;
-      let lastAttemptAt: string | null = null;
-      let lastAnsweredAt: string | null = null;
-
-      for (const s of sessions) {
-        const d = new Date(s.started_at);
-        const hour = d.getHours();
-        const dow = d.getDay();
-        const answered = (s.duration_seconds ?? 0) > 5 && s.status !== 'failed';
-
-        hourly[hour] = hourly[hour] ?? { attempts: 0, answered: 0 };
-        daily[dow] = daily[dow] ?? { attempts: 0, answered: 0 };
-        hourly[hour].attempts++;
-        daily[dow].attempts++;
-
-        if (answered) {
-          hourly[hour].answered++;
-          daily[dow].answered++;
-          totalAnswered++;
-          totalDuration += s.duration_seconds ?? 0;
-          if (!lastAnsweredAt || s.started_at > lastAnsweredAt) lastAnsweredAt = s.started_at;
-        }
-        if (!lastAttemptAt || s.started_at > lastAttemptAt) lastAttemptAt = s.started_at;
-      }
-
-      // Determinar melhor hora e dia (maior taxa de atendimento com pelo menos 2 tentativas)
-      let bestHour: number | null = null;
-      let bestHourRate = 0;
-      for (const [h, stats] of Object.entries(hourly)) {
-        if (stats.attempts < 2) continue;
-        const rate = stats.answered / stats.attempts;
-        if (rate > bestHourRate) { bestHourRate = rate; bestHour = parseInt(h); } // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-      }
-
-      let bestDay: number | null = null;
-      let bestDayRate = 0;
-      for (const [d, stats] of Object.entries(daily)) {
-        if (stats.attempts < 2) continue;
-        const rate = stats.answered / stats.attempts;
-        if (rate > bestDayRate) { bestDayRate = rate; bestDay = parseInt(d); } // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-      }
-
-      const answerRate = sessions.length > 0 ? totalAnswered / sessions.length : 0;
-      const avgDuration = totalAnswered > 0 ? Math.round(totalDuration / totalAnswered) : 0;
-
-      const payload = {
-        contact_id: contact.id,
-        best_hour: bestHour,
-        best_day_of_week: bestDay,
-        answer_rate: parseFloat(answerRate.toFixed(4)), // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-        total_attempts: sessions.length,
-        total_answered: totalAnswered,
-        avg_call_duration_seconds: avgDuration,
-        hourly_distribution: hourly,
-        daily_distribution: daily,
-        last_attempt_at: lastAttemptAt,
-        last_answered_at: lastAnsweredAt,
-        computed_at: new Date().toISOString(),
-      };
-
-      const { error: upsertErr } = await supabase
-        .from('contact_engagement_patterns')
-        .upsert(payload, { onConflict: 'contact_id' });
-
-      if (!upsertErr) {
-        processed++;
-        results.push({ contact_id: contact.id, best_hour: bestHour, answer_rate: answerRate });
-      }
+    const byContact = new Map<string, PatternRow[]>();
+    for (const row of (rows ?? []) as PatternRow[]) {
+      if (!row.contact_id) continue;
+      const list = byContact.get(row.contact_id) ?? [];
+      list.push(row);
+      byContact.set(row.contact_id, list);
     }
 
-    return json({ success: true, processed, results }, 200, cors);
+    const computedAt = new Date().toISOString();
+    const patterns = contactList
+      .map((contact) =>
+        patternFromRows(contact.id, byContact.get(contact.id) ?? [], OPERATION_TIME_ZONE, computedAt)
+      )
+      .filter((pattern): pattern is NonNullable<typeof pattern> => pattern !== null);
+
+    if (patterns.length === 0) return json({ success: true, processed: 0, results: [] }, 200, cors);
+
+    const { error: upsertErr } = await supabase
+      .from('contact_engagement_patterns')
+      .upsert(patterns, { onConflict: 'contact_id' });
+
+    if (upsertErr) return json({ error: upsertErr.message }, 500, cors);
+
+    const results = patterns.map((p) => ({
+      contact_id: p.contact_id,
+      best_hour: p.best_hour,
+      answer_rate: p.answer_rate,
+    }));
+
+    return json({ success: true, processed: patterns.length, results }, 200, cors);
   } catch (err) {
     return internalErrorResponse(err, getCorrelationId(req), cors, { fn: 'compute-best-time' });
   }
