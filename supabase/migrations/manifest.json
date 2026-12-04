@@ -1,0 +1,94 @@
+{
+  "descricao": "Para cada migration das 60 mais recentes, o objeto que ela cria e como conferir que ele existe no banco de verdade (etapa 135). O ledger supabase_migrations.schema_migrations NAO e fonte confiavel: DDL aplicada pelo painel/Lovable nao e registrada nele. Medido em 2026-12-04: 279 de 289 migrations no ledger e 10 das 60 mais recentes fora dele.",
+  "comoUsar": "node scripts/ci/verificar-schema.mjs [--banco inventario/estado/migrations.json] [--gravar inventario/estado/migrations.json]",
+  "medicao20261204": {
+    "ledger": 279,
+    "migrationsNoRepo": 289,
+    "recentesForaDoLedger": [
+      "20261128170000", "20261129120000", "20261129140000", "20261129150000",
+      "20261129180000", "20261129200000", "20261129220000", "20261129240000",
+      "20261203230000", "20261204150000"
+    ],
+    "comObjetoAusente": {
+      "20261129150000_queue_metrics_cron": "nenhum cron job com queue-metrics (dos 10 jobs, nenhum e este)",
+      "20261129180000_revoke_anon_match_kb_articles": "a migration e idempotente (REVOKE em funcao ja revogada nao faz nada), entao nao ha objeto exclusivo para conferir",
+      "20261203230000_reorder_dialer_favorites": "funcao public.reorder_dialer_favorites NAO existe"
+    },
+    "comObjetoPresente": [
+      "20261128170000", "20261129120000", "20261129140000", "20261129200000",
+      "20261129220000", "20261129240000", "20261204150000"
+    ]
+  },
+  "migrations": [
+    {
+      "arquivo": "20261128170000_hold_time_from_events.sql",
+      "objetos": [
+        { "tipo": "funcao", "nome": "recalc_hold_time_from_events" },
+        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time" },
+        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time_ins" },
+        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time_del" }
+      ]
+    },
+    {
+      "arquivo": "20261129120000_voip_trunk_vault.sql",
+      "objetos": [
+        { "tipo": "coluna", "tabela": "voip_trunks", "nome": "vault_secret_name" },
+        { "tipo": "funcao", "nome": "assert_voip_trunk_admin" },
+        { "tipo": "funcao", "nome": "voip_trunk_secret_upsert" },
+        { "tipo": "funcao", "nome": "voip_trunk_secret_read" }
+      ]
+    },
+    {
+      "arquivo": "20261129140000_voip_outcome_suggested.sql",
+      "objetos": [
+        { "tipo": "constraint", "tabela": "voip_recommendation_actions", "nome": "voip_recommendation_actions_outcome_check", "exigeTexto": ["suggested"] }
+      ]
+    },
+    {
+      "arquivo": "20261129150000_queue_metrics_cron.sql",
+      "objetos": [
+        { "tipo": "cron", "nome": "queue-metrics-check" }
+      ]
+    },
+    {
+      "arquivo": "20261129180000_revoke_anon_match_kb_articles.sql",
+      "objetos": [],
+      "observacao": "Idempotente: REVOKE em funcao ja revogada nao cria nem altera nada. Nao ha objeto exclusivo; o efeito e 'sem GRANT a anon', sem consulta unica que o prove hoje."
+    },
+    {
+      "arquivo": "20261129200000_agents_max_concurrent_calls.sql",
+      "objetos": [
+        { "tipo": "coluna", "tabela": "agents", "nome": "max_concurrent_calls" },
+        { "tipo": "constraint", "tabela": "agents", "nome": "agents_max_concurrent_calls_check" }
+      ]
+    },
+    {
+      "arquivo": "20261129220000_queue_health_watchdog.sql",
+      "objetos": [
+        { "tipo": "funcao", "nome": "queue_health_rows" },
+        { "tipo": "funcao", "nome": "check_queue_health" }
+      ]
+    },
+    {
+      "arquivo": "20261129240000_webhook_inbox.sql",
+      "objetos": [
+        { "tipo": "tabela", "nome": "webhook_inbox" },
+        { "tipo": "funcao", "nome": "webhook_inbox_touch" },
+        { "tipo": "trigger", "nome": "webhook_inbox_touch" },
+        { "tipo": "funcao", "nome": "webhook_inbox_receive" }
+      ]
+    },
+    {
+      "arquivo": "20261203230000_reorder_dialer_favorites.sql",
+      "objetos": [
+        { "tipo": "funcao", "nome": "reorder_dialer_favorites" }
+      ]
+    },
+    {
+      "arquivo": "20261204150000_agents_status_vocabulario.sql",
+      "objetos": [
+        { "tipo": "constraint", "tabela": "agents", "nome": "agents_status_check" }
+      ]
+    }
+  ]
+}
