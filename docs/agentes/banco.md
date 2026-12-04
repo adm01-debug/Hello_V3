@@ -449,6 +449,8 @@ Medido com `scripts/ci/apply-migrations.sh` sobre a imagem oficial
 | 1ª (banco novo) | 289 | 0 | 170 |
 | 2ª (mesmo banco) | 289 | 0 | 170 |
 | 3ª (mesmo banco) | 289 | 0 | 170 |
+| após o rebase (294 migrations) | 294 | 0 | 170 |
+| 2ª após o rebase | 294 | 0 | 170 |
 
 Produção tem 171 tabelas. A única que o repositório não recria é
 `retencao_execucoes`, criada pela migration da etapa 255 (PR #556).
@@ -490,6 +492,26 @@ produção (medido em 2026-12-04). Por isso as referências ficam guardadas:
 - `public.calls` — 4 triggers mortos, todos em `DO` com `to_regclass`.
 - `public.users.deleted_at` — não existe; o trigger de cascade foi removido
   e a função segue disponível.
+
+### O caminho inverso: objeto que existe em produção e falta no repositório
+
+Menos óbvio e mais perigoso — o banco de produção tem a proteção, o
+repositório não, então quem recria do zero fica **sem** ela:
+
+| Objeto | Situação | Onde foi corrigido |
+| --- | --- | --- |
+| `audit_logs.resource_type_check` | Existia em produção (29 valores), nunca nasceu em migration. Sem ele, `log_critical_rls_event` (ativo em `call_recordings`, `user_profiles`, `voip_trunks`) gravava `TG_TABLE_NAME` sem validação | `20261204260000_audit_logs_resource_type_check.sql` |
+| `agents_status_check` | A migration da etapa 117 criava o CHECK **só se não existisse**; em banco vindo de `hello_production` o CHECK antigo (`online`,`break`) sobrevivia à normalização | `20261204150000_agents_status_vocabulario.sql` (passou a derrubar e recriar) |
+
+Fonte da verdade: `pg_get_constraintdef(oid)` em produção, para os CHECKs de
+dado (status, tipo) — confira sempre antes de escrever a migration.
+
+### Limite deste ambiente
+
+O banco descartável prova que o **schema** se reconstrói. Dos 54 testes de
+RLS, 36 passam nele; os 18 restantes precisam de dados de produção
+(`auth.users`, `user_profiles`, conversas) e são feitos para rodar contra o
+banco real, não contra um vazio. Falha deles aqui não significa regressão.
 
 ### Bootstrap
 
