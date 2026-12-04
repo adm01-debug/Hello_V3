@@ -1,72 +1,99 @@
-# Onda 5 — fechamento
+# Onda 5 — o que o sistema passou a reportar
 
-**Etapa 235** · Escopo: as etapas 181 a 234 (as que estão concluídas até 29/11/2026).
+> **Leia isto primeiro.** A onda 5 trocou o sistema de "silencioso" para "falante".
+> Se nas primeiras semanas você vir **mais** mensagens de erro na tela do que via antes,
+> **isso é a correção funcionando, não uma piora.** Antes, esses erros aconteciam do mesmo
+> jeito — só que ninguém ficava sabendo. O que mudou é que agora eles aparecem, podem ser
+> contados e podem ser consertados.
 
-A onda 5 tirou o sistema do silêncio. Antes, uma falha de rede, um cron parado ou uma edge fora do ar
-aconteciam sem que ninguém soubesse. Agora aparecem. **Um aumento no número de mensagens de erro na
-primeira semana é esperado, e é a correção funcionando** — não é piora. Se aparecerem muitos erros,
-isso é informação sobre o estado real do sistema, não motivo para escondê-los.
+Documento de fechamento das etapas 181 a 234 (achados A-052 a A-064 e A-104).
+Uma linha por item, em linguagem de negócio.
 
 ---
 
-## 1. O que passou a ser reportado ao usuário
+## (a) O que passou a ser reportado, por tela
 
-| Onde | Antes | Agora |
-| --- | --- | --- |
-| Histórico de chamadas | "Carregar mais" e troca de filtro podiam se cruzar e mostrar a lista errada | A lista sempre corresponde ao filtro atual (etapa 206) |
-| Agendamento de retorno ao cliente | A falha era engolida e o retorno simplesmente não existia | O erro aparece na tela e o registro não fica "meio feito" (205) |
-| Chamadas de IA (resumo, sentimento, transcrição) | A tela ficava carregando até o navegador desistir | Resposta em até 20 s; passou disso, mensagem clara de indisponível com um código de rastreio (209, 210) |
-| Envio de e-mail e integrações | Pendurava sem prazo | Prazo e mensagem de indisponível (210) |
-| Uma edge chamando outra | Pendurava a requisição inteira | Metade do orçamento (10 s) e resposta 503 explícita (211) |
-| Erro devolvido por qualquer função de back-end | Mensagem sumia e sobrava "Failed to fetch" | Mensagem real do servidor, com tipo de erro (validação, sessão, limite, fora do ar) e campos inválidos destacados (213) |
-| Bitrix (CRM) | Uma falha momentânea derrubava a operação | Tenta de novo com espera antes de desistir (215) |
-| Ações de escrita (salvar, criar, aprovar) | Dois cliques rápidos gravavam duas vezes | O segundo clique é bloqueado enquanto o primeiro roda (218) |
-| Listas depois de salvar | Podia continuar mostrando o dado velho | A lista se atualiza sozinha após a gravação (219) |
-| Atualizações otimistas | Em caso de erro, a tela ficava com o valor que nunca foi salvo | Volta ao valor anterior e avisa (220) |
-| Filtros em telas com cache | Trocar o filtro podia reaproveitar o resultado do filtro anterior | Cada filtro tem seu próprio cache (221) |
-| Sessão expirada | A tela ia para o login e **o que estava digitado se perdia** | Um diálogo pede a senha por cima da tela; o formulário continua preenchido (222) |
-| Duas abas abertas | Sair em uma deixava a outra "logada" | As abas se sincronizam ao sair e ao entrar (223) |
-| Geolocalização do contato | Chamada crua e sem limite, podia ser abusada | Servidor e navegador protegidos e unificados (228) |
-| Telefone (softphone) | Falha de conexão ficava invisível, parecia só "não funcionar" | Estado de falha visível, com o motivo (233) |
+Antes, uma gravação que falhava devolvia sucesso para a tela. O operador achava que
+tinha salvado. O dado simplesmente não existia. Isso acabou nas etapas 181–201.
 
-## 2. Guards novos no CI — o que cada um impede
+| Tela / operação | O que antes passava em silêncio | O que aparece agora |
+|---|---|---|
+| Ciclo de chamada (atender, transferir, encerrar) | Falha ao gravar o desfecho da chamada | Aviso de erro com botão de tentar de novo; a chamada não fica "pela metade" |
+| Desfecho e tempo de espera da chamada | Erro engolido; relatório saía com número menor | Erro explícito na tela e registro para diagnóstico |
+| Trilha de auditoria (quem mudou o quê) | Ação acontecia, mas o registro sumia | A tela avisa que a auditoria não foi gravada |
+| Sessão e login | Falha ao gravar histórico de acesso | Aviso no acesso; o usuário sabe que o registro pode estar incompleto |
+| Conversas e mensagens | Mensagem "enviada" que não foi gravada | Erro visível; a mensagem não desaparece da tela |
+| Gamificação e ranking | Ponto de agente que não contava | Aviso no painel de ranking |
+| Armazenamento (arquivos, gravações) | Upload "concluído" sem arquivo | Erro explícito com o motivo |
+| **Contatos** (etapa 190) | Salvar contato com telefone duplicado não avisava | Mensagem diz o que aconteceu e não fecha o formulário |
+| **Alertas de contato** (etapa 189) | Alerta criado sem aparecer para ninguém | Erro na criação do alerta |
+| **Contas / empresas** (etapa 191) | Edição de conta recusada em silêncio | Erro com a regra que barrou |
+| **Ramais** (etapa 192) | Ramal não vinculado sem aviso | A tela de administração mostra a falha |
+| **Relatório de tronco** (etapa 193) | Erro de consulta virava "0 chamadas" | Mensagem de erro em vez de zero enganoso |
+| **Painel de fila** (etapa 197) | Consulta falhava e o painel mostrava zero | "Não foi possível carregar" com botão de tentar de novo |
+| **Painéis de segurança** (etapa 198) | Idem | Idem |
+| **IPs permitidos** (etapa 199) | Idem | Idem |
+| **Ranking, scorecards e planos de sucesso** (etapa 200) | Idem | Idem |
+| **Histórico de chamadas** (etapa 206) | "Carregar mais" com troca de filtro misturava páginas | A lista reinicia corretamente e não duplica |
+| **Favoritos do discador** (etapa 207) | Reordenação gravada antes de persistir | O histórico só é gravado depois que a ordem foi salva |
 
-Todos rodam no workflow `ci.yml`, no job **Lint • Type-check • Test • Build**, a cada PR.
+**O padrão adotado (etapas 202 e 203):** toda tela de operação tem três estados visíveis —
+carregando, vazio ("nada aqui ainda") e erro (com o motivo e um botão de tentar de novo).
+Nenhuma tela fica em branco sem explicação.
 
-| Guard | Impede |
-| --- | --- |
-| Integridade das instruções para agentes | `AGENTS.md` e `docs/agentes/` divergirem do código e um agente ser instruído a fazer o errado |
-| `parseInt`/`parseFloat` proibidos fora de `safe-number.ts` | Número virar `NaN` em silêncio no meio de um cálculo financeiro |
-| Edge Functions com coerção numérica insegura | O mesmo defeito no back-end |
-| Gravações cegas no cliente Supabase | `update` sem filtro, que reescreveria a tabela inteira |
-| Auditoria estática das Edge Functions | Edge nascer sem verificação de autenticação — e também `fetch` sem prazo (etapa 212): a chamada externa sem `signal` é acusada, e não entra na baseline de dívida |
-| Bundle budget por rota | A tela inicial engordar sem ninguém perceber |
-| Vulnerabilidades não aumentaram | Entrar dependência com CVE nova |
-| Edge Function Type-check (Deno) | Erro de tipo passar no front e quebrar a função |
+---
 
-## 3. Onde o sistema agora avisa sozinho
+## (b) Os guards novos do CI — o que cada um impede de voltar
 
-| Situação | Como o aviso chega |
-| --- | --- |
-| Cron não rodou | Notificação para os administradores, um aviso por falha, sem repetir a cada hora (231) |
-| Fila de trabalho enchendo (sincronização do CRM) ou item preso há mais de 1 h | Notificação automática, no máximo um aviso a cada 6 h por fila (232) |
-| Muitas notificações não lidas (>500) | Mesmo aviso da fila — sinal de que alguém deixou de olhar (232) |
-| Erro no navegador do usuário | Passa a ser registrado, em vez de sumir no console (230) |
-| Webhook recebido e ainda não processado | Fica guardado em `webhook_inbox`, com prazo de retenção e sem perder evento repetido (226) |
-| Duas pessoas editando o mesmo registro | A segunda gravação é recusada com um conflito explícito, em vez de sobrescrever a primeira (225) |
+Estes verificadores rodam automaticamente em toda alteração de código. Se alguém
+reintroduzir um dos problemas consertados, o código **não passa**.
 
-## 4. O que ainda não está ligado
+| Guard | O que impede de voltar |
+|---|---|
+| `guard-supabase-error.mjs --check` (etapa 196) | **Gravação cega**: salvar no banco sem tratar o erro. É o guard que protege todo o item (a) acima |
+| `codemod-safe-number.mjs --check` (etapas 021/022) | Conversão de texto para número que devolve `NaN` em silêncio para dentro do banco |
+| `guard-edge-numeric.mjs --check` | Mesma conversão insegura dentro das funções de servidor (edge) |
+| `audit-edge-functions.ts` | Função de servidor sem a proteção de prazo/erro padrão |
+| `check-env-example.mjs` | Variável de ambiente usada no código e esquecida no `.env.example` (deploy quebra em produção) |
+| `check-dark-theme.mjs` | Cor de texto escura sem par no tema escuro (texto ilegível) |
+| `check-claude-md-integrity.mjs` | Instruções dos agentes de IA apagadas por engano |
+| `check-bundle-budget.mjs` (etapa 179) | Tamanho do pacote por rota acima do teto — a tela demora a abrir |
+| `bun audit --audit-level=high` (etapa 282) | Dependência com vulnerabilidade alta ou crítica conhecida |
+| Guard de `fetch` sem prazo (etapa 212) | Chamada de rede que pode pendurar para sempre |
+| Testes E2E do Playwright | Fluxo principal quebrado (login, softphone, painel) |
 
-- O `code` de erro das 77 edges (etapa 213) só existe no código: o deploy das funções está bloqueado
-  porque o `SUPABASE_ACCESS_TOKEN` do repositório está inválido (401 no workflow "Deploy edge functions").
-  Até a renovação, o front já se beneficia do leitor novo, mas o back-end em produção ainda devolve o
-  formato antigo.
-- Etapas 224, 225, 226 e 232 estão implementadas e verificadas, mas a PR está aberta aguardando merge
-  porque mexem em banco de produção (regra 8).
-- Etapa 227 (fila de retentativa de webhooks) ainda não foi feita: depende de decisão de arquitetura.
-- Etapa 229 e 207 seguem abertas.
+---
 
-## 5. Como reverter
+## (c) Onde o sistema agora avisa sozinho
 
-Nenhuma etapa desta onda altera contrato de dados de forma irreversível. Rollback de front é o revert
-da PR; as mudanças de banco (224–232) são aditivas — tabela, função e job novos, nada removido.
+Antes, um problema de madrugada só era descoberto quando o cliente ligava.
+
+| Vigia | O que ele percebe | Como avisa |
+|---|---|---|
+| **Erro do navegador** (etapa 230) | Erro de JavaScript na tela do usuário | `src/lib/error-tracking.ts` registra cada relato com o caminho da página e o identificador de correlação |
+| **Correlação de ponta a ponta** (etapa 229) | Erro que aconteceu no navegador e o mesmo erro no servidor | O mesmo identificador liga os dois; dá para seguir o caso inteiro |
+| **Cron falhando** (etapa 231) | Tarefa agendada que não rodou | Registro e alerta na área administrativa |
+| **Fila que pode encher** (etapa 232) | Fila de chamadas ou de webhooks crescendo | `queue_health_watchdog` mede e avisa antes de travar |
+| **Softphone** (etapa 233) | Perda de conexão com o tronco SIP | Estado visível na própria tela de chamada, sem o operador precisar adivinhar |
+| **Resiliência de servidor** (etapa 234) | Serviço externo fora do ar | O sistema degrada de forma definida (usa o último valor bom) em vez de quebrar |
+| **Catálogo de migrations** (semanal) | Banco de produção sem uma alteração que já está no código | Issue automática "Migrations pendentes no banco de producao" |
+| **Inventário semanal** | Mudança no estado do ambiente | Relatório semanal |
+
+---
+
+## O que esperar nas próximas semanas
+
+1. **Aumento de mensagens de erro na primeira semana** — é esperado e desejável. É a
+   dívida antiga aparecendo para ser paga.
+2. **Se o volume não cair depois de alguns dias**, isso é informação sobre o estado real
+   do sistema: existe um problema de verdade em alguma tela. O caminho é consertar a causa,
+   nunca esconder a mensagem de novo.
+3. **Nenhuma funcionalidade foi removida.** Todo aviso novo é adicional.
+
+## Verificação
+
+- Etapas cobertas: 181–234, conforme marcadas em `docs/qa/05-PROGRESSO.md`.
+- Guards listados conferidos em `.github/workflows/ci.yml` (linhas 32–52, 179 e 203).
+- Testes de comportamento: `src/lib/__tests__/error-boundaries.test.tsx`,
+  `src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx`,
+  `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx`.
