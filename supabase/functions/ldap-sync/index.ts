@@ -6,7 +6,7 @@ import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } fro
 import { LdapSyncBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "fallback-key";
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const SETTINGS_KEY = "ldap_config";
 const MAX_ENTRIES = 5000;
 const LDAP_TIMEOUT_MS = 15000;
@@ -16,7 +16,7 @@ interface LdapConfig {
   port: string;
   baseDn: string;
   bindDn: string;
-  passwordEncrypted: string;
+  vaultSecretName?: string | null;
   useTLS: boolean;
   searchFilter: string;
   syncInterval: string;
@@ -34,7 +34,7 @@ const DEFAULT_CONFIG: LdapConfig = {
   port: "389",
   baseDn: "",
   bindDn: "",
-  passwordEncrypted: "",
+  vaultSecretName: null,
   useTLS: false,
   searchFilter: "(objectClass=person)",
   syncInterval: "60",
@@ -47,21 +47,23 @@ const DEFAULT_CONFIG: LdapConfig = {
   },
 };
 
-// Credencial do bind protegida com o mesmo esquema já usado em voip_trunks.sip_password_encrypted.
-function xorCipher(input: string): string {
-  const bytes = new TextEncoder().encode(input);
-  const key = new TextEncoder().encode(SERVICE_KEY);
-  const out = new Uint8Array(bytes.length);
-  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
-  return btoa(String.fromCharCode(...out));
+// Etapa 022 (A-070): a senha de bind mora no Vault, nunca em system_settings.
+// O XOR caseiro que existia aqui usava a service_role como chave (com fallback
+// para uma constante publica); rotacionar a chave tornaria a senha ilegivel.
+const NOME_SEGREDO_LDAP = "ldap_bind_password";
+
+// deno-lint-ignore no-explicit-any
+async function gravarSenhaNoVault(admin: any, senha: string): Promise<string> {
+  const { data, error } = await admin.rpc("ldap_bind_password_upsert", { p_valor: senha });
+  if (error) throw new Error(`vault: ${error.message ?? error}`);
+  return (data as string) ?? NOME_SEGREDO_LDAP;
 }
 
-function xorDecipher(cipher: string): string {
-  const bytes = Uint8Array.from(atob(cipher), (c) => c.charCodeAt(0));
-  const key = new TextEncoder().encode(SERVICE_KEY);
-  const out = new Uint8Array(bytes.length);
-  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
-  return new TextDecoder().decode(out);
+// deno-lint-ignore no-explicit-any
+async function lerSenhaDoVault(admin: any): Promise<string> {
+  const { data, error } = await admin.rpc("ldap_bind_password_read");
+  if (error) throw new Error(`vault: ${error.message ?? error}`);
+  return typeof data === "string" ? data : "";
 }
 
 function normalize(value: unknown): string {
@@ -109,7 +111,8 @@ async function loadConfig(admin: any): Promise<LdapConfig> {
   };
 }
 
-async function connect(config: LdapConfig): Promise<Client> {
+// deno-lint-ignore no-explicit-any
+async function connect(config: LdapConfig, admin: any): Promise<Client> {
   if (!config.serverUrl || !config.baseDn) {
     throw new Error("Servidor LDAP e Base DN são obrigatórios");
   }
@@ -119,7 +122,7 @@ async function connect(config: LdapConfig): Promise<Client> {
     connectTimeout: LDAP_TIMEOUT_MS,
     tlsOptions: config.useTLS ? { rejectUnauthorized: !Deno.env.get("LDAP_ALLOW_SELF_SIGNED") } : undefined,
   });
-  const password = config.passwordEncrypted ? xorDecipher(config.passwordEncrypted) : "";
+  const password = await lerSenhaDoVault(admin);
   if (config.bindDn) {
     await withTimeout(client.bind(config.bindDn, password), LDAP_TIMEOUT_MS, "Bind LDAP");
   } else {
@@ -189,8 +192,8 @@ serve(async (req) => {
 
     if (action === "get-config") {
       const config = await loadConfig(admin);
-      const { passwordEncrypted: _pw, ...safe } = config;
-      return json({ config: { ...safe, hasPassword: !!_pw } }, cors);
+      const { vaultSecretName, ...safe } = config;
+      return json({ config: { ...safe, hasPassword: !!vaultSecretName } }, cors);
     }
 
     if (action === "save-config") {
@@ -200,9 +203,15 @@ serve(async (req) => {
       const next: LdapConfig = {
         ...current,
         ...incoming,
-        passwordEncrypted: incoming.passwordEncrypted ?? current.passwordEncrypted,
         fieldMapping: { ...current.fieldMapping, ...(incoming.fieldMapping ?? {}) },
       };
+      // Senha vai para o Vault; a configuracao guarda so o nome do segredo.
+      const senhaNova = (incoming as { password?: unknown }).password;
+      if (typeof senhaNova === "string" && senhaNova.length > 0) {
+        next.vaultSecretName = await gravarSenhaNoVault(admin, senhaNova);
+      }
+      delete (next as { passwordEncrypted?: unknown }).passwordEncrypted;
+      delete (next as { password?: unknown }).password;
       const { error } = await admin
         .from("system_settings")
         .upsert(
@@ -215,8 +224,8 @@ serve(async (req) => {
           { onConflict: "key" },
         );
       if (error) throw error;
-      const { passwordEncrypted: _pw, ...safe } = next;
-      return json({ saved: true, config: { ...safe, hasPassword: !!_pw } }, cors);
+      const { vaultSecretName, ...safe } = next;
+      return json({ saved: true, config: { ...safe, hasPassword: !!vaultSecretName } }, cors);
     }
 
     if (action === "test-connection") {
@@ -224,7 +233,7 @@ serve(async (req) => {
       const started = Date.now();
       let client: Client | null = null;
       try {
-        client = await connect(config);
+        client = await connect(config, admin);
         const { searchEntries } = await withTimeout(
           client.search(config.baseDn, { scope: "sub", filter: config.searchFilter, sizeLimit: 1 }),
           LDAP_TIMEOUT_MS,
@@ -270,7 +279,7 @@ serve(async (req) => {
       let client: Client | null = null;
 
       try {
-        client = await connect(config);
+        client = await connect(config, admin);
         const attributes = [
           config.fieldMapping.name,
           config.fieldMapping.email,
@@ -360,7 +369,9 @@ serve(async (req) => {
 
     if (action === "encrypt-password") {
       const password = (body.password as string) ?? "";
-      return json({ passwordEncrypted: password ? xorCipher(password) : "" }, cors);
+      if (!password) return json({ saved: false }, cors);
+      const nome = await gravarSenhaNoVault(admin, password);
+      return json({ saved: true, vaultSecretName: nome }, cors);
     }
 
     return json({ error: `Ação desconhecida: ${action}` }, cors, 400);

@@ -97,6 +97,7 @@ const LdapConfigSchema = z
     baseDn: z.string().max(500).optional(),
     bindDn: z.string().max(500).optional(),
     passwordEncrypted: z.string().max(4_096).optional(),
+    password: z.string().max(4_096).optional(),
     useTLS: z.boolean().optional(),
     searchFilter: z.string().max(500).optional(),
     syncInterval: z.string().max(50).optional(),
