@@ -5,6 +5,21 @@ const log = logger.create('DNCCompliance');
 import { useState, useCallback } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import {
+  avaliarRegrasDeDiscagem,
+  comoNumero,
+  consentimentoVigente,
+  mesmoTelefone,
+  type ConsentimentoDoNumero,
+  type HistoricoDoNumero,
+} from '@/lib/compliance/discagem';
+
+/** Inicio do dia no fuso de Brasilia, como ISO — o "dia" das regras e o do cliente. */
+function inicioDoDiaIso(): string {
+  const agora = new Date();
+  const meiaNoite = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+  return meiaNoite.toISOString();
+}
 import { toast } from 'sonner';
 
 export interface DNCBulkImportResult {
@@ -315,6 +330,78 @@ export function useDNCCompliance() {
       } catch (error) {
         reasons.push(`Não foi possível verificar o horário legal (${mensagem(error)}). Discagem bloqueada por segurança.`);
       }
+    }
+
+    // Etapa 121 (A-026): as tres regras que so existiam na tela passam a valer aqui.
+    // Uma unica ida ao banco para as duas que dependem de historico.
+    const maxTentativas = comoNumero(getSettingValue('max_attempts_per_day', 3), 3);
+    const intervaloSegundos = comoNumero(getSettingValue('min_interval_between_calls', 3600), 3600);
+    const lgpdExige = Boolean(getSettingValue('lgpd_consent_required', true));
+    const digitos = phone.replace(/\D/g, '');
+
+    let historico: HistoricoDoNumero | null = null;
+    let consentimento: ConsentimentoDoNumero | null = null;
+
+    if (digitos) {
+      // O mesmo numero pode estar gravado com ou sem mascara; o `%` casa qualquer
+      // variacao e o filtro por digitos e refeito aqui.
+      const padrao = `%${digitos}%`;
+      try {
+        const [sessoes, consentimentos] = await Promise.all([
+          supabase
+            .from('call_sessions')
+            .select('caller_phone, created_at')
+            .eq('direction', 'outbound')
+            .ilike('caller_phone', padrao)
+            .gte('created_at', inicioDoDiaIso())
+            .order('created_at', { ascending: false })
+            .limit(200),
+          lgpdExige
+            ? supabase
+                .from('consent_history')
+                .select('phone, consent_given, revoked_at, expires_at, recorded_at')
+                .ilike('phone', padrao)
+                .order('recorded_at', { ascending: false })
+                .limit(20)
+            : Promise.resolve({ data: [] as Array<Record<string, unknown>>, error: null }),
+        ]);
+
+        if (sessoes.error) {
+          reasons.push(`Não foi possível verificar o histórico de ligações (${mensagem(sessoes.error)}). Discagem bloqueada por segurança.`);
+        } else {
+          const doNumero = (sessoes.data ?? []).filter((r) =>
+            typeof r.caller_phone === 'string' && mesmoTelefone(r.caller_phone, phone),
+          );
+          historico = {
+            tentativasNoDia: doNumero.length,
+            ultimaTentativaEm: doNumero[0]?.created_at ?? null,
+          };
+        }
+
+        if (lgpdExige) {
+          if (consentimentos.error) {
+            reasons.push(`Não foi possível verificar o consentimento LGPD (${mensagem(consentimentos.error)}). Discagem bloqueada por segurança.`);
+          } else {
+            const registros = (consentimentos.data ?? []).filter((r) =>
+              mesmoTelefone((r as { phone?: string }).phone, phone),
+            ) as Array<{ consent_given: boolean; revoked_at: string | null; expires_at: string | null; recorded_at: string | null }>;
+            consentimento = consentimentoVigente(registros, new Date());
+          }
+        }
+      } catch (error) {
+        reasons.push(`Não foi possível aplicar as regras de discagem (${mensagem(error)}). Discagem bloqueada por segurança.`);
+      }
+    }
+
+    for (const motivo of avaliarRegrasDeDiscagem({
+      maxTentativasPorDia: maxTentativas,
+      intervaloSegundos,
+      historico,
+      lgpdExigeConsentimento: lgpdExige,
+      consentimento,
+      agora: new Date(),
+    }).motivos) {
+      reasons.push(motivo);
     }
 
     return {
