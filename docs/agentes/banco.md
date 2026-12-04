@@ -520,3 +520,26 @@ fornece (extensões, roles, schemas, auth, storage, vault, realtime, cron,
 pg_net). Shim que falha imprime `AVISO bootstrap/<nome>` — não engole erro.
 O seed de `vault.secrets` insere por `WHERE NOT EXISTS` porque a tabela da
 extensão não tem unique em `name`.
+
+
+## Etapa 242 — índices derivados do uso real (medição)
+
+Data da medição: **2026-12-03**. Banco oficial (`cfmlmcdyjuotqobjapng`) **inacessível** nesta sessão, então
+`pg_stat_user_indexes` e `pg_stat_statements` **não puderam ser lidos em produção** — o `idx_scan` real de
+produção continua **NÃO VERIFICADO**. O que segue é medição em Postgres 16 descartável, 200.000 linhas por
+tabela, volume de linha realista e `analyze` antes de cada plano.
+
+| Tabela: índice | Consulta real que deveria usá-lo | Medição | Decisão |
+|---|---|---|---|
+| `call_quality_metrics`: `idx_cqm_created` | `AgentQualityRanking.tsx:44-46` (`created_at >= since`) | usado: 1.9 ms (7 dias), 6.5 ms (30 dias) em 200k linhas | **mantido** |
+| `call_quality_metrics`: `idx_cqm_agent` | nenhuma consulta filtra só por `agent_name` | nunca escolhido em nenhum plano; custa **1.9 ms por 1.000 gravações** | **removido** |
+| `call_quality_metrics`: `(created_at DESC, agent_name)` | recorte por período + agregação por agente na janela | custa **0.5 ms por 1.000 gravações**; atende o período em `Index Scan` sem varredura sequencial | **criado** (`idx_cqm_created_agent`) |
+| `voip_quality_alerts`: `(created_at DESC, user_id)` | `AgentQualityRanking.tsx:53-55`, alertas dos últimos dias | 7.1 ms via bitmap; 29.0–34.6 ms em varredura sequencial com payload realista | **mantido** |
+| `voip_quality_alerts`: `user_id WHERE acknowledged_at IS NULL` | contagem de alertas não lidos | parcial e pequeno | **mantido** |
+
+Gravação (2.000 linhas nas duas tabelas, mesmo payload): **95 ms com os índices nunca lidos** vs **39 ms com
+apenas os índices que as consultas pedem** — 2,4× de custo em escrita por índice que nunca é lido. A remoção
+dos demais não usados fica para a etapa 294, em lote separado.
+
+Migration: `supabase/migrations/20261204050000_indices_uso_real.sql`. Gate:
+`supabase/tests/etapa_242_indices_uso_real_test.sql` (6 checagens, Postgres 16 descartável).
