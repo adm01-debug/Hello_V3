@@ -18,7 +18,7 @@ const SEVERITY_VARIANT: Record<string, 'default' | 'secondary' | 'destructive'> 
 export function ComplianceRulesPanel() {
   const { rules, isLoading, upsert, toggleActive, remove } = useComplianceRules();
   const [name, setName] = useState('');
-  const [ruleType, setRuleType] = useState('text');
+  const [ruleType, setRuleType] = useState('forbidden_term');
   const [pattern, setPattern] = useState('');
   const [message, setMessage] = useState('');
 
@@ -49,8 +49,11 @@ export function ComplianceRulesPanel() {
             <Select value={ruleType} onValueChange={setRuleType}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="text">Texto</SelectItem>
-                <SelectItem value="regex">Regex</SelectItem>
+                <SelectItem value="forbidden_term">Termo proibido</SelectItem>
+                <SelectItem value="forbidden_topic">Assunto proibido</SelectItem>
+                <SelectItem value="required_phrase">Frase obrigatória</SelectItem>
+                <SelectItem value="required_topic">Assunto obrigatório</SelectItem>
+                <SelectItem value="required_disclaimer">Aviso obrigatório</SelectItem>
               </SelectContent>
             </Select>
           </div>
