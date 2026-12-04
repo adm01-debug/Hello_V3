@@ -48,14 +48,15 @@ CREATE TABLE IF NOT EXISTS public.queue_items (
 );
 
 -- Tabela de Agentes
+-- Colunas medidas em producao (2026-12-04). Este baseline nasceu com
+-- `user_id`, `email NOT NULL` e `skills`, nenhum dos tres existe em producao:
+-- o vinculo agente -> usuario vive em `user_profiles.agent_id`.
 CREATE TABLE IF NOT EXISTS public.agents (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID REFERENCES auth.users(id),
   name TEXT NOT NULL,
-  email TEXT NOT NULL,
+  email TEXT,
   extension TEXT,
   status TEXT DEFAULT 'offline' CHECK (status IN ('online', 'offline', 'busy', 'away', 'break')),
-  skills TEXT[],
   max_concurrent_calls INTEGER DEFAULT 1,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
