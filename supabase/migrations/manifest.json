@@ -698,6 +698,10 @@
     {
       "arquivo": "20261204330000_contact_patterns_timezone.sql",
       "objetos": []
+    },
+    {
+      "arquivo": "20261205090000_hold_events_orfaos.sql",
+      "objetos": []
     }
   ]
 }
