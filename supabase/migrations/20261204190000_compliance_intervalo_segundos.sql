@@ -23,9 +23,9 @@ BEGIN
     RETURN;
   END IF;
 
-  IF (v_antes #>> '{}')::numeric BETWEEN 1 AND 480 THEN
+  IF (v_antes)::numeric BETWEEN 1 AND 480 THEN
     UPDATE public.compliance_settings
-    SET setting_value = to_jsonb(((v_antes #>> '{}')::numeric * 60)::int)
+    SET setting_value = to_jsonb(((v_antes)::numeric * 60)::int)
     WHERE setting_key = 'min_interval_between_calls';
     GET DIAGNOSTICS v_convertidas = ROW_COUNT;
     RAISE NOTICE 'Etapa 123: min_interval_between_calls % (minutos) -> segundos; % linha(s).', v_antes, v_convertidas;
