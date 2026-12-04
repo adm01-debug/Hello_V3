@@ -3,8 +3,11 @@ import { renderHook, waitFor } from '@testing-library/react';
 
 const orderMock = vi.fn();
 
+const rpcMock = vi.fn();
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    rpc: (...a: unknown[]) => rpcMock(...a),
     from: vi.fn(() => ({
       select: vi.fn().mockReturnThis(),
       order: (...a: unknown[]) => orderMock(...a),
@@ -53,6 +56,10 @@ beforeEach(() => {
   contactsState.contacts = [];
   contactsState.isLoading = false;
   orderMock.mockResolvedValue({ data: [], error: null });
+  rpcMock.mockResolvedValue({
+    data: { total: 0, por_tipo: {}, por_dia: [], sentimento: {} },
+    error: null,
+  });
 });
 
 describe('useContactInsights', () => {
@@ -87,13 +94,13 @@ describe('useContactInsights', () => {
       }),
       makeContact('5', {}), // no keys => not "with profile"
     ];
-    orderMock.mockResolvedValue({
-      data: [
-        { id: 'i1', contact_id: '1', interaction_type: 'call', metadata: {}, created_at: now },
-        { id: 'i2', contact_id: '2', interaction_type: 'call', metadata: {}, created_at: now },
-        // old interaction outside 30 day window
-        { id: 'i3', contact_id: '3', interaction_type: 'call', metadata: {}, created_at: '2000-01-01T00:00:00.000Z' },
-      ],
+    rpcMock.mockResolvedValue({
+      data: {
+        total: 3,
+        por_tipo: { call: 3 },
+        por_dia: [{ dia: now.slice(0, 10), total: 2 }],
+        sentimento: {},
+      },
       error: null,
     });
 
@@ -112,7 +119,7 @@ describe('useContactInsights', () => {
     expect(m.relationshipDistribution.find(s => s.name === 'VIP')?.value).toBe(1);
     expect(m.topInterests[0].name).toBe('golf');
     expect(m.allRecommendations.length).toBe(3);
-    expect(m.interactionsTrend.length).toBe(1); // only the 2 recent share today's date
+    expect(m.interactionsTrend.length).toBe(1); // agregado por dia devolve so hoje
     expect(m.vipContacts.length).toBeGreaterThanOrEqual(1);
     expect(m.atRiskContacts.length).toBeGreaterThanOrEqual(1);
     expect(result.current.profileCoverage).toBe(80);

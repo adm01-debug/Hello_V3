@@ -8000,6 +8000,8 @@ export type Database = {
       get_dashboard_stats: { Args: never; Returns: Json }
       agent_quality_ranking: {
         Args: { p_since: string }
+      get_agent_quality_ranking: {
+        Args: { p_hours?: number }
         Returns: {
           agent_name: string
           total_calls: number
@@ -8021,6 +8023,8 @@ export type Database = {
       security_alert_sources: {
         Args: { p_since: string }
         Returns: { source_type: string; total: number }[]
+      }
+        }[]
       }
       get_contact_interaction_metrics: {
         Args: { p_days?: number }
