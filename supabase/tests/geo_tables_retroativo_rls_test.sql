@@ -212,9 +212,10 @@ begin
     elsif p.cmd <> r.cmd or p.roles <> '{authenticated}' then
       falta := falta || (r.tab || '.' || r.pol || ':cmd/roles');
     else
-      -- o snapshot de producao escreve `auth.uid()`; o catalogo grava `uid()`.
-      r.usando := regexp_replace(r.usando, '(?<![A-Za-z0-9_])auth\.', '', 'g');
-      r.checando := regexp_replace(r.checando, '(?<![A-Za-z0-9_])auth\.', '', 'g');
+      -- o snapshot de producao escreve `auth.uid()`; o catalogo grava `uid()`. E o
+      -- texto do snapshot pode ter espaco em volta do parentese ("auth.uid() IS NOT NULL").
+      r.usando := regexp_replace(regexp_replace(r.usando, '\s+\(', '(', 'g'), '(?<![A-Za-z0-9_])auth\.', '', 'g');
+      r.checando := regexp_replace(regexp_replace(r.checando, '\s+\(', '(', 'g'), '(?<![A-Za-z0-9_])auth\.', '', 'g');
       if r.usando <> '' and p.qual not like '%' || r.usando || '%' then
         falta := falta || (r.tab || '.' || r.pol || ':using');
       elsif r.checando <> '' and p.with_check not like '%' || r.checando || '%' then
