@@ -110,7 +110,10 @@ alter table public.audit_logs
     'api_endpoint','authentication','consent_record','extension_bulk',
     'password_reset_request','system_maintenance','webhook','voip_trunk',
     'integration','user_roles','system',
-    'contacts','user_profiles','voip_trunks','call_recordings','edge_function'));
+    'contacts','user_profiles','voip_trunks','call_recordings','edge_function','agents'));
+-- A lista acima tem de ser igual a de 20261204260000 (que reaplica o mesmo CHECK
+-- logo depois, para bancos onde este arquivo nao rodou). Divergir faz o teste
+-- check_colunas_governadas_rls_test falhar com 'SYSTEM' aceito.
 
 -- 7) notifications.source_type --------------------------------------------------
 alter table public.notifications

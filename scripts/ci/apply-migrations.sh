@@ -90,11 +90,19 @@ bootstrap() {
     do $$
     declare r text;
     begin
+      -- `grant %I to authenticator` e proposital: sem um MEBRO nada assume o
+      -- papel, e um `create role` moderno concede o papel novo ao criador, o que
+      -- faria `supabase_admin` herdar anon/authenticated (grants e revokes das
+      -- migrations iriam para as roles de API e o `set role` dos testes mentiria).
+      -- Com o authenticator como unico membro, `set role anon` segue sem efeito.
       foreach r in array array['anon','authenticated','service_role','authenticator',
                                'supabase_admin','supabase_auth_admin','supabase_storage_admin',
                                'pgbouncer','postgres_read_only'] loop
         if not exists (select 1 from pg_roles where rolname = r) then
-          execute format('create role %I nologin', r);
+          execute format('create role %I nologin noinherit nobypassrls', r);
+          if r <> 'authenticator' then
+            execute format('grant %I to authenticator', r);
+          end if;
         end if;
       end loop;
     end $$;
@@ -326,6 +334,80 @@ SQL
           secret = coalesce(new_secret, secret), name = coalesce(new_name, name),
           description = coalesce(new_description, description), updated_at = now()
          where id = secret_id $$;
+SQL
+
+  # O Supabase real entrega, por default privileges do `supabase_admin`, DML nas
+  # tabelas e EXECUTE nas funcoes de `public` para anon/authenticated/service_role.
+  # Sem isso todo CREATE TABLE do repositorio nasce privado e os testes de RLS
+  # acusam "tabela fechada" (que em producao esta aberta) como se fosse defeito.
+  # So DML: EXECUTE amplo anularia os REVOKE de funcao das etapas 040/146.
+  shim public_grants <<'SQL'
+    grant usage on schema public to anon, authenticated, service_role;
+    grant select, insert, update, delete on all tables in schema public
+      to anon, authenticated, service_role;
+    grant usage, select on all sequences in schema public to anon, authenticated, service_role;
+    alter default privileges for role supabase_admin in schema public
+      grant select, insert, update, delete on tables to anon, authenticated, service_role;
+    alter default privileges for role supabase_admin in schema public
+      grant usage, select on sequences to anon, authenticated, service_role;
+SQL
+
+  # O CLI do Supabase tem o ledger proprio; as sondas de historico leem os dois.
+  # As colunas sao as do GoTrue desta versao (email_confirmed_at): as sondas
+  # inserem em auth.users e `confirmed_at` nao existe em producao.
+  shim auth_users_extra <<'SQL'
+    alter table auth.users
+      add column if not exists confirmed_at timestamptz
+      generated always as (least(email_confirmed_at, phone_confirmed_at)) stored;
+SQL
+
+  shim supabase_migrations <<'SQL'
+    create table if not exists supabase_migrations.schema_migrations (
+      version text primary key, statements text[], name text, created_by text,
+      idempotency_key text, rollback text[]
+    );
+    grant usage on schema supabase_migrations to anon, authenticated, service_role;
+    grant select on supabase_migrations.schema_migrations to anon, authenticated, service_role;
+SQL
+
+  # Dados minimos de fixture para os testes SQL que simulam sessao autenticada.
+  # Em producao essas linhas vem do uso real; num banco vazio de CI os testes de
+  # RLS abortavam com "sem usuario em auth.users". So semeia o que falta: o
+  # harness nao roda em banco com dados e nunca sobrescreve nada existente.
+  shim fixture_dados <<'SQL'
+    insert into auth.users (id, instance_id, aud, role, email, encrypted_password,
+                            email_confirmed_at, created_at, updated_at)
+    select '00000000-0000-0000-0000-00000000f1f1'::uuid,
+           '00000000-0000-0000-0000-000000000000'::uuid,
+           'authenticated', 'authenticated', 'fixture-admin@local.invalid', 'x',
+           now(), now(), now()
+    where not exists (select 1 from auth.users);
+
+    insert into auth.identities (id, user_id, provider_id, provider, identity_data,
+                                 last_sign_in_at, created_at, updated_at)
+    select gen_random_uuid(), u.id, u.id::text, 'email',
+           jsonb_build_object('sub', u.id::text, 'email', u.email),
+           now(), now(), now()
+    from auth.users u
+    where not exists (select 1 from auth.identities i where i.user_id = u.id);
+
+    insert into public.user_profiles (id, email)
+    select u.id, u.email from auth.users u
+    where u.email is not null
+      and not exists (select 1 from public.user_profiles up where up.id = u.id);
+
+    insert into public.accounts (name)
+    select 'fixture conta'
+    where not exists (select 1 from public.accounts);
+
+    -- Os testes de RLS que simulam admin leem public.user_roles da fixture.
+    insert into public.user_roles (user_id, role, is_active)
+    select u.id, 'admin', true
+    from auth.users u
+    where u.email = 'fixture-admin@local.invalid'
+      and not exists (
+        select 1 from public.user_roles r
+        where r.user_id = u.id and r.role = 'admin' and coalesce(r.is_active, true));
 SQL
 
   shim realtime <<'SQL'
