@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { ScoreCallBodySchema } from "../_shared/ai-body-schemas.ts";
+import { computeScore } from "../_shared/scorecard.ts";
 
 Deno.serve(async (req) => {
   const corsHeaders = buildCorsHeaders(req);
@@ -127,22 +128,17 @@ Responda em JSON: {"responses":[{"criterion_id":"<id>","score":<num>,"comment":"
 });
 
 /**
- * Soma ponderada das respostas do scorecard, limitando a nota de cada resposta
- * ao max_score do critério — a IA pode devolver nota acima do máximo (A-029).
- * Mesma regra de clamp de auto-scorecard/index.ts.
+ * Soma ponderada das respostas do scorecard (etapa 107 / A-029).
+ *
+ * A conta vive em `_shared/scorecard.ts`, que e a MESMA usada por
+ * `auto-scorecard`. Antes havia duas copias e a mesma chamada recebia
+ * percentuais diferentes conforme a rota. Este export existe so para os testes
+ * de `score-call` continuarem chamando a conta pelo modulo da edge.
  */
 export function computeWeightedTotal(
   responses: Array<{ criterion_id: string; score: number }>,
   criteria: Array<{ id: string; max_score: number; weight: number }>,
 ): { total: number; max: number } {
-  const byId = new Map(criteria.map((c) => [c.id, c]));
-  let total = 0;
-  for (const r of responses) {
-    const crit = byId.get(r.criterion_id);
-    if (!crit) continue;
-    const clamped = Math.max(0, Math.min(Number(crit.max_score), Number(r.score) || 0)); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-    total += clamped * Number(crit.weight); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
-  }
-  const max = criteria.reduce((s, c) => s + Number(c.max_score) * Number(c.weight), 0); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
+  const { total, max } = computeScore(criteria, responses);
   return { total, max };
 }

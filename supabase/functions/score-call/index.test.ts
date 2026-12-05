@@ -37,7 +37,15 @@ Deno.test("computeWeightedTotal — critério desconhecido é ignorado", () => {
   assertEquals(total, 0);
 });
 
-Deno.test("computeWeightedTotal — denominador permanece max_score ponderado", () => {
-  const { max } = computeWeightedTotal([], criteria);
-  assertEquals(max, 25);
+// Etapa 107: o denominador passou a ser o maximo dos criterios EFETIVAMENTE
+// pontuados (`_shared/scorecard.ts`). Antes `score-call` dividia pelo maximo de
+// TODOS os criterios do template e `auto-scorecard` so pelos pontuados: a mesma
+// chamada recebia percentuais diferentes conforme a rota, e um criterio que o
+// avaliador nao pode julgar baixava injustamente a nota do agente.
+Deno.test("computeWeightedTotal — denominador e o maximo dos criterios pontuados", () => {
+  const { max } = computeWeightedTotal([{ criterion_id: "a", score: 10 }], criteria);
+  assertEquals(max, 20); // 10*2, so o criterio respondido
+  const vazio = computeWeightedTotal([], criteria);
+  assertEquals(vazio.max, 0);
+  assertEquals(vazio.total, 0);
 });
