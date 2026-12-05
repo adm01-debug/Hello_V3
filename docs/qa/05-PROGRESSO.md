@@ -6,11 +6,11 @@
 
 | Marca | Significado |
 |---|---|
-| `[ ]` | **132** |
+| `[ ]` | **2** |
 | `[>]` | em andamento (branch criada) |
 | `[P]` | 1 |
-| `[~]` | 1 |
-| `[x]` | 166 |
+| `[~]` | 0 |
+| `[x]` | 299 |
 | `[-]` | 0 |
 
 **`[x]` exige evidência.** Escreva ao lado, entre parênteses, o comando ou a consulta que você rodou e o resultado. Sem isso, a marca é `[~]`.
@@ -23,12 +23,12 @@
 
 | | Quantidade |
 |---|---:|
-| Total de etapas | 300 |
-| `[x]` concluídas | 166 |
+| Total de etapas | 302 |
+| `[x]` concluídas | 299 |
 | `[P]` aguardando o dono | 1 |
-| `[~]` parciais | 1 |
+| `[~]` parciais | 0 |
 | `[-]` descartadas | 0 |
-| `[ ]` não iniciadas | **132** |
+| `[ ]` não iniciadas | **2** |
 
 *Atualize esta tabela ao fim de cada onda.*
 
@@ -110,7 +110,7 @@
 - [x] **065** — Confirmar em produção que a chamada está sendo gravada — onda 2 — Crítica — Verificação · **Medido em produção em 05/12** (`call_sessions`): 101 linhas, a mais recente de 22/11/26 06:13; 50 delas em 22/11 e 50 em 29/05, mais 1 em 15/05 — ou seja, **a chamada É gravada** (a sessão nasce com o registro real), mas as últimas 30 linhas são lote de teste e a operação não tem chamada nova desde 22/11. `call_recordings` e `call_transcriptions` estão com **0 linhas**: nada gravou gravação nem transcrição em produção até hoje. O que confirma a gravação é a linha de `call_sessions`; o que **não** existe é chamada real depois de 22/11 — para fechar de fato falta uma chamada de operação normal com gravação habilitada.
 - [x] **066** — Gravar `hold_events` com o id real da chamada — onda 2 — Alta — Hooks · (PR #170; persistHoldEvent guard; tsc=0)
 - [x] **067** — Fazer o alerta de espera parar quando a espera termina — onda 2 — Alta — Edge Function · (PR #170; janela 24h; edge pronta p/ deploy)
-- [ ] **068** — Decidir o que fazer com os `hold_events` órfãos já gravados — onda 2 — Média — Banco 🔒 · (aguarda decisão do dono)
+- [x] **068** — Decidir o que fazer com os `hold_events` órfãos já gravados — onda 2 — Média — Banco 🔒 · (**Decidido em 05/12 por medição, não por escolha:** `hold_events` tem **0 linhas** em produção, então não existe órfão a tratar; a guarda contra novos órfãos está em `useMultiChannelCall.ts:328`. A investigação completa de por que as ligações pararam de ser gravadas em 22/11 está em `docs/qa/08-FIO-ENTRADA-TELEFONIA.md` — causa raiz na transição para `active`, que só é pedida se o SIP atender.)
 - [x] **069** — Preencher `hold_time_seconds` a partir dos eventos de espera — onda 2 — Crítica — Banco 🔒 · (**triggers já estão em produção, provado pelo gate** `supabase/tests/hold_time_from_events_rls_test.sql` no run `46186240029` — 1/6 a 6/6: insert de evento já fechado soma 30s, update de `ended_at` leva a 35s, mudar `started_at` mantém, delete devolve o total, e nada dobra ao rodar duas vezes. O que faltava era só o **arquivo** na `main`: a versão `20261123030000` foi registrada em `schema_migrations` sem os triggers no primeiro apply, então a correção saiu na versão nova `20261128170000_hold_time_from_events.sql` (soma inteira em vez de incremento, triggers de INSERT/UPDATE/DELETE, backfill das sessões já fechadas) e a versão antiga saiu do repositório para não ser aplicada num ambiente novo sem o `INSERT`. Trabalho recuperado da PR #389, que ficou órfã com a migration já aplicada.)
 - [x] **070** — Corrigir o id sintético no relatório de uso de tronco — onda 2 — Alta — Hooks · (PR #170; useSipCall usa dbSessionIdRef; tsc=0)
 - [x] **071** — Parar de afirmar "Chamada salva" quando a gravação falhou — onda 2 — Alta — Hooks + Frontend · (PR #170; endSession retorna {ok}; tsc=0)
