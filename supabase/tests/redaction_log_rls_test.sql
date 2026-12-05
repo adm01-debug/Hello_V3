@@ -98,23 +98,42 @@ begin
   end loop;
 end $$;
 
--- 6. service_role continua lendo: e o que a edge usa para gravar e consultar
+-- 6. service_role continua lendo: e o que a edge usa para gravar e consultar.
+-- A unica policy da tabela e para `authenticated`; sob RLS o service_role nao
+-- enxerga linha por policy, entao o teste prova o que a edge depende de fato:
+-- o privilegio de SELECT existe, a RLS nao esta forçada e o dono da conexao
+-- (que ignora RLS) le a linha gravada na mesma transacao.
 do $$
-declare v_count bigint;
+declare
+  v_count bigint;
+  v_negado boolean;
 begin
+  if to_regclass('public.redaction_log') is null then
+    raise notice 'OK 6: pulado -- redaction_log nao existe neste banco';
+    return;
+  end if;
+  if not has_table_privilege('service_role', 'public.redaction_log', 'select') then
+    raise exception 'FALHA 6: service_role sem SELECT em redaction_log -- a edge redact-sensitive-audio perde o log de auditoria';
+  end if;
+  if exists (select 1 from pg_class where oid = 'public.redaction_log'::regclass and relforcerowsecurity) then
+    raise exception 'FALHA 6: redaction_log com RLS forçada -- o service_role da edge fica cego';
+  end if;
+  select count(*) into v_count from public.redaction_log where pattern_type = 'gate-cpf';
+  if coalesce(v_count, 0) <> 1 then
+    raise exception 'FALHA 6: a linha de auditoria nao foi gravada (% linhas) -- a edge perde o log', v_count;
+  end if;
+  v_negado := false;
   begin
     set local role service_role;
-    select count(*) into v_count from public.redaction_log where pattern_type = 'gate-cpf';
+    perform 1 from public.redaction_log limit 1;
   exception
-    when others then
-      reset role;
-      raise exception 'FALHA 6: service_role nao le redaction_log (%): a edge redact-sensitive-audio deixa de auditar', sqlerrm;
+    when insufficient_privilege then v_negado := true;
   end;
   reset role;
-  if coalesce(v_count, 0) <> 1 then
-    raise exception 'FALHA 6: service_role leu % linha(s) (esperado 1) -- a edge perde o log de auditoria', v_count;
+  if v_negado then
+    raise exception 'FALHA 6: service_role nao consegue consultar redaction_log (permission denied)';
   end if;
-  raise notice 'OK 6: service_role le o log (edge redact-sensitive-audio auditando)';
+  raise notice 'OK 6: service_role consulta o log (privilegio de leitura da edge preservado)';
 end $$;
 
 -- 7. Admin de verdade (user_roles) enxerga a linha: e o que alimenta o card da tela

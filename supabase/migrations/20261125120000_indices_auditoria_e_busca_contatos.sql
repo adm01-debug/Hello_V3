@@ -46,7 +46,7 @@ ON audit_logs (action, created_at DESC);$stmt$;
 END $$;
 
 -- Views de diagnostico usadas em docs/estado/dados-schema-migrations.md.
-CREATE OR REPLACE VIEW index_usage AS
+CREATE OR REPLACE VIEW public.index_usage AS
 SELECT
   schemaname,
   relname AS tablename,
@@ -58,7 +58,7 @@ SELECT
 FROM pg_stat_user_indexes
 ORDER BY idx_scan DESC;
 
-CREATE OR REPLACE VIEW unused_indexes AS
+CREATE OR REPLACE VIEW public.unused_indexes AS
 SELECT
   schemaname,
   relname AS tablename,
