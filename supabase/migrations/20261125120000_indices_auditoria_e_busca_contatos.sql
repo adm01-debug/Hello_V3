@@ -80,9 +80,21 @@ ORDER BY pg_relation_size(indexrelid) DESC;
 -- arquivo inteiro num banco novo. A ordem correta e depois da criacao.
 -- Nenhuma e usada por src/ ou supabase/functions/; seguem para service_role.
 -- ---------------------------------------------------------------------------
+-- migration_status nasce em 20250101000000_versioning.sql; em banco novo esse arquivo
+-- pode ter abortado antes, entao o ALTER so roda se a view existir.
 ALTER VIEW public.index_usage SET (security_invoker = true);
 ALTER VIEW public.unused_indexes SET (security_invoker = true);
-ALTER VIEW public.migration_status SET (security_invoker = true);
+DO $$
+BEGIN
+  IF to_regclass('public.migration_status') IS NOT NULL THEN
+    ALTER VIEW public.migration_status SET (security_invoker = true);
+  END IF;
+END $$;
 REVOKE ALL ON public.index_usage FROM anon, authenticated;
 REVOKE ALL ON public.unused_indexes FROM anon, authenticated;
-REVOKE ALL ON public.migration_status FROM anon, authenticated;
+DO $$
+BEGIN
+  IF to_regclass('public.migration_status') IS NOT NULL THEN
+    REVOKE ALL ON public.migration_status FROM anon, authenticated;
+  END IF;
+END $$;

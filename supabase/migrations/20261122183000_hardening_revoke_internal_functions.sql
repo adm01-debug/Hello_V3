@@ -665,7 +665,16 @@ CREATE POLICY "Authenticated can insert versions" ON public.entity_versions
 --    e para que um GRANT futuro não as exponha por acidente.
 --    Nenhuma referência em src/ ou supabase/functions/ (verificado).
 -- ---------------------------------------------------------------------------
-REVOKE ALL ON public.schema_migrations FROM anon, authenticated;
-REVOKE ALL ON public.migration_rollbacks FROM anon, authenticated;
-GRANT SELECT ON public.schema_migrations TO service_role;
-GRANT SELECT ON public.migration_rollbacks TO service_role;
+-- schema_migrations/migration_rollbacks nascem em 20250101000000_versioning.sql; em
+-- banco cujo bootstrap abortou antes dele, o REVOKE direto derrubaria o arquivo.
+DO $$
+BEGIN
+  IF to_regclass('public.schema_migrations') IS NOT NULL THEN
+    REVOKE ALL ON public.schema_migrations FROM anon, authenticated;
+    GRANT SELECT ON public.schema_migrations TO service_role;
+  END IF;
+  IF to_regclass('public.migration_rollbacks') IS NOT NULL THEN
+    REVOKE ALL ON public.migration_rollbacks FROM anon, authenticated;
+    GRANT SELECT ON public.migration_rollbacks TO service_role;
+  END IF;
+END $$;

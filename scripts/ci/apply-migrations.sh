@@ -27,6 +27,15 @@ PSQL=(psql -w)
 # Mensagens em ingles: o relatorio e lido por regex e por humano; mistura de idioma
 # por causa do locale do container quebra a extracao do motivo.
 export PGCLIENTENCODING=UTF8 LC_MESSAGES=C LANG=C
+# No Supabase as extensoes vivem em `extensions` (e o search_path de quem roda as
+# migrations passa por ela). Sem isso, `gin_trgm_ops`, `gen_random_bytes` e
+# `uuid_generate_v4()` nao sao encontrados e a migration falha por motivo que nao
+# e do repositorio.
+# Nao usar PGOPTIONS -c search_path aqui: ele sobrescreve o search_path da role e
+# na imagem oficial isso derruba `set role`, `create schema` e o schema `auth`.
+# O caminho de fallback abaixo (role sem `extensions`) usa PGOPTIONS proprio.
+BASE_PGOPTIONS="${PGOPTIONS:-}"
+PGOPTIONS_ROLE="${PGOPTIONS:-}"
 
 # A imagem oficial supabase/postgres tem supabase_admin como superusuario; o
 # postgres comum nao pode criar objetos em auth/storage/vault/cron. Se a URL nao
@@ -42,6 +51,12 @@ if [[ -z "${DATABASE_URL_USUARIO:-}" ]]; then
       DATABASE_URL="$tentativa"; DATABASE_URL_USUARIO="$u"; break
     fi
   done
+fi
+export PGOPTIONS="$PGOPTIONS_ROLE"
+# A role da imagem oficial ja resolve `extensions` no search_path; forcar por
+# PGOPTIONS so e necessario no Postgres puro.
+if [[ "$DATABASE_URL_USUARIO" == "postgres" ]]; then
+  export PGOPTIONS="$BASE_PGOPTIONS -c search_path=extensions,public"
 fi
 if [[ -z "${DATABASE_URL_USUARIO:-}" ]]; then
   echo "ERRO: nao consegui conectar em $DATABASE_URL" >&2
@@ -71,19 +86,6 @@ shim() {
 }
 
 bootstrap() {
-  shim extensoes <<'SQL'
-    create extension if not exists pgcrypto;
-    create extension if not exists "uuid-ossp";
-    create extension if not exists pg_trgm;
-    create extension if not exists btree_gin;
-    create extension if not exists unaccent;
-    create extension if not exists citext;
-    create extension if not exists pg_stat_statements;
-    create extension if not exists pg_cron schema cron;
-    create extension if not exists pg_net;
-    create extension if not exists vector;
-SQL
-
   shim roles <<'SQL'
     do $$
     declare r text;
@@ -98,6 +100,32 @@ SQL
     end $$;
 SQL
 
+  # A imagem oficial ja cria supabase_admin como superusuario; aqui o harness
+  # promove o proprio usuario para que `delete from pg_constraint` (etapa
+  # 20261204260000) e `revoke ... cascade` funcionem como em producao.
+  shim superuser <<'SQL'
+    do $$
+    begin
+      if not (select rolsuper from pg_roles where rolname = current_user) then
+        execute format('alter role %I superuser', current_user);
+      end if;
+    end $$;
+SQL
+
+  # O CHECK de compliance_rules.rule_type nasce em 20261204220000 (etapa 139), que
+  # roda depois do seed de 20260417110551 ('promise', 'forbidden_word',
+  # 'sensitive_data'). No banco de producao a constraint nao existia nessa altura;
+  # aqui ela ja esta aplicada, entao o seed roda com a checagem suspensa e a etapa
+  # 139 normaliza os valores logo depois.
+  shim compliance_seed <<'SQL'
+    do $$
+    begin
+      if to_regclass('public.compliance_rules') is not null then
+        alter table public.compliance_rules drop constraint if exists compliance_rules_rule_type_check;
+      end if;
+    end $$;
+SQL
+
   shim schemas <<'SQL'
     create schema if not exists auth;
     create schema if not exists storage;
@@ -108,6 +136,30 @@ SQL
     create schema if not exists supabase_migrations;
     create schema if not exists supabase_functions;
     create schema if not exists vault;
+SQL
+
+  # Depois dos schemas: no Supabase as extensoes vivem em `extensions`, e e por la
+  # que o search_path das migrations as encontra.
+  # Ordem importa: no Supabase o pg_net e do usuario `supabase_admin` com schema
+  # `net`. A imagem oficial ja o instala assim; tentar `create extension pg_net`
+  # antes (linha `schema net is not a member of extension`) derruba o shim inteiro
+  # e nenhuma extensao e criada. Por isso as que vivem em `extensions` vem antes.
+  shim extensoes <<'SQL'
+    create extension if not exists pgcrypto schema extensions;
+    create extension if not exists "uuid-ossp" schema extensions;
+    create extension if not exists pg_trgm schema extensions;
+    create extension if not exists btree_gin;
+    create extension if not exists unaccent;
+    create extension if not exists citext;
+    create extension if not exists pg_stat_statements schema extensions;
+    create extension if not exists pg_cron schema cron;
+    create extension if not exists vector;
+SQL
+  # pg_net: nesta imagem o `pg_net--0.19.5.sql` ja traz `create schema net`, logo
+  # `create extension pg_net schema net` aborta com "schema net is not a member of
+  # extension". Instala-se sem a clausula de schema.
+  shim pg_net_ext <<'SQL'
+    create extension if not exists pg_net;
 SQL
 
   shim auth_users <<'SQL'
@@ -177,8 +229,10 @@ SQL
   # A imagem oficial do Supabase ja traz storage.* do supabase_storage_admin.
   # Se a versao instalada nao tiver as colunas que as migrations usam (public,
   # file_size_limit, allowed_mime_types), recria a tabela vazia na nossa versao.
+  # Sem trocar de role: na imagem oficial `postgres` nao tem CREATE em `storage`,
+  # e um `set role` que falha derruba o shim inteiro. Quem executa estas
+  # migrations e o dono do schema (supabase_admin na imagem).
   shim storage_pre <<'SQL'
-    set role postgres;
     do $$
     declare faltam text;
     begin
@@ -188,17 +242,12 @@ SQL
                           where table_schema = 'storage' and table_name = 'buckets'
                             and column_name = c);
       if faltam is not null then
-        -- Na imagem oficial as tabelas sao do supabase_storage_admin: so o dono
-        -- (ou um SET ROLE nele) pode dropar.
-        set local role supabase_storage_admin;
-        drop table if exists storage.objects;
-        drop table if exists storage.prefixes;
-        drop table if exists storage.buckets;
-        reset role;
+        execute 'drop table if exists storage.objects';
+        execute 'drop table if exists storage.prefixes';
+        execute 'drop table if exists storage.buckets';
         raise notice 'storage.buckets recriada (colunas ausentes: %)', faltam;
       end if;
     end $$;
-    reset role;
 SQL
 
   shim storage <<'SQL'
@@ -226,6 +275,14 @@ SQL
     alter table storage.buckets enable row level security;
     alter table storage.objects enable row level security;
     grant usage on schema storage to anon, authenticated, service_role;
+
+    -- No Supabase este helper vem da API de Storage; aqui o Storage nao existe
+    -- e as policies de bucket dependem dele.
+    create or replace function storage.foldername(p_name text) returns text[]
+      language sql immutable as $fn$
+        select (string_to_array(p_name, '/'))[1:array_length(string_to_array(p_name, '/'), 1) - 1]
+      $fn$;
+    grant execute on function storage.foldername(text) to anon, authenticated, service_role;
 SQL
 
   shim vault <<'SQL'

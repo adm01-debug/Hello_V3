@@ -41,7 +41,8 @@ BEGIN
            AND resource_type <> ALL (v_validos);
     END IF;
 
-    DELETE FROM pg_constraint WHERE conname = 'audit_logs_resource_type_check';
+    DELETE FROM pg_constraint WHERE conname = 'audit_logs_resource_type_check'
+      AND conrelid = 'public.audit_logs'::regclass;
 
     BEGIN
         ALTER TABLE public.audit_logs

@@ -14,7 +14,16 @@
 -- acontece sempre.
 
 CREATE EXTENSION IF NOT EXISTS dblink;
-CREATE EXTENSION IF NOT EXISTS supabase_vault;
+-- supabase_vault ja vem instalada na imagem oficial (schema `vault`); o
+-- `create extension` cego abortaria o arquivo inteiro com "relation secrets
+-- already exists" e o provisionamento do role nunca rodaria. Por catalogo: nem
+-- todo papel consegue ler `pg_extension`, e o if falharia por permissao.
+DO $$
+BEGIN
+  IF to_regclass('vault.secrets') IS NULL THEN
+    EXECUTE 'create extension supabase_vault';
+  END IF;
+END $$;
 
 DO $provision$
 DECLARE
