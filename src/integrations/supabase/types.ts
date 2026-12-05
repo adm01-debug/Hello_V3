@@ -5407,6 +5407,7 @@ export type Database = {
           enabled: boolean
           id: string
           service_level_critical: number
+          service_level_threshold_seconds: number
           service_level_warning: number
           updated_at: string
         }
@@ -5420,6 +5421,7 @@ export type Database = {
           enabled?: boolean
           id?: string
           service_level_critical?: number
+          service_level_threshold_seconds?: number
           service_level_warning?: number
           updated_at?: string
         }
@@ -5433,6 +5435,7 @@ export type Database = {
           enabled?: boolean
           id?: string
           service_level_critical?: number
+          service_level_threshold_seconds?: number
           service_level_warning?: number
           updated_at?: string
         }
@@ -7624,7 +7627,6 @@ export type Database = {
           notes: string | null
           priority: number
           provider: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted: string
           sip_realm: string | null
           sip_server: string
           sip_username: string
@@ -7649,7 +7651,6 @@ export type Database = {
           notes?: string | null
           priority?: number
           provider?: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted: string
           sip_realm?: string | null
           sip_server: string
           sip_username: string
@@ -7674,7 +7675,6 @@ export type Database = {
           notes?: string | null
           priority?: number
           provider?: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted?: string
           sip_realm?: string | null
           sip_server?: string
           sip_username?: string
@@ -7862,6 +7862,10 @@ export type Database = {
       }
     }
     Functions: {
+      contact_insights_metrics: {
+        Args: { p_days?: number }
+        Returns: Json
+      }
       status_trunk_daily: {
         Args: { p_days?: number }
         Returns: { dia: string; ok: number; total: number }[]

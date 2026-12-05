@@ -5,10 +5,10 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { VoipTrunksManageBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 
-// Etapa 020: a senha do tronco vai para o Vault (ver _shared/sip-secret.ts), não mais
-// para a coluna XOR. `sip_password_encrypted` só é escrito se o Vault não estiver
-// disponível, para não perder a senha digitada pelo admin.
-import { gravarNoVault, xorCifrar } from "../_shared/sip-secret.ts";
+// Etapa 020: a senha do tronco vai para o Vault (ver _shared/sip-secret.ts). Etapa 022:
+// o XOR saiu de vez — sem Vault nao ha gravacao, porque uma cifra com chave conhecida
+// (o prefixo do JWT e texto fixo) nao protege nada e quebra na rotacao da chave.
+import { gravarNoVault } from "../_shared/sip-secret.ts";
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -67,8 +67,10 @@ serve(async (req) => {
         await gravarNoVault(admin, trunkId, senha);
         return {};
       } catch (err) {
-        console.error('voip-trunks-manage: Vault indisponivel, caindo no formato legado', err);
-        return { sip_password_encrypted: xorCifrar(senha) };
+        // Etapa 022: sem fallback para XOR. Gravar numa cifra quebrada e pior que
+        // recusar — o admin tenta de novo e a senha nunca fica em texto fraco.
+        console.error('voip-trunks-manage: falha ao gravar a senha no Vault', err);
+        throw new Error('Nao foi possivel gravar a senha do tronco no cofre (Vault). Tente novamente.');
       }
     };
 
