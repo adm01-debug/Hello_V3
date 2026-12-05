@@ -11,8 +11,6 @@ export interface EngagementPattern {
   contact_id: string;
   best_hour: number | null;
   best_day_of_week: number | null;
-  /** Fuso em que `best_hour` foi calculado (etapa 116). */
-  timezone?: string | null;
   answer_rate: number;
   total_attempts: number;
   total_answered: number;
@@ -20,6 +18,8 @@ export interface EngagementPattern {
   last_attempt_at: string | null;
   last_answered_at: string | null;
   computed_at: string;
+  /** Fuso usado no calculo (etapa 116). Ausente = linha antiga, calculada em UTC. */
+  timezone?: string | null;
 }
 
 export function useBestTimeToContact(contactId?: string) {

@@ -45,14 +45,14 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `check-calling-hours` | Edge function ausente: existiam apenas os testes. Sem ela o discador nao tinha | autenticado | — | sim | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 51 |
 | `check-contact-alerts` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 100 |
 | `check-dnc` | Edge function ausente: existiam apenas os testes. As regras de negocio | autenticado | — | sim | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 49 |
-| `check-goals` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 291 |
+| `check-goals` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 300 |
 | `check-hold-alerts` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 127 |
-| `check-queue-metrics` | — | autenticado | sim | — | — | src 1 / mig 1 / edge 0 / e2e 0 | `QUEUE_METRICS_CRON_TOKEN` | 248 |
+| `check-queue-metrics` | — | autenticado | sim | — | — | src 1 / mig 1 / edge 0 / e2e 0 | `QUEUE_METRICS_CRON_TOKEN` | 254 |
 | `cleanup-lock-conflicts` | — | header-only | sim | — | — | src 0 / mig 1 / edge 0 / e2e 0 | `CLEANUP_CRON_TOKEN` | 103 |
 | `cleanup-recordings` | Retencao das gravacoes de chamada (item C2 de docs/audits/pendencias-2026-07.md). | header-only | sim | — | — | src 0 / mig 1 / edge 0 / e2e 0 | `RECORDINGS_CRON_TOKEN` | 115 |
 | `compute-account-health` | Compute account health score 0-100 from deterministic signals | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 178 |
 | `compute-adherence` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 96 |
-| `compute-best-time` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 162 |
+| `compute-best-time` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 1 / e2e 0 | — | 139 |
 | `compute-deal-health` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 115 |
 | `data-lake-flush` | edge-public-ok — invocado por cron (`pg_cron` com service_role) ou admin autenticado. | header-only | sim | sim | — | src 0 / mig 3 / edge 1 / e2e 0 | `DATA_LAKE_CRON_TOKEN` | 187 |
 | `database-backup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 101 |
@@ -63,7 +63,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `elevenlabs-conversation-token` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_AGENT_ID`, `ELEVENLABS_API_KEY` | 94 |
 | `email-inbound` | — | publico | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | `WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE` | 249 |
 | `embed-kb-article` | — | publico | sim | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 120 |
-| `enforce-sla` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 1 / e2e 0 | — | 209 |
+| `enforce-sla` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 209 |
 | `enroll-voice` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 108 |
 | `export-data-lake` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 86 |
 | `extract-crm-fields` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 175 |

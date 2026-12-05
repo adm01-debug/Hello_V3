@@ -9,6 +9,7 @@ import { usePageVisibility } from '@/hooks/usePageVisibility';
 import { safeFormatDate } from "@/lib/safe-date";
 import { mensagemDeErro } from '@/lib/error-message';
 import { estaDisponivel, estaOcupado, normalizarStatus } from '@/lib/agentStatus';
+import { serviceLevel as calcularServiceLevel, DEFAULT_SERVICE_LEVEL_THRESHOLD as LIMIAR_PADRAO_SEGUNDOS } from '@/lib/metrics/queue';
 
 // Estados em que a chamada está em curso. Já era o vocabulário usado no índice
 // parcial idx_call_sessions_status (20260326203635) e no useBlfBoard.
@@ -145,6 +146,12 @@ export function useQueueMetrics() {
       const { data: agents, error: agentsError } = await supabase.from('agents').select('status');
       const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
       const { data: recentCalls, error: recentCallsError } = await supabase.from('call_sessions').select('duration_seconds, hold_time_seconds, status').gte('created_at', oneHourAgo);
+      // Etapa 103: o limiar do nivel de servico deixou de ser o 20 s escrito aqui
+      // e passou a vir de queue_metrics_settings — a mesma fonte do painel do
+      // supervisor e das duas edges de alerta. Falha de leitura cai no padrao.
+      const { data: settingsRow } = await supabase.from('queue_metrics_settings')
+        .select('service_level_threshold_seconds').limit(1).maybeSingle();
+      const limiarSegundos = settingsRow?.service_level_threshold_seconds ?? LIMIAR_PADRAO_SEGUNDOS;
 
       // Falha de leitura devolve data null. Com o `|| 0` antigo o painel
       // anunciava "0 chamadas, 0 agentes" — indistinguivel de um dia calmo.
@@ -179,8 +186,13 @@ export function useQueueMetrics() {
       const abandonedCalls = recentCalls?.filter(c => c.status === 'abandoned' || c.status === 'missed').length || 0;
       const totalCalls = completedCalls.length + abandonedCalls;
       const abandonmentRate = totalCalls > 0 ? (abandonedCalls / totalCalls) * 100 : 0;
-      const answeredQuickly = completedCalls.filter(c => (c.hold_time_seconds || 0) < 20).length;
-      const serviceLevel = completedCalls.length > 0 ? (answeredQuickly / completedCalls.length) * 100 : 100;
+      // Etapa 103: uma formula so (serviceLevel da etapa 102), com denominador
+      // que inclui abandonadas. Antes dividia so pelas atendidas, e abandono
+      // nunca penalizava o indicador.
+      const serviceLevel = calcularServiceLevel(
+        (recentCalls ?? []) as Array<{ hold_time_seconds: number | null; status: string | null }>,
+        limiarSegundos,
+      ) ?? 0;
 
       const newMetrics = {
         activeCalls: active, waitingCalls: waiting,
