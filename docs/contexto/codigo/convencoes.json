@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (412)",
+   "co-localizado (__tests__) (413)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)",
    "fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)",
    "fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)",
    "feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)",
-   "chore(docs): regenera o catalogo de edge functions (#588)",
-   "feat: guard da fila de migrations no CI (etapa 289) (#531)"
+   "chore(docs): regenera o catalogo de edge functions (#588)"
   ]
  },
  "pr_template": null,

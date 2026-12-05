@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `967a4fd8e6` · branch `main` · 2026-12-05 00:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e3d37ee0d` · branch `main` · 2026-12-05 00:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -285,6 +285,7 @@
 | `CircuitState` (TS) | CLOSED \| OPEN \| HALF_OPEN |  | `supabase/functions/_shared/resilience.ts` |
 | `HmacResult` (TS) | valid \| invalid \| missing \| not_configured |  | `supabase/functions/_shared/webhook-signature.ts` |
 | `TalkRatioStatus` (TS) | agent_low \| agent_high \| optimal \| insufficient_data |  | `supabase/functions/analyze-talk-ratio/index.ts` |
+| `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed" |  | `supabase/functions/enforce-sla/index.ts` |
 | `BudgetStatus` (TS) | healthy \| warning \| exhausted \| unknown |  | `supabase/functions/health-check/slo-budget.ts` |
 | `GeoMode` (TS) | allowlist \| blocklist |  | `supabase/functions/validate-geo/decide.ts` |
 | `GeoVerdict` (TS) | allowed \| blocked \| not_configured \| unknown_country \| invalid_mode |  | `supabase/functions/validate-geo/decide.ts` |

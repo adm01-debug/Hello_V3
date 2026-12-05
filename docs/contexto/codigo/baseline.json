@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "967a4fd8e670b9785aa979068fed9a505b16813e",
+  "commit": "0e3d37ee0d9cfb97830b12501343798c15661e6b",
   "branch": "main",
-  "data_commit": "2026-12-04T21:09:19-03:00",
+  "data_commit": "2026-12-04T21:38:02-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0e3d37e",
+    "data": "2026-12-04",
+    "assunto": "fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)"
+   },
    {
     "sha": "967a4fd",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "f550c2d",
     "data": "2026-12-04",
     "assunto": "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)"
-   },
-   {
-    "sha": "bec7fa4",
-    "data": "2026-12-04",
-    "assunto": "fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)"
    }
   ],
-  "arquivos_mudados_7d": 552,
+  "arquivos_mudados_7d": 557,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 287
+    "mudancas": 288
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/executive",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/contacts",
@@ -238,6 +238,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/edge-functions/README.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 8
    },
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "deno.lock",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/edge-functions/README.md",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1932,
-  "arquivos_codigo": 1406,
-  "linhas_codigo": 187121,
+  "arquivos_total": 1933,
+  "arquivos_codigo": 1407,
+  "linhas_codigo": 187205,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 173,
   "migrations": 300,
   "cron_jobs": 17,
-  "testes": 494,
+  "testes": 495,
   "workflows": 6,
   "scripts": 39,
   "docs_md": 130
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 396,
-   "linhas": 46865
+   "linhas": 46867
   },
   "src/contexts": {
    "arquivos": 5,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 359,
-   "linhas": 46145
+   "arquivos": 360,
+   "linhas": 46205
   },
   "src/integrations": {
    "arquivos": 4,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 237,
-   "linhas": 25911
+   "linhas": 25933
   },
   "tailwind.config.ts": {
    "arquivos": 1,

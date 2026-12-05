@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "967a4fd8e670b9785aa979068fed9a505b16813e",
+  "sha": "0e3d37ee0d9cfb97830b12501343798c15661e6b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-05 00:13 UTC",
-  "files_total": 1979,
-  "code_files": 1765,
-  "code_lines": 216524
+  "generated_at": "2026-12-05 00:38 UTC",
+  "files_total": 1980,
+  "code_files": 1766,
+  "code_lines": 216608
  },
  "version": "1.3.2",
- "facts_hash": "f01604959ee99f41",
+ "facts_hash": "248aa0b71b31ae7a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 697,
-   ".ts": 671,
+   ".ts": 672,
    ".sql": 358,
    ".mjs": 32,
    ".py": 5,
@@ -34842,7 +34842,7 @@
   {
    "module": "src/components",
    "files": 396,
-   "lines": 46865,
+   "lines": 46867,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35102,8 +35102,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 359,
-   "lines": 46145,
+   "files": 360,
+   "lines": 46205,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35287,7 +35287,8 @@
    "docs": [
     "usePageVisibility.ts: usePageVisibility — retorna `true` quando a aba está visível. Fonte: Page Visibility API (document.visibilityState). Uso típico: const isVisible = usePageVisibility(); useEffect(() => { if (!isVisible) return; // subscribe... }, [isVisible]); SSR-safe: assume visível quando `document` não existe.",
     "useVoicePreferences.ts: Preferências do assistente de voz sincronizadas com o perfil do usuário. Estratégia local-first: o estado local responde imediatamente e a persistência remota (`public.user_profiles`) acontece em segundo plano. O histórico de comandos é fundido entre estação local e perfil, para que um agente veja s …",
-    "useFinancialImpact.property.test.ts: Property-based tests para os helpers puros do módulo Financial Impact. Invariantes cobertos: linearidade de summarize, aditividade parcial, coerência de ROI/CAC/lucro e propriedades de `pct` (identidade, simetria de sinal, robustez a previous=0, monotonicidade)."
+    "useFinancialImpact.property.test.ts: Property-based tests para os helpers puros do módulo Financial Impact. Invariantes cobertos: linearidade de summarize, aditividade parcial, coerência de ROI/CAC/lucro e propriedades de `pct` (identidade, simetria de sinal, robustez a previous=0, monotonicidade).",
+    "useSLA.compliance.test.ts: Etapa 112 (A-039): adiar ou fechar a conversa atrasada nao pode \"subir\" a conformidade. A conta passa a considerar so o que tinha prazo e ja venceu."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -35834,7 +35835,7 @@
   {
    "module": "supabase/functions",
    "files": 237,
-   "lines": 25911,
+   "lines": 25933,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -41998,6 +41999,11 @@
     "values": "agent_low | agent_high | optimal | insufficient_data"
    },
    {
+    "file": "supabase/functions/enforce-sla/index.ts",
+    "name": "STATUS_AVALIADOS",
+    "values": "\"open\", \"pending\", \"snoozed\", \"closed\""
+   },
+   {
     "file": "supabase/functions/health-check/slo-budget.ts",
     "name": "BudgetStatus",
     "values": "healthy | warning | exhausted | unknown"
@@ -44609,6 +44615,22 @@
    },
    {
     "file": "src/hooks/useSLA.ts",
+    "text": "apaga um prazo que ja passou, entao a conformidade tambem precisa ve-las."
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "text": "* A conversa ja passou do prazo de resolucao? (so quem venceu entra na conta) */"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "text": "subia sozinho. Agora entram apenas as conversas que ja tinham prazo e ja"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "text": "venceram: conversa dentro do prazo nao e cumprida nem violada ainda."
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
     "text": "* Classifica o prazo estourado de uma conversa marcada como sla_breached."
    },
    {
@@ -45133,7 +45155,23 @@
    },
    {
     "file": "supabase/functions/enforce-sla/index.ts",
+    "text": "fechada nao desfaz o prazo que ja passou."
+   },
+   {
+    "file": "supabase/functions/enforce-sla/index.ts",
     "text": "Sem configuração ativa, `business_hours_only` cai no prazo por tempo"
+   },
+   {
+    "file": "supabase/functions/enforce-sla/index.ts",
+    "text": "depois do prazo violou o SLA. Resolucao ATE o prazo nao viola."
+   },
+   {
+    "file": "supabase/functions/enforce-sla/index.ts",
+    "text": "* Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapa 112)."
+   },
+   {
+    "file": "supabase/functions/enforce-sla/index.ts",
+    "text": "Ficam de fora apenas as que ainda nao comecaram a contar para o atendente."
    },
    {
     "file": "supabase/functions/enforce-sla/index.ts",
@@ -57709,18 +57747,6 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
-    "field": "status",
-    "value": "resolved",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/enforce-sla/index.ts",
-    "field": "status",
-    "value": "open",
-    "kind": "filtra"
-   },
-   {
     "file": "supabase/functions/export-data-lake/index.ts",
     "field": "status",
     "value": "processing",
@@ -59665,6 +59691,10 @@
    {
     "file": "src/hooks/useCriticalAlertNotifications.ts",
     "line": "case 'urgent': playBeep(currentTime, frequency); playBeep(currentTime + beepDuration + gapDuration, frequency * 0.75); playBeep(currentTime + 2 * (beepDuration …"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "line": "// Sem nenhuma conversa vencida no periodo nao ha o que medir: 100% seria"
    },
    {
     "file": "src/lib/outbound-scoring.ts",
@@ -64723,6 +64753,22 @@
    {
     "file": "src/hooks/__tests__/useRoutingRules.coverage.test.tsx",
     "name": "delete error"
+   },
+   {
+    "file": "src/hooks/__tests__/useSLA.compliance.test.ts",
+    "name": "venceuPrazo (etapa 112)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSLA.compliance.test.ts",
+    "name": "prazo no passado venceu"
+   },
+   {
+    "file": "src/hooks/__tests__/useSLA.compliance.test.ts",
+    "name": "prazo no futuro nao venceu"
+   },
+   {
+    "file": "src/hooks/__tests__/useSLA.compliance.test.ts",
+    "name": "sem prazo e sem prazo aplicavel: nao entra na conta"
    },
    {
     "file": "src/hooks/__tests__/useSLA.coverage.test.tsx",
@@ -72843,6 +72889,10 @@
    {
     "file": "supabase/functions/enforce-sla/__tests__/index.test.ts",
     "name": "enforce-sla: idempotente — não recalcula se já tem due"
+   },
+   {
+    "file": "supabase/functions/enforce-sla/__tests__/index.test.ts",
+    "name": "enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)"
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/csv.test.ts",
@@ -84334,7 +84384,6 @@
       "escreve:supabase/functions/whatsapp-inbound/index.ts",
       "filtra:src/components/executive/CustomerSuccessCard.tsx",
       "filtra:supabase/functions/email-inbound/index.ts",
-      "filtra:supabase/functions/enforce-sla/index.ts",
       "filtra:supabase/functions/forecast-deals/index.ts",
       "filtra:supabase/functions/generate-coaching-track/index.ts",
       "filtra:supabase/functions/whatsapp-inbound/index.ts"
@@ -84523,7 +84572,6 @@
      ],
      "resolved": [
       "compara:src/pages/Inbox.tsx",
-      "compara:supabase/functions/enforce-sla/index.ts",
       "escreve:src/pages/Inbox.tsx"
      ],
      "disponivel": [
@@ -96287,7 +96335,7 @@
   },
   "src/components/executive/OmnichannelCard.tsx": {
    "path": "src/components/executive/OmnichannelCard.tsx",
-   "lines": 83,
+   "lines": 85,
    "exports": [
     "function OmnichannelCard"
    ],
@@ -104715,10 +104763,11 @@
   },
   "src/hooks/useSLA.ts": {
    "path": "src/hooks/useSLA.ts",
-   "lines": 268,
+   "lines": 292,
    "exports": [
     "interface SlaPolicy",
     "interface SlaComplianceRow",
+    "function venceuPrazo",
     "function useSlaPolicies",
     "function useSlaCompliance",
     "function useUpsertSlaPolicy",
@@ -104788,6 +104837,10 @@
     }
    ],
    "rule_comments": [
+    "apaga um prazo que ja passou, entao a conformidade tambem precisa ve-las.",
+    "* A conversa ja passou do prazo de resolucao? (so quem venceu entra na conta) */",
+    "subia sozinho. Agora entram apenas as conversas que ja tinham prazo e ja",
+    "venceram: conversa dentro do prazo nao e cumprida nem violada ainda.",
     "* Classifica o prazo estourado de uma conversa marcada como sla_breached.",
     "Marcada como violada mas sem prazo vencido calculável: mantém o rótulo genérico"
    ],
@@ -104802,6 +104855,9 @@
    "temporal": [
     "const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();",
     "const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();"
+   ],
+   "percents": [
+    "// Sem nenhuma conversa vencida no periodo nao ha o que medir: 100% seria"
    ],
    "side_effects": [
     "invoke("
@@ -109075,10 +109131,29 @@
     "delete error"
    ]
   },
+  "src/hooks/__tests__/useSLA.compliance.test.ts": {
+   "path": "src/hooks/__tests__/useSLA.compliance.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "rule_comments": [
+    "Etapa 112 (A-039): adiar ou fechar a conversa atrasada nao pode \"subir\" a",
+    "conformidade. A conta passa a considerar so o que tinha prazo e ja venceu."
+   ],
+   "doc": "Etapa 112 (A-039): adiar ou fechar a conversa atrasada nao pode \"subir\" a conformidade. A conta passa a considerar so o que tinha prazo e ja venceu.",
+   "tests": [
+    "venceuPrazo (etapa 112)",
+    "prazo no passado venceu",
+    "prazo no futuro nao venceu",
+    "sem prazo e sem prazo aplicavel: nao entra na conta"
+   ]
+  },
   "src/hooks/__tests__/useSLA.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useSLA.coverage.test.tsx",
-   "lines": 164,
+   "lines": 167,
    "is_test": true,
+   "rule_comments": [
+    "Etapa 112: o indicador so conta conversa que tinha prazo E ja venceu -- por isso"
+   ],
    "tests": [
     "useSLA",
     "useSlaPolicies loads policies",
@@ -121561,8 +121636,9 @@
   },
   "supabase/functions/enforce-sla/index.ts": {
    "path": "supabase/functions/enforce-sla/index.ts",
-   "lines": 209,
+   "lines": 223,
    "exports": [
+    "const STATUS_AVALIADOS",
     "function pickPolicy"
    ],
    "tables": [
@@ -121602,6 +121678,7 @@
      "first_response_at",
      "id",
      "priority",
+     "resolved_at",
      "sla_breached",
      "sla_first_response_due_at",
      "sla_resolution_due_at",
@@ -121631,32 +121708,32 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
+   "enums": [
+    {
+     "name": "STATUS_AVALIADOS",
+     "values": "\"open\", \"pending\", \"snoozed\", \"closed\""
+    }
+   ],
    "status_values": [
     {
      "field": "type",
      "value": "sla_breach",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "resolved",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "filtra"
     }
    ],
    "rule_comments": [
+    "fechada nao desfaz o prazo que ja passou.",
     "Sem configuração ativa, `business_hours_only` cai no prazo por tempo",
+    "depois do prazo violou o SLA. Resolucao ATE o prazo nao viola.",
+    "* Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapa 112).",
+    "Ficam de fora apenas as que ainda nao comecaram a contar para o atendente.",
     "entao a anon key publica nao pode ser suficiente para invoca-las."
    ],
    "uses_service_role": true
   },
   "supabase/functions/enforce-sla/__tests__/index.test.ts": {
    "path": "supabase/functions/enforce-sla/__tests__/index.test.ts",
-   "lines": 103,
+   "lines": 111,
    "is_test": true,
    "doc": "Testes unitários da edge function enforce-sla. Valida: matching de política (canal/prioridade exatos > 'all'), independente da ordem devolvida pelo banco.",
    "tests": [
@@ -121669,7 +121746,8 @@
     "enforce-sla: calcula due dates a partir de created_at",
     "enforce-sla: detecta breach de primeira resposta",
     "enforce-sla: não marca breach se já houve primeira resposta",
-    "enforce-sla: idempotente — não recalcula se já tem due"
+    "enforce-sla: idempotente — não recalcula se já tem due",
+    "enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)"
    ]
   },
   "supabase/functions/enroll-voice/index.ts": {
@@ -127903,10 +127981,26 @@
   }
  },
  "git": {
-  "sha": "967a4fd8e670b9785aa979068fed9a505b16813e",
+  "sha": "0e3d37ee0d9cfb97830b12501343798c15661e6b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0e3d37e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/executive/OmnichannelCard.tsx",
+     "src/hooks/__tests__/useSLA.compliance.test.ts",
+     "src/hooks/__tests__/useSLA.coverage.test.tsx",
+     "src/hooks/useSLA.ts",
+     "supabase/functions/enforce-sla/__tests__/index.test.ts",
+     "supabase/functions/enforce-sla/index.ts"
+    ]
+   },
    {
     "sha": "967a4fd",
     "date": "2026-12-04",
@@ -128399,15 +128493,6 @@
      "docs/qa/05-PROGRESSO.md",
      "docs/qa/06-PAGINAS-PUBLICAS.md"
     ]
-   },
-   {
-    "sha": "8cacd86",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(docs): remove etapas duplicadas e vazadas do 05-PROGRESSO e reabre a 280 (#521)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -128417,7 +128502,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    5
+    6
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -128484,11 +128569,11 @@
     2
    ],
    [
-    "supabase/functions/_shared/fuso-operacao.ts",
+    "src/components/executive/OmnichannelCard.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/fuso-operacao_test.ts",
+    "src/hooks/__tests__/useSLA.compliance.test.ts",
     1
    ]
   ]

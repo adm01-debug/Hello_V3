@@ -2367,7 +2367,7 @@
     "OmnichannelCard"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 85,
    "dominio": "components/executive",
    "hooks_locais": [
     "useConversations",

@@ -4154,7 +4154,7 @@
     "useSlaViolations",
     "useUpsertSlaPolicy"
    ],
-   "linhas": 268,
+   "linhas": 292,
    "dominio": "hooks",
    "tabelas": [
     "conversations",
@@ -4176,7 +4176,7 @@
     "src/pages/SLAPolicies.tsx",
     "src/pages/SlaViolations.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useSuccessPlans.ts",

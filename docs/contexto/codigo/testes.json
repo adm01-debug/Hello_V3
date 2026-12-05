@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 494,
+ "total": 495,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 419
+  "unit": 420
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 412
+   "arquivos": 413
   },
   {
    "padrao": "tests/",
@@ -1790,9 +1790,18 @@
    "casos": 1
   },
   {
+   "arquivo": "src/hooks/__tests__/useSLA.compliance.test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "src/hooks/useSLA.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/useSLA.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 164,
+   "linhas": 167,
    "testa": [
     "src/hooks/useSLA.ts"
    ],
@@ -3597,11 +3606,11 @@
   {
    "arquivo": "supabase/functions/enforce-sla/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 111,
    "testa": [
     "supabase/functions/enforce-sla/index.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/export-data-lake/__tests__/csv.test.ts",
@@ -4251,7 +4260,7 @@
   "src/hooks/useRedactionLog.ts": 2,
   "src/hooks/useRenewals.ts": 1,
   "src/hooks/useRoutingRules.ts": 1,
-  "src/hooks/useSLA.ts": 3,
+  "src/hooks/useSLA.ts": 4,
   "src/hooks/useSavedFilters.ts": 1,
   "src/hooks/useScheduledCallbacks.ts": 1,
   "src/hooks/useScorecards.ts": 1,
