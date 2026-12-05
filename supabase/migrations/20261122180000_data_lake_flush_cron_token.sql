@@ -32,12 +32,15 @@ $guard$;
 SELECT cron.unschedule('data-lake-flush-daily')
 WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'data-lake-flush-daily');
 
+-- Host vem de `public.edge_function_url()` (segredo `edge_functions_base_url` do
+-- Vault), nunca literal: `supabase/tests/cron_credentials_rls_test.sql` FALHA 1
+-- reprova job com `https://<ref>.supabase.co` no comando.
 SELECT cron.schedule(
   'data-lake-flush-daily',
   '0 3 * * *',
   $$
   SELECT net.http_post(
-    url := 'https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/data-lake-flush',
+    url := public.edge_function_url('data-lake-flush'),
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
       'Authorization', 'Bearer ' || (
