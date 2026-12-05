@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ad3bf46643a6b762766a8eacda8b53790511039e",
+  "commit": "541004cce1e64e7606e9f3cc9d7a3a3e74b09830",
   "branch": "main",
-  "data_commit": "2026-12-04T22:04:12-03:00",
+  "data_commit": "2026-12-04T23:31:09-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "541004c",
+    "data": "2026-12-04",
+    "assunto": "fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)"
+   },
    {
     "sha": "ad3bf46",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "3c6444a",
     "data": "2026-12-04",
     "assunto": "docs(migracoes): o empate de timestamp da etapa 133 nao existe mais (#553)"
-   },
-   {
-    "sha": "127b367",
-    "data": "2026-12-04",
-    "assunto": "fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)"
    }
   ],
-  "arquivos_mudados_7d": 561,
+  "arquivos_mudados_7d": 563,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 284
+    "mudancas": 282
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1935,
-  "arquivos_codigo": 1409,
-  "linhas_codigo": 187578,
+  "arquivos_total": 1936,
+  "arquivos_codigo": 1410,
+  "linhas_codigo": 187711,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 173,
   "migrations": 300,
   "cron_jobs": 17,
-  "testes": 495,
+  "testes": 496,
   "workflows": 6,
   "scripts": 39,
   "docs_md": 130
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 360,
-   "linhas": 46228
+   "arquivos": 361,
+   "linhas": 46361
   },
   "src/integrations": {
    "arquivos": 4,

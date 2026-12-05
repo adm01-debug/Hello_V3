@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ad3bf46643` · branch `main` · 2026-12-05 01:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `541004cce1` · branch `main` · 2026-12-05 02:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2657,7 +2657,7 @@ _nenhum item encontrado_
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
 | Erro ao desbloquear IP | `src/hooks/useRateLimitData.ts` |
-| … +244 linhas — lista completa em `context.json` | |
+| … +246 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2708,7 +2708,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3506 testes em 430 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3512 testes em 431 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2933,6 +2933,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx` | 6 | useMultiChannelCall — barreira de compliance (etapa 034) · bloqueia a discagem quando o pre-dial check reprova · libera a discagem quando ha mais de um motivo aprovado · chamada recebida ignora a barreira (skipComplianceCheck) … |
 | `src/hooks/__tests__/useNetworkMonitor.coverage.test.tsx` | 6 | useNetworkMonitor (coverage) · pings /favicon.ico and classifies as online on success · reports offline when navigator is offline · handles ping error -> unstable then offline after repeated failures … |
 | `src/hooks/__tests__/useRateLimitData.writeResult.test.tsx` | 6 | useRateLimitData — resultado real das escritas · pede a contagem ao banco nas duas escritas · unblockIP nao anuncia sucesso quando 0 linhas foram alteradas · unblockIP anuncia sucesso quando a linha foi alterada … |
+| `src/hooks/__tests__/useScorecards.transicao.test.tsx` | 6 | useScorecards.updateStatus · aceita draft -> submitted · recusa pular etapa (draft -> approved) sem tocar o banco · recusa reabrir scorecard aprovado … |
 | `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
 | `src/hooks/__tests__/useVoiceCommand.coverage.test.tsx` | 6 | useVoiceCommand (coverage) · processes audio successfully via start/stop · handles transcribe error · handles command error but keeps transcription … |
 | `src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` | 6 | useVoipAutoRemediation · sugere remediação e dispara toast de erro · throttle impede segunda sugestão dentro de 30s · ação reconectar chama reconnect e toast de sucesso … |
@@ -3011,8 +3012,7 @@ _nenhum item encontrado_
 | `scripts/inventario/__tests__/gerar-rotas.test.mjs` | 4 | import nomeado simples e com apelido viram entrada no mapa · import default e namespace viram entrada no mapa · rota com componente importado por nome resolve o arquivo · so a pagina que nenhuma rota alcanca entra em paginas_orfas |
 | `src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` | 4 | AICallAnalysis — acoes de triagem (etapa 164) · marcar como resolvido persiste o estado e desabilita o botao · requer follow-up sem telefone nao cria retorno · requer follow-up cria o retorno agendado com os dados preenchidos |
 | `src/components/auth/__tests__/SessionExpiredDialog.test.tsx` | 4 | sessão expirada · mantém o formulário preenchido e reautentica sem sair da tela · mostra o erro de credencial e mantém o diálogo aberto · renova sozinho quando o refresh token ainda vale |
-| `src/components/call-history/__tests__/CallSessionsList.test.tsx` | 4 | CallSessionsList · avisa que a leitura falhou em vez de dizer que nao ha chamada · explica o vazio quando a leitura funcionou · com filtros aplicados, diz que o filtro esconde resultados e oferece limpar |
-| … +130 linhas — lista completa em `context.json` | | |
+| … +131 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

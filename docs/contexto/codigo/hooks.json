@@ -3872,7 +3872,7 @@
    "hooks_exportados": [
     "useScorecards"
    ],
-   "linhas": 150,
+   "linhas": 170,
    "dominio": "hooks",
    "tabelas": [
     "call_scorecards",
@@ -3894,7 +3894,7 @@
    "usado_por_arquivos": [
     "src/pages/Scorecards.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSecurityAlertNotifications.ts",

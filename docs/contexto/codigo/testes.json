@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 495,
+ "total": 496,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 420
+  "unit": 421
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 413
+   "arquivos": 414
   },
   {
    "padrao": "tests/",
@@ -1698,6 +1698,15 @@
     "src/hooks/useScorecards.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useScorecards.transicao.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/hooks/useScorecards.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useSecurityDashboard.coverage.test.tsx",
@@ -4263,7 +4272,7 @@
   "src/hooks/useSLA.ts": 4,
   "src/hooks/useSavedFilters.ts": 1,
   "src/hooks/useScheduledCallbacks.ts": 1,
-  "src/hooks/useScorecards.ts": 1,
+  "src/hooks/useScorecards.ts": 2,
   "src/hooks/useSecurityDashboard.ts": 1,
   "src/hooks/useSecurityMonitoringData.ts": 1,
   "src/hooks/useSecurityNotifications.ts": 1,
