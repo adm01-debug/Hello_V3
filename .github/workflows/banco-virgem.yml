@@ -37,11 +37,13 @@ jobs:
         image: supabase/postgres:15.8.1.060
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: vazio
+          # O banco precisa se chamar `postgres`: o pg_cron recusa ser criado em
+          # outro (o banco vazio e criado pelo proprio script logo abaixo).
+          POSTGRES_DB: postgres
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d vazio"
+          --health-cmd "pg_isready -U postgres -d postgres"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
@@ -53,8 +55,8 @@ jobs:
           PGPASSWORD: postgres
         run: |
           set -euo pipefail
-          psql -h 127.0.0.1 -U postgres -d vazio -tAc "select version()"
-          n=$(psql -h 127.0.0.1 -U postgres -d vazio -tAc \
+          psql -h 127.0.0.1 -U postgres -d postgres -tAc "select version()"
+          n=$(psql -h 127.0.0.1 -U postgres -d postgres -tAc \
             "select count(*) from information_schema.tables where table_schema='public'")
           echo "tabelas em public antes: $n"
           if [ "$n" != "0" ]; then
@@ -64,8 +66,7 @@ jobs:
       - name: Aplicar a fila inteira em banco vazio
         env:
           PGPASSWORD: postgres
-          DATABASE_URL: postgresql://supabase_admin:postgres@127.0.0.1:5432/vazio
-          DATABASE_URL_USUARIO: supabase_admin
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
           DATABASE_URL_SENHA: postgres
           RELATORIO: ${{ github.workspace }}/banco-virgem.log
         run: |
