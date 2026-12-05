@@ -75,10 +75,10 @@ select up.id as agente_id
       and (ur.expires_at is null or ur.expires_at > now())
  )
  order by up.id
+ limit 1
 -- `\gset` sozinho aborta com `no rows returned` quando a consulta vem vazia
 -- (banco de CI sem usuarios alem do admin); guard e para isso.
 \gset
- limit 1 \gset
 
 \if :{?admin_id}
 \else
