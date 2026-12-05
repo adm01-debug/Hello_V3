@@ -5407,6 +5407,7 @@ export type Database = {
           enabled: boolean
           id: string
           service_level_critical: number
+          service_level_threshold_seconds: number
           service_level_warning: number
           updated_at: string
         }
@@ -5420,6 +5421,7 @@ export type Database = {
           enabled?: boolean
           id?: string
           service_level_critical?: number
+          service_level_threshold_seconds?: number
           service_level_warning?: number
           updated_at?: string
         }
@@ -5433,6 +5435,7 @@ export type Database = {
           enabled?: boolean
           id?: string
           service_level_critical?: number
+          service_level_threshold_seconds?: number
           service_level_warning?: number
           updated_at?: string
         }
