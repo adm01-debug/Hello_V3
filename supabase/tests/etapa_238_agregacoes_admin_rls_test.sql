@@ -115,11 +115,12 @@ begin
     (v_b, 4.5, 'excellent', now() - interval '1 day'),
     (v_c, 4.1, 'good',      now() - interval '10 days');
 
-  insert into public.voip_quality_alerts (created_at, user_id) values
-    (now() - interval '1 day', auth.uid());
-  insert into public.voip_quality_alerts (created_at, user_id) values
-    (now() - interval '10 days', auth.uid()), (now() - interval '10 days', auth.uid()),
-    (now() - interval '10 days', auth.uid());
+  insert into public.voip_quality_alerts (created_at, user_id, alert_type) values
+    (now() - interval '1 day', auth.uid(), 'low_mos');
+  insert into public.voip_quality_alerts (created_at, user_id, alert_type) values
+    (now() - interval '10 days', auth.uid(), 'low_mos'),
+    (now() - interval '10 days', auth.uid(), 'low_mos'),
+    (now() - interval '10 days', auth.uid(), 'low_mos');
 end $$;
 
 do $$
