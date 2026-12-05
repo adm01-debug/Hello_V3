@@ -26,10 +26,13 @@ const policyRows = [
   },
 ];
 
+// Etapa 112: o indicador so conta conversa que tinha prazo E ja venceu -- por isso
+// cada linha traz `sla_resolution_due_at` no passado.
+const vencido = '2026-06-09T00:00:00.000Z';
 const conversationRows = [
-  { id: 'c1', sla_breached: true, status: 'open', channel: 'whatsapp', created_at: '2026-06-10' },
-  { id: 'c2', sla_breached: false, status: 'closed', channel: 'whatsapp', created_at: '2026-06-11' },
-  { id: 'c3', sla_breached: false, status: 'closed', channel: null, created_at: '2026-06-12' },
+  { id: 'c1', sla_breached: true, status: 'open', channel: 'whatsapp', created_at: '2026-06-10', sla_resolution_due_at: vencido },
+  { id: 'c2', sla_breached: false, status: 'closed', channel: 'whatsapp', created_at: '2026-06-11', sla_resolution_due_at: vencido },
+  { id: 'c3', sla_breached: false, status: 'closed', channel: null, created_at: '2026-06-12', sla_resolution_due_at: vencido },
 ];
 
 const state = {
