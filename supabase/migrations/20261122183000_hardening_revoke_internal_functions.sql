@@ -485,10 +485,29 @@ REVOKE ALL ON public.financial_impact_daily FROM anon;
 -- ---------------------------------------------------------------------------
 -- 5) search_path fixo nas 4 funções sinalizadas pelo advisor
 -- ---------------------------------------------------------------------------
-ALTER FUNCTION public.update_saved_filters_updated_at() SET search_path = public, pg_temp;
-ALTER FUNCTION public.ensure_single_default_filter() SET search_path = public, pg_temp;
-ALTER FUNCTION public.apply_migration(character varying, character varying, character varying) SET search_path = public, pg_temp;
-ALTER FUNCTION public.rollback_migration(character varying, text) SET search_path = public, pg_temp;
+-- Em banco novo 20241231000000_saved_filters.sql aborta antes de criar as duas
+-- primeiras funcoes; 20250101000000_versioning.sql faz o mesmo com apply/rollback_migration.
+-- Sem guarda o arquivo inteiro abortaria aqui e perderia os revokes das secoes 1-4.
+DO $$ BEGIN
+  IF to_regprocedure('public.update_saved_filters_updated_at()') IS NOT NULL THEN
+    ALTER FUNCTION public.update_saved_filters_updated_at() SET search_path = public, pg_temp;
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regprocedure('public.ensure_single_default_filter()') IS NOT NULL THEN
+    ALTER FUNCTION public.ensure_single_default_filter() SET search_path = public, pg_temp;
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regprocedure('public.apply_migration(character varying, character varying, character varying)') IS NOT NULL THEN
+    ALTER FUNCTION public.apply_migration(character varying, character varying, character varying) SET search_path = public, pg_temp;
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regprocedure('public.rollback_migration(character varying, text)') IS NOT NULL THEN
+    ALTER FUNCTION public.rollback_migration(character varying, text) SET search_path = public, pg_temp;
+  END IF;
+END $$;
 
 
 -- ---------------------------------------------------------------------------

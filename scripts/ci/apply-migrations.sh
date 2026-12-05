@@ -396,8 +396,10 @@ SQL
     where u.email is not null
       and not exists (select 1 from public.user_profiles up where up.id = u.id);
 
-    insert into public.accounts (name)
-    select 'fixture conta'
+    -- current_stage tem CHECK de dominios (adoption/at_risk/expansion/growth);
+    -- qualquer outro valor aborta a fixture inteira.
+    insert into public.accounts (name, current_stage)
+    select 'fixture conta', 'growth'
     where not exists (select 1 from public.accounts);
 
     -- Os testes de RLS que simulam admin leem public.user_roles da fixture.

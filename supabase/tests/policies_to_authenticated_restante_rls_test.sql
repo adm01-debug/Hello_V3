@@ -17,8 +17,12 @@ begin
    where p.schemaname = 'public'
      and p.roles = '{public}'
      and (p.qual is not null or p.with_check is not null)
+     -- `uid()` e o helper do baseline (auth.uid() com fallback para profile), ja
+     -- revogado de anon por 20261127200000_revoke_anon_role_helpers.sql: predicado
+     -- so com uid() nunca e verdadeiro para anon. Por isso ele fica fora da lista.
      and coalesce(p.qual, '') || ' ' || coalesce(p.with_check, '')
-           ~* '(auth\.|is_admin|get_user_agent_name|get_user_agent_id|has_role|is_supervisor|can_access)';
+           ~* '(auth\.|is_admin|get_user_agent_name|get_user_agent_id|has_role|is_supervisor|can_access)
+              |((^|[^_a-z0-9])uid\(\))';
 
   if v_falta is not null then
     raise exception 'FALHA 1: ainda ha policies de public avaliadas por anon com predicado de usuario: %', left(v_falta, 1500);
@@ -85,10 +89,16 @@ begin
   execute 'insert into public.user_roles (user_id, role, is_active) values ($1, ''admin'', true)'
     using v_user;
 
+  -- contact_interactions, crm_sync_queue etc. tem FK para contacts: sem uma linha
+  -- o teste nao prova leitura de verdade. Cria uma (revertida no rollback).
+  if to_regclass('public.contacts') is not null and not exists (select 1 from public.contacts) then
+    execute 'insert into public.contacts (name) values ($1)' using 'gate-143 contato';
+  end if;
+
   perform set_config('request.jwt.claims', json_build_object('sub', v_user, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
 
-  foreach t in array array['conversations', 'call_quality_metrics', 'contacts', 'deals', 'call_sessions'] loop
+  foreach t in array array['conversations', 'call_quality_metrics', 'contacts', 'deals', 'call_sessions', 'accounts', 'contact_interactions'] loop
     if to_regclass('public.' || t) is not null then
       execute format('select count(*) from public.%I', t) into v_n;
       v_total := v_total + v_n;
