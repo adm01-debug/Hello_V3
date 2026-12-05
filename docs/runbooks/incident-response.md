@@ -96,7 +96,7 @@ Este runbook documenta procedimentos operacionais para incidentes recorrentes em
 **Sintomas:** chamadas executadas para números em DNC ou fora do horário permitido.
 
 **Diagnóstico:**
-1. Verificar logs de `check-dnc` e `check-calling-hours` no `x-request-id` da chamada.
+1. Verificar os logs da edge `score-call-attempt` (que chama as RPCs `check_dnc` e `check_calling_hours`) no `x-request-id` da chamada. As edges `check-dnc` e `check-calling-hours` foram removidas na etapa 162.
 2. Confirmar dados em `dnc_list` e `calling_hours_config`.
 
 **Ações:**
