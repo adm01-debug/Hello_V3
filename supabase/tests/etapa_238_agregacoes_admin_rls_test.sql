@@ -105,6 +105,9 @@ declare
   v_b text := 'Agente B-' || v_chave;
   v_c text := 'Agente C-' || v_chave;
 begin
+  -- A policy de INSERT de voip_quality_alerts exige auth.uid() = user_id; a fixture
+  -- (banco de CI) nao tem uma sessao amarrada a este insert, entao os alertas vao
+  -- com o dono explicito -- o que o teste mede e a janela de tempo, nao a autoria.
   insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at) values
     (v_a, 4.0, 'good',      now() - interval '1 day'),
     (v_a, 4.2, 'excellent', now() - interval '1 day'),
@@ -112,9 +115,11 @@ begin
     (v_b, 4.5, 'excellent', now() - interval '1 day'),
     (v_c, 4.1, 'good',      now() - interval '10 days');
 
-  insert into public.voip_quality_alerts (created_at) values (now() - interval '1 day');
-  insert into public.voip_quality_alerts (created_at) values
-    (now() - interval '10 days'), (now() - interval '10 days'), (now() - interval '10 days');
+  insert into public.voip_quality_alerts (created_at, user_id) values
+    (now() - interval '1 day', auth.uid());
+  insert into public.voip_quality_alerts (created_at, user_id) values
+    (now() - interval '10 days', auth.uid()), (now() - interval '10 days', auth.uid()),
+    (now() - interval '10 days', auth.uid());
 end $$;
 
 do $$
