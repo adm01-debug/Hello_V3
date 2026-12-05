@@ -61,3 +61,8 @@ This directory contains Architecture Decision Records for the Promo Brindes call
 | [050](050-onda-36-auditoria-telemetria-ramais.md) | ADR-050 — Onda 36: Auditoria + Telemetria Operacional do Painel de Ramais | Aceito | 2026-04-18 |
 | [051](051-onda-37-property-based-fuzz-testing.md) | ADR-051 — Estratégia de Testes Massivos via Property-Based + Fuzz | Aceito | 2026-04-18 |
 | [052](052-onda-d-fechamento-10-10.md) | ADR-052 — Onda D: Fechamento das pendências rumo ao 10/10 | Aceito | 2026-07-24 |
+
+# ADRs
+
+> **"Aceito" não significa "em vigor".** São 53 registros de decisão, e a auditoria de 2026-12 encontrou decisões já superadas que continuam marcadas como aceitas. Trate cada ADR como história da decisão, não como configuração atual. O estado vigente está em [`../qa/07-ESTADO-APOS-PLANO.md`](../qa/07-ESTADO-APOS-PLANO.md).
+
