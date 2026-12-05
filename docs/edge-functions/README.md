@@ -52,7 +52,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `cleanup-recordings` | Retencao das gravacoes de chamada (item C2 de docs/audits/pendencias-2026-07.md). | header-only | sim | — | — | src 0 / mig 1 / edge 0 / e2e 0 | `RECORDINGS_CRON_TOKEN` | 115 |
 | `compute-account-health` | Compute account health score 0-100 from deterministic signals | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 178 |
 | `compute-adherence` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 96 |
-| `compute-best-time` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 1 / e2e 0 | — | 139 |
+| `compute-best-time` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 2 / e2e 0 | — | 139 |
 | `compute-deal-health` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 115 |
 | `data-lake-flush` | edge-public-ok — invocado por cron (`pg_cron` com service_role) ou admin autenticado. | header-only | sim | sim | — | src 0 / mig 3 / edge 1 / e2e 0 | `DATA_LAKE_CRON_TOKEN` | 187 |
 | `database-backup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 101 |
