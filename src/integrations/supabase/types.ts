@@ -2671,7 +2671,7 @@ export type Database = {
           last_answered_at: string | null
           last_attempt_at: string | null
           total_answered: number
-          timezone: string
+          timezone: string | null
           total_attempts: number
           updated_at: string
         }
@@ -2689,7 +2689,7 @@ export type Database = {
           last_answered_at?: string | null
           last_attempt_at?: string | null
           total_answered?: number
-          timezone?: string
+          timezone?: string | null
           total_attempts?: number
           updated_at?: string
         }
@@ -2707,7 +2707,7 @@ export type Database = {
           last_answered_at?: string | null
           last_attempt_at?: string | null
           total_answered?: number
-          timezone?: string
+          timezone?: string | null
           total_attempts?: number
           updated_at?: string
         }
