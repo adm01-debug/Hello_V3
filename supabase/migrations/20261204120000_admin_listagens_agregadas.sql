@@ -62,10 +62,6 @@ GRANT EXECUTE ON FUNCTION public.get_agent_quality_ranking(integer) TO authentic
 --
 -- Antes: 2.000 conversas para o navegador somar violacoes. O `total` agora e
 -- a contagem real no periodo (sem teto), nao o tamanho da amostra.
---
--- O universo e o mesmo do calculo no navegador (etapa 112): entra apenas a
--- conversa cujo prazo de resolucao ja venceu. Contar todas as conversas da
--- janela fazia o indicador subir sozinho ao adiar/fechar as atrasadas.
 CREATE OR REPLACE FUNCTION public.get_sla_compliance(p_days integer DEFAULT 7)
 RETURNS TABLE (
   channel text,
@@ -91,6 +87,10 @@ BEGIN
                  / greatest(count(*), 1), 0) AS compliance_pct
     FROM public.conversations c
     WHERE c.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 7), 1))
+      -- Etapa 112 (A-039): so entram as conversas que ja tinham prazo e ja venceram
+      -- e cuja situacao o `enforce-sla` avalia. Fechar ou adiar uma atrasada tirava
+      -- a violacao do numerador e o indicador subia sozinho.
+      AND c.status IN ('open', 'pending', 'snoozed', 'closed')
       AND c.sla_resolution_due_at IS NOT NULL
       AND c.sla_resolution_due_at < now()
     GROUP BY 1

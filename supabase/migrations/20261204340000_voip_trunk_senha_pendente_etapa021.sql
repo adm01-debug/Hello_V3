@@ -33,15 +33,6 @@ $$;
 -- Etapa 022 (20261205000000): a coluna nasceu NOT NULL e a edge parou de preenche-la.
 -- O `drop not null` aqui e o que permite a etapa 022 derrubar a coluna; `if exists`
 -- porque esta migration e idempotente e pode rodar depois da remocao.
--- Em ambiente onde a etapa 022 ja removeu a coluna, esta migration vira no-op: todo
--- o corpo abaixo fica dentro do `if` para nao abortar o ledger inteiro.
-do $mig021$
-begin
-if exists (
-  select 1 from information_schema.columns
-   where table_schema = 'public' and table_name = 'voip_trunks'
-     and column_name = 'sip_password_encrypted'
-) then
 alter table public.voip_trunks
   alter column sip_password_encrypted drop not null;
 
@@ -197,5 +188,3 @@ drop function if exists public.voip_trunk_senha_pendente_total();
 drop trigger if exists trg_voip_trunks_sem_senha_legada on public.voip_trunks;
 drop function if exists public.voip_trunks_sem_senha_legada();
 alter table public.voip_trunks drop column if exists sip_password_encrypted;
-end if;
-end $mig021$;

@@ -58,21 +58,13 @@ begin
   raise notice '1/5 ok: SECURITY DEFINER, search_path fixo, anon barrado';
 end $$;
 
--- `\gset` sozinho aborta o arquivo (mesmo com `\if` depois) quando a consulta vem
--- vazia; o `union all` com um id aleatorio garante uma linha e o valor so e usado
--- quando existe admin ativo de verdade.
 select ur.user_id as admin_id
   from public.user_roles ur
  where ur.role = 'admin'
    and coalesce(ur.is_active, true)
    and (ur.expires_at is null or ur.expires_at > now())
- union all
-select gen_random_uuid()
  limit 1 \gset
 
--- `\gset` sozinho aborta com `no rows returned` quando a consulta vem vazia
--- (banco de CI sem usuarios alem do admin); o `union` garante que o resultado
--- nunca e vazio -- o agente fica nulo e este id e descartado pelo rename.
 select up.id as agente_id
   from public.user_profiles up
  where not exists (
@@ -82,22 +74,14 @@ select up.id as agente_id
       and coalesce(ur.is_active, true)
       and (ur.expires_at is null or ur.expires_at > now())
  )
- union all
-select gen_random_uuid()
+ order by up.id
  limit 1 \gset
 
-select exists (
-  select 1 from public.user_roles ur
-   where ur.role = 'admin'
-     and coalesce(ur.is_active, true)
-     and (ur.expires_at is null or ur.expires_at > now())
-) as tem_admin \gset
-
-\if :tem_admin
+\if :{?admin_id}
 \else
-\echo 'PULADO: nao ha admin ativo em user_roles'
-rollback;
-\quit
+  \echo 'PULADO: nao ha admin ativo em user_roles'
+  rollback;
+  \quit
 \endif
 
 select set_config('request.jwt.claims', json_build_object('sub', :'admin_id')::text, true);
@@ -117,9 +101,6 @@ declare
   v_b text := 'Agente B-' || v_chave;
   v_c text := 'Agente C-' || v_chave;
 begin
-  -- A policy de INSERT de voip_quality_alerts exige auth.uid() = user_id; a fixture
-  -- (banco de CI) nao tem uma sessao amarrada a este insert, entao os alertas vao
-  -- com o dono explicito -- o que o teste mede e a janela de tempo, nao a autoria.
   insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at) values
     (v_a, 4.0, 'good',      now() - interval '1 day'),
     (v_a, 4.2, 'excellent', now() - interval '1 day'),
@@ -127,12 +108,9 @@ begin
     (v_b, 4.5, 'excellent', now() - interval '1 day'),
     (v_c, 4.1, 'good',      now() - interval '10 days');
 
-  insert into public.voip_quality_alerts (created_at, user_id, alert_type) values
-    (now() - interval '1 day', auth.uid(), 'degrading');
-  insert into public.voip_quality_alerts (created_at, user_id, alert_type) values
-    (now() - interval '10 days', auth.uid(), 'degrading'),
-    (now() - interval '10 days', auth.uid(), 'degrading'),
-    (now() - interval '10 days', auth.uid(), 'degrading');
+  insert into public.voip_quality_alerts (created_at) values (now() - interval '1 day');
+  insert into public.voip_quality_alerts (created_at) values
+    (now() - interval '10 days'), (now() - interval '10 days'), (now() - interval '10 days');
 end $$;
 
 do $$
@@ -178,52 +156,39 @@ begin
 end $$;
 
 -- 4: origens distintas das notificacoes de seguranca
-select set_config('request.jwt.claims', json_build_object('sub', :'admin_id')::text, true);
-set local role authenticated;
 do $$
 declare
   v_chave text := current_setting('teste.chave');
   v_corte timestamptz := current_setting('teste.corte')::timestamptz;
   v_total bigint;
 begin
-  -- user_id nulo e proposital (o agrupamento nao depende de dono) e a policy de
-  -- INSERT exige auth.uid() = user_id -- que nunca vale para nulo. Por isso as
-  -- linhas nascem no contexto do dono da transacao, nao da sessao simulada.
-  reset role;
-  -- user_id NOT NULL: as linhas levam o id do admin da sessao, que e descartado
-  -- pelo agrupamento (ele so olha categoria/origem/janela).
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  select (current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-         'Alerta ' || g, 'teste', 'security', 'system', now() - interval '1 day'
+  select null, 'Alerta ' || g, 'teste', 'security', 'geral', now() - interval '1 day'
     from generate_series(1, 3) g;
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  values ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-          'Alerta x', 'teste', 'security', 'authentication', now() - interval '1 day'),
-         ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-          'Alerta n', 'teste', 'security', null, now() - interval '1 day'),
-         ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-          'Alerta v', 'teste', 'security', 'webhook', now() - interval '10 days'),
-         ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-          'Alerta o', 'teste', 'marketing', 'cadence', now() - interval '1 day');
+  values (null, 'Alerta x', 'teste', 'security', 'login_suspeito', now() - interval '1 day'),
+         (null, 'Alerta n', 'teste', 'security', null, now() - interval '1 day'),
+         (null, 'Alerta v', 'teste', 'security', 'antiga', now() - interval '10 days'),
+         (null, 'Alerta o', 'teste', 'marketing', 'promo', now() - interval '1 day');
 
   if not exists (
     select 1 from public.security_alert_sources(v_corte)
-     where source_type = 'system' and total = 3
+     where source_type = 'geral' and total = 3
   ) then
-    raise exception 'origem system deveria ter total 3';
+    raise exception 'origem geral deveria ter total 3';
   end if;
   if not exists (
     select 1 from public.security_alert_sources(v_corte)
-     where source_type = 'authentication' and total = 1
+     where source_type = 'login_suspeito' and total = 1
   ) then
-    raise exception 'origem authentication deveria ter total 1';
+    raise exception 'origem login_suspeito deveria ter total 1';
   end if;
   select count(*) into v_total from public.security_alert_sources(v_corte)
-   where source_type is null or source_type in ('webhook', 'cadence');
+   where source_type is null or source_type in ('antiga', 'promo');
   if v_total > 0 then
     raise exception 'origens nulo/fora da janela/categoria errada vazaram (%)', v_total;
   end if;
-  if (select count(*) from public.security_alert_sources(v_corte) where source_type = 'system') <> 1 then
+  if (select count(*) from public.security_alert_sources(v_corte) where source_type = 'geral') <> 1 then
     raise exception 'origens duplicadas: deveria agrupar';
   end if;
   raise notice '4/5 ok: origens agrupadas, nulo e fora da janela ignorados';

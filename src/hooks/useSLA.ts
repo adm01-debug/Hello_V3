@@ -19,6 +19,11 @@ export interface SlaPolicy {
   updated_at: string;
 }
 
+/** Quantas ocorrencias recentes a tela de SLA lista; so elas vao para o navegador. */
+const SLA_COMPLIANCE_BREACHES_LIMIT = 50;
+/** Amostra maxima para a media de atraso (o total vem do `count` exato). */
+const SLA_VIOLATION_STATS_SAMPLE = 2000;
+
 export interface SlaComplianceRow {
   id: string;
   sla_breached: boolean | null;
@@ -58,45 +63,73 @@ export function useSlaPolicies() {
   });
 }
 
+export interface SlaComplianceByChannel {
+  total: number;
+  breached: number;
+}
+
+/**
+ * Conformidade de SLA nos ultimos 7 dias.
+ *
+ * Etapa 238: antes eram ate 2.000 conversas trazidas para o navegador somar.
+ * Passando de 2.000 no periodo, o percentual era calculado sobre uma amostra
+ * arbitraria — errado, nao so lento. Agora o banco faz o `GROUP BY` por canal
+ * (RPC `get_sla_compliance`) e a tela recebe a contagem real. A lista das
+ * ocorrencias recentes (`breaches`) continua vindo paginada, limitada ao que a
+ * tela mostra.
+ */
 export function useSlaCompliance() {
   return useQuery({
     queryKey: ['sla-compliance'],
     queryFn: async () => {
-      const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-      const { data, error } = await supabase
-        .from('conversations')
-        .select('id, sla_breached, status, channel, created_at, sla_resolution_due_at')
-        .gte('created_at', since)
-        .limit(2000);
-      if (error) {
-        logger.error('useSlaCompliance.fetch', { error });
-        throw error;
+      const dias = 7;
+      const since = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();
+      // Etapa 238: a conta (situacoes avaliadas E prazo vencido -- etapa 112) roda
+      // no banco e volta ja somada por canal. So as ocorrencias recentes, que a
+      // tela lista, continuam vindo como linhas.
+      const [agregado, recentes] = await Promise.all([
+        supabase.rpc('get_sla_compliance', { p_days: dias }),
+        supabase
+          .from('conversations')
+          .select('id, sla_breached, status, channel, created_at')
+          .eq('sla_breached', true)
+          .gte('created_at', since)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(0, SLA_COMPLIANCE_BREACHES_LIMIT - 1),
+      ]);
+      if (agregado.error) {
+        logger.error('useSlaCompliance.fetch', { error: agregado.error });
+        throw agregado.error;
       }
-      const rows = (data ?? []) as SlaComplianceRow[];
-      // Etapa 112 (A-039): antes a conta dividia por TODAS as conversas de 7 dias.
-      // Adiar ou fechar as atrasadas tirava a violacao do numerador e o indicador
-      // subia sozinho. Agora entram apenas as conversas que ja tinham prazo e ja
-      // venceram: conversa dentro do prazo nao e cumprida nem violada ainda.
-      const agora = Date.now();
-      const avaliadas = rows.filter(
-        (c) => STATUS_AVALIADOS.includes(c.status ?? '') && venceuPrazo(c, agora),
-      );
-      const total = avaliadas.length;
-      const breaches = avaliadas.filter((c) => c.sla_breached);
-      const breached = breaches.length;
+      if (recentes.error) {
+        logger.error('useSlaCompliance.fetchBreaches', { error: recentes.error });
+        throw recentes.error;
+      }
+
+      const porCanal = (agregado.data ?? []) as unknown as Array<{
+        channel: string | null;
+        total: number | string;
+        breached: number | string;
+        compliance_pct: number | string | null;
+      }>;
+      const byChannel: Record<string, SlaComplianceByChannel> = {};
+      let total = 0;
+      let breached = 0;
+      for (const linha of porCanal) {
+        byChannel[linha.channel ?? 'unknown'] = {
+          total: Number(linha.total ?? 0),
+          breached: Number(linha.breached ?? 0),
+        };
+        total += Number(linha.total ?? 0);
+        breached += Number(linha.breached ?? 0);
+      }
       // Sem nenhuma conversa vencida no periodo nao ha o que medir: 100% seria
       // mentira, entao null e a tela mostra "sem dados".
       const compliancePct = total > 0 ? Math.round(((total - breached) / total) * 100) : null;
 
-      const byChannel: Record<string, { total: number; breached: number }> = {};
-      for (const c of avaliadas) {
-        const ch = c.channel ?? 'unknown';
-        if (!byChannel[ch]) byChannel[ch] = { total: 0, breached: 0 };
-        byChannel[ch].total++;
-        if (c.sla_breached) byChannel[ch].breached++;
-      }
-
-      return { total, breached, compliancePct, byChannel, breaches, naoAvaliadas: rows.length - total };
+      const breaches = (recentes.data ?? []) as SlaComplianceRow[];
+      return { total, breached, compliancePct, byChannel, breaches };
     },
   });
 }
@@ -235,12 +268,17 @@ export function useSlaViolationStats(days: number) {
     queryKey: ['sla-violations-stats', days],
     queryFn: async () => {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+      // Etapa 238: o `.limit(2000)` era o PostgREST cortando em silencio — a
+      // media de atraso saia de uma amostra arbitraria. Agora a amostra e
+      // paginada e o `total` continua sendo a contagem exata no periodo.
       const { data, error, count } = await supabase
         .from('conversations')
         .select('id, channel, status, first_response_at, sla_first_response_due_at, sla_resolution_due_at, resolved_at', { count: 'exact' })
         .eq('sla_breached', true)
         .gte('created_at', since)
-        .limit(2000);
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(0, SLA_VIOLATION_STATS_SAMPLE - 1);
       if (error) {
         logger.error('useSlaViolationStats.fetch', { error });
         throw error;
