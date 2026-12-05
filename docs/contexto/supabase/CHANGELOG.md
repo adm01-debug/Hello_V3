@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 20:17 UTC
+
+- **colunas** removido (1): `public.voip_trunks.sip_password_encrypted`
+- **colunas** alterado (1): `public.contact_engagement_patterns.timezone`
+- **functions** adicionado (1): `public.contact_insights_metrics(p_days integer)`
+- **functions** alterado (1): `public.log_critical_rls_event()`
+- **policies (RLS)** alterado (6): `public.entity_versions.Users can insert versions`, `public.entity_versions.Users can view versions`, `public.saved_filters.Users can delete own filters`, `public.saved_filters.Users can insert own filters`, `public.saved_filters.Users can update own filters`, `public.saved_filters.Users can view own filters`
+
 ## 2026-12-05 02:22 UTC
 
 - **cron jobs** adicionado (1): `89:data-lake-flush-daily`

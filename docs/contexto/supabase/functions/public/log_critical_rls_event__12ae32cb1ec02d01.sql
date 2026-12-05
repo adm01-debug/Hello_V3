@@ -2,54 +2,35 @@ CREATE OR REPLACE FUNCTION public.log_critical_rls_event()
  RETURNS trigger
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'public', 'pg_temp'
 AS $function$
-DECLARE
-    v_user_id UUID;
-    v_resource_type TEXT;
-BEGIN
-    v_user_id := auth.uid();
+declare
+  v_user_id uuid;
+begin
+  v_user_id := auth.uid();
 
-    -- Traducao tabela -> vocabulario do CHECK. Nome fora do mapa vira
-    -- 'system'; a tabela real fica em details.table.
-    v_resource_type := CASE TG_TABLE_NAME
-        WHEN 'user_profiles'   THEN 'user_profiles'
-        WHEN 'voip_trunks'     THEN 'voip_trunks'
-        WHEN 'call_recordings' THEN 'call_recordings'
-        WHEN 'agents'          THEN 'agent'
-        WHEN 'contacts'        THEN 'contacts'
-        WHEN 'conversations'   THEN 'call_session'
-        WHEN 'call_sessions'   THEN 'call_session'
-        WHEN 'call_analyses'   THEN 'call_analysis'
-        WHEN 'call_transcriptions' THEN 'call_transcription'
-        ELSE 'system'
-    END;
-
-    INSERT INTO public.audit_logs (
-        user_id,
-        action,
-        resource_type,
-        resource_id,
-        details,
-        ip_address
-    ) VALUES (
-        v_user_id,
-        TG_OP || '_SENSITIVE',
-        v_resource_type,
-        CASE
-            WHEN TG_OP = 'DELETE' THEN OLD.id::text
-            ELSE NEW.id::text
-        END,
-        jsonb_build_object(
-            'operation', TG_OP,
-            'table', TG_TABLE_NAME,
-            'old_data', CASE WHEN TG_OP = 'DELETE' OR TG_OP = 'UPDATE' THEN to_jsonb(OLD) ELSE NULL END,
-            'new_data', CASE WHEN TG_OP = 'INSERT' OR TG_OP = 'UPDATE' THEN to_jsonb(NEW) ELSE NULL END,
-            'context', 'Database Trigger'
-        ),
-        inet_client_addr()::text
+  begin
+    insert into public.audit_logs (
+      user_id, action, resource_type, resource_id, details, ip_address
+    ) values (
+      v_user_id,
+      tg_op || '_SENSITIVE',
+      tg_table_name,
+      case when tg_op = 'DELETE' then old.id::text else new.id::text end,
+      jsonb_build_object(
+        'operation', tg_op,
+        'table', tg_table_name,
+        'old_data', case when tg_op in ('DELETE', 'UPDATE') then to_jsonb(old) else null end,
+        'new_data', case when tg_op in ('INSERT', 'UPDATE') then to_jsonb(new) else null end,
+        'context', 'Database Trigger'
+      ),
+      inet_client_addr()::text
     );
+  exception when others then
+    raise warning 'log_critical_rls_event: auditoria de %.% falhou (%): %',
+      tg_table_schema, tg_table_name, sqlstate, sqlerrm;
+  end;
 
-    RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
-END;
+  return case when tg_op = 'DELETE' then old else new end;
+end;
 $function$

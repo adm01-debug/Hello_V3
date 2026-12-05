@@ -8031,7 +8031,7 @@
         "type": "timestamp with time zone"
       },
       {
-        "comment": "Fuso em que best_hour/hourly_distribution foram calculados (etapa 116). Padroes antigos, calculados em UTC, ficam com o default e devem ser recalculados.",
+        "comment": "Fuso IANA usado no calculo de best_hour/hourly_distribution (etapa 116). NULL = valor antigo calculado em UTC, 3h adiantado no Brasil.",
         "default": "'America/Sao_Paulo'::text",
         "generated": null,
         "identity": null,
@@ -23501,19 +23501,6 @@
         "type": "text"
       },
       {
-        "comment": "LEGADO (etapa 020): XOR base64 com service_role como chave. Não gravar mais; a etapa 022 remove a coluna.",
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "sip_password_encrypted",
-        "nullable": false,
-        "position": 6,
-        "schema": "public",
-        "table": "voip_trunks",
-        "type": "text"
-      },
-      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -34566,6 +34553,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_days integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useContactInsights.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "48de4163b7ff52d2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "contact_insights_metrics",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -37100,10 +37122,10 @@
         },
         "comment": null,
         "config": [
-          "search_path=public"
+          "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "34c625610d030d71",
+        "definition_sha": "f51678160b8263b2",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -54837,7 +54859,7 @@
         "name": "Users can insert versions",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "entity_versions",
@@ -54849,7 +54871,7 @@
         "name": "Users can view versions",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "entity_versions",
@@ -56385,7 +56407,7 @@
         "name": "Users can delete own filters",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "saved_filters",
@@ -56397,7 +56419,7 @@
         "name": "Users can insert own filters",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "saved_filters",
@@ -56409,7 +56431,7 @@
         "name": "Users can update own filters",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "saved_filters",
@@ -56421,7 +56443,7 @@
         "name": "Users can view own filters",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "saved_filters",
