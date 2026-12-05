@@ -123,7 +123,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voip-recommendation-simulate` | Edge Function: voip-recommendation-simulate | autenticado | — | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 218 |
 | `voip-recommendations` | Edge Function: voip-recommendations | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 282 |
 | `voip-sla-report` | Edge Function: voip-sla-report | header-only | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 120 |
-| `voip-trunks-healthcheck` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `FAILOVER_NOTIFY_TOKEN` | 191 |
+| `voip-trunks-healthcheck` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `FAILOVER_NOTIFY_TOKEN` | 205 |
 | `voip-trunks-manage` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 217 |
 | `wavoip-call` | edge-stub-ok: NÃO implementa a API Wavoip. Os 4 `case` devolvem objetos fabricados sem | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `WAVOIP_TOKEN` | 121 |
 | `webauthn-authenticate` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `WEBAUTHN_ALLOWED_ORIGINS` | 232 |
