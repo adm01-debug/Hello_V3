@@ -158,7 +158,7 @@
 - [x] **109** — Escolher a política de SLA mais específica, não a primeira — onda 3 — Alta — Edge Function
 - [x] **110** — Enviar `version` nos updates e tirar o lock otimista da inércia — onda 3 — Alta — Hooks
 - [x] **111** — Fazer o SLA respeitar o horário comercial — onda 3 — Alta — Edge Function
-- [ ] **112** — Parar de premiar quem adia ou fecha conversa atrasada — onda 3 — Alta — Hooks + Edge Function 🔒
+- [x] **112** — Parar de premiar quem adia ou fecha conversa atrasada — onda 3 — Alta — Hooks + Edge Function 🔒 · Etapa 112 fechada: `enforce-sla` avalia `open`, `pending`, `snoozed` e `closed` -- adiar ou fechar tirava a conversa da avaliacao **antes** de a violacao ser registrada e ela entrava na conformidade como cumprida. Resolucao vencida conta mesmo para conversa fechada; resolvida **ate** o prazo nao viola (`resolved_at <= sla_resolution_due_at`). O hook `useSLA` passou a medir pelo mesmo conjunto, via `venceuPrazo()` exportado, e o card executivo usa o mesmo numero. Evidencia: `deno test --allow-net enforce-sla/__tests__/index.test.ts` **11 verdes** (inclui "avalia snoozed e closed"), `vitest run src/hooks/__tests__/useSLA.compliance.test.ts` **3 verdes**, `deno check` rc=0. **Falta**: deploy da edge `enforce-sla`.
 - [x] **113** — Um limiar só para "qualidade ruim" de chamada — onda 3 — Média — Lib
 - [ ] **114** — Aplicar o limite de ritmo na função que realmente roda — onda 3 — Média — Banco 🔒
 - [x] **115** — Parar de elogiar chamada sem áudio — onda 3 — Média — Edge Function
