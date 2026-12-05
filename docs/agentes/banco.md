@@ -465,6 +465,8 @@ export PGPASSWORD=postgres LC_MESSAGES=C LANG=C
 export DATABASE_URL="postgres://supabase_admin:postgres@${IP}:5432/postgres?sslmode=disable"
 export DATABASE_URL_USUARIO=supabase_admin RELATORIO=/tmp/mig.log
 bash scripts/ci/apply-migrations.sh
+bash scripts/ci/seed-rls-fixtures.sh      # fixtures minimas da suite de RLS
+bash scripts/ci/run-rls-tests.sh          # 52 testes; rc=0 so com todos verdes
 ```
 
 Alvo tem de ser o banco **`postgres`**: `pg_cron` e `pg_net` só podem ser
@@ -508,10 +510,16 @@ dado (status, tipo) — confira sempre antes de escrever a migration.
 
 ### Limite deste ambiente
 
-O banco descartável prova que o **schema** se reconstrói. Dos 54 testes de
-RLS, 36 passam nele; os 18 restantes precisam de dados de produção
-(`auth.users`, `user_profiles`, conversas) e são feitos para rodar contra o
-banco real, não contra um vazio. Falha deles aqui não significa regressão.
+O banco descartável prova que o **schema** se reconstrói **e** que a RLS se
+comporta: `scripts/ci/seed-rls-fixtures.sh` semeia o mínimo (2 usuários,
+1 contato, call_session, conversa + mensagem, buckets de storage, base das
+edge functions no Vault) e `scripts/ci/run-rls-tests.sh` roda a suíte inteira.
+
+Medido em 2026-12-04, banco novo: `apply-migrations.sh` 297/297, 170 tabelas,
+seed rc=0 e **52/52 testes de RLS passando**. O que continua fora do alcance
+é só o que depende de comportamento da plataforma, não de migration — a
+Storage API bloqueando `DELETE` por SQL (documentado dentro do próprio teste
+`storage_objects_policies_rls_test.sql`).
 
 ### Bootstrap
 

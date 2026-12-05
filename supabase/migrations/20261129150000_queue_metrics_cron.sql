@@ -35,8 +35,15 @@ BEGIN
   END IF;
 END $$;
 
-SELECT cron.unschedule('queue-metrics-check')
-WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'queue-metrics-check');
+-- cron.unschedule levanta excecao quando o job nao existe (o WHERE so controla
+-- a linha: a funcao roda de qualquer jeito). O DO guardado torna o reapply
+-- idempotente tambem no banco vazio.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'queue-metrics-check') THEN
+    PERFORM cron.unschedule('queue-metrics-check');
+  END IF;
+END $$;
 
 -- A cada 5 minutos: a janela medida pela edge e de 1 hora e a deduplicacao de
 -- alertas e de 30 minutos, entao 5 min pega a fila deteriorando sem repetir alerta.
@@ -48,6 +55,10 @@ SELECT cron.schedule(
   '*/5 * * * *',
   $job$
   SELECT net.http_post(
+    -- Etapa 053: host via Vault (public.edge_function_url, criado na
+    -- 20261126100000_edge_function_urls_from_vault.sql). Com host literal, um
+    -- projeto migrado de dominio continuaria chamando o antigo — e o gate de
+    -- credenciais (cron_credentials_rls_test) acusava o proprio repositorio.
     url := public.edge_function_url('check-queue-metrics'),
     headers := jsonb_build_object(
       'Content-Type', 'application/json',

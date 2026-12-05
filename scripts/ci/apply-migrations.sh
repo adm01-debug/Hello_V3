@@ -152,11 +152,49 @@ SQL
     grant select on auth.users to service_role;
 SQL
 
+  # Etapa 053: a imagem oficial ja traz auth.users, entao o shim acima nao a
+  # recria e a coluna calculada `confirmed_at` (que o Supabase real tem) fica
+  # faltando -- a sonda da etapa 171 lia e falhava por ambiente, nao por
+  # regressao. A coluna e generated: no Supabase real e leitura pura.
+  shim auth_users_confirmed <<'SQL'
+    do $$
+    begin
+      -- so age na tabela do shim; na imagem oficial auth.users e VIEW sobre
+      -- auth.users_ (dona supabase_auth_admin) e nao se altera.
+      if to_regclass('auth.users') is not null
+         and (select relkind from pg_class
+               where oid = 'auth.users'::regclass) = 'r'
+         and not exists (select 1 from information_schema.columns
+                          where table_schema = 'auth' and table_name = 'users'
+                            and column_name = 'confirmed_at') then
+        alter table auth.users
+          add column confirmed_at timestamptz
+          generated always as (coalesce(email_confirmed_at, phone_confirmed_at)) stored;
+      end if;
+    end $$;
+SQL
+
   shim auth_funcoes <<'SQL'
     -- Espelha o auth.uid() do Supabase: le request.jwt.claim.sub e cai para o
     -- campo sub de request.jwt.claims, que e o que as sondas de concorrencia
     -- (dblink) definem. Sem esse fallback, toda funcao que exige sessao
     -- (claim_next_dialer_contact) devolve vazio em banco recem-criado.
+    --
+    -- Etapa 053: a imagem oficial ja traz auth.uid(). O CREATE OR REPLACE
+    -- abaixo e idempotente sobre a mesma assinatura; se em alguma versao da
+    -- imagem a assinatura divergir, ele criaria sobrecarga e qualquer default
+    -- com auth.uid() passaria a falhar por ambiguidade (foi o que derrubou
+    -- crm_sync_queue.requested_by DEFAULT auth.uid()). Por isso o bloco confere
+    -- antes e avisa em vez de silenciosamente duplicar a funcao.
+    do $$
+    begin
+      if (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+           where n.nspname = 'auth' and p.proname = 'uid') > 1 then
+        raise warning 'auth.uid() sobrecarregada: % versoes', (
+          select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+           where n.nspname = 'auth' and p.proname = 'uid');
+      end if;
+    end $$;
     create or replace function auth.uid() returns uuid
       language sql stable as $$
         select coalesce(
@@ -225,6 +263,18 @@ SQL
     );
     alter table storage.buckets enable row level security;
     alter table storage.objects enable row level security;
+    -- Na imagem oficial as tabelas ja vem do supabase_storage_admin, e o
+    -- create if not exists nao muda o dono: os grants ficam com ele. Sem esta
+    -- linha o teste de upload (etapa 145) morria em "permission denied for
+    -- table objects" no descartavel, mesmo com as policies corretas.
+    do $$
+    begin
+      if to_regclass('storage.objects') is not null then
+        execute 'grant all on all tables in schema storage to anon, authenticated, service_role';
+        execute 'grant all on storage.objects to anon, authenticated, service_role';
+        execute 'grant all on storage.buckets to anon, authenticated, service_role';
+      end if;
+    end $$;
     grant usage on schema storage to anon, authenticated, service_role;
 SQL
 
@@ -249,6 +299,9 @@ SQL
           from (values ('coaching_cron_token'),
                        ('dialer_cron_token')) as v(name)
          where not exists (select 1 from vault.secrets s where s.name = v.name);
+        -- edge_functions_base_url fica só com o seed (seed-rls-fixtures.sh): aqui
+        -- o valor nao e base64, e vault.decrypted_secrets da imagem oficial
+        -- tenta decodificar e quebra `edge_function_url()`.
         alter table vault.secrets enable row level security;
         raise notice 'vault: tokens de cron semeados';
       end if;
@@ -360,6 +413,40 @@ SQL
 echo "== apply-migrations (etapa 134) ==" | tee -a "$RELATORIO"
 echo "migrations: $DIR_MIGRATIONS"       | tee -a "$RELATORIO"
 
+aplicar_arquivo() {
+  local f="$1"
+  { cat "$f"; printf '\n'; registrar_migration_sql "$(basename "$f")"; } \
+    | "${PSQL[@]}" "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f - 2>&1
+}
+
+# Etapa 053: cada arquivo aplicado e anotado no ledger na mesma transacao que o
+# aplicou. Sem isso o banco de teste nasce com o esquema de producao mas com o
+# historico vazio, e o runner de RLS (scripts/ci/run-rls-tests.sh) reaplicaria
+# migrations ja feitas — ou, pior, nao saberia distinguir falha de ambiente de
+# falha de teste. Mesmo formato que producao grava: versao (14 digitos) + nome
+# do arquivo + checksum, via public.apply_migration quando ela existe.
+registrar_migration_sql() {
+  local arquivo="$1"
+  local versao="${arquivo%%_*}"
+  local checksum
+  checksum=$(sha256sum "$DIR_MIGRATIONS/$arquivo" | cut -d' ' -f1)
+  cat <<SQL
+do \$\$
+begin
+  if to_regprocedure('public.apply_migration(character varying, character varying, character varying)') is not null then
+    perform public.apply_migration('${versao}'::varchar, '${arquivo}'::varchar, '${checksum}'::varchar);
+  elsif to_regclass('public.schema_migrations') is not null then
+    insert into public.schema_migrations (version, name, checksum)
+    values ('${versao}', '${arquivo}', '${checksum}')
+    on conflict do nothing;
+  end if;
+end \$\$;
+SQL
+}
+
+export -f aplicar_arquivo registrar_migration_sql
+export DIR_MIGRATIONS DATABASE_URL
+
 bootstrap
 echo "-- bootstrap aplicado (extensoes, roles, schemas, auth, storage, vault, realtime, cron, pg_net)" | tee -a "$RELATORIO"
 
@@ -369,7 +456,7 @@ falhas=()
 
 while IFS= read -r f; do
   total=$((total+1))
-  if saida=$("${PSQL[@]}" "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f" 2>&1); then
+  if saida=$(aplicar_arquivo "$f"); then
     ok=$((ok+1))
   else
     motivo=$(echo "$saida" | grep -iE 'error|erro' | head -1 | sed -E 's/.*(ERROR|ERRO): *//')
