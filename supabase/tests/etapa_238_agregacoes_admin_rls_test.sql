@@ -58,11 +58,16 @@ begin
   raise notice '1/5 ok: SECURITY DEFINER, search_path fixo, anon barrado';
 end $$;
 
+-- `\gset` sozinho aborta o arquivo (mesmo com `\if` depois) quando a consulta vem
+-- vazia; o `union all` com um id aleatorio garante uma linha e o valor so e usado
+-- quando existe admin ativo de verdade.
 select ur.user_id as admin_id
   from public.user_roles ur
  where ur.role = 'admin'
    and coalesce(ur.is_active, true)
    and (ur.expires_at is null or ur.expires_at > now())
+ union all
+select gen_random_uuid()
  limit 1 \gset
 
 -- `\gset` sozinho aborta com `no rows returned` quando a consulta vem vazia
@@ -81,11 +86,18 @@ select up.id as agente_id
 select gen_random_uuid()
  limit 1 \gset
 
-\if :{?admin_id}
+select exists (
+  select 1 from public.user_roles ur
+   where ur.role = 'admin'
+     and coalesce(ur.is_active, true)
+     and (ur.expires_at is null or ur.expires_at > now())
+) as tem_admin \gset
+
+\if :tem_admin
 \else
-  \echo 'PULADO: nao ha admin ativo em user_roles'
-  rollback;
-  \quit
+\echo 'PULADO: nao ha admin ativo em user_roles'
+rollback;
+\quit
 \endif
 
 select set_config('request.jwt.claims', json_build_object('sub', :'admin_id')::text, true);
@@ -182,36 +194,36 @@ begin
   -- pelo agrupamento (ele so olha categoria/origem/janela).
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
   select (current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-         'Alerta ' || g, 'teste', 'security', 'geral', now() - interval '1 day'
+         'Alerta ' || g, 'teste', 'security', 'system', now() - interval '1 day'
     from generate_series(1, 3) g;
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
   values ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-          'Alerta x', 'teste', 'security', 'login_suspeito', now() - interval '1 day'),
+          'Alerta x', 'teste', 'security', 'authentication', now() - interval '1 day'),
          ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
           'Alerta n', 'teste', 'security', null, now() - interval '1 day'),
          ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-          'Alerta v', 'teste', 'security', 'antiga', now() - interval '10 days'),
+          'Alerta v', 'teste', 'security', 'webhook', now() - interval '10 days'),
          ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
-          'Alerta o', 'teste', 'marketing', 'promo', now() - interval '1 day');
+          'Alerta o', 'teste', 'marketing', 'cadence', now() - interval '1 day');
 
   if not exists (
     select 1 from public.security_alert_sources(v_corte)
-     where source_type = 'geral' and total = 3
+     where source_type = 'system' and total = 3
   ) then
-    raise exception 'origem geral deveria ter total 3';
+    raise exception 'origem system deveria ter total 3';
   end if;
   if not exists (
     select 1 from public.security_alert_sources(v_corte)
-     where source_type = 'login_suspeito' and total = 1
+     where source_type = 'authentication' and total = 1
   ) then
-    raise exception 'origem login_suspeito deveria ter total 1';
+    raise exception 'origem authentication deveria ter total 1';
   end if;
   select count(*) into v_total from public.security_alert_sources(v_corte)
-   where source_type is null or source_type in ('antiga', 'promo');
+   where source_type is null or source_type in ('webhook', 'cadence');
   if v_total > 0 then
     raise exception 'origens nulo/fora da janela/categoria errada vazaram (%)', v_total;
   end if;
-  if (select count(*) from public.security_alert_sources(v_corte) where source_type = 'geral') <> 1 then
+  if (select count(*) from public.security_alert_sources(v_corte) where source_type = 'system') <> 1 then
     raise exception 'origens duplicadas: deveria agrupar';
   end if;
   raise notice '4/5 ok: origens agrupadas, nulo e fora da janela ignorados';
