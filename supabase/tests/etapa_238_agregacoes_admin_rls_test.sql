@@ -65,6 +65,9 @@ select ur.user_id as admin_id
    and (ur.expires_at is null or ur.expires_at > now())
  limit 1 \gset
 
+-- `\gset` sozinho aborta com `no rows returned` quando a consulta vem vazia
+-- (banco de CI sem usuarios alem do admin); o `union` garante que o resultado
+-- nunca e vazio -- o agente fica nulo e este id e descartado pelo rename.
 select up.id as agente_id
   from public.user_profiles up
  where not exists (
@@ -74,11 +77,9 @@ select up.id as agente_id
       and coalesce(ur.is_active, true)
       and (ur.expires_at is null or ur.expires_at > now())
  )
- order by up.id
- limit 1
--- `\gset` sozinho aborta com `no rows returned` quando a consulta vem vazia
--- (banco de CI sem usuarios alem do admin); guard e para isso.
-\gset
+ union all
+select gen_random_uuid()
+ limit 1 \gset
 
 \if :{?admin_id}
 \else
