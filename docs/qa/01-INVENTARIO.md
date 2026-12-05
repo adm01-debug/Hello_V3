@@ -1,5 +1,11 @@
 # 01 — Inventário do sistema e registro de cobertura
 
+> ⚠️ **DOCUMENTO HISTÓRICO — NÃO É O ESTADO ATUAL.** Escrito em 22/11/2026 sobre o commit `b712310`.
+> De lá para cá o sistema recebeu 315 migrations e ~300 correções. **Os 10 riscos do topo
+> do resumo original estão fechados.** Medição refeita em 04/12/2026 em
+> [`07-REMENSURO-ESTADO.md`](./07-REMENSURO-ESTADO.md). O estado real de cada etapa está em
+> [`05-PROGRESSO.md`](./05-PROGRESSO.md).
+
 > **Auditoria:** QA completa, somente leitura
 > **Data:** 2026-11-22 (23:56 UTC)
 > **Commit auditado:** `b712310` (`main`), branch de trabalho `claude_04/affectionate-bell-0mcb71`

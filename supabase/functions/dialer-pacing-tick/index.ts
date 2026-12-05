@@ -1,7 +1,7 @@
 // Tick do discador preditivo — invocado por pg_cron a cada minuto ou manualmente.
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { mesmaString } from "../_shared/constant-time.ts";
+import { tokenCronValido, tokenDoBearer } from "../_shared/cron-db-token.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 Deno.serve(async (req) => {
@@ -47,8 +47,15 @@ async function exigirPermissao(
   const authHeader = req.headers.get("Authorization");
   if (!authHeader) return negar(401, "Nao autorizado");
 
-  const cronToken = Deno.env.get("DIALER_CRON_TOKEN");
-  if (cronToken && mesmaString(authHeader, `Bearer ${cronToken}`)) return null;
+  const adminClient = createClient(supabaseUrl, serviceKey);
+  // Caminho do cron: o token mora no Vault e quem confere e o banco
+  // (public.token_cron_valido).
+  const veioDoCron = await tokenCronValido(
+    adminClient,
+    tokenDoBearer(authHeader),
+    "dialer_cron_token",
+  );
+  if (veioDoCron) return null;
 
   const comoUsuario = createClient(
     supabaseUrl,
@@ -58,8 +65,7 @@ async function exigirPermissao(
   const { data: { user }, error } = await comoUsuario.auth.getUser();
   if (error || !user) return negar(401, "Nao autorizado");
 
-  const admin = createClient(supabaseUrl, serviceKey);
-  const { data: isAdmin } = await admin.rpc("is_admin_user", { _user_id: user.id });
+  const { data: isAdmin } = await adminClient.rpc("is_admin_user", { _user_id: user.id });
   if (!isAdmin) {
     return negar(403, "Acesso negado");
   }

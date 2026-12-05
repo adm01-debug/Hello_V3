@@ -1,5 +1,11 @@
 # 03 — Achados, agrupados por causa raiz
 
+> ⚠️ **DOCUMENTO HISTÓRICO — NÃO É O ESTADO ATUAL.** Escrito em 22/11/2026 sobre o commit `b712310`.
+> De lá para cá o sistema recebeu 315 migrations e ~300 correções. **Os 10 riscos do topo
+> do resumo original estão fechados.** Medição refeita em 04/12/2026 em
+> [`07-REMENSURO-ESTADO.md`](./07-REMENSURO-ESTADO.md). O estado real de cada etapa está em
+> [`05-PROGRESSO.md`](./05-PROGRESSO.md).
+
 > **Commit:** `b712310` · **Data:** 2026-11-22/23 · **Regra:** cada achado cita `arquivo:linha` + trecho, ou a saída do comando que rodei. Sem evidência, entra como **HIPÓTESE**. Um problema com N ocorrências é **um** achado com N locais.
 >
 > **Baseline:** `ESTADO_ATUAL.md` é de 2026-08-16. Todo achado dele foi reverificado; o que já foi corrigido está listado em §0 e **não** conta como achado.

@@ -48,8 +48,11 @@ begin
   if v_user is null then
     -- Banco novo (migrations do zero) nao tem perfis: cria um dentro da
     -- transacao, revertido no rollback junto com o resto.
+    -- email_confirmed_at e nao confirmed_at: a coluna confirmed_at nao existe
+    -- em auth.users (a versao do GoTrue que o repositorio usa tem
+    -- email_confirmed_at/phone_confirmed_at).
     insert into auth.users (id, instance_id, aud, role, email, encrypted_password,
-                            confirmed_at, created_at, updated_at)
+                            email_confirmed_at, created_at, updated_at)
     values (gen_random_uuid(), '00000000-0000-0000-0000-000000000000',
             'authenticated', 'authenticated',
             'gate085-' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 12) || '@example.test',

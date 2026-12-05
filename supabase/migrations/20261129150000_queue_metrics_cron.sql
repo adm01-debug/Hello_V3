@@ -45,7 +45,10 @@ SELECT cron.schedule(
   '*/5 * * * *',
   $job$
   SELECT net.http_post(
-    url := 'https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/check-queue-metrics',
+    -- Edge pela funcao, nunca por host literal: a etapa 040 (20261126100000)
+    -- reagenda os jobs existentes, mas este job nasce DEPOIS dela e voltava a
+    -- gravar a URL de producao no comando (sondagem `cron_credentials_rls_test`).
+    url := public.edge_function_url('check-queue-metrics'),
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
       'Authorization', 'Bearer ' || (

@@ -78,12 +78,19 @@ $$ LANGUAGE plpgsql;
 
 -- Apply audit triggers to sensitive tables
 -- `public.users` nao existe em producao (as pessoas ficam em
--- `public.user_profiles`, com a auditoria vinda de `log_critical_rls_event`).
+-- `public.user_profiles`, com a auditoria vinda de `log_critical_rls_event`),
+-- mas precisa da guarda: sem ela, um banco novo do zero (ou a imagem padrao do
+-- Supabase, onde so `auth.users` existe) aborta o arquivo inteiro na linha do
+-- DROP TRIGGER.
 -- E `audit_trigger_func()` grava colunas que a tabela nao tem (`resource`,
 -- `timestamp`, `metadata`, `severity`): qualquer escrita na tabela derrubava a
 -- transacao. Por isso as duas triggers so sao criadas sobre as colunas que
 -- existem e sobre tabelas que existem.
-DROP TRIGGER IF EXISTS users_audit_trigger ON public.users;
+DO $$ BEGIN
+  IF to_regclass('public.users') IS NOT NULL THEN
+    DROP TRIGGER IF EXISTS users_audit_trigger ON public.users;
+  END IF;
+END $$;
 DO $$ BEGIN
   IF to_regclass('public.calls') IS NOT NULL THEN
     DROP TRIGGER IF EXISTS calls_audit_trigger ON public.calls;
@@ -103,10 +110,19 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS users_update_timestamp ON users;
-CREATE TRIGGER users_update_timestamp
-BEFORE UPDATE ON users
-FOR EACH ROW EXECUTE FUNCTION update_timestamp();
+DO $$ BEGIN
+  IF to_regclass('public.users') IS NOT NULL THEN
+    DROP TRIGGER IF EXISTS users_update_timestamp ON users;
+    CREATE TRIGGER users_update_timestamp
+    BEFORE UPDATE ON users
+    FOR EACH ROW EXECUTE FUNCTION update_timestamp();
+
+    DROP TRIGGER IF EXISTS users_email_validation ON users;
+    CREATE TRIGGER users_email_validation
+    BEFORE INSERT OR UPDATE ON users
+    FOR EACH ROW EXECUTE FUNCTION validate_email();
+  END IF;
+END $$;
 
 DROP TRIGGER IF EXISTS contacts_update_timestamp ON contacts;
 CREATE TRIGGER contacts_update_timestamp
@@ -136,10 +152,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS users_email_validation ON users;
-CREATE TRIGGER users_email_validation
-BEFORE INSERT OR UPDATE ON users
-FOR EACH ROW EXECUTE FUNCTION validate_email();
+-- users_email_validation: criada junto de users_update_timestamp, dentro da
+-- guarda de `public.users` (ver bloco acima).
 
 DROP TRIGGER IF EXISTS contacts_email_validation ON contacts;
 CREATE TRIGGER contacts_email_validation

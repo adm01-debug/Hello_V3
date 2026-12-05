@@ -85,6 +85,17 @@ where role = 'admin'
 order by user_id
 limit 1 \gset
 
+-- Banco vazio (CI) nao tem admin: sem candidato, `\gset` aborta o psql
+-- com 'no rows returned' antes de qualquer teste falhar. Pula como os
+-- demais gates que dependem de fixture.
+\if :{?admin_user_id}
+\else
+  \echo 'PULADO: nao ha admin ativo em user_roles'
+  rollback;
+  \quit
+\endif
+
+
 \if :{?admin_user_id}
 select set_config('request.jwt.claims', json_build_object('sub', :'admin_user_id')::text, true);
 set local role authenticated;

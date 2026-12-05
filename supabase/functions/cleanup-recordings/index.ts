@@ -10,7 +10,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { mesmaString } from '../_shared/constant-time.ts';
+import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
 
 const RETENCAO_DIAS = 180;
 const BATCH = 100;
@@ -36,8 +36,13 @@ Deno.serve(async (req) => {
     const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
     const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
-    const cronToken = Deno.env.get('RECORDINGS_CRON_TOKEN');
-    const veioDoCron = !!cronToken && mesmaString(authHeader, `Bearer ${cronToken}`);
+    // Caminho do cron: o token mora no Vault e quem confere e o banco
+    // (public.token_cron_valido).
+    const veioDoCron = await tokenCronValido(
+      createClient(SUPABASE_URL, SERVICE_KEY),
+      tokenDoBearer(authHeader),
+      'cleanup_recordings_cron_token',
+    );
 
     if (!veioDoCron) {
       const userClient = createClient(SUPABASE_URL, ANON_KEY, {

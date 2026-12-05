@@ -186,7 +186,7 @@ function BestTimesTab() {
             <TableHeader>
               <TableRow>
                 <TableHead>Contato</TableHead>
-                <TableHead>Melhor Hora</TableHead>
+                <TableHead title="Fuso de Brasília (America/Sao_Paulo)">Melhor Hora (BRT)</TableHead>
                 <TableHead>Melhor Dia</TableHead>
                 <TableHead>Taxa Atendimento</TableHead>
                 <TableHead>Tentativas</TableHead>

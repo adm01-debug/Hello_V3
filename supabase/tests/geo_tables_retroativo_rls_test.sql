@@ -57,7 +57,7 @@ insert into esperado_pol values
   ('geo_access_logs','Only admins can insert geo access logs','INSERT','','is_admin_or_supervisor'),
   ('geo_access_logs','Admins can delete geo access logs','DELETE','is_admin_or_supervisor',''),
   ('geo_restrictions','Admins can manage geo restrictions','ALL','is_admin_or_supervisor',''),
-  ('geo_restrictions','Authenticated users can read geo restrictions','SELECT','auth.uid',''),
+  ('geo_restrictions','Authenticated users can read geo restrictions','SELECT','uid()',''),
   ('geo_settings','Admins can manage geo settings','ALL','is_admin_or_supervisor',''),
   ('geo_settings','Admins supervisors view geo_settings','SELECT','is_admin_or_supervisor','');
 
@@ -197,9 +197,11 @@ begin
       falta := falta || (r.tab || '.' || r.pol || ':ausente');
     elsif p.cmd <> r.cmd or p.roles <> '{authenticated}' then
       falta := falta || (r.tab || '.' || r.pol || ':cmd/roles');
-    elsif r.usando <> '' and p.qual not like '%' || r.usando || '%' then
+    -- pg_policies.qual/with_check e `name` (63 bytes): sem o cast para text a
+    -- comparacao com o predicado completo falha ou trunca.
+    elsif r.usando <> '' and p.qual::text not like '%' || r.usando || '%' then
       falta := falta || (r.tab || '.' || r.pol || ':using');
-    elsif r.checando <> '' and p.with_check not like '%' || r.checando || '%' then
+    elsif r.checando <> '' and p.with_check::text not like '%' || r.checando || '%' then
       falta := falta || (r.tab || '.' || r.pol || ':with check');
     end if;
   end loop;

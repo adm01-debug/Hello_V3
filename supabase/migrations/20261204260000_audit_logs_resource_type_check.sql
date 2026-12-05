@@ -41,29 +41,10 @@ BEGIN
            AND resource_type <> ALL (v_validos);
     END IF;
 
-    DELETE FROM pg_constraint WHERE conname = 'audit_logs_resource_type_check';
-
-    BEGIN
-        ALTER TABLE public.audit_logs
-            ADD CONSTRAINT audit_logs_resource_type_check
-            CHECK (resource_type = ANY (ARRAY[
-                'contact', 'contact_interaction', 'call_session',
-                'call_transcription', 'call_recording', 'call_analysis',
-                'call_summary', 'agent', 'user_profile',
-                'coaching_recommendation', 'scheduled_callback',
-                'dialer_campaign', 'dialer_queue', 'api_endpoint',
-                'authentication', 'consent_record', 'extension_bulk',
-                'password_reset_request', 'system_maintenance', 'webhook',
-                'voip_trunk', 'integration', 'user_roles', 'system',
-                'contacts', 'user_profiles', 'voip_trunks', 'call_recordings',
-                'edge_function', 'agents'
-            ])) NOT VALID;
-    EXCEPTION WHEN duplicate_object THEN
-        NULL;
-    END;
-
-    ALTER TABLE public.audit_logs
-        VALIDATE CONSTRAINT audit_logs_resource_type_check;
+    -- A recriacao da constraint NAO acontece aqui: `DELETE FROM pg_constraint`
+    -- corrompia o catalogo do cluster (ver bloco no fim do arquivo). A
+    -- normalizacao acima basta; o CHECK e recriado por `ALTER TABLE` no fim.
+    NULL;
 END
 $$;
 
@@ -186,3 +167,40 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
+
+-- ---------------------------------------------------------------------------
+-- O `DELETE FROM pg_constraint` que existia nesta etapa deixava o catalogo do
+-- cluster em estado que o postgres nao consegue reler: a constraint removida
+-- fica pendente no CommandCounter do sistema e as proximas transacoes do banco
+-- falham em `RelationBuildTupleDesc` ->
+--    ERROR: 1 pg_constraint record(s) missing for relation "audit_logs"
+-- Medido em banco virgem criado por `scripts/ci/apply-migrations.sh`: apos
+-- essa etapa, QUALQUER insert/update em `public.audit_logs` (inclusive pelo
+-- trigger de `contacts`) passava a estourar, e nem reiniciar o cluster
+-- limpava. `ALTER TABLE ... DROP CONSTRAINT` (caminho suportado) nao deixa
+-- esse residuo; por isso a recriacao abaixo usa o caminho normal.
+--
+-- Nesta etapa nada e removido: `20261204220000` recria o CHECK pelo caminho
+-- suportado, com o vocabulario do repositorio (inclui 'agents', que o processo
+-- de auditoria grava a partir da tabela agents).
+-- ---------------------------------------------------------------------------
+ALTER TABLE public.audit_logs
+    DROP CONSTRAINT IF EXISTS audit_logs_resource_type_check;
+
+ALTER TABLE public.audit_logs
+    ADD CONSTRAINT audit_logs_resource_type_check
+    CHECK (resource_type = ANY (ARRAY[
+        'contact', 'contact_interaction', 'call_session',
+        'call_transcription', 'call_recording', 'call_analysis',
+        'call_summary', 'agent', 'user_profile',
+        'coaching_recommendation', 'scheduled_callback',
+        'dialer_campaign', 'dialer_queue', 'api_endpoint',
+        'authentication', 'consent_record', 'extension_bulk',
+        'password_reset_request', 'system_maintenance', 'webhook',
+        'voip_trunk', 'integration', 'user_roles', 'system',
+        'contacts', 'user_profiles', 'voip_trunks', 'call_recordings',
+        'edge_function', 'agents'
+    ])) NOT VALID;
+
+ALTER TABLE public.audit_logs
+    VALIDATE CONSTRAINT audit_logs_resource_type_check;

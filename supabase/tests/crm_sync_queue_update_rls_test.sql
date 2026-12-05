@@ -78,7 +78,7 @@ select u.id as comum_id
  order by u.created_at nulls last, u.id
  limit 1 \gset
 
-\if :{?admin_id}
+\if :{?comum_id}
 \else
   \echo 'PULADO 3-7: nao ha admin/supervisor ativo em user_roles'
   rollback;

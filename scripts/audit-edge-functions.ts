@@ -172,7 +172,7 @@ for (const file of entrypoints) {
     /jwtVerify|verifyJwt/.test(code) ||
     /HMAC|hmac|verifyHmac/.test(code) ||
     /checkRateLimit/.test(code) ||
-    /requireUser|requireRole|requireCronToken/.test(code) ||
+    /requireUser|requireRole|requireCronToken|tokenCronValido/.test(code) ||
     /isCron|CRON_SECRET|SERVICE_ROLE_KEY\s*\)\s*\.includes/.test(code);
   const declaredPublic = /edge-public-ok/.test(raw);
   // Caminho de cron com token compartilhado (Bearer <*_CRON_TOKEN>) e comparacao

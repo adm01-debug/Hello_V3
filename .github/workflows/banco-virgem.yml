@@ -1,0 +1,89 @@
+# Etapa 053 -- a metade que faltava: recriar o ambiente do zero.
+#
+# O workflow `migrations.yml` roda os testes de RLS contra PRODUCAO. Ele prova que
+# o banco atual se comporta como esperado, mas nao prova que o REPOSITORIO cria um
+# banco novo: uma migration que depende de um objeto que so existe em producao
+# passa despercebida. Este job levanta um Postgres limpo a cada PR que toque
+# `supabase/migrations/**` e aplica a fila inteira com `scripts/ci/apply-migrations.sh`
+# (os shims de auth/storage/vault/pg_cron estao no proprio script, sem tocar prod).
+#
+# Falha do job = o repositorio deixou de conseguir criar um banco do zero.
+# Este job NAO acessa producao: nao usa nenhum secret.
+name: Banco virgem (recriar do zero)
+
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/**'
+      - 'scripts/ci/**'
+      - '.github/workflows/banco-virgem.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: banco-virgem-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  recriar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        # Mesma imagem do Supabase usada localmente: auth/storage/extensions ja
+        # existem na forma que as migrations esperam.
+        image: supabase/postgres:15.8.1.060
+        env:
+          POSTGRES_PASSWORD: postgres
+          # O banco precisa se chamar `postgres`: o pg_cron recusa ser criado em
+          # outro (o banco vazio e criado pelo proprio script logo abaixo).
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Conferir que o banco subiu vazio
+        env:
+          PGPASSWORD: postgres
+        run: |
+          set -euo pipefail
+          psql -h 127.0.0.1 -U postgres -d postgres -tAc "select version()"
+          n=$(psql -h 127.0.0.1 -U postgres -d postgres -tAc \
+            "select count(*) from information_schema.tables where table_schema='public'")
+          echo "tabelas em public antes: $n"
+          if [ "$n" != "0" ]; then
+            echo "::error::o banco nao esta vazio ($n tabelas em public)"; exit 1
+          fi
+
+      - name: Aplicar a fila inteira em banco vazio
+        env:
+          PGPASSWORD: postgres
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+          DATABASE_URL_SENHA: postgres
+          RELATORIO: ${{ github.workspace }}/banco-virgem.log
+        run: |
+          set -euo pipefail
+          bash scripts/ci/apply-migrations.sh
+          grep -E '^migrations:' "$RELATORIO" | tail -1
+          falhas=$(grep -E '^migrations:' "$RELATORIO" | tail -1 | sed -E 's/.*falharam: *([0-9]+).*/\1/')
+          if [ "${falhas:-1}" != "0" ]; then
+            echo "::error::o repositorio nao cria um banco do zero (${falhas} migration(s) falharam)"
+            exit 1
+          fi
+
+      - name: Relatorio do banco virgem
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: banco-virgem-log
+          path: banco-virgem.log
+          retention-days: 30
+          if-no-files-found: warn

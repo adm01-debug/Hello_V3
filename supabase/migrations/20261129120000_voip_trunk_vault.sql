@@ -26,8 +26,20 @@ alter table public.voip_trunks
 comment on column public.voip_trunks.vault_secret_name is
   'Nome do segredo em vault.secrets que guarda a senha SIP (etapa 020). Nulo = senha só no formato XOR antigo.';
 
-comment on column public.voip_trunks.sip_password_encrypted is
-  'LEGADO (etapa 020): XOR base64 com service_role como chave. Não gravar mais; a etapa 022 remove a coluna.';
+-- `sip_password_encrypted` pode ja ter sido removida pela etapa 022 (a ordem do
+-- ledger difere do horario entre ambientes); o comment nao pode abortar tudo.
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+     where table_schema = 'public' and table_name = 'voip_trunks'
+       and column_name = 'sip_password_encrypted'
+  ) then
+    comment on column public.voip_trunks.sip_password_encrypted is
+      'LEGADO (etapa 020): XOR base64 com service_role como chave. Não gravar mais; a etapa 022 remove a coluna.';
+  end if;
+end;
+$$;
 
 -- 2. Guarda de papel: só quem gerencia troncos lê ou grava o segredo.
 create or replace function public.assert_voip_trunk_admin()

@@ -76,6 +76,17 @@ where role = 'admin'
 order by user_id
 limit 1 \gset
 
+-- Banco vazio (CI) nao tem admin: sem candidato, `\gset` aborta o psql
+-- com 'no rows returned' antes de qualquer teste falhar. Pula como os
+-- demais gates que dependem de fixture.
+\if :{?admin_user_id}
+\else
+  \echo 'PULADO: nao ha admin ativo em user_roles'
+  rollback;
+  \quit
+\endif
+
+
 \if :{?admin_user_id}
 insert into public.rate_limit_logs (ip_address, endpoint, is_blocked, created_at)
 values ('203.0.113.90', 'gate-etapa-029', true, now() - interval '30 days'),
