@@ -178,14 +178,21 @@ begin
   -- INSERT exige auth.uid() = user_id -- que nunca vale para nulo. Por isso as
   -- linhas nascem no contexto do dono da transacao, nao da sessao simulada.
   reset role;
+  -- user_id NOT NULL: as linhas levam o id do admin da sessao, que e descartado
+  -- pelo agrupamento (ele so olha categoria/origem/janela).
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  select null, 'Alerta ' || g, 'teste', 'security', 'geral', now() - interval '1 day'
+  select current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+         'Alerta ' || g, 'teste', 'security', 'geral', now() - interval '1 day'
     from generate_series(1, 3) g;
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  values (null, 'Alerta x', 'teste', 'security', 'login_suspeito', now() - interval '1 day'),
-         (null, 'Alerta n', 'teste', 'security', null, now() - interval '1 day'),
-         (null, 'Alerta v', 'teste', 'security', 'antiga', now() - interval '10 days'),
-         (null, 'Alerta o', 'teste', 'marketing', 'promo', now() - interval '1 day');
+  values (current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+          'Alerta x', 'teste', 'security', 'login_suspeito', now() - interval '1 day'),
+         (current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+          'Alerta n', 'teste', 'security', null, now() - interval '1 day'),
+         (current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+          'Alerta v', 'teste', 'security', 'antiga', now() - interval '10 days'),
+         (current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+          'Alerta o', 'teste', 'marketing', 'promo', now() - interval '1 day');
 
   if not exists (
     select 1 from public.security_alert_sources(v_corte)
