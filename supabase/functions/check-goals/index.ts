@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { serviceLevel as calcularServiceLevel, DEFAULT_SERVICE_LEVEL_THRESHOLD } from '../_shared/queue-metrics.ts';
 
 
 interface DashboardGoal {
@@ -115,11 +116,19 @@ serve(async (req) => {
 
     const abandonmentRate = total > 0 ? (abandoned.length / total) * 100 : 0;
 
-    // Service level (calls answered within 20 seconds)
-    const answeredQuickly = completed.filter(c => (c.hold_time_seconds || 0) < 20).length;
-    const serviceLevel = completed.length > 0
-      ? (answeredQuickly / completed.length) * 100
-      : 100;
+    // Etapa 103: uma formula so, com o limiar de queue_metrics_settings. Antes esta
+    // edge usava 20 s e denominador so de atendidas, enquanto o painel do supervisor
+    // usava 30 s — os dois alertas e o painel discordavam sobre a mesma chamada.
+    const { data: settingsRow } = await supabase
+      .from('queue_metrics_settings')
+      .select('service_level_threshold_seconds')
+      .limit(1)
+      .maybeSingle();
+    const limiarSegundos = settingsRow?.service_level_threshold_seconds ?? DEFAULT_SERVICE_LEVEL_THRESHOLD;
+    const serviceLevel = calcularServiceLevel(
+      [...completed, ...abandoned] as Array<{ hold_time_seconds: number | null; status: string | null }>,
+      limiarSegundos,
+    ) ?? 0;
 
     const metrics: Metrics = {
       serviceLevel: Math.round(serviceLevel),

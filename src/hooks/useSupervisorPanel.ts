@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useCriticalAlertNotifications, AlertSoundConfig } from '@/hooks/useCriticalAlertNotifications';
 import { logger } from '@/lib/logger';
+import { serviceLevel as calcularServiceLevel, DEFAULT_SERVICE_LEVEL_THRESHOLD } from '@/lib/metrics/queue';
 import type { Json } from '@/integrations/supabase/types';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
@@ -137,10 +138,17 @@ export function useSupervisorPanel() {
     setLoading(false);
   };
 
+  // Etapa 103: esta janela era "desde 00:00" com limiar de 30 s, enquanto o
+  // dashboard e os alertas usavam "ultima hora" com 20 s — o supervisor e o
+  // alerta automatico discordavam no mesmo instante. Agora as quatro leituras
+  // usam a mesma janela (ultima hora) e o mesmo limiar de queue_metrics_settings.
   const fetchQueueMetrics = async () => {
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const { data: completedCalls, error: ce } = await supabase.from('call_sessions').select('duration_seconds, hold_time_seconds, started_at, ended_at').eq('status', 'completed').gte('created_at', today.toISOString());
-    const { data: abandonedCalls, error: ae } = await supabase.from('call_sessions').select('*').in('status', ['abandoned', 'missed']).gte('created_at', today.toISOString());
+    const umaHoraAtras = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { data: settingsRow } = await supabase.from('queue_metrics_settings')
+      .select('service_level_threshold_seconds').limit(1).maybeSingle();
+    const limiarSegundos = settingsRow?.service_level_threshold_seconds ?? DEFAULT_SERVICE_LEVEL_THRESHOLD;
+    const { data: completedCalls, error: ce } = await supabase.from('call_sessions').select('duration_seconds, hold_time_seconds, started_at, ended_at').eq('status', 'completed').gte('created_at', umaHoraAtras);
+    const { data: abandonedCalls, error: ae } = await supabase.from('call_sessions').select('hold_time_seconds, status').in('status', ['abandoned', 'missed']).gte('created_at', umaHoraAtras);
     if (!ce && !ae) {
       const completed = completedCalls || []; const abandoned = abandonedCalls || [];
       const total = completed.length + abandoned.length;
@@ -148,8 +156,10 @@ export function useSupervisorPanel() {
       const avgWaitTime = completed.length > 0 ? Math.round(totalHoldTime / completed.length) : 0;
       const longestWait = completed.reduce((m, c) => Math.max(m, c.hold_time_seconds || 0), 0);
       const abandonmentRate = total > 0 ? Math.round((abandoned.length / total) * 100) : 0;
-      const answeredQuickly = completed.filter(c => (c.hold_time_seconds || 0) <= 30).length;
-      const serviceLevelPercent = completed.length > 0 ? Math.round((answeredQuickly / completed.length) * 100) : 100;
+      const serviceLevelPercent = Math.round(calcularServiceLevel(
+        [...completed, ...abandoned] as Array<{ hold_time_seconds: number | null; status: string | null }>,
+        limiarSegundos,
+      ) ?? 0);
       setQueueMetrics({ avgWaitTime, abandonmentRate, totalCompleted: completed.length, totalAbandoned: abandoned.length, longestWait, serviceLevelPercent });
     }
   };

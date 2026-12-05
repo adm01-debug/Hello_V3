@@ -14,6 +14,13 @@ export interface QueueCallSample {
   status?: string | null;
 }
 
+/**
+ * Etapa 103: limiar do nivel de servico quando `queue_metrics_settings` nao tem
+ * linha (tabela singleton, criada ao abrir a tela de configuracao). 20 s e o valor
+ * que o dashboard ja exibia; a migration 20261204320000 grava a mesma constante.
+ */
+export const DEFAULT_SERVICE_LEVEL_THRESHOLD = 20;
+
 const ATENDIDAS = new Set(['completed', 'answered']);
 const ABANDONADAS = new Set(['abandoned']);
 
