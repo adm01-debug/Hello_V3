@@ -7862,6 +7862,10 @@ export type Database = {
       }
     }
     Functions: {
+      contact_insights_metrics: {
+        Args: { p_days?: number }
+        Returns: Json
+      }
       status_trunk_daily: {
         Args: { p_days?: number }
         Returns: { dia: string; ok: number; total: number }[]
