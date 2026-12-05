@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6560db610` · branch `main` · 2026-12-05 00:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `967a4fd8e6` · branch `main` · 2026-12-05 00:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -128,7 +128,7 @@
 | `playlist_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `queue_audio_prompts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `queue_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `queue_metrics_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `queue_metrics_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `queue_skill_requirements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `rate_limit_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |

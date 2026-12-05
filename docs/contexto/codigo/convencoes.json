@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)",
+   "fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)",
    "feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)",
    "chore(docs): regenera o catalogo de edge functions (#588)",
-   "feat: guard da fila de migrations no CI (etapa 289) (#531)",
-   "infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)",
-   "infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)"
+   "feat: guard da fila de migrations no CI (etapa 289) (#531)"
   ]
  },
  "pr_template": null,

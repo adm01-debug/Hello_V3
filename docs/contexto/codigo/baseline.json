@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e6560db610f1af272c0b43a81f669e24635e52d4",
+  "commit": "967a4fd8e670b9785aa979068fed9a505b16813e",
   "branch": "main",
-  "data_commit": "2026-12-04T21:09:08-03:00",
+  "data_commit": "2026-12-04T21:09:19-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "967a4fd",
+    "data": "2026-12-04",
+    "assunto": "fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)"
+   },
+   {
+    "sha": "906a03b",
+    "data": "2026-12-04",
+    "assunto": "fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)"
+   },
    {
     "sha": "e6560db",
     "data": "2026-12-04",
@@ -121,27 +131,17 @@
     "sha": "bec7fa4",
     "data": "2026-12-04",
     "assunto": "fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)"
-   },
-   {
-    "sha": "09251e4",
-    "data": "2026-12-04",
-    "assunto": "docs(qa): fechamento da onda 5 com o que passou a ser reportado (etapa 235) (#528)"
-   },
-   {
-    "sha": "92d5cfe",
-    "data": "2026-12-04",
-    "assunto": "feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)"
    }
   ],
-  "arquivos_mudados_7d": 547,
+  "arquivos_mudados_7d": 552,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 286
+    "mudancas": 287
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 203
+    "mudancas": 202
    },
    {
     "pasta": "src/lib/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 69
+    "mudancas": 72
    },
    {
     "pasta": "src/components/ui",
@@ -192,18 +192,18 @@
     "mudancas": 25
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 23
+    "pasta": "package-lock.json",
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 203
+    "mudancas": 202
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/edge-functions/README.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useAgentRanking.ts",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": ".env.example",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1929,
-  "arquivos_codigo": 1404,
-  "linhas_codigo": 186976,
+  "arquivos_total": 1932,
+  "arquivos_codigo": 1406,
+  "linhas_codigo": 187121,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,15 +412,15 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 46108
+   "linhas": 46145
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8431
+   "linhas": 8434
   },
   "src/lib": {
    "arquivos": 173,
-   "linhas": 20754
+   "linhas": 20761
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 25032
+   "linhas": 25035
   },
   "src/routes": {
    "arquivos": 4,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 235,
-   "linhas": 25816
+   "arquivos": 237,
+   "linhas": 25911
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8297
+   "linhas": 8300
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

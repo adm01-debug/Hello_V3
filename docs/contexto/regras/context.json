@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e6560db610f1af272c0b43a81f669e24635e52d4",
+  "sha": "967a4fd8e670b9785aa979068fed9a505b16813e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-05 00:10 UTC",
-  "files_total": 1976,
-  "code_files": 1763,
-  "code_lines": 216379
+  "generated_at": "2026-12-05 00:13 UTC",
+  "files_total": 1979,
+  "code_files": 1765,
+  "code_lines": 216524
  },
  "version": "1.3.2",
- "facts_hash": "2d9e41ddc7247b2d",
+ "facts_hash": "f01604959ee99f41",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 697,
-   ".ts": 669,
+   ".ts": 671,
    ".sql": 358,
    ".mjs": 32,
    ".py": 5,
@@ -2760,6 +2760,13 @@
      },
      {
       "name": "check_interval_minutes",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "service_level_threshold_seconds",
       "type": "number not null",
       "fk": "",
       "generated": "",
@@ -29969,6 +29976,7 @@
      "dashboard_goals",
      "hold_alert_settings",
      "hold_events",
+     "queue_metrics_settings",
      "scheduled_callbacks",
      "user_profiles",
      "user_roles",
@@ -29984,7 +29992,7 @@
      "get_dashboard_stats",
      "get_queue_stats"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -30315,14 +30323,15 @@
      "agents",
      "call_sessions",
      "dashboard_goals",
-     "goal_violations"
+     "goal_violations",
+     "queue_metrics_settings"
     ],
     "invokes_transitive": [
      "charge",
      "check-goals"
     ],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -31194,7 +31203,8 @@
      "call_alerts",
      "call_sessions",
      "dashboard_goals",
-     "goal_violations"
+     "goal_violations",
+     "queue_metrics_settings"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -31374,7 +31384,6 @@
     "tables": [
      "audit_logs",
      "call_sessions",
-     "calling_hours_config",
      "contact_engagement_patterns",
      "contacts"
     ],
@@ -35094,7 +35103,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 46108,
+   "lines": 46145,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35187,6 +35196,7 @@
     "performance_metrics",
     "playlist_items",
     "queue_audio_prompts",
+    "queue_metrics_settings",
     "rate_limit_alerts",
     "rate_limit_logs",
     "rate_limit_settings",
@@ -35387,7 +35397,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8431,
+   "lines": 8434,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -35416,7 +35426,7 @@
   {
    "module": "src/lib",
    "files": 173,
-   "lines": 20754,
+   "lines": 20761,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -35587,7 +35597,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 25032,
+   "lines": 25035,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -35823,8 +35833,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 235,
-   "lines": 25816,
+   "files": 237,
+   "lines": 25911,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -35926,6 +35936,7 @@
     "digest.ts: UsuarioDigest, NotificacaoResumo, LeitorNotificacoes, desdeDoUsuario, ResultadoLeitura, lerNotificacoesEmLote",
     "errors.ts: InternalErrorBody, GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalError, internalErrorResponse",
     "external-payload-schemas.ts: BitrixActionSchema, BitrixAction, BitrixRequestSchema, BitrixRequest, paramsSchemaFor, WebhookEventSchema",
+    "fuso-operacao.ts: FUSO_PADRAO, fusoDaOperacao, HoraLocal, horaLocal",
     "hmac.ts: verifyWebhookSignature",
     "html.ts: escapeHtml",
     "ip-range.ts: ipMatchesRange, WhitelistEntry, ipMatchesAny",
@@ -35933,7 +35944,7 @@
     "numeric-body-schemas.ts: ExportDataLakeBodySchema, ForecastDealsBodySchema, AccountIdBodySchema, ComputeAdherenceBodySchema, ComputeDealHealthBodySchema, CheckAlertsBodySchema",
     "numeric-schemas.ts: finiteNumber, finiteInt, nonNegativeInt, positiveInt, percent, latitude",
     "observability.ts: logInfo, logError, logRequest, comCorrelacao, withRequestLog, trackMetric",
-    "queue-metrics.ts: QueueCallSample, serviceLevel, abandonmentRate, averageWaitTime",
+    "queue-metrics.ts: QueueCallSample, DEFAULT_SERVICE_LEVEL_THRESHOLD, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
     "scorecard.ts: ScorecardCriterion, ScorecardResponse, ScorecardScore, computeScore",
@@ -35953,8 +35964,7 @@
     "index.ts: handler",
     "schema.ts: ChatbotRespondSchema, ChatbotRespond",
     "index.ts: handler",
-    "schema.ts: EmailInboundSchema, EmailInbound",
-    "index.ts: recordKb, handler"
+    "schema.ts: EmailInboundSchema, EmailInbound"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
@@ -35991,6 +36001,8 @@
     "supabase/functions/_shared/errors_test.ts",
     "supabase/functions/_shared/external-payload-schemas.ts",
     "supabase/functions/_shared/external-payload-schemas_test.ts",
+    "supabase/functions/_shared/fuso-operacao.ts",
+    "supabase/functions/_shared/fuso-operacao_test.ts",
     "supabase/functions/_shared/hmac.ts",
     "supabase/functions/_shared/html.ts",
     "supabase/functions/_shared/ip-range.ts",
@@ -36048,9 +36060,7 @@
     "supabase/functions/bitrix-api/index.test.ts",
     "supabase/functions/bitrix-api/index.ts",
     "supabase/functions/bitrix-api/__tests__/index.test.ts",
-    "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-    "supabase/functions/chat-widget-session/index.ts",
-    "supabase/functions/chat-widget-session/schema.ts"
+    "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts"
    ]
   },
   {
@@ -36838,7 +36848,6 @@
     "select": [
      "src/components/compliance/calling-hours/useCallingHoursManager.ts",
      "src/hooks/useDNCCompliance.ts",
-     "supabase/functions/compute-best-time/index.ts",
      "supabase/functions/enforce-sla/index.ts"
     ],
     "insert": [
@@ -37596,6 +37605,9 @@
    "queue_metrics_settings": {
     "select": [
      "src/components/queue-alerts/useQueueMetricsSettings.ts",
+     "src/hooks/useQueueMetrics.ts",
+     "src/hooks/useSupervisorPanel.ts",
+     "supabase/functions/check-goals/index.ts",
      "supabase/functions/check-queue-metrics/index.ts"
     ],
     "insert": [
@@ -38814,7 +38826,8 @@
     "updated_at"
    ],
    "queue_metrics_settings": [
-    "id"
+    "id",
+    "service_level_threshold_seconds"
    ],
    "rate_limit_alerts": [
     "created_at",
@@ -39247,6 +39260,9 @@
     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
     "supabase/functions/voip-executive-narrative/index.ts",
     "supabase/functions/whatsapp-rewrite/index.ts"
+   ],
+   "OPERATION_TIME_ZONE": [
+    "supabase/functions/_shared/fuso-operacao.ts"
    ],
    "PGDUMP": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -46492,6 +46508,11 @@
    },
    {
     "table": "queue_metrics_settings",
+    "column": "service_level_threshold_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_metrics_settings",
     "column": "(tabela)",
     "rule": "check_interval_minutes INTEGER NOT NULL DEFAULT 5"
    },
@@ -52953,6 +52974,11 @@
     "value": "'\\uFEFF'"
    },
    {
+    "file": "src/lib/metrics/queue.ts",
+    "name": "DEFAULT_SERVICE_LEVEL_THRESHOLD",
+    "value": "20"
+   },
+   {
     "file": "src/pages/CallLibrary.tsx",
     "name": "PAGE_SIZE",
     "value": "20"
@@ -53043,6 +53069,11 @@
     "value": "\"Erro interno\""
    },
    {
+    "file": "supabase/functions/_shared/fuso-operacao.ts",
+    "name": "FUSO_PADRAO",
+    "value": "'America/Sao_Paulo'"
+   },
+   {
     "file": "supabase/functions/_shared/ip-range.ts",
     "name": "IPV4_BYTES",
     "value": "4"
@@ -53051,6 +53082,11 @@
     "file": "supabase/functions/_shared/ip-range.ts",
     "name": "IPV6_BYTES",
     "value": "16"
+   },
+   {
+    "file": "supabase/functions/_shared/queue-metrics.ts",
+    "name": "DEFAULT_SERVICE_LEVEL_THRESHOLD",
+    "value": "20"
    },
    {
     "file": "supabase/functions/_shared/resilience.ts",
@@ -53081,11 +53117,6 @@
     "file": "supabase/functions/cleanup-recordings/index.ts",
     "name": "BATCH",
     "value": "100"
-   },
-   {
-    "file": "supabase/functions/compute-best-time/index.ts",
-    "name": "FUSO_PADRAO",
-    "value": "'America/Sao_Paulo'"
    },
    {
     "file": "supabase/functions/data-lake-flush/index.ts",
@@ -59192,6 +59223,10 @@
    {
     "file": "src/hooks/useSipCall.ts",
     "line": "await new Promise(resolve => setTimeout(resolve, 2000));"
+   },
+   {
+    "file": "src/hooks/useSupervisorPanel.ts",
+    "line": "const umaHoraAtras = new Date(Date.now() - 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "src/hooks/useTrunkMetrics.ts",
@@ -83140,6 +83175,10 @@
     "limit": "50"
    },
    {
+    "file": "src/hooks/useQueueMetrics.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useRateLimitData.ts",
     "limit": "100"
    },
@@ -83170,6 +83209,10 @@
    {
     "file": "src/hooks/useShiftSwapSuggestions.ts",
     "limit": "50"
+   },
+   {
+    "file": "src/hooks/useSupervisorPanel.ts",
+    "limit": "1"
    },
    {
     "file": "src/hooks/useSupervisorPanel.ts",
@@ -104048,7 +104091,7 @@
   },
   "src/hooks/useQueueMetrics.ts": {
    "path": "src/hooks/useQueueMetrics.ts",
-   "lines": 283,
+   "lines": 295,
    "exports": [
     "interface QueueMetrics",
     "interface RealtimeData",
@@ -104071,6 +104114,10 @@
     {
      "table": "call_sessions",
      "op": "select"
+    },
+    {
+     "table": "queue_metrics_settings",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -104085,6 +104132,9 @@
     ],
     "agents": [
      "status"
+    ],
+    "queue_metrics_settings": [
+     "service_level_threshold_seconds"
     ]
    },
    "invokes": [
@@ -104205,6 +104255,9 @@
     "invoke(",
     "notify_on_critical",
     "notify_on_warning"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/useRateLimitData.ts": {
@@ -105545,7 +105598,7 @@
   },
   "src/hooks/useSupervisorPanel.ts": {
    "path": "src/hooks/useSupervisorPanel.ts",
-   "lines": 303,
+   "lines": 313,
    "exports": [
     "interface ActiveCall",
     "interface WhisperMessage",
@@ -105560,6 +105613,10 @@
     },
     {
      "table": "call_sessions",
+     "op": "select"
+    },
+    {
+     "table": "queue_metrics_settings",
      "op": "select"
     },
     {
@@ -105615,6 +105672,9 @@
      "hold_time_seconds",
      "started_at",
      "status"
+    ],
+    "queue_metrics_settings": [
+     "service_level_threshold_seconds"
     ],
     "barge_in_sessions": [
      "agent_name",
@@ -105690,7 +105750,11 @@
    "hooks": [
     "useSupervisorPanel"
    ],
+   "temporal": [
+    "const umaHoraAtras = new Date(Date.now() - 60 * 60 * 1000).toISOString();"
+   ],
    "pagination": [
+    "1",
     "20"
    ]
   },
@@ -108842,8 +108906,13 @@
   },
   "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
-   "lines": 282,
+   "lines": 297,
    "is_test": true,
+   "rule_comments": [
+    "`.limit(1).maybeSingle()`. Sem estes dois no mock a leitura estourava",
+    "\"limit is not a function\" e TODA metrica caia em zero.",
+    "que tudo foi atendido no prazo."
+   ],
    "tests": [
     "useQueueMetrics",
     "fetches metrics and computes values",
@@ -108867,6 +108936,9 @@
    "side_effects": [
     "notify_on_critical",
     "notify_on_warning"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/__tests__/useRateLimitData.coverage.test.tsx": {
@@ -110066,7 +110138,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8297,
+   "lines": 8300,
    "exports": [
     "type Json",
     "type Database",
@@ -114151,12 +114223,19 @@
   },
   "src/lib/metrics/queue.ts": {
    "path": "src/lib/metrics/queue.ts",
-   "lines": 72,
+   "lines": 79,
    "exports": [
     "interface QueueCallSample",
+    "const DEFAULT_SERVICE_LEVEL_THRESHOLD",
     "function serviceLevel",
     "function abandonmentRate",
     "function averageWaitTime"
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_SERVICE_LEVEL_THRESHOLD",
+     "value": "20"
+    }
    ],
    "rule_comments": [
     "* Espera media em segundos, apenas sobre chamadas com espera mensuravel. */"
@@ -115677,7 +115756,7 @@
   },
   "src/pages/OutboundCompliance.tsx": {
    "path": "src/pages/OutboundCompliance.tsx",
-   "lines": 320,
+   "lines": 323,
    "exports": [
     "function OutboundCompliance"
    ],
@@ -118328,6 +118407,30 @@
     "Webhook também não deve lançar"
    ]
   },
+  "supabase/functions/_shared/fuso-operacao.ts": {
+   "path": "supabase/functions/_shared/fuso-operacao.ts",
+   "lines": 64,
+   "exports": [
+    "const FUSO_PADRAO",
+    "function fusoDaOperacao",
+    "interface HoraLocal",
+    "function horaLocal"
+   ],
+   "env": [
+    "OPERATION_TIME_ZONE"
+   ],
+   "params": [
+    {
+     "name": "FUSO_PADRAO",
+     "value": "'America/Sao_Paulo'"
+    }
+   ],
+   "doc": "Hora local da operacao a partir de um instante UTC (etapa 116 / achado A-033). Antes, `compute-best-time` usava `d.getHours()`/`d.getDay()`, que no Deno devolvem a hora **UTC** — 3 horas a frente do horario de Brasilia. O sistema recomendava ligar na hora errada. Usa nome de fuso IANA (`America/Sao_ …"
+  },
+  "supabase/functions/_shared/fuso-operacao_test.ts": {
+   "path": "supabase/functions/_shared/fuso-operacao_test.ts",
+   "lines": 32
+  },
   "supabase/functions/_shared/hmac.ts": {
    "path": "supabase/functions/_shared/hmac.ts",
    "lines": 56,
@@ -118638,12 +118741,19 @@
   },
   "supabase/functions/_shared/queue-metrics.ts": {
    "path": "supabase/functions/_shared/queue-metrics.ts",
-   "lines": 62,
+   "lines": 69,
    "exports": [
     "interface QueueCallSample",
+    "const DEFAULT_SERVICE_LEVEL_THRESHOLD",
     "function serviceLevel",
     "function abandonmentRate",
     "function averageWaitTime"
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_SERVICE_LEVEL_THRESHOLD",
+     "value": "20"
+    }
    ],
    "rule_comments": [
     "* Espera media em segundos, apenas sobre chamadas com espera mensuravel. */"
@@ -120217,7 +120327,7 @@
   },
   "supabase/functions/check-goals/index.ts": {
    "path": "supabase/functions/check-goals/index.ts",
-   "lines": 291,
+   "lines": 300,
    "tables": [
     {
      "table": "dashboard_goals",
@@ -120229,6 +120339,10 @@
     },
     {
      "table": "call_sessions",
+     "op": "select"
+    },
+    {
+     "table": "queue_metrics_settings",
      "op": "select"
     },
     {
@@ -120262,6 +120376,9 @@
      "hold_time_seconds",
      "id",
      "status"
+    ],
+    "queue_metrics_settings": [
+     "service_level_threshold_seconds"
     ],
     "call_alerts": [
      "alert_type",
@@ -120393,7 +120510,7 @@
   },
   "supabase/functions/check-queue-metrics/index.ts": {
    "path": "supabase/functions/check-queue-metrics/index.ts",
-   "lines": 248,
+   "lines": 254,
    "tables": [
     {
      "table": "queue_metrics_settings",
@@ -120758,7 +120875,7 @@
   },
   "supabase/functions/compute-best-time/index.ts": {
    "path": "supabase/functions/compute-best-time/index.ts",
-   "lines": 162,
+   "lines": 139,
    "tables": [
     {
      "table": "contacts",
@@ -120771,10 +120888,6 @@
     {
      "table": "contact_engagement_patterns",
      "op": "upsert"
-    },
-    {
-     "table": "calling_hours_config",
-     "op": "select"
     }
    ],
    "table_cols": {
@@ -120787,22 +120900,11 @@
      "duration_seconds",
      "started_at",
      "status"
-    ],
-    "calling_hours_config": [
-     "is_active",
-     "region_code",
-     "timezone"
     ]
    },
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "params": [
-    {
-     "name": "FUSO_PADRAO",
-     "value": "'America/Sao_Paulo'"
-    }
    ],
    "status_values": [
     {
@@ -127801,10 +127903,43 @@
   }
  },
  "git": {
-  "sha": "e6560db610f1af272c0b43a81f669e24635e52d4",
+  "sha": "967a4fd8e670b9785aa979068fed9a505b16813e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "967a4fd",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/hooks/useBestTimeToContact.ts",
+     "src/pages/OutboundCompliance.tsx",
+     "supabase/functions/_shared/fuso-operacao.ts",
+     "supabase/functions/_shared/fuso-operacao_test.ts",
+     "supabase/functions/compute-best-time/index.ts",
+     "tsconfig.tsbuildinfo"
+    ]
+   },
+   {
+    "sha": "906a03b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
+     "src/hooks/useQueueMetrics.ts",
+     "src/hooks/useSupervisorPanel.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/metrics/queue.ts",
+     "supabase/functions/_shared/queue-metrics.ts",
+     "supabase/functions/check-goals/index.ts",
+     "supabase/functions/check-queue-metrics/index.ts"
+    ]
+   },
    {
     "sha": "e6560db",
     "date": "2026-12-04",
@@ -128273,51 +128408,23 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "def3e5a",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat: correlaciona erro do front com o log da edge ponta a ponta (etapa 229) (#512)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/integrations/supabase/__tests__/client.correlation.test.ts",
-     "src/integrations/supabase/client.ts",
-     "supabase/functions/_shared/cors.ts",
-     "supabase/functions/_shared/cors_test.ts",
-     "supabase/functions/_shared/observability.ts",
-     "supabase/functions/_shared/observability_test.ts"
-    ]
-   },
-   {
-    "sha": "62eb682",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat: barra de progresso nas rotas publicas e erro explicito na falha de chunk (etapa 274) (#511)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/App.tsx",
-     "src/components/error-boundary/ErrorBoundary.tsx",
-     "src/components/navigation/RouteSuspenseFallback.tsx",
-     "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
-     "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
-     "src/hooks/useDialerFavorites.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    23
+    22
    ],
    [
-    ".github/workflows/ci.yml",
-    4
+    "docs/edge-functions/README.md",
+    5
    ],
    [
     "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
+    ".github/workflows/ci.yml",
     4
    ],
    [
@@ -128325,8 +128432,20 @@
     3
    ],
    [
-    "docs/edge-functions/README.md",
-    3
+    "src/hooks/useBestTimeToContact.ts",
+    2
+   ],
+   [
+    "src/pages/OutboundCompliance.tsx",
+    2
+   ],
+   [
+    "supabase/functions/compute-best-time/index.ts",
+    2
+   ],
+   [
+    "src/hooks/useQueueMetrics.ts",
+    2
    ],
    [
     "supabase/functions/auto-scorecard/index.ts",
@@ -128365,27 +128484,11 @@
     2
    ],
    [
-    "supabase/functions/_shared/scorecard.ts",
+    "supabase/functions/_shared/fuso-operacao.ts",
     1
    ],
    [
-    "supabase/functions/_shared/scorecard_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/score-call/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/score-call/index.ts",
-    1
-   ],
-   [
-    "scripts/ci/check-migrations.mjs",
-    1
-   ],
-   [
-    "AGENTS.md",
+    "supabase/functions/_shared/fuso-operacao_test.ts",
     1
    ]
   ]

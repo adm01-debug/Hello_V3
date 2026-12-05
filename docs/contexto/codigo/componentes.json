@@ -6611,7 +6611,7 @@
     "OutboundCompliance"
    ],
    "export_default": "OutboundCompliance",
-   "linhas": 320,
+   "linhas": 323,
    "dominio": "pages",
    "hooks_locais": [
     "useBestTimeToContact",

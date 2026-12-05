@@ -57,6 +57,8 @@
   "supabase/functions/_shared/errors_test.ts",
   "supabase/functions/_shared/external-payload-schemas.ts",
   "supabase/functions/_shared/external-payload-schemas_test.ts",
+  "supabase/functions/_shared/fuso-operacao.ts",
+  "supabase/functions/_shared/fuso-operacao_test.ts",
   "supabase/functions/_shared/hmac.ts",
   "supabase/functions/_shared/html.ts",
   "supabase/functions/_shared/ip-range.ts",
@@ -599,7 +601,7 @@
    "nome": "check-goals",
    "entrada": "supabase/functions/check-goals/index.ts",
    "arquivos": 1,
-   "linhas": 291,
+   "linhas": 300,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -608,7 +610,8 @@
     "call_alerts",
     "call_sessions",
     "dashboard_goals",
-    "goal_violations"
+    "goal_violations",
+    "queue_metrics_settings"
    ],
    "rpcs": [],
    "env": [
@@ -621,7 +624,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "errors.ts"
+    "errors.ts",
+    "queue-metrics.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useQueueMetrics.ts"
@@ -667,7 +671,7 @@
    "nome": "check-queue-metrics",
    "entrada": "supabase/functions/check-queue-metrics/index.ts",
    "arquivos": 1,
-   "linhas": 248,
+   "linhas": 254,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -690,7 +694,8 @@
    "usa_shared": [
     "constant-time.ts",
     "cors.ts",
-    "errors.ts"
+    "errors.ts",
+    "queue-metrics.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -840,14 +845,13 @@
    "nome": "compute-best-time",
    "entrada": "supabase/functions/compute-best-time/index.ts",
    "arquivos": 2,
-   "linhas": 193,
+   "linhas": 170,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "call_sessions",
-    "calling_hours_config",
     "contact_engagement_patterns",
     "contacts"
    ],
@@ -863,6 +867,7 @@
     "business-hours.ts",
     "cors.ts",
     "errors.ts",
+    "fuso-operacao.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [

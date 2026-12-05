@@ -6510,7 +6510,6 @@
    "criada_em": "20260103145030_b2c1f366-245b-4264-9139-4def0d930fd6.sql",
    "usada_no_front": 2,
    "usada_em_edges": [
-    "compute-best-time",
     "enforce-sla"
    ],
    "triggers": [],
@@ -15456,8 +15455,9 @@
    "indices": [],
    "fks": [],
    "criada_em": "20251224134826_e7324447-c07d-4e94-b603-52bf4efa2773.sql",
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [
+    "check-goals",
     "check-queue-metrics"
    ],
    "triggers": [

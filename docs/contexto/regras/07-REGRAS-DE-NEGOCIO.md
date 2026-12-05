@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6560db610` · branch `main` · 2026-12-05 00:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `967a4fd8e6` · branch `main` · 2026-12-05 00:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -558,6 +558,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `queue_metrics_settings` | `created_at` | default now() |
 | `queue_metrics_settings` | `updated_at` | default now() |
 | `queue_metrics_settings` | `check_interval_minutes` | obrigatório |
+| `queue_metrics_settings` | `service_level_threshold_seconds` | obrigatório |
 | `queue_metrics_settings` | `(tabela)` | check_interval_minutes INTEGER NOT NULL DEFAULT 5 |
 | `dashboard_goals` | `id` | PK; default gen_random_uuid() |
 | `dashboard_goals` | `name` | obrigatório |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `blocked_access_logs` | `reason` | obrigatório |
 | `blocked_access_logs` | `created_at` | default now() |
 | `user_roles` | `id` | PK; default gen_random_uuid() |
-| `user_roles` | `user_id` | único; FK → users.id ON DELETE CASCADE |
-| … +1112 linhas — lista completa em `context.json` | | |
+| … +1113 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -2004,6 +2004,7 @@ _nenhum item encontrado_
 | `MIN_DIGITOS` | `8` | `src/lib/dnc/reconcile.ts` |
 | `LOTE_CONSULTA` | `200` | `src/lib/dnc/reconcile.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/export/index.ts` |
+| `DEFAULT_SERVICE_LEVEL_THRESHOLD` | `20` | `src/lib/metrics/queue.ts` |
 | `PAGE_SIZE` | `20` | `src/pages/CallLibrary.tsx` |
 | `DEFAULT_PAGE_SIZE` | `24` | `src/pages/Contacts.tsx` |
 | `DAYS` | `90` | `src/pages/Status.tsx` |
@@ -2022,15 +2023,16 @@ _nenhum item encontrado_
 | `HORAS_DIARIO` | `24` | `supabase/functions/_shared/digest.ts` |
 | `HORAS_SEMANAL` | `168` | `supabase/functions/_shared/digest.ts` |
 | `GENERIC_INTERNAL_MESSAGE` | `"Erro interno"` | `supabase/functions/_shared/errors.ts` |
+| `FUSO_PADRAO` | `'America/Sao_Paulo'` | `supabase/functions/_shared/fuso-operacao.ts` |
 | `IPV4_BYTES` | `4` | `supabase/functions/_shared/ip-range.ts` |
 | `IPV6_BYTES` | `16` | `supabase/functions/_shared/ip-range.ts` |
+| `DEFAULT_SERVICE_LEVEL_THRESHOLD` | `20` | `supabase/functions/_shared/queue-metrics.ts` |
 | `DEFAULT_FETCH_TIMEOUT_MS` | `15` | `supabase/functions/_shared/resilience.ts` |
 | `TRUNK` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/_shared/sip-secret_test.ts` |
 | `DEFAULT_THRESHOLD` | `0.7` | `supabase/functions/chatbot-respond/index.ts` |
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/chatbot-respond/index.ts` |
 | `RETENCAO_DIAS` | `180` | `supabase/functions/cleanup-recordings/index.ts` |
 | `BATCH` | `100` | `supabase/functions/cleanup-recordings/index.ts` |
-| `FUSO_PADRAO` | `'America/Sao_Paulo'` | `supabase/functions/compute-best-time/index.ts` |
 | `PAGE_SIZE` | `1000` | `supabase/functions/data-lake-flush/index.ts` |
 | `MAX_TEXT` | `20` | `supabase/functions/embed-kb-article/index.ts` |
 | `AHT` | `240` | `supabase/functions/forecast-call-volume/index.ts` |
@@ -2135,6 +2137,7 @@ _nenhum item encontrado_
 | `setTimeout(() => notification.close(), 10000);` | `src/hooks/useSecurityNotifications.ts` |
 | `const interval = setInterval(updateActivity, 5 * 60 * 1000);` | `src/hooks/useSessionManager.ts` |
 | `await new Promise(resolve => setTimeout(resolve, 2000));` | `src/hooks/useSipCall.ts` |
+| `const umaHoraAtras = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `src/hooks/useSupervisorPanel.ts` |
 | `staleTime: 2 * 60 * 1000,` | `src/hooks/useTrunkMetrics.ts` |
 | `staleTime: 2 * 60 * 1000,` | `src/hooks/useUnreadConflicts.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useVoipExecutiveNarrative.ts` |
@@ -2257,6 +2260,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useNotifications.ts` |
 | 1000 | `src/hooks/useOptimisticLockConflicts.ts` |
 | 50 | `src/hooks/useQualityMetrics.ts` |
+| 1 | `src/hooks/useQueueMetrics.ts` |
 | 100 | `src/hooks/useRateLimitData.ts` |
 | 50 | `src/hooks/useRateLimitData.ts` |
 | 2000 | `src/hooks/useSLA.ts` |
@@ -2265,6 +2269,7 @@ _nenhum item encontrado_
 | 20 | `src/hooks/useSecurityMonitoringData.ts` |
 | 50 | `src/hooks/useSecurityMonitoringData.ts` |
 | 50 | `src/hooks/useShiftSwapSuggestions.ts` |
+| 1 | `src/hooks/useSupervisorPanel.ts` |
 | 20 | `src/hooks/useSupervisorPanel.ts` |
 | 200 | `src/hooks/useSurveys.ts` |
 | 500 | `src/hooks/useTrackers.ts` |

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e6560db610f1af272c0b43a81f669e24635e52d4` (2026-12-04T21:09:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `967a4fd8e670b9785aa979068fed9a505b16813e` (2026-12-04T21:09:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1366), SQL (358), Markdown (130), JavaScript (34), JSON (13), YAML (7), Python (5), Shell (3)
+- linguagens: TypeScript (1368), SQL (358), Markdown (130), JavaScript (34), JSON (13), YAML (7), Python (5), Shell (3)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1929 |
-| arquivos_codigo | 1404 |
-| linhas_codigo | 186976 |
+| arquivos_total | 1932 |
+| arquivos_codigo | 1406 |
+| linhas_codigo | 187121 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -88,13 +88,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ranking | 0 | 0 | 6 | 1 | 0 | 5 |
 | components/security-alerts | 0 | 0 | 11 | 0 | 0 | 0 |
 | components/settings | 0 | 0 | 6 | 9 | 2 | 7 |
-| components/supervisor | 0 | 0 | 11 | 5 | 1 | 7 |
+| components/supervisor | 0 | 0 | 11 | 5 | 1 | 8 |
 | components/ui | 0 | 0 | 56 | 7 | 0 | 0 |
 | components/voice | 0 | 0 | 7 | 4 | 2 | 1 |
 | contexts | 0 | 0 | 5 | 16 | 4 | 16 |
-| hooks | 0 | 0 | 177 | 222 | 59 | 134 |
+| hooks | 0 | 0 | 177 | 222 | 59 | 135 |
 | hooks/auth | 0 | 0 | 5 | 5 | 0 | 2 |
-| lib | 0 | 0 | 58 | 123 | 34 | 79 |
+| lib | 0 | 0 | 58 | 123 | 34 | 80 |
 | lib/validation | 0 | 0 | 5 | 7 | 1 | 0 |
 | pages | 88 | 94 | 94 | 202 | 71 | 144 |
 | pages/admin | 10 | 10 | 18 | 40 | 4 | 20 |
@@ -244,14 +244,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `check-calling-hours` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `check-contact-alerts` — tabelas: contact_alerts, contacts; chamada por 2 arquivo(s) do front
 - `check-dnc` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `check-goals` — tabelas: call_alerts, call_sessions, dashboard_goals, goal_violations; chamada por 1 arquivo(s) do front
+- `check-goals` — tabelas: call_alerts, call_sessions, dashboard_goals, goal_violations, queue_metrics_settings; chamada por 1 arquivo(s) do front
 - `check-hold-alerts` — tabelas: call_alerts, hold_alert_settings, hold_events; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `check-queue-metrics` (verify_jwt=false) — tabelas: call_alerts, call_sessions, queue_metrics_settings; chamada por 0 arquivo(s) do front, por SQL/cron
 - `cleanup-lock-conflicts` (verify_jwt=false) — tabelas: optimistic_lock_conflicts, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `cleanup-recordings` (verify_jwt=false) — tabelas: call_recordings, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `compute-account-health` — tabelas: accounts, call_sessions, call_summaries, churn_risk_signals, survey_responses; chamada por 1 arquivo(s) do front
 - `compute-adherence` — tabelas: agent_shifts, agent_status_history; chamada por 1 arquivo(s) do front
-- `compute-best-time` — tabelas: call_sessions, calling_hours_config, contact_engagement_patterns, contacts; chamada por 1 arquivo(s) do front
+- `compute-best-time` — tabelas: call_sessions, contact_engagement_patterns, contacts; chamada por 1 arquivo(s) do front
 - `compute-deal-health` — tabelas: call_key_moments, call_sessions, call_summaries, deals; chamada por 1 arquivo(s) do front
 - `data-lake-flush` (verify_jwt=false) — tabelas: data_lake_exports, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `database-backup` — tabelas: audit_logs, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -380,14 +380,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10937 nós · 28712 arestas · 910 comunidades · grafo do commit `e6560db6`
-- comunidades maiores: lucide-react (289), usePageTitle (265), client.ts (222), vitest (221), react (181), traceHeaders (169), badge.tsx (166), select.tsx (129), @tanstack/react-query (125), buildCorsHeaders (121), cn (113), snapshot.py (102)
+- 10946 nós · 28738 arestas · 914 comunidades · grafo do commit `967a4fd8`
+- comunidades maiores: card.tsx (249), protectedRoutes.tsx (203), vitest (194), react (163), logger.ts (162), client.ts (153), @tanstack/react-query (148), usePageTitle (146), lucide-react (139), buildCorsHeaders (121), cn (112), sonner (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (203)
-- src/integrations/supabase/types.ts (15)
+- docs/qa/05-PROGRESSO.md (202)
+- src/integrations/supabase/types.ts (16)
 - docs/agentes/banco.md (14)
 - .github/workflows/ci.yml (13)
 - .github/workflows/migrations.yml (11)
@@ -442,6 +442,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `967a4fd` fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)
+- 2026-12-04 `906a03b` fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)
 - 2026-12-04 `e6560db` feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)
 - 2026-12-04 `a7527b6` chore(docs): regenera o catalogo de edge functions (#588)
 - 2026-12-04 `167db31` feat: guard da fila de migrations no CI (etapa 289) (#531)
@@ -455,8 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `ae1dace` docs(qa): etapa 006 medida e fechada (token de cron ja exigido) (#566)
 - 2026-12-04 `f8a48de` chore(progresso): etapas 024, 025 e 026 entregues (#560)
 - 2026-12-04 `b083ba8` fix(banco): migrations aplicáveis e reaplicáveis do zero (289/289) (#557)
-- 2026-12-04 `0006edf` feat(status): agrega as duas consultas da pagina publica no banco (etapa 240) (#539)
-- 2026-12-04 `c1d29e7` fix(geo): nao deixa ligar o bloqueio geografico com lista vazia (etapa 142) (#547)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

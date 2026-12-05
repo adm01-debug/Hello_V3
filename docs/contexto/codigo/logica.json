@@ -370,7 +370,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8297,
+   "linhas": 8300,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1612,13 +1612,14 @@
    "arquivo": "src/lib/metrics/queue.ts",
    "camada": "lib",
    "exports": [
+    "DEFAULT_SERVICE_LEVEL_THRESHOLD",
     "QueueCallSample",
     "abandonmentRate",
     "averageWaitTime",
     "serviceLevel"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 79,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1627,10 +1628,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/mfa/index.ts",
