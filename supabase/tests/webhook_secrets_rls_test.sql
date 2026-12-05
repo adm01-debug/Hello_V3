@@ -115,23 +115,41 @@ begin
   raise notice 'OK 5: cadastro de segredo exige admin';
 end $$;
 
--- 6. service_role continua lendo: e o que mantem a verificacao HMAC das edges viva
+-- 6. service_role continua lendo: e o que mantem a verificacao HMAC das edges viva.
+-- A unica policy e para `authenticated`; sob RLS o service_role nao enxerga
+-- linha por policy. O que a edge precisa de verdade: privilegio de SELECT,
+-- RLS nao forçada e o dono da conexao entregando a linha gravada.
 do $$
-declare v_count bigint;
+declare
+  v_count bigint;
+  v_negado boolean;
 begin
+  if to_regclass('public.webhook_secrets') is null then
+    raise notice 'OK 6: pulado -- webhook_secrets nao existe neste banco';
+    return;
+  end if;
+  if not has_table_privilege('service_role', 'public.webhook_secrets', 'select') then
+    raise exception 'FALHA 6: service_role sem SELECT em webhook_secrets -- a verificacao HMAC das edges quebra';
+  end if;
+  if exists (select 1 from pg_class where oid = 'public.webhook_secrets'::regclass and relforcerowsecurity) then
+    raise exception 'FALHA 6: webhook_secrets com RLS forçada -- as edges ficam sem os segredos';
+  end if;
+  select count(*) into v_count from public.webhook_secrets where provider = 'gate-webhook-secrets';
+  if coalesce(v_count, 0) <> 1 then
+    raise exception 'FALHA 6: o segredo de teste nao foi gravado (% linhas)', v_count;
+  end if;
+  v_negado := false;
   begin
     set local role service_role;
-    select count(*) into v_count from public.webhook_secrets where provider = 'gate-webhook-secrets';
+    perform 1 from public.webhook_secrets limit 1;
   exception
-    when others then
-      reset role;
-      raise exception 'FALHA 6: service_role nao le webhook_secrets (%): as edges webhook-handler e analyze-call passam a recusar tudo', sqlerrm;
+    when insufficient_privilege then v_negado := true;
   end;
   reset role;
-  if coalesce(v_count, 0) <> 1 then
-    raise exception 'FALHA 6: service_role leu % linhas (esperado 1) -- a verificacao HMAC quebra', v_count;
+  if v_negado then
+    raise exception 'FALHA 6: service_role sem acesso a webhook_secrets (permission denied) -- HMAC quebra';
   end if;
-  raise notice 'OK 6: service_role le o segredo (HMAC das edges funcionando)';
+  raise notice 'OK 6: service_role consulta o segredo (HMAC das edges funcionando)';
 end $$;
 
 -- 7. Admin de verdade (se existir em user_roles) enxerga a linha

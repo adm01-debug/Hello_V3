@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
 );
 
 -- Create migration rollback history
-CREATE TABLE IF NOT EXISTS migration_rollbacks (
+CREATE TABLE IF NOT EXISTS public.migration_rollbacks (
   id SERIAL PRIMARY KEY,
   version VARCHAR(255) NOT NULL,
   rolled_back_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -74,7 +74,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- View for migration status
-CREATE OR REPLACE VIEW migration_status AS
+CREATE OR REPLACE VIEW public.migration_status AS
 SELECT 
   sm.version,
   sm.name,
