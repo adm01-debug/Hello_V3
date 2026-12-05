@@ -7,6 +7,20 @@
 
 begin;
 
+-- Baseline: este arquivo roda contra o banco de PRODUCAO (SUPABASE_DB_URL), onde
+-- policies antigas e os roles do Supabase (anon/authenticated) existem desde a
+-- criacao do projeto. O banco virgem do harness so ganha esses roles no
+-- bootstrap; sem eles a clausula TO nunca aparece e o gate acusaria falha que
+-- producao nao tem. Sonda unica, revertida com a transacao.
+do $$
+begin
+  if not exists (select 1 from pg_roles where rolname = 'anon')
+     or not exists (select 1 from pg_roles where rolname = 'authenticated') then
+    create role anon nologin;
+    create role authenticated nologin;
+  end if;
+end $$;
+
 -- 1. Zero policies em `public` com roles = {public} cujo(s) predicado(s) citem auth.*/helpers.
 do $$
 declare v_falta text;
