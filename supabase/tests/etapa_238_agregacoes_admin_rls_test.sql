@@ -181,17 +181,17 @@ begin
   -- user_id NOT NULL: as linhas levam o id do admin da sessao, que e descartado
   -- pelo agrupamento (ele so olha categoria/origem/janela).
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  select current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+  select (current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
          'Alerta ' || g, 'teste', 'security', 'geral', now() - interval '1 day'
     from generate_series(1, 3) g;
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  values (current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+  values ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
           'Alerta x', 'teste', 'security', 'login_suspeito', now() - interval '1 day'),
-         (current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+         ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
           'Alerta n', 'teste', 'security', null, now() - interval '1 day'),
-         (current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+         ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
           'Alerta v', 'teste', 'security', 'antiga', now() - interval '10 days'),
-         (current_setting('request.jwt.claims', true)::jsonb ->> 'sub',
+         ((current_setting('request.jwt.claims', true)::jsonb ->> 'sub')::uuid,
           'Alerta o', 'teste', 'marketing', 'promo', now() - interval '1 day');
 
   if not exists (
