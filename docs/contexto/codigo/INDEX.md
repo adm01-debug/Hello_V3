@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `541004cce1e64e7606e9f3cc9d7a3a3e74b09830` (2026-12-04T23:31:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `009174004a5483e9f22089de81e43c2990f9783e` (2026-12-05T11:28:53Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1372), SQL (358), Markdown (130), JavaScript (34), JSON (13), YAML (7), Python (5), Shell (3)
+- linguagens: TypeScript (1372), SQL (358), Markdown (131), JavaScript (34), JSON (13), YAML (7), Python (5), Shell (3)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1936 |
+| arquivos_total | 1937 |
 | arquivos_codigo | 1410 |
 | linhas_codigo | 187711 |
 | rotas | 108 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 496 |
 | workflows | 6 |
 | scripts | 39 |
-| docs_md | 130 |
+| docs_md | 131 |
 
 ## Onde ficam as coisas
 - telas: src/pages (107), src/routes (1)
@@ -380,13 +380,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10971 nós · 28782 arestas · 918 comunidades · grafo do commit `541004cc`
-- comunidades maiores: lucide-react (279), react (226), vitest (197), utils.ts (194), usePageTitle (179), logger.ts (152), client.ts (143), badge.tsx (131), cn (116), @tanstack/react-query (113), Logger (110), sonner (105)
+- 10989 nós · 28802 arestas · 912 comunidades · grafo do commit `00917400`
+- comunidades maiores: lucide-react (294), client.ts (253), vitest (233), badge.tsx (204), utils.ts (198), react (187), traceHeaders (144), @tanstack/react-query (130), protectedRoutes.tsx (128), cn (113), ONDA 2 — Fluxos principais quebrados (056–100) (111), snapshot.py (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (200)
+- docs/qa/05-PROGRESSO.md (199)
 - src/integrations/supabase/types.ts (17)
 - docs/agentes/banco.md (14)
 - .github/workflows/ci.yml (13)
@@ -438,10 +438,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/CONTEXTO-PARA-AGENTES.md` — Contexto para agentes de IA — leia ANTES de qualquer tarefa (41 linhas)
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/estado (19), docs/qa (13), docs/pendencias (12), docs/agentes (8), docs/audits (2), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
+- subpastas de docs/: docs/adr (53), docs/estado (19), docs/qa (13), docs/pendencias (12), docs/agentes (8), docs/audits (3), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
 
 
 ## Últimos commits
+- 2026-12-05 `0091740` docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)
+- 2026-12-05 `87ee3b2` docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)
+- 2026-12-04 `3e55897` docs(progresso): etapa 125 entregue (#599)
 - 2026-12-04 `541004c` fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)
 - 2026-12-04 `ad3bf46` feat(edge): agregacao dos padroes de chamada sem N+1 (etapa 248) (#590)
 - 2026-12-04 `2017ee8` feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)
@@ -454,9 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `a59117c` infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)
 - 2026-12-04 `090cbc6` infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)
 - 2026-12-04 `a42b4a1` infra(ci): instala o Deno por action fixada por SHA e fixa setup-bun (etapa 289, A-122) (#535)
-- 2026-12-04 `7d8e39c` feat(voip): edge nao usa mais XOR na senha de tronco SIP (etapas 018/019/022) (#576)
-- 2026-12-04 `c5597ce` fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)
-- 2026-12-04 `c013103` fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

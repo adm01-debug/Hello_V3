@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "541004cce1e64e7606e9f3cc9d7a3a3e74b09830",
+  "sha": "009174004a5483e9f22089de81e43c2990f9783e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-05 02:32 UTC",
-  "files_total": 1983,
+  "generated_at": "2026-12-05 11:42 UTC",
+  "files_total": 1984,
   "code_files": 1769,
   "code_lines": 217114
  },
@@ -128138,10 +128138,37 @@
   }
  },
  "git": {
-  "sha": "541004cce1e64e7606e9f3cc9d7a3a3e74b09830",
+  "sha": "009174004a5483e9f22089de81e43c2990f9783e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0091740",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md"
+    ]
+   },
+   {
+    "sha": "87ee3b2",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "3e55897",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): etapa 125 entregue (#599)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "541004c",
     "date": "2026-12-04",
@@ -128606,46 +128633,16 @@
     "files": [
      "src/pages/Inbox.tsx"
     ]
-   },
-   {
-    "sha": "f550c2d",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "scripts/inventario/gerar-catalogo-edges.mjs"
-    ]
-   },
-   {
-    "sha": "bec7fa4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(calls): /calls nao cai mais no ErrorBoundary (canal realtime unico) (#529)",
-    "files": [
-     "scripts/bundle-budget.json",
-     "src/hooks/useAgentStatus.ts"
-    ]
-   },
-   {
-    "sha": "09251e4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(qa): fechamento da onda 5 com o que passou a ser reportado (etapa 235) (#528)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-ONDA5-FECHAMENTO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    20
    ],
    [
     "docs/edge-functions/README.md",
-    7
+    6
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -128700,8 +128697,8 @@
     2
    ],
    [
-    "src/hooks/useAgentStatus.ts",
-    2
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    1
    ],
    [
     "src/hooks/__tests__/useScorecards.transicao.test.tsx",

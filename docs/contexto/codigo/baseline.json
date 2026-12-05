@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "541004cce1e64e7606e9f3cc9d7a3a3e74b09830",
+  "commit": "009174004a5483e9f22089de81e43c2990f9783e",
   "branch": "main",
-  "data_commit": "2026-12-04T23:31:09-03:00",
+  "data_commit": "2026-12-05T11:28:53Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0091740",
+    "data": "2026-12-05",
+    "assunto": "docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)"
+   },
+   {
+    "sha": "87ee3b2",
+    "data": "2026-12-05",
+    "assunto": "docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)"
+   },
+   {
+    "sha": "3e55897",
+    "data": "2026-12-04",
+    "assunto": "docs(progresso): etapa 125 entregue (#599)"
+   },
    {
     "sha": "541004c",
     "data": "2026-12-04",
@@ -116,32 +131,17 @@
     "sha": "a972108",
     "data": "2026-12-04",
     "assunto": "feat(compliance): aplica as tres regras e padroniza o intervalo em segundos (etapas 121 e 123) (#548)"
-   },
-   {
-    "sha": "b043113",
-    "data": "2026-12-04",
-    "assunto": "docs(banco): registra que os indices da etapa 137 nao existem no repo (#549)"
-   },
-   {
-    "sha": "a40c099",
-    "data": "2026-12-04",
-    "assunto": "fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)"
-   },
-   {
-    "sha": "3c6444a",
-    "data": "2026-12-04",
-    "assunto": "docs(migracoes): o empate de timestamp da etapa 133 nao existe mais (#553)"
    }
   ],
-  "arquivos_mudados_7d": 563,
+  "arquivos_mudados_7d": 564,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 282
+    "mudancas": 279
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 200
+    "mudancas": 199
    },
    {
     "pasta": "src/lib/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 68
+    "mudancas": 67
    },
    {
     "pasta": "src/lib/security",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 200
+    "mudancas": 199
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Contacts.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useCadences.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1936,
+  "arquivos_total": 1937,
   "arquivos_codigo": 1410,
   "linhas_codigo": 187711,
   "rotas": 108,
@@ -331,7 +331,7 @@
   "testes": 496,
   "workflows": 6,
   "scripts": 39,
-  "docs_md": 130
+  "docs_md": 131
  },
  "por_pasta": {
   "eslint.config.js": {
