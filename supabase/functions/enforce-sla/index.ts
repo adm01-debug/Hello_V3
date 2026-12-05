@@ -6,8 +6,24 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-  const negado = await exigirSessao(req, Deno.env.get("SUPABASE_URL")!, cors);
-  if (negado) return negado;
+
+  // Etapa 151: a varredura tambem roda por cron (job `enforce-sla` de 10 min,
+  // migration 20261205001000). O job manda o segredo do Vault como bearer
+  // opaco e a edge confere no banco com public.token_cron_valido() -- o mesmo
+  // desenho do 083. Sessao de usuario continua valendo para o botao manual.
+  const bearer = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "").trim() ?? "";
+  const chamadaDoCron = bearer.length >= 32 &&
+    await (async () => {
+      const { data, error } = await createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      ).rpc("token_cron_valido", { p_nome: "enforce_sla_cron_token", p_token: bearer });
+      return !error && data === true;
+    })();
+  if (!chamadaDoCron) {
+    const negado = await exigirSessao(req, Deno.env.get("SUPABASE_URL")!, cors);
+    if (negado) return negado;
+  }
 
   try {
     const supabase = createClient(
