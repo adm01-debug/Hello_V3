@@ -1724,7 +1724,9 @@
     "contact_interactions",
     "contacts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "contact_insights_metrics"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],

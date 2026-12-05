@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0e3d37ee0d9cfb97830b12501343798c15661e6b",
+  "commit": "2017ee8f54300f1207151acf862fe92082b8a614",
   "branch": "main",
-  "data_commit": "2026-12-04T21:38:02-03:00",
+  "data_commit": "2026-12-04T22:03:11-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2017ee8",
+    "data": "2026-12-04",
+    "assunto": "feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)"
+   },
    {
     "sha": "0e3d37e",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "34cac22",
     "data": "2026-12-04",
     "assunto": "feat(inbox): botao Reabrir com motivo obrigatorio (#546)"
-   },
-   {
-    "sha": "f550c2d",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): guard do catalogo de edges sem depender de ripgrep (#532)"
    }
   ],
-  "arquivos_mudados_7d": 557,
+  "arquivos_mudados_7d": 559,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 288
+    "mudancas": 287
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 202
+    "mudancas": 201
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 202
+    "mudancas": 201
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1933,
   "arquivos_codigo": 1407,
-  "linhas_codigo": 187205,
+  "linhas_codigo": 187232,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,11 +412,11 @@
   },
   "src/hooks": {
    "arquivos": 360,
-   "linhas": 46205
+   "linhas": 46228
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8434
+   "linhas": 8438
   },
   "src/lib": {
    "arquivos": 173,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8300
+   "linhas": 8304
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -635,7 +635,9 @@
    "agent_status_history"
   ],
   "tabelas_com_drift_migration_vs_types": [],
-  "rpcs_sem_definicao": [],
+  "rpcs_sem_definicao": [
+   "contact_insights_metrics"
+  ],
   "componentes_orfaos": [
    "src/components/SearchInput.tsx",
    "src/components/ui/animations.tsx",

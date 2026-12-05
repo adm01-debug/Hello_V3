@@ -8313,7 +8313,7 @@
     "contact_id->contacts"
    ],
    "criada_em": "20251223013407_14e5788a-757b-4c1a-b447-ee6048bee1b3.sql",
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "analyze-contact-profile"
    ],
@@ -22062,6 +22062,11 @@
   {
    "nome": "cleanup_expired_challenges",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "contact_insights_metrics",
+   "definida": false,
    "usada_em": 1
   },
   {

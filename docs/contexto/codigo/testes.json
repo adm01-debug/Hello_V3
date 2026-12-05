@@ -985,7 +985,7 @@
   {
    "arquivo": "src/hooks/__tests__/useContactInsights.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 131,
    "testa": [
     "src/hooks/useContactInsights.ts"
    ],

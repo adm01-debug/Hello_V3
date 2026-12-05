@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0e3d37ee0d9cfb97830b12501343798c15661e6b` (2026-12-04T21:38:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2017ee8f54300f1207151acf862fe92082b8a614` (2026-12-04T22:03:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1933 |
 | arquivos_codigo | 1407 |
-| linhas_codigo | 187205 |
+| linhas_codigo | 187232 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -371,7 +371,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 2 — ex.: migration_rollbacks, schema_migrations
 - tabelas_usadas_sem_definicao: 1 — ex.: agent_status_history
 - tabelas_com_drift_migration_vs_types: 0
-- rpcs_sem_definicao: 0
+- rpcs_sem_definicao: 1 — ex.: contact_insights_metrics
 - componentes_orfaos: 13 — ex.: src/components/SearchInput.tsx, src/components/ui/animations.tsx, src/components/ui/breadcrumb.tsx
 - componentes_com_nome_duplicado: 4 — ex.: KpiCards, SearchInput, Skeleton
 - scripts_orfaos: 0
@@ -380,14 +380,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10952 nós · 28750 arestas · 897 comunidades · grafo do commit `0e3d37ee`
-- comunidades maiores: client.ts (301), lucide-react (284), vitest (213), react (186), traceHeaders (161), usePageTitle.ts (143), cn (138), buildCorsHeaders (133), validator.ts (116), usePageTitle (116), @tanstack/react-query (112), badge.tsx (110)
+- 10954 nós · 28751 arestas · 919 comunidades · grafo do commit `2017ee8f`
+- comunidades maiores: lucide-react (328), client.ts (296), vitest (277), traceHeaders (226), 5. Em uso por rota (216), Button (206), usePageTitle (199), cn (140), Onda 6 — Performance (236–258, 23 etapas) (134), safe-date.ts (129), useSipCall (123), react (113)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (202)
-- src/integrations/supabase/types.ts (16)
+- docs/qa/05-PROGRESSO.md (201)
+- src/integrations/supabase/types.ts (17)
 - docs/agentes/banco.md (14)
 - .github/workflows/ci.yml (13)
 - .github/workflows/migrations.yml (11)
@@ -442,6 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `2017ee8` feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)
 - 2026-12-04 `0e3d37e` fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)
 - 2026-12-04 `967a4fd` fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)
 - 2026-12-04 `906a03b` fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)
@@ -456,7 +457,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `c013103` fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)
 - 2026-12-04 `f7be588` feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)
 - 2026-12-04 `ae1dace` docs(qa): etapa 006 medida e fechada (token de cron ja exigido) (#566)
-- 2026-12-04 `f8a48de` chore(progresso): etapas 024, 025 e 026 entregues (#560)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

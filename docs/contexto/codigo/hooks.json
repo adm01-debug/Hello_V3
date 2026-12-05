@@ -1808,12 +1808,12 @@
    "hooks_exportados": [
     "useContactInsights"
    ],
-   "linhas": 164,
+   "linhas": 184,
    "dominio": "hooks",
-   "tabelas": [
-    "contact_interactions"
+   "tabelas": [],
+   "rpcs": [
+    "contact_insights_metrics"
    ],
-   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useContacts",
