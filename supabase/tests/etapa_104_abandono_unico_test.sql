@@ -22,4 +22,21 @@ BEGIN
 END;
 $$;
 
+
+-- Etapa 114 (A-031): a sugestao de ritmo tem de respeitar min_pace..max_pace,
+-- igual ao porte em src/lib/dialer/predictive-pace.ts.
+DO $$
+DECLARE
+  v_src TEXT;
+BEGIN
+  v_src := pg_get_functiondef('public.calculate_predictive_pace(uuid)'::regprocedure);
+  IF v_src NOT LIKE '%LEAST(v_campaign.max_pace, v_suggested)%' THEN
+    RAISE EXCEPTION 'pacing nao limita a sugestao ao max_pace da campanha';
+  END IF;
+  IF v_src NOT LIKE '%GREATEST(%v_campaign.min_pace%' THEN
+    RAISE EXCEPTION 'pacing nao respeita o min_pace da campanha';
+  END IF;
+END;
+$$;
+
 ROLLBACK;

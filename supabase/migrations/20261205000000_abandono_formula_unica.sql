@@ -15,6 +15,9 @@
 -- precisa ser igual e a formula, nao o periodo. A taxa de conexao mantem a
 -- regra antiga de proposito -- ela mede taxa de atendimento, nao abandono.
 --
+-- Etapa 114 (A-031) esta incluida na mesma migration de proposito: as duas
+-- etapas recriam esta funcao e o plano proibe faze-las em paralelo.
+--
 -- Efeito no negocio: o freio fica mais sensivel, o discador freia mais.
 
 CREATE OR REPLACE FUNCTION public.calculate_predictive_pace(p_campaign_id UUID)
@@ -89,6 +92,19 @@ BEGIN
     v_reason := 'stable';
   END IF;
 
+  -- Etapa 114 (A-031): a funcao que de fato roda nao aplicava o limite. O porte
+  -- em src/lib/dialer/predictive-pace.ts faz Math.max(minPace, Math.min(maxPace,
+  -- suggested)); aqui `headroom_available` podia sugerir acima do max_pace e o
+  -- ramo `stable` devolvia max_concurrent_calls cru. O ritmo subia acima do
+  -- maximo configurado e o teste de propriedade do TS, verde, dizia o contrario.
+  v_suggested := GREATEST(
+    v_campaign.min_pace,
+    LEAST(v_campaign.max_pace, v_suggested)
+  );
+  IF v_suggested <> v_campaign.max_concurrent_calls AND v_reason = 'stable' THEN
+    v_reason := 'clamped_to_max_pace';
+  END IF;
+
   RETURN jsonb_build_object(
     'campaign_id', p_campaign_id,
     'current_pace', v_campaign.max_concurrent_calls,
@@ -108,4 +124,4 @@ REVOKE ALL ON FUNCTION public.calculate_predictive_pace(UUID) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.calculate_predictive_pace(UUID) TO authenticated, service_role;
 
 COMMENT ON FUNCTION public.calculate_predictive_pace(UUID) IS
-  'Etapa 104: taxa de abandono = (abandoned + missed) / chamadas encerradas nos ultimos 15 min. Mesma formula de abandonmentRate() no front e nas edges.';
+  'Etapa 104/114: taxa de abandono = (abandoned + missed) / chamadas encerradas nos ultimos 15 min (mesma formula de abandonmentRate() no front e nas edges) e sugestao de ritmo sempre dentro de min_pace..max_pace.';
