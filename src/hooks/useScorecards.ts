@@ -84,7 +84,27 @@ export function useScorecards(callSessionId?: string) {
 
   useEffect(() => { refresh(); }, [refresh]);
 
+  // Etapa 125 (A-126): `update` aceitava qualquer status. O fluxo e
+  // draft -> submitted -> approved; pular etapa ou voltar nao existe. A
+  // policy "Supervisors manage scorecards" (is_admin_or_supervisor) segue
+  // sendo a guarda do banco -- aqui a transicao e recusada antes de sair.
+  // O status de origem vem do banco: a pagina monta o hook sem callSessionId
+  // e a lista vem de outra query, entao `scorecards` local fica vazio.
   const updateStatus = useCallback(async (scorecardId: string, status: CallScorecard["status"]) => {
+    const { data: atualRow, error: readError } = await supabase
+      .from("call_scorecards").select("status").eq("id", scorecardId).maybeSingle();
+    if (readError) { toast.error("Erro ao ler a avaliação"); logger.error(readError.message); return false; }
+    const atual = (atualRow as { status?: CallScorecard["status"] } | null)?.status;
+    const permitidas: Record<string, CallScorecard["status"][]> = {
+      draft: ["submitted"],
+      submitted: ["approved"],
+      approved: [],
+    };
+    if (!atual || !permitidas[atual]?.includes(status)) {
+      toast.error("Transição de status não permitida");
+      logger.warn("scorecard.transicao_invalida", { de: atual, para: status });
+      return false;
+    }
     const { error } = await supabase
       .from("call_scorecards").update({ status, updated_at: new Date().toISOString() })
       .eq("id", scorecardId);
