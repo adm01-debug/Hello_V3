@@ -1,12 +1,15 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `009174004a` · branch `main` · 2026-12-05 11:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ae4b63ebd` · branch `main` · 2026-12-05 23:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
 
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
+| `_c` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
+| `_r` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `_s` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `account_journey_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `account_lockouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `accounts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
@@ -46,7 +49,7 @@
 | `call_recordings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `call_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `call_scorecards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `call_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
+| `call_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `call_summaries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `call_transcriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `call_transcripts_searchable` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -135,6 +138,7 @@
 | `rate_limit_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `redaction_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `renewals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `retencao_execucoes` | Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario. | 4 colunas | migration |
 | `ring_group_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ring_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `rls_audit_logs` | Logs security-related events and RLS access patterns. | 7 colunas | migration |
@@ -179,7 +183,7 @@
 | `voip_recommendation_actions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `voip_trunk_health_checks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `voip_trunk_usage_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `voip_trunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
+| `voip_trunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `webhook_flush_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `webhook_inbox` | Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa. | 12 colunas | migration |
@@ -391,7 +395,6 @@
 | edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| rpc | RPC `contact_insights_metrics` chamada mas não definida nas migrations/types | `src/hooks/useContactInsights.ts` |
 | rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
@@ -451,7 +454,7 @@
 - `agent_shifts.status` tem valores ['active', 'cancelled', 'completed', 'no_show', 'scheduled'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `time_off_requests.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `coaching_assignments.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `conversations.status` tem valores ['closed', 'open', 'pending', 'resolved', 'snoozed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `kb_articles.status` tem valores ['archived', 'draft', 'published'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `meeting_summaries.status` tem valores ['completed', 'failed', 'generating', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `crm_field_suggestions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -466,8 +469,9 @@
 - `cadence_step_runs.step_type` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 172/178 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 175/182 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

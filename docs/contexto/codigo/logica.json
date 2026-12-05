@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 90,
+ "total": 91,
  "por_camada": {
   "data": 1,
   "integrations": 3,
-  "lib": 83,
+  "lib": 84,
   "python": 3
  },
  "arquivos": [
@@ -370,7 +370,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8304,
+   "linhas": 8356,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1272,6 +1272,29 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/exportacao-paginada.ts",
+   "camada": "lib",
+   "exports": [
+    "lerTodasAsPaginas"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages/roles"
    ],
    "coberto_por_testes": 1,
    "orfao": false

@@ -4679,6 +4679,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/exportacao-paginada.ts",
    "src/lib/logger.ts",
    "src/lib/safe-date.ts",
    "src/lib/utils.ts"
@@ -5022,18 +5023,18 @@
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/check-queue-metrics/index.ts": [
-   "supabase/functions/_shared/constant-time.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/queue-metrics.ts"
   ],
   "supabase/functions/cleanup-lock-conflicts/index.ts": [
-   "supabase/functions/_shared/constant-time.ts",
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts"
   ],
   "supabase/functions/cleanup-recordings/index.ts": [
-   "supabase/functions/_shared/constant-time.ts",
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts"
   ],
   "supabase/functions/compute-account-health/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5046,9 +5047,9 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/compute-best-time/index.ts": [
+   "supabase/functions/_shared/call-patterns.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/fuso-operacao.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/compute-best-time/local-hour_test.ts": [
@@ -5060,8 +5061,8 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/data-lake-flush/index.ts": [
-   "supabase/functions/_shared/constant-time.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
    "supabase/functions/_shared/observability.ts",
@@ -5085,8 +5086,8 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/dialer-pacing-tick/index.ts": [
-   "supabase/functions/_shared/constant-time.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/errors.ts"
   ],
   "supabase/functions/elevenlabs-conversation-token/index.ts": [
@@ -5158,8 +5159,8 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/generate-coaching-track/index.ts": [
-   "supabase/functions/_shared/constant-time.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/generate-coaching-track/track-engine.ts"
   ],

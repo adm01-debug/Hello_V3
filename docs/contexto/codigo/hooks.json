@@ -3223,12 +3223,14 @@
    "hooks_exportados": [
     "useOptimisticLockConflicts"
    ],
-   "linhas": 96,
+   "linhas": 102,
    "dominio": "hooks",
    "tabelas": [
     "optimistic_lock_conflicts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_optimistic_lock_stats"
+   ],
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
@@ -3901,7 +3903,7 @@
    "hooks_exportados": [
     "useSecurityAlertNotifications"
    ],
-   "linhas": 231,
+   "linhas": 242,
    "dominio": "hooks",
    "tabelas": [
     "notifications"
@@ -5076,7 +5078,7 @@
    "hooks_exportados": [
     "useWebhookHealthData"
    ],
-   "linhas": 68,
+   "linhas": 91,
    "dominio": "hooks",
    "tabelas": [
     "webhook_flush_metrics"

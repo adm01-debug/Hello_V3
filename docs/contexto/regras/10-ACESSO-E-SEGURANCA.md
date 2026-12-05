@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `009174004a` · branch `main` · 2026-12-05 11:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ae4b63ebd` · branch `main` · 2026-12-05 23:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -16,6 +16,9 @@
 
 | Tabela | RLS | SELECT | INSERT | UPDATE | DELETE |
 |---|---|---|---|---|---|
+| `_c` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `_r` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `_s` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `account_journey_history` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = account_journey_history.account_id AND a.csm_agent_name = get_user_agen | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = account_journey_history.account_id AND a.cs | — | — |
 | `account_lockouts` | enabled | authenticated: is_admin_or_supervisor() | public: false | public: false | public: false |
 | `accounts` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: csm_agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor()<br>authenticated: csm_agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() |
@@ -144,6 +147,7 @@
 | `rate_limit_settings` | enabled | public: public.has_role(auth.uid(), 'admin')<br>public: has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') |
 | `redaction_log` | enabled | public: is_admin_user(auth.uid()) | — | — | — |
 | `renewals` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: owner_agent_name = get_user_agent_name() OR EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = renewals.account_id AND a.c | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor()<br>authenticated: owner_agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() |
+| `retencao_execucoes` | enabled | authenticated: exists (select 1 from public.user_roles where user_id = auth.uid() and role = 'admin') | — | — | — |
 | `ring_group_members` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `ring_groups` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `rls_audit_logs` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.user_profiles WHERE user_profiles.id = auth.uid() AND user_profiles.role = 'admin' ) | — | — | — |
@@ -197,7 +201,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 159 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 164 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -349,11 +353,12 @@
 - `supabase/migrations/20261129220000_queue_health_watchdog.sql`
 - `supabase/migrations/20261129240000_webhook_inbox.sql`
 - `supabase/migrations/20261203230000_reorder_dialer_favorites.sql`
-- … +9 (lista completa em `context.json`)
+- … +14 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
 - `add_to_dnc`
+- `agent_quality_ranking`
 - `apply_predictive_pacing`
 - `assert_voip_trunk_admin`
 - `audit_role_change`
@@ -361,6 +366,7 @@
 - `bridge_voip_alert_to_notification`
 - `cadence_tick`
 - `calculate_predictive_pace`
+- `call_patterns_by_contact`
 - `can_access_agent_data`
 - `check_all_tables_rls_status`
 - `check_calling_hours`
@@ -379,6 +385,7 @@
 - `cleanup_expired_challenges`
 - `cleanup_old_data`
 - `cleanup_old_logs`
+- `contact_insights_metrics`
 - `cron_health_rows`
 - `dialer_queue_espelha_campanha`
 - `dnc_track_removal`
@@ -389,21 +396,26 @@
 - `geo_settings_exige_lista`
 - `get_agent_financial_leaderboard`
 - `get_agent_performance`
+- `get_agent_quality_ranking`
 - `get_agents_with_active_calls`
 - `get_auth_agent_id`
 - `get_call_history_with_summaries`
 - `get_call_queues_overview`
 - `get_call_volume_stats`
+- `get_contact_interaction_metrics`
 - `get_cron_health`
 - `get_dashboard_stats`
 - `get_database_health_snapshot`
+- `get_optimistic_lock_stats`
 - `get_profile_role`
 - `get_queue_stats`
+- `get_sla_compliance`
 - `get_top_slow_queries`
 - `get_user_agent_id`
 - `get_user_agent_name`
 - `get_user_role`
 - `get_user_roles`
+- `get_webhook_flush_daily`
 - `handle_kb_article_history`
 - `handle_new_user`
 - `has_permission`
@@ -436,6 +448,9 @@
 - `record_successful_login`
 - `record_trunk_usage`
 - `reset_public_index_stats`
+- `retencao_apagar_lote`
+- `retencao_limpar_cron_detalhes`
+- `security_alert_sources`
 - `snapshot_deals_daily`
 - `status_trunk_daily`
 - `status_webhook_daily`
@@ -494,39 +509,40 @@ Middleware matcher (Next.js): nenhum
 | Ação | Para/De | Privilégios | Objetos |
 |---|---|---|---|
 | grant | anon, authenticated | execute | `check_login_lockout`, `record_failed_login`, `record_successful_login`, `check_ip_allowed`, `status_trunk_daily`, `status_webhook_daily` |
-| grant | authenticated | execute | `log_audit_event`, `get_dashboard_stats`, `get_queue_stats`, `log_audit_event`, `get_agent_performance`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `check_all_tables_rls_status`, `has_role`, `has_permission`, `get_user_role`, `get_user_agent_name`, `get_auth_agent_id`, `get_user_agent_id` … +22 |
+| grant | authenticated | execute | `log_audit_event`, `get_dashboard_stats`, `get_queue_stats`, `log_audit_event`, `get_agent_performance`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `check_all_tables_rls_status`, `has_role`, `has_permission`, `get_user_role`, `get_user_agent_name`, `get_auth_agent_id`, `get_user_agent_id` … +29 |
 | grant | authenticated | insert | `client_errors` |
-| grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs` |
+| grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs`, `retencao_execucoes` |
 | grant | authenticated | select, insert | `webhook_flush_metrics` |
 | grant | authenticated | select, insert, update, delete | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `user_preferences` |
 | grant | authenticated | select, update | `client_errors` |
 | grant | authenticated | update, delete | `rate_limit_logs` |
-| grant | authenticated, service_role | execute | `get_agent_financial_leaderboard`, `calculate_predictive_pace`, `recalc_deal_health`, `expire_parked_calls`, `calculate_predictive_pace`, `check_all_tables_rls_status`, `check_idle_indexes`, `expire_parked_calls`, `get_agent_financial_leaderboard`, `get_agent_performance`, `get_agents_with_active_calls`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_dashboard_stats`, `get_database_health_snapshot` … +24 |
+| grant | authenticated, service_role | execute | `get_agent_financial_leaderboard`, `calculate_predictive_pace`, `recalc_deal_health`, `expire_parked_calls`, `calculate_predictive_pace`, `check_all_tables_rls_status`, `check_idle_indexes`, `expire_parked_calls`, `get_agent_financial_leaderboard`, `get_agent_performance`, `get_agents_with_active_calls`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_dashboard_stats`, `get_database_health_snapshot` … +25 |
 | grant | optimistic_lock_writer | insert | `optimistic_lock_conflicts` |
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `edge_function_url`, `cadence_tick`, `token_cron_valido` |
 | grant | service_role | all | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `index_drop_audit`, `webhook_flush_metrics`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `deal_pipeline_snapshots`, `client_errors` … +1 |
-| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows`, `check_queue_health` … +3 |
-| grant | service_role | select | `schema_migrations`, `migration_rollbacks` |
-| revoke | PUBLIC | all | `log_index_drop_copy`, `expire_parked_calls`, `cron_health_rows`, `is_own_call_session`, `reorder_dialer_favorites`, `status_trunk_daily`, `status_webhook_daily`, `dialer_queue_espelha_campanha` |
+| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows`, `check_queue_health` … +5 |
+| grant | service_role | select | `voip_trunk_senha_pendente` |
+| revoke | PUBLIC | all | `log_index_drop_copy`, `expire_parked_calls`, `cron_health_rows`, `is_own_call_session`, `reorder_dialer_favorites`, `status_trunk_daily`, `status_webhook_daily`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources`, `dialer_queue_espelha_campanha` |
 | revoke | PUBLIC | execute | `get_dashboard_stats`, `get_queue_stats`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `cleanup_old_logs`, `log_rls_event` |
-| revoke | PUBLIC, anon | all | `calculate_predictive_pace`, `recalc_deal_health`, `get_cron_health`, `get_cron_health` |
+| revoke | PUBLIC, anon | all | `calculate_predictive_pace`, `recalc_deal_health`, `get_cron_health`, `get_cron_health`, `get_agent_quality_ranking`, `get_sla_compliance`, `get_contact_interaction_metrics`, `get_optimistic_lock_stats`, `get_webhook_flush_daily` |
 | revoke | PUBLIC, anon | execute | `get_user_roles`, `get_profile_role`, `has_permission`, `add_to_dnc`, `check_dnc`, `check_calling_hours`, `check_ip_allowed`, `get_auth_agent_id`, `sync_profile_role_from_user_roles`, `is_admin_user`, `has_role` |
-| revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health`, `webhook_inbox_receive`, `purge_webhook_inbox` |
+| revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health`, `webhook_inbox_receive`, `purge_webhook_inbox`, `call_patterns_by_contact` |
+| revoke | PUBLIC, anon, authenticated | execute | `update_saved_filters_updated_at` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `cron_health_rows` |
-| revoke | anon | all | `financial_impact_daily`, `cadence_step_runs` |
+| revoke | anon | all | `financial_impact_daily`, `cadence_step_runs`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources` |
 | revoke | anon | execute | `cleanup_old_logs` |
 | revoke | anon | update, delete | `rate_limit_logs` |
 | revoke | anon, PUBLIC | execute | `get_agent_financial_leaderboard`, `get_agent_financial_leaderboard` |
-| revoke | anon, authenticated | all | `schema_migrations`, `migration_rollbacks`, `index_usage`, `unused_indexes`, `migration_status`, `webhook_inbox` |
+| revoke | anon, authenticated | all | `webhook_inbox`, `retencao_execucoes`, `voip_trunk_senha_pendente` |
 | revoke | anon, authenticated | execute | `cleanup_old_data`, `check_all_tables_rls_status`, `cleanup_expired_challenges`, `check_all_tables_rls_status`, `cleanup_old_data`, `cleanup_expired_challenges`, `check_rls_enabled` |
 | revoke | anon, authenticated, service_role | all | `cron_health_rows` |
 | revoke | authenticated | insert, update, delete, truncate, references, trigger | `cadence_step_runs` |
 | revoke | public | all | `get_agent_financial_leaderboard` |
 | revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete`, `ldap_bind_password_upsert`, `ldap_bind_password_read` |
 | revoke | public, anon | execute | `increment_weekly_stats`, `is_own_call_session` |
-| revoke | public, anon, authenticated | all | `cadence_tick` |
-| revoke | public, anon, authenticated | execute | `dnc_track_removal` |
+| revoke | public, anon, authenticated | all | `cadence_tick`, `voip_trunk_senha_pendente_total` |
+| revoke | public, anon, authenticated | execute | `dnc_track_removal`, `retencao_apagar_lote`, `retencao_limpar_cron_detalhes` |
 
 ## Riscos de acesso detectados
 
@@ -797,8 +813,8 @@ Middleware matcher (Next.js): nenhum
 | `coaching_timestamps` | `feedback_type` | `TEXT` |
 | `call_scorecards` | `total_score` | `NUMERIC(6,2)` |
 | `call_scorecards` | `feedback` | `TEXT` |
-| `contact_engagement_patterns` | `total_attempts` | `INTEGER` |
-| `contact_engagement_patterns` | `total_answered` | `INTEGER` |
+| `contact_engagement_patterns` | `total_answered` | `number` |
+| `contact_engagement_patterns` | `total_attempts` | `number` |
 | `voip_trunks` | `cost_per_minute_cents` | `INTEGER` |
 | `deal_pipeline_snapshots` | `total_value_cents` | `BIGINT` |
 | `financial_impact_daily` | `total_calls` | `number` |

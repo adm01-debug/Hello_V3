@@ -875,7 +875,7 @@
    "modulo": "components/compliance",
    "arquivos": 19,
    "testes": 5,
-   "linhas": 2369,
+   "linhas": 2372,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2137,14 +2137,17 @@
     "expire_parked_calls",
     "get_agent_financial_leaderboard",
     "get_agent_performance",
+    "get_agent_quality_ranking",
     "get_agents_with_active_calls",
     "get_call_history_with_summaries",
     "get_call_volume_stats",
     "get_cron_health",
     "get_dashboard_stats",
     "get_database_health_snapshot",
+    "get_optimistic_lock_stats",
     "get_queue_stats",
     "get_top_slow_queries",
+    "get_webhook_flush_daily",
     "increment_weekly_stats",
     "log_audit_event",
     "log_index_drop_copy",
@@ -2303,7 +2306,7 @@
    "modulo": "components/network",
    "arquivos": 17,
    "testes": 1,
-   "linhas": 3103,
+   "linhas": 3089,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2346,7 +2349,9 @@
     "voip_quality_alerts",
     "voip_recommendation_actions"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_agent_quality_ranking"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -2363,10 +2368,11 @@
      "voip-sla-report"
     ],
     "tabelas": [
-     "call_quality_metrics",
      "voip_quality_alerts"
     ],
-    "rpcs": []
+    "rpcs": [
+     "get_agent_quality_ranking"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/layout",
@@ -3623,7 +3629,7 @@
    "modulo": "hooks",
    "arquivos": 177,
    "testes": 0,
-   "linhas": 23455,
+   "linhas": 23495,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4285,6 +4291,7 @@
     "get_call_history_with_summaries",
     "get_call_volume_stats",
     "get_dashboard_stats",
+    "get_optimistic_lock_stats",
     "get_queue_stats",
     "increment_weekly_stats",
     "log_audit_event",
@@ -4559,6 +4566,7 @@
      "get_call_history_with_summaries",
      "get_call_volume_stats",
      "get_dashboard_stats",
+     "get_optimistic_lock_stats",
      "get_queue_stats",
      "increment_weekly_stats",
      "log_audit_event",
@@ -4866,7 +4874,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 8336,
+   "linhas": 8388,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4933,9 +4941,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 58,
+   "arquivos": 59,
    "testes": 0,
-   "linhas": 7098,
+   "linhas": 7131,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5347,7 +5355,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 78,
+   "testes": 79,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -6546,10 +6554,12 @@
     "expire_parked_calls",
     "get_agent_financial_leaderboard",
     "get_agent_performance",
+    "get_agent_quality_ranking",
     "get_agents_with_active_calls",
     "get_call_history_with_summaries",
     "get_call_volume_stats",
     "get_dashboard_stats",
+    "get_optimistic_lock_stats",
     "get_queue_stats",
     "increment_weekly_stats",
     "log_audit_event",
@@ -6773,7 +6783,7 @@
    "modulo": "pages/admin",
    "arquivos": 18,
    "testes": 3,
-   "linhas": 2520,
+   "linhas": 2533,
    "itens_menu": [
     "Alertas de Segurança",
     "Auditoria de Segurança",
@@ -6876,6 +6886,7 @@
     "get_cron_health",
     "get_database_health_snapshot",
     "get_top_slow_queries",
+    "get_webhook_flush_daily",
     "log_audit_event",
     "log_index_drop_copy"
    ],
@@ -6908,14 +6919,14 @@
      "audit_logs",
      "call_quality_metrics",
      "index_drop_audit",
-     "rls_audit_logs",
-     "webhook_flush_metrics"
+     "rls_audit_logs"
     ],
     "rpcs": [
      "check_idle_indexes",
      "get_cron_health",
      "get_database_health_snapshot",
      "get_top_slow_queries",
+     "get_webhook_flush_daily",
      "log_index_drop_copy"
     ]
    },
@@ -7031,7 +7042,7 @@
    "modulo": "pages/roles",
    "arquivos": 6,
    "testes": 2,
-   "linhas": 676,
+   "linhas": 681,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7604,14 +7615,17 @@
     "expire_parked_calls",
     "get_agent_financial_leaderboard",
     "get_agent_performance",
+    "get_agent_quality_ranking",
     "get_agents_with_active_calls",
     "get_call_history_with_summaries",
     "get_call_volume_stats",
     "get_cron_health",
     "get_dashboard_stats",
     "get_database_health_snapshot",
+    "get_optimistic_lock_stats",
     "get_queue_stats",
     "get_top_slow_queries",
+    "get_webhook_flush_daily",
     "increment_weekly_stats",
     "log_audit_event",
     "log_index_drop_copy",

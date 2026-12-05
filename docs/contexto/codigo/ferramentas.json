@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1372)",
-   "SQL (358)",
-   "Markdown (131)",
-   "JavaScript (34)",
-   "JSON (13)",
-   "YAML (7)",
+   "TypeScript (1374)",
+   "SQL (382)",
+   "Markdown (134)",
+   "JavaScript (36)",
+   "JSON (15)",
+   "YAML (8)",
    "Python (5)",
    "Shell (3)"
   ],
@@ -113,6 +113,31 @@
   "vitest.config.ts"
  ],
  "workflows": [
+  {
+   "arquivo": ".github/workflows/banco-virgem.yml",
+   "nome": "Banco virgem (recriar do zero)",
+   "gatilhos": [
+    "pull_request",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "recriar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/apply-migrations.sh"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact"
+   ]
+  },
   {
    "arquivo": ".github/workflows/ci.yml",
    "nome": "CI",
@@ -269,6 +294,7 @@
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/ci/verificar-schema.mjs",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/inventario/gerar-repo.mjs",
     "scripts/inventario/gerar-rotas.mjs",
@@ -276,7 +302,9 @@
    ],
    "npm_scripts": [],
    "secrets": [
-    "SUPABASE_ACCESS_TOKEN"
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL"
    ],
    "actions": [
     "actions/checkout",
@@ -375,7 +403,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 13
+   "arquivos_md": 16
   },
   {
    "pasta": "docs/pendencias",
@@ -481,11 +509,7 @@
   "usadas_nas_edges": [
    "ADMIN_EMAIL",
    "BITRIX_WEBHOOK_URL",
-   "CLEANUP_CRON_TOKEN",
-   "COACHING_CRON_TOKEN",
    "CORS_EXTRA_ORIGINS",
-   "DATA_LAKE_CRON_TOKEN",
-   "DIALER_CRON_TOKEN",
    "ELEVENLABS_AGENT_ID",
    "ELEVENLABS_API_KEY",
    "FAILOVER_NOTIFY_TOKEN",
@@ -497,8 +521,6 @@
    "MS_TENANT_ID",
    "OPENROUTER_API_KEY",
    "OPERATION_TIME_ZONE",
-   "QUEUE_METRICS_CRON_TOKEN",
-   "RECORDINGS_CRON_TOKEN",
    "RESEND_API_KEY",
    "SIP_PASSWORD",
    "SIP_SERVER",
@@ -547,6 +569,8 @@
    "GITHUB_TOKEN",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
+   "SUPABASE_SECRET_KEY",
+   "SUPABASE_URL",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL"

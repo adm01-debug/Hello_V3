@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "009174004a5483e9f22089de81e43c2990f9783e",
+  "commit": "5ae4b63ebd720bb678ef761df573070f92eeda68",
   "branch": "main",
-  "data_commit": "2026-12-05T11:28:53Z",
+  "data_commit": "2026-12-05T19:59:25-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5ae4b63",
+    "data": "2026-12-05",
+    "assunto": "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)"
+   },
    {
     "sha": "0091740",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "c1d29e7",
     "data": "2026-12-04",
     "assunto": "fix(geo): nao deixa ligar o bloqueio geografico com lista vazia (etapa 142) (#547)"
-   },
-   {
-    "sha": "a972108",
-    "data": "2026-12-04",
-    "assunto": "feat(compliance): aplica as tres regras e padroniza o intervalo em segundos (etapas 121 e 123) (#548)"
    }
   ],
-  "arquivos_mudados_7d": 564,
+  "arquivos_mudados_7d": 546,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 97
+    "mudancas": 98
    },
    {
     "pasta": "src/components/calls",
@@ -165,23 +165,19 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 35
+    "mudancas": 36
+   },
+   {
+    "pasta": "src/components/compliance",
+    "mudancas": 34
    },
    {
     "pasta": "src/pages/__tests__",
     "mudancas": 34
    },
    {
-    "pasta": "src/components/compliance",
-    "mudancas": 33
-   },
-   {
     "pasta": "src/components/admin",
     "mudancas": 32
-   },
-   {
-    "pasta": "src/components/dialer",
-    "mudancas": 27
    },
    {
     "pasta": "src/components/executive",
@@ -189,6 +185,10 @@
    },
    {
     "pasta": "src/components/contacts",
+    "mudancas": 25
+   },
+   {
+    "pasta": "src/components/dialer",
     "mudancas": 25
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -214,11 +214,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 11
+    "arquivo": "docs/qa/03-ACHADOS.md",
+    "mudancas": 12
    },
    {
-    "arquivo": "docs/qa/03-ACHADOS.md",
+    "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 11
    },
    {
@@ -226,15 +226,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/edge-functions/README.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "bun.lock",
     "mudancas": 9
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/edge-functions/README.md",
     "mudancas": 9
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
+    "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useCadences.ts",
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1937,
-  "arquivos_codigo": 1410,
-  "linhas_codigo": 187711,
+  "arquivos_total": 1971,
+  "arquivos_codigo": 1414,
+  "linhas_codigo": 188121,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -325,13 +325,13 @@
   "componentes": 458,
   "hooks": 203,
   "edge_functions": 100,
-  "tabelas": 173,
-  "migrations": 300,
-  "cron_jobs": 17,
-  "testes": 496,
-  "workflows": 6,
-  "scripts": 39,
-  "docs_md": 131
+  "tabelas": 174,
+  "migrations": 315,
+  "cron_jobs": 18,
+  "testes": 507,
+  "workflows": 7,
+  "scripts": 40,
+  "docs_md": 134
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -359,8 +359,8 @@
    "linhas": 104
   },
   "scripts/ci": {
-   "arquivos": 6,
-   "linhas": 406
+   "arquivos": 8,
+   "linhas": 642
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 396,
-   "linhas": 46867
+   "linhas": 46856
   },
   "src/contexts": {
    "arquivos": 5,
@@ -412,15 +412,15 @@
   },
   "src/hooks": {
    "arquivos": 361,
-   "linhas": 46361
+   "linhas": 46426
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8438
+   "linhas": 8490
   },
   "src/lib": {
-   "arquivos": 173,
-   "linhas": 20761
+   "arquivos": 175,
+   "linhas": 20834
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 25035
+   "linhas": 25053
   },
   "src/routes": {
    "arquivos": 4,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 239,
-   "linhas": 26279
+   "linhas": 26256
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8304
+   "linhas": 8356
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -563,7 +563,7 @@
  ],
  "qualidade": {
   "any": 18,
-  "console_log": 176,
+  "console_log": 180,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
@@ -635,9 +635,7 @@
    "agent_status_history"
   ],
   "tabelas_com_drift_migration_vs_types": [],
-  "rpcs_sem_definicao": [
-   "contact_insights_metrics"
-  ],
+  "rpcs_sem_definicao": [],
   "componentes_orfaos": [
    "src/components/SearchInput.tsx",
    "src/components/ui/animations.tsx",

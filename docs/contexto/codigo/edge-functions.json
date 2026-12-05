@@ -673,7 +673,7 @@
    "nome": "check-queue-metrics",
    "entrada": "supabase/functions/check-queue-metrics/index.ts",
    "arquivos": 1,
-   "linhas": 254,
+   "linhas": 260,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -685,7 +685,6 @@
    ],
    "rpcs": [],
    "env": [
-    "QUEUE_METRICS_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -694,14 +693,14 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "constant-time.ts",
     "cors.ts",
+    "cron-db-token.ts",
     "errors.ts",
     "queue-metrics.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": true,
+   "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 1
   },
@@ -709,7 +708,7 @@
    "nome": "cleanup-lock-conflicts",
    "entrada": "supabase/functions/cleanup-lock-conflicts/index.ts",
    "arquivos": 1,
-   "linhas": 103,
+   "linhas": 105,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -720,7 +719,6 @@
    ],
    "rpcs": [],
    "env": [
-    "CLEANUP_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -729,8 +727,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "constant-time.ts",
-    "cors.ts"
+    "cors.ts",
+    "cron-db-token.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -742,7 +740,7 @@
    "nome": "cleanup-recordings",
    "entrada": "supabase/functions/cleanup-recordings/index.ts",
    "arquivos": 1,
-   "linhas": 115,
+   "linhas": 120,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -753,7 +751,6 @@
    ],
    "rpcs": [],
    "env": [
-    "RECORDINGS_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -762,8 +759,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "constant-time.ts",
-    "cors.ts"
+    "cors.ts",
+    "cron-db-token.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -847,18 +844,20 @@
    "nome": "compute-best-time",
    "entrada": "supabase/functions/compute-best-time/index.ts",
    "arquivos": 2,
-   "linhas": 170,
+   "linhas": 122,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "call_sessions",
     "contact_engagement_patterns",
     "contacts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "call_patterns_by_contact"
+   ],
    "env": [
+    "OPERATION_TIME_ZONE",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -867,9 +866,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "business-hours.ts",
+    "call-patterns.ts",
     "cors.ts",
     "errors.ts",
-    "fuso-operacao.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -920,7 +919,7 @@
    "nome": "data-lake-flush",
    "entrada": "supabase/functions/data-lake-flush/index.ts",
    "arquivos": 1,
-   "linhas": 187,
+   "linhas": 190,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -931,7 +930,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DATA_LAKE_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -940,8 +938,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "constant-time.ts",
     "cors.ts",
+    "cron-db-token.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
     "observability.ts",
@@ -1102,7 +1100,7 @@
    "nome": "dialer-pacing-tick",
    "entrada": "supabase/functions/dialer-pacing-tick/index.ts",
    "arquivos": 1,
-   "linhas": 68,
+   "linhas": 74,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1113,7 +1111,6 @@
     "is_admin_user"
    ],
    "env": [
-    "DIALER_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1122,8 +1119,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "constant-time.ts",
     "cors.ts",
+    "cron-db-token.ts",
     "errors.ts"
    ],
    "chamada_pelo_front": [
@@ -1584,7 +1581,7 @@
    "nome": "generate-coaching-track",
    "entrada": "supabase/functions/generate-coaching-track/index.ts",
    "arquivos": 3,
-   "linhas": 396,
+   "linhas": 399,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1600,7 +1597,6 @@
     "is_admin_user"
    ],
    "env": [
-    "COACHING_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1609,8 +1605,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "constant-time.ts",
     "cors.ts",
+    "cron-db-token.ts",
     "errors.ts"
    ],
    "chamada_pelo_front": [

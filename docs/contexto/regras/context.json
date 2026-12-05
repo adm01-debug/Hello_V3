@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "009174004a5483e9f22089de81e43c2990f9783e",
+  "sha": "5ae4b63ebd720bb678ef761df573070f92eeda68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-05 11:42 UTC",
-  "files_total": 1984,
-  "code_files": 1769,
-  "code_lines": 217114
+  "generated_at": "2026-12-05 23:01 UTC",
+  "files_total": 2018,
+  "code_files": 1797,
+  "code_lines": 220171
  },
  "version": "1.3.2",
- "facts_hash": "86b4467ddd1537be",
+ "facts_hash": "fb60ce3e9197ff89",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -126,6 +126,14 @@
   ],
   "ci": [
    {
+    "file": ".github/workflows/banco-virgem.yml",
+    "name": "Banco virgem (recriar do zero)",
+    "triggers": [
+     "pull_request",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/ci.yml",
     "name": "CI",
     "triggers": [
@@ -177,9 +185,9 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 698,
-   ".ts": 674,
-   ".sql": 358,
-   ".mjs": 32,
+   ".ts": 676,
+   ".sql": 382,
+   ".mjs": 34,
    ".py": 5,
    ".js": 2
   },
@@ -847,98 +855,42 @@
    "call_sessions": {
     "columns": [
      {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "name": "contact_id",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "external_call_id",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "agent_id",
-      "type": "UUID REFERENCES public.agents(id)",
-      "fk": "agents.id",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "trunk_id",
-      "type": "UUID REFERENCES public.voip_trunks(id)",
-      "fk": "voip_trunks.id",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "direction",
-      "type": "TEXT CHECK (direction IN ('inbound', 'outbound'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "phone_number",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "status",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
      },
      {
       "name": "started_at",
-      "type": "TIMESTAMPTZ DEFAULT now()",
+      "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "ended_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
      },
      {
       "name": "duration_seconds",
-      "type": "INTEGER DEFAULT 0",
+      "type": "integer",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
      },
      {
-      "name": "recording_url",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
-      "name": "bitrix_call_id",
+      "name": "status",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261128140000_call_sessions_bitrix_call_id.sql"
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
      },
      {
       "name": "agent_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "bitrix_call_id",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -959,14 +911,28 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "contact_id",
-      "type": "string | null",
+      "name": "created_at",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "deal_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "direction",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ended_at",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -985,10 +951,17 @@
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql",
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -2947,84 +2920,84 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid primary key default gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
-     },
-     {
-      "name": "user_id",
-      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
-      "fk": "users.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
       "name": "user_email",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
-     },
-     {
-      "name": "user_role",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
-     },
-     {
-      "name": "action",
-      "type": "text NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
       "name": "resource_type",
-      "type": "text NOT NULL",
+      "type": "text not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
-     },
-     {
-      "name": "resource_id",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
-     },
-     {
-      "name": "details",
-      "type": "jsonb DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
-     },
-     {
-      "name": "ip_address",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
-     },
-     {
-      "name": "user_agent",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
       "name": "created_at",
-      "type": "timestamp with time zone NOT NULL DEFAULT now()",
+      "type": "timestamptz not null default now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
+     },
+     {
+      "name": "action",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "details",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ip_address",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "resource_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_agent",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_role",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql",
+    "src": "supabase/tests/etapa_243_indices_trigram_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -9385,143 +9358,80 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid primary key default gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
       "name": "channel",
-      "type": "TEXT NOT NULL CHECK (channel IN ('voice', 'whatsapp', 'email', 'chat', 'sms'))",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'pending', 'resolved', 'closed', 'snoozed'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "priority",
-      "type": "TEXT NOT NULL DEFAULT 'normal' CHECK (priority IN ('low', 'normal', 'high', 'urgent'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
       "name": "subject",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "assigned_agent_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "contact_id",
-      "type": "UUID REFERENCES public.contacts(id) ON DELETE SET NULL",
-      "fk": "contacts.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "account_id",
-      "type": "UUID REFERENCES public.accounts(id) ON DELETE SET NULL",
-      "fk": "accounts.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "external_id",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "external_metadata",
-      "type": "JSONB DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "tags",
-      "type": "TEXT[] DEFAULT ARRAY[]::TEXT[]",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "first_response_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
       "name": "last_message_at",
-      "type": "TIMESTAMPTZ DEFAULT now()",
+      "type": "timestamptz not null default now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
-      "name": "resolved_at",
-      "type": "TIMESTAMPTZ",
+      "name": "account_id",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "sla_first_response_due_at",
-      "type": "TIMESTAMPTZ",
+      "name": "assigned_agent_name",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "sla_resolution_due_at",
-      "type": "TIMESTAMPTZ",
+      "name": "contact_id",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "sla_breached",
-      "type": "BOOLEAN DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
-     },
-     {
-      "name": "unread_count",
-      "type": "INTEGER DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "name": "external_id",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "external_metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "first_response_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "handoff_threshold",
@@ -9529,10 +9439,73 @@
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "priority",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "resolved_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sla_breached",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sla_first_response_due_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sla_resolution_due_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tags",
+      "type": "string[] | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unread_count",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
+    "src": "supabase/tests/etapa_243_indices_trigram_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -11392,119 +11365,119 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "integer",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
-     },
-     {
-      "name": "contact_id",
-      "type": "UUID NOT NULL REFERENCES public.contacts(id) ON DELETE CASCADE UNIQUE",
-      "fk": "contacts.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
-     },
-     {
-      "name": "best_hour",
-      "type": "INTEGER CHECK (best_hour >= 0 AND best_hour <= 23)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
-     },
-     {
-      "name": "best_day_of_week",
-      "type": "INTEGER CHECK (best_day_of_week >= 0 AND best_day_of_week <= 6)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
      },
      {
       "name": "answer_rate",
-      "type": "NUMERIC(5,4) DEFAULT 0",
+      "type": "number | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
-     },
-     {
-      "name": "total_attempts",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
-     },
-     {
-      "name": "total_answered",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "avg_call_duration_seconds",
-      "type": "INTEGER DEFAULT 0",
+      "type": "number | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "hourly_distribution",
-      "type": "JSONB DEFAULT '{}'::jsonb",
+      "name": "best_day_of_week",
+      "type": "number | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "daily_distribution",
-      "type": "JSONB DEFAULT '{}'::jsonb",
+      "name": "best_hour",
+      "type": "number | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
-     },
-     {
-      "name": "last_attempt_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
-     },
-     {
-      "name": "last_answered_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "computed_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "contact_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "name": "daily_distribution",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "hourly_distribution",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "last_answered_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "last_attempt_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "total_answered",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "timezone",
-      "type": "text NOT NULL DEFAULT 'America/Sao_Paulo'",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261204330000_contact_patterns_timezone.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "total_attempts",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql",
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -12081,13 +12054,6 @@
       "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
      },
      {
-      "name": "sip_password_encrypted",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql"
-     },
-     {
       "name": "sip_realm",
       "type": "TEXT",
       "fk": "",
@@ -12588,7 +12554,7 @@
      },
      {
       "name": "requested_by",
-      "type": "uuid DEFAULT auth.uid()",
+      "type": "uuid SET DEFAULT auth.uid()",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql"
@@ -14417,91 +14383,84 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid primary key default gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
-     },
-     {
-      "name": "occurred_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
-     },
-     {
-      "name": "user_id",
-      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
-      "fk": "users.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
       "name": "route",
-      "type": "text NOT NULL",
+      "type": "text not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
-      "name": "error_type",
-      "type": "text NOT NULL DEFAULT 'error'",
+      "name": "occurred_at",
+      "type": "timestamptz not null default now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
-     },
-     {
-      "name": "message",
-      "type": "text NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
-     },
-     {
-      "name": "stack",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
-     },
-     {
-      "name": "user_agent",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
-     },
-     {
-      "name": "correlation_id",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
      },
      {
       "name": "resolved_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
+      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
+     },
+     {
+      "name": "correlation_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "error_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "message",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "resolved_by",
-      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
-      "fk": "users.id ON DELETE SET NULL",
+      "type": "string | null",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126140000_client_errors.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "stack",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_agent",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "CONSTRAINT client_errors_route_len CHECK (char_length(route) <= 500)",
-     "CONSTRAINT client_errors_message_len CHECK (char_length(message) BETWEEN 1 AND 1000)",
-     "CONSTRAINT client_errors_stack_len CHECK (stack IS NULL OR char_length(stack) <= 4000)",
-     "CONSTRAINT client_errors_user_agent_len CHECK (user_agent IS NULL OR char_length(user_agent) <= 500)",
-     "CONSTRAINT client_errors_correlation_len CHECK (correlation_id IS NULL OR char_length(correlation_id) <= 100)",
-     "CONSTRAINT client_errors_type_chk CHECK (error_type IN ('error', 'unhandled-rejection', 'react-component', 'network-error'))"
-    ],
-    "src": "supabase/migrations/20261126140000_client_errors.sql",
+    "constraints": [],
+    "src": "supabase/tests/etapa_243_indices_trigram_test.sql",
     "comment": "Erros nao tratados do navegador (etapa 230 / A-097). Alimentada por src/lib/errorReporter.ts, lida em /admin/client-errors.",
     "origin": "migration"
    },
@@ -14669,6 +14628,115 @@
     ],
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
     "comment": "Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa.",
+    "origin": "migration"
+   },
+   "retencao_execucoes": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigserial primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+     },
+     {
+      "name": "classe",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+     },
+     {
+      "name": "apagadas",
+      "type": "integer not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+     },
+     {
+      "name": "executado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+    "comment": "Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario.",
+    "origin": "migration"
+   },
+   "_r": {
+    "columns": [
+     {
+      "name": "ok",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
+     },
+     {
+      "name": "passo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "_c": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "_s": {
+    "columns": [
+     {
+      "name": "contact_id",
+      "type": "uuid references _c(id)",
+      "fk": "_c.id",
+      "generated": "",
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
+     },
+     {
+      "name": "started_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
+     },
+     {
+      "name": "status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+    "comment": "",
     "origin": "migration"
    },
    "esperado_col": {
@@ -20469,6 +20537,16 @@
     "src": "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql"
    },
    {
+    "name": "Admin le execucoes de retencao",
+    "table": "retencao_execucoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "exists (select 1 from public.user_roles where user_id = auth.uid() and role = 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
     "name": "Admins can manage contact_interactions",
     "table": "contact_interactions",
     "cmd": "ALL",
@@ -20519,28 +20597,10 @@
     "src": "supabase/migrations/20241231000000_saved_filters.sql"
    },
    {
-    "name": "users_update_timestamp",
-    "when": "BEFORE UPDATE",
-    "table": "users",
-    "function": "update_timestamp",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20250103000000_triggers.sql"
-   },
-   {
     "name": "contacts_update_timestamp",
     "when": "BEFORE UPDATE",
     "table": "contacts",
     "function": "update_timestamp",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20250103000000_triggers.sql"
-   },
-   {
-    "name": "users_email_validation",
-    "when": "BEFORE INSERT OR UPDATE",
-    "table": "users",
-    "function": "validate_email",
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20250103000000_triggers.sql"
@@ -21577,9 +21637,9 @@
     "args": "",
     "returns": "TRIGGER",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20241231000000_saved_filters.sql",
+    "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
     "security_definer": false,
-    "search_path": false,
+    "search_path": true,
     "body": "BEGIN NEW.updated_at = NOW(); RETURN NEW; END;",
     "raises": [],
     "tables": []
@@ -22480,10 +22540,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_user_id UUID; v_resource_type TEXT; BEGIN v_user_id := auth.uid(); v_resource_type := CASE TG_TABLE_NAME WHEN 'user_profiles' THEN 'user_profiles' WHEN 'voip_trunks' THEN 'voip_trunks' WHEN 'call_recordings' THEN 'call_recordings' WHEN 'agents' THEN 'agent' WHEN 'contacts' THEN 'contacts' WHEN 'conversations' THEN 'call_session' WHEN 'call_sessions' THEN 'call_session' WHEN 'call_analyses' THEN 'call_analysis' WHEN 'call_transcriptions' THEN 'call_transcription' ELSE 'system' END; INSERT INTO public.audit_logs ( user_id, action, resource_type, resource_id, details, ip_address ) VALUES ( v_user_id, TG_OP || '_SENSITIVE', v_resource_type, CASE WHEN TG_OP = 'DELETE' THEN OLD.id::text …",
+    "body": "declare v_user_id uuid; begin v_user_id := auth.uid(); begin insert into public.audit_logs ( user_id, action, resource_type, resource_id, details, ip_address ) values ( v_user_id, tg_op || '_SENSITIVE', tg_table_name, case when tg_op = 'DELETE' then old.id::text else new.id::text end, jsonb_build_object( 'operation', tg_op, 'table', tg_table_name, 'old_data', case when tg_op in ('DELETE', 'UPDATE') then to_jsonb(old) else null end, 'new_data', case when tg_op in ('INSERT', 'UPDATE') then to_jsonb(new) else null end, 'context', 'Database Trigger' ), inet_client_addr()::text ); exception when others then raise warning 'log_critical_rls_event: auditoria de %.% falhou (%): %', tg_table_schema, t …",
     "raises": [],
     "tables": [
      "audit_logs"
@@ -23296,6 +23356,147 @@
      "webhook_flush_metrics"
     ]
    },
+   "contact_insights_metrics": {
+    "args": "p_days integer DEFAULT 90",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204030000_contact_insights_metrics.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH janela AS ( SELECT least(greatest(coalesce(p_days, 90), 1), 730) AS dias ), base AS ( SELECT i.created_at, i.contact_id, i.interaction_type FROM public.contact_interactions i, janela j WHERE i.created_at >= (now() - make_interval(days => j.dias)) ) SELECT jsonb_build_object( 'total_interactions', (SELECT count(*) FROM base), 'distinct_contacts', (SELECT count(DISTINCT contact_id) FROM base), 'window_days', (SELECT dias FROM janela), 'trend', coalesce(( SELECT jsonb_agg(jsonb_build_object('date', dia, 'count', qtd) ORDER BY dia) FROM ( SELECT (created_at AT TIME ZONE 'UTC')::date AS dia, count(*) AS qtd FROM base GROUP BY 1 ) t ), '[]'::jsonb), 'by_type', coalesce(( SELECT jsonb_object_a …",
+    "raises": [],
+    "tables": [
+     "base",
+     "contact_interactions",
+     "janela"
+    ]
+   },
+   "call_patterns_by_contact": {
+    "args": "p_contact_ids uuid[], p_per_contact integer DEFAULT 500, p_timezone text DEFAULT 'America/Sao_Paulo'",
+    "returns": "TABLE (\n  contact_id uuid,\n  hour_bucket integer,\n  day_bucket integer,\n  attempts bigint,\n  answered bigint,\n  last_attempt_at timestamptz,\n  last_answered_at timestamptz,\n  avg_answered_seconds numeric\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204071000_rpc_padroes_chamada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH ranked AS ( SELECT s.contact_id, s.started_at, s.duration_seconds, s.status, row_number() OVER (PARTITION BY s.contact_id ORDER BY s.started_at DESC) AS rn FROM public.call_sessions s WHERE s.contact_id = ANY (p_contact_ids) AND s.started_at IS NOT NULL ), windowed AS ( SELECT r.contact_id, r.started_at, r.duration_seconds, (r.duration_seconds > 5 AND coalesce(r.status, '') <> 'failed') AS is_answered, extract(hour FROM (r.started_at AT TIME ZONE p_timezone))::integer AS hour_bucket, extract(dow FROM (r.started_at AT TIME ZONE p_timezone))::integer AS day_bucket FROM ranked r WHERE r.rn <= greatest(coalesce(p_per_contact, 500), 1) ) SELECT w.contact_id, w.hour_bucket, w.day_bucket, coun …",
+    "raises": [],
+    "tables": [
+     "call_sessions",
+     "ranked",
+     "windowed"
+    ]
+   },
+   "get_agent_quality_ranking": {
+    "args": "p_hours integer DEFAULT 24",
+    "returns": "TABLE (\n  agent_name text,\n  total_calls bigint,\n  mos_avg numeric,\n  sla_pct numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem o ranking de qualidade' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT q.agent_name::text, count(*)::bigint AS total_calls, round(avg(coalesce(q.mos_avg, 0)), 2) AS mos_avg, round( 100.0 * count(*) FILTER (WHERE q.quality_label IN ('excellent', 'good')) / greatest(count(*), 1), 1 ) AS sla_pct FROM public.call_quality_metrics q WHERE q.created_at >= now() - make_interval(hours => greatest(coalesce(p_hours, 24), 1)) AND q.agent_name IS NOT NULL GROUP BY q.agent_name ORDER BY 3 DESC NULLS LAST, 1; END;",
+    "raises": [
+     "apenas administradores e supervisores veem o ranking de qualidade"
+    ],
+    "tables": [
+     "call_quality_metrics"
+    ]
+   },
+   "get_sla_compliance": {
+    "args": "p_days integer DEFAULT 7",
+    "returns": "TABLE (\n  channel text,\n  total bigint,\n  breached bigint,\n  compliance_pct numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem a conformidade de SLA' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT coalesce(c.channel, 'unknown')::text AS channel, count(*)::bigint AS total, count(*) FILTER (WHERE c.sla_breached)::bigint AS breached, round(100.0 * (count(*) - count(*) FILTER (WHERE c.sla_breached)) / greatest(count(*), 1), 0) AS compliance_pct FROM public.conversations c WHERE c.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 7), 1)) AND c.sla_resolution_due_at IS NOT NULL AND c.sla_resolution_due_at < now() GROUP BY 1 ORDER BY 2 DESC, 1; END;",
+    "raises": [
+     "apenas administradores e supervisores veem a conformidade de SLA"
+    ],
+    "tables": [
+     "conversations"
+    ]
+   },
+   "get_contact_interaction_metrics": {
+    "args": "p_days integer DEFAULT 90",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_desde timestamptz := now() - make_interval(days => greatest(coalesce(p_days, 90), 1)); v_resultado jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'autenticacao obrigatoria' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'window_days', greatest(coalesce(p_days, 90), 1), 'total', (SELECT count(*) FROM public.contact_interactions WHERE created_at >= v_desde), 'distinct_contacts', (SELECT count(DISTINCT contact_id) FROM public.contact_interactions WHERE created_at >= v_desde), 'por_tipo', coalesce(( SELECT jsonb_object_agg(t.interaction_type, t.qtd) FROM ( SELECT coalesce(interaction_type, 'desconhecido') AS interaction_type, count(*) AS qtd FROM public.contact_in …",
+    "raises": [
+     "autenticacao obrigatoria"
+    ],
+    "tables": [
+     "contact_interactions",
+     "v_resultado"
+    ]
+   },
+   "get_optimistic_lock_stats": {
+    "args": "p_since timestamptz, p_table text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_resultado jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'autenticacao obrigatoria' USING ERRCODE = '42501'; END IF; WITH base AS ( SELECT c.table_name, c.user_id, c.attempted_at FROM public.optimistic_lock_conflicts c WHERE c.attempted_at >= p_since AND (p_table IS NULL OR p_table = '' OR p_table = 'all' OR c.table_name = p_table) ) SELECT jsonb_build_object( 'total', (SELECT count(*) FROM base), 'top_tables', coalesce(( SELECT jsonb_agg(jsonb_build_object('table_name', t.table_name, 'count', t.qtd) ORDER BY t.qtd DESC, t.table_name) FROM ( SELECT table_name, count(*) AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5 ) t ), '[]'::jsonb), 'top_users', coalesc …",
+    "raises": [
+     "autenticacao obrigatoria"
+    ],
+    "tables": [
+     "base",
+     "optimistic_lock_conflicts",
+     "v_resultado"
+    ]
+   },
+   "get_webhook_flush_daily": {
+    "args": "p_days integer DEFAULT 14",
+    "returns": "TABLE (\n  day text,\n  sent bigint,\n  failed bigint,\n  avg_age_ms numeric,\n  avg_duration_ms numeric,\n  runs bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem as metricas de flush' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT to_char((m.created_at AT TIME ZONE 'UTC')::date, 'YYYY-MM-DD') AS day, coalesce(sum(m.sent), 0)::bigint AS sent, coalesce(sum(m.failed), 0)::bigint AS failed, round(avg(m.oldest_age_ms), 0) AS avg_age_ms, round(avg(m.duration_ms), 0) AS avg_duration_ms, count(*)::bigint AS runs FROM public.webhook_flush_metrics m WHERE m.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 14), 1)) GROUP BY 1 ORDER BY 1; END;",
+    "raises": [
+     "apenas administradores e supervisores veem as metricas de flush"
+    ],
+    "tables": [
+     "webhook_flush_metrics"
+    ]
+   },
+   "agent_quality_ranking": {
+    "args": "p_since timestamptz",
+    "returns": "TABLE (\n  agent_name text,\n  total_calls bigint,\n  mos_avg numeric,\n  sla_pct numeric,\n  alerts_count bigint,\n  alerts_per_agent bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total_alertas bigint; v_agentes bigint; BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; SELECT count(*) INTO v_total_alertas FROM public.voip_quality_alerts a WHERE a.created_at >= p_since; RETURN QUERY WITH por_agente AS ( SELECT m.agent_name AS nome, count(*) AS chamadas, round(avg(m.mos_avg), 2) AS mos, round(100.0 * count(*) FILTER ( WHERE m.quality_label IN ('excellent', 'good') ) / count(*), 1) AS sla FROM public.call_quality_metrics m WHERE m.created_at >= p_since AND m.agent_name IS NOT NULL GROUP BY m.agent_name ) SELECT …",
+    "raises": [
+     "nao autorizado"
+    ],
+    "tables": [
+     "call_quality_metrics",
+     "por_agente",
+     "v_total_alertas",
+     "voip_quality_alerts"
+    ]
+   },
+   "security_alert_sources": {
+    "args": "p_since timestamptz",
+    "returns": "TABLE (source_type text, total bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT n.source_type, count(*) FROM public.notifications n WHERE n.category = 'security' AND n.created_at >= p_since AND n.source_type IS NOT NULL GROUP BY n.source_type ORDER BY n.source_type; END;",
+    "raises": [
+     "nao autorizado"
+    ],
+    "tables": [
+     "notifications"
+    ]
+   },
    "geo_settings_exige_lista": {
     "args": "",
     "returns": "trigger",
@@ -23341,6 +23542,37 @@
      "dialer_campaigns"
     ]
    },
+   "retencao_apagar_lote": {
+    "args": "p_tabela text, p_prazo_dias integer, p_lote integer default 5000",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_total integer := 0; v_lote integer; begin if p_tabela not in ('login_attempts','call_quality_metrics','voip_trunk_health_checks', 'rls_audit_logs','webhook_flush_metrics') then raise exception 'retencao_apagar_lote: tabela nao permitida %', p_tabela; end if; if p_prazo_dias < 1 then raise exception 'retencao_apagar_lote: prazo invalido %', p_prazo_dias; end if; loop execute format( 'delete from public.%I where ctid in (select ctid from public.%I where created_at < now() - make_interval(days => $1) limit $2)', p_tabela, p_tabela) using p_prazo_dias, p_lote; get diagnostics v_lote = row_count; v_total := v_total + v_lote; exit when v_lote < p_lote; end loop; insert into public.retenc …",
+    "raises": [
+     "retencao_apagar_lote: tabela nao permitida %",
+     "retencao_apagar_lote: prazo invalido %"
+    ],
+    "tables": [
+     "public",
+     "retencao_execucoes"
+    ]
+   },
+   "retencao_limpar_cron_detalhes": {
+    "args": "p_prazo_dias integer default 7",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_total integer := 0; v_lote integer; begin loop delete from cron.job_run_details where ctid in (select ctid from cron.job_run_details where end_time < now() - make_interval(days => p_prazo_dias) limit 5000); get diagnostics v_lote = row_count; v_total := v_total + v_lote; exit when v_lote < 5000; end loop; insert into public.retencao_execucoes (classe, apagadas) values ('cron.job_run_details', v_total); return v_total; end;",
+    "raises": [],
+    "tables": [
+     "cron",
+     "retencao_execucoes"
+    ]
+   },
    "ldap_bind_password_upsert": {
     "args": "p_valor text",
     "returns": "text",
@@ -23369,6 +23601,34 @@
     "tables": [
      "v_valor",
      "vault"
+    ]
+   },
+   "_chk248": {
+    "args": "cond boolean, txt text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin insert into _r values (coalesce(cond, false), txt); end",
+    "raises": [],
+    "tables": [
+     "_r"
+    ]
+   },
+   "call_patterns_by_contact_t": {
+    "args": "p_contact_ids uuid[], p_per_contact integer, p_timezone text",
+    "returns": "table (contact_id uuid, hour_bucket integer, day_bucket integer, attempts bigint, answered bigint,\n               last_attempt_at timestamptz, last_answered_at timestamptz, avg_answered_seconds numeric)",
+    "lang": "sql",
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "with ranked as ( select s.contact_id, s.started_at, s.duration_seconds, s.status, row_number() over (partition by s.contact_id order by s.started_at desc) as rn from _s s where s.contact_id = any (p_contact_ids) and s.started_at is not null ), windowed as ( select r.contact_id, r.started_at, r.duration_seconds, (r.duration_seconds > 5 and coalesce(r.status,'') <> 'failed') as is_answered, extract(hour from (r.started_at at time zone p_timezone))::int as hour_bucket, extract(dow from (r.started_at at time zone p_timezone))::int as day_bucket from ranked r where r.rn <= greatest(coalesce(p_per_contact,500),1) ) select w.contact_id, w.hour_bucket, w.day_bucket, count(*), count(*) filter (where …",
+    "raises": [],
+    "tables": [
+     "_s",
+     "ranked",
+     "windowed"
     ]
    },
    "graphql": {
@@ -26573,6 +26833,46 @@
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    },
    {
+    "name": "idx_call_sessions_created_at",
+    "table": "call_sessions",
+    "columns": "created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203210000_call_sessions_created_at_idx.sql"
+   },
+   {
+    "name": "idx_cqm_created_agent",
+    "table": "call_quality_metrics",
+    "columns": "created_at DESC, agent_name",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261204050000_indices_uso_real.sql"
+   },
+   {
+    "name": "idx_audit_logs_user_email_trgm",
+    "table": "audit_logs",
+    "columns": "user_email gin_trgm_ops",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261204060000_indices_trigram_buscas.sql"
+   },
+   {
+    "name": "idx_client_errors_route_trgm",
+    "table": "client_errors",
+    "columns": "route gin_trgm_ops",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261204060000_indices_trigram_buscas.sql"
+   },
+   {
+    "name": "idx_conversations_subject_trgm",
+    "table": "conversations",
+    "columns": "subject gin_trgm_ops",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261204060000_indices_trigram_buscas.sql"
+   },
+   {
     "name": "idx_contact_interactions_contact_id",
     "table": "contact_interactions",
     "columns": "contact_id",
@@ -26603,6 +26903,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql"
+   },
+   {
+    "name": "idx_cqm_created",
+    "table": "call_quality_metrics",
+    "columns": "created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/tests/etapa_242_indices_uso_real_test.sql"
+   },
+   {
+    "name": "idx_cqm_agent",
+    "table": "call_quality_metrics",
+    "columns": "agent_name",
+    "unique": false,
+    "where": "",
+    "src": "supabase/tests/etapa_242_indices_uso_real_test.sql"
    }
   ],
   "cron_jobs": [
@@ -26699,6 +27015,10 @@
    "unused_indexes": {
     "body": "SELECT schemaname, relname AS tablename, indexrelname AS indexname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS index_size FROM pg_stat_user_indexes WHERE idx_scan = 0 AND indexrelname NOT LIKE 'pk_%' AND indexrelname NOT LIKE '%_pkey' ORDER BY pg_relation_size(indexrelid) DESC",
     "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql"
+   },
+   "voip_trunk_senha_pendente": {
+    "body": "select t.id, t.name, t.vault_secret_name, t.sip_password_encrypted is not null as tem_formato_antigo from public.voip_trunks t where t.sip_password_encrypted is not null and (t.vault_secret_name is null or not exists (select 1 from vault.secrets s where s.name = t.vault_secret_name))",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
    }
   },
   "sources": [
@@ -26988,12 +27308,25 @@
    "supabase/migrations/20261129200000_agents_max_concurrent_calls.sql",
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
    "supabase/migrations/20261129240000_webhook_inbox.sql",
+   "supabase/migrations/20261203210000_call_sessions_created_at_idx.sql",
    "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
    "supabase/migrations/20261204011000_status_diario_publico.sql",
+   "supabase/migrations/20261204030000_contact_insights_metrics.sql",
+   "supabase/migrations/20261204050000_indices_uso_real.sql",
+   "supabase/migrations/20261204060000_indices_trigram_buscas.sql",
+   "supabase/migrations/20261204070000_fuso_melhor_horario.sql",
+   "supabase/migrations/20261204071000_rpc_padroes_chamada.sql",
+   "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+   "supabase/migrations/20261204140000_engagement_patterns_timezone.sql",
    "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
+   "supabase/migrations/20261204160000_drop_redundant_indexes.sql",
    "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
    "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql",
+   "supabase/migrations/20261204200000_call_sessions_status_check.sql",
    "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
+   "supabase/migrations/20261204220000_check_colunas_governadas.sql",
+   "supabase/migrations/20261204230000_check_colunas_tipo_restantes.sql",
+   "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
    "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql",
    "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
    "supabase/migrations/20261204270000_cadence_steps_step_type_check.sql",
@@ -27002,12 +27335,17 @@
    "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
    "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
    "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
+   "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
+   "supabase/migrations/20261204350000_policies_to_authenticated_lote5.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_scorecards_status_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
+   "supabase/tests/call_sessions_status_check_rls_test.sql",
    "supabase/tests/calling_hours_fail_closed_rls_test.sql",
+   "supabase/tests/check_colunas_governadas_rls_test.sql",
+   "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
    "supabase/tests/claim_next_dialer_contact_rls_test.sql",
    "supabase/tests/client_errors_rls_test.sql",
    "supabase/tests/contact_patterns_timezone_rls_test.sql",
@@ -27025,7 +27363,12 @@
    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
    "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+   "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+   "supabase/tests/etapa_239_contact_insights_test.sql",
    "supabase/tests/etapa_240_status_diario_publico_test.sql",
+   "supabase/tests/etapa_242_indices_uso_real_test.sql",
+   "supabase/tests/etapa_243_indices_trigram_test.sql",
+   "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
@@ -27051,6 +27394,7 @@
    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
    "supabase/tests/recurring_holidays_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
+   "supabase/tests/retencao_logs_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/role_source_of_truth_test.sql",
@@ -27221,6 +27565,7 @@
    "client_errors": "enabled",
    "cadence_step_runs": "enabled",
    "webhook_inbox": "enabled",
+   "retencao_execucoes": "enabled",
    "contact_interactions": "enabled"
   },
   "grants": [
@@ -28185,38 +28530,6 @@
     "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
    },
    {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "schema_migrations",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "migration_rollbacks",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "schema_migrations",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "migration_rollbacks",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
-   },
-   {
     "kind": "grant",
     "privs": "insert",
     "object": "optimistic_lock_conflicts",
@@ -28410,26 +28723,10 @@
    },
    {
     "kind": "revoke",
-    "privs": "all",
-    "object": "index_usage",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "unused_indexes",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "migration_status",
-    "objkind": "table",
-    "roles": "anon, authenticated",
+    "privs": "execute",
+    "object": "update_saved_filters_updated_at",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql"
    },
    {
@@ -28931,10 +29228,210 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "contact_insights_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204030000_contact_insights_metrics.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contact_insights_metrics",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204030000_contact_insights_metrics.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contact_insights_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204030000_contact_insights_metrics.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "call_patterns_by_contact",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204071000_rpc_padroes_chamada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "call_patterns_by_contact",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204071000_rpc_padroes_chamada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_agent_quality_ranking",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_agent_quality_ranking",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_sla_compliance",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_sla_compliance",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_contact_interaction_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_contact_interaction_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_optimistic_lock_stats",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_optimistic_lock_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_webhook_flush_daily",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_webhook_flush_daily",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "dialer_queue_espelha_campanha",
     "objkind": "function",
     "roles": "PUBLIC",
     "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "retencao_execucoes",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "retencao_execucoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "retencao_apagar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "retencao_limpar_cron_detalhes",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
    },
    {
     "kind": "revoke",
@@ -28967,6 +29464,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_senha_pendente",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "voip_trunk_senha_pendente",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_senha_pendente_total",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "voip_trunk_senha_pendente_total",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
    }
   ],
   "raises": [
@@ -29206,6 +29735,41 @@
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
    },
    {
+    "function": "get_agent_quality_ranking",
+    "msg": "apenas administradores e supervisores veem o ranking de qualidade",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "get_sla_compliance",
+    "msg": "apenas administradores e supervisores veem a conformidade de SLA",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "get_contact_interaction_metrics",
+    "msg": "autenticacao obrigatoria",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "get_optimistic_lock_stats",
+    "msg": "autenticacao obrigatoria",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "get_webhook_flush_daily",
+    "msg": "apenas administradores e supervisores veem as metricas de flush",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "agent_quality_ranking",
+    "msg": "nao autorizado",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "security_alert_sources",
+    "msg": "nao autorizado",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
     "function": "geo_settings_exige_lista",
     "msg": "Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo",
     "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
@@ -29216,9 +29780,24 @@
     "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
    },
    {
+    "function": "retencao_apagar_lote",
+    "msg": "retencao_apagar_lote: tabela nao permitida %",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
+    "function": "retencao_apagar_lote",
+    "msg": "retencao_apagar_lote: prazo invalido %",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
     "function": "ldap_bind_password_upsert",
     "msg": "ldap_bind_password_upsert: senha vazia",
     "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "function": "voip_trunks_sem_senha_legada",
+    "msg": "etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault)",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
    }
   ],
   "seed": [
@@ -29276,13 +29855,19 @@
    "column:agents.max_concurrent_calls": "Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface.",
    "table:webhook_inbox": "Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa.",
    "column:webhook_inbox.event_id": "Id do evento no provedor de origem. Junto com provider forma a chave de idempotencia.",
+   "column:contact_engagement_patterns.timezone": "Fuso em que best_hour/hourly_distribution foram calculados (etapa 116). Padroes antigos, calculados em UTC, ficam com o default e devem ser recalculados.",
    "column:agents.status": "Vocabulario unico (etapa 117): available = disponivel para receber chamada; busy = em chamada; away = em pausa; offline = fora. Fonte: src/lib/agentStatus.ts.",
    "column:compliance_settings.setting_value": "Etapa 123: min_interval_between_calls esta em SEGUNDOS (a tela converte para minutos).",
+   "column:call_sessions.status": "Ciclo da chamada: active|ringing|on_hold|completed|abandoned|missed|failed (etapa 147).",
    "column:dialer_queue.status": "pending = na fila (inclui retentativa agendada em next_attempt_at); dialing = reivindicado pelo RPC claim_next_dialer_contact; completed = desfecho gravado em result; skipped = bloqueado antes de discar (compliance/DNC, motivo em result); failed = erro definitivo. Etapa 148.",
    "column:dialer_queue.result": "Desfecho da ultima tentativa: answered|no_answer|busy|voicemail|wrong_number|callback, ou \"compliance: <motivo>\" quando o item foi pulado antes de discar (etapa 036). Texto livre de proposito.",
    "column:dialer_campaigns.status": "pending = criada sem iniciar; active = discando; paused = parada pelo operador; completed = encerrada. Etapa 148.",
-   "table:contact_interactions": "Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134.",
-   "column:contact_engagement_patterns.timezone": "Fuso em que best_hour/hourly_distribution foram calculados (etapa 116). Padroes antigos, calculados em UTC, ficam com o default e devem ser recalculados."
+   "column:compliance_rules.rule_type": "Tipo de regra: forbidden_term | forbidden_topic | required_disclaimer | required_phrase | required_topic.",
+   "column:dialer_campaigns.mode": "Modo de discagem: predictive | progressive.",
+   "column:badges.requirement_type": "Como o badge e conquistado: total_calls | avg_satisfaction | weekly_duration | daily_calls | weekly_rank.",
+   "column:objection_library.objection_type": "Tipo de objecao: price | timing | competitor | authority | need | trust (contrato da tabela).",
+   "table:retencao_execucoes": "Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario.",
+   "table:contact_interactions": "Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -29677,7 +30262,9 @@
     "invokes_transitive": [
      "charge"
     ],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "get_optimistic_lock_stats"
+    ],
     "deps_count": 12
    },
    {
@@ -30107,7 +30694,9 @@
      "voip-recommendations",
      "voip-sla-report"
     ],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "get_agent_quality_ranking"
+    ],
     "deps_count": 59
    },
    {
@@ -30456,7 +31045,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "",
@@ -31262,7 +31851,6 @@
      "queue_metrics_settings"
     ],
     "env": [
-     "QUEUE_METRICS_CRON_TOKEN",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -31287,7 +31875,6 @@
      "user_profiles"
     ],
     "env": [
-     "CLEANUP_CRON_TOKEN",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -31312,7 +31899,6 @@
      "user_profiles"
     ],
     "env": [
-     "RECORDINGS_CRON_TOKEN",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -31385,11 +31971,11 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_logs",
-     "call_sessions",
      "contact_engagement_patterns",
      "contacts"
     ],
     "env": [
+     "OPERATION_TIME_ZONE",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -31440,7 +32026,6 @@
      "user_profiles"
     ],
     "env": [
-     "DATA_LAKE_CRON_TOKEN",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -31567,7 +32152,6 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [],
     "env": [
-     "DIALER_CRON_TOKEN",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -31870,7 +32454,6 @@
      "user_profiles"
     ],
     "env": [
-     "COACHING_CRON_TOKEN",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -34692,8 +35275,8 @@
   },
   {
    "module": "scripts",
-   "files": 40,
-   "lines": 10725,
+   "files": 42,
+   "lines": 10961,
    "tables": [
     "a",
     "contacts",
@@ -34713,6 +35296,7 @@
    ],
    "exports": [
     "gerar.unit.mjs: AppRoutes, useContacts",
+    "verificar-schema.mjs: avaliar, migrationsForaDoManifesto, montarRelatorio",
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo, LEDGER_TOLERANCIA",
     "gerar-rotas.mjs: resolverImport, extrairImports, extrairChamadas, MAX_SALTOS_FEATURE, fechoDaTela, ARQUIVOS_DE_ROTA",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
@@ -34781,6 +35365,8 @@
     "scripts/ci/check-locale-format.mjs",
     "scripts/ci/check-migrations.mjs",
     "scripts/ci/check-verify-jwt.mjs",
+    "scripts/ci/verificar-schema.mjs",
+    "scripts/ci/__tests__/verificar-schema.test.mjs",
     "scripts/diagnostico/check-cfmlmc-db.mjs",
     "scripts/diagnostico/check-data.mjs",
     "scripts/diagnostico/check-rls.mjs",
@@ -34844,7 +35430,7 @@
   {
    "module": "src/components",
    "files": 396,
-   "lines": 46867,
+   "lines": 46856,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35105,7 +35691,7 @@
   {
    "module": "src/hooks",
    "files": 361,
-   "lines": 46361,
+   "lines": 46426,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -35401,7 +35987,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8438,
+   "lines": 8490,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -35429,8 +36015,8 @@
   },
   {
    "module": "src/lib",
-   "files": 173,
-   "lines": 20761,
+   "files": 175,
+   "lines": 20834,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -35455,6 +36041,7 @@
     "error-message.ts: mensagemDeErro",
     "error-tracking.ts: ErrorReport, setErrorSink, reportError, initErrorTracking, getErrorReports",
     "errorReporter.ts: CLIENT_ERROR_MESSAGE_MAX, CLIENT_ERROR_STACK_MAX, CLIENT_ERROR_ROUTE_MAX, CLIENT_ERROR_USER_AGENT_MAX, CLIENT_ERROR_CORRELATION_MAX, DEDUPE_WINDOW_MS",
+    "exportacao-paginada.ts: lerTodasAsPaginas",
     "favorite-sync-labels.ts: MASK_VISIBLE_DIGITS, maskPhone, describeFavorite",
     "geo-countries.ts: COUNTRIES",
     "geo.ts: GeoInfo, fetchGeoInfo",
@@ -35477,8 +36064,7 @@
     "safe-number.ts: SafeNumberRejectionReason, SafeNumberRejection, SafeNumberOptions, onSafeNumberRejection, getSafeNumberMetrics, resetSafeNumberMetrics",
     "schema.ts: zodFormErrors",
     "security-alerts-export.ts: ExportableAlert, exportAlertsToCsv, exportAlertsToPdf",
-    "security-alerts-presets.ts: AlertFilterPreset, loadPresets, addPreset, removePreset",
-    "security-alerts-webhook-history.ts: WebhookAttemptDetail, WebhookHistoryEntry, loadWebhookHistory, appendWebhookHistory, clearWebhookHistory, truncateResponseSnippet"
+    "security-alerts-presets.ts: AlertFilterPreset, loadPresets, addPreset, removePreset"
    ],
    "docs": [
     "agent-assist-utils.ts: Utilitários puros para Real-Time Agent Assist. Sem efeitos colaterais — fáceis de testar.",
@@ -35532,6 +36118,7 @@
     "src/lib/error-message.ts",
     "src/lib/error-tracking.ts",
     "src/lib/errorReporter.ts",
+    "src/lib/exportacao-paginada.ts",
     "src/lib/favorite-sync-labels.ts",
     "src/lib/geo-countries.ts",
     "src/lib/geo.ts",
@@ -35594,14 +36181,13 @@
     "src/lib/__tests__/dialer-tags-and-ringtone.test.ts",
     "src/lib/__tests__/dnc-reconcile.test.ts",
     "src/lib/__tests__/edge-cases-stress.test.ts",
-    "src/lib/__tests__/edgeError.test.ts",
-    "src/lib/__tests__/error-boundaries.test.tsx"
+    "src/lib/__tests__/edgeError.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 25035,
+   "lines": 25053,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -35632,8 +36218,7 @@
     "user_roles",
     "video_conferences",
     "virtual_fax",
-    "voicemail_messages",
-    "webhook_flush_metrics"
+    "voicemail_messages"
    ],
    "exports": [
     "AIAssistant.tsx: AIAssistant",
@@ -35838,7 +36423,7 @@
   {
    "module": "supabase/functions",
    "files": 239,
-   "lines": 26279,
+   "lines": 26256,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36069,8 +36654,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 300,
-   "lines": 21882,
+   "files": 315,
+   "lines": 23260,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36161,8 +36746,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 56,
-   "lines": 7310,
+   "files": 65,
+   "lines": 8579,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36174,7 +36759,10 @@
     "supabase/tests/cadence_tick_rls_test.sql",
     "supabase/tests/call_scorecards_status_rls_test.sql",
     "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
+    "supabase/tests/call_sessions_status_check_rls_test.sql",
     "supabase/tests/calling_hours_fail_closed_rls_test.sql",
+    "supabase/tests/check_colunas_governadas_rls_test.sql",
+    "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
     "supabase/tests/claim_next_dialer_contact_rls_test.sql",
     "supabase/tests/client_errors_rls_test.sql",
     "supabase/tests/contact_patterns_timezone_rls_test.sql",
@@ -36192,7 +36780,12 @@
     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+    "supabase/tests/etapa_239_contact_insights_test.sql",
     "supabase/tests/etapa_240_status_diario_publico_test.sql",
+    "supabase/tests/etapa_242_indices_uso_real_test.sql",
+    "supabase/tests/etapa_243_indices_trigram_test.sql",
+    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
@@ -36218,6 +36811,7 @@
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     "supabase/tests/recurring_holidays_rls_test.sql",
     "supabase/tests/redaction_log_rls_test.sql",
+    "supabase/tests/retencao_logs_rls_test.sql",
     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
     "supabase/tests/role_helpers_stable_rls_test.sql",
     "supabase/tests/role_source_of_truth_test.sql",
@@ -36656,7 +37250,6 @@
    "call_quality_metrics": {
     "select": [
      "src/components/executive/QualityTrunkDashboard.tsx",
-     "src/components/network/AgentQualityRanking.tsx",
      "src/hooks/useQualityMetrics.ts",
      "src/lib/voipRecommendationCoaching.ts",
      "src/pages/NetworkDiagnostics.tsx",
@@ -36762,7 +37355,6 @@
      "supabase/functions/check-goals/index.ts",
      "supabase/functions/check-queue-metrics/index.ts",
      "supabase/functions/compute-account-health/index.ts",
-     "supabase/functions/compute-best-time/index.ts",
      "supabase/functions/compute-deal-health/index.ts",
      "supabase/functions/detect-churn-risk/index.ts",
      "supabase/functions/forecast-call-volume/index.ts",
@@ -38215,7 +38807,6 @@
     ],
     "select": [
      "src/hooks/useWebhookHealthData.ts",
-     "src/pages/admin/SecurityAuditDashboard.tsx",
      "supabase/functions/health-check/index.ts"
     ]
    },
@@ -39067,9 +39658,7 @@
    "webhook_flush_metrics": [
     "created_at",
     "duration_ms",
-    "endpoint_hash",
     "failed",
-    "oldest_age_ms",
     "sent"
    ],
    "webhook_secrets": [
@@ -39124,21 +39713,12 @@
    "CLAUDE_MD_BASE": [
     "scripts/ci/check-claude-md-integrity.mjs"
    ],
-   "CLEANUP_CRON_TOKEN": [
-    "supabase/functions/cleanup-lock-conflicts/index.ts"
-   ],
-   "COACHING_CRON_TOKEN": [
-    "supabase/functions/generate-coaching-track/index.ts"
-   ],
    "CODE_SCAN_DIRS": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "CORS_EXTRA_ORIGINS": [
     "supabase/functions/_shared/__tests__/cors.test.ts",
     "supabase/functions/_shared/cors.ts"
-   ],
-   "DATA_LAKE_CRON_TOKEN": [
-    "supabase/functions/data-lake-flush/index.ts"
    ],
    "DB_HOST": [
     "scripts/diagnostico/check-cfmlmc-db.mjs",
@@ -39176,9 +39756,6 @@
    "DEV": [
     "src/hooks/useAgentRanking.ts",
     "src/pages/AgentRanking.tsx"
-   ],
-   "DIALER_CRON_TOKEN": [
-    "supabase/functions/dialer-pacing-tick/index.ts"
    ],
    "E2E_ADMIN_EMAIL": [
     "tests/e2e/helpers/adminSession.ts",
@@ -39266,7 +39843,8 @@
     "supabase/functions/whatsapp-rewrite/index.ts"
    ],
    "OPERATION_TIME_ZONE": [
-    "supabase/functions/_shared/fuso-operacao.ts"
+    "supabase/functions/_shared/fuso-operacao.ts",
+    "supabase/functions/compute-best-time/index.ts"
    ],
    "PGDUMP": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -39279,12 +39857,6 @@
    ],
    "PY2": [
     "scripts/ai-context/cenarios.mjs"
-   ],
-   "QUEUE_METRICS_CRON_TOKEN": [
-    "supabase/functions/check-queue-metrics/index.ts"
-   ],
-   "RECORDINGS_CRON_TOKEN": [
-    "supabase/functions/cleanup-recordings/index.ts"
    ],
    "REPO_ROOT": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -39429,6 +40001,9 @@
     "scripts/inventario/gerar-banco.mjs",
     "scripts/supabase_snapshot/snapshot.py"
    ],
+   "SUPABASE_SECRET_KEY": [
+    "scripts/ci/verificar-schema.mjs"
+   ],
    "SUPABASE_SERVICE_ROLE_KEY": [
     "scripts/diagnostico/check-data.mjs",
     "scripts/diagnostico/test-api-direct.mjs",
@@ -39515,6 +40090,7 @@
    ],
    "SUPABASE_URL": [
     "scripts/ai-context/cenarios.mjs",
+    "scripts/ci/verificar-schema.mjs",
     "scripts/diagnostico/check-data.mjs",
     "scripts/diagnostico/test-api-direct.mjs",
     "scripts/diagnostico/test-auth-flow.mjs",
@@ -39725,6 +40301,9 @@
    "calculate_predictive_pace": [
     "src/hooks/usePredictivePacing.ts"
    ],
+   "call_patterns_by_contact": [
+    "supabase/functions/compute-best-time/index.ts"
+   ],
    "check_all_tables_rls_status": [
     "src/components/dashboard/SystemIntegrityDashboard.tsx",
     "src/pages/ObservabilityDashboard.tsx",
@@ -39785,6 +40364,9 @@
    "get_agent_performance": [
     "src/pages/Reports.tsx"
    ],
+   "get_agent_quality_ranking": [
+    "src/components/network/AgentQualityRanking.tsx"
+   ],
    "get_agents_with_active_calls": [
     "src/hooks/useDashboardData.ts"
    ],
@@ -39803,6 +40385,9 @@
    "get_database_health_snapshot": [
     "src/pages/admin/DatabaseHealth.tsx"
    ],
+   "get_optimistic_lock_stats": [
+    "src/hooks/useOptimisticLockConflicts.ts"
+   ],
    "get_queue_stats": [
     "src/hooks/useDashboardData.ts"
    ],
@@ -39811,6 +40396,9 @@
    ],
    "get_user_role": [
     "supabase/functions/_shared/auth.ts"
+   ],
+   "get_webhook_flush_daily": [
+    "src/pages/admin/SecurityAuditDashboard.tsx"
    ],
    "ghost_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -40429,8 +41017,7 @@
     "cadence_enrollments",
     "cadence_step_runs",
     "crm_field_suggestions",
-    "consent_records",
-    "contact_engagement_patterns"
+    "consent_records"
    ],
    "dialer_campaigns": [
     "dialer_queue"
@@ -40544,6 +41131,9 @@
    "tx"
   ],
   "tables_only_in_schema": [
+   "_c",
+   "_r",
+   "_s",
    "cadence_step_runs",
    "call_records",
    "deal_revenue_snapshots",
@@ -40559,6 +41149,7 @@
    "password_reset_tokens",
    "queue_items",
    "queue_skill_requirements",
+   "retencao_execucoes",
    "schema_migrations",
    "unused_indexes",
    "webhook_inbox"
@@ -42054,6 +42645,10 @@
    {
     "file": "scripts/ai-context/cenarios.mjs",
     "msg": "${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)}"
+   },
+   {
+    "file": "scripts/ci/verificar-schema.mjs",
+    "msg": "exec_sql falhou em ${m.arquivo} (${o.nome}): ${resposta.status} ${await resposta.text()}"
    },
    {
     "file": "scripts/diagnostico/check-cfmlmc-db.mjs",
@@ -44476,10 +45071,6 @@
     "text": "antigo não existe mais no servidor. Este limite dá uma segunda chance (rede"
    },
    {
-    "file": "src/components/network/AgentQualityRanking.tsx",
-    "text": "Total alerts (não distribuímos por agente — apenas total para contexto)"
-   },
-   {
     "file": "src/components/network/VoipRecommendationsPanel.tsx",
     "text": "Lógica de auto-apply: apenas critical + function (categoria infra implícita)"
    },
@@ -44708,6 +45299,10 @@
     "text": "validação (para UI inline)"
    },
    {
+    "file": "src/hooks/useWebhookHealthData.ts",
+    "text": "Etapa 238: o `.limit(10000)` era um teto que o PostgREST corta em silencio"
+   },
+   {
     "file": "src/hooks/useWebhookSecrets.ts",
     "text": "* Mostra apenas o final do segredo; o valor completo só sai na ação de revelar/copiar. */"
    },
@@ -44794,6 +45389,14 @@
    {
     "file": "src/lib/errorReporter.ts",
     "text": "* `true` quando o relato deve ser gravado (fora da janela de dedupe e do teto). */"
+   },
+   {
+    "file": "src/lib/exportacao-paginada.ts",
+    "text": "num `.limit(5000)` unico (etapa 238)."
+   },
+   {
+    "file": "src/lib/exportacao-paginada.ts",
+    "text": "um `limit(5000)` nao devolve 5000 linhas, devolve 1000 e mente ao usuario"
    },
    {
     "file": "src/lib/favorite-sync-labels.ts",
@@ -44992,6 +45595,10 @@
     "text": "').order('created_at', { ascending: false }).limit(200),"
    },
    {
+    "file": "src/pages/roles/RoleAuditTrail.tsx",
+    "text": "Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de"
+   },
+   {
     "file": "supabase/functions/_shared/allowed-hosts.ts",
     "text": "* Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração"
    },
@@ -45146,6 +45753,10 @@
    {
     "file": "supabase/functions/compute-account-health/index.ts",
     "text": "entao a anon key publica nao pode ser suficiente para invoca-las."
+   },
+   {
+    "file": "supabase/functions/compute-best-time/index.ts",
+    "text": "Histórico considerado por contato, igual ao `.limit(500)` que existia por contato."
    },
    {
     "file": "supabase/functions/database-cleanup/index.ts",
@@ -45350,6 +45961,18 @@
    {
     "file": "supabase/functions/whatsapp-inbound/schema_test.ts",
     "text": "Required but empty"
+   },
+   {
+    "file": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "text": "')` em `contact_interactions` sem limite"
+   },
+   {
+    "file": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "text": ") AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5"
+   },
+   {
+    "file": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "text": ") AS qtd FROM base WHERE user_id IS NOT NULL GROUP BY user_id ORDER BY 2 DESC, 1 LIMIT 5"
    }
   ],
   "db_constraints": [
@@ -45660,38 +46283,13 @@
    },
    {
     "table": "call_sessions",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "call_sessions",
-    "column": "agent_id",
-    "rule": "FK → agents.id"
-   },
-   {
-    "table": "call_sessions",
-    "column": "trunk_id",
-    "rule": "FK → voip_trunks.id"
-   },
-   {
-    "table": "call_sessions",
-    "column": "direction",
-    "rule": "CHECK direction IN ('inbound', 'outbound')"
-   },
-   {
-    "table": "call_sessions",
-    "column": "started_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "call_sessions",
-    "column": "duration_seconds",
-    "rule": "default 0"
-   },
-   {
-    "table": "call_sessions",
     "column": "created_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
+   },
+   {
+    "table": "call_sessions",
+    "column": "id",
+    "rule": "obrigatório"
    },
    {
     "table": "call_transcriptions",
@@ -46675,28 +47273,18 @@
    },
    {
     "table": "audit_logs",
-    "column": "user_id",
-    "rule": "FK → users.id ON DELETE SET NULL"
-   },
-   {
-    "table": "audit_logs",
-    "column": "action",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "audit_logs",
     "column": "resource_type",
     "rule": "obrigatório"
    },
    {
     "table": "audit_logs",
-    "column": "details",
-    "rule": "default '{}'::jsonb"
+    "column": "created_at",
+    "rule": "default now()"
    },
    {
     "table": "audit_logs",
-    "column": "created_at",
-    "rule": "default now()"
+    "column": "action",
+    "rule": "obrigatório"
    },
    {
     "table": "security_alerts",
@@ -49720,63 +50308,28 @@
    },
    {
     "table": "conversations",
-    "column": "channel",
-    "rule": "obrigatório; CHECK channel IN ('voice', 'whatsapp', 'email', 'chat', 'sms')"
-   },
-   {
-    "table": "conversations",
-    "column": "status",
-    "rule": "default 'open'; CHECK status IN ('open', 'pending', 'resolved', 'closed', 'snoozed')"
-   },
-   {
-    "table": "conversations",
-    "column": "priority",
-    "rule": "default 'normal'; CHECK priority IN ('low', 'normal', 'high', 'urgent')"
-   },
-   {
-    "table": "conversations",
-    "column": "contact_id",
-    "rule": "FK → contacts.id ON DELETE SET NULL"
-   },
-   {
-    "table": "conversations",
-    "column": "account_id",
-    "rule": "FK → accounts.id ON DELETE SET NULL"
-   },
-   {
-    "table": "conversations",
-    "column": "external_metadata",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "conversations",
-    "column": "tags",
-    "rule": "default ARRAY[]::TEXT[]"
-   },
-   {
-    "table": "conversations",
     "column": "last_message_at",
     "rule": "default now()"
    },
    {
     "table": "conversations",
-    "column": "sla_breached",
-    "rule": "default false"
-   },
-   {
-    "table": "conversations",
-    "column": "unread_count",
-    "rule": "default 0"
-   },
-   {
-    "table": "conversations",
     "column": "created_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
+   },
+   {
+    "table": "conversations",
+    "column": "priority",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "conversations",
+    "column": "status",
+    "rule": "obrigatório"
    },
    {
     "table": "conversations",
     "column": "updated_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
    },
    {
     "table": "conversation_messages",
@@ -50660,73 +51213,33 @@
    },
    {
     "table": "contact_engagement_patterns",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
+    "column": "computed_at",
+    "rule": "obrigatório"
    },
    {
     "table": "contact_engagement_patterns",
     "column": "contact_id",
-    "rule": "obrigatório; único; FK → contacts.id ON DELETE CASCADE"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "best_hour",
-    "rule": "CHECK best_hour >= 0 AND best_hour <= 23"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "best_day_of_week",
-    "rule": "CHECK best_day_of_week >= 0 AND best_day_of_week <= 6"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "answer_rate",
-    "rule": "default 0"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "total_attempts",
-    "rule": "default 0"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "total_answered",
-    "rule": "default 0"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "avg_call_duration_seconds",
-    "rule": "default 0"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "hourly_distribution",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "daily_distribution",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "computed_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
    },
    {
     "table": "contact_engagement_patterns",
     "column": "created_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contact_engagement_patterns",
+    "column": "total_answered",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contact_engagement_patterns",
+    "column": "total_attempts",
+    "rule": "obrigatório"
    },
    {
     "table": "contact_engagement_patterns",
     "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "contact_engagement_patterns",
-    "column": "timezone",
-    "rule": "default 'America/Sao_Paulo'"
+    "rule": "obrigatório"
    },
    {
     "table": "call_translations",
@@ -50961,11 +51474,6 @@
    {
     "table": "voip_trunks",
     "column": "sip_username",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "voip_trunks",
-    "column": "sip_password_encrypted",
     "rule": "obrigatório"
    },
    {
@@ -52230,63 +52738,23 @@
    },
    {
     "table": "client_errors",
-    "column": "occurred_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "client_errors",
-    "column": "user_id",
-    "rule": "FK → users.id ON DELETE SET NULL"
-   },
-   {
-    "table": "client_errors",
     "column": "route",
     "rule": "obrigatório"
    },
    {
     "table": "client_errors",
+    "column": "occurred_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "client_errors",
     "column": "error_type",
-    "rule": "default 'error'"
+    "rule": "obrigatório"
    },
    {
     "table": "client_errors",
     "column": "message",
     "rule": "obrigatório"
-   },
-   {
-    "table": "client_errors",
-    "column": "resolved_by",
-    "rule": "FK → users.id ON DELETE SET NULL"
-   },
-   {
-    "table": "client_errors",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT client_errors_route_len CHECK (char_length(route) <= 500)"
-   },
-   {
-    "table": "client_errors",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT client_errors_message_len CHECK (char_length(message) BETWEEN 1 AND 1000)"
-   },
-   {
-    "table": "client_errors",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT client_errors_stack_len CHECK (stack IS NULL OR char_length(stack) <= 4000)"
-   },
-   {
-    "table": "client_errors",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT client_errors_user_agent_len CHECK (user_agent IS NULL OR char_length(user_agent) <= 500)"
-   },
-   {
-    "table": "client_errors",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT client_errors_correlation_len CHECK (correlation_id IS NULL OR char_length(correlation_id) <= 100)"
-   },
-   {
-    "table": "client_errors",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT client_errors_type_chk CHECK (error_type IN ('error', 'unhandled-rejection', 'react-component', 'network-error'))"
    },
    {
     "table": "cadence_step_runs",
@@ -52387,6 +52855,36 @@
     "table": "webhook_inbox",
     "column": "(tabela)",
     "rule": "CONSTRAINT webhook_inbox_provider_event_unique UNIQUE (provider, event_id)"
+   },
+   {
+    "table": "retencao_execucoes",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "retencao_execucoes",
+    "column": "classe",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "retencao_execucoes",
+    "column": "apagadas",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "retencao_execucoes",
+    "column": "executado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "_c",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "_s",
+    "column": "contact_id",
+    "rule": "FK → _c.id"
    },
    {
     "table": "index_usage",
@@ -52656,6 +53154,11 @@
     "value": "400"
    },
    {
+    "file": "src/hooks/useOptimisticLockConflicts.ts",
+    "name": "RECENT_CONFLICTS_LIMIT",
+    "value": "50"
+   },
+   {
     "file": "src/hooks/useQualityMetrics.ts",
     "name": "COLUNAS_TRONCO",
     "value": "'id, trunk_id, duration_seconds, was_failover, created_at'"
@@ -52706,6 +53209,16 @@
     "value": "50"
    },
    {
+    "file": "src/hooks/useSecurityAlertNotifications.ts",
+    "name": "ALERT_SOURCES_PAGE",
+    "value": "1000"
+   },
+   {
+    "file": "src/hooks/useSecurityAlertNotifications.ts",
+    "name": "ALERT_SOURCES_MAX_ROWS",
+    "value": "20000"
+   },
+   {
     "file": "src/hooks/useSessionManager.ts",
     "name": "SESSION_DURATION_HOURS",
     "value": "24"
@@ -52724,6 +53237,16 @@
     "file": "src/hooks/useVoipQualityMonitor.ts",
     "name": "COLLECT_INTERVAL_MS",
     "value": "2000"
+   },
+   {
+    "file": "src/hooks/useWebhookHealthData.ts",
+    "name": "WEBHOOK_METRICS_PAGE_SIZE",
+    "value": "1000"
+   },
+   {
+    "file": "src/hooks/useWebhookHealthData.ts",
+    "name": "WEBHOOK_METRICS_MAX_ROWS",
+    "value": "20000"
    },
    {
     "file": "src/lib/agentStatus.ts",
@@ -52804,6 +53327,11 @@
     "file": "src/lib/errorReporter.ts",
     "name": "RATE_MAX_PER_WINDOW",
     "value": "10"
+   },
+   {
+    "file": "src/lib/exportacao-paginada.ts",
+    "name": "TAMANHO_PAGINA",
+    "value": "1000"
    },
    {
     "file": "src/lib/favorite-sync-labels.ts",
@@ -53184,6 +53712,11 @@
     "file": "supabase/functions/cleanup-recordings/index.ts",
     "name": "BATCH",
     "value": "100"
+   },
+   {
+    "file": "supabase/functions/compute-best-time/index.ts",
+    "name": "SESSIONS_PER_CONTACT",
+    "value": "500"
    },
    {
     "file": "supabase/functions/data-lake-flush/index.ts",
@@ -57668,12 +58201,6 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/compute-best-time/index.ts",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
     "file": "supabase/functions/data-lake-flush/index.ts",
     "field": "status",
     "value": "ok",
@@ -59434,10 +59961,6 @@
     "line": "sinceIso: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),"
    },
    {
-    "file": "src/pages/admin/SecurityAuditDashboard.tsx",
-    "line": "const sinceIso = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();"
-   },
-   {
     "file": "supabase/functions/_shared/digest.ts",
     "line": "return new Date(agora - horas * 60 * 60 * 1000).toISOString();"
    },
@@ -59821,6 +60344,30 @@
    }
   ],
   "tests": [
+   {
+    "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "name": "objeto existe -> presente"
+   },
+   {
+    "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "name": "constraint so vale se a definicao contem os valores exigidos"
+   },
+   {
+    "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "name": "migration com objeto ausente vira veredito ausente e lista o objeto"
+   },
+   {
+    "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "name": "migration sem objeto conferivel nao conta como falha"
+   },
+   {
+    "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "name": "migration do repo sem entrada no manifesto e acusada"
+   },
+   {
+    "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "name": "o manifesto cobre as 10 migrations recentes que a medicao listou"
+   },
    {
     "file": "scripts/inventario/__tests__/gerar-rotas.test.mjs",
     "name": "import nomeado simples e com apelido viram entrada no mapa"
@@ -64191,11 +64738,15 @@
    },
    {
     "file": "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
-    "name": "applies table filter via eq"
+    "name": "applies table filter via eq and to the RPC"
    },
    {
     "file": "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
     "name": "does not filter when tableFilter is "
+   },
+   {
+    "file": "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
+    "name": "surfaces RPC error"
    },
    {
     "file": "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
@@ -68228,6 +68779,22 @@
    {
     "file": "src/lib/__tests__/export-audit-notifications.test.ts",
     "name": "logger handles export with no resourceId"
+   },
+   {
+    "file": "src/lib/__tests__/exportacao-paginada.test.ts",
+    "name": "lerTodasAsPaginas"
+   },
+   {
+    "file": "src/lib/__tests__/exportacao-paginada.test.ts",
+    "name": "percorre todas as paginas e nao perde a ultima linha parcial"
+   },
+   {
+    "file": "src/lib/__tests__/exportacao-paginada.test.ts",
+    "name": "para na primeira pagina quando ela vem incompleta"
+   },
+   {
+    "file": "src/lib/__tests__/exportacao-paginada.test.ts",
+    "name": "propaga o erro do banco em vez de exportar pela metade"
    },
    {
     "file": "src/lib/__tests__/favorite-sync-labels.test.ts",
@@ -74515,6 +75082,14 @@
    {
     "file": "supabase/migrations/20261123120000_user_preferences.sql",
     "call": "notify_voicemail"
+   },
+   {
+    "file": "supabase/migrations/20261204220000_check_colunas_governadas.sql",
+    "call": "notify_ops_volume_drop"
+   },
+   {
+    "file": "supabase/migrations/20261204220000_check_colunas_governadas.sql",
+    "call": "notify_supervisor_quality_drift"
    }
   ],
   "db_policies": [
@@ -79949,6 +80524,16 @@
     "src": "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql"
    },
    {
+    "name": "Admin le execucoes de retencao",
+    "table": "retencao_execucoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "exists (select 1 from public.user_roles where user_id = auth.uid() and role = 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
     "name": "Admins can manage contact_interactions",
     "table": "contact_interactions",
     "cmd": "ALL",
@@ -79999,28 +80584,10 @@
     "src": "supabase/migrations/20241231000000_saved_filters.sql"
    },
    {
-    "name": "users_update_timestamp",
-    "when": "BEFORE UPDATE",
-    "table": "users",
-    "function": "update_timestamp",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20250103000000_triggers.sql"
-   },
-   {
     "name": "contacts_update_timestamp",
     "when": "BEFORE UPDATE",
     "table": "contacts",
     "function": "update_timestamp",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20250103000000_triggers.sql"
-   },
-   {
-    "name": "users_email_validation",
-    "when": "BEFORE INSERT OR UPDATE",
-    "table": "users",
-    "function": "validate_email",
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20250103000000_triggers.sql"
@@ -81057,9 +81624,9 @@
     "args": "",
     "returns": "TRIGGER",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20241231000000_saved_filters.sql",
+    "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
     "security_definer": false,
-    "search_path": false,
+    "search_path": true,
     "body": "BEGIN NEW.updated_at = NOW(); RETURN NEW; END;",
     "raises": [],
     "tables": []
@@ -81960,10 +82527,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_user_id UUID; v_resource_type TEXT; BEGIN v_user_id := auth.uid(); v_resource_type := CASE TG_TABLE_NAME WHEN 'user_profiles' THEN 'user_profiles' WHEN 'voip_trunks' THEN 'voip_trunks' WHEN 'call_recordings' THEN 'call_recordings' WHEN 'agents' THEN 'agent' WHEN 'contacts' THEN 'contacts' WHEN 'conversations' THEN 'call_session' WHEN 'call_sessions' THEN 'call_session' WHEN 'call_analyses' THEN 'call_analysis' WHEN 'call_transcriptions' THEN 'call_transcription' ELSE 'system' END; INSERT INTO public.audit_logs ( user_id, action, resource_type, resource_id, details, ip_address ) VALUES ( v_user_id, TG_OP || '_SENSITIVE', v_resource_type, CASE WHEN TG_OP = 'DELETE' THEN OLD.id::text …",
+    "body": "declare v_user_id uuid; begin v_user_id := auth.uid(); begin insert into public.audit_logs ( user_id, action, resource_type, resource_id, details, ip_address ) values ( v_user_id, tg_op || '_SENSITIVE', tg_table_name, case when tg_op = 'DELETE' then old.id::text else new.id::text end, jsonb_build_object( 'operation', tg_op, 'table', tg_table_name, 'old_data', case when tg_op in ('DELETE', 'UPDATE') then to_jsonb(old) else null end, 'new_data', case when tg_op in ('INSERT', 'UPDATE') then to_jsonb(new) else null end, 'context', 'Database Trigger' ), inet_client_addr()::text ); exception when others then raise warning 'log_critical_rls_event: auditoria de %.% falhou (%): %', tg_table_schema, t …",
     "raises": [],
     "tables": [
      "audit_logs"
@@ -82776,6 +83343,147 @@
      "webhook_flush_metrics"
     ]
    },
+   "contact_insights_metrics": {
+    "args": "p_days integer DEFAULT 90",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204030000_contact_insights_metrics.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH janela AS ( SELECT least(greatest(coalesce(p_days, 90), 1), 730) AS dias ), base AS ( SELECT i.created_at, i.contact_id, i.interaction_type FROM public.contact_interactions i, janela j WHERE i.created_at >= (now() - make_interval(days => j.dias)) ) SELECT jsonb_build_object( 'total_interactions', (SELECT count(*) FROM base), 'distinct_contacts', (SELECT count(DISTINCT contact_id) FROM base), 'window_days', (SELECT dias FROM janela), 'trend', coalesce(( SELECT jsonb_agg(jsonb_build_object('date', dia, 'count', qtd) ORDER BY dia) FROM ( SELECT (created_at AT TIME ZONE 'UTC')::date AS dia, count(*) AS qtd FROM base GROUP BY 1 ) t ), '[]'::jsonb), 'by_type', coalesce(( SELECT jsonb_object_a …",
+    "raises": [],
+    "tables": [
+     "base",
+     "contact_interactions",
+     "janela"
+    ]
+   },
+   "call_patterns_by_contact": {
+    "args": "p_contact_ids uuid[], p_per_contact integer DEFAULT 500, p_timezone text DEFAULT 'America/Sao_Paulo'",
+    "returns": "TABLE (\n  contact_id uuid,\n  hour_bucket integer,\n  day_bucket integer,\n  attempts bigint,\n  answered bigint,\n  last_attempt_at timestamptz,\n  last_answered_at timestamptz,\n  avg_answered_seconds numeric\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204071000_rpc_padroes_chamada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH ranked AS ( SELECT s.contact_id, s.started_at, s.duration_seconds, s.status, row_number() OVER (PARTITION BY s.contact_id ORDER BY s.started_at DESC) AS rn FROM public.call_sessions s WHERE s.contact_id = ANY (p_contact_ids) AND s.started_at IS NOT NULL ), windowed AS ( SELECT r.contact_id, r.started_at, r.duration_seconds, (r.duration_seconds > 5 AND coalesce(r.status, '') <> 'failed') AS is_answered, extract(hour FROM (r.started_at AT TIME ZONE p_timezone))::integer AS hour_bucket, extract(dow FROM (r.started_at AT TIME ZONE p_timezone))::integer AS day_bucket FROM ranked r WHERE r.rn <= greatest(coalesce(p_per_contact, 500), 1) ) SELECT w.contact_id, w.hour_bucket, w.day_bucket, coun …",
+    "raises": [],
+    "tables": [
+     "call_sessions",
+     "ranked",
+     "windowed"
+    ]
+   },
+   "get_agent_quality_ranking": {
+    "args": "p_hours integer DEFAULT 24",
+    "returns": "TABLE (\n  agent_name text,\n  total_calls bigint,\n  mos_avg numeric,\n  sla_pct numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem o ranking de qualidade' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT q.agent_name::text, count(*)::bigint AS total_calls, round(avg(coalesce(q.mos_avg, 0)), 2) AS mos_avg, round( 100.0 * count(*) FILTER (WHERE q.quality_label IN ('excellent', 'good')) / greatest(count(*), 1), 1 ) AS sla_pct FROM public.call_quality_metrics q WHERE q.created_at >= now() - make_interval(hours => greatest(coalesce(p_hours, 24), 1)) AND q.agent_name IS NOT NULL GROUP BY q.agent_name ORDER BY 3 DESC NULLS LAST, 1; END;",
+    "raises": [
+     "apenas administradores e supervisores veem o ranking de qualidade"
+    ],
+    "tables": [
+     "call_quality_metrics"
+    ]
+   },
+   "get_sla_compliance": {
+    "args": "p_days integer DEFAULT 7",
+    "returns": "TABLE (\n  channel text,\n  total bigint,\n  breached bigint,\n  compliance_pct numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem a conformidade de SLA' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT coalesce(c.channel, 'unknown')::text AS channel, count(*)::bigint AS total, count(*) FILTER (WHERE c.sla_breached)::bigint AS breached, round(100.0 * (count(*) - count(*) FILTER (WHERE c.sla_breached)) / greatest(count(*), 1), 0) AS compliance_pct FROM public.conversations c WHERE c.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 7), 1)) AND c.sla_resolution_due_at IS NOT NULL AND c.sla_resolution_due_at < now() GROUP BY 1 ORDER BY 2 DESC, 1; END;",
+    "raises": [
+     "apenas administradores e supervisores veem a conformidade de SLA"
+    ],
+    "tables": [
+     "conversations"
+    ]
+   },
+   "get_contact_interaction_metrics": {
+    "args": "p_days integer DEFAULT 90",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_desde timestamptz := now() - make_interval(days => greatest(coalesce(p_days, 90), 1)); v_resultado jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'autenticacao obrigatoria' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'window_days', greatest(coalesce(p_days, 90), 1), 'total', (SELECT count(*) FROM public.contact_interactions WHERE created_at >= v_desde), 'distinct_contacts', (SELECT count(DISTINCT contact_id) FROM public.contact_interactions WHERE created_at >= v_desde), 'por_tipo', coalesce(( SELECT jsonb_object_agg(t.interaction_type, t.qtd) FROM ( SELECT coalesce(interaction_type, 'desconhecido') AS interaction_type, count(*) AS qtd FROM public.contact_in …",
+    "raises": [
+     "autenticacao obrigatoria"
+    ],
+    "tables": [
+     "contact_interactions",
+     "v_resultado"
+    ]
+   },
+   "get_optimistic_lock_stats": {
+    "args": "p_since timestamptz, p_table text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_resultado jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'autenticacao obrigatoria' USING ERRCODE = '42501'; END IF; WITH base AS ( SELECT c.table_name, c.user_id, c.attempted_at FROM public.optimistic_lock_conflicts c WHERE c.attempted_at >= p_since AND (p_table IS NULL OR p_table = '' OR p_table = 'all' OR c.table_name = p_table) ) SELECT jsonb_build_object( 'total', (SELECT count(*) FROM base), 'top_tables', coalesce(( SELECT jsonb_agg(jsonb_build_object('table_name', t.table_name, 'count', t.qtd) ORDER BY t.qtd DESC, t.table_name) FROM ( SELECT table_name, count(*) AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5 ) t ), '[]'::jsonb), 'top_users', coalesc …",
+    "raises": [
+     "autenticacao obrigatoria"
+    ],
+    "tables": [
+     "base",
+     "optimistic_lock_conflicts",
+     "v_resultado"
+    ]
+   },
+   "get_webhook_flush_daily": {
+    "args": "p_days integer DEFAULT 14",
+    "returns": "TABLE (\n  day text,\n  sent bigint,\n  failed bigint,\n  avg_age_ms numeric,\n  avg_duration_ms numeric,\n  runs bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem as metricas de flush' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT to_char((m.created_at AT TIME ZONE 'UTC')::date, 'YYYY-MM-DD') AS day, coalesce(sum(m.sent), 0)::bigint AS sent, coalesce(sum(m.failed), 0)::bigint AS failed, round(avg(m.oldest_age_ms), 0) AS avg_age_ms, round(avg(m.duration_ms), 0) AS avg_duration_ms, count(*)::bigint AS runs FROM public.webhook_flush_metrics m WHERE m.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 14), 1)) GROUP BY 1 ORDER BY 1; END;",
+    "raises": [
+     "apenas administradores e supervisores veem as metricas de flush"
+    ],
+    "tables": [
+     "webhook_flush_metrics"
+    ]
+   },
+   "agent_quality_ranking": {
+    "args": "p_since timestamptz",
+    "returns": "TABLE (\n  agent_name text,\n  total_calls bigint,\n  mos_avg numeric,\n  sla_pct numeric,\n  alerts_count bigint,\n  alerts_per_agent bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total_alertas bigint; v_agentes bigint; BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; SELECT count(*) INTO v_total_alertas FROM public.voip_quality_alerts a WHERE a.created_at >= p_since; RETURN QUERY WITH por_agente AS ( SELECT m.agent_name AS nome, count(*) AS chamadas, round(avg(m.mos_avg), 2) AS mos, round(100.0 * count(*) FILTER ( WHERE m.quality_label IN ('excellent', 'good') ) / count(*), 1) AS sla FROM public.call_quality_metrics m WHERE m.created_at >= p_since AND m.agent_name IS NOT NULL GROUP BY m.agent_name ) SELECT …",
+    "raises": [
+     "nao autorizado"
+    ],
+    "tables": [
+     "call_quality_metrics",
+     "por_agente",
+     "v_total_alertas",
+     "voip_quality_alerts"
+    ]
+   },
+   "security_alert_sources": {
+    "args": "p_since timestamptz",
+    "returns": "TABLE (source_type text, total bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT n.source_type, count(*) FROM public.notifications n WHERE n.category = 'security' AND n.created_at >= p_since AND n.source_type IS NOT NULL GROUP BY n.source_type ORDER BY n.source_type; END;",
+    "raises": [
+     "nao autorizado"
+    ],
+    "tables": [
+     "notifications"
+    ]
+   },
    "geo_settings_exige_lista": {
     "args": "",
     "returns": "trigger",
@@ -82821,6 +83529,37 @@
      "dialer_campaigns"
     ]
    },
+   "retencao_apagar_lote": {
+    "args": "p_tabela text, p_prazo_dias integer, p_lote integer default 5000",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_total integer := 0; v_lote integer; begin if p_tabela not in ('login_attempts','call_quality_metrics','voip_trunk_health_checks', 'rls_audit_logs','webhook_flush_metrics') then raise exception 'retencao_apagar_lote: tabela nao permitida %', p_tabela; end if; if p_prazo_dias < 1 then raise exception 'retencao_apagar_lote: prazo invalido %', p_prazo_dias; end if; loop execute format( 'delete from public.%I where ctid in (select ctid from public.%I where created_at < now() - make_interval(days => $1) limit $2)', p_tabela, p_tabela) using p_prazo_dias, p_lote; get diagnostics v_lote = row_count; v_total := v_total + v_lote; exit when v_lote < p_lote; end loop; insert into public.retenc …",
+    "raises": [
+     "retencao_apagar_lote: tabela nao permitida %",
+     "retencao_apagar_lote: prazo invalido %"
+    ],
+    "tables": [
+     "public",
+     "retencao_execucoes"
+    ]
+   },
+   "retencao_limpar_cron_detalhes": {
+    "args": "p_prazo_dias integer default 7",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_total integer := 0; v_lote integer; begin loop delete from cron.job_run_details where ctid in (select ctid from cron.job_run_details where end_time < now() - make_interval(days => p_prazo_dias) limit 5000); get diagnostics v_lote = row_count; v_total := v_total + v_lote; exit when v_lote < 5000; end loop; insert into public.retencao_execucoes (classe, apagadas) values ('cron.job_run_details', v_total); return v_total; end;",
+    "raises": [],
+    "tables": [
+     "cron",
+     "retencao_execucoes"
+    ]
+   },
    "ldap_bind_password_upsert": {
     "args": "p_valor text",
     "returns": "text",
@@ -82849,6 +83588,34 @@
     "tables": [
      "v_valor",
      "vault"
+    ]
+   },
+   "_chk248": {
+    "args": "cond boolean, txt text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin insert into _r values (coalesce(cond, false), txt); end",
+    "raises": [],
+    "tables": [
+     "_r"
+    ]
+   },
+   "call_patterns_by_contact_t": {
+    "args": "p_contact_ids uuid[], p_per_contact integer, p_timezone text",
+    "returns": "table (contact_id uuid, hour_bucket integer, day_bucket integer, attempts bigint, answered bigint,\n               last_attempt_at timestamptz, last_answered_at timestamptz, avg_answered_seconds numeric)",
+    "lang": "sql",
+    "src": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "with ranked as ( select s.contact_id, s.started_at, s.duration_seconds, s.status, row_number() over (partition by s.contact_id order by s.started_at desc) as rn from _s s where s.contact_id = any (p_contact_ids) and s.started_at is not null ), windowed as ( select r.contact_id, r.started_at, r.duration_seconds, (r.duration_seconds > 5 and coalesce(r.status,'') <> 'failed') as is_answered, extract(hour from (r.started_at at time zone p_timezone))::int as hour_bucket, extract(dow from (r.started_at at time zone p_timezone))::int as day_bucket from ranked r where r.rn <= greatest(coalesce(p_per_contact,500),1) ) select w.contact_id, w.hour_bucket, w.day_bucket, count(*), count(*) filter (where …",
+    "raises": [],
+    "tables": [
+     "_s",
+     "ranked",
+     "windowed"
     ]
    },
    "graphql": {
@@ -83112,6 +83879,41 @@
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
    },
    {
+    "function": "get_agent_quality_ranking",
+    "msg": "apenas administradores e supervisores veem o ranking de qualidade",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "get_sla_compliance",
+    "msg": "apenas administradores e supervisores veem a conformidade de SLA",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "get_contact_interaction_metrics",
+    "msg": "autenticacao obrigatoria",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "get_optimistic_lock_stats",
+    "msg": "autenticacao obrigatoria",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "get_webhook_flush_daily",
+    "msg": "apenas administradores e supervisores veem as metricas de flush",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "agent_quality_ranking",
+    "msg": "nao autorizado",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "function": "security_alert_sources",
+    "msg": "nao autorizado",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
     "function": "geo_settings_exige_lista",
     "msg": "Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo",
     "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
@@ -83122,9 +83924,24 @@
     "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
    },
    {
+    "function": "retencao_apagar_lote",
+    "msg": "retencao_apagar_lote: tabela nao permitida %",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
+    "function": "retencao_apagar_lote",
+    "msg": "retencao_apagar_lote: prazo invalido %",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
     "function": "ldap_bind_password_upsert",
     "msg": "ldap_bind_password_upsert: senha vazia",
     "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "function": "voip_trunks_sem_senha_legada",
+    "msg": "etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault)",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
    }
   ],
   "db_generated": [],
@@ -83148,6 +83965,10 @@
    "unused_indexes": {
     "body": "SELECT schemaname, relname AS tablename, indexrelname AS indexname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS index_size FROM pg_stat_user_indexes WHERE idx_scan = 0 AND indexrelname NOT LIKE 'pk_%' AND indexrelname NOT LIKE '%_pkey' ORDER BY pg_relation_size(indexrelid) DESC",
     "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql"
+   },
+   "voip_trunk_senha_pendente": {
+    "body": "select t.id, t.name, t.vault_secret_name, t.sip_password_encrypted is not null as tem_formato_antigo from public.voip_trunks t where t.sip_password_encrypted is not null and (t.vault_secret_name is null or not exists (select 1 from vault.secrets s where s.name = t.vault_secret_name))",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
    }
   },
   "pagination": [
@@ -83174,10 +83995,6 @@
    {
     "file": "src/components/executive/QualityTrunkDashboard.tsx",
     "limit": "50"
-   },
-   {
-    "file": "src/components/network/AgentQualityRanking.tsx",
-    "limit": "5000"
    },
    {
     "file": "src/components/network/QualityAlertsCard.tsx",
@@ -83289,7 +84106,7 @@
    },
    {
     "file": "src/hooks/useOptimisticLockConflicts.ts",
-    "limit": "1000"
+    "limit": "0"
    },
    {
     "file": "src/hooks/useQualityMetrics.ts",
@@ -83310,10 +84127,6 @@
    {
     "file": "src/hooks/useSLA.ts",
     "limit": "2000"
-   },
-   {
-    "file": "src/hooks/useSecurityAlertNotifications.ts",
-    "limit": "5000"
    },
    {
     "file": "src/hooks/useSecurityDashboard.ts",
@@ -83354,6 +84167,10 @@
    {
     "file": "src/hooks/useWebhookHealthData.ts",
     "limit": "10000"
+   },
+   {
+    "file": "src/lib/exportacao-paginada.ts",
+    "limit": "5000"
    },
    {
     "file": "src/lib/voipRecommendationCoaching.ts",
@@ -83405,19 +84222,11 @@
    },
    {
     "file": "src/pages/admin/SecurityAuditDashboard.tsx",
-    "limit": "1000"
-   },
-   {
-    "file": "src/pages/admin/SecurityAuditDashboard.tsx",
     "limit": "200"
    },
    {
     "file": "src/pages/admin/VoiceQuality.tsx",
     "limit": "500"
-   },
-   {
-    "file": "src/pages/roles/RoleAuditTrail.tsx",
-    "limit": "5000"
    },
    {
     "file": "supabase/functions/analyze-contact-profile/index.ts",
@@ -83679,7 +84488,7 @@
      "enum": "",
      "allowed": [],
      "default": "",
-     "type": "TEXT"
+     "type": "text"
     },
     {
      "table": "barge_in_sessions",
@@ -83953,15 +84762,9 @@
      "table": "conversations",
      "column": "status",
      "enum": "",
-     "allowed": [
-      "closed",
-      "open",
-      "pending",
-      "resolved",
-      "snoozed"
-     ],
-     "default": "open",
-     "type": "TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'pending', 'resolved', 'closed', 'snoozed'))"
+     "allowed": [],
+     "default": "",
+     "type": "string not null"
     },
     {
      "table": "kb_articles",
@@ -84108,6 +84911,14 @@
      ],
      "default": "received",
      "type": "text NOT NULL DEFAULT 'received'"
+    },
+    {
+     "table": "_s",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
     },
     {
      "table": "migration_status",
@@ -84347,7 +85158,6 @@
       "compara:src/lib/bitrix/sync-log.ts",
       "compara:src/pages/VirtualFax.tsx",
       "compara:supabase/functions/_shared/call-patterns.ts",
-      "compara:supabase/functions/compute-best-time/index.ts",
       "escreve:src/lib/bitrix/sync-log.ts",
       "escreve:supabase/functions/data-lake-flush/index.ts",
       "escreve:supabase/functions/export-data-lake/index.ts",
@@ -85199,6 +86009,27 @@
    "is_supervisor"
   ],
   "matrix": {
+   "_c": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_r": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_s": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "account_journey_history": {
     "rls": "enabled",
     "SELECT": [
@@ -87131,6 +87962,15 @@
      "authenticated: is_admin_or_supervisor()"
     ]
    },
+   "retencao_execucoes": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: exists (select 1 from public.user_roles where user_id = auth.uid() and role = 'admin')"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "ring_group_members": {
     "rls": "enabled",
     "SELECT": [
@@ -88150,8 +88990,13 @@
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
    "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
+   "supabase/migrations/20261204030000_contact_insights_metrics.sql",
+   "supabase/migrations/20261204071000_rpc_padroes_chamada.sql",
    "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
+   "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
+   "supabase/tests/etapa_239_contact_insights_test.sql",
+   "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
@@ -88162,6 +89007,7 @@
   ],
   "security_definer_fns": [
    "add_to_dnc",
+   "agent_quality_ranking",
    "apply_predictive_pacing",
    "assert_voip_trunk_admin",
    "audit_role_change",
@@ -88169,6 +89015,7 @@
    "bridge_voip_alert_to_notification",
    "cadence_tick",
    "calculate_predictive_pace",
+   "call_patterns_by_contact",
    "can_access_agent_data",
    "check_all_tables_rls_status",
    "check_calling_hours",
@@ -88187,6 +89034,7 @@
    "cleanup_expired_challenges",
    "cleanup_old_data",
    "cleanup_old_logs",
+   "contact_insights_metrics",
    "cron_health_rows",
    "dialer_queue_espelha_campanha",
    "dnc_track_removal",
@@ -88197,21 +89045,26 @@
    "geo_settings_exige_lista",
    "get_agent_financial_leaderboard",
    "get_agent_performance",
+   "get_agent_quality_ranking",
    "get_agents_with_active_calls",
    "get_auth_agent_id",
    "get_call_history_with_summaries",
    "get_call_queues_overview",
    "get_call_volume_stats",
+   "get_contact_interaction_metrics",
    "get_cron_health",
    "get_dashboard_stats",
    "get_database_health_snapshot",
+   "get_optimistic_lock_stats",
    "get_profile_role",
    "get_queue_stats",
+   "get_sla_compliance",
    "get_top_slow_queries",
    "get_user_agent_id",
    "get_user_agent_name",
    "get_user_role",
    "get_user_roles",
+   "get_webhook_flush_daily",
    "handle_kb_article_history",
    "handle_new_user",
    "has_permission",
@@ -88244,6 +89097,9 @@
    "record_successful_login",
    "record_trunk_usage",
    "reset_public_index_stats",
+   "retencao_apagar_lote",
+   "retencao_limpar_cron_detalhes",
+   "security_alert_sources",
    "snapshot_deals_daily",
    "status_trunk_daily",
    "status_webhook_daily",
@@ -89246,38 +90102,6 @@
     "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
    },
    {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "schema_migrations",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "migration_rollbacks",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "schema_migrations",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "migration_rollbacks",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql"
-   },
-   {
     "kind": "grant",
     "privs": "insert",
     "object": "optimistic_lock_conflicts",
@@ -89471,26 +90295,10 @@
    },
    {
     "kind": "revoke",
-    "privs": "all",
-    "object": "index_usage",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "unused_indexes",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "migration_status",
-    "objkind": "table",
-    "roles": "anon, authenticated",
+    "privs": "execute",
+    "object": "update_saved_filters_updated_at",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql"
    },
    {
@@ -89992,10 +90800,210 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "contact_insights_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204030000_contact_insights_metrics.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contact_insights_metrics",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204030000_contact_insights_metrics.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contact_insights_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204030000_contact_insights_metrics.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "call_patterns_by_contact",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204071000_rpc_padroes_chamada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "call_patterns_by_contact",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204071000_rpc_padroes_chamada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_agent_quality_ranking",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_agent_quality_ranking",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_sla_compliance",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_sla_compliance",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_contact_interaction_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_contact_interaction_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_optimistic_lock_stats",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_optimistic_lock_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_webhook_flush_daily",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_webhook_flush_daily",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "dialer_queue_espelha_campanha",
     "objkind": "function",
     "roles": "PUBLIC",
     "src": "supabase/migrations/20261204210000_dialer_queue_status_check.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "retencao_execucoes",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "retencao_execucoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "retencao_apagar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "retencao_limpar_cron_detalhes",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
    },
    {
     "kind": "revoke",
@@ -90028,6 +91036,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_senha_pendente",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "voip_trunk_senha_pendente",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "voip_trunk_senha_pendente_total",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "voip_trunk_senha_pendente_total",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
    }
   ],
   "guards": [
@@ -90833,6 +91873,10 @@
     "created_at",
     "updated_at"
    ],
+   "retencao_execucoes": [],
+   "_r": [],
+   "_c": [],
+   "_s": [],
    "esperado_col": [],
    "esperado_idx": [],
    "esperado_pol": [],
@@ -91001,13 +92045,13 @@
    ],
    [
     "contact_engagement_patterns",
-    "total_attempts",
-    "INTEGER"
+    "total_answered",
+    "number"
    ],
    [
     "contact_engagement_patterns",
-    "total_answered",
-    "INTEGER"
+    "total_attempts",
+    "number"
    ],
    [
     "voip_trunks",
@@ -91631,13 +92675,6 @@
    },
    {
     "kind": "rpc",
-    "msg": "RPC `contact_insights_metrics` chamada mas não definida nas migrations/types",
-    "where": [
-     "src/hooks/useContactInsights.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
     "msg": "RPC `dashboard_rpc` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -91820,7 +92857,7 @@
    "`agent_shifts.status` tem valores ['active', 'cancelled', 'completed', 'no_show', 'scheduled'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`time_off_requests.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`coaching_assignments.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`conversations.status` tem valores ['closed', 'open', 'pending', 'resolved', 'snoozed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`kb_articles.status` tem valores ['archived', 'draft', 'published'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`meeting_summaries.status` tem valores ['completed', 'failed', 'generating', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`crm_field_suggestions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -91835,8 +92872,9 @@
    "`cadence_step_runs.step_type` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "172/178 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "175/182 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -92480,6 +93518,53 @@
     }
    ],
    "doc": "!/usr/bin/env node Etapa 054: toda edge function precisa ter o verify_jwt declarado. O default implicito (true) foi a causa de anos de 401 silencioso em edges chamadas por pg_cron (bearer opaco) e por webhook de terceiro."
+  },
+  "scripts/ci/verificar-schema.mjs": {
+   "path": "scripts/ci/verificar-schema.mjs",
+   "lines": 189,
+   "exports": [
+    "function avaliar",
+    "function migrationsForaDoManifesto",
+    "function montarRelatorio"
+   ],
+   "env": [
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "exec_sql falhou em ${m.arquivo} (${o.nome}): ${resposta.status} ${await resposta.text()}"
+   ],
+   "params": [
+    {
+     "name": "MANIFESTO",
+     "value": "'supabase/migrations/manifest.json'"
+    },
+    {
+     "name": "DIR",
+     "value": "'supabase/migrations'"
+    },
+    {
+     "name": "RECENTES",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "* O banco e consultado pela RPC public.exec_sql (somente-leitura no uso normal). O token vem de"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/__tests__/verificar-schema.test.mjs": {
+   "path": "scripts/ci/__tests__/verificar-schema.test.mjs",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "objeto existe -> presente",
+    "constraint so vale se a definicao contem os valores exigidos",
+    "migration com objeto ausente vira veredito ausente e lista o objeto",
+    "migration sem objeto conferivel nao conta como falha",
+    "migration do repo sem entrada no manifesto e acusada",
+    "o manifesto cobre as 10 migrations recentes que a medicao listou"
+   ]
   },
   "scripts/diagnostico/check-cfmlmc-db.mjs": {
    "path": "scripts/diagnostico/check-cfmlmc-db.mjs",
@@ -95027,7 +96112,7 @@
   },
   "src/components/compliance/ComplianceRulesPanel.tsx": {
    "path": "src/components/compliance/ComplianceRulesPanel.tsx",
-   "lines": 101,
+   "lines": 104,
    "exports": [
     "function ComplianceRulesPanel"
    ]
@@ -96970,40 +98055,27 @@
   },
   "src/components/network/AgentQualityRanking.tsx": {
    "path": "src/components/network/AgentQualityRanking.tsx",
-   "lines": 187,
+   "lines": 173,
    "exports": [
     "function AgentQualityRanking"
    ],
    "tables": [
-    {
-     "table": "call_quality_metrics",
-     "op": "select"
-    },
     {
      "table": "voip_quality_alerts",
      "op": "select"
     }
    ],
    "table_cols": {
-    "call_quality_metrics": [
-     "agent_name",
-     "created_at",
-     "mos_avg",
-     "quality_label"
-    ],
     "voip_quality_alerts": [
      "created_at",
-     "user_id"
+     "id"
     ]
    },
+   "rpc": [
+    "get_agent_quality_ranking"
+   ],
    "errors": [
     "Falha ao carregar ranking de agentes"
-   ],
-   "rule_comments": [
-    "Total alerts (não distribuímos por agente — apenas total para contexto)"
-   ],
-   "pagination": [
-    "5000"
    ]
   },
   "src/components/network/AnomalyDetectionCard.tsx": {
@@ -103892,7 +104964,7 @@
   },
   "src/hooks/useOptimisticLockConflicts.ts": {
    "path": "src/hooks/useOptimisticLockConflicts.ts",
-   "lines": 96,
+   "lines": 102,
    "exports": [
     "type ConflictPeriod",
     "interface OptimisticLockConflict",
@@ -103910,10 +104982,19 @@
      "attempted_at"
     ]
    },
+   "rpc": [
+    "get_optimistic_lock_stats"
+   ],
    "enums": [
     {
      "name": "ConflictPeriod",
      "values": "24h | 7d | 30d"
+    }
+   ],
+   "params": [
+    {
+     "name": "RECENT_CONFLICTS_LIMIT",
+     "value": "50"
     }
    ],
    "hooks": [
@@ -103923,7 +105004,7 @@
     "staleTime: 5 * 60 * 1000,"
    ],
    "pagination": [
-    "1000"
+    "0"
    ]
   },
   "src/hooks/usePageTitle.ts": {
@@ -105167,7 +106248,7 @@
   },
   "src/hooks/useSecurityAlertNotifications.ts": {
    "path": "src/hooks/useSecurityAlertNotifications.ts",
-   "lines": 231,
+   "lines": 242,
    "exports": [
     "function useSecurityAlertNotifications"
    ],
@@ -105226,6 +106307,14 @@
     {
      "name": "PAGE_SIZE",
      "value": "50"
+    },
+    {
+     "name": "ALERT_SOURCES_PAGE",
+     "value": "1000"
+    },
+    {
+     "name": "ALERT_SOURCES_MAX_ROWS",
+     "value": "20000"
     }
    ],
    "hooks": [
@@ -105234,9 +106323,6 @@
    "temporal": [
     "() => new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),",
     "const start = subDays(today, 29);"
-   ],
-   "pagination": [
-    "5000"
    ]
   },
   "src/hooks/useSecurityDashboard.ts": {
@@ -107107,7 +108193,7 @@
   },
   "src/hooks/useWebhookHealthData.ts": {
    "path": "src/hooks/useWebhookHealthData.ts",
-   "lines": 68,
+   "lines": 91,
    "exports": [
     "function useWebhookHealthData"
    ],
@@ -107119,14 +108205,22 @@
    ],
    "table_cols": {
     "webhook_flush_metrics": [
-     "created_at",
-     "duration_ms",
-     "endpoint_hash",
-     "failed",
-     "oldest_age_ms",
-     "sent"
+     "created_at"
     ]
    },
+   "params": [
+    {
+     "name": "WEBHOOK_METRICS_PAGE_SIZE",
+     "value": "1000"
+    },
+    {
+     "name": "WEBHOOK_METRICS_MAX_ROWS",
+     "value": "20000"
+    }
+   ],
+   "rule_comments": [
+    "Etapa 238: o `.limit(10000)` era um teto que o PostgREST corta em silencio"
+   ],
    "hooks": [
     "useWebhookHealthData"
    ],
@@ -108917,13 +110011,14 @@
   },
   "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
-   "lines": 80,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "useOptimisticLockConflicts",
     "aggregates stats for default 24h period",
-    "applies table filter via eq",
+    "applies table filter via eq and to the RPC",
     "does not filter when tableFilter is ",
+    "surfaces RPC error",
     "surfaces error"
    ]
   },
@@ -110322,7 +111417,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8304,
+   "lines": 8356,
    "exports": [
     "type Json",
     "type Database",
@@ -110846,6 +111941,27 @@
    "rule_comments": [
     "* Só para testes: zera o estado de dedupe/limite. */",
     "* `true` quando o relato deve ser gravado (fora da janela de dedupe e do teto). */"
+   ]
+  },
+  "src/lib/exportacao-paginada.ts": {
+   "path": "src/lib/exportacao-paginada.ts",
+   "lines": 33,
+   "exports": [
+    "function lerTodasAsPaginas"
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_PAGINA",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "num `.limit(5000)` unico (etapa 238).",
+    "um `limit(5000)` nao devolve 5000 linhas, devolve 1000 e mente ao usuario"
+   ],
+   "doc": "Le uma consulta do PostgREST em paginas de 1000 linhas, em vez de pedir tudo num `.limit(5000)` unico (etapa 238). O PostgREST tem teto de linhas por resposta (`max-rows`, 1000 no Supabase): um `limit(5000)` nao devolve 5000 linhas, devolve 1000 e mente ao usuario dizendo que exportou tudo. Aqui a p …",
+   "pagination": [
+    "5000"
    ]
   },
   "src/lib/favorite-sync-labels.ts": {
@@ -112687,6 +113803,17 @@
     "creates logger with consistent resourceType",
     "logger preserves details",
     "logger handles export with no resourceId"
+   ]
+  },
+  "src/lib/__tests__/exportacao-paginada.test.ts": {
+   "path": "src/lib/__tests__/exportacao-paginada.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "lerTodasAsPaginas",
+    "percorre todas as paginas e nao perde a ultima linha parcial",
+    "para na primeira pagina quando ela vem incompleta",
+    "propaga o erro do banco em vez de exportar pela metade"
    ]
   },
   "src/lib/__tests__/favorite-sync-labels.test.ts": {
@@ -117454,7 +118581,7 @@
   },
   "src/pages/admin/SecurityAuditDashboard.tsx": {
    "path": "src/pages/admin/SecurityAuditDashboard.tsx",
-   "lines": 312,
+   "lines": 325,
    "exports": [
     "function SecurityAuditDashboard"
    ],
@@ -117466,21 +118593,11 @@
     {
      "table": "rls_audit_logs",
      "op": "select"
-    },
-    {
-     "table": "webhook_flush_metrics",
-     "op": "select"
     }
    ],
-   "table_cols": {
-    "webhook_flush_metrics": [
-     "created_at",
-     "duration_ms",
-     "failed",
-     "oldest_age_ms",
-     "sent"
-    ]
-   },
+   "rpc": [
+    "get_webhook_flush_daily"
+   ],
    "navigates": [
     "/"
    ],
@@ -117492,11 +118609,7 @@
     "').order('created_at', { ascending: false }).limit(200),",
     "').order('created_at', { ascending: false }).limit(200),"
    ],
-   "temporal": [
-    "const sinceIso = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();"
-   ],
    "pagination": [
-    "1000",
     "200"
    ]
   },
@@ -117826,7 +118939,7 @@
   },
   "src/pages/roles/RoleAuditTrail.tsx": {
    "path": "src/pages/roles/RoleAuditTrail.tsx",
-   "lines": 321,
+   "lines": 326,
    "exports": [
     "function RoleAuditTrail"
    ],
@@ -117866,8 +118979,8 @@
    "role_checks": [
     "string"
    ],
-   "pagination": [
-    "5000"
+   "rule_comments": [
+    "Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de"
    ]
   },
   "src/pages/roles/RoleStatsCards.tsx": {
@@ -120742,7 +121855,7 @@
   },
   "supabase/functions/check-queue-metrics/index.ts": {
    "path": "supabase/functions/check-queue-metrics/index.ts",
-   "lines": 254,
+   "lines": 260,
    "tables": [
     {
      "table": "queue_metrics_settings",
@@ -120784,7 +121897,6 @@
     ]
    },
    "env": [
-    "QUEUE_METRICS_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -120837,7 +121949,7 @@
   },
   "supabase/functions/cleanup-lock-conflicts/index.ts": {
    "path": "supabase/functions/cleanup-lock-conflicts/index.ts",
-   "lines": 103,
+   "lines": 105,
    "tables": [
     {
      "table": "user_profiles",
@@ -120863,7 +121975,6 @@
     ]
    },
    "env": [
-    "CLEANUP_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -120904,7 +122015,7 @@
   },
   "supabase/functions/cleanup-recordings/index.ts": {
    "path": "supabase/functions/cleanup-recordings/index.ts",
-   "lines": 115,
+   "lines": 120,
    "tables": [
     {
      "table": "user_profiles",
@@ -120933,7 +122044,6 @@
     "call-recordings"
    ],
    "env": [
-    "RECORDINGS_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -121107,14 +122217,10 @@
   },
   "supabase/functions/compute-best-time/index.ts": {
    "path": "supabase/functions/compute-best-time/index.ts",
-   "lines": 139,
+   "lines": 91,
    "tables": [
     {
      "table": "contacts",
-     "op": "select"
-    },
-    {
-     "table": "call_sessions",
      "op": "select"
     },
     {
@@ -121126,24 +122232,24 @@
     "contacts": [
      "id",
      "phone"
-    ],
-    "call_sessions": [
-     "contact_id",
-     "duration_seconds",
-     "started_at",
-     "status"
     ]
    },
+   "rpc": [
+    "call_patterns_by_contact"
+   ],
    "env": [
+    "OPERATION_TIME_ZONE",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "status_values": [
+   "params": [
     {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
+     "name": "SESSIONS_PER_CONTACT",
+     "value": "500"
     }
+   ],
+   "rule_comments": [
+    "Histórico considerado por contato, igual ao `.limit(500)` que existia por contato."
    ],
    "pagination": [
     "200",
@@ -121234,7 +122340,7 @@
   },
   "supabase/functions/data-lake-flush/index.ts": {
    "path": "supabase/functions/data-lake-flush/index.ts",
-   "lines": 187,
+   "lines": 190,
    "tables": [
     {
      "table": "user_profiles",
@@ -121275,7 +122381,6 @@
     "data-lake-exports"
    ],
    "env": [
-    "DATA_LAKE_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -121567,13 +122672,12 @@
   },
   "supabase/functions/dialer-pacing-tick/index.ts": {
    "path": "supabase/functions/dialer-pacing-tick/index.ts",
-   "lines": 68,
+   "lines": 74,
    "rpc": [
     "apply_predictive_pacing",
     "is_admin_user"
    ],
    "env": [
-    "DIALER_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -122376,7 +123480,7 @@
   },
   "supabase/functions/generate-coaching-track/index.ts": {
    "path": "supabase/functions/generate-coaching-track/index.ts",
-   "lines": 164,
+   "lines": 167,
    "tables": [
     {
      "table": "call_sessions",
@@ -122430,7 +123534,6 @@
     "is_admin_user"
    ],
    "env": [
-    "COACHING_CRON_TOKEN",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -126162,7 +127265,7 @@
   },
   "supabase/migrations/20250103000000_triggers.sql": {
    "path": "supabase/migrations/20250103000000_triggers.sql",
-   "lines": 265,
+   "lines": 279,
    "side_effects": [
     "notify_critical_event",
     "notify_critical_event_trigger"
@@ -127123,7 +128226,7 @@
   },
   "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql": {
    "path": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
-   "lines": 672,
+   "lines": 700,
    "side_effects": [
     "notify_bloat_hotspots",
     "notify_idle_indexes",
@@ -127140,7 +128243,7 @@
   },
   "supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql": {
    "path": "supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql",
-   "lines": 120,
+   "lines": 129,
    "temporal": [
     "'host=%s port=5432 dbname=postgres user=optimistic_lock_writer password=%s sslmode=require connect_timeout=5',"
    ]
@@ -127265,7 +128368,7 @@
   },
   "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql": {
    "path": "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
-   "lines": 89,
+   "lines": 137,
    "uses_service_role": true
   },
   "supabase/migrations/20261125190000_calling_hours_fail_closed.sql": {
@@ -127418,7 +128521,7 @@
   },
   "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql": {
    "path": "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql",
-   "lines": 37,
+   "lines": 41,
    "uses_service_role": true
   },
   "supabase/migrations/20261128140000_call_sessions_bitrix_call_id.sql": {
@@ -127435,7 +128538,7 @@
   },
   "supabase/migrations/20261129120000_voip_trunk_vault.sql": {
    "path": "supabase/migrations/20261129120000_voip_trunk_vault.sql",
-   "lines": 145,
+   "lines": 157,
    "uses_service_role": true
   },
   "supabase/migrations/20261129140000_voip_outcome_suggested.sql": {
@@ -127444,7 +128547,7 @@
   },
   "supabase/migrations/20261129150000_queue_metrics_cron.sql": {
    "path": "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-   "lines": 58
+   "lines": 61
   },
   "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql": {
    "path": "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
@@ -127468,6 +128571,10 @@
    "lines": 167,
    "uses_service_role": true
   },
+  "supabase/migrations/20261203210000_call_sessions_created_at_idx.sql": {
+   "path": "supabase/migrations/20261203210000_call_sessions_created_at_idx.sql",
+   "lines": 6
+  },
   "supabase/migrations/20261203230000_reorder_dialer_favorites.sql": {
    "path": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
    "lines": 63,
@@ -127477,9 +128584,48 @@
    "path": "supabase/migrations/20261204011000_status_diario_publico.sql",
    "lines": 47
   },
+  "supabase/migrations/20261204030000_contact_insights_metrics.sql": {
+   "path": "supabase/migrations/20261204030000_contact_insights_metrics.sql",
+   "lines": 50,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261204050000_indices_uso_real.sql": {
+   "path": "supabase/migrations/20261204050000_indices_uso_real.sql",
+   "lines": 18
+  },
+  "supabase/migrations/20261204060000_indices_trigram_buscas.sql": {
+   "path": "supabase/migrations/20261204060000_indices_trigram_buscas.sql",
+   "lines": 28
+  },
+  "supabase/migrations/20261204070000_fuso_melhor_horario.sql": {
+   "path": "supabase/migrations/20261204070000_fuso_melhor_horario.sql",
+   "lines": 13
+  },
+  "supabase/migrations/20261204071000_rpc_padroes_chamada.sql": {
+   "path": "supabase/migrations/20261204071000_rpc_padroes_chamada.sql",
+   "lines": 66,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261204120000_admin_listagens_agregadas.sql": {
+   "path": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+   "lines": 354,
+   "rule_comments": [
+    "')` em `contact_interactions` sem limite",
+    ") AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5",
+    ") AS qtd FROM base WHERE user_id IS NOT NULL GROUP BY user_id ORDER BY 2 DESC, 1 LIMIT 5"
+   ]
+  },
+  "supabase/migrations/20261204140000_engagement_patterns_timezone.sql": {
+   "path": "supabase/migrations/20261204140000_engagement_patterns_timezone.sql",
+   "lines": 17
+  },
   "supabase/migrations/20261204150000_agents_status_vocabulario.sql": {
    "path": "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
    "lines": 54
+  },
+  "supabase/migrations/20261204160000_drop_redundant_indexes.sql": {
+   "path": "supabase/migrations/20261204160000_drop_redundant_indexes.sql",
+   "lines": 20
   },
   "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql": {
    "path": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
@@ -127489,9 +128635,29 @@
    "path": "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql",
    "lines": 39
   },
+  "supabase/migrations/20261204200000_call_sessions_status_check.sql": {
+   "path": "supabase/migrations/20261204200000_call_sessions_status_check.sql",
+   "lines": 34
+  },
   "supabase/migrations/20261204210000_dialer_queue_status_check.sql": {
    "path": "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
    "lines": 103
+  },
+  "supabase/migrations/20261204220000_check_colunas_governadas.sql": {
+   "path": "supabase/migrations/20261204220000_check_colunas_governadas.sql",
+   "lines": 127,
+   "side_effects": [
+    "notify_ops_volume_drop",
+    "notify_supervisor_quality_drift"
+   ]
+  },
+  "supabase/migrations/20261204230000_check_colunas_tipo_restantes.sql": {
+   "path": "supabase/migrations/20261204230000_check_colunas_tipo_restantes.sql",
+   "lines": 116
+  },
+  "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql": {
+   "path": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+   "lines": 128
   },
   "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql": {
    "path": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql",
@@ -127499,7 +128665,7 @@
   },
   "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql": {
    "path": "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
-   "lines": 189
+   "lines": 207
   },
   "supabase/migrations/20261204270000_cadence_steps_step_type_check.sql": {
    "path": "supabase/migrations/20261204270000_cadence_steps_step_type_check.sql",
@@ -127526,6 +128692,15 @@
    "path": "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
    "lines": 40
   },
+  "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql": {
+   "path": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
+   "lines": 202,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261204350000_policies_to_authenticated_lote5.sql": {
+   "path": "supabase/migrations/20261204350000_policies_to_authenticated_lote5.sql",
+   "lines": 63
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -127538,7 +128713,7 @@
   },
   "supabase/tests/cadence_tick_rls_test.sql": {
    "path": "supabase/tests/cadence_tick_rls_test.sql",
-   "lines": 224,
+   "lines": 227,
    "is_test": true,
    "temporal": [
     "if v_row.next_action_at is null or v_row.next_action_at < now() + interval '55 minutes' then",
@@ -127561,9 +128736,24 @@
    "lines": 162,
    "is_test": true
   },
+  "supabase/tests/call_sessions_status_check_rls_test.sql": {
+   "path": "supabase/tests/call_sessions_status_check_rls_test.sql",
+   "lines": 98,
+   "is_test": true
+  },
   "supabase/tests/calling_hours_fail_closed_rls_test.sql": {
    "path": "supabase/tests/calling_hours_fail_closed_rls_test.sql",
    "lines": 50,
+   "is_test": true
+  },
+  "supabase/tests/check_colunas_governadas_rls_test.sql": {
+   "path": "supabase/tests/check_colunas_governadas_rls_test.sql",
+   "lines": 114,
+   "is_test": true
+  },
+  "supabase/tests/check_colunas_tipo_restantes_rls_test.sql": {
+   "path": "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
+   "lines": 136,
    "is_test": true
   },
   "supabase/tests/claim_next_dialer_contact_rls_test.sql": {
@@ -127576,7 +128766,7 @@
   },
   "supabase/tests/client_errors_rls_test.sql": {
    "path": "supabase/tests/client_errors_rls_test.sql",
-   "lines": 176,
+   "lines": 189,
    "is_test": true
   },
   "supabase/tests/contact_patterns_timezone_rls_test.sql": {
@@ -127592,7 +128782,7 @@
   },
   "supabase/tests/crm_sync_queue_enqueue_rls_test.sql": {
    "path": "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
-   "lines": 177,
+   "lines": 181,
    "is_test": true
   },
   "supabase/tests/crm_sync_queue_update_rls_test.sql": {
@@ -127653,7 +128843,7 @@
   },
   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql": {
    "path": "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-   "lines": 139,
+   "lines": 164,
    "is_test": true,
    "temporal": [
     "select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'"
@@ -127677,6 +128867,37 @@
     "VALUES ('sonda_232', '{}'::jsonb, 'pending', now() - interval '3 hours')"
    ]
   },
+  "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql": {
+   "path": "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+   "lines": 257,
+   "is_test": true,
+   "temporal": [
+    "'Alerta ' || g, 'teste', 'security', 'system', now() - interval '1 day'",
+    "'Alerta n', 'teste', 'security', null, now() - interval '1 day'),",
+    "'Alerta o', 'teste', 'marketing', 'cadence', now() - interval '1 day');",
+    "'Alerta v', 'teste', 'security', 'webhook', now() - interval '10 days'),",
+    "'Alerta x', 'teste', 'security', 'authentication', now() - interval '1 day'),",
+    "(now() - interval '1 day', auth.uid(), 'degrading');",
+    "(now() - interval '10 days', auth.uid(), 'degrading'),",
+    "(now() - interval '10 days', auth.uid(), 'degrading');",
+    "(v_a, 2.0, 'poor', now() - interval '1 day'),",
+    "(v_a, 4.0, 'good', now() - interval '1 day'),",
+    "(v_a, 4.2, 'excellent', now() - interval '1 day'),",
+    "(v_b, 4.5, 'excellent', now() - interval '1 day'),",
+    "(v_c, 4.1, 'good', now() - interval '10 days');",
+    "select now() - interval '2 days' as corte \\gset"
+   ]
+  },
+  "supabase/tests/etapa_239_contact_insights_test.sql": {
+   "path": "supabase/tests/etapa_239_contact_insights_test.sql",
+   "lines": 103,
+   "is_test": true,
+   "temporal": [
+    "(v_contact, 'chat', now() - interval '1 day'),",
+    "(v_contact, 'email', now() - interval '200 days');"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/etapa_240_status_diario_publico_test.sql": {
    "path": "supabase/tests/etapa_240_status_diario_publico_test.sql",
    "lines": 123,
@@ -127688,6 +128909,29 @@
     "(5, 5, now() - interval '1 day'),"
    ]
   },
+  "supabase/tests/etapa_242_indices_uso_real_test.sql": {
+   "path": "supabase/tests/etapa_242_indices_uso_real_test.sql",
+   "lines": 65,
+   "is_test": true,
+   "temporal": [
+    "select 'agente ' || (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'boa', now() - (g % 300) * interval '1 hour'"
+   ]
+  },
+  "supabase/tests/etapa_243_indices_trigram_test.sql": {
+   "path": "supabase/tests/etapa_243_indices_trigram_test.sql",
+   "lines": 121,
+   "is_test": true,
+   "temporal": [
+    "'user_roles', now() - (g % 900) * interval '1 hour'",
+    "now() - (g % 900) * interval '1 hour'"
+   ]
+  },
+  "supabase/tests/etapa_248_padroes_melhor_horario_test.sql": {
+   "path": "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+   "lines": 113,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/etapa_254_volumes_rls_test.sql": {
    "path": "supabase/tests/etapa_254_volumes_rls_test.sql",
    "lines": 15,
@@ -127695,7 +128939,7 @@
   },
   "supabase/tests/geo_tables_retroativo_rls_test.sql": {
    "path": "supabase/tests/geo_tables_retroativo_rls_test.sql",
-   "lines": 247,
+   "lines": 249,
    "is_test": true,
    "side_effects": [
     "notify_on_block"
@@ -127703,7 +128947,7 @@
   },
   "supabase/tests/geo_write_policies_rls_test.sql": {
    "path": "supabase/tests/geo_write_policies_rls_test.sql",
-   "lines": 132,
+   "lines": 143,
    "is_test": true,
    "side_effects": [
     "notify_on_block"
@@ -127719,7 +128963,7 @@
   },
   "supabase/tests/hold_events_write_rls_test.sql": {
    "path": "supabase/tests/hold_events_write_rls_test.sql",
-   "lines": 237,
+   "lines": 248,
    "is_test": true
   },
   "supabase/tests/hold_time_from_events_rls_test.sql": {
@@ -127772,7 +129016,7 @@
   },
   "supabase/tests/policies_to_authenticated_restante_rls_test.sql": {
    "path": "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
-   "lines": 146,
+   "lines": 173,
    "is_test": true
   },
   "supabase/tests/polymorphic_pointer_comments_rls_test.sql": {
@@ -127825,7 +129069,7 @@
   },
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql": {
    "path": "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
-   "lines": 112,
+   "lines": 123,
    "is_test": true,
    "temporal": [
     "delete from public.rate_limit_logs where endpoint = 'gate-etapa-029' and created_at < now() - interval '7 days';",
@@ -127848,9 +129092,21 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/retencao_logs_rls_test.sql": {
+   "path": "supabase/tests/retencao_logs_rls_test.sql",
+   "lines": 134,
+   "is_test": true,
+   "temporal": [
+    "('novo@retencao.test', false, now() - interval '1 day');",
+    "from cron.job_run_details where end_time < now() - interval '7 days';",
+    "if exists (select 1 from public.call_quality_metrics where created_at < now() - interval '180 days') then",
+    "values ('velho@retencao.test', false, now() - interval '200 days'),",
+    "values (now() - interval '400 days'), (now() - interval '10 days');"
+   ]
+  },
   "supabase/tests/revoke_anon_role_helpers_rls_test.sql": {
    "path": "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
-   "lines": 249,
+   "lines": 259,
    "is_test": true,
    "uses_service_role": true
   },
@@ -127872,7 +129128,7 @@
   },
   "supabase/tests/unique_conversation_message_id_rls_test.sql": {
    "path": "supabase/tests/unique_conversation_message_id_rls_test.sql",
-   "lines": 114,
+   "lines": 125,
    "is_test": true
   },
   "supabase/tests/user_preferences_rls_test.sql": {
@@ -128138,10 +129394,100 @@
   }
  },
  "git": {
-  "sha": "009174004a5483e9f22089de81e43c2990f9783e",
+  "sha": "5ae4b63ebd720bb678ef761df573070f92eeda68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5ae4b63",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)",
+    "files": [
+     ".github/workflows/banco-virgem.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     "docs/edge-functions/README.md",
+     "docs/qa/00-RESUMO.md",
+     "docs/qa/01-INVENTARIO.md",
+     "docs/qa/03-ACHADOS.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/06-ONDA1-FECHAMENTO.md",
+     "docs/qa/06-ONDA4-FECHAMENTO.md",
+     "docs/qa/07-REMENSURO-ESTADO.md",
+     "inventario/estado/migrations.json",
+     "scripts/audit-edge-functions.ts",
+     "scripts/ci/__tests__/verificar-schema.test.mjs",
+     "scripts/ci/apply-migrations.sh",
+     "scripts/ci/verificar-schema.mjs",
+     "src/components/compliance/ComplianceRulesPanel.tsx",
+     "src/components/network/AgentQualityRanking.tsx",
+     "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
+     "src/hooks/useOptimisticLockConflicts.ts",
+     "src/hooks/useSecurityAlertNotifications.ts",
+     "src/hooks/useWebhookHealthData.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/exportacao-paginada.test.ts",
+     "src/lib/exportacao-paginada.ts",
+     "src/pages/OutboundCompliance.tsx",
+     "src/pages/admin/SecurityAuditDashboard.tsx",
+     "src/pages/roles/RoleAuditTrail.tsx",
+     "supabase/functions/check-queue-metrics/index.ts",
+     "supabase/functions/cleanup-lock-conflicts/index.ts",
+     "supabase/functions/cleanup-recordings/index.ts",
+     "supabase/functions/compute-best-time/index.ts",
+     "supabase/functions/data-lake-flush/index.ts",
+     "supabase/functions/dialer-pacing-tick/index.ts",
+     "supabase/functions/generate-coaching-track/index.ts",
+     "supabase/migrations/20250103000000_triggers.sql",
+     "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+     "supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql",
+     "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
+     "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql",
+     "supabase/migrations/20261129120000_voip_trunk_vault.sql",
+     "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+     "supabase/migrations/20261203210000_call_sessions_created_at_idx.sql",
+     "supabase/migrations/20261204030000_contact_insights_metrics.sql",
+     "supabase/migrations/20261204050000_indices_uso_real.sql",
+     "supabase/migrations/20261204060000_indices_trigram_buscas.sql",
+     "supabase/migrations/20261204070000_fuso_melhor_horario.sql",
+     "supabase/migrations/20261204071000_rpc_padroes_chamada.sql",
+     "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+     "supabase/migrations/20261204140000_engagement_patterns_timezone.sql",
+     "supabase/migrations/20261204160000_drop_redundant_indexes.sql",
+     "supabase/migrations/20261204200000_call_sessions_status_check.sql",
+     "supabase/migrations/20261204220000_check_colunas_governadas.sql",
+     "supabase/migrations/20261204230000_check_colunas_tipo_restantes.sql",
+     "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+     "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
+     "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
+     "supabase/migrations/20261204350000_policies_to_authenticated_lote5.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/cadence_tick_rls_test.sql",
+     "supabase/tests/call_sessions_status_check_rls_test.sql",
+     "supabase/tests/check_colunas_governadas_rls_test.sql",
+     "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
+     "supabase/tests/client_errors_rls_test.sql",
+     "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
+     "supabase/tests/crm_sync_queue_update_rls_test.sql",
+     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+     "supabase/tests/etapa_239_contact_insights_test.sql",
+     "supabase/tests/etapa_242_indices_uso_real_test.sql",
+     "supabase/tests/etapa_243_indices_trigram_test.sql",
+     "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+     "supabase/tests/geo_tables_retroativo_rls_test.sql",
+     "supabase/tests/geo_write_policies_rls_test.sql",
+     "supabase/tests/hold_events_write_rls_test.sql",
+     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
+     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
+     "supabase/tests/retencao_logs_rls_test.sql",
+     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
+     "supabase/tests/storage_objects_policies_rls_test.sql",
+     "supabase/tests/unique_conversation_message_id_rls_test.sql"
+    ]
+   },
    {
     "sha": "0091740",
     "date": "2026-12-05",
@@ -128624,29 +129970,28 @@
      "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
      "supabase/tests/agents_status_vocabulario_rls_test.sql"
     ]
-   },
-   {
-    "sha": "34cac22",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(inbox): botao Reabrir com motivo obrigatorio (#546)",
-    "files": [
-     "src/pages/Inbox.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    21
    ],
    [
     "docs/edge-functions/README.md",
-    6
+    7
    ],
    [
     "src/integrations/supabase/types.ts",
-    5
+    6
+   ],
+   [
+    "src/pages/OutboundCompliance.tsx",
+    3
+   ],
+   [
+    "supabase/functions/compute-best-time/index.ts",
+    3
    ],
    [
     "deno.lock",
@@ -128657,6 +130002,46 @@
     3
    ],
    [
+    "docs/qa/03-ACHADOS.md",
+    2
+   ],
+   [
+    "scripts/ci/apply-migrations.sh",
+    2
+   ],
+   [
+    "supabase/functions/check-queue-metrics/index.ts",
+    2
+   ],
+   [
+    "supabase/migrations/20250103000000_triggers.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
+    2
+   ],
+   [
+    "supabase/tests/cadence_tick_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+    2
+   ],
+   [
     "tsconfig.tsbuildinfo",
     2
    ],
@@ -128665,56 +130050,8 @@
     2
    ],
    [
-    "src/pages/OutboundCompliance.tsx",
-    2
-   ],
-   [
-    "supabase/functions/compute-best-time/index.ts",
-    2
-   ],
-   [
     "src/hooks/useQueueMetrics.ts",
     2
-   ],
-   [
-    "supabase/functions/auto-scorecard/index.ts",
-    2
-   ],
-   [
-    "docs/agentes/banco.md",
-    2
-   ],
-   [
-    "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql",
-    2
-   ],
-   [
-    "supabase/tests/agents_status_vocabulario_rls_test.sql",
-    2
-   ],
-   [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useScorecards.transicao.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useScorecards.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/call-patterns.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/call-patterns_test.ts",
-    1
    ]
   ]
  }

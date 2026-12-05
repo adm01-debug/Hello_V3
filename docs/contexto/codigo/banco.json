@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 300,
+ "migrations": 315,
  "seeds": [],
  "avisos": [
-  "32 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "35 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -47,6 +47,7 @@
  ],
  "funcoes": [
   "add_to_dnc",
+  "agent_quality_ranking",
   "apply_migration",
   "apply_predictive_pacing",
   "assert_voip_trunk_admin",
@@ -57,6 +58,7 @@
   "cadence_tick",
   "calculate_call_duration",
   "calculate_predictive_pace",
+  "call_patterns_by_contact",
   "can_access_agent_data",
   "cascade_user_deletion",
   "check_all_tables_rls_status",
@@ -76,6 +78,7 @@
   "cleanup_expired_challenges",
   "cleanup_old_data",
   "cleanup_old_logs",
+  "contact_insights_metrics",
   "cron_health_rows",
   "dialer_queue_espelha_campanha",
   "dnc_track_removal",
@@ -87,21 +90,26 @@
   "geo_settings_exige_lista",
   "get_agent_financial_leaderboard",
   "get_agent_performance",
+  "get_agent_quality_ranking",
   "get_agents_with_active_calls",
   "get_auth_agent_id",
   "get_call_history_with_summaries",
   "get_call_queues_overview",
   "get_call_volume_stats",
+  "get_contact_interaction_metrics",
   "get_cron_health",
   "get_dashboard_stats",
   "get_database_health_snapshot",
+  "get_optimistic_lock_stats",
   "get_profile_role",
   "get_queue_stats",
+  "get_sla_compliance",
   "get_top_slow_queries",
   "get_user_agent_id",
   "get_user_agent_name",
   "get_user_role",
   "get_user_roles",
+  "get_webhook_flush_daily",
   "handle_kb_article_change",
   "handle_kb_article_history",
   "handle_new_user",
@@ -140,7 +148,10 @@
   "record_trunk_usage",
   "reorder_dialer_favorites",
   "reset_public_index_stats",
+  "retencao_apagar_lote",
+  "retencao_limpar_cron_detalhes",
   "rollback_migration",
+  "security_alert_sources",
   "snapshot_deals_daily",
   "status_trunk_daily",
   "status_webhook_daily",
@@ -989,8 +1000,12 @@
   {
    "nome": "queue-metrics-check",
    "agenda": "*/5 * * * *",
-   "migration": "20261129150000_queue_metrics_cron.sql",
-   "chama_edge": "check-queue-metrics"
+   "migration": "20261129150000_queue_metrics_cron.sql"
+  },
+  {
+   "nome": "retencao-logs-diaria",
+   "agenda": "5 4 * * *",
+   "migration": "20261204240000_retencao_logs_em_lotes.sql"
   },
   {
    "nome": "weekly-bloat-monitor",
@@ -2656,6 +2671,11 @@
     {
      "nome": "idx_audit_logs_resource_type_created",
      "colunas": "resource_type, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_audit_logs_user_email_trgm",
+     "colunas": "user_email gin_trgm_ops",
      "unico": false
     },
     {
@@ -4881,8 +4901,8 @@
      "unico": false
     },
     {
-     "nome": "idx_cqm_agent",
-     "colunas": "agent_name",
+     "nome": "idx_cqm_created_agent",
+     "colunas": "created_at DESC, agent_name",
      "unico": false
     }
    ],
@@ -4890,7 +4910,7 @@
     "call_session_id->call_sessions"
    ],
    "criada_em": "20260417164448_f2a7d0e1-ed11-4f31-9ec2-8717486ecf5d.sql",
-   "usada_no_front": 7,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "voip-anomaly-detector",
     "voip-diagnostic-voice-qa",
@@ -5848,6 +5868,11 @@
      "unico": false
     },
     {
+     "nome": "idx_call_sessions_created_at",
+     "colunas": "created_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_call_sessions_deal_id",
      "colunas": "deal_id",
      "unico": false
@@ -5881,7 +5906,6 @@
     "check-goals",
     "check-queue-metrics",
     "compute-account-health",
-    "compute-best-time",
     "compute-deal-health",
     "detect-churn-risk",
     "forecast-call-volume",
@@ -6916,6 +6940,11 @@
     {
      "nome": "idx_client_errors_route",
      "colunas": "route, occurred_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_client_errors_route_trgm",
+     "colunas": "route gin_trgm_ops",
      "unico": false
     }
    ],
@@ -8914,6 +8943,11 @@
     {
      "nome": "idx_conversations_status",
      "colunas": "status",
+     "unico": false
+    },
+    {
+     "nome": "idx_conversations_subject_trgm",
+     "colunas": "subject gin_trgm_ops",
      "unico": false
     }
    ],
@@ -16156,6 +16190,55 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "retencao_execucoes": {
+   "colunas": {
+    "apagadas": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "classe": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "executado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admin le execucoes de retencao",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261204240000_retencao_logs_em_lotes.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "ring_group_members": {
    "colunas": {
     "agent_id": {
@@ -21399,13 +21482,6 @@
      "default": "'generic'",
      "ref": null
     },
-    "sip_password_encrypted": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "sip_realm": {
      "tipo": "text",
      "nn": false,
@@ -21729,7 +21805,7 @@
     "user_id->auth"
    ],
    "criada_em": "20260712195727_e87753b7-3685-42d0-b3c6-5fee033d22cf.sql",
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "health-check"
    ],
@@ -22025,6 +22101,11 @@
    "usada_em": 1
   },
   {
+   "nome": "call_patterns_by_contact",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "check_all_tables_rls_status",
    "definida": true,
    "usada_em": 4
@@ -22066,7 +22147,7 @@
   },
   {
    "nome": "contact_insights_metrics",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -22081,6 +22162,11 @@
   },
   {
    "nome": "get_agent_performance",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_agent_quality_ranking",
    "definida": true,
    "usada_em": 1
   },
@@ -22115,6 +22201,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_optimistic_lock_stats",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_queue_stats",
    "definida": true,
    "usada_em": 1
@@ -22126,6 +22217,11 @@
   },
   {
    "nome": "get_user_role",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_webhook_flush_daily",
    "definida": true,
    "usada_em": 1
   },

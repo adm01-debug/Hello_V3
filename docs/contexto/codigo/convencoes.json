@@ -17,12 +17,12 @@
    "src/contexts (5)"
   ],
   "servicos_logica": [
-   "src/lib (83)",
+   "src/lib (84)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (414)",
+   "co-localizado (__tests__) (416)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -30,7 +30,7 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/diagnostico (12)",
-   "scripts/ci (7)",
+   "scripts/ci (8)",
    "scripts/inventario (7)"
   ],
   "docs": [
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (53%)",
+  "servicos": "kebab-case (54%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)",
    "docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)",
    "docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)",
    "docs(progresso): etapa 125 entregue (#599)",
-   "fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)",
-   "feat(edge): agregacao dos padroes de chamada sem N+1 (etapa 248) (#590)"
+   "fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)"
   ]
  },
  "pr_template": null,

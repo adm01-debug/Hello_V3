@@ -1300,7 +1300,7 @@
     "ComplianceRulesPanel"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 104,
    "dominio": "components/compliance",
    "hooks_locais": [
     "useComplianceRules"
@@ -2860,11 +2860,10 @@
     "AgentQualityRanking"
    ],
    "export_default": null,
-   "linhas": 187,
+   "linhas": 173,
    "dominio": "components/network",
    "hooks_locais": [],
    "tabelas": [
-    "call_quality_metrics",
     "voip_quality_alerts"
    ],
    "edges": [],
@@ -5473,7 +5472,7 @@
     "SecurityAuditDashboard"
    ],
    "export_default": "SecurityAuditDashboard",
-   "linhas": 312,
+   "linhas": 325,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuthContext",
@@ -5481,8 +5480,7 @@
    ],
    "tabelas": [
     "audit_logs",
-    "rls_audit_logs",
-    "webhook_flush_metrics"
+    "rls_audit_logs"
    ],
    "edges": [],
    "usado_por": 1,
@@ -6932,7 +6930,7 @@
     "RoleAuditTrail"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 326,
    "dominio": "pages/roles",
    "hooks_locais": [],
    "tabelas": [

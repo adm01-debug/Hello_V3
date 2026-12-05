@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `009174004a` · branch `main` · 2026-12-05 11:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ae4b63ebd` · branch `main` · 2026-12-05 23:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracker_matches` | Supervisors insert matches | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
 | `accounts` | Admin/supervisor full access on accounts | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `accounts` | CSM can view their accounts | SELECT | authenticated | permissive | `csm_agent_name = get_user_agent_name()` |  |
-| … +246 linhas — lista completa em `context.json` | | | | | | |
+| … +247 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -378,13 +378,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `agents` | `max_concurrent_calls` | default 1 |
 | `agents` | `extension` | obrigatório |
 | `agents` | `version` | obrigatório |
-| `call_sessions` | `id` | PK; default gen_random_uuid() |
-| `call_sessions` | `agent_id` | FK → agents.id |
-| `call_sessions` | `trunk_id` | FK → voip_trunks.id |
-| `call_sessions` | `direction` | CHECK direction IN ('inbound', 'outbound') |
-| `call_sessions` | `started_at` | default now() |
-| `call_sessions` | `duration_seconds` | default 0 |
-| `call_sessions` | `created_at` | default now() |
+| `call_sessions` | `created_at` | obrigatório |
+| `call_sessions` | `id` | obrigatório |
 | `call_transcriptions` | `id` | PK; default gen_random_uuid() |
 | `call_transcriptions` | `call_session_id` | obrigatório; FK → call_sessions.id ON DELETE CASCADE |
 | `call_transcriptions` | `speaker` | obrigatório |
@@ -581,11 +576,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `goal_violations` | `threshold_type` | default 'warning' |
 | `goal_violations` | `created_at` | default now() |
 | `audit_logs` | `id` | PK; default gen_random_uuid() |
-| `audit_logs` | `user_id` | FK → users.id ON DELETE SET NULL |
-| `audit_logs` | `action` | obrigatório |
 | `audit_logs` | `resource_type` | obrigatório |
-| `audit_logs` | `details` | default '{}'::jsonb |
 | `audit_logs` | `created_at` | default now() |
+| `audit_logs` | `action` | obrigatório |
 | `security_alerts` | `id` | PK; default gen_random_uuid() |
 | `security_alerts` | `alert_type` | obrigatório |
 | `security_alerts` | `severity` | default 'warning' |
@@ -617,7 +610,14 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `blocked_access_logs` | `reason` | obrigatório |
 | `blocked_access_logs` | `created_at` | default now() |
 | `user_roles` | `id` | PK; default gen_random_uuid() |
-| … +1113 linhas — lista completa em `context.json` | | |
+| `user_roles` | `user_id` | único; FK → users.id ON DELETE CASCADE |
+| `user_roles` | `role` | default 'agent' |
+| `user_roles` | `is_active` | default true |
+| `user_roles` | `created_at` | default now() |
+| `permissions` | `id` | PK; default gen_random_uuid() |
+| `permissions` | `name` | obrigatório; único |
+| `permissions` | `module` | obrigatório |
+| … +1088 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -625,9 +625,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 |---|---|---|---|---|
 | trigger_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_saved_filters_updated_at` |  |
 | trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default = true` |
-| users_update_timestamp | BEFORE UPDATE | `users` | `update_timestamp` |  |
 | contacts_update_timestamp | BEFORE UPDATE | `contacts` | `update_timestamp` |  |
-| users_email_validation | BEFORE INSERT OR UPDATE | `users` | `validate_email` |  |
 | contacts_email_validation | BEFORE INSERT OR UPDATE | `contacts` | `validate_email` | `NEW.email IS NOT NULL` |
 | contacts_phone_validation | BEFORE INSERT OR UPDATE | `contacts` | `validate_phone` | `NEW.phone IS NOT NULL` |
 | update_agent_goals_updated_at | BEFORE UPDATE | `agent_goals` | `update_updated_at_column` |  |
@@ -794,9 +792,19 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reorder_dialer_favorites` | reordenação limitada a 50 itens | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `reorder_dialer_favorites` | position inválida | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `reorder_dialer_favorites` | favorito % não pertence ao usuário | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
+| `get_agent_quality_ranking` | apenas administradores e supervisores veem o ranking de qualidade | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| `get_sla_compliance` | apenas administradores e supervisores veem a conformidade de SLA | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| `get_contact_interaction_metrics` | autenticacao obrigatoria | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| `get_optimistic_lock_stats` | autenticacao obrigatoria | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| `get_webhook_flush_daily` | apenas administradores e supervisores veem as metricas de flush | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| `agent_quality_ranking` | nao autorizado | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| `security_alert_sources` | nao autorizado | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | `geo_settings_exige_lista` | Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
 | `geo_restrictions_protege_ultimo` | Desligue o bloqueio geografico antes de remover o ultimo pais da lista | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
+| `retencao_apagar_lote` | retencao_apagar_lote: tabela nao permitida % | `supabase/migrations/20261204240000_retencao_logs_em_lotes.sql` |
+| `retencao_apagar_lote` | retencao_apagar_lote: prazo invalido % | `supabase/migrations/20261204240000_retencao_logs_em_lotes.sql` |
 | `ldap_bind_password_upsert` | ldap_bind_password_upsert: senha vazia | `supabase/migrations/20261204300000_ldap_bind_secret_vault.sql` |
+| `voip_trunks_sem_senha_legada` | etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault) | `supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -838,7 +846,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `agent_shifts` | `status` | `active`, `cancelled`, `completed`, `no_show`, `scheduled` | `scheduled` |
 | `time_off_requests` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `coaching_assignments` | `status` | **livre (sem enum/CHECK)** | `open` |
-| `conversations` | `status` | `closed`, `open`, `pending`, `resolved`, `snoozed` | `open` |
+| `conversations` | `status` | **livre (sem enum/CHECK)** |  |
 | `kb_articles` | `status` | `archived`, `draft`, `published` | `draft` |
 | `meeting_summaries` | `status` | `completed`, `failed`, `generating`, `pending` | `completed` |
 | `crm_field_suggestions` | `status` | **livre (sem enum/CHECK)** | `pending` |
@@ -853,6 +861,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cadence_step_runs` | `step_type` | **livre (sem enum/CHECK)** |  |
 | `cadence_step_runs` | `status` | `done`, `failed`, `skipped` |  |
 | `webhook_inbox` | `status` | `failed`, `ignored`, `processed`, `queued`, `received` | `received` |
+| `_s` | `status` | **livre (sem enum/CHECK)** |  |
 | `migration_status` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -898,7 +907,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `error` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>… +1 |
 | `status` | `exhausted` | compara | `src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
 | `status` | `expired` | compara, escreve | `src/pages/PasswordResetApproval.tsx`<br>`src/pages/VerifyEmail.tsx`<br>`supabase/functions/approve-password-reset/index.ts` |
-| `status` | `failed` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VirtualFax.tsx`<br>`supabase/functions/_shared/call-patterns.ts`<br>… +5 |
+| `status` | `failed` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VirtualFax.tsx`<br>`supabase/functions/_shared/call-patterns.ts`<br>… +4 |
 | `status` | `fulfilled` | compara | `supabase/functions/health-check/index.ts` |
 | `status` | `future` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `generating` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/hooks/useMeetingSummary.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
@@ -1572,6 +1581,7 @@ _nenhum item encontrado_
 | `financial_impact_daily` | `WITH calls_daily AS ( SELECT date_trunc('day', started_at)::date AS day, COUNT(*) AS total_calls, COALESCE(SUM(duration_seconds), 0) AS total_seconds, COALESCE(SUM(duration_seconds * 15 / 60), 0) AS estimated_cost_cents FROM public.call_sessions WHERE started_at > now() - interval '90 days' GROUP BY …` |
 | `index_usage` | `SELECT schemaname, relname AS tablename, indexrelname AS indexname, idx_scan AS index_scans, idx_tup_read AS tuples_read, idx_tup_fetch AS tuples_fetched, pg_size_pretty(pg_relation_size(indexrelid)) AS index_size FROM pg_stat_user_indexes ORDER BY idx_scan DESC` |
 | `unused_indexes` | `SELECT schemaname, relname AS tablename, indexrelname AS indexname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS index_size FROM pg_stat_user_indexes WHERE idx_scan = 0 AND indexrelname NOT LIKE 'pk_%' AND indexrelname NOT LIKE '%_pkey' ORDER BY pg_relation_size(indexrelid) DESC` |
+| `voip_trunk_senha_pendente` | `select t.id, t.name, t.vault_secret_name, t.sip_password_encrypted is not null as tem_formato_antigo from public.voip_trunks t where t.sip_password_encrypted is not null and (t.vault_secret_name is null or not exists (select 1 from vault.secrets s where s.name = t.vault_secret_name))` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -1934,6 +1944,7 @@ _nenhum item encontrado_
 | `PING_TIMEOUT_MS` | `5000` | `src/hooks/useNetworkMonitor.ts` |
 | `LATENCY_OK` | `150` | `src/hooks/useNetworkMonitor.ts` |
 | `LATENCY_UNSTABLE` | `400` | `src/hooks/useNetworkMonitor.ts` |
+| `RECENT_CONFLICTS_LIMIT` | `50` | `src/hooks/useOptimisticLockConflicts.ts` |
 | `COLUNAS_TRONCO` | `'id, trunk_id, duration_seconds, was_failover, created_at'` | `src/hooks/useQualityMetrics.ts` |
 | `BUCKET` | `'queue-audio'` | `src/hooks/useQueueAudioPrompts.ts` |
 | `SAFETY_POLL_MS` | `60` | `src/hooks/useQueueMetrics.ts` |
@@ -1944,10 +1955,14 @@ _nenhum item encontrado_
 | `SLA_VIOLATIONS_PAGE_SIZE` | `20` | `src/hooks/useSLA.ts` |
 | `ALL_SOURCES` | `"__all__"` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useSecurityAlertNotifications.ts` |
+| `ALERT_SOURCES_PAGE` | `1000` | `src/hooks/useSecurityAlertNotifications.ts` |
+| `ALERT_SOURCES_MAX_ROWS` | `20000` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `SESSION_DURATION_HOURS` | `24` | `src/hooks/useSessionManager.ts` |
 | `REFRESH_THRESHOLD_MINUTES` | `30` | `src/hooks/useSessionManager.ts` |
 | `SURVEY_COLUMNS` | `'id, name, survey_type, description, questions, is_active'` | `src/hooks/useSurveys.ts` |
 | `COLLECT_INTERVAL_MS` | `2000` | `src/hooks/useVoipQualityMonitor.ts` |
+| `WEBHOOK_METRICS_PAGE_SIZE` | `1000` | `src/hooks/useWebhookHealthData.ts` |
+| `WEBHOOK_METRICS_MAX_ROWS` | `20000` | `src/hooks/useWebhookHealthData.ts` |
 | `AGENT_STATUS_PADRAO` | `'offline'` | `src/lib/agentStatus.ts` |
 | `MAX_DEVICE_LABEL_LENGTH` | `60` | `src/lib/device-identity.ts` |
 | `FALLBACK_DEVICE_LABEL` | `'Dispositivo desconhecido'` | `src/lib/device-identity.ts` |
@@ -1964,6 +1979,7 @@ _nenhum item encontrado_
 | `DEDUPE_WINDOW_MS` | `60` | `src/lib/errorReporter.ts` |
 | `RATE_WINDOW_MS` | `60` | `src/lib/errorReporter.ts` |
 | `RATE_MAX_PER_WINDOW` | `10` | `src/lib/errorReporter.ts` |
+| `TAMANHO_PAGINA` | `1000` | `src/lib/exportacao-paginada.ts` |
 | `MASK_VISIBLE_DIGITS` | `4` | `src/lib/favorite-sync-labels.ts` |
 | `RING_ON_MS` | `1000` | `src/lib/incoming-call-alert.ts` |
 | `RING_CYCLE_MS` | `5000` | `src/lib/incoming-call-alert.ts` |
@@ -2040,6 +2056,7 @@ _nenhum item encontrado_
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/chatbot-respond/index.ts` |
 | `RETENCAO_DIAS` | `180` | `supabase/functions/cleanup-recordings/index.ts` |
 | `BATCH` | `100` | `supabase/functions/cleanup-recordings/index.ts` |
+| `SESSIONS_PER_CONTACT` | `500` | `supabase/functions/compute-best-time/index.ts` |
 | `PAGE_SIZE` | `1000` | `supabase/functions/data-lake-flush/index.ts` |
 | `MAX_TEXT` | `20` | `supabase/functions/embed-kb-article/index.ts` |
 | `AHT` | `240` | `supabase/functions/forecast-call-volume/index.ts` |
@@ -2178,7 +2195,6 @@ _nenhum item encontrado_
 | `setTimeout(() => { navigate('/'); }, 3000);` | `src/pages/VerifyEmail.tsx` |
 | `setTimeout(() => setCopiedId(null), 2000);` | `src/pages/VideoConference.tsx` |
 | `sinceIso: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),` | `src/pages/admin/SecurityAlerts.tsx` |
-| `const sinceIso = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | `return new Date(agora - horas * 60 * 60 * 1000).toISOString();` | `supabase/functions/_shared/digest.ts` |
 | `z.number().finite().min(0).max(24 * 60 * 60 * 1000 * 365);` | `supabase/functions/_shared/numeric-schemas.ts` |
 | `const fifteenMinutesAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();` | `supabase/functions/check-goals/index.ts` |
@@ -2237,7 +2253,6 @@ _nenhum item encontrado_
 | 8 | `src/components/executive/PendingFollowupsCard.tsx` |
 | 20 | `src/components/executive/QualityTrunkDashboard.tsx` |
 | 50 | `src/components/executive/QualityTrunkDashboard.tsx` |
-| 5000 | `src/components/network/AgentQualityRanking.tsx` |
 | 20 | `src/components/network/QualityAlertsCard.tsx` |
 | 100 | `src/components/notification-center/useNotificationCenter.ts` |
 | 1 | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
@@ -2265,13 +2280,12 @@ _nenhum item encontrado_
 | 100 | `src/hooks/useMeetingSummary.ts` |
 | 1 | `src/hooks/useMultiChannelCall.ts` |
 | 50 | `src/hooks/useNotifications.ts` |
-| 1000 | `src/hooks/useOptimisticLockConflicts.ts` |
+| 0 | `src/hooks/useOptimisticLockConflicts.ts` |
 | 50 | `src/hooks/useQualityMetrics.ts` |
 | 1 | `src/hooks/useQueueMetrics.ts` |
 | 100 | `src/hooks/useRateLimitData.ts` |
 | 50 | `src/hooks/useRateLimitData.ts` |
 | 2000 | `src/hooks/useSLA.ts` |
-| 5000 | `src/hooks/useSecurityAlertNotifications.ts` |
 | 5 | `src/hooks/useSecurityDashboard.ts` |
 | 20 | `src/hooks/useSecurityMonitoringData.ts` |
 | 50 | `src/hooks/useSecurityMonitoringData.ts` |
@@ -2282,6 +2296,7 @@ _nenhum item encontrado_
 | 500 | `src/hooks/useTrackers.ts` |
 | 1 | `src/hooks/useVoipMonitoringSettings.ts` |
 | 10000 | `src/hooks/useWebhookHealthData.ts` |
+| 5000 | `src/lib/exportacao-paginada.ts` |
 | 200 | `src/lib/voipRecommendationCoaching.ts` |
 | 500 | `src/pages/AuditLogs.tsx` |
 | 1 | `src/pages/HoldAlertSettings.tsx` |
@@ -2294,10 +2309,8 @@ _nenhum item encontrado_
 | 50 | `src/pages/TopicDetection.tsx` |
 | 200 | `src/pages/TranslationCenter.tsx` |
 | 20 | `src/pages/admin/DatabaseHealth.tsx` |
-| 1000 | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | 200 | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | 500 | `src/pages/admin/VoiceQuality.tsx` |
-| 5000 | `src/pages/roles/RoleAuditTrail.tsx` |
 | 50 | `supabase/functions/analyze-contact-profile/index.ts` |
 | 30 | `supabase/functions/analyze-live-utterance/index.ts` |
 | 50 | `supabase/functions/analyze-live-utterance/index.ts` |
@@ -2358,6 +2371,7 @@ _nenhum item encontrado_
 | Mensagem | Arquivo |
 |---|---|
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
+| exec_sql falhou em ${m.arquivo} (${o.nome}): ${resposta.status} ${await resposta.text()} | `scripts/ci/verificar-schema.mjs` |
 | Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/diagnostico/check-cfmlmc-db.mjs` |
 | Credencial ausente: defina SUPABASE_SERVICE_ROLE_KEY no ambiente. | `scripts/diagnostico/check-data.mjs` |
 | Credencial ausente: defina SUPABASE_DB_URL ou DB_PASSWORD no ambiente. | `scripts/diagnostico/check-rls.mjs` |
@@ -2656,8 +2670,7 @@ _nenhum item encontrado_
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
-| Erro ao desbloquear IP | `src/hooks/useRateLimitData.ts` |
-| … +246 linhas — lista completa em `context.json` | |
+| … +247 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2708,7 +2721,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3512 testes em 431 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3523 testes em 433 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2914,6 +2927,7 @@ _nenhum item encontrado_
 | `supabase/functions/score-call-attempt/__tests__/index.test.ts` | 7 | score-call-attempt: 401 sem Authorization · score-call-attempt: validação rejeita phone curto demais · score-call-attempt: DNC força score=0 e recommendation=block · score-call-attempt: fora de horário multiplica score por 0.1 … |
 | `supabase/functions/translate-utterance/__tests__/index.test.ts` | 7 | translate-utterance: 401 sem Authorization · translate-utterance: 400 com body inválido (sem callSessionId) · translate-utterance: rejeita idioma não suportado · translate-utterance: trata 429 (rate limit) sem expor stack … |
 | `tests/e2e/legado/dashboard.spec.ts` | 7 | Dashboard · sem sessao redireciona para /login · com sessao · carrega a home com o titulo do app … |
+| `scripts/ci/__tests__/verificar-schema.test.mjs` | 6 | objeto existe -> presente · constraint so vale se a definicao contem os valores exigidos · migration com objeto ausente vira veredito ausente e lista o objeto · migration sem objeto conferivel nao conta como falha … |
 | `src/components/auth/__tests__/PermissionGate.test.tsx` | 6 | PermissionGate · nao renderiza nada enquanto as permissoes carregam · mostra o estado padrao de sem permissao quando nao ha fallback · respeita fallback explicito, inclusive null … |
 | `src/components/call-library/__tests__/SurveysPanel.test.tsx` | 6 | SurveysPanel · envia a pesquisa escolhida pelo id real (nao um valor fixo) · sem pesquisa cadastrada bloqueia o envio e explica o motivo · cria pesquisa com o nome informado … |
 | `src/components/compliance/dnc/__tests__/DNCTable.test.tsx` | 6 | DNCTable — rastreabilidade e edicao (etapa 175) · tem rotulo acessivel para editar e para remover, com o telefone · pede confirmacao mostrando o numero antes de remover · mostra autor e data quando a entrada foi removida … |
@@ -2932,6 +2946,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useMeetingSummary.test.ts` | 6 | useMeetingSummary - parse · normaliza arrays nulos para [] · useMeetingSummary - generate · sucesso → toast.success … |
 | `src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx` | 6 | useMultiChannelCall — barreira de compliance (etapa 034) · bloqueia a discagem quando o pre-dial check reprova · libera a discagem quando ha mais de um motivo aprovado · chamada recebida ignora a barreira (skipComplianceCheck) … |
 | `src/hooks/__tests__/useNetworkMonitor.coverage.test.tsx` | 6 | useNetworkMonitor (coverage) · pings /favicon.ico and classifies as online on success · reports offline when navigator is offline · handles ping error -> unstable then offline after repeated failures … |
+| `src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx` | 6 | useOptimisticLockConflicts · aggregates stats for default 24h period · applies table filter via eq and to the RPC · does not filter when tableFilter is  … |
 | `src/hooks/__tests__/useRateLimitData.writeResult.test.tsx` | 6 | useRateLimitData — resultado real das escritas · pede a contagem ao banco nas duas escritas · unblockIP nao anuncia sucesso quando 0 linhas foram alteradas · unblockIP anuncia sucesso quando a linha foi alterada … |
 | `src/hooks/__tests__/useScorecards.transicao.test.tsx` | 6 | useScorecards.updateStatus · aceita draft -> submitted · recusa pular etapa (draft -> approved) sem tocar o banco · recusa reabrir scorecard aprovado … |
 | `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
@@ -2975,7 +2990,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHoldSoundAlert.coverage.test.tsx` | 5 | useHoldSoundAlert · toggles sound and persists to localStorage · reads persisted disabled state · plays test sounds … |
 | `src/hooks/__tests__/useLearning.coverage.test.tsx` | 5 | useLearning · loads modules and completions · markComplete success shows toast · markComplete error shows toast … |
 | `src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx` | 5 | useMultiDeviceRing · loads devices and default settings, runs mutations · updateSettings updates existing record · não cria outra linha de configurações quando a leitura falha … |
-| `src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx` | 5 | useOptimisticLockConflicts · aggregates stats for default 24h period · applies table filter via eq · does not filter when tableFilter is  … |
 | `src/hooks/__tests__/useProfile.coverage.test.tsx` | 5 | useProfile · loads profile on mount · updates profile successfully · strips id/role from updates and rolls back on error … |
 | `src/hooks/__tests__/useQualityAlerts.coverage.test.tsx` | 5 | useQualityAlerts · does not alert when there are no metrics · does not alert when quality is good · alerts when quality_label is poor … |
 | `src/hooks/__tests__/useRateLimitData.coverage.test.tsx` | 5 | useRateLimitData · loads data and exposes derived state · filters logs by search term · runs refresh, resolveAlert, unblockIP and cleanOldLogs … |
@@ -3011,8 +3025,7 @@ _nenhum item encontrado_
 | `tests/e2e/legado/calls.spec.ts` | 5 | Fluxo de chamadas · /calls carrega o softphone unificado · /call-history carrega · /analytics carrega … |
 | `scripts/inventario/__tests__/gerar-rotas.test.mjs` | 4 | import nomeado simples e com apelido viram entrada no mapa · import default e namespace viram entrada no mapa · rota com componente importado por nome resolve o arquivo · so a pagina que nenhuma rota alcanca entra em paginas_orfas |
 | `src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` | 4 | AICallAnalysis — acoes de triagem (etapa 164) · marcar como resolvido persiste o estado e desabilita o botao · requer follow-up sem telefone nao cria retorno · requer follow-up cria o retorno agendado com os dados preenchidos |
-| `src/components/auth/__tests__/SessionExpiredDialog.test.tsx` | 4 | sessão expirada · mantém o formulário preenchido e reautentica sem sair da tela · mostra o erro de credencial e mantém o diálogo aberto · renova sozinho quando o refresh token ainda vale |
-| … +131 linhas — lista completa em `context.json` | | |
+| … +133 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3183,6 +3196,8 @@ _nenhum item encontrado_
 | `notify_missed_calls` | `supabase/migrations/20261123120000_user_preferences.sql` |
 | `notify_sound` | `supabase/migrations/20261123120000_user_preferences.sql` |
 | `notify_voicemail` | `supabase/migrations/20261123120000_user_preferences.sql` |
+| `notify_ops_volume_drop` | `supabase/migrations/20261204220000_check_colunas_governadas.sql` |
+| `notify_supervisor_quality_drift` | `supabase/migrations/20261204220000_check_colunas_governadas.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -3203,7 +3218,6 @@ _nenhum item encontrado_
 | e usa `location.pathname` apenas para reiniciar a animação ao trocar de página. | `src/components/navigation/NavigationProgress.tsx` |
 | entrada (etapa 251) e segue sendo carregada apenas pelas rotas lazy que a usam. | `src/components/navigation/PageTransition.tsx` |
 | antigo não existe mais no servidor. Este limite dá uma segunda chance (rede | `src/components/navigation/RouteSuspenseFallback.tsx` |
-| Total alerts (não distribuímos por agente — apenas total para contexto) | `src/components/network/AgentQualityRanking.tsx` |
 | Lógica de auto-apply: apenas critical + function (categoria infra implícita) | `src/components/network/VoipRecommendationsPanel.tsx` |
 | Uma faixa desativada depois de salva não pode permanecer selecionada. | `src/components/queues/QueueAudioSlotSelect.tsx` |
 | Teto explicito: sem .limit() o PostgREST devolve no maximo 1000 linhas e o painel | `src/hooks/useActiveCallsRealtime.ts` |
@@ -3261,6 +3275,7 @@ _nenhum item encontrado_
 | (`validation`) para a UI renderizar mensagens inline por campo e bloqueia | `src/hooks/useWebhookConfig.ts` |
 | base já validado; garantimos apenas que max >= base ao persistir | `src/hooks/useWebhookConfig.ts` |
 | validação (para UI inline) | `src/hooks/useWebhookConfig.ts` |
+| Etapa 238: o `.limit(10000)` era um teto que o PostgREST corta em silencio | `src/hooks/useWebhookHealthData.ts` |
 | * Mostra apenas o final do segredo; o valor completo só sai na ação de revelar/copiar. */ | `src/hooks/useWebhookSecrets.ts` |
 | Le apenas papeis ativos e nao expirados, aplicando precedencia | `src/hooks/auth/useAuthProfile.ts` |
 | somente se o usuario nao tiver nenhum papel em user_roles. | `src/hooks/auth/useAuthProfile.ts` |
@@ -3283,6 +3298,8 @@ _nenhum item encontrado_
 | 401/403: sem sessao ou sem permissao | `src/lib/edgeError.ts` |
 | * Só para testes: zera o estado de dedupe/limite. */ | `src/lib/errorReporter.ts` |
 | * `true` quando o relato deve ser gravado (fora da janela de dedupe e do teto). */ | `src/lib/errorReporter.ts` |
+| num `.limit(5000)` unico (etapa 238). | `src/lib/exportacao-paginada.ts` |
+| um `limit(5000)` nao devolve 5000 linhas, devolve 1000 e mente ao usuario | `src/lib/exportacao-paginada.ts` |
 | gravado por inteiro: apenas os últimos dígitos, o suficiente para o agente | `src/lib/favorite-sync-labels.ts` |
 | * Mascara um telefone preservando apenas os últimos dígitos. | `src/lib/favorite-sync-labels.ts` |
 | - trunkOnline: +20 (apenas se hasTrunk) | `src/lib/health-score.ts` |
@@ -3332,6 +3349,7 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/TranslationCenter.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
+| Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de | `src/pages/roles/RoleAuditTrail.tsx` |
 | * Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração | `supabase/functions/_shared/allowed-hosts.ts` |
 | deve sair sem passar por `assertSafeOutboundUrl`. | `supabase/functions/_shared/allowed-hosts.ts` |
 | `allowPrivate` remove apenas o bloqueio de faixas privadas. | `supabase/functions/_shared/allowed-hosts.ts` |
@@ -3371,6 +3389,7 @@ _nenhum item encontrado_
 | nao toca storage, e o bucket `call-recordings` cresceria sem limite. A regra | `supabase/functions/cleanup-recordings/index.ts` |
 | de negocio e 180 dias. | `supabase/functions/cleanup-recordings/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/compute-account-health/index.ts` |
+| Histórico considerado por contato, igual ao `.limit(500)` que existia por contato. | `supabase/functions/compute-best-time/index.ts` |
 | 2. Clean old rate limit logs (older than 7 days) | `supabase/functions/database-cleanup/index.ts` |
 | 3. Clean resolved rate limit alerts (older than 30 days) | `supabase/functions/database-cleanup/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-churn-risk/index.ts` |
@@ -3422,3 +3441,6 @@ _nenhum item encontrado_
 | * Normaliza telefone para comparação (apenas dígitos). */ | `supabase/functions/whatsapp-inbound/idempotency.ts` |
 | Erro de dedup não pode derrubar a entrega: registra e segue. | `supabase/functions/whatsapp-inbound/index.ts` |
 | Required but empty | `supabase/functions/whatsapp-inbound/schema_test.ts` |
+| ')` em `contact_interactions` sem limite | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| ) AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| ) AS qtd FROM base WHERE user_id IS NOT NULL GROUP BY user_id ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |

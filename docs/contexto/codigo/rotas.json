@@ -507,10 +507,11 @@
     "audit_logs",
     "rls_audit_logs",
     "user_profiles",
-    "user_roles",
-    "webhook_flush_metrics"
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_webhook_flush_daily"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -1622,7 +1623,9 @@
    "tabelas": [
     "optimistic_lock_conflicts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_optimistic_lock_stats"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -3103,7 +3106,9 @@
     "voip_quality_alerts",
     "voip_recommendation_actions"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_agent_quality_ranking"
+   ],
    "edges": [
     "voip-capacity-forecast",
     "voip-capacity-recommendations",
@@ -4044,7 +4049,7 @@
     "supervisor",
     "viewer"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,

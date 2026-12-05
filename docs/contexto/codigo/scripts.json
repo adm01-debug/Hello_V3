@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 39,
+ "total": 40,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -67,10 +67,12 @@
   {
    "arquivo": "scripts/ci/apply-migrations.sh",
    "descricao": "Etapa 134 - aplica as migrations do repositorio num Postgres vazio e registra cada falha. O objetivo nao e \"passar de qualquer jeito\": e provar (ou refutar)",
-   "linhas": 399,
+   "linhas": 785,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "banco-virgem.yml"
+   ],
    "orfao": false
   },
   {
@@ -136,6 +138,20 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/verificar-schema.mjs",
+   "descricao": "* \"Esta migration esta aplicada?\" respondido pelo objeto, nao pelo ledger (etapa 135, A-093).",
+   "linhas": 189,
+   "env": [
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
    "orfao": false
   },
   {

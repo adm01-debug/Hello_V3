@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 496,
+ "total": 507,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 421
+  "unit": 423
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 414
+   "arquivos": 416
   },
   {
    "padrao": "tests/",
@@ -41,6 +41,15 @@
     "src/pages/Login.tsx"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "scripts/ci/__tests__/verificar-schema.test.mjs",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "scripts/ci/verificar-schema.mjs"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "scripts/inventario/__tests__/gerar-rotas.test.mjs",
@@ -1497,11 +1506,11 @@
   {
    "arquivo": "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 80,
+   "linhas": 105,
    "testa": [
     "src/hooks/useOptimisticLockConflicts.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/usePageTitle.coverage.test.tsx",
@@ -2422,6 +2431,15 @@
     "src/lib/safe-date.ts"
    ],
    "casos": 38
+  },
+  {
+   "arquivo": "src/lib/__tests__/exportacao-paginada.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "src/lib/exportacao-paginada.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/__tests__/favorite-sync-labels.test.ts",
@@ -4043,7 +4061,10 @@
   "supabase/tests/cadence_tick_rls_test.sql",
   "supabase/tests/call_scorecards_status_rls_test.sql",
   "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
+  "supabase/tests/call_sessions_status_check_rls_test.sql",
   "supabase/tests/calling_hours_fail_closed_rls_test.sql",
+  "supabase/tests/check_colunas_governadas_rls_test.sql",
+  "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
   "supabase/tests/claim_next_dialer_contact_rls_test.sql",
   "supabase/tests/client_errors_rls_test.sql",
   "supabase/tests/contact_patterns_timezone_rls_test.sql",
@@ -4061,7 +4082,12 @@
   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
   "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
   "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+  "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+  "supabase/tests/etapa_239_contact_insights_test.sql",
   "supabase/tests/etapa_240_status_diario_publico_test.sql",
+  "supabase/tests/etapa_242_indices_uso_real_test.sql",
+  "supabase/tests/etapa_243_indices_trigram_test.sql",
+  "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
   "supabase/tests/etapa_254_volumes_rls_test.sql",
   "supabase/tests/geo_tables_retroativo_rls_test.sql",
   "supabase/tests/geo_write_policies_rls_test.sql",
@@ -4087,6 +4113,7 @@
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
   "supabase/tests/recurring_holidays_rls_test.sql",
   "supabase/tests/redaction_log_rls_test.sql",
+  "supabase/tests/retencao_logs_rls_test.sql",
   "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
   "supabase/tests/role_helpers_stable_rls_test.sql",
   "supabase/tests/role_source_of_truth_test.sql",
@@ -4096,6 +4123,7 @@
   "supabase/tests/webhook_secrets_rls_test.sql"
  ],
  "cobertura_por_arquivo": {
+  "scripts/ci/verificar-schema.mjs": 1,
   "scripts/inventario/gerar-rotas.mjs": 1,
   "src/components/accounts/AccountJourneyControl.tsx": 1,
   "src/components/admin/extensions/HealthScoreBadge.tsx": 1,
@@ -4342,6 +4370,7 @@
   "src/lib/export/callHistoryCsv.ts": 1,
   "src/lib/export/index.ts": 4,
   "src/lib/export/reportCsv.ts": 1,
+  "src/lib/exportacao-paginada.ts": 1,
   "src/lib/favorite-sync-labels.ts": 1,
   "src/lib/health-score.ts": 2,
   "src/lib/holdReminderSounds.ts": 1,
