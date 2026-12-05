@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2017ee8f54300f1207151acf862fe92082b8a614",
+  "commit": "ad3bf46643a6b762766a8eacda8b53790511039e",
   "branch": "main",
-  "data_commit": "2026-12-04T22:03:11-03:00",
+  "data_commit": "2026-12-04T22:04:12-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ad3bf46",
+    "data": "2026-12-04",
+    "assunto": "feat(edge): agregacao dos padroes de chamada sem N+1 (etapa 248) (#590)"
+   },
    {
     "sha": "2017ee8",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "127b367",
     "data": "2026-12-04",
     "assunto": "fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)"
-   },
-   {
-    "sha": "34cac22",
-    "data": "2026-12-04",
-    "assunto": "feat(inbox): botao Reabrir com motivo obrigatorio (#546)"
    }
   ],
-  "arquivos_mudados_7d": 559,
+  "arquivos_mudados_7d": 561,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 287
+    "mudancas": 284
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 201
+    "mudancas": 200
    },
    {
     "pasta": "src/lib/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 72
+    "mudancas": 74
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 201
+    "mudancas": 200
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -234,12 +234,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/validate-geo/index.ts",
+    "arquivo": "docs/edge-functions/README.md",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 8
+    "arquivo": "supabase/functions/validate-geo/index.ts",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useAgentRanking.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": ".env.example",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1933,
-  "arquivos_codigo": 1407,
-  "linhas_codigo": 187232,
+  "arquivos_total": 1935,
+  "arquivos_codigo": 1409,
+  "linhas_codigo": 187578,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 237,
-   "linhas": 25933
+   "arquivos": 239,
+   "linhas": 26279
   },
   "tailwind.config.ts": {
    "arquivos": 1,

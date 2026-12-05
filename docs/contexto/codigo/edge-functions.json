@@ -45,6 +45,8 @@
   "supabase/functions/_shared/auth.ts",
   "supabase/functions/_shared/business-hours.ts",
   "supabase/functions/_shared/business-hours_test.ts",
+  "supabase/functions/_shared/call-patterns.ts",
+  "supabase/functions/_shared/call-patterns_test.ts",
   "supabase/functions/_shared/client-ip.ts",
   "supabase/functions/_shared/client-ip_test.ts",
   "supabase/functions/_shared/constant-time.ts",

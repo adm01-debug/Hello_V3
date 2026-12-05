@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2017ee8f54` · branch `main` · 2026-12-05 01:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ad3bf46643` · branch `main` · 2026-12-05 01:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -898,7 +898,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `error` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>… +1 |
 | `status` | `exhausted` | compara | `src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
 | `status` | `expired` | compara, escreve | `src/pages/PasswordResetApproval.tsx`<br>`src/pages/VerifyEmail.tsx`<br>`supabase/functions/approve-password-reset/index.ts` |
-| `status` | `failed` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VirtualFax.tsx`<br>`supabase/functions/compute-best-time/index.ts`<br>… +4 |
+| `status` | `failed` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VirtualFax.tsx`<br>`supabase/functions/_shared/call-patterns.ts`<br>… +5 |
 | `status` | `fulfilled` | compara | `supabase/functions/health-check/index.ts` |
 | `status` | `future` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `generating` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/hooks/useMeetingSummary.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
@@ -977,6 +977,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `first-input` | escreve | `src/lib/web-vitals.ts` |
 | `type` | `function` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `hangup` | escreve | `src/pages/CallFlowDesigner.tsx` |
+| `type` | `hour` | compara | `supabase/functions/_shared/call-patterns.ts` |
 | `type` | `image` | escreve | `supabase/functions/whatsapp-inbound/schema_test.ts` |
 | `type` | `image_url` | escreve | `supabase/functions/ocr-virtual-fax/index.ts` |
 | `type` | `in1h` | compara, escreve | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
@@ -1025,6 +1026,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `voicemail` | escreve | `src/pages/CallFlowDesigner.tsx` |
 | `type` | `warning` | compara, escreve | `src/hooks/useHoldSoundAlert.ts`<br>`supabase/functions/voip-failover-notifier/index.ts` |
 | `type` | `websearch` | escreve | `src/hooks/useKnowledgeBase.ts`<br>`supabase/functions/chatbot-respond/index.ts` |
+| `type` | `weekday` | compara | `supabase/functions/_shared/call-patterns.ts` |
 | `state` | `CLOSED` | escreve | `supabase/functions/_shared/resilience.ts` |
 | `state` | `HALF_OPEN` | compara | `supabase/functions/_shared/resilience.ts` |
 | `state` | `OPEN` | compara | `supabase/functions/_shared/resilience.ts` |
@@ -2019,6 +2021,8 @@ _nenhum item encontrado_
 | `ID_MAX` | `100` | `supabase/functions/_shared/ai-body-schemas.ts` |
 | `MINUTE_MS` | `60` | `supabase/functions/_shared/business-hours.ts` |
 | `MAX_ITERATIONS` | `400` | `supabase/functions/_shared/business-hours.ts` |
+| `MIN_ATTEMPTS_FOR_BEST` | `2` | `supabase/functions/_shared/call-patterns.ts` |
+| `ANSWERED_MIN_SECONDS` | `5` | `supabase/functions/_shared/call-patterns.ts` |
 | `SEGREDO_CRON_FILA_CRM` | `'crm_sync_cron_token'` | `supabase/functions/_shared/cron-db-token.ts` |
 | `TAMANHO_PAGINA` | `1000` | `supabase/functions/_shared/digest.ts` |
 | `LIMITE_POR_USUARIO` | `50` | `supabase/functions/_shared/digest.ts` |

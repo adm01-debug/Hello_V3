@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(edge): agregacao dos padroes de chamada sem N+1 (etapa 248) (#590)",
    "feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)",
    "fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)",
    "fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)",
-   "fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)",
-   "feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)"
+   "fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)"
   ]
  },
  "pr_template": null,
