@@ -21,9 +21,7 @@ begin
      -- revogado de anon por 20261127200000_revoke_anon_role_helpers.sql: predicado
      -- so com uid() nunca e verdadeiro para anon. Por isso ele fica fora da lista.
      and (coalesce(p.qual, '') || ' ' || coalesce(p.with_check, ''))
-           ~* '(auth\.|is_admin|get_user_agent_name|get_user_agent_id|has_role|is_supervisor|can_access)'
-     and (coalesce(p.qual, '') || ' ' || coalesce(p.with_check, ''))
-           ~* '(^|[^_a-z0-9])uid\(\)';
+           ~* '(auth\.|is_admin|get_user_agent_name|get_user_agent_id|has_role|is_supervisor|can_access)';
 
   if v_falta is not null then
     raise exception 'FALHA 1: ainda ha policies de public avaliadas por anon com predicado de usuario: %', left(v_falta, 1500);
