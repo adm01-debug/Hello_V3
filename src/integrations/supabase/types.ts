@@ -2671,6 +2671,7 @@ export type Database = {
           last_answered_at: string | null
           last_attempt_at: string | null
           total_answered: number
+          timezone: string
           total_attempts: number
           updated_at: string
         }
@@ -2688,6 +2689,7 @@ export type Database = {
           last_answered_at?: string | null
           last_attempt_at?: string | null
           total_answered?: number
+          timezone?: string
           total_attempts?: number
           updated_at?: string
         }
@@ -2705,6 +2707,7 @@ export type Database = {
           last_answered_at?: string | null
           last_attempt_at?: string | null
           total_answered?: number
+          timezone?: string
           total_attempts?: number
           updated_at?: string
         }
@@ -5404,6 +5407,7 @@ export type Database = {
           enabled: boolean
           id: string
           service_level_critical: number
+          service_level_threshold_seconds: number
           service_level_warning: number
           updated_at: string
         }
@@ -5417,6 +5421,7 @@ export type Database = {
           enabled?: boolean
           id?: string
           service_level_critical?: number
+          service_level_threshold_seconds?: number
           service_level_warning?: number
           updated_at?: string
         }
@@ -5430,6 +5435,7 @@ export type Database = {
           enabled?: boolean
           id?: string
           service_level_critical?: number
+          service_level_threshold_seconds?: number
           service_level_warning?: number
           updated_at?: string
         }
@@ -7621,7 +7627,6 @@ export type Database = {
           notes: string | null
           priority: number
           provider: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted: string
           sip_realm: string | null
           sip_server: string
           sip_username: string
@@ -7646,7 +7651,6 @@ export type Database = {
           notes?: string | null
           priority?: number
           provider?: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted: string
           sip_realm?: string | null
           sip_server: string
           sip_username: string
@@ -7671,7 +7675,6 @@ export type Database = {
           notes?: string | null
           priority?: number
           provider?: Database["public"]["Enums"]["voip_provider"]
-          sip_password_encrypted?: string
           sip_realm?: string | null
           sip_server?: string
           sip_username?: string
@@ -7859,6 +7862,10 @@ export type Database = {
       }
     }
     Functions: {
+      contact_insights_metrics: {
+        Args: { p_days?: number }
+        Returns: Json
+      }
       status_trunk_daily: {
         Args: { p_days?: number }
         Returns: { dia: string; ok: number; total: number }[]
@@ -8139,6 +8146,21 @@ export type Database = {
       }
       reset_public_index_stats: { Args: never; Returns: Json }
       reorder_dialer_favorites: { Args: { p_changes: Json }; Returns: number }
+      agent_quality_ranking: {
+        Args: { p_since: string }
+        Returns: {
+          agent_name: string
+          total_calls: number
+          mos_avg: number | null
+          sla_pct: number | null
+          alerts_count: number
+          alerts_per_agent: number
+        }[]
+      }
+      security_alert_sources: {
+        Args: { p_since: string }
+        Returns: { source_type: string; total: number }[]
+      }
       rollback_migration: {
         Args: { p_reason: string; p_version: string }
         Returns: boolean

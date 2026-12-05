@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { mesmaString } from '../_shared/constant-time.ts';
+import { serviceLevel as calcularServiceLevel, DEFAULT_SERVICE_LEVEL_THRESHOLD } from '../_shared/queue-metrics.ts';
 
 
 // Default thresholds (used as fallback)
@@ -116,8 +117,13 @@ serve(async (req) => {
     const totalHoldTime = completed.reduce((sum, call) => sum + (call.hold_time_seconds || 0), 0);
     const avgWaitTime = completed.length > 0 ? Math.round(totalHoldTime / completed.length) : 0;
     const abandonmentRate = total > 0 ? Math.round((abandoned.length / total) * 100) : 0;
-    const answeredQuickly = completed.filter(call => (call.hold_time_seconds || 0) <= 30).length;
-    const serviceLevelPercent = completed.length > 0 ? Math.round((answeredQuickly / completed.length) * 100) : 100;
+    // Etapa 103: mesma janela (ultima hora), mesma formula e mesmo limiar do
+    // dashboard, do painel do supervisor e do check-goals. O 30 s e o
+    // denominador so de atendidas faziam este alerta mostrar numero diferente.
+    const serviceLevelPercent = Math.round(calcularServiceLevel(
+      [...completed, ...abandoned] as Array<{ hold_time_seconds: number | null; status: string | null }>,
+      settingsData?.service_level_threshold_seconds ?? DEFAULT_SERVICE_LEVEL_THRESHOLD,
+    ) ?? 0);
     // Check if we need to create alerts
     const alerts: Array<{
       call_session_id: string;

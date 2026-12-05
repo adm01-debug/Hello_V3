@@ -18,7 +18,7 @@
 -- 1) Funções internas: tira EXECUTE de PUBLIC e anon
 -- ---------------------------------------------------------------------------
 DO $$ BEGIN
-  IF to_regprocedure('public.apply_migration()') IS NOT NULL THEN
+  IF to_regprocedure('public.apply_migration(character varying, character varying, character varying)') IS NOT NULL THEN
     REVOKE EXECUTE ON FUNCTION public.apply_migration(p_version character varying, p_name character varying, p_checksum character varying) FROM PUBLIC, anon;
   END IF;
 END $$;
@@ -150,7 +150,7 @@ DO $$ BEGIN
   END IF;
 END $$;
 DO $$ BEGIN
-  IF to_regprocedure('public.rollback_migration()') IS NOT NULL THEN
+  IF to_regprocedure('public.rollback_migration(character varying, text)') IS NOT NULL THEN
     REVOKE EXECUTE ON FUNCTION public.rollback_migration(p_version character varying, p_reason text) FROM PUBLIC, anon;
   END IF;
 END $$;
@@ -235,7 +235,7 @@ END $$;
 --    são triggers, notificadores, jobs de limpeza e diagnóstico de banco)
 -- ---------------------------------------------------------------------------
 DO $$ BEGIN
-  IF to_regprocedure('public.apply_migration()') IS NOT NULL THEN
+  IF to_regprocedure('public.apply_migration(character varying, character varying, character varying)') IS NOT NULL THEN
     REVOKE EXECUTE ON FUNCTION public.apply_migration(p_version character varying, p_name character varying, p_checksum character varying) FROM authenticated;
   END IF;
 END $$;
@@ -357,7 +357,7 @@ DO $$ BEGIN
   END IF;
 END $$;
 DO $$ BEGIN
-  IF to_regprocedure('public.rollback_migration()') IS NOT NULL THEN
+  IF to_regprocedure('public.rollback_migration(character varying, text)') IS NOT NULL THEN
     REVOKE EXECUTE ON FUNCTION public.rollback_migration(p_version character varying, p_reason text) FROM authenticated;
   END IF;
 END $$;
@@ -485,10 +485,20 @@ REVOKE ALL ON public.financial_impact_daily FROM anon;
 -- ---------------------------------------------------------------------------
 -- 5) search_path fixo nas 4 funções sinalizadas pelo advisor
 -- ---------------------------------------------------------------------------
-ALTER FUNCTION public.update_saved_filters_updated_at() SET search_path = public, pg_temp;
-ALTER FUNCTION public.ensure_single_default_filter() SET search_path = public, pg_temp;
-ALTER FUNCTION public.apply_migration(character varying, character varying, character varying) SET search_path = public, pg_temp;
-ALTER FUNCTION public.rollback_migration(character varying, text) SET search_path = public, pg_temp;
+DO $$ BEGIN
+  IF to_regprocedure('public.update_saved_filters_updated_at()') IS NOT NULL THEN
+    ALTER FUNCTION public.update_saved_filters_updated_at() SET search_path = public, pg_temp;
+  END IF;
+  IF to_regprocedure('public.ensure_single_default_filter()') IS NOT NULL THEN
+    ALTER FUNCTION public.ensure_single_default_filter() SET search_path = public, pg_temp;
+  END IF;
+  IF to_regprocedure('public.apply_migration(character varying, character varying, character varying)') IS NOT NULL THEN
+    ALTER FUNCTION public.apply_migration(character varying, character varying, character varying) SET search_path = public, pg_temp;
+  END IF;
+  IF to_regprocedure('public.rollback_migration(character varying, text)') IS NOT NULL THEN
+    ALTER FUNCTION public.rollback_migration(character varying, text) SET search_path = public, pg_temp;
+  END IF;
+END $$;
 
 
 -- ---------------------------------------------------------------------------
@@ -666,6 +676,10 @@ CREATE POLICY "Authenticated can insert versions" ON public.entity_versions
 --    Nenhuma referência em src/ ou supabase/functions/ (verificado).
 -- ---------------------------------------------------------------------------
 REVOKE ALL ON public.schema_migrations FROM anon, authenticated;
-REVOKE ALL ON public.migration_rollbacks FROM anon, authenticated;
+DO $$ BEGIN
+  IF to_regclass('public.migration_rollbacks') IS NOT NULL THEN
+    REVOKE ALL ON public.migration_rollbacks FROM anon, authenticated;
+    GRANT SELECT ON public.migration_rollbacks TO service_role;
+  END IF;
+END $$;
 GRANT SELECT ON public.schema_migrations TO service_role;
-GRANT SELECT ON public.migration_rollbacks TO service_role;

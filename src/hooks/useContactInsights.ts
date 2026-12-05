@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useContacts, Contact, ContactInteraction } from '@/hooks/useContacts';
+import { useContacts, Contact } from '@/hooks/useContacts';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 
@@ -34,6 +34,26 @@ export interface DashboardMetrics {
   atRiskContacts: Contact[];
 }
 
+// Janela dos insights. A agregacao roda no banco (etapa 239): a RPC devolve
+// um objeto com poucos numeros em vez de baixar a tabela de interacoes.
+const INSIGHTS_WINDOW_DAYS = 30;
+
+interface ContactInsightsMetrics {
+  total_interactions: number;
+  distinct_contacts: number;
+  window_days: number;
+  trend: { date: string; count: number }[];
+  by_type: Record<string, number>;
+}
+
+const EMPTY_INSIGHTS: ContactInsightsMetrics = {
+  total_interactions: 0,
+  distinct_contacts: 0,
+  window_days: INSIGHTS_WINDOW_DAYS,
+  trend: [],
+  by_type: {},
+};
+
 const COLORS = {
   positive: '#22c55e',
   neutral: '#f59e0b',
@@ -49,19 +69,29 @@ const COLORS = {
 
 export function useContactInsights() {
   const { contacts, isLoading: loadingContacts, fetchContacts } = useContacts();
-  const [allInteractions, setAllInteractions] = useState<ContactInteraction[]>([]);
+  const [insights, setInsights] = useState<ContactInsightsMetrics>(EMPTY_INSIGHTS);
   const [loadingInteractions, setLoadingInteractions] = useState(true);
 
   useEffect(() => {
     const fetchAllInteractions = async () => {
       setLoadingInteractions(true);
       try {
-        const { data, error } = await supabase
-          .from('contact_interactions')
-          .select('*')
-          .order('created_at', { ascending: false });
+        const { data, error } = await supabase.rpc('contact_insights_metrics', {
+          p_days: INSIGHTS_WINDOW_DAYS,
+        });
         if (error) throw error;
-        setAllInteractions((data || []) as ContactInteraction[]);
+        const payload = (data || EMPTY_INSIGHTS) as ContactInsightsMetrics;
+        setInsights({
+          ...EMPTY_INSIGHTS,
+          ...payload,
+          total_interactions: Number(payload.total_interactions ?? 0),
+          distinct_contacts: Number(payload.distinct_contacts ?? 0),
+          trend: (payload.trend ?? []).map((t) => ({
+            date: String(t.date).slice(0, 10),
+            count: Number(t.count ?? 0),
+          })),
+          by_type: payload.by_type ?? {},
+        });
       } catch (err) {
         logger.error('Error fetching interactions:', err);
       } finally {
@@ -103,17 +133,7 @@ export function useContactInsights() {
     const sortByCount = (counts: Record<string, number>) =>
       Object.entries(counts).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 5);
 
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-    const interactionsByDay: Record<string, number> = {};
-    allInteractions.forEach(i => {
-      const date = new Date(i.created_at);
-      if (date >= thirtyDaysAgo) {
-        const key = date.toISOString().split('T')[0];
-        interactionsByDay[key] = (interactionsByDay[key] || 0) + 1;
-      }
-    });
-    const interactionsTrend = Object.entries(interactionsByDay).map(([date, count]) => ({ date, count })).sort((a, b) => a.date.localeCompare(b.date));
+    const interactionsTrend = insights.trend;
 
     const vipContacts = contactsWithProfile.filter(c => {
       const p = c.personality_insights as unknown as PersonalityProfile;
@@ -128,8 +148,8 @@ export function useContactInsights() {
     return {
       totalContacts: contacts.length,
       contactsWithProfile: contactsWithProfile.length,
-      totalInteractions: allInteractions.length,
-      avgInteractionsPerContact: contacts.length > 0 ? Math.round((allInteractions.length / contacts.length) * 10) / 10 : 0,
+      totalInteractions: insights.total_interactions,
+      avgInteractionsPerContact: contacts.length > 0 ? Math.round((insights.total_interactions / contacts.length) * 10) / 10 : 0,
       sentimentDistribution: [
         { name: 'Positivo', value: sentimentCounts.positivo + sentimentCounts.melhorando, color: COLORS.positive },
         { name: 'Neutro', value: sentimentCounts.neutro, color: COLORS.neutral },
@@ -154,7 +174,7 @@ export function useContactInsights() {
       vipContacts: vipContacts.slice(0, 5),
       atRiskContacts: atRiskContacts.slice(0, 5),
     };
-  }, [contacts, allInteractions]);
+  }, [contacts, insights]);
 
   const isLoading = loadingContacts || loadingInteractions;
   const profileCoverage = metrics.totalContacts > 0 ? Math.round((metrics.contactsWithProfile / metrics.totalContacts) * 100) : 0;

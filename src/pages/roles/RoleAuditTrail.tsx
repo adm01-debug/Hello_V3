@@ -17,6 +17,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { cn } from '@/lib/utils';
+import { lerTodasAsPaginas } from '@/lib/exportacao-paginada';
 import { toast } from 'sonner';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
@@ -163,11 +164,10 @@ export function RoleAuditTrail() {
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      const { data, error } = await buildBase()
-        .order('created_at', { ascending: false })
-        .limit(5000);
-      if (error) throw error;
-      const csv = toCsv((data ?? []) as AuditEntry[]);
+      const data = await lerTodasAsPaginas<AuditEntry>(() =>
+        buildBase().order('created_at', { ascending: false }),
+      );
+      const csv = toCsv(data);
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');

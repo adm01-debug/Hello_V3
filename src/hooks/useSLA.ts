@@ -25,6 +25,20 @@ export interface SlaComplianceRow {
   status: string | null;
   channel: string | null;
   created_at: string;
+  sla_resolution_due_at?: string | null;
+  first_response_at?: string | null;
+}
+
+/**
+ * Situacoes avaliadas pelo `enforce-sla` (etapa 112). Adiar ou fechar nao
+ * apaga um prazo que ja passou, entao a conformidade tambem precisa ve-las.
+ */
+const STATUS_AVALIADOS = ['open', 'pending', 'snoozed', 'closed'];
+
+/** A conversa ja passou do prazo de resolucao? (so quem venceu entra na conta) */
+export function venceuPrazo(c: SlaComplianceRow, agora: number): boolean {
+  if (!c.sla_resolution_due_at) return false;
+  return new Date(c.sla_resolution_due_at).getTime() < agora;
 }
 
 export function useSlaPolicies() {
@@ -51,28 +65,38 @@ export function useSlaCompliance() {
       const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const { data, error } = await supabase
         .from('conversations')
-        .select('id, sla_breached, status, channel, created_at')
+        .select('id, sla_breached, status, channel, created_at, sla_resolution_due_at')
         .gte('created_at', since)
         .limit(2000);
       if (error) {
         logger.error('useSlaCompliance.fetch', { error });
         throw error;
       }
-      const total = data?.length ?? 0;
       const rows = (data ?? []) as SlaComplianceRow[];
-      const breaches = rows.filter((c) => c.sla_breached);
+      // Etapa 112 (A-039): antes a conta dividia por TODAS as conversas de 7 dias.
+      // Adiar ou fechar as atrasadas tirava a violacao do numerador e o indicador
+      // subia sozinho. Agora entram apenas as conversas que ja tinham prazo e ja
+      // venceram: conversa dentro do prazo nao e cumprida nem violada ainda.
+      const agora = Date.now();
+      const avaliadas = rows.filter(
+        (c) => STATUS_AVALIADOS.includes(c.status ?? '') && venceuPrazo(c, agora),
+      );
+      const total = avaliadas.length;
+      const breaches = avaliadas.filter((c) => c.sla_breached);
       const breached = breaches.length;
-      const compliancePct = total > 0 ? Math.round(((total - breached) / total) * 100) : 100;
+      // Sem nenhuma conversa vencida no periodo nao ha o que medir: 100% seria
+      // mentira, entao null e a tela mostra "sem dados".
+      const compliancePct = total > 0 ? Math.round(((total - breached) / total) * 100) : null;
 
       const byChannel: Record<string, { total: number; breached: number }> = {};
-      for (const c of rows) {
+      for (const c of avaliadas) {
         const ch = c.channel ?? 'unknown';
         if (!byChannel[ch]) byChannel[ch] = { total: 0, breached: 0 };
         byChannel[ch].total++;
         if (c.sla_breached) byChannel[ch].breached++;
       }
 
-      return { total, breached, compliancePct, byChannel, breaches };
+      return { total, breached, compliancePct, byChannel, breaches, naoAvaliadas: rows.length - total };
     },
   });
 }

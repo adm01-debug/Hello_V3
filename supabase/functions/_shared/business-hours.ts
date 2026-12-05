@@ -34,7 +34,7 @@ function parseMinutes(hhmm: string): number {
 }
 
 /** Deslocamento (ms) do fuso no instante dado, já considerando horário de verão. */
-function offsetMs(instant: Date, timeZone: string): number {
+export function offsetMs(instant: Date, timeZone: string): number {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone,
     hour12: false,

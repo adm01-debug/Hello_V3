@@ -186,7 +186,7 @@ function BestTimesTab() {
             <TableHeader>
               <TableRow>
                 <TableHead>Contato</TableHead>
-                <TableHead>Melhor Hora</TableHead>
+                <TableHead title="Fuso de Brasília (America/Sao_Paulo)">Melhor Hora (BRT)</TableHead>
                 <TableHead>Melhor Dia</TableHead>
                 <TableHead>Taxa Atendimento</TableHead>
                 <TableHead>Tentativas</TableHead>
@@ -197,7 +197,15 @@ function BestTimesTab() {
               {topPatterns.map((p) => (
                 <TableRow key={p.id}>
                   <TableCell className="font-mono text-xs">{p.contact_id.slice(0, 8)}...</TableCell>
-                  <TableCell>{p.best_hour !== null ? `${p.best_hour}h` : '—'}</TableCell>
+                  <TableCell>
+                    {p.best_hour !== null ? `${p.best_hour}h` : '—'}
+                    {/* Etapa 116: linha sem `timezone` foi calculada em UTC e esta desatualizada. */}
+                    {p.best_hour !== null && !p.timezone && (
+                      <span className="ml-1 text-xs text-muted-foreground" title="Calculado em UTC antes da correcao de fuso; recalcule para atualizar">
+                        *
+                      </span>
+                    )}
+                  </TableCell>
                   <TableCell>{p.best_day_of_week !== null ? DAY_NAMES[p.best_day_of_week] : '—'}</TableCell>
                   <TableCell>
                     <Badge variant={p.answer_rate > 0.5 ? 'default' : 'outline'}>

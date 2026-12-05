@@ -32,6 +32,25 @@ fi
 
 export PGCLIENTENCODING=UTF8 LC_MESSAGES=C LANG=C
 
+# Sondas de concorrencia (etapa 224) abrem conexoes proprias por dblink usando o
+# DSN da sessao; sem a exportacao abaixo o dblink nao ve a variavel e tenta
+# 127.0.0.1:5432. `read` separa o DSN sem depender de ferramentas externas.
+if [[ -n "${DATABASE_URL:-}" ]]; then
+  resto="${DATABASE_URL#*://}"
+  credenciais="${resto%%@*}"
+  hostporta="${resto#*@}"
+  export PGUSER="${credenciais%%:*}"
+  export PGPASSWORD="${credenciais#*:}"
+  export PGHOST="${hostporta%%[:/]*}"
+  sobra="${hostporta#*:}"
+  if [[ "$hostporta" == *:* ]]; then
+    export PGPORT="${sobra%%/*}"
+    export PGDATABASE="${sobra#*/}"
+  else
+    export PGDATABASE="${hostporta#*/}"
+  fi
+fi
+
 : > "$RELATORIO"
 registrar() { echo "$*" | tee -a "$RELATORIO"; }
 
@@ -42,10 +61,34 @@ registrar "== run-rls-tests (etapa 053) =="
 # migration depende delas -- entao instalamos aqui, com o mesmo papel de
 # "extensao que o Supabase fornece".
 if ! psql -w "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -c "
-      create extension if not exists dblink;
-      create extension if not exists pgcrypto;" 2>>"$RELATORIO"; then
+      set search_path = extensions, public;
+      create extension if not exists dblink with schema extensions;
+      create extension if not exists pgcrypto with schema extensions;" 2>>"$RELATORIO"; then
   echo "::error::Nao foi possivel instalar dblink/pgcrypto no banco de teste" >&2
   exit 3
+fi
+
+# Dos 55 testes, uma parte precisa de linhas em auth.users/contatos que a
+# producao sempre tem e um banco recem-criado nao. O seed cria o minimo
+# (usuarios A/B, contato, Vault) antes da suite; falha dele e falha de
+# ambiente, nao de teste.
+#
+# O seed e aplicado em DUAS passadas: migrations de hardening revogam privilegios
+# que o seed concede (grant global de tabela/funcao), entao a primeira passada
+# pode terminar sem gravar as fixtures (INSERT barrado por RLS/privilegio) mesmo
+# com rc=0. A segunda passada roda depois que as revogacoes existem e grava o que
+# faltou. Ambos `set -euo pipefail`, aqui tratamos cada rc.
+SEED="${SEED:-scripts/ci/seed-rls-fixtures.sh}"
+# `-f`, nunca `-x`: no Windows/WSL o bit de execucao se perde e o seed nunca rodava
+# (a suite reprovava por falta de auth.users, nao por policy). Invocado via `bash`.
+if [[ -f "$SEED" ]]; then
+  for passada in 1 2; do
+    if ! bash "$SEED" >>"$RELATORIO" 2>&1; then
+      echo "::error::seed de fixtures de RLS falhou na passada $passada (ver $RELATORIO)" >&2
+      exit 3
+    fi
+  done
+  registrar "fixtures de RLS aplicadas ($SEED, 2 passadas)"
 fi
 
 shopt -s nullglob
@@ -63,7 +106,9 @@ for t in "${testes[@]}"; do
   # As sondas imprimem tabelas, NOTICEs e resultados no stdout; so o exit code
   # (com -v ON_ERROR_STOP=1) diz se o teste passou. Tratar saida nao vazia como
   # falha reprovava as sondas informativas (probe_083, probe_132).
-  if psql -w "$DATABASE_URL" -v ON_ERROR_STOP=1 -v conninfo="$DATABASE_URL" -f "$t" >/dev/null 2>"/tmp/rls-teste.$$"; then
+  # `extensions` fora do search_path reproduziria producao, mas aqui as
+  # extensoes do Postgres puro (dblink, pgcrypto) vivem nele.
+  if PGOPTIONS="-c search_path=extensions,public" psql -w "$DATABASE_URL" -v ON_ERROR_STOP=1 -v conninfo="$DATABASE_URL" -f "$t" >/dev/null 2>"/tmp/rls-teste.$$"; then
     ok=$((ok+1))
     registrar "PASSOU $(basename "$t")"
   else
@@ -73,7 +118,9 @@ for t in "${testes[@]}"; do
     registrar "FALHOU $(basename "$t"): ${motivo:-falha sem mensagem}"
     echo "::error file=${t}::$(basename "$t"): ${motivo:-falha sem mensagem}"
     echo "--- saida de $(basename "$t") ---" >>"$RELATORIO"
-    echo "$saida" >>"$RELATORIO"
+    # A saida completa so servia para investigar; acumular as linhas de todos os
+    # testes deixa o log ilegivel. Arquivo por teste, sobrescrito a cada rodada.
+    printf '%s\n' "$saida" > "/tmp/rls-saida-$(basename "$t" .sql).log"
     rm -f "/tmp/rls-teste.$$"
     if [[ "$PERMITIR_FALHAS" != "1" ]]; then break; fi
   fi

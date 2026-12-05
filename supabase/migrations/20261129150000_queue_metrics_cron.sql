@@ -47,6 +47,9 @@ END $$;
 
 -- A cada 5 minutos: a janela medida pela edge e de 1 hora e a deduplicacao de
 -- alertas e de 30 minutos, entao 5 min pega a fila deteriorando sem repetir alerta.
+-- O host vem de `public.edge_function_url()`, que le o segredo
+-- `edge_functions_base_url` do Vault — o mesmo caminho dos outros 7 jobs.
+-- Host literal reprova `supabase/tests/cron_credentials_rls_test.sql` FALHA 1.
 SELECT cron.schedule(
   'queue-metrics-check',
   '*/5 * * * *',

@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: latest
 
@@ -33,6 +33,12 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin main
           AGENTS_MD_BASE=FETCH_HEAD node scripts/ci/check-claude-md-integrity.mjs
+
+      # O timestamp do nome e a chave de versao no ledger do CLI: duplicado
+      # aplica so um dos dois sem erro; timestamp no futuro aplica fora de
+      # ordem. Nenhum dos dois casos aparece em log nenhum.
+      - name: Guard • Fila de migrations (timestamp duplicado, padrao e data futura)
+        run: node scripts/ci/check-migrations.mjs
 
       - name: Guard • parseInt/parseFloat proibidos fora de safe-number.ts
         run: node scripts/codemod-safe-number.mjs --check
@@ -48,6 +54,12 @@ jobs:
 
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
+
+      # O catalogo de docs/edge-functions/README.md e a fonte que o dono e os
+      # agentes leem como estado real; divergencia silenciosa ja custou
+      # classificacao errada de autorizacao (etapa 287 / A-112).
+      - name: Guard • Catálogo de Edge Functions atualizado
+        run: node scripts/inventario/gerar-catalogo-edges.mjs --check
 
       - name: Guard • Cor de texto escura sem par no tema escuro
         run: node scripts/ci/check-dark-theme.mjs
@@ -95,13 +107,21 @@ jobs:
       # retry em um DENO_DIR proprio (o cache global do runner tem uma copia
       # divergente do esm.sh); os dois passos seguintes rodam com --cached-only
       # sobre esse mesmo DENO_DIR, entao o CDN nao derruba mais o CI.
+      #
+      # A instalacao vem da action oficial fixada por SHA (denoland/setup-deno),
+      # no lugar de curl -fsSL https://deno.land/install.sh | sh — script remoto
+      # nao fixado executado a cada run num job que carrega o ambiente `e2e`
+      # (etapa 289 / A-122). O DENO_DIR proprio segue no env de cada passo.
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.9.8
+
       - name: Edge Function Warm-up (Deno)
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           shopt -s nullglob
           # Todos os .ts de supabase/functions/, inclusive __tests__ e *.test.ts:
           # os testes importam deno.land/std por caminho proprio, entao aquecer
@@ -144,9 +164,6 @@ jobs:
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           # --no-lock pelo mesmo motivo do warm-up: o lock versionado congelou
           # o hash de um .mjs do esm.sh que o CDN ja recompilou.
           deno test -A --cached-only --no-lock supabase/functions/
@@ -158,9 +175,6 @@ jobs:
         env:
           DENO_DIR: ${{ runner.temp }}/deno-cache
         run: |
-          curl -fsSL https://deno.land/install.sh | sh
-          export DENO_INSTALL="$HOME/.deno"
-          export PATH="$DENO_INSTALL/bin:$PATH"
           shopt -s nullglob
           : > /tmp/files.txt
           for f in supabase/functions/*/index.ts supabase/functions/_shared/*.ts; do
@@ -193,10 +207,49 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: latest
       # Etapa 282: o baseline da etapa 041 saiu (o que fica cresce). O job
       # reprova em qualquer vulnerabilidade high ou critical.
       - name: Audit dependencies (high e critical)
         run: bun audit --audit-level=high
+
+  # Etapa 053: prova que o repositorio cria o banco do zero. Sem isso, migration
+  # que depende de um objeto que so existe em producao passa na revisao e so
+  # quebra na hora do restore — que e a pior hora possivel.
+  banco-descartavel:
+    name: Banco descartavel • apply + RLS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hello
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/hello
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Instalar cliente do Postgres
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Aplicar todas as migrations
+        run: bash scripts/ci/apply-migrations.sh
+      - name: Testes de RLS
+        run: bash scripts/ci/run-rls-tests.sh
+      - name: Relatorio de falhas no resumo do job
+        if: failure()
+        run: |
+          for f in /tmp/apply-migrations-*.log /tmp/run-rls-tests-*.log; do
+            [ -f "$f" ] || continue
+            echo "### $(basename "$f")" >> "$GITHUB_STEP_SUMMARY"
+            sed -n '/== RESUMO ==/,$p' "$f" >> "$GITHUB_STEP_SUMMARY" || true
+          done

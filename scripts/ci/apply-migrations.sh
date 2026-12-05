@@ -71,17 +71,36 @@ shim() {
 }
 
 bootstrap() {
+  # Cada extensao em bloco proprio: as de imagem (postgres:17 puro) nao existem e
+  # um erro no meio do bloco derrubaria as seguintes. As que a imagem ja traz
+  # ficam em `extensions`; o search_path fixado em aplicar_arquivo cobre isso.
   shim extensoes <<'SQL'
-    create extension if not exists pgcrypto;
-    create extension if not exists "uuid-ossp";
-    create extension if not exists pg_trgm;
-    create extension if not exists btree_gin;
-    create extension if not exists unaccent;
-    create extension if not exists citext;
-    create extension if not exists pg_stat_statements;
-    create extension if not exists pg_cron schema cron;
-    create extension if not exists pg_net;
-    create extension if not exists vector;
+    create schema if not exists extensions;
+    do $$ begin
+      -- `with schema extensions`, como a imagem oficial: instalado em public,
+      -- `pgcrypto` ainda deixa `pg_catalog.gen_random_uuid()` na frente do
+      -- search_path do proprio CREATE EXTENSION e o Postgres passa a resolver
+      -- a chamada por um caminho que recusa o anon ("permission denied for
+      -- function gen_random_uuid") mesmo com o search_path da sessao valido.
+      begin create extension if not exists pgcrypto with schema extensions; exception when others then
+        raise notice 'ext pgcrypto: %', sqlerrm; end;
+      begin create extension if not exists "uuid-ossp"; exception when others then
+        raise notice 'ext uuid-ossp: %', sqlerrm; end;
+      begin create extension if not exists pg_trgm; exception when others then
+        raise notice 'ext pg_trgm: %', sqlerrm; end;
+      begin create extension if not exists btree_gin; exception when others then
+        raise notice 'ext btree_gin: %', sqlerrm; end;
+      begin create extension if not exists unaccent; exception when others then
+        raise notice 'ext unaccent: %', sqlerrm; end;
+      begin create extension if not exists citext; exception when others then
+        raise notice 'ext citext: %', sqlerrm; end;
+      begin create extension if not exists pg_cron schema cron; exception when others then
+        raise notice 'ext pg_cron: %', sqlerrm; end;
+      begin create extension if not exists pg_net; exception when others then
+        raise notice 'ext pg_net: %', sqlerrm; end;
+      begin create extension if not exists vector; exception when others then
+        raise notice 'ext vector: %', sqlerrm; end;
+    end $$;
 SQL
 
   shim roles <<'SQL'
@@ -108,6 +127,8 @@ SQL
     create schema if not exists supabase_migrations;
     create schema if not exists supabase_functions;
     create schema if not exists vault;
+    create schema if not exists cron;
+    create schema if not exists net;
 SQL
 
   shim auth_users <<'SQL'
@@ -220,6 +241,13 @@ SQL
     do $$
     declare faltam text;
     begin
+      -- Na imagem oficial o schema storage nasce do supabase_storage_admin, e
+      -- o `set local role supabase_storage_admin` daqui exige que ele possa
+      -- ser assumido. No Postgres puro o shim `storage` fez o schema de
+      -- postgres, que ja pode dropar.
+      if (select nspowner::regrole::text from pg_namespace where nspname = 'storage') = 'supabase_storage_admin' then
+        grant supabase_storage_admin to postgres;
+      end if;
       select string_agg(c, ', ') into faltam
         from unnest(array['public','file_size_limit','allowed_mime_types']) c
        where not exists (select 1 from information_schema.columns
@@ -229,17 +257,34 @@ SQL
         -- Na imagem oficial as tabelas sao do supabase_storage_admin: so o dono
         -- (ou um SET ROLE nele) pode dropar.
         set local role supabase_storage_admin;
+        grant usage, create on schema storage to postgres;
+        grant all on schema storage to postgres;
         drop table if exists storage.objects;
         drop table if exists storage.prefixes;
         drop table if exists storage.buckets;
+        grant all on schema storage to postgres;
+        grant usage on schema storage to anon, authenticated, service_role;
         reset role;
         raise notice 'storage.buckets recriada (colunas ausentes: %)', faltam;
       end if;
+    exception when others then
+      -- Postgres puro: a imagem nao traz o schema storage do
+      -- supabase_storage_admin, o SET ROLE nao resolve e o shim `storage`
+      -- cuida da tabela. Na imagem Supabase o caminho normal nao cai aqui.
+      raise notice 'storage_pre ignorado: %', sqlerrm;
     end $$;
     reset role;
 SQL
 
   shim storage <<'SQL'
+    grant usage, create on schema storage to postgres;
+    do $$
+    begin
+      if exists (select 1 from pg_roles where rolname = 'supabase_storage_admin') then
+        execute 'alter schema storage owner to supabase_storage_admin';
+        execute 'grant usage, create on schema storage to postgres';
+      end if;
+    end $$;
     create table if not exists storage.buckets (
       id text primary key, name text not null, owner uuid, created_at timestamptz default now(),
       updated_at timestamptz default now(), public boolean default false,
@@ -276,6 +321,24 @@ SQL
       end if;
     end $$;
     grant usage on schema storage to anon, authenticated, service_role;
+    grant all on schema storage to postgres;
+SQL
+
+  # Na imagem Supabase as funcoes de caminho vem da extensao storage-api; no
+  # Postgres puro elas nao existem e as migrations que criam policies sobre
+  # storage.objects falham com "function storage.foldername does not exist".
+  shim storage_funcoes <<'SQL'
+    create or replace function storage.foldername(name text) returns text[]
+      language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+    create or replace function storage.filename(name text) returns text
+      language sql immutable as $$ select (string_to_array(name, '/'))[array_length(string_to_array(name, '/'), 1)] $$;
+    create or replace function storage.extension(name text) returns text
+      language sql immutable as $$
+        select case when position('.' in base) > 0
+                    then substring(base from '\.([^\.]*)$')
+                    else '' end
+        from (select (string_to_array(name, '/'))[array_length(string_to_array(name, '/'), 1)] as base) t
+      $$;
 SQL
 
   shim vault <<'SQL'
@@ -406,16 +469,108 @@ SQL
         insert into net.http_request_queue (method, url, headers, body, timeout_milliseconds)
         values ('POST', url, headers, convert_to(body::text, 'UTF8'), timeout_milliseconds)
         returning id $$;
+    create or replace function net.http_get(url text, params jsonb default '{}'::jsonb,
+                                            headers jsonb default '{}'::jsonb,
+                                            timeout_milliseconds integer default 5000)
+      returns bigint language sql as $$
+        insert into net.http_request_queue (method, url, headers, body, timeout_milliseconds)
+        values ('GET', url, headers, null, timeout_milliseconds)
+        returning id $$;
+    create or replace function net.http_collect_response(request_id bigint,
+                                                        async bool default true,
+                                                        timeout_milliseconds integer default 5000)
+      returns record language sql as $$
+        select status_code, content_type, headers, content, timed_out, error_msg
+        from net._http_response where id = request_id $$;
 SQL
-}
 
+  # pg_stat_statements vem no shared_preload_libraries da imagem Supabase e so
+  # pode ser criada se estiver pre-carregada; no Postgres puro os relatorios de
+  # query_monitoring caem nesta view vazia com as mesmas colunas.
+  shim pg_stat_statements <<'SQL'
+    do $$ begin
+      if to_regclass('public.pg_stat_statements') is null then
+        create view public.pg_stat_statements as
+          select ''::text as query, 0::bigint as calls,
+                 0::double precision as total_exec_time, 0::double precision as mean_exec_time,
+                 0::double precision as max_exec_time, 0::bigint as rows
+          where false;
+      end if;
+    exception when others then
+      raise notice 'shim pg_stat_statements: %', sqlerrm;
+    end $$;
+SQL
+
+  # supabase_vault nao vem no Postgres puro; o schema vault e criado no shim
+  # `schemas` e as funcoes/create_secret no shim `vault`.
+}
 : > "$RELATORIO"
 echo "== apply-migrations (etapa 134) ==" | tee -a "$RELATORIO"
 echo "migrations: $DIR_MIGRATIONS"       | tee -a "$RELATORIO"
 
+# shim de pgvector: no Postgres puro a extensao nao existe e as migrations
+# declaram colunas `vector(n)`. Um dominio de texto cobre o tipo, mas nao as
+# funcoes de distancia nem os indices: essas migrations sao puladas com AVISO
+# em aplicar_arquivo (migration_depende_de_pgvector).
+shim vector <<'SQL'
+  create schema if not exists extensions;
+  do $$
+  begin
+    if to_regtype('extensions.vector') is null then
+      create domain extensions.vector as text;
+      raise notice 'vector: dominio de texto criado (pgvector ausente nesta imagem)';
+    end if;
+    if to_regtype('public.vector') is null then
+      create domain public.vector as text;
+    end if;
+  end $$;
+SQL
+
+# `create extension` das extensoes que so existem na imagem Supabase. No Postgres
+# puro o comando aborta a migration por motivo de ambiente, nao de repositorio.
+# A linha vira comentario e o shim do bootstrap faz o papel dela.
+EXTENSOES_DE_IMAGEM="${EXTENSOES_DE_IMAGEM:-pg_cron pg_net vector supabase_vault pg_jsonschema}"
+
+# perl -pe, nao sed: o sed deste ambiente nao substitui de forma consistente
+# quando o padrao termina em "WITH SCHEMA ..." (comportamento medido, sem erro).
+neutralizar_extensoes_de_imagem() {
+  local padrao
+  padrao=$(printf '%s|' $EXTENSOES_DE_IMAGEM); padrao=${padrao%|}
+  perl -pe "s/^\s*create\s+extension\s+(if\s+not\s+exists\s+)?\"?(${padrao})\"?.*/-- CI (Postgres puro): create extension neutralizado, shim do bootstrap no lugar/i"
+}
+
+# pgvector nao existe no Postgres puro e um dominio de texto nao aceita
+# `vector(1536)` (typmod). Quando pgvector falta, as migrations de busca
+# semantica saem do caminho com AVISO: a funcionalidade depende da extensao,
+# nao do repositorio. Com pgvector instalado (imagem Supabase / producao), nada
+# muda.
+PULADAS_CI=""
+migration_depende_de_pgvector() {
+  # Tipo `vector` real (extensao) ou indice pgvector: `vector(1536)`,
+  # `::vector`, `vector_cosine_ops`, `USING ivfflat`. `search_vector` de
+  # tsvector e `update_transcript_search_vector()` sao falso-positivo e nao
+  # podem pulbar a migration: sem ela as tabelas base do omnichannel somem.
+  grep -qE '(^|[^_a-z])vector[[:space:]]*\(|::[[:space:]]*vector\b|vector_cosine_ops|USING ivfflat' "$1" 2>/dev/null
+}
+
 aplicar_arquivo() {
   local f="$1"
-  { cat "$f"; printf '\n'; registrar_migration_sql "$(basename "$f")"; } \
+  if ! psql_q -c "select 1 from pg_extension where extname = 'vector'" | grep -qx 1; then
+    if migration_depende_de_pgvector "$f"; then
+      echo "AVISO pgvector ausente nesta imagem: $(basename "$f") pulada (funcionalidade so existe com a extensao)"
+      PULADAS_CI="$PULADAS_CI $(basename "$f")"
+      return 0
+    fi
+  fi
+  # `set search_path` da sessao, nao do arquivo: a imagem oficial instala
+  # pgcrypto/pg_trgm/uuid-ossp em `extensions`, e as migrations chamam
+  # `gen_random_bytes(...)` e `gin_trgm_ops` sem qualificar. Em producao o
+  # search_path do banco ja inclui extensions; aqui ele e fixado na sessao.
+  # A ordem e `extensions, public`: varias migrations usam tabelas
+  # `vector(n)` que no shim do Postgres puro viram o dominio `extensions.vector`,
+  # e sem extensoes na frente o tipo `vector` resolveria para `public.vector`.
+  { printf "set search_path = extensions, public;\n"
+    neutralizar_extensoes_de_imagem < "$f"; printf '\n'; registrar_migration_sql "$(basename "$f")"; } \
     | "${PSQL[@]}" "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f - 2>&1
 }
 
@@ -430,12 +585,27 @@ registrar_migration_sql() {
   local versao="${arquivo%%_*}"
   local checksum
   checksum=$(sha256sum "$DIR_MIGRATIONS/$arquivo" | cut -d' ' -f1)
+  # O bootstrap pode nao ter criado `public.schema_migrations` (é a primeira
+  # migration que a cria, se o repositorio nao trouxer o ledger). Sem ela o
+  # `insert` abortaria o arquivo inteiro, nao so o registro.
+  cat <<SQL
+do \$\$ begin
+  if to_regclass('public.schema_migrations') is null then
+    create table public.schema_migrations (
+      version varchar(255) primary key, name varchar(255) not null,
+      applied_at timestamptz not null default now(), applied_by varchar(255),
+      checksum varchar(255), execution_time_ms integer, success boolean not null default true
+    );
+  end if;
+end \$\$;
+SQL
   cat <<SQL
 do \$\$
 begin
   if to_regprocedure('public.apply_migration(character varying, character varying, character varying)') is not null then
     perform public.apply_migration('${versao}'::varchar, '${arquivo}'::varchar, '${checksum}'::varchar);
-  elsif to_regclass('public.schema_migrations') is not null then
+  elsif to_regclass('public.schema_migrations') is not null
+        and not exists (select 1 from public.schema_migrations where version = '${versao}') then
     insert into public.schema_migrations (version, name, checksum)
     values ('${versao}', '${arquivo}', '${checksum}')
     on conflict do nothing;
@@ -455,6 +625,14 @@ ok=0
 falhas=()
 
 while IFS= read -r f; do
+  # O ledger e a fonte da verdade: arquivo ja registrado (por este script ou
+  # por um run anterior no mesmo banco) nao e reaplicado. Sem isso cada arquivo
+  # rodava duas vezes e a segunda passada abortava nas policies/indices.
+  base=$(basename "$f")
+  if psql_q -c "select 1 from public.schema_migrations where version = '${base%%_*}'" 2>/dev/null | grep -qx 1; then
+    ok=$((ok+1))
+    continue
+  fi
   total=$((total+1))
   if saida=$(aplicar_arquivo "$f"); then
     ok=$((ok+1))

@@ -137,8 +137,9 @@ Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 - Vite + React 18 + TS (`src/`), Supabase (`supabase/functions/` Deno, `supabase/migrations/`),
   Vitest + jsdom, Playwright (`tests/e2e/`), Tailwind + shadcn/ui. Node ≥ 20. O CI usa **bun**
-  (`bun install`), mas há três lockfiles e o `bun.lock` fixa um registry privado da Lovable — leia
-  `lovable-deploy.md` antes de mexer em dependência.
+  (`bun install`) e **o gerenciador oficial é o bun**: existe **um** lockfile, `bun.lock`, apontando
+  para `registry.npmjs.org` (etapa 297). O `package-lock.json` foi removido — não rode `npm install`,
+  que ele criaria um segundo lock divergente. Antes de mexer em dependência, leia `lovable-deploy.md`.
 - `bun run type-check` (cobre só `src/`); `npx eslint <arquivos>` (ignora `supabase/**` e `scripts/`); 
   `npx vitest run <caminho>`; `deno test -A supabase/functions/`; `bun run dev` → **8080**, apontando para
   **produção**. `bunx playwright test` **roda no CI e passa** (medido em 29/11/2026): o

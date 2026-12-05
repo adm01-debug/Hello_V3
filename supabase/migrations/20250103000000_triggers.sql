@@ -81,15 +81,18 @@ $$ LANGUAGE plpgsql;
 -- `public.user_profiles`, com a auditoria vinda de `log_critical_rls_event`).
 -- E `audit_trigger_func()` grava colunas que a tabela nao tem (`resource`,
 -- `timestamp`, `metadata`, `severity`): qualquer escrita na tabela derrubava a
--- transacao. Por isso as duas triggers so sao criadas sobre as colunas que
--- existem e sobre tabelas que existem.
-DROP TRIGGER IF EXISTS users_audit_trigger ON public.users;
+-- transacao. Por isso as tres triggers de `users` so sao criadas quando a
+-- tabela existe: um banco novo a partir do repositorio nao a tem, e
+-- `DROP TRIGGER ... ON users` aborta o arquivo inteiro mesmo com IF EXISTS
+-- (o IF EXISTS cobre a trigger, nao a tabela).
 DO $$ BEGIN
+  IF to_regclass('public.users') IS NOT NULL THEN
+    DROP TRIGGER IF EXISTS users_audit_trigger ON public.users;
+  END IF;
   IF to_regclass('public.calls') IS NOT NULL THEN
     DROP TRIGGER IF EXISTS calls_audit_trigger ON public.calls;
   END IF;
 END $$;
-
 -- ============================================================================
 -- TIMESTAMP TRIGGERS
 -- ============================================================================
@@ -103,10 +106,14 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS users_update_timestamp ON users;
-CREATE TRIGGER users_update_timestamp
-BEFORE UPDATE ON users
-FOR EACH ROW EXECUTE FUNCTION update_timestamp();
+DO $$ BEGIN
+  IF to_regclass('public.users') IS NOT NULL THEN
+    DROP TRIGGER IF EXISTS users_update_timestamp ON public.users;
+    CREATE TRIGGER users_update_timestamp
+    BEFORE UPDATE ON public.users
+    FOR EACH ROW EXECUTE FUNCTION update_timestamp();
+  END IF;
+END $$;
 
 DROP TRIGGER IF EXISTS contacts_update_timestamp ON contacts;
 CREATE TRIGGER contacts_update_timestamp
@@ -136,10 +143,14 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS users_email_validation ON users;
-CREATE TRIGGER users_email_validation
-BEFORE INSERT OR UPDATE ON users
-FOR EACH ROW EXECUTE FUNCTION validate_email();
+DO $$ BEGIN
+  IF to_regclass('public.users') IS NOT NULL THEN
+    DROP TRIGGER IF EXISTS users_email_validation ON public.users;
+    CREATE TRIGGER users_email_validation
+    BEFORE INSERT OR UPDATE ON public.users
+    FOR EACH ROW EXECUTE FUNCTION validate_email();
+  END IF;
+END $$;
 
 DROP TRIGGER IF EXISTS contacts_email_validation ON contacts;
 CREATE TRIGGER contacts_email_validation

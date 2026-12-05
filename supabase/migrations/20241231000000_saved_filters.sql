@@ -67,7 +67,7 @@ CREATE POLICY "Users can delete own filters"
   USING (auth.uid() = user_id);
 
 -- Trigger para atualizar updated_at
-CREATE OR REPLACE FUNCTION update_saved_filters_updated_at()
+CREATE OR REPLACE FUNCTION public.update_saved_filters_updated_at()
 RETURNS TRIGGER AS $$
 BEGIN
   NEW.updated_at = NOW();
@@ -83,7 +83,7 @@ CREATE TRIGGER trigger_saved_filters_updated_at
   EXECUTE FUNCTION update_saved_filters_updated_at();
 
 -- Função para garantir apenas um filtro padrão por entidade
-CREATE OR REPLACE FUNCTION ensure_single_default_filter()
+CREATE OR REPLACE FUNCTION public.ensure_single_default_filter()
 RETURNS TRIGGER AS $$
 BEGIN
   IF NEW.is_default = true THEN
