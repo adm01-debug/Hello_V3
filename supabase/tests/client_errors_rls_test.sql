@@ -81,6 +81,17 @@ select ur.user_id as admin_id
    and (ur.expires_at is null or ur.expires_at > now())
  limit 1 \gset
 
+-- Banco vazio (CI) nao tem admin: sem candidato, `\gset` aborta o psql
+-- com 'no rows returned' antes de qualquer teste falhar. Pula como os
+-- demais gates que dependem de fixture.
+\if :{?admin_id}
+\else
+  \echo 'PULADO: nao ha admin ativo em user_roles'
+  rollback;
+  \quit
+\endif
+
+
 select u.id as comum_id
   from auth.users u
  where u.id <> :'admin_id'
@@ -93,11 +104,13 @@ select u.id as comum_id
  order by u.created_at nulls last, u.id
  limit 1 \gset
 
+\if :{?admin_id}
 \if :{?comum_id}
 \else
   \echo 'PULADO 4-8: nao ha admin + usuario comum em auth.users'
   rollback;
   \quit
+\endif
 \endif
 
 select set_config('teste.admin_id', :'admin_id', true);

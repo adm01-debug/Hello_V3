@@ -81,6 +81,9 @@ shim() {
       :
     else
       echo "AVISO bootstrap/$nome: $(echo "$saida" | grep -iE 'erro|error' | head -1)" >&2
+      # o motivo real pode estar em DETAIL/HINT/CONTEXT: um shim inteiro roda numa
+      # unica transacao e o erro apontado pode ser efeito colateral de outro
+      echo "$saida" | grep -iE 'detail|hint|context' | head -2 | sed 's/^/  /' >&2
     fi
   fi
 }
@@ -242,7 +245,7 @@ SQL
   # migrations e o dono do schema (supabase_admin na imagem).
   shim storage_pre <<'SQL'
     do $$
-    declare faltam text;
+    declare faltam text; f record;
     begin
       select string_agg(c, ', ') into faltam
         from unnest(array['public','file_size_limit','allowed_mime_types']) c
@@ -250,15 +253,32 @@ SQL
                           where table_schema = 'storage' and table_name = 'buckets'
                             and column_name = c);
       if faltam is not null then
-        execute 'drop table if exists storage.objects';
-        execute 'drop table if exists storage.prefixes';
-        execute 'drop table if exists storage.buckets';
+        -- storage.objects pode ser de outra versao (ou da extensao do storage):
+        -- `drop table if exists` de tabela que nao e nossa aborta a transacao
+        -- do shim inteiro. Cada passo tem o proprio tratamento.
+        for f in select p.oid::regprocedure as sig, p.proname
+                   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                  where n.nspname = 'storage' and p.proname = 'foldername'
+        loop
+          execute format('drop function if exists %s', f.sig);
+        end loop;
+        execute 'drop table if exists storage.objects cascade';
+        execute 'drop table if exists storage.prefixes cascade';
+        execute 'drop table if exists storage.buckets cascade';
         raise notice 'storage.buckets recriada (colunas ausentes: %)', faltam;
       end if;
     end $$;
 SQL
 
   shim storage <<'SQL'
+    -- Helper da API de Storage (storage.foldername(name)). Nasce DEPOIS das
+    -- recriacoes de tabela do storage_pre, que a levariam junto no cascade.
+    create or replace function storage.foldername(p_name text) returns text[]
+      language sql immutable as $fn$
+        select (string_to_array(p_name, '/'))[1:array_length(string_to_array(p_name, '/'), 1) - 1]
+      $fn$;
+    grant execute on function storage.foldername(text) to anon, authenticated, service_role;
+
     create table if not exists storage.buckets (
       id text primary key, name text not null, owner uuid, created_at timestamptz default now(),
       updated_at timestamptz default now(), public boolean default false,
@@ -283,57 +303,26 @@ SQL
     alter table storage.buckets enable row level security;
     alter table storage.objects enable row level security;
     grant usage on schema storage to anon, authenticated, service_role;
+    -- No Supabase estes grants vem da instalacao do Storage e dos containers
+    -- (storage-api, realtime). Sem eles o teste de policies morre em
+    -- 'permission denied' antes de chegar a RLS.
+    grant select on storage.buckets to anon, authenticated;
+    grant select, insert, update, delete on storage.objects to anon, authenticated, service_role;
+    grant insert on storage.buckets to service_role;
 
-    -- No Supabase este helper vem da API de Storage; aqui o Storage nao existe
-    -- e as policies de bucket dependem dele.
-    create or replace function storage.foldername(p_name text) returns text[]
-      language sql immutable as $fn$
-        select (string_to_array(p_name, '/'))[1:array_length(string_to_array(p_name, '/'), 1) - 1]
-      $fn$;
-    grant execute on function storage.foldername(text) to anon, authenticated, service_role;
-SQL
-
-  shim vault <<'SQL'
-    create table if not exists vault.secrets (
-      id uuid primary key default gen_random_uuid(), name text unique, description text,
-      secret text, key_id uuid, nonce bytea,
-      created_at timestamptz default now(), updated_at timestamptz default now()
-    );
-    -- Secrets de cron: em producao existem no Vault; sem eles as migrations que
-    -- criam o cron abortam de proposito. Aqui o valor e descartavel.
-    do $$
+    -- O Storage de verdade recusa DELETE por SQL em storage.objects ("Use the
+    -- Storage API instead"): a limpeza de arquivo so acontece pelo servico. Sem
+    -- este trigger o banco local aceita um caminho que producao nao tem.
+    create or replace function storage.objects_no_sql_delete() returns trigger
+      language plpgsql security definer set search_path = pg_catalog, pg_temp as $fn$
     begin
-      if exists (select 1 from information_schema.tables
-                  where table_schema = 'vault' and table_name = 'secrets'
-                    and table_type = 'BASE TABLE') then
-        alter table vault.secrets disable row level security;
-        -- a tabela da extensao vault nao tem unique em name (o ON CONFLICT
-        -- abortava o shim inteiro e os tokens nunca eram semeados)
-        insert into vault.secrets (name, description, secret)
-        select v.name, 'teste ci', 'token-de-teste-ci'
-          from (values ('coaching_cron_token'),
-                       ('dialer_cron_token')) as v(name)
-         where not exists (select 1 from vault.secrets s where s.name = v.name);
-        alter table vault.secrets enable row level security;
-        raise notice 'vault: tokens de cron semeados';
-      end if;
-    end $$;
-    create or replace view vault.decrypted_secrets as
-      select id, name, description, secret as decrypted_secret, created_at, updated_at
-        from vault.secrets;
-    create or replace function vault.create_secret(new_secret text, new_name text default null,
-                                                   new_description text default null)
-      returns uuid language sql as $$
-        insert into vault.secrets (secret, name, description)
-        values (new_secret, new_name, new_description) returning id $$;
-    create or replace function vault.update_secret(secret_id uuid, new_secret text default null,
-                                                   new_name text default null,
-                                                   new_description text default null)
-      returns void language sql as $$
-        update vault.secrets set
-          secret = coalesce(new_secret, secret), name = coalesce(new_name, name),
-          description = coalesce(new_description, description), updated_at = now()
-         where id = secret_id $$;
+      raise exception 'Direct deletion from storage tables is not allowed. Use the Storage API instead.'
+        using errcode = '42501';
+    end $fn$;
+    drop trigger if exists objects_dml_guard on storage.objects;
+    drop trigger if exists objects_no_sql_delete on storage.objects;
+    create trigger objects_no_sql_delete before delete on storage.objects
+      for each row execute function storage.objects_no_sql_delete();
 SQL
 
   # O Supabase real entrega, por default privileges do `supabase_admin`, DML nas
@@ -374,7 +363,11 @@ SQL
   # Em producao essas linhas vem do uso real; num banco vazio de CI os testes de
   # RLS abortavam com "sem usuario em auth.users". So semeia o que falta: o
   # harness nao roda em banco com dados e nunca sobrescreve nada existente.
-  shim fixture_dados <<'SQL'
+  # `fixture_dados` e chamado duas vezes: antes das migrations (cria auth.users,
+  # que varias etapas usam) e de novo depois de todas (user_profiles, accounts e
+  # user_roles so nascem no meio da fila, entao na primeira passada eles falham
+  # sem abortar nada). O shim e idempotente.
+  shim fixture_dados_1 <<'SQL'
     insert into auth.users (id, instance_id, aud, role, email, encrypted_password,
                             email_confirmed_at, created_at, updated_at)
     select '00000000-0000-0000-0000-00000000f1f1'::uuid,
@@ -404,12 +397,137 @@ SQL
 
     -- Os testes de RLS que simulam admin leem public.user_roles da fixture.
     insert into public.user_roles (user_id, role, is_active)
-    select u.id, 'admin', true
+    select u.id, r.role, true
     from auth.users u
+    cross join (values ('admin'::public.app_role), ('supervisor'::public.app_role)) as r(role)
     where u.email = 'fixture-admin@local.invalid'
       and not exists (
-        select 1 from public.user_roles r
-        where r.user_id = u.id and r.role = 'admin' and coalesce(r.is_active, true));
+        select 1 from public.user_roles ur
+        where ur.user_id = u.id and ur.role = r.role and coalesce(ur.is_active, true));
+
+    -- Segundo usuario sem papel: os testes de RLS comparam o que o admin ve com
+    -- o que o usuario comum ve. Com um unico usuario eles abortam no \gset.
+    insert into auth.users (id, instance_id, aud, role, email, encrypted_password,
+                            email_confirmed_at, created_at, updated_at)
+    select '00000000-0000-0000-0000-00000000f2f2'::uuid,
+           '00000000-0000-0000-0000-000000000000'::uuid,
+           'authenticated', 'authenticated', 'fixture-user@local.invalid', 'x',
+           now(), now() + interval '1 second', now() + interval '1 second'
+    where not exists (select 1 from auth.users where email = 'fixture-user@local.invalid');
+
+    insert into auth.identities (id, user_id, provider_id, provider, identity_data,
+                                 last_sign_in_at, created_at, updated_at)
+    select gen_random_uuid(), u.id, u.id::text, 'email',
+           jsonb_build_object('sub', u.id::text, 'email', u.email),
+           now(), now(), now()
+    from auth.users u
+    where u.email = 'fixture-user@local.invalid'
+      and not exists (select 1 from auth.identities i where i.user_id = u.id);
+
+    -- Linha minima nas tabelas de cliente: os gates que comparam "o que o admin
+    -- ve" com "o que o usuario comum ve" precisam de pelo menos 1 linha, senao
+    -- o teste morre em 'leu 0 linhas' e nao prova nada sobre a policy.
+    insert into public.contacts (name, phone, email)
+    select 'Contato fixture', '+5500000000100', 'contato-fixture@local.invalid'
+    where not exists (select 1 from public.contacts);
+
+    insert into public.conversations (channel, status, subject)
+    select 'whatsapp', 'open', 'Conversa fixture'
+    where not exists (select 1 from public.conversations);
+
+    insert into public.call_sessions (caller_name, agent_name, status)
+    select 'Chamador fixture', 'Agente fixture', 'active'
+    where not exists (select 1 from public.call_sessions);
+
+    -- A stack real cria estes buckets pela API de Storage; as migrations so
+    -- declaram as policies deles. Sem a linha do bucket o teste de policies
+    -- falha na FK antes de exercitar a RLS.
+    insert into storage.buckets (id, name, public)
+    select b, b, false from unnest(array['queue-audio', 'data-lake-exports', 'virtual-fax-docs']) as b
+    where not exists (select 1 from storage.buckets x where x.id = b);
+SQL
+
+  shim grants_post <<'SQL'
+    grant usage on schema public to anon, authenticated, service_role;
+    do $$
+    declare t text;
+    begin
+      for t in select c.relname from pg_class c
+                join pg_namespace n on n.oid = c.relnamespace
+               where n.nspname = 'public' and c.relkind in ('r', 'p')
+                 -- historico de migrations e deny-all: o gate testa esse revoke
+                 and c.relname not in ('schema_migrations', 'migration_rollbacks')
+                 -- tabelas fechadas por migration (webhook_inbox REVOKE ALL): o
+                 -- default privilege entrega DML a authenticated, e devolver o
+                 -- grant desfaria o revoke que o gate da etapa 226 confere.
+                 and has_table_privilege('authenticated', c.oid, 'SELECT')
+      loop
+        execute format('grant insert, update, delete on public.%I to authenticated', t);
+        execute format('grant select, insert, update, delete on public.%I to service_role', t);
+        -- anon so ganha SELECT onde existe policy que filtre: sem policy o grant
+        -- abriria a tabela inteira (entrada de webhooks, segredos, fila interna).
+        if exists (select 1 from pg_policies p
+                    where p.schemaname = 'public' and p.tablename = t
+                      and (p.roles::text like '%anon%' or p.roles::text like '%public%'))
+        then
+          execute format('grant select on public.%I to anon', t);
+        end if;
+      end loop;
+    end $$;
+    do $$
+    begin
+      if exists (select 1 from pg_roles where rolname = 'supabase_realtime_admin') then
+        grant usage on schema public to supabase_realtime_admin;
+        grant select on all tables in schema public to supabase_realtime_admin;
+      end if;
+    end $$;
+
+SQL
+
+  shim vault <<'SQL'
+    create table if not exists vault.secrets (
+      id uuid primary key default gen_random_uuid(), name text unique, description text,
+      secret text, key_id uuid, nonce bytea,
+      created_at timestamptz default now(), updated_at timestamptz default now()
+    );
+    -- Helpers do Vault tal como a extensao entrega em producao (create_secret,
+    -- update_secret e a view decrypted_secrets que os crons leem).
+    create or replace view vault.decrypted_secrets as
+      select id, name, description, secret as decrypted_secret, created_at, updated_at
+        from vault.secrets;
+    create or replace function vault.create_secret(new_secret text, new_name text default null,
+                                                   new_description text default null)
+      returns uuid language sql as $$
+        insert into vault.secrets (secret, name, description)
+        values (new_secret, new_name, new_description) returning id $$;
+    create or replace function vault.update_secret(secret_id uuid, new_secret text default null,
+                                                   new_name text default null,
+                                                   new_description text default null)
+      returns void language sql as $$
+        update vault.secrets set
+          secret = coalesce(new_secret, secret), name = coalesce(new_name, name),
+          description = coalesce(new_description, description), updated_at = now()
+         where id = secret_id $$;
+
+    -- Secrets de cron: em producao existem no Vault; sem eles as migrations que
+    -- criam o cron abortam de proposito. Aqui o valor e descartavel.
+    do $$
+    begin
+      if exists (select 1 from information_schema.tables
+                  where table_schema = 'vault' and table_name = 'secrets'
+                    and table_type = 'BASE TABLE') then
+        alter table vault.secrets disable row level security;
+        -- a tabela da extensao vault nao tem unique em name (o ON CONFLICT
+        -- abortava o shim inteiro e os tokens nunca eram semeados)
+        insert into vault.secrets (name, description, secret)
+        select v.name, 'teste ci', 'token-de-teste-ci'
+          from (values ('coaching_cron_token'),
+                       ('dialer_cron_token')) as v(name)
+         where not exists (select 1 from vault.secrets s where s.name = v.name);
+        alter table vault.secrets enable row level security;
+        raise notice 'vault: tokens de cron semeados';
+      end if;
+    end $$;
 SQL
 
   shim realtime <<'SQL'
@@ -519,6 +637,17 @@ while IFS= read -r f; do
     if [[ "$PARAR_EM" == "1" ]]; then break; fi
   fi
 done < <(ls -1 "$DIR_MIGRATIONS"/*.sql | sort)
+
+# Segunda passada da fixture: user_profiles/accounts/user_roles so existem depois
+# de boa parte da fila (ver comentario em fixture_dados_1). Sem isto os testes de
+# RLS rodam num banco sem admin e falham com "sem admin".
+cat "$_shim_dir/fixture_dados_1.sql" | shim fixture_dados_2
+
+# Grants de cliente (authenticated/anon/realtime) tambem so fazem sentido depois
+# da fila inteira: no bootstrap as tabelas de public ainda nao existem.
+if ! saida=$(psql_f "$_shim_dir/grants_post.sql" 2>&1); then
+  echo "AVISO grants_post: $(echo "$saida" | grep -iE 'erro|error' | head -1)" >&2
+fi
 
 tabelas=$(psql_q -c "select count(*) from pg_tables where schemaname = 'public';" 2>/dev/null || echo "?")
 

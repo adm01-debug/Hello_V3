@@ -94,7 +94,8 @@ begin
   -- contact_interactions, crm_sync_queue etc. tem FK para contacts: sem uma linha
   -- o teste nao prova leitura de verdade. Cria uma (revertida no rollback).
   if to_regclass('public.contacts') is not null and not exists (select 1 from public.contacts) then
-    execute 'insert into public.contacts (name) values ($1)' using 'gate-143 contato';
+    execute 'insert into public.contacts (name, phone, email) values ($1, $2, $3)'
+      using 'gate-143 contato', '+5500000000001', 'gate-143@local.invalid';
   end if;
 
   perform set_config('request.jwt.claims', json_build_object('sub', v_user, 'role', 'authenticated')::text, true);

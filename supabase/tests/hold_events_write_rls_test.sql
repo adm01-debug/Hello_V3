@@ -94,6 +94,17 @@ select ur.user_id as admin_id
    and (ur.expires_at is null or ur.expires_at > now())
  limit 1 \gset
 
+-- Banco vazio (CI) nao tem admin: sem candidato, `\gset` aborta o psql
+-- com 'no rows returned' antes de qualquer teste falhar. Pula como os
+-- demais gates que dependem de fixture.
+\if :{?admin_id}
+\else
+  \echo 'PULADO: nao ha admin ativo em user_roles'
+  rollback;
+  \quit
+\endif
+
+
 -- O front grava hold_events.agent_name a partir de user_profiles.full_name
 -- (src/hooks/useMultiChannelCall.ts:168), entao a sonda usa o mesmo valor.
 select up.id as dono_id, coalesce(nullif(up.full_name, ''), 'Agente Teste A-223') as dono_agent

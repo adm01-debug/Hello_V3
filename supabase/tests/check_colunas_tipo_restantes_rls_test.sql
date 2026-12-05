@@ -72,7 +72,12 @@ DO $$
 DECLARE v_c uuid;
 BEGIN
   SELECT id INTO v_c FROM public.contacts LIMIT 1;
-  IF v_c IS NULL THEN RAISE EXCEPTION 'FALHOU: sem contacts para o teste 7'; END IF;
+  -- Banco virgem (CI) nao tem contato: cria um minimo para exercitar o CHECK.
+  IF v_c IS NULL THEN
+    INSERT INTO public.contacts (name, phone, email)
+    VALUES ('CI gate', '+5500000000000', 'ci-gate-contacts@local.invalid')
+    RETURNING id INTO v_c;
+  END IF;
   BEGIN
     INSERT INTO public.contact_interactions (contact_id, interaction_type) VALUES (v_c, 'inventado');
     RAISE EXCEPTION 'FALHOU: contact_interactions aceitou interaction_type inventado';
@@ -90,10 +95,16 @@ DO $$ BEGIN
 END $$;
 
 -- 9) fraud_signals.signal_type
-DO $$ BEGIN
+DO $$
+DECLARE v_cs uuid;
+BEGIN
   BEGIN
-    INSERT INTO public.fraud_signals (call_session_id, signal_type)
-    SELECT id, 'inventado' FROM public.call_sessions LIMIT 1;
+    -- Banco virgem (CI) nao tem call_session: cria uma minima para o CHECK rodar.
+    SELECT id INTO v_cs FROM public.call_sessions LIMIT 1;
+    IF v_cs IS NULL THEN
+      INSERT INTO public.call_sessions (caller_name) VALUES ('CI gate') RETURNING id INTO v_cs;
+    END IF;
+    INSERT INTO public.fraud_signals (call_session_id, signal_type) VALUES (v_cs, 'inventado');
     RAISE EXCEPTION 'FALHOU: fraud_signals aceitou signal_type inventado';
   EXCEPTION WHEN check_violation THEN NULL;
   END;

@@ -64,8 +64,12 @@ declare
   v_msg text;
 begin
   select id into v_conv from public.conversations order by created_at limit 1;
+  -- Banco virgem (CI) nao tem conversa: cria uma minima so para o indice unico
+  -- recusar a reentrega (a transacao do teste e revertida no fim).
   if v_conv is null then
-    raise exception 'FALHA 3: sem conversa para o teste de insercao';
+    insert into public.conversations (channel, status, subject)
+    values ('whatsapp', 'open', 'gate-017 conversa de teste')
+    returning id into v_conv;
   end if;
 
   insert into public.conversation_messages (conversation_id, content, content_type, direction, sender_type, metadata)
@@ -96,6 +100,13 @@ declare
   v_n int;
 begin
   select id into v_conv from public.conversations order by created_at limit 1;
+  -- Banco virgem (CI) nao tem conversa: cria uma minima so para o indice unico
+  -- recusar a reentrega (a transacao do teste e revertida no fim).
+  if v_conv is null then
+    insert into public.conversations (channel, status, subject)
+    values ('whatsapp', 'open', 'gate-017 conversa de teste')
+    returning id into v_conv;
+  end if;
 
   insert into public.conversation_messages (conversation_id, content, content_type, direction, sender_type, metadata)
   values (v_conv, 'gate-017 saida 1', 'text', 'outbound', 'agent', null),
