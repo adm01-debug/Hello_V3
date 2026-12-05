@@ -20,7 +20,10 @@ begin
      -- `uid()` e o helper do baseline (auth.uid() com fallback para profile), ja
      -- revogado de anon por 20261127200000_revoke_anon_role_helpers.sql: predicado
      -- so com uid() nunca e verdadeiro para anon. Por isso ele fica fora da lista.
-     and (coalesce(p.qual, '') || ' ' || coalesce(p.with_check, ''))
+     -- A comparacao descarta chaves de juncao antes do cast: `qual`/
+     -- `with_check` sao `name` (limite de 63 bytes) e o predicado longo cortado
+     -- no meio termina com "..." que invalida o cast direto para text.
+     and (coalesce(p.qual::text, '') || ' ' || coalesce(p.with_check::text, ''))
            ~* '(auth\.|is_admin|get_user_agent_name|get_user_agent_id|has_role|is_supervisor|can_access)';
 
   if v_falta is not null then
