@@ -166,12 +166,18 @@ begin
 end $$;
 
 -- 4: origens distintas das notificacoes de seguranca
+select set_config('request.jwt.claims', json_build_object('sub', :'admin_id')::text, true);
+set local role authenticated;
 do $$
 declare
   v_chave text := current_setting('teste.chave');
   v_corte timestamptz := current_setting('teste.corte')::timestamptz;
   v_total bigint;
 begin
+  -- user_id nulo e proposital (o agrupamento nao depende de dono) e a policy de
+  -- INSERT exige auth.uid() = user_id -- que nunca vale para nulo. Por isso as
+  -- linhas nascem no contexto do dono da transacao, nao da sessao simulada.
+  reset role;
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
   select null, 'Alerta ' || g, 'teste', 'security', 'geral', now() - interval '1 day'
     from generate_series(1, 3) g;
