@@ -4,6 +4,9 @@ import { logger } from '@/lib/logger';
 
 const log = logger.create('useOptimisticLockConflicts');
 
+/** Quantas ocorrencias recentes a tela lista. */
+const RECENT_CONFLICTS_LIMIT = 50;
+
 export type ConflictPeriod = '24h' | '7d' | '30d';
 
 export interface OptimisticLockConflict {
@@ -37,58 +40,61 @@ export function useOptimisticLockConflicts(period: ConflictPeriod = '24h', table
     queryFn: async () => {
       const since = new Date(Date.now() - periodToHours(period) * 3600 * 1000).toISOString();
 
-      let query = supabase
-        .from('optimistic_lock_conflicts')
-        .select('*')
-        .gte('attempted_at', since)
-        .order('attempted_at', { ascending: false })
-        .limit(1000);
+      // Etapa 238: antes eram ate 1.000 linhas para o navegador montar total,
+      // top 5 tabelas, top 5 usuarios e serie diaria — acima do teto do
+      // PostgREST o "total" era o tamanho da amostra. Agora os numeros vem
+      // prontos do banco e so as 50 ocorrencias recentes sao lidas como linha.
+      const [statsRes, recentRes] = await Promise.all([
+        supabase.rpc('get_optimistic_lock_stats', {
+          p_since: since,
+          p_table: tableFilter && tableFilter !== 'all' ? tableFilter : null,
+        }),
+        (() => {
+          let recentQuery = supabase
+            .from('optimistic_lock_conflicts')
+            .select('*')
+            .gte('attempted_at', since)
+            .order('attempted_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(0, RECENT_CONFLICTS_LIMIT - 1);
+          if (tableFilter && tableFilter !== 'all') {
+            recentQuery = recentQuery.eq('table_name', tableFilter);
+          }
+          return recentQuery;
+        })(),
+      ]);
 
-      if (tableFilter && tableFilter !== 'all') {
-        query = query.eq('table_name', tableFilter);
+      if (statsRes.error) {
+        log.error('Falha ao buscar conflitos', statsRes.error);
+        throw statsRes.error;
+      }
+      if (recentRes.error) {
+        log.error('Falha ao buscar conflitos recentes', recentRes.error);
+        throw recentRes.error;
       }
 
-      const { data, error } = await query;
-      if (error) {
-        log.error('Falha ao buscar conflitos', error);
-        throw error;
-      }
-
-      const rows = (data ?? []) as OptimisticLockConflict[];
-
-      const tableCounts = new Map<string, number>();
-      const userCounts = new Map<string, number>();
-      const dayCounts = new Map<string, number>();
-
-      for (const r of rows) {
-        tableCounts.set(r.table_name, (tableCounts.get(r.table_name) ?? 0) + 1);
-        if (r.user_id) {
-          userCounts.set(r.user_id, (userCounts.get(r.user_id) ?? 0) + 1);
-        }
-        const day = r.attempted_at.slice(0, 10);
-        dayCounts.set(day, (dayCounts.get(day) ?? 0) + 1);
-      }
-
-      const topTables = Array.from(tableCounts.entries())
-        .map(([table_name, count]) => ({ table_name, count }))
-        .sort((a, b) => b.count - a.count)
-        .slice(0, 5);
-
-      const topUsers = Array.from(userCounts.entries())
-        .map(([user_id, count]) => ({ user_id, count }))
-        .sort((a, b) => b.count - a.count)
-        .slice(0, 5);
-
-      const timeline = Array.from(dayCounts.entries())
-        .map(([date, count]) => ({ date, count }))
-        .sort((a, b) => a.date.localeCompare(b.date));
+      const stats = (statsRes.data ?? {}) as {
+        total?: number | string;
+        top_tables?: Array<{ table_name: string; count: number | string }>;
+        top_users?: Array<{ user_id: string; count: number | string }>;
+        timeline?: Array<{ date: string; count: number | string }>;
+      };
 
       return {
-        total: rows.length,
-        topTables,
-        topUsers,
-        timeline,
-        recent: rows.slice(0, 50),
+        total: Number(stats.total ?? 0),
+        topTables: (stats.top_tables ?? []).map((t) => ({
+          table_name: t.table_name,
+          count: Number(t.count ?? 0),
+        })),
+        topUsers: (stats.top_users ?? []).map((u) => ({
+          user_id: u.user_id,
+          count: Number(u.count ?? 0),
+        })),
+        timeline: (stats.timeline ?? []).map((d) => ({
+          date: d.date,
+          count: Number(d.count ?? 0),
+        })),
+        recent: (recentRes.data ?? []) as OptimisticLockConflict[],
       };
     },
   });

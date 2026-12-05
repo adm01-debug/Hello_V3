@@ -94,7 +94,7 @@ begin
     end if;
 
     -- DELETE por SQL nunca chega a RLS: o trigger do storage recusa o comando para
-    -- qualquer role (statement-level). O unico caminho e a Storage API, com service role.
+    -- qualquer role. O unico caminho e a Storage API, com service role.
     begin
       delete from storage.objects where bucket_id = v_bucket and name = v_path;
       raise exception 'FALHA 3: DELETE por SQL passou em % — o trigger do storage deixou de bloquear', v_bucket;

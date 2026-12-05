@@ -46,7 +46,7 @@ BEGIN
   IF v_admin IS NULL THEN
     SELECT p.id INTO v_admin FROM public.user_profiles p LIMIT 1;
     IF v_admin IS NULL THEN
-      INSERT INTO auth.users (id, email, confirmed_at)
+      INSERT INTO auth.users (id, email, email_confirmed_at)
       VALUES (gen_random_uuid(), 'sonda232_' || replace(gen_random_uuid()::text, '-', '') || '@teste.local', now())
       RETURNING id INTO v_admin;
     END IF;

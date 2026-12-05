@@ -27,6 +27,15 @@ PSQL=(psql -w)
 # Mensagens em ingles: o relatorio e lido por regex e por humano; mistura de idioma
 # por causa do locale do container quebra a extracao do motivo.
 export PGCLIENTENCODING=UTF8 LC_MESSAGES=C LANG=C
+# No Supabase as extensoes vivem em `extensions` (e o search_path de quem roda as
+# migrations passa por ela). Sem isso, `gin_trgm_ops`, `gen_random_bytes` e
+# `uuid_generate_v4()` nao sao encontrados e a migration falha por motivo que nao
+# e do repositorio.
+# Nao usar PGOPTIONS -c search_path aqui: ele sobrescreve o search_path da role e
+# na imagem oficial isso derruba `set role`, `create schema` e o schema `auth`.
+# O caminho de fallback abaixo (role sem `extensions`) usa PGOPTIONS proprio.
+BASE_PGOPTIONS="${PGOPTIONS:-}"
+PGOPTIONS_ROLE="${PGOPTIONS:-}"
 
 # A imagem oficial supabase/postgres tem supabase_admin como superusuario; o
 # postgres comum nao pode criar objetos em auth/storage/vault/cron. Se a URL nao
@@ -42,6 +51,12 @@ if [[ -z "${DATABASE_URL_USUARIO:-}" ]]; then
       DATABASE_URL="$tentativa"; DATABASE_URL_USUARIO="$u"; break
     fi
   done
+fi
+export PGOPTIONS="$PGOPTIONS_ROLE"
+# A role da imagem oficial ja resolve `extensions` no search_path; forcar por
+# PGOPTIONS so e necessario no Postgres puro.
+if [[ "$DATABASE_URL_USUARIO" == "postgres" ]]; then
+  export PGOPTIONS="$BASE_PGOPTIONS -c search_path=extensions,public"
 fi
 if [[ -z "${DATABASE_URL_USUARIO:-}" ]]; then
   echo "ERRO: nao consegui conectar em $DATABASE_URL" >&2
@@ -66,35 +81,59 @@ shim() {
       :
     else
       echo "AVISO bootstrap/$nome: $(echo "$saida" | grep -iE 'erro|error' | head -1)" >&2
+      # o motivo real pode estar em DETAIL/HINT/CONTEXT: um shim inteiro roda numa
+      # unica transacao e o erro apontado pode ser efeito colateral de outro
+      echo "$saida" | grep -iE 'detail|hint|context' | head -2 | sed 's/^/  /' >&2
     fi
   fi
 }
 
 bootstrap() {
-  shim extensoes <<'SQL'
-    create extension if not exists pgcrypto;
-    create extension if not exists "uuid-ossp";
-    create extension if not exists pg_trgm;
-    create extension if not exists btree_gin;
-    create extension if not exists unaccent;
-    create extension if not exists citext;
-    create extension if not exists pg_stat_statements;
-    create extension if not exists pg_cron schema cron;
-    create extension if not exists pg_net;
-    create extension if not exists vector;
-SQL
-
   shim roles <<'SQL'
     do $$
     declare r text;
     begin
+      -- `grant %I to authenticator` e proposital: sem um MEBRO nada assume o
+      -- papel, e um `create role` moderno concede o papel novo ao criador, o que
+      -- faria `supabase_admin` herdar anon/authenticated (grants e revokes das
+      -- migrations iriam para as roles de API e o `set role` dos testes mentiria).
+      -- Com o authenticator como unico membro, `set role anon` segue sem efeito.
       foreach r in array array['anon','authenticated','service_role','authenticator',
                                'supabase_admin','supabase_auth_admin','supabase_storage_admin',
                                'pgbouncer','postgres_read_only'] loop
         if not exists (select 1 from pg_roles where rolname = r) then
-          execute format('create role %I nologin', r);
+          execute format('create role %I nologin noinherit nobypassrls', r);
+          if r <> 'authenticator' then
+            execute format('grant %I to authenticator', r);
+          end if;
         end if;
       end loop;
+    end $$;
+SQL
+
+  # A imagem oficial ja cria supabase_admin como superusuario; aqui o harness
+  # promove o proprio usuario para que `delete from pg_constraint` (etapa
+  # 20261204260000) e `revoke ... cascade` funcionem como em producao.
+  shim superuser <<'SQL'
+    do $$
+    begin
+      if not (select rolsuper from pg_roles where rolname = current_user) then
+        execute format('alter role %I superuser', current_user);
+      end if;
+    end $$;
+SQL
+
+  # O CHECK de compliance_rules.rule_type nasce em 20261204220000 (etapa 139), que
+  # roda depois do seed de 20260417110551 ('promise', 'forbidden_word',
+  # 'sensitive_data'). No banco de producao a constraint nao existia nessa altura;
+  # aqui ela ja esta aplicada, entao o seed roda com a checagem suspensa e a etapa
+  # 139 normaliza os valores logo depois.
+  shim compliance_seed <<'SQL'
+    do $$
+    begin
+      if to_regclass('public.compliance_rules') is not null then
+        alter table public.compliance_rules drop constraint if exists compliance_rules_rule_type_check;
+      end if;
     end $$;
 SQL
 
@@ -108,6 +147,30 @@ SQL
     create schema if not exists supabase_migrations;
     create schema if not exists supabase_functions;
     create schema if not exists vault;
+SQL
+
+  # Depois dos schemas: no Supabase as extensoes vivem em `extensions`, e e por la
+  # que o search_path das migrations as encontra.
+  # Ordem importa: no Supabase o pg_net e do usuario `supabase_admin` com schema
+  # `net`. A imagem oficial ja o instala assim; tentar `create extension pg_net`
+  # antes (linha `schema net is not a member of extension`) derruba o shim inteiro
+  # e nenhuma extensao e criada. Por isso as que vivem em `extensions` vem antes.
+  shim extensoes <<'SQL'
+    create extension if not exists pgcrypto schema extensions;
+    create extension if not exists "uuid-ossp" schema extensions;
+    create extension if not exists pg_trgm schema extensions;
+    create extension if not exists btree_gin;
+    create extension if not exists unaccent;
+    create extension if not exists citext;
+    create extension if not exists pg_stat_statements schema extensions;
+    create extension if not exists pg_cron schema cron;
+    create extension if not exists vector;
+SQL
+  # pg_net: nesta imagem o `pg_net--0.19.5.sql` ja traz `create schema net`, logo
+  # `create extension pg_net schema net` aborta com "schema net is not a member of
+  # extension". Instala-se sem a clausula de schema.
+  shim pg_net_ext <<'SQL'
+    create extension if not exists pg_net;
 SQL
 
   shim auth_users <<'SQL'
@@ -177,10 +240,12 @@ SQL
   # A imagem oficial do Supabase ja traz storage.* do supabase_storage_admin.
   # Se a versao instalada nao tiver as colunas que as migrations usam (public,
   # file_size_limit, allowed_mime_types), recria a tabela vazia na nossa versao.
+  # Sem trocar de role: na imagem oficial `postgres` nao tem CREATE em `storage`,
+  # e um `set role` que falha derruba o shim inteiro. Quem executa estas
+  # migrations e o dono do schema (supabase_admin na imagem).
   shim storage_pre <<'SQL'
-    set role postgres;
     do $$
-    declare faltam text;
+    declare faltam text; f record;
     begin
       select string_agg(c, ', ') into faltam
         from unnest(array['public','file_size_limit','allowed_mime_types']) c
@@ -188,20 +253,32 @@ SQL
                           where table_schema = 'storage' and table_name = 'buckets'
                             and column_name = c);
       if faltam is not null then
-        -- Na imagem oficial as tabelas sao do supabase_storage_admin: so o dono
-        -- (ou um SET ROLE nele) pode dropar.
-        set local role supabase_storage_admin;
-        drop table if exists storage.objects;
-        drop table if exists storage.prefixes;
-        drop table if exists storage.buckets;
-        reset role;
+        -- storage.objects pode ser de outra versao (ou da extensao do storage):
+        -- `drop table if exists` de tabela que nao e nossa aborta a transacao
+        -- do shim inteiro. Cada passo tem o proprio tratamento.
+        for f in select p.oid::regprocedure as sig, p.proname
+                   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                  where n.nspname = 'storage' and p.proname = 'foldername'
+        loop
+          execute format('drop function if exists %s', f.sig);
+        end loop;
+        execute 'drop table if exists storage.objects cascade';
+        execute 'drop table if exists storage.prefixes cascade';
+        execute 'drop table if exists storage.buckets cascade';
         raise notice 'storage.buckets recriada (colunas ausentes: %)', faltam;
       end if;
     end $$;
-    reset role;
 SQL
 
   shim storage <<'SQL'
+    -- Helper da API de Storage (storage.foldername(name)). Nasce DEPOIS das
+    -- recriacoes de tabela do storage_pre, que a levariam junto no cascade.
+    create or replace function storage.foldername(p_name text) returns text[]
+      language sql immutable as $fn$
+        select (string_to_array(p_name, '/'))[1:array_length(string_to_array(p_name, '/'), 1) - 1]
+      $fn$;
+    grant execute on function storage.foldername(text) to anon, authenticated, service_role;
+
     create table if not exists storage.buckets (
       id text primary key, name text not null, owner uuid, created_at timestamptz default now(),
       updated_at timestamptz default now(), public boolean default false,
@@ -226,6 +303,185 @@ SQL
     alter table storage.buckets enable row level security;
     alter table storage.objects enable row level security;
     grant usage on schema storage to anon, authenticated, service_role;
+    -- No Supabase estes grants vem da instalacao do Storage e dos containers
+    -- (storage-api, realtime). Sem eles o teste de policies morre em
+    -- 'permission denied' antes de chegar a RLS.
+    grant select on storage.buckets to anon, authenticated;
+    grant select, insert, update, delete on storage.objects to anon, authenticated, service_role;
+    grant insert on storage.buckets to service_role;
+
+    -- O Storage de verdade recusa DELETE por SQL em storage.objects ("Use the
+    -- Storage API instead"): a limpeza de arquivo so acontece pelo servico. Sem
+    -- este trigger o banco local aceita um caminho que producao nao tem.
+    create or replace function storage.objects_no_sql_delete() returns trigger
+      language plpgsql security definer set search_path = pg_catalog, pg_temp as $fn$
+    begin
+      raise exception 'Direct deletion from storage tables is not allowed. Use the Storage API instead.'
+        using errcode = '42501';
+    end $fn$;
+    drop trigger if exists objects_dml_guard on storage.objects;
+    drop trigger if exists objects_no_sql_delete on storage.objects;
+    create trigger objects_no_sql_delete before delete on storage.objects
+      for each row execute function storage.objects_no_sql_delete();
+SQL
+
+  # O Supabase real entrega, por default privileges do `supabase_admin`, DML nas
+  # tabelas e EXECUTE nas funcoes de `public` para anon/authenticated/service_role.
+  # Sem isso todo CREATE TABLE do repositorio nasce privado e os testes de RLS
+  # acusam "tabela fechada" (que em producao esta aberta) como se fosse defeito.
+  # So DML: EXECUTE amplo anularia os REVOKE de funcao das etapas 040/146.
+  shim public_grants <<'SQL'
+    grant usage on schema public to anon, authenticated, service_role;
+    grant select, insert, update, delete on all tables in schema public
+      to anon, authenticated, service_role;
+    grant usage, select on all sequences in schema public to anon, authenticated, service_role;
+    alter default privileges for role supabase_admin in schema public
+      grant select, insert, update, delete on tables to anon, authenticated, service_role;
+    alter default privileges for role supabase_admin in schema public
+      grant usage, select on sequences to anon, authenticated, service_role;
+SQL
+
+  # O CLI do Supabase tem o ledger proprio; as sondas de historico leem os dois.
+  # As colunas sao as do GoTrue desta versao (email_confirmed_at): as sondas
+  # inserem em auth.users e `confirmed_at` nao existe em producao.
+  shim auth_users_extra <<'SQL'
+    alter table auth.users
+      add column if not exists confirmed_at timestamptz
+      generated always as (least(email_confirmed_at, phone_confirmed_at)) stored;
+SQL
+
+  shim supabase_migrations <<'SQL'
+    create table if not exists supabase_migrations.schema_migrations (
+      version text primary key, statements text[], name text, created_by text,
+      idempotency_key text, rollback text[]
+    );
+    grant usage on schema supabase_migrations to anon, authenticated, service_role;
+    grant select on supabase_migrations.schema_migrations to anon, authenticated, service_role;
+SQL
+
+  # Dados minimos de fixture para os testes SQL que simulam sessao autenticada.
+  # Em producao essas linhas vem do uso real; num banco vazio de CI os testes de
+  # RLS abortavam com "sem usuario em auth.users". So semeia o que falta: o
+  # harness nao roda em banco com dados e nunca sobrescreve nada existente.
+  # `fixture_dados` e chamado duas vezes: antes das migrations (cria auth.users,
+  # que varias etapas usam) e de novo depois de todas (user_profiles, accounts e
+  # user_roles so nascem no meio da fila, entao na primeira passada eles falham
+  # sem abortar nada). O shim e idempotente.
+  shim fixture_dados_1 <<'SQL'
+    insert into auth.users (id, instance_id, aud, role, email, encrypted_password,
+                            email_confirmed_at, created_at, updated_at)
+    select '00000000-0000-0000-0000-00000000f1f1'::uuid,
+           '00000000-0000-0000-0000-000000000000'::uuid,
+           'authenticated', 'authenticated', 'fixture-admin@local.invalid', 'x',
+           now(), now(), now()
+    where not exists (select 1 from auth.users);
+
+    insert into auth.identities (id, user_id, provider_id, provider, identity_data,
+                                 last_sign_in_at, created_at, updated_at)
+    select gen_random_uuid(), u.id, u.id::text, 'email',
+           jsonb_build_object('sub', u.id::text, 'email', u.email),
+           now(), now(), now()
+    from auth.users u
+    where not exists (select 1 from auth.identities i where i.user_id = u.id);
+
+    insert into public.user_profiles (id, email)
+    select u.id, u.email from auth.users u
+    where u.email is not null
+      and not exists (select 1 from public.user_profiles up where up.id = u.id);
+
+    -- current_stage tem CHECK de dominios (adoption/at_risk/expansion/growth);
+    -- qualquer outro valor aborta a fixture inteira.
+    insert into public.accounts (name, current_stage)
+    select 'fixture conta', 'growth'
+    where not exists (select 1 from public.accounts);
+
+    -- Os testes de RLS que simulam admin leem public.user_roles da fixture.
+    insert into public.user_roles (user_id, role, is_active)
+    select u.id, r.role, true
+    from auth.users u
+    cross join (values ('admin'::public.app_role), ('supervisor'::public.app_role)) as r(role)
+    where u.email = 'fixture-admin@local.invalid'
+      and not exists (
+        select 1 from public.user_roles ur
+        where ur.user_id = u.id and ur.role = r.role and coalesce(ur.is_active, true));
+
+    -- Segundo usuario sem papel: os testes de RLS comparam o que o admin ve com
+    -- o que o usuario comum ve. Com um unico usuario eles abortam no \gset.
+    insert into auth.users (id, instance_id, aud, role, email, encrypted_password,
+                            email_confirmed_at, created_at, updated_at)
+    select '00000000-0000-0000-0000-00000000f2f2'::uuid,
+           '00000000-0000-0000-0000-000000000000'::uuid,
+           'authenticated', 'authenticated', 'fixture-user@local.invalid', 'x',
+           now(), now() + interval '1 second', now() + interval '1 second'
+    where not exists (select 1 from auth.users where email = 'fixture-user@local.invalid');
+
+    insert into auth.identities (id, user_id, provider_id, provider, identity_data,
+                                 last_sign_in_at, created_at, updated_at)
+    select gen_random_uuid(), u.id, u.id::text, 'email',
+           jsonb_build_object('sub', u.id::text, 'email', u.email),
+           now(), now(), now()
+    from auth.users u
+    where u.email = 'fixture-user@local.invalid'
+      and not exists (select 1 from auth.identities i where i.user_id = u.id);
+
+    -- Linha minima nas tabelas de cliente: os gates que comparam "o que o admin
+    -- ve" com "o que o usuario comum ve" precisam de pelo menos 1 linha, senao
+    -- o teste morre em 'leu 0 linhas' e nao prova nada sobre a policy.
+    insert into public.contacts (name, phone, email)
+    select 'Contato fixture', '+5500000000100', 'contato-fixture@local.invalid'
+    where not exists (select 1 from public.contacts);
+
+    insert into public.conversations (channel, status, subject)
+    select 'whatsapp', 'open', 'Conversa fixture'
+    where not exists (select 1 from public.conversations);
+
+    insert into public.call_sessions (caller_name, agent_name, status)
+    select 'Chamador fixture', 'Agente fixture', 'active'
+    where not exists (select 1 from public.call_sessions);
+
+    -- A stack real cria estes buckets pela API de Storage; as migrations so
+    -- declaram as policies deles. Sem a linha do bucket o teste de policies
+    -- falha na FK antes de exercitar a RLS.
+    insert into storage.buckets (id, name, public)
+    select b, b, false from unnest(array['queue-audio', 'data-lake-exports', 'virtual-fax-docs']) as b
+    where not exists (select 1 from storage.buckets x where x.id = b);
+SQL
+
+  shim grants_post <<'SQL'
+    grant usage on schema public to anon, authenticated, service_role;
+    do $$
+    declare t text;
+    begin
+      for t in select c.relname from pg_class c
+                join pg_namespace n on n.oid = c.relnamespace
+               where n.nspname = 'public' and c.relkind in ('r', 'p')
+                 -- historico de migrations e deny-all: o gate testa esse revoke
+                 and c.relname not in ('schema_migrations', 'migration_rollbacks')
+                 -- tabelas fechadas por migration (webhook_inbox REVOKE ALL): o
+                 -- default privilege entrega DML a authenticated, e devolver o
+                 -- grant desfaria o revoke que o gate da etapa 226 confere.
+                 and has_table_privilege('authenticated', c.oid, 'SELECT')
+      loop
+        execute format('grant insert, update, delete on public.%I to authenticated', t);
+        execute format('grant select, insert, update, delete on public.%I to service_role', t);
+        -- anon so ganha SELECT onde existe policy que filtre: sem policy o grant
+        -- abriria a tabela inteira (entrada de webhooks, segredos, fila interna).
+        if exists (select 1 from pg_policies p
+                    where p.schemaname = 'public' and p.tablename = t
+                      and (p.roles::text like '%anon%' or p.roles::text like '%public%'))
+        then
+          execute format('grant select on public.%I to anon', t);
+        end if;
+      end loop;
+    end $$;
+    do $$
+    begin
+      if exists (select 1 from pg_roles where rolname = 'supabase_realtime_admin') then
+        grant usage on schema public to supabase_realtime_admin;
+        grant select on all tables in schema public to supabase_realtime_admin;
+      end if;
+    end $$;
+
 SQL
 
   shim vault <<'SQL'
@@ -234,6 +490,25 @@ SQL
       secret text, key_id uuid, nonce bytea,
       created_at timestamptz default now(), updated_at timestamptz default now()
     );
+    -- Helpers do Vault tal como a extensao entrega em producao (create_secret,
+    -- update_secret e a view decrypted_secrets que os crons leem).
+    create or replace view vault.decrypted_secrets as
+      select id, name, description, secret as decrypted_secret, created_at, updated_at
+        from vault.secrets;
+    create or replace function vault.create_secret(new_secret text, new_name text default null,
+                                                   new_description text default null)
+      returns uuid language sql as $$
+        insert into vault.secrets (secret, name, description)
+        values (new_secret, new_name, new_description) returning id $$;
+    create or replace function vault.update_secret(secret_id uuid, new_secret text default null,
+                                                   new_name text default null,
+                                                   new_description text default null)
+      returns void language sql as $$
+        update vault.secrets set
+          secret = coalesce(new_secret, secret), name = coalesce(new_name, name),
+          description = coalesce(new_description, description), updated_at = now()
+         where id = secret_id $$;
+
     -- Secrets de cron: em producao existem no Vault; sem eles as migrations que
     -- criam o cron abortam de proposito. Aqui o valor e descartavel.
     do $$
@@ -253,22 +528,6 @@ SQL
         raise notice 'vault: tokens de cron semeados';
       end if;
     end $$;
-    create or replace view vault.decrypted_secrets as
-      select id, name, description, secret as decrypted_secret, created_at, updated_at
-        from vault.secrets;
-    create or replace function vault.create_secret(new_secret text, new_name text default null,
-                                                   new_description text default null)
-      returns uuid language sql as $$
-        insert into vault.secrets (secret, name, description)
-        values (new_secret, new_name, new_description) returning id $$;
-    create or replace function vault.update_secret(secret_id uuid, new_secret text default null,
-                                                   new_name text default null,
-                                                   new_description text default null)
-      returns void language sql as $$
-        update vault.secrets set
-          secret = coalesce(new_secret, secret), name = coalesce(new_name, name),
-          description = coalesce(new_description, description), updated_at = now()
-         where id = secret_id $$;
 SQL
 
   shim realtime <<'SQL'
@@ -378,6 +637,17 @@ while IFS= read -r f; do
     if [[ "$PARAR_EM" == "1" ]]; then break; fi
   fi
 done < <(ls -1 "$DIR_MIGRATIONS"/*.sql | sort)
+
+# Segunda passada da fixture: user_profiles/accounts/user_roles so existem depois
+# de boa parte da fila (ver comentario em fixture_dados_1). Sem isto os testes de
+# RLS rodam num banco sem admin e falham com "sem admin".
+cat "$_shim_dir/fixture_dados_1.sql" | shim fixture_dados_2
+
+# Grants de cliente (authenticated/anon/realtime) tambem so fazem sentido depois
+# da fila inteira: no bootstrap as tabelas de public ainda nao existem.
+if ! saida=$(psql_f "$_shim_dir/grants_post.sql" 2>&1); then
+  echo "AVISO grants_post: $(echo "$saida" | grep -iE 'erro|error' | head -1)" >&2
+fi
 
 tabelas=$(psql_q -c "select count(*) from pg_tables where schemaname = 'public';" 2>/dev/null || echo "?")
 

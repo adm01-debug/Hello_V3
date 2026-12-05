@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { mesmaString } from '../_shared/constant-time.ts';
+import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
 import { serviceLevel as calcularServiceLevel, DEFAULT_SERVICE_LEVEL_THRESHOLD } from '../_shared/queue-metrics.ts';
 
 
@@ -33,11 +33,18 @@ serve(async (req) => {
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Disparo automatico do pg_cron: token do Vault, comparado em tempo constante.
+    // Disparo automatico do pg_cron: dono unico do segredo e o Vault
+    // (queue_metrics_cron_token); a edge pergunta ao banco se o bearer vale.
+    // Guardar o token tambem numa env var da edge e o modo de falha que deixou
+    // este job em 401 silencioso -- a env var nunca existiu no projeto.
     // Sem isto o alerta de fila so rodava quando um admin abria a tela de manutencao.
-    const cronToken = Deno.env.get('QUEUE_METRICS_CRON_TOKEN');
-    const viaCron = !!cronToken && mesmaString(authHeader, `Bearer ${cronToken}`);
+    const viaCron = await tokenCronValido(
+      supabaseAdmin,
+      tokenDoBearer(authHeader),
+      'queue_metrics_cron_token',
+    );
 
     // Verify user is authenticated
     const userClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
@@ -52,7 +59,6 @@ serve(async (req) => {
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
-    const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
     // Fetch settings from database
     const { data: settingsData } = await supabaseAdmin

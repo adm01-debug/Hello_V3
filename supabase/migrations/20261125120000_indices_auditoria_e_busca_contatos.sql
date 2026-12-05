@@ -25,6 +25,22 @@
 -- Sem BEGIN/COMMIT explicito: quem controla a transacao e o psql do workflow
 -- (--single-transaction ao aplicar, begin/rollback no dry-run).
 
+-- Em banco novo o 20241231000000_saved_filters.sql aborta antes de criar a funcao
+-- (a policy dele e escrita antes desta migration); aqui ela so e ajustada com
+-- ALTER FUNCTION sem guarda, entao o objeto precisa existir. Em producao ja
+-- existe e o CREATE OR REPLACE reescreve igual.
+CREATE OR REPLACE FUNCTION public.update_saved_filters_updated_at()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $fn$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$fn$;
+REVOKE EXECUTE ON FUNCTION public.update_saved_filters_updated_at() FROM PUBLIC, anon, authenticated;
+
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 -- Busca de contatos por nome (ILIKE '%termo%') -> indice trigram, nao tsvector.
@@ -46,6 +62,10 @@ ON audit_logs (action, created_at DESC);$stmt$;
 END $$;
 
 -- Views de diagnostico usadas em docs/estado/dados-schema-migrations.md.
+-- O ALTER do fim do arquivo nao aceita IF EXISTS: a view nasce aqui, mesmo em banco novo.
+-- (20261122183000 roda antes e ja faz REVOKE/GRANT condicionais a existir.)
+DROP VIEW IF EXISTS public.index_usage;
+DROP VIEW IF EXISTS public.unused_indexes;
 CREATE OR REPLACE VIEW index_usage AS
 SELECT
   schemaname,
@@ -80,9 +100,37 @@ ORDER BY pg_relation_size(indexrelid) DESC;
 -- arquivo inteiro num banco novo. A ordem correta e depois da criacao.
 -- Nenhuma e usada por src/ ou supabase/functions/; seguem para service_role.
 -- ---------------------------------------------------------------------------
-ALTER VIEW public.index_usage SET (security_invoker = true);
-ALTER VIEW public.unused_indexes SET (security_invoker = true);
-ALTER VIEW public.migration_status SET (security_invoker = true);
-REVOKE ALL ON public.index_usage FROM anon, authenticated;
-REVOKE ALL ON public.unused_indexes FROM anon, authenticated;
-REVOKE ALL ON public.migration_status FROM anon, authenticated;
+-- migration_status nasce em 20250101000000_versioning.sql; em banco novo esse arquivo
+-- pode ter abortado antes, entao o ALTER so roda se a view existir.
+-- Em banco novo 20250101000000_versioning.sql pode abortar antes e as views
+-- entao nascem so neste arquivo: o ALTER sem guarda abortava tudo aqui.
+DO $$ BEGIN
+  IF to_regclass('public.index_usage') IS NOT NULL THEN
+    ALTER VIEW public.index_usage SET (security_invoker = true);
+  END IF;
+  IF to_regclass('public.unused_indexes') IS NOT NULL THEN
+    ALTER VIEW public.unused_indexes SET (security_invoker = true);
+  END IF;
+END $$;
+DO $$
+BEGIN
+  IF to_regclass('public.migration_status') IS NOT NULL THEN
+    ALTER VIEW public.migration_status SET (security_invoker = true);
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regclass('public.index_usage') IS NOT NULL THEN
+    REVOKE ALL ON public.index_usage FROM anon, authenticated;
+    GRANT SELECT ON public.index_usage TO service_role;
+  END IF;
+  IF to_regclass('public.unused_indexes') IS NOT NULL THEN
+    REVOKE ALL ON public.unused_indexes FROM anon, authenticated;
+    GRANT SELECT ON public.unused_indexes TO service_role;
+  END IF;
+END $$;
+DO $$
+BEGIN
+  IF to_regclass('public.migration_status') IS NOT NULL THEN
+    REVOKE ALL ON public.migration_status FROM anon, authenticated;
+  END IF;
+END $$;

@@ -215,6 +215,16 @@ begin
   select count(*) into v_anon
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'EXECUTE');
+  -- dblink nasce em public (nao em extensions) e o Postgres concede EXECUTE a
+  -- PUBLIC por padrao; nao e funcao da aplicacao nem depende de public grants.
+  select count(*) into v_anon
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'EXECUTE')
+     and not exists (
+       select 1 from pg_depend d
+        where d.classid = 'pg_proc'::regclass and d.objid = p.oid
+          and d.deptype = 'e'
+     );
 
   select count(*) into v_papel
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace

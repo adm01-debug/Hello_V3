@@ -34,6 +34,7 @@ declare
   -- delimitador desliga o psql), entao o bloco recebe o texto por uma GUC
   -- definida ANTES dele.
   v_dsn text := current_setting('etapa224.dsn', true);
+  v_senha text;
   v_n int := 8;
   v_total int;
   v_reivindicados int;
@@ -44,6 +45,30 @@ begin
   if not exists (select 1 from pg_extension where extname = 'dblink') then
     raise exception 'FALHA 0: dblink nao instalado: sem conexao paralela o teste nao prova atomicidade';
   end if;
+
+  -- A URL que o CI passa (SUPABASE_DB_URL) e a publica do pooler; de dentro do
+  -- banco ela nao abre conexao. Antes de montar a fila, prova que o dsn
+  -- funciona; se nao funcionar, o teste para aqui em vez de falhar no meio
+  -- (o seed ja teria commitado fora da transacao).
+  begin
+    perform dblink_connect('etapa224_probe', v_dsn);
+    perform dblink_disconnect('etapa224_probe');
+  exception when others then
+    -- Mesmo banco, mesma sessao, sem rede: socket local e o database/usuario
+    -- autenticados daqui. A concorrencia (que e o objeto do teste) nao muda.
+    -- A senha sai do proprio conninfo: so e usada para abrir o socket local.
+    select substring(v_dsn from '://[^:]+:([^@]*)@') into v_senha;
+    v_dsn := format('host=%s port=%s dbname=%s user=%s password=%s',
+                    split_part(current_setting('unix_socket_directories'), ',', 1),
+                    current_setting('port'), current_database(), current_user,
+                    coalesce(v_senha, ''));
+    begin
+      perform dblink_connect('etapa224_probe', v_dsn);
+      perform dblink_disconnect('etapa224_probe');
+    exception when others then
+      raise exception 'FALHA 0: dblink nao abre conexao (%): sem conexao paralela o teste nao prova atomicidade', sqlerrm;
+    end;
+  end;
 
   v_uid := gen_random_uuid();
   perform set_config('request.jwt.claims', json_build_object('sub', v_uid)::text, true);

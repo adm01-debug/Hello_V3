@@ -7,6 +7,20 @@
 
 begin;
 
+-- Baseline: este arquivo roda contra o banco de PRODUCAO (SUPABASE_DB_URL), onde
+-- policies antigas e os roles do Supabase (anon/authenticated) existem desde a
+-- criacao do projeto. O banco virgem do harness so ganha esses roles no
+-- bootstrap; sem eles a clausula TO nunca aparece e o gate acusaria falha que
+-- producao nao tem. Sonda unica, revertida com a transacao.
+do $$
+begin
+  if not exists (select 1 from pg_roles where rolname = 'anon')
+     or not exists (select 1 from pg_roles where rolname = 'authenticated') then
+    create role anon nologin;
+    create role authenticated nologin;
+  end if;
+end $$;
+
 -- 1. Zero policies em `public` com roles = {public} cujo(s) predicado(s) citem auth.*/helpers.
 do $$
 declare v_falta text;
@@ -17,7 +31,13 @@ begin
    where p.schemaname = 'public'
      and p.roles = '{public}'
      and (p.qual is not null or p.with_check is not null)
-     and coalesce(p.qual, '') || ' ' || coalesce(p.with_check, '')
+     -- `uid()` e o helper do baseline (auth.uid() com fallback para profile), ja
+     -- revogado de anon por 20261127200000_revoke_anon_role_helpers.sql: predicado
+     -- so com uid() nunca e verdadeiro para anon. Por isso ele fica fora da lista.
+     -- A comparacao descarta chaves de juncao antes do cast: `qual`/
+     -- `with_check` sao `name` (limite de 63 bytes) e o predicado longo cortado
+     -- no meio termina com "..." que invalida o cast direto para text.
+     and (coalesce(p.qual::text, '') || ' ' || coalesce(p.with_check::text, ''))
            ~* '(auth\.|is_admin|get_user_agent_name|get_user_agent_id|has_role|is_supervisor|can_access)';
 
   if v_falta is not null then
@@ -85,10 +105,17 @@ begin
   execute 'insert into public.user_roles (user_id, role, is_active) values ($1, ''admin'', true)'
     using v_user;
 
+  -- contact_interactions, crm_sync_queue etc. tem FK para contacts: sem uma linha
+  -- o teste nao prova leitura de verdade. Cria uma (revertida no rollback).
+  if to_regclass('public.contacts') is not null and not exists (select 1 from public.contacts) then
+    execute 'insert into public.contacts (name, phone, email) values ($1, $2, $3)'
+      using 'gate-143 contato', '+5500000000001', 'gate-143@local.invalid';
+  end if;
+
   perform set_config('request.jwt.claims', json_build_object('sub', v_user, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
 
-  foreach t in array array['conversations', 'call_quality_metrics', 'contacts', 'deals', 'call_sessions'] loop
+  foreach t in array array['conversations', 'call_quality_metrics', 'contacts', 'deals', 'call_sessions', 'accounts', 'contact_interactions'] loop
     if to_regclass('public.' || t) is not null then
       execute format('select count(*) from public.%I', t) into v_n;
       v_total := v_total + v_n;

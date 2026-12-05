@@ -16,6 +16,10 @@
 
 ALTER TABLE public.crm_sync_queue
   ADD COLUMN IF NOT EXISTS requested_by uuid DEFAULT auth.uid();
+-- A coluna ja existe (20260711153050) sem default, entao o ADD COLUMN acima e
+-- no-op e o default nunca era aplicado: o hook continuaria inserindo sem autor.
+ALTER TABLE public.crm_sync_queue
+  ALTER COLUMN requested_by SET DEFAULT auth.uid();
 
 COMMENT ON COLUMN public.crm_sync_queue.requested_by IS
   'Autor do item da fila. DEFAULT auth.uid(): quem insere pela sessao fica amarrado automaticamente (etapa 084). NULL quando a origem e service_role/cron.';
