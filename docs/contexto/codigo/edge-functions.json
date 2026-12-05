@@ -73,6 +73,8 @@
   "supabase/functions/_shared/queue-metrics_test.ts",
   "supabase/functions/_shared/rate-limit.ts",
   "supabase/functions/_shared/resilience.ts",
+  "supabase/functions/_shared/scorecard.ts",
+  "supabase/functions/_shared/scorecard_test.ts",
   "supabase/functions/_shared/sip-secret.ts",
   "supabase/functions/_shared/sip-secret_test.ts",
   "supabase/functions/_shared/testing/backend-falso.ts",
@@ -310,7 +312,7 @@
    "nome": "auto-scorecard",
    "entrada": "supabase/functions/auto-scorecard/index.ts",
    "arquivos": 1,
-   "linhas": 228,
+   "linhas": 225,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -337,7 +339,8 @@
     "auth.ts",
     "cors.ts",
     "errors.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "scorecard.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -2161,7 +2164,7 @@
    "nome": "score-call",
    "entrada": "supabase/functions/score-call/index.ts",
    "arquivos": 1,
-   "linhas": 149,
+   "linhas": 145,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2189,6 +2192,7 @@
     "ai-body-schemas.ts",
     "cors.ts",
     "resilience.ts",
+    "scorecard.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [

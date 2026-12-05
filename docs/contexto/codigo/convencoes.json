@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)",
+   "chore(docs): regenera o catalogo de edge functions (#588)",
    "feat: guard da fila de migrations no CI (etapa 289) (#531)",
    "infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)",
-   "infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)",
-   "infra(ci): instala o Deno por action fixada por SHA e fixa setup-bun (etapa 289, A-122) (#535)",
-   "feat(voip): edge nao usa mais XOR na senha de tronco SIP (etapas 018/019/022) (#576)"
+   "infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)"
   ]
  },
  "pr_template": null,

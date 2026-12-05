@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `167db310e7` · branch `main` · 2026-12-04 23:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6560db610` · branch `main` · 2026-12-05 00:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1772,6 +1772,10 @@ _nenhum item encontrado_
   ```
   // Retry on network-ish errors and 5xx / 429; skip 4xx (except 429) const msg = String((err as Error)?.message ?? err ?? "").toLowerCase(); if (err instanceof CircuitOpenError) return false; // Best-effort HTTP status extraction const status = (err as { status?: number })?.status; if (typeof status === "number") { if (status === 429) return true; if (status >= 500 && status < 600) return true; if (status >= 400 && status < 500) return false; } return /timeout|network|fetch|econn|socket|aborted/. …
   ```
+- **computeScore(criteria: ScorecardCriterion[], responses: ScorecardResponse[],)** — `supabase/functions/_shared/scorecard.ts`
+  ```
+  const byId = new Map(criteria.map((c) => [c.id, c])); let total = 0; let max = 0; const validos: ScorecardResponse[] = []; for (const r of responses) { const crit = byId.get(r.criterion_id); if (!crit) continue; const peso = Number(crit.weight) || 0; const teto = Number(crit.max_score) || 0; // safe-numeric-ok: valor ja validado por schema Zod ou vindo de linha do DB tipada const clamped = Math.max(0, Math.min(teto, Number(r.score) || 0)); total += clamped * peso; max += teto * peso; validos.pus …
+  ```
 - **logValidationError(req: Request, endpoint: string, fields: ValidationError[], userId?: string)** — `supabase/functions/_shared/validator.ts`
   ```
   try { const supabaseUrl = Deno.env.get('SUPABASE_URL')!; const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!; const supabase = createClient(supabaseUrl, supabaseServiceKey); const forwarded = req.headers.get('x-forwarded-for'); const ip = forwarded ? forwarded.split(',')[0].trim() : '0.0.0.0'; await supabase.from('audit_logs').insert({ action: 'VALIDATION_ERROR', resource_type: 'api_endpoint', resource_id: endpoint, user_id: userId, ip_address: ip, details: { fields, url: req.u …
@@ -1858,6 +1862,7 @@ _nenhum item encontrado_
 | `Webhooks, REST e edge functions abertas. Fale com a equipe — 80% das integrações` | `src/pages/Marketplace.tsx` |
 | `Meta Anatel: abandono &lt; 3%.` | `src/pages/PredictiveDialer.tsx` |
 | `SLA contratual: 99,9% mensal. Métricas alimentadas diretamente pelos health checks internos —` | `src/pages/Status.tsx` |
+| `// a mesma chamada dava 53,33%. Agora as duas usam so os pontuados.` | `supabase/functions/_shared/scorecard_test.ts` |
 | `recencyScore * 0.2 + sentimentScore * 0.25 + momentScore * 0.25 +` | `supabase/functions/compute-deal-health/index.ts` |
 | `satScore * 0.15 + probabilityScore * 0.15` | `supabase/functions/compute-deal-health/index.ts` |
 | `const TARGET_SL = 0.8; // 80% atendidas em 30s` | `supabase/functions/forecast-call-volume/index.ts` |
@@ -3329,6 +3334,11 @@ _nenhum item encontrado_
 | * Prazo padrao de uma chamada externa: 15 s. */ | `supabase/functions/_shared/resilience.ts` |
 | * `fetch` com prazo. Sem signal do chamador, uma chamada pendurada aborta em | `supabase/functions/_shared/resilience.ts` |
 | `timeoutMs` em vez de esperar o limite da plataforma. O erro e um | `supabase/functions/_shared/resilience.ts` |
+| - `score-call` dividia pelo maximo de TODOS os criterios do template; | `supabase/functions/_shared/scorecard.ts` |
+| * Denominador escolhido: somente os criterios pontuados. Um criterio que o | `supabase/functions/_shared/scorecard.ts` |
+| avaliador (humano ou IA) nao pode julgar nao deve contar contra o agente. | `supabase/functions/_shared/scorecard.ts` |
+| * Respostas usadas no calculo, com a nota ja limitada ao maximo do criterio. */ | `supabase/functions/_shared/scorecard.ts` |
+| (a IA pode devolver nota acima do maximo) e ignorando criterios desconhecidos. | `supabase/functions/_shared/scorecard.ts` |
 | Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho | `supabase/functions/_shared/sip-secret_test.ts` |
 | * Lightweight input validation helpers for Edge Functions. | `supabase/functions/_shared/validate-schema.ts` |
 | Provides Zod-like schema validation without external dependencies. | `supabase/functions/_shared/validate-schema.ts` |
@@ -3359,8 +3369,6 @@ _nenhum item encontrado_
 | Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
 | que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
 | Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o | `supabase/functions/request-password-reset/index.ts` |
-| ao max_score do critério — a IA pode devolver nota acima do máximo (A-029). | `supabase/functions/score-call/index.ts` |
-| Mesma regra de clamp de auto-scorecard/index.ts. | `supabase/functions/score-call/index.ts` |
 | busca passa a devolver apenas as chamadas que aquele agente pode ver. | `supabase/functions/search-calls/index.ts` |
 | de sistema e nao deve carregar markup (E011). | `supabase/functions/send-notification/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/send-survey/index.ts` |

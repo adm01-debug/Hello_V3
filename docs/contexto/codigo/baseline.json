@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "167db310e7bd9f3b213d50c4d346ad1371851cb3",
+  "commit": "e6560db610f1af272c0b43a81f669e24635e52d4",
   "branch": "main",
-  "data_commit": "2026-12-04T19:54:01-03:00",
+  "data_commit": "2026-12-04T21:09:08-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "e6560db",
+    "data": "2026-12-04",
+    "assunto": "feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)"
+   },
+   {
+    "sha": "a7527b6",
+    "data": "2026-12-04",
+    "assunto": "chore(docs): regenera o catalogo de edge functions (#588)"
+   },
    {
     "sha": "167db31",
     "data": "2026-12-04",
@@ -121,27 +131,17 @@
     "sha": "92d5cfe",
     "data": "2026-12-04",
     "assunto": "feat(geo): consulta de geolocalizacao unificada e sobre HTTPS (etapas 228 e 282) (#527)"
-   },
-   {
-    "sha": "5c61f1c",
-    "data": "2026-12-04",
-    "assunto": "docs(qa): fechamento da onda 7 e achados A-134 a A-144 registrados (etapa 281) (#519)"
-   },
-   {
-    "sha": "39e17ec",
-    "data": "2026-12-03",
-    "assunto": "docs(qa): reauditoria das paginas publicas de marketing — D-04 caiu, D-06 nova (etapa 280) (#523)"
    }
   ],
-  "arquivos_mudados_7d": 543,
+  "arquivos_mudados_7d": 547,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 287
+    "mudancas": 286
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 205
+    "mudancas": 203
    },
    {
     "pasta": "src/lib/__tests__",
@@ -152,12 +152,12 @@
     "mudancas": 77
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 68
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 69
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 67
+    "pasta": "src/components/ui",
+    "mudancas": 68
    },
    {
     "pasta": "src/lib/security",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 205
+    "mudancas": 203
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -254,7 +254,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/functions/auto-scorecard/index.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "AGENTS.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "deno.lock",
     "mudancas": 7
    },
    {
@@ -267,10 +275,6 @@
    },
    {
     "arquivo": "src/pages/Contacts.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/auto-scorecard/index.ts",
     "mudancas": 7
    },
    {
@@ -287,10 +291,6 @@
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "deno.lock",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1927,
-  "arquivos_codigo": 1402,
-  "linhas_codigo": 186835,
+  "arquivos_total": 1929,
+  "arquivos_codigo": 1404,
+  "linhas_codigo": 186976,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 233,
-   "linhas": 25675
+   "arquivos": 235,
+   "linhas": 25816
   },
   "tailwind.config.ts": {
    "arquivos": 1,

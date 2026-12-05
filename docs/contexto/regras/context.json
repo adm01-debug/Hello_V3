@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "167db310e7bd9f3b213d50c4d346ad1371851cb3",
+  "sha": "e6560db610f1af272c0b43a81f669e24635e52d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-04 23:12 UTC",
-  "files_total": 1974,
-  "code_files": 1761,
-  "code_lines": 216238
+  "generated_at": "2026-12-05 00:10 UTC",
+  "files_total": 1976,
+  "code_files": 1763,
+  "code_lines": 216379
  },
  "version": "1.3.2",
- "facts_hash": "43d10486e2bad6f6",
+ "facts_hash": "2d9e41ddc7247b2d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -177,7 +177,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 697,
-   ".ts": 667,
+   ".ts": 669,
    ".sql": 358,
    ".mjs": 32,
    ".py": 5,
@@ -35823,8 +35823,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 233,
-   "lines": 25675,
+   "files": 235,
+   "lines": 25816,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -35936,6 +35936,7 @@
     "queue-metrics.ts: QueueCallSample, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
+    "scorecard.ts: ScorecardCriterion, ScorecardResponse, ScorecardScore, computeScore",
     "sip-secret.ts: VAULT_PREFIX, nomeDoSegredo, idDoNomeDoSegredo, gravarNoVault, lerDoVault, apagarDoVault",
     "validate-schema.ts: string, uuid, number, boolean, optional, array",
     "validator.ts: ValidationError, StandardErrorResponse, createErrorResponse, validateBody",
@@ -35953,8 +35954,7 @@
     "schema.ts: ChatbotRespondSchema, ChatbotRespond",
     "index.ts: handler",
     "schema.ts: EmailInboundSchema, EmailInbound",
-    "index.ts: recordKb, handler",
-    "index.ts: pickPolicy"
+    "index.ts: recordKb, handler"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
@@ -35966,6 +35966,7 @@
    ],
    "deps": [
     "https:",
+    "jsr:@std",
     "npm:@supabase"
    ],
    "imports_modules": [],
@@ -36006,6 +36007,8 @@
     "supabase/functions/_shared/queue-metrics_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/resilience.ts",
+    "supabase/functions/_shared/scorecard.ts",
+    "supabase/functions/_shared/scorecard_test.ts",
     "supabase/functions/_shared/sip-secret.ts",
     "supabase/functions/_shared/sip-secret_test.ts",
     "supabase/functions/_shared/validate-schema.ts",
@@ -36047,9 +36050,7 @@
     "supabase/functions/bitrix-api/__tests__/index.test.ts",
     "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
     "supabase/functions/chat-widget-session/index.ts",
-    "supabase/functions/chat-widget-session/schema.ts",
-    "supabase/functions/chat-widget-session/schema_test.ts",
-    "supabase/functions/chatbot-respond/index.ts"
+    "supabase/functions/chat-widget-session/schema.ts"
    ]
   },
   {
@@ -45011,6 +45012,26 @@
     "text": "`timeoutMs` em vez de esperar o limite da plataforma. O erro e um"
    },
    {
+    "file": "supabase/functions/_shared/scorecard.ts",
+    "text": "- `score-call` dividia pelo maximo de TODOS os criterios do template;"
+   },
+   {
+    "file": "supabase/functions/_shared/scorecard.ts",
+    "text": "* Denominador escolhido: somente os criterios pontuados. Um criterio que o"
+   },
+   {
+    "file": "supabase/functions/_shared/scorecard.ts",
+    "text": "avaliador (humano ou IA) nao pode julgar nao deve contar contra o agente."
+   },
+   {
+    "file": "supabase/functions/_shared/scorecard.ts",
+    "text": "* Respostas usadas no calculo, com a nota ja limitada ao maximo do criterio. */"
+   },
+   {
+    "file": "supabase/functions/_shared/scorecard.ts",
+    "text": "(a IA pode devolver nota acima do maximo) e ignorando criterios desconhecidos."
+   },
+   {
     "file": "supabase/functions/_shared/sip-secret_test.ts",
     "text": "Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho"
    },
@@ -45129,14 +45150,6 @@
    {
     "file": "supabase/functions/request-password-reset/index.ts",
     "text": "Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o"
-   },
-   {
-    "file": "supabase/functions/score-call/index.ts",
-    "text": "ao max_score do critério — a IA pode devolver nota acima do máximo (A-029)."
-   },
-   {
-    "file": "supabase/functions/score-call/index.ts",
-    "text": "Mesma regra de clamp de auto-scorecard/index.ts."
    },
    {
     "file": "supabase/functions/search-calls/index.ts",
@@ -58813,6 +58826,12 @@
     "body": "// Retry on network-ish errors and 5xx / 429; skip 4xx (except 429) const msg = String((err as Error)?.message ?? err ?? \"\").toLowerCase(); if (err instanceof CircuitOpenError) return false; // Best-effort HTTP status extraction const status = (err as { status?: number })?.status; if (typeof status === \"number\") { if (status === 429) return true; if (status >= 500 && status < 600) return true; if (status >= 400 && status < 500) return false; } return /timeout|network|fetch|econn|socket|aborted/. …"
    },
    {
+    "file": "supabase/functions/_shared/scorecard.ts",
+    "name": "computeScore",
+    "params": "criteria: ScorecardCriterion[], responses: ScorecardResponse[],",
+    "body": "const byId = new Map(criteria.map((c) => [c.id, c])); let total = 0; let max = 0; const validos: ScorecardResponse[] = []; for (const r of responses) { const crit = byId.get(r.criterion_id); if (!crit) continue; const peso = Number(crit.weight) || 0; const teto = Number(crit.max_score) || 0; // safe-numeric-ok: valor ja validado por schema Zod ou vindo de linha do DB tipada const clamped = Math.max(0, Math.min(teto, Number(r.score) || 0)); total += clamped * peso; max += teto * peso; validos.pus …"
+   },
+   {
     "file": "supabase/functions/_shared/validator.ts",
     "name": "logValidationError",
     "params": "req: Request, endpoint: string, fields: ValidationError[], userId?: string",
@@ -59631,6 +59650,10 @@
    {
     "file": "src/pages/Status.tsx",
     "line": "SLA contratual: 99,9% mensal. Métricas alimentadas diretamente pelos health checks internos —"
+   },
+   {
+    "file": "supabase/functions/_shared/scorecard_test.ts",
+    "line": "// a mesma chamada dava 53,33%. Agora as duas usam so os pontuados."
    },
    {
     "file": "supabase/functions/compute-deal-health/index.ts",
@@ -72964,7 +72987,7 @@
    },
    {
     "file": "supabase/functions/score-call/index.test.ts",
-    "name": "computeWeightedTotal — denominador permanece max_score ponderado"
+    "name": "computeWeightedTotal — denominador e o maximo dos criterios pontuados"
    },
    {
     "file": "supabase/functions/score-call-attempt/__tests__/index.test.ts",
@@ -118747,6 +118770,37 @@
     }
    ]
   },
+  "supabase/functions/_shared/scorecard.ts": {
+   "path": "supabase/functions/_shared/scorecard.ts",
+   "lines": 67,
+   "exports": [
+    "interface ScorecardCriterion",
+    "interface ScorecardResponse",
+    "interface ScorecardScore",
+    "function computeScore"
+   ],
+   "rule_comments": [
+    "- `score-call` dividia pelo maximo de TODOS os criterios do template;",
+    "* Denominador escolhido: somente os criterios pontuados. Um criterio que o",
+    "avaliador (humano ou IA) nao pode julgar nao deve contar contra o agente.",
+    "* Respostas usadas no calculo, com a nota ja limitada ao maximo do criterio. */",
+    "(a IA pode devolver nota acima do maximo) e ignorando criterios desconhecidos."
+   ],
+   "calc_fns": [
+    {
+     "name": "computeScore",
+     "params": "criteria: ScorecardCriterion[], responses: ScorecardResponse[],",
+     "body": "const byId = new Map(criteria.map((c) => [c.id, c])); let total = 0; let max = 0; const validos: ScorecardResponse[] = []; for (const r of responses) { const crit = byId.get(r.criterion_id); if (!crit) continue; const peso = Number(crit.weight) || 0; const teto = Number(crit.max_score) || 0; // safe-numeric-ok: valor ja validado por schema Zod ou vindo de linha do DB tipada const clamped = Math.max(0, Math.min(teto, Number(r.score) || 0)); total += clamped * peso; max += teto * peso; validos.pus …"
+    }
+   ]
+  },
+  "supabase/functions/_shared/scorecard_test.ts": {
+   "path": "supabase/functions/_shared/scorecard_test.ts",
+   "lines": 73,
+   "percents": [
+    "// a mesma chamada dava 53,33%. Agora as duas usam so os pontuados."
+   ]
+  },
   "supabase/functions/_shared/sip-secret.ts": {
    "path": "supabase/functions/_shared/sip-secret.ts",
    "lines": 75,
@@ -119505,7 +119559,7 @@
   },
   "supabase/functions/auto-scorecard/index.ts": {
    "path": "supabase/functions/auto-scorecard/index.ts",
-   "lines": 228,
+   "lines": 225,
    "exports": [
     "const handler"
    ],
@@ -123071,22 +123125,25 @@
   },
   "supabase/functions/score-call/index.test.ts": {
    "path": "supabase/functions/score-call/index.test.ts",
-   "lines": 43,
+   "lines": 51,
    "is_test": true,
    "rule_comments": [
-    "exibido não pode passar de 100% (mesma regra de auto-scorecard/index.ts)."
+    "exibido não pode passar de 100% (mesma regra de auto-scorecard/index.ts).",
+    "Etapa 107: o denominador passou a ser o maximo dos criterios EFETIVAMENTE",
+    "pontuados (`_shared/scorecard.ts`). Antes `score-call` dividia pelo maximo de",
+    "avaliador nao pode julgar baixava injustamente a nota do agente."
    ],
    "tests": [
     "computeWeightedTotal — limita a nota ao max_score do critério",
     "computeWeightedTotal — nota negativa vira zero",
     "computeWeightedTotal — soma ponderada normal",
     "computeWeightedTotal — critério desconhecido é ignorado",
-    "computeWeightedTotal — denominador permanece max_score ponderado"
+    "computeWeightedTotal — denominador e o maximo dos criterios pontuados"
    ]
   },
   "supabase/functions/score-call/index.ts": {
    "path": "supabase/functions/score-call/index.ts",
-   "lines": 149,
+   "lines": 145,
    "exports": [
     "function computeWeightedTotal"
    ],
@@ -123153,10 +123210,6 @@
      "value": "draft",
      "kind": "escreve"
     }
-   ],
-   "rule_comments": [
-    "ao max_score do critério — a IA pode devolver nota acima do máximo (A-029).",
-    "Mesma regra de clamp de auto-scorecard/index.ts."
    ],
    "calc_fns": [
     {
@@ -127748,10 +127801,34 @@
   }
  },
  "git": {
-  "sha": "167db310e7bd9f3b213d50c4d346ad1371851cb3",
+  "sha": "e6560db610f1af272c0b43a81f669e24635e52d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "e6560db",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)",
+    "files": [
+     "deno.lock",
+     "docs/edge-functions/README.md",
+     "supabase/functions/_shared/scorecard.ts",
+     "supabase/functions/_shared/scorecard_test.ts",
+     "supabase/functions/auto-scorecard/index.ts",
+     "supabase/functions/score-call/index.test.ts",
+     "supabase/functions/score-call/index.ts"
+    ]
+   },
+   {
+    "sha": "a7527b6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(docs): regenera o catalogo de edge functions (#588)",
+    "files": [
+     "docs/edge-functions/README.md"
+    ]
+   },
    {
     "sha": "167db31",
     "date": "2026-12-04",
@@ -128228,36 +128305,12 @@
      "src/integrations/supabase/types.ts",
      "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
     ]
-   },
-   {
-    "sha": "dcac66e",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore(deps): separar dependencias de producao das de desenvolvimento (etapa 298) (#508)",
-    "files": [
-     "bun.lock",
-     "docs/qa/05-PROGRESSO.md",
-     "package.json",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "0b8128c",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore: remove tsconfigs orfaos e o historyApiFallback do Vite (etapa 299) (#506)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "tsconfig.app.json",
-     "tsconfig.node.json",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    25
+    23
    ],
    [
     ".github/workflows/ci.yml",
@@ -128268,11 +128321,19 @@
     4
    ],
    [
-    "bun.lock",
+    "deno.lock",
     3
    ],
    [
-    "deno.lock",
+    "docs/edge-functions/README.md",
+    3
+   ],
+   [
+    "supabase/functions/auto-scorecard/index.ts",
+    2
+   ],
+   [
+    "bun.lock",
     2
    ],
    [
@@ -128304,12 +128365,20 @@
     2
    ],
    [
-    "package.json",
-    2
+    "supabase/functions/_shared/scorecard.ts",
+    1
    ],
    [
-    "vite.config.ts",
-    2
+    "supabase/functions/_shared/scorecard_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/score-call/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/score-call/index.ts",
+    1
    ],
    [
     "scripts/ci/check-migrations.mjs",
@@ -128317,22 +128386,6 @@
    ],
    [
     "AGENTS.md",
-    1
-   ],
-   [
-    "package-lock.json",
-    1
-   ],
-   [
-    "supabase/functions/_shared/sip-secret.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/sip-secret_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/sip-config/index.ts",
     1
    ]
   ]

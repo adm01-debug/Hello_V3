@@ -4892,6 +4892,9 @@
   "supabase/functions/_shared/queue-metrics_test.ts": [
    "supabase/functions/_shared/queue-metrics.ts"
   ],
+  "supabase/functions/_shared/scorecard_test.ts": [
+   "supabase/functions/_shared/scorecard.ts"
+  ],
   "supabase/functions/_shared/sip-secret_test.ts": [
    "supabase/functions/_shared/sip-secret.ts"
   ],
@@ -4948,7 +4951,8 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/resilience.ts"
+   "supabase/functions/_shared/resilience.ts",
+   "supabase/functions/_shared/scorecard.ts"
   ],
   "supabase/functions/bitrix-api/index.ts": [
    "supabase/functions/_shared/allowed-hosts.ts",
@@ -5262,6 +5266,7 @@
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/resilience.ts",
+   "supabase/functions/_shared/scorecard.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/search-calls/index.ts": [

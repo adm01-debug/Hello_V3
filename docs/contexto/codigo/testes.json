@@ -3687,7 +3687,7 @@
   {
    "arquivo": "supabase/functions/score-call/index.test.ts",
    "tipo": "unit",
-   "linhas": 43,
+   "linhas": 51,
    "testa": [
     "supabase/functions/score-call/index.ts"
    ],
