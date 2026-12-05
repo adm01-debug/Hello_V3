@@ -1,7 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { mesmaString } from "../_shared/constant-time.ts";
 import {
   buildTrackCandidates,
   CallSession,
@@ -10,6 +9,7 @@ import {
   WINDOW_DAYS,
 } from "./track-engine.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
 
 interface TrackRow {
   id: string;
@@ -35,11 +35,14 @@ serve(async (req) => {
     const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(url, service);
 
-    // Caminho do cron: token dedicado (COACHING_CRON_TOKEN) comparado em tempo constante.
-    // Sem isso a geracao periodica teria que carregar um JWT de admin no SQL do cron.
-    const cronToken = Deno.env.get("COACHING_CRON_TOKEN");
-    const esperado = cronToken ? `Bearer ${cronToken}` : null;
-    const veioDoCron = !!esperado && mesmaString(authHeader, esperado);
+    // Caminho do cron: o token mora no Vault e quem confere e o banco
+    // (public.token_cron_valido). Env var da edge e o mesmo segredo em dois
+    // lugares: um par fora de sincronia derruba o job em 401 silencioso.
+    const veioDoCron = await tokenCronValido(
+      admin,
+      tokenDoBearer(authHeader),
+      "coaching_cron_token",
+    );
 
     let userId: string | null = null;
     if (!veioDoCron) {

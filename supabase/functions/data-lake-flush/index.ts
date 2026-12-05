@@ -4,7 +4,7 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { logError, withRequestLog } from "../_shared/observability.ts";
-import { mesmaString } from "../_shared/constant-time.ts";
+import { tokenCronValido, tokenDoBearer } from "../_shared/cron-db-token.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { DataLakeFlushBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
@@ -27,14 +27,17 @@ function json(payload: unknown, status = 200): Response {
   }
 
   try {
-    // Caminho do cron: token dedicado (DATA_LAKE_CRON_TOKEN) comparado em tempo
-    // constante. Antes aceitava qualquer JWT do projeto (isProjectKey), ou seja a
-    // anon key do bundle, que e publica — qualquer pessoa disparava a exportacao
-    // de call_sessions, call_summaries e deals.
-    const cronToken = Deno.env.get("DATA_LAKE_CRON_TOKEN");
+    // Caminho do cron: o token mora no Vault e quem confere e o banco
+    // (public.token_cron_valido). Antes aceitava qualquer JWT do projeto
+    // (isProjectKey), ou seja a anon key do bundle, que e publica — qualquer
+    // pessoa disparava a exportacao de call_sessions, call_summaries e deals.
     const auth = req.headers.get("Authorization") ?? "";
     const bearer = auth.replace(/^Bearer\s+/i, "").trim();
-    const veioDoCron = !!cronToken && mesmaString(bearer, cronToken);
+    const veioDoCron = await tokenCronValido(
+      createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!),
+      tokenDoBearer(auth),
+      "data_lake_cron_token",
+    );
     if (!veioDoCron) {
       // Fallback: JWT de usuario com role admin (invocacao manual pelo painel).
       const probe = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
