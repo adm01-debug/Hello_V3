@@ -7,9 +7,9 @@ ou autenticação de edge.
 
 | O que | Valor (medido 2026-11-08) |
 |---|---|
-| Diretórios em `supabase/functions/` | **98** |
-| Com `index.ts` (deployáveis) | **94** |
-| Sem `index.ts` | `check-calling-hours` e `check-dnc` — **só têm `__tests__/`**; a lógica vive como RPC no banco (`score-call-attempt/index.ts` chama `rpc('check_calling_hours')` e `rpc('check_dnc')`) |
+| Diretórios em `supabase/functions/` | **100** (96 edges + `_shared` + 3 `_*` de apoio) |
+| Com `index.ts` (deployáveis) | **98** |
+| Sem `index.ts` | nenhum — `check-calling-hours` e `check-dnc` foram removidas na etapa 162 (a lógica vive como RPC no banco, consumida por `score-call-attempt/index.ts` via `rpc('check_calling_hours')` e `rpc('check_dnc')`) |
 | Arquivos de teste Deno | **40** (`*.test.ts` / `*_test.ts`, em `__tests__/` ou ao lado) |
 | `verify_jwt` versionado | **0** — nenhuma função declara `verify_jwt = false` no repo |
 | Funções que chamam `auth.getUser()` | **57** de 94 |
