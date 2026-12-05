@@ -1,5 +1,11 @@
 # 04 — Plano de correção em 300 etapas
 
+> ⚠️ **DOCUMENTO HISTÓRICO — NÃO É O ESTADO ATUAL.** Escrito em 22/11/2026 sobre o commit `b712310`.
+> De lá para cá o sistema recebeu 315 migrations e ~300 correções. **Os 10 riscos do topo
+> do resumo original estão fechados.** Medição refeita em 04/12/2026 em
+> [`07-REMENSURO-ESTADO.md`](./07-REMENSURO-ESTADO.md). O estado real de cada etapa está em
+> [`05-PROGRESSO.md`](./05-PROGRESSO.md).
+
 > **Base:** `03-ACHADOS.md` (133 achados) · **Commit de referência:** `b712310` · **Data:** 2026-11-23
 > **Para quem:** um agente de IA que não participou desta auditoria e não tem acesso a ela. Tudo o que ele precisa está neste arquivo.
 
