@@ -36,7 +36,13 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
 
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
-    const isCron = authHeader.includes(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "___");
+    // Etapa 119: qualquer um com a service_role passaria como "cron". O job do
+    // pg_cron manda o segredo do Vault como bearer opaco e a conferencia passa a
+    // ser feita no banco, por public.token_cron_valido() -- o mesmo desenho do
+    // 083/151. A service_role continua aceita porque e o que roda hoje.
+    const bearer = authHeader.replace(/^Bearer\s+/i, "").trim();
+    const isServiceRole = bearer.length > 0 &&
+      bearer === (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "___");
 
      const supabaseUrl = Deno.env.get("SUPABASE_URL");
      const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -48,6 +54,14 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
      const supabase = createClient(supabaseUrl, supabaseKey, {
        auth: { persistSession: false, autoRefreshToken: false }
      });
+
+    const isCron = isServiceRole || (bearer.length >= 32 && await (async () => {
+      const { data, error } = await supabase.rpc("token_cron_valido", {
+        p_nome: "trunk_health_cron_token",
+        p_token: bearer,
+      });
+      return !error && data === true;
+    })());
 
     // Se chamada manual, valida admin
     if (!isCron) {
