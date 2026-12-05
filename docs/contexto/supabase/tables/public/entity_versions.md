@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -65,6 +65,26 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| WITH CHECK |  |
+
+### `Users can insert versions`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | public |
+| USING |  |
+| WITH CHECK | `((auth.uid() = changed_by) OR (changed_by IS NULL))` |
+
+### `Users can view versions`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | public |
+| USING | `true` |
 | WITH CHECK |  |
 
 

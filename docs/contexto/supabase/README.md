@@ -24,8 +24,8 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | views | 4 |
 | functions | 129 |
 | triggers | 129 |
-| policies (RLS) | 477 |
-| índices | 553 |
+| policies (RLS) | 479 |
+| índices | 552 |
 | tipos/enums | 3 |
 | extensões | 10 |
 | cron jobs | 12 |
@@ -34,8 +34,8 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | buckets | 5 |
 | edge functions | 0 |
 | webhooks | 0 |
-| lints ALTA | 2 |
-| lints total | 26 |
+| lints ALTA | 3 |
+| lints total | 28 |
 
 ## Estado das fontes do mapa de referências
 

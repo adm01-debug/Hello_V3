@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 02:22 UTC
+
+- **cron jobs** adicionado (1): `89:data-lake-flush-daily`
+- **cron jobs** removido (1): `16:data-lake-flush-daily`
+- **cron jobs** alterado (1): `85:queue-metrics-check`
+- **functions** alterado (5): `public.apply_migration(p_version character varying, p_name character varying, p_checksum character varying)`, `public.edge_function_url(p_slug text)`, `public.ensure_single_default_filter()`, `public.rollback_migration(p_version character varying, p_reason text)`, `public.update_saved_filters_updated_at()`
+- **indexes** removido (1): `public.idx_call_sessions_created_at`
+- **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.entity_versions.Users can insert versions`, `view_security_definer:public.migration_status`
+- **policies (RLS)** adicionado (2): `public.entity_versions.Users can insert versions`, `public.entity_versions.Users can view versions`
+- **policies (RLS)** alterado (4): `public.saved_filters.Users can delete own filters`, `public.saved_filters.Users can insert own filters`, `public.saved_filters.Users can update own filters`, `public.saved_filters.Users can view own filters`
+- **views** alterado (1): `public.migration_status`
+
 ## 2026-12-04 19:42 UTC
 
 - **colunas** adicionado (3): `public.agents.max_concurrent_calls`, `public.contact_engagement_patterns.timezone`, `public.queue_metrics_settings.service_level_threshold_seconds`

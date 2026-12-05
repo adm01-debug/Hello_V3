@@ -33143,15 +33143,6 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('data-lake-flush'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets\n        WHERE name = 'data_lake_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron'),\n    timeout_milliseconds := 120000\n  );\n  ",
-          "database": "postgres",
-          "jobid": 16,
-          "jobname": "data-lake-flush-daily",
-          "schedule": "0 3 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('cleanup-recordings'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'cleanup_recordings_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
           "database": "postgres",
           "jobid": 33,
@@ -33206,7 +33197,7 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := 'https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/check-queue-metrics',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'queue_metrics_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
+          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('check-queue-metrics'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'queue_metrics_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
           "database": "postgres",
           "jobid": 85,
           "jobname": "queue-metrics-check",
@@ -33220,6 +33211,15 @@
           "jobid": 86,
           "jobname": "retencao-logs-diaria",
           "schedule": "5 4 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('data-lake-flush'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets\n        WHERE name = 'data_lake_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron'),\n    timeout_milliseconds := 120000\n  );\n  ",
+          "database": "postgres",
+          "jobid": 89,
+          "jobname": "data-lake-flush-daily",
+          "schedule": "0 3 * * *",
           "username": "postgres"
         }
       ]
@@ -33373,11 +33373,9 @@
           "views": []
         },
         "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
+        "config": null,
         "definition": null,
-        "definition_sha": "410378ab5903cb9d",
+        "definition_sha": "b14592543b252a09",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -34710,9 +34708,10 @@
             "11:generate-coaching-tracks-daily",
             "12:dialer-pacing-tick",
             "14:cleanup-lock-conflicts-weekly",
-            "16:data-lake-flush-daily",
             "33:cleanup-recordings-daily",
-            "67:crm-sync-queue"
+            "67:crm-sync-queue",
+            "85:queue-metrics-check",
+            "89:data-lake-flush-daily"
           ],
           "db": [
             "public.trigger_auto_scorecard"
@@ -34830,11 +34829,9 @@
           "views": []
         },
         "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
+        "config": null,
         "definition": null,
-        "definition_sha": "3dd717a4a51cd661",
+        "definition_sha": "c59d1ee1f00d9203",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -38079,11 +38076,9 @@
           "views": []
         },
         "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
+        "config": null,
         "definition": null,
-        "definition_sha": "ab88720039a86213",
+        "definition_sha": "9a412cc800017fa4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -38472,11 +38467,9 @@
           "views": []
         },
         "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
+        "config": null,
         "definition": null,
-        "definition_sha": "2fb3482e13641c07",
+        "definition_sha": "b6ce9036bc45dc51",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -44666,20 +44659,6 @@
       },
       {
         "columns": [
-          "created_at"
-        ],
-        "definition": "CREATE INDEX idx_call_sessions_created_at ON public.call_sessions USING btree (created_at DESC)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_call_sessions_created_at",
-        "predicate": null,
-        "schema": "public",
-        "table": "call_sessions"
-      },
-      {
-        "columns": [
           "deal_id"
         ],
         "definition": "CREATE INDEX idx_call_sessions_deal_id ON public.call_sessions USING btree (deal_id)",
@@ -50616,6 +50595,12 @@
       {
         "code": "view_security_definer",
         "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.migration_status",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
         "object": "public.unused_indexes",
         "severity": "ALTA"
       },
@@ -50725,6 +50710,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.crm_sync_queue.Agente le a propria acao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.entity_versions.Users can insert versions",
         "severity": "BAIXA"
       },
       {
@@ -54842,6 +54833,30 @@
         "with_check": null
       },
       {
+        "cmd": "INSERT",
+        "name": "Users can insert versions",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "entity_versions",
+        "using": null,
+        "with_check": "((auth.uid() = changed_by) OR (changed_by IS NULL))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Users can view versions",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "entity_versions",
+        "using": "true",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "Admins and supervisors view all fraud signals",
         "permissive": "PERMISSIVE",
@@ -56370,7 +56385,7 @@
         "name": "Users can delete own filters",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated"
+          "public"
         ],
         "schema": "public",
         "table": "saved_filters",
@@ -56382,7 +56397,7 @@
         "name": "Users can insert own filters",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated"
+          "public"
         ],
         "schema": "public",
         "table": "saved_filters",
@@ -56394,7 +56409,7 @@
         "name": "Users can update own filters",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated"
+          "public"
         ],
         "schema": "public",
         "table": "saved_filters",
@@ -56406,7 +56421,7 @@
         "name": "Users can view own filters",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated"
+          "public"
         ],
         "schema": "public",
         "table": "saved_filters",
@@ -62440,13 +62455,11 @@
         ],
         "kind": "view",
         "name": "migration_status",
-        "options": [
-          "security_invoker=true"
-        ],
+        "options": null,
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": true
+        "security_invoker": false
       },
       {
         "comment": null,

@@ -81,7 +81,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dnc_list](tables/public/dnc_list.md) | table | sim | 2 | 14 | não |  |
 | [public.email_tickets](tables/public/email_tickets.md) | table | sim | 3 | 14 | não |  |
 | [public.email_verification_tokens](tables/public/email_verification_tokens.md) | table | sim | 4 | 7 | não |  |
-| [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
+| [public.entity_versions](tables/public/entity_versions.md) | table | sim | 4 | 8 | não |  |
 | [public.fraud_signals](tables/public/fraud_signals.md) | table | sim | 3 | 14 | não |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 3 | 12 | não |  |
 | [public.geo_restrictions](tables/public/geo_restrictions.md) | table | sim | 2 | 8 | não |  |
