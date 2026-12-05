@@ -238,7 +238,7 @@
   - O card resumido de 7 dias que já existia em `/sla-policies` foi mantido intacto (sem regressão no teste `SLAPolicies.enforce.test.tsx`); a tela é a versão completa dele.
   - Verificação: `bunx tsc --noEmit` rc=0, `bunx eslint` rc=0 nos arquivos tocados, `bunx vitest run` 25 arquivos / 76 testes em `src/pages/__tests__` passed; 11 testes novos em `src/hooks/__tests__/slaBreach.test.ts` (5) e `src/pages/__tests__/SlaViolations.test.tsx` (6).
   - Ressalva: os números vêm de `conversations.sla_breached`, gravado pelo edge `enforce-sla`, que está com deploy bloqueado por token (issue #344); a tela mostra o que o banco tem hoje, sem recalcular SLA no cliente.
-- [ ] **180** — Fechar a onda 4 com o inventário de fios ligados — onda 4 — Média — Documentação
+- [x] **180** — Fechar a onda 4 com o inventário de fios ligados — onda 4 — Média — Documentação · (`docs/qa/06-ONDA4-FECHAMENTO.md`: inventário do que estava pronto por dentro e desligado na tela, em 6 seções. **29 de 30 etapas fechadas**; a única aberta é a **162**, e o documento explica que ela e a **037** são a mesma decisão e devem ser resolvidas juntas. Os fios foram reconferidos no código atual, não só no texto: `useSlaViolations` em `pages/SlaViolations.tsx`, `useKbArticle` em `Knowledge.tsx` e `ArticleHistoryCard.tsx`, `useCadenceEnrollments` em `Cadences.tsx`, `useTrackerMatches` em `Trackers.tsx`, e o CRUD do DNC (`add`/`update`/`remove` sobre `dnc_list`) em `hooks/useDNCCompliance.ts` usado por `Compliance.tsx`, `OutboundCompliance.tsx` e `DNCListManager.tsx`.)
 
 
 ## Onda 5 — Robustez: erros, estados, concorrência (181–235, 55 etapas)
