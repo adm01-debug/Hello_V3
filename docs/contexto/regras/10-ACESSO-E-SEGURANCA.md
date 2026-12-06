@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2cfcf071a` · branch `main` · 2026-12-06 20:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11e760f294` · branch `main` · 2026-12-06 22:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -368,6 +368,7 @@
 - `cadence_tick`
 - `calculate_predictive_pace`
 - `call_patterns_by_contact`
+- `call_scorecards_valida_transicao`
 - `can_access_agent_data`
 - `check_all_tables_rls_status`
 - `check_calling_hours`

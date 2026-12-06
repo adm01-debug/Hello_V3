@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c2cfcf071ae875a1b414bc27b3bf1f6bffd8e29d",
+  "sha": "11e760f294a8d8e5e08bd4715953f0438ffc8ae3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-06 20:58 UTC",
-  "files_total": 2047,
-  "code_files": 1823,
-  "code_lines": 222147
+  "generated_at": "2026-12-06 22:06 UTC",
+  "files_total": 2054,
+  "code_files": 1828,
+  "code_lines": 222366
  },
  "version": "1.3.2",
- "facts_hash": "371b54377eb30371",
+ "facts_hash": "e8141d2aa397c60e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,7 @@
   "languages": {
    ".tsx": 698,
    ".ts": 678,
-   ".sql": 405,
+   ".sql": 410,
    ".mjs": 35,
    ".py": 5,
    ".js": 2
@@ -21673,6 +21673,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql"
+   },
+   {
+    "name": "call_scorecards_valida_transicao",
+    "when": "BEFORE UPDATE OR INSERT",
+    "table": "call_scorecards",
+    "function": "call_scorecards_valida_transicao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql"
    }
   ],
   "functions": {
@@ -23644,6 +23653,21 @@
     "tables": [
      "v_valor",
      "vault"
+    ]
+   },
+   "call_scorecards_valida_transicao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'UPDATE' AND NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; IF NEW.status = 'submitted' AND (TG_OP = 'INSERT' OR OLD.status = 'draft') THEN RETURN NEW; END IF; IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'Somente supervisor ou admin altera uma avaliacao ja enviada' USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Somente supervisor ou admin altera uma avaliacao ja enviada"
+    ],
+    "tables": [
+     "OLD"
     ]
    },
    "purgar_logs_por_classe": {
@@ -27480,6 +27504,7 @@
    "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
    "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
    "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
+   "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql",
    "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
    "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
    "supabase/migrations/20261204350000_policies_to_authenticated_lote5.sql",
@@ -27490,6 +27515,7 @@
    "supabase/migrations/20261205004000_colunas_de_tipo_restantes_check.sql",
    "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
    "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+   "supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql",
    "supabase/migrations/20261205010000_hold_events_orfaos.sql",
    "supabase/migrations/20261205091000_hold_events_orfaos_ledger.sql",
    "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
@@ -27526,6 +27552,7 @@
    "supabase/tests/dnc_removal_audit_rls_test.sql",
    "supabase/tests/etapa_104_abandono_unico_test.sql",
    "supabase/tests/etapa_124_estados_rls_test.sql",
+   "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
@@ -27550,6 +27577,7 @@
    "supabase/tests/kb_article_history_rls_test.sql",
    "supabase/tests/learning_completions_update_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
+   "supabase/tests/policies_anon_restantes_rls_test.sql",
    "supabase/tests/policies_to_authenticated_lote1_rls_test.sql",
    "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
    "supabase/tests/polymorphic_pointer_comments_rls_test.sql",
@@ -27560,6 +27588,7 @@
    "supabase/tests/probe_091_viewer_rls_test.sql",
    "supabase/tests/probe_129_polymorphic_rls_test.sql",
    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
+   "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql",
    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
    "supabase/tests/recurring_holidays_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
@@ -30044,6 +30073,11 @@
     "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
    },
    {
+    "function": "call_scorecards_valida_transicao",
+    "msg": "Somente supervisor ou admin altera uma avaliacao ja enviada",
+    "src": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql"
+   },
+   {
     "function": "voip_trunks_sem_senha_legada",
     "msg": "etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault)",
     "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
@@ -30140,7 +30174,8 @@
    "column:cultural_hints.context_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
    "column:fraud_signals.signal_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
    "column:time_off_requests.request_type": "Tabela vazia em 2026-12-05; default vacation. Sem vocabulario completo no codigo: CHECK adiado de proposito (etapa 140).",
-   "column:redaction_log.pattern_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140)."
+   "column:redaction_log.pattern_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
+   "column:queue_metrics_settings.service_level_threshold_seconds": "Etapa 103: espera maxima, em segundos, para a chamada contar como atendida dentro do nivel de servico. Fonte unica do dashboard, do painel do supervisor e dos alertas."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -36933,8 +36968,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 334,
-   "lines": 24627,
+   "files": 336,
+   "lines": 24713,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37025,8 +37060,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 69,
-   "lines": 8957,
+   "files": 72,
+   "lines": 9090,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37057,6 +37092,7 @@
     "supabase/tests/dnc_removal_audit_rls_test.sql",
     "supabase/tests/etapa_104_abandono_unico_test.sql",
     "supabase/tests/etapa_124_estados_rls_test.sql",
+    "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
@@ -37081,6 +37117,7 @@
     "supabase/tests/kb_article_history_rls_test.sql",
     "supabase/tests/learning_completions_update_rls_test.sql",
     "supabase/tests/login_lockout_acl_rls_test.sql",
+    "supabase/tests/policies_anon_restantes_rls_test.sql",
     "supabase/tests/policies_to_authenticated_lote1_rls_test.sql",
     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
     "supabase/tests/polymorphic_pointer_comments_rls_test.sql",
@@ -37091,6 +37128,7 @@
     "supabase/tests/probe_091_viewer_rls_test.sql",
     "supabase/tests/probe_129_polymorphic_rls_test.sql",
     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
+    "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql",
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     "supabase/tests/recurring_holidays_rls_test.sql",
     "supabase/tests/redaction_log_rls_test.sql",
@@ -82000,6 +82038,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql"
+   },
+   {
+    "name": "call_scorecards_valida_transicao",
+    "when": "BEFORE UPDATE OR INSERT",
+    "table": "call_scorecards",
+    "function": "call_scorecards_valida_transicao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql"
    }
   ],
   "db_functions": {
@@ -83973,6 +84020,21 @@
      "vault"
     ]
    },
+   "call_scorecards_valida_transicao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'UPDATE' AND NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; IF NEW.status = 'submitted' AND (TG_OP = 'INSERT' OR OLD.status = 'draft') THEN RETURN NEW; END IF; IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'Somente supervisor ou admin altera uma avaliacao ja enviada' USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Somente supervisor ou admin altera uma avaliacao ja enviada"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
    "purgar_logs_por_classe": {
     "args": "p_lote integer DEFAULT 5000",
     "returns": "jsonb",
@@ -84383,6 +84445,11 @@
     "function": "ldap_bind_password_upsert",
     "msg": "ldap_bind_password_upsert: senha vazia",
     "src": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
+   },
+   {
+    "function": "call_scorecards_valida_transicao",
+    "msg": "Somente supervisor ou admin altera uma avaliacao ja enviada",
+    "src": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql"
    },
    {
     "function": "voip_trunks_sem_senha_legada",
@@ -84903,6 +84970,10 @@
    {
     "file": "supabase/functions/whatsapp-inbound/index.ts",
     "limit": "10"
+   },
+   {
+    "file": "supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql",
+    "limit": "1"
    }
   ],
   "state_machines": {
@@ -89489,6 +89560,7 @@
    "cadence_tick",
    "calculate_predictive_pace",
    "call_patterns_by_contact",
+   "call_scorecards_valida_transicao",
    "can_access_agent_data",
    "check_all_tables_rls_status",
    "check_calling_hours",
@@ -129279,6 +129351,10 @@
    "path": "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
    "lines": 35
   },
+  "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql": {
+   "path": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql",
+   "lines": 41
+  },
   "supabase/migrations/20261204330000_contact_patterns_timezone.sql": {
    "path": "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
    "lines": 40
@@ -129331,6 +129407,13 @@
    "path": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
    "lines": 98,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql": {
+   "path": "supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql",
+   "lines": 45,
+   "pagination": [
+    "1"
+   ]
   },
   "supabase/migrations/20261205010000_hold_events_orfaos.sql": {
    "path": "supabase/migrations/20261205010000_hold_events_orfaos.sql",
@@ -129526,6 +129609,11 @@
    "lines": 11,
    "is_test": true
   },
+  "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql": {
+   "path": "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
+   "lines": 63,
+   "is_test": true
+  },
   "supabase/tests/etapa_150_conferencia_rls_test.sql": {
    "path": "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "lines": 66,
@@ -129712,6 +129800,11 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/policies_anon_restantes_rls_test.sql": {
+   "path": "supabase/tests/policies_anon_restantes_rls_test.sql",
+   "lines": 33,
+   "is_test": true
+  },
   "supabase/tests/policies_to_authenticated_lote1_rls_test.sql": {
    "path": "supabase/tests/policies_to_authenticated_lote1_rls_test.sql",
    "lines": 194,
@@ -129772,6 +129865,14 @@
    "path": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
    "lines": 199,
    "is_test": true
+  },
+  "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql": {
+   "path": "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql",
+   "lines": 37,
+   "is_test": true,
+   "pagination": [
+    "1"
+   ]
   },
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql": {
    "path": "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
@@ -130100,10 +130201,32 @@
   }
  },
  "git": {
-  "sha": "c2cfcf071ae875a1b414bc27b3bf1f6bffd8e29d",
+  "sha": "11e760f294a8d8e5e08bd4715953f0438ffc8ae3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "11e760f",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "chore: resgate de migrations e testes que so existiam em branches orfas (#634)",
+    "files": [
+     ".github/workflows/banco-virgem.yml",
+     "AGENTS.md",
+     "ESTADO_ATUAL.md",
+     "SYSTEM_FEATURES.md",
+     "docs/adr/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/06-ONDA6-FECHAMENTO.md",
+     "docs/qa/07-ESTADO-APOS-PLANO.md",
+     "scripts/ci/run-rls-tests.sh",
+     "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql",
+     "supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql",
+     "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
+     "supabase/tests/policies_anon_restantes_rls_test.sql",
+     "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql"
+    ]
+   },
    {
     "sha": "c2cfcf0",
     "date": "2026-12-06",
@@ -130706,20 +130829,6 @@
      "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
      "supabase/tests/polymorphic_pointer_comments_rls_test.sql"
     ]
-   },
-   {
-    "sha": "0006edf",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(status): agrega as duas consultas da pagina publica no banco (etapa 240) (#539)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/integrations/supabase/types.ts",
-     "src/pages/Status.tsx",
-     "src/pages/__tests__/Status.test.tsx",
-     "supabase/migrations/20261204011000_status_diario_publico.sql",
-     "supabase/tests/etapa_240_status_diario_publico_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -130732,11 +130841,11 @@
     9
    ],
    [
-    "src/integrations/supabase/types.ts",
-    6
+    ".github/workflows/ci.yml",
+    5
    ],
    [
-    ".github/workflows/ci.yml",
+    "src/integrations/supabase/types.ts",
     5
    ],
    [
@@ -130768,6 +130877,18 @@
     3
    ],
    [
+    ".github/workflows/banco-virgem.yml",
+    2
+   ],
+   [
+    "AGENTS.md",
+    2
+   ],
+   [
+    "scripts/ci/run-rls-tests.sh",
+    2
+   ],
+   [
     "src/components/network/AgentQualityRanking.tsx",
     2
    ],
@@ -130789,18 +130910,6 @@
    ],
    [
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     2
    ]
   ]

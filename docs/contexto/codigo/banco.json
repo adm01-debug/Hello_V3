@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 334,
+ "migrations": 336,
  "seeds": [],
  "avisos": [
   "39 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -59,6 +59,7 @@
   "calculate_call_duration",
   "calculate_predictive_pace",
   "call_patterns_by_contact",
+  "call_scorecards_valida_transicao",
   "can_access_agent_data",
   "cascade_user_deletion",
   "check_all_tables_rls_status",
@@ -353,6 +354,13 @@
    "evento": "delete",
    "tabela": "call_recordings",
    "funcao": "log_critical_rls_event"
+  },
+  {
+   "nome": "call_scorecards_valida_transicao",
+   "quando": "before",
+   "evento": "update or insert",
+   "tabela": "call_scorecards",
+   "funcao": "call_scorecards_valida_transicao"
   },
   {
    "nome": "trg_call_scorecards_updated",
@@ -5675,6 +5683,7 @@
     "score-call"
    ],
    "triggers": [
+    "call_scorecards_valida_transicao",
     "trg_call_scorecards_updated"
    ],
    "sem_rls": false,
@@ -15474,6 +15483,13 @@
      "nn": true,
      "pk": false,
      "default": "60",
+     "ref": null
+    },
+    "service_level_threshold_seconds": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "20",
      "ref": null
     },
     "service_level_warning": {

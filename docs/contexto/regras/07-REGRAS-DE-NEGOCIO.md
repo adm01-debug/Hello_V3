@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2cfcf071a` · branch `main` · 2026-12-06 20:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11e760f294` · branch `main` · 2026-12-06 22:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -740,6 +740,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | dialer_queue_espelha_campanha_ins | AFTER INSERT | `dialer_queue` | `dialer_queue_espelha_campanha` |  |
 | dialer_queue_espelha_campanha_upd | AFTER UPDATE OF STATUS | `dialer_queue` | `dialer_queue_espelha_campanha` | `NEW.status IS DISTINCT FROM OLD.status` |
 | trg_interactions_recalc_deals | AFTER INSERT | `contact_interactions` | `trg_recalc_deals_on_interaction` |  |
+| call_scorecards_valida_transicao | BEFORE UPDATE OR INSERT | `call_scorecards` | `call_scorecards_valida_transicao` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -804,6 +805,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `retencao_apagar_lote` | retencao_apagar_lote: tabela nao permitida % | `supabase/migrations/20261204240000_retencao_logs_em_lotes.sql` |
 | `retencao_apagar_lote` | retencao_apagar_lote: prazo invalido % | `supabase/migrations/20261204240000_retencao_logs_em_lotes.sql` |
 | `ldap_bind_password_upsert` | ldap_bind_password_upsert: senha vazia | `supabase/migrations/20261204300000_ldap_bind_secret_vault.sql` |
+| `call_scorecards_valida_transicao` | Somente supervisor ou admin altera uma avaliacao ja enviada | `supabase/migrations/20261204320000_call_scorecards_transicao_status.sql` |
 | `voip_trunks_sem_senha_legada` | etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault) | `supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql` |
 | `descartar_indice` | indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
 | `descartar_indice` | indice % nao existe | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
@@ -2379,6 +2381,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/webauthn-authenticate/index.ts` |
 | 1 | `supabase/functions/whatsapp-inbound/index.ts` |
 | 10 | `supabase/functions/whatsapp-inbound/index.ts` |
+| 1 | `supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql` |
 
 ## I. Regras implícitas em mensagens de erro/validação
 

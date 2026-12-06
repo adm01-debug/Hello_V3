@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2cfcf071ae875a1b414bc27b3bf1f6bffd8e29d` (2026-12-06T17:54:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11e760f294a8d8e5e08bd4715953f0438ffc8ae3` (2026-12-06T17:55:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1376), SQL (405), Markdown (135), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1376), SQL (410), Markdown (137), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2000 |
+| arquivos_total | 2007 |
 | arquivos_codigo | 1417 |
 | linhas_codigo | 188352 |
 | rotas | 108 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 203 |
 | edge_functions | 100 |
 | tabelas | 174 |
-| migrations | 334 |
+| migrations | 336 |
 | cron_jobs | 21 |
-| testes | 512 |
+| testes | 515 |
 | workflows | 7 |
 | scripts | 43 |
-| docs_md | 135 |
+| docs_md | 137 |
 
 ## Onde ficam as coisas
 - telas: src/pages (107), src/routes (1)
@@ -384,8 +384,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11223 nós · 29005 arestas · 1049 comunidades · grafo do commit `c2cfcf07`
-- comunidades maiores: lucide-react (275), react (212), vitest (187), sonner (153), usePageTitle (139), protectedRoutes.tsx (136), traceHeaders (129), 5. Em uso por rota (121), cn (120), utils.ts (120), buildCorsHeaders (115), validator.ts (106)
+- 11245 nós · 29025 arestas · 1008 comunidades · grafo do commit `11e760f2`
+- comunidades maiores: lucide-react (310), client.ts (217), react (200), vitest (199), safe-date.ts (175), usePageTitle (155), @tanstack/react-query (133), badge.tsx (131), buildCorsHeaders (118), cn (117), useAuthContext (115), 5. Em uso por rota (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -435,18 +435,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `.github/SECURITY.md` — Security Policy (35 linhas)
-- `AGENTS.md` — AGENTS.md — Hello V3 (170 linhas)
+- `AGENTS.md` — AGENTS.md — Hello V3 (173 linhas)
 - `CLAUDE.md` (2 linhas)
-- `ESTADO_ATUAL.md` — Estado Atual do Sistema — Auditoria de Estado (349 linhas)
+- `ESTADO_ATUAL.md` — Estado Atual do Sistema — Auditoria de Estado (351 linhas)
 - `README.md` — 📞 Bitrix Call Connect - VoIP Enterprise & AI Intelligence (79 linhas)
-- `SYSTEM_FEATURES.md` — 📋 Levantamento Completo de Funcionalidades do Sistema (360 linhas)
+- `SYSTEM_FEATURES.md` — 📋 Levantamento Completo de Funcionalidades do Sistema (362 linhas)
 - `docs/CONTEXTO-PARA-AGENTES.md` — Contexto para agentes de IA — leia ANTES de qualquer tarefa (41 linhas)
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/estado (19), docs/qa (17), docs/pendencias (12), docs/agentes (8), docs/audits (3), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
+- subpastas de docs/: docs/adr (53), docs/estado (19), docs/qa (19), docs/pendencias (12), docs/agentes (8), docs/audits (3), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
 
 
 ## Últimos commits
+- 2026-12-06 `11e760f` chore: resgate de migrations e testes que so existiam em branches orfas (#634)
 - 2026-12-06 `c2cfcf0` fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)
 - 2026-12-06 `d7106bf` ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)
 - 2026-12-06 `2ae929e` ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `ad3bf46` feat(edge): agregacao dos padroes de chamada sem N+1 (etapa 248) (#590)
 - 2026-12-04 `2017ee8` feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)
 - 2026-12-04 `0e3d37e` fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)
-- 2026-12-04 `967a4fd` fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

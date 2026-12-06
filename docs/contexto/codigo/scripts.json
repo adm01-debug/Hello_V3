@@ -155,7 +155,7 @@
   {
    "arquivo": "scripts/ci/run-rls-tests.sh",
    "descricao": "Etapa 053 - roda supabase/tests/*_rls_test.sql contra um Postgres DESCARTAVEL construido do zero a partir de supabase/migrations/, em vez de contra producao.",
-   "linhas": 139,
+   "linhas": 149,
    "env": [],
    "npm_scripts": [],
    "workflows": [

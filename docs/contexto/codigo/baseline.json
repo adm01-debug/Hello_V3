@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c2cfcf071ae875a1b414bc27b3bf1f6bffd8e29d",
+  "commit": "11e760f294a8d8e5e08bd4715953f0438ffc8ae3",
   "branch": "main",
-  "data_commit": "2026-12-06T17:54:26-03:00",
+  "data_commit": "2026-12-06T17:55:30-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "11e760f",
+    "data": "2026-12-06",
+    "assunto": "chore: resgate de migrations e testes que so existiam em branches orfas (#634)"
+   },
    {
     "sha": "c2cfcf0",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "c5597ce",
     "data": "2026-12-04",
     "assunto": "fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)"
-   },
-   {
-    "sha": "c013103",
-    "data": "2026-12-04",
-    "assunto": "fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)"
    }
   ],
-  "arquivos_mudados_7d": 395,
+  "arquivos_mudados_7d": 405,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "deno.lock",
     "mudancas": 7
    },
@@ -290,10 +294,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 6
    }
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2000,
+  "arquivos_total": 2007,
   "arquivos_codigo": 1417,
   "linhas_codigo": 188352,
   "rotas": 108,
@@ -326,12 +326,12 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 174,
-  "migrations": 334,
+  "migrations": 336,
   "cron_jobs": 21,
-  "testes": 512,
+  "testes": 515,
   "workflows": 7,
   "scripts": 43,
-  "docs_md": 135
+  "docs_md": 137
  },
  "por_pasta": {
   "eslint.config.js": {

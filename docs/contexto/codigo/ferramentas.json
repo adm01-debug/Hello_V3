@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1376)",
-   "SQL (405)",
-   "Markdown (135)",
+   "SQL (410)",
+   "Markdown (137)",
    "JavaScript (37)",
    "JSON (15)",
    "YAML (8)",
@@ -358,7 +358,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Hello V3",
-   "linhas": 170
+   "linhas": 173
   },
   {
    "arquivo": "CLAUDE.md",
@@ -368,7 +368,7 @@
   {
    "arquivo": "ESTADO_ATUAL.md",
    "titulo": "Estado Atual do Sistema — Auditoria de Estado",
-   "linhas": 349
+   "linhas": 351
   },
   {
    "arquivo": "README.md",
@@ -378,7 +378,7 @@
   {
    "arquivo": "SYSTEM_FEATURES.md",
    "titulo": "📋 Levantamento Completo de Funcionalidades do Sistema",
-   "linhas": 360
+   "linhas": 362
   },
   {
    "arquivo": "docs/CONTEXTO-PARA-AGENTES.md",
@@ -407,7 +407,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 17
+   "arquivos_md": 19
   },
   {
    "pasta": "docs/pendencias",
