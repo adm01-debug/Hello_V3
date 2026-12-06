@@ -235,7 +235,10 @@ begin
 end $$;
 
 -- 5: agente comum nao roda nenhuma das duas
-\if :{?agente_id}
+-- O \gset acima grava a string vazia (nao a variavel ausente) quando o seed
+-- nao tem candidato; sem esta guarda o teste morria com
+-- 'invalid input syntax for type uuid: ""'.
+\if :agente_id
 select set_config('request.jwt.claims', json_build_object('sub', :'agente_id')::text, true);
 do $$
 declare
