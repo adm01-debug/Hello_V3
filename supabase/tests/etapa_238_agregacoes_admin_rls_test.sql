@@ -96,6 +96,7 @@ select coalesce((select up.id::text
 \endif
 
 select set_config('request.jwt.claims', json_build_object('sub', :'admin_id')::text, true);
+select set_config('teste.admin', :'admin_id', true);
 set local role authenticated;
 
 select gen_random_uuid() as sufixo \gset
@@ -119,9 +120,14 @@ begin
     (v_b, 4.5, 'excellent', now() - interval '1 day'),
     (v_c, 4.1, 'good',      now() - interval '10 days');
 
-  insert into public.voip_quality_alerts (created_at) values (now() - interval '1 day');
-  insert into public.voip_quality_alerts (created_at) values
-    (now() - interval '10 days'), (now() - interval '10 days'), (now() - interval '10 days');
+  -- A policy de INSERT exige user_id = auth.uid() ("Users insert own voip
+  -- alerts"); alerta sem dono e recusado por RLS e o teste morria antes de
+  -- exercitar a agregacao.
+  insert into public.voip_quality_alerts (user_id, created_at)
+  select current_setting('teste.admin', true)::uuid, now() - interval '1 day';
+  insert into public.voip_quality_alerts (user_id, created_at)
+  select current_setting('teste.admin', true)::uuid, now() - interval '10 days'
+  from generate_series(1, 3);
 end $$;
 
 do $$
