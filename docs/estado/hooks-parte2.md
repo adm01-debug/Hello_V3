@@ -154,6 +154,8 @@ Todas as 4 tabelas/edges existem nas migrations e em `supabase/functions/` — o
 
 Padrão recorrente: constantes e algoritmos do hook são **redigitados dentro do teste** — `MAX_SIMULTANEOUS_CALLS = 3` em `useMultiChannelCall.test.ts:3` (o real está em `useMultiChannelCall.ts`), `SESSION_DURATION_HOURS = 24` / `REFRESH_THRESHOLD_MINUTES = 30` em `useSessionAndAgent.test.ts:3-4`, `generateBackupCodes` reimplementado em `useMFA.test.ts:5-8`, `getNewStatus` reimplementado em `usePredictiveDialer.test.ts:23-31`. Se o valor real mudar, o teste permanece verde. São testes que testam a si mesmos.
 
+> **Achado fechado.** `useLoginLockout.test.ts` foi removido: testava `supabase.rpc('check_login_lockout')` mockada, mas desde A-019 o hook usa a edge `login-attempt`, e o arquivo ainda passava verde. Cada caso dele existe em `useLoginLockout.coverage.test.tsx`, que importa o hook real (10 testes). Os outros 8 espelhos do parágrafo acima ainda existem.
+
 **Outras fraquezas**
 - 5 arquivos apoiam-se em asserções `toBe('function')` (só verificam que o hook devolve callbacks): `useNotifications.coverage.test.tsx`, `usePredictiveDialer.coverage.test.tsx`, `useShifts.coverage.test.tsx`, `useShifts.test.tsx`, `useSkills.test.tsx`.
 - 2 arquivos contêm `expect(true)`: `useHoldSoundAlert.coverage.test.tsx`, `useVoipMonitoringSettings.coverage.test.tsx`.
