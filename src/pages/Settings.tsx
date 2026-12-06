@@ -1,4 +1,5 @@
  import { useEffect, useRef, useState } from 'react';
+ import { Link as RouterLink } from 'react-router-dom';
  import { SystemMaintenancePanel } from '@/components/settings/SystemMaintenancePanel';
  import { ProfileSettings } from '@/components/settings/ProfileSettings';
  import { BitrixIntegration } from '@/components/settings/BitrixIntegration';
@@ -149,7 +150,7 @@
              </CardHeader>
              <CardContent className="space-y-6">
                <div className="grid gap-4 md:grid-cols-2">
-                 <div className="p-4 rounded-lg border border-border bg-accent/30 hover:bg-accent/50 transition-colors cursor-pointer group">
+                 <RouterLink to="/knowledge" className="block p-4 rounded-lg border border-border bg-accent/30 hover:bg-accent/50 transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                    <div className="flex items-center gap-3 mb-2">
                      <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                        <LifeBuoy className="h-5 w-5" />
@@ -157,7 +158,7 @@
                      <h4 className="font-semibold">Central de Ajuda</h4>
                    </div>
                    <p className="text-sm text-muted-foreground">Acesse nossos tutoriais e documentação completa sobre o sistema.</p>
-                 </div>
+                 </RouterLink>
                  
                  <div className="p-4 rounded-lg border border-border bg-accent/30 hover:bg-accent/50 transition-colors cursor-pointer group">
                    <div className="flex items-center gap-3 mb-2">
