@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 40,
+ "total": 41,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -83,6 +83,17 @@
     "AGENTS_MD_BASE",
     "CLAUDE_MD_BASE"
    ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-csp.mjs",
+   "descricao": "* Guard da CSP bloqueante de vercel.json (etapa 026).",
+   "linhas": 94,
+   "env": [],
    "npm_scripts": [],
    "workflows": [
     "ci.yml"

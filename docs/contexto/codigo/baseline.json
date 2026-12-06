@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f7a860a294dd1a54e12872a942c365b43b87c960",
+  "commit": "2ae929e7d829dba2c070a8aa1d81575c27f75664",
   "branch": "main",
-  "data_commit": "2026-12-06T01:36:34-03:00",
+  "data_commit": "2026-12-06T01:37:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2ae929e",
+    "data": "2026-12-06",
+    "assunto": "ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)"
+   },
    {
     "sha": "f7a860a",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ae1dace",
     "data": "2026-12-04",
     "assunto": "docs(qa): etapa 006 medida e fechada (token de cron ja exigido) (#566)"
-   },
-   {
-    "sha": "f8a48de",
-    "data": "2026-12-04",
-    "assunto": "chore(progresso): etapas 024, 025 e 026 entregues (#560)"
    }
   ],
-  "arquivos_mudados_7d": 471,
+  "arquivos_mudados_7d": 472,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 197
+    "mudancas": 196
    },
    {
     "pasta": "src/lib/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 74
+    "mudancas": 72
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 197
+    "mudancas": 196
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1997,
-  "arquivos_codigo": 1416,
-  "linhas_codigo": 188291,
+  "arquivos_total": 1998,
+  "arquivos_codigo": 1417,
+  "linhas_codigo": 188385,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "cron_jobs": 21,
   "testes": 512,
   "workflows": 7,
-  "scripts": 40,
+  "scripts": 41,
   "docs_md": 135
  },
  "por_pasta": {
@@ -359,8 +359,8 @@
    "linhas": 104
   },
   "scripts/ci": {
-   "arquivos": 8,
-   "linhas": 642
+   "arquivos": 9,
+   "linhas": 736
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -563,7 +563,7 @@
  ],
  "qualidade": {
   "any": 18,
-  "console_log": 180,
+  "console_log": 181,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f7a860a294dd1a54e12872a942c365b43b87c960",
+  "sha": "2ae929e7d829dba2c070a8aa1d81575c27f75664",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-06 04:51 UTC",
-  "files_total": 2044,
-  "code_files": 1822,
-  "code_lines": 221953
+  "generated_at": "2026-12-06 05:00 UTC",
+  "files_total": 2045,
+  "code_files": 1823,
+  "code_lines": 222047
  },
  "version": "1.3.2",
- "facts_hash": "b544eceda009685b",
+ "facts_hash": "6735f991fce3d6c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
    ".tsx": 698,
    ".ts": 678,
    ".sql": 405,
-   ".mjs": 34,
+   ".mjs": 35,
    ".py": 5,
    ".js": 2
   },
@@ -35554,8 +35554,8 @@
   },
   {
    "module": "scripts",
-   "files": 42,
-   "lines": 10961,
+   "files": 43,
+   "lines": 11055,
    "tables": [
     "a",
     "contacts",
@@ -35639,6 +35639,7 @@
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-csp.mjs",
     "scripts/ci/check-dark-theme.mjs",
     "scripts/ci/check-env-example.mjs",
     "scripts/ci/check-locale-format.mjs",
@@ -94030,6 +94031,11 @@
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
    ]
   },
+  "scripts/ci/check-csp.mjs": {
+   "path": "scripts/ci/check-csp.mjs",
+   "lines": 94,
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/ci/check-dark-theme.mjs": {
    "path": "scripts/ci/check-dark-theme.mjs",
    "lines": 50,
@@ -130133,10 +130139,21 @@
   }
  },
  "git": {
-  "sha": "f7a860a294dd1a54e12872a942c365b43b87c960",
+  "sha": "2ae929e7d829dba2c070a8aa1d81575c27f75664",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2ae929e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/ci/check-csp.mjs",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "f7a860a",
     "date": "2026-12-06",
@@ -130732,22 +130749,12 @@
      "src/lib/compliance/discagem.ts",
      "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql"
     ]
-   },
-   {
-    "sha": "b043113",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(banco): registra que os indices da etapa 137 nao existem no repo (#549)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    18
    ],
    [
     "docs/edge-functions/README.md",
@@ -130758,8 +130765,8 @@
     6
    ],
    [
-    "docs/agentes/banco.md",
-    3
+    ".github/workflows/ci.yml",
+    4
    ],
    [
     "scripts/ci/apply-migrations.sh",
@@ -130782,8 +130789,12 @@
     3
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    "vercel.json",
+    2
+   ],
+   [
+    "docs/agentes/banco.md",
+    2
    ],
    [
     "src/hooks/__tests__/useSLA.coverage.test.tsx",
@@ -130819,10 +130830,6 @@
    ],
    [
     "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
     2
    ]
   ]
