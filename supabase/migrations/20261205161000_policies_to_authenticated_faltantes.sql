@@ -27,8 +27,21 @@
 --
 -- Reversao: `alter policy <nome> on public.<tabela> to public;` nas seis.
 
-alter policy "Users can view versions" on public.entity_versions to authenticated;
-alter policy "Users can insert versions" on public.entity_versions to authenticated;
+-- entity_versions: a 20261122183000 substituiu estas duas por "Authenticated can
+-- view/insert versions" ja com TO authenticated, entao num banco criado do zero
+-- elas nao existem e o ALTER abortava a fila. Guarda pelo catalogo: altera se
+-- existir, e no-op se nao.
+do $$
+declare pol record;
+begin
+  for pol in
+    select polname from pg_policy
+     where polrelid = 'public.entity_versions'::regclass
+       and polname in ('Users can view versions', 'Users can insert versions')
+  loop
+    execute format('alter policy %I on public.entity_versions to authenticated', pol.polname);
+  end loop;
+end $$;
 
 alter policy "Users can view own filters" on public.saved_filters to authenticated;
 alter policy "Users can insert own filters" on public.saved_filters to authenticated;

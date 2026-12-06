@@ -415,10 +415,14 @@ SQL
     from auth.users u
     where not exists (select 1 from auth.identities i where i.user_id = u.id);
 
-    insert into public.user_profiles (id, email)
-    select u.id, u.email from auth.users u
-    where u.email is not null
-      and not exists (select 1 from public.user_profiles up where up.id = u.id);
+    -- Esta passada roda antes das migrations (user_profiles ainda nao existe) e
+    -- de novo depois da fila inteira; sem a guarda, a primeira aborta o bloco.
+    if to_regclass('public.user_profiles') is not null then
+      insert into public.user_profiles (id, email)
+      select u.id, u.email from auth.users u
+      where u.email is not null
+        and not exists (select 1 from public.user_profiles up where up.id = u.id);
+    end if;
 
     -- current_stage tem CHECK de dominios (adoption/at_risk/expansion/growth);
     -- qualquer outro valor aborta a fixture inteira.
