@@ -58,24 +58,28 @@ begin
   raise notice '1/5 ok: SECURITY DEFINER, search_path fixo, anon barrado';
 end $$;
 
-select ur.user_id as admin_id
-  from public.user_roles ur
- where ur.role = 'admin'
-   and coalesce(ur.is_active, true)
-   and (ur.expires_at is null or ur.expires_at > now())
- limit 1 \gset
+-- \gset aborta o psql ("no rows returned") quando a consulta devolve zero
+-- linhas, mesmo que o \if seguinte trate o caso. Num banco criado do zero a
+-- fixture pode nao ter admin (user_profiles/user_roles nascem no meio da fila),
+-- entao a variavel e preenchida vazia antes: o \if :{?admin_id} continua
+-- pulando o teste sem derrubar o job.
+select coalesce((select ur.user_id::text
+                   from public.user_roles ur
+                  where ur.role = 'admin'
+                    and coalesce(ur.is_active, true)
+                    and (ur.expires_at is null or ur.expires_at > now())
+                  limit 1), '') as admin_id \gset
 
-select up.id as agente_id
-  from public.user_profiles up
- where not exists (
-   select 1 from public.user_roles ur
-    where ur.user_id = up.id
-      and ur.role in ('admin', 'supervisor')
-      and coalesce(ur.is_active, true)
-      and (ur.expires_at is null or ur.expires_at > now())
- )
- order by up.id
- limit 1 \gset
+select coalesce((select up.id::text
+                   from public.user_profiles up
+                  where not exists (
+                    select 1 from public.user_roles ur
+                     where ur.user_id = up.id
+                       and ur.role in ('admin', 'supervisor')
+                       and coalesce(ur.is_active, true)
+                       and (ur.expires_at is null or ur.expires_at > now()))
+                  order by up.id
+                  limit 1), '') as agente_id \gset
 
 \if :{?admin_id}
 \else
