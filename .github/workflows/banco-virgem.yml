@@ -66,7 +66,7 @@ jobs:
       - name: Aplicar a fila inteira em banco vazio
         env:
           PGPASSWORD: postgres
-          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
           DATABASE_URL_SENHA: postgres
           RELATORIO: ${{ github.workspace }}/banco-virgem.log
         run: |

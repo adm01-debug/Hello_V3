@@ -25,6 +25,9 @@ Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo 
   ter rodado. Branch/commit/PR não provam nada — leia o código. **Aqui o documento que declara conclusão é o
   menos preciso** (`SYSTEM_FEATURES.md` marca 185/185 pronto; os 52 ADRs estão todos "Aceito"): histórico,
   não estado. Estado = `ESTADO_ATUAL.md`.
+- **Documento de estado precisa de data e comando.** Todo arquivo que afirme o estado do sistema traz, no
+  topo, a data da medição e o comando que produziu cada número (ex.: `docs/qa/07-ESTADO-APOS-PLANO.md`).
+  Documento sem isso é **histórico**, não estado — e é marcado como tal no cabeçalho.
 - Diff mínimo, zero churn: causa raiz, não reescrita; não refatore, renomeie ou comente o que não foi pedido;
   não reescreva arquivo inteiro para mudar 3 linhas. Dependência nova ou bump major só se indispensável (avise na PR).
 - `APROVADO` = execute o plano como descrito, sem reconfirmar.

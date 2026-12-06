@@ -1,3 +1,5 @@
+> **HISTÓRICO — não é o estado atual.** Auditoria feita em 2026-08-16 sobre o commit `9160623`; de lá para cá o sistema mudou (301 migrations, novas edges, RLS reescrita). O estado vigente, medido e datado, está em [`docs/qa/07-ESTADO-APOS-PLANO.md`](docs/qa/07-ESTADO-APOS-PLANO.md). Este arquivo permanece como registro histórico.
+
 # Estado Atual do Sistema — Auditoria de Estado
 
 > **Sistema:** `hello-v3` — plataforma VoIP / Call Center ("Bitrix Call Connect")

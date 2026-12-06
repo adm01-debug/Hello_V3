@@ -1,3 +1,5 @@
+> **HISTÓRICO — não é o estado atual.** Este documento foi escrito em 2026-03-15 e marca 185 itens como concluídos. A auditoria de 2026-12 mostrou que parte deles não funcionava. O estado vigente, medido e datado, está em [`docs/qa/07-ESTADO-APOS-PLANO.md`](docs/qa/07-ESTADO-APOS-PLANO.md); as pendências etapa a etapa, em [`docs/qa/05-PROGRESSO.md`](docs/qa/05-PROGRESSO.md). Este arquivo permanece como registro histórico.
+
 # 📋 Levantamento Completo de Funcionalidades do Sistema
 
 > **Projeto:** Call Center Management Platform  
