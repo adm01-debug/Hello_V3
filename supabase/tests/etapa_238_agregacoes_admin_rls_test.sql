@@ -125,7 +125,8 @@ begin
   insert into public.notifications (user_id, title, message, source_type)
   select current_setting('teste.admin', true)::uuid, 'Alerta de qualidade VoIP',
          'mos baixo', 'voip_quality_alerts'
-   where to_regproc('helpers.notification_source_type_valido(text)') is not null;
+   where exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                 where n.nspname = 'helpers' and p.proname = 'notification_source_type_valido');
 
   -- A policy de INSERT exige user_id = auth.uid() ("Users insert own voip
   -- alerts"); alerta sem dono e recusado por RLS e o teste morria antes de
