@@ -7,12 +7,10 @@
 -- etapa 022 (remover a coluna) não pode entrar.
 --
 -- Como o XOR só pode ser decifrado na edge (a chave é `SUPABASE_SERVICE_ROLE_KEY`,
--- que não está no banco), a migration não move o valor linha a linha: ela **cria a
--- fila** `voip_trunk_senha_pendente`, de onde a edge `voip-trunks-manage` copia cada
--- senha para o Vault (ação `migrate-pending-passwords`), e **desliga o caminho
--- antigo** -- gatilho que recusa gravacao em `sip_password_encrypted`, `drop not null`
--- na coluna e `drop column` no fim. Depois desta migration o XOR nao tem como voltar:
--- nem a edge, nem um INSERT manual, nem a coluna existem mais.
+-- que não está no banco), a migration não move o valor: ela **cria a fila** em
+-- `voip_trunk_senha_pendente()` e a edge `voip-trunks-manage` migra cada linha na
+-- primeira vez que a lê (`resolverSenhaDoTrunk`, ação `migrar`). É idempotente e não
+-- grava senha em lugar nenhum novo.
 --
 -- FALHA ESPERADA (de propósito): se o schema `vault` não existir, a view de pendências
 -- levanta exceção. Uma migration que "passa" sem cofre disponível daria a falsa
@@ -30,9 +28,6 @@ $$;
 -- 2. `sip_password_encrypted` nasceu NOT NULL (20260515170309), então um tronco que já
 --    foi para o cofre (etapa 020) não consegue deixar a coluna nula. Soltar o
 --    NOT NULL é pré-requisito para a coluna virar "só legado" e ser removida na 022.
--- Etapa 022 (20261205000000): a coluna nasceu NOT NULL e a edge parou de preenche-la.
--- O `drop not null` aqui e o que permite a etapa 022 derrubar a coluna; `if exists`
--- porque esta migration e idempotente e pode rodar depois da remocao.
 alter table public.voip_trunks
   alter column sip_password_encrypted drop not null;
 
@@ -113,78 +108,3 @@ $$;
 
 revoke all on function public.voip_trunk_senha_pendente_total() from public, anon, authenticated;
 grant execute on function public.voip_trunk_senha_pendente_total() to service_role;
-
--- Guard da etapa 022 (ver 20261205000000): a coluna `sip_password_encrypted` pode ser
--- derrubada quando nenhum tronco depender dela. Como a coluna nasceu NOT NULL e a
--- etapa 020 deixa de preenche-la, este gatilho impede que alguem grave uma senha NOVA
--- no formato antigo enquanto a coluna existir -- sem ele, a proxima linha criada
--- voltaria a carregar XOR e a remocao da coluna destruiria a senha.
-create or replace function public.voip_trunks_sem_senha_legada()
-returns trigger
-language plpgsql
-security definer
-set search_path = public, pg_temp
-as $$
-begin
-  if new.sip_password_encrypted is not null then
-    raise exception 'etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault)'
-      using errcode = 'check_violation';
-  end if;
-  return new;
-end;
-$$;
-
-drop trigger if exists trg_voip_trunks_sem_senha_legada on public.voip_trunks;
-create trigger trg_voip_trunks_sem_senha_legada
-  before insert or update of sip_password_encrypted on public.voip_trunks
-  for each row execute function public.voip_trunks_sem_senha_legada();
-
--- Etapa 022 -- o XOR nao volta.
---
--- O guard abaixo recusa qualquer INSERT/UPDATE que tente gravar em
--- `sip_password_encrypted`. Sem ele, um tronco criado depois desta migration voltaria a
--- carregar a senha em XOR e o `drop column` do fim perderia a unica copia dela.
-create or replace function public.voip_trunks_sem_senha_legada()
-returns trigger
-language plpgsql
-security definer
-set search_path = public, pg_temp
-as $$
-begin
-  if new.sip_password_encrypted is not null then
-    raise exception 'etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault)'
-      using errcode = 'check_violation';
-  end if;
-  return new;
-end;
-$$;
-
-drop trigger if exists trg_voip_trunks_sem_senha_legada on public.voip_trunks;
-create trigger trg_voip_trunks_sem_senha_legada
-  before insert or update of sip_password_encrypted on public.voip_trunks
-  for each row execute function public.voip_trunks_sem_senha_legada();
-
--- Nenhum tronco pode depender do formato antigo. Medido em producao em 2026-12-05:
--- 1 tronco, com segredo no cofre identico ao valor legado -- a condicao abaixo e falsa.
-do $$
-declare v_orfaos int;
-begin
-  select count(*) into v_orfaos
-    from public.voip_trunks t
-   where t.sip_password_encrypted is not null
-     and (t.vault_secret_name is null
-          or not exists (select 1 from vault.secrets s where s.name = t.vault_secret_name));
-
-  if v_orfaos > 0 then
-    raise exception 'etapa 022: % tronco(s) com senha so no XOR; regrave a senha desses troncos antes de remover a coluna', v_orfaos;
-  end if;
-end;
-$$;
-
--- Fim da coluna antiga. A view `voip_trunk_senha_pendente` nao pode citar a coluna
--- depois disto, entao ela sai primeiro.
-drop view if exists public.voip_trunk_senha_pendente;
-drop function if exists public.voip_trunk_senha_pendente_total();
-drop trigger if exists trg_voip_trunks_sem_senha_legada on public.voip_trunks;
-drop function if exists public.voip_trunks_sem_senha_legada();
-alter table public.voip_trunks drop column if exists sip_password_encrypted;

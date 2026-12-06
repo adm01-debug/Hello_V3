@@ -6,6 +6,8 @@ import {
   lerDoVault,
   nomeDoSegredo,
   resolverSenhaDoTrunk,
+  xorCifrar,
+  xorDecifrar,
 } from "./sip-secret.ts";
 
 const TRUNK = "11111111-2222-3333-4444-555555555555";
@@ -79,31 +81,48 @@ Deno.test("erro do RPC vira excecao, nunca silencio", async () => {
   assertEquals(falhou, true);
 });
 
-Deno.test("resolverSenhaDoTrunk: le do cofre", async () => {
+Deno.test("resolverSenhaDoTrunk: prefere o cofre", async () => {
   const estado = novoEstado();
   const cli = clienteFalso(estado);
   await gravarNoVault(cli, TRUNK, "do-cofre");
 
-  const r = await resolverSenhaDoTrunk(cli, { id: TRUNK, vault_secret_name: `sip_trunk_${TRUNK}` });
+  const r = await resolverSenhaDoTrunk(cli, {
+    id: TRUNK,
+    vault_secret_name: `sip_trunk_${TRUNK}`,
+    sip_password_encrypted: xorCifrar("do-legado"),
+  });
 
   assertEquals(r, { senha: "do-cofre", origem: "vault" });
 });
 
-// Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho
-// alternativo — devolver null e o que faz o front pedir para regravar a senha.
-Deno.test("resolverSenhaDoTrunk: tronco sem segredo no cofre devolve null", async () => {
+Deno.test("resolverSenhaDoTrunk: linha antiga cai no XOR legado", async () => {
+  const estado = novoEstado();
+  const r = await resolverSenhaDoTrunk(clienteFalso(estado), {
+    id: TRUNK,
+    sip_password_encrypted: xorCifrar("senha-antiga"),
+  });
+  assertEquals(r, { senha: "senha-antiga", origem: "legado" });
+});
+
+Deno.test("resolverSenhaDoTrunk: tronco sem nada gravado devolve null", async () => {
   const r = await resolverSenhaDoTrunk(clienteFalso(novoEstado()), {
     id: TRUNK,
     vault_secret_name: null,
+    sip_password_encrypted: null,
   });
   assertEquals(null, r);
 });
 
-Deno.test("resolverSenhaDoTrunk: cofre vazio devolve null em vez de inventar senha", async () => {
+Deno.test("resolverSenhaDoTrunk: cofre vazio cai no legado em vez de perder a linha", async () => {
   const estado = novoEstado();
   const r = await resolverSenhaDoTrunk(clienteFalso(estado), {
     id: TRUNK,
     vault_secret_name: `sip_trunk_${TRUNK}`,
+    sip_password_encrypted: xorCifrar("so-no-legado"),
   });
-  assertEquals(null, r);
+  assertEquals(r, { senha: "so-no-legado", origem: "legado" });
+});
+
+Deno.test("xorDecifrar desfaz xorCifrar", () => {
+  assertEquals(xorDecifrar(xorCifrar("p@ssw0rd-çãé")), "p@ssw0rd-çãé");
 });

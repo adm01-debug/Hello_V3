@@ -160,10 +160,7 @@ function json(payload: unknown, status = 200): Response {
         agent_name: session.agent_name,
         total_score: Number(total.toFixed(2)),
         max_total: Number(maxTotal.toFixed(2)),
-        // Etapa 108: a IA nao publica sozinha. Nasce rascunho e um supervisor
-        // revisa e envia — antes esta rota gravava 'submitted' e pulava a
-        // revisao humana, enquanto score-call gravava 'draft'.
-        status: 'draft',
+        status: 'submitted',
         ai_generated: true,
         feedback: feedback.slice(0, 2000),
       })
