@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9c0295dbf77f0e31a85ff6d9d345c7ec1dae107",
+  "commit": "3062eef95471f5519efc43992bb2d56fe5c6557d",
   "branch": "main",
-  "data_commit": "2026-12-06T19:26:38-03:00",
+  "data_commit": "2026-12-06T19:47:28-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3062eef",
+    "data": "2026-12-06",
+    "assunto": "chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory ("
+   },
    {
     "sha": "a9c0295",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "a59117c",
     "data": "2026-12-04",
     "assunto": "infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)"
-   },
-   {
-    "sha": "090cbc6",
-    "data": "2026-12-04",
-    "assunto": "infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)"
    }
   ],
   "arquivos_mudados_7d": 411,
@@ -227,11 +227,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/voip-trunks-manage/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 6
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Cadences.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 278
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 20
+    "commits": 21
    },
    {
     "autor": "Joaquim Ataides",

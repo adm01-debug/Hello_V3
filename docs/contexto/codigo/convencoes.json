@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory (#612)",
    "fix(a11y): alvos de toque abaixo do piso AA da etapa 272 (#644)",
    "chore(tests): remove useLoginLockout.test.ts, espelho que nao exercita o hook (#643)",
    "fix(voip): ocupacao por tronco vem do uso real, nao de rateio igual (#642)",
-   "chore: resgate de migrations e testes que so existiam em branches orfas (#634)",
-   "fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)"
+   "chore: resgate de migrations e testes que so existiam em branches orfas (#634)"
   ]
  },
  "pr_template": null,

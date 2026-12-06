@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a9c0295dbf77f0e31a85ff6d9d345c7ec1dae107",
+  "sha": "3062eef95471f5519efc43992bb2d56fe5c6557d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-06 22:48 UTC",
+  "generated_at": "2026-12-06 23:17 UTC",
   "files_total": 2053,
   "code_files": 1827,
   "code_lines": 222268
@@ -130092,10 +130092,20 @@
   }
  },
  "git": {
-  "sha": "a9c0295dbf77f0e31a85ff6d9d345c7ec1dae107",
+  "sha": "3062eef95471f5519efc43992bb2d56fe5c6557d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "3062eef",
+    "date": "2026-12-06",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory (#612)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "a9c0295",
     "date": "2026-12-06",
@@ -130576,20 +130586,6 @@
      "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
      "supabase/tests/call_scorecards_status_rls_test.sql"
     ]
-   },
-   {
-    "sha": "f7be588",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)",
-    "files": [
-     "scripts/migracao-vault-trunks/README.md",
-     "scripts/migracao-vault-trunks/migrar.mjs",
-     "src/hooks/useLDAPSync.ts",
-     "supabase/functions/_shared/numeric-body-schemas.ts",
-     "supabase/functions/ldap-sync/index.ts",
-     "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -130630,6 +130626,10 @@
     3
    ],
    [
+    "bun.lock",
+    2
+   ],
+   [
     ".github/workflows/banco-virgem.yml",
     2
    ],
@@ -130667,10 +130667,6 @@
    ],
    [
     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     2
    ]
   ]
