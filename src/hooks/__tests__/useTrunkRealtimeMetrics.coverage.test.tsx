@@ -4,8 +4,17 @@ import { useTrunkRealtimeMetrics } from '../useTrunkRealtimeMetrics';
 
 interface QueryResult { data: unknown; error: unknown }
 const responses: Record<string, QueryResult> = {
-  call_sessions: { data: [{ id: 'c1', status: 'active' }, { id: 'c2', status: 'active' }], error: null },
-  voip_trunks: { data: [{ id: 't1', name: 'A', max_channels: 4, last_health_latency_ms: 50, last_health_status: 'healthy' }], error: null },
+  voip_trunk_usage_metrics: {
+    data: [{ trunk_id: 't1' }, { trunk_id: 't1' }, { trunk_id: 't2' }],
+    error: null,
+  },
+  voip_trunks: {
+    data: [
+      { id: 't1', name: 'A', max_channels: 4, last_health_latency_ms: 50, last_health_status: 'healthy' },
+      { id: 't2', name: 'B', max_channels: 10, last_health_latency_ms: 80, last_health_status: 'healthy' },
+    ],
+    error: null,
+  },
 };
 
 const channelObj = {
@@ -17,7 +26,7 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn((table: string) => ({
       select: vi.fn(() => ({
-        eq: vi.fn(() => Promise.resolve(responses[table])),
+        is: vi.fn(() => Promise.resolve(responses[table])),
         then: (res: (v: QueryResult) => unknown) => Promise.resolve(responses[table]).then(res),
       })),
     })),
@@ -30,21 +39,46 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.f
 describe('useTrunkRealtimeMetrics', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    responses.call_sessions = { data: [{ id: 'c1', status: 'active' }, { id: 'c2', status: 'active' }], error: null };
-    responses.voip_trunks = { data: [{ id: 't1', name: 'A', max_channels: 4, last_health_latency_ms: 50, last_health_status: 'healthy' }], error: null };
+    responses.voip_trunk_usage_metrics = {
+      data: [{ trunk_id: 't1' }, { trunk_id: 't1' }, { trunk_id: 't2' }],
+      error: null,
+    };
+    responses.voip_trunks = {
+      data: [
+        { id: 't1', name: 'A', max_channels: 4, last_health_latency_ms: 50, last_health_status: 'healthy' },
+        { id: 't2', name: 'B', max_channels: 10, last_health_latency_ms: 80, last_health_status: 'healthy' },
+      ],
+      error: null,
+    };
   });
 
-  it('computes occupancy metrics', async () => {
+  it('conta chamadas abertas por tronco em vez de ratear igualmente', async () => {
     const { result } = renderHook(() => useTrunkRealtimeMetrics());
-    await waitFor(() => expect(result.current.totalActive).toBe(2));
-    expect(result.current.metrics.length).toBe(1);
-    expect(result.current.metrics[0].occupancy).toBeGreaterThan(0);
-    expect(result.current.metrics[0].latency).toBe(50);
+    await waitFor(() => expect(result.current.metrics.length).toBe(2));
+    expect(result.current.totalActive).toBe(3);
+    const t1 = result.current.metrics.find((m) => m.trunkId === 't1')!;
+    const t2 = result.current.metrics.find((m) => m.trunkId === 't2')!;
+    expect(t1.activeCallsCount).toBe(2);
+    expect(t1.occupancy).toBe(50);
+    expect(t2.activeCallsCount).toBe(1);
+    expect(t2.occupancy).toBe(10);
   });
 
-  it('handles trunk with zero max_channels and no calls', async () => {
-    responses.call_sessions = { data: [], error: null };
-    responses.voip_trunks = { data: [{ id: 't1', name: 'A', max_channels: 0, last_health_latency_ms: null, last_health_status: null }], error: null };
+  it('zera tronco sem chamada aberta, mesmo com outro tronco ocupado', async () => {
+    responses.voip_trunk_usage_metrics = { data: [{ trunk_id: 't1' }], error: null };
+    const { result } = renderHook(() => useTrunkRealtimeMetrics());
+    await waitFor(() => expect(result.current.metrics.length).toBe(2));
+    const t2 = result.current.metrics.find((m) => m.trunkId === 't2')!;
+    expect(t2.activeCallsCount).toBe(0);
+    expect(t2.occupancy).toBe(0);
+  });
+
+  it('nao divide por zero quando max_channels e 0', async () => {
+    responses.voip_trunk_usage_metrics = { data: [], error: null };
+    responses.voip_trunks = {
+      data: [{ id: 't1', name: 'A', max_channels: 0, last_health_latency_ms: null, last_health_status: null }],
+      error: null,
+    };
     const { result } = renderHook(() => useTrunkRealtimeMetrics());
     await waitFor(() => expect(result.current.metrics.length).toBe(1));
     expect(result.current.metrics[0].occupancy).toBe(0);
