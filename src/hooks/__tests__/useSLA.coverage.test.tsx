@@ -26,16 +26,18 @@ const policyRows = [
   },
 ];
 
-// Etapa 112: o indicador so conta conversa que tinha prazo E ja venceu -- por isso
-// cada linha traz `sla_resolution_due_at` no passado.
-const vencido = '2026-06-09T00:00:00.000Z';
-const conversationRows = [
-  { id: 'c1', sla_breached: true, status: 'open', channel: 'whatsapp', created_at: '2026-06-10', sla_resolution_due_at: vencido },
-  { id: 'c2', sla_breached: false, status: 'closed', channel: 'whatsapp', created_at: '2026-06-11', sla_resolution_due_at: vencido },
-  { id: 'c3', sla_breached: false, status: 'closed', channel: null, created_at: '2026-06-12', sla_resolution_due_at: vencido },
+const breachRows = [
+  { id: 'c1', sla_breached: true, status: 'open', channel: 'whatsapp', created_at: '2026-06-10' },
+  { id: 'c3', sla_breached: true, status: 'closed', channel: null, created_at: '2026-06-12' },
+];
+
+const complianceRows = [
+  { channel: 'whatsapp', total: 2, breached: 1, compliance_pct: 50 },
+  { channel: 'unknown', total: 1, breached: 0, compliance_pct: 100 },
 ];
 
 const state = {
+  complianceRows: complianceRows as unknown,
   policiesError: null as unknown,
   conversationsError: null as unknown,
   upsertError: null as unknown,
@@ -49,13 +51,20 @@ vi.mock('@/integrations/supabase/client', () => ({
       builder.select = vi.fn().mockReturnValue(builder);
       builder.eq = vi.fn().mockReturnValue(builder);
       builder.gte = vi.fn().mockReturnValue(builder);
-      builder.limit = vi.fn().mockResolvedValue({
-        data: conversationRows,
+      builder.range = vi.fn().mockResolvedValue({
+        data: breachRows,
         error: state.conversationsError,
       });
-      builder.order = vi.fn().mockResolvedValue({
+      builder.limit = vi.fn().mockResolvedValue({
         data: policyRows,
         error: state.policiesError,
+      });
+      builder.order = vi.fn((...args: unknown[]) => {
+        const campo = String(args[0] ?? '');
+        if (campo === 'priority') {
+          return Promise.resolve({ data: policyRows, error: state.policiesError });
+        }
+        return builder;
       });
       builder.upsert = vi.fn().mockReturnValue(builder);
       builder.single = vi.fn().mockResolvedValue({
@@ -63,6 +72,16 @@ vi.mock('@/integrations/supabase/client', () => ({
         error: state.upsertError,
       });
       return builder;
+    }),
+    // Etapa 238: a conformidade passou a ser agregada no banco (GROUP BY por canal).
+    rpc: vi.fn((fn: string) => {
+      if (fn === 'get_sla_compliance') {
+        return Promise.resolve({
+          data: state.complianceRows,
+          error: state.conversationsError,
+        });
+      }
+      return Promise.resolve({ data: null, error: null });
     }),
     functions: {
       invoke: vi.fn(() =>
@@ -91,6 +110,7 @@ function wrapper({ children }: { children: React.ReactNode }) {
 }
 
 beforeEach(() => {
+  state.complianceRows = complianceRows;
   state.policiesError = null;
   state.conversationsError = null;
   state.upsertError = null;
@@ -117,7 +137,7 @@ describe('useSLA', () => {
     expect(result.current.data?.breached).toBe(1);
     expect(result.current.data?.byChannel.whatsapp.total).toBe(2);
     expect(result.current.data?.byChannel.unknown.total).toBe(1);
-    expect(result.current.data?.breaches.map((b) => b.id)).toEqual(['c1']);
+    expect(result.current.data?.breaches.map((b) => b.id)).toEqual(['c1', 'c3']);
   });
 
   it('useSlaCompliance error path', async () => {
