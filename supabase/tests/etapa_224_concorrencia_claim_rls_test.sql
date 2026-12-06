@@ -93,6 +93,33 @@ begin
           v_ok := false;
         end;
       end if;
+      -- Ultimo recurso: o proprio harness. Num cluster local que so autentica
+      -- por socket (pg_hba peer/trust) o dblink recusa qualquer usuario sem
+      -- senha. O usuario do harness (o que rodou apply-migrations.sh) e quem
+      -- enxerga a fila, entao ele e o alvo certo das conexoes paralelas; a
+      -- senha vem do ambiente, nunca do arquivo.
+      if not coalesce(v_ok, false)
+         and current_setting('etapa224.nouser', true) <> ''
+         and current_setting('etapa224.senha', true) <> '' then
+        begin
+          -- host/porta vem do harness (o mesmo endereco que o apply usou, ja
+          -- com o pg_hba ajustado); o fallback do socket fica para quem nao
+          -- passa as GUCs.
+          v_dsn := format('host=%s port=%s dbname=%s user=%s password=%s',
+                          coalesce(nullif(current_setting('etapa224.nohost', true), ''),
+                                   split_part(current_setting('unix_socket_directories'), ',', 1)),
+                          coalesce(nullif(current_setting('etapa224.noporta', true), ''),
+                                   current_setting('port')),
+                          current_database(),
+                          current_setting('etapa224.nouser'),
+                          current_setting('etapa224.senha'));
+          perform dblink_connect('etapa224_probe', v_dsn);
+          perform dblink_disconnect('etapa224_probe');
+          v_ok := true;
+        exception when others then
+          v_ok := false;
+        end;
+      end if;
       if not coalesce(v_ok, false) then
         raise exception 'FALHA 0: dblink nao abre conexao (%): sem conexao paralela o teste nao prova atomicidade', sqlerrm;
       end if;

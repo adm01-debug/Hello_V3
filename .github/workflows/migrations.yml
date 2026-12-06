@@ -299,7 +299,9 @@ jobs:
             # so a conninfo (comportamento anterior).
             psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -v conninfo="$SUPABASE_DB_URL" \
               -c "select set_config('etapa224.superuser', coalesce('${ETAPA224_SUPERUSER:-}',''), false),
-                         set_config('etapa224.superdsn', coalesce('${ETAPA224_SUPERDSN:-}',''), false);" \
+                         set_config('etapa224.superdsn', coalesce('${ETAPA224_SUPERDSN:-}',''), false),
+                         set_config('etapa224.nouser', current_user, false),
+                         set_config('etapa224.senha', coalesce('${DATABASE_URL_SENHA:-}',''), false);" \
               -f "$t"
             echo "::endgroup::"
           done
