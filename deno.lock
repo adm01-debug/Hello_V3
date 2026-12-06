@@ -35,10 +35,9 @@
     "npm:@radix-ui/react-toggle-group@^1.2.1": "1.2.1_@types+react@18.3.32_@types+react-dom@18.3.7_react@18.3.1_react-dom@18.3.1",
     "npm:@radix-ui/react-toggle@^1.2.1": "1.2.1_@types+react@18.3.32_@types+react-dom@18.3.7_react@18.3.1_react-dom@18.3.1",
     "npm:@radix-ui/react-tooltip@^1.4.1": "1.4.1_@types+react@18.3.32_@types+react-dom@18.3.7_react@18.3.1_react-dom@18.3.1",
-    "npm:@supabase/supabase-js@2": "2.120.0",
     "npm:@supabase/supabase-js@^2.119.2": "2.120.0",
     "npm:@tanstack/react-query@^5.108.4": "5.108.4_@types+react@18.3.32_react@18.3.1",
-    "npm:@tanstack/react-virtual@^3.14.28": "3.14.31_react@18.3.1_react-dom@18.3.1",
+    "npm:@tanstack/react-virtual@^3.14.28": "3.14.32_react@18.3.1_react-dom@18.3.1",
     "npm:@testing-library/dom@^10.4.2": "10.4.2",
     "npm:@testing-library/jest-dom@^6.6.0": "6.10.0_@testing-library+dom@10.4.2",
     "npm:@testing-library/react@^16.3.3": "16.3.3_@testing-library+dom@10.4.2_@types+react@18.3.32_@types+react-dom@18.3.7_react@18.3.1_react-dom@18.3.1",
@@ -1938,16 +1937,16 @@
         "@types/react"
       ]
     },
-    "@tanstack/react-virtual@3.14.31_react@18.3.1_react-dom@18.3.1": {
-      "integrity": "sha512-PUCZlf1Lmg8wFrmosu/Nk82OMQTTjzjffqRN33cgzDuAno9wxGf9SaULhHE7VWePsmqaYmQ6V6dNnpX7QPx+Pg==",
+    "@tanstack/react-virtual@3.14.32_react@18.3.1_react-dom@18.3.1": {
+      "integrity": "sha512-ptjGbGvyEm8zhdO8gdqLIz7QsS6cbWy5TRd6mhmir+U64Ka8NHa1qb6s6DSe97y/2eaU7WOxTA64DiooomXDbw==",
       "dependencies": [
         "@tanstack/virtual-core",
         "react",
         "react-dom"
       ]
     },
-    "@tanstack/virtual-core@3.19.16": {
-      "integrity": "sha512-bdHBFIYGLvR/yb7slnoR+PdbgxBnLG2emsjxpOrXBbY9scz6hNyCYJqA2oXEF/xOYcy8iyxO413qMgBbwkBjmQ=="
+    "@tanstack/virtual-core@3.19.17": {
+      "integrity": "sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw=="
     },
     "@testing-library/dom@10.4.2": {
       "integrity": "sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==",
@@ -2882,8 +2881,8 @@
         "gopd"
       ]
     },
-    "electron-to-chromium@1.5.498": {
-      "integrity": "sha512-P02U3wj5rBL6EuG122W02qXCQnsH4D7ZslICjT5mfXoWP9RuFd4Ys/1+h/qH5vOZqUSV24SsiAQIq3BshcYLBw=="
+    "electron-to-chromium@1.5.499": {
+      "integrity": "sha512-KL/e9LV9Mob963lR3AGbdrOT5YhPpCLu/0cnZe0MQrFxo7mwOyLxNab48rqRNxSF9U4UAZnz/uzlhwP8dGGv7g=="
     },
     "embla-carousel-react@8.6.0_react@18.3.1": {
       "integrity": "sha512-0/PjqU7geVmo6F734pmPqpyHqiM99olvyecY7zdweCw+6tKEXnrE90pBiBbMMU8s5tICemzpQ3hi5EpxzGW+JA==",

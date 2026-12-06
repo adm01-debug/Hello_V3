@@ -10,6 +10,7 @@ interface TrunkRow {
   name: string;
   sip_server: string;
   sip_username: string;
+  sip_password_encrypted: string | null;
   vault_secret_name?: string | null;
   sip_realm: string | null;
   transport: string;
@@ -61,7 +62,7 @@ serve(async (req) => {
       // Buscar TODAS as atribuições do agente, primárias primeiro
       const { data: assignments } = await adminClient
         .from('agent_trunk_assignments')
-        .select('trunk_id, is_primary, voip_trunks!inner(id, name, sip_server, sip_username, vault_secret_name, sip_realm, transport, is_active, last_health_status)')
+        .select('trunk_id, is_primary, voip_trunks!inner(id, name, sip_server, sip_username, sip_password_encrypted, vault_secret_name, sip_realm, transport, is_active, last_health_status)')
         .eq('agent_id', profile.agent_id)
         .order('is_primary', { ascending: false });
 

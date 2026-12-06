@@ -2,9 +2,6 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, string, optional } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { offsetMs } from '../_shared/business-hours.ts';
-
-const FUSO_PADRAO = 'America/Sao_Paulo';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -28,13 +25,6 @@ Deno.serve(async (req) => {
     if (!result.ok) return json({ error: 'Validation failed', details: result.errors }, 400, cors);
 
     const targetContactId = result.data.contact_id;
-
-    // Etapa 116 (A-033): o runtime roda em UTC, entao `getHours()`/`getDay()`
-    // devolviam a hora errada por 3 h no Brasil. A hora de parede sai do fuso
-    // configurado da operacao (`calling_hours_config`), o mesmo que o
-    // `enforce-sla` ja usa — nada de deslocamento fixo, para horario de verao
-    // em outras regioes continuar certo.
-    const timezone = await timezoneDaOperacao(supabase);
 
     // Buscar contatos a processar
     let contactQuery = supabase.from('contacts').select('id, phone');
@@ -65,7 +55,9 @@ Deno.serve(async (req) => {
       let lastAnsweredAt: string | null = null;
 
       for (const s of sessions) {
-        const { hour, dow } = horaLocal(s.started_at, timezone);
+        const d = new Date(s.started_at);
+        const hour = d.getHours();
+        const dow = d.getDay();
         const answered = (s.duration_seconds ?? 0) > 5 && s.status !== 'failed';
 
         hourly[hour] = hourly[hour] ?? { attempts: 0, answered: 0 };
@@ -115,7 +107,6 @@ Deno.serve(async (req) => {
         daily_distribution: daily,
         last_attempt_at: lastAttemptAt,
         last_answered_at: lastAnsweredAt,
-        timezone,
         computed_at: new Date().toISOString(),
       };
 
@@ -129,32 +120,11 @@ Deno.serve(async (req) => {
       }
     }
 
-    return json({ success: true, processed, results, timezone }, 200, cors);
+    return json({ success: true, processed, results }, 200, cors);
   } catch (err) {
     return internalErrorResponse(err, getCorrelationId(req), cors, { fn: 'compute-best-time' });
   }
 });
-
-/** Fuso da operacao: mesma preferencia de `check_calling_hours` (BR, senao a primeira ativa). */
-async function timezoneDaOperacao(
-  supabase: { from: ReturnType<typeof createClient>['from'] },
-): Promise<string> {
-  const { data } = await supabase
-    .from('calling_hours_config')
-    .select('region_code, timezone')
-    .eq('is_active', true);
-  const lista = (data ?? []) as Array<{ region_code: string; timezone: string | null }>;
-  const cfg = lista.find((c) => c.region_code === 'BR') ?? lista[0];
-  const fuso = cfg?.timezone?.trim();
-  return fuso && fuso.length > 0 ? fuso : FUSO_PADRAO;
-}
-
-/** Hora e dia da semana no fuso informado, a partir de um instante UTC. */
-function horaLocal(instante: string, timeZone: string): { hour: number; dow: number } {
-  const d = new Date(instante);
-  const local = new Date(d.getTime() + offsetMs(d, timeZone));
-  return { hour: local.getUTCHours(), dow: local.getUTCDay() };
-}
 
 function json(payload: unknown, status: number, cors: Record<string, string>) {
   return new Response(JSON.stringify(payload), { status, headers: { ...cors, 'Content-Type': 'application/json' } });

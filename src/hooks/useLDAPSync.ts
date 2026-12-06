@@ -72,9 +72,14 @@ export function useLDAPSync() {
   const save = useCallback(async () => {
     setSaving(true);
     try {
-      // A senha vai direto para o Vault na edge (`save-config`); o navegador
-      // nunca mais recebe nem devolve a credencial cifrada.
-      const senha = config.bindPassword || undefined;
+      let passwordEncrypted: string | undefined;
+      if (config.bindPassword) {
+        const result = await invokeLdap<{ passwordEncrypted: string }>({
+          action: 'encrypt-password',
+          password: config.bindPassword,
+        });
+        passwordEncrypted = result.passwordEncrypted;
+      }
       const payload = {
         serverUrl: config.serverUrl,
         port: config.port,
@@ -87,7 +92,7 @@ export function useLDAPSync() {
       };
       await invokeLdap({
         action: 'save-config',
-        config: { ...payload, password: senha },
+        config: { ...payload, passwordEncrypted },
       });
       setConfig(prev => ({ ...prev, bindPassword: '' }));
       toast.success('Configuração salva');

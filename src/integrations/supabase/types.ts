@@ -2671,7 +2671,6 @@ export type Database = {
           last_answered_at: string | null
           last_attempt_at: string | null
           total_answered: number
-          timezone: string
           total_attempts: number
           updated_at: string
         }
@@ -2689,7 +2688,6 @@ export type Database = {
           last_answered_at?: string | null
           last_attempt_at?: string | null
           total_answered?: number
-          timezone?: string
           total_attempts?: number
           updated_at?: string
         }
@@ -2707,7 +2705,6 @@ export type Database = {
           last_answered_at?: string | null
           last_attempt_at?: string | null
           total_answered?: number
-          timezone?: string
           total_attempts?: number
           updated_at?: string
         }
@@ -7624,6 +7621,7 @@ export type Database = {
           notes: string | null
           priority: number
           provider: Database["public"]["Enums"]["voip_provider"]
+          sip_password_encrypted: string
           sip_realm: string | null
           sip_server: string
           sip_username: string
@@ -7648,6 +7646,7 @@ export type Database = {
           notes?: string | null
           priority?: number
           provider?: Database["public"]["Enums"]["voip_provider"]
+          sip_password_encrypted: string
           sip_realm?: string | null
           sip_server: string
           sip_username: string
@@ -7672,6 +7671,7 @@ export type Database = {
           notes?: string | null
           priority?: number
           provider?: Database["public"]["Enums"]["voip_provider"]
+          sip_password_encrypted?: string
           sip_realm?: string | null
           sip_server?: string
           sip_username?: string
