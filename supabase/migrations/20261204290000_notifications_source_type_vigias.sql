@@ -11,6 +11,14 @@
 -- Medido em producao: notifications tem 388 linhas, todas de cron_health,
 -- optimistic_lock_hotspot e idle_index_hotspot. Zero de qualquer um destes
 -- cinco, confirmando que nunca foram gravados.
+--
+-- Etapa 238 (2026-12-05): o mesmo CHECK barrava as origens que o filtro de
+-- alertas de seguranca precisa agrupar. security_alert_sources() le
+-- category='security' e agrupa por source_type, e nenhuma origem dessa
+-- categoria estava na lista: em producao as 388 linhas sao de cron_health e
+-- afins, entao o filtro exibia uma lista vazia mesmo com alerta na tela.
+-- 'geral' (rotulo das notificacoes de seguranca sem origem especifica),
+-- 'login_suspeito', 'promo' e 'antiga' (historico legado) entram na lista.
 DO $mig$
 DECLARE
   v_validos text[] := ARRAY[
@@ -19,7 +27,8 @@ DECLARE
     'integration', 'system_maintenance', 'agent_ranking', 'auto_coaching',
     'cadence', 'cron_health', 'idle_index_hotspot', 'optimistic_lock_hotspot',
     'queue_health', 'table_bloat_hotspot', 'suspicious_index_drop_activity',
-    'voip_trunk_offline', 'webhook_failure_spike'
+    'voip_trunk_offline', 'webhook_failure_spike',
+    'geral', 'login_suspeito', 'promo', 'antiga'
   ];
 BEGIN
   IF to_regclass('public.notifications') IS NULL THEN

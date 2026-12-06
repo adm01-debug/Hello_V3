@@ -133,7 +133,10 @@ bootstrap() {
       -- faria `supabase_admin` herdar anon/authenticated (grants e revokes das
       -- migrations iriam para as roles de API e o `set role` dos testes mentiria).
       -- Com o authenticator como unico membro, `set role anon` segue sem efeito.
-      foreach r in array array['anon','authenticated','service_role','authenticator',
+      -- `authenticator` e `service_role` primeiro: o grant seguinte exige que o
+      -- papel pai exista (a ordem do loop anterior abortava o bloco inteiro em
+      -- banco limpo, e nenhum papel era criado).
+      foreach r in array array['authenticator','service_role','anon','authenticated',
                                'supabase_admin','supabase_auth_admin','supabase_storage_admin',
                                'pgbouncer','postgres_read_only'] loop
         if not exists (select 1 from pg_roles where rolname = r) then
@@ -194,6 +197,14 @@ SQL
   # after-create da imagem aborta com "dependent privileges exist". Um banco de
   # nome diferente de `cron.database_name` tambem recusaria o install; o shim
   # cobre os dois casos.
+  # O schema `cron` nasce ANTES do shim `cron`: o fallback daquele shim faz
+  # `create table if not exists cron.job`, e sem o schema o bloco inteiro
+  # abortava com `schema "cron" does not exist` (a imagem `postgres:17` nao tem
+  # pg_cron, entao o caminho de fallback e o normal no CI).
+  shim cron_schema <<'SQL'
+    create schema if not exists cron;
+SQL
+
   shim extensoes <<'SQL'
     create extension if not exists pgcrypto schema extensions;
     create extension if not exists "uuid-ossp" schema extensions;
@@ -204,6 +215,15 @@ SQL
     create extension if not exists pg_stat_statements schema extensions;
     create extension if not exists vector;
     create extension if not exists dblink;
+    -- `supabase_vault` so existe na imagem Supabase; a imagem `postgres:17` nao
+    -- traz. O shim `vault` abaixo completa o que as migrations usam dela.
+    do $bloco$
+    begin
+      create extension if not exists supabase_vault;
+    exception when others then
+      raise notice 'supabase_vault real indisponivel (%); seguindo com o shim', sqlerrm;
+    end
+    $bloco$;
 SQL
 
   shim auth_users <<'SQL'
@@ -545,9 +565,46 @@ SQL
     -- dono das migrations, e so o dono do schema (superusuario) pode conceder.
     -- A assinatura e a da extensao (4 argumentos, com new_key_id).
     grant select, insert, update, delete on vault.secrets to postgres;
-    grant select on vault.decrypted_secrets to postgres;
+    -- Fallback sem a extensao `supabase_vault` (imagem `postgres:17`): as
+    -- migrations so precisam de `create_secret`/`update_secret` e da view
+    -- `decrypted_secrets`. Com a extensao instalada nada e recriado.
+    do $bloco$
+    begin
+      if not exists (select 1 from pg_extension where extname = 'supabase_vault') then
+        execute $fn$
+          create or replace function vault.create_secret(new_secret text, new_name text default null::text,
+                                                         new_description text default ''::text,
+                                                         new_key_id uuid default null::uuid)
+          returns uuid language sql security definer set search_path = '' as $corpo$
+            insert into vault.secrets (secret, name, description, key_id)
+            values (new_secret, new_name, new_description, new_key_id)
+            returning id
+          $corpo$;
+          create or replace function vault.update_secret(secret_id uuid, new_secret text default null::text,
+                                                         new_name text default null::text,
+                                                         new_description text default null::text,
+                                                         new_key_id uuid default null::uuid)
+          returns void language sql security definer set search_path = '' as $corpo$
+            update vault.secrets s
+               set secret      = coalesce(new_secret, s.secret),
+                   name        = coalesce(new_name, s.name),
+                   description = coalesce(new_description, s.description),
+                   key_id      = new_key_id,
+                   updated_at  = now()
+             where s.id = secret_id
+          $corpo$;
+          create or replace view vault.decrypted_secrets as
+            select id, name, description, secret as decrypted_secret,
+                   coalesce(current_setting('request.jwt.claim.sub', true), '') as created_by,
+                   created_at, updated_at
+              from vault.secrets;
+        $fn$;
+      end if;
+    end
+    $bloco$;
     grant execute on function vault.create_secret(text, text, text, uuid),
                            vault.update_secret(uuid, text, text, text, uuid) to postgres;
+    grant select on vault.decrypted_secrets to postgres;
 
     -- Secrets de cron: em producao existem no Vault; sem eles as migrations que
     -- criam o cron abortam de proposito. Aqui o valor e descartavel.
@@ -624,7 +681,10 @@ SQL
   shim cron <<'SQL'
     do $bloco$
     begin
-      if to_regnamespace('cron') is null then
+      -- `to_regnamespace` devolve NULL (e ai a extensao e instalada) so quando o
+      -- schema nao existe; com `cron` ja criado antes era o `to_regprocedure`
+      -- que dizia se a extensao esta instalada de verdade.
+      if to_regprocedure('cron.schedule(text,text,text)') is null then
         create extension if not exists pg_cron;
       end if;
     exception when others then
@@ -642,11 +702,60 @@ SQL
         database text default 'postgres', username text default 'postgres',
         active boolean default true, jobname text
       );
+      -- colunas que o pg_cron real tem e as migrations escrevem: sem elas o
+      -- fallback quebra o `insert into cron.job (...)` das migrations de cron
+      alter table cron.job add column if not exists jobname text;
+      alter table cron.job add column if not exists username text default 'postgres';
+      -- funcoes do pg_cron que as migrations chamam: sem extension instalada
+      -- (`postgres:17` nao traz) toda migration de cron abortava. O registro em
+      -- cron.job e o efeito observavel; aqui nao ha agendador para disparar.
+      -- tabela de historico das execucoes: o watchdog e a retencao de logs leem
+      -- dela (o fallback nao tem agendador, mas o schema precisa existir)
+      create table if not exists cron.job_run_details (
+        runid bigserial primary key, jobid bigint references cron.job(jobid) on delete cascade,
+        job_pid integer default 0, database text, username text, command text,
+        status text, return_message text, start_time timestamptz default now(),
+        end_time timestamptz
+      );
+      create or replace function cron.schedule(job_name text, schedule text, command text)
+      returns bigint language sql as $corpo$
+        insert into cron.job (jobname, schedule, command, username)
+        values (job_name, schedule, command, current_user)
+        returning jobid
+      $corpo$;
+      create or replace function cron.schedule(schedule text, command text)
+      returns bigint language sql as $corpo$
+        insert into cron.job (jobname, schedule, command, username)
+        values (null, schedule, command, current_user)
+        returning jobid
+      $corpo$;
+      -- `returns boolean` como funcao SQL exige SELECT/INSERT/UPDATE/DELETE
+      -- RETURNING; sem RETRUNING o bloco inteiro abortava e nenhuma funcao ia
+      -- para o banco, derrubando toda migration de cron.
+      create or replace function cron.unschedule(job_name text)
+      returns boolean language sql as $corpo$
+        with apagado as (
+          delete from cron.job where jobname = job_name returning 1
+        ) select exists (select 1 from apagado)
+      $corpo$;
+      create or replace function cron.unschedule(job_id bigint)
+      returns boolean language sql as $corpo$
+        with apagado as (
+          delete from cron.job where jobid = job_id returning 1
+        ) select exists (select 1 from apagado)
+      $corpo$;
     exception when insufficient_privilege then
       raise notice 'cron.job e da extensao: %', sqlerrm;
     end
     $bloco$;
     grant usage on schema cron to anon, authenticated, service_role;
+SQL
+
+  # O schema `net` nasce antes (mesmo motivo do `cron`): o fallback abaixo faz
+  # `create table if not exists net.http_request_queue`, e sem schema o bloco
+  # abortava e o pg_net ficava ausente no CI.
+  shim net_schema <<'SQL'
+    create schema if not exists net;
 SQL
 
   shim pg_net <<'SQL'
@@ -656,7 +765,7 @@ SQL
     -- existe de outro dono). O install cria o schema `net` com o dono certo.
     do $bloco$
     begin
-      if to_regnamespace('net') is null then
+      if to_regprocedure('net.http_post(text,jsonb,jsonb,jsonb,integer)') is null then
         create extension if not exists pg_net;
       end if;
     exception when others then

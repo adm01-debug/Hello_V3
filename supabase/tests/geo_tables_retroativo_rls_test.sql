@@ -193,6 +193,28 @@ begin
     from pg_policies p2
     where p2.schemaname = 'public' and p2.tablename = r.tab and p2.policyname = r.pol;
 
+    -- Etapa 053: comparar o predicado ja normalizado pelo proprio Postgres.
+    -- O texto do pg_policies contra o snapshot de producao divergia por espaco
+    -- em volta dos parenteses (produ: "auth.uid() IS NOT NULL"), nao por regra.
+    -- `auth.` tambem sai: o Postgres grava so `uid()` quando o search_path da
+    -- sessao inclui o schema auth.
+    if p is not null then
+      p.qual := regexp_replace(coalesce(p.qual, ''), '(?<![A-Za-z0-9_])auth\.', '', 'g');
+      p.with_check := regexp_replace(coalesce(p.with_check, ''), '(?<![A-Za-z0-9_])auth\.', '', 'g');
+      p.qual := regexp_replace(p.qual, '\s+\(', '(', 'g');
+      p.with_check := regexp_replace(p.with_check, '\s+\(', '(', 'g');
+      p.qual := regexp_replace(p.qual, '\s+', ' ', 'g');
+      p.with_check := regexp_replace(p.with_check, '\s+', ' ', 'g');
+      -- O catalogo grava subconsulta com alias (`(( SELECT uid() AS uid) IS NOT
+      -- NULL)`), producao mostra a expressao direta (`uid() IS NOT NULL`). Nem o
+      -- `SELECT` nem o `AS uid` mudam a regra: colapsar para a forma direta.
+      -- `(( SELECT uid() AS uid) IS NOT NULL)` -> `(uid() IS NOT NULL)`.
+      p.qual := regexp_replace(p.qual, ' AS uid\)', ')', 'g');
+      p.with_check := regexp_replace(p.with_check, ' AS uid\)', ')', 'g');
+      p.qual := regexp_replace(p.qual, '^\(\(\s*SELECT\s+', '(', '');
+      p.with_check := regexp_replace(p.with_check, '^\(\(\s*SELECT\s+', '(', '');
+    end if;
+
     if p is null then
       falta := falta || (r.tab || '.' || r.pol || ':ausente');
     elsif p.cmd <> r.cmd or p.roles <> '{authenticated}' then

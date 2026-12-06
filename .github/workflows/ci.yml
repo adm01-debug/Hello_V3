@@ -220,3 +220,50 @@ jobs:
       # reprova em qualquer vulnerabilidade high ou critical.
       - name: Audit dependencies (high e critical)
         run: bun audit --audit-level=high
+
+  # Etapa 053: prova que o repositorio cria o banco do zero. Sem isso, migration
+  # que depende de um objeto que so existe em producao passa na revisao e so
+  # quebra na hora do restore — que e a pior hora possivel.
+  banco-descartavel:
+    name: Banco descartavel • apply + RLS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hello
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/hello
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Instalar cliente do Postgres
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      # A imagem `postgres:17` nao traz pgvector, e ha migrations que fazem
+      # `create extension vector` (base do match de KB). Sem a extensao o apply
+      # falha em banco novo -- foi medido no harness local (2026-12-06).
+      - name: Instalar pgvector no servico
+        run: |
+          set -euo pipefail
+          cont=$(docker ps --filter "ancestor=postgres:17" --format '{{.ID}}' | head -1)
+          docker exec "$cont" bash -lc 'apt-get update -qq && apt-get install -y -qq postgresql-17-pgvector'
+      - name: Aplicar todas as migrations
+        run: bash scripts/ci/apply-migrations.sh
+      - name: Testes de RLS
+        run: bash scripts/ci/run-rls-tests.sh
+      - name: Relatorio de falhas no resumo do job
+        if: failure()
+        run: |
+          for f in /tmp/apply-migrations-*.log /tmp/run-rls-tests-*.log; do
+            [ -f "$f" ] || continue
+            echo "### $(basename "$f")" >> "$GITHUB_STEP_SUMMARY"
+            sed -n '/== RESUMO ==/,$p' "$f" >> "$GITHUB_STEP_SUMMARY" || true
+          done

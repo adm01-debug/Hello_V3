@@ -164,13 +164,8 @@ export function RoleAuditTrail() {
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      // Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de
-      // "a trilha". Agora usa o leitor paginado comum (paginas de 1.000, teto
-      // do PostgREST) e para no total real do filtro.
       const data = await lerTodasAsPaginas<AuditEntry>(() =>
-        buildBase()
-          .order('created_at', { ascending: false })
-          .order('id', { ascending: false }),
+        buildBase().order('created_at', { ascending: false }),
       );
       const csv = toCsv(data);
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

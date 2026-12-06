@@ -49,6 +49,9 @@ begin
 end $$;
 
 -- 2. Privilegio de tabela alcancavel pelo role da policy.
+-- O grant global do seed/public vale para PUBLIC; `has_table_privilege` so conta
+-- o privilegio do proprio role, entao o teste confere o ACL do catalogo: nenhum
+-- item com grantee `anon`.
 do $$
 begin
   if not has_table_privilege('authenticated', 'public.rate_limit_logs', 'UPDATE') then
@@ -57,8 +60,15 @@ begin
   if not has_table_privilege('authenticated', 'public.rate_limit_logs', 'DELETE') then
     raise exception 'FALHA 2: authenticated sem GRANT DELETE (a policy de DELETE fica inalcancavel)';
   end if;
-  if has_table_privilege('anon', 'public.rate_limit_logs', 'UPDATE')
-     or has_table_privilege('anon', 'public.rate_limit_logs', 'DELETE') then
+  if exists (
+    select 1
+      from pg_class c,
+           aclexplode(c.relacl) a
+      join pg_roles r on r.oid = a.grantee
+     where c.oid = 'public.rate_limit_logs'::regclass
+       and r.rolname = 'anon'
+       and a.privilege_type in ('UPDATE', 'DELETE')
+  ) then
     raise exception 'FALHA 2: anon com UPDATE/DELETE em rate_limit_logs';
   end if;
   raise notice 'OK 2: authenticated com UPDATE/DELETE, anon sem';

@@ -33,38 +33,26 @@ export function AgentQualityRanking() {
     try {
       const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
 
-      // Etapa 238: a conta era feita no navegador sobre ate 5.000 linhas (e o
-      // total de alertas era uma estimativa). Agora o banco faz o GROUP BY e
-      // devolve uma linha por agente; o total de alertas vem por contagem.
-      const { data: ranking, error: rErr } = await supabase.rpc('get_agent_quality_ranking', {
-        p_hours: 24,
-      });
-      if (rErr) throw rErr;
+      // Agregacao no banco: antes vinham ate 5.000 linhas de metricas e 5.000
+      // de alertas para calcular media no navegador (etapa 238).
+      const { data, error } = await supabase.rpc('agent_quality_ranking', { p_since: since });
+      if (error) throw error;
 
-      const { count: alertas, error: aErr } = await supabase
-        .from('voip_quality_alerts')
-        .select('id', { count: 'exact', head: true })
-        .gte('created_at', since);
-      if (aErr) throw aErr;
-
-      const linhas = (ranking ?? []) as Array<{
-        agent_name: string;
-        total_calls: number | string;
-        mos_avg: number | string | null;
-        sla_pct: number | string | null;
-      }>;
-      const totalAlerts = alertas ?? 0;
-      const alertsPerAgent = linhas.length > 0 ? Math.round(totalAlerts / linhas.length) : 0;
-
-      const out: AgentRow[] = linhas.map((l) => ({
-        agent_name: l.agent_name,
-        total_calls: Number(l.total_calls ?? 0),
-        mos_avg: Number(l.mos_avg ?? 0),
-        alerts_count: alertsPerAgent,
-        sla_pct: Number(l.sla_pct ?? 0),
-      }));
-
-      setRows(out);
+      setRows(
+        ((data ?? []) as Array<{
+          agent_name: string;
+          total_calls: number;
+          mos_avg: number | null;
+          sla_pct: number | null;
+          alerts_per_agent: number | null;
+        }>).map((r) => ({
+          agent_name: r.agent_name,
+          total_calls: Number(r.total_calls),
+          mos_avg: r.mos_avg === null ? 0 : Number(r.mos_avg),
+          alerts_count: Number(r.alerts_per_agent ?? 0),
+          sla_pct: r.sla_pct === null ? 0 : Number(r.sla_pct),
+        })),
+      );
     } catch (err) {
       log.error('Falha ao carregar ranking', err);
       toast.error('Falha ao carregar ranking de agentes');
