@@ -16,9 +16,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 11:36:00 | succeeded | 0.02 | 1 row |
-| 2026-12-06 11:35:00 | succeeded | 0.02 | 1 row |
-| 2026-12-06 11:34:00 | succeeded | 0.01 | 1 row |
+| 2026-12-06 20:12:00 | succeeded | 0.03 | 1 row |
+| 2026-12-06 20:11:00 | succeeded | 0.02 | 1 row |
+| 2026-12-06 20:10:00 | succeeded | 0.02 | 1 row |
 
 
 ## 14 · cleanup-lock-conflicts-weekly
@@ -50,27 +50,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 11:35:00 | succeeded | 0.03 | 0 rows |
-| 2026-12-06 11:30:00 | succeeded | 0.01 | 0 rows |
-| 2026-12-06 11:25:00 | succeeded | 0.03 | 0 rows |
+| 2026-12-06 20:10:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-06 20:05:00 | succeeded | 0.03 | 0 rows |
+| 2026-12-06 20:00:00 | succeeded | 0.01 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 11:30:00 | succeeded | 0.03 | 1 row |
-| 2026-12-06 11:15:00 | succeeded | 0.06 | 1 row |
-| 2026-12-06 11:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 20:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 19:45:00 | succeeded | 0.07 | 1 row |
+| 2026-12-06 19:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 11:05:00 | succeeded | 0.93 | 1 row |
-| 2026-12-06 10:05:00 | succeeded | 1.11 | 1 row |
-| 2026-12-06 09:05:00 | succeeded | 1.04 | 1 row |
+| 2026-12-06 20:05:00 | succeeded | 1.02 | 1 row |
+| 2026-12-06 19:05:00 | succeeded | 1.04 | 1 row |
+| 2026-12-06 18:05:00 | succeeded | 1.12 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
@@ -86,9 +86,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 11:35:00 | succeeded | 0.03 | 1 row |
-| 2026-12-06 11:30:00 | succeeded | 0.01 | 1 row |
-| 2026-12-06 11:25:00 | succeeded | 0.02 | 1 row |
+| 2026-12-06 20:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-06 20:05:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 20:00:00 | succeeded | 0.02 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
