@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { assertSafeOutboundUrl, SsrfBlockedError } from "../_shared/allowed-hosts.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
+import { tokenCronValido } from "../_shared/cron-db-token.ts";
 
 // Health check WSS/TCP simulado via fetch HEAD/HTTP. Para WSS, fazemos GET HTTP no host.
 async function checkTrunk(server: string, transport: string): Promise<{ reachable: boolean; latency_ms: number; error?: string }> {
@@ -36,7 +37,13 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
 
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
-    const isCron = authHeader.includes(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "___");
+    // Etapa 119: qualquer um com a service_role passaria como "cron". O job do
+    // pg_cron manda o segredo do Vault como bearer opaco e a conferencia passa a
+    // ser feita no banco, por public.token_cron_valido() -- o mesmo desenho do
+    // 083/151. A service_role continua aceita porque e o que roda hoje.
+    const bearer = authHeader.replace(/^Bearer\s+/i, "").trim();
+    const isServiceRole = bearer.length > 0 &&
+      bearer === (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "___");
 
      const supabaseUrl = Deno.env.get("SUPABASE_URL");
      const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -48,6 +55,8 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
      const supabase = createClient(supabaseUrl, supabaseKey, {
        auth: { persistSession: false, autoRefreshToken: false }
      });
+
+    const isCron = isServiceRole || await tokenCronValido(supabase, bearer, 'trunk_health_cron_token');
 
     // Se chamada manual, valida admin
     if (!isCron) {
