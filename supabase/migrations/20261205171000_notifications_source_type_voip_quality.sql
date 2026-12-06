@@ -6,10 +6,10 @@
 -- caia em "violates check constraint "notifications_source_type_check"" e
 -- nenhuma notificacao era entregue; o INSERT inteiro do alerta era desfeito.
 -- Medido: notifications nao tem uma linha sequer com esse source_type, e a
--- suíte (etapa_238_agregacoes_admin_rls_test) reprovava ao inserir um alerta.
+-- suite (etapa_238_agregacoes_admin_rls_test) reprovava ao inserir um alerta.
 --
 -- Mantem a lista da etapa 232 (ja com as origens de seguranca da etapa 238) e
--- apenas acrescenta o valor que o bridge usa.
+-- apenas acrescenta o valor que o bridge usa, alem dos que a aplicacao grava.
 DO $mig$
 DECLARE
   v_validos text[] := ARRAY[
@@ -22,6 +22,7 @@ DECLARE
     'geral', 'login_suspeito', 'promo', 'antiga',
     'voip_quality_alerts'
   ];
+  v_lista text;
 BEGIN
   IF to_regclass('public.notifications') IS NULL THEN
     RAISE EXCEPTION 'public.notifications nao existe: rode as migrations base antes';
@@ -36,10 +37,21 @@ BEGIN
       USING HINT = 'select distinct source_type from public.notifications where source_type <> all(v_validos)';
   END IF;
 
-  EXECUTE 'ALTER TABLE public.notifications DROP CONSTRAINT IF EXISTS notifications_source_type_check';
+  v_lista := (SELECT string_agg(quote_literal(v), ', ' ORDER BY v COLLATE "C")
+                FROM unnest(v_validos) AS v);
+
+  -- A regra fica numa funcao IMMUTABLE (schema helpers) e o CHECK so a chama.
+  -- O Supabase reescreve o predicado enrolado, e comparar contra isso ficava
+  -- ilegivel; assim a lista tem um lugar so e a mensagem de erro e explicita.
+  EXECUTE 'CREATE SCHEMA IF NOT EXISTS helpers';
+  EXECUTE 'GRANT USAGE ON SCHEMA helpers TO anon, authenticated, service_role';
   EXECUTE format(
-    'ALTER TABLE public.notifications ADD CONSTRAINT notifications_source_type_check CHECK (source_type = ANY (ARRAY[%s]::text[]))',
-    (SELECT string_agg(quote_literal(v), ', ' ORDER BY v COLLATE "C") FROM unnest(v_validos) AS v)
-  );
+    'CREATE OR REPLACE FUNCTION helpers.notification_source_type_valido(valor text) '
+    'RETURNS boolean LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $q$ '
+    'SELECT valor IS NULL OR valor = ANY (ARRAY[%s]::text[]) $q$', v_lista);
+
+  EXECUTE 'ALTER TABLE public.notifications DROP CONSTRAINT IF EXISTS notifications_source_type_check';
+  EXECUTE 'ALTER TABLE public.notifications ADD CONSTRAINT notifications_source_type_check '
+       || 'CHECK (helpers.notification_source_type_valido(source_type))';
 END
 $mig$;
