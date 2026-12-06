@@ -45,7 +45,10 @@ SELECT cron.schedule(
   '*/5 * * * *',
   $job$
   SELECT net.http_post(
-    -- Edge pela funcao, nunca por host literal: a etapa 040 (20261126100000)
+    -- O host vem de `public.edge_function_url()`, que le o segredo
+-- `edge_functions_base_url` do Vault -- o mesmo caminho dos outros 7 jobs.
+-- Host literal reprova `supabase/tests/cron_credentials_rls_test.sql` FALHA 1.
+-- Edge pela funcao, nunca por host literal: a etapa 040 (20261126100000)
     -- reagenda os jobs existentes, mas este job nasce DEPOIS dela e voltava a
     -- gravar a URL de producao no comando (sondagem `cron_credentials_rls_test`).
     url := public.edge_function_url('check-queue-metrics'),

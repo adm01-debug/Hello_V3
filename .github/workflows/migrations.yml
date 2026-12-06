@@ -180,7 +180,6 @@ jobs:
           # Ler so uma delas faz migration aplicada parecer pendente (ou o contrario).
           nativa=$(psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 -c "select to_regclass('supabase_migrations.schema_migrations') is not null")
           : > /tmp/aplicadas.txt
-          : > /tmp/aplicadas_slugs.txt
           : > /tmp/versoes_sem_nome.txt
           if [ "$nativa" = "t" ]; then
             psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 -c "select coalesce(name, '') from supabase_migrations.schema_migrations" | grep -v '^$' > /tmp/aplicadas.txt
@@ -188,12 +187,22 @@ jobs:
           else
             echo "::warning::supabase_migrations.schema_migrations inacessivel; comparando apenas public.schema_migrations"
           fi
-          psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 -c "select name from public.schema_migrations" | grep -v '^$' >> /tmp/aplicadas.txt
+          # `|| true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pipefail`,
+          # derrubava o job antes de montar a fila.
+          psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 -c "select name from public.schema_migrations" | grep -v '^$' >> /tmp/aplicadas.txt || true
           # Nome gravado varia: com prefixo de versao, sem prefixo, ou com .sql no fim.
           # Normaliza para comparar com o nome do arquivo sem extensao.
+          # Versao OU nome/slug com registro contam como aplicado. O slug so vale
+          # como prova quando vem COM a versao: dois arquivos diferentes com o
+          # mesmo slug (20261205120000_x.sql e 20261205130000_x.sql) ficariam
+          # ambos "aplicados" e o segundo nunca rodaria — foi o que aconteceu com
+          # a etapa 241 em 2026-12-05. Por isso o slug so e usado quando o indice
+          # e EXATO (chaveado por versao).
+          psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 -c "select version from public.schema_migrations" | grep -v '^$' > /tmp/aplicadas_versao_public.txt || true
+          cut -d_ -f1 /tmp/aplicadas.txt | grep -E '^[0-9]{14}$' >> /tmp/aplicadas_versao_public.txt || true
+          sort -u /tmp/aplicadas_versao_public.txt > /tmp/aplicadas_versoes.txt
           sed -E 's/\.sql$//' /tmp/aplicadas.txt | sort -u > /tmp/aplicadas_norm.txt
           mv /tmp/aplicadas_norm.txt /tmp/aplicadas.txt
-          sed -E 's/^[0-9]{14}_//' /tmp/aplicadas.txt | sort -u > /tmp/aplicadas_slugs.txt
           find supabase/migrations -maxdepth 1 -type f -name '*.sql' -printf '%f\n' | grep -E '^[0-9]{14}_[A-Za-z0-9_-]+\.sql$' | sort > /tmp/arquivos.txt
           sed -E 's/\.sql$//' /tmp/arquivos.txt > /tmp/nomes.txt
           sed -E 's/^([0-9]{14})_.*/\1/' /tmp/arquivos.txt | sort > /tmp/versoes_brutas.txt
@@ -205,7 +214,7 @@ jobs:
             faltando=""
             for a in $arquivos_dup; do
               aplicar_nome="${a%%.sql}"
-              if ! grep -qx "$aplicar_nome" /tmp/aplicadas.txt && ! grep -qx "${aplicar_nome#*_}" /tmp/aplicadas_slugs.txt; then
+              if ! grep -qx "$aplicar_nome" /tmp/aplicadas.txt && ! grep -qx "${aplicar_nome%%_*}" /tmp/aplicadas_versoes.txt; then
                 faltando="$faltando $a"
               fi
             done
@@ -224,7 +233,7 @@ jobs:
           : > /tmp/pendentes.txt
           while read -r nome; do
             grep -qx "$nome" /tmp/aplicadas.txt && continue
-            grep -qx "${nome#*_}" /tmp/aplicadas_slugs.txt && continue
+            grep -qx "${nome%%_*}" /tmp/aplicadas_versoes.txt && continue
             grep -qx "${nome%%_*}" /tmp/versoes_sem_nome.txt && continue
             echo "$nome" >> /tmp/pendentes.txt
           done < /tmp/nomes.txt
@@ -254,8 +263,16 @@ jobs:
             psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 --single-transaction -q \
               -f /tmp/fila.sql
             checksum=$(sha256sum "supabase/migrations/${arquivo}" | cut -d' ' -f1)
-            psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 \
-              -c "select public.apply_migration('${v}', '${arquivo}', '${checksum}')"
+            # apply_migration devolve FALSE sem gravar quando a VERSAO ja esta no
+            # historico (por outro nome). Antes isso saia como "aplicada" e o arquivo
+            # voltava a aparecer como pendente na execucao seguinte, em laco.
+            registrado=$(psql "$SUPABASE_DB_URL" -tA -v ON_ERROR_STOP=1 \
+              -c "select public.apply_migration('${v}', '${arquivo}', '${checksum}')")
+            if [ "$registrado" != "t" ]; then
+              psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 \
+                -c "insert into public.schema_migrations (version, name, checksum, execution_time_ms) values ('${v}', '${arquivo}', '${checksum}', 0) on conflict (version) do nothing"
+              echo "::warning::${arquivo}: versao ${v} ja ocupada por outro nome no historico; registro do arquivo feito direto na tabela"
+            fi
             echo "aplicada: ${arquivo}"
             echo "::endgroup::"
           done
@@ -275,7 +292,14 @@ jobs:
             echo "::group::${t}"
             # etapa224.dsn: sondas de concorrencia (etapa 224) abrem conexoes
             # proprias via dblink; o DSN vem da sessao, nunca do arquivo.
+            # etapa224.superuser/superdsn: a sonda de concorrencia abre conexoes
+            # proprias via dblink e o dblink do projeto recusa alvo que nao pede
+            # senha. Em producao a URL ja autentica; no harness local o teste cai
+            # no socket com o superusuario da imagem. Sem a GUC ele segue usando
+            # so a conninfo (comportamento anterior).
             psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -v conninfo="$SUPABASE_DB_URL" \
+              -c "select set_config('etapa224.superuser', coalesce('${ETAPA224_SUPERUSER:-}',''), false),
+                         set_config('etapa224.superdsn', coalesce('${ETAPA224_SUPERDSN:-}',''), false);" \
               -f "$t"
             echo "::endgroup::"
           done
