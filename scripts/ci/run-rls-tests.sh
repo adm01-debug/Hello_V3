@@ -51,6 +51,13 @@ if [[ -n "${DATABASE_URL:-}" ]]; then
   fi
 fi
 
+# Sonda de concorrencia (etapa 224): o dblink recusa conexao quando o pg_hba
+# autentica por socket sem senha (imagem supabase/postgres usa peer + supabase_map
+# no `local`). O superusuario da imagem passa pelo socket e e quem enxerga a fila;
+# credencial vem do ambiente, nunca do arquivo.
+RLS_SUPERUSUARIO="${RLS_SUPERUSUARIO:-supabase_admin}"
+RLS_SUPERDSN="${RLS_SUPERDSN:-$PGPASSWORD}"
+
 : > "$RELATORIO"
 registrar() { echo "$*" | tee -a "$RELATORIO"; }
 
@@ -108,7 +115,10 @@ for t in "${testes[@]}"; do
   # falha reprovava as sondas informativas (probe_083, probe_132).
   # `extensions` fora do search_path reproduziria producao, mas aqui as
   # extensoes do Postgres puro (dblink, pgcrypto) vivem nele.
-  if PGOPTIONS="-c search_path=extensions,public" psql -w "$DATABASE_URL" -v ON_ERROR_STOP=1 -v conninfo="$DATABASE_URL" -f "$t" >/dev/null 2>"/tmp/rls-teste.$$"; then
+  # -c etapa224.*: a sonda 224 monta o DSN das conexoes paralelas a partir de
+  # GUCs (host/porta/usuario/senha do harness). Sem elas o fallback nao roda e o
+  # teste falha com "password is required" em qualquer pg_hba que nao peca senha.
+  if PGOPTIONS="-c search_path=extensions,public -c etapa224.nouser=$PGUSER -c etapa224.senha=$PGPASSWORD -c etapa224.nohost=127.0.0.1 -c etapa224.noporta=$PGPORT -c etapa224.superuser=$RLS_SUPERUSUARIO -c etapa224.superdsn=$RLS_SUPERDSN" psql -w "$DATABASE_URL" -v ON_ERROR_STOP=1 -v conninfo="$DATABASE_URL" -f "$t" >/dev/null 2>"/tmp/rls-teste.$$"; then
     ok=$((ok+1))
     registrar "PASSOU $(basename "$t")"
   else
