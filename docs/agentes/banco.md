@@ -520,3 +520,24 @@ fornece (extensões, roles, schemas, auth, storage, vault, realtime, cron,
 pg_net). Shim que falha imprime `AVISO bootstrap/<nome>` — não engole erro.
 O seed de `vault.secrets` insere por `WHERE NOT EXISTS` porque a tabela da
 extensão não tem unique em `name`.
+
+## Tabelas sem consumidor — medido em 2026-12-05 (etapa 149, A-124)
+
+A pergunta era "quais tabelas foram criadas antes do consumidor?". Medição: contagem
+por REST com a chave de serviço (`Prefer: count=exact`) e busca de referência em
+`src/`, `supabase/functions/` e `scripts/`.
+
+| tabela | linhas | referência no código | decisão |
+| --- | --- | --- | --- |
+| `password_reset_tokens` | 0 | **nenhuma** | estrutura paralela morta: o fluxo vivo é `password_reset_requests` (`request-password-reset`, `approve-password-reset`, `PasswordResetApproval.tsx`). Candidata a remoção |
+| `email_verification_tokens` | 0 | **nenhuma** | a verificação de e-mail é toda do Supabase Auth (GoTrue); a tabela nunca é lida nem escrita. Candidata a remoção |
+| `account_journey_history` | 0 | `src/hooks/useAccountJourney.ts:73` (select) e `:120` (insert) | **não é órfã** — tem consumidor, só está vazia. Mantém |
+| `customer_journey_stages` | 0 | `useAccountJourney.ts:54` + seed da migration | mantém |
+| `queue_skill_requirements` | 0 | só `types.ts:5444` | sem consumidor hoje; a tela `/skills` usa `skills`/`agent_skills`. Candidata a remoção |
+| `entity_versions` | 0 | só `types.ts:3775` | **fora do escopo**: está no meio da contradição da etapa 132. Não mexer |
+
+O que o produto perderia se as três candidatas saíssem: nada em comportamento —
+nenhuma tela, edge function ou script as lê, e as duas primeiras são um fluxo de
+recuperação de senha que nunca foi ligado (o produto usa `password_reset_requests`).
+
+Decisão do dono registrada em: `docs/qa/05-PROGRESSO.md`, item 149.
