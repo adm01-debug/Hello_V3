@@ -192,38 +192,43 @@ declare
   v_corte timestamptz := current_setting('teste.corte')::timestamptz;
   v_total bigint;
 begin
+  -- Etapa 238: os origens abaixo usavam 'geral', 'antiga' e 'promo', que nunca
+  -- existiram no CHECK real (produção, medido em 2026-12-06) — o job `aplicar`
+  -- parava aqui. A regra vigente vive em helpers.notification_source_type_valido
+  -- (etapa 232 + 'voip_quality_alerts'): 22 valores. O teste usa valores dessa
+  -- lista, então roda igual em banco virgem e em produção.
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  select current_setting('teste.admin', true)::uuid, 'Alerta ' || g, 'teste', 'security', 'geral',
+  select current_setting('teste.admin', true)::uuid, 'Alerta ' || g, 'teste', 'security', 'authentication',
          now() - interval '1 day'
     from generate_series(1, 3) g;
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
   values (current_setting('teste.admin', true)::uuid, 'Alerta x', 'teste', 'security',
-          'login_suspeito', now() - interval '1 day'),
+          'webhook', now() - interval '1 day'),
          (current_setting('teste.admin', true)::uuid, 'Alerta n', 'teste', 'security',
           null, now() - interval '1 day'),
          (current_setting('teste.admin', true)::uuid, 'Alerta v', 'teste', 'security',
-          'antiga', now() - interval '10 days'),
+          'suspicious_index_drop_activity', now() - interval '10 days'),
          (current_setting('teste.admin', true)::uuid, 'Alerta o', 'teste', 'marketing',
-          'promo', now() - interval '1 day');
+          'integration', now() - interval '1 day');
 
   if not exists (
     select 1 from public.security_alert_sources(v_corte)
-     where source_type = 'geral' and total = 3
+     where source_type = 'authentication' and total = 3
   ) then
-    raise exception 'origem geral deveria ter total 3';
+    raise exception 'origem authentication deveria ter total 3';
   end if;
   if not exists (
     select 1 from public.security_alert_sources(v_corte)
-     where source_type = 'login_suspeito' and total = 1
+     where source_type = 'webhook' and total = 1
   ) then
-    raise exception 'origem login_suspeito deveria ter total 1';
+    raise exception 'origem webhook deveria ter total 1';
   end if;
   select count(*) into v_total from public.security_alert_sources(v_corte)
-   where source_type is null or source_type in ('antiga', 'promo');
+   where source_type is null or source_type in ('suspicious_index_drop_activity', 'integration');
   if v_total > 0 then
     raise exception 'origens nulo/fora da janela/categoria errada vazaram (%)', v_total;
   end if;
-  if (select count(*) from public.security_alert_sources(v_corte) where source_type = 'geral') <> 1 then
+  if (select count(*) from public.security_alert_sources(v_corte) where source_type = 'authentication') <> 1 then
     raise exception 'origens duplicadas: deveria agrupar';
   end if;
   raise notice '4/5 ok: origens agrupadas, nulo e fora da janela ignorados';

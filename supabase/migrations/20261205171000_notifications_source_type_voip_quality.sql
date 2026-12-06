@@ -8,8 +8,13 @@
 -- Medido: notifications nao tem uma linha sequer com esse source_type, e a
 -- suite (etapa_238_agregacoes_admin_rls_test) reprovava ao inserir um alerta.
 --
--- Mantem a lista da etapa 232 (ja com as origens de seguranca da etapa 238) e
--- apenas acrescenta o valor que o bridge usa, alem dos que a aplicacao grava.
+-- Mantem a lista da etapa 232 e apenas acrescenta o valor que o bridge usa.
+--
+-- Medido em producao (2026-12-06): `geral`, `login_suspeito`, `promo` e `antiga`
+-- NAO estao no CHECK real -- o banco recusa os quatro com 23514. Eles existiam
+-- so no teste da etapa 238, que os insere; o teste passou a usar valores que o
+-- banco aceita, porque recriar o CHECK com eles aqui faria o banco virgem aceitar
+-- o que producao recusa.
 DO $mig$
 DECLARE
   v_validos text[] := ARRAY[
@@ -19,7 +24,6 @@ DECLARE
     'cadence', 'cron_health', 'idle_index_hotspot', 'optimistic_lock_hotspot',
     'queue_health', 'table_bloat_hotspot', 'suspicious_index_drop_activity',
     'voip_trunk_offline', 'webhook_failure_spike',
-    'geral', 'login_suspeito', 'promo', 'antiga',
     'voip_quality_alerts'
   ];
   v_lista text;
