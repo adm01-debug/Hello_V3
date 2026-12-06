@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 315,
+ "migrations": 334,
  "seeds": [],
  "avisos": [
-  "35 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "39 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -80,6 +80,7 @@
   "cleanup_old_logs",
   "contact_insights_metrics",
   "cron_health_rows",
+  "descartar_indice",
   "dialer_queue_espelha_campanha",
   "dnc_track_removal",
   "edge_function_url",
@@ -115,6 +116,7 @@
   "handle_new_user",
   "has_permission",
   "has_role",
+  "helpers",
   "increment_weekly_stats",
   "is_active_agent",
   "is_admin",
@@ -139,6 +141,8 @@
   "prevent_active_call_deletion",
   "prevent_role_escalation",
   "process_audit_log",
+  "purgar_cron_job_run_details",
+  "purgar_logs_por_classe",
   "purge_webhook_inbox",
   "queue_health_rows",
   "recalc_deal_health",
@@ -146,6 +150,7 @@
   "record_failed_login",
   "record_successful_login",
   "record_trunk_usage",
+  "registrar_indices_sem_uso",
   "reorder_dialer_favorites",
   "reset_public_index_stats",
   "retencao_apagar_lote",
@@ -940,13 +945,13 @@
   {
    "nome": "cleanup-lock-conflicts-weekly",
    "agenda": "0 3 * * 0",
-   "migration": "20261122220000_lock_conflicts_retention_cron.sql",
+   "migration": "20261205160000_jobs_sem_host_literal_restantes.sql",
    "chama_edge": "cleanup-lock-conflicts"
   },
   {
    "nome": "cleanup-recordings-daily",
    "agenda": "45 3 * * *",
-   "migration": "20261125220000_recordings_retention_cron.sql",
+   "migration": "20261205160000_jobs_sem_host_literal_restantes.sql",
    "chama_edge": "cleanup-recordings"
   },
   {
@@ -967,7 +972,7 @@
   {
    "nome": "data-lake-flush-daily",
    "agenda": "0 3 * * *",
-   "migration": "20261122180000_data_lake_flush_cron_token.sql",
+   "migration": "20261205150000_jobs_sem_host_literal.sql",
    "chama_edge": "data-lake-flush"
   },
   {
@@ -978,13 +983,18 @@
   {
    "nome": "dialer-pacing-tick",
    "agenda": "* * * * *",
-   "migration": "20261122140000_dialer_pacing_cron.sql",
+   "migration": "20261205160000_jobs_sem_host_literal_restantes.sql",
    "chama_edge": "dialer-pacing-tick"
+  },
+  {
+   "nome": "enforce-sla",
+   "agenda": "*/10 * * * *",
+   "migration": "20261205001000_enforce_sla_cron.sql"
   },
   {
    "nome": "generate-coaching-tracks-daily",
    "agenda": "15 3 * * *",
-   "migration": "20261122120000_coaching_auto_tracks_cron.sql",
+   "migration": "20261205160000_jobs_sem_host_literal_restantes.sql",
    "chama_edge": "generate-coaching-track"
   },
   {
@@ -1000,12 +1010,22 @@
   {
    "nome": "queue-metrics-check",
    "agenda": "*/5 * * * *",
-   "migration": "20261129150000_queue_metrics_cron.sql"
+   "migration": "20261205140000_queue_metrics_cron_sem_host_literal.sql"
+  },
+  {
+   "nome": "retencao_logs_diaria",
+   "agenda": "20 4 * * *",
+   "migration": "20261205005000_retencao_logs_por_classe.sql"
   },
   {
    "nome": "retencao-logs-diaria",
    "agenda": "5 4 * * *",
    "migration": "20261204240000_retencao_logs_em_lotes.sql"
+  },
+  {
+   "nome": "voip-trunks-healthcheck",
+   "agenda": "*/5 * * * *",
+   "migration": "20261205002000_trunk_health_cron.sql"
   },
   {
    "nome": "weekly-bloat-monitor",
@@ -5865,11 +5885,6 @@
     {
      "nome": "idx_call_sessions_contact_id",
      "colunas": "contact_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_call_sessions_created_at",
-     "colunas": "created_at DESC",
      "unico": false
     },
     {
@@ -11860,6 +11875,11 @@
     {
      "nome": "idx_hold_events_call_session_id",
      "colunas": "call_session_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_hold_events_em_espera",
+     "colunas": "started_at",
      "unico": false
     },
     {
@@ -22207,6 +22227,11 @@
   },
   {
    "nome": "get_queue_stats",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_sla_compliance",
    "definida": true,
    "usada_em": 1
   },

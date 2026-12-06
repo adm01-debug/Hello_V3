@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d4ba996e9` · branch `main` · 2026-12-06 02:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7a860a294` · branch `main` · 2026-12-06 04:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -157,6 +157,7 @@
 | `sla_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `success_plan_milestones` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `success_plans` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `supabase_migrations.schema_migrations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `survey_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `system_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -274,6 +275,7 @@
 | `RING_STRATEGIES` (TS) | 'ringall', 'sequential', 'roundrobin', 'random' |  | `src/lib/ring-group.ts` |
 | `NO_ANSWER_ACTIONS` (TS) | 'voicemail', 'forward_extension', 'forward_queue', 'hangup', |  | `src/lib/ring-group.ts` |
 | `SafeNumberRejectionReason` (TS) | null_or_undefined \| empty_string \| not_a_number \| not_finite \| clamped_min \| clamped_max |  | `src/lib/safe-number.ts` |
+| `SCORECARD_STATUSES` (TS) | 'draft', 'submitted', 'approved' |  | `src/lib/scorecardTransitions.ts` |
 | `WebhookField` (TS) | url \| secret \| maxAttempts \| baseDelayMs \| maxDelayMs |  | `src/lib/security-alerts-webhook-validation.ts` |
 | `TTS_RATE_STEPS` (TS) | 0.75, 1, 1.25, 1.5 |  | `src/lib/voice-preferences.ts` |
 | `SortMode` (TS) | volume \| trend \| ratio |  | `src/lib/webhook-health-utils.ts` |
@@ -331,12 +333,11 @@
 | status | valor `no_matches` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRedactionLog.ts` |
 | status | valor `in_negotiation` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRenewals.ts` |
 | status | valor `won` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRenewals.ts` |
+| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/conversations/transitions.ts`<br>`compara:src/lib/scorecardTransitions.ts` |
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/bitrix/retry.ts`<br>`compara:src/lib/security-alerts-webhook-history.ts`<br>`compara:supabase/functions/_shared/resilience.ts` |
 | status | valor `implemented` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SecurityReport.tsx`<br>`escreve:src/lib/security-report-data.ts` |
-| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/conversations/transitions.ts` |
 | status | valor `disponivel` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
 | status | valor `beta` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
-| status | valor `submitted` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Scorecards.tsx` |
 | status | valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyEmail.tsx` |
 | status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VirtualFax.tsx` |
 | status | valor `created` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/auto-scorecard/index.ts` |
@@ -471,7 +472,7 @@
 - `webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 175/182 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 176/183 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

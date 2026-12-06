@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d4ba996e9b7e2a4fb016034f98fb467bd5dd24f",
+  "commit": "f7a860a294dd1a54e12872a942c365b43b87c960",
   "branch": "main",
-  "data_commit": "2026-12-05T20:33:31-03:00",
+  "data_commit": "2026-12-06T01:36:34-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f7a860a",
+    "data": "2026-12-06",
+    "assunto": "chore: resgate da etapa 125 e fechamento do CI de banco (#632)"
+   },
    {
     "sha": "4d4ba99",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "f8a48de",
     "data": "2026-12-04",
     "assunto": "chore(progresso): etapas 024, 025 e 026 entregues (#560)"
-   },
-   {
-    "sha": "b083ba8",
-    "data": "2026-12-04",
-    "assunto": "fix(banco): migrations aplicáveis e reaplicáveis do zero (289/289) (#557)"
    }
   ],
-  "arquivos_mudados_7d": 496,
+  "arquivos_mudados_7d": 471,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 198
+    "mudancas": 197
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 198
+    "mudancas": 197
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -207,27 +207,27 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 13
    },
    {
+    "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
+    "arquivo": "docs/edge-functions/README.md",
     "mudancas": 11
    },
    {
     "arquivo": "package.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 10
    },
    {
     "arquivo": "bun.lock",
@@ -262,11 +262,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 7
+   },
+   {
     "arquivo": "deno.lock",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/Contacts.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -282,19 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 6
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 6
    },
    {
     "arquivo": "scripts/audit-edge-functions.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1972,
-  "arquivos_codigo": 1414,
-  "linhas_codigo": 188121,
+  "arquivos_total": 1997,
+  "arquivos_codigo": 1416,
+  "linhas_codigo": 188291,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 203,
   "edge_functions": 100,
   "tabelas": 174,
-  "migrations": 315,
-  "cron_jobs": 18,
-  "testes": 507,
+  "migrations": 334,
+  "cron_jobs": 21,
+  "testes": 512,
   "workflows": 7,
   "scripts": 40,
   "docs_md": 135
@@ -412,15 +412,15 @@
   },
   "src/hooks": {
    "arquivos": 361,
-   "linhas": 46426
+   "linhas": 46483
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8490
   },
   "src/lib": {
-   "arquivos": 175,
-   "linhas": 20834
+   "arquivos": 177,
+   "linhas": 20926
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 239,
-   "linhas": 26256
+   "linhas": 26277
   },
   "tailwind.config.ts": {
    "arquivos": 1,

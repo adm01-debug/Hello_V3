@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d4ba996e9` · branch `main` · 2026-12-06 02:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7a860a294` · branch `main` · 2026-12-06 04:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -334,12 +334,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `entity_versions` | `changed_by` | FK → users.id |
 | `entity_versions` | `changed_at` | default NOW() |
 | `entity_versions` | `(tabela)` | CONSTRAINT unique_entity_version UNIQUE (entity_type, entity_id, version_number) |
-| `schema_migrations` | `version` | PK |
 | `schema_migrations` | `name` | obrigatório |
-| `schema_migrations` | `applied_at` | default CURRENT_TIMESTAMP |
-| `schema_migrations` | `applied_by` | default CURRENT_USER |
-| `schema_migrations` | `success` | default TRUE |
-| `schema_migrations` | `(tabela)` | checksum VARCHAR(64) |
 | `migration_rollbacks` | `id` | PK |
 | `migration_rollbacks` | `version` | obrigatório |
 | `migration_rollbacks` | `rolled_back_at` | default CURRENT_TIMESTAMP |
@@ -413,7 +408,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `contact_interactions` | `interaction_type` | default 'call' |
 | `contact_interactions` | `metadata` | default '{}'::jsonb |
 | `contact_interactions` | `created_at` | default now() |
-| `contact_interactions` | `(tabela)` | constraint contact_interactions_interaction_type_check check (interaction_type = any (array['call','email','meeting','whatsapp','note','task','survey','visit'])) |
+| `contact_interactions` | `(tabela)` | constraint contact_interactions_interaction_type_check CHECK (interaction_type IN ('call','chat','email','note')) |
 | `contact_alerts` | `id` | PK; default gen_random_uuid() |
 | `contact_alerts` | `contact_id` | obrigatório; FK → contacts.id ON DELETE CASCADE |
 | `contact_alerts` | `alert_type` | obrigatório |
@@ -504,6 +499,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `badges` | `requirement_type` | obrigatório |
 | `badges` | `requirement_value` | obrigatório |
 | `badges` | `created_at` | default now() |
+| `badges` | `(tabela)` | constraint badges_requirement_type_check CHECK (requirement_type IN ('total_calls','avg_satisfaction','daily_calls','weekly_duration','weekly_rank')) |
 | `agent_badges` | `id` | PK; default gen_random_uuid() |
 | `agent_badges` | `agent_id` | obrigatório; FK → agents.id ON DELETE CASCADE |
 | `agent_badges` | `badge_id` | obrigatório; FK → badges.id ON DELETE CASCADE |
@@ -567,6 +563,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `dashboard_goals` | `notify_on_critical` | default true |
 | `dashboard_goals` | `created_at` | default now() |
 | `dashboard_goals` | `updated_at` | default now() |
+| `dashboard_goals` | `(tabela)` | constraint dashboard_goals_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time')) |
 | `goal_violations` | `id` | PK; default gen_random_uuid() |
 | `goal_violations` | `goal_id` | obrigatório; FK → dashboard_goals.id ON DELETE CASCADE |
 | `goal_violations` | `goal_name` | obrigatório |
@@ -575,6 +572,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `goal_violations` | `actual_value` | obrigatório |
 | `goal_violations` | `threshold_type` | default 'warning' |
 | `goal_violations` | `created_at` | default now() |
+| `goal_violations` | `(tabela)` | constraint goal_violations_threshold_type_check CHECK (threshold_type IN ('warning','critical')) |
+| `goal_violations` | `(tabela)` | constraint goal_violations_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time')) |
 | `audit_logs` | `id` | PK; default gen_random_uuid() |
 | `audit_logs` | `resource_type` | obrigatório |
 | `audit_logs` | `created_at` | default now() |
@@ -617,7 +616,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `id` | PK; default gen_random_uuid() |
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
-| … +1088 linhas — lista completa em `context.json` | | |
+| `permissions` | `action` | obrigatório |
+| … +1095 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -805,6 +805,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `retencao_apagar_lote` | retencao_apagar_lote: prazo invalido % | `supabase/migrations/20261204240000_retencao_logs_em_lotes.sql` |
 | `ldap_bind_password_upsert` | ldap_bind_password_upsert: senha vazia | `supabase/migrations/20261204300000_ldap_bind_secret_vault.sql` |
 | `voip_trunks_sem_senha_legada` | etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault) | `supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql` |
+| `descartar_indice` | indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
+| `descartar_indice` | indice % nao existe | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -948,7 +950,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sent` | compara | `src/pages/VirtualFax.tsx` |
 | `status` | `skipped` | escreve | `src/hooks/predictive-dialer/api.ts`<br>`supabase/functions/auto-scorecard/index.ts` |
 | `status` | `soon` | compara, escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
-| `status` | `string` | compara | `src/lib/conversations/transitions.ts` |
+| `status` | `string` | compara | `src/lib/conversations/transitions.ts`<br>`src/lib/scorecardTransitions.ts` |
 | `status` | `submitted` | compara | `src/pages/Scorecards.tsx` |
 | `status` | `success` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/admin/ldap/types.ts`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VerifyEmail.tsx`<br>… +2 |
 | `status` | `system` | escreve | `supabase/functions/check-goals/index.ts` |
@@ -1159,6 +1161,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | RING_STRATEGIES | 'ringall', 'sequential', 'roundrobin', 'random' | `src/lib/ring-group.ts` |
 | NO_ANSWER_ACTIONS | 'voicemail', 'forward_extension', 'forward_queue', 'hangup', | `src/lib/ring-group.ts` |
 | SafeNumberRejectionReason | null_or_undefined \| empty_string \| not_a_number \| not_finite \| clamped_min \| clamped_max | `src/lib/safe-number.ts` |
+| SCORECARD_STATUSES | 'draft', 'submitted', 'approved' | `src/lib/scorecardTransitions.ts` |
 | WebhookField | url \| secret \| maxAttempts \| baseDelayMs \| maxDelayMs | `src/lib/security-alerts-webhook-validation.ts` |
 | TTS_RATE_STEPS | 0.75, 1, 1.25, 1.5 | `src/lib/voice-preferences.ts` |
 | SortMode | volume \| trend \| ratio | `src/lib/webhook-health-utils.ts` |
@@ -1697,6 +1700,10 @@ _nenhum item encontrado_
   ```
   if (input === null || input === undefined || input === "") return null; const d = input instanceof Date ? input : new Date(input); return Number.isNaN(d.getTime()) ? null : d;
   ```
+- **canTransitionScorecard(from: unknown, to: unknown,)** — `src/lib/scorecardTransitions.ts`
+  ```
+  if (!ehStatusScorecardValido(to)) { return { ok: false, motivo: `Status invalido: ${String(to)}`, exigeSupervisor: false }; } if (!ehStatusScorecardValido(from)) { return { ok: false, motivo: `Status atual desconhecido: ${String(from)}`, exigeSupervisor: false }; } if (from === to) return { ok: true, exigeSupervisor: false }; if (!TRANSICOES[from].includes(to)) { return { ok: false, motivo: `Nao e possivel ir de "${from}" para "${to}"`, exigeSupervisor: false, }; } const exigeSupervisor = !(from …
+  ```
 - **validateUrl(raw: string, out: WebhookValidationResult)** — `src/lib/security-alerts-webhook-validation.ts`
   ```
   const trimmed = raw.trim(); out.normalizedUrl = trimmed; if (!trimmed) return; // vazio = remover; validado por quem chama Save/Test if (trimmed.length > WEBHOOK_URL_MAX_LENGTH) { out.errors.url = `URL muito longa (máx ${WEBHOOK_URL_MAX_LENGTH} caracteres).`; return; } if (/\s/.test(trimmed)) { out.errors.url = "URL não pode conter espaços."; return; } let parsed: URL; try { parsed = new URL(trimmed); } catch { out.errors.url = "URL inválida — use http(s)://host/caminho."; return; } if (parsed.p …
@@ -1952,6 +1959,8 @@ _nenhum item encontrado_
 | `GOAL_NOTIFY_COOLDOWN_MS` | `15` | `src/hooks/useQueueMetrics.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useRecordings.ts` |
 | `REDACTION_LOG_LIMIT` | `50` | `src/hooks/useRedactionLog.ts` |
+| `SLA_COMPLIANCE_BREACHES_LIMIT` | `50` | `src/hooks/useSLA.ts` |
+| `SLA_VIOLATION_STATS_SAMPLE` | `2000` | `src/hooks/useSLA.ts` |
 | `SLA_VIOLATIONS_PAGE_SIZE` | `20` | `src/hooks/useSLA.ts` |
 | `ALL_SOURCES` | `"__all__"` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useSecurityAlertNotifications.ts` |
@@ -2152,8 +2161,8 @@ _nenhum item encontrado_
 | `setTimeout(() => notification.close(), 10000);` | `src/hooks/useRealtimeHoldAlerts.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useRingGroups.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useRingGroups.ts` |
-| `const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useSLA.ts` |
 | `const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useSLA.ts` |
+| `const since = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useSLA.ts` |
 | `const nextHour = new Date(Date.now() + 60 * 60 * 1000).toISOString();` | `src/hooks/useScheduledCallbacks.ts` |
 | `() => new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `const start = subDays(today, 29);` | `src/hooks/useSecurityAlertNotifications.ts` |
@@ -2242,6 +2251,12 @@ _nenhum item encontrado_
 | `WHERE d.start_time > now() - interval '14 days'` | `supabase/migrations/20261126170000_cron_watchdog.sql` |
 | `WHERE d.start_time > now() - interval '24 hours'` | `supabase/migrations/20261126170000_cron_watchdog.sql` |
 | `AND created_at > now() - interval '6 hours'` | `supabase/migrations/20261129220000_queue_health_watchdog.sql` |
+| `AND started_at > now() - interval '1 hour';` | `supabase/migrations/20261205000000_abandono_formula_unica.sql` |
+| `WHERE started_at > now() - interval '15 minutes';` | `supabase/migrations/20261205000000_abandono_formula_unica.sql` |
+| `WHERE created_at < now() - interval '180 days'` | `supabase/migrations/20261205005000_retencao_logs_por_classe.sql` |
+| `WHERE created_at < now() - interval '30 days'` | `supabase/migrations/20261205005000_retencao_logs_por_classe.sql` |
+| `WHERE created_at < now() - interval '90 days'` | `supabase/migrations/20261205005000_retencao_logs_por_classe.sql` |
+| `AND started_at < now() - interval '1 day';` | `supabase/migrations/20261205010000_hold_events_orfaos.sql` |
 
 ### H.3 Limites de paginação
 
@@ -2285,6 +2300,7 @@ _nenhum item encontrado_
 | 1 | `src/hooks/useQueueMetrics.ts` |
 | 100 | `src/hooks/useRateLimitData.ts` |
 | 50 | `src/hooks/useRateLimitData.ts` |
+| 0 | `src/hooks/useSLA.ts` |
 | 2000 | `src/hooks/useSLA.ts` |
 | 5 | `src/hooks/useSecurityDashboard.ts` |
 | 20 | `src/hooks/useSecurityMonitoringData.ts` |
@@ -2721,7 +2737,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3523 testes em 433 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3528 testes em 434 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3005,6 +3021,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/favorite-sync-labels.test.ts` | 5 | maskPhone · preserva apenas os últimos dígitos · nunca vaza mais de 4 dígitos (PBT) · describeFavorite … |
 | `src/lib/__tests__/navigation-progress-store.test.ts` | 5 | navigation-progress-store · starts idle · reports loading between start and finish and notifies subscribers · only stops loading when every concurrent navigation finished … |
 | `src/lib/__tests__/predictive-pace.property.test.ts` | 5 | calculatePredictivePace — property-based (1000 runs) · sugestão sempre dentro de [minPace, maxPace] · sem agentes livres → suggested = minPace · abandono acima do alvo → nunca sobe o pace … |
+| `src/lib/__tests__/scorecardTransitions.test.ts` | 5 | maquina de estados de scorecard (etapa 125) · so aceita os status do CHECK da etapa 108 · aceita draft -> submitted e exige supervisor nas demais · recusa status fora do vocabulario e devolve o motivo … |
 | `src/lib/__tests__/web-vitals.coverage.test.ts` | 5 | web-vitals · getWebVitals returns an array · initWebVitals registers observers and records metrics across ratings · handles empty paint entries without throwing … |
 | `src/lib/bitrix/__tests__/retry.test.ts` | 5 | retry do Bitrix (etapa 215) · nunca repete escrita no CRM · so considera transitorio o que pode melhorar sozinho · le o status e o Retry-After do erro do functions.invoke … |
 | `src/lib/export/__tests__/index.coverage.test.ts` | 5 | export/index · exportToCSV downloads with BOM and formatting · exportToCSV no-ops on empty data · exportToJSON downloads … |
@@ -3024,8 +3041,7 @@ _nenhum item encontrado_
 | `tests/e2e/auth.spec.ts` | 5 | Authentication Flow · should redirect to login when not authenticated · should show login form elements · Dashboard and Critical Lists … |
 | `tests/e2e/legado/calls.spec.ts` | 5 | Fluxo de chamadas · /calls carrega o softphone unificado · /call-history carrega · /analytics carrega … |
 | `scripts/inventario/__tests__/gerar-rotas.test.mjs` | 4 | import nomeado simples e com apelido viram entrada no mapa · import default e namespace viram entrada no mapa · rota com componente importado por nome resolve o arquivo · so a pagina que nenhuma rota alcanca entra em paginas_orfas |
-| `src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` | 4 | AICallAnalysis — acoes de triagem (etapa 164) · marcar como resolvido persiste o estado e desabilita o botao · requer follow-up sem telefone nao cria retorno · requer follow-up cria o retorno agendado com os dados preenchidos |
-| … +133 linhas — lista completa em `context.json` | | |
+| … +134 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3257,10 +3273,10 @@ _nenhum item encontrado_
 | Falhar aqui nao pode impedir o usuario de atender a chamada. | `src/hooks/useRingtoneSettings.ts` |
 | apaga um prazo que ja passou, entao a conformidade tambem precisa ve-las. | `src/hooks/useSLA.ts` |
 | * A conversa ja passou do prazo de resolucao? (so quem venceu entra na conta) */ | `src/hooks/useSLA.ts` |
-| subia sozinho. Agora entram apenas as conversas que ja tinham prazo e ja | `src/hooks/useSLA.ts` |
-| venceram: conversa dentro do prazo nao e cumprida nem violada ainda. | `src/hooks/useSLA.ts` |
+| Etapa 238: a conta (situacoes avaliadas E prazo vencido -- etapa 112) roda | `src/hooks/useSLA.ts` |
 | * Classifica o prazo estourado de uma conversa marcada como sla_breached. | `src/hooks/useSLA.ts` |
 | Marcada como violada mas sem prazo vencido calculável: mantém o rótulo genérico | `src/hooks/useSLA.ts` |
+| Etapa 238: o `.limit(2000)` era o PostgREST cortando em silencio — a | `src/hooks/useSLA.ts` |
 | ').order('created_at', { ascending: false }).limit(5); | `src/hooks/useSecurityDashboard.ts` |
 | ').order('created_at', { ascending: false }).limit(50); | `src/hooks/useSecurityMonitoringData.ts` |
 | ').order('created_at', { ascending: false }).limit(20); | `src/hooks/useSecurityMonitoringData.ts` |
@@ -3320,6 +3336,7 @@ _nenhum item encontrado_
 | from '@/lib/validation/contact-schema'; | `src/lib/schema.ts` |
 | from '@/lib/validation/voip-trunk'; | `src/lib/schema.ts` |
 | from '@/lib/validation/auth'; | `src/lib/schema.ts` |
+| recusa antes para dar a mensagem certa em vez de "sem permissao". | `src/lib/scorecardTransitions.ts` |
 | Mantém no máximo MAX_ENTRIES entradas ordenadas do mais recente ao mais antigo. | `src/lib/security-alerts-webhook-history.ts` |
 | * Extrai apenas headers da allowlist (case-insensitive) para persistência segura. */ | `src/lib/security-alerts-webhook-history.ts` |
 | * Validação centralizada da configuração do webhook de exportação. | `src/lib/security-alerts-webhook-validation.ts` |

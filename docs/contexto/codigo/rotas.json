@@ -2132,7 +2132,9 @@
     "scheduled_callbacks",
     "sla_policies"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sla_compliance"
+   ],
    "edges": [
     "analyze-live-utterance",
     "enforce-sla",
@@ -4596,7 +4598,9 @@
     "conversations",
     "sla_policies"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sla_compliance"
+   ],
    "edges": [
     "enforce-sla"
    ],
@@ -4646,7 +4650,9 @@
     "conversations",
     "sla_policies"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sla_compliance"
+   ],
    "edges": [
     "enforce-sla"
    ],

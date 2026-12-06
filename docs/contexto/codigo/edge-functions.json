@@ -1248,7 +1248,7 @@
    "nome": "enforce-sla",
    "entrada": "supabase/functions/enforce-sla/index.ts",
    "arquivos": 1,
-   "linhas": 223,
+   "linhas": 235,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1272,6 +1272,7 @@
    "usa_shared": [
     "business-hours.ts",
     "cors.ts",
+    "cron-db-token.ts",
     "errors.ts"
    ],
    "chamada_pelo_front": [
@@ -3422,7 +3423,7 @@
    "nome": "voip-trunks-healthcheck",
    "entrada": "supabase/functions/voip-trunks-healthcheck/index.ts",
    "arquivos": 1,
-   "linhas": 191,
+   "linhas": 200,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3449,6 +3450,7 @@
    "usa_shared": [
     "allowed-hosts.ts",
     "cors.ts",
+    "cron-db-token.ts",
     "resilience.ts"
    ],
    "chamada_pelo_front": [

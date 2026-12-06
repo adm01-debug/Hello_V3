@@ -17,12 +17,12 @@
    "src/contexts (5)"
   ],
   "servicos_logica": [
-   "src/lib (84)",
+   "src/lib (85)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (416)",
+   "co-localizado (__tests__) (417)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (54%)",
+  "servicos": "kebab-case (53%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: resgate da etapa 125 e fechamento do CI de banco (#632)",
    "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)",
    "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)",
    "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)",
-   "docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)",
-   "docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)"
+   "docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)"
   ]
  },
  "pr_template": null,

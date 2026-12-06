@@ -67,7 +67,7 @@
   {
    "arquivo": "scripts/ci/apply-migrations.sh",
    "descricao": "Etapa 134 - aplica as migrations do repositorio num Postgres vazio e registra cada falha. O objetivo nao e \"passar de qualquer jeito\": e provar (ou refutar)",
-   "linhas": 785,
+   "linhas": 803,
    "env": [],
    "npm_scripts": [],
    "workflows": [

@@ -4156,13 +4156,15 @@
     "useSlaViolations",
     "useUpsertSlaPolicy"
    ],
-   "linhas": 292,
+   "linhas": 329,
    "dominio": "hooks",
    "tabelas": [
     "conversations",
     "sla_policies"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sla_compliance"
+   ],
    "edges": [
     "enforce-sla"
    ],

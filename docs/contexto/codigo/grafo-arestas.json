@@ -5117,6 +5117,7 @@
   "supabase/functions/enforce-sla/index.ts": [
    "supabase/functions/_shared/business-hours.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/errors.ts"
   ],
   "supabase/functions/enroll-voice/index.ts": [
@@ -5459,6 +5460,7 @@
   "supabase/functions/voip-trunks-healthcheck/index.ts": [
    "supabase/functions/_shared/allowed-hosts.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/resilience.ts"
   ],
   "supabase/functions/voip-trunks-manage/index.ts": [

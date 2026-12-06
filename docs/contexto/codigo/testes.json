@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 507,
+ "total": 512,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 423
+  "unit": 424
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 416
+   "arquivos": 417
   },
   {
    "padrao": "tests/",
@@ -1819,7 +1819,7 @@
   {
    "arquivo": "src/hooks/__tests__/useSLA.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 167,
+   "linhas": 187,
    "testa": [
     "src/hooks/useSLA.ts"
    ],
@@ -2655,6 +2655,15 @@
     "src/lib/safe-number.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/lib/__tests__/scorecardTransitions.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "src/lib/scorecardTransitions.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/__tests__/security-alerts-presets.test.ts",
@@ -4062,11 +4071,13 @@
   "supabase/tests/call_scorecards_status_rls_test.sql",
   "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
   "supabase/tests/call_sessions_status_check_rls_test.sql",
+  "supabase/tests/call_sessions_status_dominio_rls_test.sql",
   "supabase/tests/calling_hours_fail_closed_rls_test.sql",
   "supabase/tests/check_colunas_governadas_rls_test.sql",
   "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
   "supabase/tests/claim_next_dialer_contact_rls_test.sql",
   "supabase/tests/client_errors_rls_test.sql",
+  "supabase/tests/colunas_de_tipo_dominio_rls_test.sql",
   "supabase/tests/contact_patterns_timezone_rls_test.sql",
   "supabase/tests/crm_sync_queue_cron_rls_test.sql",
   "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
@@ -4076,6 +4087,7 @@
   "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
   "supabase/tests/dialer_queue_status_check_rls_test.sql",
   "supabase/tests/dnc_removal_audit_rls_test.sql",
+  "supabase/tests/etapa_104_abandono_unico_test.sql",
   "supabase/tests/etapa_124_estados_rls_test.sql",
   "supabase/tests/etapa_150_conferencia_rls_test.sql",
   "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
@@ -4092,6 +4104,7 @@
   "supabase/tests/geo_tables_retroativo_rls_test.sql",
   "supabase/tests/geo_write_policies_rls_test.sql",
   "supabase/tests/goals_achieved_notification_rls_test.sql",
+  "supabase/tests/hold_events_orfaos_rls_test.sql",
   "supabase/tests/hold_events_write_rls_test.sql",
   "supabase/tests/hold_time_from_events_rls_test.sql",
   "supabase/tests/holiday_region_leak_rls_test.sql",
@@ -4393,6 +4406,7 @@
   "src/lib/ringtone-presets.ts": 1,
   "src/lib/safe-date.ts": 3,
   "src/lib/safe-number.ts": 2,
+  "src/lib/scorecardTransitions.ts": 1,
   "src/lib/security-alerts-export.ts": 2,
   "src/lib/security-alerts-presets.ts": 1,
   "src/lib/security-alerts-webhook-history.ts": 1,

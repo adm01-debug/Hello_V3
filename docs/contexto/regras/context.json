@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d4ba996e9b7e2a4fb016034f98fb467bd5dd24f",
+  "sha": "f7a860a294dd1a54e12872a942c365b43b87c960",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-06 02:27 UTC",
-  "files_total": 2019,
-  "code_files": 1797,
-  "code_lines": 220171
+  "generated_at": "2026-12-06 04:51 UTC",
+  "files_total": 2044,
+  "code_files": 1822,
+  "code_lines": 221953
  },
  "version": "1.3.2",
- "facts_hash": "fb60ce3e9197ff89",
+ "facts_hash": "b544eceda009685b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,8 +185,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 698,
-   ".ts": 676,
-   ".sql": 382,
+   ".ts": 678,
+   ".sql": 405,
    ".mjs": 34,
    ".py": 5,
    ".js": 2
@@ -203,6 +203,7 @@
     "data-lake-flush",
     "dialer-pacing-tick",
     "email-inbound",
+    "enforce-sla",
     "fuzz-test-runner",
     "generate-coaching-track",
     "health-check",
@@ -210,6 +211,7 @@
     "login-attempt",
     "request-password-reset",
     "sync-crm-queue",
+    "voip-trunks-healthcheck",
     "webauthn-authenticate",
     "webauthn-challenge",
     "webhook-handler",
@@ -357,46 +359,32 @@
    "schema_migrations": {
     "columns": [
      {
-      "name": "version",
-      "type": "VARCHAR(255) PRIMARY KEY",
+      "name": "name",
+      "type": "text not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250101000000_versioning.sql"
+      "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql"
      },
      {
-      "name": "name",
-      "type": "VARCHAR(255) NOT NULL",
+      "name": "version",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250101000000_versioning.sql"
+      "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql"
      },
      {
       "name": "applied_at",
-      "type": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250101000000_versioning.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "applied_by",
-      "type": "VARCHAR(255) DEFAULT CURRENT_USER",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250101000000_versioning.sql"
-     },
-     {
-      "name": "execution_time_ms",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20250101000000_versioning.sql"
-     },
-     {
-      "name": "success",
-      "type": "BOOLEAN DEFAULT TRUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20250101000000_versioning.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "checksum",
@@ -404,12 +392,24 @@
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "execution_time_ms",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "success",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "checksum VARCHAR(64)"
-    ],
-    "src": "supabase/migrations/20250101000000_versioning.sql",
+    "constraints": [],
+    "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -1394,7 +1394,7 @@
      }
     ],
     "constraints": [
-     "constraint contact_interactions_interaction_type_check check (interaction_type = any (array['call','email','meeting','whatsapp','note','task','survey','visit']))"
+     "constraint contact_interactions_interaction_type_check CHECK (interaction_type IN ('call','chat','email','note'))"
     ],
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql",
     "comment": "Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134.",
@@ -2270,7 +2270,9 @@
       "src": "supabase/migrations/20251224023654_29935900-12bb-4c40-bb31-a061340c76eb.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint badges_requirement_type_check CHECK (requirement_type IN ('total_calls','avg_satisfaction','daily_calls','weekly_duration','weekly_rank'))"
+    ],
     "src": "supabase/migrations/20251224023654_29935900-12bb-4c40-bb31-a061340c76eb.sql",
     "comment": "",
     "origin": "migration"
@@ -2840,7 +2842,9 @@
       "src": "supabase/migrations/20251224142716_d2c04aae-f048-4e7c-b447-1d6e3a840412.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint dashboard_goals_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time'))"
+    ],
     "src": "supabase/migrations/20251224142716_d2c04aae-f048-4e7c-b447-1d6e3a840412.sql",
     "comment": "",
     "origin": "migration"
@@ -2911,7 +2915,10 @@
       "src": "supabase/migrations/20251224143457_dcc666f8-bf68-4077-86f4-4a0ad7dd27b3.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint goal_violations_threshold_type_check CHECK (threshold_type IN ('warning','critical'))",
+     "constraint goal_violations_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time'))"
+    ],
     "src": "supabase/migrations/20251224143457_dcc666f8-bf68-4077-86f4-4a0ad7dd27b3.sql",
     "comment": "",
     "origin": "migration"
@@ -5069,7 +5076,7 @@
     ],
     "constraints": [
      "constraint geo_settings_pkey primary key (id)",
-     "constraint geo_settings_mode_check check (mode = any (array['blocklist'::text, 'allowlist'::text]))"
+     "constraint geo_settings_mode_check CHECK (mode IN ('allowlist','blocklist'))"
     ],
     "src": "supabase/migrations/20260315143858_create_geo_tables_retroativo.sql",
     "comment": "",
@@ -7967,7 +7974,9 @@
       "src": "supabase/migrations/20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint churn_risk_signals_signal_type_check CHECK (signal_type IN ('contact_drop','contract_renewal','expansion_opportunity','low_usage','payment_failure','support_complaint','negative_sentiment','competitor_mention','objection_pattern','support_escalation'))"
+    ],
     "src": "supabase/migrations/20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
     "comment": "",
     "origin": "migration"
@@ -8080,7 +8089,9 @@
       "src": "supabase/migrations/20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint renewals_renewal_type_check CHECK (renewal_type IN ('renewal','expansion','upsell','cross_sell'))"
+    ],
     "src": "supabase/migrations/20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
     "comment": "",
     "origin": "migration"
@@ -8307,7 +8318,9 @@
       "src": "supabase/migrations/20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint surveys_survey_type_check CHECK (survey_type IN ('nps','csat','ces','custom'))"
+    ],
     "src": "supabase/migrations/20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
     "comment": "",
     "origin": "migration"
@@ -10755,7 +10768,9 @@
       "src": "supabase/migrations/20260417110551_0cb1418b-1c9a-4cf2-9164-7d7f523213d8.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint objection_library_objection_type_check CHECK (objection_type IN ('price','timing','competitor','authority','need','trust'))"
+    ],
     "src": "supabase/migrations/20260417110551_0cb1418b-1c9a-4cf2-9164-7d7f523213d8.sql",
     "comment": "",
     "origin": "migration"
@@ -10854,7 +10869,9 @@
       "src": "supabase/migrations/20260417110551_0cb1418b-1c9a-4cf2-9164-7d7f523213d8.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint compliance_rules_rule_type_check CHECK (rule_type IN ('forbidden_term','forbidden_topic','required_disclaimer','required_phrase','required_topic'))"
+    ],
     "src": "supabase/migrations/20260417110551_0cb1418b-1c9a-4cf2-9164-7d7f523213d8.sql",
     "comment": "",
     "origin": "migration"
@@ -12702,7 +12719,9 @@
       "src": "supabase/migrations/20260507221454_8ee1f1c8-e52c-42d1-93f5-136662aa8772.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint kb_article_history_change_type_check CHECK (change_type IN ('create', 'update', 'status_change', 'publish'))"
+    ],
     "src": "supabase/migrations/20260507221454_8ee1f1c8-e52c-42d1-93f5-136662aa8772.sql",
     "comment": "",
     "origin": "migration"
@@ -12825,7 +12844,9 @@
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint call_control_audit_logs_event_type_check CHECK (event_type IN ('table_modification','call_start','call_end','listen_start','listen_stop','hold','unhold','mute','unmute','transfer','create','update','delete'))"
+    ],
     "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql",
     "comment": "",
     "origin": "migration"
@@ -14887,6 +14908,28 @@
     ],
     "constraints": [],
     "src": "supabase/tests/learning_completions_update_rls_test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "supabase_migrations.schema_migrations": {
+    "columns": [
+     {
+      "name": "version",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql"
+     },
+     {
+      "name": "name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -22761,7 +22804,7 @@
     "args": "p_campaign_id UUID",
     "returns": "JSONB",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260722213602_011fe9c6-e570-4180-be7a-d9a276c66f2e.sql",
+    "src": "supabase/migrations/20261205000000_abandono_formula_unica.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_campaign RECORD; v_free_agents INTEGER; v_aht_seconds NUMERIC; v_connect_rate NUMERIC; v_abandon_rate NUMERIC; v_suggested INTEGER; v_reason TEXT; BEGIN SELECT * INTO v_campaign FROM public.dialer_campaigns WHERE id = p_campaign_id; IF NOT FOUND THEN RETURN jsonb_build_object('error', 'campaign_not_found'); END IF; SELECT COUNT(*) INTO v_free_agents FROM public.agents WHERE status = 'available'; SELECT COALESCE(AVG(duration_seconds), 180) INTO v_aht_seconds FROM public.call_sessions WHERE status = 'completed' AND started_at > now() - interval '1 hour'; SELECT COALESCE( COUNT(*) FILTER (WHERE status = 'completed')::NUMERIC / NULLIF(COUNT(*), 0), 0.35 ) INTO v_connect_rate FROM publi …",
@@ -23601,6 +23644,69 @@
     "tables": [
      "v_valor",
      "vault"
+    ]
+   },
+   "purgar_logs_por_classe": {
+    "args": "p_lote integer DEFAULT 5000",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_removidos jsonb := '{}'::jsonb; v_n integer; v_total integer; BEGIN v_total := 0; LOOP DELETE FROM public.voip_trunk_health_checks WHERE id IN ( SELECT id FROM public.voip_trunk_health_checks WHERE created_at < now() - interval '30 days' LIMIT p_lote); GET DIAGNOSTICS v_n = ROW_COUNT; v_total := v_total + v_n; EXIT WHEN v_n < p_lote; END LOOP; v_removidos := v_removidos || jsonb_build_object('voip_trunk_health_checks', v_total); v_total := 0; LOOP DELETE FROM public.webhook_flush_metrics WHERE id IN ( SELECT id FROM public.webhook_flush_metrics WHERE created_at < now() - interval '30 days' LIMIT p_lote); GET DIAGNOSTICS v_n = ROW_COUNT; v_total := v_total + v_n; EXIT WHEN v_n < p_l …",
+    "raises": [],
+    "tables": [
+     "call_quality_metrics",
+     "login_attempts",
+     "rls_audit_logs",
+     "voip_trunk_health_checks",
+     "webhook_flush_metrics"
+    ]
+   },
+   "purgar_cron_job_run_details": {
+    "args": "p_dias integer DEFAULT 30",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_n integer; BEGIN DELETE FROM cron.job_run_details WHERE end_time < now() - make_interval(days => p_dias); GET DIAGNOSTICS v_n = ROW_COUNT; RETURN v_n; END;",
+    "raises": [],
+    "tables": [
+     "cron"
+    ]
+   },
+   "registrar_indices_sem_uso": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_n integer := 0; v_medidos text[]; BEGIN SELECT coalesce(array_agg(u.indexname), '{}') INTO v_medidos FROM public.unused_indexes u WHERE u.schemaname = 'public'; INSERT INTO public.index_drop_audit (index_name, table_name, sql_generated, action, admin_email) SELECT u.indexname, u.tablename, format('DROP INDEX IF EXISTS public.%I; 'copy', 'etapa-294' FROM public.unused_indexes u WHERE u.schemaname = 'public' AND NOT EXISTS ( SELECT 1 FROM public.index_drop_audit a WHERE a.index_name = u.indexname AND a.admin_email = 'etapa-294'); GET DIAGNOSTICS v_n = ROW_COUNT; RETURN v_n; END;",
+    "raises": [],
+    "tables": [
+     "index_drop_audit",
+     "unused_indexes",
+     "v_medidos"
+    ]
+   },
+   "descartar_indice": {
+    "args": "p_indice text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ddl text; v_medido boolean; BEGIN SELECT EXISTS ( SELECT 1 FROM public.index_drop_audit a WHERE a.index_name = p_indice AND a.admin_email = 'etapa-294' ) INTO v_medido; IF NOT v_medido THEN RAISE EXCEPTION 'indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes', p_indice; END IF; IF to_regclass(format('public.%I', p_indice)) IS NULL THEN RAISE EXCEPTION 'indice % nao existe', p_indice; END IF; SELECT pg_get_indexdef(format('public.%I', p_indice)::regclass) INTO v_ddl; EXECUTE format('DROP INDEX IF EXISTS public.%I', p_indice); UPDATE public.index_drop_audit SET action = 'execute', sql_generated = sql_generated || E'\\n WHERE index_name = p_indice AND admin_e …",
+    "raises": [
+     "indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes",
+     "indice % nao existe"
+    ],
+    "tables": [
+     "index_drop_audit",
+     "v_ddl",
+     "v_medido"
     ]
    },
    "_chk248": {
@@ -26905,6 +27011,46 @@
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql"
    },
    {
+    "name": "idx_hold_events_em_espera",
+    "table": "hold_events",
+    "columns": "started_at",
+    "unique": false,
+    "where": "WHERE ended_at IS NULL",
+    "src": "supabase/migrations/20261205010000_hold_events_orfaos.sql"
+   },
+   {
+    "name": "idx_cqm_created_agent",
+    "table": "call_quality_metrics",
+    "columns": "created_at DESC, agent_name",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261205170000_indices_uso_real_etapa242.sql"
+   },
+   {
+    "name": "idx_audit_logs_user_email_trgm",
+    "table": "audit_logs",
+    "columns": "user_email gin_trgm_ops",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql"
+   },
+   {
+    "name": "idx_client_errors_route_trgm",
+    "table": "client_errors",
+    "columns": "route gin_trgm_ops",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql"
+   },
+   {
+    "name": "idx_conversations_subject_trgm",
+    "table": "conversations",
+    "columns": "subject gin_trgm_ops",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql"
+   },
+   {
     "name": "idx_cqm_created",
     "table": "call_quality_metrics",
     "columns": "created_at desc",
@@ -26973,7 +27119,7 @@
    {
     "job": "data-lake-flush-daily",
     "schedule": "0 3 * * *",
-    "body": "SELECT net.http_post( url := 'https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/data-lake-flush', headers := jsonb_build_object( 'Content-Type', 'application/json', 'Authorization', 'Bearer ' || ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'data_lake_cron_token' ) ), body …",
+    "body": "SELECT net.http_post( url := public.edge_function_url('data-lake-flush'), headers := jsonb_build_object( 'Content-Type', 'application/json', 'Authorization', 'Bearer ' || ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'data_lake_cron_token' ) ), body := jsonb_build_object('trigg …",
     "src": "supabase/migrations/20261122180000_data_lake_flush_cron_token.sql"
    },
    {
@@ -27337,17 +27483,38 @@
    "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
    "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
    "supabase/migrations/20261204350000_policies_to_authenticated_lote5.sql",
+   "supabase/migrations/20261205000000_abandono_formula_unica.sql",
+   "supabase/migrations/20261205001000_enforce_sla_cron.sql",
+   "supabase/migrations/20261205002000_trunk_health_cron.sql",
+   "supabase/migrations/20261205003000_call_sessions_status_check_consolidado.sql",
+   "supabase/migrations/20261205004000_colunas_de_tipo_restantes_check.sql",
+   "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+   "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+   "supabase/migrations/20261205010000_hold_events_orfaos.sql",
+   "supabase/migrations/20261205091000_hold_events_orfaos_ledger.sql",
+   "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
+   "supabase/migrations/20261205140000_queue_metrics_cron_sem_host_literal.sql",
+   "supabase/migrations/20261205150000_jobs_sem_host_literal.sql",
+   "supabase/migrations/20261205160000_jobs_sem_host_literal_restantes.sql",
+   "supabase/migrations/20261205161000_policies_to_authenticated_faltantes.sql",
+   "supabase/migrations/20261205170000_indices_uso_real_etapa242.sql",
+   "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
+   "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql",
+   "supabase/migrations/20261205190000_kb_article_history_create_check.sql",
+   "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_scorecards_status_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
    "supabase/tests/call_sessions_status_check_rls_test.sql",
+   "supabase/tests/call_sessions_status_dominio_rls_test.sql",
    "supabase/tests/calling_hours_fail_closed_rls_test.sql",
    "supabase/tests/check_colunas_governadas_rls_test.sql",
    "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
    "supabase/tests/claim_next_dialer_contact_rls_test.sql",
    "supabase/tests/client_errors_rls_test.sql",
+   "supabase/tests/colunas_de_tipo_dominio_rls_test.sql",
    "supabase/tests/contact_patterns_timezone_rls_test.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
@@ -27357,6 +27524,7 @@
    "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
    "supabase/tests/dialer_queue_status_check_rls_test.sql",
    "supabase/tests/dnc_removal_audit_rls_test.sql",
+   "supabase/tests/etapa_104_abandono_unico_test.sql",
    "supabase/tests/etapa_124_estados_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
@@ -27373,6 +27541,7 @@
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
    "supabase/tests/goals_achieved_notification_rls_test.sql",
+   "supabase/tests/hold_events_orfaos_rls_test.sql",
    "supabase/tests/hold_events_write_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/holiday_region_leak_rls_test.sql",
@@ -29496,6 +29665,86 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "calculate_predictive_pace",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261205000000_abandono_formula_unica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "calculate_predictive_pace",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261205000000_abandono_formula_unica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purgar_logs_por_classe",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purgar_logs_por_classe",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purgar_cron_job_run_details",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purgar_cron_job_run_details",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_indices_sem_uso",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "descartar_indice",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_indices_sem_uso",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "descartar_indice",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
    }
   ],
   "raises": [
@@ -29798,6 +30047,16 @@
     "function": "voip_trunks_sem_senha_legada",
     "msg": "etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault)",
     "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "function": "descartar_indice",
+    "msg": "indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "function": "descartar_indice",
+    "msg": "indice % nao existe",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
    }
   ],
   "seed": [
@@ -29858,16 +30117,30 @@
    "column:contact_engagement_patterns.timezone": "Fuso em que best_hour/hourly_distribution foram calculados (etapa 116). Padroes antigos, calculados em UTC, ficam com o default e devem ser recalculados.",
    "column:agents.status": "Vocabulario unico (etapa 117): available = disponivel para receber chamada; busy = em chamada; away = em pausa; offline = fora. Fonte: src/lib/agentStatus.ts.",
    "column:compliance_settings.setting_value": "Etapa 123: min_interval_between_calls esta em SEGUNDOS (a tela converte para minutos).",
-   "column:call_sessions.status": "Ciclo da chamada: active|ringing|on_hold|completed|abandoned|missed|failed (etapa 147).",
+   "column:call_sessions.status": "active|ringing|on_hold = chamada em curso (CHAMADA_EM_CURSO em useQueueMetrics); completed = atendida e encerrada; missed = nao atendida; abandoned = desistiu na espera; failed = erro; cancelled = cancelada antes de completar. Etapa 147.",
    "column:dialer_queue.status": "pending = na fila (inclui retentativa agendada em next_attempt_at); dialing = reivindicado pelo RPC claim_next_dialer_contact; completed = desfecho gravado em result; skipped = bloqueado antes de discar (compliance/DNC, motivo em result); failed = erro definitivo. Etapa 148.",
    "column:dialer_queue.result": "Desfecho da ultima tentativa: answered|no_answer|busy|voicemail|wrong_number|callback, ou \"compliance: <motivo>\" quando o item foi pulado antes de discar (etapa 036). Texto livre de proposito.",
    "column:dialer_campaigns.status": "pending = criada sem iniciar; active = discando; paused = parada pelo operador; completed = encerrada. Etapa 148.",
-   "column:compliance_rules.rule_type": "Tipo de regra: forbidden_term | forbidden_topic | required_disclaimer | required_phrase | required_topic.",
+   "column:compliance_rules.rule_type": "forbidden_term|forbidden_topic|required_disclaimer|required_phrase|required_topic. Medido em producao em 2026-12-05 (6 linhas). Etapa 139.",
    "column:dialer_campaigns.mode": "Modo de discagem: predictive | progressive.",
-   "column:badges.requirement_type": "Como o badge e conquistado: total_calls | avg_satisfaction | weekly_duration | daily_calls | weekly_rank.",
-   "column:objection_library.objection_type": "Tipo de objecao: price | timing | competitor | authority | need | trust (contrato da tabela).",
+   "column:badges.requirement_type": "total_calls|avg_satisfaction|daily_calls|weekly_duration|weekly_rank. Medido em producao em 2026-12-05 (6 linhas); weekly_rank vem do seed de 20251224023654. Etapa 140.",
+   "column:objection_library.objection_type": "price|timing|competitor|authority|need|trust (comentario da coluna em 20260417110551). Tabela vazia em 2026-12-05. Etapa 140.",
    "table:retencao_execucoes": "Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario.",
-   "table:contact_interactions": "Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134."
+   "table:contact_interactions": "Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134.",
+   "column:geo_settings.mode": "allowlist = so os itens listados podem discar; blocklist = os listados nao podem. Era texto livre e validate-geo nunca lia a coluna (A-068). Etapa 139.",
+   "column:dashboard_goals.metric_type": "service_level|abandonment_rate|avg_wait_time|avg_handle_time (seed de 20251224142716). Etapa 140.",
+   "column:goal_violations.metric_type": "Mesmo dominio de dashboard_goals.metric_type. Etapa 140.",
+   "column:goal_violations.threshold_type": "warning = estourou o limiar de alerta; critical = limiar critico. Etapa 140.",
+   "column:call_control_audit_logs.event_type": "table_modification = trigger audit_table_change (20260515173641); call_start/... = acoes de controle de chamada (20260509184955); listen_start/listen_stop = useSupervisorPanel:257/276; create/update/delete = voip-trunks-manage. Medido em producao: 95 linhas, table_modification e call_start. Etapa 140.",
+   "column:churn_risk_signals.signal_type": "contact_drop|contract_renewal|expansion_opportunity|low_usage|payment_failure|support_complaint (medido, 6 linhas) | negative_sentiment|competitor_mention|objection_pattern|support_escalation (vocabulario documentado na origem). Etapa 140.",
+   "column:surveys.survey_type": "nps|csat|ces|custom. Medido em producao: nps e csat. Etapa 140.",
+   "column:contact_interactions.interaction_type": "call|chat|email|note (vocabulario do comentario da coluna em 20251223013407). Tabela vazia em 2026-12-05: nao houve dado para validar. Etapa 140.",
+   "column:kb_article_history.change_type": "update|status_change|publish (comentario da coluna em 20260507221454). Tabela vazia em 2026-12-05. Etapa 140.",
+   "column:renewals.renewal_type": "renewal|expansion|upsell|cross_sell (comentario da coluna em 20260416235642). Tabela vazia em 2026-12-05. Etapa 140.",
+   "column:cultural_hints.context_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
+   "column:fraud_signals.signal_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
+   "column:time_off_requests.request_type": "Tabela vazia em 2026-12-05; default vacation. Sem vocabulario completo no codigo: CHECK adiado de proposito (etapa 140).",
+   "column:redaction_log.pattern_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -30393,7 +30666,9 @@
      "forecast-deals",
      "generate-meeting-summary"
     ],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "get_sla_compliance"
+    ],
     "deps_count": 40
    },
    {
@@ -31072,7 +31347,9 @@
      "charge",
      "enforce-sla"
     ],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "get_sla_compliance"
+    ],
     "deps_count": 18
    },
    {
@@ -31239,7 +31516,9 @@
      "charge",
      "enforce-sla"
     ],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "get_sla_compliance"
+    ],
     "deps_count": 18
    },
    {
@@ -32249,7 +32528,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "calling_hours_config",
      "conversations",
@@ -33747,7 +34026,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "agent_trunk_assignments",
      "voip_trunk_health_checks",
@@ -35691,7 +35970,7 @@
   {
    "module": "src/hooks",
    "files": 361,
-   "lines": 46426,
+   "lines": 46483,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36015,8 +36294,8 @@
   },
   {
    "module": "src/lib",
-   "files": 175,
-   "lines": 20834,
+   "files": 177,
+   "lines": 20926,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -36063,8 +36342,8 @@
     "safe-date.ts: safeFormatDate, safeFormatDatePtBR, safeFormatDistanceToNow, safeToLocaleString, safeToLocaleDateString, safeToLocaleTimeString",
     "safe-number.ts: SafeNumberRejectionReason, SafeNumberRejection, SafeNumberOptions, onSafeNumberRejection, getSafeNumberMetrics, resetSafeNumberMetrics",
     "schema.ts: zodFormErrors",
-    "security-alerts-export.ts: ExportableAlert, exportAlertsToCsv, exportAlertsToPdf",
-    "security-alerts-presets.ts: AlertFilterPreset, loadPresets, addPreset, removePreset"
+    "scorecardTransitions.ts: SCORECARD_STATUSES, ScorecardStatus, ehStatusScorecardValido, ScorecardTransitionCheck, canTransitionScorecard",
+    "security-alerts-export.ts: ExportableAlert, exportAlertsToCsv, exportAlertsToPdf"
    ],
    "docs": [
     "agent-assist-utils.ts: Utilitários puros para Real-Time Agent Assist. Sem efeitos colaterais — fáceis de testar.",
@@ -36140,6 +36419,7 @@
     "src/lib/safe-date.ts",
     "src/lib/safe-number.ts",
     "src/lib/schema.ts",
+    "src/lib/scorecardTransitions.ts",
     "src/lib/security-alerts-export.ts",
     "src/lib/security-alerts-presets.ts",
     "src/lib/security-alerts-webhook-history.ts",
@@ -36180,8 +36460,7 @@
     "src/lib/__tests__/dialer-tag-filter.test.ts",
     "src/lib/__tests__/dialer-tags-and-ringtone.test.ts",
     "src/lib/__tests__/dnc-reconcile.test.ts",
-    "src/lib/__tests__/edge-cases-stress.test.ts",
-    "src/lib/__tests__/edgeError.test.ts"
+    "src/lib/__tests__/edge-cases-stress.test.ts"
    ]
   },
   {
@@ -36423,7 +36702,7 @@
   {
    "module": "supabase/functions",
    "files": 239,
-   "lines": 26256,
+   "lines": 26277,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36654,8 +36933,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 315,
-   "lines": 23260,
+   "files": 334,
+   "lines": 24595,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36746,8 +37025,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 65,
-   "lines": 8579,
+   "files": 69,
+   "lines": 8856,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36760,11 +37039,13 @@
     "supabase/tests/call_scorecards_status_rls_test.sql",
     "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
     "supabase/tests/call_sessions_status_check_rls_test.sql",
+    "supabase/tests/call_sessions_status_dominio_rls_test.sql",
     "supabase/tests/calling_hours_fail_closed_rls_test.sql",
     "supabase/tests/check_colunas_governadas_rls_test.sql",
     "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
     "supabase/tests/claim_next_dialer_contact_rls_test.sql",
     "supabase/tests/client_errors_rls_test.sql",
+    "supabase/tests/colunas_de_tipo_dominio_rls_test.sql",
     "supabase/tests/contact_patterns_timezone_rls_test.sql",
     "supabase/tests/crm_sync_queue_cron_rls_test.sql",
     "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
@@ -36774,6 +37055,7 @@
     "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
     "supabase/tests/dialer_queue_status_check_rls_test.sql",
     "supabase/tests/dnc_removal_audit_rls_test.sql",
+    "supabase/tests/etapa_104_abandono_unico_test.sql",
     "supabase/tests/etapa_124_estados_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
@@ -36790,6 +37072,7 @@
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
     "supabase/tests/goals_achieved_notification_rls_test.sql",
+    "supabase/tests/hold_events_orfaos_rls_test.sql",
     "supabase/tests/hold_events_write_rls_test.sql",
     "supabase/tests/hold_time_from_events_rls_test.sql",
     "supabase/tests/holiday_region_leak_rls_test.sql",
@@ -40391,6 +40674,9 @@
    "get_queue_stats": [
     "src/hooks/useDashboardData.ts"
    ],
+   "get_sla_compliance": [
+    "src/hooks/useSLA.ts"
+   ],
    "get_top_slow_queries": [
     "src/pages/admin/DatabaseHealth.tsx"
    ],
@@ -42519,6 +42805,11 @@
     "file": "src/lib/safe-number.ts",
     "name": "SafeNumberRejectionReason",
     "values": "null_or_undefined | empty_string | not_a_number | not_finite | clamped_min | clamped_max"
+   },
+   {
+    "file": "src/lib/scorecardTransitions.ts",
+    "name": "SCORECARD_STATUSES",
+    "values": "'draft', 'submitted', 'approved'"
    },
    {
     "file": "src/lib/security-alerts-webhook-validation.ts",
@@ -45228,11 +45519,7 @@
    },
    {
     "file": "src/hooks/useSLA.ts",
-    "text": "subia sozinho. Agora entram apenas as conversas que ja tinham prazo e ja"
-   },
-   {
-    "file": "src/hooks/useSLA.ts",
-    "text": "venceram: conversa dentro do prazo nao e cumprida nem violada ainda."
+    "text": "Etapa 238: a conta (situacoes avaliadas E prazo vencido -- etapa 112) roda"
    },
    {
     "file": "src/hooks/useSLA.ts",
@@ -45241,6 +45528,10 @@
    {
     "file": "src/hooks/useSLA.ts",
     "text": "Marcada como violada mas sem prazo vencido calculável: mantém o rótulo genérico"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "text": "Etapa 238: o `.limit(2000)` era o PostgREST cortando em silencio — a"
    },
    {
     "file": "src/hooks/useSecurityDashboard.ts",
@@ -45477,6 +45768,10 @@
    {
     "file": "src/lib/schema.ts",
     "text": "from '@/lib/validation/auth';"
+   },
+   {
+    "file": "src/lib/scorecardTransitions.ts",
+    "text": "recusa antes para dar a mensagem certa em vez de \"sem permissao\"."
    },
    {
     "file": "src/lib/security-alerts-webhook-history.ts",
@@ -46063,33 +46358,8 @@
    },
    {
     "table": "schema_migrations",
-    "column": "version",
-    "rule": "PK"
-   },
-   {
-    "table": "schema_migrations",
     "column": "name",
     "rule": "obrigatório"
-   },
-   {
-    "table": "schema_migrations",
-    "column": "applied_at",
-    "rule": "default CURRENT_TIMESTAMP"
-   },
-   {
-    "table": "schema_migrations",
-    "column": "applied_by",
-    "rule": "default CURRENT_USER"
-   },
-   {
-    "table": "schema_migrations",
-    "column": "success",
-    "rule": "default TRUE"
-   },
-   {
-    "table": "schema_migrations",
-    "column": "(tabela)",
-    "rule": "checksum VARCHAR(64)"
    },
    {
     "table": "migration_rollbacks",
@@ -46459,7 +46729,7 @@
    {
     "table": "contact_interactions",
     "column": "(tabela)",
-    "rule": "constraint contact_interactions_interaction_type_check check (interaction_type = any (array['call','email','meeting','whatsapp','note','task','survey','visit']))"
+    "rule": "constraint contact_interactions_interaction_type_check CHECK (interaction_type IN ('call','chat','email','note'))"
    },
    {
     "table": "contact_alerts",
@@ -46912,6 +47182,11 @@
     "rule": "default now()"
    },
    {
+    "table": "badges",
+    "column": "(tabela)",
+    "rule": "constraint badges_requirement_type_check CHECK (requirement_type IN ('total_calls','avg_satisfaction','daily_calls','weekly_duration','weekly_rank'))"
+   },
+   {
     "table": "agent_badges",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -47227,6 +47502,11 @@
     "rule": "default now()"
    },
    {
+    "table": "dashboard_goals",
+    "column": "(tabela)",
+    "rule": "constraint dashboard_goals_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time'))"
+   },
+   {
     "table": "goal_violations",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -47265,6 +47545,16 @@
     "table": "goal_violations",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "goal_violations",
+    "column": "(tabela)",
+    "rule": "constraint goal_violations_threshold_type_check CHECK (threshold_type IN ('warning','critical'))"
+   },
+   {
+    "table": "goal_violations",
+    "column": "(tabela)",
+    "rule": "constraint goal_violations_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time'))"
    },
    {
     "table": "audit_logs",
@@ -48279,7 +48569,7 @@
    {
     "table": "geo_settings",
     "column": "(tabela)",
-    "rule": "constraint geo_settings_mode_check check (mode = any (array['blocklist'::text, 'allowlist'::text]))"
+    "rule": "constraint geo_settings_mode_check CHECK (mode IN ('allowlist','blocklist'))"
    },
    {
     "table": "notifications",
@@ -49627,6 +49917,11 @@
     "rule": "default now()"
    },
    {
+    "table": "churn_risk_signals",
+    "column": "(tabela)",
+    "rule": "constraint churn_risk_signals_signal_type_check CHECK (signal_type IN ('contact_drop','contract_renewal','expansion_opportunity','low_usage','payment_failure','support_complaint','negative_sentiment','competitor_mention','objection_pattern','support_escalation'))"
+   },
+   {
     "table": "renewals",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -49680,6 +49975,11 @@
     "table": "renewals",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "renewals",
+    "column": "(tabela)",
+    "rule": "constraint renewals_renewal_type_check CHECK (renewal_type IN ('renewal','expansion','upsell','cross_sell'))"
    },
    {
     "table": "customer_journey_stages",
@@ -49790,6 +50090,11 @@
     "table": "surveys",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "surveys",
+    "column": "(tabela)",
+    "rule": "constraint surveys_survey_type_check CHECK (survey_type IN ('nps','csat','ces','custom'))"
    },
    {
     "table": "survey_responses",
@@ -50937,6 +51242,11 @@
     "rule": "default now()"
    },
    {
+    "table": "objection_library",
+    "column": "(tabela)",
+    "rule": "constraint objection_library_objection_type_check CHECK (objection_type IN ('price','timing','competitor','authority','need','trust'))"
+   },
+   {
     "table": "compliance_rules",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -50985,6 +51295,11 @@
     "table": "compliance_rules",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "compliance_rules",
+    "column": "(tabela)",
+    "rule": "constraint compliance_rules_rule_type_check CHECK (rule_type IN ('forbidden_term','forbidden_topic','required_disclaimer','required_phrase','required_topic'))"
    },
    {
     "table": "crm_field_suggestions",
@@ -51752,6 +52067,11 @@
     "rule": "default now()"
    },
    {
+    "table": "kb_article_history",
+    "column": "(tabela)",
+    "rule": "constraint kb_article_history_change_type_check CHECK (change_type IN ('create', 'update', 'status_change', 'publish'))"
+   },
+   {
     "table": "voip_monitoring_settings",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -51815,6 +52135,11 @@
     "table": "call_control_audit_logs",
     "column": "event_type",
     "rule": "obrigatório"
+   },
+   {
+    "table": "call_control_audit_logs",
+    "column": "(tabela)",
+    "rule": "constraint call_control_audit_logs_event_type_check CHECK (event_type IN ('table_modification','call_start','call_end','listen_start','listen_stop','hold','unhold','mute','unmute','transfer','create','update','delete'))"
    },
    {
     "table": "bitrix_users",
@@ -52887,6 +53212,11 @@
     "rule": "FK → _c.id"
    },
    {
+    "table": "supabase_migrations.schema_migrations",
+    "column": "version",
+    "rule": "obrigatório"
+   },
+   {
     "table": "index_usage",
     "column": "indexname",
     "rule": "obrigatório"
@@ -53192,6 +53522,16 @@
     "file": "src/hooks/useRedactionLog.ts",
     "name": "REDACTION_LOG_LIMIT",
     "value": "50"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "name": "SLA_COMPLIANCE_BREACHES_LIMIT",
+    "value": "50"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "name": "SLA_VIOLATION_STATS_SAMPLE",
+    "value": "2000"
    },
    {
     "file": "src/hooks/useSLA.ts",
@@ -56575,6 +56915,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/scorecardTransitions.ts",
+    "field": "status",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/security-alerts-webhook-history.ts",
     "field": "status",
     "value": "number",
@@ -59325,6 +59671,12 @@
     "body": "if (input === null || input === undefined || input === \"\") return null; const d = input instanceof Date ? input : new Date(input); return Number.isNaN(d.getTime()) ? null : d;"
    },
    {
+    "file": "src/lib/scorecardTransitions.ts",
+    "name": "canTransitionScorecard",
+    "params": "from: unknown, to: unknown,",
+    "body": "if (!ehStatusScorecardValido(to)) { return { ok: false, motivo: `Status invalido: ${String(to)}`, exigeSupervisor: false }; } if (!ehStatusScorecardValido(from)) { return { ok: false, motivo: `Status atual desconhecido: ${String(from)}`, exigeSupervisor: false }; } if (from === to) return { ok: true, exigeSupervisor: false }; if (!TRANSICOES[from].includes(to)) { return { ok: false, motivo: `Nao e possivel ir de \"${from}\" para \"${to}\"`, exigeSupervisor: false, }; } const exigeSupervisor = !(from …"
+   },
+   {
     "file": "src/lib/security-alerts-webhook-validation.ts",
     "name": "validateUrl",
     "params": "raw: string, out: WebhookValidationResult",
@@ -59790,11 +60142,11 @@
    },
    {
     "file": "src/hooks/useSLA.ts",
-    "line": "const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
+    "line": "const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "src/hooks/useSLA.ts",
-    "line": "const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();"
+    "line": "const since = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "src/hooks/useScheduledCallbacks.ts",
@@ -60147,6 +60499,30 @@
    {
     "file": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
     "line": "AND created_at > now() - interval '6 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261205000000_abandono_formula_unica.sql",
+    "line": "AND started_at > now() - interval '1 hour';"
+   },
+   {
+    "file": "supabase/migrations/20261205000000_abandono_formula_unica.sql",
+    "line": "WHERE started_at > now() - interval '15 minutes';"
+   },
+   {
+    "file": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "line": "WHERE created_at < now() - interval '180 days'"
+   },
+   {
+    "file": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "line": "WHERE created_at < now() - interval '30 days'"
+   },
+   {
+    "file": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "line": "WHERE created_at < now() - interval '90 days'"
+   },
+   {
+    "file": "supabase/migrations/20261205010000_hold_events_orfaos.sql",
+    "line": "AND started_at < now() - interval '1 day';"
    }
   ],
   "percents": [
@@ -70203,6 +70579,26 @@
    {
     "file": "src/lib/__tests__/safe-number.test.ts",
     "name": "arredonda corretamente"
+   },
+   {
+    "file": "src/lib/__tests__/scorecardTransitions.test.ts",
+    "name": "maquina de estados de scorecard (etapa 125)"
+   },
+   {
+    "file": "src/lib/__tests__/scorecardTransitions.test.ts",
+    "name": "so aceita os status do CHECK da etapa 108"
+   },
+   {
+    "file": "src/lib/__tests__/scorecardTransitions.test.ts",
+    "name": "aceita draft -> submitted e exige supervisor nas demais"
+   },
+   {
+    "file": "src/lib/__tests__/scorecardTransitions.test.ts",
+    "name": "recusa status fora do vocabulario e devolve o motivo"
+   },
+   {
+    "file": "src/lib/__tests__/scorecardTransitions.test.ts",
+    "name": "deixa passar atualizacao que nao muda o status"
    },
    {
     "file": "src/lib/__tests__/security-alerts-presets.test.ts",
@@ -82748,7 +83144,7 @@
     "args": "p_campaign_id UUID",
     "returns": "JSONB",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260722213602_011fe9c6-e570-4180-be7a-d9a276c66f2e.sql",
+    "src": "supabase/migrations/20261205000000_abandono_formula_unica.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_campaign RECORD; v_free_agents INTEGER; v_aht_seconds NUMERIC; v_connect_rate NUMERIC; v_abandon_rate NUMERIC; v_suggested INTEGER; v_reason TEXT; BEGIN SELECT * INTO v_campaign FROM public.dialer_campaigns WHERE id = p_campaign_id; IF NOT FOUND THEN RETURN jsonb_build_object('error', 'campaign_not_found'); END IF; SELECT COUNT(*) INTO v_free_agents FROM public.agents WHERE status = 'available'; SELECT COALESCE(AVG(duration_seconds), 180) INTO v_aht_seconds FROM public.call_sessions WHERE status = 'completed' AND started_at > now() - interval '1 hour'; SELECT COALESCE( COUNT(*) FILTER (WHERE status = 'completed')::NUMERIC / NULLIF(COUNT(*), 0), 0.35 ) INTO v_connect_rate FROM publi …",
@@ -83590,6 +83986,69 @@
      "vault"
     ]
    },
+   "purgar_logs_por_classe": {
+    "args": "p_lote integer DEFAULT 5000",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_removidos jsonb := '{}'::jsonb; v_n integer; v_total integer; BEGIN v_total := 0; LOOP DELETE FROM public.voip_trunk_health_checks WHERE id IN ( SELECT id FROM public.voip_trunk_health_checks WHERE created_at < now() - interval '30 days' LIMIT p_lote); GET DIAGNOSTICS v_n = ROW_COUNT; v_total := v_total + v_n; EXIT WHEN v_n < p_lote; END LOOP; v_removidos := v_removidos || jsonb_build_object('voip_trunk_health_checks', v_total); v_total := 0; LOOP DELETE FROM public.webhook_flush_metrics WHERE id IN ( SELECT id FROM public.webhook_flush_metrics WHERE created_at < now() - interval '30 days' LIMIT p_lote); GET DIAGNOSTICS v_n = ROW_COUNT; v_total := v_total + v_n; EXIT WHEN v_n < p_l …",
+    "raises": [],
+    "tables": [
+     "call_quality_metrics",
+     "login_attempts",
+     "rls_audit_logs",
+     "voip_trunk_health_checks",
+     "webhook_flush_metrics"
+    ]
+   },
+   "purgar_cron_job_run_details": {
+    "args": "p_dias integer DEFAULT 30",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_n integer; BEGIN DELETE FROM cron.job_run_details WHERE end_time < now() - make_interval(days => p_dias); GET DIAGNOSTICS v_n = ROW_COUNT; RETURN v_n; END;",
+    "raises": [],
+    "tables": [
+     "cron"
+    ]
+   },
+   "registrar_indices_sem_uso": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_n integer := 0; v_medidos text[]; BEGIN SELECT coalesce(array_agg(u.indexname), '{}') INTO v_medidos FROM public.unused_indexes u WHERE u.schemaname = 'public'; INSERT INTO public.index_drop_audit (index_name, table_name, sql_generated, action, admin_email) SELECT u.indexname, u.tablename, format('DROP INDEX IF EXISTS public.%I; 'copy', 'etapa-294' FROM public.unused_indexes u WHERE u.schemaname = 'public' AND NOT EXISTS ( SELECT 1 FROM public.index_drop_audit a WHERE a.index_name = u.indexname AND a.admin_email = 'etapa-294'); GET DIAGNOSTICS v_n = ROW_COUNT; RETURN v_n; END;",
+    "raises": [],
+    "tables": [
+     "index_drop_audit",
+     "unused_indexes",
+     "v_medidos"
+    ]
+   },
+   "descartar_indice": {
+    "args": "p_indice text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ddl text; v_medido boolean; BEGIN SELECT EXISTS ( SELECT 1 FROM public.index_drop_audit a WHERE a.index_name = p_indice AND a.admin_email = 'etapa-294' ) INTO v_medido; IF NOT v_medido THEN RAISE EXCEPTION 'indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes', p_indice; END IF; IF to_regclass(format('public.%I', p_indice)) IS NULL THEN RAISE EXCEPTION 'indice % nao existe', p_indice; END IF; SELECT pg_get_indexdef(format('public.%I', p_indice)::regclass) INTO v_ddl; EXECUTE format('DROP INDEX IF EXISTS public.%I', p_indice); UPDATE public.index_drop_audit SET action = 'execute', sql_generated = sql_generated || E'\\n WHERE index_name = p_indice AND admin_e …",
+    "raises": [
+     "indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes",
+     "indice % nao existe"
+    ],
+    "tables": [
+     "index_drop_audit",
+     "v_ddl",
+     "v_medido"
+    ]
+   },
    "_chk248": {
     "args": "cond boolean, txt text",
     "returns": "void",
@@ -83942,6 +84401,16 @@
     "function": "voip_trunks_sem_senha_legada",
     "msg": "etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault)",
     "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "function": "descartar_indice",
+    "msg": "indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "function": "descartar_indice",
+    "msg": "indice % nao existe",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
    }
   ],
   "db_generated": [],
@@ -84123,6 +84592,10 @@
    {
     "file": "src/hooks/useRateLimitData.ts",
     "limit": "50"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "limit": "0"
    },
    {
     "file": "src/hooks/useSLA.ts",
@@ -85440,6 +85913,10 @@
       "escreve:src/hooks/predictive-dialer/api.ts",
       "escreve:supabase/functions/auto-scorecard/index.ts"
      ],
+     "string": [
+      "compara:src/lib/conversations/transitions.ts",
+      "compara:src/lib/scorecardTransitions.ts"
+     ],
      "number": [
       "compara:src/lib/bitrix/retry.ts",
       "compara:src/lib/security-alerts-webhook-history.ts",
@@ -85448,9 +85925,6 @@
      "implemented": [
       "compara:src/pages/SecurityReport.tsx",
       "escreve:src/lib/security-report-data.ts"
-     ],
-     "string": [
-      "compara:src/lib/conversations/transitions.ts"
      ],
      "resolved": [
       "compara:src/pages/Inbox.tsx",
@@ -88248,6 +88722,13 @@
      "authenticated: is_admin_or_supervisor()"
     ]
    },
+   "supabase_migrations.schema_migrations": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "survey_responses": {
     "rls": "enabled",
     "SELECT": [
@@ -88994,6 +89475,11 @@
    "supabase/migrations/20261204071000_rpc_padroes_chamada.sql",
    "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
    "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
+   "supabase/migrations/20261205000000_abandono_formula_unica.sql",
+   "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+   "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+   "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
+   "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
@@ -89036,6 +89522,7 @@
    "cleanup_old_logs",
    "contact_insights_metrics",
    "cron_health_rows",
+   "descartar_indice",
    "dialer_queue_espelha_campanha",
    "dnc_track_removal",
    "edge_function_url",
@@ -89090,12 +89577,15 @@
    "notify_webhook_failure_spike",
    "prevent_role_escalation",
    "process_audit_log",
+   "purgar_cron_job_run_details",
+   "purgar_logs_por_classe",
    "purge_webhook_inbox",
    "queue_health_rows",
    "recalc_deal_health",
    "record_failed_login",
    "record_successful_login",
    "record_trunk_usage",
+   "registrar_indices_sem_uso",
    "reset_public_index_stats",
    "retencao_apagar_lote",
    "retencao_limpar_cron_detalhes",
@@ -89127,6 +89617,7 @@
    "data-lake-flush",
    "dialer-pacing-tick",
    "email-inbound",
+   "enforce-sla",
    "fuzz-test-runner",
    "generate-coaching-track",
    "health-check",
@@ -89134,6 +89625,7 @@
    "login-attempt",
    "request-password-reset",
    "sync-crm-queue",
+   "voip-trunks-healthcheck",
    "webauthn-authenticate",
    "webauthn-challenge",
    "webhook-handler",
@@ -91068,6 +91560,86 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "calculate_predictive_pace",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261205000000_abandono_formula_unica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "calculate_predictive_pace",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261205000000_abandono_formula_unica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purgar_logs_por_classe",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purgar_logs_por_classe",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purgar_cron_job_run_details",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purgar_cron_job_run_details",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_indices_sem_uso",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "descartar_indice",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_indices_sem_uso",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "descartar_indice",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
    }
   ],
   "guards": [
@@ -91881,6 +92453,7 @@
    "esperado_idx": [],
    "esperado_pol": [],
    "gate_ctx": [],
+   "supabase_migrations.schema_migrations": [],
    "financial_impact_daily": [],
    "index_usage": [],
    "migration_status": [],
@@ -92222,6 +92795,14 @@
    },
    {
     "kind": "status",
+    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/lib/conversations/transitions.ts",
+     "compara:src/lib/scorecardTransitions.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `number` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/lib/bitrix/retry.ts",
@@ -92239,13 +92820,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/lib/conversations/transitions.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `disponivel` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/pages/Marketplace.tsx"
@@ -92256,13 +92830,6 @@
     "msg": "valor `beta` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/pages/Marketplace.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `submitted` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/Scorecards.tsx"
     ]
    },
    {
@@ -92874,7 +93441,7 @@
    "`webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "175/182 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "176/183 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -105932,12 +106499,13 @@
   },
   "src/hooks/useSLA.ts": {
    "path": "src/hooks/useSLA.ts",
-   "lines": 292,
+   "lines": 329,
    "exports": [
     "interface SlaPolicy",
     "interface SlaComplianceRow",
     "function venceuPrazo",
     "function useSlaPolicies",
+    "interface SlaComplianceByChannel",
     "function useSlaCompliance",
     "function useUpsertSlaPolicy",
     "interface SlaViolationRow",
@@ -105986,6 +106554,9 @@
      "status"
     ]
    },
+   "rpc": [
+    "get_sla_compliance"
+   ],
    "invokes": [
     "enforce-sla"
    ],
@@ -106001,6 +106572,14 @@
    ],
    "params": [
     {
+     "name": "SLA_COMPLIANCE_BREACHES_LIMIT",
+     "value": "50"
+    },
+    {
+     "name": "SLA_VIOLATION_STATS_SAMPLE",
+     "value": "2000"
+    },
+    {
      "name": "SLA_VIOLATIONS_PAGE_SIZE",
      "value": "20"
     }
@@ -106008,10 +106587,10 @@
    "rule_comments": [
     "apaga um prazo que ja passou, entao a conformidade tambem precisa ve-las.",
     "* A conversa ja passou do prazo de resolucao? (so quem venceu entra na conta) */",
-    "subia sozinho. Agora entram apenas as conversas que ja tinham prazo e ja",
-    "venceram: conversa dentro do prazo nao e cumprida nem violada ainda.",
+    "Etapa 238: a conta (situacoes avaliadas E prazo vencido -- etapa 112) roda",
     "* Classifica o prazo estourado de uma conversa marcada como sla_breached.",
-    "Marcada como violada mas sem prazo vencido calculável: mantém o rótulo genérico"
+    "Marcada como violada mas sem prazo vencido calculável: mantém o rótulo genérico",
+    "Etapa 238: o `.limit(2000)` era o PostgREST cortando em silencio — a"
    ],
    "hooks": [
     "useSlaPolicies",
@@ -106022,8 +106601,8 @@
     "useEnforceSla"
    ],
    "temporal": [
-    "const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();",
-    "const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();"
+    "const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();",
+    "const since = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
    ],
    "percents": [
     "// Sem nenhuma conversa vencida no periodo nao ha o que medir: 100% seria"
@@ -106032,6 +106611,7 @@
     "invoke("
    ],
    "pagination": [
+    "0",
     "2000"
    ]
   },
@@ -110339,11 +110919,8 @@
   },
   "src/hooks/__tests__/useSLA.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useSLA.coverage.test.tsx",
-   "lines": 167,
+   "lines": 187,
    "is_test": true,
-   "rule_comments": [
-    "Etapa 112: o indicador so conta conversa que tinha prazo E ja venceu -- por isso"
-   ],
    "tests": [
     "useSLA",
     "useSlaPolicies loads policies",
@@ -112449,6 +113026,41 @@
    ],
    "doc": "Wrapper central de validação Zod. Ponto único para: schemas canônicos, resolver do React Hook Form, e extração padronizada de erros de formulário (Record<string, string>). Uso em forms RHF: import { zodResolver } from '@/lib/schema'; const form = useForm({ resolver: zodResolver(someSchema) }); Uso e …"
   },
+  "src/lib/scorecardTransitions.ts": {
+   "path": "src/lib/scorecardTransitions.ts",
+   "lines": 63,
+   "exports": [
+    "const SCORECARD_STATUSES",
+    "type ScorecardStatus",
+    "function ehStatusScorecardValido",
+    "interface ScorecardTransitionCheck",
+    "function canTransitionScorecard"
+   ],
+   "enums": [
+    {
+     "name": "SCORECARD_STATUSES",
+     "values": "'draft', 'submitted', 'approved'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "string",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "recusa antes para dar a mensagem certa em vez de \"sem permissao\"."
+   ],
+   "doc": "Etapa 125 (A-126): maquina de estados de `call_scorecards`. O conjunto foi confrontado com o CHECK criado na etapa 108 (`call_scorecards_status_check`: draft | submitted | approved) e com o `CallScorecard[\"status\"]` do hook — nao ha estado inventado.",
+   "calc_fns": [
+    {
+     "name": "canTransitionScorecard",
+     "params": "from: unknown, to: unknown,",
+     "body": "if (!ehStatusScorecardValido(to)) { return { ok: false, motivo: `Status invalido: ${String(to)}`, exigeSupervisor: false }; } if (!ehStatusScorecardValido(from)) { return { ok: false, motivo: `Status atual desconhecido: ${String(from)}`, exigeSupervisor: false }; } if (from === to) return { ok: true, exigeSupervisor: false }; if (!TRANSICOES[from].includes(to)) { return { ok: false, motivo: `Nao e possivel ir de \"${from}\" para \"${to}\"`, exigeSupervisor: false, }; } const exigeSupervisor = !(from …"
+    }
+   ]
+  },
   "src/lib/security-alerts-export.ts": {
    "path": "src/lib/security-alerts-export.ts",
    "lines": 99,
@@ -114393,6 +115005,18 @@
     "safe-number · safeToFixed",
     "PBT: nunca retorna NaN",
     "arredonda corretamente"
+   ]
+  },
+  "src/lib/__tests__/scorecardTransitions.test.ts": {
+   "path": "src/lib/__tests__/scorecardTransitions.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "maquina de estados de scorecard (etapa 125)",
+    "so aceita os status do CHECK da etapa 108",
+    "aceita draft -> submitted e exige supervisor nas demais",
+    "recusa status fora do vocabulario e devolve o motivo",
+    "deixa passar atualizacao que nao muda o status"
    ]
   },
   "src/lib/__tests__/security-alerts-presets.test.ts": {
@@ -122897,7 +123521,7 @@
   },
   "supabase/functions/enforce-sla/index.ts": {
    "path": "supabase/functions/enforce-sla/index.ts",
-   "lines": 223,
+   "lines": 235,
    "exports": [
     "const STATUS_AVALIADOS",
     "function pickPolicy"
@@ -126553,7 +127177,7 @@
   },
   "supabase/functions/voip-trunks-healthcheck/index.ts": {
    "path": "supabase/functions/voip-trunks-healthcheck/index.ts",
-   "lines": 191,
+   "lines": 200,
    "tables": [
     {
      "table": "voip_trunks",
@@ -128222,7 +128846,7 @@
   },
   "supabase/migrations/20261122180000_data_lake_flush_cron_token.sql": {
    "path": "supabase/migrations/20261122180000_data_lake_flush_cron_token.sql",
-   "lines": 53
+   "lines": 56
   },
   "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql": {
    "path": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
@@ -128547,7 +129171,7 @@
   },
   "supabase/migrations/20261129150000_queue_metrics_cron.sql": {
    "path": "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-   "lines": 61
+   "lines": 64
   },
   "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql": {
    "path": "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
@@ -128701,6 +129325,99 @@
    "path": "supabase/migrations/20261204350000_policies_to_authenticated_lote5.sql",
    "lines": 63
   },
+  "supabase/migrations/20261205000000_abandono_formula_unica.sql": {
+   "path": "supabase/migrations/20261205000000_abandono_formula_unica.sql",
+   "lines": 127,
+   "temporal": [
+    "AND started_at > now() - interval '1 hour';",
+    "WHERE started_at > now() - interval '15 minutes';"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205001000_enforce_sla_cron.sql": {
+   "path": "supabase/migrations/20261205001000_enforce_sla_cron.sql",
+   "lines": 67
+  },
+  "supabase/migrations/20261205002000_trunk_health_cron.sql": {
+   "path": "supabase/migrations/20261205002000_trunk_health_cron.sql",
+   "lines": 69
+  },
+  "supabase/migrations/20261205003000_call_sessions_status_check_consolidado.sql": {
+   "path": "supabase/migrations/20261205003000_call_sessions_status_check_consolidado.sql",
+   "lines": 151
+  },
+  "supabase/migrations/20261205004000_colunas_de_tipo_restantes_check.sql": {
+   "path": "supabase/migrations/20261205004000_colunas_de_tipo_restantes_check.sql",
+   "lines": 154
+  },
+  "supabase/migrations/20261205005000_retencao_logs_por_classe.sql": {
+   "path": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+   "lines": 134,
+   "temporal": [
+    "WHERE created_at < now() - interval '180 days'",
+    "WHERE created_at < now() - interval '30 days'",
+    "WHERE created_at < now() - interval '90 days'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql": {
+   "path": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+   "lines": 98,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205010000_hold_events_orfaos.sql": {
+   "path": "supabase/migrations/20261205010000_hold_events_orfaos.sql",
+   "lines": 59,
+   "temporal": [
+    "AND started_at < now() - interval '1 day';"
+   ]
+  },
+  "supabase/migrations/20261205091000_hold_events_orfaos_ledger.sql": {
+   "path": "supabase/migrations/20261205091000_hold_events_orfaos_ledger.sql",
+   "lines": 27
+  },
+  "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql": {
+   "path": "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
+   "lines": 49
+  },
+  "supabase/migrations/20261205140000_queue_metrics_cron_sem_host_literal.sql": {
+   "path": "supabase/migrations/20261205140000_queue_metrics_cron_sem_host_literal.sql",
+   "lines": 35
+  },
+  "supabase/migrations/20261205150000_jobs_sem_host_literal.sql": {
+   "path": "supabase/migrations/20261205150000_jobs_sem_host_literal.sql",
+   "lines": 34
+  },
+  "supabase/migrations/20261205160000_jobs_sem_host_literal_restantes.sql": {
+   "path": "supabase/migrations/20261205160000_jobs_sem_host_literal_restantes.sql",
+   "lines": 89
+  },
+  "supabase/migrations/20261205161000_policies_to_authenticated_faltantes.sql": {
+   "path": "supabase/migrations/20261205161000_policies_to_authenticated_faltantes.sql",
+   "lines": 50
+  },
+  "supabase/migrations/20261205170000_indices_uso_real_etapa242.sql": {
+   "path": "supabase/migrations/20261205170000_indices_uso_real_etapa242.sql",
+   "lines": 23
+  },
+  "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql": {
+   "path": "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
+   "lines": 62,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql": {
+   "path": "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql",
+   "lines": 33
+  },
+  "supabase/migrations/20261205190000_kb_article_history_create_check.sql": {
+   "path": "supabase/migrations/20261205190000_kb_article_history_create_check.sql",
+   "lines": 16
+  },
+  "supabase/migrations/20261206180000_voip_quality_source_type_check.sql": {
+   "path": "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
+   "lines": 52,
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -128741,6 +129458,11 @@
    "lines": 98,
    "is_test": true
   },
+  "supabase/tests/call_sessions_status_dominio_rls_test.sql": {
+   "path": "supabase/tests/call_sessions_status_dominio_rls_test.sql",
+   "lines": 75,
+   "is_test": true
+  },
   "supabase/tests/calling_hours_fail_closed_rls_test.sql": {
    "path": "supabase/tests/calling_hours_fail_closed_rls_test.sql",
    "lines": 50,
@@ -128767,6 +129489,11 @@
   "supabase/tests/client_errors_rls_test.sql": {
    "path": "supabase/tests/client_errors_rls_test.sql",
    "lines": 189,
+   "is_test": true
+  },
+  "supabase/tests/colunas_de_tipo_dominio_rls_test.sql": {
+   "path": "supabase/tests/colunas_de_tipo_dominio_rls_test.sql",
+   "lines": 53,
    "is_test": true
   },
   "supabase/tests/contact_patterns_timezone_rls_test.sql": {
@@ -128822,6 +129549,11 @@
     "'complaint', 'editado no gate', (now() + interval '30 days')::text, v_id);"
    ]
   },
+  "supabase/tests/etapa_104_abandono_unico_test.sql": {
+   "path": "supabase/tests/etapa_104_abandono_unico_test.sql",
+   "lines": 43,
+   "is_test": true
+  },
   "supabase/tests/etapa_124_estados_rls_test.sql": {
    "path": "supabase/tests/etapa_124_estados_rls_test.sql",
    "lines": 11,
@@ -128843,7 +129575,7 @@
   },
   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql": {
    "path": "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-   "lines": 164,
+   "lines": 220,
    "is_test": true,
    "temporal": [
     "select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'"
@@ -128869,22 +129601,21 @@
   },
   "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql": {
    "path": "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-   "lines": 257,
+   "lines": 265,
    "is_test": true,
    "temporal": [
-    "'Alerta ' || g, 'teste', 'security', 'system', now() - interval '1 day'",
-    "'Alerta n', 'teste', 'security', null, now() - interval '1 day'),",
-    "'Alerta o', 'teste', 'marketing', 'cadence', now() - interval '1 day');",
-    "'Alerta v', 'teste', 'security', 'webhook', now() - interval '10 days'),",
-    "'Alerta x', 'teste', 'security', 'authentication', now() - interval '1 day'),",
-    "(now() - interval '1 day', auth.uid(), 'degrading');",
-    "(now() - interval '10 days', auth.uid(), 'degrading'),",
-    "(now() - interval '10 days', auth.uid(), 'degrading');",
+    "'integration', now() - interval '1 day');",
+    "'suspicious_index_drop_activity', now() - interval '10 days'),",
+    "'webhook', now() - interval '1 day'),",
     "(v_a, 2.0, 'poor', now() - interval '1 day'),",
     "(v_a, 4.0, 'good', now() - interval '1 day'),",
     "(v_a, 4.2, 'excellent', now() - interval '1 day'),",
     "(v_b, 4.5, 'excellent', now() - interval '1 day'),",
     "(v_c, 4.1, 'good', now() - interval '10 days');",
+    "now() - interval '1 day'",
+    "null, now() - interval '1 day'),",
+    "select current_setting('teste.admin', true)::uuid, 'poor', now() - interval '1 day';",
+    "select current_setting('teste.admin', true)::uuid, 'poor', now() - interval '10 days'",
     "select now() - interval '2 days' as corte \\gset"
    ]
   },
@@ -128961,6 +129692,11 @@
     "and created_at > now() - interval '1 hour';"
    ]
   },
+  "supabase/tests/hold_events_orfaos_rls_test.sql": {
+   "path": "supabase/tests/hold_events_orfaos_rls_test.sql",
+   "lines": 33,
+   "is_test": true
+  },
   "supabase/tests/hold_events_write_rls_test.sql": {
    "path": "supabase/tests/hold_events_write_rls_test.sql",
    "lines": 248,
@@ -128990,7 +129726,7 @@
   },
   "supabase/tests/internal_tables_rls_test.sql": {
    "path": "supabase/tests/internal_tables_rls_test.sql",
-   "lines": 60,
+   "lines": 65,
    "is_test": true
   },
   "supabase/tests/kb_article_history_rls_test.sql": {
@@ -129039,8 +129775,11 @@
   },
   "supabase/tests/probe_083_crm_queue_rls_test.sql": {
    "path": "supabase/tests/probe_083_crm_queue_rls_test.sql",
-   "lines": 50,
-   "is_test": true
+   "lines": 37,
+   "is_test": true,
+   "temporal": [
+    "WHERE status = 'pending' AND next_retry_at < now() - interval '15 minutes'"
+   ]
   },
   "supabase/tests/probe_083b_cron_tick_rls_test.sql": {
    "path": "supabase/tests/probe_083b_cron_tick_rls_test.sql",
@@ -129064,7 +129803,7 @@
   },
   "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql": {
    "path": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
-   "lines": 177,
+   "lines": 194,
    "is_test": true
   },
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql": {
@@ -129394,10 +130133,60 @@
   }
  },
  "git": {
-  "sha": "4d4ba996e9b7e2a4fb016034f98fb467bd5dd24f",
+  "sha": "f7a860a294dd1a54e12872a942c365b43b87c960",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f7a860a",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "chore: resgate da etapa 125 e fechamento do CI de banco (#632)",
+    "files": [
+     ".env.example",
+     ".github/workflows/migrations.yml",
+     "docs/agentes/banco.md",
+     "docs/edge-functions/README.md",
+     "scripts/ci/apply-migrations.sh",
+     "src/hooks/__tests__/useSLA.coverage.test.tsx",
+     "src/hooks/useSLA.ts",
+     "src/lib/__tests__/scorecardTransitions.test.ts",
+     "src/lib/scorecardTransitions.ts",
+     "supabase/config.toml",
+     "supabase/functions/enforce-sla/index.ts",
+     "supabase/functions/voip-trunks-healthcheck/index.ts",
+     "supabase/migrations/20261122180000_data_lake_flush_cron_token.sql",
+     "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+     "supabase/migrations/20261205000000_abandono_formula_unica.sql",
+     "supabase/migrations/20261205001000_enforce_sla_cron.sql",
+     "supabase/migrations/20261205002000_trunk_health_cron.sql",
+     "supabase/migrations/20261205003000_call_sessions_status_check_consolidado.sql",
+     "supabase/migrations/20261205004000_colunas_de_tipo_restantes_check.sql",
+     "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+     "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+     "supabase/migrations/20261205010000_hold_events_orfaos.sql",
+     "supabase/migrations/20261205091000_hold_events_orfaos_ledger.sql",
+     "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
+     "supabase/migrations/20261205140000_queue_metrics_cron_sem_host_literal.sql",
+     "supabase/migrations/20261205150000_jobs_sem_host_literal.sql",
+     "supabase/migrations/20261205160000_jobs_sem_host_literal_restantes.sql",
+     "supabase/migrations/20261205161000_policies_to_authenticated_faltantes.sql",
+     "supabase/migrations/20261205170000_indices_uso_real_etapa242.sql",
+     "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
+     "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql",
+     "supabase/migrations/20261205190000_kb_article_history_create_check.sql",
+     "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
+     "supabase/tests/call_sessions_status_dominio_rls_test.sql",
+     "supabase/tests/colunas_de_tipo_dominio_rls_test.sql",
+     "supabase/tests/etapa_104_abandono_unico_test.sql",
+     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+     "supabase/tests/hold_events_orfaos_rls_test.sql",
+     "supabase/tests/internal_tables_rls_test.sql",
+     "supabase/tests/probe_083_crm_queue_rls_test.sql",
+     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql"
+    ]
+   },
    {
     "sha": "4d4ba99",
     "date": "2026-12-05",
@@ -129953,31 +130742,32 @@
      "docs/agentes/banco.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "a40c099",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(banco): CHECK e espelhamento de status na fila do discador (etapa 148) (#551)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
-     "supabase/tests/dialer_queue_status_check_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    19
    ],
    [
     "docs/edge-functions/README.md",
-    7
+    8
    ],
    [
     "src/integrations/supabase/types.ts",
     6
+   ],
+   [
+    "docs/agentes/banco.md",
+    3
+   ],
+   [
+    "scripts/ci/apply-migrations.sh",
+    3
+   ],
+   [
+    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+    3
    ],
    [
     "src/pages/OutboundCompliance.tsx",
@@ -129996,11 +130786,27 @@
     3
    ],
    [
-    "docs/qa/03-ACHADOS.md",
+    "src/hooks/__tests__/useSLA.coverage.test.tsx",
     2
    ],
    [
-    "scripts/ci/apply-migrations.sh",
+    "src/hooks/useSLA.ts",
+    2
+   ],
+   [
+    "supabase/functions/enforce-sla/index.ts",
+    2
+   ],
+   [
+    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+    2
+   ],
+   [
+    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+    2
+   ],
+   [
+    "docs/qa/03-ACHADOS.md",
     2
    ],
    [
@@ -130017,34 +130823,6 @@
    ],
    [
     "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
-    2
-   ],
-   [
-    "supabase/tests/cadence_tick_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
-    2
-   ],
-   [
-    "tsconfig.tsbuildinfo",
-    2
-   ],
-   [
-    "src/hooks/useBestTimeToContact.ts",
-    2
-   ],
-   [
-    "supabase/functions/auto-scorecard/index.ts",
     2
    ]
   ]
