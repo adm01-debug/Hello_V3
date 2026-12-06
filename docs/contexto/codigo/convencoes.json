@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)",
    "ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)",
    "ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)",
    "chore: resgate da etapa 125 e fechamento do CI de banco (#632)",
-   "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)",
-   "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)"
+   "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)"
   ]
  },
  "pr_template": null,

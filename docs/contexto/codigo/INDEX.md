@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d7106bf93209864699dc3d666b0bd5807017060a` (2026-12-06T03:29:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2cfcf071ae875a1b414bc27b3bf1f6bffd8e29d` (2026-12-06T17:54:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -384,13 +384,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11223 nós · 29005 arestas · 1049 comunidades · grafo do commit `d7106bf9`
+- 11223 nós · 29005 arestas · 1049 comunidades · grafo do commit `c2cfcf07`
 - comunidades maiores: lucide-react (275), react (212), vitest (187), sonner (153), usePageTitle (139), protectedRoutes.tsx (136), traceHeaders (129), 5. Em uso por rota (121), cn (120), utils.ts (120), buildCorsHeaders (115), validator.ts (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (195)
+- docs/qa/05-PROGRESSO.md (194)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (16)
 - .github/workflows/ci.yml (15)
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `c2cfcf0` fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)
 - 2026-12-06 `d7106bf` ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)
 - 2026-12-06 `2ae929e` ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)
 - 2026-12-06 `f7a860a` chore: resgate da etapa 125 e fechamento do CI de banco (#632)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `2017ee8` feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)
 - 2026-12-04 `0e3d37e` fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)
 - 2026-12-04 `967a4fd` fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)
-- 2026-12-04 `906a03b` fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

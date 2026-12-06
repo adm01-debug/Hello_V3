@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d7106bf93209864699dc3d666b0bd5807017060a",
+  "commit": "c2cfcf071ae875a1b414bc27b3bf1f6bffd8e29d",
   "branch": "main",
-  "data_commit": "2026-12-06T03:29:00-03:00",
+  "data_commit": "2026-12-06T17:54:26-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c2cfcf0",
+    "data": "2026-12-06",
+    "assunto": "fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)"
+   },
    {
     "sha": "d7106bf",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "c013103",
     "data": "2026-12-04",
     "assunto": "fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)"
-   },
-   {
-    "sha": "f7be588",
-    "data": "2026-12-04",
-    "assunto": "feat(seguranca): senha de bind do LDAP no Vault e script de migracao dos troncos (etapas 021 e 022) (#559)"
    }
   ],
-  "arquivos_mudados_7d": 479,
+  "arquivos_mudados_7d": 395,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 195
+    "mudancas": 194
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 195
+    "mudancas": 194
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/auto-scorecard/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".env.example",
     "mudancas": 7
    },
@@ -278,7 +274,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/chatbot-respond/index.ts",
+    "arquivo": "supabase/functions/auto-scorecard/index.ts",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 6
    }
   ],
