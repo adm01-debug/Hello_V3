@@ -91,7 +91,7 @@ export function ContactAlertsDropdown() {
       }}
     >
       <PopoverTrigger asChild>
-        <Button aria-label="Alertas de contatos" variant="ghost" size="icon" className="relative">
+        <Button aria-label="Alertas de contatos" variant="ghost" size="icon" className="relative max-md:h-11 max-md:w-11">
           <Bell className="h-5 w-5" />
           {unreadCount > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground">
@@ -212,7 +212,7 @@ export function ContactAlertsDropdown() {
                         <Button aria-label="Marcar o alerta como tratado"
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6"
+                          className="h-6 w-6 max-md:h-11 max-md:w-11"
                           onClick={(e) => {
                             e.stopPropagation();
                             markAsActioned(alert.id);
@@ -224,7 +224,7 @@ export function ContactAlertsDropdown() {
                       <Button aria-label="Excluir o alerta"
                         variant="ghost"
                         size="icon"
-                        className="h-6 w-6 text-destructive"
+                        className="h-6 w-6 max-md:h-11 max-md:w-11 text-destructive"
                         onClick={(e) => {
                           e.stopPropagation();
                           deleteAlert(alert.id);

@@ -74,6 +74,7 @@ export function VoicePreferencesPanel() {
             disabled={!supported}
             onCheckedChange={() => toggleTts()}
             aria-label="Ativar resposta falada do assistente"
+            className="max-md:h-7"
           />
         </div>
 
