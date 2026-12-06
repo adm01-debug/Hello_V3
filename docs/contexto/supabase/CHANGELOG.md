@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 11:36 UTC
+
+- **constraints** alterado (1): `public.notifications.notifications_source_type_check`
+- **functions** adicionado (1): `helpers.notification_source_type_valido(valor text)`
+- **functions** alterado (10): `public.agent_quality_ranking(p_since timestamp with time zone)`, `public.audit_table_change()`, `public.bridge_voip_alert_to_notification()`, `public.edge_function_url(p_slug text)`, `public.get_agent_quality_ranking(p_hours integer)`, `public.get_sla_compliance(p_days integer)`, `public.handle_kb_article_history()`, `public.match_kb_articles(query_embedding vector, match_threshold double precision, match_count integer, filter_category_id uuid)`, `public.security_alert_sources(p_since timestamp with time zone)`, `public.token_cron_valido(p_nome text, p_token text)`
+
 ## 2026-12-06 02:25 UTC
 
 - **functions** alterado (16): `public.apply_migration(p_version character varying, p_name character varying, p_checksum character varying)`, `public.call_patterns_by_contact(p_contact_ids uuid[], p_per_contact integer, p_timezone text)`, `public.edge_function_url(p_slug text)`, `public.ensure_single_default_filter()`, `public.exec_sql(query text)`, `public.get_agent_quality_ranking(p_hours integer)`, `public.get_optimistic_lock_stats(p_since timestamp with time zone, p_table text)`, `public.get_webhook_flush_daily(p_days integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_admin_or_supervisor()`, `public.log_critical_rls_event()`, `public.retencao_apagar_lote(p_tabela text, p_prazo_dias integer, p_lote integer)`, `public.retencao_limpar_cron_detalhes(p_prazo_dias integer)`, `public.rollback_migration(p_version character varying, p_reason text)`, `public.update_saved_filters_updated_at()`, `public.voip_trunk_secret_upsert(p_nome text, p_valor text, p_descricao text)`

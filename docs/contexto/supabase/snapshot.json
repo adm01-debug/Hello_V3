@@ -29701,7 +29701,7 @@
           "source_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (source_type = ANY (ARRAY['agent_ranking'::text, 'api_endpoint'::text, 'authentication'::text, 'auto_coaching'::text, 'cadence'::text, 'consent_record'::text, 'cron_health'::text, 'extension_bulk'::text, 'idle_index_hotspot'::text, 'integration'::text, 'optimistic_lock_hotspot'::text, 'password_reset_request'::text, 'queue_health'::text, 'suspicious_index_drop_activity'::text, 'system'::text, 'system_maintenance'::text, 'table_bloat_hotspot'::text, 'voip_trunk'::text, 'voip_trunk_offline'::text, 'webhook'::text, 'webhook_failure_spike'::text]))",
+        "definition": "CHECK (helpers.notification_source_type_valido(source_type))",
         "name": "notifications_source_type_check",
         "on_delete": null,
         "on_update": null,
@@ -33276,6 +33276,43 @@
     "foreign_servers": [],
     "functions": [
       {
+        "args": "valor text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "8cdf13085ab65d27",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "notification_source_type_valido",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "helpers",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_phone text, p_reason text, p_source text, p_notes text, p_expires_at timestamp with time zone",
         "callers": {
           "code": [
@@ -33317,8 +33354,13 @@
       {
         "args": "p_since timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/components/network/AgentQualityRanking.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -33518,9 +33560,13 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261205004000_colunas_de_tipo_restantes_check.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -33565,9 +33611,13 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -34714,6 +34764,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261122180000_data_lake_flush_cron_token.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261126100000_edge_function_urls_from_vault.sql",
               "hits": 3
             },
@@ -34731,10 +34785,30 @@
             },
             {
               "file": "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261205001000_enforce_sla_cron.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261205002000_trunk_health_cron.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261205140000_queue_metrics_cron_sem_host_literal.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261205150000_jobs_sem_host_literal.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261205160000_jobs_sem_host_literal_restantes.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 11,
           "cron": [
             "11:generate-coaching-tracks-daily",
             "12:dialer-pacing-tick",
@@ -35110,13 +35184,8 @@
       {
         "args": "p_hours integer",
         "callers": {
-          "code": [
-            {
-              "file": "src/components/network/AgentQualityRanking.tsx",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35644,8 +35713,13 @@
       {
         "args": "p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useSLA.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36140,9 +36214,13 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261205190000_kb_article_history_create_check.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37268,11 +37346,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20260522143305_624e925f-881b-40a9-828f-1cdf672f1e08.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38165,8 +38247,17 @@
       {
         "args": "p_since timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useSecurityAlertNotifications.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38349,11 +38440,27 @@
               "hits": 3
             },
             {
+              "file": "supabase/functions/enforce-sla/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/voip-trunks-healthcheck/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261128110000_crm_sync_queue_cron.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261205001000_enforce_sla_cron.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261205002000_trunk_health_cron.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58317,6 +58424,12 @@
       }
     ],
     "schemas": [
+      {
+        "comment": null,
+        "name": "helpers",
+        "owner": "postgres",
+        "usage_api_roles": "anon, authenticated, service_role"
+      },
       {
         "comment": "standard public schema",
         "name": "public",
