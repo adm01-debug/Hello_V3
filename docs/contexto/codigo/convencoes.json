@@ -30,7 +30,7 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/diagnostico (12)",
-   "scripts/ci (9)",
+   "scripts/ci (11)",
    "scripts/inventario (7)"
   ],
   "docs": [
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)",
    "ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)",
    "chore: resgate da etapa 125 e fechamento do CI de banco (#632)",
    "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)",
-   "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)",
-   "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)"
+   "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)"
   ]
  },
  "pr_template": null,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ae929e7d8` · branch `main` · 2026-12-06 05:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7106bf932` · branch `main` · 2026-12-06 06:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1964,8 +1964,6 @@ _nenhum item encontrado_
 | `SLA_VIOLATIONS_PAGE_SIZE` | `20` | `src/hooks/useSLA.ts` |
 | `ALL_SOURCES` | `"__all__"` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useSecurityAlertNotifications.ts` |
-| `ALERT_SOURCES_PAGE` | `1000` | `src/hooks/useSecurityAlertNotifications.ts` |
-| `ALERT_SOURCES_MAX_ROWS` | `20000` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `SESSION_DURATION_HOURS` | `24` | `src/hooks/useSessionManager.ts` |
 | `REFRESH_THRESHOLD_MINUTES` | `30` | `src/hooks/useSessionManager.ts` |
 | `SURVEY_COLUMNS` | `'id, name, survey_type, description, questions, is_active'` | `src/hooks/useSurveys.ts` |
@@ -3366,7 +3364,6 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/TranslationCenter.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
-| Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de | `src/pages/roles/RoleAuditTrail.tsx` |
 | * Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração | `supabase/functions/_shared/allowed-hosts.ts` |
 | deve sair sem passar por `assertSafeOutboundUrl`. | `supabase/functions/_shared/allowed-hosts.ts` |
 | `allowPrivate` remove apenas o bloqueio de faixas privadas. | `supabase/functions/_shared/allowed-hosts.ts` |

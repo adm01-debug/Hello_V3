@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 41,
+ "total": 43,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -67,11 +67,12 @@
   {
    "arquivo": "scripts/ci/apply-migrations.sh",
    "descricao": "Etapa 134 - aplica as migrations do repositorio num Postgres vazio e registra cada falha. O objetivo nao e \"passar de qualquer jeito\": e provar (ou refutar)",
-   "linhas": 803,
+   "linhas": 912,
    "env": [],
    "npm_scripts": [],
    "workflows": [
-    "banco-virgem.yml"
+    "banco-virgem.yml",
+    "ci.yml"
    ],
    "orfao": false
   },
@@ -146,6 +147,26 @@
    "arquivo": "scripts/ci/check-verify-jwt.mjs",
    "descricao": "Etapa 054: toda edge function precisa ter o verify_jwt declarado. O default implicito (true) foi a causa de anos de 401 silencioso em edges",
    "linhas": 53,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/run-rls-tests.sh",
+   "descricao": "Etapa 053 - roda supabase/tests/*_rls_test.sql contra um Postgres DESCARTAVEL construido do zero a partir de supabase/migrations/, em vez de contra producao.",
+   "linhas": 139,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/seed-rls-fixtures.sh",
+   "descricao": "Etapa 053 - dados de base para a suite de RLS rodar no banco descartavel. Dos 52 testes de RLS, 15 precisam de linhas em auth.users (identidade para",
+   "linhas": 213,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

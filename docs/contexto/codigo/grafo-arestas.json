@@ -5050,6 +5050,7 @@
    "supabase/functions/_shared/call-patterns.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/fuso-operacao.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/compute-best-time/local-hour_test.ts": [

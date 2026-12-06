@@ -844,7 +844,7 @@
    "nome": "compute-best-time",
    "entrada": "supabase/functions/compute-best-time/index.ts",
    "arquivos": 2,
-   "linhas": 122,
+   "linhas": 123,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -857,7 +857,6 @@
     "call_patterns_by_contact"
    ],
    "env": [
-    "OPERATION_TIME_ZONE",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -869,6 +868,7 @@
     "call-patterns.ts",
     "cors.ts",
     "errors.ts",
+    "fuso-operacao.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [

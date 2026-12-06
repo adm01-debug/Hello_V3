@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2ae929e7d829dba2c070a8aa1d81575c27f75664",
+  "sha": "d7106bf93209864699dc3d666b0bd5807017060a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-06 05:00 UTC",
-  "files_total": 2045,
+  "generated_at": "2026-12-06 06:33 UTC",
+  "files_total": 2047,
   "code_files": 1823,
-  "code_lines": 222047
+  "code_lines": 222143
  },
  "version": "1.3.2",
- "facts_hash": "6735f991fce3d6c6",
+ "facts_hash": "df48746ff7212d17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -30970,7 +30970,7 @@
      "voip-sla-report"
     ],
     "rpc_transitive": [
-     "get_agent_quality_ranking"
+     "agent_quality_ranking"
     ],
     "deps_count": 59
    },
@@ -32254,7 +32254,6 @@
      "contacts"
     ],
     "env": [
-     "OPERATION_TIME_ZONE",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -35710,7 +35709,7 @@
   {
    "module": "src/components",
    "files": 396,
-   "lines": 46856,
+   "lines": 46844,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35971,7 +35970,7 @@
   {
    "module": "src/hooks",
    "files": 361,
-   "lines": 46483,
+   "lines": 46466,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36467,7 +36466,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 25053,
+   "lines": 25048,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -36703,7 +36702,7 @@
   {
    "module": "supabase/functions",
    "files": 239,
-   "lines": 26277,
+   "lines": 26278,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36935,7 +36934,7 @@
   {
    "module": "supabase/migrations",
    "files": 334,
-   "lines": 24595,
+   "lines": 24623,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37027,7 +37026,7 @@
   {
    "module": "supabase/tests",
    "files": 69,
-   "lines": 8856,
+   "lines": 8957,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39008,7 +39007,6 @@
    },
    "voip_quality_alerts": {
     "select": [
-     "src/components/network/AgentQualityRanking.tsx",
      "src/components/network/QualityAlertsCard.tsx",
      "supabase/functions/voip-diagnostic-voice-qa/index.ts",
      "supabase/functions/voip-executive-narrative/index.ts",
@@ -40127,8 +40125,7 @@
     "supabase/functions/whatsapp-rewrite/index.ts"
    ],
    "OPERATION_TIME_ZONE": [
-    "supabase/functions/_shared/fuso-operacao.ts",
-    "supabase/functions/compute-best-time/index.ts"
+    "supabase/functions/_shared/fuso-operacao.ts"
    ],
    "PGDUMP": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -40579,6 +40576,9 @@
    "add_to_dnc": [
     "src/hooks/useDNCCompliance.ts"
    ],
+   "agent_quality_ranking": [
+    "src/components/network/AgentQualityRanking.tsx"
+   ],
    "apply_predictive_pacing": [
     "supabase/functions/dialer-pacing-tick/index.ts"
    ],
@@ -40647,9 +40647,6 @@
    ],
    "get_agent_performance": [
     "src/pages/Reports.tsx"
-   ],
-   "get_agent_quality_ranking": [
-    "src/components/network/AgentQualityRanking.tsx"
    ],
    "get_agents_with_active_calls": [
     "src/hooks/useDashboardData.ts"
@@ -40749,6 +40746,9 @@
    ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "security_alert_sources": [
+    "src/hooks/useSecurityAlertNotifications.ts"
    ],
    "status_trunk_daily": [
     "src/pages/Status.tsx"
@@ -45889,10 +45889,6 @@
    {
     "file": "src/pages/admin/SecurityAuditDashboard.tsx",
     "text": "').order('created_at', { ascending: false }).limit(200),"
-   },
-   {
-    "file": "src/pages/roles/RoleAuditTrail.tsx",
-    "text": "Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de"
    },
    {
     "file": "supabase/functions/_shared/allowed-hosts.ts",
@@ -53548,16 +53544,6 @@
     "file": "src/hooks/useSecurityAlertNotifications.ts",
     "name": "PAGE_SIZE",
     "value": "50"
-   },
-   {
-    "file": "src/hooks/useSecurityAlertNotifications.ts",
-    "name": "ALERT_SOURCES_PAGE",
-    "value": "1000"
-   },
-   {
-    "file": "src/hooks/useSecurityAlertNotifications.ts",
-    "name": "ALERT_SOURCES_MAX_ROWS",
-    "value": "20000"
    },
    {
     "file": "src/hooks/useSessionManager.ts",
@@ -98628,24 +98614,12 @@
   },
   "src/components/network/AgentQualityRanking.tsx": {
    "path": "src/components/network/AgentQualityRanking.tsx",
-   "lines": 173,
+   "lines": 161,
    "exports": [
     "function AgentQualityRanking"
    ],
-   "tables": [
-    {
-     "table": "voip_quality_alerts",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "voip_quality_alerts": [
-     "created_at",
-     "id"
-    ]
-   },
    "rpc": [
-    "get_agent_quality_ranking"
+    "agent_quality_ranking"
    ],
    "errors": [
     "Falha ao carregar ranking de agentes"
@@ -106834,15 +106808,11 @@
   },
   "src/hooks/useSecurityAlertNotifications.ts": {
    "path": "src/hooks/useSecurityAlertNotifications.ts",
-   "lines": 242,
+   "lines": 225,
    "exports": [
     "function useSecurityAlertNotifications"
    ],
    "tables": [
-    {
-     "table": "notifications",
-     "op": "select"
-    },
     {
      "table": "notifications",
      "op": "select"
@@ -106877,6 +106847,9 @@
      "type"
     ]
    },
+   "rpc": [
+    "security_alert_sources"
+   ],
    "channels": [
     "admin-security-alerts"
    ],
@@ -106893,14 +106866,6 @@
     {
      "name": "PAGE_SIZE",
      "value": "50"
-    },
-    {
-     "name": "ALERT_SOURCES_PAGE",
-     "value": "1000"
-    },
-    {
-     "name": "ALERT_SOURCES_MAX_ROWS",
-     "value": "20000"
     }
    ],
    "hooks": [
@@ -119569,7 +119534,7 @@
   },
   "src/pages/roles/RoleAuditTrail.tsx": {
    "path": "src/pages/roles/RoleAuditTrail.tsx",
-   "lines": 326,
+   "lines": 321,
    "exports": [
     "function RoleAuditTrail"
    ],
@@ -119608,9 +119573,6 @@
    ],
    "role_checks": [
     "string"
-   ],
-   "rule_comments": [
-    "Etapa 238: o export lia no maximo 5.000 linhas e chamava isso de"
    ]
   },
   "src/pages/roles/RoleStatsCards.tsx": {
@@ -122847,7 +122809,7 @@
   },
   "supabase/functions/compute-best-time/index.ts": {
    "path": "supabase/functions/compute-best-time/index.ts",
-   "lines": 91,
+   "lines": 92,
    "tables": [
     {
      "table": "contacts",
@@ -122868,7 +122830,6 @@
     "call_patterns_by_contact"
    ],
    "env": [
-    "OPERATION_TIME_ZONE",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -128515,7 +128476,7 @@
   },
   "supabase/migrations/20260522143305_624e925f-881b-40a9-828f-1cdf672f1e08.sql": {
    "path": "supabase/migrations/20260522143305_624e925f-881b-40a9-828f-1cdf672f1e08.sql",
-   "lines": 10
+   "lines": 15
   },
   "supabase/migrations/20260522144442_6afe1433-a0eb-47d9-a4ed-80dda371fc09.sql": {
    "path": "supabase/migrations/20260522144442_6afe1433-a0eb-47d9-a4ed-80dda371fc09.sql",
@@ -129177,7 +129138,7 @@
   },
   "supabase/migrations/20261129150000_queue_metrics_cron.sql": {
    "path": "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-   "lines": 64
+   "lines": 78
   },
   "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql": {
    "path": "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
@@ -129307,7 +129268,7 @@
   },
   "supabase/migrations/20261204290000_notifications_source_type_vigias.sql": {
    "path": "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
-   "lines": 45
+   "lines": 54
   },
   "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql": {
    "path": "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql",
@@ -129576,7 +129537,7 @@
   },
   "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql": {
    "path": "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
-   "lines": 22,
+   "lines": 36,
    "is_test": true
   },
   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql": {
@@ -129607,7 +129568,7 @@
   },
   "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql": {
    "path": "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-   "lines": 265,
+   "lines": 270,
    "is_test": true,
    "temporal": [
     "'integration', now() - interval '1 day');",
@@ -129676,7 +129637,7 @@
   },
   "supabase/tests/geo_tables_retroativo_rls_test.sql": {
    "path": "supabase/tests/geo_tables_retroativo_rls_test.sql",
-   "lines": 249,
+   "lines": 272,
    "is_test": true,
    "side_effects": [
     "notify_on_block"
@@ -129758,7 +129719,7 @@
   },
   "supabase/tests/policies_to_authenticated_restante_rls_test.sql": {
    "path": "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
-   "lines": 173,
+   "lines": 180,
    "is_test": true
   },
   "supabase/tests/polymorphic_pointer_comments_rls_test.sql": {
@@ -129809,12 +129770,12 @@
   },
   "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql": {
    "path": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
-   "lines": 194,
+   "lines": 199,
    "is_test": true
   },
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql": {
    "path": "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
-   "lines": 123,
+   "lines": 133,
    "is_test": true,
    "temporal": [
     "delete from public.rate_limit_logs where endpoint = 'gate-etapa-029' and created_at < now() - interval '7 days';",
@@ -129833,7 +129794,7 @@
   },
   "supabase/tests/redaction_log_rls_test.sql": {
    "path": "supabase/tests/redaction_log_rls_test.sql",
-   "lines": 148,
+   "lines": 167,
    "is_test": true,
    "uses_service_role": true
   },
@@ -129886,7 +129847,7 @@
   },
   "supabase/tests/webhook_secrets_rls_test.sql": {
    "path": "supabase/tests/webhook_secrets_rls_test.sql",
-   "lines": 166,
+   "lines": 184,
    "is_test": true,
    "uses_service_role": true
   },
@@ -130139,10 +130100,41 @@
   }
  },
  "git": {
-  "sha": "2ae929e7d829dba2c070a8aa1d81575c27f75664",
+  "sha": "d7106bf93209864699dc3d666b0bd5807017060a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d7106bf",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/agentes/banco.md",
+     "docs/edge-functions/README.md",
+     "scripts/ci/apply-migrations.sh",
+     "scripts/ci/run-rls-tests.sh",
+     "scripts/ci/seed-rls-fixtures.sh",
+     "src/components/network/AgentQualityRanking.tsx",
+     "src/hooks/useSecurityAlertNotifications.ts",
+     "src/pages/roles/RoleAuditTrail.tsx",
+     "supabase/functions/compute-best-time/index.ts",
+     "supabase/migrations/20241231000000_saved_filters.sql",
+     "supabase/migrations/20250101000000_versioning.sql",
+     "supabase/migrations/20260522143305_624e925f-881b-40a9-828f-1cdf672f1e08.sql",
+     "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+     "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
+     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+     "supabase/tests/geo_tables_retroativo_rls_test.sql",
+     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
+     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
+     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
+     "supabase/tests/redaction_log_rls_test.sql",
+     "supabase/tests/webhook_secrets_rls_test.sql"
+    ]
+   },
    {
     "sha": "2ae929e",
     "date": "2026-12-06",
@@ -130735,30 +130727,16 @@
      "supabase/functions/validate-geo/index.ts",
      "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
     ]
-   },
-   {
-    "sha": "a972108",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(compliance): aplica as tres regras e padroniza o intervalo em segundos (etapas 121 e 123) (#548)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/compliance/ComplianceSettings.tsx",
-     "src/hooks/useDNCCompliance.ts",
-     "src/lib/compliance/__tests__/discagem.test.ts",
-     "src/lib/compliance/discagem.ts",
-     "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    18
+    17
    ],
    [
     "docs/edge-functions/README.md",
-    8
+    9
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -130766,10 +130744,26 @@
    ],
    [
     ".github/workflows/ci.yml",
-    4
+    5
    ],
    [
     "scripts/ci/apply-migrations.sh",
+    4
+   ],
+   [
+    "supabase/functions/compute-best-time/index.ts",
+    4
+   ],
+   [
+    "docs/agentes/banco.md",
+    3
+   ],
+   [
+    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+    3
+   ],
+   [
+    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
     3
    ],
    [
@@ -130781,55 +130775,39 @@
     3
    ],
    [
-    "supabase/functions/compute-best-time/index.ts",
-    3
-   ],
-   [
     "deno.lock",
     3
    ],
    [
-    "vercel.json",
+    "src/components/network/AgentQualityRanking.tsx",
     2
    ],
    [
-    "docs/agentes/banco.md",
+    "src/hooks/useSecurityAlertNotifications.ts",
     2
    ],
    [
-    "src/hooks/__tests__/useSLA.coverage.test.tsx",
+    "src/pages/roles/RoleAuditTrail.tsx",
     2
    ],
    [
-    "src/hooks/useSLA.ts",
+    "supabase/migrations/20241231000000_saved_filters.sql",
     2
    ],
    [
-    "supabase/functions/enforce-sla/index.ts",
+    "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
     2
    ],
    [
-    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+    "supabase/tests/geo_tables_retroativo_rls_test.sql",
     2
    ],
    [
-    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+    "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
     2
    ],
    [
-    "docs/qa/03-ACHADOS.md",
-    2
-   ],
-   [
-    "supabase/functions/check-queue-metrics/index.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20250103000000_triggers.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
+    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     2
    ]
   ]

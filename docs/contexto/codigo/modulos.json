@@ -2129,6 +2129,7 @@
    ],
    "rpcs": [
     "add_to_dnc",
+    "agent_quality_ranking",
     "calculate_predictive_pace",
     "check_all_tables_rls_status",
     "check_calling_hours",
@@ -2139,7 +2140,6 @@
     "expire_parked_calls",
     "get_agent_financial_leaderboard",
     "get_agent_performance",
-    "get_agent_quality_ranking",
     "get_agents_with_active_calls",
     "get_call_history_with_summaries",
     "get_call_volume_stats",
@@ -2156,7 +2156,8 @@
     "log_index_drop_copy",
     "match_kb_articles",
     "record_trunk_usage",
-    "reorder_dialer_favorites"
+    "reorder_dialer_favorites",
+    "security_alert_sources"
    ],
    "buckets": [
     "call-recordings",
@@ -2309,7 +2310,7 @@
    "modulo": "components/network",
    "arquivos": 17,
    "testes": 1,
-   "linhas": 3089,
+   "linhas": 3077,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2353,7 +2354,7 @@
     "voip_recommendation_actions"
    ],
    "rpcs": [
-    "get_agent_quality_ranking"
+    "agent_quality_ranking"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2374,7 +2375,7 @@
      "voip_quality_alerts"
     ],
     "rpcs": [
-     "get_agent_quality_ranking"
+     "agent_quality_ranking"
     ]
    },
    "importado_por_outros_modulos": [
@@ -3632,7 +3633,7 @@
    "modulo": "hooks",
    "arquivos": 177,
    "testes": 0,
-   "linhas": 23532,
+   "linhas": 23515,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4301,7 +4302,8 @@
     "log_audit_event",
     "match_kb_articles",
     "record_trunk_usage",
-    "reorder_dialer_favorites"
+    "reorder_dialer_favorites",
+    "security_alert_sources"
    ],
    "buckets": [
     "call-recordings",
@@ -4577,7 +4579,8 @@
      "log_audit_event",
      "match_kb_articles",
      "record_trunk_usage",
-     "reorder_dialer_favorites"
+     "reorder_dialer_favorites",
+     "security_alert_sources"
     ]
    },
    "importado_por_outros_modulos": [
@@ -6551,6 +6554,7 @@
    ],
    "rpcs": [
     "add_to_dnc",
+    "agent_quality_ranking",
     "calculate_predictive_pace",
     "check_all_tables_rls_status",
     "check_calling_hours",
@@ -6560,7 +6564,6 @@
     "expire_parked_calls",
     "get_agent_financial_leaderboard",
     "get_agent_performance",
-    "get_agent_quality_ranking",
     "get_agents_with_active_calls",
     "get_call_history_with_summaries",
     "get_call_volume_stats",
@@ -6895,7 +6898,8 @@
     "get_top_slow_queries",
     "get_webhook_flush_daily",
     "log_audit_event",
-    "log_index_drop_copy"
+    "log_index_drop_copy",
+    "security_alert_sources"
    ],
    "buckets": [
     "data-lake-exports"
@@ -7049,7 +7053,7 @@
    "modulo": "pages/roles",
    "arquivos": 6,
    "testes": 2,
-   "linhas": 681,
+   "linhas": 676,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7612,6 +7616,7 @@
    ],
    "rpcs": [
     "add_to_dnc",
+    "agent_quality_ranking",
     "calculate_predictive_pace",
     "check_all_tables_rls_status",
     "check_calling_hours",
@@ -7622,7 +7627,6 @@
     "expire_parked_calls",
     "get_agent_financial_leaderboard",
     "get_agent_performance",
-    "get_agent_quality_ranking",
     "get_agents_with_active_calls",
     "get_call_history_with_summaries",
     "get_call_volume_stats",
@@ -7640,6 +7644,7 @@
     "match_kb_articles",
     "record_trunk_usage",
     "reorder_dialer_favorites",
+    "security_alert_sources",
     "status_trunk_daily",
     "status_webhook_daily"
    ],

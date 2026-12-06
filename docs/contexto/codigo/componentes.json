@@ -2860,12 +2860,10 @@
     "AgentQualityRanking"
    ],
    "export_default": null,
-   "linhas": 173,
+   "linhas": 161,
    "dominio": "components/network",
    "hooks_locais": [],
-   "tabelas": [
-    "voip_quality_alerts"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -6930,7 +6928,7 @@
     "RoleAuditTrail"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 321,
    "dominio": "pages/roles",
    "hooks_locais": [],
    "tabelas": [

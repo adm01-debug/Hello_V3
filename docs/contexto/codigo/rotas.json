@@ -455,7 +455,9 @@
    "tabelas": [
     "notifications"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "security_alert_sources"
+   ],
    "edges": [],
    "canais_realtime": [
     "admin-security-alerts"
@@ -3109,7 +3111,7 @@
     "voip_recommendation_actions"
    ],
    "rpcs": [
-    "get_agent_quality_ranking"
+    "agent_quality_ranking"
    ],
    "edges": [
     "voip-capacity-forecast",

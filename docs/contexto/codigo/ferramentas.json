@@ -10,7 +10,7 @@
    "JSON (15)",
    "YAML (8)",
    "Python (5)",
-   "Shell (3)"
+   "Shell (5)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -151,17 +151,20 @@
    ],
    "jobs": [
     "quality",
-    "security"
+    "security",
+    "banco-descartavel"
    ],
    "permissoes": [],
    "scripts_usados": [
     "scripts/audit-edge-functions.ts",
     "scripts/check-bundle-budget.mjs",
+    "scripts/ci/apply-migrations.sh",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-csp.mjs",
     "scripts/ci/check-dark-theme.mjs",
     "scripts/ci/check-env-example.mjs",
     "scripts/ci/check-migrations.mjs",
+    "scripts/ci/run-rls-tests.sh",
     "scripts/codemod-safe-number.mjs",
     "scripts/guard-edge-numeric.mjs",
     "scripts/guard-supabase-error.mjs",

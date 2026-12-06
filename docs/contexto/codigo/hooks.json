@@ -3903,12 +3903,14 @@
    "hooks_exportados": [
     "useSecurityAlertNotifications"
    ],
-   "linhas": 242,
+   "linhas": 225,
    "dominio": "hooks",
    "tabelas": [
     "notifications"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "security_alert_sources"
+   ],
    "edges": [],
    "hooks_internos": [
     "useCallback",
