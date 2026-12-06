@@ -120,6 +120,16 @@ begin
     (v_b, 4.5, 'excellent', now() - interval '1 day'),
     (v_c, 4.1, 'good',      now() - interval '10 days');
 
+  -- 'voip_quality_alerts' entra no CHECK de notifications.source_type na
+  -- 20261205171000; num banco anterior a ela o teste nao teria como inserir.
+  insert into public.notifications (user_id, title, message, source_type)
+  select current_setting('teste.admin', true)::uuid, 'Alerta de qualidade VoIP',
+         'mos baixo', 'voip_quality_alerts'
+   where exists (
+     select 1 from pg_constraint c
+      where c.conname = 'notifications_source_type_check'
+        and pg_get_constraintdef(c.oid) like '%voip_quality_alerts%');
+
   -- A policy de INSERT exige user_id = auth.uid() ("Users insert own voip
   -- alerts"); alerta sem dono e recusado por RLS e o teste morria antes de
   -- exercitar a agregacao.
