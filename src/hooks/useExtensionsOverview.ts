@@ -18,6 +18,10 @@ export interface ExtensionOverview {
   user_id: string | null;
   user_full_name: string | null;
   user_role: string | null;
+  /** Colaborador do DP V3 vinculado (espelho rh_colaboradores_espelho). */
+  colaborador_origem_id: string | null;
+  colaborador_nome: string | null;
+  colaborador_cargo: string | null;
   device_count: number;
   primary_trunk_id: string | null;
   primary_trunk_name: string | null;
@@ -38,6 +42,13 @@ interface AgentRow {
   department: string | null;
   email: string | null;
   avatar_url: string | null;
+  colaborador_origem_id: string | null;
+}
+
+interface ColaboradorEspelhoRow {
+  origem_id: string;
+  nome: string;
+  cargo: string;
 }
 
 interface ProfileRow {
@@ -106,7 +117,7 @@ export function useExtensionsOverview() {
       const [agentsRes, profilesRes, assignmentsRes, devicesRes, callsRes] = await Promise.all([
         supabase
           .from('agents')
-          .select('id, name, extension, status, department, email, avatar_url')
+          .select('id, name, extension, status, department, email, avatar_url, colaborador_origem_id')
           .order('extension', { ascending: true }),
         supabase
           .from('user_profiles')
@@ -143,6 +154,23 @@ export function useExtensionsOverview() {
       profiles.forEach(p => {
         if (p.agent_id) profileByAgent.set(p.agent_id, p);
       });
+
+      // Cargo e nome oficiais vem do espelho do DP: o agente so guarda o id.
+      const idsColaborador = Array.from(
+        new Set(agents.map(a => a.colaborador_origem_id).filter(Boolean) as string[]),
+      );
+      const colaboradorPorId = new Map<string, ColaboradorEspelhoRow>();
+      if (idsColaborador.length > 0) {
+        const { data: colaboradores, error: colaboradoresError } = await supabase
+          .from('rh_colaboradores_espelho')
+          .select('origem_id, nome, cargo')
+          .in('origem_id', idsColaborador);
+        if (colaboradoresError) {
+          logger.error('extensions-overview: colaboradores', colaboradoresError);
+        } else {
+          ((colaboradores ?? []) as ColaboradorEspelhoRow[]).forEach(c => colaboradorPorId.set(c.origem_id, c));
+        }
+      }
 
       const deviceCountByAgent = new Map<string, number>();
       devices.forEach(d => {
@@ -194,6 +222,13 @@ export function useExtensionsOverview() {
           user_id: profile?.id ?? null,
           user_full_name: profile?.full_name ?? null,
           user_role: profile?.role ?? null,
+          colaborador_origem_id: a.colaborador_origem_id ?? null,
+          colaborador_nome: a.colaborador_origem_id
+            ? colaboradorPorId.get(a.colaborador_origem_id)?.nome ?? null
+            : null,
+          colaborador_cargo: a.colaborador_origem_id
+            ? colaboradorPorId.get(a.colaborador_origem_id)?.cargo ?? null
+            : null,
           device_count: deviceCount,
           primary_trunk_id: trunk?.id ?? null,
           primary_trunk_name: trunk?.name ?? null,

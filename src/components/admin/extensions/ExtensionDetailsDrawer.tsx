@@ -10,12 +10,60 @@ import { ptBR } from 'date-fns/locale';
 import { ExtensionStatusBadge, TrunkHealthBadge } from './ExtensionStatusBadge';
 import { ExtensionAuditTimeline } from './ExtensionAuditTimeline';
 import type { ExtensionOverview } from '@/hooks/useExtensionsOverview';
+import { useColaboradores, useVincularColaborador } from '@/hooks/useColaboradores';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
 interface Props {
   extension: ExtensionOverview | null;
   open: boolean;
   onOpenChange: (o: boolean) => void;
+}
+
+const SEM_VINCULO = 'sem-vinculo';
+
+function SeletorColaborador({ extension }: { extension: ExtensionOverview }) {
+  const { data: colaboradores, isLoading, isError } = useColaboradores();
+  const vincular = useVincularColaborador();
+
+  // Ativos e afastados continuam vinculáveis: quem volta das férias não perde o ramal.
+  const opcoes = (colaboradores ?? []).filter((c) => c.status !== 'desligado');
+  const valorAtual = extension.colaborador_origem_id ?? SEM_VINCULO;
+
+  const alterar = (valor: string) => {
+    const origemId = valor === SEM_VINCULO ? null : valor;
+    const rotulo = origemId
+      ? opcoes.find((c) => c.origem_id === origemId)?.nome ?? origemId
+      : extension.name;
+    vincular.mutate(
+      { agentId: extension.agent_id, origemId, rotulo },
+      {
+        onSuccess: () =>
+          toast.success(origemId ? 'Ramal vinculado ao colaborador do DP' : 'Vínculo com o DP removido'),
+        onError: (err) => toast.error('Falha ao vincular', { description: (err as Error).message }),
+      },
+    );
+  };
+
+  if (isError) {
+    return <span className="text-destructive text-xs">Erro ao carregar colaboradores do DP</span>;
+  }
+
+  return (
+    <Select value={valorAtual} onValueChange={alterar} disabled={isLoading || vincular.isPending}>
+      <SelectTrigger className="h-8 w-[220px]" aria-label="Colaborador do DP">
+        <SelectValue placeholder={isLoading ? 'Carregando…' : 'Selecionar colaborador'} />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value={SEM_VINCULO}>Sem vínculo</SelectItem>
+        {opcoes.map((c) => (
+          <SelectItem key={c.origem_id} value={c.origem_id}>
+            {c.nome} — {c.cargo}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
 }
 
 export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props) {
@@ -70,6 +118,12 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
               <div className="flex justify-between"><span className="text-muted-foreground">Ramal</span><span className="font-mono font-bold">{extension.extension}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Departamento</span><span>{extension.department ?? '—'}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">E-mail</span><span>{extension.email ?? '—'}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Colaborador (DP)</span><span>{extension.colaborador_nome ?? 'sem vínculo'}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Cargo (DP)</span><span>{extension.colaborador_cargo ?? '—'}</span></div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted-foreground">Vincular ao DP</span>
+                <SeletorColaborador extension={extension} />
+              </div>
               <div className="flex justify-between"><span className="text-muted-foreground">Dispositivos extras</span><span className="font-bold">{extension.device_count}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Trunk primário</span><span>{extension.primary_trunk_name ?? '—'}</span></div>
             </CardContent></Card>

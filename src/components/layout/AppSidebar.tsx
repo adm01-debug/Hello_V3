@@ -34,6 +34,7 @@ const crmNavItems = [
   { title: 'Trackers', url: '/trackers', icon: Tag },
   { title: 'Renovações', url: '/renewals', icon: RefreshCw },
   { title: 'Planos de Sucesso', url: '/success-plans', icon: Target },
+  { title: 'Colaboradores', url: '/colaboradores', icon: Users },
 ];
 
 const toolsNavItems = [
