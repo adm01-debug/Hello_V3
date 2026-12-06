@@ -1,0 +1,5 @@
+{
+  "atLeast": 80,
+  "strict": true,
+  "ignoreFiles": ["**/*.test.ts", "**/*.spec.ts"]
+}

@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "date": "2025-12-23",
+  "improvements": 308,
+  "files": 1862,
+  "repository": "adm01-debug/hello",
+  "critical_files": [
+    "tsconfig.json",
+    "eslint.config.js",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "package.json",
+    ".github/workflows/ci.yml",
+    "src/lib/env.ts",
+    "src/lib/logger.ts",
+    "src/lib/constants.ts",
+    "src/lib/errors.ts",
+    "src/lib/auth.ts",
+    "src/lib/schemas/call.schema.ts",
+    "src/components/ErrorBoundary.tsx",
+    "src/components/ProtectedRoute.tsx",
+    "src/hooks/useAuth.ts",
+    "supabase/functions/_shared/cors.ts",
+    "supabase/functions/_shared/rate-limit.ts"
+  ],
+  "critical_directories": [
+    "src/lib",
+    "src/components",
+    "src/hooks",
+    "src/__tests__",
+    ".github/workflows",
+    "supabase/functions",
+    "supabase/migrations"
+  ]
+}

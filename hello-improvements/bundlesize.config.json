@@ -1,0 +1,6 @@
+{
+  "files": [
+    { "path": "dist/**/*.js", "maxSize": "500kb" },
+    { "path": "dist/**/*.css", "maxSize": "50kb" }
+  ]
+}

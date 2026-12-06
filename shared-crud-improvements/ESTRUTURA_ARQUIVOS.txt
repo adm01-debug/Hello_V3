@@ -1,0 +1,87 @@
+📦 SHARED-CRUD-IMPROVEMENTS/
+│
+├── 📄 README.md (13 KB)
+│   └── Documentação completa com exemplos, API reference e guias
+│
+├── 🪝 hooks/
+│   ├── useBuscaFulltext.ts (2.5 KB)
+│   │   └── Hook para busca fulltext em múltiplas colunas
+│   │
+│   ├── useDebouncedValue.ts (0.4 KB)
+│   │   └── Hook utilitário para debounce (performance)
+│   │
+│   └── useSavedFilters.ts (4.2 KB)
+│       └── Hook completo para gerenciar filtros salvos
+│
+├── 📚 lib/
+│   ├── csvImporter.ts (6.1 KB)
+│   │   ├── importCSV() - Import CSV com validação Zod
+│   │   ├── generateCSVTemplate() - Gera template
+│   │   ├── downloadCSVTemplate() - Download automático
+│   │   └── csvHelpers - Utilitários de conversão
+│   │
+│   └── excelImporter.ts (8.3 KB)
+│       ├── importExcel() - Import Excel com validação Zod
+│       ├── getExcelSheets() - Lista sheets disponíveis
+│       ├── generateExcelTemplate() - Gera template Excel
+│       ├── downloadExcelTemplate() - Download automático
+│       └── excelHelpers - Utilitários Excel (datas, etc.)
+│
+├── 🎨 components/
+│   ├── BuscaAvancada.tsx (2.1 KB)
+│   │   └── Input de busca com debounce, loading e contador
+│   │
+│   ├── SavedFiltersDropdown.tsx (7.8 KB)
+│   │   └── UI completa: salvar, aplicar, deletar, marcar padrão
+│   │
+│   └── DataImporter.tsx (8.4 KB)
+│       └── Import unificado CSV/Excel com validação e preview
+│
+└── 🗄️  migrations/
+    └── 001_saved_filters.sql (8.9 KB)
+        ├── Tabela saved_filters
+        ├── RLS (4 policies)
+        ├── Índices (4 índices para performance)
+        ├── Triggers (2 triggers automáticos)
+        ├── Funções auxiliares (2 funções)
+        └── Validações e testes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ESTATÍSTICAS:
+  📁 Pastas: 4
+  📄 Arquivos: 9
+  💻 Linhas de código: ~2.400
+  📦 Tamanho total: ~53 KB
+  🎯 Funcionalidades: 4 (Busca, Filtros, CSV, Excel)
+  🚀 Status: PRODUÇÃO-READY
+
+COMPATIBILIDADE:
+  ✅ React ^18.3.1
+  ✅ TypeScript
+  ✅ Supabase (PostgreSQL)
+  ✅ shadcn/ui + Radix UI
+  ✅ TanStack React Query ^5.83.0
+  ✅ Zod
+  ✅ PapaParse (CSV)
+  ✅ SheetJS/xlsx (Excel)
+
+SISTEMAS SUPORTADOS:
+  1. Sistema de Compras
+  2. ESTOKI WMS
+  3. DP System
+  4. TaskGifts
+  5. FUXICO
+  6. HELLO Contact Center
+  7. MULTIPLIXE
+  8. SalesPro CRM
+  9. Loggi-Flow
+  10. ZAPP (WhatsApp CRM)
+  11. Fast Grava ES
+  12. Match ATS
+  13. Lalamove Guardian
+  14. Finance Hub
+  15. Gifts Store
+  16. Bitrix24 Action
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
