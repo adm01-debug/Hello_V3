@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3062eef95471f5519efc43992bb2d56fe5c6557d` (2026-12-06T19:47:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3c4a2deebb1d4b4884252c7d1594f2a184271190` (2026-12-06T20:18:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -384,25 +384,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11243 nós · 29023 arestas · 1008 comunidades · grafo do commit `3062eef9`
+- 11243 nós · 29023 arestas · 1008 comunidades · grafo do commit `3c4a2dee`
 - comunidades maiores: card.tsx (316), vitest (251), client.ts (227), cn (188), react (175), 5. Em uso por rota (160), usePageTitle (150), Tabela de funcionalidades (142), protectedRoutes.tsx (128), buildCorsHeaders (124), react-router-dom (117), lucide-react (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (191)
+- docs/qa/05-PROGRESSO.md (187)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (16)
 - .github/workflows/ci.yml (15)
+- package.json (15)
+- bun.lock (13)
 - .github/workflows/migrations.yml (12)
 - docs/edge-functions/README.md (12)
 - docs/qa/03-ACHADOS.md (12)
-- package.json (12)
-- bun.lock (10)
-- docs/agentes/mapa-repo.md (9)
-- supabase/functions/validate-geo/index.ts (9)
+- docs/agentes/mapa-repo.md (8)
 - src/components/calls/UnifiedSoftphone.tsx (8)
 - src/hooks/useContacts.ts (8)
+- supabase/functions/validate-geo/index.ts (8)
 - .env.example (7)
 - AGENTS.md (7)
 
@@ -447,6 +447,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `3c4a2de` chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)
+- 2026-12-06 `db880a0` chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)
+- 2026-12-06 `218188d` chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)
+- 2026-12-06 `ffaa9b5` chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)
 - 2026-12-06 `3062eef` chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory (
 - 2026-12-06 `a9c0295` fix(a11y): alvos de toque abaixo do piso AA da etapa 272 (#644)
 - 2026-12-06 `60f9806` chore(tests): remove useLoginLockout.test.ts, espelho que nao exercita o hook (#643)
@@ -458,10 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `f7a860a` chore: resgate da etapa 125 e fechamento do CI de banco (#632)
 - 2026-12-05 `4d4ba99` fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)
 - 2026-12-05 `002830a` docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)
-- 2026-12-05 `5ae4b63` chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)
-- 2026-12-05 `0091740` docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)
-- 2026-12-05 `87ee3b2` docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)
-- 2026-12-04 `3e55897` docs(progresso): etapa 125 entregue (#599)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

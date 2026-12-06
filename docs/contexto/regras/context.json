@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3062eef95471f5519efc43992bb2d56fe5c6557d",
+  "sha": "3c4a2deebb1d4b4884252c7d1594f2a184271190",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-06 23:17 UTC",
+  "generated_at": "2026-12-06 23:49 UTC",
   "files_total": 2053,
   "code_files": 1827,
   "code_lines": 222268
  },
  "version": "1.3.2",
- "facts_hash": "80904ad978f67771",
+ "facts_hash": "24102ce73aa3a96f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -87,7 +87,7 @@
     "in": "package.json"
    },
    "vitest": {
-    "version": "^4.1.11",
+    "version": "^5.1.2",
     "role": "Testes Vitest",
     "in": "package.json"
    }
@@ -130092,10 +130092,48 @@
   }
  },
  "git": {
-  "sha": "3062eef95471f5519efc43992bb2d56fe5c6557d",
+  "sha": "3c4a2deebb1d4b4884252c7d1594f2a184271190",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "3c4a2de",
+    "date": "2026-12-06",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "db880a0",
+    "date": "2026-12-06",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "218188d",
+    "date": "2026-12-06",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)",
+    "files": []
+   },
+   {
+    "sha": "ffaa9b5",
+    "date": "2026-12-06",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)",
+    "files": [
+     "bun.lock",
+     "package.json",
+     "src/test/setup.ts"
+    ]
+   },
    {
     "sha": "3062eef",
     "date": "2026-12-06",
@@ -130533,84 +130571,35 @@
      ".github/workflows/ci.yml",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "a42b4a1",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "infra(ci): instala o Deno por action fixada por SHA e fixa setup-bun (etapa 289, A-122) (#535)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "7d8e39c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(voip): edge nao usa mais XOR na senha de tronco SIP (etapas 018/019/022) (#576)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/_shared/sip-secret.ts",
-     "supabase/functions/_shared/sip-secret_test.ts",
-     "supabase/functions/sip-config/index.ts",
-     "supabase/functions/voip-trunks-manage/index.ts"
-    ]
-   },
-   {
-    "sha": "c5597ce",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useBestTimeToContact.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/OutboundCompliance.tsx",
-     "supabase/functions/_shared/business-hours.ts",
-     "supabase/functions/compute-best-time/index.ts",
-     "supabase/functions/compute-best-time/local-hour_test.ts",
-     "supabase/migrations/20261204330000_contact_patterns_timezone.sql",
-     "supabase/tests/contact_patterns_timezone_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "c013103",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(scorecard): avaliacao automatica nasce rascunho e status tem CHECK (etapa 108) (#561)",
-    "files": [
-     "deno.lock",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/auto-scorecard/index.ts",
-     "supabase/migrations/20261204310000_call_scorecards_status_check.sql",
-     "supabase/tests/call_scorecards_status_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    10
    ],
    [
     "docs/edge-functions/README.md",
     9
    ],
    [
+    "bun.lock",
+    5
+   ],
+   [
+    "package.json",
+    4
+   ],
+   [
     ".github/workflows/ci.yml",
-    5
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    5
-   ],
-   [
-    "supabase/functions/compute-best-time/index.ts",
     4
    ],
    [
     "scripts/ci/apply-migrations.sh",
+    3
+   ],
+   [
+    "supabase/functions/compute-best-time/index.ts",
     3
    ],
    [
@@ -130622,12 +130611,8 @@
     3
    ],
    [
-    "src/pages/OutboundCompliance.tsx",
+    "src/integrations/supabase/types.ts",
     3
-   ],
-   [
-    "bun.lock",
-    2
    ],
    [
     ".github/workflows/banco-virgem.yml",

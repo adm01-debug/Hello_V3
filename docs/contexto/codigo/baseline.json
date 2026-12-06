@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3062eef95471f5519efc43992bb2d56fe5c6557d",
+  "commit": "3c4a2deebb1d4b4884252c7d1594f2a184271190",
   "branch": "main",
-  "data_commit": "2026-12-06T19:47:28-03:00",
+  "data_commit": "2026-12-06T20:18:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3c4a2de",
+    "data": "2026-12-06",
+    "assunto": "chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)"
+   },
+   {
+    "sha": "db880a0",
+    "data": "2026-12-06",
+    "assunto": "chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)"
+   },
+   {
+    "sha": "218188d",
+    "data": "2026-12-06",
+    "assunto": "chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)"
+   },
+   {
+    "sha": "ffaa9b5",
+    "data": "2026-12-06",
+    "assunto": "chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)"
+   },
    {
     "sha": "3062eef",
     "data": "2026-12-06",
@@ -111,29 +131,9 @@
     "sha": "906a03b",
     "data": "2026-12-04",
     "assunto": "fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)"
-   },
-   {
-    "sha": "e6560db",
-    "data": "2026-12-04",
-    "assunto": "feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)"
-   },
-   {
-    "sha": "a7527b6",
-    "data": "2026-12-04",
-    "assunto": "chore(docs): regenera o catalogo de edge functions (#588)"
-   },
-   {
-    "sha": "167db31",
-    "data": "2026-12-04",
-    "assunto": "feat: guard da fila de migrations no CI (etapa 289) (#531)"
-   },
-   {
-    "sha": "a59117c",
-    "data": "2026-12-04",
-    "assunto": "infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)"
    }
   ],
-  "arquivos_mudados_7d": 411,
+  "arquivos_mudados_7d": 412,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 191
+    "mudancas": 187
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 191
+    "mudancas": 187
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -214,6 +214,14 @@
     "mudancas": 15
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 13
+   },
+   {
     "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 12
    },
@@ -226,20 +234,8 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/validate-geo/index.ts",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 8
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 278
+    "commits": 274
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 21
+    "commits": 25
    },
    {
     "autor": "Joaquim Ataides",
