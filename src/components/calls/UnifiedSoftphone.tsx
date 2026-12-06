@@ -303,7 +303,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
 
             <SipConnectionStatus status={sipCall.status} isRegistered={sipCall.isRegistered} error={sipCall.error} />
 
-            <Button type="button" variant="ghost" size="icon" className="max-md:h-11 max-md:w-11"
+            <Button type="button" variant="ghost" size="icon" className="shrink-0 max-md:h-11 max-md:w-11"
               aria-label="Atalhos de teclado" onClick={() => setAtalhosOpen(true)}>
               <Keyboard className="h-4 w-4" />
             </Button>
