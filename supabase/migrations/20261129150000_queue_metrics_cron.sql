@@ -35,22 +35,35 @@ BEGIN
   END IF;
 END $$;
 
-SELECT cron.unschedule('queue-metrics-check')
-WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'queue-metrics-check');
+-- cron.unschedule levanta excecao quando o job nao existe (o WHERE so controla
+-- a linha: a funcao roda de qualquer jeito). O DO guardado torna o reapply
+-- idempotente tambem no banco vazio.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'queue-metrics-check') THEN
+    PERFORM cron.unschedule('queue-metrics-check');
+  END IF;
+END $$;
 
 -- A cada 5 minutos: a janela medida pela edge e de 1 hora e a deduplicacao de
 -- alertas e de 30 minutos, entao 5 min pega a fila deteriorando sem repetir alerta.
+-- O host vem de `public.edge_function_url()`, que le o segredo
+-- `edge_functions_base_url` do Vault — o mesmo caminho dos outros 7 jobs.
+-- Host literal reprova `supabase/tests/cron_credentials_rls_test.sql` FALHA 1.
 SELECT cron.schedule(
   'queue-metrics-check',
   '*/5 * * * *',
   $job$
   SELECT net.http_post(
     -- O host vem de `public.edge_function_url()`, que le o segredo
--- `edge_functions_base_url` do Vault -- o mesmo caminho dos outros 7 jobs.
--- Host literal reprova `supabase/tests/cron_credentials_rls_test.sql` FALHA 1.
--- Edge pela funcao, nunca por host literal: a etapa 040 (20261126100000)
+    -- `edge_functions_base_url` do Vault -- o mesmo caminho dos outros 7 jobs.
+    -- Host literal reprova `supabase/tests/cron_credentials_rls_test.sql` FALHA 1.
+    -- Edge pela funcao, nunca por host literal: a etapa 040 (20261126100000)
     -- reagenda os jobs existentes, mas este job nasce DEPOIS dela e voltava a
     -- gravar a URL de producao no comando (sondagem `cron_credentials_rls_test`).
+    -- Etapa 053: com host literal, um projeto migrado de dominio continuaria
+    -- chamando o antigo; o `edge_function_url` nasce na
+    -- 20261126100000_edge_function_urls_from_vault.sql.
     url := public.edge_function_url('check-queue-metrics'),
     headers := jsonb_build_object(
       'Content-Type', 'application/json',

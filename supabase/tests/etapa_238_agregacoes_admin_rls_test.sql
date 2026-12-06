@@ -163,8 +163,13 @@ begin
   if v_a.alerts_count <> 1 then
     raise exception 'alerts_count = %, esperado 1 (janela de 2 dias)', v_a.alerts_count;
   end if;
-  if v_a.alerts_per_agent <> 2 then
-    raise exception 'alerts_per_agent = %, esperado 2 agentes', v_a.alerts_per_agent;
+  -- alerts_per_agent e o numero de agentes da janela: o seed de RLS pode criar
+  -- outros agentes com chamada dentro dela, entao o valor se compara com a
+  -- contagem da propria agregacao, nao com um 2 fixo (evita falso vermelho no
+  -- job `aplicar`, contra o banco de producao).
+  if v_a.alerts_per_agent <> (select count(*) from public.agent_quality_ranking(v_corte)) then
+    raise exception 'alerts_per_agent = %, esperado % (agentes na janela)',
+      v_a.alerts_per_agent, (select count(*) from public.agent_quality_ranking(v_corte));
   end if;
 
   select * into v_b from public.agent_quality_ranking(v_corte)

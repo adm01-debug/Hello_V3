@@ -117,7 +117,14 @@ begin
 
   foreach t in array array['conversations', 'call_quality_metrics', 'contacts', 'deals', 'call_sessions', 'accounts', 'contact_interactions'] loop
     if to_regclass('public.' || t) is not null then
-      execute format('select count(*) from public.%I', t) into v_n;
+      -- Tabela sem SELECT para `authenticated` responde `permission denied`, que
+      -- e o proprio contrato de "restricao": conta como 0 linha provavel (o teste
+      -- 4 usa o mesmo criterio para o anon).
+      begin
+        execute format('select count(*) from public.%I', t) into v_n;
+      exception
+        when insufficient_privilege then v_n := 0;
+      end;
       v_total := v_total + v_n;
       v_log := v_log || format('%s=%s ', t, v_n);
     end if;

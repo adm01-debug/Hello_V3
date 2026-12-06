@@ -43,20 +43,17 @@ from (values ('call_records'), ('entity_versions'), ('migration_rollbacks'),
 order by t.nome;
 
 \echo '=== 2. Ledger: a migration da LGPD (20261123010000) consta? ==='
-select 'supabase_migrations.schema_migrations' as ledger, version, coalesce(name, '<sem nome>') as nome
-from supabase_migrations.schema_migrations
-where version = '20261123010000'
-union all
+
 select 'public.schema_migrations', '', name
 from public.schema_migrations
 where name like '20261123010000%';
 
-\echo '=== 3. Ledger: total registrado em cada um ==='
-select 'supabase_migrations.schema_migrations' as ledger,
+\echo '=== 3. Ledger: total registrado ==='
+select 'public.schema_migrations (nativo do Supabase)' as ledger,
        count(*) as registros,
-       min(version) as primeira,
-       max(version) as ultima
-from supabase_migrations.schema_migrations
+       min(name) as primeira,
+       max(name) as ultima
+from public.schema_migrations
 union all
 select 'public.schema_migrations',
        count(*),
@@ -131,10 +128,6 @@ where con.contype = 'f'
 order by 5, 1, 2;
 
 \echo '=== 8. Ledger: versoes do empate de timestamp (achado A-094, etapa 133) ==='
-select 'supabase_migrations.schema_migrations' as ledger, version
-from supabase_migrations.schema_migrations
-where version in ('20250102000000', '20261122230000', '20261122230100')
-union all
 select 'public.schema_migrations', name
 from public.schema_migrations
 where name like '20250102000000%'
@@ -153,9 +146,21 @@ begin
   v_existe := to_regclass('public.entity_versions') is not null;
 
   -- etapa 132 (A-092)
-  select exists (select 1 from supabase_migrations.schema_migrations where version = '20261123010000')
-      or exists (select 1 from public.schema_migrations where name like '20261123010000%')
-    into v_consta_no_ledger;
+  -- Etapa 053: no banco descartavel supabase_migrations.schema_migrations so
+  -- existe se o Supabase CLI criou; o ledger que as migrations deste repositorio
+  -- mantem e public.schema_migrations. Ler direto da primeira fazia a sonda
+  -- abortar por ambiente. Ledger ausente = nenhum registro, nao erro.
+  -- Etapa 053: referenciar `supabase_migrations.schema_migrations` direto
+  -- aborta o bloco quando a relacao nao existe; `to_regclass` nao protege o
+  -- parser. Por isso a leitura so acontece via EXECUTE, quando ela existe.
+  v_consta_no_ledger := exists (select 1 from public.schema_migrations
+                                 where name like '20261123010000%');
+  if not v_consta_no_ledger
+     and to_regclass('supabase_migrations.schema_migrations') is not null then
+    execute 'select exists (select 1 from supabase_migrations.schema_migrations
+                             where version = ''20261123010000'')'
+       into v_consta_no_ledger;
+  end if;
 
   v_desfecho := case
     when v_existe and v_consta_no_ledger     then '(a) tabela existe e migration registrada -> correcao aplicada; corrigir types.ts (etapa 136)'

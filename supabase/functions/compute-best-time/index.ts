@@ -2,12 +2,13 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, string, optional } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { fusoDaOperacao } from '../_shared/fuso-operacao.ts';
 import { patternFromRows, type PatternRow } from '../_shared/call-patterns.ts';
 
 // Histórico considerado por contato, igual ao `.limit(500)` que existia por contato.
 const SESSIONS_PER_CONTACT = 500;
-// Fuso da operação para hora e dia (etapa 116). A coluna `timezone` guarda o usado.
-const OPERATION_TIME_ZONE = Deno.env.get('OPERATION_TIME_ZONE') ?? 'America/Sao_Paulo';
+// Fuso da operação para hora e dia (etapas 116/248). A coluna `timezone` guarda o usado.
+const OPERATION_TIME_ZONE = fusoDaOperacao();
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);

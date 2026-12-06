@@ -8198,6 +8198,21 @@ export type Database = {
       }
       reset_public_index_stats: { Args: never; Returns: Json }
       reorder_dialer_favorites: { Args: { p_changes: Json }; Returns: number }
+      agent_quality_ranking: {
+        Args: { p_since: string }
+        Returns: {
+          agent_name: string
+          total_calls: number
+          mos_avg: number | null
+          sla_pct: number | null
+          alerts_count: number
+          alerts_per_agent: number
+        }[]
+      }
+      security_alert_sources: {
+        Args: { p_since: string }
+        Returns: { source_type: string; total: number }[]
+      }
       rollback_migration: {
         Args: { p_reason: string; p_version: string }
         Returns: boolean
