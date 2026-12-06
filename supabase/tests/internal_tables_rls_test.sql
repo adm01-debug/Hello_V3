@@ -46,11 +46,16 @@ begin
   select string_agg(distinct r || ' em ' || t, ', ') into v_vaza
   from (values ('schema_migrations'), ('migration_rollbacks')) as tab(t)
   cross join (values ('anon'), ('authenticated')) as papel(r)
-  where has_table_privilege(r, 'public.' || t, 'SELECT')
-     or has_table_privilege(r, 'public.' || t, 'INSERT')
-     or has_table_privilege(r, 'public.' || t, 'UPDATE')
-     or has_table_privilege(r, 'public.' || t, 'DELETE');
+  where to_regclass('public.' || t) is not null
+    and (has_table_privilege(r, 'public.' || t, 'SELECT')
+      or has_table_privilege(r, 'public.' || t, 'INSERT')
+      or has_table_privilege(r, 'public.' || t, 'UPDATE')
+      or has_table_privilege(r, 'public.' || t, 'DELETE'));
 
+  -- Num banco criado do zero o ledger public.schema_migrations pode nao
+  -- existir ainda (o harness o cria so quando a fila termina): has_table_privilege
+  -- aborta com "relation does not exist" e derrubava o job. Tabela ausente nao
+  -- tem privilegio nenhum para vazar.
   if v_vaza is not null then
     raise exception 'FALHA 3: privilegio indevido em tabela de historico: %', v_vaza;
   end if;

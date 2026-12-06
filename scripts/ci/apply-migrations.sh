@@ -102,9 +102,16 @@ shim() {
   local arquivo="$_shim_dir/$nome.sql"
   cat > "$arquivo"
   local saida
-  local runner="psql_f"
-  [[ "${SUPER:-0}" == "1" ]] && runner="psql_super"
-  if ! saida=$("$runner" "$arquivo" 2>&1); then
+  # Ordem: superusuario primeiro (e o dono do schema `vault`; o `postgres` das
+  # migrations leva "permission denied"), depois o usuario normal.
+  local saida rc=0
+  if [[ "${SUPER:-0}" == "1" ]]; then
+    saida=$(psql_super "$arquivo" 2>&1) || rc=$?
+  fi
+  if [[ "${SUPER:-0}" != "1" ]] || [[ $rc -ne 0 ]]; then
+    saida=$(psql_f "$arquivo" 2>&1) || rc=$?
+  fi
+  if [[ $rc -ne 0 ]]; then
     if echo "$saida" | grep -qiE 'already exists|duplicate|ja existe'; then
       :
     else
@@ -417,12 +424,15 @@ SQL
 
     -- Esta passada roda antes das migrations (user_profiles ainda nao existe) e
     -- de novo depois da fila inteira; sem a guarda, a primeira aborta o bloco.
-    if to_regclass('public.user_profiles') is not null then
-      insert into public.user_profiles (id, email)
-      select u.id, u.email from auth.users u
-      where u.email is not null
-        and not exists (select 1 from public.user_profiles up where up.id = u.id);
-    end if;
+    do $fix$
+    begin
+      if to_regclass('public.user_profiles') is not null then
+        insert into public.user_profiles (id, email)
+        select u.id, u.email from auth.users u
+        where u.email is not null
+          and not exists (select 1 from public.user_profiles up where up.id = u.id);
+      end if;
+    end $fix$;
 
     -- current_stage tem CHECK de dominios (adoption/at_risk/expansion/growth);
     -- qualquer outro valor aborta a fixture inteira.
@@ -549,8 +559,12 @@ SQL
         -- A lista e a mesma que as migrations conferem antes de agendar: um token
         -- novo fora dela faz a migration abortar com "secret ... ausente no Vault".
         -- O valor precisa de 32+ caracteres: public.token_cron_valido() recusa menos.
-        insert into vault.secrets (name, description, secret)
-        select v.name, 'teste ci', 'token-de-teste-ci-' || v.name || '-0123456789'
+        -- Semear pela funcao da extensao: a view vault.decrypted_secrets decifra
+        -- os campos secret/key_id/nonce, entao um INSERT direto em vault.secrets
+        -- guarda texto puro e toda leitura de decrypted_secret aborta com
+        -- "invalid symbol \"-\" found while decoding base64". create_secret cifra.
+        perform vault.create_secret('token-de-teste-ci-' || v.name || '-0123456789',
+                                    v.name, 'teste ci')
           from (values ('coaching_cron_token'),
                        ('dialer_cron_token'),
                        ('cleanup_lock_conflicts_cron_token'),

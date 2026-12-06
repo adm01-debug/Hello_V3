@@ -181,6 +181,11 @@ begin
 end $$;
 
 -- 4: origens distintas das notificacoes de seguranca
+-- notifications.user_id e NOT NULL e a policy de INSERT so aceita
+-- user_id = auth.uid(): aqui o alerta e gravado no nome do proprio admin da
+-- sessao. Antes o bloco tentava user_id null e morria antes de exercitar a
+-- agregacao.
+reset role;
 do $$
 declare
   v_chave text := current_setting('teste.chave');
@@ -188,13 +193,18 @@ declare
   v_total bigint;
 begin
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  select null, 'Alerta ' || g, 'teste', 'security', 'geral', now() - interval '1 day'
+  select current_setting('teste.admin', true)::uuid, 'Alerta ' || g, 'teste', 'security', 'geral',
+         now() - interval '1 day'
     from generate_series(1, 3) g;
   insert into public.notifications (user_id, title, message, category, source_type, created_at)
-  values (null, 'Alerta x', 'teste', 'security', 'login_suspeito', now() - interval '1 day'),
-         (null, 'Alerta n', 'teste', 'security', null, now() - interval '1 day'),
-         (null, 'Alerta v', 'teste', 'security', 'antiga', now() - interval '10 days'),
-         (null, 'Alerta o', 'teste', 'marketing', 'promo', now() - interval '1 day');
+  values (current_setting('teste.admin', true)::uuid, 'Alerta x', 'teste', 'security',
+          'login_suspeito', now() - interval '1 day'),
+         (current_setting('teste.admin', true)::uuid, 'Alerta n', 'teste', 'security',
+          null, now() - interval '1 day'),
+         (current_setting('teste.admin', true)::uuid, 'Alerta v', 'teste', 'security',
+          'antiga', now() - interval '10 days'),
+         (current_setting('teste.admin', true)::uuid, 'Alerta o', 'teste', 'marketing',
+          'promo', now() - interval '1 day');
 
   if not exists (
     select 1 from public.security_alert_sources(v_corte)
