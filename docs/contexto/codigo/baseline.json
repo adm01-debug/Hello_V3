@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11e760f294a8d8e5e08bd4715953f0438ffc8ae3",
+  "commit": "94011b0c368ba229495d3817b915f5462cf7a89a",
   "branch": "main",
-  "data_commit": "2026-12-06T17:55:30-03:00",
+  "data_commit": "2026-12-06T19:20:06-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "94011b0",
+    "data": "2026-12-06",
+    "assunto": "fix(voip): ocupacao por tronco vem do uso real, nao de rateio igual (#642)"
+   },
    {
     "sha": "11e760f",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "7d8e39c",
     "data": "2026-12-04",
     "assunto": "feat(voip): edge nao usa mais XOR na senha de tronco SIP (etapas 018/019/022) (#576)"
-   },
-   {
-    "sha": "c5597ce",
-    "data": "2026-12-04",
-    "assunto": "fix(outbound): melhor hora para contatar no fuso da operacao (etapa 116) (#563)"
    }
   ],
-  "arquivos_mudados_7d": 405,
+  "arquivos_mudados_7d": 407,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 194
+    "mudancas": 193
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 194
+    "mudancas": 193
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,15 +246,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 8
    },
    {
@@ -267,6 +259,14 @@
    },
    {
     "arquivo": "deno.lock",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2007,
   "arquivos_codigo": 1417,
-  "linhas_codigo": 188352,
+  "linhas_codigo": 188389,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 361,
-   "linhas": 46466
+   "linhas": 46503
   },
   "src/integrations": {
    "arquivos": 4,

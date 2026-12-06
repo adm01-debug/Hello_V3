@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "11e760f294a8d8e5e08bd4715953f0438ffc8ae3",
+  "sha": "94011b0c368ba229495d3817b915f5462cf7a89a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-06 22:06 UTC",
+  "generated_at": "2026-12-06 22:27 UTC",
   "files_total": 2054,
   "code_files": 1828,
-  "code_lines": 222366
+  "code_lines": 222403
  },
  "version": "1.3.2",
- "facts_hash": "e8141d2aa397c60e",
+ "facts_hash": "120b83ac03ced4f5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36005,7 +36005,7 @@
   {
    "module": "src/hooks",
    "files": 361,
-   "lines": 46466,
+   "lines": 46503,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37670,7 +37670,6 @@
      "src/hooks/useHoldMetrics.ts",
      "src/hooks/useQueueMetrics.ts",
      "src/hooks/useSupervisorPanel.ts",
-     "src/hooks/useTrunkRealtimeMetrics.ts",
      "src/pages/Scorecards.tsx",
      "supabase/functions/auto-scorecard/index.ts",
      "supabase/functions/check-goals/index.ts",
@@ -39086,7 +39085,8 @@
     "select": [
      "src/components/executive/QualityTrunkDashboard.tsx",
      "src/hooks/useQualityMetrics.ts",
-     "src/hooks/useTrunkMetrics.ts"
+     "src/hooks/useTrunkMetrics.ts",
+     "src/hooks/useTrunkRealtimeMetrics.ts"
     ]
    },
    "voip_trunks": {
@@ -39945,6 +39945,7 @@
    ],
    "voip_trunk_usage_metrics": [
     "duration_seconds",
+    "ended_at",
     "started_at",
     "trunk_id",
     "was_failover"
@@ -56730,12 +56731,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/hooks/useTrunkRealtimeMetrics.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "filtra"
-   },
-   {
     "file": "src/hooks/useUnreadConflicts.ts",
     "field": "role",
     "value": "admin",
@@ -66591,11 +66586,15 @@
    },
    {
     "file": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
-    "name": "computes occupancy metrics"
+    "name": "conta chamadas abertas por tronco em vez de ratear igualmente"
    },
    {
     "file": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
-    "name": "handles trunk with zero max_channels and no calls"
+    "name": "zera tronco sem chamada aberta, mesmo com outro tronco ocupado"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
+    "name": "nao divide por zero quando max_channels e 0"
    },
    {
     "file": "src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx",
@@ -85569,8 +85568,7 @@
       "filtra:src/components/dashboard/HoldTrendChart.tsx",
       "filtra:src/hooks/useActiveCallsRealtime.ts",
       "filtra:src/hooks/useBlfBoard.ts",
-      "filtra:src/hooks/useSupervisorPanel.ts",
-      "filtra:src/hooks/useTrunkRealtimeMetrics.ts"
+      "filtra:src/hooks/useSupervisorPanel.ts"
      ],
      "verified": [
       "compara:src/components/auth/ReauthDialog.tsx",
@@ -107908,14 +107906,14 @@
   },
   "src/hooks/useTrunkRealtimeMetrics.ts": {
    "path": "src/hooks/useTrunkRealtimeMetrics.ts",
-   "lines": 79,
+   "lines": 83,
    "exports": [
     "interface TrunkPerformance",
     "function useTrunkRealtimeMetrics"
    ],
    "tables": [
     {
-     "table": "call_sessions",
+     "table": "voip_trunk_usage_metrics",
      "op": "select"
     },
     {
@@ -107924,9 +107922,9 @@
     }
    ],
    "table_cols": {
-    "call_sessions": [
-     "id",
-     "status"
+    "voip_trunk_usage_metrics": [
+     "ended_at",
+     "trunk_id"
     ],
     "voip_trunks": [
      "id",
@@ -107938,13 +107936,6 @@
    },
    "channels": [
     "trunk-realtime"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "filtra"
-    }
    ],
    "hooks": [
     "useTrunkRealtimeMetrics"
@@ -111362,12 +111353,13 @@
   },
   "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
-   "lines": 54,
+   "lines": 87,
    "is_test": true,
    "tests": [
     "useTrunkRealtimeMetrics",
-    "computes occupancy metrics",
-    "handles trunk with zero max_channels and no calls"
+    "conta chamadas abertas por tronco em vez de ratear igualmente",
+    "zera tronco sem chamada aberta, mesmo com outro tronco ocupado",
+    "nao divide por zero quando max_channels e 0"
    ]
   },
   "src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx": {
@@ -130201,10 +130193,20 @@
   }
  },
  "git": {
-  "sha": "11e760f294a8d8e5e08bd4715953f0438ffc8ae3",
+  "sha": "94011b0c368ba229495d3817b915f5462cf7a89a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "94011b0",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(voip): ocupacao por tronco vem do uso real, nao de rateio igual (#642)",
+    "files": [
+     "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
+     "src/hooks/useTrunkRealtimeMetrics.ts"
+    ]
+   },
    {
     "sha": "11e760f",
     "date": "2026-12-06",
@@ -130687,154 +130689,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "b083ba8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(banco): migrations aplicáveis e reaplicáveis do zero (289/289) (#557)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/qa/03-ACHADOS.md",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/apply-migrations.sh",
-     "supabase/migrations/20241231000000_saved_filters.sql",
-     "supabase/migrations/20241231000001_entity_versions.sql",
-     "supabase/migrations/20250102000000_hello_production.sql",
-     "supabase/migrations/20250103000000_triggers.sql",
-     "supabase/migrations/20250104000000_query_monitoring.sql",
-     "supabase/migrations/20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql",
-     "supabase/migrations/20251222165402_c515f03e-0bf3-4c17-a56b-b209d783515a.sql",
-     "supabase/migrations/20251222172653_e31b25fa-1495-47dc-a70e-59351aae7386.sql",
-     "supabase/migrations/20251223013407_14e5788a-757b-4c1a-b447-ee6048bee1b3.sql",
-     "supabase/migrations/20251223014743_829d5071-0f42-4ea3-bd3d-eb8bd994a318.sql",
-     "supabase/migrations/20251223203745_ffdf3a72-6756-465c-9e63-fa079846be95.sql",
-     "supabase/migrations/20251223203951_8b86adf3-98b4-4cf4-8154-b1efb3cde4bd.sql",
-     "supabase/migrations/20251223211907_9badc1f9-c450-4801-b56f-7cac4cabf237.sql",
-     "supabase/migrations/20251223220228_f4ebbaa7-ea1c-447d-a07b-e1c0f583963d.sql",
-     "supabase/migrations/20251224021814_cc2dbdc3-ab3c-4fd9-aa8d-7af71ae39f75.sql",
-     "supabase/migrations/20251224022103_aa00248e-f07a-4edc-8c76-96e520ba31a9.sql",
-     "supabase/migrations/20251224022711_bcf91fc6-4c52-42e8-b02c-c63b4f495a64.sql",
-     "supabase/migrations/20251224023203_b0186fe4-1181-4b5d-a9cc-460f3738b952.sql",
-     "supabase/migrations/20251224023654_29935900-12bb-4c40-bb31-a061340c76eb.sql",
-     "supabase/migrations/20251224024429_6c4f4a9d-c7f9-4cd3-a57e-c4b8659a6776.sql",
-     "supabase/migrations/20251224124237_40fde4e2-d0ab-4b62-8898-4171393988c4.sql",
-     "supabase/migrations/20251224124524_38968a99-a0bc-4cff-a5c2-2fd2590d2e8e.sql",
-     "supabase/migrations/20251224134357_08ef4955-ebfb-4dc3-b63b-9d247050951f.sql",
-     "supabase/migrations/20251224134826_e7324447-c07d-4e94-b603-52bf4efa2773.sql",
-     "supabase/migrations/20251224142716_d2c04aae-f048-4e7c-b447-1d6e3a840412.sql",
-     "supabase/migrations/20251224143457_dcc666f8-bf68-4077-86f4-4a0ad7dd27b3.sql",
-     "supabase/migrations/20251225183119_7313996d-e875-4c04-a6ff-89415df9f212.sql",
-     "supabase/migrations/20251225185236_a4c86a9f-4ff8-4f94-b7a7-3970e2787ae0.sql",
-     "supabase/migrations/20251225190920_52373a9f-fb31-4f5d-9fcd-3aeb2db90f94.sql",
-     "supabase/migrations/20251225191929_af4e2e70-f169-4dd0-9210-a20c4ec45405.sql",
-     "supabase/migrations/20251225192806_31f73fb3-ef04-442d-b4bd-cc6cce94cdb8.sql",
-     "supabase/migrations/20251225193248_4613adbc-ca55-48c4-94aa-3aec14e8d9de.sql",
-     "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql",
-     "supabase/migrations/20251231123454_98bf0ac7-a43f-4b30-b4cb-00b50bb2482c.sql",
-     "supabase/migrations/20251231125803_b47a2b11-3915-463a-9c94-57b741b7e4ab.sql",
-     "supabase/migrations/20251231131323_f5848ea5-ae7d-4e46-ac63-aba88d5f35bc.sql",
-     "supabase/migrations/20251231132751_524f6c03-6c9f-4b16-aae7-d38bb6903fda.sql",
-     "supabase/migrations/20260103145030_b2c1f366-245b-4264-9139-4def0d930fd6.sql",
-     "supabase/migrations/20260306002511_8add8104-e5d1-4a4d-8e8b-d220fb8ebc88.sql",
-     "supabase/migrations/20260315143846_e02c7525-49f2-4a6c-aeeb-b5cff06ba996.sql",
-     "supabase/migrations/20260315143859_53accc1d-5241-481f-bb43-a20c0123dede.sql",
-     "supabase/migrations/20260315144312_5b41e5e7-ff57-40a1-ad7e-68133720c86c.sql",
-     "supabase/migrations/20260315194850_5c156b99-5d85-4b43-9e09-74edf363cd91.sql",
-     "supabase/migrations/20260315200451_a246f656-4ac8-454c-82f0-11503932b7af.sql",
-     "supabase/migrations/20260326182838_760cfe64-1c2a-4917-8d2b-ffb9a9d84706.sql",
-     "supabase/migrations/20260326203635_fe5f7d10-4927-4979-8a70-b1040cd0533f.sql",
-     "supabase/migrations/20260403173838_bac4beba-8928-466e-bf28-80f2bcc5f31a.sql",
-     "supabase/migrations/20260403173933_5a9601f2-c73d-440f-a5ec-6bec06c2c21f.sql",
-     "supabase/migrations/20260403174025_0883bf21-8a5b-4da0-b298-b2e0c69fd922.sql",
-     "supabase/migrations/20260403174317_449cc94a-3930-43be-8a8f-ee6721bb8c8e.sql",
-     "supabase/migrations/20260404151943_4d4acd99-8f24-419a-b876-9385032bcac4.sql",
-     "supabase/migrations/20260404152930_a0c485a8-be6e-4585-9210-965230883732.sql",
-     "supabase/migrations/20260404153313_5b939cc2-dab9-4e2c-a217-37944746d340.sql",
-     "supabase/migrations/20260404153443_fc5cc758-4c59-429e-9665-c491cf8b15a7.sql",
-     "supabase/migrations/20260404153529_f5087013-0957-4e7a-a90d-b0aa3c45520c.sql",
-     "supabase/migrations/20260404153703_eb70188b-319b-47bf-8f0c-0f1ba4e3362c.sql",
-     "supabase/migrations/20260404153900_c14f803b-0702-45d1-955e-44052d9cfb5e.sql",
-     "supabase/migrations/20260404155021_d5ad371d-3edc-4f4d-a487-14e8d16b995f.sql",
-     "supabase/migrations/20260404155303_407909d0-fe74-457f-9f9d-0f94da0141bb.sql",
-     "supabase/migrations/20260404155428_8ea25ee0-9d60-4d50-944b-9b295f3fc4d9.sql",
-     "supabase/migrations/20260404155544_4cc03565-fe66-4dfc-8a46-f4d0100185a7.sql",
-     "supabase/migrations/20260404155727_801b1d27-2b56-4db6-acd1-cb754c060e69.sql",
-     "supabase/migrations/20260404160553_5fa5fe0f-ba07-42df-803c-bc7f244e6ac1.sql",
-     "supabase/migrations/20260404160627_ba4d721b-1f34-4bf9-8b32-2147b7a1b9b1.sql",
-     "supabase/migrations/20260416225701_7a49a0bb-be31-4054-98f2-87f16a3fcbe8.sql",
-     "supabase/migrations/20260416234921_cc18cae3-c0a2-4ffd-a96e-7bc43be82ec5.sql",
-     "supabase/migrations/20260416234937_5d91da48-828d-4b25-a69e-a36aa8d4c792.sql",
-     "supabase/migrations/20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
-     "supabase/migrations/20260416235655_f8115cdd-45a5-45af-9801-34219aa00107.sql",
-     "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql",
-     "supabase/migrations/20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
-     "supabase/migrations/20260417001429_4d360a46-05bd-40b3-a5db-9ad5586337f2.sql",
-     "supabase/migrations/20260417002302_ac16e3fa-c0c4-4a84-958e-c3936f9e9034.sql",
-     "supabase/migrations/20260417110551_0cb1418b-1c9a-4cf2-9164-7d7f523213d8.sql",
-     "supabase/migrations/20260417113024_b37afec8-ce2c-47c3-9009-50ef0e86b65c.sql",
-     "supabase/migrations/20260417113731_0610041c-71b2-497f-974e-2f62b20b3415.sql",
-     "supabase/migrations/20260417115220_5f984153-6650-4d10-ad92-88678b974261.sql",
-     "supabase/migrations/20260417124005_3fc6137c-55d7-49a5-8ca9-fe347cabefb8.sql",
-     "supabase/migrations/20260417164448_f2a7d0e1-ed11-4f31-9ec2-8717486ecf5d.sql",
-     "supabase/migrations/20260417193624_c504362a-a440-413e-9f5e-2bedb08a01a0.sql",
-     "supabase/migrations/20260418011716_3af60ac2-4c97-49a3-9070-de71020046dd.sql",
-     "supabase/migrations/20260418123303_f221bac1-e35e-4ab2-a93e-3dc4e1e16600.sql",
-     "supabase/migrations/20260418123340_d3452a78-2e4f-4f47-9bd6-c59dabad34d6.sql",
-     "supabase/migrations/20260418123436_9d9ee1c4-c236-426f-8034-7ca5df2e6d70.sql",
-     "supabase/migrations/20260418141900_bac7392a-79fd-4a8d-8497-2144c6f23337.sql",
-     "supabase/migrations/20260418143532_ce6a3be9-4e9b-4d97-85ba-276c8ee1354c.sql",
-     "supabase/migrations/20260418144103_3396eae6-b7f0-4fd0-8596-ee6276d550c1.sql",
-     "supabase/migrations/20260507220325_dcddf456-0d72-414d-b77a-68839a03a706.sql",
-     "supabase/migrations/20260507220616_3feba3f7-8e03-47ff-b2a3-b4e860beb5e0.sql",
-     "supabase/migrations/20260507221246_8cb863b7-2e5f-4003-adb0-fa3597e71bf8.sql",
-     "supabase/migrations/20260507221454_8ee1f1c8-e52c-42d1-93f5-136662aa8772.sql",
-     "supabase/migrations/20260509184955_dfe329e5-9241-40ed-8f9d-28cef0cffb1f.sql",
-     "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql",
-     "supabase/migrations/20260515171135_134e605d-28e8-4d47-9aa1-1e7c4247c819.sql",
-     "supabase/migrations/20260515174404_622b2b39-59f3-4490-9288-52ab9048d547.sql",
-     "supabase/migrations/20260522150436_dc5c0106-0d3d-446f-b0e8-914c144bd48d.sql",
-     "supabase/migrations/20260522151925_2ea5f47f-57b0-43c1-b9dd-af080ecf9e6b.sql",
-     "supabase/migrations/20260522202120_9602a6a5-b48f-402b-a194-f1c009763fbc.sql",
-     "supabase/migrations/20260711192442_41aba975-730e-46e0-b2ac-5809a3653c07.sql",
-     "supabase/migrations/20260712115343_8332dd3d-29a2-4017-954c-edc625f7029b.sql",
-     "supabase/migrations/20260712195727_e87753b7-3685-42d0-b3c6-5fee033d22cf.sql",
-     "supabase/migrations/20260712220353_071b40cb-ca2f-4b91-9f14-1f1baf77d987.sql",
-     "supabase/migrations/20260713124157_1ec9c862-55e8-4a14-a1d0-1f50e3273191.sql",
-     "supabase/migrations/20260713124448_2dbeaa00-a7ba-4c4e-a7c2-a4166a3a3abc.sql",
-     "supabase/migrations/20260723114001_09502153-d05c-40eb-be5f-f84f78526fb3.sql",
-     "supabase/migrations/20260723114026_7c8c04ab-ff4d-4e6f-bbb0-8a93df42420b.sql",
-     "supabase/migrations/20260726160049_14fac8e9-52d1-4daf-b825-2005ac32e981.sql",
-     "supabase/migrations/20260726195450_0ffeebc4-7139-4dfa-8465-d41d8193ea38.sql",
-     "supabase/migrations/20260726200037_ddb39a7d-1e45-4c97-be01-1923e0caea6d.sql",
-     "supabase/migrations/20260726201157_da4cb47a-5f61-4783-9786-eb99a7ee6bfc.sql",
-     "supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql",
-     "supabase/migrations/20260726202240_6938071f-1811-40eb-89c4-336a42768f7d.sql",
-     "supabase/migrations/20260805130000_fix_user_profiles_recursion.sql",
-     "supabase/migrations/20261121125200_fix_rls_allow_all.sql",
-     "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
-     "supabase/migrations/20261122200000_rls_initplan_remaining.sql",
-     "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql",
-     "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
-     "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
-     "supabase/migrations/20261204190000_compliance_intervalo_segundos.sql",
-     "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql",
-     "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
-     "supabase/migrations/20261204270000_cadence_steps_step_type_check.sql",
-     "supabase/migrations/20261204280000_drop_redundant_indexes.sql",
-     "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
-     "supabase/tests/agents_status_vocabulario_rls_test.sql",
-     "supabase/tests/cadence_tick_rls_test.sql",
-     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
-     "supabase/tests/polymorphic_pointer_comments_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    16
+    15
    ],
    [
     "docs/edge-functions/README.md",
@@ -130849,15 +130709,11 @@
     5
    ],
    [
-    "scripts/ci/apply-migrations.sh",
-    4
-   ],
-   [
     "supabase/functions/compute-best-time/index.ts",
     4
    ],
    [
-    "docs/agentes/banco.md",
+    "scripts/ci/apply-migrations.sh",
     3
    ],
    [
@@ -130866,10 +130722,6 @@
    ],
    [
     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-    3
-   ],
-   [
-    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
     3
    ],
    [
@@ -130889,6 +130741,10 @@
     2
    ],
    [
+    "docs/agentes/banco.md",
+    2
+   ],
+   [
     "src/components/network/AgentQualityRanking.tsx",
     2
    ],
@@ -130901,15 +130757,19 @@
     2
    ],
    [
-    "supabase/migrations/20241231000000_saved_filters.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
-    2
-   ],
-   [
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11e760f294a8d8e5e08bd4715953f0438ffc8ae3` (2026-12-06T17:55:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `94011b0c368ba229495d3817b915f5462cf7a89a` (2026-12-06T19:20:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2007 |
 | arquivos_codigo | 1417 |
-| linhas_codigo | 188352 |
+| linhas_codigo | 188389 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -384,13 +384,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11245 nós · 29025 arestas · 1008 comunidades · grafo do commit `11e760f2`
-- comunidades maiores: lucide-react (310), client.ts (217), react (200), vitest (199), safe-date.ts (175), usePageTitle (155), @tanstack/react-query (133), badge.tsx (131), buildCorsHeaders (118), cn (117), useAuthContext (115), 5. Em uso por rota (111)
+- 11246 nós · 29028 arestas · 1000 comunidades · grafo do commit `94011b0c`
+- comunidades maiores: lucide-react (271), client.ts (243), vitest (214), traceHeaders (154), usePageTitle (154), badge.tsx (144), react (138), buildCorsHeaders (136), @tanstack/react-query (129), useAuthContext (112), cn (109), select.tsx (107)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (194)
+- docs/qa/05-PROGRESSO.md (193)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (16)
 - .github/workflows/ci.yml (15)
@@ -402,9 +402,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/agentes/mapa-repo.md (9)
 - supabase/functions/validate-geo/index.ts (9)
 - src/components/calls/UnifiedSoftphone.tsx (8)
-- src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (8)
 - src/hooks/useContacts.ts (8)
-- src/hooks/usePredictiveDialer.ts (8)
+- .env.example (7)
+- AGENTS.md (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `94011b0` fix(voip): ocupacao por tronco vem do uso real, nao de rateio igual (#642)
 - 2026-12-06 `11e760f` chore: resgate de migrations e testes que so existiam em branches orfas (#634)
 - 2026-12-06 `c2cfcf0` fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)
 - 2026-12-06 `d7106bf` ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `541004c` fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)
 - 2026-12-04 `ad3bf46` feat(edge): agregacao dos padroes de chamada sem N+1 (etapa 248) (#590)
 - 2026-12-04 `2017ee8` feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)
-- 2026-12-04 `0e3d37e` fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

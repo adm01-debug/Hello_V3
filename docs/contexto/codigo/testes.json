@@ -1911,11 +1911,11 @@
   {
    "arquivo": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 87,
    "testa": [
     "src/hooks/useTrunkRealtimeMetrics.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx",

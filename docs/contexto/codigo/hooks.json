@@ -4472,10 +4472,10 @@
    "hooks_exportados": [
     "useTrunkRealtimeMetrics"
    ],
-   "linhas": 79,
+   "linhas": 83,
    "dominio": "hooks",
    "tabelas": [
-    "call_sessions",
+    "voip_trunk_usage_metrics",
     "voip_trunks"
    ],
    "rpcs": [],

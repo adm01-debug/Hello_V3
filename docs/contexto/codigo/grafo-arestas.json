@@ -2968,7 +2968,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useTrunkRealtimeMetrics.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useTrunkUsageReporter.ts": [
    "src/integrations/supabase/client.ts",

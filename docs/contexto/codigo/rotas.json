@@ -623,7 +623,6 @@
    ],
    "tabelas": [
     "agents",
-    "call_sessions",
     "voip_monitoring_settings",
     "voip_trunk_health_checks",
     "voip_trunk_usage_metrics",

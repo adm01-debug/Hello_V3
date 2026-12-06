@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(voip): ocupacao por tronco vem do uso real, nao de rateio igual (#642)",
    "chore: resgate de migrations e testes que so existiam em branches orfas (#634)",
    "fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)",
    "ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)",
-   "ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)",
-   "chore: resgate da etapa 125 e fechamento do CI de banco (#632)"
+   "ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)"
   ]
  },
  "pr_template": null,
