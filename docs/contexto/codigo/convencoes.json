@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)",
+   "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)",
    "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)",
    "docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)",
-   "docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)",
-   "docs(progresso): etapa 125 entregue (#599)",
-   "fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)"
+   "docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)"
   ]
  },
  "pr_template": null,

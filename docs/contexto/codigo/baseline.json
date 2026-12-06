@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ae4b63ebd720bb678ef761df573070f92eeda68",
+  "commit": "4d4ba996e9b7e2a4fb016034f98fb467bd5dd24f",
   "branch": "main",
-  "data_commit": "2026-12-05T19:59:25-03:00",
+  "data_commit": "2026-12-05T20:33:31-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4d4ba99",
+    "data": "2026-12-05",
+    "assunto": "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)"
+   },
+   {
+    "sha": "002830a",
+    "data": "2026-12-05",
+    "assunto": "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)"
+   },
    {
     "sha": "5ae4b63",
     "data": "2026-12-05",
@@ -121,27 +131,17 @@
     "sha": "b083ba8",
     "data": "2026-12-04",
     "assunto": "fix(banco): migrations aplicáveis e reaplicáveis do zero (289/289) (#557)"
-   },
-   {
-    "sha": "0006edf",
-    "data": "2026-12-04",
-    "assunto": "feat(status): agrega as duas consultas da pagina publica no banco (etapa 240) (#539)"
-   },
-   {
-    "sha": "c1d29e7",
-    "data": "2026-12-04",
-    "assunto": "fix(geo): nao deixa ligar o bloqueio geografico com lista vazia (etapa 142) (#547)"
    }
   ],
-  "arquivos_mudados_7d": 546,
+  "arquivos_mudados_7d": 496,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 279
+    "mudancas": 278
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 199
+    "mudancas": 198
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 199
+    "mudancas": 198
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "deno.lock",
     "mudancas": 7
    },
@@ -287,6 +283,10 @@
    },
    {
     "arquivo": ".env.example",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "AGENTS.md",
     "mudancas": 6
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1971,
+  "arquivos_total": 1972,
   "arquivos_codigo": 1414,
   "linhas_codigo": 188121,
   "rotas": 108,
@@ -331,7 +331,7 @@
   "testes": 507,
   "workflows": 7,
   "scripts": 40,
-  "docs_md": 134
+  "docs_md": 135
  },
  "por_pasta": {
   "eslint.config.js": {

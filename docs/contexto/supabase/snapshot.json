@@ -33350,7 +33350,7 @@
           "code": [
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
-              "hits": 2
+              "hits": 3
             }
           ],
           "code_total_files": 1,
@@ -33680,8 +33680,13 @@
       {
         "args": "p_contact_ids uuid[], p_per_contact integer, p_timezone text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/compute-best-time/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34723,9 +34728,13 @@
             {
               "file": "supabase/migrations/20261128123000_crm_sync_queue_cron_guard.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129150000_queue_metrics_cron.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "11:generate-coaching-tracks-daily",
             "12:dialer-pacing-tick",
@@ -34839,7 +34848,7 @@
             },
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
-              "hits": 2
+              "hits": 3
             }
           ],
           "code_total_files": 2,
@@ -34871,8 +34880,13 @@
       {
         "args": "query text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/ci/verificar-schema.mjs",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35096,8 +35110,13 @@
       {
         "args": "p_hours integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/components/network/AgentQualityRanking.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35484,8 +35503,13 @@
       {
         "args": "p_since timestamp with time zone, p_table text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useOptimisticLockConflicts.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36034,8 +36058,13 @@
       {
         "args": "p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/pages/admin/SecurityAuditDashboard.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36254,9 +36283,13 @@
             {
               "file": "supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.agent_quality_ranking",
@@ -36664,7 +36697,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 90,
+          "code_total_files": 91,
           "cron": [],
           "db": [
             "public.call_scorecards_valida_transicao",
@@ -37108,9 +37141,13 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37986,8 +38023,13 @@
       {
         "args": "p_tabela text, p_prazo_dias integer, p_lote integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "86:retencao-logs-diaria"
           ],
@@ -38018,8 +38060,13 @@
       {
         "args": "p_prazo_dias integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "86:retencao-logs-diaria"
           ],
@@ -38088,7 +38135,7 @@
           "code": [
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
-              "hits": 2
+              "hits": 3
             }
           ],
           "code_total_files": 1,
@@ -38477,7 +38524,7 @@
             },
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
-              "hits": 2
+              "hits": 3
             }
           ],
           "code_total_files": 2,
@@ -39182,9 +39229,13 @@
             {
               "file": "supabase/functions/_shared/sip-secret.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

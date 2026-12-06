@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ae4b63ebd720bb678ef761df573070f92eeda68` (2026-12-05T19:59:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d4ba996e9b7e2a4fb016034f98fb467bd5dd24f` (2026-12-05T20:33:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1374), SQL (382), Markdown (134), JavaScript (36), JSON (15), YAML (8), Python (5), Shell (3)
+- linguagens: TypeScript (1374), SQL (382), Markdown (135), JavaScript (36), JSON (15), YAML (8), Python (5), Shell (3)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1971 |
+| arquivos_total | 1972 |
 | arquivos_codigo | 1414 |
 | linhas_codigo | 188121 |
 | rotas | 108 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 507 |
 | workflows | 7 |
 | scripts | 40 |
-| docs_md | 134 |
+| docs_md | 135 |
 
 ## Onde ficam as coisas
 - telas: src/pages (107), src/routes (1)
@@ -381,13 +381,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11129 nós · 28929 arestas · 960 comunidades · grafo do commit `5ae4b63e`
-- comunidades maiores: lucide-react (286), client.ts (214), vitest (209), react (182), usePageTitle (178), traceHeaders (160), utils.ts (144), badge.tsx (127), buildCorsHeaders (125), @tanstack/react-query (117), cn (116), sonner (115)
+- 11137 nós · 28938 arestas · 978 comunidades · grafo do commit `4d4ba996`
+- comunidades maiores: lucide-react (295), client.ts (220), vitest (211), select.tsx (162), react (146), traceHeaders (145), buildCorsHeaders (139), badge.tsx (131), usePageTitle (126), cn (118), @tanstack/react-query (111), ONDA 2 — Fluxos principais quebrados (056–100) (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (199)
+- docs/qa/05-PROGRESSO.md (198)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (14)
 - .github/workflows/ci.yml (13)
@@ -440,10 +440,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/CONTEXTO-PARA-AGENTES.md` — Contexto para agentes de IA — leia ANTES de qualquer tarefa (41 linhas)
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/estado (19), docs/qa (16), docs/pendencias (12), docs/agentes (8), docs/audits (3), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
+- subpastas de docs/: docs/adr (53), docs/estado (19), docs/qa (17), docs/pendencias (12), docs/agentes (8), docs/audits (3), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
 
 
 ## Últimos commits
+- 2026-12-05 `4d4ba99` fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)
+- 2026-12-05 `002830a` docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)
 - 2026-12-05 `5ae4b63` chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)
 - 2026-12-05 `0091740` docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)
 - 2026-12-05 `87ee3b2` docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)
@@ -457,8 +459,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `e6560db` feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)
 - 2026-12-04 `a7527b6` chore(docs): regenera o catalogo de edge functions (#588)
 - 2026-12-04 `167db31` feat: guard da fila de migrations no CI (etapa 289) (#531)
-- 2026-12-04 `a59117c` infra(deps): um lockfile so, apontando para o npm publico (etapa 297, A-118) (#533)
-- 2026-12-04 `090cbc6` infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

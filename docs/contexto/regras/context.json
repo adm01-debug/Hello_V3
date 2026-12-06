@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "5ae4b63ebd720bb678ef761df573070f92eeda68",
+  "sha": "4d4ba996e9b7e2a4fb016034f98fb467bd5dd24f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-05 23:01 UTC",
-  "files_total": 2018,
+  "generated_at": "2026-12-06 02:27 UTC",
+  "files_total": 2019,
   "code_files": 1797,
   "code_lines": 220171
  },
@@ -129394,10 +129394,29 @@
   }
  },
  "git": {
-  "sha": "5ae4b63ebd720bb678ef761df573070f92eeda68",
+  "sha": "4d4ba996e9b7e2a4fb016034f98fb467bd5dd24f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "4d4ba99",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)",
+    "files": [
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "002830a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/08-FIO-ENTRADA-TELEFONIA.md"
+    ]
+   },
    {
     "sha": "5ae4b63",
     "date": "2026-12-05",
@@ -129945,37 +129964,12 @@
      "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
      "supabase/tests/dialer_queue_status_check_rls_test.sql"
     ]
-   },
-   {
-    "sha": "3c6444a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(migracoes): o empate de timestamp da etapa 133 nao existe mais (#553)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "127b367",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(agents): vocabulario unico para o status do agente (etapa 117) (#544)",
-    "files": [
-     ".env.example",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useAgentStatus.ts",
-     "src/hooks/useQueueMetrics.ts",
-     "src/lib/__tests__/agentStatus.test.ts",
-     "src/lib/agentStatus.ts",
-     "supabase/migrations/20261204150000_agents_status_vocabulario.sql",
-     "supabase/tests/agents_status_vocabulario_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    20
    ],
    [
     "docs/edge-functions/README.md",
@@ -130050,7 +130044,7 @@
     2
    ],
    [
-    "src/hooks/useQueueMetrics.ts",
+    "supabase/functions/auto-scorecard/index.ts",
     2
    ]
   ]
