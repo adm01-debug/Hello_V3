@@ -54,7 +54,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `compute-adherence` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 96 |
 | `compute-best-time` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 2 / e2e 0 | `OPERATION_TIME_ZONE` | 91 |
 | `compute-deal-health` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 115 |
-| `data-lake-flush` | edge-public-ok — invocado por cron (`pg_cron` com service_role) ou admin autenticado. | header-only | sim | sim | — | src 0 / mig 3 / edge 1 / e2e 0 | — | 190 |
+| `data-lake-flush` | edge-public-ok — invocado por cron (`pg_cron` com service_role) ou admin autenticado. | header-only | sim | sim | — | src 0 / mig 2 / edge 1 / e2e 0 | — | 190 |
 | `database-backup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 101 |
 | `database-cleanup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 2 / e2e 0 | — | 112 |
 | `detect-churn-risk` | Detect churn risk signals deterministically + persist + bump churn score | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 196 |
