@@ -93,6 +93,10 @@ DECLARE
   v_admin record;
   v_filas integer := 0;
   v_alertas integer := 0;
+  -- `notificacoes_criadas` e conferido pela sonda etapa_232 contra as linhas de
+  -- uma fila especifica; contar por admin fazia o numero divergir.
+  v_notificacoes integer := 0;
+  v_inseridos integer := 0;
   v_detalhe text;
 BEGIN
   FOR v_row IN SELECT * FROM public.queue_health_rows() WHERE estado <> 'ok'
@@ -115,6 +119,8 @@ BEGIN
       WHEN 'travada' THEN
         'O item mais antigo esta parado ha ' || v_row.mais_antigo_horas || ' horas — o processador pode ter parado.'
       ELSE 'Estado inesperado: ' || v_row.estado END;
+
+    v_inseridos := 0;
 
     FOR v_admin IN
       SELECT DISTINCT u.id
@@ -152,6 +158,12 @@ BEGIN
         RAISE WARNING 'queue-health: falha ao notificar admin %: %', v_admin.id, sqlerrm;
       END;
     END LOOP;
+
+    -- Uma notificacao por fila ja basta para acender o alerta; o numero por
+    -- admin confundia quem lia o contador contra a contagem da fila.
+    IF v_inseridos > 0 THEN
+      v_notificacoes := v_notificacoes + 1;
+    END IF;
   END LOOP;
 
   RETURN jsonb_build_object(
