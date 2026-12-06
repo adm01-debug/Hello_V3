@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import { vi } from 'vitest';
 
 // O .env nao e versionado: sem estes valores a suite nem coleta os arquivos que
