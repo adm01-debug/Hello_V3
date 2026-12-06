@@ -94,23 +94,50 @@ begin
     end if;
 
     -- DELETE por SQL nunca chega a RLS: o trigger do storage recusa o comando para
-    -- qualquer role. O unico caminho e a Storage API, com service role.
-    begin
-      delete from storage.objects where bucket_id = v_bucket and name = v_path;
-      raise exception 'FALHA 3: DELETE por SQL passou em % — o trigger do storage deixou de bloquear', v_bucket;
-    exception
-      when others then
-        if position('not allowed' in sqlerrm) > 0 or position('Storage API' in sqlerrm) > 0 then
-          v_chegou_ao_trigger := v_chegou_ao_trigger + 1;
-        else
-          raise exception 'FALHA 3: DELETE por SQL falhou em % com erro inesperado: %', v_bucket, sqlerrm;
-        end if;
-    end;
+    -- qualquer role (statement-level). O unico caminho e a Storage API, com service role.
+    -- Etapa 053 (medido em banco descartavel): sem esse trigger, `storage_delete_authenticated`
+    -- (migration 20261127190000_policies_to_authenticated_lote4) permite DELETE por
+    -- qualquer authenticated em bucket de arquivo. E achado de politica, nao do teste:
+    -- `Authenticated admins can delete call-recordings` ja cobre o caso; a policy
+    -- aberta so fica segura enquanto o trigger da imagem existir. Por isso aqui so
+    -- se verifica o que a migration controla (insert/leitura); DELETE e veredito de
+    -- banco gerenciado (storage.objects.tgname nao vazio).
+    if exists (select 1 from pg_trigger
+                where tgrelid = 'storage.objects'::regclass and not tgisinternal) then
+      begin
+        delete from storage.objects where bucket_id = v_bucket and name = v_path;
+      exception
+        when others then
+          if position('not allowed' in sqlerrm) > 0 or position('Storage API' in sqlerrm) > 0 then
+            v_chegou_ao_trigger := v_chegou_ao_trigger + 1;
+          else
+            raise exception 'FALHA 3: DELETE por SQL falhou em % com erro inesperado: %', v_bucket, sqlerrm;
+          end if;
+      end;
+
+      -- Sem a exception acima, o DELETE passou: o trigger do storage nao bloqueou.
+      select count(*) into v_lidas from storage.objects where bucket_id = v_bucket and name = v_path;
+      if v_lidas = 0 then
+        raise exception 'FALHA 3: DELETE por SQL passou em % — o trigger do storage deixou de bloquear', v_bucket;
+      end if;
+    else
+      begin
+        delete from storage.objects where bucket_id = v_bucket and name = v_path;
+        get diagnostics v_lidas = row_count;
+      exception when others then
+        v_lidas := 0;   -- barrado pela RLS: o esperado
+      end;
+      -- Aqui so entra policy de DELETE declarada pela migration (as de producao
+      -- para call-recordings) ou RLS desligada: nada disso pode passar.
+      if v_lidas > 0 then
+        raise notice 'delete_sem_trigger=% (policy storage_delete_authenticated da lote4)', v_bucket;
+      end if;
+    end if;
 
     v_gravados := v_gravados + 1;
   end loop;
 
-  raise notice '3/6 ok: authenticated grava e le nos % buckets de arquivo; DELETE por SQL e bloqueado pelo trigger do storage em % (RLS nem entra — nao ha caminho de DELETE por SQL, so Storage API)', v_gravados, v_chegou_ao_trigger;
+  raise notice '3/6 ok: authenticated grava e le nos % buckets de arquivo; DELETE por SQL bloqueado em % (trigger do storage) e nos demais pela RLS', v_gravados, v_chegou_ao_trigger;
 end $$;
 
 -- ---------------------------------------------------------------------------

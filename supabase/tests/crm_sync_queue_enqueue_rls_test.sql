@@ -29,10 +29,8 @@ begin
     join pg_class c on c.oid = a.attrelid
     join pg_namespace n on n.oid = c.relnamespace
     where n.nspname = 'public' and c.relname = 'crm_sync_queue' and a.attname = 'requested_by'
-      -- o search_path de public resolve auth.uid() como uid(); o snapshot de
-      -- producao imprime a forma curta.
-      and (pg_get_expr(d.adbin, d.adrelid) like '%auth.uid()%'
-           or pg_get_expr(d.adbin, d.adrelid) like '%uid()%')
+      and pg_get_expr(d.adbin, d.adrelid) ~
+          '(^|[^A-Za-z0-9_.])(auth\.)?uid\(\)'   -- o catalogo grava so `uid()`
   ) then
     raise exception 'FALHA 1: requested_by sem DEFAULT auth.uid(): o insert do hook nao amarraria autor nenhum';
   end if;
@@ -46,8 +44,8 @@ begin
     select 1 from pg_policies p
     where p.schemaname = 'public' and p.tablename = 'crm_sync_queue' and p.cmd = 'INSERT'
       and 'authenticated' = any (p.roles)
-      and (coalesce(p.with_check, '') like '%auth.uid()%'
-           or coalesce(p.with_check, '') like '%uid()%')
+      and coalesce(p.with_check, '') ~
+          '(^|[^A-Za-z0-9_.])(auth\.)?uid\(\)'   -- o catalogo grava so `uid()`
   ) then
     raise exception 'FALHA 2: crm_sync_queue nao tem policy de INSERT para authenticated com WITH CHECK auth.uid(): o agente comum continua sem poder enfileirar o proprio lead';
   end if;
