@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Sparkles, Radio, Headphones, MessageCircle } from 'lucide-react';
+import { Sparkles, Radio, Headphones, MessageCircle, Keyboard } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -25,6 +25,8 @@ import {
   startIncomingCallAlert,
 } from '@/lib/incoming-call-alert';
 import { formatPhoneDisplay } from '@/components/dialer/phone/phone-utils';
+import { useAtalhosChamada } from '@/hooks/useAtalhosChamada';
+import { AtalhosChamadaDialog } from '@/components/calls/AtalhosChamadaDialog';
 
 const CHANNELS: Array<{ id: CallChannel; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'sip', label: 'SIP', icon: Headphones },
@@ -56,6 +58,7 @@ const PhoneDialer = () => {
   const [input, setInput] = useState('');
   const [isSpeaker, setIsSpeaker] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const [atalhosOpen, setAtalhosOpen] = useState(false);
   const [lastDialed, setLastDialed] = useState<string | null>(null);
 
   const current = call.currentCall;
@@ -245,6 +248,36 @@ const PhoneDialer = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [current, assistantOpen, startCall]);
 
+  const handleToggleMute = useCallback(() => {
+    if (!current) return;
+    sip.toggleMute(!current.isMuted);
+    call.toggleMute();
+  }, [call, current, sip]);
+
+  const handleHangup = useCallback(() => {
+    if (!current) return;
+    if (sip.incomingCall) sip.rejectCall();
+    else if (current.direction === 'inbound' || call.activeChannel === 'sip') sip.endCall();
+    call.endCall();
+  }, [call, current, sip]);
+
+  const handleAccept = useCallback(() => {
+    void sip.answerCall().then((ok) => {
+      if (ok) call.updateCallStatus('active');
+    });
+  }, [call, sip]);
+
+  const tocando = current?.direction === 'inbound' && current.status === 'ringing';
+  useAtalhosChamada(
+    {
+      atender: tocando ? handleAccept : undefined,
+      desligar: current ? handleHangup : undefined,
+      mudo: current && !tocando ? handleToggleMute : undefined,
+      ajuda: () => setAtalhosOpen(true),
+    },
+    !assistantOpen,
+  );
+
   const handlePaste = useCallback(async () => {
     try {
       const text = await navigator.clipboard.readText();
@@ -261,10 +294,16 @@ const PhoneDialer = () => {
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Discador</h1>
           <p className="text-sm text-muted-foreground">Faça chamadas por teclado ou por voz</p>
         </div>
-        <Button type="button" variant="outline" className="max-md:h-11" onClick={() => setAssistantOpen(true)}>
-          <Sparkles className="mr-2 h-4 w-4" />
-          Assistente de voz
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="ghost" className="max-md:h-11" onClick={() => setAtalhosOpen(true)}>
+            <Keyboard className="mr-2 h-4 w-4" />
+            Atalhos
+          </Button>
+          <Button type="button" variant="outline" className="max-md:h-11" onClick={() => setAssistantOpen(true)}>
+            <Sparkles className="mr-2 h-4 w-4" />
+            Assistente de voz
+          </Button>
+        </div>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
@@ -278,22 +317,14 @@ const PhoneDialer = () => {
               isMuted={current.isMuted}
               isSpeaker={isSpeaker}
               isIncoming={current.direction === 'inbound' && current.status === 'ringing'}
-              onToggleMute={() => { sip.toggleMute(!current.isMuted); call.toggleMute(); }}
+              onToggleMute={handleToggleMute}
               onToggleSpeaker={() => setIsSpeaker((prev) => !prev)}
               onToggleKeypad={() => navigate('/calls')}
               onAddCall={() => navigate('/calls')}
               onVideo={() => navigate('/video-conference')}
               onContacts={() => navigate('/contacts')}
-              onHangup={() => {
-                if (sip.incomingCall) sip.rejectCall();
-                else if (current.direction === 'inbound' || call.activeChannel === 'sip') sip.endCall();
-                call.endCall();
-              }}
-              onAccept={() => {
-                void sip.answerCall().then((ok) => {
-                  if (ok) call.updateCallStatus('active');
-                });
-              }}
+              onHangup={handleHangup}
+              onAccept={handleAccept}
             />
           ) : (
             <>
@@ -359,6 +390,7 @@ const PhoneDialer = () => {
       </button>
 
       <VoiceAssistantDialog open={assistantOpen} onOpenChange={setAssistantOpen} onIntent={handleVoiceIntent} />
+      <AtalhosChamadaDialog open={atalhosOpen} onOpenChange={setAtalhosOpen} disponiveis={['atender', 'desligar', 'mudo']} />
 
       <Badge variant="outline" className="sr-only">
         {call.activeCalls.length} chamadas ativas

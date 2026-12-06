@@ -1,7 +1,7 @@
 import { logger } from '@/lib/logger';
 import { useState, useCallback, useEffect } from 'react';
 import { useConversation } from '@/lib/elevenlabs-stub';
-import { AlertTriangle, Phone, Users, History } from 'lucide-react';
+import { AlertTriangle, Phone, Users, History, Keyboard } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -26,6 +26,8 @@ import { DialpadTab } from './softphone/DialpadTab';
 import { ContactsTab, HistoryTab } from './softphone/TabContents';
 import { AgentSelector, ChannelSelector } from './softphone/HeaderDropdowns';
 import { channelIcons, channelColors } from './softphone/constants';
+import { AtalhosChamadaDialog } from './AtalhosChamadaDialog';
+import { useAtalhosChamada } from '@/hooks/useAtalhosChamada';
 
 interface UnifiedSoftphoneProps {
   onCallStart?: (call: CallSession) => void;
@@ -44,6 +46,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
   const [volume, setVolume] = useState(1);
   const [micError, setMicError] = useState<string | null>(null);
   const [sipAttempt, setSipAttempt] = useState(0);
+  const [atalhosOpen, setAtalhosOpen] = useState(false);
 
   const {
     activeChannel, currentCall, activeCalls, activeCallId, callHistory, channels, conference,
@@ -223,6 +226,14 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
     toast.info('Gravação iniciada');
   }, [recording, toggleRecording, currentCall, activeCalls.length]);
 
+  const emChamada = isInCall && !!currentCall;
+  useAtalhosChamada({
+    desligar: emChamada ? () => { void handleEndCall(); } : undefined,
+    mudo: emChamada ? handleMuteToggle : undefined,
+    espera: emChamada ? handleHoldToggle : undefined,
+    ajuda: () => setAtalhosOpen(true),
+  });
+
   const handleSipRetryNow = useCallback(() => {
     setSipAttempt(n => n + 1);
     void sipConnect();
@@ -291,6 +302,11 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
             />
 
             <SipConnectionStatus status={sipCall.status} isRegistered={sipCall.isRegistered} error={sipCall.error} />
+
+            <Button type="button" variant="ghost" size="icon" className="max-md:h-11 max-md:w-11"
+              aria-label="Atalhos de teclado" onClick={() => setAtalhosOpen(true)}>
+              <Keyboard className="h-4 w-4" />
+            </Button>
           </div>
         </CardHeader>
 
@@ -374,6 +390,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
           </Tabs>
         </CardContent>
       </Card>
+      <AtalhosChamadaDialog open={atalhosOpen} onOpenChange={setAtalhosOpen} disponiveis={['desligar', 'mudo', 'espera']} />
     </TooltipProvider>
   );
 }
