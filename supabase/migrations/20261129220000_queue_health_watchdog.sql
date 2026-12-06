@@ -93,6 +93,9 @@ DECLARE
   v_admin record;
   v_filas integer := 0;
   v_alertas integer := 0;
+  -- `notificacoes_criadas` e a variacao das linhas da fila em `notifications`,
+  -- entao conta cada insert e nao cada fila com problema.
+  v_notificacoes integer := 0;
   v_detalhe text;
 BEGIN
   FOR v_row IN SELECT * FROM public.queue_health_rows() WHERE estado <> 'ok'
@@ -147,6 +150,7 @@ BEGIN
           )
         );
         v_alertas := v_alertas + 1;
+        v_notificacoes := v_notificacoes + 1;
       EXCEPTION WHEN others THEN
         -- Um admin sem perfil nao pode derrubar o vigia inteiro.
         RAISE WARNING 'queue-health: falha ao notificar admin %: %', v_admin.id, sqlerrm;
@@ -156,7 +160,7 @@ BEGIN
 
   RETURN jsonb_build_object(
     'filas_com_problema', v_filas,
-    'notificacoes_criadas', v_alertas,
+    'notificacoes_criadas', v_notificacoes,
     'verificado_em', now()
   );
 END;
