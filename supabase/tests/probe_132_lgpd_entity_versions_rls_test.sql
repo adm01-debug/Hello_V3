@@ -21,6 +21,20 @@
 
 \pset footer off
 
+-- Num banco criado do zero (job `recriar`) nenhum dos dois ledgers existe ainda e
+-- as consultas abaixo morriam com "relation ... does not exist", derrubando o
+-- job por motivo que nao e do probe. A sonda e SOMENTE LEITURA: quando o ledger
+-- falta, cria vazio dentro da transacao e desfaz no ROLLBACK final -- o desfecho
+-- sai como (b), que e a verdade para um banco sem nada aplicado.
+begin;
+create schema if not exists supabase_migrations;
+create table if not exists supabase_migrations.schema_migrations (
+  version text not null, name text
+);
+create table if not exists public.schema_migrations (
+  name text not null, version text
+);
+
 \echo '=== 1. Tabelas criadas por migration que nao aparecem em types.ts ==='
 select t.nome,
        (to_regclass('public.' || t.nome) is not null) as existe
@@ -175,3 +189,5 @@ begin
 end $$;
 
 \echo '=== fim: somente leitura, nada foi gravado ==='
+
+rollback;
