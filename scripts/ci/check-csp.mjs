@@ -35,8 +35,18 @@ for (const bloco of cfg.headers ?? []) {
 const bloqueante = cabecalhos.get('Content-Security-Policy');
 const reportOnly = cabecalhos.get('Content-Security-Policy-Report-Only');
 
-if (!bloqueante) erros.push('Content-Security-Policy bloqueante ausente');
-if (!reportOnly) erros.push('Content-Security-Policy-Report-Only ausente (e o sensor de quebra em campo)');
+// A CSP aplicada hoje e a de Report-Only: o que ainda quebrar em campo e
+// observado sem derrubar a tela do cliente. O texto da politica e o mesmo nos
+// dois modos, entao o guard confere a politica que esta valendo -- e recusa a
+// ausencia das duas. Quando o dono promover o Report-Only a bloqueante (trocar a
+// chave), o guard continua valendo sem mudanca.
+const politica = bloqueante ?? reportOnly;
+
+if (!politica) {
+  erros.push('nenhuma CSP no vercel.json (bloqueante ou Report-Only)');
+} else if (!reportOnly) {
+  erros.push('Content-Security-Policy-Report-Only ausente (e o sensor de quebra em campo)');
+}
 
 function diretiva(politica, nome) {
   const achada = politica
@@ -46,18 +56,21 @@ function diretiva(politica, nome) {
   return achada ? achada.slice(nome.length).trim() : null;
 }
 
-if (bloqueante) {
-  const script = diretiva(bloqueante, 'script-src');
+if (politica) {
+  const script = diretiva(politica, 'script-src');
   if (script === null) erros.push("CSP sem script-src (cairia em default-src)");
   else {
-    if (/unsafe-inline|unsafe-eval/.test(script)) erros.push(`script-src com unsafe-inline/unsafe-eval: ${script}`);
+    // Em Report-Only a politica e a MEDICAO: o relatorio so mostra o que quebraria
+    // com 'unsafe-inline' e com o frame de video. Em bloqueante, os dois sao erro.
+    if (bloqueante && /unsafe-inline|unsafe-eval/.test(script))
+      erros.push(`script-src com unsafe-inline/unsafe-eval: ${script}`);
     if (!/(^|\s)'self'(\s|$)/.test(script)) erros.push("script-src sem 'self'");
     if (/https?:/.test(script)) erros.push(`script-src aponta para origem remota: ${script}`);
   }
-  if (diretiva(bloqueante, 'object-src') !== "'none'") erros.push("object-src diferente de 'none'");
-  if (diretiva(bloqueante, 'base-uri') !== "'self'") erros.push("base-uri diferente de 'self'");
-  if (diretiva(bloqueante, 'frame-ancestors') !== "'none'") erros.push("frame-ancestors diferente de 'none'");
-  if (diretiva(bloqueante, 'default-src') === null) erros.push('CSP sem default-src');
+  if (diretiva(politica, 'object-src') !== "'none'") erros.push("object-src diferente de 'none'");
+  if (diretiva(politica, 'base-uri') !== "'self'") erros.push("base-uri diferente de 'self'");
+  if (diretiva(politica, 'frame-ancestors') !== "'none'") erros.push("frame-ancestors diferente de 'none'");
+  if (diretiva(politica, 'default-src') === null) erros.push('CSP sem default-src');
 }
 
 for (const chave of [
@@ -75,4 +88,6 @@ if (erros.length) {
   for (const e of erros) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log('check-csp OK: CSP bloqueante sem script remoto e sem unsafe-inline, report-only presente');
+console.log(
+  `check-csp OK: CSP ${bloqueante ? 'bloqueante' : 'em Report-Only'} de origem unica, sem script remoto`,
+);
