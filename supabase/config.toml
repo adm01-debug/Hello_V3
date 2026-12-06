@@ -136,7 +136,9 @@ verify_jwt = false
 verify_jwt = true
 
 [functions.enforce-sla]
-verify_jwt = true
+# Etapa 151: o cron manda um bearer opaco conferido no banco; com verify_jwt=true
+# o gateway recusaria antes da edge rodar.
+verify_jwt = false
 
 [functions.enroll-voice]
 verify_jwt = true
@@ -323,7 +325,9 @@ verify_jwt = true
 verify_jwt = true
 
 [functions.voip-trunks-healthcheck]
-verify_jwt = true
+# Etapa 119: o cron manda um bearer opaco conferido no banco (token_cron_valido);
+# com verify_jwt=true o gateway recusaria antes da edge rodar.
+verify_jwt = false
 
 [functions.voip-trunks-manage]
 verify_jwt = true

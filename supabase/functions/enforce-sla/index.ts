@@ -2,12 +2,24 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { addBusinessMinutes, scheduleFromRows, type BusinessSchedule } from "../_shared/business-hours.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-  const negado = await exigirSessao(req, Deno.env.get("SUPABASE_URL")!, cors);
-  if (negado) return negado;
+  // Etapa 151: a varredura tambem roda por cron (job `enforce-sla`, migration
+  // 20261205001000). O job manda o segredo do Vault como bearer opaco e a edge
+  // confere no banco com public.token_cron_valido() -- o mesmo desenho do 083.
+  // Sessao de usuario continua valendo para o botao manual.
+  const admin = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+  const viaCron = await tokenCronValido(admin, tokenDoBearer(req.headers.get("Authorization")));
+  if (!viaCron) {
+    const negado = await exigirSessao(req, Deno.env.get("SUPABASE_URL")!, cors);
+    if (negado) return negado;
+  }
 
   try {
     const supabase = createClient(
