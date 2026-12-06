@@ -102,9 +102,16 @@ shim() {
   local arquivo="$_shim_dir/$nome.sql"
   cat > "$arquivo"
   local saida
-  local runner="psql_f"
-  [[ "${SUPER:-0}" == "1" ]] && runner="psql_super"
-  if ! saida=$("$runner" "$arquivo" 2>&1); then
+  # Ordem: superusuario primeiro (e o dono do schema `vault`; o `postgres` das
+  # migrations leva "permission denied"), depois o usuario normal.
+  local saida rc=0
+  if [[ "${SUPER:-0}" == "1" ]]; then
+    saida=$(psql_super "$arquivo" 2>&1) || rc=$?
+  fi
+  if [[ "${SUPER:-0}" != "1" ]] || [[ $rc -ne 0 ]]; then
+    saida=$(psql_f "$arquivo" 2>&1) || rc=$?
+  fi
+  if [[ $rc -ne 0 ]]; then
     if echo "$saida" | grep -qiE 'already exists|duplicate|ja existe'; then
       :
     else
