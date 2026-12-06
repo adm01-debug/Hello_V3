@@ -123,10 +123,10 @@ begin
   -- A policy de INSERT exige user_id = auth.uid() ("Users insert own voip
   -- alerts"); alerta sem dono e recusado por RLS e o teste morria antes de
   -- exercitar a agregacao.
-  insert into public.voip_quality_alerts (user_id, created_at)
-  select current_setting('teste.admin', true)::uuid, now() - interval '1 day';
-  insert into public.voip_quality_alerts (user_id, created_at)
-  select current_setting('teste.admin', true)::uuid, now() - interval '10 days'
+  insert into public.voip_quality_alerts (user_id, alert_type, created_at)
+  select current_setting('teste.admin', true)::uuid, 'poor', now() - interval '1 day';
+  insert into public.voip_quality_alerts (user_id, alert_type, created_at)
+  select current_setting('teste.admin', true)::uuid, 'poor', now() - interval '10 days'
   from generate_series(1, 3);
 end $$;
 
