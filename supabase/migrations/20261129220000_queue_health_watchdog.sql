@@ -93,9 +93,8 @@ DECLARE
   v_admin record;
   v_filas integer := 0;
   v_alertas integer := 0;
-  -- `notificacoes_criadas` e o que a sonda etapa_232 confere contra o banco; a
-  -- notificacao e por admin, entao contar so o insert da fila fazia o contador
-  -- divergir (2 filas x 4 admins = 8) e o teste reprovava por motivo de contagem.
+  -- `notificacoes_criadas` e a variacao das linhas da fila em `notifications`,
+  -- entao conta cada insert e nao cada fila com problema.
   v_notificacoes integer := 0;
   v_detalhe text;
 BEGIN
