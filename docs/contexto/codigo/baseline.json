@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "94011b0c368ba229495d3817b915f5462cf7a89a",
+  "commit": "a9c0295dbf77f0e31a85ff6d9d345c7ec1dae107",
   "branch": "main",
-  "data_commit": "2026-12-06T19:20:06-03:00",
+  "data_commit": "2026-12-06T19:26:38-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a9c0295",
+    "data": "2026-12-06",
+    "assunto": "fix(a11y): alvos de toque abaixo do piso AA da etapa 272 (#644)"
+   },
+   {
+    "sha": "60f9806",
+    "data": "2026-12-06",
+    "assunto": "chore(tests): remove useLoginLockout.test.ts, espelho que nao exercita o hook (#643)"
+   },
    {
     "sha": "94011b0",
     "data": "2026-12-06",
@@ -121,27 +131,17 @@
     "sha": "090cbc6",
     "data": "2026-12-04",
     "assunto": "infra(ci): guard que exige o catalogo de edge functions atualizado (etapa 287, A-112) (#534)"
-   },
-   {
-    "sha": "a42b4a1",
-    "data": "2026-12-04",
-    "assunto": "infra(ci): instala o Deno por action fixada por SHA e fixa setup-bun (etapa 289, A-122) (#535)"
-   },
-   {
-    "sha": "7d8e39c",
-    "data": "2026-12-04",
-    "assunto": "feat(voip): edge nao usa mais XOR na senha de tronco SIP (etapas 018/019/022) (#576)"
    }
   ],
-  "arquivos_mudados_7d": 407,
+  "arquivos_mudados_7d": 411,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 277
+    "mudancas": 278
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 193
+    "mudancas": 191
    },
    {
     "pasta": "src/lib/__tests__",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/components/dialer",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 193
+    "mudancas": 191
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -278,23 +278,23 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/auto-scorecard/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/compute-best-time/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/voip-failover-notifier/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/voip-trunks-manage/index.ts",
     "mudancas": 7
    },
    {
     "arquivo": "scripts/audit-edge-functions.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useCadences.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2007,
-  "arquivos_codigo": 1417,
-  "linhas_codigo": 188389,
+  "arquivos_total": 2006,
+  "arquivos_codigo": 1416,
+  "linhas_codigo": 188254,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 336,
   "cron_jobs": 21,
-  "testes": 515,
+  "testes": 514,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 137
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 396,
-   "linhas": 46844
+   "linhas": 46845
   },
   "src/contexts": {
    "arquivos": 5,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 361,
-   "linhas": 46503
+   "arquivos": 360,
+   "linhas": 46367
   },
   "src/integrations": {
    "arquivos": 4,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94011b0c36` · branch `main` · 2026-12-06 22:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9c0295dbf` · branch `main` · 2026-12-06 22:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2738,7 +2738,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3529 testes em 434 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3513 testes em 433 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2777,7 +2777,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-presets.test.ts` | 18 | security-alerts-presets · loadPresets · retorna [] quando storage vazio · retorna [] quando JSON inválido … |
 | `src/lib/__tests__/softphone-utils.test.ts` | 17 | formatCallDuration · formats 0 seconds · formats under a minute · formats exact minutes … |
 | `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 16 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
-| `src/hooks/__tests__/useLoginLockout.test.ts` | 16 | useLoginLockout · check_login_lockout RPC · returns unlocked for unknown email · returns locked after 5 failed attempts … |
 | `src/hooks/__tests__/useVoipTrunks.coverage.test.tsx` | 16 | useVoipTrunks (coverage) · lists trunks · lists assignments · throws when invoke returns error … |
 | `src/lib/__tests__/tracing.coverage.test.ts` | 16 | tracing (coverage) · exports header name constants · returns undefined trace id/operation when no scope is active · withTrace generates id, sets operation, and clears on success … |
 | `src/lib/__tests__/utils.coverage.test.ts` | 16 | utils (coverage) · merges class names · dedups tailwind conflicts · handles conditional / falsy values … |
@@ -3042,7 +3041,8 @@ _nenhum item encontrado_
 | `tests/e2e/auth.spec.ts` | 5 | Authentication Flow · should redirect to login when not authenticated · should show login form elements · Dashboard and Critical Lists … |
 | `tests/e2e/legado/calls.spec.ts` | 5 | Fluxo de chamadas · /calls carrega o softphone unificado · /call-history carrega · /analytics carrega … |
 | `scripts/inventario/__tests__/gerar-rotas.test.mjs` | 4 | import nomeado simples e com apelido viram entrada no mapa · import default e namespace viram entrada no mapa · rota com componente importado por nome resolve o arquivo · so a pagina que nenhuma rota alcanca entra em paginas_orfas |
-| … +134 linhas — lista completa em `context.json` | | |
+| `src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` | 4 | AICallAnalysis — acoes de triagem (etapa 164) · marcar como resolvido persiste o estado e desabilita o botao · requer follow-up sem telefone nao cria retorno · requer follow-up cria o retorno agendado com os dados preenchidos |
+| … +133 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

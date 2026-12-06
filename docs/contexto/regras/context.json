@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "94011b0c368ba229495d3817b915f5462cf7a89a",
+  "sha": "a9c0295dbf77f0e31a85ff6d9d345c7ec1dae107",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-06 22:27 UTC",
-  "files_total": 2054,
-  "code_files": 1828,
-  "code_lines": 222403
+  "generated_at": "2026-12-06 22:48 UTC",
+  "files_total": 2053,
+  "code_files": 1827,
+  "code_lines": 222268
  },
  "version": "1.3.2",
- "facts_hash": "120b83ac03ced4f5",
+ "facts_hash": "80904ad978f67771",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 698,
-   ".ts": 678,
+   ".ts": 677,
    ".sql": 410,
    ".mjs": 35,
    ".py": 5,
@@ -35744,7 +35744,7 @@
   {
    "module": "src/components",
    "files": 396,
-   "lines": 46844,
+   "lines": 46845,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36004,8 +36004,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 361,
-   "lines": 46503,
+   "files": 360,
+   "lines": 46367,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -40647,9 +40647,6 @@
    "check_idle_indexes": [
     "src/pages/admin/DatabaseHealth.tsx"
    ],
-   "check_login_lockout": [
-    "src/hooks/__tests__/useLoginLockout.test.ts"
-   ],
    "check_rate_limit": [
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/analyze-live-utterance/index.ts"
@@ -40770,12 +40767,6 @@
    ],
    "r1": [
     "scripts/ai-context/cenarios.mjs"
-   ],
-   "record_failed_login": [
-    "src/hooks/__tests__/useLoginLockout.test.ts"
-   ],
-   "record_successful_login": [
-    "src/hooks/__tests__/useLoginLockout.test.ts"
    ],
    "record_trunk_usage": [
     "src/hooks/useTrunkUsageReporter.ts"
@@ -64739,70 +64730,6 @@
    {
     "file": "src/hooks/__tests__/useLoginLockout.coverage.test.tsx",
     "name": "formatRemainingTime formats seconds and minutes"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "useLoginLockout"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "check_login_lockout RPC"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "returns unlocked for unknown email"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "returns locked after 5 failed attempts"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "handles RPC errors gracefully"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "record_failed_login RPC"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "increments attempt count"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "locks after reaching threshold"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "record_successful_login RPC"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "resets lockout on success"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "formatRemainingTime logic"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "formats seconds correctly"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "formats 1 minute correctly"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "formats multiple minutes correctly"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "formats 59 seconds as seconds"
-   },
-   {
-    "file": "src/hooks/__tests__/useLoginLockout.test.ts",
-    "name": "rounds up partial minutes"
    },
    {
     "file": "src/hooks/__tests__/useMFA.coverage.test.tsx",
@@ -97856,7 +97783,7 @@
   },
   "src/components/dialer/phone/VoicePreferencesPanel.tsx": {
    "path": "src/components/dialer/phone/VoicePreferencesPanel.tsx",
-   "lines": 117,
+   "lines": 118,
    "exports": [
     "function VoicePreferencesPanel"
    ],
@@ -110421,34 +110348,6 @@
     "recordSuccessfulLogin swallows exceptions",
     "usa a edge login-attempt e nao chama as RPCs direto (A-019)",
     "formatRemainingTime formats seconds and minutes"
-   ]
-  },
-  "src/hooks/__tests__/useLoginLockout.test.ts": {
-   "path": "src/hooks/__tests__/useLoginLockout.test.ts",
-   "lines": 136,
-   "is_test": true,
-   "rpc": [
-    "check_login_lockout",
-    "record_failed_login",
-    "record_successful_login"
-   ],
-   "tests": [
-    "useLoginLockout",
-    "check_login_lockout RPC",
-    "returns unlocked for unknown email",
-    "returns locked after 5 failed attempts",
-    "handles RPC errors gracefully",
-    "record_failed_login RPC",
-    "increments attempt count",
-    "locks after reaching threshold",
-    "record_successful_login RPC",
-    "resets lockout on success",
-    "formatRemainingTime logic",
-    "formats seconds correctly",
-    "formats 1 minute correctly",
-    "formats multiple minutes correctly",
-    "formats 59 seconds as seconds",
-    "rounds up partial minutes"
    ]
   },
   "src/hooks/__tests__/useMFA.coverage.test.tsx": {
@@ -130193,10 +130092,30 @@
   }
  },
  "git": {
-  "sha": "94011b0c368ba229495d3817b915f5462cf7a89a",
+  "sha": "a9c0295dbf77f0e31a85ff6d9d345c7ec1dae107",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a9c0295",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): alvos de toque abaixo do piso AA da etapa 272 (#644)",
+    "files": [
+     "src/components/contacts/ContactAlertsDropdown.tsx",
+     "src/components/dialer/phone/VoicePreferencesPanel.tsx"
+    ]
+   },
+   {
+    "sha": "60f9806",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "chore(tests): remove useLoginLockout.test.ts, espelho que nao exercita o hook (#643)",
+    "files": [
+     "docs/estado/hooks-parte2.md",
+     "src/hooks/__tests__/useLoginLockout.test.ts"
+    ]
+   },
    {
     "sha": "94011b0",
     "date": "2026-12-06",
@@ -130671,30 +130590,12 @@
      "supabase/functions/ldap-sync/index.ts",
      "supabase/migrations/20261204300000_ldap_bind_secret_vault.sql"
     ]
-   },
-   {
-    "sha": "ae1dace",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(qa): etapa 006 medida e fechada (token de cron ja exigido) (#566)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "f8a48de",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(progresso): etapas 024, 025 e 026 entregues (#560)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    13
    ],
    [
     "docs/edge-functions/README.md",

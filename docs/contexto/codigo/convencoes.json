@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (417)",
+   "co-localizado (__tests__) (416)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): alvos de toque abaixo do piso AA da etapa 272 (#644)",
+   "chore(tests): remove useLoginLockout.test.ts, espelho que nao exercita o hook (#643)",
    "fix(voip): ocupacao por tronco vem do uso real, nao de rateio igual (#642)",
    "chore: resgate de migrations e testes que so existiam em branches orfas (#634)",
-   "fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)",
-   "ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)",
-   "ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)"
+   "fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)"
   ]
  },
  "pr_template": null,

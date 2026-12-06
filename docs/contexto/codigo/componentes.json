@@ -2141,7 +2141,7 @@
     "VoicePreferencesPanel"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 118,
    "dominio": "components/dialer",
    "hooks_locais": [
     "useVoicePreferences"
