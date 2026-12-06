@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 import { toast } from "sonner";
 import { mensagemDeErro } from "@/lib/error-message";
+import { canTransitionScorecard } from "@/lib/scorecardTransitions";
 
 export interface ScorecardTemplate {
   id: string;
@@ -95,13 +96,9 @@ export function useScorecards(callSessionId?: string) {
       .from("call_scorecards").select("status").eq("id", scorecardId).maybeSingle();
     if (readError) { toast.error("Erro ao ler a avaliação"); logger.error(readError.message); return false; }
     const atual = (atualRow as { status?: CallScorecard["status"] } | null)?.status;
-    const permitidas: Record<string, CallScorecard["status"][]> = {
-      draft: ["submitted"],
-      submitted: ["approved"],
-      approved: [],
-    };
-    if (!atual || !permitidas[atual]?.includes(status)) {
-      toast.error("Transição de status não permitida");
+    const check = canTransitionScorecard(atual, status);
+    if (!check.ok) {
+      toast.error(check.motivo ?? "Transição de status não permitida");
       logger.warn("scorecard.transicao_invalida", { de: atual, para: status });
       return false;
     }
