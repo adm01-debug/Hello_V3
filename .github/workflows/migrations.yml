@@ -298,8 +298,8 @@ jobs:
             # no socket com o superusuario da imagem. Sem a GUC ele segue usando
             # so a conninfo (comportamento anterior).
             psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -v conninfo="$SUPABASE_DB_URL" \
-              -c "select set_config('etapa224.superuser', coalesce('${ETAPA224_SUPERUSER}',''), false),
-                         set_config('etapa224.superdsn', coalesce('${ETAPA224_SUPERDSN}',''), false);" \
+              -c "select set_config('etapa224.superuser', coalesce('${ETAPA224_SUPERUSER:-}',''), false),
+                         set_config('etapa224.superdsn', coalesce('${ETAPA224_SUPERDSN:-}',''), false);" \
               -f "$t"
             echo "::endgroup::"
           done
