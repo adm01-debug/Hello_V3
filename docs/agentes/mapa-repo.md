@@ -151,7 +151,9 @@ monta **dentro** do `ProtectedRoute`, junto do `AppLayout`, e a consulta pede as
 
 **Estado em 24/11/2026** (verificado no arquivo, nao no relatorio antigo): `src/routes/protectedRoutes.tsx` tem **95 rotas**, das quais **49 declaram `roles:` e 46 nao declaram** (45 telas + o catch-all `*`). O plano (A-088) falava em 49 sem papel no momento da auditoria; entre a auditoria e hoje 3 rotas passaram a declarar papel.
 
-Esta tabela **nao** declara papel nenhum — e insumo para a decisao. "O que a tela faz" foi derivado do codigo da tela (`usePageTitle` e os hooks que ela consome), nao do nome da rota. `sim` na coluna *Confirmar com o dono* significa que declarar o papel hoje pode tirar acesso de alguem que usa a tela.
+Esta tabela **nao** declara papel nenhum — e insumo para a decisao.
+
+**A-292 (09/12/2026):** os 46 papeis abaixo foram declarados em `src/routes/protectedRoutes.tsx` — a tabela agora e o registro da decisao, nao mais insumo pendente. Onde a coluna "Confirmar com o dono" era `sim`, a decisao tomada foi: dado de terceiros e configuracao da operacao sobem para `supervisor`/`admin`; telas da **propria** conta e leitura (`/voicemail`, `/sessions`, `/coaching`, `/meeting-summaries`, `/translation-center`, `/knowledge`, `/learning`) ficam em `agent`/`viewer`, porque a RLS ja limita a linha do usuario. "O que a tela faz" foi derivado do codigo da tela (`usePageTitle` e os hooks que ela consome), nao do nome da rota. `sim` na coluna *Confirmar com o dono* significa que declarar o papel hoje pode tirar acesso de alguem que usa a tela.
 
 | Rota | Componente (`src/pages/`) | O que a tela faz (derivado do codigo) | Papel minimo proposto | Confirmar com o dono |
 |---|---|---|---|---|

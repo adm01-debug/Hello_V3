@@ -49,10 +49,10 @@ function openGroup(label: string) {
 }
 
 describe('routeRoles (E088)', () => {
-  it('declara papéis para rota admin e undefined para rota aberta', () => {
+  it('declara o papel em cada nivel da hierarquia (A-292 fechou as rotas sem papel)', () => {
     expect(routeRoles['/audit-logs']).toEqual(['admin']);
     expect(routeRoles['/executive']).toEqual(['supervisor', 'admin']);
-    expect(routeRoles['/contacts']).toBeUndefined();
+    expect(routeRoles['/contacts']).toEqual(['agent', 'supervisor', 'admin']);
   });
 });
 
