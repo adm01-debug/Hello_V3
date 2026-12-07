@@ -692,11 +692,13 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/pages/Accounts.tsx"
+    "src/components/success/NewSuccessPlanDialog.tsx",
+    "src/pages/Accounts.tsx",
+    "src/pages/SuccessPlans.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useAchievementNotifications.ts",
@@ -1091,7 +1093,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/dialer/phone/SyncHistoryPanel.tsx",
     "src/contexts/AuthContext.tsx",
@@ -1104,9 +1106,10 @@
     "src/pages/RingGroups.tsx",
     "src/pages/SecurityMonitoring.tsx",
     "src/pages/SecurityReport.tsx",
+    "src/pages/SuccessPlans.tsx",
     "src/routes/protectedRoutes.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAvatar.ts",
@@ -4241,7 +4244,7 @@
    "hooks_exportados": [
     "useSuccessPlans"
    ],
-   "linhas": 107,
+   "linhas": 152,
    "dominio": "hooks",
    "tabelas": [
     "success_plan_milestones",
@@ -4255,8 +4258,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/success/NewMilestoneDialog.tsx",
     "src/pages/SuccessPlans.tsx"
    ],
    "coberto_por_testes": 2

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `888e59265f` · branch `main` · 2026-12-07 08:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e98c8aa83d` · branch `main` · 2026-12-07 09:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1569,6 +1569,8 @@ _nenhum item encontrado_
 | `webhook-max-delay` | max, type=number, min=WEBHOOK_MAX_DELAY_MIN, max=WEBHOOK_MAX_DELAY_MAX, step=100 | `src/components/security-alerts/WebhookConfigDialog.tsx` |
 | `email` | type=email, disabled | `src/components/settings/ProfileSettings.tsx` |
 | `role` | disabled | `src/components/settings/ProfileSettings.tsx` |
+| `milestone-due` | type=date | `src/components/success/NewMilestoneDialog.tsx` |
+| `plan-target` | type=date | `src/components/success/NewSuccessPlanDialog.tsx` |
 | `email` | type=email | `src/pages/ForgotPassword.tsx` |
 | `email` | type=email | `src/pages/Login.tsx` |
 | `email` | type=email | `src/pages/Register.tsx` |
@@ -2694,7 +2696,7 @@ _nenhum item encontrado_
 | Erro ao verificar metas | `src/hooks/useQueueMetrics.ts` |
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
-| … +252 linhas — lista completa em `context.json` | |
+| … +254 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2730,6 +2732,7 @@ _nenhum item encontrado_
 | `supervisor` | `src/pages/RingGroups.tsx` |
 | `admin` | `src/pages/SecurityMonitoring.tsx` |
 | `admin` | `src/pages/SecurityReport.tsx` |
+| `supervisor` | `src/pages/SuccessPlans.tsx` |
 | `string` | `src/pages/roles/RoleAuditTrail.tsx` |
 | `admin` | `src/pages/roles/RoleStatsCards.tsx` |
 | `agent` | `src/pages/roles/RoleStatsCards.tsx` |
@@ -2745,7 +2748,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3835 testes em 465 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3842 testes em 465 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2795,6 +2798,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/utils.coverage.test.ts` | 16 | utils (coverage) · merges class names · dedups tailwind conflicts · handles conditional / falsy values … |
 | `src/hooks/__tests__/useAvatar.test.ts` | 15 | useAvatar · does not request a signed url when there is no path · resolves a signed url for an existing avatar · clears the url when signing fails … |
 | `src/hooks/__tests__/useCrmFieldSuggestions.coverage.test.tsx` | 15 | useCrmFieldSuggestions · returns empty defaults when no callSessionId (query disabled, no channel) · fetches suggestions and computes pending, wires realtime channel · query error branch throws … |
+| `src/hooks/__tests__/useSuccessPlans.coverage.test.tsx` | 15 | useSuccessPlans · loads plans and milestones with accountId · loads plans without accountId · handles empty plans (no milestone fetch) … |
 | `src/hooks/__tests__/useWavoipCall.coverage.test.tsx` | 15 | useWavoipCall · checks configuration on mount (connected) · checkConfiguration when not connected sets disconnected · checkConfiguration with supabase error sets error state … |
 | `src/lib/__tests__/call-queue.test.ts` | 15 | call-queue :: clampInt · sempre devolve inteiro dentro da faixa · usa o fallback para valores não finitos · call-queue :: normalizeQueueDraft … |
 | `src/lib/__tests__/safe-number.test.ts` | 15 | safe-number · safeParseInt · PBT: nunca retorna NaN, mesmo com entrada hostil · PBT: números válidos são truncados · PBT: respeita min/max clamp … |
@@ -2833,7 +2837,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePredictivePacing.test.tsx` | 11 | useCampaignPacing · nao consulta o banco sem campanha selecionada · passa o id da campanha para a funcao do banco · propaga erro do banco em vez de devolver dado vazio … |
 | `src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx` | 11 | useScheduledCallbacks · loads pending callbacks and upcoming count on mount · fetchCallbacks with status filter and error branch · fetchUpcomingCount error branch … |
 | `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 11 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
-| `src/hooks/__tests__/useSuccessPlans.coverage.test.tsx` | 11 | useSuccessPlans · loads plans and milestones with accountId · loads plans without accountId · handles empty plans (no milestone fetch) … |
 | `src/hooks/__tests__/useTrackers.coverage.test.tsx` | 11 | useTrackers · loads trackers on mount (success) · logs error when load fails · createTracker success path … |
 | `src/hooks/__tests__/useWebhookQueue.test.tsx` | 11 | useWebhookQueue · carrega a fila persistida e instala o auto-flush · fila vazia tem idade zero · idade e do item mais antigo, nao do mais novo … |
 | `src/hooks/auth/__tests__/useAuthSession.coverage.test.tsx` | 11 | withTimeout · resolves when the promise resolves first · rejects with message on timeout · useAuthSession … |
@@ -3011,6 +3014,7 @@ _nenhum item encontrado_
 | `src/lib/audio/__tests__/deviceTest.test.ts` | 6 | deviceTest · explica a recusa de permissão e não vaza stream · mede o nível e libera o microfone ao parar · avisa quando não há microfone disponível … |
 | `src/lib/audit/__tests__/index.coverage.test.ts` | 6 | audit/index (coverage) · logAuditEvent returns id on success · logAuditEvent defaults details to empty object and resourceId undefined · logAuditEvent returns null on supabase error … |
 | `src/lib/conversations/__tests__/transitions.test.ts` | 6 | maquina de estados de conversa (etapa 124) · so aceita os estados que existem no produto · permite as transicoes de produto a partir de open · nao deixa uma conversa resolvida virar qualquer estado … |
+| `src/pages/__tests__/SuccessPlans.test.tsx` | 6 | SuccessPlans · shows the read error instead of  · shows the genuine empty state when the read succeeded · admin ganha o caminho para criar plano: o estado vazio nao era beco sem saida … |
 | `src/pages/admin/__tests__/ClientErrors.test.tsx` | 6 | pagina Erros do Cliente · mostra os KPIs e a tabela com rota, mensagem e trace · resolve o erro escolhido · estado vazio explica o filtro de nao resolvidos … |
 | `src/pages/roles/__tests__/RolesViewerLegado.test.tsx` | 6 | etapa 091 — papel viewer · nao esta na lista de papeis atribuiveis · todo papel atribuivel tem rotulo · o rotulo do viewer se declara legado … |
 | `src/routes/__tests__/callHistoryAlias.test.tsx` | 6 | alias /call-history -> /history (etapa 266) · /call-history nao renderiza mais CallHistory, e sim o alias · /history continua entregando a pagina real · redireciona /call-history para /history … |
@@ -3048,7 +3052,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRateLimitData.coverage.test.tsx` | 5 | useRateLimitData · loads data and exposes derived state · filters logs by search term · runs refresh, resolveAlert, unblockIP and cleanOldLogs … |
 | `src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx` | 5 | useTrunkFailoverMonitor · subscribes to channel and cleans up on unmount · fires a warning toast when failover_count increases · does not fire when failover_count did not increase … |
 | `src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx` | 5 | useTrunkUsageReporter · records usage when trunk context present · no-op when no trunk_id · no-op when start given null … |
-| `src/hooks/__tests__/useUnreadConflicts.coverage.test.tsx` | 5 | useUnreadConflicts (coverage) · returns the conflict count for admin · returns 0 when count is null · returns 0 on query error (logged, not thrown) … |
 | … +165 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

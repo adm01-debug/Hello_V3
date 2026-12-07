@@ -3115,6 +3115,52 @@
    ]
   },
   {
+   "modulo": "components/success",
+   "arquivos": 2,
+   "testes": 0,
+   "linhas": 298,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAccounts",
+    "useSuccessPlans"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "compute-account-health",
+    "detect-churn-risk"
+   ],
+   "tabelas": [
+    "accounts",
+    "success_plan_milestones",
+    "success_plans"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "components/supervisor",
    "arquivos": 11,
    "testes": 1,
@@ -3316,6 +3362,7 @@
     "components/security",
     "components/security-alerts",
     "components/settings",
+    "components/success",
     "components/supervisor",
     "components/translation",
     "components/voice-security",
@@ -3643,7 +3690,7 @@
    "modulo": "hooks",
    "arquivos": 179,
    "testes": 0,
-   "linhas": 23728,
+   "linhas": 23773,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4629,6 +4676,7 @@
     "components/scheduling",
     "components/security",
     "components/settings",
+    "components/success",
     "components/supervisor",
     "components/translation",
     "components/ui",
@@ -5961,7 +6009,7 @@
    "modulo": "pages",
    "arquivos": 94,
    "testes": 0,
-   "linhas": 18104,
+   "linhas": 18218,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6753,6 +6801,7 @@
     "components/scheduling",
     "components/security",
     "components/settings",
+    "components/success",
     "components/supervisor",
     "components/translation",
     "components/ui",

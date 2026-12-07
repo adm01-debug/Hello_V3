@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 461,
+ "total": 463,
  "orfaos": 13,
  "nomes_duplicados": {
   "KpiCards": [
@@ -3956,6 +3956,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/success/NewMilestoneDialog.tsx",
+   "exports": [
+    "NewMilestoneDialog",
+    "NewMilestoneDialogProps"
+   ],
+   "export_default": "NewMilestoneDialog",
+   "linhas": 124,
+   "dominio": "components/success",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/success/NewSuccessPlanDialog.tsx",
+   "exports": [
+    "NewSuccessPlanDialog",
+    "NewSuccessPlanDialogProps",
+    "NewSuccessPlanValues"
+   ],
+   "export_default": "NewSuccessPlanDialog",
+   "linhas": 174,
+   "dominio": "components/success",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/supervisor/AlertSoundSettings.tsx",
    "exports": [
     "AlertSoundSettings"
@@ -4154,7 +4185,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -4265,7 +4296,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 254,
+   "usado_por": 256,
    "orfao": false
   },
   {
@@ -4425,7 +4456,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -4568,7 +4599,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 103,
    "orfao": false
   },
   {
@@ -4601,7 +4632,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 76,
+   "usado_por": 78,
    "orfao": false
   },
   {
@@ -4785,7 +4816,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 76,
+   "usado_por": 77,
    "orfao": false
   },
   {
@@ -4996,7 +5027,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -7259,9 +7290,11 @@
     "SuccessPlans"
    ],
    "export_default": "SuccessPlans",
-   "linhas": 72,
+   "linhas": 186,
    "dominio": "pages",
    "hooks_locais": [
+    "useAccounts",
+    "useAuth",
     "usePageTitle",
     "useSuccessPlans"
    ],

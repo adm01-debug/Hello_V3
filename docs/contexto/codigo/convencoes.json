@@ -7,7 +7,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (325)",
+   "src/components (327)",
    "src/pages (129)",
    "src/contexts (5)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (461)"
+  ".tsx (463)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(planos de sucesso): tela para criar plano, marco e excluir (#664)",
    "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)",
    "docs(qa): auditoria dos 4 stashes pendentes (#662)",
    "docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)",
-   "test: suite real para os 25 hooks sem nenhuma cobertura (A-045-B) (#660)",
-   "chore: resgata teste do useLoginLockout que ficou fora da main (#658)"
+   "test: suite real para os 25 hooks sem nenhuma cobertura (A-045-B) (#660)"
   ]
  },
  "pr_template": null,

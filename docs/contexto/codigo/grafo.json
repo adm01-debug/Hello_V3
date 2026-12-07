@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 979,
- "arestas": 3924,
+ "nos": 981,
+ "arestas": 3942,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 255
+   "importado_por": 257
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 101
+   "importado_por": 103
   },
   {
    "arquivo": "src/hooks/usePageTitle.ts",
@@ -46,11 +46,11 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 76
+   "importado_por": 78
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 76
+   "importado_por": 77
   },
   {
    "arquivo": "supabase/functions/_shared/validator.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 54
+   "importado_por": 56
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -101,15 +101,15 @@
    "importado_por": 28
   },
   {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 27
+  },
+  {
    "arquivo": "src/lib/tracing.ts",
    "importado_por": 26
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 25
-  },
-  {
-   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 25
   },
   {
@@ -150,15 +150,15 @@
   },
   {
    "arquivo": "src/hooks/useAuth.ts",
+   "importado_por": 15
+  },
+  {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 13
   },
   {
    "arquivo": "supabase/functions/_shared/ai-body-schemas.ts",
    "importado_por": 13
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 12
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
@@ -224,7 +224,7 @@
   {
    "modulo": "hooks",
    "depende_de": 16,
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "modulo": "lib",
@@ -233,13 +233,13 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 55,
+   "depende_de": 56,
    "importado_por": 2
   },
   {
    "modulo": "components/ui",
    "depende_de": 2,
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "modulo": "integrations/supabase",

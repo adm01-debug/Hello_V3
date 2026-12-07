@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "888e59265f0385b288c1606aad1885757880a969",
+  "commit": "e98c8aa83df88234a5ac5ff25992b5f4066b40a9",
   "branch": "main",
-  "data_commit": "2026-12-07T05:21:07-03:00",
+  "data_commit": "2026-12-07T06:22:48-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "e98c8aa",
+    "data": "2026-12-07",
+    "assunto": "feat(planos de sucesso): tela para criar plano, marco e excluir (#664)"
+   },
    {
     "sha": "888e592",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "a9c0295",
     "data": "2026-12-06",
     "assunto": "fix(a11y): alvos de toque abaixo do piso AA da etapa 272 (#644)"
-   },
-   {
-    "sha": "60f9806",
-    "data": "2026-12-06",
-    "assunto": "chore(tests): remove useLoginLockout.test.ts, espelho que nao exercita o hook (#643)"
    }
   ],
-  "arquivos_mudados_7d": 464,
+  "arquivos_mudados_7d": 470,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -168,11 +168,11 @@
     "mudancas": 37
    },
    {
-    "pasta": "src/components/compliance",
-    "mudancas": 34
+    "pasta": "src/pages/__tests__",
+    "mudancas": 35
    },
    {
-    "pasta": "src/pages/__tests__",
+    "pasta": "src/components/compliance",
     "mudancas": 34
    },
    {
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2046,
-  "arquivos_codigo": 1453,
-  "linhas_codigo": 193811,
+  "arquivos_total": 2048,
+  "arquivos_codigo": 1455,
+  "linhas_codigo": 194390,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 84,
-  "componentes": 461,
+  "modulos": 85,
+  "componentes": 463,
   "hooks": 205,
   "edge_functions": 100,
   "tabelas": 174,
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 400,
-   "linhas": 47299
+   "arquivos": 402,
+   "linhas": 47597
   },
   "src/contexts": {
    "arquivos": 5,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 392,
-   "linhas": 51243
+   "linhas": 51351
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 25159
+   "linhas": 25332
   },
   "src/routes": {
    "arquivos": 4,
