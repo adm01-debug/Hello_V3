@@ -52,3 +52,19 @@ Deno.test('buildRecommendations - jitter alto gera ação de função (testar co
   assertEquals(rec!.action_payload.action, 'run_connectivity_test');
   assertEquals(rec!.severity, 'critical');
 });
+
+Deno.test('buildRecommendations - cap vem do tronco: 5 simultaneas em 10 canais nao alertam', () => {
+  const recs = buildRecommendations(ctx({ peakConcurrent: 5, concurrentCap: 10 }));
+  assertEquals(recs.filter((r) => r.category === 'capacity').length, 0);
+});
+
+Deno.test('buildRecommendations - 8 de 10 canais vira aviso, nao saturacao', () => {
+  const recs = buildRecommendations(ctx({ peakConcurrent: 8, concurrentCap: 10 }));
+  assertEquals(recs[0].id, 'cap-near-limit');
+});
+
+Deno.test('buildRecommendations - as mesmas 8 simultaneas em 3 canais sao saturacao', () => {
+  const recs = buildRecommendations(ctx({ peakConcurrent: 8, concurrentCap: 3 }));
+  assertEquals(recs[0].id, 'cap-saturated');
+  assert(recs[0].description.includes('limite de 3 canais'));
+});

@@ -6,9 +6,9 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, oneOf } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { DEFAULT_OPERATION_CAP, loadOperationCap } from '../_shared/operation-capacity.ts';
 
 const PERIOD_DAYS: Record<string, number> = { day: 1, week: 7 };
-const CONCURRENT_CAP = 3;
 
 export type RecommendationCategory = 'capacity' | 'quality' | 'infra' | 'process';
 export type RecommendationSeverity = 'info' | 'warning' | 'critical';
@@ -54,6 +54,8 @@ export interface SignalContext {
   unackAlerts: number;
   totalAlerts: number;
   peakConcurrent: number;
+  /** Canais simultaneos dos troncos ativos; ausente = padrao da operacao. */
+  concurrentCap?: number;
   worstAgent: { name: string; mos: number; calls: number } | null;
   totalCalls: number;
 }
@@ -96,28 +98,29 @@ function findWorstAgent(rows: QualityRow[]): SignalContext['worstAgent'] {
 
 export function buildRecommendations(ctx: SignalContext): Recommendation[] {
   const recs: Recommendation[] = [];
+  const cap = ctx.concurrentCap ?? DEFAULT_OPERATION_CAP;
 
   // 1) Capacidade — pico próximo do cap
-  if (ctx.peakConcurrent >= CONCURRENT_CAP) {
+  if (ctx.peakConcurrent >= cap) {
     recs.push({
       id: 'cap-saturated',
       severity: 'critical',
       category: 'capacity',
       title: 'Capacidade simultânea saturada',
-      description: `Pico de ${ctx.peakConcurrent} chamadas simultâneas atingiu o limite de ${CONCURRENT_CAP}. Risco de chamadas perdidas.`,
+      description: `Pico de ${ctx.peakConcurrent} chamadas simultâneas atingiu o limite de ${cap} canais. Risco de chamadas perdidas.`,
       impact_estimate: 'Alto — possível perda de até 15% das chamadas em pico',
       action_type: 'link',
       action_label: 'Ver previsão de capacidade',
       action_payload: { route: '/network-diagnostics#capacity-forecast' },
       priority_score: 95,
     });
-  } else if (ctx.peakConcurrent >= CONCURRENT_CAP * 0.8) {
+  } else if (ctx.peakConcurrent >= cap * 0.8) {
     recs.push({
       id: 'cap-near-limit',
       severity: 'warning',
       category: 'capacity',
       title: 'Capacidade próxima do limite',
-      description: `Pico de ${ctx.peakConcurrent}/${CONCURRENT_CAP} chamadas. Considere aumentar o cap antes do próximo pico previsto.`,
+      description: `Pico de ${ctx.peakConcurrent}/${cap} chamadas. Considere aumentar o cap antes do próximo pico previsto.`,
       impact_estimate: 'Médio — degradação se volume crescer',
       action_type: 'link',
       action_label: 'Revisar forecast',
@@ -254,6 +257,13 @@ Deno.serve(async (req) => {
     const jitterVals = quality.map(r => r.jitter_avg_ms).filter((v): v is number => v !== null);
     const slaPct = mosVals.length ? Number(((mosVals.filter(m => m >= 4.0).length / mosVals.length) * 100).toFixed(1)) : null;
 
+    // `voip_trunks` so e legivel por admin (RLS): a identidade ja foi conferida
+    // acima, entao a capacidade vem de uma leitura de canais com service role.
+    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    const cap = serviceRoleKey
+      ? await loadOperationCap(createClient(Deno.env.get('SUPABASE_URL')!, serviceRoleKey))
+      : await loadOperationCap(supabase);
+
     const ctx: SignalContext = {
       slaPct,
       avgMos: avg(mosVals),
@@ -261,6 +271,7 @@ Deno.serve(async (req) => {
       unackAlerts: alerts.filter(a => !a.acknowledged_at).length,
       totalAlerts: alerts.length,
       peakConcurrent: computePeak(sessions),
+      concurrentCap: cap,
       worstAgent: findWorstAgent(last24h),
       totalCalls: quality.length,
     };

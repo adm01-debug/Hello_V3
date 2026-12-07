@@ -1,8 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validate, number } from "../_shared/validator.ts";
-
-const CONCURRENT_CAP = 3;
+import { DEFAULT_OPERATION_CAP, loadOperationCap } from "../_shared/operation-capacity.ts";
 
 export interface ForecastDay {
   date: string;
@@ -43,7 +42,11 @@ export function buildHistory(sessions: RawSession[]): HistoryDay[] {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function forecastNextDays(history: HistoryDay[], daysAhead = 7): ForecastDay[] {
+export function forecastNextDays(
+  history: HistoryDay[],
+  daysAhead = 7,
+  capacityCap = DEFAULT_OPERATION_CAP,
+): ForecastDay[] {
   if (history.length < 7) return [];
 
   // Média ponderada por dia da semana (últimas 4 ocorrências, peso decrescente)
@@ -93,7 +96,7 @@ export function forecastNextDays(history: HistoryDay[], daysAhead = 7): Forecast
       predicted_peak_hour: peakHour,
       predicted_peak_concurrent: peakConcurrent,
       confidence_pct: confidence,
-      exceeds_capacity: peakConcurrent > CONCURRENT_CAP,
+      exceeds_capacity: peakConcurrent > capacityCap,
     });
   }
 
@@ -152,13 +155,19 @@ Deno.serve(async (req) => {
       });
     }
 
+    // `voip_trunks` so e legivel por admin (RLS): a identidade ja foi conferida
+    // acima, entao a capacidade vem de uma leitura de canais com service role.
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const capacityCap = serviceRoleKey
+      ? await loadOperationCap(createClient(Deno.env.get("SUPABASE_URL")!, serviceRoleKey))
+      : await loadOperationCap(supabase);
     const history = buildHistory((sessions || []) as RawSession[]);
-    const forecast = forecastNextDays(history, 7);
+    const forecast = forecastNextDays(history, 7, capacityCap);
     const exceedsAny = forecast.some(f => f.exceeds_capacity);
 
     return new Response(JSON.stringify({
       history, forecast,
-      capacity_cap: CONCURRENT_CAP,
+      capacity_cap: capacityCap,
       exceeds_capacity_in_forecast: exceedsAny,
       request_id: requestId,
     }), {
