@@ -794,7 +794,7 @@
    "usado_por_arquivos": [
     "src/components/financial/AgentFinancialLeaderboard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAgentRanking.ts",
@@ -901,7 +901,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/SecurityAlerts.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAlerts.ts",
@@ -1242,7 +1242,7 @@
    "usado_por_arquivos": [
     "src/pages/BlfBoard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBlockedAccessLogs.ts",
@@ -1383,7 +1383,7 @@
    "usado_por_arquivos": [
     "src/pages/CallPark.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCallPlaylists.ts",
@@ -1436,7 +1436,7 @@
     "src/pages/CallQueues.tsx",
     "src/pages/RingGroups.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCallRecording.ts",
@@ -1649,7 +1649,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/ClientErrors.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCoaching.ts",
@@ -1724,7 +1724,7 @@
    "usado_por_arquivos": [
     "src/components/coaching/CoachingAssignmentsPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useComplianceRules.ts",
@@ -2105,7 +2105,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/DataExport.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDealForecast.ts",
@@ -2253,7 +2253,7 @@
    "usado_por_arquivos": [
     "src/components/dialer/phone/DeviceNameSetting.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDialerFavorites.ts",
@@ -2426,7 +2426,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/ExtensionsAdmin.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useExtensionsOverview.ts",
@@ -2847,7 +2847,7 @@
    "usado_por_arquivos": [
     "src/pages/LDAPSync.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLearning.ts",
@@ -3338,7 +3338,7 @@
     "src/hooks/useSecurityMonitoringData.ts",
     "src/hooks/useVoipAnomalies.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",
@@ -3389,7 +3389,7 @@
    "usado_por_arquivos": [
     "src/components/dialer/phone/PhoneQuickAccess.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePredictiveDialer.ts",
@@ -3445,7 +3445,7 @@
    "usado_por_arquivos": [
     "src/pages/PredictiveDialer.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useProfile.ts",
@@ -3786,7 +3786,7 @@
     "src/components/ringgroups/RingGroupCard.tsx",
     "src/pages/RingGroups.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRingtoneSettings.ts",
@@ -3813,7 +3813,7 @@
    "usado_por_arquivos": [
     "src/components/dialer/phone/RingtoneSettings.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRoutingRules.ts",
@@ -3951,7 +3951,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/SecurityAlerts.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSecurityDashboard.ts",
@@ -4113,7 +4113,7 @@
    "usado_por_arquivos": [
     "src/pages/ShiftSwapSuggestions.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSipCall.ts",
@@ -4321,7 +4321,7 @@
     "src/hooks/useRingtoneSettings.ts",
     "src/hooks/useVoicePreferences.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTalkRatio.ts",
@@ -4366,7 +4366,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/SecurityAlerts.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTimeOff.ts",
@@ -4583,7 +4583,7 @@
    "usado_por_arquivos": [
     "src/pages/VirtualFax.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useVoiceBiometrics.ts",
@@ -4667,7 +4667,7 @@
     "src/components/dialer/phone/VoicePreferencesPanel.tsx",
     "src/components/voice/VoiceAssistantDialog.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useVoipAnomalies.ts",
@@ -4908,7 +4908,7 @@
     "src/components/network/QualityForecastCard.tsx",
     "src/components/network/VoipRecommendationsPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useVoipRecommendationHistory.ts",
@@ -5099,7 +5099,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/SecurityAlerts.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWebhookHealthData.ts",
@@ -5124,7 +5124,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/WebhookHealth.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWebhookHistory.ts",
@@ -5145,7 +5145,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/SecurityAlerts.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWebhookQueue.ts",
@@ -5167,7 +5167,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/SecurityAlerts.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWebhookSecrets.ts",

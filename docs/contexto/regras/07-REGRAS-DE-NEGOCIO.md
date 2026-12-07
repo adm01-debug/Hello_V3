@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a645facd00` · branch `main` · 2026-12-07 05:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71ff063b23` · branch `main` · 2026-12-07 07:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2740,7 +2740,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3538 testes em 436 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3822 testes em 463 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2761,6 +2761,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/dialer-tags-and-ringtone.test.ts` | 23 | normalizeTag · sempre devolve null ou string válida para o CHECK do banco · é idempotente · rejeita entradas não textuais e vazias … |
 | `src/lib/__tests__/queue-audio.test.ts` | 23 | queue-audio :: clampNumber · nunca lança e respeita a faixa para qualquer entrada · tolera símbolos e objetos sem conversão primitiva · queue-audio :: sanitizeFileName … |
 | `src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx` | 22 | useKbCategories · returns published categories · surfaces a query error · useKbArticles … |
+| `src/hooks/__tests__/useRingtoneSettings.test.tsx` | 22 | useRingtoneSettings · aplica o valor local na montagem · perfil remoto vence o local e devolve ao storage · volume acima da faixa vindo do banco e limitado a 1 … |
 | `src/lib/__tests__/performance-optimizations.test.ts` | 22 | Performance: React.memo wrapping · ${name} is wrapped with React.memo · ${name} imports memo from react · ${name} exports as named export with memo … |
 | `src/lib/__tests__/ring-group.test.ts` | 22 | sanitizeExtension · sempre produz null ou uma string aceita pelo CHECK do banco · descarta caracteres inválidos preservando os válidos · clampInt … |
 | `src/hooks/__tests__/useBitrix.coverage.test.tsx` | 21 | useBitrix · checkConfiguration returns true when configured · callBitrixApi returns null when configured === false · getContacts / getLeads / getDeals populate state … |
@@ -2769,16 +2770,20 @@ _nenhum item encontrado_
 | `src/lib/__tests__/logger.test.ts` | 21 | Logger Module · Basic logging methods · logger.debug calls console.debug · logger.info calls console.info … |
 | `src/lib/__tests__/queue-metrics.test.ts` | 21 | serviceLevel · devolve null para lista vazia · conta atendida dentro do limiar como 100% · limiar e inclusivo … |
 | `src/hooks/__tests__/useConversations.coverage.test.tsx` | 20 | useConversations · fetches with filters applied · handles fetch error · useConversationMessages … |
+| `src/hooks/__tests__/useExtensionsAdmin.test.tsx` | 19 | useExtensionsAdmin · sem filtro devolve todos os ramais · repassa o estado de carregamento · estatisticas separam online, sem trunk e media de saude … |
 | `src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx` | 19 | useVoicePrints · loads voice prints list · enrolls successfully · enroll error path triggers toast.error … |
 | `src/lib/__tests__/dialer-favorites-and-alert.test.ts` | 19 | dialer-favorites-order — simulação de centenas de cenários · preserva o conjunto de itens em qualquer movimento (PBT) · sempre gera posições densas 0..n-1 (PBT) · é imutável: nunca altera o array original … |
 | `src/lib/webauthn/__tests__/webauthn-utils.coverage.test.ts` | 19 | webauthn-utils (coverage) · base64 helpers · round-trips a buffer through base64url · accepts a plain ArrayBuffer input … |
 | `src/hooks/__tests__/useContactAlerts.coverage.test.tsx` | 18 | useContactAlerts · fetches alerts on mount and computes unread count · fetchAlerts with unreadOnly applies eq filter · fetchAlerts handles error and returns empty … |
 | `src/hooks/__tests__/useQueueMetrics.coverage.test.tsx` | 18 | useQueueMetrics · fetches metrics and computes values · conta em espera apenas chamadas on_hold, nunca um status inventado · checkGoalStatus handles gte and lte operators … |
+| `src/hooks/__tests__/useSecurityAlertNotifications.test.tsx` | 18 | useSecurityAlertNotifications · carrega a primeira pagina e expoe os alertas · sempre filtra categoria security e janela de 30 dias · filtro de origem vira eq em source_type … |
 | `src/hooks/__tests__/useSecurityHooks.test.ts` | 18 | usePermissions · Permission checking logic · hasPermission returns true for existing permission · hasPermission returns false for missing permission … |
 | `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 18 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `src/lib/__tests__/security-alerts-presets.test.ts` | 18 | security-alerts-presets · loadPresets · retorna [] quando storage vazio · retorna [] quando JSON inválido … |
+| `src/hooks/__tests__/useClientErrors.test.tsx` | 17 | clientErrorTypeLabel · traduz os tipos conhecidos · tipo desconhecido aparece cru · useClientErrors … |
 | `src/lib/__tests__/softphone-utils.test.ts` | 17 | formatCallDuration · formats 0 seconds · formats under a minute · formats exact minutes … |
 | `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 16 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
+| `src/hooks/__tests__/useLDAPSync.test.tsx` | 16 | useLDAPSync · comeca carregando e monta com a configuracao padrao · hidrata a configuracao e o historico da edge · nunca expoe a senha guardada no Vault … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 16 | useLoginLockout · check_login_lockout RPC · returns unlocked for unknown email · returns locked after 5 failed attempts … |
 | `src/hooks/__tests__/useVoipTrunks.coverage.test.tsx` | 16 | useVoipTrunks (coverage) · lists trunks · lists assignments · throws when invoke returns error … |
 | `src/lib/__tests__/tracing.coverage.test.ts` | 16 | tracing (coverage) · exports header name constants · returns undefined trace id/operation when no scope is active · withTrace generates id, sets operation, and clears on success … |
@@ -2803,8 +2808,11 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCallSession.coverage.test.tsx` | 13 | useCallSession · starts a session successfully · returns null on start error · addTranscript/addAnalysis no-op without session … |
 | `src/hooks/__tests__/useDashboardData.coverage.test.tsx` | 13 | useDashboardData · useDashboardStats success · useDashboardStats error · useAgentsListData success returns data … |
 | `src/hooks/__tests__/useSurveys.coverage.test.tsx` | 13 | useSurveys · carrega respostas e calcula nps · npsScore null quando sem scores válidos · trata erro de carregamento … |
+| `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
 | `src/lib/__tests__/executive-dashboard-utils.test.ts` | 13 | getPeriodLabel · returns correct label for today · returns correct label for week · returns correct label for month … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
+| `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
+| `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
 | `src/hooks/__tests__/useWebhookSecrets.test.tsx` | 12 | useWebhookSecrets · lista os segredos ordenados por provedor · cadastra provedor normalizado e invalida o cache · distingue rotação de cadastro na mensagem de sucesso … |
 | `src/lib/__tests__/edgeError.test.ts` | 12 | etapa 213 — leitor unico de erro das edges · le o envelope padrao { code, message, fields } · le o formato legado { error: string } — o mais comum no repositorio · le o formato { success: false, error: { message } } do wavoip/webauthn … |
 | `src/lib/__tests__/guard-edge-numeric.test.ts` | 12 | guard-edge-numeric — Regra 1 (z.number sem .finite) · detecta z.number() em qualquer disposição de whitespace · aceita z.number().finite() com whitespace variável · ignora z.number() dentro de comentários e strings … |
@@ -2816,10 +2824,13 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDNCCompliance.coverage.test.tsx` | 11 | useDNCCompliance · loads queries and getSettingValue parses values · checkDNC success and error branches · checkCallingHours success and error branches … |
 | `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 11 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
 | `src/hooks/__tests__/useLoginLockout.coverage.test.tsx` | 11 | useLoginLockout · checkLockout success returns parsed status · checkLockout handles error from rpc · checkLockout handles thrown exception … |
+| `src/hooks/__tests__/usePersistedTagFilter.test.tsx` | 11 | usePersistedTagFilter · comeca em  · sem login mantem o valor do escopo anonimo · hidrata do escopo do usuario quando logado … |
+| `src/hooks/__tests__/usePredictivePacing.test.tsx` | 11 | useCampaignPacing · nao consulta o banco sem campanha selecionada · passa o id da campanha para a funcao do banco · propaga erro do banco em vez de devolver dado vazio … |
 | `src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx` | 11 | useScheduledCallbacks · loads pending callbacks and upcoming count on mount · fetchCallbacks with status filter and error branch · fetchUpcomingCount error branch … |
 | `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 11 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
 | `src/hooks/__tests__/useSuccessPlans.coverage.test.tsx` | 11 | useSuccessPlans · loads plans and milestones with accountId · loads plans without accountId · handles empty plans (no milestone fetch) … |
 | `src/hooks/__tests__/useTrackers.coverage.test.tsx` | 11 | useTrackers · loads trackers on mount (success) · logs error when load fails · createTracker success path … |
+| `src/hooks/__tests__/useWebhookQueue.test.tsx` | 11 | useWebhookQueue · carrega a fila persistida e instala o auto-flush · fila vazia tem idade zero · idade e do item mais antigo, nao do mais novo … |
 | `src/hooks/auth/__tests__/useAuthSession.coverage.test.tsx` | 11 | withTimeout · resolves when the promise resolves first · rejects with message on timeout · useAuthSession … |
 | `src/lib/__tests__/edge-cases-stress.test.ts` | 11 | Edge Cases & Boundary Tests · Password generation stress tests · generates 100 unique passwords · all generated passwords meet minimum strength … |
 | `src/lib/__tests__/holdReminderSounds.coverage.test.tsx` | 11 | holdReminderSounds · createNotificationSound plays two oscillators (timer branch) · createUrgentSound plays three beeps over time · formatHoldTime formats both branches … |
@@ -2834,8 +2845,11 @@ _nenhum item encontrado_
 | `src/components/dialer/phone/__tests__/phone-dialer.test.ts` | 10 | phone-utils · sanitiza entrada removendo caracteres inválidos · formata número BR no display · valida se o número é discável … |
 | `src/components/layout/__tests__/AppSidebar.test.tsx` | 10 | routeRoles (E088) · declara papéis para rota admin e undefined para rota aberta · AppSidebar — filtro por papel (E089) · agente não vê itens de rota com roles (Executivo, Logs de Auditoria) … |
 | `src/hooks/__tests__/useAccountJourney.coverage.test.tsx` | 10 | useAccountJourney · carrega as etapas ativas e traduz a chave para o nome · mantem a chave visivel quando a etapa nao esta cadastrada · expoe erro na tela quando a leitura das etapas falha … |
+| `src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx` | 10 | useAgentFinancialLeaderboard · consulta a funcao com a janela padrao de 30 dias · respeita a janela informada · resposta nula vira lista vazia … |
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 10 | useAlerts · loads alerts and computes counts · applies filters · checks for new alerts (success and none) … |
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 10 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
+| `src/hooks/__tests__/useCallPark.test.tsx` | 10 | useCallPark · carrega orbitas e chamadas estacionadas · agrupa as estacionadas por orbita · nextFreeSlot pula a vaga ocupada e devolve null para orbita inexistente … |
+| `src/hooks/__tests__/useCallQueues.test.tsx` | 10 | useCallQueues · carrega filas e participantes · conta so participantes ativos por fila · erro na leitura de filas reprova o hook … |
 | `src/hooks/__tests__/useDashboardGoals.coverage.test.tsx` | 10 | useDashboardGoals · fetches goals on mount · handles fetch error · opens dialog for new and for editing … |
 | `src/hooks/__tests__/useGeoBlocking.coverage.test.tsx` | 10 | useGeoBlocking · carrega settings, restrictions e logs · inicializa settings quando ausentes · atualiza settings com sucesso … |
 | `src/hooks/__tests__/useIPWhitelist.coverage.test.tsx` | 10 | useIPWhitelist · does not fetch when not admin · fetches data when admin · publishes the read error instead of an empty list … |
@@ -2856,6 +2870,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/search-input.test.tsx` | 9 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 9 | useAccounts coverage · handles load error · create success · create error returns null … |
+| `src/hooks/__tests__/useAlertPresets.test.tsx` | 9 | useAlertPresets · carrega os presets ja salvos na montagem · applyPreset entrega o preset ao chamador e avisa o usuario · savePreset sem nome nao grava nada … |
 | `src/hooks/__tests__/useAlertsExport.test.ts` | 9 | useAlertsExport · exporta CSV com escopo  · filtra por scope= · filtra por scope= … |
 | `src/hooks/__tests__/useCallPlaylists.coverage.test.tsx` | 9 | useCallPlaylists (coverage) · loads playlists on mount · handles list error · createPlaylist success and error … |
 | `src/hooks/__tests__/useCallTimers.coverage.test.tsx` | 9 | useCallTimers · startDurationTimer increments duration each second · startDurationTimer clears existing timer when restarted · stopDurationTimer stops increments … |
@@ -2872,7 +2887,9 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRedactionLog.test.tsx` | 9 | useRedactionLog · le redaction_log com as colunas esperadas e ordena do mais recente · respeita o limite informado · devolve lista vazia quando a tabela nao tem linhas … |
 | `src/hooks/__tests__/useSLA.coverage.test.tsx` | 9 | useSLA · useSlaPolicies loads policies · useSlaPolicies surfaces error · useSlaCompliance computes compliance … |
 | `src/hooks/__tests__/useSecurityDashboard.coverage.test.tsx` | 9 | useSecurityDashboard · returns early without userId · loads data and computes full score · computes lower score branches (no mfa, many sessions, ip off, no alerts) … |
+| `src/hooks/__tests__/useShiftSwapSuggestions.test.tsx` | 9 | useShiftSwapSuggestions · lista as 50 sugestoes mais recentes · sem linhas devolve lista vazia · erro do banco vira isError … |
 | `src/hooks/__tests__/useShifts.coverage.test.tsx` | 9 | useShifts coverage · loads shifts and templates without weekStart · loads shifts with weekStart (gte/lt branch) · exposes CRUD mutations and runs createShift success … |
+| `src/hooks/__tests__/useWebhookHistory.test.tsx` | 9 | useWebhookHistory · carrega o historico persistido na montagem · refreshKey positivo recarrega o historico · refreshKey 0 nao recarrega … |
 | `src/lib/__tests__/device-identity.test.ts` | 9 | device-identity · sanitize sempre respeita o CHECK do banco (trim + limite) · sanitize é idempotente · sanitize rejeita não-strings … |
 | `src/lib/__tests__/errorReporter.test.ts` | 9 | errorReporter · nao monta linha sem usuario autenticado · grava so o pathname da rota (query e hash ficam de fora) · trunca mensagem e stack nos limites da tabela … |
 | `supabase/functions/__tests__/geo-decision.test.ts` | 9 | allowlist: pais listado e permitido · allowlist: pais fora da lista e bloqueado · blocklist: pais listado e bloqueado · blocklist: pais fora da lista e permitido … |
@@ -2888,11 +2905,15 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAgentStatus.coverage.test.tsx` | 8 | useAgentStatus (coverage) · fetches agents on mount · setAgent selects and toasts; clearAgent clears · updateStatus returns false without selected agent … |
 | `src/hooks/__tests__/useCallHistory.coverage.test.tsx` | 8 | useCallHistory · fetches sessions on mount and maps summary · handles fetch error branch · exercises filters, setters, presets and clearFilters … |
 | `src/hooks/__tests__/useCallRecording.coverage.test.tsx` | 8 | useCallRecording · starts recording successfully · handles start recording failure · stopAndSaveRecording returns null when no recorder … |
+| `src/hooks/__tests__/useCoachingTrack.test.tsx` | 8 | useCoachingTrack · sucesso sem trilhas explica que nada foi analisado no periodo · sucesso com trilhas informa a quantidade criada · sucesso sem trilhas mas com agentes pulados mostra os motivos … |
+| `src/hooks/__tests__/useDataLakeExports.test.tsx` | 8 | useDataLakeExports · lista os exports mais recentes · sem linhas devolve lista vazia · erro do banco vira isError … |
 | `src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx` | 8 | useExecutiveDashboard helpers · getPeriodLabel covers all periods and fallback · formatDuration formats minutes and seconds · useExecutiveDashboardData … |
 | `src/hooks/__tests__/useSavedFilters.coverage.test.tsx` | 8 | useSavedFilters · carrega os filtros salvos da entidade · expõe mensagem e lista vazia quando a leitura falha · salva o filtro com o usuário autenticado … |
 | `src/hooks/__tests__/useSecurityMonitoringData.coverage.test.tsx` | 8 | useSecurityMonitoringData · fetches logs, alerts and computes stats · erro de leitura vira alarme, nao tranquilidade · limpa o erro na leitura seguinte bem-sucedida … |
 | `src/hooks/__tests__/useSecurityNotifications.coverage.test.tsx` | 8 | useSecurityNotifications · detects support and initial permission · requestPermission granted path · requestPermission denied path … |
+| `src/hooks/__tests__/useSyncHistory.test.tsx` | 8 | useSyncHistory · carrega o historico do usuario na montagem · recarrega quando o usuario muda · accepts usuario nulo (escopo anonimo) … |
 | `src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx` | 8 | useVoipQualityMonitor · returns unknown state when no peer connection · collects stats and computes MOS for a good connection · uses candidate-pair RTT fallback and tolerates packet loss … |
+| `src/hooks/__tests__/useWebhookHealthData.test.tsx` | 8 | useWebhookHealthData · carrega a janela de 72h com paginas de 1000 · pede a proxima pagina somente quando o lote veio cheio · lote incompleto encerra a paginacao … |
 | `src/hooks/__tests__/useWhatsappRewrite.test.tsx` | 8 | useWhatsappRewrite · invokes whatsapp-rewrite e retorna o texto reescrito · usa tone e context informados · retorna null sem invocar quando a mensagem é vazia … |
 | `src/hooks/auth/__tests__/useAuthProfile.coverage.test.tsx` | 8 | useAuthProfile · returns profile data on success · returns null and logs on error · returns null when query throws … |
 | `src/lib/__tests__/outbound-scoring.test.ts` | 8 | outbound-scoring · bloqueia números em DNC com score 0 · penaliza fortemente fora do horário permitido · aplica score base sem histórico suficiente … |
@@ -2921,6 +2942,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCallTransfer.coverage.test.tsx` | 7 | useCallTransfer · blind transfer stays pending until confirmed instead of auto-completing on a timer · attended transfer puts call on hold and does not auto-complete · completeTransfer returns early when call not found … |
 | `src/hooks/__tests__/useDashboardLayout.coverage.test.tsx` | 7 | useDashboardLayout · initializes with default layout when nothing stored · initializes from stored layout · saves a new layout and persists to localStorage … |
 | `src/hooks/__tests__/useDeviceDetection.coverage.test.tsx` | 7 | useDeviceDetection · returns device info helpers · detects new device when existing sessions and new IP · no notification when no existing sessions … |
+| `src/hooks/__tests__/useDeviceLabel.test.ts` | 7 | useDeviceLabel · hidrata com o valor local antes de qualquer rede · adota o apelido do perfil quando este dispositivo ainda usa o rotulo padrao · apelido local manual vence o perfil e e promovido para o perfil quando este esta vazio … |
 | `src/hooks/__tests__/useExtensionAudit.scenarios.test.ts` | 7 | useExtensionAudit — cenários (fire-and-forget) · envia RPC log_audit_event com payload correto · lida com erro do RPC sem lançar (fire-and-forget) · lida com exception do RPC sem propagar … |
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
 | `src/hooks/__tests__/useHoldReminder.coverage.test.tsx` | 7 | useHoldReminder (coverage) · exposes settings and toggles · triggers warning then critical alerts as hold time crosses thresholds · requestBrowserNotifications resolves to granted … |
@@ -2931,6 +2953,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRoutingRules.coverage.test.tsx` | 7 | useRoutingRules (coverage) · loads rules · rules fetch error · upsert success … |
 | `src/hooks/__tests__/useTimeOff.coverage.test.tsx` | 7 | useTimeOff · lists requests on success · list error leaves requests empty · create success shows toast … |
 | `src/hooks/__tests__/useVoipQualityForecast.coverage.test.tsx` | 7 | useVoipQualityForecast · returns forecast payload via functions.invoke · throws on invoke error · useVoipQualityForecastFetch … |
+| `src/hooks/__tests__/useWebhookConfig.test.tsx` | 7 | useWebhookConfig · hidrata o estado com o que esta persistido · modal fecha por padrao e abre copiando o estado salvo para o rascunho · salvar com erro bloqueia, avisa e nao persiste … |
 | `src/lib/__tests__/a11y-clickable.test.ts` | 7 | clickableRowProps · entrega semantica de controle focavel · ativa com Enter e com Espaco, consumindo o evento · ignora teclas que nao ativam … |
 | `src/lib/__tests__/csv-export.property.test.ts` | 7 | exportToCSV — property-based (500 runs) · escapa aspas duplas conforme RFC 4180 · preserva conteúdo (round-trip de aspas) · aceita quebras de linha nos dados sem corromper estrutura … |
 | `src/lib/__tests__/health-score.property.test.ts` | 7 | computeHealth — property-based (1000 runs) · score sempre entre 0 e 100 · máximo absoluto = 100 quando tudo true · mínimo absoluto = 0 quando tudo false … |
@@ -2971,6 +2994,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
 | `src/hooks/__tests__/useVoiceCommand.coverage.test.tsx` | 6 | useVoiceCommand (coverage) · processes audio successfully via start/stop · handles transcribe error · handles command error but keeps transcription … |
 | `src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` | 6 | useVoipAutoRemediation · sugere remediação e dispara toast de erro · throttle impede segunda sugestão dentro de 30s · ação reconectar chama reconnect e toast de sucesso … |
+| `src/hooks/__tests__/useVoipRecommendationActions.test.tsx` | 6 | useRecordVoipRecommendationAction · grava a acao com o usuario autenticado e devolve true · sem usuario autenticado nao grava e devolve false · erro de gravacao devolve false em vez de afirmar sucesso … |
 | `src/hooks/telemetry/__tests__/useTelemetry.coverage.test.tsx` | 6 | useTelemetry · registra observadores de web-vitals quando há usuário · não registra quando não há usuário · envia métrica ao supabase (sucesso) … |
 | `src/lib/__tests__/agentStatus.test.ts` | 6 | agentStatus — vocabulario unico (etapa 117) · aceita exatamente os quatro status canonicos · normaliza os valores do vocabulario antigo · desconhecido vira offline, nunca available … |
 | `src/lib/__tests__/dialer-filter-storage.test.ts` | 6 | dialer-filter-storage · sanitiza qualquer entrada para um filtro válido · round-trip: o que é salvo é o que é lido · escopos distintos nunca compartilham valor … |
@@ -3002,6 +3026,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/callLifecycle-integration.test.tsx` | 5 | Ciclo de vida da chamada — integracao (E064) · INSERT em call_sessions ao ficar ativa com campos corretos · UPDATE em call_sessions ao encerrar chamada · registra a chamada perdida que nunca ficou ativa (doc 08 §5, Lado B) … |
 | `src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx` | 5 | useAnimatedCounter · returns 0 initially and animates toward the end value · respects decimals option · early-returns when diff is zero … |
 | `src/hooks/__tests__/useAtalhosChamada.test.tsx` | 5 | useAtalhosChamada · Alt + letra dispara a ação pelo code da tecla (vale para o Option do Mac) · ação ausente não bloqueia a tecla; Ctrl/Shift e repetição são ignorados · Alt + letra funciona com o cursor no campo do número … |
+| `src/hooks/__tests__/useBlfBoard.test.tsx` | 5 | useBlfBoard · monta o mural com agentes, sessao ativa e chamada estacionada · filtra pelo termo de busca sem perder o total do resumo · propaga o erro do banco em vez de mostrar mural vazio como sucesso … |
 | `src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx` | 5 | useBlockedAccessLogs · fetches logs and processes stats · handles fetch error · filters logs by search, country, reason; clears filters … |
 | `src/hooks/__tests__/useConsent.coverage.test.tsx` | 5 | useConsent · carrega registros sem contactId · carrega registros filtrando por contactId · registra consentimento com sucesso … |
 | `src/hooks/__tests__/useDeals.conflict.test.ts` | 5 | useDeals — OPTIMISTIC_LOCK_CONFLICT · trata conflito com toast PT-BR e dispara refetch · envia version da linha lida no update (lock otimista ativo) · updateStage (kanban) também envia version … |
@@ -3019,32 +3044,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useUnreadConflicts.coverage.test.tsx` | 5 | useUnreadConflicts (coverage) · returns the conflict count for admin · returns 0 when count is null · returns 0 on query error (logged, not thrown) … |
 | `src/hooks/__tests__/useVoipCapacityRecommendations.coverage.test.tsx` | 5 | useVoipCapacityRecommendations (coverage) · fetches recommendations successfully (default horizon) · passes a custom forecast horizon · errors when there is no session … |
 | `src/hooks/__tests__/useVoipExecutiveNarrative.coverage.test.tsx` | 5 | useVoipExecutiveNarrative (coverage) · is disabled by default and does not fetch · fetches when enabled (week) · fetches with month period … |
-| `src/hooks/__tests__/useVoipMonitoringSettings.coverage.test.tsx` | 5 | useVoipMonitoringSettings (coverage) · loads settings successfully · updates existing settings (id present) · inserts when no existing settings … |
-| `src/hooks/__tests__/useVoipRecommendationHistory.coverage.test.tsx` | 5 | useVoipRecommendationHistory · returns data on success with default options · passes custom period and limit · errors when invoke returns error … |
-| `src/lib/__tests__/bitrix-sync-status.test.ts` | 5 | normalizarSyncStatus · traduz o vocabulario da edge · preserva o vocabulario do front · cai em pendente para nulo, vazio e valor desconhecido … |
-| `src/lib/__tests__/blfLabels.test.ts` | 5 | vocabulário de status (etapa 276) · busy tem UM texto, o mesmo do painel de ramais · available, away e offline também vêm do dicionário de lâmpadas · não sobrou o rótulo antigo divergente … |
-| `src/lib/__tests__/favorite-sync-labels.test.ts` | 5 | maskPhone · preserva apenas os últimos dígitos · nunca vaza mais de 4 dígitos (PBT) · describeFavorite … |
-| `src/lib/__tests__/navigation-progress-store.test.ts` | 5 | navigation-progress-store · starts idle · reports loading between start and finish and notifies subscribers · only stops loading when every concurrent navigation finished … |
-| `src/lib/__tests__/predictive-pace.property.test.ts` | 5 | calculatePredictivePace — property-based (1000 runs) · sugestão sempre dentro de [minPace, maxPace] · sem agentes livres → suggested = minPace · abandono acima do alvo → nunca sobe o pace … |
-| `src/lib/__tests__/scorecardTransitions.test.ts` | 5 | maquina de estados de scorecard (etapa 125) · so aceita os status do CHECK da etapa 108 · aceita draft -> submitted e exige supervisor nas demais · recusa status fora do vocabulario e devolve o motivo … |
-| `src/lib/__tests__/web-vitals.coverage.test.ts` | 5 | web-vitals · getWebVitals returns an array · initWebVitals registers observers and records metrics across ratings · handles empty paint entries without throwing … |
-| `src/lib/bitrix/__tests__/retry.test.ts` | 5 | retry do Bitrix (etapa 215) · nunca repete escrita no CRM · so considera transitorio o que pode melhorar sozinho · le o status e o Retry-After do erro do functions.invoke … |
-| `src/lib/export/__tests__/index.coverage.test.ts` | 5 | export/index · exportToCSV downloads with BOM and formatting · exportToCSV no-ops on empty data · exportToJSON downloads … |
-| `src/pages/__tests__/IPWhitelist.test.tsx` | 5 | IPWhitelist · alerts when the whitelist could not be read · shows the genuine empty state when the read succeeded · does not present an empty user table as  … |
-| `src/pages/__tests__/SLAPolicies.enforce.test.tsx` | 5 | SLAPolicies — enforcement e violacoes (etapas 151 e 179) · o botao de verificacao dispara o enforcement · mostra as violacoes por canal, so os canais com violacao · lista as conversas em violacao … |
-| `src/pages/__tests__/Unauthorized.test.tsx` | 5 | Unauthorized (etapa 279) · diz qual tela foi tentada, qual perfil abre e qual o usuario tem · oferece caminho de volta ao painel · sem state continua util e nao mostra caminho cru … |
-| `supabase/functions/_shared/__tests__/rate-limit.test.ts` | 5 | rate-limit: DB liberado devolve allowed · rate-limit: DB bloqueando devolve allowed=false com motivo · rate-limit: erro do banco segue fail-open por padrao · rate-limit: erro do banco nega quando onError=deny … |
-| `supabase/functions/_shared/__tests__/validate-schema_test.ts` | 5 | number aceita numero e string numerica · number recusa coercao crua (vazio, booleano, array, NaN) · number recusa Infinity · validate mantem o contrato { ok, errors } … |
-| `supabase/functions/analyze-call/__tests__/upstream-falha.test.ts` | 5 | analyze-call: caminho feliz devolve a analise estruturada · analyze-call: IA sem prazo devolve 503 AI_UNAVAILABLE sem gravar nada · analyze-call: 500 do provedor devolve 503 AI_SERVICE_UNAVAILABLE · analyze-call: 429 do provedor devolve 503 AI_SERVICE_UNAVAILABLE … |
-| `supabase/functions/chatbot-respond/__tests__/index.test.ts` | 5 | chatbot-respond: sem visitor_token e sem sessao devolve 401 · chatbot-respond: corpo sem conversation_id devolve 400 · chatbot-respond: conversation_id que nao e UUID devolve 400 · chatbot-respond: user_message acima do teto devolve 422 com o campo apontado … |
-| `supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts` | 5 | chatbot-respond: caminho feliz responde ao visitante e grava a mensagem · chatbot-respond: IA sem prazo devolve 503 sem gravar nada · chatbot-respond: 429 do provedor devolve 503 sem gravar nada · chatbot-respond: 500 do provedor devolve 503 sem gravar nada … |
-| `supabase/functions/notify-new-device/__tests__/index.test.ts` | 5 | notify-new-device: sem header Authorization devolve 401 · notify-new-device: header Authorization vazio tambem devolve 401 · notify-new-device: preflight OPTIONS responde com CORS da origem permitida · notify-new-device: HTML do aviso escapa todo valor vindo do corpo … |
-| `supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts` | 5 | notify-new-device: caminho feliz envia o e-mail e nao grava no banco · notify-new-device: timeout do Resend devolve 5xx sem gravar nada · notify-new-device: 429 do Resend devolve 5xx sem gravar nada · notify-new-device: 500 do Resend devolve 5xx sem gravar nada … |
-| `supabase/functions/score-call/index.test.ts` | 5 | computeWeightedTotal — limita a nota ao max_score do critério · computeWeightedTotal — nota negativa vira zero · computeWeightedTotal — soma ponderada normal · computeWeightedTotal — critério desconhecido é ignorado … |
-| `supabase/functions/voip-recommendation-simulate/__tests__/index.test.ts` | 5 | rejeita requisição sem JWT · rejeita corpo sem recommendationId · projectImpact retorna baseline nulo sem dados · projectImpact projeta melhoria de MOS positiva … |
-| `supabase/functions/webauthn-challenge/__tests__/index.test.ts` | 5 | webauthn-challenge: OPTIONS devolve preflight CORS vazio · webauthn-challenge: sem e-mail responde 400 · webauthn-challenge: e-mail vazio responde 400 · webauthn-challenge: payload invalido responde 400, nunca 500 … |
-| `tests/e2e/auth.spec.ts` | 5 | Authentication Flow · should redirect to login when not authenticated · should show login form elements · Dashboard and Critical Lists … |
-| … +136 linhas — lista completa em `context.json` | | |
+| … +163 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

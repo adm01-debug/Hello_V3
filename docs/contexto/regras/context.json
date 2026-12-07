@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a645facd00e50013cd92f9d32009932542180122",
+  "sha": "71ff063b23b63cd67b8555d1a3330a93beb3a65c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 05:45 UTC",
-  "files_total": 2060,
-  "code_files": 1834,
-  "code_lines": 222966
+  "generated_at": "2026-12-07 07:18 UTC",
+  "files_total": 2087,
+  "code_files": 1861,
+  "code_lines": 227283
  },
  "version": "1.3.2",
- "facts_hash": "cdcec28b418cdfc0",
+ "facts_hash": "bf8b5c4eadf15c99",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,8 +184,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 700,
-   ".ts": 680,
+   ".tsx": 725,
+   ".ts": 682,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -36059,8 +36059,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 363,
-   "lines": 46685,
+   "files": 390,
+   "lines": 51002,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -62189,6 +62189,46 @@
     "name": "retorna dados de aderência"
    },
    {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "useAgentFinancialLeaderboard"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "consulta a funcao com a janela padrao de 30 dias"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "respeita a janela informada"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "resposta nula vira lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "erro do banco vira estado de erro"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "agentLeaderboardToCSV"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "escreve cabecalho e linhas com CRLF"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "sem linhas devolve apenas o cabecalho"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "nome com virgula e aspa continua em uma unica celula"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "name": "nome ausente vira celula vazia"
+   },
+   {
     "file": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
     "name": "useAgentRanking (coverage)"
    },
@@ -62311,6 +62351,42 @@
    {
     "file": "src/hooks/__tests__/useAlertHistory.coverage.test.tsx",
     "name": "exposes an imperative fetchAlerts callback"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "useAlertPresets"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "carrega os presets ja salvos na montagem"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "applyPreset entrega o preset ao chamador e avisa o usuario"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "savePreset sem nome nao grava nada"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "savePreset grava o filtro atual e recarrega a lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "savePreset sem filtro de origem grava o marcador __all__"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "erro ao salvar vira toast de erro e nao derruba a tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "erro sem message cai no texto padrao"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertPresets.test.tsx",
+    "name": "removePreset apaga por id e recarrega"
    },
    {
     "file": "src/hooks/__tests__/useAlerts.coverage.test.tsx",
@@ -62785,6 +62861,26 @@
     "name": "registers a new passkey"
    },
    {
+    "file": "src/hooks/__tests__/useBlfBoard.test.tsx",
+    "name": "useBlfBoard"
+   },
+   {
+    "file": "src/hooks/__tests__/useBlfBoard.test.tsx",
+    "name": "monta o mural com agentes, sessao ativa e chamada estacionada"
+   },
+   {
+    "file": "src/hooks/__tests__/useBlfBoard.test.tsx",
+    "name": "filtra pelo termo de busca sem perder o total do resumo"
+   },
+   {
+    "file": "src/hooks/__tests__/useBlfBoard.test.tsx",
+    "name": "propaga o erro do banco em vez de mostrar mural vazio como sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useBlfBoard.test.tsx",
+    "name": "falha em parked_calls nao derruba o mural (estacionadas sao opcionais)"
+   },
+   {
     "file": "src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx",
     "name": "useBlockedAccessLogs"
    },
@@ -63049,6 +63145,46 @@
     "name": "descarta a pagina que chega depois da troca de filtro (E206)"
    },
    {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "useCallPark"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "carrega orbitas e chamadas estacionadas"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "agrupa as estacionadas por orbita"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "nextFreeSlot pula a vaga ocupada e devolve null para orbita inexistente"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "recusa estacionar em orbita desativada sem chamar o banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "recusa estacionar sem sessao autenticada"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "estaciona numa vaga livre usando o apelido do usuario e calcula a expiracao"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "avisa quando a chamada ja foi retirada por outro agente (corrida)"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "expira vencidas e informa a quantidade liberada"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallPark.test.tsx",
+    "name": "nao polui a tela quando nenhuma chamada venceu"
+   },
+   {
     "file": "src/hooks/__tests__/useCallPlaylists.coverage.test.tsx",
     "name": "useCallPlaylists (coverage)"
    },
@@ -63083,6 +63219,46 @@
    {
     "file": "src/hooks/__tests__/useCallPlaylists.coverage.test.tsx",
     "name": "handles item load error"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "useCallQueues"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "carrega filas e participantes"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "conta so participantes ativos por fila"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "erro na leitura de filas reprova o hook"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "criar fila persiste e devolve id"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "erro ao criar avisa e nao mente sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "atualizar fila usa o id alvo e confirma"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "excluir fila confirma a remocao"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "toggle grava apenas is_active"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueues.test.tsx",
+    "name": "erro no toggle avisa e loga"
    },
    {
     "file": "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
@@ -63313,6 +63489,74 @@
     "name": "resolves a signal with notes"
    },
    {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "clientErrorTypeLabel"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "traduz os tipos conhecidos"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "tipo desconhecido aparece cru"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "useClientErrors"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "pagina na primeira faixa e filtra so abertos por padrao"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "pagina 2 desloca a faixa do range"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "onlyOpen false nao restringe por resolved_at"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "filtro de rota usa ilike com curinga e ignora espacos"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "rota so com espacos nao filtra"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "count nulo vira total 0 e data nulo vira lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "useClientErrorStats"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "conta 24h e abertos em paralelo"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "erro numa das contagens reprova a estatistica"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "useResolveClientError"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "carimba resolvido por quem resolveu e avisa"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "sessao ausente grava resolved_by nulo"
+   },
+   {
+    "file": "src/hooks/__tests__/useClientErrors.test.tsx",
+    "name": "erro do banco vira toast de erro"
+   },
+   {
     "file": "src/hooks/__tests__/useCoaching.coverage.test.tsx",
     "name": "useCoaching"
    },
@@ -63371,6 +63615,38 @@
    {
     "file": "src/hooks/__tests__/useCoachingAssignments.coverage.test.tsx",
     "name": "trata erro ao completar"
+   },
+   {
+    "file": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+    "name": "useCoachingTrack"
+   },
+   {
+    "file": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+    "name": "sucesso sem trilhas explica que nada foi analisado no periodo"
+   },
+   {
+    "file": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+    "name": "sucesso com trilhas informa a quantidade criada"
+   },
+   {
+    "file": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+    "name": "sucesso sem trilhas mas com agentes pulados mostra os motivos"
+   },
+   {
+    "file": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+    "name": "regras devolvidas pela edge ficam em cache e viram rules"
+   },
+   {
+    "file": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+    "name": "invalida as listas dependentes apos gerar"
+   },
+   {
+    "file": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+    "name": "erro da edge vira toast de erro e loga"
+   },
+   {
+    "file": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+    "name": "sem regras ainda devolve null"
    },
    {
     "file": "src/hooks/__tests__/useComplianceRules.coverage.test.tsx",
@@ -63945,6 +64221,38 @@
     "name": "updates isEditing"
    },
    {
+    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+    "name": "useDataLakeExports"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+    "name": "lista os exports mais recentes"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+    "name": "sem linhas devolve lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+    "name": "erro do banco vira isError"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+    "name": "useCreateExport chama a edge e avisa as linhas geradas"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+    "name": "useCreateExport propaga erro da edge"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+    "name": "downloadExport abre link assinado de 15 minutos"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+    "name": "downloadExport sem link avisa erro e nao abre nada"
+   },
+   {
     "file": "src/hooks/__tests__/useDealForecast.test.ts",
     "name": "useDealForecast"
    },
@@ -64093,6 +64401,34 @@
     "name": "handles notify invoke error branch"
    },
    {
+    "file": "src/hooks/__tests__/useDeviceLabel.test.ts",
+    "name": "useDeviceLabel"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceLabel.test.ts",
+    "name": "hidrata com o valor local antes de qualquer rede"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceLabel.test.ts",
+    "name": "adota o apelido do perfil quando este dispositivo ainda usa o rotulo padrao"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceLabel.test.ts",
+    "name": "apelido local manual vence o perfil e e promovido para o perfil quando este esta vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceLabel.test.ts",
+    "name": "updateLabel aplica na hora e replica no perfil"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceLabel.test.ts",
+    "name": "sem usuario logado nao escreve no perfil e nao fica preso em isSyncing"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceLabel.test.ts",
+    "name": "falha de rede no perfil nao quebra a UI"
+   },
+   {
     "file": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
     "name": "useDialerFavorites — rollback das mutações otimistas"
    },
@@ -64191,6 +64527,82 @@
    {
     "file": "src/hooks/__tests__/useExtensionAuditHistory.coverage.test.tsx",
     "name": "propaga erro da query"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "useExtensionsAdmin"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "sem filtro devolve todos os ramais"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "repassa o estado de carregamento"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "estatisticas separam online, sem trunk e media de saude"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "media de saude e zero quando nao ha ramal"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "busca casa nome, ramal e email sem diferenciar caixa"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "filtra por status"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "filtra por presenca de trunk nos dois sentidos"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "faixas de saude separam saudavel, atencao e critico"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "selecao em massa marca e desmarca apenas o filtrado"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "selecao individual alterna e marca parcial"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "forcar offline sem selecao nao chama o banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "forcar offline grava status, audita e recarrega a lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "mensagem de sucesso no singular para um ramal"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "falha do banco avisa com a descricao e nao limpa a selecao"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "exportar sem linha avisa e nao gera arquivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "exportar usa a selecao quando existe"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "exportar sem selecao usa toda a lista filtrada"
+   },
+   {
+    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+    "name": "clearSelection esvazia a selecao"
    },
    {
     "file": "src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx",
@@ -64695,6 +65107,70 @@
    {
     "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
     "name": "records a view with defaults and tolerates insert error"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "useLDAPSync"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "comeca carregando e monta com a configuracao padrao"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "hidrata a configuracao e o historico da edge"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "nunca expoe a senha guardada no Vault"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "falha ao carregar avisa pelo toast e sai do loading"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "falha no historico nao impede a configuracao de aparecer"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "salvar manda a senha uma unica vez e limpa o campo"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "salvar sem senha nao envia password"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "falha ao salvar mantem a senha digitada e devolve false"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "testar conexao exige servidor e Base DN"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "testar conexao salva antes e reporta latencia e entradas"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "testar conexao recusada pela edge mostra o motivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "sincronizar exige servidor configurado"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "sincronizar resume criados, atualizados e falhas e recarrega o historico"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "sincronizacao recusada pela edge zera o ultimo resultado"
+   },
+   {
+    "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
+    "name": "reloadLogs expoe a recarga do historico"
    },
    {
     "file": "src/hooks/__tests__/useLearning.coverage.test.tsx",
@@ -65309,6 +65785,22 @@
     "name": "updates title when prop changes"
    },
    {
+    "file": "src/hooks/__tests__/usePageVisibility.test.ts",
+    "name": "usePageVisibility"
+   },
+   {
+    "file": "src/hooks/__tests__/usePageVisibility.test.ts",
+    "name": "comeca visivel quando a aba esta visivel"
+   },
+   {
+    "file": "src/hooks/__tests__/usePageVisibility.test.ts",
+    "name": "comeca invisivel quando a aba ja esta escondida"
+   },
+   {
+    "file": "src/hooks/__tests__/usePageVisibility.test.ts",
+    "name": "acompanha a troca de aba nos dois sentidos"
+   },
+   {
     "file": "src/hooks/__tests__/usePermissions.coverage.test.tsx",
     "name": "usePermissions (coverage)"
    },
@@ -65335,6 +65827,50 @@
    {
     "file": "src/hooks/__tests__/usePermissions.coverage.test.tsx",
     "name": "refresh re-runs loadPermissions"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "usePersistedTagFilter"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "comeca em "
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "sem login mantem o valor do escopo anonimo"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "hidrata do escopo do usuario quando logado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "o perfil (multi-dispositivo) vence o valor local"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "falha ao ler o perfil nao derruba o filtro local"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "trocar o filtro grava local, replica no perfil e registra no historico"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "troca em outra aba propaga e marca o dispositivo de origem"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "eco da propria escrita nao conta como atualizacao remota"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "acknowledgeRemoteUpdate limpa o aviso"
+   },
+   {
+    "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "name": "desmontar remove o canal realtime"
    },
    {
     "file": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
@@ -65431,6 +65967,50 @@
    {
     "file": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
     "name": "para a campanha quando o claim da fila falha (A-057)"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "useCampaignPacing"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "nao consulta o banco sem campanha selecionada"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "passa o id da campanha para a funcao do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "propaga erro do banco em vez de devolver dado vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "useApplyPacingNow"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "avisa quantas campanhas foram ajustadas"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "mostra o erro da edge sem derrubar a tela"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "useAgentFinancialLeaderboard"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "usa 30 dias por padrao e respeita a janela pedida"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "exporta CSV com cabecalho e aspas no nome do agente"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+    "name": "exporta so o cabecalho quando nao ha linhas"
    },
    {
     "file": "src/hooks/__tests__/useProfile.coverage.test.tsx",
@@ -65865,6 +66445,142 @@
     "name": "computes weighted and pipeline totals"
    },
    {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "useRingGroups"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "carrega grupos, participantes e agentes"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "agrupa participantes por grupo"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "erro em grupos reprova o hook"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "criar grupo persiste o rascunho normalizado e devolve o id"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "criar grupo com erro avisa e loga"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "atualizar grupo envia o rascunho para o id certo"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "excluir grupo remove pelo id"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "adicionar participante escolhe a proxima ordem livre do grupo"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "atualizar participante limita ordem e atraso ao maximo permitido"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "atualizar participante sem campos nao chama o banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingGroups.test.tsx",
+    "name": "remover participante apaga pelo id"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "useRingtoneSettings"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "aplica o valor local na montagem"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "perfil remoto vence o local e devolve ao storage"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "volume acima da faixa vindo do banco e limitado a 1"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "preset desconhecido no banco degrada para o classico"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "falha ao ler o perfil mantem o local e loga"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "sem login nao assina canal nem consulta perfil"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "assinatura escuta apenas o proprio perfil"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "desmontar remove o canal"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "escolher preset grava local, replica no perfil e audita"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "volume e limitado na escrita"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "volume registra percentual arredondado no historico"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "alteracao em outro dispositivo atualiza e aponta a origem"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "eco da propria escrita nao atribui outro aparelho"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "evento sem valores reconheciveis nao altera nada"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "acknowledgeRemoteUpdate dispensa o aviso"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "resetar restaura preset e volume padrao local e remoto"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "isDefault so com preset e volume de fabrica"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "preview usa o preset e volume atuais"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "falha ao gravar no perfil nao desfaz a escolha local"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "expoe os presets disponiveis e o rotulo do aparelho"
+   },
+   {
+    "file": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+    "name": "falha ao desmontar o canal nao lanca"
+   },
+   {
     "file": "src/hooks/__tests__/useRoutingRules.coverage.test.tsx",
     "name": "useRoutingRules (coverage)"
    },
@@ -66085,6 +66801,78 @@
     "name": "nao trava quando o banco recusa a gravacao"
    },
    {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "useSecurityAlertNotifications"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "carrega a primeira pagina e expoe os alertas"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "sempre filtra categoria security e janela de 30 dias"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "filtro de origem vira eq em source_type"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "filtro "
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "busca escapa curingas e filtra titulo ou mensagem"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "agrupa por dia com os criticos primeiro"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "grafico cobre exatamente os 30 dias"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "origens do filtro vem da funcao do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "marcar como lida grava e recarrega"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "falha ao marcar como lida avisa"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "marcar todos sem ids nao chama o banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "marcar todos resume a quantidade"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "resolver arquiva o alerta"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "falha ao resolver avisa"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "realtime escuta apenas a categoria security e invalida a lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "erro na pagina propaga para o estado da consulta"
+   },
+   {
+    "file": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    "name": "sentinelRef existe e pode ser ligado ao DOM"
+   },
+   {
     "file": "src/hooks/__tests__/useSecurityDashboard.coverage.test.tsx",
     "name": "useSecurityDashboard"
    },
@@ -66295,6 +67083,42 @@
    {
     "file": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
     "name": "confirma a saída quando o signOut funciona"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "useShiftSwapSuggestions"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "lista as 50 sugestoes mais recentes"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "sem linhas devolve lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "erro do banco vira isError"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "gerar sugestoes chama a edge e informa quantas criou"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "falha ao gerar cai no texto padrao"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "aprovar grava status e carimba a data de aprovacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "rejeitar informa a rejeicao"
+   },
+   {
+    "file": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+    "name": "erro ao atualizar mostra a mensagem do banco"
    },
    {
     "file": "src/hooks/__tests__/useShifts.coverage.test.tsx",
@@ -66577,6 +67401,38 @@
     "name": "avisa quando a desativacao falha"
    },
    {
+    "file": "src/hooks/__tests__/useSyncHistory.test.tsx",
+    "name": "useSyncHistory"
+   },
+   {
+    "file": "src/hooks/__tests__/useSyncHistory.test.tsx",
+    "name": "carrega o historico do usuario na montagem"
+   },
+   {
+    "file": "src/hooks/__tests__/useSyncHistory.test.tsx",
+    "name": "recarrega quando o usuario muda"
+   },
+   {
+    "file": "src/hooks/__tests__/useSyncHistory.test.tsx",
+    "name": "accepts usuario nulo (escopo anonimo)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSyncHistory.test.tsx",
+    "name": "pushSyncEvent grava e avisa os paineis abertos"
+   },
+   {
+    "file": "src/hooks/__tests__/useSyncHistory.test.tsx",
+    "name": "limpar apaga o historico do proprio usuario e zera a lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useSyncHistory.test.tsx",
+    "name": "limpar num painel atualiza os demais paineis abertos"
+   },
+   {
+    "file": "src/hooks/__tests__/useSyncHistory.test.tsx",
+    "name": "descarta a inscricao ao desmontar sem avisar paineis fechados"
+   },
+   {
     "file": "src/hooks/__tests__/useTalkRatio.test.ts",
     "name": "useTalkRatio"
    },
@@ -66591,6 +67447,54 @@
    {
     "file": "src/hooks/__tests__/useTalkRatio.test.ts",
     "name": "captura erro do backend"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "useTestWebhook"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "URL invalida barra antes de qualquer envio"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "URL vazia sem erro mostra o texto padrao de URL"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "segredo invalido barra o envio"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "parametro de retry invalido barra o envio"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "envio OK avisa HTTP, HMAC e latencia e grava no historico"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "maxDelay nunca fica abaixo do baseDelay"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "envio sem segredo nao envia o campo secret"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "envio com retry informa as tentativas"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "falha sem status mostra o erro devolvido"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "falha sem mensagem cai no codigo HTTP"
+   },
+   {
+    "file": "src/hooks/__tests__/useTestWebhook.test.tsx",
+    "name": "libera isTesting mesmo se o envio lancar"
    },
    {
     "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
@@ -66781,6 +67685,22 @@
     "name": "is disabled for non-privileged roles"
    },
    {
+    "file": "src/hooks/__tests__/useVirtualFaxOcr.test.tsx",
+    "name": "useVirtualFaxOcr"
+   },
+   {
+    "file": "src/hooks/__tests__/useVirtualFaxOcr.test.tsx",
+    "name": "chama a edge com o id do fax e informa os caracteres extraidos"
+   },
+   {
+    "file": "src/hooks/__tests__/useVirtualFaxOcr.test.tsx",
+    "name": "recusa o resultado quando a edge devolve erro"
+   },
+   {
+    "file": "src/hooks/__tests__/useVirtualFaxOcr.test.tsx",
+    "name": "invalida a lista de faxes para refletir o texto extraido"
+   },
+   {
     "file": "src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx",
     "name": "useVoicePrints"
    },
@@ -66879,6 +67799,58 @@
    {
     "file": "src/hooks/__tests__/useVoiceCommand.coverage.test.tsx",
     "name": "stopListening is a no-op when not recording"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "useVoicePreferences"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "nasce com a fala ligada quando o navegador suporta"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "nasce com a fala desligada quando nao ha suporte"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "assina voiceschanged so quando ha suporte"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "hidrata velocidade, voz e fala a partir do perfil"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "velocidade fora da faixa e presa entre 0,5 e 2"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "falha ao ler o perfil mantem os padroes e loga"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "toggle desliga, registra a mudanca e replica no perfil"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "ciclar velocidade avanca para o proximo degrau e persiste"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "ciclar voz alterna entre as vozes disponiveis"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "registrar comando grava local e no perfil"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "limpar historico zera local e no perfil"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+    "name": "falha ao gravar no perfil nao derruba a preferencia local"
    },
    {
     "file": "src/hooks/__tests__/useVoipAnomalies.coverage.test.tsx",
@@ -67087,6 +68059,30 @@
    {
     "file": "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
     "name": "collects repeatedly on interval"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+    "name": "useRecordVoipRecommendationAction"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+    "name": "grava a acao com o usuario autenticado e devolve true"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+    "name": "sem usuario autenticado nao grava e devolve false"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+    "name": "erro de gravacao devolve false em vez de afirmar sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+    "name": "payload e notas sao repassados quando informados"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+    "name": "action_payload ausente vira objeto vazio (coluna not null)"
    },
    {
     "file": "src/hooks/__tests__/useVoipRecommendationHistory.coverage.test.tsx",
@@ -67395,6 +68391,146 @@
    {
     "file": "src/hooks/__tests__/useWebVitals.coverage.test.tsx",
     "name": "clears interval on unmount"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+    "name": "useWebhookConfig"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+    "name": "hidrata o estado com o que esta persistido"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+    "name": "modal fecha por padrao e abre copiando o estado salvo para o rascunho"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+    "name": "salvar com erro bloqueia, avisa e nao persiste"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+    "name": "salvar valido persiste tudo aparado e confirma"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+    "name": "maxDelay e elevado ate baseDelay ao salvar"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+    "name": "remover a URL salva limpa a configuracao"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+    "name": "useWebhookHealthData"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+    "name": "carrega a janela de 72h com paginas de 1000"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+    "name": "pede a proxima pagina somente quando o lote veio cheio"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+    "name": "lote incompleto encerra a paginacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+    "name": "erro de pagina mantem as linhas e loga sem derrubar a tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+    "name": "auto-refresh desligado por padrao e persistido ao ligar"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+    "name": "recarrega sozinho no intervalo quando o auto-refresh esta ligado"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+    "name": "loadRows exposto recarrega sob demanda"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "useWebhookHistory"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "carrega o historico persistido na montagem"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "refreshKey positivo recarrega o historico"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "refreshKey 0 nao recarrega"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "record acrescenta no store e atualiza a lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "clear esvazia o store e a lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "exportar CSV vazio recusa e avisa"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "exportar CSV com dados gera arquivo e informa o nome"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+    "name": "exportar NDJSON vazio recusa; com dados gera arquivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "useWebhookQueue"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "carrega a fila persistida e instala o auto-flush"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "fila vazia tem idade zero"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "idade e do item mais antigo, nao do mais novo"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "reflete a fila publicada pela lib sem refetch"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "desmontar cancela a inscricao"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "flush com envios ok avisa sucesso e marca flushedAt"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "flush de fila vazia informa "
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "flush parcial avisa sucesso e falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "limpca a fila avisa o usuario"
+   },
+   {
+    "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+    "name": "libera isFlushing mesmo se o flush lancar"
    },
    {
     "file": "src/hooks/__tests__/useWebhookSecrets.test.tsx",
@@ -109390,6 +110526,23 @@
     "retorna dados de aderência"
    ]
   },
+  "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx": {
+   "path": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "useAgentFinancialLeaderboard",
+    "consulta a funcao com a janela padrao de 30 dias",
+    "respeita a janela informada",
+    "resposta nula vira lista vazia",
+    "erro do banco vira estado de erro",
+    "agentLeaderboardToCSV",
+    "escreve cabecalho e linhas com CRLF",
+    "sem linhas devolve apenas o cabecalho",
+    "nome com virgula e aspa continua em uma unica celula",
+    "nome ausente vira celula vazia"
+   ]
+  },
   "src/hooks/__tests__/useAgentRanking.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
    "lines": 250,
@@ -109443,6 +110596,25 @@
     "refetches when the date range changes",
     "handles a query error gracefully",
     "exposes an imperative fetchAlerts callback"
+   ]
+  },
+  "src/hooks/__tests__/useAlertPresets.test.tsx": {
+   "path": "src/hooks/__tests__/useAlertPresets.test.tsx",
+   "lines": 148,
+   "is_test": true,
+   "errors": [
+    "Quota cheia"
+   ],
+   "tests": [
+    "useAlertPresets",
+    "carrega os presets ja salvos na montagem",
+    "applyPreset entrega o preset ao chamador e avisa o usuario",
+    "savePreset sem nome nao grava nada",
+    "savePreset grava o filtro atual e recarrega a lista",
+    "savePreset sem filtro de origem grava o marcador __all__",
+    "erro ao salvar vira toast de erro e nao derruba a tela",
+    "erro sem message cai no texto padrao",
+    "removePreset apaga por id e recarrega"
    ]
   },
   "src/hooks/__tests__/useAlerts.coverage.test.tsx": {
@@ -109660,6 +110832,18 @@
     "registers a new passkey"
    ]
   },
+  "src/hooks/__tests__/useBlfBoard.test.tsx": {
+   "path": "src/hooks/__tests__/useBlfBoard.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "tests": [
+    "useBlfBoard",
+    "monta o mural com agentes, sessao ativa e chamada estacionada",
+    "filtra pelo termo de busca sem perder o total do resumo",
+    "propaga o erro do banco em vez de mostrar mural vazio como sucesso",
+    "falha em parked_calls nao derruba o mural (estacionadas sao opcionais)"
+   ]
+  },
   "src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx",
    "lines": 103,
@@ -109793,6 +110977,23 @@
     "descarta a pagina que chega depois da troca de filtro (E206)"
    ]
   },
+  "src/hooks/__tests__/useCallPark.test.tsx": {
+   "path": "src/hooks/__tests__/useCallPark.test.tsx",
+   "lines": 174,
+   "is_test": true,
+   "tests": [
+    "useCallPark",
+    "carrega orbitas e chamadas estacionadas",
+    "agrupa as estacionadas por orbita",
+    "nextFreeSlot pula a vaga ocupada e devolve null para orbita inexistente",
+    "recusa estacionar em orbita desativada sem chamar o banco",
+    "recusa estacionar sem sessao autenticada",
+    "estaciona numa vaga livre usando o apelido do usuario e calcula a expiracao",
+    "avisa quando a chamada ja foi retirada por outro agente (corrida)",
+    "expira vencidas e informa a quantidade liberada",
+    "nao polui a tela quando nenhuma chamada venceu"
+   ]
+  },
   "src/hooks/__tests__/useCallPlaylists.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useCallPlaylists.coverage.test.tsx",
    "lines": 89,
@@ -109807,6 +111008,23 @@
     "returns empty when no playlistId",
     "loads items for a playlist",
     "handles item load error"
+   ]
+  },
+  "src/hooks/__tests__/useCallQueues.test.tsx": {
+   "path": "src/hooks/__tests__/useCallQueues.test.tsx",
+   "lines": 164,
+   "is_test": true,
+   "tests": [
+    "useCallQueues",
+    "carrega filas e participantes",
+    "conta so participantes ativos por fila",
+    "erro na leitura de filas reprova o hook",
+    "criar fila persiste e devolve id",
+    "erro ao criar avisa e nao mente sucesso",
+    "atualizar fila usa o id alvo e confirma",
+    "excluir fila confirma a remocao",
+    "toggle grava apenas is_active",
+    "erro no toggle avisa e loga"
    ]
   },
   "src/hooks/__tests__/useCallRecording.coverage.test.tsx": {
@@ -109929,6 +111147,30 @@
     "resolves a signal with notes"
    ]
   },
+  "src/hooks/__tests__/useClientErrors.test.tsx": {
+   "path": "src/hooks/__tests__/useClientErrors.test.tsx",
+   "lines": 211,
+   "is_test": true,
+   "tests": [
+    "clientErrorTypeLabel",
+    "traduz os tipos conhecidos",
+    "tipo desconhecido aparece cru",
+    "useClientErrors",
+    "pagina na primeira faixa e filtra so abertos por padrao",
+    "pagina 2 desloca a faixa do range",
+    "onlyOpen false nao restringe por resolved_at",
+    "filtro de rota usa ilike com curinga e ignora espacos",
+    "rota so com espacos nao filtra",
+    "count nulo vira total 0 e data nulo vira lista vazia",
+    "useClientErrorStats",
+    "conta 24h e abertos em paralelo",
+    "erro numa das contagens reprova a estatistica",
+    "useResolveClientError",
+    "carimba resolvido por quem resolveu e avisa",
+    "sessao ausente grava resolved_by nulo",
+    "erro do banco vira toast de erro"
+   ]
+  },
   "src/hooks/__tests__/useCoaching.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useCoaching.coverage.test.tsx",
    "lines": 124,
@@ -109956,6 +111198,21 @@
     "completa assignment com sucesso",
     "trata erro ao criar",
     "trata erro ao completar"
+   ]
+  },
+  "src/hooks/__tests__/useCoachingTrack.test.tsx": {
+   "path": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+   "lines": 133,
+   "is_test": true,
+   "tests": [
+    "useCoachingTrack",
+    "sucesso sem trilhas explica que nada foi analisado no periodo",
+    "sucesso com trilhas informa a quantidade criada",
+    "sucesso sem trilhas mas com agentes pulados mostra os motivos",
+    "regras devolvidas pela edge ficam em cache e viram rules",
+    "invalida as listas dependentes apos gerar",
+    "erro da edge vira toast de erro e loga",
+    "sem regras ainda devolve null"
    ]
   },
   "src/hooks/__tests__/useComplianceRules.coverage.test.tsx": {
@@ -110219,6 +111476,21 @@
     "updates isEditing"
    ]
   },
+  "src/hooks/__tests__/useDataLakeExports.test.tsx": {
+   "path": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+   "lines": 144,
+   "is_test": true,
+   "tests": [
+    "useDataLakeExports",
+    "lista os exports mais recentes",
+    "sem linhas devolve lista vazia",
+    "erro do banco vira isError",
+    "useCreateExport chama a edge e avisa as linhas geradas",
+    "useCreateExport propaga erro da edge",
+    "downloadExport abre link assinado de 15 minutos",
+    "downloadExport sem link avisa erro e nao abre nada"
+   ]
+  },
   "src/hooks/__tests__/useDealForecast.test.ts": {
    "path": "src/hooks/__tests__/useDealForecast.test.ts",
    "lines": 38,
@@ -110305,6 +111577,20 @@
     "notify"
    ]
   },
+  "src/hooks/__tests__/useDeviceLabel.test.ts": {
+   "path": "src/hooks/__tests__/useDeviceLabel.test.ts",
+   "lines": 125,
+   "is_test": true,
+   "tests": [
+    "useDeviceLabel",
+    "hidrata com o valor local antes de qualquer rede",
+    "adota o apelido do perfil quando este dispositivo ainda usa o rotulo padrao",
+    "apelido local manual vence o perfil e e promovido para o perfil quando este esta vazio",
+    "updateLabel aplica na hora e replica no perfil",
+    "sem usuario logado nao escreve no perfil e nao fica preso em isSyncing",
+    "falha de rede no perfil nao quebra a UI"
+   ]
+  },
   "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx": {
    "path": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
    "lines": 164,
@@ -110359,6 +111645,32 @@
     "carrega histórico com sucesso",
     "retorna lista vazia quando data é null",
     "propaga erro da query"
+   ]
+  },
+  "src/hooks/__tests__/useExtensionsAdmin.test.tsx": {
+   "path": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+   "lines": 254,
+   "is_test": true,
+   "tests": [
+    "useExtensionsAdmin",
+    "sem filtro devolve todos os ramais",
+    "repassa o estado de carregamento",
+    "estatisticas separam online, sem trunk e media de saude",
+    "media de saude e zero quando nao ha ramal",
+    "busca casa nome, ramal e email sem diferenciar caixa",
+    "filtra por status",
+    "filtra por presenca de trunk nos dois sentidos",
+    "faixas de saude separam saudavel, atencao e critico",
+    "selecao em massa marca e desmarca apenas o filtrado",
+    "selecao individual alterna e marca parcial",
+    "forcar offline sem selecao nao chama o banco",
+    "forcar offline grava status, audita e recarrega a lista",
+    "mensagem de sucesso no singular para um ramal",
+    "falha do banco avisa com a descricao e nao limpa a selecao",
+    "exportar sem linha avisa e nao gera arquivo",
+    "exportar usa a selecao quando existe",
+    "exportar sem selecao usa toda a lista filtrada",
+    "clearSelection esvazia a selecao"
    ]
   },
   "src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx": {
@@ -110615,6 +111927,29 @@
     "useRecordKbView",
     "records a view with helpful flag and conversation id",
     "records a view with defaults and tolerates insert error"
+   ]
+  },
+  "src/hooks/__tests__/useLDAPSync.test.tsx": {
+   "path": "src/hooks/__tests__/useLDAPSync.test.tsx",
+   "lines": 256,
+   "is_test": true,
+   "tests": [
+    "useLDAPSync",
+    "comeca carregando e monta com a configuracao padrao",
+    "hidrata a configuracao e o historico da edge",
+    "nunca expoe a senha guardada no Vault",
+    "falha ao carregar avisa pelo toast e sai do loading",
+    "falha no historico nao impede a configuracao de aparecer",
+    "salvar manda a senha uma unica vez e limpa o campo",
+    "salvar sem senha nao envia password",
+    "falha ao salvar mantem a senha digitada e devolve false",
+    "testar conexao exige servidor e Base DN",
+    "testar conexao salva antes e reporta latencia e entradas",
+    "testar conexao recusada pela edge mostra o motivo",
+    "sincronizar exige servidor configurado",
+    "sincronizar resume criados, atualizados e falhas e recarrega o historico",
+    "sincronizacao recusada pela edge zera o ultimo resultado",
+    "reloadLogs expoe a recarga do historico"
    ]
   },
   "src/hooks/__tests__/useLearning.coverage.test.tsx": {
@@ -110930,6 +112265,17 @@
     "updates title when prop changes"
    ]
   },
+  "src/hooks/__tests__/usePageVisibility.test.ts": {
+   "path": "src/hooks/__tests__/usePageVisibility.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "usePageVisibility",
+    "comeca visivel quando a aba esta visivel",
+    "comeca invisivel quando a aba ja esta escondida",
+    "acompanha a troca de aba nos dois sentidos"
+   ]
+  },
   "src/hooks/__tests__/usePermissions.coverage.test.tsx": {
    "path": "src/hooks/__tests__/usePermissions.coverage.test.tsx",
    "lines": 78,
@@ -110945,6 +112291,24 @@
     "handles roles fetch error",
     "handles perms fetch error",
     "refresh re-runs loadPermissions"
+   ]
+  },
+  "src/hooks/__tests__/usePersistedTagFilter.test.tsx": {
+   "path": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+   "lines": 172,
+   "is_test": true,
+   "tests": [
+    "usePersistedTagFilter",
+    "comeca em ",
+    "sem login mantem o valor do escopo anonimo",
+    "hidrata do escopo do usuario quando logado",
+    "o perfil (multi-dispositivo) vence o valor local",
+    "falha ao ler o perfil nao derruba o filtro local",
+    "trocar o filtro grava local, replica no perfil e registra no historico",
+    "troca em outra aba propaga e marca o dispositivo de origem",
+    "eco da propria escrita nao conta como atualizacao remota",
+    "acknowledgeRemoteUpdate limpa o aviso",
+    "desmontar remove o canal realtime"
    ]
   },
   "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx": {
@@ -110984,6 +112348,24 @@
     "devolve o contato para a fila quando a telefonia lanca erro (etapa 078)",
     "falha do preDialCheck pula o contato (fail-closed, etapa 035)",
     "para a campanha quando o claim da fila falha (A-057)"
+   ]
+  },
+  "src/hooks/__tests__/usePredictivePacing.test.tsx": {
+   "path": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+   "lines": 120,
+   "is_test": true,
+   "tests": [
+    "useCampaignPacing",
+    "nao consulta o banco sem campanha selecionada",
+    "passa o id da campanha para a funcao do banco",
+    "propaga erro do banco em vez de devolver dado vazio",
+    "useApplyPacingNow",
+    "avisa quantas campanhas foram ajustadas",
+    "mostra o erro da edge sem derrubar a tela",
+    "useAgentFinancialLeaderboard",
+    "usa 30 dias por padrao e respeita a janela pedida",
+    "exporta CSV com cabecalho e aspas no nome do agente",
+    "exporta so o cabecalho quando nao ha linhas"
    ]
   },
   "src/hooks/__tests__/useProfile.coverage.test.tsx": {
@@ -111204,6 +112586,57 @@
     "computes weighted and pipeline totals"
    ]
   },
+  "src/hooks/__tests__/useRingGroups.test.tsx": {
+   "path": "src/hooks/__tests__/useRingGroups.test.tsx",
+   "lines": 210,
+   "is_test": true,
+   "tests": [
+    "useRingGroups",
+    "carrega grupos, participantes e agentes",
+    "agrupa participantes por grupo",
+    "erro em grupos reprova o hook",
+    "criar grupo persiste o rascunho normalizado e devolve o id",
+    "criar grupo com erro avisa e loga",
+    "atualizar grupo envia o rascunho para o id certo",
+    "excluir grupo remove pelo id",
+    "adicionar participante escolhe a proxima ordem livre do grupo",
+    "atualizar participante limita ordem e atraso ao maximo permitido",
+    "atualizar participante sem campos nao chama o banco",
+    "remover participante apaga pelo id"
+   ]
+  },
+  "src/hooks/__tests__/useRingtoneSettings.test.tsx": {
+   "path": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+   "lines": 312,
+   "is_test": true,
+   "errors": [
+    ", () => ({ previewRingtone: mocks.previewRingtone }));\nvi.mock("
+   ],
+   "tests": [
+    "useRingtoneSettings",
+    "aplica o valor local na montagem",
+    "perfil remoto vence o local e devolve ao storage",
+    "volume acima da faixa vindo do banco e limitado a 1",
+    "preset desconhecido no banco degrada para o classico",
+    "falha ao ler o perfil mantem o local e loga",
+    "sem login nao assina canal nem consulta perfil",
+    "assinatura escuta apenas o proprio perfil",
+    "desmontar remove o canal",
+    "escolher preset grava local, replica no perfil e audita",
+    "volume e limitado na escrita",
+    "volume registra percentual arredondado no historico",
+    "alteracao em outro dispositivo atualiza e aponta a origem",
+    "eco da propria escrita nao atribui outro aparelho",
+    "evento sem valores reconheciveis nao altera nada",
+    "acknowledgeRemoteUpdate dispensa o aviso",
+    "resetar restaura preset e volume padrao local e remoto",
+    "isDefault so com preset e volume de fabrica",
+    "preview usa o preset e volume atuais",
+    "falha ao gravar no perfil nao desfaz a escolha local",
+    "expoe os presets disponiveis e o rotulo do aparelho",
+    "falha ao desmontar o canal nao lanca"
+   ]
+  },
   "src/hooks/__tests__/useRoutingRules.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useRoutingRules.coverage.test.tsx",
    "lines": 62,
@@ -111312,6 +112745,31 @@
     "recusa transicao inexistente na maquina de estados",
     "recusa quando a avaliacao nao existe",
     "nao trava quando o banco recusa a gravacao"
+   ]
+  },
+  "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx": {
+   "path": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+   "lines": 269,
+   "is_test": true,
+   "tests": [
+    "useSecurityAlertNotifications",
+    "carrega a primeira pagina e expoe os alertas",
+    "sempre filtra categoria security e janela de 30 dias",
+    "filtro de origem vira eq em source_type",
+    "filtro ",
+    "busca escapa curingas e filtra titulo ou mensagem",
+    "agrupa por dia com os criticos primeiro",
+    "grafico cobre exatamente os 30 dias",
+    "origens do filtro vem da funcao do banco",
+    "marcar como lida grava e recarrega",
+    "falha ao marcar como lida avisa",
+    "marcar todos sem ids nao chama o banco",
+    "marcar todos resume a quantidade",
+    "resolver arquiva o alerta",
+    "falha ao resolver avisa",
+    "realtime escuta apenas a categoria security e invalida a lista",
+    "erro na pagina propaga para o estado da consulta",
+    "sentinelRef existe e pode ser ligado ao DOM"
    ]
   },
   "src/hooks/__tests__/useSecurityDashboard.coverage.test.tsx": {
@@ -111427,6 +112885,22 @@
     "returns null behavior when there is no user",
     "avisa quando o signOut do dispositivo falha",
     "confirma a saída quando o signOut funciona"
+   ]
+  },
+  "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx": {
+   "path": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+   "lines": 130,
+   "is_test": true,
+   "tests": [
+    "useShiftSwapSuggestions",
+    "lista as 50 sugestoes mais recentes",
+    "sem linhas devolve lista vazia",
+    "erro do banco vira isError",
+    "gerar sugestoes chama a edge e informa quantas criou",
+    "falha ao gerar cai no texto padrao",
+    "aprovar grava status e carimba a data de aprovacao",
+    "rejeitar informa a rejeicao",
+    "erro ao atualizar mostra a mensagem do banco"
    ]
   },
   "src/hooks/__tests__/useShifts.coverage.test.tsx": {
@@ -111555,6 +113029,21 @@
     "avisa quando a desativacao falha"
    ]
   },
+  "src/hooks/__tests__/useSyncHistory.test.tsx": {
+   "path": "src/hooks/__tests__/useSyncHistory.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "tests": [
+    "useSyncHistory",
+    "carrega o historico do usuario na montagem",
+    "recarrega quando o usuario muda",
+    "accepts usuario nulo (escopo anonimo)",
+    "pushSyncEvent grava e avisa os paineis abertos",
+    "limpar apaga o historico do proprio usuario e zera a lista",
+    "limpar num painel atualiza os demais paineis abertos",
+    "descarta a inscricao ao desmontar sem avisar paineis fechados"
+   ]
+  },
   "src/hooks/__tests__/useTalkRatio.test.ts": {
    "path": "src/hooks/__tests__/useTalkRatio.test.ts",
    "lines": 45,
@@ -111564,6 +113053,25 @@
     "estado inicial é vazio",
     "analisa com sucesso",
     "captura erro do backend"
+   ]
+  },
+  "src/hooks/__tests__/useTestWebhook.test.tsx": {
+   "path": "src/hooks/__tests__/useTestWebhook.test.tsx",
+   "lines": 227,
+   "is_test": true,
+   "tests": [
+    "useTestWebhook",
+    "URL invalida barra antes de qualquer envio",
+    "URL vazia sem erro mostra o texto padrao de URL",
+    "segredo invalido barra o envio",
+    "parametro de retry invalido barra o envio",
+    "envio OK avisa HTTP, HMAC e latencia e grava no historico",
+    "maxDelay nunca fica abaixo do baseDelay",
+    "envio sem segredo nao envia o campo secret",
+    "envio com retry informa as tentativas",
+    "falha sem status mostra o erro devolvido",
+    "falha sem mensagem cai no codigo HTTP",
+    "libera isTesting mesmo se o envio lancar"
    ]
   },
   "src/hooks/__tests__/useTimeOff.coverage.test.tsx": {
@@ -111669,6 +113177,17 @@
     "is disabled for non-privileged roles"
    ]
   },
+  "src/hooks/__tests__/useVirtualFaxOcr.test.tsx": {
+   "path": "src/hooks/__tests__/useVirtualFaxOcr.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "useVirtualFaxOcr",
+    "chama a edge com o id do fax e informa os caracteres extraidos",
+    "recusa o resultado quando a edge devolve erro",
+    "invalida a lista de faxes para refletir o texto extraido"
+   ]
+  },
   "src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx",
    "lines": 229,
@@ -111709,6 +113228,26 @@
     "handles command error but keeps transcription",
     "handles getUserMedia failure",
     "stopListening is a no-op when not recording"
+   ]
+  },
+  "src/hooks/__tests__/useVoicePreferences.test.tsx": {
+   "path": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+   "lines": 210,
+   "is_test": true,
+   "tests": [
+    "useVoicePreferences",
+    "nasce com a fala ligada quando o navegador suporta",
+    "nasce com a fala desligada quando nao ha suporte",
+    "assina voiceschanged so quando ha suporte",
+    "hidrata velocidade, voz e fala a partir do perfil",
+    "velocidade fora da faixa e presa entre 0,5 e 2",
+    "falha ao ler o perfil mantem os padroes e loga",
+    "toggle desliga, registra a mudanca e replica no perfil",
+    "ciclar velocidade avanca para o proximo degrau e persiste",
+    "ciclar voz alterna entre as vozes disponiveis",
+    "registrar comando grava local e no perfil",
+    "limpar historico zera local e no perfil",
+    "falha ao gravar no perfil nao derruba a preferencia local"
    ]
   },
   "src/hooks/__tests__/useVoipAnomalies.coverage.test.tsx": {
@@ -111834,6 +113373,19 @@
     "handles getStats failures gracefully",
     "persists metrics on unmount when persistOnEnd is true",
     "collects repeatedly on interval"
+   ]
+  },
+  "src/hooks/__tests__/useVoipRecommendationActions.test.tsx": {
+   "path": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+   "lines": 126,
+   "is_test": true,
+   "tests": [
+    "useRecordVoipRecommendationAction",
+    "grava a acao com o usuario autenticado e devolve true",
+    "sem usuario autenticado nao grava e devolve false",
+    "erro de gravacao devolve false em vez de afirmar sucesso",
+    "payload e notas sao repassados quando informados",
+    "action_payload ausente vira objeto vazio (coluna not null)"
    ]
   },
   "src/hooks/__tests__/useVoipRecommendationHistory.coverage.test.tsx": {
@@ -111973,6 +113525,69 @@
     "loads vitals on mount and refreshes on interval",
     "manual refresh invokes getters",
     "clears interval on unmount"
+   ]
+  },
+  "src/hooks/__tests__/useWebhookConfig.test.tsx": {
+   "path": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+   "lines": 125,
+   "is_test": true,
+   "tests": [
+    "useWebhookConfig",
+    "hidrata o estado com o que esta persistido",
+    "modal fecha por padrao e abre copiando o estado salvo para o rascunho",
+    "salvar com erro bloqueia, avisa e nao persiste",
+    "salvar valido persiste tudo aparado e confirma",
+    "maxDelay e elevado ate baseDelay ao salvar",
+    "remover a URL salva limpa a configuracao"
+   ]
+  },
+  "src/hooks/__tests__/useWebhookHealthData.test.tsx": {
+   "path": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+   "lines": 145,
+   "is_test": true,
+   "tests": [
+    "useWebhookHealthData",
+    "carrega a janela de 72h com paginas de 1000",
+    "pede a proxima pagina somente quando o lote veio cheio",
+    "lote incompleto encerra a paginacao",
+    "erro de pagina mantem as linhas e loga sem derrubar a tela",
+    "auto-refresh desligado por padrao e persistido ao ligar",
+    "recarrega sozinho no intervalo quando o auto-refresh esta ligado",
+    "loadRows exposto recarrega sob demanda"
+   ]
+  },
+  "src/hooks/__tests__/useWebhookHistory.test.tsx": {
+   "path": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "useWebhookHistory",
+    "carrega o historico persistido na montagem",
+    "refreshKey positivo recarrega o historico",
+    "refreshKey 0 nao recarrega",
+    "record acrescenta no store e atualiza a lista",
+    "clear esvazia o store e a lista",
+    "exportar CSV vazio recusa e avisa",
+    "exportar CSV com dados gera arquivo e informa o nome",
+    "exportar NDJSON vazio recusa; com dados gera arquivo"
+   ]
+  },
+  "src/hooks/__tests__/useWebhookQueue.test.tsx": {
+   "path": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+   "lines": 152,
+   "is_test": true,
+   "tests": [
+    "useWebhookQueue",
+    "carrega a fila persistida e instala o auto-flush",
+    "fila vazia tem idade zero",
+    "idade e do item mais antigo, nao do mais novo",
+    "reflete a fila publicada pela lib sem refetch",
+    "desmontar cancela a inscricao",
+    "flush com envios ok avisa sucesso e marca flushedAt",
+    "flush de fila vazia informa ",
+    "flush parcial avisa sucesso e falha",
+    "limpca a fila avisa o usuario",
+    "libera isFlushing mesmo se o flush lancar"
    ]
   },
   "src/hooks/__tests__/useWebhookSecrets.test.tsx": {
@@ -130529,10 +132144,47 @@
   }
  },
  "git": {
-  "sha": "a645facd00e50013cd92f9d32009932542180122",
+  "sha": "71ff063b23b63cd67b8555d1a3330a93beb3a65c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "71ff063",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test: suite real para os 25 hooks sem nenhuma cobertura (A-045-B) (#660)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+     "src/hooks/__tests__/useAlertPresets.test.tsx",
+     "src/hooks/__tests__/useBlfBoard.test.tsx",
+     "src/hooks/__tests__/useCallPark.test.tsx",
+     "src/hooks/__tests__/useCallQueues.test.tsx",
+     "src/hooks/__tests__/useClientErrors.test.tsx",
+     "src/hooks/__tests__/useCoachingTrack.test.tsx",
+     "src/hooks/__tests__/useDataLakeExports.test.tsx",
+     "src/hooks/__tests__/useDeviceLabel.test.ts",
+     "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+     "src/hooks/__tests__/useLDAPSync.test.tsx",
+     "src/hooks/__tests__/usePageVisibility.test.ts",
+     "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+     "src/hooks/__tests__/usePredictivePacing.test.tsx",
+     "src/hooks/__tests__/useRingGroups.test.tsx",
+     "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+     "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+     "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+     "src/hooks/__tests__/useSyncHistory.test.tsx",
+     "src/hooks/__tests__/useTestWebhook.test.tsx",
+     "src/hooks/__tests__/useVirtualFaxOcr.test.tsx",
+     "src/hooks/__tests__/useVoicePreferences.test.tsx",
+     "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+     "src/hooks/__tests__/useWebhookConfig.test.tsx",
+     "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+     "src/hooks/__tests__/useWebhookHistory.test.tsx",
+     "src/hooks/__tests__/useWebhookQueue.test.tsx"
+    ]
+   },
    {
     "sha": "a645fac",
     "date": "2026-12-07",
@@ -130893,96 +132545,6 @@
      "docs/qa/05-PROGRESSO.md",
      "docs/qa/08-FIO-ENTRADA-TELEFONIA.md"
     ]
-   },
-   {
-    "sha": "5ae4b63",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)",
-    "files": [
-     ".github/workflows/banco-virgem.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     "docs/edge-functions/README.md",
-     "docs/qa/00-RESUMO.md",
-     "docs/qa/01-INVENTARIO.md",
-     "docs/qa/03-ACHADOS.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-ONDA1-FECHAMENTO.md",
-     "docs/qa/06-ONDA4-FECHAMENTO.md",
-     "docs/qa/07-REMENSURO-ESTADO.md",
-     "inventario/estado/migrations.json",
-     "scripts/audit-edge-functions.ts",
-     "scripts/ci/__tests__/verificar-schema.test.mjs",
-     "scripts/ci/apply-migrations.sh",
-     "scripts/ci/verificar-schema.mjs",
-     "src/components/compliance/ComplianceRulesPanel.tsx",
-     "src/components/network/AgentQualityRanking.tsx",
-     "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
-     "src/hooks/useOptimisticLockConflicts.ts",
-     "src/hooks/useSecurityAlertNotifications.ts",
-     "src/hooks/useWebhookHealthData.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/exportacao-paginada.test.ts",
-     "src/lib/exportacao-paginada.ts",
-     "src/pages/OutboundCompliance.tsx",
-     "src/pages/admin/SecurityAuditDashboard.tsx",
-     "src/pages/roles/RoleAuditTrail.tsx",
-     "supabase/functions/check-queue-metrics/index.ts",
-     "supabase/functions/cleanup-lock-conflicts/index.ts",
-     "supabase/functions/cleanup-recordings/index.ts",
-     "supabase/functions/compute-best-time/index.ts",
-     "supabase/functions/data-lake-flush/index.ts",
-     "supabase/functions/dialer-pacing-tick/index.ts",
-     "supabase/functions/generate-coaching-track/index.ts",
-     "supabase/migrations/20250103000000_triggers.sql",
-     "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
-     "supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql",
-     "supabase/migrations/20261125120000_indices_auditoria_e_busca_contatos.sql",
-     "supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql",
-     "supabase/migrations/20261129120000_voip_trunk_vault.sql",
-     "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-     "supabase/migrations/20261203210000_call_sessions_created_at_idx.sql",
-     "supabase/migrations/20261204030000_contact_insights_metrics.sql",
-     "supabase/migrations/20261204050000_indices_uso_real.sql",
-     "supabase/migrations/20261204060000_indices_trigram_buscas.sql",
-     "supabase/migrations/20261204070000_fuso_melhor_horario.sql",
-     "supabase/migrations/20261204071000_rpc_padroes_chamada.sql",
-     "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
-     "supabase/migrations/20261204140000_engagement_patterns_timezone.sql",
-     "supabase/migrations/20261204160000_drop_redundant_indexes.sql",
-     "supabase/migrations/20261204200000_call_sessions_status_check.sql",
-     "supabase/migrations/20261204220000_check_colunas_governadas.sql",
-     "supabase/migrations/20261204230000_check_colunas_tipo_restantes.sql",
-     "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
-     "supabase/migrations/20261204260000_audit_logs_resource_type_check.sql",
-     "supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql",
-     "supabase/migrations/20261204350000_policies_to_authenticated_lote5.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/cadence_tick_rls_test.sql",
-     "supabase/tests/call_sessions_status_check_rls_test.sql",
-     "supabase/tests/check_colunas_governadas_rls_test.sql",
-     "supabase/tests/check_colunas_tipo_restantes_rls_test.sql",
-     "supabase/tests/client_errors_rls_test.sql",
-     "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
-     "supabase/tests/crm_sync_queue_update_rls_test.sql",
-     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
-     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-     "supabase/tests/etapa_239_contact_insights_test.sql",
-     "supabase/tests/etapa_242_indices_uso_real_test.sql",
-     "supabase/tests/etapa_243_indices_trigram_test.sql",
-     "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
-     "supabase/tests/geo_tables_retroativo_rls_test.sql",
-     "supabase/tests/geo_write_policies_rls_test.sql",
-     "supabase/tests/hold_events_write_rls_test.sql",
-     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
-     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
-     "supabase/tests/retencao_logs_rls_test.sql",
-     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
-     "supabase/tests/storage_objects_policies_rls_test.sql",
-     "supabase/tests/unique_conversation_message_id_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -131003,35 +132565,11 @@
     4
    ],
    [
-    "scripts/ci/apply-migrations.sh",
-    3
-   ],
-   [
-    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-    3
-   ],
-   [
-    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-    3
-   ],
-   [
     "src/hooks/__tests__/useLoginLockout.test.ts",
     2
    ],
    [
-    ".github/workflows/inventario-estado-semanal.yml",
-    2
-   ],
-   [
     "docs/qa/08-FIO-ENTRADA-TELEFONIA.md",
-    2
-   ],
-   [
-    "src/pages/admin/SecurityAuditDashboard.tsx",
-    2
-   ],
-   [
-    ".github/workflows/banco-virgem.yml",
     2
    ],
    [
@@ -131047,24 +132585,48 @@
     2
    ],
    [
-    "src/components/network/AgentQualityRanking.tsx",
+    "scripts/ci/apply-migrations.sh",
     2
    ],
    [
-    "src/hooks/useSecurityAlertNotifications.ts",
+    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
     2
    ],
    [
-    "src/pages/roles/RoleAuditTrail.tsx",
+    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
     2
    ],
    [
-    "supabase/functions/compute-best-time/index.ts",
+    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     2
    ],
    [
-    "supabase/tests/geo_tables_retroativo_rls_test.sql",
+    "vercel.json",
     2
+   ],
+   [
+    "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useAlertPresets.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useBlfBoard.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useCallPark.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useCallQueues.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useClientErrors.test.tsx",
+    1
    ]
   ]
  }

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 517,
+ "total": 544,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 426
+  "unit": 453
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 419
+   "arquivos": 446
   },
   {
    "padrao": "tests/",
@@ -646,6 +646,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/hooks/useAgentFinancialLeaderboard.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 250,
@@ -672,6 +681,16 @@
     "src/hooks/useAlertHistory.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAlertPresets.test.tsx",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "src/hooks/useAlertPresets.ts",
+    "src/lib/security-alerts-presets.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useAlerts.coverage.test.tsx",
@@ -794,6 +813,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/hooks/__tests__/useBlfBoard.test.tsx",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "src/hooks/useBlfBoard.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 103,
@@ -850,6 +878,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/hooks/__tests__/useCallPark.test.tsx",
+   "tipo": "unit",
+   "linhas": 174,
+   "testa": [
+    "src/hooks/useCallPark.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/hooks/__tests__/useCallPlaylists.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 89,
@@ -857,6 +894,15 @@
     "src/hooks/useCallPlaylists.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCallQueues.test.tsx",
+   "tipo": "unit",
+   "linhas": 164,
+   "testa": [
+    "src/hooks/useCallQueues.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
@@ -945,6 +991,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/useClientErrors.test.tsx",
+   "tipo": "unit",
+   "linhas": 211,
+   "testa": [
+    "src/hooks/useClientErrors.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "src/hooks/__tests__/useCoaching.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 124,
@@ -961,6 +1016,15 @@
     "src/hooks/useCoachingAssignments.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCoachingTrack.test.tsx",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "src/hooks/useCoachingTrack.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useComplianceRules.coverage.test.tsx",
@@ -1095,6 +1159,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useDataLakeExports.test.tsx",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "src/hooks/useDataLakeExports.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/__tests__/useDealForecast.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -1153,6 +1226,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useDeviceLabel.test.ts",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "src/hooks/useDeviceLabel.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/hooks/__tests__/useDialerFavorites.rollback.test.tsx",
    "tipo": "unit",
    "linhas": 164,
@@ -1198,6 +1280,15 @@
     "src/hooks/useExtensionAuditHistory.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+   "tipo": "unit",
+   "linhas": 254,
+   "testa": [
+    "src/hooks/useExtensionsAdmin.ts"
+   ],
+   "casos": 18
   },
   {
    "arquivo": "src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx",
@@ -1346,6 +1437,15 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useLDAPSync.test.tsx",
+   "tipo": "unit",
+   "linhas": 256,
+   "testa": [
+    "src/hooks/useLDAPSync.ts"
+   ],
+   "casos": 15
   },
   {
    "arquivo": "src/hooks/__tests__/useLearning.coverage.test.tsx",
@@ -1531,6 +1631,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/usePageVisibility.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/hooks/usePageVisibility.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/usePermissions.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 78,
@@ -1540,6 +1649,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+   "tipo": "unit",
+   "linhas": 172,
+   "testa": [
+    "src/hooks/usePersistedTagFilter.ts",
+    "src/lib/dialer-favorite-tags.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 718,
@@ -1547,6 +1666,16 @@
     "src/hooks/usePredictiveDialer.ts"
    ],
    "casos": 23
+  },
+  {
+   "arquivo": "src/hooks/__tests__/usePredictivePacing.test.tsx",
+   "tipo": "unit",
+   "linhas": 120,
+   "testa": [
+    "src/hooks/useAgentFinancialLeaderboard.ts",
+    "src/hooks/usePredictivePacing.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useProfile.coverage.test.tsx",
@@ -1682,6 +1811,24 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/useRingGroups.test.tsx",
+   "tipo": "unit",
+   "linhas": 210,
+   "testa": [
+    "src/hooks/useRingGroups.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+   "tipo": "unit",
+   "linhas": 312,
+   "testa": [
+    "src/hooks/useRingtoneSettings.ts"
+   ],
+   "casos": 21
+  },
+  {
    "arquivo": "src/hooks/__tests__/useRoutingRules.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 62,
@@ -1725,6 +1872,15 @@
     "src/hooks/useScorecards.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+   "tipo": "unit",
+   "linhas": 269,
+   "testa": [
+    "src/hooks/useSecurityAlertNotifications.ts"
+   ],
+   "casos": 17
   },
   {
    "arquivo": "src/hooks/__tests__/useSecurityDashboard.coverage.test.tsx",
@@ -1788,6 +1944,15 @@
     "src/hooks/useShifts.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
+   "tipo": "unit",
+   "linhas": 130,
+   "testa": [
+    "src/hooks/useShiftSwapSuggestions.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
@@ -1862,6 +2027,16 @@
    "casos": 11
   },
   {
+   "arquivo": "src/hooks/__tests__/useSyncHistory.test.tsx",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/hooks/useSyncHistory.ts",
+    "src/lib/sync-history.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/__tests__/useTalkRatio.test.ts",
    "tipo": "unit",
    "linhas": 45,
@@ -1870,6 +2045,15 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useTestWebhook.test.tsx",
+   "tipo": "unit",
+   "linhas": 227,
+   "testa": [
+    "src/hooks/useTestWebhook.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
@@ -1945,6 +2129,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/hooks/__tests__/useVirtualFaxOcr.test.tsx",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/hooks/useVirtualFaxOcr.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 229,
@@ -1962,6 +2155,15 @@
     "src/hooks/useVoiceCommand.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useVoicePreferences.test.tsx",
+   "tipo": "unit",
+   "linhas": 210,
+   "testa": [
+    "src/hooks/useVoicePreferences.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/hooks/__tests__/useVoipAnomalies.coverage.test.tsx",
@@ -2054,6 +2256,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "src/hooks/useVoipRecommendationActions.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/useVoipRecommendationHistory.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 72,
@@ -2115,6 +2326,44 @@
     "src/hooks/useWebAuthn.ts"
    ],
    "casos": 25
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useWebhookConfig.test.tsx",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "src/hooks/useWebhookConfig.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useWebhookHealthData.test.tsx",
+   "tipo": "unit",
+   "linhas": 145,
+   "testa": [
+    "src/hooks/useWebhookHealthData.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useWebhookHistory.test.tsx",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/hooks/useWebhookHistory.ts",
+    "src/lib/security-alerts-webhook-history.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useWebhookQueue.test.tsx",
+   "tipo": "unit",
+   "linhas": 152,
+   "testa": [
+    "src/hooks/useWebhookQueue.ts",
+    "src/lib/security-alerts-webhook-queue.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useWebhookSecrets.test.tsx",
@@ -4232,9 +4481,11 @@
   "src/hooks/useAchievementNotifications.ts": 1,
   "src/hooks/useActiveCallsRealtime.ts": 1,
   "src/hooks/useAdherence.ts": 1,
+  "src/hooks/useAgentFinancialLeaderboard.ts": 2,
   "src/hooks/useAgentRanking.ts": 1,
   "src/hooks/useAgentStatus.ts": 1,
   "src/hooks/useAlertHistory.ts": 1,
+  "src/hooks/useAlertPresets.ts": 1,
   "src/hooks/useAlerts.ts": 1,
   "src/hooks/useAlertsExport.ts": 1,
   "src/hooks/useAnimatedCounter.ts": 1,
@@ -4247,11 +4498,14 @@
   "src/hooks/useBattleCardDetection.ts": 2,
   "src/hooks/useBestTimeToContact.ts": 1,
   "src/hooks/useBitrix.ts": 2,
+  "src/hooks/useBlfBoard.ts": 1,
   "src/hooks/useBlockedAccessLogs.ts": 1,
   "src/hooks/useCadences.ts": 2,
   "src/hooks/useCallAnalytics.ts": 1,
   "src/hooks/useCallHistory.ts": 1,
+  "src/hooks/useCallPark.ts": 1,
   "src/hooks/useCallPlaylists.ts": 1,
+  "src/hooks/useCallQueues.ts": 1,
   "src/hooks/useCallRecording.ts": 2,
   "src/hooks/useCallScoring.ts": 1,
   "src/hooks/useCallSearch.ts": 1,
@@ -4260,10 +4514,10 @@
   "src/hooks/useCallTransfer.ts": 1,
   "src/hooks/useChatbot.ts": 1,
   "src/hooks/useChurnRisk.ts": 1,
-  "src/hooks/useClientErrors.ts": 1,
+  "src/hooks/useClientErrors.ts": 2,
   "src/hooks/useCoaching.ts": 1,
   "src/hooks/useCoachingAssignments.ts": 1,
-  "src/hooks/useCoachingTrack.ts": 1,
+  "src/hooks/useCoachingTrack.ts": 2,
   "src/hooks/useComplianceRules.ts": 1,
   "src/hooks/useConferenceRecording.ts": 1,
   "src/hooks/useConsent.ts": 1,
@@ -4278,15 +4532,18 @@
   "src/hooks/useDashboardData.ts": 1,
   "src/hooks/useDashboardGoals.ts": 1,
   "src/hooks/useDashboardLayout.ts": 1,
+  "src/hooks/useDataLakeExports.ts": 1,
   "src/hooks/useDealForecast.ts": 1,
   "src/hooks/useDealPipelineTrend.ts": 3,
   "src/hooks/useDeals.ts": 2,
   "src/hooks/useDebouncedSearchParam.ts": 1,
   "src/hooks/useDeviceDetection.ts": 1,
+  "src/hooks/useDeviceLabel.ts": 1,
   "src/hooks/useDialerFavorites.ts": 1,
   "src/hooks/useExecutiveDashboard.ts": 2,
   "src/hooks/useExtensionAudit.ts": 1,
   "src/hooks/useExtensionAuditHistory.ts": 1,
+  "src/hooks/useExtensionsAdmin.ts": 1,
   "src/hooks/useExtensionsOverview.ts": 1,
   "src/hooks/useFinancialImpact.ts": 1,
   "src/hooks/useForecastVolume.ts": 1,
@@ -4302,6 +4559,7 @@
   "src/hooks/useKbArticleHistory.ts": 2,
   "src/hooks/useKeyMoments.ts": 1,
   "src/hooks/useKnowledgeBase.ts": 1,
+  "src/hooks/useLDAPSync.ts": 1,
   "src/hooks/useLearning.ts": 1,
   "src/hooks/useLiveAssist.ts": 1,
   "src/hooks/useLiveSentiment.ts": 1,
@@ -4318,8 +4576,11 @@
   "src/hooks/useObjectionLibrary.ts": 1,
   "src/hooks/useOptimisticLockConflicts.ts": 2,
   "src/hooks/usePageTitle.ts": 1,
+  "src/hooks/usePageVisibility.ts": 1,
   "src/hooks/usePermissions.ts": 1,
+  "src/hooks/usePersistedTagFilter.ts": 1,
   "src/hooks/usePredictiveDialer.ts": 1,
+  "src/hooks/usePredictivePacing.ts": 1,
   "src/hooks/useProfile.ts": 1,
   "src/hooks/useQualityAlerts.ts": 1,
   "src/hooks/useQualityMetrics.ts": 2,
@@ -4332,22 +4593,28 @@
   "src/hooks/useRecordings.ts": 2,
   "src/hooks/useRedactionLog.ts": 2,
   "src/hooks/useRenewals.ts": 1,
+  "src/hooks/useRingGroups.ts": 1,
+  "src/hooks/useRingtoneSettings.ts": 1,
   "src/hooks/useRoutingRules.ts": 1,
   "src/hooks/useSLA.ts": 4,
   "src/hooks/useSavedFilters.ts": 1,
   "src/hooks/useScheduledCallbacks.ts": 1,
   "src/hooks/useScorecards.ts": 2,
+  "src/hooks/useSecurityAlertNotifications.ts": 1,
   "src/hooks/useSecurityDashboard.ts": 1,
   "src/hooks/useSecurityMonitoringData.ts": 1,
   "src/hooks/useSecurityNotifications.ts": 1,
   "src/hooks/useSessionManager.ts": 1,
+  "src/hooks/useShiftSwapSuggestions.ts": 1,
   "src/hooks/useShifts.ts": 2,
   "src/hooks/useSipCall.ts": 1,
   "src/hooks/useSkills.ts": 2,
   "src/hooks/useSuccessPlans.ts": 2,
   "src/hooks/useSupervisorPanel.ts": 1,
   "src/hooks/useSurveys.ts": 1,
+  "src/hooks/useSyncHistory.ts": 1,
   "src/hooks/useTalkRatio.ts": 1,
+  "src/hooks/useTestWebhook.ts": 1,
   "src/hooks/useTimeOff.ts": 1,
   "src/hooks/useTrackers.ts": 1,
   "src/hooks/useTrunkFailoverMonitor.ts": 1,
@@ -4356,8 +4623,10 @@
   "src/hooks/useTrunkRealtimeMetrics.ts": 1,
   "src/hooks/useTrunkUsageReporter.ts": 1,
   "src/hooks/useUnreadConflicts.ts": 1,
+  "src/hooks/useVirtualFaxOcr.ts": 1,
   "src/hooks/useVoiceBiometrics.ts": 1,
   "src/hooks/useVoiceCommand.ts": 1,
+  "src/hooks/useVoicePreferences.ts": 1,
   "src/hooks/useVoipAnomalies.ts": 2,
   "src/hooks/useVoipAutoRemediation.ts": 1,
   "src/hooks/useVoipCapacityRecommendations.ts": 1,
@@ -4368,6 +4637,7 @@
   "src/hooks/useVoipQualityAlertsSummary.ts": 1,
   "src/hooks/useVoipQualityForecast.ts": 1,
   "src/hooks/useVoipQualityMonitor.ts": 1,
+  "src/hooks/useVoipRecommendationActions.ts": 1,
   "src/hooks/useVoipRecommendationHistory.ts": 1,
   "src/hooks/useVoipRecommendationInsights.ts": 1,
   "src/hooks/useVoipRecommendationSimulate.ts": 1,
@@ -4376,6 +4646,10 @@
   "src/hooks/useWavoipCall.ts": 1,
   "src/hooks/useWebAuthn.ts": 2,
   "src/hooks/useWebVitals.ts": 1,
+  "src/hooks/useWebhookConfig.ts": 1,
+  "src/hooks/useWebhookHealthData.ts": 1,
+  "src/hooks/useWebhookHistory.ts": 1,
+  "src/hooks/useWebhookQueue.ts": 1,
   "src/hooks/useWebhookSecrets.ts": 2,
   "src/hooks/useWhatsappRewrite.ts": 1,
   "src/integrations/supabase/client.ts": 36,
@@ -4393,7 +4667,7 @@
   "src/lib/compliance/discagem.ts": 1,
   "src/lib/conversations/transitions.ts": 1,
   "src/lib/device-identity.ts": 1,
-  "src/lib/dialer-favorite-tags.ts": 4,
+  "src/lib/dialer-favorite-tags.ts": 5,
   "src/lib/dialer-favorites-order.ts": 1,
   "src/lib/dialer-filter-storage.ts": 1,
   "src/lib/dialer/predictive-pace.ts": 1,
@@ -4431,15 +4705,15 @@
   "src/lib/safe-number.ts": 2,
   "src/lib/scorecardTransitions.ts": 1,
   "src/lib/security-alerts-export.ts": 2,
-  "src/lib/security-alerts-presets.ts": 1,
-  "src/lib/security-alerts-webhook-history.ts": 1,
-  "src/lib/security-alerts-webhook-queue.ts": 3,
+  "src/lib/security-alerts-presets.ts": 2,
+  "src/lib/security-alerts-webhook-history.ts": 2,
+  "src/lib/security-alerts-webhook-queue.ts": 4,
   "src/lib/security-alerts-webhook-validation.ts": 2,
   "src/lib/security-alerts-webhook.ts": 5,
   "src/lib/security-report-data.ts": 1,
   "src/lib/session-expiry.ts": 2,
   "src/lib/session/index.ts": 2,
-  "src/lib/sync-history.ts": 1,
+  "src/lib/sync-history.ts": 2,
   "src/lib/talkRatio.ts": 1,
   "src/lib/tracing.ts": 2,
   "src/lib/utils.ts": 3,
@@ -4630,31 +4904,6 @@
    "src/contexts/CallContext.tsx",
    "src/contexts/ThemeContext.tsx",
    "src/hooks/auth/index.ts",
-   "src/hooks/useAgentFinancialLeaderboard.ts",
-   "src/hooks/useAlertPresets.ts",
-   "src/hooks/useBlfBoard.ts",
-   "src/hooks/useCallPark.ts",
-   "src/hooks/useCallQueues.ts",
-   "src/hooks/useDataLakeExports.ts",
-   "src/hooks/useDeviceLabel.ts",
-   "src/hooks/useExtensionsAdmin.ts",
-   "src/hooks/useLDAPSync.ts",
-   "src/hooks/usePageVisibility.ts",
-   "src/hooks/usePersistedTagFilter.ts",
-   "src/hooks/usePredictivePacing.ts",
-   "src/hooks/useRingGroups.ts",
-   "src/hooks/useRingtoneSettings.ts",
-   "src/hooks/useSecurityAlertNotifications.ts",
-   "src/hooks/useShiftSwapSuggestions.ts",
-   "src/hooks/useSyncHistory.ts",
-   "src/hooks/useTestWebhook.ts",
-   "src/hooks/useVirtualFaxOcr.ts",
-   "src/hooks/useVoicePreferences.ts",
-   "src/hooks/useVoipRecommendationActions.ts",
-   "src/hooks/useWebhookConfig.ts",
-   "src/hooks/useWebhookHealthData.ts",
-   "src/hooks/useWebhookHistory.ts",
-   "src/hooks/useWebhookQueue.ts",
    "src/lib/elevenlabs-stub.ts"
   ],
   "edges": [
