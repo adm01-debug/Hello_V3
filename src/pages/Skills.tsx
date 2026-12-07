@@ -7,15 +7,28 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Star, Plus, Award } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function Skills() {
   usePageTitle('Habilidades');
-  const { skills, agentSkills, createSkill, upsertAgentSkill } = useSkills();
+  const { skills, agentSkills, agents, createSkill, upsertAgentSkill } = useSkills();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: '', category: 'general', description: '' });
   const [creating, setCreating] = useState(false);
@@ -29,7 +42,7 @@ export default function Skills() {
   };
 
   const grouped: Record<string, typeof skills> = {};
-  skills.forEach(s => {
+  skills.forEach((s) => {
     grouped[s.category] = grouped[s.category] || [];
     grouped[s.category].push(s);
   });
@@ -37,7 +50,9 @@ export default function Skills() {
   const handleProficiency = (agentName: string, skillId: string, value: string) => {
     const proficiency = Number(value);
     if (!Number.isInteger(proficiency) || proficiency < 1 || proficiency > 5) return;
-    const existing = agentSkills.find(as => as.agent_name === agentName && as.skill_id === skillId);
+    const existing = agentSkills.find(
+      (as) => as.agent_name === agentName && as.skill_id === skillId
+    );
     upsertAgentSkill({
       agent_name: agentName,
       skill_id: skillId,
@@ -47,14 +62,22 @@ export default function Skills() {
   };
 
   const agentMap: Record<string, Record<string, number>> = {};
-  agentSkills.forEach(as => {
+  agents.forEach((agent) => {
+    agentMap[agent.name] = {};
+  });
+  agentSkills.forEach((as) => {
     agentMap[as.agent_name] = agentMap[as.agent_name] || {};
     agentMap[as.agent_name][as.skill_id] = as.proficiency;
   });
+  const agentNames = Object.keys(agentMap).sort((a, b) => a.localeCompare(b));
 
   return (
     <NeonPageLayout>
-      <NeonPageHeader title="Habilidades" description="Catálogo e proficiência por agente" icon={<Award className="h-5 w-5" />} />
+      <NeonPageHeader
+        title="Habilidades"
+        description="Catálogo e proficiência por agente"
+        icon={<Award className="h-5 w-5" />}
+      />
 
       <Tabs defaultValue="catalog">
         <TabsList>
@@ -64,24 +87,58 @@ export default function Skills() {
 
         <TabsContent value="catalog" className="space-y-4 mt-4">
           <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild><Button size="sm"><Plus className="h-4 w-4 mr-1" />Nova Habilidade</Button></DialogTrigger>
+            <DialogTrigger asChild>
+              <Button size="sm">
+                <Plus className="h-4 w-4 mr-1" />
+                Nova Habilidade
+              </Button>
+            </DialogTrigger>
             <DialogContent>
-              <DialogHeader><DialogTitle>Nova Habilidade</DialogTitle></DialogHeader>
+              <DialogHeader>
+                <DialogTitle>Nova Habilidade</DialogTitle>
+              </DialogHeader>
               <div className="space-y-3">
-                <div><Label>Nome</Label><Input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></div>
-                <div><Label>Categoria</Label><Input value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} /></div>
-                <div><Label>Descrição</Label><Input value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /></div>
+                <div>
+                  <Label>Nome</Label>
+                  <Input
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>Categoria</Label>
+                  <Input
+                    value={form.category}
+                    onChange={(e) => setForm({ ...form, category: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>Descrição</Label>
+                  <Input
+                    value={form.description}
+                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  />
+                </div>
               </div>
-              <DialogFooter><Button onClick={handleCreate} disabled={creating}>Criar</Button></DialogFooter>
+              <DialogFooter>
+                <Button onClick={handleCreate} disabled={creating}>
+                  Criar
+                </Button>
+              </DialogFooter>
             </DialogContent>
           </Dialog>
 
           {Object.entries(grouped).map(([cat, items]) => (
             <Card key={cat}>
-              <CardHeader className="pb-2"><CardTitle className="text-base capitalize">{cat}</CardTitle></CardHeader>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base capitalize">{cat}</CardTitle>
+              </CardHeader>
               <CardContent className="flex flex-wrap gap-2">
-                {items.map(s => (
-                  <Badge key={s.id} variant="outline" className="gap-1"><Star className="h-3 w-3" />{s.name}</Badge>
+                {items.map((s) => (
+                  <Badge key={s.id} variant="outline" className="gap-1">
+                    <Star className="h-3 w-3" />
+                    {s.name}
+                  </Badge>
                 ))}
               </CardContent>
             </Card>
@@ -93,38 +150,55 @@ export default function Skills() {
             <CardContent className="p-0 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-accent/30">
-                  <tr><th className="p-2 text-left">Agente</th>{skills.map(s => <th key={s.id} className="p-2 text-center text-xs">{s.name}</th>)}</tr>
+                  <tr>
+                    <th className="p-2 text-left">Agente</th>
+                    {skills.map((s) => (
+                      <th key={s.id} className="p-2 text-center text-xs">
+                        {s.name}
+                      </th>
+                    ))}
+                  </tr>
                 </thead>
                 <tbody>
-                  {Object.entries(agentMap).map(([agent, skillMap]) => (
-                    <tr key={agent} className="border-t border-border">
-                      <td className="p-2 font-medium">{agent}</td>
-                      {skills.map(s => (
-                        <td key={s.id} className="p-2 text-center">
-                          <Select
-                            value={skillMap[s.id] ? String(skillMap[s.id]) : undefined}
-                            onValueChange={(value) => handleProficiency(agent, s.id, value)}
-                          >
-                            <SelectTrigger
-                              className="mx-auto h-7 w-16 text-xs"
-                              aria-label={`Profici?ncia de ${agent} em ${s.name}`}
+                  {agentNames.map((agent) => {
+                    const skillMap = agentMap[agent];
+                    return (
+                      <tr key={agent} className="border-t border-border">
+                        <td className="p-2 font-medium">{agent}</td>
+                        {skills.map((s) => (
+                          <td key={s.id} className="p-2 text-center">
+                            <Select
+                              value={skillMap[s.id] ? String(skillMap[s.id]) : undefined}
+                              onValueChange={(value) => handleProficiency(agent, s.id, value)}
                             >
-                              <SelectValue placeholder="-" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {[1, 2, 3, 4, 5].map(level => (
-                                <SelectItem key={level} value={String(level)}>
-                                  {level}/5
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </td>
-                      ))}
+                              <SelectTrigger
+                                className="mx-auto h-7 w-16 text-xs"
+                                aria-label={`Profici?ncia de ${agent} em ${s.name}`}
+                              >
+                                <SelectValue placeholder="-" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {[1, 2, 3, 4, 5].map((level) => (
+                                  <SelectItem key={level} value={String(level)}>
+                                    {level}/5
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                  {agentNames.length === 0 && (
+                    <tr>
+                      <td
+                        colSpan={skills.length + 1}
+                        className="p-8 text-center text-muted-foreground"
+                      >
+                        Nenhuma proficiência cadastrada
+                      </td>
                     </tr>
-                  ))}
-                  {Object.keys(agentMap).length === 0 && (
-                    <tr><td colSpan={skills.length + 1} className="p-8 text-center text-muted-foreground">Nenhuma proficiência cadastrada</td></tr>
                   )}
                 </tbody>
               </table>
