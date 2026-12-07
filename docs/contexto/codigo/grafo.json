@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 981,
- "arestas": 3942,
+ "nos": 982,
+ "arestas": 3954,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 257
+   "importado_por": 259
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 103
+   "importado_por": 104
   },
   {
    "arquivo": "src/hooks/usePageTitle.ts",
@@ -46,11 +46,11 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 78
+   "importado_por": 79
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "supabase/functions/_shared/validator.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 56
+   "importado_por": 57
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -97,12 +97,12 @@
    "importado_por": 29
   },
   {
-   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 28
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 27
+   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "importado_por": 28
   },
   {
    "arquivo": "src/lib/tracing.ts",
@@ -145,12 +145,12 @@
    "importado_por": 19
   },
   {
-   "arquivo": "src/hooks/useContacts.ts",
-   "importado_por": 16
+   "arquivo": "src/hooks/useAuth.ts",
+   "importado_por": 17
   },
   {
-   "arquivo": "src/hooks/useAuth.ts",
-   "importado_por": 15
+   "arquivo": "src/hooks/useContacts.ts",
+   "importado_por": 16
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
@@ -224,7 +224,12 @@
   {
    "modulo": "hooks",
    "depende_de": 16,
-   "importado_por": 44
+   "importado_por": 45
+  },
+  {
+   "modulo": "pages",
+   "depende_de": 57,
+   "importado_por": 2
   },
   {
    "modulo": "lib",
@@ -232,14 +237,9 @@
    "importado_por": 54
   },
   {
-   "modulo": "pages",
-   "depende_de": 56,
-   "importado_por": 2
-  },
-  {
    "modulo": "components/ui",
    "depende_de": 2,
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "modulo": "integrations/supabase",

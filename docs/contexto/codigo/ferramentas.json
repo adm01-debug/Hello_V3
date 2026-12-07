@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1414)",
+   "TypeScript (1417)",
    "SQL (412)",
    "Markdown (138)",
    "JavaScript (37)",
@@ -862,7 +862,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 33
+    "ocorrencias": 35
    },
    {
     "papel": "user",
@@ -870,7 +870,7 @@
    },
    {
     "papel": "agent",
-    "ocorrencias": 18
+    "ocorrencias": 19
    },
    {
     "papel": "system",
@@ -897,11 +897,11 @@
     "ocorrencias": 6
    },
    {
-    "papel": "img",
-    "ocorrencias": 4
+    "papel": "viewer",
+    "ocorrencias": 5
    },
    {
-    "papel": "viewer",
+    "papel": "img",
     "ocorrencias": 4
    },
    {

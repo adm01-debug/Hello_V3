@@ -3835,26 +3835,47 @@
    "arquivo": "src/pages/Renewals.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAccounts",
+    "useAuth",
+    "useAuthActions",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
     "useCallback",
     "useEffect",
     "useMemo",
     "usePageTitle",
+    "useRef",
     "useRenewals",
     "useState"
    ],
    "hooks_locais": [
+    "useAccounts",
+    "useAuth",
+    "useAuthActions",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
     "usePageTitle",
     "useRenewals"
    ],
    "tabelas": [
-    "renewals"
+    "accounts",
+    "renewals",
+    "user_profiles",
+    "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "compute-account-health",
+    "detect-churn-risk"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,

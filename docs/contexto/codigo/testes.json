@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 546,
+ "total": 548,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 455
+  "unit": 457
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 448
+   "arquivos": 450
   },
   {
    "padrao": "tests/",
@@ -512,6 +512,16 @@
     "src/hooks/useRecordings.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/renewals/__tests__/RenewalDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 153,
+   "testa": [
+    "src/components/renewals/RenewalDialog.tsx",
+    "src/hooks/useRenewals.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx",
@@ -3436,6 +3446,18 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/Renewals.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/hooks/useAccounts.ts",
+    "src/hooks/useAuth.ts",
+    "src/hooks/useRenewals.ts",
+    "src/pages/Renewals.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/__tests__/SecurityDashboard.test.tsx",
    "tipo": "unit",
    "linhas": 55,
@@ -4478,6 +4500,7 @@
   "src/components/notification-center/useNotificationCenter.ts": 1,
   "src/components/queues/QueueSkillRequirements.tsx": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
+  "src/components/renewals/RenewalDialog.tsx": 1,
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
   "src/components/supervisor/panel/types.ts": 1,
   "src/components/ui/button.tsx": 1,
@@ -4498,7 +4521,7 @@
   "src/hooks/use-mobile.tsx": 1,
   "src/hooks/use-toast.ts": 1,
   "src/hooks/useAccountJourney.ts": 2,
-  "src/hooks/useAccounts.ts": 3,
+  "src/hooks/useAccounts.ts": 4,
   "src/hooks/useAchievementNotifications.ts": 1,
   "src/hooks/useActiveCallsRealtime.ts": 1,
   "src/hooks/useAdherence.ts": 1,
@@ -4514,7 +4537,7 @@
   "src/hooks/useAtalhosChamada.ts": 1,
   "src/hooks/useAudioOutputDevices.ts": 1,
   "src/hooks/useAuditLog.ts": 1,
-  "src/hooks/useAuth.ts": 2,
+  "src/hooks/useAuth.ts": 3,
   "src/hooks/useAvatar.ts": 1,
   "src/hooks/useBattleCardDetection.ts": 2,
   "src/hooks/useBestTimeToContact.ts": 1,
@@ -4614,7 +4637,7 @@
   "src/hooks/useReauth.ts": 2,
   "src/hooks/useRecordings.ts": 2,
   "src/hooks/useRedactionLog.ts": 2,
-  "src/hooks/useRenewals.ts": 1,
+  "src/hooks/useRenewals.ts": 3,
   "src/hooks/useRingGroups.ts": 1,
   "src/hooks/useRingtoneSettings.ts": 1,
   "src/hooks/useRoutingRules.ts": 1,
@@ -4761,6 +4784,7 @@
   "src/pages/QueueMetricsDashboard.tsx": 1,
   "src/pages/RateLimitDashboard.tsx": 1,
   "src/pages/Recordings.tsx": 1,
+  "src/pages/Renewals.tsx": 1,
   "src/pages/SLAPolicies.tsx": 1,
   "src/pages/SecurityDashboard.tsx": 1,
   "src/pages/SecurityMonitoring.tsx": 1,
@@ -4881,7 +4905,6 @@
    "src/pages/QRProvisioning.tsx",
    "src/pages/QueueMetricsAlertSettings.tsx",
    "src/pages/Register.tsx",
-   "src/pages/Renewals.tsx",
    "src/pages/Reports.tsx",
    "src/pages/ResetPassword.tsx",
    "src/pages/RingGroups.tsx",

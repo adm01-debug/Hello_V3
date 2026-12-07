@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 463,
+ "total": 464,
  "orfaos": 13,
  "nomes_duplicados": {
   "KpiCards": [
@@ -3638,6 +3638,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/renewals/RenewalDialog.tsx",
+   "exports": [
+    "RenewalDialog",
+    "RenewalDialogProps",
+    "RenewalPayload"
+   ],
+   "export_default": "RenewalDialog",
+   "linhas": 332,
+   "dominio": "components/renewals",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/ringgroups/RingGroupCard.tsx",
    "exports": [
     "RingGroupCard",
@@ -4296,7 +4312,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 256,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -4456,7 +4472,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -4599,7 +4615,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "orfao": false
   },
   {
@@ -4632,7 +4648,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 78,
+   "usado_por": 79,
    "orfao": false
   },
   {
@@ -4816,7 +4832,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 77,
+   "usado_por": 78,
    "orfao": false
   },
   {
@@ -5027,7 +5043,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -6909,9 +6925,11 @@
     "Renewals"
    ],
    "export_default": "Renewals",
-   "linhas": 82,
+   "linhas": 157,
    "dominio": "pages",
    "hooks_locais": [
+    "useAccounts",
+    "useAuth",
     "usePageTitle",
     "useRenewals"
    ],

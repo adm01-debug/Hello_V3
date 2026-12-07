@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e98c8aa83d` · branch `main` · 2026-12-07 09:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2932818de0` · branch `main` · 2026-12-07 10:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -931,7 +931,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `on-hold` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useCallTransfer.ts`<br>`src/hooks/useMultiChannelCall.ts` |
 | `status` | `on_hold` | compara | `src/hooks/useQueueMetrics.ts` |
 | `status` | `online` | compara | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/pages/NetworkDiagnostics.tsx` |
-| `status` | `open` | compara, escreve, filtra | `src/components/executive/CustomerSuccessCard.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/hooks/useRenewals.ts`<br>`src/pages/Deals.tsx`<br>`src/pages/Inbox.tsx`<br>… +7 |
+| `status` | `open` | compara, escreve, filtra | `src/components/executive/CustomerSuccessCard.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/components/renewals/RenewalDialog.tsx`<br>`src/hooks/useRenewals.ts`<br>`src/pages/Deals.tsx`<br>… +8 |
 | `status` | `operational` | compara, escreve | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`src/pages/admin/SloDashboard.tsx` |
 | `status` | `optimal` | compara | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `status` | `outage` | compara | `src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
@@ -1557,6 +1557,10 @@ _nenhum item encontrado_
 | `calls_target` | type=number, min=1, max=500 | `src/components/ranking/GoalsConfigDialog.tsx` |
 | `satisfaction_target` | type=number, min=1, max=10, step=0.1 | `src/components/ranking/GoalsConfigDialog.tsx` |
 | `performance_target` | type=number, min=1, max=10, step=0.1 | `src/components/ranking/GoalsConfigDialog.tsx` |
+| `renewal-current` | type=number, min=0, step=0.01 | `src/components/renewals/RenewalDialog.tsx` |
+| `renewal-proposed` | type=number, min=0, step=0.01 | `src/components/renewals/RenewalDialog.tsx` |
+| `renewal-probability` | type=number, min=0, max=100 | `src/components/renewals/RenewalDialog.tsx` |
+| `renewal-due` | type=date | `src/components/renewals/RenewalDialog.tsx` |
 | `ring-group-name` | max | `src/components/ringgroups/RingGroupFormDialog.tsx` |
 | `ring-group-extension` | max | `src/components/ringgroups/RingGroupFormDialog.tsx` |
 | `ring-group-description` | max | `src/components/ringgroups/RingGroupFormDialog.tsx` |
@@ -2729,6 +2733,7 @@ _nenhum item encontrado_
 | `admin` | `src/pages/Permissions.tsx` |
 | `permissionId` | `src/pages/Permissions.tsx` |
 | `role` | `src/pages/Permissions.tsx` |
+| `supervisor` | `src/pages/Renewals.tsx` |
 | `supervisor` | `src/pages/RingGroups.tsx` |
 | `admin` | `src/pages/SecurityMonitoring.tsx` |
 | `admin` | `src/pages/SecurityReport.tsx` |
@@ -2748,7 +2753,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3842 testes em 465 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3854 testes em 467 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2943,6 +2948,7 @@ _nenhum item encontrado_
 | `src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts` | 7 | useLiveTranscription · estado inicial é seguro · define erro quando getUserMedia falha · startRecording ativa gravação e stopRecording faz cleanup … |
 | `src/components/contacts/__tests__/ContactCard.test.tsx` | 7 | ContactCard - menu  · expõe o acionador  · o botão de e-mail aponta para mailto e não seleciona o cartão · clicar no cartão continua selecionando o contato … |
 | `src/components/queues/__tests__/QueueSkillRequirements.test.tsx` | 7 | QueueSkillRequirements · mostra o nome da habilidade e o vazio quando nao ha requisito · lista requisito com proficiencia e peso e remove pelo botao · nao deixa adicionar sem escolher habilidade … |
+| `src/components/renewals/__tests__/RenewalDialog.test.tsx` | 7 | RenewalDialog · edita a partir da renovacao e envia o payload normalizado · status terminal preenche closed_at, porque o campo existia e nada o gravava · reabrir uma renovacao ja fechada limpa closed_at … |
 | `src/hooks/__tests__/use-toast.coverage.test.tsx` | 7 | use-toast (coverage) · adds a toast and exposes state via useToast · dismisses a toast and removes it after delay · updates a toast in place … |
 | `src/hooks/__tests__/useActiveCallsRealtime.coverage.test.tsx` | 7 | useActiveCallsRealtime (coverage) · loads active calls and holds, computes derived data · filters by selected agent and hold status · starts a tick interval when there are active calls … |
 | `src/hooks/__tests__/useAlertHistory.coverage.test.tsx` | 7 | useAlertHistory · loads with empty stats when there are no alerts · computes severity counts, read rate, types and daily stats · applies search, severity and type filters … |
@@ -3051,8 +3057,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useQualityAlerts.coverage.test.tsx` | 5 | useQualityAlerts · does not alert when there are no metrics · does not alert when quality is good · alerts when quality_label is poor … |
 | `src/hooks/__tests__/useRateLimitData.coverage.test.tsx` | 5 | useRateLimitData · loads data and exposes derived state · filters logs by search term · runs refresh, resolveAlert, unblockIP and cleanOldLogs … |
 | `src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx` | 5 | useTrunkFailoverMonitor · subscribes to channel and cleans up on unmount · fires a warning toast when failover_count increases · does not fire when failover_count did not increase … |
-| `src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx` | 5 | useTrunkUsageReporter · records usage when trunk context present · no-op when no trunk_id · no-op when start given null … |
-| … +165 linhas — lista completa em `context.json` | | |
+| … +167 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

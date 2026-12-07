@@ -692,13 +692,15 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/renewals/RenewalDialog.tsx",
     "src/components/success/NewSuccessPlanDialog.tsx",
     "src/pages/Accounts.tsx",
+    "src/pages/Renewals.tsx",
     "src/pages/SuccessPlans.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useAchievementNotifications.ts",
@@ -1093,7 +1095,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/dialer/phone/SyncHistoryPanel.tsx",
     "src/contexts/AuthContext.tsx",
@@ -1103,13 +1105,14 @@
     "src/pages/CallPark.tsx",
     "src/pages/CallQueues.tsx",
     "src/pages/NotificationCenter.tsx",
+    "src/pages/Renewals.tsx",
     "src/pages/RingGroups.tsx",
     "src/pages/SecurityMonitoring.tsx",
     "src/pages/SecurityReport.tsx",
     "src/pages/SuccessPlans.tsx",
     "src/routes/protectedRoutes.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useAvatar.ts",
@@ -3769,7 +3772,7 @@
    "hooks_exportados": [
     "useRenewals"
    ],
-   "linhas": 87,
+   "linhas": 89,
    "dominio": "hooks",
    "tabelas": [
     "renewals"
@@ -3783,11 +3786,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/renewals/RenewalDialog.tsx",
     "src/pages/Renewals.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useRingGroups.ts",
