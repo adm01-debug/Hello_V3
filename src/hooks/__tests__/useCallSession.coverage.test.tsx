@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
-const { insertMock, insertSelectSingleMock, updateEqMock, updatePatchMock, upsertMock, invokeMock } = vi.hoisted(() => ({
+const { insertMock, insertSelectSingleMock, insertSessionsMock, updateEqMock, updatePatchMock, upsertMock, invokeMock } = vi.hoisted(() => ({
   insertMock: vi.fn(),
   insertSelectSingleMock: vi.fn(),
+  insertSessionsMock: vi.fn(),
   updateEqMock: vi.fn(),
   updatePatchMock: vi.fn(),
   upsertMock: vi.fn(),
@@ -20,7 +21,10 @@ vi.mock('@/integrations/supabase/client', () => ({
     from: vi.fn((table: string) => {
       if (table === 'call_sessions') {
         return {
-          insert: vi.fn(() => ({ select: vi.fn(() => ({ single: insertSelectSingleMock })) })),
+          insert: vi.fn((row: unknown) => {
+            insertSessionsMock(row);
+            return { select: vi.fn(() => ({ single: insertSelectSingleMock })) };
+          }),
           update: vi.fn((patch: unknown) => {
             updatePatchMock(patch);
             return { eq: updateEqMock };
@@ -41,6 +45,7 @@ import { useCallSession } from '@/hooks/useCallSession';
 
 beforeEach(() => {
   vi.useFakeTimers();
+  insertSessionsMock.mockClear();
   insertSelectSingleMock.mockResolvedValue({
     data: { id: 'sess1', caller_name: 'John', caller_phone: '123', agent_name: 'Agent', started_at: '2024-01-01T10:00:00Z' },
     error: null,
@@ -183,6 +188,20 @@ describe('useCallSession', () => {
     await act(async () => { await result.current.endSession(42); });
     expect(updatePatchMock).toHaveBeenCalledWith(
       expect.objectContaining({ status: 'completed', duration_seconds: 42 }),
+    );
+  });
+
+  it('grava a direcao real da chamada ao abrir a sessao (etapa 121)', async () => {
+    const { result } = renderHook(() => useCallSession());
+
+    await act(async () => { await result.current.startSession('Maria', '5511999999999', 'Agente', 'outbound'); });
+    expect(insertSessionsMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ direction: 'outbound', status: 'active' }),
+    );
+
+    await act(async () => { await result.current.startSession('Joao', '5511888888888'); });
+    expect(insertSessionsMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ direction: 'inbound', status: 'active' }),
     );
   });
 });

@@ -252,6 +252,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
               call.contactName ?? 'Cliente',
               call.phoneNumber ?? '',
               profile?.full_name ?? undefined,
+              call.direction,
             );
             if (session) {
               setActiveCalls(p => p.map(c => c.id === targetId ? { ...c, dbSessionId: session.id, agentName: profile?.full_name ?? undefined } : c));

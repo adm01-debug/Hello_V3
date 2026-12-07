@@ -43,11 +43,20 @@ export function useCallSession() {
   const allTranscriptsRef = useRef<TranscriptEntry[]>([]);
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const startSession = useCallback(async (callerName: string, callerPhone: string, agentName?: string) => {
+  const startSession = useCallback(async (
+    callerName: string,
+    callerPhone: string,
+    agentName?: string,
+    direction: 'inbound' | 'outbound' = 'inbound',
+  ) => {
     try {
       const { data, error } = await supabase
         .from('call_sessions')
-        .insert({ caller_name: callerName, caller_phone: callerPhone, agent_name: agentName, status: 'active' })
+        // Etapa 121: sem `direction` o default da coluna ('inbound') carimbava toda
+        // chamada. O limite de tentativas do dia conta outbound em call_sessions
+        // (useDNCCompliance), entao discagem ativa nunca somava e a regra
+        // `max_attempts_per_day` nunca barrava ninguem.
+        .insert({ caller_name: callerName, caller_phone: callerPhone, agent_name: agentName, status: 'active', direction })
         .select().single();
       if (error) throw error;
 
