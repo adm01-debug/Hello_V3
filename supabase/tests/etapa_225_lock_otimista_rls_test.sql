@@ -25,15 +25,28 @@
 -- sessao), entao a conferencia tambem tem de sair por dblink para enxergar o commit.
 -- Montado das mesmas variaveis que a funcao de trigger usa (porta, banco, usuario e
 -- senha da sessao), para nao depender de parametro do psql nem fixar credencial aqui.
--- A senha vem da GUC `etapa224.senha`, injetada pelo runner (run-rls-tests.sh) a
--- partir do DATABASE_URL em todos os arquivos: no CI o banco e a imagem
--- `postgres:N`, cujo pg_hba padrao exige senha em loopback. Na imagem Supabase o
--- loopback e `trust`, e a senha simplesmente nao e usada — o mesmo DSN serve nos dois.
+-- A sonda nao pode depender de GUC de credencial: o mesmo arquivo roda em tres
+-- harnesses, e so o descartavel (run-rls-tests.sh) injeta `etapa224.noporta` e
+-- `etapa224.senha`. Em producao (migrations.yml) nada disso e definido e o DSN
+-- sai sem senha, recusado por qualquer pg_hba que autentique em loopback. Tambem
+-- nao basta ler `:'conninfo'` aqui: o trigger que grava a auditoria roda em outro
+-- contexto e nao ve a variavel do psql. Por isso o conninfo (que ja autenticou a
+-- sessao) vira GUC uma unica vez, e a funcao de trigger le dele.
+\set ON_ERROR_STOP on
+SELECT set_config('olc_auditoria_fallback.conninfo', :'conninfo', false);
+
 SELECT set_config('etapa225.dsn', format(
          'host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
-         COALESCE(current_setting('port', true), '5432'),
+         COALESCE(NULLIF(current_setting('etapa224.noporta', true), ''),
+                  current_setting('port', true), '5432'),
          current_database(), current_user,
-         COALESCE(current_setting('etapa224.senha', true), '')), false);
+         COALESCE(NULLIF(current_setting('etapa224.senha', true), ''),
+                  NULLIF(current_setting('olc_auditoria_fallback.senha', true), ''),
+                  substring(current_setting('olc_auditoria_fallback.conninfo', true)
+                            from '://[^:]+:([^@]*)@'),
+                  substring(current_setting('olc_auditoria_fallback.conninfo', true)
+                            from '(?:^|\s)password=([^\s]+)'),
+                  '')), false);
 
 BEGIN;
 
@@ -47,6 +60,11 @@ DECLARE
   v_tabela  text;
   v_faltou  text[];
   v_dsn     text := current_setting('etapa225.dsn', true);
+  v_dsn_alt text := format('host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
+                           current_setting('port', true), current_database(), current_user,
+                           COALESCE(NULLIF(current_setting('etapa224.senha', true), ''),
+                                    NULLIF(current_setting('olc_auditoria_fallback.senha', true), ''),
+                                    ''));
   v_qtd     bigint;
 BEGIN
   -- (0) Toda tabela que TEM a coluna version tem de ter o trigger. Nao e uma lista
@@ -93,10 +111,17 @@ BEGIN
   -- (2) update com version VELHA e recusado e a recusa deixa registro
   --     Leitura por dblink: o registro e commitado por outra sessao (ver cabecalho).
   --     Um canal quebrado nao pode virar "zero conflitos" silencioso: prova antes.
+  --     Duas tentativas: a porta externa informada pelo runner e, se ela nao for
+  --     alcancavel de dentro do servidor, a porta interna de escuta.
   BEGIN
     PERFORM r FROM dblink(v_dsn, 'SELECT 1') AS t(r integer);
   EXCEPTION WHEN OTHERS THEN
-    RAISE EXCEPTION 'ETAPA_225: canal de leitura por dblink nao respondeu (%); a auditoria nao pode ser verificada', SQLERRM;
+    BEGIN
+      PERFORM r FROM dblink(v_dsn_alt, 'SELECT 1') AS t(r integer);
+      v_dsn := v_dsn_alt;
+    EXCEPTION WHEN OTHERS THEN
+      RAISE EXCEPTION 'ETAPA_225: canal de leitura por dblink nao respondeu (%); a auditoria nao pode ser verificada', SQLERRM;
+    END;
   END;
   SELECT r::integer INTO v_antes
     FROM dblink(v_dsn, format(

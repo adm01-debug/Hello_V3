@@ -85,7 +85,7 @@ BEGIN
       v_sql := format(
         'INSERT INTO public.optimistic_lock_conflicts '
         '(table_name, record_id, user_id, client_version, current_version) '
-        'VALUES (%L, %L, %L, %s, %s)',
+        'VALUES (%L, %L, %L, %L, %L)',
         v_table, v_record, v_user, NEW.version, OLD.version
       );
 
@@ -108,22 +108,37 @@ BEGIN
         -- 2o canal: o proprio banco desta sessao. Usado quando o DSN dedicado nao esta
         -- configurado ou nao alcanca o servidor (CI, banco descartavel, projeto novo).
         IF v_conn IS NULL THEN
-          -- Servidor desta sessao: a porta exposta pode ser diferente da interna,
-          -- entao vale a porta que esta sessao de fato usa.
-          -- A credencial vem da GUC `etapa224.senha`, que o runner de testes
-          -- (scripts/ci/run-rls-tests.sh) injeta do DATABASE_URL para todos os
-          -- arquivos. Sem ela o pg_hba padrao do Postgres (imagem `postgres:N`
-          -- usada no CI) recusa loopback com "password or GSSAPI delegated
-          -- credentials required"; com ela, funciona tanto ali quanto na
-          -- imagem Supabase (trust, a senha simplesmente nao e usada).
-          v_senha := current_setting('etapa224.senha', true);
+          -- Servidor desta sessao. `current_setting('port')` e a porta INTERNA do
+          -- servidor e nao serve de destino: no harness de CI o Postgres escuta
+          -- 5432 dentro do container e e publicado em outra porta (55501 aqui,
+          -- 5432 no CI), entao o loopback tem de usar a porta EXTERNA, que so o
+          -- runner conhece e injeta em `etapa224.noporta`.
+          -- A credencial vem das fontes que cada harness oferece, em ordem:
+          -- `etapa224.senha` (run-rls-tests.sh), `olc_auditoria_fallback.senha`
+          -- (apply-migrations.sh) e, por fim, a extraida do conninfo que o
+          -- migrations.yml carimba em `olc_auditoria_fallback.conninfo`. Sem elas
+          -- o pg_hba padrao do Postgres recusa loopback com "password or GSSAPI
+          -- delegated credentials required"; na imagem Supabase o loopback e
+          -- `trust` e a senha nao e usada.
+          v_senha := COALESCE(
+            NULLIF(current_setting('etapa224.senha', true), ''),
+            NULLIF(current_setting('olc_auditoria_fallback.senha', true), ''),
+            substring(current_setting('olc_auditoria_fallback.conninfo', true)
+                      from '://[^:]+:([^@]*)@'),
+            substring(current_setting('olc_auditoria_fallback.conninfo', true)
+                      from '(?:^|\s)password=([^\s]+)'));
           FOREACH v_dsn_local IN ARRAY ARRAY[
             format('host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
-              COALESCE(current_setting('port', true), '5432'),
+              COALESCE(NULLIF(current_setting('etapa224.noporta', true), ''),
+                       current_setting('port', true), '5432'),
+              current_database(), current_user, COALESCE(v_senha, '')),
+            format('host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
+              current_setting('port', true),
               current_database(), current_user, COALESCE(v_senha, '')),
             format('host=%s port=%s dbname=%s user=%s password=%s',
               COALESCE(inet_server_addr()::text, 'localhost'),
-              COALESCE(current_setting('port', true), '5432'),
+              COALESCE(NULLIF(current_setting('etapa224.noporta', true), ''),
+                       current_setting('port', true), '5432'),
               current_database(), current_user, COALESCE(v_senha, ''))
           ] LOOP
             BEGIN
@@ -131,8 +146,10 @@ BEGIN
               v_conn := 'local';
               EXIT;
             EXCEPTION WHEN OTHERS THEN
-              -- dsn_local recusado: tenta o proximo da lista. Nada a fazer aqui;
-              -- o canal so e considerado funcionante se o dblink_exec acima passar.
+              -- dsn_local recusado: tenta o proximo da lista. O motivo vai para o log do
+              -- servidor porque o trigger nao pode abortar a escrita do cliente por causa
+              -- da auditoria; sem ele, um fallback quebrado parece "conflito sem registro".
+              RAISE WARNING 'olc_auditoria_fallback: % falhou (%): %', v_dsn_local, SQLSTATE, SQLERRM;
               NULL;
             END;
           END LOOP;

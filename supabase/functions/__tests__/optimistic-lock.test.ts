@@ -75,8 +75,11 @@ Deno.test('optimistic-lock: conflito e auditado em optimistic_lock_conflicts', a
 Deno.test('optimistic-lock: falha na auditoria nao bloqueia o fluxo principal', async () => {
   const { sql } = await carregarDefinicaoDoTrigger();
 
-  // `NULL;` pode vir precedido de comentario explicando por que a falha e engolida.
-  const blocosTolerantes = sql.match(/EXCEPTION WHEN OTHERS THEN\s+(?:--[^\n]*\n\s*)*NULL;/g) ?? [];
+  // A tolerancia pode aparecer como `NULL;` (engole calado) ou como `RAISE WARNING`
+  // seguido de `NULL;` (registra o motivo no log e segue). Nos dois casos pode vir
+  // precedida de comentario explicando por que a falha nao aborta o cliente.
+  const blocosTolerantes =
+    sql.match(/EXCEPTION WHEN OTHERS THEN\s+(?:(?:--[^\n]*\n|[^\n]*RAISE WARNING[^\n]*\n)\s*)*NULL;/g) ?? [];
   assert(
     blocosTolerantes.length >= 2,
     `esperava tolerancia a falha na auditoria (dblink + fallback local); achei ${blocosTolerantes.length} bloco(s)`,
