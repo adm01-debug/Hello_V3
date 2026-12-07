@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { UnifiedSoftphone } from '@/components/calls/UnifiedSoftphone';
 import { NetworkStatusBadge } from '@/components/calls/NetworkStatusBadge';
 import { SipConnectionStatus } from '@/components/calls/SipConnectionStatus';
-import { useSipCall } from '@/hooks/useSipCall';
+import { useSipContext } from '@/contexts/SipContext';
 import { toast } from 'sonner';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
@@ -20,7 +20,7 @@ const LiveTranslationPanel = lazy(() =>
 
 const Calls = () => {
   usePageTitle('Chamadas');
-  const sip = useSipCall();
+  const sip = useSipContext();
   const navigate = useNavigate();
 
   const [callStats] = useState({

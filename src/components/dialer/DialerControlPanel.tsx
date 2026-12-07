@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { PhoneCall } from 'lucide-react';
  import { AddContactsDialog } from './AddContactsDialog';
  import { DialerQueueItem } from '@/hooks/usePredictiveDialer';
- import { useSipCall } from '@/hooks/useSipCall';
+ import { useSipContext } from '@/contexts/SipContext';
 
 interface DialerControlPanelProps {
   currentCall: DialerQueueItem | null;
@@ -32,7 +32,7 @@ const formatTimer = (seconds: number) => {
     onStartCampaign, onPauseCampaign, onCompleteCall,
   }: DialerControlPanelProps) {
     const [notes, setNotes] = useState('');
-    const { toggleMute, toggleHold } = useSipCall();
+    const { toggleMute, toggleHold } = useSipContext();
     const [isMuted, setIsMuted] = useState(false);
     const [isOnHold, setIsOnHold] = useState(false);
   

@@ -9,7 +9,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { type CallChannel } from '@/hooks/useMultiChannelCall';
 import { useCallContext } from '@/contexts/CallContext';
 import { useCallHistory } from '@/hooks/useCallHistory';
-import { useSipCall } from '@/hooks/useSipCall';
+import { useSipContext } from '@/contexts/SipContext';
 import { useDialerFavorites } from '@/hooks/useDialerFavorites';
 import { useDNCCompliance } from '@/hooks/useDNCCompliance';
 import { PhoneFrame } from '@/components/dialer/phone/PhoneFrame';
@@ -49,7 +49,7 @@ const PhoneDialer = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const call = useCallContext();
   const { sessions, isLoading, error: historyError } = useCallHistory();
-  const sip = useSipCall();
+  const sip = useSipContext();
   const { preDialCheck } = useDNCCompliance();
   const { favorites: savedFavorites, isFavorite, toggleFavorite, moveFavorite, setFavoriteTag } =
     useDialerFavorites();

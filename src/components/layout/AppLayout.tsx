@@ -1,5 +1,5 @@
  import { useTelemetry } from '@/hooks/telemetry/useTelemetry';
-import { ReactNode } from 'react';
+import { lazy, ReactNode, Suspense } from 'react';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from './AppSidebar';
 import { ActiveCallBar } from '@/components/calls/ActiveCallBar';
@@ -19,6 +19,12 @@ import { CommandPalette } from './CommandPalette';
  import { MobileBottomNav } from './MobileBottomNav';
  import { OnboardingWizard } from './OnboardingWizard';
 import { useAuthContext } from '@/contexts/AuthContext';
+// O motor SIP (JsSIP + hooks de qualidade) saiu do bundle inicial: sobe num chunk
+// proprio uma vez, no layout protegido. Sem isso o guard de bundle budget reprova —
+// o index.js ja opera no limite e o motor cresce com cada hook de VoIP.
+const SipProvider = lazy(() =>
+  import('@/contexts/SipContext').then((m) => ({ default: m.SipProvider })),
+);
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -31,6 +37,8 @@ interface AppLayoutProps {
    // mostrar o sino a quem nao le a tabela so gera "Nenhum alerta" falso.
    const canSeeContactAlerts = profile?.role === 'admin' || profile?.role === 'supervisor';
   return (
+    <Suspense fallback={null}>
+    <SipProvider>
      <SidebarProvider defaultOpen={true}>
        {/* Global Utilities */}
        <CommandPalette />
@@ -105,5 +113,7 @@ interface AppLayoutProps {
       {/* Mobile bottom navigation */}
       <MobileBottomNav />
     </SidebarProvider>
+    </SipProvider>
+    </Suspense>
   );
 }
