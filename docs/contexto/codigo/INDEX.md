@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b9212bd1a012e738caed8b6ad243dccd11a8fe3c` (2026-12-07T12:27:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8747551a1cb423c6453fb6c1b690d4dc8e87683c` (2026-12-07T12:43:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1427), SQL (412), Markdown (138), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1428), SQL (412), Markdown (138), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2061 |
-| arquivos_codigo | 1468 |
-| linhas_codigo | 196504 |
+| arquivos_total | 2062 |
+| arquivos_codigo | 1469 |
+| linhas_codigo | 196723 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 174 |
 | migrations | 338 |
 | cron_jobs | 21 |
-| testes | 556 |
+| testes | 557 |
 | workflows | 7 |
 | scripts | 43 |
 | docs_md | 138 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (328), src/pages (129), src/contexts (5)
 - hooks: src/hooks (186), src/components (12), src/contexts (5)
 - servicos_logica: src/lib (86), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (458), tests/ (16), co-localizado (*.test) (5)
+- testes: co-localizado (__tests__) (459), tests/ (16), co-localizado (*.test) (5)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/diagnostico (12), scripts/ci (11), scripts/inventario (7)
@@ -385,14 +385,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11493 nós · 29801 arestas · 1008 comunidades · grafo do commit `b9212bd1`
-- comunidades maiores: react (334), lucide-react (311), vitest (273), button.tsx (224), 5. Em uso por rota (214), UnifiedSoftphone.tsx (193), protectedRoutes.tsx (174), usePageTitle (160), @tanstack/react-query (148), cn (122), buildCorsHeaders (120), utils.ts (112)
+- 11502 nós · 29834 arestas · 1025 comunidades · grafo do commit `8747551a`
+- comunidades maiores: lucide-react (321), vitest (301), client.ts (247), react (241), utils.ts (220), 5. Em uso por rota (215), usePageTitle (148), cn (127), useSipCall (125), buildCorsHeaders (122), WebhookSecretsCard.tsx (115), Onda 6 — Performance (236–258, 23 etapas) (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (178)
-- src/integrations/supabase/types.ts (18)
+- src/integrations/supabase/types.ts (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/banco.md (15)
 - docs/edge-functions/README.md (15)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `8747551` feat(escala): botao e dialog para solicitar folga (#682)
 - 2026-12-07 `b9212bd` feat(onboarding): progresso do setup persiste por usuario (#681)
 - 2026-12-07 `cef7975` feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)
 - 2026-12-07 `07837c8` feat(gamificacao): progresso de metas usa as chamadas e notas reais do agente (#678)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `7a043e4` feat(agent assist): registrar objecao contornada ou perdida (#668)
 - 2026-12-07 `6d54ca3` feat(escala): editar turno existente na grade semanal (#667)
 - 2026-12-07 `5165c59` feat(softphone): permitir agente ficar Offline pela tela (#669)
-- 2026-12-07 `d149413` feat(callbacks): editar e reagendar retorno agendado (#666)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

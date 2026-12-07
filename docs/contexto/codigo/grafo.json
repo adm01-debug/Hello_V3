@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 984,
- "arestas": 3970,
+ "arestas": 3972,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 78
+   "importado_por": 79
   },
   {
    "arquivo": "supabase/functions/_shared/validator.ts",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 28
+   "importado_por": 29
   },
   {
    "arquivo": "src/hooks/useMultiChannelCall.ts",

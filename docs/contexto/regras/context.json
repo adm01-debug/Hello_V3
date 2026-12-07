@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b9212bd1a012e738caed8b6ad243dccd11a8fe3c",
+  "sha": "8747551a1cb423c6453fb6c1b690d4dc8e87683c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 16:03 UTC",
-  "files_total": 2108,
-  "code_files": 1881,
-  "code_lines": 230665
+  "generated_at": "2026-12-07 16:16 UTC",
+  "files_total": 2109,
+  "code_files": 1882,
+  "code_lines": 230884
  },
  "version": "1.3.2",
- "facts_hash": "2f6576153a7bf37d",
+ "facts_hash": "56f82a13e683da39",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,7 +184,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 739,
+   ".tsx": 740,
    ".ts": 688,
    ".sql": 412,
    ".mjs": 35,
@@ -31467,7 +31467,7 @@
      "compute-adherence"
     ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 25
    },
    {
     "path": "",
@@ -36095,7 +36095,7 @@
   {
    "module": "src/hooks",
    "files": 395,
-   "lines": 51687,
+   "lines": 51741,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36591,8 +36591,8 @@
   },
   {
    "module": "src/pages",
-   "files": 167,
-   "lines": 25999,
+   "files": 168,
+   "lines": 26164,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -42852,6 +42852,11 @@
     "file": "src/hooks/useSipCall.ts",
     "name": "SipStatus",
     "values": "disconnected | connecting | registered | calling | ringing | active | error"
+   },
+   {
+    "file": "src/hooks/useTimeOff.ts",
+    "name": "TIME_OFF_TYPES",
+    "values": "{ value: 'vacation', label: 'Férias' }, { value: 'day_off', label: 'Folga' }, { value: 'sick_leave', label: 'Atestado médico' }, { value: 'personal', label: 'Pessoal' },"
    },
    {
     "file": "src/hooks/useVoipAnomalies.ts",
@@ -59915,6 +59920,12 @@
     "body": "const score = { total: 0, mfa: 0, sessions: 0, ipRestriction: 0, recentActivity: 0 }; if (mfaSettings?.mfa_enabled) score.mfa = 40; const activeSessions = sessions.length; score.sessions = activeSessions === 1 ? 20 : activeSessions <= 3 ? 15 : activeSessions <= 5 ? 10 : 5; if (ipEnabled) score.ipRestriction = 25; const unresolvedAlerts = alerts.filter(a => !a.is_resolved).length; score.recentActivity = unresolvedAlerts === 0 ? 15 : unresolvedAlerts <= 2 ? 10 : 5; score.total = score.mfa + score. …"
    },
    {
+    "file": "src/hooks/useTimeOff.ts",
+    "name": "validateTimeOffRequest",
+    "params": "req: { agent_name: string; start_date: string; end_date: string }",
+    "body": "if (!req.agent_name.trim()) return 'Informe o agente'; if (!req.start_date || !req.end_date) return 'Informe o período'; if (req.end_date < req.start_date) return 'A data final não pode ser anterior à inicial'; return null;"
+   },
+   {
     "file": "src/hooks/useVoipQualityMonitor.ts",
     "name": "calculateMos",
     "params": "rttMs: number, jitterMs: number, lossPct: number",
@@ -67927,6 +67938,42 @@
     "name": "review error shows error toast"
    },
    {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "validateTimeOffRequest"
+   },
+   {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "aceita periodo valido"
+   },
+   {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "recusa agente vazio ou so espacos"
+   },
+   {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "recusa data faltando"
+   },
+   {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "recusa fim anterior ao inicio"
+   },
+   {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "aceita um unico dia"
+   },
+   {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "timeOffTypeLabel"
+   },
+   {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "traduz os tipos conhecidos"
+   },
+   {
+    "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    "name": "devolve o valor cru quando desconhecido"
+   },
+   {
     "file": "src/hooks/__tests__/useTrackers.coverage.test.tsx",
     "name": "useTrackers"
    },
@@ -74633,6 +74680,26 @@
    {
     "file": "src/pages/__tests__/SLAPolicies.enforce.test.tsx",
     "name": "bloqueia o botao enquanto a verificacao roda"
+   },
+   {
+    "file": "src/pages/__tests__/Scheduling.folga.test.tsx",
+    "name": "Scheduling - solicitar folga"
+   },
+   {
+    "file": "src/pages/__tests__/Scheduling.folga.test.tsx",
+    "name": "abre o formulario pelo botao"
+   },
+   {
+    "file": "src/pages/__tests__/Scheduling.folga.test.tsx",
+    "name": "nao envia sem agente"
+   },
+   {
+    "file": "src/pages/__tests__/Scheduling.folga.test.tsx",
+    "name": "envia periodo e motivo para o hook"
+   },
+   {
+    "file": "src/pages/__tests__/Scheduling.folga.test.tsx",
+    "name": "motivo vazio vira null"
    },
    {
     "file": "src/pages/__tests__/SecurityDashboard.test.tsx",
@@ -109956,9 +110023,12 @@
   },
   "src/hooks/useTimeOff.ts": {
    "path": "src/hooks/useTimeOff.ts",
-   "lines": 66,
+   "lines": 84,
    "exports": [
     "interface TimeOffRequest",
+    "const TIME_OFF_TYPES",
+    "function timeOffTypeLabel",
+    "function validateTimeOffRequest",
     "function useTimeOff"
    ],
    "tables": [
@@ -109984,6 +110054,12 @@
     "Erro ao revisar",
     "Erro ao solicitar folga"
    ],
+   "enums": [
+    {
+     "name": "TIME_OFF_TYPES",
+     "values": "{ value: 'vacation', label: 'Férias' }, { value: 'day_off', label: 'Folga' }, { value: 'sick_leave', label: 'Atestado médico' }, { value: 'personal', label: 'Pessoal' },"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -109993,6 +110069,13 @@
    ],
    "hooks": [
     "useTimeOff"
+   ],
+   "calc_fns": [
+    {
+     "name": "validateTimeOffRequest",
+     "params": "req: { agent_name: string; start_date: string; end_date: string }",
+     "body": "if (!req.agent_name.trim()) return 'Informe o agente'; if (!req.start_date || !req.end_date) return 'Informe o período'; if (req.end_date < req.start_date) return 'A data final não pode ser anterior à inicial'; return null;"
+    }
    ]
   },
   "src/hooks/useTrackers.ts": {
@@ -113944,7 +114027,7 @@
   },
   "src/hooks/__tests__/useTimeOff.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
-   "lines": 97,
+   "lines": 133,
    "is_test": true,
    "tests": [
     "useTimeOff",
@@ -113953,7 +114036,16 @@
     "create success shows toast",
     "create error shows error toast",
     "review success shows toast",
-    "review error shows error toast"
+    "review error shows error toast",
+    "validateTimeOffRequest",
+    "aceita periodo valido",
+    "recusa agente vazio ou so espacos",
+    "recusa data faltando",
+    "recusa fim anterior ao inicio",
+    "aceita um unico dia",
+    "timeOffTypeLabel",
+    "traduz os tipos conhecidos",
+    "devolve o valor cru quando desconhecido"
    ]
   },
   "src/hooks/__tests__/useTrackers.coverage.test.tsx": {
@@ -120932,7 +121024,7 @@
   },
   "src/pages/Scheduling.tsx": {
    "path": "src/pages/Scheduling.tsx",
-   "lines": 207,
+   "lines": 274,
    "exports": [
     "function Scheduling"
    ],
@@ -121883,6 +121975,18 @@
     "mostra as violacoes por canal, so os canais com violacao",
     "lista as conversas em violacao",
     "bloqueia o botao enquanto a verificacao roda"
+   ]
+  },
+  "src/pages/__tests__/Scheduling.folga.test.tsx": {
+   "path": "src/pages/__tests__/Scheduling.folga.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "Scheduling - solicitar folga",
+    "abre o formulario pelo botao",
+    "nao envia sem agente",
+    "envia periodo e motivo para o hook",
+    "motivo vazio vira null"
    ]
   },
   "src/pages/__tests__/SecurityDashboard.test.tsx": {
@@ -133111,10 +133215,23 @@
   }
  },
  "git": {
-  "sha": "b9212bd1a012e738caed8b6ad243dccd11a8fe3c",
+  "sha": "8747551a1cb423c6453fb6c1b690d4dc8e87683c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8747551",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(escala): botao e dialog para solicitar folga (#682)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+     "src/hooks/useTimeOff.ts",
+     "src/pages/Scheduling.tsx",
+     "src/pages/__tests__/Scheduling.folga.test.tsx"
+    ]
+   },
    {
     "sha": "b9212bd",
     "date": "2026-12-07",
@@ -133470,15 +133587,6 @@
      "src/hooks/__tests__/useScorecards.transicao.test.tsx",
      "src/hooks/useScorecards.ts"
     ]
-   },
-   {
-    "sha": "b66c75c",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs: marca pendencias de infra das etapas 013/044/112 como resolvidas em producao (#647)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -133491,6 +133599,10 @@
     3
    ],
    [
+    "src/pages/Scheduling.tsx",
+    2
+   ],
+   [
     "src/pages/Skills.tsx",
     2
    ],
@@ -133501,6 +133613,18 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useTimeOff.ts",
+    1
+   ],
+   [
+    "src/pages/__tests__/Scheduling.folga.test.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/useOnboardingProgress.test.ts",
@@ -133544,22 +133668,6 @@
    ],
    [
     "src/hooks/useCallRecording.ts",
-    1
-   ],
-   [
-    "src/hooks/useVoiceCommand.ts",
-    1
-   ],
-   [
-    "src/lib/audio/__tests__/preferredDevices.test.ts",
-    1
-   ],
-   [
-    "src/lib/audio/deviceTest.ts",
-    1
-   ],
-   [
-    "src/lib/audio/preferredDevices.ts",
     1
    ]
   ]

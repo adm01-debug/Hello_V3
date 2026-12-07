@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9212bd1a0` · branch `main` · 2026-12-07 16:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8747551a1c` · branch `main` · 2026-12-07 16:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1129,6 +1129,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | REDACTION_LOG_QUERY_KEY | 'redaction-log' | `src/hooks/useRedactionLog.ts` |
 | SlaBreachKind | first_response \| resolution \| unknown | `src/hooks/useSLA.ts` |
 | SipStatus | disconnected \| connecting \| registered \| calling \| ringing \| active \| error | `src/hooks/useSipCall.ts` |
+| TIME_OFF_TYPES | { value: 'vacation', label: 'Férias' }, { value: 'day_off', label: 'Folga' }, { value: 'sick_leave', label: 'Atestado médico' }, { value: 'personal', label: 'Pessoal' }, | `src/hooks/useTimeOff.ts` |
 | AnomalyKind | spike \| drift \| outage | `src/hooks/useVoipAnomalies.ts` |
 | AnomalyMetric | mos \| jitter \| volume | `src/hooks/useVoipAnomalies.ts` |
 | QAPeriod | day \| week \| month | `src/hooks/useVoipDiagnosticVoiceQA.ts` |
@@ -1655,6 +1656,10 @@ _nenhum item encontrado_
 - **calculateSecurityScore(ipEnabled: boolean, alerts: SecurityAlert[])** — `src/hooks/useSecurityDashboard.ts`
   ```
   const score = { total: 0, mfa: 0, sessions: 0, ipRestriction: 0, recentActivity: 0 }; if (mfaSettings?.mfa_enabled) score.mfa = 40; const activeSessions = sessions.length; score.sessions = activeSessions === 1 ? 20 : activeSessions <= 3 ? 15 : activeSessions <= 5 ? 10 : 5; if (ipEnabled) score.ipRestriction = 25; const unresolvedAlerts = alerts.filter(a => !a.is_resolved).length; score.recentActivity = unresolvedAlerts === 0 ? 15 : unresolvedAlerts <= 2 ? 10 : 5; score.total = score.mfa + score. …
+  ```
+- **validateTimeOffRequest(req: { agent_name: string; start_date: string; end_date: string })** — `src/hooks/useTimeOff.ts`
+  ```
+  if (!req.agent_name.trim()) return 'Informe o agente'; if (!req.start_date || !req.end_date) return 'Informe o período'; if (req.end_date < req.start_date) return 'A data final não pode ser anterior à inicial'; return null;
   ```
 - **calculateMos(rttMs: number, jitterMs: number, lossPct: number)** — `src/hooks/useVoipQualityMonitor.ts`
   ```
@@ -2759,7 +2764,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3898 testes em 475 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3912 testes em 476 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2804,6 +2809,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 16 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
 | `src/hooks/__tests__/useLDAPSync.test.tsx` | 16 | useLDAPSync · comeca carregando e monta com a configuracao padrao · hidrata a configuracao e o historico da edge · nunca expoe a senha guardada no Vault … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 16 | useLoginLockout · check_login_lockout RPC · returns unlocked for unknown email · returns locked after 5 failed attempts … |
+| `src/hooks/__tests__/useTimeOff.coverage.test.tsx` | 16 | useTimeOff · lists requests on success · list error leaves requests empty · create success shows toast … |
 | `src/hooks/__tests__/useVoipTrunks.coverage.test.tsx` | 16 | useVoipTrunks (coverage) · lists trunks · lists assignments · throws when invoke returns error … |
 | `src/lib/__tests__/tracing.coverage.test.ts` | 16 | tracing (coverage) · exports header name constants · returns undefined trace id/operation when no scope is active · withTrace generates id, sets operation, and clears on success … |
 | `src/lib/__tests__/utils.coverage.test.ts` | 16 | utils (coverage) · merges class names · dedups tailwind conflicts · handles conditional / falsy values … |
@@ -2975,7 +2981,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
 | `src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx` | 7 | useRealtimeHoldAlerts · initializes and fetches unread count · toggles notifications on and off · requests browser notification permission … |
 | `src/hooks/__tests__/useRoutingRules.coverage.test.tsx` | 7 | useRoutingRules (coverage) · loads rules · rules fetch error · upsert success … |
-| `src/hooks/__tests__/useTimeOff.coverage.test.tsx` | 7 | useTimeOff · lists requests on success · list error leaves requests empty · create success shows toast … |
 | `src/hooks/__tests__/useVoipQualityForecast.coverage.test.tsx` | 7 | useVoipQualityForecast · returns forecast payload via functions.invoke · throws on invoke error · useVoipQualityForecastFetch … |
 | `src/hooks/__tests__/useWebhookConfig.test.tsx` | 7 | useWebhookConfig · hidrata o estado com o que esta persistido · modal fecha por padrao e abre copiando o estado salvo para o rascunho · salvar com erro bloqueia, avisa e nao persiste … |
 | `src/lib/__tests__/a11y-clickable.test.ts` | 7 | clickableRowProps · entrega semantica de controle focavel · ativa com Enter e com Espaco, consumindo o evento · ignora teclas que nao ativam … |
@@ -3063,7 +3068,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHoldSoundAlert.coverage.test.tsx` | 5 | useHoldSoundAlert · toggles sound and persists to localStorage · reads persisted disabled state · plays test sounds … |
 | `src/hooks/__tests__/useLearning.coverage.test.tsx` | 5 | useLearning · loads modules and completions · markComplete success shows toast · markComplete error shows toast … |
 | `src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx` | 5 | useMultiDeviceRing · loads devices and default settings, runs mutations · updateSettings updates existing record · não cria outra linha de configurações quando a leitura falha … |
-| … +175 linhas — lista completa em `context.json` | | |
+| … +176 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

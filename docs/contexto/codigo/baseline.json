@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b9212bd1a012e738caed8b6ad243dccd11a8fe3c",
+  "commit": "8747551a1cb423c6453fb6c1b690d4dc8e87683c",
   "branch": "main",
-  "data_commit": "2026-12-07T12:27:31-03:00",
+  "data_commit": "2026-12-07T12:43:52-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "8747551",
+    "data": "2026-12-07",
+    "assunto": "feat(escala): botao e dialog para solicitar folga (#682)"
+   },
    {
     "sha": "b9212bd",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "bcf0566",
     "data": "2026-12-07",
     "assunto": "fix(edges): resgata validacao de output de IA perdida na #650 (#657)"
-   },
-   {
-    "sha": "737e2ee",
-    "data": "2026-12-06",
-    "assunto": "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)"
    }
   ],
-  "arquivos_mudados_7d": 509,
+  "arquivos_mudados_7d": 512,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 297
+    "mudancas": 298
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2061,
-  "arquivos_codigo": 1468,
-  "linhas_codigo": 196504,
+  "arquivos_total": 2062,
+  "arquivos_codigo": 1469,
+  "linhas_codigo": 196723,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 556,
+  "testes": 557,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 395,
-   "linhas": 51687
+   "linhas": 51741
   },
   "src/integrations": {
    "arquivos": 4,
@@ -427,8 +427,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 167,
-   "linhas": 25999
+   "arquivos": 168,
+   "linhas": 26164
   },
   "src/routes": {
    "arquivos": 4,

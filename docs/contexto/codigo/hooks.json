@@ -4435,7 +4435,7 @@
    "hooks_exportados": [
     "useTimeOff"
    ],
-   "linhas": 66,
+   "linhas": 84,
    "dominio": "hooks",
    "tabelas": [
     "time_off_requests"
@@ -4452,7 +4452,7 @@
    "usado_por_arquivos": [
     "src/pages/Scheduling.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useTrackers.ts",

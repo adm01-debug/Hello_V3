@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 556,
+ "total": 557,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 465
+  "unit": 466
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 458
+   "arquivos": 459
   },
   {
    "padrao": "tests/",
@@ -2122,11 +2122,11 @@
   {
    "arquivo": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 97,
+   "linhas": 133,
    "testa": [
     "src/hooks/useTimeOff.ts"
    ],
-   "casos": 6
+   "casos": 13
   },
   {
    "arquivo": "src/hooks/__tests__/useTrackers.coverage.test.tsx",
@@ -3521,6 +3521,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/__tests__/Scheduling.folga.test.tsx",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/hooks/useTimeOff.ts",
+    "src/pages/Scheduling.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/__tests__/SecurityDashboard.test.tsx",
    "tipo": "unit",
    "linhas": 55,
@@ -4735,7 +4745,7 @@
   "src/hooks/useSyncHistory.ts": 1,
   "src/hooks/useTalkRatio.ts": 1,
   "src/hooks/useTestWebhook.ts": 1,
-  "src/hooks/useTimeOff.ts": 1,
+  "src/hooks/useTimeOff.ts": 2,
   "src/hooks/useTrackers.ts": 1,
   "src/hooks/useTrunkFailoverMonitor.ts": 1,
   "src/hooks/useTrunkHealth.ts": 1,
@@ -4864,6 +4874,7 @@
   "src/pages/Recordings.tsx": 1,
   "src/pages/Renewals.tsx": 1,
   "src/pages/SLAPolicies.tsx": 1,
+  "src/pages/Scheduling.tsx": 1,
   "src/pages/SecurityDashboard.tsx": 1,
   "src/pages/SecurityMonitoring.tsx": 1,
   "src/pages/SecurityReport.tsx": 1,
@@ -4987,7 +4998,6 @@
    "src/pages/RingGroups.tsx",
    "src/pages/Roles.tsx",
    "src/pages/RoutingRules.tsx",
-   "src/pages/Scheduling.tsx",
    "src/pages/Scorecards.tsx",
    "src/pages/SessionManagement.tsx",
    "src/pages/ShiftSwapSuggestions.tsx",

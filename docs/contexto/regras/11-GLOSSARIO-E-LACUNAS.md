@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9212bd1a0` · branch `main` · 2026-12-07 16:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8747551a1c` · branch `main` · 2026-12-07 16:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -241,6 +241,7 @@
 | `REDACTION_LOG_QUERY_KEY` (TS) | 'redaction-log' |  | `src/hooks/useRedactionLog.ts` |
 | `SlaBreachKind` (TS) | first_response \| resolution \| unknown |  | `src/hooks/useSLA.ts` |
 | `SipStatus` (TS) | disconnected \| connecting \| registered \| calling \| ringing \| active \| error |  | `src/hooks/useSipCall.ts` |
+| `TIME_OFF_TYPES` (TS) | { value: 'vacation', label: 'Férias' }, { value: 'day_off', label: 'Folga' }, { value: 'sick_leave', label: 'Atestado médico' }, { value: 'personal', label: 'Pessoal' }, |  | `src/hooks/useTimeOff.ts` |
 | `AnomalyKind` (TS) | spike \| drift \| outage |  | `src/hooks/useVoipAnomalies.ts` |
 | `AnomalyMetric` (TS) | mos \| jitter \| volume |  | `src/hooks/useVoipAnomalies.ts` |
 | `QAPeriod` (TS) | day \| week \| month |  | `src/hooks/useVoipDiagnosticVoiceQA.ts` |
