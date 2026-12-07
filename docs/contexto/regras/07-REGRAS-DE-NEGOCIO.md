@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07837c8999` · branch `main` · 2026-12-07 15:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cef7975129` · branch `main` · 2026-12-07 15:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2759,7 +2759,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3883 testes em 472 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3887 testes em 473 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3063,7 +3063,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLearning.coverage.test.tsx` | 5 | useLearning · loads modules and completions · markComplete success shows toast · markComplete error shows toast … |
 | `src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx` | 5 | useMultiDeviceRing · loads devices and default settings, runs mutations · updateSettings updates existing record · não cria outra linha de configurações quando a leitura falha … |
 | `src/hooks/__tests__/useProfile.coverage.test.tsx` | 5 | useProfile · loads profile on mount · updates profile successfully · strips id/role from updates and rolls back on error … |
-| … +172 linhas — lista completa em `context.json` | | |
+| … +173 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

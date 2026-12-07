@@ -4189,10 +4189,11 @@
    "hooks_exportados": [
     "useSkills"
    ],
-   "linhas": 75,
+   "linhas": 103,
    "dominio": "hooks",
    "tabelas": [
     "agent_skills",
+    "agents",
     "skills"
    ],
    "rpcs": [],

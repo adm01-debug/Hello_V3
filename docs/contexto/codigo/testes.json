@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 553,
+ "total": 554,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 462
+  "unit": 463
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 455
+   "arquivos": 456
   },
   {
    "padrao": "tests/",
@@ -3540,6 +3540,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/Skills.matriz.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/pages/Skills.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/__tests__/SLAPolicies.enforce.test.tsx",
    "tipo": "unit",
    "linhas": 75,
@@ -4839,6 +4848,7 @@
   "src/pages/SecurityMonitoring.tsx": 1,
   "src/pages/SecurityReport.tsx": 1,
   "src/pages/Settings.tsx": 1,
+  "src/pages/Skills.tsx": 1,
   "src/pages/SlaViolations.tsx": 1,
   "src/pages/Status.tsx": 1,
   "src/pages/SuccessPlans.tsx": 1,
@@ -4962,7 +4972,6 @@
    "src/pages/Scorecards.tsx",
    "src/pages/SessionManagement.tsx",
    "src/pages/ShiftSwapSuggestions.tsx",
-   "src/pages/Skills.tsx",
    "src/pages/TollFreeNumbers.tsx",
    "src/pages/TopicDetection.tsx",
    "src/pages/TranslationCenter.tsx",

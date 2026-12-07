@@ -1285,6 +1285,7 @@
    ],
    "tabelas": [
     "agent_skills",
+    "agents",
     "call_queue_members",
     "call_queues",
     "queue_audio_prompts",
@@ -4606,6 +4607,7 @@
    ],
    "tabelas": [
     "agent_skills",
+    "agents",
     "skills"
    ],
    "rpcs": [],

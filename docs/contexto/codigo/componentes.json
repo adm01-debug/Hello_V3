@@ -7246,7 +7246,7 @@
     "Skills"
    ],
    "export_default": "Skills",
-   "linhas": 138,
+   "linhas": 212,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
