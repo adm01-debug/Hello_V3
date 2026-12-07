@@ -19,6 +19,10 @@ export interface AgentSkill {
   certified_at: string | null;
 }
 
+export interface SkillAgent {
+  name: string;
+}
+
 export function useSkills() {
   const qc = useQueryClient();
 
@@ -40,14 +44,31 @@ export function useSkills() {
     },
   });
 
+  // A matriz por agente precisa das linhas mesmo quando o agente ainda nao tem
+  // nenhuma proficiencia gravada - senao nao havia como dar a primeira nota.
+  const agents = useQuery({
+    queryKey: ['skills-agents'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('agents').select('name').order('name');
+      if (error) throw error;
+      return data as SkillAgent[];
+    },
+  });
+
   const createSkill = useMutation({
     mutationFn: async (s: Omit<Skill, 'id'>) => {
       const { data, error } = await supabase.from('skills').insert(s).select().single();
       if (error) throw error;
       return data;
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['skills'] }); toast.success('Habilidade criada'); },
-    onError: (e) => { logger.error('createSkill', e); toast.error('Erro ao criar habilidade'); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['skills'] });
+      toast.success('Habilidade criada');
+    },
+    onError: (e) => {
+      logger.error('createSkill', e);
+      toast.error('Erro ao criar habilidade');
+    },
   });
 
   const upsertAgentSkill = useMutation({
@@ -60,13 +81,20 @@ export function useSkills() {
       if (error) throw error;
       return data;
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['agent_skills'] }); toast.success('Habilidade atualizada'); },
-    onError: (e) => { logger.error('upsertAgentSkill', e); toast.error('Erro ao atualizar'); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['agent_skills'] });
+      toast.success('Habilidade atualizada');
+    },
+    onError: (e) => {
+      logger.error('upsertAgentSkill', e);
+      toast.error('Erro ao atualizar');
+    },
   });
 
   return {
     skills: skills.data ?? [],
     agentSkills: agentSkills.data ?? [],
+    agents: agents.data ?? [],
     isLoading: skills.isLoading,
     createSkill: createSkill.mutate,
     upsertAgentSkill: upsertAgentSkill.mutate,
