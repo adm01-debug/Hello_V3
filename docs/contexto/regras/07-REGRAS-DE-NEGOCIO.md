@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `280bf90325` · branch `main` · 2026-12-07 23:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7e71c5f52` · branch `main` · 2026-12-07 23:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2771,7 +2771,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3979 testes em 485 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3980 testes em 485 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2828,6 +2828,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/safe-number.test.ts` | 15 | safe-number · safeParseInt · PBT: nunca retorna NaN, mesmo com entrada hostil · PBT: números válidos são truncados · PBT: respeita min/max clamp … |
 | `src/lib/__tests__/security-alerts-webhook.test.ts` | 15 | security-alerts-webhook · isValidHttpUrl · aceita http/https e rejeita esquemas inválidos · persistência (URL / retries) … |
 | `src/lib/__tests__/voipRecommendationCoaching.coverage.test.ts` | 15 | voipRecommendationCoaching · schedules a coaching check with mosBefore captured · does not schedule duplicates for the same recommendation · captures null mosBefore when supabase returns empty data … |
+| `src/hooks/__tests__/useCallSession.coverage.test.tsx` | 14 | useCallSession · starts a session successfully · returns null on start error · addTranscript/addAnalysis no-op without session … |
 | `src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx` | 14 | limite de chamadas simultaneas do agente (etapa 118) · respeita max_concurrent_calls = 1 do agente em vez do 3 do navegador · cai no teto de 3 quando o agente nao informa o limite · nao aceita limite acima do teto absoluto … |
 | `src/hooks/__tests__/useReauth.coverage.test.tsx` | 14 | useReauth · needsReauth true sem verificação prévia · requestReauth marca isRequired · verifyWithPassword sucesso atualiza lastVerified e dispensa reauth … |
 | `src/lib/__tests__/dnc-reconcile.test.ts` | 14 | normalizarTelefone · leva o numero BR para a forma canonica +55 · cai para digitos quando nao da para reconhecer a forma BR · reconciliarDNC … |
@@ -2838,7 +2839,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/webhook-health-utils.test.ts` | 14 | ratioColor · retorna muted quando attempts=0 · classifica faixas por ratio · aggregateEndpoints … |
 | `src/lib/notifications/__tests__/index.coverage.test.ts` | 14 | notifications · sendNotification · returns success when edge function succeeds · returns error when edge function returns error … |
 | `src/hooks/__tests__/useCadences.crud.test.tsx` | 13 | useCadences: edicao e exclusao · updateCadence envia o patch junto com a version atual e recarrega · updateCadence alterna is_active mantendo a version do registro · updateCadence trata conflito de version recarregando a lista … |
-| `src/hooks/__tests__/useCallSession.coverage.test.tsx` | 13 | useCallSession · starts a session successfully · returns null on start error · addTranscript/addAnalysis no-op without session … |
 | `src/hooks/__tests__/useDashboardData.coverage.test.tsx` | 13 | useDashboardData · useDashboardStats success · useDashboardStats error · useAgentsListData success returns data … |
 | `src/hooks/__tests__/useSurveys.coverage.test.tsx` | 13 | useSurveys · carrega respostas e calcula nps · npsScore null quando sem scores válidos · trata erro de carregamento … |
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
@@ -3281,6 +3281,8 @@ _nenhum item encontrado_
 | A-102 / etapa 156: sem limite a lista de inscricoes cresce indefinidamente na tela. | `src/hooks/useCadences.ts` |
 | trocar o filtro durante um "carregar mais" nao pode anexar a pagina antiga na lista nova. | `src/hooks/useCallHistory.ts` |
 | ').order('recorded_at', { ascending: false }).limit(RECORDINGS_LIMIT); | `src/hooks/useCallRecording.ts` |
+| chamada. O limite de tentativas do dia conta outbound em call_sessions | `src/hooks/useCallSession.ts` |
+| (useDNCCompliance), entao discagem ativa nunca somava e a regra | `src/hooks/useCallSession.ts` |
 | Etapa 035: falha de leitura nao pode virar "nao esta na DNC". Quem | `src/hooks/useDNCCompliance.ts` |
 | discagem quando o RPC estava fora do ar ou sem permissao. | `src/hooks/useDNCCompliance.ts` |
 | Paginas de 50 + desempate por id: o kanban nao pode receber o corte de 1000 | `src/hooks/useDeals.ts` |

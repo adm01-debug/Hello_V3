@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "280bf90325f444c202eb0f560242b8f37f9221ce",
+  "sha": "a7e71c5f52cdab6b4dbdf950bc0b0a9807ea7f23",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 23:21 UTC",
+  "generated_at": "2026-12-07 23:47 UTC",
   "files_total": 2128,
   "code_files": 1901,
-  "code_lines": 233802
+  "code_lines": 233831
  },
  "version": "1.3.2",
- "facts_hash": "6c01dd46519e6358",
+ "facts_hash": "d9c2124ad8c59bac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36158,7 +36158,7 @@
   {
    "module": "src/hooks",
    "files": 397,
-   "lines": 52061,
+   "lines": 52090,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37826,7 +37826,6 @@
      "src/hooks/useAlerts.ts",
      "src/hooks/useBlfBoard.ts",
      "src/hooks/useCallAnalytics.ts",
-     "src/hooks/useCallSession.ts",
      "src/hooks/useDNCCompliance.ts",
      "src/hooks/useDashboardData.ts",
      "src/hooks/useExecutiveDashboard.ts",
@@ -37854,11 +37853,11 @@
     ],
     "ref": [
      "src/hooks/useAgentRanking.ts",
+     "src/hooks/useCallSession.ts",
      "src/hooks/useMultiChannelCall.ts"
     ],
     "insert": [
      "src/hooks/useAlerts.ts",
-     "src/hooks/useCallSession.ts",
      "supabase/functions/check-goals/index.ts"
     ],
     "update": [
@@ -45864,6 +45863,14 @@
    {
     "file": "src/hooks/useCallRecording.ts",
     "text": "').order('recorded_at', { ascending: false }).limit(RECORDINGS_LIMIT);"
+   },
+   {
+    "file": "src/hooks/useCallSession.ts",
+    "text": "chamada. O limite de tentativas do dia conta outbound em call_sessions"
+   },
+   {
+    "file": "src/hooks/useCallSession.ts",
+    "text": "(useDNCCompliance), entao discagem ativa nunca somava e a regra"
    },
    {
     "file": "src/hooks/useDNCCompliance.ts",
@@ -64075,6 +64082,10 @@
    {
     "file": "src/hooks/__tests__/useCallSession.coverage.test.tsx",
     "name": "sem desfecho informado continua gravando completed"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallSession.coverage.test.tsx",
+    "name": "grava a direcao real da chamada ao abrir a sessao (etapa 121)"
    },
    {
     "file": "src/hooks/__tests__/useCallTimers.coverage.test.tsx",
@@ -105265,14 +105276,14 @@
   },
   "src/hooks/useCallSession.ts": {
    "path": "src/hooks/useCallSession.ts",
-   "lines": 250,
+   "lines": 259,
    "exports": [
     "function useCallSession"
    ],
    "tables": [
     {
      "table": "call_sessions",
-     "op": "insert,select"
+     "op": "ref"
     },
     {
      "table": "call_transcriptions",
@@ -105316,6 +105327,10 @@
      "value": "active",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "chamada. O limite de tentativas do dia conta outbound em call_sessions",
+    "(useDNCCompliance), entao discagem ativa nunca somava e a regra"
    ],
    "hooks": [
     "useCallSession"
@@ -107999,7 +108014,7 @@
   },
   "src/hooks/useMultiChannelCall.ts": {
    "path": "src/hooks/useMultiChannelCall.ts",
-   "lines": 473,
+   "lines": 474,
    "exports": [
     "type CallChannel",
     "type CallStatus",
@@ -112660,7 +112675,7 @@
   },
   "src/hooks/__tests__/useCallSession.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useCallSession.coverage.test.tsx",
-   "lines": 189,
+   "lines": 208,
    "is_test": true,
    "tests": [
     "useCallSession",
@@ -112675,7 +112690,8 @@
     "endSession handles update error",
     "runPostCallIntelligence handles upsert error path",
     "grava o desfecho informado em vez de sempre completed (etapa 059)",
-    "sem desfecho informado continua gravando completed"
+    "sem desfecho informado continua gravando completed",
+    "grava a direcao real da chamada ao abrir a sessao (etapa 121)"
    ]
   },
   "src/hooks/__tests__/useCallTimers.coverage.test.tsx": {
@@ -134242,10 +134258,22 @@
   }
  },
  "git": {
-  "sha": "280bf90325f444c202eb0f560242b8f37f9221ce",
+  "sha": "a7e71c5f52cdab6b4dbdf950bc0b0a9807ea7f23",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a7e71c5",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useCallSession.coverage.test.tsx",
+     "src/hooks/useCallSession.ts",
+     "src/hooks/useMultiChannelCall.ts"
+    ]
+   },
    {
     "sha": "280bf90",
     "date": "2026-12-07",
@@ -134623,17 +134651,6 @@
      "docs/qa/05-PROGRESSO.md",
      "src/pages/Scheduling.tsx"
     ]
-   },
-   {
-    "sha": "5165c59",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(softphone): permitir agente ficar Offline pela tela (#669)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/calls/UnifiedSoftphone.tsx",
-     "src/components/calls/softphone/HeaderDropdowns.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134648,10 +134665,6 @@
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
     4
-   ],
-   [
-    "src/components/calls/UnifiedSoftphone.tsx",
-    3
    ],
    [
     "src/hooks/useSipCall.ts",
@@ -134690,8 +134703,24 @@
     2
    ],
    [
+    "src/components/calls/UnifiedSoftphone.tsx",
+    2
+   ],
+   [
     "src/pages/Scheduling.tsx",
     2
+   ],
+   [
+    "src/hooks/__tests__/useCallSession.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCallSession.ts",
+    1
+   ],
+   [
+    "src/hooks/useMultiChannelCall.ts",
+    1
    ],
    [
     "docs/estado/funcionalidades-planejadas.md",
@@ -134703,18 +134732,6 @@
    ],
    [
     "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
-    1
-   ],
-   [
-    "src/components/observability/constants.tsx",
-    1
-   ],
-   [
-    "src/pages/ObservabilityDashboard.tsx",
-    1
-   ],
-   [
-    "src/components/dialer/PredictiveDialerPanel.tsx",
     1
    ]
   ]

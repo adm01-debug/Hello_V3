@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "280bf90325f444c202eb0f560242b8f37f9221ce",
+  "commit": "a7e71c5f52cdab6b4dbdf950bc0b0a9807ea7f23",
   "branch": "main",
-  "data_commit": "2026-12-07T20:11:24-03:00",
+  "data_commit": "2026-12-07T20:39:18-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a7e71c5",
+    "data": "2026-12-07",
+    "assunto": "fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)"
+   },
    {
     "sha": "280bf90",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "dd870eb",
     "data": "2026-12-07",
     "assunto": "feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)"
-   },
-   {
-    "sha": "dbe195d",
-    "data": "2026-12-07",
-    "assunto": "feat(espera): ouvir o som de aviso e critico na configuracao (#672)"
    }
   ],
-  "arquivos_mudados_7d": 565,
+  "arquivos_mudados_7d": 567,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 289
+    "mudancas": 290
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 35
+    "mudancas": 33
    },
    {
     "pasta": "src/components/compliance",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "pasta": "src/components/dialer",
@@ -188,12 +188,12 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 24
-   },
-   {
     "pasta": "docs/edge-functions/README.md",
     "mudancas": 23
+   },
+   {
+    "pasta": "package-lock.json",
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "deno.lock",
@@ -243,10 +243,6 @@
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 7
    },
    {
@@ -262,7 +258,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2081,
   "arquivos_codigo": 1488,
-  "linhas_codigo": 199639,
+  "linhas_codigo": 199668,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 397,
-   "linhas": 52061
+   "linhas": 52090
   },
   "src/integrations": {
    "arquivos": 4,
@@ -498,7 +498,7 @@
   },
   {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "linhas": 473
+   "linhas": 474
   },
   {
    "arquivo": "src/hooks/useSipCall.ts",

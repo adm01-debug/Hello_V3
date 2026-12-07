@@ -1571,7 +1571,7 @@
    "hooks_exportados": [
     "useCallSession"
    ],
-   "linhas": 250,
+   "linhas": 259,
    "dominio": "hooks",
    "tabelas": [
     "call_analyses",
@@ -3133,7 +3133,7 @@
    "hooks_exportados": [
     "useMultiChannelCall"
    ],
-   "linhas": 473,
+   "linhas": 474,
    "dominio": "hooks",
    "tabelas": [
     "agents",

@@ -1026,11 +1026,11 @@
   {
    "arquivo": "src/hooks/__tests__/useCallSession.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 208,
    "testa": [
     "src/hooks/useCallSession.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/hooks/__tests__/useCallTimers.coverage.test.tsx",

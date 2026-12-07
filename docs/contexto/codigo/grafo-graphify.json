@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "280bf90325f444c202eb0f560242b8f37f9221ce",
+ "commit_do_grafo": "a7e71c5f52cdab6b4dbdf950bc0b0a9807ea7f23",
  "grafo_atual": true,
  "nos": 11637,
- "arestas": 30196,
- "comunidades_total": 1032,
+ "arestas": 30198,
+ "comunidades_total": 1024,
  "relacoes": {
   "calls": 2859,
   "cites": 9,
@@ -25,33 +25,50 @@
   "rationale_for": 24,
   "re_exports": 48,
   "reads_from": 162,
-  "references": 2390,
+  "references": 2392,
   "triggers": 115
  },
  "origem": {
   "EXTRACTED": 28103,
-  "INFERRED": 2093
+  "INFERRED": 2095
  },
  "comunidades": [
   {
    "id": 0,
    "nome": "lucide-react",
-   "nos": 295,
-   "callables": 132,
-   "arquivos": 116,
+   "nos": 269,
+   "callables": 112,
+   "arquivos": 108,
    "exemplos_arquivos": [
     "package.json",
     "src/components/accounts/ChurnSignalsPanel.tsx",
     "src/components/admin/extensions/BulkActionsBar.tsx",
+    "src/components/admin/extensions/StatCard.tsx",
     "src/components/admin/ldap/LDAPMappingTab.tsx",
     "src/components/admin/voip/TrunkMetricsTab.tsx",
     "src/components/admin/webhook-health/HealthHeatmap.tsx",
-    "src/components/admin/webhook-health/KpiCards.tsx",
-    "src/components/ai/CallSimulation.tsx"
+    "src/components/admin/webhook-health/KpiCards.tsx"
    ]
   },
   {
    "id": 1,
+   "nome": "protectedRoutes.tsx",
+   "nos": 260,
+   "callables": 71,
+   "arquivos": 86,
+   "exemplos_arquivos": [
+    "src/components/accounts/AccountJourneyControl.tsx",
+    "src/components/admin/extensions/BulkActionsBar.tsx",
+    "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
+    "src/components/admin/extensions/ExtensionsFilters.tsx",
+    "src/components/admin/extensions/ExtensionsTable.tsx",
+    "src/components/admin/ldap/LDAPConfigTab.tsx",
+    "src/components/admin/ldap/LDAPMappingTab.tsx",
+    "src/components/admin/voip/TrunkAssignmentsTab.tsx"
+   ]
+  },
+  {
+   "id": 2,
    "nome": "vitest",
    "nos": 253,
    "callables": 60,
@@ -68,24 +85,24 @@
    ]
   },
   {
-   "id": 2,
+   "id": 3,
    "nome": "cn",
-   "nos": 219,
-   "callables": 66,
-   "arquivos": 62,
+   "nos": 245,
+   "callables": 101,
+   "arquivos": 75,
    "exemplos_arquivos": [
+    "docs/estado/paginas-parte1.md",
     "package.json",
     "src/components/SearchInput.tsx",
-    "src/components/admin/voip/TrunkHealthHistoryDrawer.tsx",
-    "src/components/agent/BargeInNotification.tsx",
+    "src/components/admin/extensions/ExtensionAuditTimeline.tsx",
     "src/components/agent/WhisperNotification.tsx",
-    "src/components/ai/live-call/TranscriptPreview.tsx",
-    "src/components/blf/BlfSummaryBar.tsx",
-    "src/components/call-history/CallDetailDialog.tsx"
+    "src/components/ai/AICallAnalysis.tsx",
+    "src/components/ai/CallSimulation.tsx",
+    "src/components/ai/LiveCallAnalysis.tsx"
    ]
   },
   {
-   "id": 3,
+   "id": 4,
    "nome": "client.ts",
    "nos": 212,
    "callables": 109,
@@ -102,58 +119,24 @@
    ]
   },
   {
-   "id": 4,
+   "id": 5,
    "nome": "react",
-   "nos": 197,
-   "callables": 55,
-   "arquivos": 96,
+   "nos": 157,
+   "callables": 50,
+   "arquivos": 71,
    "exemplos_arquivos": [
     "package.json",
     "src/components/SearchInput.tsx",
-    "src/components/accounts/AccountJourneyControl.tsx",
     "src/components/admin/extensions/BulkAssignTrunkDialog.tsx",
-    "src/components/admin/extensions/ExtensionsFilters.tsx",
-    "src/components/admin/ldap/LDAPConfigTab.tsx",
-    "src/components/admin/voip/TrunkAssignmentsTab.tsx",
-    "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx"
-   ]
-  },
-  {
-   "id": 5,
-   "nome": "usePageTitle.ts",
-   "nos": 148,
-   "callables": 81,
-   "arquivos": 69,
-   "exemplos_arquivos": [
-    ".lovable/memory/voip/painel-ramais-unificado.md",
-    "docs/estado/paginas-parte1.md",
-    "package.json",
-    "src/components/admin/extensions/BulkActionsBar.tsx",
-    "src/components/admin/extensions/BulkAssignTrunkDialog.tsx",
-    "src/components/admin/extensions/ExtensionAuditTimeline.tsx",
-    "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
-    "src/components/admin/extensions/ExtensionsFilters.tsx"
+    "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx",
+    "src/components/ai/AICallAnalysis.tsx",
+    "src/components/auth/PasskeyLogin.tsx",
+    "src/components/auth/ReauthDialog.tsx",
+    "src/components/auth/SessionExpiredDialog.tsx"
    ]
   },
   {
    "id": 6,
-   "nome": "usePageTitle",
-   "nos": 144,
-   "callables": 41,
-   "arquivos": 39,
-   "exemplos_arquivos": [
-    "docs/estado/infra-ci-rotas-integracoes.md",
-    "src/components/callbacks/ScheduledCallbacksList.tsx",
-    "src/components/coaching/CoachingCopilotCard.tsx",
-    "src/components/hold-alerts/HoldAlertStatsCards.tsx",
-    "src/components/hold-alerts/HoldAlertsFilters.tsx",
-    "src/components/hold-alerts/HoldAlertsTable.tsx",
-    "src/components/layout/NeonPageHeader.tsx",
-    "src/components/ui/empty-state.tsx"
-   ]
-  },
-  {
-   "id": 7,
    "nome": "buildCorsHeaders",
    "nos": 143,
    "callables": 54,
@@ -167,6 +150,23 @@
     "supabase/functions/_shared/client-ip.ts",
     "supabase/functions/_shared/client-ip_test.ts",
     "supabase/functions/_shared/cors.ts"
+   ]
+  },
+  {
+   "id": 7,
+   "nome": "badge.tsx",
+   "nos": 140,
+   "callables": 58,
+   "arquivos": 60,
+   "exemplos_arquivos": [
+    ".lovable/memory/voip/painel-ramais-unificado.md",
+    "docs/adr/019-onda-4-fechamento-10-10.md",
+    "docs/adr/048-onda-34-painel-unificado-ramais.md",
+    "src/components/admin/extensions/BulkAssignTrunkDialog.tsx",
+    "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
+    "src/components/admin/extensions/ExtensionStatusBadge.tsx",
+    "src/components/admin/extensions/ExtensionsTable.tsx",
+    "src/components/admin/ldap/LDAPLogsTab.tsx"
    ]
   },
   {
@@ -188,23 +188,6 @@
   },
   {
    "id": 9,
-   "nome": "badge.tsx",
-   "nos": 131,
-   "callables": 63,
-   "arquivos": 52,
-   "exemplos_arquivos": [
-    "docs/adr/019-onda-4-fechamento-10-10.md",
-    "docs/adr/048-onda-34-painel-unificado-ramais.md",
-    "docs/estado/infra-ci-rotas-integracoes.md",
-    "src/components/admin/extensions/ExtensionStatusBadge.tsx",
-    "src/components/admin/extensions/ExtensionsTable.tsx",
-    "src/components/admin/ldap/LDAPLogsTab.tsx",
-    "src/components/call-history/CallSessionsList.tsx",
-    "src/components/compliance/ConsentHistoryViewer.tsx"
-   ]
-  },
-  {
-   "id": 10,
    "nome": "UnifiedSoftphone.tsx",
    "nos": 112,
    "callables": 60,
@@ -221,7 +204,7 @@
    ]
   },
   {
-   "id": 11,
+   "id": 10,
    "nome": "validator.ts",
    "nos": 103,
    "callables": 54,
@@ -238,7 +221,7 @@
    ]
   },
   {
-   "id": 12,
+   "id": 11,
    "nome": "sonner",
    "nos": 103,
    "callables": 35,
@@ -255,7 +238,7 @@
    ]
   },
   {
-   "id": 13,
+   "id": 12,
    "nome": "snapshot.py",
    "nos": 100,
    "callables": 79,
@@ -265,7 +248,7 @@
    ]
   },
   {
-   "id": 14,
+   "id": 13,
    "nome": "useAuthContext",
    "nos": 99,
    "callables": 45,
@@ -282,7 +265,7 @@
    ]
   },
   {
-   "id": 15,
+   "id": 14,
    "nome": "traceHeaders",
    "nos": 98,
    "callables": 56,
@@ -299,7 +282,7 @@
    ]
   },
   {
-   "id": 16,
+   "id": 15,
    "nome": "routing-rules.ts",
    "nos": 84,
    "callables": 52,
@@ -316,6 +299,23 @@
    ]
   },
   {
+   "id": 16,
+   "nome": "QueueAudioLibrary.tsx",
+   "nos": 84,
+   "callables": 28,
+   "arquivos": 27,
+   "exemplos_arquivos": [
+    "src/components/auth/PasswordStrength.tsx",
+    "src/components/queues/QueueAudioLibrary.tsx",
+    "src/components/security/NotificationPermissionBanner.tsx",
+    "src/components/translation/LiveTranslationPanel.tsx",
+    "src/components/ui/alert.tsx",
+    "src/components/ui/card.tsx",
+    "src/pages/BlfBoard.tsx",
+    "src/pages/Calls.tsx"
+   ]
+  },
+  {
    "id": 17,
    "nome": "gerar.mjs",
    "nos": 80,
@@ -327,23 +327,6 @@
   },
   {
    "id": 18,
-   "nome": "PredictiveDialerPanel.tsx",
-   "nos": 77,
-   "callables": 28,
-   "arquivos": 30,
-   "exemplos_arquivos": [
-    "src/components/admin/webhook-health/WebhookSecretsCard.tsx",
-    "src/components/auth/PasskeyManager.tsx",
-    "src/components/compliance/HolidaysManager.tsx",
-    "src/components/dialer/PredictiveDialerPanel.tsx",
-    "src/components/network/AnomalyDetectionCard.tsx",
-    "src/components/park/ParkCallDialog.tsx",
-    "src/components/security/NotificationPermissionBanner.tsx",
-    "src/components/success/NewMilestoneDialog.tsx"
-   ]
-  },
-  {
-   "id": 19,
    "nome": "analyze-call/index.ts",
    "nos": 76,
    "callables": 42,
@@ -360,7 +343,7 @@
    ]
   },
   {
-   "id": 20,
+   "id": 19,
    "nome": "5. Em uso por rota",
    "nos": 73,
    "callables": 52,
@@ -377,7 +360,7 @@
    ]
   },
   {
-   "id": 21,
+   "id": 20,
    "nome": "resilience.ts",
    "nos": 72,
    "callables": 25,
@@ -394,7 +377,7 @@
    ]
   },
   {
-   "id": 22,
+   "id": 21,
    "nome": "Login.tsx",
    "nos": 72,
    "callables": 37,
@@ -411,7 +394,7 @@
    ]
   },
   {
-   "id": 23,
+   "id": 22,
    "nome": "useAgentRanking.ts",
    "nos": 72,
    "callables": 24,
@@ -428,7 +411,7 @@
    ]
   },
   {
-   "id": 24,
+   "id": 23,
    "nome": "dependencies",
    "nos": 69,
    "callables": 0,
@@ -438,7 +421,7 @@
    ]
   },
   {
-   "id": 25,
+   "id": 24,
    "nome": "Rotas protegidas sem `roles:` (etapa 090)",
    "nos": 64,
    "callables": 46,
@@ -455,7 +438,7 @@
    ]
   },
   {
-   "id": 26,
+   "id": 25,
    "nome": "sidebar.tsx",
    "nos": 59,
    "callables": 15,
@@ -472,7 +455,7 @@
    ]
   },
   {
-   "id": 27,
+   "id": 26,
    "nome": "useScorecards",
    "nos": 57,
    "callables": 22,
@@ -489,7 +472,7 @@
    ]
   },
   {
-   "id": 28,
+   "id": 27,
    "nome": "package.json",
    "nos": 57,
    "callables": 0,
@@ -502,24 +485,24 @@
    ]
   },
   {
-   "id": 29,
-   "nome": "ForgotPassword.tsx",
-   "nos": 56,
-   "callables": 20,
+   "id": 28,
+   "nome": "ArticleHistoryCard.tsx",
+   "nos": 55,
+   "callables": 24,
    "arquivos": 12,
    "exemplos_arquivos": [
-    "src/components/auth/PasswordStrength.tsx",
-    "src/components/ui/card.tsx",
-    "src/pages/ForgotPassword.tsx",
-    "src/pages/Marketplace.tsx",
-    "src/pages/Register.tsx",
-    "src/pages/Status.tsx",
-    "src/pages/VerifyEmail.tsx",
-    "src/pages/marketing/Landing.tsx"
+    "docs/qa/03-ACHADOS.md",
+    "docs/qa/05-PROGRESSO.md",
+    "src/components/accounts/AccountJourneyControl.tsx",
+    "src/components/contacts/SavedFiltersBar.tsx",
+    "src/components/knowledge/ArticleHistoryCard.tsx",
+    "src/components/knowledge/__tests__/ArticleHistoryCard.test.tsx",
+    "src/hooks/__tests__/useAccountJourney.coverage.test.tsx",
+    "src/hooks/__tests__/useKbArticleHistory.test.tsx"
    ]
   },
   {
-   "id": 30,
+   "id": 29,
    "nome": "ref_https",
    "nos": 55,
    "callables": 21,
@@ -536,7 +519,7 @@
    ]
   },
   {
-   "id": 31,
+   "id": 30,
    "nome": "useContacts",
    "nos": 54,
    "callables": 17,
@@ -553,7 +536,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 31,
    "nome": "generate.py",
    "nos": 53,
    "callables": 45,
@@ -563,7 +546,7 @@
    ]
   },
   {
-   "id": 33,
+   "id": 32,
    "nome": "Tabela de funcionalidades",
    "nos": 53,
    "callables": 33,
@@ -580,7 +563,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 33,
    "nome": "useSipCall",
    "nos": 52,
    "callables": 7,
@@ -594,6 +577,23 @@
     "docs/estado/hooks-parte2.md",
     "docs/qa/01-INVENTARIO.md",
     "docs/qa/03-ACHADOS.md"
+   ]
+  },
+  {
+   "id": 34,
+   "nome": "usePageTitle",
+   "nos": 51,
+   "callables": 43,
+   "arquivos": 40,
+   "exemplos_arquivos": [
+    "docs/estado/infra-ci-rotas-integracoes.md",
+    "src/components/agent/WhisperNotification.tsx",
+    "src/components/executive/QualityTrunkDashboard.tsx",
+    "src/components/security-alerts/WebhookHistoryEntryRow.tsx",
+    "src/hooks/usePageTitle.ts",
+    "src/lib/__tests__/safe-date.test.ts",
+    "src/lib/safe-date.ts",
+    "src/pages/AuditLogs.tsx"
    ]
   },
   {
@@ -649,6 +649,23 @@
   },
   {
    "id": 38,
+   "nome": "PredictiveDialerPanel.tsx",
+   "nos": 50,
+   "callables": 21,
+   "arquivos": 14,
+   "exemplos_arquivos": [
+    "src/components/callbacks/ScheduleCallbackDialog.tsx",
+    "src/components/callbacks/ScheduledCallbacksList.tsx",
+    "src/components/contacts/ContactCard.tsx",
+    "src/components/dialer/PredictiveDialerPanel.tsx",
+    "src/components/dialer/phone/FavoriteTagMenu.tsx",
+    "src/components/layout/ThemeToggle.tsx",
+    "src/components/security-alerts/AlertsHeader.tsx",
+    "src/components/security-alerts/PresetsMenu.tsx"
+   ]
+  },
+  {
+   "id": 39,
    "nome": "ONDA 1 — Segurança e risco de perda de dado (001–055)",
    "nos": 49,
    "callables": 0,
@@ -658,7 +675,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 40,
    "nome": "voip-executive-summary/index.ts",
    "nos": 48,
    "callables": 35,
@@ -675,7 +692,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 41,
    "nome": "useVoicePreferences.ts",
    "nos": 48,
    "callables": 31,
@@ -692,7 +709,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 42,
    "nome": "useQueueMetrics.ts",
    "nos": 48,
    "callables": 13,
@@ -709,7 +726,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
    "nome": "ONDA 3 — Integridade de dados e regras de negócio (101–150)",
    "nos": 46,
    "callables": 0,
@@ -719,7 +736,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 44,
    "nome": "ONDA 4 — Funcionalidades incompletas (151–195)",
    "nos": 45,
    "callables": 3,
@@ -732,7 +749,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 45,
    "nome": "useSipCall.ts",
    "nos": 45,
    "callables": 20,
@@ -749,7 +766,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 46,
    "nome": "PhoneDialer.tsx",
    "nos": 44,
    "callables": 23,
@@ -766,7 +783,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 47,
    "nome": "20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
    "nos": 43,
    "callables": 0,
@@ -776,7 +793,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 48,
    "nome": "schemas.ts",
    "nos": 42,
    "callables": 16,
@@ -789,7 +806,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 49,
    "nome": "ONDA 5 — Robustez: erros, estados e concorrência (181–235)",
    "nos": 42,
    "callables": 0,
@@ -799,7 +816,17 @@
    ]
   },
   {
-   "id": 49,
+   "id": 50,
+   "nome": "📋 Levantamento Completo de Funcionalidades do Sistema",
+   "nos": 42,
+   "callables": 0,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "SYSTEM_FEATURES.md"
+   ]
+  },
+  {
+   "id": 51,
    "nome": ".collect",
    "nos": 41,
    "callables": 39,
@@ -809,7 +836,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 52,
    "nome": "VoiceAssistantDialog.tsx",
    "nos": 40,
    "callables": 28,
@@ -825,7 +852,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 53,
    "nome": "useSLA.ts",
    "nos": 40,
    "callables": 20,
@@ -842,7 +869,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 54,
    "nome": "20260416234921_cc18cae3-c0a2-4ffd-a96e-7bc43be82ec5.sql",
    "nos": 40,
    "callables": 0,
@@ -852,7 +879,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 55,
    "nome": "Mapa do repositório — referência para agentes",
    "nos": 39,
    "callables": 3,
@@ -869,22 +896,7 @@
    ]
   },
   {
-   "id": 54,
-   "nome": "03-ACHADOS.md",
-   "nos": 39,
-   "callables": 0,
-   "arquivos": 6,
-   "exemplos_arquivos": [
-    "docs/qa/00-RESUMO.md",
-    "docs/qa/01-INVENTARIO.md",
-    "docs/qa/03-ACHADOS.md",
-    "docs/qa/04-PLANO.md",
-    "docs/qa/05-PROGRESSO.md",
-    "docs/qa/07-REMENSURO-ESTADO.md"
-   ]
-  },
-  {
-   "id": 55,
+   "id": 56,
    "nome": "ONDA 2 — Fluxos principais quebrados (056–100)",
    "nos": 39,
    "callables": 1,
@@ -897,7 +909,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 57,
    "nome": "useRingtoneSettings.ts",
    "nos": 39,
    "callables": 19,
@@ -913,7 +925,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 58,
    "nome": "useExtensionsOverview.ts",
    "nos": 39,
    "callables": 21,
@@ -930,7 +942,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "nome": "useDialerFavorites.ts",
    "nos": 38,
    "callables": 20,
@@ -947,7 +959,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "nome": "ActiveCallDisplay.tsx",
    "nos": 38,
    "callables": 18,
@@ -964,7 +976,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 61,
    "nome": "Memories",
    "nos": 37,
    "callables": 18,
@@ -981,7 +993,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 62,
    "nome": "security-alerts-webhook.ts",
    "nos": 37,
    "callables": 24,
@@ -996,7 +1008,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 63,
    "nome": "comBackendFalso",
    "nos": 37,
    "callables": 25,
@@ -1013,7 +1025,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 64,
    "nome": "ESTADO_ATUAL.md",
    "nos": 36,
    "callables": 3,
@@ -1030,7 +1042,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 65,
    "nome": "@playwright/test",
    "nos": 36,
    "callables": 13,
@@ -1047,7 +1059,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 66,
    "nome": "webauthn-authenticate/index.ts",
    "nos": 36,
    "callables": 27,
@@ -1064,7 +1076,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 67,
    "nome": "useContacts.ts",
    "nos": 35,
    "callables": 13,
@@ -1081,7 +1093,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 68,
    "nome": "ring-group.ts",
    "nos": 35,
    "callables": 21,
@@ -1096,7 +1108,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 69,
    "nome": "20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
    "nos": 35,
    "callables": 0,
@@ -1106,7 +1118,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 70,
    "nome": "sync-history.ts",
    "nos": 34,
    "callables": 24,
@@ -1120,7 +1132,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 71,
    "nome": "adr/README.md",
    "nos": 34,
    "callables": 0,
@@ -1137,7 +1149,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 72,
    "nome": "Onda 6 — Performance (236–258, 23 etapas)",
    "nos": 34,
    "callables": 19,
@@ -1154,7 +1166,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 73,
    "nome": "voip-recommendation-insights/index.ts",
    "nos": 34,
    "callables": 15,
@@ -1171,7 +1183,22 @@
    ]
   },
   {
-   "id": 73,
+   "id": 74,
+   "nome": "03-ACHADOS.md",
+   "nos": 34,
+   "callables": 0,
+   "arquivos": 6,
+   "exemplos_arquivos": [
+    "docs/qa/00-RESUMO.md",
+    "docs/qa/01-INVENTARIO.md",
+    "docs/qa/03-ACHADOS.md",
+    "docs/qa/04-PLANO.md",
+    "docs/qa/05-PROGRESSO.md",
+    "docs/qa/07-REMENSURO-ESTADO.md"
+   ]
+  },
+  {
+   "id": 75,
    "nome": "useSupervisorPanel.ts",
    "nos": 34,
    "callables": 18,
@@ -1188,7 +1215,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 76,
    "nome": "test_snapshot.py",
    "nos": 33,
    "callables": 9,
@@ -1200,7 +1227,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 77,
    "nome": "useSLA.coverage.test.tsx",
    "nos": 33,
    "callables": 13,
@@ -1217,7 +1244,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 78,
    "nome": "SecurityAlerts.tsx",
    "nos": 33,
    "callables": 25,
@@ -1234,21 +1261,7 @@
    ]
   },
   {
-   "id": 77,
-   "nome": "useGamification.coverage.test.tsx",
-   "nos": 33,
-   "callables": 12,
-   "arquivos": 5,
-   "exemplos_arquivos": [
-    "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
-    "src/hooks/__tests__/useGamification.coverage.test.tsx",
-    "src/lib/security-report-data.ts",
-    "src/pages/__tests__/SecurityReport.test.tsx",
-    "src/test/__mocks__/supabase.ts"
-   ]
-  },
-  {
-   "id": 78,
+   "id": 79,
    "nome": "AppLayout.tsx",
    "nos": 32,
    "callables": 18,
@@ -1262,20 +1275,6 @@
     "src/components/layout/OnboardingWizard.tsx",
     "src/components/navigation/BackButton.tsx",
     "src/components/navigation/PageTransition.tsx"
-   ]
-  },
-  {
-   "id": 79,
-   "nome": "useExecutiveDashboard.ts",
-   "nos": 32,
-   "callables": 21,
-   "arquivos": 5,
-   "exemplos_arquivos": [
-    "src/components/executive/DashboardCharts.tsx",
-    "src/components/executive/KPICards.tsx",
-    "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx",
-    "src/hooks/useExecutiveDashboard.ts",
-    "src/lib/__tests__/executive-dashboard-utils.test.ts"
    ]
   }
  ],
@@ -1411,7 +1410,7 @@
    "rotulo": "protectedRoutes.tsx",
    "arquivo": "src/routes/protectedRoutes.tsx",
    "grau": 205,
-   "comunidade": "usePageTitle"
+   "comunidade": "protectedRoutes.tsx"
   },
   {
    "id": "ref_https",
@@ -1509,7 +1508,7 @@
    "rotulo": "usePageTitle.ts",
    "arquivo": "src/hooks/usePageTitle.ts",
    "grau": 102,
-   "comunidade": "usePageTitle.ts"
+   "comunidade": "protectedRoutes.tsx"
   },
   {
    "id": "supabase_migrations_20260713124157_1ec9c862_55e8_4a14_a1d0_1f50e3273191",
@@ -1537,7 +1536,7 @@
    "rotulo": "select.tsx",
    "arquivo": "src/components/ui/select.tsx",
    "grau": 91,
-   "comunidade": "react"
+   "comunidade": "protectedRoutes.tsx"
   },
   {
    "id": "src_components_ui_label",
@@ -1558,21 +1557,21 @@
    "rotulo": "SelectContent",
    "arquivo": "src/components/ui/select.tsx",
    "grau": 81,
-   "comunidade": "react"
+   "comunidade": "protectedRoutes.tsx"
   },
   {
    "id": "src_components_ui_select_selectitem",
    "rotulo": "SelectItem",
    "arquivo": "src/components/ui/select.tsx",
    "grau": 81,
-   "comunidade": "react"
+   "comunidade": "protectedRoutes.tsx"
   },
   {
    "id": "src_components_ui_select_selecttrigger",
    "rotulo": "SelectTrigger",
    "arquivo": "src/components/ui/select.tsx",
    "grau": 81,
-   "comunidade": "react"
+   "comunidade": "protectedRoutes.tsx"
   },
   {
    "id": "src_lib_safe_date_safeformatdateptbr",
@@ -1593,21 +1592,21 @@
    "rotulo": "src_components_ui_select_select",
    "arquivo": null,
    "grau": 79,
-   "comunidade": "react"
+   "comunidade": "protectedRoutes.tsx"
   },
   {
    "id": "src_components_ui_select_selectvalue",
    "rotulo": "src_components_ui_select_selectvalue",
    "arquivo": null,
    "grau": 79,
-   "comunidade": "react"
+   "comunidade": "protectedRoutes.tsx"
   },
   {
    "id": "ref_react_router_dom",
    "rotulo": "react-router-dom",
    "arquivo": "package.json",
    "grau": 77,
-   "comunidade": "usePageTitle.ts"
+   "comunidade": "lucide-react"
   },
   {
    "id": "src_components_calls_unifiedsoftphone",
@@ -2113,13 +2112,13 @@
   ".lovable/memory/engineering/testing-infrastructure.md": "AgentAssistDashboardCard.tsx",
   ".lovable/memory/features/voip-recommendation-insights.md": "Memories",
   ".lovable/memory/voip/painel-blf-ramais.md": "MockSession",
-  ".lovable/memory/voip/painel-ramais-unificado.md": "usePageTitle.ts",
+  ".lovable/memory/voip/painel-ramais-unificado.md": "badge.tsx",
   ".lovable/plan.md": "O que vou fazer",
   "AGENTS.md": "AGENTS.md — Hello V3",
   "CLAUDE.md": "CLAUDE.md",
   "ESTADO_ATUAL.md": "NextBestActionPanel",
   "README.md": "📞 Bitrix Call Connect - VoIP Enterprise & AI Intelligence",
-  "SYSTEM_FEATURES.md": "📋 Levantamento Completo de Funcionalidades do Sistema",
+  "SYSTEM_FEATURES.md": "PermissionGate.tsx",
   "components.json": "components.json",
   "deno.json": "imports",
   "docs/CONTEXTO-PARA-AGENTES.md": "Contexto para agentes de IA — leia ANTES de qualquer tarefa",
@@ -2203,14 +2202,14 @@
   "docs/estado/funcionalidades-planejadas.md": "5. Em uso por rota",
   "docs/estado/hooks-dormentes.md": "sonner",
   "docs/estado/hooks-parte1.md": "5. Em uso por rota",
-  "docs/estado/hooks-parte2.md": "UnifiedSoftphone.tsx",
+  "docs/estado/hooks-parte2.md": "useScorecards",
   "docs/estado/hooks-parte3.md": "5. Em uso por rota",
   "docs/estado/hooks-parte4.md": "5. Em uso por rota",
   "docs/estado/infra-ci-rotas-integracoes.md": "(C) Segredos e variáveis de ambiente",
   "docs/estado/integracoes.md": "Integrações de Terceiros — Implementadas, Parciais e Planejadas",
   "docs/estado/lib-parte1.md": "ESTADO_ATUAL.md",
   "docs/estado/lib-parte2.md": "utilities-comprehensive.test.ts",
-  "docs/estado/paginas-parte1.md": "ONDA 4 — Funcionalidades incompletas (151–195)",
+  "docs/estado/paginas-parte1.md": "cn",
   "docs/estado/paginas-parte2.md": "Tabela de funcionalidades",
   "docs/observabilidade/SLI_SLO.md": "SLI_SLO.md",
   "docs/pendencias/WIRING-01-permissiongate.md": "PermissionGate.tsx",
@@ -2229,9 +2228,9 @@
   "docs/qa/00-RESUMO.md": "00 — Resumo para o dono",
   "docs/qa/01-INVENTARIO.md": "01 — Inventário do sistema e registro de cobertura",
   "docs/qa/02-CENARIOS.md": "agent",
-  "docs/qa/03-ACHADOS.md": "text",
+  "docs/qa/03-ACHADOS.md": "useAuthContext",
   "docs/qa/04-PLANO.md": "language-detection.ts",
-  "docs/qa/05-PROGRESSO.md": "UnifiedSoftphone.tsx",
+  "docs/qa/05-PROGRESSO.md": "validator.ts",
   "docs/qa/06-ONDA1-FECHAMENTO.md": "Onda 1 — o que o sistema passou a proteger",
   "docs/qa/06-ONDA3-FECHAMENTO.md": "QualityHeatmap.tsx",
   "docs/qa/06-ONDA4-FECHAMENTO.md": "Onda 4 — o inventário dos fios ligados",
@@ -2241,10 +2240,10 @@
   "docs/qa/06-PAGINAS-PUBLICAS.md": "Páginas públicas de marketing — o que a página promete × o que o sistema faz",
   "docs/qa/07-AUDITORIA-BRANCHES.md": "useSLA.ts",
   "docs/qa/07-ESTADO-APOS-PLANO.md": "Estado do sistema depois do plano",
-  "docs/qa/07-REMENSURO-ESTADO.md": "03-ACHADOS.md",
+  "docs/qa/07-REMENSURO-ESTADO.md": "Remensuração de estado — o que envelheceu nos documentos da auditoria",
   "docs/qa/08-FIO-ENTRADA-TELEFONIA.md": "Chamadas que não voltaram a ser gravadas — o fio de entrada da telefonia",
   "docs/qa/onda-37-relatorio-massivo.md": "contact-schema.ts",
-  "docs/qa/onda-38-auditoria-producao.md": "client.ts",
+  "docs/qa/onda-38-auditoria-producao.md": "Onda 38 — Auditoria Massiva End-to-End + Correção de Gaps",
   "docs/qa/onda-39-varredura-branches-e-prs.md": "6. Segunda passada — auditoria do que foi descartado (2026-11-27)",
   "docs/runbooks/incident-response.md": "Runbook — Resposta a Incidentes",
   "eslint.config.js": "package.json",
@@ -2361,54 +2360,54 @@
   "src/App.tsx": "useAuthContext",
   "src/components/SearchInput.tsx": "react",
   "src/components/a/A": "cenarios.mjs",
-  "src/components/accounts/AccountJourneyControl.tsx": "react",
+  "src/components/accounts/AccountJourneyControl.tsx": "protectedRoutes.tsx",
   "src/components/accounts/ChurnSignalsPanel.tsx": "useScorecards",
   "src/components/accounts/__tests__/AccountJourneyControl.test.tsx": "vitest",
   "src/components/achievements/Achievements": "gerar.unit.mjs",
   "src/components/admin/EndpointSparkline.tsx": "webhook-health-utils.ts",
   "src/components/admin/extensions/BulkActionsBar.tsx": "lucide-react",
   "src/components/admin/extensions/BulkAssignTrunkDialog.tsx": "react",
-  "src/components/admin/extensions/ExtensionAuditTimeline.tsx": "usePageTitle.ts",
-  "src/components/admin/extensions/ExtensionDetailsDrawer.tsx": "usePageTitle.ts",
+  "src/components/admin/extensions/ExtensionAuditTimeline.tsx": "cn",
+  "src/components/admin/extensions/ExtensionDetailsDrawer.tsx": "protectedRoutes.tsx",
   "src/components/admin/extensions/ExtensionStatusBadge.tsx": "badge.tsx",
-  "src/components/admin/extensions/ExtensionsFilters.tsx": "client.ts",
-  "src/components/admin/extensions/ExtensionsTable.tsx": "usePageTitle.ts",
+  "src/components/admin/extensions/ExtensionsFilters.tsx": "protectedRoutes.tsx",
+  "src/components/admin/extensions/ExtensionsTable.tsx": "protectedRoutes.tsx",
   "src/components/admin/extensions/HealthScoreBadge.tsx": "ActiveCallDisplay.tsx",
-  "src/components/admin/extensions/StatCard.tsx": "usePageTitle.ts",
+  "src/components/admin/extensions/StatCard.tsx": "lucide-react",
   "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx": "vitest",
   "src/components/admin/ldap/LDAPConfigTab.tsx": "useLDAPSync.ts",
   "src/components/admin/ldap/LDAPLogsTab.tsx": "badge.tsx",
   "src/components/admin/ldap/LDAPMappingTab.tsx": "useLDAPSync.ts",
   "src/components/admin/ldap/types.ts": "useLDAPSync.ts",
   "src/components/admin/voip/TrunkAssignmentsTab.tsx": "Tabela de funcionalidades",
-  "src/components/admin/voip/TrunkHealthHistoryDrawer.tsx": "cn",
+  "src/components/admin/voip/TrunkHealthHistoryDrawer.tsx": "protectedRoutes.tsx",
   "src/components/admin/voip/TrunkMetricsTab.tsx": "lucide-react",
   "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx": "Tabela de funcionalidades",
-  "src/components/admin/voip/VoipTrunkFormDrawer.tsx": "usePageTitle.ts",
+  "src/components/admin/voip/VoipTrunkFormDrawer.tsx": "protectedRoutes.tsx",
   "src/components/admin/webhook-health/EndpointList.tsx": "webhook-health-utils.ts",
   "src/components/admin/webhook-health/EndpointsToolbar.tsx": "webhook-health-utils.ts",
   "src/components/admin/webhook-health/HealthHeatmap.tsx": "webhook-health-utils.ts",
   "src/components/admin/webhook-health/KpiCards.tsx": "lucide-react",
-  "src/components/admin/webhook-health/WebhookSecretsCard.tsx": "PredictiveDialerPanel.tsx",
-  "src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx": "WebhookSecretsCard.test.tsx",
-  "src/components/agent/BargeInNotification.tsx": "cn",
+  "src/components/admin/webhook-health/WebhookSecretsCard.tsx": "badge.tsx",
+  "src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx": "useWebhookSecrets.test.tsx",
+  "src/components/agent/BargeInNotification.tsx": "Index.tsx",
   "src/components/agent/WhisperNotification.tsx": "cn",
   "src/components/ai/AICallAnalysis.tsx": "react",
-  "src/components/ai/CallSimulation.tsx": "lucide-react",
+  "src/components/ai/CallSimulation.tsx": "cn",
   "src/components/ai/LiveCallAnalysis.tsx": "client.ts",
   "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx": "vitest",
-  "src/components/ai/live-call/InsightPanels.tsx": "InsightPanels.tsx",
+  "src/components/ai/live-call/InsightPanels.tsx": "cn",
   "src/components/ai/live-call/TranscriptPreview.tsx": "cn",
-  "src/components/ai/live-call/types.tsx": "client.ts",
+  "src/components/ai/live-call/types.tsx": "cn",
   "src/components/ai/live-call/useLiveInsights.ts": "client.ts",
   "src/components/alerts/AlertStatsCards.tsx": "lucide-react",
-  "src/components/alerts/AlertsTrendChart.tsx": "usePageTitle.ts",
-  "src/components/alerts/CallAlertsList.tsx": "usePageTitle.ts",
-  "src/components/alerts/ContactAlertsList.tsx": "usePageTitle.ts",
+  "src/components/alerts/AlertsTrendChart.tsx": "protectedRoutes.tsx",
+  "src/components/alerts/CallAlertsList.tsx": "cn",
+  "src/components/alerts/ContactAlertsList.tsx": "cn",
   "src/components/auth/LoginBranding.tsx": "Login.tsx",
   "src/components/auth/PasskeyLogin.tsx": "react",
   "src/components/auth/PasskeyManager.tsx": "Tabela de funcionalidades",
-  "src/components/auth/PasswordStrength.tsx": "ForgotPassword.tsx",
+  "src/components/auth/PasswordStrength.tsx": "QueueAudioLibrary.tsx",
   "src/components/auth/PermissionGate.tsx": "PermissionGate.tsx",
   "src/components/auth/ProtectedRoute.tsx": "useAuthContext",
   "src/components/auth/ReauthDialog.tsx": "react",
@@ -2425,10 +2424,10 @@
   "src/components/call-library/CallPlaylistsPanel.tsx": "useScorecards",
   "src/components/call-library/SurveysPanel.tsx": "useScorecards",
   "src/components/call-library/__tests__/SurveysPanel.test.tsx": "sonner",
-  "src/components/callbacks/ScheduleCallbackDialog.tsx": "usePageTitle.ts",
-  "src/components/callbacks/ScheduledCallbacksList.tsx": "usePageTitle.ts",
+  "src/components/callbacks/ScheduleCallbackDialog.tsx": "PredictiveDialerPanel.tsx",
+  "src/components/callbacks/ScheduledCallbacksList.tsx": "PredictiveDialerPanel.tsx",
   "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx": "vitest",
-  "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx": "useGamification.coverage.test.tsx",
+  "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx": "ScheduledCallbacksList.ligarAgora.test.tsx",
   "src/components/calls/ActiveCallBar.tsx": "client.ts",
   "src/components/calls/ActiveCallsIndicator.tsx": "ActiveCallDisplay.tsx",
   "src/components/calls/AtalhosChamadaDialog.tsx": "UnifiedSoftphone.tsx",
@@ -2437,7 +2436,7 @@
   "src/components/calls/CrmSuggestionsCard.tsx": "react",
   "src/components/calls/HoldReminderSettings.tsx": "useHoldReminder.ts",
   "src/components/calls/LiveTranscription.tsx": "useLiveTranscription.ts",
-  "src/components/calls/MeetingSummaryCard.tsx": "usePageTitle.ts",
+  "src/components/calls/MeetingSummaryCard.tsx": "protectedRoutes.tsx",
   "src/components/calls/NetworkStatusBadge.tsx": "useNetworkMonitor",
   "src/components/calls/NextBestActionPanel.tsx": "cn",
   "src/components/calls/SipConnectionStatus.tsx": "ActiveCallDisplay.tsx",
@@ -2451,7 +2450,7 @@
   "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx": "vitest",
   "src/components/calls/__tests__/NextBestActionPanel.test.tsx": "vitest",
   "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx": "vitest",
-  "src/components/calls/live-transcription/TranscriptList.tsx": "react",
+  "src/components/calls/live-transcription/TranscriptList.tsx": "cn",
   "src/components/calls/live-transcription/TranscriptionHeader.tsx": "useLiveTranscription.ts",
   "src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts": "useLiveTranscription.test.ts",
   "src/components/calls/live-transcription/types.ts": "useLiveTranscription.ts",
@@ -2492,12 +2491,12 @@
   "src/components/compliance/dnc/__tests__/ImportDNCDialog.test.tsx": "vitest",
   "src/components/compliance/dnc/__tests__/ReconcileDNCDialog.test.tsx": "ReconcileDNCDialog.test.tsx",
   "src/components/compliance/dnc/constants.ts": "badge.tsx",
-  "src/components/contacts/ContactAlertsDropdown.tsx": "usePageTitle.ts",
+  "src/components/contacts/ContactAlertsDropdown.tsx": "cn",
   "src/components/contacts/ContactCard.tsx": "useContacts.ts",
-  "src/components/contacts/ContactDetailSheet.tsx": "usePageTitle.ts",
+  "src/components/contacts/ContactDetailSheet.tsx": "protectedRoutes.tsx",
   "src/components/contacts/ContactFilters.tsx": "Contacts.tsx",
   "src/components/contacts/ContactGrid.tsx": "useContacts.ts",
-  "src/components/contacts/ContactHistoryTab.tsx": "usePageTitle.ts",
+  "src/components/contacts/ContactHistoryTab.tsx": "cn",
   "src/components/contacts/ContactPagination.tsx": "Contacts.tsx",
   "src/components/contacts/ContactProfileTab.tsx": "lucide-react",
   "src/components/contacts/CreateContactDialog.tsx": "CreateContactDialog.tsx",
@@ -2509,9 +2508,9 @@
   "src/components/contacts/pagination.ts": "Contacts.tsx",
   "src/components/contacts/useBitrixSync.ts": "useContacts.ts",
   "src/components/conversation-intelligence/BattleCardAlert.tsx": "useLiveTranscription.ts",
-  "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx": "QueueMetricsAlertSettings.tsx",
-  "src/components/conversation-intelligence/CoachingTimeline.tsx": "usePageTitle.ts",
-  "src/components/conversation-intelligence/HighlightedSnippet.tsx": "usePageTitle.ts",
+  "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx": "cn",
+  "src/components/conversation-intelligence/CoachingTimeline.tsx": "cn",
+  "src/components/conversation-intelligence/HighlightedSnippet.tsx": "protectedRoutes.tsx",
   "src/components/conversation-intelligence/KeyMomentsTimeline.tsx": "client.ts",
   "src/components/conversation-intelligence/LiveSentimentGraph.tsx": "useLiveSentiment.coverage.test.tsx",
   "src/components/conversation-intelligence/TalkRatioChart.tsx": "client.ts",
@@ -2520,14 +2519,14 @@
   "src/components/dashboard/AgentsList.tsx": "lucide-react",
   "src/components/dashboard/CallVolumeChart.tsx": "lucide-react",
   "src/components/dashboard/DashboardGoalsSettings.tsx": "react",
-  "src/components/dashboard/GoalViolationsHistory.tsx": "lucide-react",
+  "src/components/dashboard/GoalViolationsHistory.tsx": "protectedRoutes.tsx",
   "src/components/dashboard/HoldTrendChart.tsx": "lucide-react",
   "src/components/dashboard/QueueStatus.tsx": "cn",
   "src/components/dashboard/RecentCalls.tsx": "cn",
-  "src/components/dashboard/SortableWidget.tsx": "cn",
+  "src/components/dashboard/SortableWidget.tsx": "Index.tsx",
   "src/components/dashboard/StatsCard.tsx": "lucide-react",
   "src/components/dashboard/SystemIntegrityDashboard.tsx": "lucide-react",
-  "src/components/dashboard/WidgetLibrary.tsx": "cn",
+  "src/components/dashboard/WidgetLibrary.tsx": "Index.tsx",
   "src/components/dashboard/__tests__/ActiveCallsRealtime.erroLeitura.test.tsx": "vitest",
   "src/components/dashboard/__tests__/HoldTrendChart.test.tsx": "HoldTrendChart.test.tsx",
   "src/components/dashboard/__tests__/RecentCalls.test.tsx": "vitest",
@@ -2536,9 +2535,9 @@
   "src/components/dialer/DialerControlPanel.tsx": "usePredictiveDialer.ts",
   "src/components/dialer/PredictiveDialerPanel.tsx": "PredictiveDialerPanel.tsx",
   "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx": "vitest",
-  "src/components/dialer/phone/DeviceNameSetting.tsx": "react",
+  "src/components/dialer/phone/DeviceNameSetting.tsx": "protectedRoutes.tsx",
   "src/components/dialer/phone/FavoriteTagFilter.tsx": "PhoneQuickAccess.tsx",
-  "src/components/dialer/phone/FavoriteTagMenu.tsx": "cn",
+  "src/components/dialer/phone/FavoriteTagMenu.tsx": "PredictiveDialerPanel.tsx",
   "src/components/dialer/phone/PhoneCallScreen.tsx": "PhoneDialer.tsx",
   "src/components/dialer/phone/PhoneDialpad.tsx": "PhoneDialer.tsx",
   "src/components/dialer/phone/PhoneFrame.tsx": "PhoneDialer.tsx",
@@ -2557,18 +2556,18 @@
   "src/components/executive/CustomerSuccessCard.tsx": "lucide-react",
   "src/components/executive/DashboardCharts.tsx": "useExecutiveDashboard.ts",
   "src/components/executive/DealPipelineTrendCard.tsx": "useDealPipelineTrend.test.tsx",
-  "src/components/executive/ForecastCard.tsx": "ADR 009 — Sales Enablement & Revenue Intelligence Suite",
+  "src/components/executive/ForecastCard.tsx": "lucide-react",
   "src/components/executive/GoalsComparisonSection.tsx": "lucide-react",
   "src/components/executive/KPICards.tsx": "useExecutiveDashboard.ts",
   "src/components/executive/MeetingSummaryDashboardCard.tsx": "lucide-react",
   "src/components/executive/MultilingualDashboardCard.tsx": "language-detection.ts",
   "src/components/executive/OmnichannelCard.tsx": "useSLA.coverage.test.tsx",
   "src/components/executive/OutboundComplianceCard.tsx": "lucide-react",
-  "src/components/executive/PendingFollowupsCard.tsx": "lucide-react",
-  "src/components/executive/QualityTrunkDashboard.tsx": "ObservabilityDashboard.tsx",
+  "src/components/executive/PendingFollowupsCard.tsx": "cn",
+  "src/components/executive/QualityTrunkDashboard.tsx": "usePageTitle",
   "src/components/executive/RealtimeQualityDashboard.tsx": "Onda 6 — Performance (236–258, 23 etapas)",
   "src/components/executive/TrendIndicator.tsx": "lucide-react",
-  "src/components/executive/VoipInfrastructureTab.tsx": "badge.tsx",
+  "src/components/executive/VoipInfrastructureTab.tsx": "ObservabilityDashboard.tsx",
   "src/components/executive/VolumeForecastCard.tsx": "lucide-react",
   "src/components/executive/__tests__/ConversationIntelligenceCard.test.tsx": "ConversationIntelligenceCard.test.tsx",
   "src/components/executive/__tests__/DealPipelineTrendCard.test.tsx": "useDealPipelineTrend.test.tsx",
@@ -2580,12 +2579,12 @@
   "src/components/gamification/BadgeCard.tsx": "useGamification.ts",
   "src/components/gamification/BadgesShowcase.tsx": "useGamification.ts",
   "src/components/gamification/GamificationDashboard.tsx": "5. Em uso por rota",
-  "src/components/gamification/WeeklyRanking.tsx": "cn",
+  "src/components/gamification/WeeklyRanking.tsx": "AgentGoalsGrid.tsx",
   "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx": "AgentGoalsProgress.tsx",
   "src/components/gamification/__tests__/WeeklyRanking.test.tsx": "vitest",
   "src/components/hold-alerts/HoldAlertStatsCards.tsx": "traceHeaders",
-  "src/components/hold-alerts/HoldAlertsFilters.tsx": "react",
-  "src/components/hold-alerts/HoldAlertsTable.tsx": "usePageTitle",
+  "src/components/hold-alerts/HoldAlertsFilters.tsx": "cn",
+  "src/components/hold-alerts/HoldAlertsTable.tsx": "cn",
   "src/components/home/Home": "gerar.unit.mjs",
   "src/components/knowledge/ArticleHistoryCard.tsx": "ArticleHistoryCard.tsx",
   "src/components/knowledge/__tests__/ArticleHistoryCard.test.tsx": "ArticleHistoryCard.tsx",
@@ -2594,8 +2593,8 @@
   "src/components/layout/CommandPalette.tsx": "Mapa do repositório — referência para agentes",
   "src/components/layout/GlobalServices.tsx": "sonner",
   "src/components/layout/MobileBottomNav.tsx": "cn",
-  "src/components/layout/NeonPageHeader.tsx": "usePageTitle",
-  "src/components/layout/NeonPageLayout.tsx": "react",
+  "src/components/layout/NeonPageHeader.tsx": "protectedRoutes.tsx",
+  "src/components/layout/NeonPageLayout.tsx": "protectedRoutes.tsx",
   "src/components/layout/OnboardingWizard.tsx": "AppLayout.tsx",
   "src/components/layout/ThemeToggle.tsx": "CommandPalette.tsx",
   "src/components/layout/__tests__/AppSidebar.test.tsx": "sidebar.tsx",
@@ -2624,13 +2623,13 @@
   "src/components/network/WhatIfSimulatorDialog.tsx": "useVoipRecommendations.ts",
   "src/components/network/__tests__/QualityForecastCard.test.tsx": "sonner",
   "src/components/notification-center/NotificationList.tsx": "NotificationList.tsx",
-  "src/components/notification-center/PreferencesPanel.tsx": "react",
+  "src/components/notification-center/PreferencesPanel.tsx": "protectedRoutes.tsx",
   "src/components/notification-center/__tests__/useNotificationCenter.cache.test.tsx": "@tanstack/react-query",
   "src/components/notification-center/constants.ts": "NotificationList.tsx",
   "src/components/notification-center/useNotificationCenter.ts": "useScorecards",
-  "src/components/notifications/UnifiedNotificationDropdown.tsx": "usePageTitle.ts",
+  "src/components/notifications/UnifiedNotificationDropdown.tsx": "cn",
   "src/components/observability/ErrorsTab.tsx": "badge.tsx",
-  "src/components/observability/HealthTab.tsx": "lucide-react",
+  "src/components/observability/HealthTab.tsx": "ObservabilityDashboard.tsx",
   "src/components/observability/LoadTestTab.tsx": "ObservabilityDashboard.tsx",
   "src/components/observability/SecurityRlsTab.tsx": "badge.tsx",
   "src/components/observability/VitalsTab.tsx": "useWebVitals.ts",
@@ -2650,7 +2649,7 @@
   "src/components/queue/QueueGoalsTab.tsx": "useQueueMetrics.ts",
   "src/components/queue/QueueMetricsCards.tsx": "useQueueMetrics.ts",
   "src/components/queue/QueueRealtimeCharts.tsx": "useQueueMetrics.ts",
-  "src/components/queues/QueueAudioLibrary.tsx": "react",
+  "src/components/queues/QueueAudioLibrary.tsx": "QueueAudioLibrary.tsx",
   "src/components/queues/QueueAudioSlotSelect.tsx": "queue-audio.ts",
   "src/components/queues/QueueCard.tsx": "useCallQueues.ts",
   "src/components/queues/QueueFormDialog.tsx": "useCallQueues.ts",
@@ -2658,15 +2657,15 @@
   "src/components/queues/QueueSkillRequirements.tsx": "useQueueSkillRequirements.ts",
   "src/components/queues/__tests__/QueueAudioLibrary.test.tsx": "vitest",
   "src/components/queues/__tests__/QueueSkillRequirements.test.tsx": "vitest",
-  "src/components/ranking/AgentGoalsGrid.tsx": "lucide-react",
+  "src/components/ranking/AgentGoalsGrid.tsx": "AgentGoalsGrid.tsx",
   "src/components/ranking/AgentPodium.tsx": "lucide-react",
   "src/components/ranking/AgentRankingTable.tsx": "lucide-react",
   "src/components/ranking/AgentSummaryStats.tsx": "lucide-react",
-  "src/components/ranking/GoalsConfigDialog.tsx": "lucide-react",
+  "src/components/ranking/GoalsConfigDialog.tsx": "AgentGoalsGrid.tsx",
   "src/components/ranking/PerformanceEvolutionChart.tsx": "lucide-react",
   "src/components/recordings/TranscriptionDialog.tsx": "useRecordings.ts",
   "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx": "useRecordings.ts",
-  "src/components/renewals/RenewalDialog.tsx": "lucide-react",
+  "src/components/renewals/RenewalDialog.tsx": "react",
   "src/components/renewals/__tests__/RenewalDialog.test.tsx": "vitest",
   "src/components/ringgroups/RingGroupCard.tsx": "ring-group.ts",
   "src/components/ringgroups/RingGroupFormDialog.tsx": "react",
@@ -2674,61 +2673,61 @@
   "src/components/security-alerts/AlertDetailsDialog.tsx": "SecurityAlerts.tsx",
   "src/components/security-alerts/AlertsDailyChart.tsx": "lucide-react",
   "src/components/security-alerts/AlertsFilterBar.tsx": "security-alerts-presets.ts",
-  "src/components/security-alerts/AlertsHeader.tsx": "cn",
+  "src/components/security-alerts/AlertsHeader.tsx": "PredictiveDialerPanel.tsx",
   "src/components/security-alerts/AlertsTimelineCard.tsx": "SecurityAlerts.tsx",
   "src/components/security-alerts/KpiStrip.tsx": "lucide-react",
   "src/components/security-alerts/PresetsMenu.tsx": "security-alerts-presets.ts",
   "src/components/security-alerts/VirtualTimeline.tsx": "SecurityAlerts.tsx",
   "src/components/security-alerts/WebhookConfigDialog.tsx": "WebhookConfigDialog.tsx",
-  "src/components/security-alerts/WebhookHistoryEntryRow.tsx": "badge.tsx",
+  "src/components/security-alerts/WebhookHistoryEntryRow.tsx": "usePageTitle",
   "src/components/security-alerts/severity.ts": "SecurityAlerts.tsx",
   "src/components/security/NotificationPermissionBanner.tsx": "AppLayout.tsx",
-  "src/components/settings/BitrixIntegration.tsx": "react",
-  "src/components/settings/BitrixSyncStatus.tsx": "usePageTitle.ts",
+  "src/components/settings/BitrixIntegration.tsx": "protectedRoutes.tsx",
+  "src/components/settings/BitrixSyncStatus.tsx": "lucide-react",
   "src/components/settings/ProfileSettings.tsx": "useAuthContext",
   "src/components/settings/SystemLogs.tsx": "lucide-react",
-  "src/components/settings/SystemMaintenancePanel.tsx": "lucide-react",
+  "src/components/settings/SystemMaintenancePanel.tsx": "protectedRoutes.tsx",
   "src/components/settings/VoipSettings.tsx": "useAuthContext",
-  "src/components/success/NewMilestoneDialog.tsx": "PredictiveDialerPanel.tsx",
-  "src/components/success/NewSuccessPlanDialog.tsx": "PredictiveDialerPanel.tsx",
+  "src/components/success/NewMilestoneDialog.tsx": "react",
+  "src/components/success/NewSuccessPlanDialog.tsx": "react",
   "src/components/supervisor/AlertSoundSettings.tsx": "useSupervisorPanel.ts",
   "src/components/supervisor/QueueTrendChart.tsx": "useQueueMetrics.ts",
   "src/components/supervisor/SoundProfileManager.tsx": "useSupervisorPanel.ts",
   "src/components/supervisor/SupervisorPanel.tsx": "useSupervisorPanel.ts",
-  "src/components/supervisor/panel/ActiveCallsList.tsx": "usePageTitle.ts",
+  "src/components/supervisor/panel/ActiveCallsList.tsx": "cn",
   "src/components/supervisor/panel/BargeInBanner.tsx": "useSupervisorPanel.ts",
-  "src/components/supervisor/panel/CallActionTabs.tsx": "usePageTitle.ts",
+  "src/components/supervisor/panel/CallActionTabs.tsx": "protectedRoutes.tsx",
   "src/components/supervisor/panel/PanelHeader.tsx": "useSupervisorPanel.ts",
   "src/components/supervisor/panel/QueueMetricsGrid.tsx": "ActiveCallDisplay.tsx",
   "src/components/supervisor/panel/TrendChartToggle.tsx": "useSupervisorPanel.ts",
   "src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx": "useSupervisorPanel.ts",
   "src/components/supervisor/panel/types.ts": "useSupervisorPanel.ts",
-  "src/components/translation/LiveTranslationPanel.tsx": "PredictiveDialerPanel.tsx",
+  "src/components/translation/LiveTranslationPanel.tsx": "QueueAudioLibrary.tsx",
   "src/components/ui/VirtualList.tsx": "cn",
   "src/components/ui/__tests__/button.test.tsx": "vitest",
   "src/components/ui/__tests__/search-input.test.tsx": "vitest",
   "src/components/ui/accordion.tsx": "cn",
-  "src/components/ui/alert-dialog.tsx": "PredictiveDialerPanel.tsx",
-  "src/components/ui/alert.tsx": "PredictiveDialerPanel.tsx",
+  "src/components/ui/alert-dialog.tsx": "badge.tsx",
+  "src/components/ui/alert.tsx": "QueueAudioLibrary.tsx",
   "src/components/ui/animations.tsx": "animations.tsx",
   "src/components/ui/aspect-ratio.tsx": "package.json",
-  "src/components/ui/avatar.tsx": "cn",
+  "src/components/ui/avatar.tsx": "AgentGoalsGrid.tsx",
   "src/components/ui/badge.tsx": "ActiveCallDisplay.tsx",
   "src/components/ui/breadcrumb-nav.tsx": "AppLayout.tsx",
   "src/components/ui/breadcrumb.tsx": "cn",
   "src/components/ui/button.tsx": "cn",
-  "src/components/ui/calendar.tsx": "react",
+  "src/components/ui/calendar.tsx": "cn",
   "src/components/ui/card.tsx": "lucide-react",
   "src/components/ui/carousel.tsx": "carousel.tsx",
   "src/components/ui/chart.tsx": "chart.tsx",
-  "src/components/ui/checkbox.tsx": "badge.tsx",
+  "src/components/ui/checkbox.tsx": "react",
   "src/components/ui/collapsible.tsx": "useSupervisorPanel.ts",
   "src/components/ui/command.tsx": "CommandPalette.tsx",
   "src/components/ui/context-menu.tsx": "cn",
   "src/components/ui/dialog.tsx": "react",
   "src/components/ui/drawer.tsx": "cn",
-  "src/components/ui/dropdown-menu.tsx": "cn",
-  "src/components/ui/empty-state.tsx": "usePageTitle",
+  "src/components/ui/dropdown-menu.tsx": "PredictiveDialerPanel.tsx",
+  "src/components/ui/empty-state.tsx": "protectedRoutes.tsx",
   "src/components/ui/form.tsx": "CreateContactDialog.tsx",
   "src/components/ui/hover-card.tsx": "cn",
   "src/components/ui/input-otp.tsx": "cn",
@@ -2738,23 +2737,23 @@
   "src/components/ui/menubar.tsx": "cn",
   "src/components/ui/navigation-menu.tsx": "cn",
   "src/components/ui/pagination.tsx": "cn",
-  "src/components/ui/popover.tsx": "react",
+  "src/components/ui/popover.tsx": "cn",
   "src/components/ui/progress.tsx": "lucide-react",
   "src/components/ui/radio-group.tsx": "cn",
   "src/components/ui/resizable.tsx": "cn",
   "src/components/ui/scroll-area.tsx": "cn",
   "src/components/ui/search-input.tsx": "react",
-  "src/components/ui/select.tsx": "cn",
+  "src/components/ui/select.tsx": "protectedRoutes.tsx",
   "src/components/ui/separator.tsx": "react",
-  "src/components/ui/sheet.tsx": "cn",
+  "src/components/ui/sheet.tsx": "protectedRoutes.tsx",
   "src/components/ui/sidebar.tsx": "sidebar.tsx",
   "src/components/ui/skeleton-loader.tsx": "skeleton-loader.tsx",
   "src/components/ui/skeleton.tsx": "lucide-react",
   "src/components/ui/slider.tsx": "QueueMetricsAlertSettings.tsx",
   "src/components/ui/sonner.tsx": "useAuthContext",
-  "src/components/ui/switch.tsx": "react",
+  "src/components/ui/switch.tsx": "protectedRoutes.tsx",
   "src/components/ui/table.tsx": "cn",
-  "src/components/ui/tabs.tsx": "usePageTitle.ts",
+  "src/components/ui/tabs.tsx": "protectedRoutes.tsx",
   "src/components/ui/textarea.tsx": "react",
   "src/components/ui/toast.tsx": "hooks/use-toast.ts",
   "src/components/ui/toaster.tsx": "hooks/use-toast.ts",
@@ -2771,7 +2770,7 @@
   "src/components/voice/overlay/VoiceVisualEffects.tsx": "VoiceAssistantDialog.tsx",
   "src/components/voice/overlay/usePhaseColors.ts": "VoiceAssistantDialog.tsx",
   "src/components/voice/voice-intent.ts": "VoiceAssistantDialog.tsx",
-  "src/components/whatsapp/WhatsappComposer.tsx": "cn",
+  "src/components/whatsapp/WhatsappComposer.tsx": "PredictiveDialerPanel.tsx",
   "src/contexts/AuthContext.tsx": "useAuthContext",
   "src/contexts/CallContext.tsx": "A-283 — Extração de campos CRM sem gatilho manual",
   "src/contexts/ReauthContext.tsx": "ReauthContext.tsx",
@@ -2785,7 +2784,7 @@
   "src/hooks/__tests__/slaBreach.test.ts": "useSLA.ts",
   "src/hooks/__tests__/use-mobile.coverage.test.tsx": "sidebar.tsx",
   "src/hooks/__tests__/use-toast.coverage.test.tsx": "vitest",
-  "src/hooks/__tests__/useAccountJourney.coverage.test.tsx": "useAccountJourney.coverage.test.tsx",
+  "src/hooks/__tests__/useAccountJourney.coverage.test.tsx": "ArticleHistoryCard.tsx",
   "src/hooks/__tests__/useAccounts.coverage.test.tsx": "vitest",
   "src/hooks/__tests__/useAccounts.test.ts": "client.ts",
   "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx": "useGamification.ts",
@@ -2925,7 +2924,7 @@
   "src/hooks/__tests__/useRoutingRules.coverage.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/useSLA.compliance.test.ts": "useSLA.ts",
   "src/hooks/__tests__/useSLA.coverage.test.tsx": "useSLA.coverage.test.tsx",
-  "src/hooks/__tests__/useSavedFilters.coverage.test.tsx": "useSavedFilters.coverage.test.tsx",
+  "src/hooks/__tests__/useSavedFilters.coverage.test.tsx": "ArticleHistoryCard.tsx",
   "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx": "useScheduledCallbacks.coverage.test.tsx",
   "src/hooks/__tests__/useScorecards.coverage.test.tsx": "useAgentRanking.ts",
   "src/hooks/__tests__/useScorecards.transicao.test.tsx": "useAgentRanking.ts",
@@ -3046,7 +3045,7 @@
   "src/hooks/useConsent.ts": "useConsent.coverage.test.tsx",
   "src/hooks/useContactAlerts.ts": "sonner",
   "src/hooks/useContactInsights.ts": "useContacts.ts",
-  "src/hooks/useContacts.ts": "usePageTitle.ts",
+  "src/hooks/useContacts.ts": "cn",
   "src/hooks/useConversations.ts": "useConversations.ts",
   "src/hooks/useCriticalAlertNotifications.ts": "client.ts",
   "src/hooks/useCrmFieldSuggestions.ts": "useCrmFieldSuggestions.coverage.test.tsx",
@@ -3054,7 +3053,7 @@
   "src/hooks/useDNCCompliance.ts": "client.ts",
   "src/hooks/useDashboardData.ts": "useDashboardData.ts",
   "src/hooks/useDashboardGoals.ts": "sonner",
-  "src/hooks/useDashboardLayout.ts": "cn",
+  "src/hooks/useDashboardLayout.ts": "Index.tsx",
   "src/hooks/useDataLakeExports.ts": "@tanstack/react-query",
   "src/hooks/useDealForecast.ts": "traceHeaders",
   "src/hooks/useDealPipelineTrend.ts": "useDealPipelineTrend.test.tsx",
@@ -3067,7 +3066,7 @@
   "src/hooks/useExtensionAudit.ts": "client.ts",
   "src/hooks/useExtensionAuditHistory.ts": "client.ts",
   "src/hooks/useExtensionsAdmin.ts": "5. Em uso por rota",
-  "src/hooks/useExtensionsOverview.ts": "usePageTitle.ts",
+  "src/hooks/useExtensionsOverview.ts": "protectedRoutes.tsx",
   "src/hooks/useFinancialImpact.ts": "useFinancialImpact.ts",
   "src/hooks/useForecastVolume.ts": "traceHeaders",
   "src/hooks/useGamification.ts": "useGamification.ts",
@@ -3087,11 +3086,11 @@
   "src/hooks/useLiveAssist.ts": "cn",
   "src/hooks/useLiveSentiment.ts": "useLiveSentiment.coverage.test.tsx",
   "src/hooks/useLiveTranslation.ts": "traceHeaders",
-  "src/hooks/useLockedWrite.ts": "cn",
+  "src/hooks/useLockedWrite.ts": "react",
   "src/hooks/useLoginLockout.ts": "client.ts",
   "src/hooks/useMFA.ts": "useAuthContext",
   "src/hooks/useMeetingSummary.ts": "useMeetingSummary.ts",
-  "src/hooks/useMultiChannelCall.ts": "UnifiedSoftphone.tsx",
+  "src/hooks/useMultiChannelCall.ts": "usePredictiveDialer.ts",
   "src/hooks/useMultiDeviceRing.ts": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/hooks/useNetworkMonitor.ts": "useNetworkMonitor",
   "src/hooks/useNotificationPreferences.ts": "useAuthContext",
@@ -3123,7 +3122,7 @@
   "src/hooks/useRoutingRules.ts": "@tanstack/react-query",
   "src/hooks/useSLA.ts": "useSLA.ts",
   "src/hooks/useSavedFilters.ts": "client.ts",
-  "src/hooks/useScheduledCallbacks.ts": "client.ts",
+  "src/hooks/useScheduledCallbacks.ts": "PredictiveDialerPanel.tsx",
   "src/hooks/useScorecards.ts": "useAgentRanking.ts",
   "src/hooks/useSecurityAlertNotifications.ts": "SecurityAlerts.tsx",
   "src/hooks/useSecurityDashboard.ts": "useAgentRanking.ts",
@@ -3134,7 +3133,7 @@
   "src/hooks/useShifts.ts": "client.ts",
   "src/hooks/useSipCall.ts": "useSipCall.ts",
   "src/hooks/useSkills.ts": "@tanstack/react-query",
-  "src/hooks/useSuccessPlans.ts": "PredictiveDialerPanel.tsx",
+  "src/hooks/useSuccessPlans.ts": "useAgentRanking.ts",
   "src/hooks/useSupervisorPanel.ts": "useSupervisorPanel.ts",
   "src/hooks/useSurveys.ts": "useSurveys.coverage.test.tsx",
   "src/hooks/useSyncHistory.ts": "sync-history.ts",
@@ -3152,7 +3151,7 @@
   "src/hooks/useVoiceBiometrics.ts": "useVoiceBiometrics.ts",
   "src/hooks/useVoiceCommand.ts": "useVoiceCommand.ts",
   "src/hooks/useVoicePreferences.ts": "useVoicePreferences.ts",
-  "src/hooks/useVoipAnomalies.ts": "UnifiedSoftphone.tsx",
+  "src/hooks/useVoipAnomalies.ts": "useExtensionsOverview.ts",
   "src/hooks/useVoipAutoRemediation.ts": "useSipCall.ts",
   "src/hooks/useVoipCapacityRecommendations.ts": "Memories",
   "src/hooks/useVoipDiagnosticVoiceQA.ts": "client.ts",
@@ -3167,7 +3166,7 @@
   "src/hooks/useVoipRecommendationInsights.ts": "traceHeaders",
   "src/hooks/useVoipRecommendationSimulate.ts": "traceHeaders",
   "src/hooks/useVoipRecommendations.ts": "useVoipRecommendations.ts",
-  "src/hooks/useVoipTrunks.ts": "lib/schema.ts",
+  "src/hooks/useVoipTrunks.ts": "protectedRoutes.tsx",
   "src/hooks/useWavoipCall.ts": "useSipCall.ts",
   "src/hooks/useWebAuthn.ts": "Login.tsx",
   "src/hooks/useWebVitals.ts": "useWebVitals.ts",
@@ -3175,7 +3174,7 @@
   "src/hooks/useWebhookHealthData.ts": "Tabela de funcionalidades",
   "src/hooks/useWebhookHistory.ts": "security-alerts-webhook-history.ts",
   "src/hooks/useWebhookQueue.ts": "security-alerts-webhook-queue.ts",
-  "src/hooks/useWebhookSecrets.ts": "useWebhookSecrets.ts",
+  "src/hooks/useWebhookSecrets.ts": "useWebhookSecrets.test.tsx",
   "src/hooks/useWhatsappRewrite.ts": "client.ts",
   "src/integrations/lovable/index.ts": "Login.tsx",
   "src/integrations/supabase/__tests__/client.correlation.test.ts": "traceHeaders",
@@ -3232,7 +3231,7 @@
   "src/lib/__tests__/queue-metrics.test.ts": "queue.ts",
   "src/lib/__tests__/reportCsv.test.ts": "reportCsv.ts",
   "src/lib/__tests__/ring-group.test.ts": "ring-group.ts",
-  "src/lib/__tests__/safe-date.test.ts": "badge.tsx",
+  "src/lib/__tests__/safe-date.test.ts": "usePageTitle",
   "src/lib/__tests__/safe-number.instrumentation.test.ts": "safe-number.ts",
   "src/lib/__tests__/safe-number.test.ts": "safe-number.ts",
   "src/lib/__tests__/scorecardTransitions.test.ts": "useSLA.ts",
@@ -3276,7 +3275,7 @@
   "src/lib/bitrix/circuit-breaker.ts": "useBitrix.ts",
   "src/lib/bitrix/retry.ts": "useBitrix.ts",
   "src/lib/bitrix/sync-log.ts": "useBitrix.ts",
-  "src/lib/blf.ts": "BlfLampCard.tsx",
+  "src/lib/blf.ts": "blf.ts",
   "src/lib/call-audio.ts": "call-audio.ts",
   "src/lib/call-park.ts": "useCallPark.ts",
   "src/lib/call-queue.ts": "call-queue.ts",
@@ -3323,12 +3322,12 @@
   "src/lib/notifications/index.ts": "utilities-comprehensive.test.ts",
   "src/lib/outbound-scoring.ts": "outbound-scoring.ts",
   "src/lib/password/index.ts": "utilities-comprehensive.test.ts",
-  "src/lib/pendingCallWrites.ts": "UnifiedSoftphone.tsx",
+  "src/lib/pendingCallWrites.ts": "useCallSession",
   "src/lib/phone-normalization.ts": "contact-schema.ts",
   "src/lib/queue-audio.ts": "useQueueAudioPrompts.ts",
   "src/lib/ring-group.ts": "ring-group.ts",
   "src/lib/ringtone-presets.ts": "useRingtoneSettings.ts",
-  "src/lib/route-prefetch.ts": "PredictiveDialerPanel.tsx",
+  "src/lib/route-prefetch.ts": "protectedRoutes.tsx",
   "src/lib/safe-date.ts": "badge.tsx",
   "src/lib/safe-number.ts": "safe-number.ts",
   "src/lib/schema.ts": "lib/schema.ts",
@@ -3339,7 +3338,7 @@
   "src/lib/security-alerts-webhook-queue.ts": "security-alerts-webhook-queue.ts",
   "src/lib/security-alerts-webhook-validation.ts": "WebhookConfigDialog.tsx",
   "src/lib/security-alerts-webhook.ts": "security-alerts-webhook.ts",
-  "src/lib/security-report-data.ts": "useGamification.coverage.test.tsx",
+  "src/lib/security-report-data.ts": "SecurityReport.test.tsx",
   "src/lib/session-expiry.ts": "useAuthContext",
   "src/lib/session/__tests__/index.coverage.test.ts": "session/index.ts",
   "src/lib/session/index.ts": "session/index.ts",
@@ -3377,10 +3376,10 @@
   "src/pages/B": "cenarios.mjs",
   "src/pages/BattleCards.tsx": "react",
   "src/pages/BlfBoard.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
-  "src/pages/BlockedAccessLogs.tsx": "badge.tsx",
+  "src/pages/BlockedAccessLogs.tsx": "usePageTitle",
   "src/pages/Cadences.tsx": "useContacts",
   "src/pages/CallAnalytics.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
-  "src/pages/CallFlowDesigner.tsx": "PredictiveDialerPanel.tsx",
+  "src/pages/CallFlowDesigner.tsx": "react",
   "src/pages/CallHistory.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/CallLibrary.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/CallPark.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
@@ -3388,7 +3387,7 @@
   "src/pages/Callbacks.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/Calls.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/Coaching.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
-  "src/pages/Compliance.tsx": "usePageTitle",
+  "src/pages/Compliance.tsx": "badge.tsx",
   "src/pages/ConcurrencyConflicts.tsx": "usePageTitle",
   "src/pages/ContactInsights.tsx": "lucide-react",
   "src/pages/Contacts.tsx": "Contacts.tsx",
@@ -3396,10 +3395,10 @@
   "src/pages/Dialer.tsx": "usePageTitle",
   "src/pages/ExecutiveDashboard.tsx": "usePageTitle",
   "src/pages/ExternalRecordingsImport.tsx": "usePageTitle",
-  "src/pages/FinancialImpact.tsx": "usePageTitle",
-  "src/pages/ForgotPassword.tsx": "ForgotPassword.tsx",
-  "src/pages/Gamification.tsx": "usePageTitle",
-  "src/pages/GeoBlocking.tsx": "badge.tsx",
+  "src/pages/FinancialImpact.tsx": "protectedRoutes.tsx",
+  "src/pages/ForgotPassword.tsx": "usePageTitle",
+  "src/pages/Gamification.tsx": "protectedRoutes.tsx",
+  "src/pages/GeoBlocking.tsx": "usePageTitle",
   "src/pages/HoldAlertSettings.tsx": "cn",
   "src/pages/HoldAlerts.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/HoldMetrics.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
@@ -3408,17 +3407,17 @@
   "src/pages/Inbox.tsx": "useConversations.ts",
   "src/pages/Index.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/Knowledge.tsx": "useKnowledgeBase.coverage.test.tsx",
-  "src/pages/LDAPSync.tsx": "badge.tsx",
+  "src/pages/LDAPSync.tsx": "usePageTitle",
   "src/pages/Lazy": "gerar-rotas.mjs",
   "src/pages/Learning.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/Login.tsx": "Login.tsx",
-  "src/pages/Marketplace.tsx": "ForgotPassword.tsx",
-  "src/pages/MeetingSummaries.tsx": "usePageTitle.ts",
+  "src/pages/Marketplace.tsx": "QueueAudioLibrary.tsx",
+  "src/pages/MeetingSummaries.tsx": "protectedRoutes.tsx",
   "src/pages/MultiDeviceRing.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/NetworkDiagnostics.tsx": "lucide-react",
   "src/pages/NotFound.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/NotificationCenter.tsx": "useScorecards",
-  "src/pages/NumberPorting.tsx": "badge.tsx",
+  "src/pages/NumberPorting.tsx": "usePageTitle",
   "src/pages/ObservabilityDashboard.tsx": "vitest",
   "src/pages/Onboarding.tsx": "lucide-react",
   "src/pages/OutboundCompliance.tsx": "outbound-scoring.ts",
@@ -3426,15 +3425,15 @@
   "src/pages/PasswordResetApproval.tsx": "badge.tsx",
   "src/pages/Permissions.tsx": "badge.tsx",
   "src/pages/PhoneDialer.tsx": "PhoneDialer.tsx",
-  "src/pages/PredictiveDialer.tsx": "react",
-  "src/pages/QRProvisioning.tsx": "react",
+  "src/pages/PredictiveDialer.tsx": "protectedRoutes.tsx",
+  "src/pages/QRProvisioning.tsx": "protectedRoutes.tsx",
   "src/pages/QueueMetricsAlertSettings.tsx": "usePageTitle",
   "src/pages/QueueMetricsDashboard.tsx": "usePageTitle",
-  "src/pages/RateLimitDashboard.tsx": "badge.tsx",
+  "src/pages/RateLimitDashboard.tsx": "usePageTitle",
   "src/pages/Recordings.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
-  "src/pages/Register.tsx": "ForgotPassword.tsx",
+  "src/pages/Register.tsx": "QueueAudioLibrary.tsx",
   "src/pages/Renewals.tsx": "useContacts",
-  "src/pages/Reports.tsx": "usePageTitle.ts",
+  "src/pages/Reports.tsx": "protectedRoutes.tsx",
   "src/pages/ResetPassword.tsx": "usePageTitle",
   "src/pages/RingGroups.tsx": "usePageTitle",
   "src/pages/Roles.tsx": "usePageTitle",
@@ -3443,26 +3442,26 @@
   "src/pages/Scheduling.tsx": "useTimeOff.coverage.test.tsx",
   "src/pages/Scorecards.tsx": "useScorecards",
   "src/pages/SecurityDashboard.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
-  "src/pages/SecurityMonitoring.tsx": "badge.tsx",
-  "src/pages/SecurityReport.tsx": "lucide-react",
+  "src/pages/SecurityMonitoring.tsx": "cn",
+  "src/pages/SecurityReport.tsx": "usePageTitle",
   "src/pages/SessionManagement.tsx": "Tabela de funcionalidades",
   "src/pages/Settings.tsx": "Onda 4 — Funcionalidades incompletas (151–180, 30 etapas)",
   "src/pages/ShiftSwapSuggestions.tsx": "@tanstack/react-query",
   "src/pages/Skills.tsx": "usePageTitle",
   "src/pages/SlaViolations.tsx": "useSLA.ts",
-  "src/pages/Status.tsx": "ForgotPassword.tsx",
+  "src/pages/Status.tsx": "QueueAudioLibrary.tsx",
   "src/pages/SuccessPlans.tsx": "useContacts",
-  "src/pages/TollFreeNumbers.tsx": "badge.tsx",
+  "src/pages/TollFreeNumbers.tsx": "usePageTitle",
   "src/pages/TopicDetection.tsx": "badge.tsx",
   "src/pages/Trackers.tsx": "usePageTitle",
-  "src/pages/TranslationCenter.tsx": "usePageTitle.ts",
-  "src/pages/TwoFactorAuth.tsx": "usePageTitle.ts",
+  "src/pages/TranslationCenter.tsx": "protectedRoutes.tsx",
+  "src/pages/TwoFactorAuth.tsx": "QueueAudioLibrary.tsx",
   "src/pages/Unauthorized.tsx": "Onda 7 — Experiência de uso e consistência (259–281, 23 etapas)",
-  "src/pages/VerifyEmail.tsx": "ForgotPassword.tsx",
+  "src/pages/VerifyEmail.tsx": "QueueAudioLibrary.tsx",
   "src/pages/VideoConference.tsx": "react",
   "src/pages/VirtualFax.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/pages/VoiceSecurity.tsx": "useVoiceBiometrics.ts",
-  "src/pages/Voicemail.tsx": "PredictiveDialerPanel.tsx",
+  "src/pages/Voicemail.tsx": "badge.tsx",
   "src/pages/__tests__/AgentAssist.recordWin.test.tsx": "vitest",
   "src/pages/__tests__/Cadences.crud.test.tsx": "vitest",
   "src/pages/__tests__/CallHistory.deeplink.test.tsx": "vitest",
@@ -3485,7 +3484,7 @@
   "src/pages/__tests__/Scheduling.folga.test.tsx": "useTimeOff.coverage.test.tsx",
   "src/pages/__tests__/SecurityDashboard.test.tsx": "vitest",
   "src/pages/__tests__/SecurityMonitoring.test.tsx": "vitest",
-  "src/pages/__tests__/SecurityReport.test.tsx": "useGamification.coverage.test.tsx",
+  "src/pages/__tests__/SecurityReport.test.tsx": "SecurityReport.test.tsx",
   "src/pages/__tests__/Settings.duploClique.test.tsx": "vitest",
   "src/pages/__tests__/Skills.matriz.test.tsx": "vitest",
   "src/pages/__tests__/SlaViolations.test.tsx": "useSLA.ts",
@@ -3497,13 +3496,13 @@
   "src/pages/admin/Admin": "gerar.unit.mjs",
   "src/pages/admin/ClientErrors.tsx": "useClientErrors.ts",
   "src/pages/admin/DataExport.tsx": "@tanstack/react-query",
-  "src/pages/admin/DatabaseHealth.tsx": "badge.tsx",
+  "src/pages/admin/DatabaseHealth.tsx": "usePageTitle",
   "src/pages/admin/ExtensionsAdmin.tsx": "4.3 Auto-refresh",
   "src/pages/admin/SecurityAlerts.tsx": "SecurityAlerts.tsx",
-  "src/pages/admin/SecurityAuditDashboard.tsx": "usePageTitle.ts",
+  "src/pages/admin/SecurityAuditDashboard.tsx": "protectedRoutes.tsx",
   "src/pages/admin/SloDashboard.tsx": "SloDashboard.tsx",
   "src/pages/admin/VoiceQuality.tsx": "badge.tsx",
-  "src/pages/admin/VoipTrunksAdmin.tsx": "usePageTitle.ts",
+  "src/pages/admin/VoipTrunksAdmin.tsx": "protectedRoutes.tsx",
   "src/pages/admin/WebhookHealth.tsx": "webhook-health-utils.ts",
   "src/pages/admin/__tests__/ClientErrors.test.tsx": "useClientErrors.ts",
   "src/pages/admin/__tests__/CronHealthCard.test.tsx": "vitest",
@@ -3523,12 +3522,12 @@
   "src/pages/call-analytics/SentimentPieChart.tsx": "lucide-react",
   "src/pages/call-analytics/TopTopicsList.tsx": "lucide-react",
   "src/pages/call-analytics/chart-utils.ts": "lucide-react",
-  "src/pages/marketing/Landing.tsx": "ForgotPassword.tsx",
-  "src/pages/marketing/MarketingLayout.tsx": "ForgotPassword.tsx",
-  "src/pages/marketing/Pricing.tsx": "ForgotPassword.tsx",
-  "src/pages/marketing/VsThreeCPlus.tsx": "ForgotPassword.tsx",
+  "src/pages/marketing/Landing.tsx": "QueueAudioLibrary.tsx",
+  "src/pages/marketing/MarketingLayout.tsx": "QueueAudioLibrary.tsx",
+  "src/pages/marketing/Pricing.tsx": "QueueAudioLibrary.tsx",
+  "src/pages/marketing/VsThreeCPlus.tsx": "QueueAudioLibrary.tsx",
   "src/pages/roles/AddRoleDialog.tsx": "react",
-  "src/pages/roles/RoleAuditTrail.tsx": "RoleAuditTrail.tsx",
+  "src/pages/roles/RoleAuditTrail.tsx": "cn",
   "src/pages/roles/RoleStatsCards.tsx": "RoleStatsCards.tsx",
   "src/pages/roles/RolesTable.tsx": "RoleStatsCards.tsx",
   "src/pages/roles/__tests__/RolesViewerLegado.test.tsx": "RoleStatsCards.tsx",
@@ -3537,14 +3536,14 @@
   "src/pages/roles/useRoles.ts": "client.ts",
   "src/pages/two-factor/BackupCodesCard.tsx": "lucide-react",
   "src/pages/two-factor/DevicesCard.tsx": "lucide-react",
-  "src/pages/two-factor/SmsCard.tsx": "lucide-react",
-  "src/pages/two-factor/TotpCard.tsx": "PredictiveDialerPanel.tsx",
+  "src/pages/two-factor/SmsCard.tsx": "react",
+  "src/pages/two-factor/TotpCard.tsx": "QueueAudioLibrary.tsx",
   "src/routes/CallHistoryAlias.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/routes/__tests__/callHistoryAlias.test.tsx": "vitest",
   "src/routes/__tests__/protectedRoutes.roles.test.tsx": "sidebar.tsx",
   "src/routes/protectedRoutes.tsx": "useAuth",
-  "src/routes/publicRoutes.tsx": "ForgotPassword.tsx",
-  "src/test/__mocks__/supabase.ts": "useGamification.coverage.test.tsx",
+  "src/routes/publicRoutes.tsx": "QueueAudioLibrary.tsx",
+  "src/test/__mocks__/supabase.ts": "supabase.ts",
   "src/test/setup.ts": "setup.ts",
   "src/views/Home.vue": "cenarios.mjs",
   "src/vite-env.d.ts": "vite-env.d.ts",
