@@ -29,20 +29,39 @@ export function AdherencePanel() {
             <AlertTriangle className="h-4 w-4" />Sem dados de aderência para hoje.
           </p>
         ) : (
-          Object.entries(data.adherence).map(([agent, a]) => (
+          Object.entries(data.adherence).map(([agent, a]) => {
+            const percent = a.adherence_percent;
+            return (
             <div key={agent} className="space-y-1">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-medium truncate">{agent}</span>
-                <Badge variant={a.adherence_percent >= 85 ? 'default' : a.adherence_percent >= 70 ? 'secondary' : 'destructive'}>
-                  {a.adherence_percent}%
-                </Badge>
+                {percent === null ? (
+                  <Badge variant="outline" title="Nenhuma mudanca de status registrada para o turno">
+                    sem histórico
+                  </Badge>
+                ) : (
+                  <Badge variant={percent >= 85 ? 'default' : percent >= 70 ? 'secondary' : 'destructive'}>
+                    {percent}%
+                  </Badge>
+                )}
               </div>
-              <Progress value={a.adherence_percent} className={pctClass(a.adherence_percent)} />
-              <p className="text-xs text-muted-foreground">
-                {a.actual_minutes}/{a.scheduled_minutes} min
-              </p>
+              {percent === null ? (
+                <p className="text-xs text-muted-foreground">
+                  {a.scheduled_minutes} min previstos · o status do agente não foi registrado neste turno
+                </p>
+              ) : (
+                <>
+                  <Progress value={Math.min(100, percent)} className={pctClass(percent)} />
+                  <p className="text-xs text-muted-foreground">
+                    {a.actual_minutes}/{a.scheduled_minutes} min
+                    {a.in_progress ? ' · turno em andamento' : ''}
+                    {a.deviations.length > 0 ? ` · ${a.deviations.length} desvio(s)` : ''}
+                  </p>
+                </>
+              )}
             </div>
-          ))
+            );
+          })
         )}
       </CardContent>
     </Card>

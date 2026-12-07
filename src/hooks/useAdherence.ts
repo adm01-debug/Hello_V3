@@ -5,8 +5,12 @@ import { usePageVisibility } from '@/hooks/usePageVisibility';
 export interface AdherenceData {
   scheduled_minutes: number;
   actual_minutes: number;
-  adherence_percent: number;
-  deviations: Array<{ type: string; minutes: number }>;
+  // Etapa 296: nulo quando nao ha historico de status para o turno. Antes a
+  // funcao devolvia 100 fixo e o painel mostrava nota cheia sem ter medido nada.
+  adherence_percent: number | null;
+  deviations: Array<{ type: 'away_too_long' | 'offline_during_shift'; minutes: number }>;
+  has_history: boolean;
+  in_progress: boolean;
 }
 
 export function useAdherence(date?: string) {
