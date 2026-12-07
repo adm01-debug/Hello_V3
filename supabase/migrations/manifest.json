@@ -91,7 +91,7 @@
       ]
     },
     {
-      "arquivo": "20261209180000_agent_status_history.sql",
+      "arquivo": "20261207190000_agent_status_history.sql",
       "objetos": [
         { "tipo": "tabela", "nome": "agent_status_history" },
         { "tipo": "funcao", "nome": "registrar_mudanca_status_agente" },
