@@ -41,10 +41,15 @@ BEGIN
   -- Duas pistas, para nao perder cobertura: o ledger pode nao receber a linha
   -- (banco virgem do CI aplica o SQL sem registrar) e o contrario tambem ocorre.
   SELECT EXISTS (
-    SELECT 1 FROM public.schema_migrations m WHERE m.version = '20261207230000'
-  ) OR EXISTS (
     SELECT 1 FROM public.queue_health_rows() q WHERE q.fila = 'webhook_inbox'
   ) INTO v_webhook_no_vigia;
+  -- O banco descartavel do CI aplica o SQL das migrations sem manter o ledger
+  -- (public.schema_migrations nem existe la), entao a pista do ledger so pode ser
+  -- consultada em SQL dinamico: referencia direta derruba o parse do arquivo.
+  IF NOT v_webhook_no_vigia AND to_regclass('public.schema_migrations') IS NOT NULL THEN
+    EXECUTE 'SELECT EXISTS (SELECT 1 FROM public.schema_migrations WHERE version = ''20261207230000'')'
+      INTO v_webhook_no_vigia;
+  END IF;
   IF v_webhook_no_vigia THEN
     SELECT count(*) INTO v_filas FROM public.queue_health_rows() q
      WHERE q.fila IN ('crm_sync_queue', 'notifications_nao_lidas', 'webhook_inbox');
