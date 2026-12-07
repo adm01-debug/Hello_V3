@@ -443,6 +443,7 @@ presente e indisponível.
 Ligado: item **Offline** no menu de status (`HeaderDropdowns.tsx`), prop `onSetOffline` repassada
 pelo `UnifiedSoftphone` (l.296). Desabilitado durante chamada, igual aos demais itens.
 
+**A-275 - turno da escala sem como editar (2026-12-08).** `src/hooks/useShifts.ts:71` ja tinha `updateShift` (update por id, invalidacao de `agent_shifts` e toast) e **nenhuma tela o chamava**: `src/pages/Scheduling.tsx` so criava (`createShift`) e removia (`deleteShift`), entao corrigir o horario ou o agente de um turno exigia remover e criar de novo - o que descartava `template_id`, `status` e `notes` do turno original e trocava o `id`, quebrando qualquer referencia (aderencia, folga). Export orfao encontrado na varredura de hooks sem consumidor em `.tsx`. Entregue: o dialogo da grade passou a servir os dois caminhos (`handleSubmit` decide entre `updateShift` com o `id` do turno e `createShift`), botao de lapis "Editar" em cada cartao preenche o formulario com `agent_name`, `shift_date`, horarios HH:mm derivados do ISO e `break_minutes`, e o titulo/botao viram "Editar Turno"/"Salvar". `updateShift` recebe so os cinco campos editaveis, preservando `template_id`, `status` e `notes`. Suite completa: **3011 testes em 382 arquivos, 0 falhas**; `npx tsc --noEmit` rc=0; `npx eslint` em `Scheduling.tsx` rc=0. **NAO VERIFICADO**: edicao em sessao autenticada real contra producao e o clique no lapis em navegador.
 **Sobram 9 tabelas sem nenhum `.from()` — nenhuma é lacuna de tela:**
 
 | Objeto | Veredito | Evidência |
