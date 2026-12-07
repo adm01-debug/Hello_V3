@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(softphone): permitir agente ficar Offline pela tela (#669)",
    "feat(callbacks): editar e reagendar retorno agendado (#666)",
    "feat(renovacoes): criar, editar e fechar renovacao pela tela (#665)",
    "feat(planos de sucesso): tela para criar plano, marco e excluir (#664)",
-   "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)",
-   "docs(qa): auditoria dos 4 stashes pendentes (#662)"
+   "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)"
   ]
  },
  "pr_template": null,

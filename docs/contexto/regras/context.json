@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d14941375783027982d8270f97e7fed79b7373bb",
+  "sha": "5165c59c5c7d58d461a8686a1e931c9827b6f802",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 10:55 UTC",
+  "generated_at": "2026-12-07 11:25 UTC",
   "files_total": 2099,
   "code_files": 1872,
-  "code_lines": 229357
+  "code_lines": 229361
  },
  "version": "1.3.2",
- "facts_hash": "89dec7c6eb872512",
+ "facts_hash": "a5abd6a142ecf6e3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35816,7 +35816,7 @@
   {
    "module": "src/components",
    "files": 405,
-   "lines": 48237,
+   "lines": 48241,
    "tables": [
     "accounts",
     "agent_goals",
@@ -98221,7 +98221,7 @@
   },
   "src/components/calls/softphone/HeaderDropdowns.tsx": {
    "path": "src/components/calls/softphone/HeaderDropdowns.tsx",
-   "lines": 138,
+   "lines": 142,
    "exports": [
     "function AgentSelector",
     "function ChannelSelector"
@@ -132661,10 +132661,21 @@
   }
  },
  "git": {
-  "sha": "d14941375783027982d8270f97e7fed79b7373bb",
+  "sha": "5165c59c5c7d58d461a8686a1e931c9827b6f802",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5165c59",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(softphone): permitir agente ficar Offline pela tela (#669)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/calls/UnifiedSoftphone.tsx",
+     "src/components/calls/softphone/HeaderDropdowns.tsx"
+    ]
+   },
    {
     "sha": "d149413",
     "date": "2026-12-07",
@@ -132997,28 +133008,6 @@
      "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
      "src/hooks/useTrunkRealtimeMetrics.ts"
     ]
-   },
-   {
-    "sha": "11e760f",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "chore: resgate de migrations e testes que so existiam em branches orfas (#634)",
-    "files": [
-     ".github/workflows/banco-virgem.yml",
-     "AGENTS.md",
-     "ESTADO_ATUAL.md",
-     "SYSTEM_FEATURES.md",
-     "docs/adr/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-ONDA6-FECHAMENTO.md",
-     "docs/qa/07-ESTADO-APOS-PLANO.md",
-     "scripts/ci/run-rls-tests.sh",
-     "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql",
-     "supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql",
-     "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
-     "supabase/tests/policies_anon_restantes_rls_test.sql",
-     "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -133039,12 +133028,20 @@
     3
    ],
    [
+    "src/components/calls/UnifiedSoftphone.tsx",
+    2
+   ],
+   [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
    ],
    [
     "src/hooks/__tests__/useLoginLockout.test.ts",
     2
+   ],
+   [
+    "src/components/calls/softphone/HeaderDropdowns.tsx",
+    1
    ],
    [
     "src/components/callbacks/ScheduleCallbackDialog.tsx",
@@ -133092,14 +133089,6 @@
    ],
    [
     "src/hooks/__tests__/useSuccessPlans.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useSuccessPlans.ts",
-    1
-   ],
-   [
-    "src/pages/SuccessPlans.tsx",
     1
    ]
   ]

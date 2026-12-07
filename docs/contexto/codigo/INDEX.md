@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d14941375783027982d8270f97e7fed79b7373bb` (2026-12-07T07:30:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5165c59c5c7d58d461a8686a1e931c9827b6f802` (2026-12-07T07:58:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2052 |
 | arquivos_codigo | 1459 |
-| linhas_codigo | 195196 |
+| linhas_codigo | 195200 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,8 +385,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11447 nós · 29633 arestas · 1013 comunidades · grafo do commit `d1494137`
-- comunidades maiores: lucide-react (319), vitest (305), client.ts (263), cn (256), react (211), 5. Em uso por rota (193), usePageTitle.ts (164), useMultiChannelCall.ts (163), badge.tsx (143), CallDetailDialog.tsx (136), Onda 6 — Performance (236–258, 23 etapas) (120), buildCorsHeaders (119)
+- 11448 nós · 29638 arestas · 1030 comunidades · grafo do commit `5165c59c`
+- comunidades maiores: lucide-react (340), cn (249), client.ts (245), usePageTitle (229), vitest (225), react (210), traceHeaders (164), validator.ts (141), WebhookSecretsCard.tsx (122), @tanstack/react-query (119), buildCorsHeaders (110), snapshot.py (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -400,9 +400,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (13)
 - .github/workflows/migrations.yml (12)
 - docs/qa/03-ACHADOS.md (12)
+- src/components/calls/UnifiedSoftphone.tsx (9)
 - deno.lock (8)
 - docs/agentes/mapa-repo.md (8)
-- src/components/calls/UnifiedSoftphone.tsx (8)
 - src/hooks/useContacts.ts (8)
 - supabase/functions/validate-geo/index.ts (8)
 - .env.example (7)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `5165c59` feat(softphone): permitir agente ficar Offline pela tela (#669)
 - 2026-12-07 `d149413` feat(callbacks): editar e reagendar retorno agendado (#666)
 - 2026-12-07 `2932818` feat(renovacoes): criar, editar e fechar renovacao pela tela (#665)
 - 2026-12-07 `e98c8aa` feat(planos de sucesso): tela para criar plano, marco e excluir (#664)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `c2b5b9b` fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)
 - 2026-12-06 `2e1994d` feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)
 - 2026-12-06 `f0430b0` fix(reuniao): copia do resumo usa a serializacao canonica (#649)
-- 2026-12-06 `42bffa6` fix(scorecards): liga o hook a regra canonica de transicao (#648)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

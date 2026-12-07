@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d14941375783027982d8270f97e7fed79b7373bb",
+  "commit": "5165c59c5c7d58d461a8686a1e931c9827b6f802",
   "branch": "main",
-  "data_commit": "2026-12-07T07:30:50-03:00",
+  "data_commit": "2026-12-07T07:58:35-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5165c59",
+    "data": "2026-12-07",
+    "assunto": "feat(softphone): permitir agente ficar Offline pela tela (#669)"
+   },
    {
     "sha": "d149413",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "218188d",
     "data": "2026-12-06",
     "assunto": "chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)"
-   },
-   {
-    "sha": "ffaa9b5",
-    "data": "2026-12-06",
-    "assunto": "chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)"
    }
   ],
-  "arquivos_mudados_7d": 479,
+  "arquivos_mudados_7d": 480,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 78
+    "mudancas": 80
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/executive",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "src/components/dialer",
@@ -234,15 +234,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "deno.lock",
     "mudancas": 8
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2052,
   "arquivos_codigo": 1459,
-  "linhas_codigo": 195196,
+  "linhas_codigo": 195200,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 405,
-   "linhas": 48237
+   "linhas": 48241
   },
   "src/contexts": {
    "arquivos": 5,
