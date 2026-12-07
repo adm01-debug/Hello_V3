@@ -19,6 +19,7 @@ import { useCallPark } from '@/hooks/useCallPark';
 import { ParkOrbitCard } from '@/components/park/ParkOrbitCard';
 import { ParkOrbitFormDialog } from '@/components/park/ParkOrbitFormDialog';
 import { ParkCallDialog } from '@/components/park/ParkCallDialog';
+import { useCallContext } from '@/contexts/CallContext';
 import type { CallParkOrbit, CallParkOrbitDraft, ParkedCall } from '@/lib/call-park';
 
 const CallPark = () => {
@@ -40,6 +41,10 @@ const CallPark = () => {
     retrieveCall,
     expireOverdue,
   } = useCallPark();
+
+  // Estacionar precisa tirar o cliente do canal de audio do agente: o hold entra
+  // no RTCSession e a vaga aponta para a sessao da chamada viva.
+  const { activeCalls, activeCallId, currentSession, toggleHold } = useCallContext();
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<CallParkOrbit | null>(null);
@@ -168,16 +173,27 @@ const CallPark = () => {
         }}
         orbit={parkTarget?.orbit ?? null}
         slot={parkTarget?.slot ?? null}
+        defaultContactName={
+          activeCalls.find((call) => call.id === activeCallId)?.contactName ?? null
+        }
+        defaultContactPhone={
+          activeCalls.find((call) => call.id === activeCallId)?.phoneNumber ?? null
+        }
         saving={parkCall.isPending}
         onConfirm={(input) => {
           if (!parkTarget) return;
+          const currentCall = activeCalls.find((call) => call.id === activeCallId) ?? null;
+          if (currentCall && currentCall.status === 'active' && !currentCall.isOnHold) {
+            toggleHold(currentCall.id);
+          }
           parkCall.mutate(
             {
               orbitId: parkTarget.orbit.id,
               slotNumber: parkTarget.slot,
-              contactName: input.contactName,
-              contactPhone: input.contactPhone,
+              contactName: input.contactName ?? currentCall?.contactName ?? null,
+              contactPhone: input.contactPhone ?? currentCall?.phoneNumber ?? null,
               notes: input.notes,
+              callSessionId: currentCall?.dbSessionId ?? currentSession?.id ?? null,
             },
             { onSuccess: () => setParkTarget(null) },
           );
