@@ -149,6 +149,12 @@ export default function RoutingRules() {
               <label className="text-xs uppercase tracking-wider text-muted-foreground">
                 Condições (JSON)
               </label>
+              <p className="text-[11px] text-muted-foreground/70 mb-1">
+                Campos: channel, subject, message, from, contact_email, contact_phone,
+                contact_tags, conversation_tags, priority · operadores: equals, not_equals,
+                contains, not_contains, starts_with, ends_with, in, exists, regex, gt, lt.
+                Todas as condições precisam bater e a regra de menor prioridade vence.
+              </p>
               <Textarea
                 placeholder='[{"field":"tags","op":"contains","value":"vip"}]'
                 value={typeof editing?.conditions === 'string' ? editing.conditions : JSON.stringify(editing?.conditions || [], null, 2)}

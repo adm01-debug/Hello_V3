@@ -4,6 +4,7 @@ import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 import { createErrorResponse } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ChatWidgetSessionSchema } from './schema.ts';
+import { matchRoutingRules, recordRuleMatch } from '../_shared/routing-rules.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -91,6 +92,21 @@ Deno.serve(async (req) => {
       let conversationId = session.conversation_id;
 
       if (!conversationId) {
+        // Roteamento por regras → fallback primeiro agente disponível
+        const { data: ruleRows, error: rulesErr } = await supabase
+          .from('routing_rules')
+          .select('id, name, channel, conditions, actions, priority, is_active, match_count')
+          .eq('is_active', true)
+          .order('priority', { ascending: true });
+        if (rulesErr) console.error('chat-widget-session: falha ao ler routing_rules', rulesErr);
+        const ruleDecision = matchRoutingRules(ruleRows ?? [], {
+          channel: 'chat',
+          subject: `Chat: ${session.visitor_name || 'Visitante'}`,
+          message: body.message ?? null,
+          contactName: session.visitor_name ?? null,
+          contactEmail: session.visitor_email ?? null,
+        });
+
         // Criar conversa vinculada
         const { data: agents } = await supabase
           .from('agents')
@@ -102,14 +118,17 @@ Deno.serve(async (req) => {
           assignedAgent = agents[0].name;
         }
 
+        if (ruleDecision.ruleId) await recordRuleMatch(supabase, ruleDecision);
+
         const { data: newConv, error: convErr } = await supabase
           .from('conversations')
           .insert({
             channel: 'chat',
-            status: 'open',
-            priority: 'normal',
+            status: ruleDecision.status ?? 'open',
+            priority: ruleDecision.priority ?? 'normal',
             subject: `Chat: ${session.visitor_name || 'Visitante'}`,
-            assigned_agent_name: assignedAgent,
+            assigned_agent_name: ruleDecision.agentName ?? assignedAgent,
+            ...(ruleDecision.tags.length ? { tags: ruleDecision.tags } : {}),
             external_metadata: {
               visitor_token: session.visitor_token,
               origin_url: session.origin_url,

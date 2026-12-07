@@ -4,6 +4,7 @@ import { createErrorResponse } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { EmailInboundSchema } from './schema.ts';
 import { verifyHmac } from '../_shared/webhook-signature.ts';
+import { matchRoutingRules, recordRuleMatch } from '../_shared/routing-rules.ts';
 
 const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE') === 'true';
 
@@ -131,13 +132,29 @@ export async function handler(req: Request): Promise<Response> {
     // Encontrar contato pelo email
     const { data: contact } = await supabase
       .from('contacts')
-      .select('id')
+      .select('id, name, tags')
       .eq('email', body.from)
       .maybeSingle();
 
     // Roteamento por regras → fallback agente menos carregado
     let assignedAgent: string | null = null;
     if (!conversationId) {
+      const { data: ruleRows, error: rulesErr } = await supabase
+        .from('routing_rules')
+        .select('id, name, channel, conditions, actions, priority, is_active, match_count')
+        .eq('is_active', true)
+        .order('priority', { ascending: true });
+      if (rulesErr) console.error('email-inbound: falha ao ler routing_rules', rulesErr);
+      const ruleDecision = matchRoutingRules(ruleRows ?? [], {
+        channel: 'email',
+        subject: body.subject,
+        message: body.body_text ?? null,
+        from: body.from,
+        contactName: contact?.name ?? body.from_name ?? null,
+        contactEmail: body.from,
+        contactTags: contact?.tags ?? null,
+      });
+
       const { data: agents } = await supabase
         .from('agents')
         .select('name')
@@ -158,15 +175,18 @@ export async function handler(req: Request): Promise<Response> {
         assignedAgent = counts[0]?.name ?? null;
       }
 
+      if (ruleDecision.ruleId) await recordRuleMatch(supabase, ruleDecision);
+
       const { data: newConv, error: convErr } = await supabase
         .from('conversations')
         .insert({
           channel: 'email',
-          status: 'open',
-          priority: 'normal',
+          status: ruleDecision.status ?? 'open',
+          priority: ruleDecision.priority ?? 'normal',
           subject: body.subject,
           contact_id: contact?.id ?? null,
-          assigned_agent_name: assignedAgent,
+          assigned_agent_name: ruleDecision.agentName ?? assignedAgent,
+          ...(ruleDecision.tags.length ? { tags: ruleDecision.tags } : {}),
           external_id: body.message_id,
           external_metadata: { from: body.from, from_name: body.from_name },
           last_message_at: new Date().toISOString(),

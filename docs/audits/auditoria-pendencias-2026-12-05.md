@@ -168,7 +168,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [alta] Pesquisas (send-survey) não entregam por nenhum canal (F40, 027, agentes-tel-22, E1-28)
 - [alta] Wavoip (WhatsApp voz) é fachada: respostas constantes e UI marca atendida por setTimeout (F65, I13, 043, agentes-tel-01, E2-27)
 - [alta] Gravação de chamada capta só o microfone local (lado do cliente não é gravado) e o caminho do arquivo não tem id da sessão (003)
-- [alta] Roteamento declarativo (routing_rules) nunca é aplicado; entradas usam 'agente com menos conversas' (006)
+- [alta] Roteamento declarativo (routing_rules) nunca é aplicado; entradas usam 'agente com menos conversas' (006) — **entregue em A-294**
 - [alta] Score preditivo de atendimento não alimenta o discador (fila ordena por prioridade e data) (008)
 - [alta] Busca semântica pgvector: embeddings nunca gerados; agente não consegue buscar; Agent Assist depende disso (010, 011, 092, E1-18)
 - [alta] Link de reset de senha aponta para domínio .lovable.app derivado do ref do Supabase, não para a produção (Vercel) (agentes-lov-07)
@@ -185,7 +185,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] 'Estatísticas de Hoje' da Central de Chamadas são números fixos (ACHADO-calls-stats-fixos)
 - [méd] Gravação de conferência é só um booleano na UI, sem mixagem de áudio (004)
 - [méd] Roteamento por skill (agent_skills / queue_skill_requirements) não participa de nenhuma distribuição (007)
-- [méd] CONCURRENT_CAP=3 fixo em 3 edges, ignora voip_trunks.max_channels (029, E2-07, E2-11)
+- [méd] CONCURRENT_CAP=3 fixo em 3 edges, ignora voip_trunks.max_channels (029, E2-07, E2-11) — **entregue em A-293**
 - [méd] Selos 'VoIP Panel 10/10' e 'Maturidade 10/10' sem fonte de dados (painel decorativo) (058, 059)
 - [méd] CallQualityIndicator (sinal 1-5 + toast) no softphone (agentes-mem-14)
 - [baixa] prod-readiness: 0 PRs abertas (PR-prs)
@@ -203,7 +203,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 
 **PARCIAL_ABANDONADO (36)**
 - [alta] Edges sem chamador e expostas (global-load-test injeta 200 registros falsos; fuzz-test-runner sem auth; rls-audit chama RPC inexistente) (R10c, agentes-edge-03, E1-20, E1-25, E1-32)
-- [alta] 46 rotas protegidas sem papel declarado (ex.: /hold-settings altera limiar da operação inteira) (A-088, agentes-map-04, paginas-P1-14)
+- [alta] 46 rotas protegidas sem papel declarado (ex.: /hold-settings altera limiar da operação inteira) (A-088, agentes-map-04, paginas-P1-14) — **entregue em A-292**
 - [alta] Service role sem checagem de identidade (16 funções) (E1-41)
 - [méd] Scripts órfãos com string de conexão Postgres literal / rejectUnauthorized:false, 4 destrutivos com host de produção (R1d, A-115)
 - [méd] Testes de contrato/Deno nas edges restantes e 5 jornadas E2E (C4, BA-contract-tests, ONDA38-2, agentes-lov-15)
@@ -211,7 +211,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] Edges sem agendamento: check-alerts/hold/goals/contact-alerts, compute-account-health, detect-churn-risk, compute-best-time (009, 025, 026)
 - [méd] Widget de chat para visitantes inexistente (chat-widget-session sem consumidor) (014, agentes-mem-16)
 - [méd] Música em espera e anúncios de fila: tabela de áudios existe, mas nada toca mídia na chamada (017)
-- [méd] Estacionamento de chamadas: /call-park é só mural, sem ação SIP de estacionar/retomar/timeout (018)
+- [méd] Estacionamento de chamadas: /call-park é só mural, sem ação SIP de estacionar/retomar/timeout (018) — **hold entregue em A-291**; retomada por outro agente depende do lado A da telefonia
 - [méd] Entidade call_queues e ring_groups criadas como configuração, mas não aplicadas ao roteamento de chamadas (020)
 - [méd] Papel viewer sem semântica (acesso igual a agent) (050, I-26)
 - [méd] CORS libera qualquer *.lovable.app e origens de dev em produção (079, agentes-lov-06, E2-32)

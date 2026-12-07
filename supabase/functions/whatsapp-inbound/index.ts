@@ -8,6 +8,7 @@ import { verifyHmac } from '../_shared/webhook-signature.ts';
 const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_WAVOIP_SIGNATURE') === 'true';
 import { WhatsAppInboundV1Schema, WhatsAppInboundV2Schema } from './schema.ts';
 import { detectReplay, normalizePhone, isDuplicateMessageError } from './idempotency.ts';
+import { matchRoutingRules, recordRuleMatch } from '../_shared/routing-rules.ts';
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 
 export async function handler(req: Request): Promise<Response> {
@@ -89,7 +90,7 @@ export async function handler(req: Request): Promise<Response> {
     // escapa cada valor) em vez de montar a gramatica do filtro por concatenacao.
     const { data: contact } = await supabase
       .from('contacts')
-      .select('id')
+      .select('id, name, tags')
       .in('phone', [...new Set([fromPhone, normalizedPhone])])
       .maybeSingle();
 
@@ -109,9 +110,27 @@ export async function handler(req: Request): Promise<Response> {
       conversationId = existingConv?.id ?? null;
     }
 
-    // Roteamento simples: agente disponível com menos conversas ativas
+    // Roteamento declarativo: as `routing_rules` mandam; o agente menos
+    // carregado é só o fallback quando nenhuma regra casa.
     let assignedAgent: string | null = null;
+    let ruleDecision = matchRoutingRules([], { channel: 'whatsapp' });
     if (!conversationId) {
+      const { data: ruleRows, error: rulesErr } = await supabase
+        .from('routing_rules')
+        .select('id, name, channel, conditions, actions, priority, is_active, match_count')
+        .eq('is_active', true)
+        .order('priority', { ascending: true });
+      if (rulesErr) console.error('whatsapp-inbound: falha ao ler routing_rules', rulesErr);
+      ruleDecision = matchRoutingRules(ruleRows ?? [], {
+        channel: 'whatsapp',
+        subject: `WhatsApp: ${body.name || fromPhone}`,
+        message: messageContent,
+        from: fromPhone,
+        contactName: contact?.name ?? body.name ?? null,
+        contactPhone: fromPhone,
+        contactTags: contact?.tags ?? null,
+      });
+
       const { data: agents } = await supabase
         .from('agents')
         .select('name')
@@ -133,15 +152,18 @@ export async function handler(req: Request): Promise<Response> {
         assignedAgent = counts[0]?.name ?? null;
       }
 
+      if (ruleDecision.ruleId) await recordRuleMatch(supabase, ruleDecision);
+
       const { data: newConv, error: convErr } = await supabase
         .from('conversations')
         .insert({
           channel: 'whatsapp',
-          status: 'open',
-          priority: 'normal',
+          status: ruleDecision.status ?? 'open',
+          priority: ruleDecision.priority ?? 'normal',
           subject: `WhatsApp: ${body.name || fromPhone}`,
           contact_id: contact?.id ?? null,
-          assigned_agent_name: assignedAgent,
+          assigned_agent_name: ruleDecision.agentName ?? assignedAgent,
+          ...(ruleDecision.tags.length ? { tags: ruleDecision.tags } : {}),
           external_id: body.message_id,
           external_metadata: { from: fromPhone, name: body.name, version },
           last_message_at: new Date().toISOString(),
