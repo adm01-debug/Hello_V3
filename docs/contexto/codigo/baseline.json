@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cef7975129b42b29d4a9033b8d571a308179aae2",
+  "commit": "b9212bd1a012e738caed8b6ad243dccd11a8fe3c",
   "branch": "main",
-  "data_commit": "2026-12-07T12:12:35-03:00",
+  "data_commit": "2026-12-07T12:27:31-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b9212bd",
+    "data": "2026-12-07",
+    "assunto": "feat(onboarding): progresso do setup persiste por usuario (#681)"
+   },
    {
     "sha": "cef7975",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "737e2ee",
     "data": "2026-12-06",
     "assunto": "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)"
-   },
-   {
-    "sha": "c2b5b9b",
-    "data": "2026-12-06",
-    "assunto": "fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)"
    }
   ],
-  "arquivos_mudados_7d": 505,
+  "arquivos_mudados_7d": 509,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 296
+    "mudancas": 297
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "src/pages/admin",
@@ -206,11 +206,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 16
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 15
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2058,
-  "arquivos_codigo": 1465,
-  "linhas_codigo": 196345,
+  "arquivos_total": 2061,
+  "arquivos_codigo": 1468,
+  "linhas_codigo": 196504,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
   "modulos": 86,
   "componentes": 464,
-  "hooks": 205,
+  "hooks": 206,
   "edge_functions": 100,
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 554,
+  "testes": 556,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 393,
-   "linhas": 51576
+   "arquivos": 395,
+   "linhas": 51687
   },
   "src/integrations": {
    "arquivos": 4,
@@ -427,8 +427,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 166,
-   "linhas": 25951
+   "arquivos": 167,
+   "linhas": 25999
   },
   "src/routes": {
    "arquivos": 4,

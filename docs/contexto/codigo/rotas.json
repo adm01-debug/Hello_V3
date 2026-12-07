@@ -3320,20 +3320,41 @@
    "arquivo": "src/pages/Onboarding.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
+    "useCallback",
+    "useContext",
     "useEffect",
+    "useMemo",
+    "useOnboardingProgress",
     "usePageTitle",
+    "useRef",
     "useState"
    ],
    "hooks_locais": [
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
+    "useOnboardingProgress",
     "usePageTitle"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "user_profiles",
+    "user_roles"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 6
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,

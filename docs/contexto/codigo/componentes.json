@@ -5274,7 +5274,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -6694,9 +6694,11 @@
     "Onboarding"
    ],
    "export_default": "Onboarding",
-   "linhas": 217,
+   "linhas": 218,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuthContext",
+    "useOnboardingProgress",
     "usePageTitle"
    ],
    "tabelas": [],

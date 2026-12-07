@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 205,
+ "total": 206,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -332,7 +332,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -361,9 +361,9 @@
     "src/pages/Knowledge.tsx",
     "src/pages/Learning.tsx",
     "src/pages/Login.tsx",
+    "src/pages/Onboarding.tsx",
     "src/pages/Passkeys.tsx",
-    "src/pages/PasswordResetApproval.tsx",
-    "src/pages/Register.tsx"
+    "src/pages/PasswordResetApproval.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -3248,6 +3248,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/AgentAssist.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useOnboardingProgress.ts",
+   "hooks_exportados": [
+    "useOnboardingProgress"
+   ],
+   "linhas": 59,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useMemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Onboarding.tsx"
    ],
    "coberto_por_testes": 1
   },

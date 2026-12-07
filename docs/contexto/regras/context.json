@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cef7975129b42b29d4a9033b8d571a308179aae2",
+  "sha": "b9212bd1a012e738caed8b6ad243dccd11a8fe3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 15:28 UTC",
-  "files_total": 2105,
-  "code_files": 1878,
-  "code_lines": 230506
+  "generated_at": "2026-12-07 16:03 UTC",
+  "files_total": 2108,
+  "code_files": 1881,
+  "code_lines": 230665
  },
  "version": "1.3.2",
- "facts_hash": "c08c57e6b6a93e8c",
+ "facts_hash": "2f6576153a7bf37d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,8 +184,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 738,
-   ".ts": 686,
+   ".tsx": 739,
+   ".ts": 688,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -31124,10 +31124,15 @@
     "path": "",
     "file": "src/pages/Onboarding.tsx",
     "component": "Onboarding",
-    "tables_transitive": [],
-    "invokes_transitive": [],
+    "tables_transitive": [
+     "user_profiles",
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "charge"
+    ],
     "rpc_transitive": [],
-    "deps_count": 6
+    "deps_count": 17
    },
    {
     "path": "",
@@ -35182,6 +35187,10 @@
     "file": "src/hooks/useObjectionLibrary.ts"
    },
    {
+    "name": "useOnboardingProgress",
+    "file": "src/hooks/useOnboardingProgress.ts"
+   },
+   {
     "name": "useOptimisticLockConflicts",
     "file": "src/hooks/useOptimisticLockConflicts.ts"
    },
@@ -36085,8 +36094,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 393,
-   "lines": 51576,
+   "files": 395,
+   "lines": 51687,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36582,8 +36591,8 @@
   },
   {
    "module": "src/pages",
-   "files": 166,
-   "lines": 25951,
+   "files": 167,
+   "lines": 25999,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -45738,6 +45747,10 @@
    {
     "file": "src/hooks/useNotifications.ts",
     "text": "Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio."
+   },
+   {
+    "file": "src/hooks/useOnboardingProgress.ts",
+    "text": "Troca de usuario no mesmo navegador nao pode herdar o progresso do anterior."
    },
    {
     "file": "src/hooks/usePredictiveDialer.ts",
@@ -66066,6 +66079,34 @@
     "name": "recordWin no-op when objection not found"
    },
    {
+    "file": "src/hooks/__tests__/useOnboardingProgress.test.ts",
+    "name": "useOnboardingProgress"
+   },
+   {
+    "file": "src/hooks/__tests__/useOnboardingProgress.test.ts",
+    "name": "comeca vazio sem progresso salvo"
+   },
+   {
+    "file": "src/hooks/__tests__/useOnboardingProgress.test.ts",
+    "name": "marca e desmarca o passo gravando no localStorage"
+   },
+   {
+    "file": "src/hooks/__tests__/useOnboardingProgress.test.ts",
+    "name": "rele o progresso salvo ao montar de novo"
+   },
+   {
+    "file": "src/hooks/__tests__/useOnboardingProgress.test.ts",
+    "name": "separa o progresso por usuario"
+   },
+   {
+    "file": "src/hooks/__tests__/useOnboardingProgress.test.ts",
+    "name": "ignora conteudo corrompido em vez de quebrar a tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useOnboardingProgress.test.ts",
+    "name": "reiniciar apaga o progresso"
+   },
+   {
     "file": "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx",
     "name": "useOptimisticLockConflicts"
    },
@@ -74468,6 +74509,22 @@
    {
     "file": "src/pages/__tests__/Login.lockout.test.tsx",
     "name": "quando a verificação responde "
+   },
+   {
+    "file": "src/pages/__tests__/Onboarding.persistencia.test.tsx",
+    "name": "Onboarding - progresso persistido"
+   },
+   {
+    "file": "src/pages/__tests__/Onboarding.persistencia.test.tsx",
+    "name": "mostra o progresso salvo em vez de zerar ao recarregar"
+   },
+   {
+    "file": "src/pages/__tests__/Onboarding.persistencia.test.tsx",
+    "name": "marcar um passo grava no localStorage"
+   },
+   {
+    "file": "src/pages/__tests__/Onboarding.persistencia.test.tsx",
+    "name": "reiniciar limpa o progresso e o botao desaparece"
    },
    {
     "file": "src/pages/__tests__/PhoneDialer.compliance.test.tsx",
@@ -107665,6 +107722,19 @@
     "useObjectionLibrary"
    ]
   },
+  "src/hooks/useOnboardingProgress.ts": {
+   "path": "src/hooks/useOnboardingProgress.ts",
+   "lines": 59,
+   "exports": [
+    "function useOnboardingProgress"
+   ],
+   "rule_comments": [
+    "Troca de usuario no mesmo navegador nao pode herdar o progresso do anterior."
+   ],
+   "hooks": [
+    "useOnboardingProgress"
+   ]
+  },
   "src/hooks/useOptimisticLockConflicts.ts": {
    "path": "src/hooks/useOptimisticLockConflicts.ts",
    "lines": 102,
@@ -113006,6 +113076,20 @@
     "remove success and error",
     "recordWin updates an existing objection",
     "recordWin no-op when objection not found"
+   ]
+  },
+  "src/hooks/__tests__/useOnboardingProgress.test.ts": {
+   "path": "src/hooks/__tests__/useOnboardingProgress.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "useOnboardingProgress",
+    "comeca vazio sem progresso salvo",
+    "marca e desmarca o passo gravando no localStorage",
+    "rele o progresso salvo ao montar de novo",
+    "separa o progresso por usuario",
+    "ignora conteudo corrompido em vez de quebrar a tela",
+    "reiniciar apaga o progresso"
    ]
   },
   "src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx": {
@@ -120438,7 +120522,7 @@
   },
   "src/pages/Onboarding.tsx": {
    "path": "src/pages/Onboarding.tsx",
-   "lines": 217,
+   "lines": 218,
    "exports": [
     "function Onboarding"
    ]
@@ -121703,6 +121787,17 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/pages/__tests__/Onboarding.persistencia.test.tsx": {
+   "path": "src/pages/__tests__/Onboarding.persistencia.test.tsx",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "Onboarding - progresso persistido",
+    "mostra o progresso salvo em vez de zerar ao recarregar",
+    "marcar um passo grava no localStorage",
+    "reiniciar limpa o progresso e o botao desaparece"
    ]
   },
   "src/pages/__tests__/PhoneDialer.compliance.test.tsx": {
@@ -133016,10 +133111,23 @@
   }
  },
  "git": {
-  "sha": "cef7975129b42b29d4a9033b8d571a308179aae2",
+  "sha": "b9212bd1a012e738caed8b6ad243dccd11a8fe3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "b9212bd",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(onboarding): progresso do setup persiste por usuario (#681)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useOnboardingProgress.test.ts",
+     "src/hooks/useOnboardingProgress.ts",
+     "src/pages/Onboarding.tsx",
+     "src/pages/__tests__/Onboarding.persistencia.test.tsx"
+    ]
+   },
    {
     "sha": "cef7975",
     "date": "2026-12-07",
@@ -133371,21 +133479,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "83bed10",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(rls): passa para authenticated as policies restantes avaliadas por anon/public (#641)",
-    "files": [
-     "supabase/migrations/20261205002500_policies_anon_restantes_authenticated.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    20
    ],
    [
     "docs/edge-functions/README.md",
@@ -133402,6 +133501,22 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "src/hooks/__tests__/useOnboardingProgress.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useOnboardingProgress.ts",
+    1
+   ],
+   [
+    "src/pages/Onboarding.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/Onboarding.persistencia.test.tsx",
+    1
    ],
    [
     "src/hooks/useSkills.ts",
@@ -133445,22 +133560,6 @@
    ],
    [
     "src/lib/audio/preferredDevices.ts",
-    1
-   ],
-   [
-    "src/lib/voice-biometrics.ts",
-    1
-   ],
-   [
-    "src/pages/Settings.tsx",
-    1
-   ],
-   [
-    "src/components/calls/CrmSuggestionsCard.tsx",
-    1
-   ],
-   [
-    "src/components/calls/__tests__/CrmSuggestionsCard.test.tsx",
     1
    ]
   ]

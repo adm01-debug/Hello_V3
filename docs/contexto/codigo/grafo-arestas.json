@@ -4011,6 +4011,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/hooks/useOnboardingProgress.ts",
    "src/hooks/usePageTitle.ts"
   ],
   "src/pages/OutboundCompliance.tsx": [
