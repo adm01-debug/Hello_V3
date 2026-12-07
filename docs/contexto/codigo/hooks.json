@@ -3898,7 +3898,7 @@
    "hooks_exportados": [
     "useScorecards"
    ],
-   "linhas": 170,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [
     "call_scorecards",

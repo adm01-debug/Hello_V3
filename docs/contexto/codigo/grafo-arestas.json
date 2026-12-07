@@ -501,6 +501,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/language-detection.ts",
    "src/lib/logger.ts",
+   "src/lib/meeting-summary-utils.ts",
    "src/lib/safe-date.ts",
    "src/lib/utils.ts"
   ],
@@ -2873,7 +2874,8 @@
   "src/hooks/useScorecards.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/error-message.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/scorecardTransitions.ts"
   ],
   "src/hooks/useSecurityAlertNotifications.ts": [
    "src/components/security-alerts/VirtualTimeline.tsx",

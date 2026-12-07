@@ -1025,7 +1025,7 @@
     "MeetingSummaryCard"
    ],
    "export_default": null,
-   "linhas": 353,
+   "linhas": 349,
    "dominio": "components/calls",
    "hooks_locais": [
     "useMeetingSummary"

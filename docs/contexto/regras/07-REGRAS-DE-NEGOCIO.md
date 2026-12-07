@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83bed1059b` · branch `main` · 2026-12-07 00:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0430b0934` · branch `main` · 2026-12-07 01:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2689,7 +2689,7 @@ _nenhum item encontrado_
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| … +246 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2966,7 +2966,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useNetworkMonitor.coverage.test.tsx` | 6 | useNetworkMonitor (coverage) · pings /favicon.ico and classifies as online on success · reports offline when navigator is offline · handles ping error -> unstable then offline after repeated failures … |
 | `src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx` | 6 | useOptimisticLockConflicts · aggregates stats for default 24h period · applies table filter via eq and to the RPC · does not filter when tableFilter is  … |
 | `src/hooks/__tests__/useRateLimitData.writeResult.test.tsx` | 6 | useRateLimitData — resultado real das escritas · pede a contagem ao banco nas duas escritas · unblockIP nao anuncia sucesso quando 0 linhas foram alteradas · unblockIP anuncia sucesso quando a linha foi alterada … |
-| `src/hooks/__tests__/useScorecards.transicao.test.tsx` | 6 | useScorecards.updateStatus · aceita draft -> submitted · recusa pular etapa (draft -> approved) sem tocar o banco · recusa reabrir scorecard aprovado … |
+| `src/hooks/__tests__/useScorecards.transicao.test.tsx` | 6 | useScorecards.updateStatus · aceita draft -> submitted · aceita draft -> approved (aprovacao direta pelo supervisor) · recusa transicao inexistente na maquina de estados … |
 | `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
 | `src/hooks/__tests__/useVoiceCommand.coverage.test.tsx` | 6 | useVoiceCommand (coverage) · processes audio successfully via start/stop · handles transcribe error · handles command error but keeps transcription … |
 | `src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` | 6 | useVoipAutoRemediation · sugere remediação e dispara toast de erro · throttle impede segunda sugestão dentro de 30s · ação reconectar chama reconnect e toast de sucesso … |
@@ -3226,6 +3226,7 @@ _nenhum item encontrado_
 | Envia apenas os primeiros 5 caracteres (k-anonymity) | `src/components/auth/PasswordStrength.tsx` |
 | Requer mínimo de 8 caracteres e caractere especial como obrigatórios | `src/components/auth/PasswordStrength.tsx` |
 | Etapa 279: a tela de "sem permissão" precisa dizer o que fazer. Ela recebe | `src/components/auth/ProtectedRoute.tsx` |
+| prazo das acoes (due_suggestion), sentimento por participante e o follow-up. | `src/components/calls/MeetingSummaryCard.tsx` |
 | A-212: "Ignorar" nao pode chamar markUsed — o botao registrava a sugestao como | `src/components/calls/NextBestActionPanel.tsx` |
 | sipCall é estável (criado uma vez); setDbSessionId usa apenas um ref interno | `src/components/calls/UnifiedSoftphone.tsx` |
 | Sem call aqui o motivo ja foi dito ao operador: limite de linhas no | `src/components/calls/UnifiedSoftphone.tsx` |

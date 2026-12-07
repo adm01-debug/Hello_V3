@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 976,
- "arestas": 3903,
+ "arestas": 3905,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -205,11 +205,9 @@
   "src/hooks/auth/index.ts",
   "src/lib/audit/index.ts",
   "src/lib/dialer/predictive-pace.ts",
-  "src/lib/meeting-summary-utils.ts",
   "src/lib/mfa/index.ts",
   "src/lib/notifications/index.ts",
   "src/lib/password/index.ts",
-  "src/lib/scorecardTransitions.ts",
   "src/lib/session/index.ts",
   "src/lib/validation/index.ts",
   "supabase/functions/analyze-call/analyze-call_test.ts",

@@ -1711,7 +1711,7 @@
   {
    "arquivo": "src/hooks/__tests__/useScorecards.transicao.test.tsx",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 120,
    "testa": [
     "src/hooks/useScorecards.ts"
    ],

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(reuniao): copia do resumo usa a serializacao canonica (#649)",
+   "fix(scorecards): liga o hook a regra canonica de transicao (#648)",
+   "docs: marca pendencias de infra das etapas 013/044/112 como resolvidas em producao (#647)",
    "fix(rls): passa para authenticated as policies restantes avaliadas por anon/public (#641)",
-   "fix(banco): recria as RPCs de agregacao da etapa 238 (#639)",
-   "docs(progresso): etapas 018/019/022 ja estao aplicadas em producao (#646)",
-   "feat(softphone): atalhos de teclado da chamada e Central de Ajuda ligada (#638)",
-   "docs(progresso): etapa 065 recebe a causa medida — nao existe tronco SIP real (#645)"
+   "fix(banco): recria as RPCs de agregacao da etapa 238 (#639)"
   ]
  },
  "pr_template": null,

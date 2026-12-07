@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "83bed1059b38ccaea7e4ec4b930186862d5c1256",
+  "commit": "f0430b09340a871fb1c32f3ab231dfe30f5ede1b",
   "branch": "main",
-  "data_commit": "2026-12-06T21:25:49-03:00",
+  "data_commit": "2026-12-06T21:51:42-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f0430b0",
+    "data": "2026-12-06",
+    "assunto": "fix(reuniao): copia do resumo usa a serializacao canonica (#649)"
+   },
+   {
+    "sha": "42bffa6",
+    "data": "2026-12-06",
+    "assunto": "fix(scorecards): liga o hook a regra canonica de transicao (#648)"
+   },
+   {
+    "sha": "b66c75c",
+    "data": "2026-12-06",
+    "assunto": "docs: marca pendencias de infra das etapas 013/044/112 como resolvidas em producao (#647)"
+   },
    {
     "sha": "83bed10",
     "data": "2026-12-06",
@@ -116,24 +131,9 @@
     "sha": "0091740",
     "data": "2026-12-05",
     "assunto": "docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)"
-   },
-   {
-    "sha": "87ee3b2",
-    "data": "2026-12-05",
-    "assunto": "docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)"
-   },
-   {
-    "sha": "3e55897",
-    "data": "2026-12-04",
-    "assunto": "docs(progresso): etapa 125 entregue (#599)"
-   },
-   {
-    "sha": "541004c",
-    "data": "2026-12-04",
-    "assunto": "fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)"
    }
   ],
-  "arquivos_mudados_7d": 420,
+  "arquivos_mudados_7d": 421,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 184
+    "mudancas": 182
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 184
+    "mudancas": 182
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/Contacts.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/auto-scorecard/index.ts",
     "mudancas": 6
    }
   ],
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 397,
-   "linhas": 46902
+   "linhas": 46898
   },
   "src/contexts": {
    "arquivos": 5,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 362,
-   "linhas": 46496
+   "linhas": 46500
   },
   "src/integrations": {
    "arquivos": 4,
