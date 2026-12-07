@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eb2e3f1d07039586df2d93950f40f3e1c22d1f24",
+  "sha": "2cce38a85f2b0dd68647f25a330ab4c2322a3f0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 21:22 UTC",
+  "generated_at": "2026-12-07 21:26 UTC",
   "files_total": 2124,
   "code_files": 1897,
-  "code_lines": 233168
+  "code_lines": 233170
  },
  "version": "1.3.2",
- "facts_hash": "d2a78ca43dea0728",
+ "facts_hash": "f7d45012c52b227f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37217,7 +37217,7 @@
   {
    "module": "supabase/tests",
    "files": 72,
-   "lines": 9090,
+   "lines": 9092,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -133473,7 +133473,7 @@
   },
   "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql": {
    "path": "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-   "lines": 270,
+   "lines": 272,
    "is_test": true,
    "temporal": [
     "'integration', now() - interval '1 day');",
@@ -134018,10 +134018,19 @@
   }
  },
  "git": {
-  "sha": "eb2e3f1d07039586df2d93950f40f3e1c22d1f24",
+  "sha": "2cce38a85f2b0dd68647f25a330ab4c2322a3f0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2cce38a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)",
+    "files": [
+     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql"
+    ]
+   },
    {
     "sha": "eb2e3f1",
     "date": "2026-12-07",
@@ -134408,15 +134417,6 @@
      "src/pages/CallQueues.tsx",
      "src/pages/Skills.tsx"
     ]
-   },
-   {
-    "sha": "353f158",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(qa): auditoria dos 4 stashes pendentes (#662)",
-    "files": [
-     "docs/qa/07-AUDITORIA-BRANCHES.md"
-    ]
    }
   ],
   "hot_files": [
@@ -134481,6 +134481,10 @@
     2
    ],
    [
+    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
+    1
+   ],
+   [
     "src/pages/Status.tsx",
     1
    ],
@@ -134494,10 +134498,6 @@
    ],
    [
     "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useWavoipCall.ts",
     1
    ]
   ]

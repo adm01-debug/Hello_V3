@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)",
    "test(status): regressao do bucket de dia em UTC (#696)",
    "feat: DNC e horario legal conferidos antes de discar (#691)",
    "feat(voip): recomendacao de alertas sem reconhecimento passa a reconhecer de verdade (#695)",
-   "feat: skill do agente passa a decidir a distribuicao de conversas (#689)",
-   "feat: roteamento passa a aplicar as routing_rules nas entradas (#688)"
+   "feat: skill do agente passa a decidir a distribuicao de conversas (#689)"
   ]
  },
  "pr_template": null,

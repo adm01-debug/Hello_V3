@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eb2e3f1d07039586df2d93950f40f3e1c22d1f24",
+  "commit": "2cce38a85f2b0dd68647f25a330ab4c2322a3f0f",
   "branch": "main",
-  "data_commit": "2026-12-07T18:17:36-03:00",
+  "data_commit": "2026-12-07T18:26:12-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2cce38a",
+    "data": "2026-12-07",
+    "assunto": "fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)"
+   },
    {
     "sha": "eb2e3f1",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "6d54ca3",
     "data": "2026-12-07",
     "assunto": "feat(escala): editar turno existente na grade semanal (#667)"
-   },
-   {
-    "sha": "5165c59",
-    "data": "2026-12-07",
-    "assunto": "feat(softphone): permitir agente ficar Offline pela tela (#669)"
    }
   ],
   "arquivos_mudados_7d": 556,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 177
+    "mudancas": 176
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 177
+    "mudancas": 176
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -246,16 +246,16 @@
     "mudancas": 7
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
