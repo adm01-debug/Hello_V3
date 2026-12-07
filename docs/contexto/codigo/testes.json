@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 549,
+ "total": 550,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 458
+  "unit": 459
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 451
+   "arquivos": 452
   },
   {
    "padrao": "tests/",
@@ -3324,6 +3324,15 @@
    "casos": 14
   },
   {
+   "arquivo": "src/pages/__tests__/AgentAssist.recordWin.test.tsx",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/pages/AgentAssist.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/__tests__/Cadences.crud.test.tsx",
    "tipo": "unit",
    "linhas": 148,
@@ -4782,6 +4791,7 @@
   "src/lib/webauthn/webauthn-utils.ts": 1,
   "src/lib/webhook-health-utils.ts": 2,
   "src/lib/webrtc-config.ts": 1,
+  "src/pages/AgentAssist.tsx": 1,
   "src/pages/Cadences.tsx": 1,
   "src/pages/CallHistory.tsx": 1,
   "src/pages/ConcurrencyConflicts.tsx": 1,
@@ -4865,7 +4875,6 @@
   "telas": [
    "src/pages/AIAssistant.tsx",
    "src/pages/Accounts.tsx",
-   "src/pages/AgentAssist.tsx",
    "src/pages/AgentRanking.tsx",
    "src/pages/AlertHistory.tsx",
    "src/pages/Alerts.tsx",

@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (451)",
+   "co-localizado (__tests__) (452)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(agent assist): registrar objecao contornada ou perdida (#668)",
    "feat(escala): editar turno existente na grade semanal (#667)",
    "feat(softphone): permitir agente ficar Offline pela tela (#669)",
    "feat(callbacks): editar e reagendar retorno agendado (#666)",
-   "feat(renovacoes): criar, editar e fechar renovacao pela tela (#665)",
-   "feat(planos de sucesso): tela para criar plano, marco e excluir (#664)"
+   "feat(renovacoes): criar, editar e fechar renovacao pela tela (#665)"
   ]
  },
  "pr_template": null,

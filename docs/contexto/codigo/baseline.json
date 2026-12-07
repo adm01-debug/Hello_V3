@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d54ca30ca9e829f488bb9ff29acc7174927c479",
+  "commit": "7a043e462907ad0e2042b2204541bf160da2ad05",
   "branch": "main",
-  "data_commit": "2026-12-07T08:41:45-03:00",
+  "data_commit": "2026-12-07T09:15:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7a043e4",
+    "data": "2026-12-07",
+    "assunto": "feat(agent assist): registrar objecao contornada ou perdida (#668)"
+   },
    {
     "sha": "6d54ca3",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "3c4a2de",
     "data": "2026-12-06",
     "assunto": "chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)"
-   },
-   {
-    "sha": "db880a0",
-    "data": "2026-12-06",
-    "assunto": "chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)"
    }
   ],
-  "arquivos_mudados_7d": 481,
+  "arquivos_mudados_7d": 483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 299
+    "mudancas": 298
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -164,12 +164,12 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "src/pages/__tests__",
     "mudancas": 37
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 36
+    "pasta": "src/pages/admin",
+    "mudancas": 37
    },
    {
     "pasta": "src/components/compliance",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2052,
-  "arquivos_codigo": 1459,
-  "linhas_codigo": 195234,
+  "arquivos_total": 2053,
+  "arquivos_codigo": 1460,
+  "linhas_codigo": 195303,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 549,
+  "testes": 550,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -427,8 +427,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 164,
-   "linhas": 25530
+   "arquivos": 165,
+   "linhas": 25599
   },
   "src/routes": {
    "arquivos": 4,

@@ -4312,7 +4312,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -5658,7 +5658,7 @@
     "AgentAssist"
    ],
    "export_default": "AgentAssist",
-   "linhas": 140,
+   "linhas": 159,
    "dominio": "pages",
    "hooks_locais": [
     "useAgentAssistHistory",

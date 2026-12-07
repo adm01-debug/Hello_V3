@@ -3357,6 +3357,7 @@
    "src/components/layout/NeonPageHeader.tsx",
    "src/components/layout/NeonPageLayout.tsx",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/scroll-area.tsx",
