@@ -1,7 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
  import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
  import { Skeleton } from '@/components/ui/skeleton';
- import { useDashboardStats, useCallVolumeData } from '@/hooks/useDashboardData';
+ import {
+   useDashboardStats,
+   useCallVolumeData,
+   useReportStats,
+   REPORT_PERIOD_LABELS,
+   type ReportPeriod,
+ } from '@/hooks/useDashboardData';
  import { useQuery } from '@tanstack/react-query';
  import { supabase } from '@/integrations/supabase/client';
 import { 
@@ -22,7 +28,7 @@ import {
 import { Download, Calendar, TrendingUp, Phone, Clock, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
  import { formatDuration } from '@/lib/utils';
@@ -39,8 +45,28 @@ import { downloadReportCsv } from '@/lib/export/reportCsv';
 
  const Reports = () => {
    usePageTitle('Relatórios');
-   const { data: stats, isLoading: statsLoading } = useDashboardStats();
-  const { data: volumeData, isLoading: volumeLoading } = useCallVolumeData();
+   const [period, setPeriod] = useState<ReportPeriod>('today');
+   const { data: liveStats, isLoading: liveStatsLoading } = useDashboardStats();
+  const { data: liveVolume, isLoading: liveVolumeLoading } = useCallVolumeData();
+   const closedPeriod = period === 'today' ? null : period;
+   const { data: periodData, isLoading: periodLoading } = useReportStats(
+     closedPeriod ?? 'week',
+   );
+
+   // "Hoje" continua vindo das RPCs (tempo real); semana/mes/trimestre vem do
+   // periodo fechado. Agentes ativos sao estado atual, nao do periodo.
+   const stats = useMemo(() => {
+     if (!closedPeriod) return liveStats;
+     if (!periodData) return undefined;
+     return {
+       ...periodData.stats,
+       activeAgents: liveStats?.activeAgents ?? 0,
+       totalAgents: liveStats?.totalAgents ?? 0,
+     };
+   }, [closedPeriod, periodData, liveStats]);
+   const statsLoading = closedPeriod ? periodLoading : liveStatsLoading;
+   const volumeData = closedPeriod ? periodData?.volume : liveVolume;
+   const volumeLoading = closedPeriod ? periodLoading : liveVolumeLoading;
    const { data: agentsPerf, isLoading: agentsLoading } = useQuery({
      queryKey: ['agent-performance-stats'],
      queryFn: async () => {
@@ -79,16 +105,16 @@ import { downloadReportCsv } from '@/lib/export/reportCsv';
         </div>
         
         <div className="flex items-center gap-3">
-          <Select defaultValue="today">
+          <Select value={period} onValueChange={(value) => setPeriod(value as ReportPeriod)}>
             <SelectTrigger className="w-[180px]">
               <Calendar className="mr-2 h-4 w-4" />
               <SelectValue placeholder="Período" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="today">Hoje</SelectItem>
-              <SelectItem value="week">Esta semana</SelectItem>
-              <SelectItem value="month">Este mês</SelectItem>
-              <SelectItem value="quarter">Trimestre</SelectItem>
+              <SelectItem value="today">{REPORT_PERIOD_LABELS.today}</SelectItem>
+              <SelectItem value="week">{REPORT_PERIOD_LABELS.week}</SelectItem>
+              <SelectItem value="month">{REPORT_PERIOD_LABELS.month}</SelectItem>
+              <SelectItem value="quarter">{REPORT_PERIOD_LABELS.quarter}</SelectItem>
             </SelectContent>
           </Select>
           
@@ -185,7 +211,7 @@ import { downloadReportCsv } from '@/lib/export/reportCsv';
         <TabsContent value="volume">
           <Card>
             <CardHeader>
-              <CardTitle>Volume de Chamadas por Hora</CardTitle>
+              <CardTitle>{closedPeriod ? 'Volume de Chamadas por Dia' : 'Volume de Chamadas por Hora'}</CardTitle>
             </CardHeader>
             <CardContent>
               {volumeLoading ? (
