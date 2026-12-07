@@ -10,9 +10,29 @@
 -- Este arquivo fixa o contrato: se alguem reverter o trigger para o comportamento antigo,
 -- a sonda falha com "aceitou version nula, o update cego esta aberto". Roda em transacao revertida.
 --
+-- Sobre a leitura de `optimistic_lock_conflicts`: o registro do conflito precisa sobreviver
+-- ao RAISE EXCEPTION que recusa a escrita, entao o trigger o grava por dblink — outra sessao,
+-- outro commit. Ler essa tabela com um SELECT normal aqui dentro nao enxerga nada: a transacao
+-- da sonda ja abriu seu snapshot antes do commit da outra sessao. Por isso a conferencia
+-- abaixo vai pelo mesmo canal (dblink), que e exatamente a prova que interessa: o conflito
+-- foi COMMITADO fora da transacao que abortou.
+--
 -- Idempotente: pode rodar quantas vezes quiser.
 
 \set ON_ERROR_STOP on
+
+-- DSN da propria sessao de teste: o conflito e gravado pelo trigger por dblink (outra
+-- sessao), entao a conferencia tambem tem de sair por dblink para enxergar o commit.
+-- Montado das mesmas variaveis que a funcao de trigger usa (porta, banco, usuario e
+-- senha da sessao), para nao depender de parametro do psql nem fixar credencial aqui.
+-- Conexao por 127.0.0.1: o pg_hba da imagem autentica loopback por `trust`, entao nao
+-- precisa de credencial aqui. E a mesma estrategia que a funcao de trigger usa como
+-- 2o canal quando o DSN dedicado nao esta disponivel.
+SELECT set_config('etapa225.dsn', format(
+         'host=127.0.0.1 port=%s dbname=%s user=%s',
+         COALESCE(current_setting('port', true), '5432'),
+         current_database(), current_user), false);
+
 BEGIN;
 
 DO $etapa225$
@@ -24,6 +44,8 @@ DECLARE
   v_antes   integer;
   v_tabela  text;
   v_faltou  text[];
+  v_dsn     text := current_setting('etapa225.dsn', true);
+  v_qtd     bigint;
 BEGIN
   -- (0) Toda tabela que TEM a coluna version tem de ter o trigger. Nao e uma lista
   --     fixa: se aparecer uma tabela nova com version e sem trigger, o lock esta pela metade.
@@ -67,8 +89,17 @@ BEGIN
   END IF;
 
   -- (2) update com version VELHA e recusado e a recusa deixa registro
-  SELECT count(*) INTO v_antes FROM public.optimistic_lock_conflicts
-   WHERE table_name = 'contacts' AND record_id = v_id::text;
+  --     Leitura por dblink: o registro e commitado por outra sessao (ver cabecalho).
+  --     Um canal quebrado nao pode virar "zero conflitos" silencioso: prova antes.
+  BEGIN
+    PERFORM r FROM dblink(v_dsn, 'SELECT 1') AS t(r integer);
+  EXCEPTION WHEN OTHERS THEN
+    RAISE EXCEPTION 'ETAPA_225: canal de leitura por dblink nao respondeu (%); a auditoria nao pode ser verificada', SQLERRM;
+  END;
+  SELECT r::integer INTO v_antes
+    FROM dblink(v_dsn, format(
+      'SELECT count(*) FROM public.optimistic_lock_conflicts WHERE table_name = %L AND record_id = %L',
+      'contacts', v_id::text)) AS t(r bigint);
 
   BEGIN
     UPDATE public.contacts SET name = 'Sonda 225 escritor velho', version = v_versao
@@ -85,19 +116,27 @@ BEGIN
     RAISE EXCEPTION 'ETAPA_225: a recusa mexeu na version, que era %, virou %', v_versao + 1, v_apos;
   END IF;
 
-  SELECT count(*) INTO v_confl FROM public.optimistic_lock_conflicts
-   WHERE table_name = 'contacts' AND record_id = v_id::text;
+  SELECT r::integer INTO v_confl
+    FROM dblink(v_dsn, format(
+      'SELECT count(*) FROM public.optimistic_lock_conflicts WHERE table_name = %L AND record_id = %L',
+      'contacts', v_id::text)) AS t(r bigint);
   IF v_confl <= v_antes THEN
     RAISE EXCEPTION 'ETAPA_225: conflito nao foi auditado (% antes, % depois)', v_antes, v_confl;
   END IF;
 
-  -- (3) version e NOT NULL: o cliente NAO consegue omitir a versao. E isso que fecha
+  -- (3) version nula nao passa: o cliente NAO consegue omitir a versao. E isso que fecha
   --     o buraco do "caso contrario" — sem versao nao ha escrita, entao nao ha update cego.
+  --     Duas camadas recusam: o trigger (OPTIMISTIC_LOCK_CONFLICT, nosso contrato) e a
+  --     coluna NOT NULL. O trigger roda antes, entao e ele quem aparece primeiro.
   BEGIN
     UPDATE public.contacts SET name = 'Sonda 225 sem version', version = NULL WHERE id = v_id;
     RAISE EXCEPTION 'ETAPA_225: aceitou version nula, o update cego esta aberto';
   EXCEPTION
     WHEN not_null_violation THEN NULL;
+    WHEN SQLSTATE 'P0001' THEN
+      IF SQLERRM <> 'OPTIMISTIC_LOCK_CONFLICT' THEN
+        RAISE EXCEPTION 'ETAPA_225: erro errado ao recusar version nula: %', SQLERRM;
+      END IF;
   END;
 
   SELECT version INTO v_apos FROM public.contacts WHERE id = v_id;
@@ -107,14 +146,16 @@ BEGIN
   END IF;
 
   -- (4) nada disso pode vazar para outra tabela: o conflito e por tabela + id
-  SELECT count(*) INTO v_confl FROM public.optimistic_lock_conflicts
-   WHERE table_name <> 'contacts' AND record_id = v_id::text;
+  SELECT r::integer INTO v_confl
+    FROM dblink(v_dsn, format(
+      'SELECT count(*) FROM public.optimistic_lock_conflicts WHERE table_name <> %L AND record_id = %L',
+      'contacts', v_id::text)) AS t(r bigint);
   IF v_confl <> 0 THEN
     RAISE EXCEPTION 'ETAPA_225: conflito registrado na tabela errada (% linhas)', v_confl;
   END IF;
 
   -- (5) o trigger usa dblink com role de privilegio minimo, nao service_role
-  SELECT count(*) INTO v_confl FROM vault.secrets
+  SELECT count(*) INTO v_confl FROM vault.decrypted_secrets
    WHERE name = 'optimistic_lock_dblink_dsn'
      AND decrypted_secret LIKE '%user=optimistic_lock_writer%';
   IF v_confl <> 1 THEN
