@@ -15,7 +15,15 @@ Deno.serve(async (req) => {
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
-  const viaCron = await tokenCronValido(admin, tokenDoBearer(req.headers.get("Authorization")));
+  // O nome do segredo tem de ser o mesmo que o job le do Vault
+  // (`enforce_sla_cron_token`, migration 20261205001000). Sem ele o helper usa o
+  // segredo padrao da fila do CRM, a comparacao falha sempre e todo tick de 10
+  // min caia em 401 -- a varredura de SLA nunca rodava por cron.
+  const viaCron = await tokenCronValido(
+    admin,
+    tokenDoBearer(req.headers.get("Authorization")),
+    'enforce_sla_cron_token',
+  );
   if (!viaCron) {
     const negado = await exigirSessao(req, Deno.env.get("SUPABASE_URL")!, cors);
     if (negado) return negado;

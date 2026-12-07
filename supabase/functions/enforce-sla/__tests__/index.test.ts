@@ -3,7 +3,11 @@
  * Valida: matching de política (canal/prioridade exatos > 'all'),
  * independente da ordem devolvida pelo banco.
  */
-import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import {
+  assertEquals,
+  assert,
+  assertStringIncludes,
+} from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { pickPolicy, STATUS_AVALIADOS } from "../index.ts";
 
 interface Policy {
@@ -107,4 +111,25 @@ Deno.test("enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)
   assertEquals([...STATUS_AVALIADOS].sort(), ["closed", "open", "pending", "snoozed"]);
   assert(!STATUS_AVALIADOS.includes("resolved" as never));
   assert(!STATUS_AVALIADOS.includes("archived" as never));
+});
+
+// A edge e o job de cron precisam ler o MESMO segredo: o job monta
+// `Bearer <enforce_sla_cron_token>` (migration 20261205001000) e a edge confere
+// contra o Vault por nome. Em 2026-12-07 a edge chamava o helper sem o nome,
+// caia no padrao da fila do CRM e todo tick de 10 min voltava 401 -- a
+// varredura de SLA nunca rodou por cron. Estes testes travam o par.
+const RAIZ_FUNCOES = new URL("../../", import.meta.url);
+const ler = (caminho: string) => Deno.readTextFile(new URL(caminho, RAIZ_FUNCOES));
+
+Deno.test("enforce-sla: confere o token do cron contra o segredo que o job usa", async () => {
+  const migration = await ler("../migrations/20261205001000_enforce_sla_cron.sql");
+  assertStringIncludes(migration, "WHERE name = 'enforce_sla_cron_token'");
+  const edge = await ler("enforce-sla/index.ts");
+  assertStringIncludes(edge, "'enforce_sla_cron_token'");
+});
+
+Deno.test("enforce-sla: sem sessao e sem token do cron a funcao continua fechada", async () => {
+  const edge = await ler("enforce-sla/index.ts");
+  assertStringIncludes(edge, "if (!viaCron)");
+  assertStringIncludes(edge, "exigirSessao(");
 });
