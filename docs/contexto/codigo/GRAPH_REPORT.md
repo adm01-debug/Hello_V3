@@ -1,17 +1,17 @@
 # Graph Report - Hello_V3  (2026-12-07)
 
 ## Corpus Check
-- 2039 files · ~1,237,655 words
+- 2040 files · ~1,237,918 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 4, .lock 3, .example 1)
 
 ## Summary
-- 11258 nodes · 29062 edges · 998 communities (520 shown, 478 thin omitted)
+- 11259 nodes · 29062 edges · 999 communities (520 shown, 479 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1973 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c5c88c90`
+- Built from commit: `83bed105`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -789,7 +789,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (998 total, 478 thin omitted)
+## Communities (999 total, 479 thin omitted)
 
 ### Community 0 - "cn"
 Cohesion: 0.02
@@ -2873,18 +2873,18 @@ Nodes (3): 6.1 Supervisão, 6.2 Coaching, 6. 👨‍💼 Supervisão & Coaching
 
 ## Knowledge Gaps
 - **3458 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+3453 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4877 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **478 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4878 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **479 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `cn`, `vitest`, `lucide-react`, `client.ts`, `usePageTitle`, `traceHeaders`, `badge.tsx`, `react-router-dom`, `@tanstack/react-query`, `sonner`, `CallDetailDialog.tsx`, `ONDA 2 — Fluxos principais quebrados (056–100)`, `Tabela de funcionalidades`, `useAuth`, `ResetPassword.tsx`, `Onda 4 — Funcionalidades incompletas (151–180, 30 etapas)`, `package.json`, `Tabela de funcionalidades`, `sidebar.tsx`, `safe-number.ts`, `Onda 6 — Performance (236–258, 23 etapas)`, `useSLA.ts`, `mensagemDeErro`, `useDialerFavorites.ts`, `useMeetingSummary.ts`, `VoiceAssistantDialog.tsx`, `PhoneQuickAccess.tsx`, `useSipCall.ts`, `useQueueMetrics.ts`, `useMultiChannelCall.ts`, `useRingtoneSettings.ts`, `PhoneDialer.tsx`, `skeleton-loader.tsx`, `Login.tsx`, `security-alerts-webhook.ts`, `ContactDetailSheet.tsx`, `AgentAssistDashboardCard.tsx`, `SecurityAlerts.tsx`, `WebhookHealth.tsx`, `blf.ts`, `App.tsx`, `useExecutiveDashboard.ts`, `LiveTranscription.tsx`, `ReauthContext.tsx`, `useBitrix.ts`, `hooks/use-toast.ts`, `ring-group.ts`, `useWebhookSecrets.test.tsx`, `HoldAlertSettings.tsx`, `sync-history.ts`, `usePredictiveDialer.ts`, `useAgentRanking.ts`, `security-alerts-webhook-queue.ts`, `useHoldReminder.ts`, `ArticleHistoryCard.tsx`, `ActiveCallBar.tsx`, `call-queue.ts`, `CreateContactDialog.tsx`, `RedactionLogCard.tsx`, `useLiveTranslation.ts`, `SupervisorPanel.tsx`, `useGamification.ts`, `web-vitals.ts`, `useHoldSoundAlert.ts`, `useWebAuthn.ts`, `useDealPipelineTrend.test.tsx`, `useClientErrors.ts`, `ExecutiveReportExport.tsx`, `security-alerts-webhook-history.ts`, `SloDashboard.tsx`, `BitrixSyncStatus.tsx`, `ErrorBoundary`, `ObservabilityDashboard.tsx`, `useConversations.ts`, `useCrmFieldSuggestions.coverage.test.tsx`, `useContacts.ts`, `CommandPalette.tsx`, `carousel.tsx`, `useCallHistory.ts`, `useConsent.coverage.test.tsx`, `useOptimisticLockConflicts.ts`, `useConversations.coverage.test.tsx`, `useSurveys.coverage.test.tsx`, `Contact`, `useQueueAudioPrompts.ts`, `security-alerts-presets.ts`, `useKnowledgeBase.coverage.test.tsx`, `useRecordings.ts`, `useLDAPSync.ts`, `chart.tsx`, `PermissionGate.tsx`, `useCoachingAssignments.coverage.test.tsx`, `useDashboardGoals.ts`, `useGeoBlocking.ts`, `useGoalViolations.ts`, `useRateLimitData.ts`, `SystemIntegrityDashboard.tsx`, `drawer.tsx`, `CallingHoursConfig.tsx`, `useBattleCardDetection.ts`, `useTelemetry.coverage.test.tsx`, `InsightPanels.tsx`, `useAudioOutputDevices.ts`, `callHistoryAlias.test.tsx`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+  _High betweenness centrality (0.103) - this node is a cross-community bridge._
 - **Why does `vitest` connect `vitest` to `cn`, `client.ts`, `usePageTitle`, `traceHeaders`, `@tanstack/react-query`, `sonner`, `5. Em uso por rota`, `useAuth`, `useChurnRisk`, `Onda 4 — Funcionalidades incompletas (151–180, 30 etapas)`, `package.json`, `Tabela de funcionalidades`, `sidebar.tsx`, `safe-number.ts`, `Onda 6 — Performance (236–258, 23 etapas)`, `useSLA.ts`, `mensagemDeErro`, `useDialerFavorites.ts`, `useMeetingSummary.ts`, `VoiceAssistantDialog.tsx`, `PhoneQuickAccess.tsx`, `useSipCall.ts`, `useQueueMetrics.ts`, `useSupervisorPanel.coverage.test.tsx`, `useMultiChannelCall.ts`, `useRingtoneSettings.ts`, `PhoneDialer.tsx`, `schemas.ts`, `Tabela de funcionalidades`, `skeleton-loader.tsx`, `Login.tsx`, `security-alerts-webhook.ts`, `AgentAssistDashboardCard.tsx`, `WebhookHealth.tsx`, `WebhookConfigDialog.tsx`, `useContacts`, `blf.ts`, `pendingCallWrites.ts`, `App.tsx`, `useExecutiveDashboard.ts`, `LiveTranscription.tsx`, `ReauthContext.tsx`, `useBitrix.ts`, `ring-group.ts`, `useWebhookSecrets.test.tsx`, `queue-audio.ts`, `sync-history.ts`, `security-alerts-webhook-queue.ts`, `useHoldReminder.ts`, `ArticleHistoryCard.tsx`, `ActiveCallBar.tsx`, `call-queue.ts`, `errorReporter.ts`, `useScorecards`, `RedactionLogCard.tsx`, `useLiveTranslation.ts`, `utilities-comprehensive.test.ts`, `SupervisorPanel.tsx`, `useGamification.ts`, `web-vitals.ts`, `useHoldSoundAlert.ts`, `CR-6 — A mesma regra de negócio com duas fórmulas`, `useWebAuthn.ts`, `useDealPipelineTrend.test.tsx`, `useClientErrors.ts`, `ExecutiveReportExport.tsx`, `security-alerts-webhook-history.ts`, `voice-biometrics.coverage.test.ts`, `usePredictiveDialer.coverage.test.tsx`, `SloDashboard.tsx`, `useSipCall.coverage.test.tsx`, `gerar.unit.mjs`, `BitrixSyncStatus.tsx`, `ErrorBoundary`, `useConversations.ts`, `pageVisibility.gating.test.tsx`, `call-park.test.ts`, `mock-data-integrity.test.ts`, `useCrmFieldSuggestions.coverage.test.tsx`, `voipRecommendationCoaching.ts`, `edgeError.ts`, `useContacts.ts`, `security-alerts-export.ts`, `useCallHistory.ts`, `useConsent.coverage.test.tsx`, `useOptimisticLockConflicts.ts`, `useConversations.coverage.test.tsx`, `useSurveys.coverage.test.tsx`, `useLiveSentiment.coverage.test.tsx`, `useAccountJourney.coverage.test.tsx`, `fixes-exhaustive.test.ts`, `useSavedFilters.coverage.test.tsx`, `error-tracking.ts`, `useQueueAudioPrompts.ts`, `security-alerts-presets.ts`, `useGamification.coverage.test.tsx`, `useKnowledgeBase.coverage.test.tsx`, `ReconcileDNCDialog.test.tsx`, `useRecordings.ts`, `useAgentRanking.coverage.test.tsx`, `useHoldMetrics.ts`, `computeHealth`, `useScheduledCallbacks.coverage.test.tsx`, `useTimeOff.coverage.test.tsx`, `outbound-scoring.ts`, `callHistoryCsv.ts`, `useBitrix.coverage.test.tsx`, `useCoachingAssignments.coverage.test.tsx`, `useDashboardGoals.ts`, `useFinancialImpact.ts`, `useGeoBlocking.ts`, `useGoalViolations.ts`, `useRateLimitData.ts`, `useWebAuthn.coverage.test.tsx`, `session/index.ts`, `voipProactiveSnapshot.ts`, `RoleStatsCards.tsx`, `useBattleCardDetection.ts`, `useVoipRecommendationInsights.ts`, `useAlerts.coverage.test.tsx`, `reportCsv.ts`, `useTelemetry.coverage.test.tsx`, `reconcile.ts`, `useVoiceCommand.coverage.test.tsx`, `export-audit-notifications.test.ts`, `scorecardTransitions.ts`, `setup.ts`, `useAudioOutputDevices.ts`, `useCallRecording.coverage.test.tsx`, `notifications/__tests__/index.coverage.test.ts`, `callHistoryAlias.test.tsx`, `exportacao-paginada.ts`?**
   _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **Why does `Onda 5 — Robustez: erros, estados, concorrência (181–235, 55 etapas)` connect `Tabela de funcionalidades` to `cn`, `usePageTitle`, `react`, `traceHeaders`, `badge.tsx`, `buildCorsHeaders`, `validator.ts`, `5. Em uso por rota`, `ONDA 2 — Fluxos principais quebrados (056–100)`, `validateBody`, `PermissionGate.tsx`, `analyze-call/index.ts`, `Tabela de funcionalidades`, `Onda 4 — Funcionalidades incompletas (151–180, 30 etapas)`, `Onda 6 — Performance (236–258, 23 etapas)`, `main`, `useDialerFavorites.ts`, `VoiceAssistantDialog.tsx`, `edgeError.ts`, `comBackendFalso`, `useConversations.coverage.test.tsx`, `resilience.ts`, `pendingCallWrites.ts`, `App.tsx`, `error-tracking.ts`, `useQueueMetrics`, `useScorecards`?**
-  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Auditoria de testes` and `Núcleo de utilidades e observabilidade`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**

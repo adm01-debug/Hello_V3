@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c5c88c9098fb64757f4eae3754690305ba4699bc` (2026-12-06T21:25:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `83bed1059b38ccaea7e4ec4b930186862d5c1256` (2026-12-06T21:25:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1378), SQL (411), Markdown (137), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1378), SQL (412), Markdown (137), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2010 |
+| arquivos_total | 2011 |
 | arquivos_codigo | 1419 |
 | linhas_codigo | 188473 |
 | rotas | 108 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 204 |
 | edge_functions | 100 |
 | tabelas | 174 |
-| migrations | 337 |
+| migrations | 338 |
 | cron_jobs | 21 |
 | testes | 515 |
 | workflows | 7 |
@@ -384,13 +384,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11258 nós · 29062 arestas · 998 comunidades · grafo do commit `c5c88c90`
+- 11259 nós · 29062 arestas · 999 comunidades · grafo do commit `83bed105`
 - comunidades maiores: cn (257), vitest (249), lucide-react (247), client.ts (222), usePageTitle (187), react (177), traceHeaders (172), badge.tsx (136), react-router-dom (132), @tanstack/react-query (128), buildCorsHeaders (120), sonner (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (185)
+- docs/qa/05-PROGRESSO.md (184)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (16)
 - .github/workflows/ci.yml (15)
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `83bed10` fix(rls): passa para authenticated as policies restantes avaliadas por anon/public (#641)
 - 2026-12-06 `c5c88c9` fix(banco): recria as RPCs de agregacao da etapa 238 (#639)
 - 2026-12-06 `11e0922` docs(progresso): etapas 018/019/022 ja estao aplicadas em producao (#646)
 - 2026-12-06 `996bee0` feat(softphone): atalhos de teclado da chamada e Central de Ajuda ligada (#638)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `94011b0` fix(voip): ocupacao por tronco vem do uso real, nao de rateio igual (#642)
 - 2026-12-06 `11e760f` chore: resgate de migrations e testes que so existiam em branches orfas (#634)
 - 2026-12-06 `c2cfcf0` fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)
-- 2026-12-06 `d7106bf` ci: banco descartavel aplicando 315/315 migrations e rodando 62/62 testes de RLS (#633)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

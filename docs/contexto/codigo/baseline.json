@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c5c88c9098fb64757f4eae3754690305ba4699bc",
+  "commit": "83bed1059b38ccaea7e4ec4b930186862d5c1256",
   "branch": "main",
-  "data_commit": "2026-12-06T21:25:29-03:00",
+  "data_commit": "2026-12-06T21:25:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "83bed10",
+    "data": "2026-12-06",
+    "assunto": "fix(rls): passa para authenticated as policies restantes avaliadas por anon/public (#641)"
+   },
    {
     "sha": "c5c88c9",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "541004c",
     "data": "2026-12-04",
     "assunto": "fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)"
-   },
-   {
-    "sha": "ad3bf46",
-    "data": "2026-12-04",
-    "assunto": "feat(edge): agregacao dos padroes de chamada sem N+1 (etapa 248) (#590)"
    }
   ],
-  "arquivos_mudados_7d": 419,
+  "arquivos_mudados_7d": 420,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 185
+    "mudancas": 184
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 185
+    "mudancas": 184
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2010,
+  "arquivos_total": 2011,
   "arquivos_codigo": 1419,
   "linhas_codigo": 188473,
   "rotas": 108,
@@ -326,7 +326,7 @@
   "hooks": 204,
   "edge_functions": 100,
   "tabelas": 174,
-  "migrations": 337,
+  "migrations": 338,
   "cron_jobs": 21,
   "testes": 515,
   "workflows": 7,

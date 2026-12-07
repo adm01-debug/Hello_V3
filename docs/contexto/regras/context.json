@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c5c88c9098fb64757f4eae3754690305ba4699bc",
+  "sha": "83bed1059b38ccaea7e4ec4b930186862d5c1256",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 00:34 UTC",
-  "files_total": 2057,
-  "code_files": 1831,
-  "code_lines": 222584
+  "generated_at": "2026-12-07 00:54 UTC",
+  "files_total": 2058,
+  "code_files": 1832,
+  "code_lines": 222634
  },
  "version": "1.3.2",
- "facts_hash": "2fe5ab02a81a6466",
+ "facts_hash": "81587a57858b7453",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,7 @@
   "languages": {
    ".tsx": 700,
    ".ts": 678,
-   ".sql": 411,
+   ".sql": 412,
    ".mjs": 35,
    ".py": 5,
    ".js": 2
@@ -27512,6 +27512,7 @@
    "supabase/migrations/20261205000000_abandono_formula_unica.sql",
    "supabase/migrations/20261205001000_enforce_sla_cron.sql",
    "supabase/migrations/20261205002000_trunk_health_cron.sql",
+   "supabase/migrations/20261205002500_policies_anon_restantes_authenticated.sql",
    "supabase/migrations/20261205003000_call_sessions_status_check_consolidado.sql",
    "supabase/migrations/20261205004000_colunas_de_tipo_restantes_check.sql",
    "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
@@ -37021,8 +37022,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 337,
-   "lines": 24810,
+   "files": 338,
+   "lines": 24860,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -129462,6 +129463,10 @@
    "path": "supabase/migrations/20261205002000_trunk_health_cron.sql",
    "lines": 69
   },
+  "supabase/migrations/20261205002500_policies_anon_restantes_authenticated.sql": {
+   "path": "supabase/migrations/20261205002500_policies_anon_restantes_authenticated.sql",
+   "lines": 50
+  },
   "supabase/migrations/20261205003000_call_sessions_status_check_consolidado.sql": {
    "path": "supabase/migrations/20261205003000_call_sessions_status_check_consolidado.sql",
    "lines": 151
@@ -130278,10 +130283,19 @@
   }
  },
  "git": {
-  "sha": "c5c88c9098fb64757f4eae3754690305ba4699bc",
+  "sha": "83bed1059b38ccaea7e4ec4b930186862d5c1256",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "83bed10",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(rls): passa para authenticated as policies restantes avaliadas por anon/public (#641)",
+    "files": [
+     "supabase/migrations/20261205002500_policies_anon_restantes_authenticated.sql"
+    ]
+   },
    {
     "sha": "c5c88c9",
     "date": "2026-12-06",
@@ -130742,21 +130756,6 @@
      "supabase/functions/check-goals/index.ts",
      "supabase/functions/check-queue-metrics/index.ts"
     ]
-   },
-   {
-    "sha": "e6560db",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(scorecard): uma rubrica so para as duas rotas de avaliacao (etapa 107) (#580)",
-    "files": [
-     "deno.lock",
-     "docs/edge-functions/README.md",
-     "supabase/functions/_shared/scorecard.ts",
-     "supabase/functions/_shared/scorecard_test.ts",
-     "supabase/functions/auto-scorecard/index.ts",
-     "supabase/functions/score-call/index.test.ts",
-     "supabase/functions/score-call/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -130766,7 +130765,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    8
+    7
    ],
    [
     "bun.lock",
