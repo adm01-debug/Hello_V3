@@ -7,9 +7,9 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, oneOf } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { DEFAULT_OPERATION_CAP, loadOperationCap } from '../_shared/operation-capacity.ts';
 
 const PERIOD_DAYS: Record<string, number> = { day: 1, week: 7, month: 30 };
-const CONCURRENT_CAP = 3;
 
 interface QualityRow {
   agent_name: string | null;
@@ -81,12 +81,17 @@ export function normalizeAlerts(unackCount: number, totalCalls: number): number 
   return Math.round(Math.max(0, Math.min(100, 100 - ratio * 1000)));
 }
 
-export function normalizeCapacity(peakConcurrent: number, hasSessions: boolean): number | null {
+export function normalizeCapacity(
+  peakConcurrent: number,
+  hasSessions: boolean,
+  capacityCap = DEFAULT_OPERATION_CAP,
+): number | null {
   if (!hasSessions) return null; // sem sessões => sem medição
-  if (peakConcurrent <= CONCURRENT_CAP * 0.6) return 100;
-  if (peakConcurrent >= CONCURRENT_CAP) return 30;
+  if (capacityCap <= 0) return null;
+  if (peakConcurrent <= capacityCap * 0.6) return 100;
+  if (peakConcurrent >= capacityCap) return 30;
   // linear entre 60% e 100% do cap
-  const ratio = (peakConcurrent - CONCURRENT_CAP * 0.6) / (CONCURRENT_CAP * 0.4);
+  const ratio = (peakConcurrent - capacityCap * 0.6) / (capacityCap * 0.4);
   return Math.round(100 - ratio * 70);
 }
 
@@ -193,6 +198,12 @@ Deno.serve(async (req) => {
     const currentMos = avg(current.map(r => r.mos_avg).filter((v): v is number => v !== null));
     const unackAlerts = alerts.filter(a => !a.acknowledged_at).length;
     const peak = computePeakConcurrent(sessions);
+    // `voip_trunks` so e legivel por admin (RLS): a identidade ja foi conferida
+    // acima, entao a capacidade vem de uma leitura de canais com service role.
+    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    const capacityCap = serviceRoleKey
+      ? await loadOperationCap(createClient(Deno.env.get('SUPABASE_URL')!, serviceRoleKey))
+      : await loadOperationCap(supabase);
     const hasSessions = sessions.length > 0;
 
     // Sem fallback otimista: dimensão sem amostra é null, e null propaga.
@@ -200,7 +211,7 @@ Deno.serve(async (req) => {
       sla_score: currentSla,
       mos_score: normalizeMos(currentMos),
       alerts_score: normalizeAlerts(unackAlerts, current.length),
-      capacity_score: normalizeCapacity(peak, hasSessions),
+      capacity_score: normalizeCapacity(peak, hasSessions, capacityCap),
     };
     const healthScore = computeHealthScore(breakdown);
     const measuredDims = [breakdown.sla_score, breakdown.mos_score, breakdown.alerts_score, breakdown.capacity_score]
@@ -226,8 +237,8 @@ Deno.serve(async (req) => {
       },
       capacity: {
         peak_concurrent: peak,
-        cap: CONCURRENT_CAP,
-        utilization_pct: Number(((peak / CONCURRENT_CAP) * 100).toFixed(1)),
+        cap: capacityCap,
+        utilization_pct: Number(((peak / capacityCap) * 100).toFixed(1)),
       },
       worst_agents: worstAgents(last24h),
       requestId,

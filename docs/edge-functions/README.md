@@ -108,11 +108,11 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voice-transcribe` | — | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_API_KEY` | 134 |
 | `voip-anomaly-detector` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 194 |
 | `voip-anomaly-remediation` | Edge Function: voip-anomaly-remediation | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 256 |
-| `voip-capacity-forecast` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 173 |
+| `voip-capacity-forecast` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 182 |
 | `voip-capacity-recommendations` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 201 |
 | `voip-diagnostic-voice-qa` | Edge Function: voip-diagnostic-voice-qa (Onda 20) | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 198 |
 | `voip-executive-narrative` | Edge Function: voip-executive-narrative (Onda 20) | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 167 |
-| `voip-executive-summary` | Edge Function: voip-executive-summary | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 239 |
+| `voip-executive-summary` | Edge Function: voip-executive-summary | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 250 |
 | `voip-failover-notifier` | — | header-only | sim | sim | — | src 0 / mig 0 / edge 1 / e2e 0 | — | 74 |
 | `voip-load-test` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 129 |
 | `voip-quality-alerts-summary` | Edge Function: voip-quality-alerts-summary | header-only | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 108 |
@@ -121,7 +121,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voip-recommendation-history` | Edge Function: voip-recommendation-history | autenticado | — | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 125 |
 | `voip-recommendation-insights` | Edge Function: voip-recommendation-insights | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 223 |
 | `voip-recommendation-simulate` | Edge Function: voip-recommendation-simulate | autenticado | — | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 218 |
-| `voip-recommendations` | Edge Function: voip-recommendations | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 282 |
+| `voip-recommendations` | Edge Function: voip-recommendations | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 293 |
 | `voip-sla-report` | Edge Function: voip-sla-report | header-only | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 120 |
 | `voip-trunks-healthcheck` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `FAILOVER_NOTIFY_TOKEN` | 200 |
 | `voip-trunks-manage` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 217 |

@@ -53,3 +53,19 @@ Deno.test("normalizeCapacity — atingir cap penaliza forte", () => {
   const v = normalizeCapacity(3, true);
   assert(v !== null && v <= 30, `esperado ≤30, recebido ${v}`);
 });
+
+Deno.test("normalizeCapacity — o limiar vem do tronco, nao de constante", () => {
+  // 5 simultaneas com 10 canais contratados: folga -> 100
+  assertEquals(normalizeCapacity(5, true, 10), 100);
+  // 8 de 10 entra na faixa linear (60%..100% do cap) -> 65
+  assertEquals(normalizeCapacity(8, true, 10), 65);
+  // as mesmas 8 com o padrao de 3 canais: saturado -> 30
+  assertEquals(normalizeCapacity(8, true, 3), 30);
+  // 1 simultanea em tronco de 1 canal: saturado
+  assertEquals(normalizeCapacity(1, true, 1), 30);
+});
+
+Deno.test("normalizeCapacity — sem sessao ou cap invalido nao inventa nota", () => {
+  assertEquals(normalizeCapacity(5, false, 10), null);
+  assertEquals(normalizeCapacity(5, true, 0), null);
+});

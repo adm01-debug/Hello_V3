@@ -42,3 +42,15 @@ Deno.test("forecastNextDays — sinaliza exceeds_capacity quando peak > cap", ()
   const fc = forecastNextDays(h, 7);
   assert(fc.some(f => f.exceeds_capacity));
 });
+
+Deno.test("forecastNextDays — limite de capacidade vem do tronco", () => {
+  const h: HistoryDay[] = [];
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(2025, 0, 1 + i);
+    h.push({ date: d.toISOString().slice(0, 10), total_calls: 50, peak_hour: 14, peak_concurrent: 5 });
+  }
+  // 5 picos em tronco de 10 canais: folga
+  assert(forecastNextDays(h, 7, 10).every(f => !f.exceeds_capacity));
+  // mesmo historico em tronco de 3 canais: estoura
+  assert(forecastNextDays(h, 7, 3).some(f => f.exceeds_capacity));
+});
