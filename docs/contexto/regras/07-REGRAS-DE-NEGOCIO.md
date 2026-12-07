@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `611d4bc524` · branch `main` · 2026-12-07 17:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4400fd2b3b` · branch `main` · 2026-12-07 17:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2764,7 +2764,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3943 testes em 481 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3948 testes em 482 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2869,7 +2869,7 @@ _nenhum item encontrado_
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 11 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx` | 10 | WebhookSecretsCard · mostra estado vazio com chamada para cadastrar quando nao ha segredo · nunca renderiza o segredo completo antes de revelar · revela e copia o valor completo quando o admin pede … |
 | `src/components/dialer/phone/__tests__/phone-dialer.test.ts` | 10 | phone-utils · sanitiza entrada removendo caracteres inválidos · formata número BR no display · valida se o número é discável … |
-| `src/components/layout/__tests__/AppSidebar.test.tsx` | 10 | routeRoles (E088) · declara papéis para rota admin e undefined para rota aberta · AppSidebar — filtro por papel (E089) · agente não vê itens de rota com roles (Executivo, Logs de Auditoria) … |
+| `src/components/layout/__tests__/AppSidebar.test.tsx` | 10 | routeRoles (E088) · declara o papel em cada nivel da hierarquia (A-292 fechou as rotas sem papel) · AppSidebar — filtro por papel (E089) · agente não vê itens de rota com roles (Executivo, Logs de Auditoria) … |
 | `src/hooks/__tests__/useAccountJourney.coverage.test.tsx` | 10 | useAccountJourney · carrega as etapas ativas e traduz a chave para o nome · mantem a chave visivel quando a etapa nao esta cadastrada · expoe erro na tela quando a leitura das etapas falha … |
 | `src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx` | 10 | useAgentFinancialLeaderboard · consulta a funcao com a janela padrao de 30 dias · respeita a janela informada · resposta nula vira lista vazia … |
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 10 | useAlerts · loads alerts and computes counts · applies filters · checks for new alerts (success and none) … |
@@ -3068,7 +3068,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDialerFavorites.rollback.test.tsx` | 5 | useDialerFavorites — rollback das mutações otimistas · restaura a ordem anterior quando a reordenação falha · não registra histórico de reordenação quando a gravação falha · registra histórico uma única vez quando a reordenação é salva … |
 | `src/hooks/__tests__/useExtensionAuditHistory.coverage.test.tsx` | 5 | useExtensionAuditHistory · fica desabilitado quando agentId é null · carrega histórico com sucesso · retorna lista vazia quando data é null … |
 | `src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx` | 5 | useExtensionsOverview · aggregates agents with trunks, devices, profiles and calls · handles empty datasets · throws when agents query errors … |
-| … +181 linhas — lista completa em `context.json` | | |
+| … +182 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "611d4bc524090dcf9a9be633889e7df3f0ef20a0",
+  "commit": "4400fd2b3bcc679d3c7c1e11acbf8400774d6264",
   "branch": "main",
-  "data_commit": "2026-12-07T14:26:06-03:00",
+  "data_commit": "2026-12-07T14:45:15-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4400fd2",
+    "data": "2026-12-07",
+    "assunto": "feat(seguranca): toda rota protegida declara o papel que abre a tela (A-292) (#686)"
+   },
    {
     "sha": "611d4bc",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "270cf75",
     "data": "2026-12-07",
     "assunto": "docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)"
-   },
-   {
-    "sha": "71ff063",
-    "data": "2026-12-07",
-    "assunto": "test: suite real para os 25 hooks sem nenhuma cobertura (A-045-B) (#660)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 536,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 294
+    "mudancas": 293
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -188,12 +188,12 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/network",
+    "pasta": "src/components/layout",
     "mudancas": 23
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 22
+    "pasta": "src/components/network",
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2070,
-  "arquivos_codigo": 1477,
-  "linhas_codigo": 197604,
+  "arquivos_total": 2071,
+  "arquivos_codigo": 1478,
+  "linhas_codigo": 197643,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 562,
+  "testes": 563,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -431,8 +431,8 @@
    "linhas": 26309
   },
   "src/routes": {
-   "arquivos": 4,
-   "linhas": 337
+   "arquivos": 5,
+   "linhas": 376
   },
   "src/test": {
    "arquivos": 2,
