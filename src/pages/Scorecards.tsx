@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -26,7 +26,7 @@ const STATUS_VARIANT: Record<CallScorecard["status"], "secondary" | "default" | 
 
 export default function Scorecards() {
   usePageTitle("Avaliações de Chamada");
-  const { templates, error, updateStatus, createTemplate, generateAIScorecard } = useScorecards();
+  const { templates, criteria, error, updateStatus, createTemplate, generateAIScorecard } = useScorecards();
   const [templateId, setTemplateId] = useState("");
   const [callId, setCallId] = useState("");
   const [generating, setGenerating] = useState(false);
@@ -54,6 +54,11 @@ export default function Scorecards() {
       setCreating(false);
     }
   };
+
+  const selectedCriteria = useMemo(
+    () => criteria.filter((c) => c.template_id === templateId).sort((a, b) => a.display_order - b.display_order),
+    [criteria, templateId],
+  );
 
   const { data: scorecards, refetch: refetchScorecards } = useQuery({
     queryKey: ["scorecard-list", templateId, callId],
@@ -186,6 +191,19 @@ export default function Scorecards() {
                 {generating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
                 Gerar
               </Button>
+            </div>
+          )}
+          {selectedCriteria.length > 0 && (
+            <div className="rounded-lg border p-3">
+              <p className="text-sm font-medium mb-2">Crit?rios do modelo selecionado</p>
+              <ul className="space-y-1">
+                {selectedCriteria.map((c) => (
+                  <li key={c.id} className="flex items-center justify-between gap-2 text-sm">
+                    <span>{c.label}</span>
+                    <span className="text-muted-foreground text-xs">peso {c.weight} ? nota m?x. {c.max_score}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </CardContent>
