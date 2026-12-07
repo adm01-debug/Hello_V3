@@ -504,6 +504,24 @@ Testes: `npx vitest run src/pages/__tests__ src/hooks/__tests__` → 227 arquivo
 `npx tsc --noEmit` rc=0; `npx eslint` nos dois arquivos rc=0.
 **NÃO VERIFICADO**: diálogo aberto no navegador — `AlertDialog` do Radix não abre em jsdom (estouro de
 pilha no focus trap), então a ligação foi conferida por type-check e leitura.
+### A-283 — Extração de campos CRM sem gatilho manual
+
+`useCrmFieldSuggestions` expõe `triggerExtraction` (chama a edge function `extract-crm-fields`) e ele não
+tinha leitor: a única extração do app é o disparo inline do `ActiveCallBar`, que **só roda com 60s ou
+mais** de chamada. Resultado: chamada curta, retorno rápido ou chamada antiga do histórico nunca geravam
+sugestão de CRM — o `CrmSuggestionsCard` pós-chamada ficava eternamente em "Nenhum campo de CRM
+identificado nesta chamada." e o agente não tinha como pedir a extração.
+
+Ligado: o card ganhou o botão **Extrair do transcript**, que lê `call_transcriptions` da sessão, monta o
+texto `[speaker] fala` e chama `triggerExtraction` com o `contactId` do card. Sem transcrição gravada,
+avisa em vez de disparar extração vazia. O hook passou a expor `extracting` (`triggerExtraction.isPending`)
+para o botão mostrar "Extraindo campos do CRM..." e travar durante a chamada à IA.
+
+Testes: `CrmSuggestionsCard.test.tsx` de 4 para 7 (dispara com o texto da transcrição e o `contactId`;
+sem transcrição não dispara e avisa; estado "extraindo" trava o botão).
+`npx tsc --noEmit` rc=0; `npx eslint` nos arquivos tocados rc=0; `npx vitest run` do arquivo 7/7.
+**NÃO VERIFICADO**: chamada à edge function `extract-crm-fields` contra produção e a gravação das
+sugestões retornadas (a IA depende de gateway configurado).
 
 **Sobram 9 tabelas sem nenhum `.from()` — nenhuma é lacuna de tela:**
 

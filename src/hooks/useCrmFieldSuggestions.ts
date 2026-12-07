@@ -135,5 +135,6 @@ export function useCrmFieldSuggestions(callSessionId?: string) {
     accept: accept.mutate,
     reject: reject.mutate,
     triggerExtraction: triggerExtraction.mutate,
+    extracting: triggerExtraction.isPending,
   };
 }
