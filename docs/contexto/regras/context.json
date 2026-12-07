@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "14b607cc2af3cd48f511c83506661c9b2bdc5bb5",
+  "sha": "eb2e3f1d07039586df2d93950f40f3e1c22d1f24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 21:17 UTC",
+  "generated_at": "2026-12-07 21:22 UTC",
   "files_total": 2124,
   "code_files": 1897,
-  "code_lines": 233136
+  "code_lines": 233168
  },
  "version": "1.3.2",
- "facts_hash": "58732f18b5697f7c",
+ "facts_hash": "d2a78ca43dea0728",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36652,7 +36652,7 @@
   {
    "module": "src/pages",
    "files": 169,
-   "lines": 26321,
+   "lines": 26353,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -75189,6 +75189,14 @@
    {
     "file": "src/pages/__tests__/Status.test.tsx",
     "name": "soma ok/total devolvidos pelo banco no percentual do periodo"
+   },
+   {
+    "file": "src/pages/__tests__/Status.test.tsx",
+    "name": "Status - janela de dias em UTC (fuso de Sao Paulo)"
+   },
+   {
+    "file": "src/pages/__tests__/Status.test.tsx",
+    "name": "conta a amostra do dia de hoje no dia UTC de hoje, nao no dia seguinte"
    },
    {
     "file": "src/pages/__tests__/SuccessPlans.test.tsx",
@@ -121919,7 +121927,7 @@
   },
   "src/pages/Status.tsx": {
    "path": "src/pages/Status.tsx",
-   "lines": 224,
+   "lines": 226,
    "exports": [
     "function Status"
    ],
@@ -122674,7 +122682,7 @@
   },
   "src/pages/__tests__/Status.test.tsx": {
    "path": "src/pages/__tests__/Status.test.tsx",
-   "lines": 111,
+   "lines": 141,
    "is_test": true,
    "rule_comments": [
     "cada uma devolve no maximo uma linha por dia.",
@@ -122688,7 +122696,9 @@
     "sai do spinner e mostra mensagem de erro quando a consulta falha",
     "Status — agregacao no banco (etapa 240)",
     "consulta as duas RPCs diarias em vez de baixar as tabelas",
-    "soma ok/total devolvidos pelo banco no percentual do periodo"
+    "soma ok/total devolvidos pelo banco no percentual do periodo",
+    "Status - janela de dias em UTC (fuso de Sao Paulo)",
+    "conta a amostra do dia de hoje no dia UTC de hoje, nao no dia seguinte"
    ]
   },
   "src/pages/__tests__/SuccessPlans.test.tsx": {
@@ -134008,10 +134018,20 @@
   }
  },
  "git": {
-  "sha": "14b607cc2af3cd48f511c83506661c9b2bdc5bb5",
+  "sha": "eb2e3f1d07039586df2d93950f40f3e1c22d1f24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "eb2e3f1",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test(status): regressao do bucket de dia em UTC (#696)",
+    "files": [
+     "src/pages/Status.tsx",
+     "src/pages/__tests__/Status.test.tsx"
+    ]
+   },
    {
     "sha": "14b607c",
     "date": "2026-12-07",
@@ -134397,15 +134417,6 @@
     "files": [
      "docs/qa/07-AUDITORIA-BRANCHES.md"
     ]
-   },
-   {
-    "sha": "270cf75",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)",
-    "files": [
-     "docs/qa/07-AUDITORIA-BRANCHES.md"
-    ]
    }
   ],
   "hot_files": [
@@ -134470,8 +134481,12 @@
     2
    ],
    [
-    "docs/qa/07-AUDITORIA-BRANCHES.md",
-    2
+    "src/pages/Status.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/Status.test.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/useSipCall.coverage.test.tsx",
@@ -134483,10 +134498,6 @@
    ],
    [
     "src/hooks/useWavoipCall.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/dialing-gate.test.ts",
     1
    ]
   ]

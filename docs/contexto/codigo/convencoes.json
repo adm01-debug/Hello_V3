@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(status): regressao do bucket de dia em UTC (#696)",
    "feat: DNC e horario legal conferidos antes de discar (#691)",
    "feat(voip): recomendacao de alertas sem reconhecimento passa a reconhecer de verdade (#695)",
    "feat: skill do agente passa a decidir a distribuicao de conversas (#689)",
-   "feat: roteamento passa a aplicar as routing_rules nas entradas (#688)",
-   "fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)"
+   "feat: roteamento passa a aplicar as routing_rules nas entradas (#688)"
   ]
  },
  "pr_template": null,

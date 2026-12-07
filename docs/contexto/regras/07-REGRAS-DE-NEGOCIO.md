@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `14b607cc2a` · branch `main` · 2026-12-07 21:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb2e3f1d07` · branch `main` · 2026-12-07 21:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2769,7 +2769,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3967 testes em 483 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3969 testes em 483 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2897,6 +2897,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook-validation.property.test.ts` | 10 | validateWebhookConfig — property-based (fast-check) · draft canônico válido nunca bloqueia (sem errors) · qualquer inteiro fora de faixa produz erro no campo · espaços em URL sempre produzem erro em url … |
 | `src/lib/__tests__/utils.test.ts` | 10 | cn (classname utility) · merges class names · handles conditional classes · handles undefined and null … |
 | `src/lib/compliance/__tests__/discagem.test.ts` | 10 | regras de compliance na discagem (etapas 121 e 123) · libera quando nao ha historico nem limite estourado · recusa ao atingir o maximo de tentativas do dia · recusa quando o intervalo minimo ainda nao passou e diz quanto falta … |
+| `src/pages/__tests__/Status.test.tsx` | 10 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 10 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/ui/__tests__/search-input.test.tsx` | 9 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
@@ -2956,7 +2957,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/voice-command-history.test.ts` | 8 | voice-command-history · sanitiza qualquer entrada sem lançar e respeita o limite de tamanho · nunca excede o número máximo de entradas · faz dedupe case-insensitive mantendo o comando no topo … |
 | `src/lib/__tests__/webrtc-config.test.ts` | 8 | getIceServers · sem TURN configurado devolve so STUN · inclui TURN com a credencial efemera da edge · reaproveita a credencial em cache entre chamadas … |
 | `src/lib/audio/__tests__/preferredDevices.test.ts` | 8 | preferredDevices · guarda e le a preferencia por aparelho e limpa no padrao · sem preferencia usa o padrao do sistema · aplica o aparelho escolhido preservando as opcoes da chamada … |
-| `src/pages/__tests__/Status.test.tsx` | 8 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `src/pages/admin/__tests__/CronHealthCard.test.tsx` | 8 | CronHealthCard · mostra esqueleto enquanto carrega · avisa quando nao ha cron agendado · exibe job saudavel com cadencia e execucoes … |
 | `src/pages/roles/__tests__/useRoles.test.ts` | 8 | useRoles · carrega roles e enriquece com email/nome · mostra erro ao carregar falhar · addRole retorna false quando usuário não existe … |
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 8 | cors: origem de producao (Vercel) e ecoada · cors: origem desconhecida nao recebe Access-Control-Allow-Origin · cors: subdominio arbitrario de lovable.app nao e aceito por padrao · cors: preview da Lovable em uso continua liberado pela lista … |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "14b607cc2af3cd48f511c83506661c9b2bdc5bb5",
+  "commit": "eb2e3f1d07039586df2d93950f40f3e1c22d1f24",
   "branch": "main",
-  "data_commit": "2026-12-07T18:16:09-03:00",
+  "data_commit": "2026-12-07T18:17:36-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "eb2e3f1",
+    "data": "2026-12-07",
+    "assunto": "test(status): regressao do bucket de dia em UTC (#696)"
+   },
    {
     "sha": "14b607c",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "5165c59",
     "data": "2026-12-07",
     "assunto": "feat(softphone): permitir agente ficar Offline pela tela (#669)"
-   },
-   {
-    "sha": "d149413",
-    "data": "2026-12-07",
-    "assunto": "feat(callbacks): editar e reagendar retorno agendado (#666)"
    }
   ],
   "arquivos_mudados_7d": 556,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 178
+    "mudancas": 177
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 178
+    "mudancas": 177
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -250,10 +250,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 7
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "src/hooks/useCadences.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useContacts.ts",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2077,
   "arquivos_codigo": 1484,
-  "linhas_codigo": 198975,
+  "linhas_codigo": 199007,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 169,
-   "linhas": 26321
+   "linhas": 26353
   },
   "src/routes": {
    "arquivos": 5,

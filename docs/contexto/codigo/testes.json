@@ -3652,12 +3652,12 @@
   {
    "arquivo": "src/pages/__tests__/Status.test.tsx",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 141,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/pages/Status.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/pages/__tests__/SuccessPlans.test.tsx",
