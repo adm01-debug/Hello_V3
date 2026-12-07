@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ecf5da915e` · branch `main` · 2026-12-07 21:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed14048d30` · branch `main` · 2026-12-07 22:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2770,7 +2770,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3969 testes em 483 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3971 testes em 483 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2842,6 +2842,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSurveys.coverage.test.tsx` | 13 | useSurveys · carrega respostas e calcula nps · npsScore null quando sem scores válidos · trata erro de carregamento … |
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
 | `src/lib/__tests__/executive-dashboard-utils.test.ts` | 13 | getPeriodLabel · returns correct label for today · returns correct label for week · returns correct label for month … |
+| `supabase/functions/enforce-sla/__tests__/index.test.ts` | 13 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
@@ -2871,7 +2872,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/voipProactiveSnapshot.coverage.test.ts` | 11 | voipProactiveSnapshot · isProactiveEnabled reflects localStorage pref · setProactiveEnabled writes the pref · shouldRunProactiveCheck false when disabled … |
 | `src/pages/__tests__/Cadences.crud.test.tsx` | 11 | Cadences: acoes de edicao e exclusao na tela · mostra os controles de editar, ativar/desativar e excluir na cadencia · desativar a cadencia grava is_active=false pelo id · salvar o dialogo de edicao envia nome e descricao … |
 | `supabase/functions/_shared/__tests__/resilient-fetch.test.ts` | 11 | resilientFetch: sucesso em 2xx passa direto · resilientFetch: 500 é reciclado e sucede na 3ª tentativa · resilientFetch: 404 NÃO é reciclado · resilientFetch: 500 esgota retries e propaga … |
-| `supabase/functions/enforce-sla/__tests__/index.test.ts` | 11 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
 | `supabase/functions/health-check/__tests__/slo-budget_test.ts` | 11 | budget - sem falhas mantem o budget intacto · budget - falha igual a tolerancia zera o budget · budget - falha acima da tolerancia escala o burn rate · budget - metade da tolerancia entra em warning … |
 | `src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx` | 10 | WebhookSecretsCard · mostra estado vazio com chamada para cadastrar quando nao ha segredo · nunca renderiza o segredo completo antes de revelar · revela e copia o valor completo quando o admin pede … |
 | `src/components/dialer/phone/__tests__/phone-dialer.test.ts` | 10 | phone-utils · sanitiza entrada removendo caracteres inválidos · formata número BR no display · valida se o número é discável … |

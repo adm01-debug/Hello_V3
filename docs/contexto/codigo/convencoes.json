@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(sla): a varredura por cron valida o segredo enforce_sla_cron_token (#699)",
    "feat: trackers de conversa passam a detectar e gravar matches (#692)",
    "fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)",
    "test(status): regressao do bucket de dia em UTC (#696)",
-   "feat: DNC e horario legal conferidos antes de discar (#691)",
-   "feat(voip): recomendacao de alertas sem reconhecimento passa a reconhecer de verdade (#695)"
+   "feat: DNC e horario legal conferidos antes de discar (#691)"
   ]
  },
  "pr_template": null,

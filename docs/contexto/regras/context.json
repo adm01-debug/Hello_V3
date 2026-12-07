@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ecf5da915ea6eb1c1c600973680a8e02400f6745",
+  "sha": "ed14048d3065258e9bb20ba4e78af6e613904bee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 21:32 UTC",
+  "generated_at": "2026-12-07 22:51 UTC",
   "files_total": 2126,
   "code_files": 1899,
-  "code_lines": 233449
+  "code_lines": 233482
  },
  "version": "1.3.2",
- "facts_hash": "42bf2c9d8f4c9684",
+ "facts_hash": "30d24d7c5d1bc63a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36891,7 +36891,7 @@
   {
    "module": "supabase/functions",
    "files": 246,
-   "lines": 27690,
+   "lines": 27723,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -76253,6 +76253,14 @@
    {
     "file": "supabase/functions/enforce-sla/__tests__/index.test.ts",
     "name": "enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)"
+   },
+   {
+    "file": "supabase/functions/enforce-sla/__tests__/index.test.ts",
+    "name": "enforce-sla: confere o token do cron contra o segredo que o job usa"
+   },
+   {
+    "file": "supabase/functions/enforce-sla/__tests__/index.test.ts",
+    "name": "enforce-sla: sem sessao e sem token do cron a funcao continua fechada"
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/csv.test.ts",
@@ -127429,7 +127437,7 @@
   },
   "supabase/functions/enforce-sla/index.ts": {
    "path": "supabase/functions/enforce-sla/index.ts",
-   "lines": 235,
+   "lines": 243,
    "exports": [
     "const STATUS_AVALIADOS",
     "function pickPolicy"
@@ -127526,7 +127534,7 @@
   },
   "supabase/functions/enforce-sla/__tests__/index.test.ts": {
    "path": "supabase/functions/enforce-sla/__tests__/index.test.ts",
-   "lines": 111,
+   "lines": 136,
    "is_test": true,
    "doc": "Testes unitários da edge function enforce-sla. Valida: matching de política (canal/prioridade exatos > 'all'), independente da ordem devolvida pelo banco.",
    "tests": [
@@ -127540,7 +127548,9 @@
     "enforce-sla: detecta breach de primeira resposta",
     "enforce-sla: não marca breach se já houve primeira resposta",
     "enforce-sla: idempotente — não recalcula se já tem due",
-    "enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)"
+    "enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)",
+    "enforce-sla: confere o token do cron contra o segredo que o job usa",
+    "enforce-sla: sem sessao e sem token do cron a funcao continua fechada"
    ]
   },
   "supabase/functions/enroll-voice/index.ts": {
@@ -134120,10 +134130,22 @@
   }
  },
  "git": {
-  "sha": "ecf5da915ea6eb1c1c600973680a8e02400f6745",
+  "sha": "ed14048d3065258e9bb20ba4e78af6e613904bee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "ed14048",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(sla): a varredura por cron valida o segredo enforce_sla_cron_token (#699)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/enforce-sla/__tests__/index.test.ts",
+     "supabase/functions/enforce-sla/index.ts"
+    ]
+   },
    {
     "sha": "ecf5da9",
     "date": "2026-12-07",
@@ -134501,21 +134523,6 @@
      "src/pages/Renewals.tsx",
      "src/pages/__tests__/Renewals.test.tsx"
     ]
-   },
-   {
-    "sha": "e98c8aa",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(planos de sucesso): tela para criar plano, marco e excluir (#664)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/success/NewMilestoneDialog.tsx",
-     "src/components/success/NewSuccessPlanDialog.tsx",
-     "src/hooks/__tests__/useSuccessPlans.coverage.test.tsx",
-     "src/hooks/useSuccessPlans.ts",
-     "src/pages/SuccessPlans.tsx",
-     "src/pages/__tests__/SuccessPlans.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134525,7 +134532,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    6
+    7
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -134576,6 +134583,14 @@
     2
    ],
    [
+    "supabase/functions/enforce-sla/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/enforce-sla/index.ts",
+    1
+   ],
+   [
     "supabase/functions/_shared/tracker-detection.ts",
     1
    ],
@@ -134589,14 +134604,6 @@
    ],
    [
     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-    1
-   ],
-   [
-    "src/pages/Status.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/Status.test.tsx",
     1
    ]
   ]

@@ -4097,11 +4097,11 @@
   {
    "arquivo": "supabase/functions/enforce-sla/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 136,
    "testa": [
     "supabase/functions/enforce-sla/index.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/export-data-lake/__tests__/csv.test.ts",

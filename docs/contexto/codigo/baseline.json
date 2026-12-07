@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ecf5da915ea6eb1c1c600973680a8e02400f6745",
+  "commit": "ed14048d3065258e9bb20ba4e78af6e613904bee",
   "branch": "main",
-  "data_commit": "2026-12-07T18:31:57-03:00",
+  "data_commit": "2026-12-07T19:37:25-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ed14048",
+    "data": "2026-12-07",
+    "assunto": "fix(sla): a varredura por cron valida o segredo enforce_sla_cron_token (#699)"
+   },
    {
     "sha": "ecf5da9",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "e51a10b",
     "data": "2026-12-07",
     "assunto": "feat(relatorios): seletor de periodo passa a filtrar KPIs e grafico (#670)"
-   },
-   {
-    "sha": "7a043e4",
-    "data": "2026-12-07",
-    "assunto": "feat(agent assist): registrar objecao contornada ou perdida (#668)"
    }
   ],
   "arquivos_mudados_7d": 559,
@@ -192,7 +192,7 @@
     "mudancas": 24
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "docs/edge-functions/README.md",
     "mudancas": 22
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -258,10 +258,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
     "mudancas": 6
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 5
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2079,
   "arquivos_codigo": 1486,
-  "linhas_codigo": 199286,
+  "linhas_codigo": 199319,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 246,
-   "linhas": 27690
+   "linhas": 27723
   },
   "tailwind.config.ts": {
    "arquivos": 1,

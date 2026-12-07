@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ecf5da915ea6eb1c1c600973680a8e02400f6745` (2026-12-07T18:31:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed14048d3065258e9bb20ba4e78af6e613904bee` (2026-12-07T19:37:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2079 |
 | arquivos_codigo | 1486 |
-| linhas_codigo | 199286 |
+| linhas_codigo | 199319 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,14 +385,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11627 nós · 30160 arestas · 1028 comunidades · grafo do commit `ecf5da91`
-- comunidades maiores: lucide-react (309), cn (246), client.ts (224), vitest (214), react (195), 5. Em uso por rota (177), safeFormatDatePtBR (174), sonner (145), Tabela de funcionalidades (144), @tanstack/react-query (132), protectedRoutes.tsx (132), Tabela de funcionalidades (127)
+- 11629 nós · 30162 arestas · 1017 comunidades · grafo do commit `ed14048d`
+- comunidades maiores: lucide-react (300), client.ts (268), vitest (244), 5. Em uso por rota (196), react (194), utils.ts (185), badge.tsx (176), @tanstack/react-query (150), buildCorsHeaders (138), select.tsx (119), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (110), cn (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (176)
-- docs/edge-functions/README.md (21)
+- docs/edge-functions/README.md (22)
 - src/integrations/supabase/types.ts (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/banco.md (15)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `ed14048` fix(sla): a varredura por cron valida o segredo enforce_sla_cron_token (#699)
 - 2026-12-07 `ecf5da9` feat: trackers de conversa passam a detectar e gravar matches (#692)
 - 2026-12-07 `2cce38a` fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)
 - 2026-12-07 `eb2e3f1` test(status): regressao do bucket de dia em UTC (#696)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `64d2d1c` fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)
 - 2026-12-07 `8747551` feat(escala): botao e dialog para solicitar folga (#682)
 - 2026-12-07 `b9212bd` feat(onboarding): progresso do setup persiste por usuario (#681)
-- 2026-12-07 `cef7975` feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
