@@ -486,6 +486,25 @@ não tinha onde conferir o que ficou gravado — nem o avaliador sabia o que ser
 Ligado: painel **Critérios do modelo selecionado** abaixo do seletor, listando label, peso e nota
 máxima na ordem de `display_order`, filtrado por `template_id`.
 
+### A-282 — Tracker sem como excluir
+
+`useTrackers` só tinha `createTracker` e `toggleTracker`: um rastreador criado com palavra-chave
+errada ficava para sempre na lista, apenas desligado pelo switch. Não havia `deleteTracker`, nem
+ação de excluir no cartão de `Trackers.tsx` — CRUD pela metade (criar e ligar/desligar, sem apagar).
+
+Verificado no banco de produção: a policy **Supervisors manage trackers** (`ALL`, `authenticated`)
+já cobre o `DELETE`, e `tracker_matches_tracker_id_fkey` é `ON DELETE CASCADE` — apagar o tracker
+limpa os acertos dele sem deixar órfão, portanto não precisou de DDL.
+
+Ligado: `deleteTracker` no hook (toast de sucesso/erro + `refresh`) e botão de lixeira em cada
+cartão, com `AlertDialog` de confirmação avisando que os acertos gravados também são apagados.
+Trava por `useLockedWrite` na chave `excluir-tracker-<id>`, como as demais escritas da tela.
+
+Testes: `npx vitest run src/pages/__tests__ src/hooks/__tests__` → 227 arquivos / 1566 testes / 0 falhas;
+`npx tsc --noEmit` rc=0; `npx eslint` nos dois arquivos rc=0.
+**NÃO VERIFICADO**: diálogo aberto no navegador — `AlertDialog` do Radix não abre em jsdom (estouro de
+pilha no focus trap), então a ligação foi conferida por type-check e leitura.
+
 **Sobram 9 tabelas sem nenhum `.from()` — nenhuma é lacuna de tela:**
 
 | Objeto | Veredito | Evidência |
