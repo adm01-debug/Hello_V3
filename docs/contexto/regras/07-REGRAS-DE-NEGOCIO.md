@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2932818de0` · branch `main` · 2026-12-07 10:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d149413757` · branch `main` · 2026-12-07 10:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2112,11 +2112,11 @@ _nenhum item encontrado_
 | `gcTime: 30 * 60 * 1000,` | `src/App.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/App.tsx` |
 | `const amanha = new Date(Date.now() + 24 * 60 * 60 * 1000);` | `src/components/ai/AICallAnalysis.tsx` |
+| `const when = parsed && !Number.isNaN(parsed.getTime()) ? parsed : addHours(new Date(), 1);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `date = addHours(new Date(), 1);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `date = addHours(new Date(), 3);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `date = setMinutes(setHours(addDays(new Date(), 1), 10), 0);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `date = setMinutes(setHours(addDays(new Date(), 7), 10), 0);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
-| `scheduled_time: format(addHours(new Date(), 1), 'HH:mm'),` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `await new Promise(r => setTimeout(r, 3000));` | `src/components/calls/UnifiedSoftphone.tsx` |
 | `setTimeout(() => clearInterval(check), 30000);` | `src/components/calls/UnifiedSoftphone.tsx` |
 | `const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;` | `src/components/executive/AgentAssistDashboardCard.tsx` |
@@ -2753,7 +2753,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3854 testes em 467 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3858 testes em 468 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3057,7 +3057,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useQualityAlerts.coverage.test.tsx` | 5 | useQualityAlerts · does not alert when there are no metrics · does not alert when quality is good · alerts when quality_label is poor … |
 | `src/hooks/__tests__/useRateLimitData.coverage.test.tsx` | 5 | useRateLimitData · loads data and exposes derived state · filters logs by search term · runs refresh, resolveAlert, unblockIP and cleanOldLogs … |
 | `src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx` | 5 | useTrunkFailoverMonitor · subscribes to channel and cleans up on unmount · fires a warning toast when failover_count increases · does not fire when failover_count did not increase … |
-| … +167 linhas — lista completa em `context.json` | | |
+| … +168 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

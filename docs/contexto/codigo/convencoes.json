@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (450)",
+   "co-localizado (__tests__) (451)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(callbacks): editar e reagendar retorno agendado (#666)",
    "feat(renovacoes): criar, editar e fechar renovacao pela tela (#665)",
    "feat(planos de sucesso): tela para criar plano, marco e excluir (#664)",
    "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)",
-   "docs(qa): auditoria dos 4 stashes pendentes (#662)",
-   "docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)"
+   "docs(qa): auditoria dos 4 stashes pendentes (#662)"
   ]
  },
  "pr_template": null,

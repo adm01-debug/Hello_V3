@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 548,
+ "total": 549,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 457
+  "unit": 458
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 450
+   "arquivos": 451
   },
   {
    "padrao": "tests/",
@@ -163,9 +163,18 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/components/callbacks/ScheduleCallbackDialog.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
    "tipo": "unit",
-   "linhas": 69,
+   "linhas": 71,
    "testa": [
     "src/components/callbacks/ScheduledCallbacksList.tsx"
    ],
@@ -4460,6 +4469,7 @@
   "src/components/auth/SessionExpiredDialog.tsx": 1,
   "src/components/call-history/CallSessionsList.tsx": 1,
   "src/components/call-library/SurveysPanel.tsx": 1,
+  "src/components/callbacks/ScheduleCallbackDialog.tsx": 1,
   "src/components/callbacks/ScheduledCallbacksList.tsx": 1,
   "src/components/calls/ActiveCallBar.tsx": 2,
   "src/components/calls/AudioOutputSelector.tsx": 1,

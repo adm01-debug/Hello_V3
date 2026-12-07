@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2932818de0c7974838bed1f5870ac96964fcc95a",
+  "commit": "d14941375783027982d8270f97e7fed79b7373bb",
   "branch": "main",
-  "data_commit": "2026-12-07T07:01:31-03:00",
+  "data_commit": "2026-12-07T07:30:50-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d149413",
+    "data": "2026-12-07",
+    "assunto": "feat(callbacks): editar e reagendar retorno agendado (#666)"
+   },
    {
     "sha": "2932818",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "ffaa9b5",
     "data": "2026-12-06",
     "assunto": "chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)"
-   },
-   {
-    "sha": "3062eef",
-    "data": "2026-12-06",
-    "assunto": "chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory ("
    }
   ],
-  "arquivos_mudados_7d": 475,
+  "arquivos_mudados_7d": 479,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2051,
-  "arquivos_codigo": 1458,
-  "linhas_codigo": 195041,
+  "arquivos_total": 2052,
+  "arquivos_codigo": 1459,
+  "linhas_codigo": 195196,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 548,
+  "testes": 549,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 404,
-   "linhas": 48082
+   "arquivos": 405,
+   "linhas": 48237
   },
   "src/contexts": {
    "arquivos": 5,
@@ -529,6 +529,10 @@
    "linhas": 403
   },
   {
+   "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",
+   "linhas": 399
+  },
+  {
    "arquivo": "src/components/calls/ActiveCallBar.tsx",
    "linhas": 398
   },
@@ -555,10 +559,6 @@
   {
    "arquivo": "src/components/coaching/CoachingPanel.tsx",
    "linhas": 378
-  },
-  {
-   "arquivo": "src/lib/blf.ts",
-   "linhas": 372
   }
  ],
  "qualidade": {
