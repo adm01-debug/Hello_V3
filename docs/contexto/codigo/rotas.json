@@ -4197,6 +4197,7 @@
    "hooks": [
     "useCallback",
     "useEffect",
+    "useMemo",
     "usePageTitle",
     "useQuery",
     "useScorecards",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)",
    "feat(espera): ouvir o som de aviso e critico na configuracao (#672)",
    "feat(oportunidades): editar nome, valor e probabilidade do card (#671)",
    "feat(relatorios): seletor de periodo passa a filtrar KPIs e grafico (#670)",
-   "feat(agent assist): registrar objecao contornada ou perdida (#668)",
-   "feat(escala): editar turno existente na grade semanal (#667)"
+   "feat(agent assist): registrar objecao contornada ou perdida (#668)"
   ]
  },
  "pr_template": null,

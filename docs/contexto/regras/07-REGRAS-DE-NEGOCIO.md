@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbe195de5a` · branch `main` · 2026-12-07 13:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd870eb430` · branch `main` · 2026-12-07 13:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1786,7 +1786,7 @@ _nenhum item encontrado_
   ```
 - **Scorecards()** — `src/pages/Scorecards.tsx`
   ```
-  usePageTitle("Avaliações de Chamada"); const { templates, error, updateStatus, createTemplate, generateAIScorecard } = useScorecards(); const [templateId, setTemplateId] = useState(""); const [callId, setCallId] = useState(""); const [generating, setGenerating] = useState(false); const [creating, setCreating] = useState(false); const [newName, setNewName] = useState(""); const [newDesc, setNewDesc] = useState(""); const [newCriteria, setNewCriteria] = useState([ { label: "Abertura e identificaçã …
+  usePageTitle("Avaliações de Chamada"); const { templates, criteria, error, updateStatus, createTemplate, generateAIScorecard } = useScorecards(); const [templateId, setTemplateId] = useState(""); const [callId, setCallId] = useState(""); const [generating, setGenerating] = useState(false); const [creating, setCreating] = useState(false); const [newName, setNewName] = useState(""); const [newDesc, setNewDesc] = useState(""); const [newCriteria, setNewCriteria] = useState([ { label: "Abertura e id …
   ```
 - **generate()** — `src/pages/Scorecards.tsx`
   ```

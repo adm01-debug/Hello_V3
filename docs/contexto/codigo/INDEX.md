@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dbe195de5a4878fc70772955e8bf261ee139daa9` (2026-12-07T10:22:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dd870eb4307c3be4b19e10b874efb0825b0be157` (2026-12-07T10:33:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2054 |
 | arquivos_codigo | 1461 |
-| linhas_codigo | 195541 |
+| linhas_codigo | 195559 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,8 +385,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11463 nós · 29675 arestas · 1026 comunidades · grafo do commit `dbe195de`
-- comunidades maiores: cn (321), card.tsx (287), vitest (251), protectedRoutes.tsx (247), client.ts (236), 5. Em uso por rota (215), react (179), logger.ts (171), @tanstack/react-query (136), buildCorsHeaders (124), useMultiChannelCall.ts (117), validator.ts (102)
+- 11464 nós · 29677 arestas · 1004 comunidades · grafo do commit `dd870eb4`
+- comunidades maiores: lucide-react (351), cn (255), usePageTitle (205), vitest (204), react (202), client.ts (191), traceHeaders (190), 5. Em uso por rota (160), buildCorsHeaders (157), safeFormatDatePtBR (145), sonner (142), Logger (128)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -403,9 +403,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - deno.lock (8)
 - docs/agentes/mapa-repo.md (8)
-- src/hooks/useContacts.ts (8)
 - .env.example (7)
 - AGENTS.md (7)
+- src/hooks/useContacts.ts (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `dd870eb` feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)
 - 2026-12-07 `dbe195d` feat(espera): ouvir o som de aviso e critico na configuracao (#672)
 - 2026-12-07 `1cde7d8` feat(oportunidades): editar nome, valor e probabilidade do card (#671)
 - 2026-12-07 `e51a10b` feat(relatorios): seletor de periodo passa a filtrar KPIs e grafico (#670)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `270cf75` docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)
 - 2026-12-07 `71ff063` test: suite real para os 25 hooks sem nenhuma cobertura (A-045-B) (#660)
 - 2026-12-07 `a645fac` chore: resgata teste do useLoginLockout que ficou fora da main (#658)
-- 2026-12-07 `c34e1e4` chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
