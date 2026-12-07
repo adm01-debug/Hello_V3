@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (417)",
+   "co-localizado (__tests__) (418)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edges): resgata validacao de output de IA perdida na #650 (#657)",
    "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)",
    "fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)",
    "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)",
-   "fix(reuniao): copia do resumo usa a serializacao canonica (#649)",
-   "fix(scorecards): liga o hook a regra canonica de transicao (#648)"
+   "fix(reuniao): copia do resumo usa a serializacao canonica (#649)"
   ]
  },
  "pr_template": null,

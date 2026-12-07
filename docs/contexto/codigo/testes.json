@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 515,
+ "total": 516,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 424
+  "unit": 425
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 417
+   "arquivos": 418
   },
   {
    "padrao": "tests/",
@@ -3550,6 +3550,16 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/chatbot-respond/index.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/chatbot-respond/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 73,
@@ -4474,7 +4484,7 @@
   "supabase/functions/_shared/cron-db-token.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
   "supabase/functions/_shared/resilience.ts": 3,
-  "supabase/functions/_shared/testing/backend-falso.ts": 6,
+  "supabase/functions/_shared/testing/backend-falso.ts": 7,
   "supabase/functions/_shared/validator.ts": 2,
   "supabase/functions/_shared/webhook-signature.ts": 1,
   "supabase/functions/analyze-call/index.ts": 1,
@@ -4482,7 +4492,7 @@
   "supabase/functions/analyze-talk-ratio/index.ts": 1,
   "supabase/functions/auto-scorecard/index.ts": 1,
   "supabase/functions/bitrix-api/index.ts": 3,
-  "supabase/functions/chatbot-respond/index.ts": 2,
+  "supabase/functions/chatbot-respond/index.ts": 3,
   "supabase/functions/email-inbound/index.ts": 1,
   "supabase/functions/embed-kb-article/index.ts": 1,
   "supabase/functions/enforce-sla/index.ts": 1,

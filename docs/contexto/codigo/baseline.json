@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "737e2eed409c2e49f82350ac684a4b47736b751d",
+  "commit": "bcf0566db1ea763662ba0293621655c95449bdd5",
   "branch": "main",
-  "data_commit": "2026-12-06T22:39:38-03:00",
+  "data_commit": "2026-12-07T00:49:59-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "bcf0566",
+    "data": "2026-12-07",
+    "assunto": "fix(edges): resgata validacao de output de IA perdida na #650 (#657)"
+   },
    {
     "sha": "737e2ee",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "f7a860a",
     "data": "2026-12-06",
     "assunto": "chore: resgate da etapa 125 e fechamento do CI de banco (#632)"
-   },
-   {
-    "sha": "4d4ba99",
-    "data": "2026-12-05",
-    "assunto": "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)"
    }
   ],
-  "arquivos_mudados_7d": 424,
+  "arquivos_mudados_7d": 427,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 179
+    "mudancas": 178
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 179
+    "mudancas": 178
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -218,11 +218,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 13
+    "arquivo": "docs/edge-functions/README.md",
+    "mudancas": 14
    },
    {
-    "arquivo": "docs/edge-functions/README.md",
+    "arquivo": "bun.lock",
     "mudancas": 13
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2011,
-  "arquivos_codigo": 1419,
-  "linhas_codigo": 188565,
+  "arquivos_total": 2012,
+  "arquivos_codigo": 1420,
+  "linhas_codigo": 188669,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 515,
+  "testes": 516,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 137
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 239,
-   "linhas": 26290
+   "arquivos": 240,
+   "linhas": 26394
   },
   "tailwind.config.ts": {
    "arquivos": 1,

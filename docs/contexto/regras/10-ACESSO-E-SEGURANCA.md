@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `737e2eed40` · branch `main` · 2026-12-07 02:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bcf0566db1` · branch `main` · 2026-12-07 03:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -202,7 +202,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 169 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 170 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -237,6 +237,7 @@
 - `supabase/functions/bitrix-api/__tests__/index.test.ts`
 - `supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts`
 - `supabase/functions/chat-widget-session/index.ts`
+- `supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts`
 - `supabase/functions/chatbot-respond/__tests__/index.test.ts`
 - `supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts`
 - `supabase/functions/chatbot-respond/index.ts`
@@ -353,8 +354,7 @@
 - `supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql`
 - `supabase/migrations/20261129220000_queue_health_watchdog.sql`
 - `supabase/migrations/20261129240000_webhook_inbox.sql`
-- `supabase/migrations/20261203230000_reorder_dialer_favorites.sql`
-- … +19 (lista completa em `context.json`)
+- … +20 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "737e2eed409c2e49f82350ac684a4b47736b751d",
+  "sha": "bcf0566db1ea763662ba0293621655c95449bdd5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 02:32 UTC",
-  "files_total": 2058,
-  "code_files": 1832,
-  "code_lines": 222726
+  "generated_at": "2026-12-07 03:58 UTC",
+  "files_total": 2059,
+  "code_files": 1833,
+  "code_lines": 222830
  },
  "version": "1.3.2",
- "facts_hash": "df0061bb076f9a8f",
+ "facts_hash": "737771bd7286f783",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 700,
-   ".ts": 678,
+   ".ts": 679,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -36791,8 +36791,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 239,
-   "lines": 26290,
+   "files": 240,
+   "lines": 26394,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -46123,6 +46123,10 @@
    {
     "file": "supabase/functions/analyze-call/index.ts",
     "text": "Input validation with auditing for 422 errors"
+   },
+   {
+    "file": "supabase/functions/chatbot-respond/index.ts",
+    "text": "`confidence` esta em `required` no tool schema, mas o modelo pode omitir:"
    },
    {
     "file": "supabase/functions/check-calling-hours/index.ts",
@@ -73752,6 +73756,18 @@
     "name": "bitrix-api: get_user degrada para configured=false em vez de derrubar a tela"
    },
    {
+    "file": "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
+    "name": "chatbot-respond: confidence ausente transfere para humano"
+   },
+   {
+    "file": "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
+    "name": "chatbot-respond: confidence nao numerica tambem transfere"
+   },
+   {
+    "file": "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
+    "name": "chatbot-respond: confidence alta continua sem transferir"
+   },
+   {
     "file": "supabase/functions/chatbot-respond/__tests__/index.test.ts",
     "name": "chatbot-respond: sem visitor_token e sem sessao devolve 401"
    },
@@ -89485,6 +89501,7 @@
    "supabase/functions/bitrix-api/__tests__/index.test.ts",
    "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
    "supabase/functions/chat-widget-session/index.ts",
+   "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
    "supabase/functions/chatbot-respond/__tests__/index.test.ts",
    "supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts",
    "supabase/functions/chatbot-respond/index.ts",
@@ -122181,7 +122198,7 @@
   },
   "supabase/functions/chatbot-respond/index.ts": {
    "path": "supabase/functions/chatbot-respond/index.ts",
-   "lines": 294,
+   "lines": 301,
    "exports": [
     "function handler"
    ],
@@ -122332,6 +122349,9 @@
      "kind": "filtra"
     }
    ],
+   "rule_comments": [
+    "`confidence` esta em `required` no tool schema, mas o modelo pode omitir:"
+   ],
    "pagination": [
     "3",
     "6"
@@ -122358,6 +122378,27 @@
   "supabase/functions/chatbot-respond/schema_test.ts": {
    "path": "supabase/functions/chatbot-respond/schema_test.ts",
    "lines": 26
+  },
+  "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts": {
+   "path": "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CONVERSA",
+     "value": "\"11111111-2222-3333-4444-555555555555\""
+    }
+   ],
+   "rule_comments": [
+    "// O campo esta em `required` no tool schema, mas o modelo nao e obrigado a"
+   ],
+   "doc": "Handoff por baixa confianca quando o modelo omite `confidence`. O campo esta em `required` no tool schema, mas o modelo nao e obrigado a cumprir o schema. Antes da correcao, `undefined < activeThreshold` e `false`, entao a conversa ficava com o bot em vez de ir para um humano.",
+   "tests": [
+    "chatbot-respond: confidence ausente transfere para humano",
+    "chatbot-respond: confidence nao numerica tambem transfere",
+    "chatbot-respond: confidence alta continua sem transferir"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/chatbot-respond/__tests__/index.test.ts": {
    "path": "supabase/functions/chatbot-respond/__tests__/index.test.ts",
@@ -123982,7 +124023,7 @@
   },
   "supabase/functions/extract-crm-fields/index.ts": {
    "path": "supabase/functions/extract-crm-fields/index.ts",
-   "lines": 175,
+   "lines": 179,
    "tables": [
     {
      "table": "contacts",
@@ -130387,10 +130428,22 @@
   }
  },
  "git": {
-  "sha": "737e2eed409c2e49f82350ac684a4b47736b751d",
+  "sha": "bcf0566db1ea763662ba0293621655c95449bdd5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "bcf0566",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(edges): resgata validacao de output de IA perdida na #650 (#657)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
+     "supabase/functions/chatbot-respond/index.ts",
+     "supabase/functions/extract-crm-fields/index.ts"
+    ]
+   },
    {
     "sha": "737e2ee",
     "date": "2026-12-06",
@@ -130828,25 +130881,16 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "3e55897",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(progresso): etapa 125 entregue (#599)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    8
+    7
    ],
    [
     "docs/edge-functions/README.md",
-    4
+    5
    ],
    [
     "bun.lock",
