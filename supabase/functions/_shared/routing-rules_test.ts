@@ -1,6 +1,8 @@
 import { assertEquals, assert } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import {
+  loadAgentSkills,
   matchRoutingRules,
+  pickAgent,
   recordRuleMatch,
   ruleChannelMatches,
   ruleMatches,
@@ -151,6 +153,7 @@ Deno.test('recordRuleMatch incrementa o contador e nunca lanca', async () => {
     priority: null,
     tags: [],
     status: null,
+    requiredSkills: [],
   });
   assertEquals(calls[0].match_count, 8);
 
@@ -167,5 +170,106 @@ Deno.test('recordRuleMatch incrementa o contador e nunca lanca', async () => {
     priority: null,
     tags: [],
     status: null,
+    requiredSkills: [],
   });
+});
+
+Deno.test('require_skill aceita texto, texto com nota e objeto', () => {
+  const d = matchRoutingRules(
+    [rule({
+      actions: [
+        { action: 'require_skill', value: 'Orcamentos' },
+        { action: 'require_skill', value: 'Grafica:4' },
+        { action: 'require_skill', value: { skill: 'Logistica', min_proficiency: 2 } },
+        { action: 'require_skill', value: '   ' },
+      ],
+    })],
+    ctx(),
+  );
+  assertEquals(d.requiredSkills, [
+    { name: 'Orcamentos', minProficiency: 1 },
+    { name: 'Grafica', minProficiency: 4 },
+    { name: 'Logistica', minProficiency: 2 },
+  ]);
+});
+
+Deno.test('nota de skill fora da faixa e presa entre 1 e 5', () => {
+  const d = matchRoutingRules(
+    [rule({ actions: [{ action: 'require_skill', value: 'Grafica:9' }, { action: 'require_skill', value: 'Laser:0' }] })],
+    ctx(),
+  );
+  assertEquals(d.requiredSkills.map((s) => s.minProficiency), [5, 1]);
+});
+
+Deno.test('pickAgent: sem exigencias escolhe quem tem menos conversas', () => {
+  const r = pickAgent(
+    [{ name: 'Ana', activeConversations: 4 }, { name: 'Bruno', activeConversations: 1 }],
+    [],
+    [],
+  );
+  assertEquals(r.agentName, 'Bruno');
+  assertEquals(r.qualifiedCount, 2);
+});
+
+Deno.test('pickAgent: agente sem a skill fica de fora', () => {
+  const r = pickAgent(
+    [{ name: 'Ana', activeConversations: 0 }, { name: 'Bruno', activeConversations: 5 }],
+    [{ name: 'Grafica', minProficiency: 3 }],
+    [{ agentName: 'Bruno', skillName: 'grafica', proficiency: 3 }],
+  );
+  assertEquals(r.agentName, 'Bruno');
+  assertEquals(r.qualifiedCount, 1);
+});
+
+Deno.test('pickAgent: nota abaixo do minimo nao habilita; varias skills sao AND', () => {
+  const skills = [
+    { agentName: 'Ana', skillName: 'Grafica', proficiency: 5 },
+    { agentName: 'Ana', skillName: 'Laser', proficiency: 2 },
+    { agentName: 'Bruno', skillName: 'Grafica', proficiency: 4 },
+  ];
+  const exigencia = [{ name: 'Grafica', minProficiency: 3 }, { name: 'Laser', minProficiency: 3 }];
+  assertEquals(pickAgent([{ name: 'Ana', activeConversations: 0 }], exigencia, skills).agentName, null);
+  assertEquals(pickAgent([{ name: 'Bruno', activeConversations: 0 }], exigencia, skills).agentName, null);
+  const r = pickAgent(
+    [{ name: 'Ana', activeConversations: 0 }, { name: 'Bruno', activeConversations: 0 }],
+    exigencia,
+    skills,
+  );
+  assertEquals(r.agentName, null);
+  assertEquals(r.qualifiedCount, 0);
+});
+
+Deno.test('pickAgent: ninguem habilitado devolve nulo para o chamador cair no fallback', () => {
+  const r = pickAgent([{ name: 'Ana', activeConversations: 0 }], [{ name: 'Grafica', minProficiency: 3 }], []);
+  assertEquals(r.agentName, null);
+  assertEquals(r.qualifiedCount, 0);
+});
+
+Deno.test('pickAgent: lista vazia de candidatos nao quebra', () => {
+  assertEquals(pickAgent([], [{ name: 'X', minProficiency: 1 }], []).agentName, null);
+});
+
+Deno.test('loadAgentSkills junta nome da skill com a nota do agente', async () => {
+  const client = {
+    from(table: string) {
+      const rows = table === 'skills'
+        ? [{ id: 's1', name: 'Grafica' }]
+        : [{ agent_name: 'Ana', skill_id: 's1', proficiency: 4 }, { agent_name: 'Bet', skill_id: 'desconhecida', proficiency: 5 }];
+      return { select: () => Promise.resolve({ data: rows, error: null }) };
+    },
+  };
+  const skills = await loadAgentSkills(client);
+  assertEquals(skills.length, 1);
+  assertEquals(skills[0], { agentName: 'Ana', skillName: 'Grafica', proficiency: 4 });
+});
+
+Deno.test('loadAgentSkills devolve lista vazia em erro ou excecao', async () => {
+  const falha = {
+    from() {
+      return { select: () => Promise.resolve({ data: null, error: { message: 'sem permissao' } }) };
+    },
+  };
+  assertEquals(await loadAgentSkills(falha), []);
+  const quebra = { from() { throw new Error('banco fora'); } };
+  assertEquals(await loadAgentSkills(quebra as never), []);
 });

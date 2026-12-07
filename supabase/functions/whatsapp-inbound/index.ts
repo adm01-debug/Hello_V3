@@ -8,7 +8,7 @@ import { verifyHmac } from '../_shared/webhook-signature.ts';
 const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_WAVOIP_SIGNATURE') === 'true';
 import { WhatsAppInboundV1Schema, WhatsAppInboundV2Schema } from './schema.ts';
 import { detectReplay, normalizePhone, isDuplicateMessageError } from './idempotency.ts';
-import { matchRoutingRules, recordRuleMatch } from '../_shared/routing-rules.ts';
+import { loadAgentSkills, matchRoutingRules, pickAgent, recordRuleMatch } from '../_shared/routing-rules.ts';
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 
 export async function handler(req: Request): Promise<Response> {
@@ -148,8 +148,23 @@ export async function handler(req: Request): Promise<Response> {
             return { name: a.name, count: count ?? 0 };
           })
         );
-        counts.sort((a, b) => a.count - b.count);
-        assignedAgent = counts[0]?.name ?? null;
+        const picked = pickAgent(
+          counts.map((c) => ({ name: c.name, activeConversations: c.count })),
+          ruleDecision.requiredSkills,
+          ruleDecision.requiredSkills.length ? await loadAgentSkills(supabase) : [],
+        );
+        if (picked.agentName) {
+          assignedAgent = picked.agentName;
+        } else {
+          counts.sort((a, b) => a.count - b.count);
+          assignedAgent = counts[0]?.name ?? null;
+          if (ruleDecision.requiredSkills.length > 0) {
+            console.warn(
+              'whatsapp-inbound: nenhum agente habilitado nas skills exigidas; usando fallback',
+              ruleDecision.requiredSkills.map((s) => s.name).join(', '),
+            );
+          }
+        }
       }
 
       if (ruleDecision.ruleId) await recordRuleMatch(supabase, ruleDecision);

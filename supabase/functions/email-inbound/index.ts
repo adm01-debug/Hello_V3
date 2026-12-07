@@ -4,7 +4,7 @@ import { createErrorResponse } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { EmailInboundSchema } from './schema.ts';
 import { verifyHmac } from '../_shared/webhook-signature.ts';
-import { matchRoutingRules, recordRuleMatch } from '../_shared/routing-rules.ts';
+import { loadAgentSkills, matchRoutingRules, pickAgent, recordRuleMatch } from '../_shared/routing-rules.ts';
 
 const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE') === 'true';
 
@@ -171,8 +171,23 @@ export async function handler(req: Request): Promise<Response> {
             return { name: a.name, count: count ?? 0 };
           })
         );
-        counts.sort((a, b) => a.count - b.count);
-        assignedAgent = counts[0]?.name ?? null;
+        const picked = pickAgent(
+          counts.map((c) => ({ name: c.name, activeConversations: c.count })),
+          ruleDecision.requiredSkills,
+          ruleDecision.requiredSkills.length ? await loadAgentSkills(supabase) : [],
+        );
+        if (picked.agentName) {
+          assignedAgent = picked.agentName;
+        } else {
+          counts.sort((a, b) => a.count - b.count);
+          assignedAgent = counts[0]?.name ?? null;
+          if (ruleDecision.requiredSkills.length > 0) {
+            console.warn(
+              'email-inbound: nenhum agente habilitado nas skills exigidas; usando fallback',
+              ruleDecision.requiredSkills.map((s) => s.name).join(', '),
+            );
+          }
+        }
       }
 
       if (ruleDecision.ruleId) await recordRuleMatch(supabase, ruleDecision);

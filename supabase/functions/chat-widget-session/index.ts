@@ -4,7 +4,7 @@ import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 import { createErrorResponse } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ChatWidgetSessionSchema } from './schema.ts';
-import { matchRoutingRules, recordRuleMatch } from '../_shared/routing-rules.ts';
+import { loadAgentSkills, matchRoutingRules, pickAgent, recordRuleMatch } from '../_shared/routing-rules.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -115,7 +115,28 @@ Deno.serve(async (req) => {
           .limit(10);
         let assignedAgent: string | null = null;
         if (agents && agents.length > 0) {
-          assignedAgent = agents[0].name;
+          const candidates = await Promise.all(
+            agents.map(async (a) => {
+              const { count } = await supabase
+                .from('conversations')
+                .select('id', { count: 'exact', head: true })
+                .eq('assigned_agent_name', a.name)
+                .in('status', ['open', 'pending']);
+              return { name: a.name, activeConversations: count ?? 0 };
+            }),
+          );
+          const picked = pickAgent(
+            candidates,
+            ruleDecision.requiredSkills,
+            ruleDecision.requiredSkills.length ? await loadAgentSkills(supabase) : [],
+          );
+          assignedAgent = picked.agentName ?? agents[0].name;
+          if (!picked.agentName && ruleDecision.requiredSkills.length > 0) {
+            console.warn(
+              'chat-widget-session: nenhum agente habilitado nas skills exigidas; usando fallback',
+              ruleDecision.requiredSkills.map((s) => s.name).join(', '),
+            );
+          }
         }
 
         if (ruleDecision.ruleId) await recordRuleMatch(supabase, ruleDecision);
