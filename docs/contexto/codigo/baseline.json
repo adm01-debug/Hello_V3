@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f0430b09340a871fb1c32f3ab231dfe30f5ede1b",
+  "commit": "2e1994dfdd13c09275e95d039baea06b0e7a3628",
   "branch": "main",
-  "data_commit": "2026-12-06T21:51:42-03:00",
+  "data_commit": "2026-12-06T22:11:34-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2e1994d",
+    "data": "2026-12-06",
+    "assunto": "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)"
+   },
    {
     "sha": "f0430b0",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "5ae4b63",
     "data": "2026-12-05",
     "assunto": "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)"
-   },
-   {
-    "sha": "0091740",
-    "data": "2026-12-05",
-    "assunto": "docs(auditoria): registra as 274 pendencias catalogadas confrontadas com o codigo (#617)"
    }
   ],
-  "arquivos_mudados_7d": 421,
+  "arquivos_mudados_7d": 422,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 182
+    "mudancas": 181
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "src/components/compliance",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 182
+    "mudancas": 181
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -222,11 +222,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 12
+    "arquivo": "docs/edge-functions/README.md",
+    "mudancas": 13
    },
    {
-    "arquivo": "docs/edge-functions/README.md",
+    "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 12
    },
    {
@@ -236,6 +236,10 @@
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "deno.lock",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "deno.lock",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2011,
   "arquivos_codigo": 1419,
-  "linhas_codigo": 188473,
+  "linhas_codigo": 188516,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 25081
+   "linhas": 25112
   },
   "src/routes": {
    "arquivos": 4,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 239,
-   "linhas": 26278
+   "linhas": 26290
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -620,7 +620,6 @@
    "database-cleanup",
    "global-load-test",
    "process-digest",
-   "rls-audit",
    "voip-anomaly-detector",
    "voip-anomaly-remediation",
    "voip-quality-alerts-summary",

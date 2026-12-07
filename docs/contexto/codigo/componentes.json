@@ -5485,7 +5485,7 @@
     "SecurityAuditDashboard"
    ],
    "export_default": "SecurityAuditDashboard",
-   "linhas": 325,
+   "linhas": 356,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuthContext",
@@ -5495,7 +5495,9 @@
     "audit_logs",
     "rls_audit_logs"
    ],
-   "edges": [],
+   "edges": [
+    "rls-audit"
+   ],
    "usado_por": 1,
    "orfao": false
   },

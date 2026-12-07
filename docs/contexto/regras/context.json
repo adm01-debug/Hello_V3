@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f0430b09340a871fb1c32f3ab231dfe30f5ede1b",
+  "sha": "2e1994dfdd13c09275e95d039baea06b0e7a3628",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 01:03 UTC",
+  "generated_at": "2026-12-07 01:20 UTC",
   "files_total": 2058,
   "code_files": 1832,
-  "code_lines": 222634
+  "code_lines": 222677
  },
  "version": "1.3.2",
- "facts_hash": "9c3d34bb04fbafc8",
+ "facts_hash": "829512cb5c8b4d49",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33215,7 +33215,8 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
-     "pg_class"
+     "pg_class",
+     "rls_audit_logs"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -36555,7 +36556,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 25081,
+   "lines": 25112,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -36791,7 +36792,7 @@
   {
    "module": "supabase/functions",
    "files": 239,
-   "lines": 26278,
+   "lines": 26290,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36857,6 +36858,7 @@
     "rate_limit_alerts",
     "rate_limit_logs",
     "redaction_log",
+    "rls_audit_logs",
     "scorecard_criteria",
     "scorecard_responses",
     "scorecard_templates",
@@ -38668,6 +38670,9 @@
    "rls_audit_logs": {
     "select": [
      "src/pages/admin/SecurityAuditDashboard.tsx"
+    ],
+    "insert": [
+     "supabase/functions/rls-audit/index.ts"
     ]
    },
    "role_permissions": {
@@ -41017,6 +41022,9 @@
    ],
    "request-password-reset": [
     "src/pages/ForgotPassword.tsx"
+   ],
+   "rls-audit": [
+    "src/pages/admin/SecurityAuditDashboard.tsx"
    ],
    "runtime-fn": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -45005,7 +45013,19 @@
    },
    {
     "file": "src/pages/admin/SecurityAuditDashboard.tsx",
+    "msg": "Auditoria concluída com achados: ${resumo.resumo?.sem_rls ?? 0} sem RLS, ${resumo.resumo?.com_erro ?? 0} com erro."
+   },
+   {
+    "file": "src/pages/admin/SecurityAuditDashboard.tsx",
+    "msg": "Auditoria executada, mas não foi gravada: ${resumo.persist_error}"
+   },
+   {
+    "file": "src/pages/admin/SecurityAuditDashboard.tsx",
     "msg": "Erro ao carregar logs"
+   },
+   {
+    "file": "src/pages/admin/SecurityAuditDashboard.tsx",
+    "msg": "Não foi possível rodar a auditoria de RLS."
    },
    {
     "file": "src/pages/admin/database-health/IdleIndexesCard.tsx",
@@ -75334,6 +75354,10 @@
    {
     "file": "src/pages/Settings.tsx",
     "call": "notify_voicemail"
+   },
+   {
+    "file": "src/pages/admin/SecurityAuditDashboard.tsx",
+    "call": "invoke("
    },
    {
     "file": "src/pages/admin/SloDashboard.tsx",
@@ -119321,7 +119345,7 @@
   },
   "src/pages/admin/SecurityAuditDashboard.tsx": {
    "path": "src/pages/admin/SecurityAuditDashboard.tsx",
-   "lines": 325,
+   "lines": 356,
    "exports": [
     "function SecurityAuditDashboard"
    ],
@@ -119338,16 +119362,25 @@
    "rpc": [
     "get_webhook_flush_daily"
    ],
+   "invokes": [
+    "rls-audit"
+   ],
    "navigates": [
     "/"
    ],
    "errors": [
     "Acesso negado.",
-    "Erro ao carregar logs"
+    "Auditoria concluída com achados: ${resumo.resumo?.sem_rls ?? 0} sem RLS, ${resumo.resumo?.com_erro ?? 0} com erro.",
+    "Auditoria executada, mas não foi gravada: ${resumo.persist_error}",
+    "Erro ao carregar logs",
+    "Não foi possível rodar a auditoria de RLS."
    ],
    "rule_comments": [
     "').order('created_at', { ascending: false }).limit(200),",
     "').order('created_at', { ascending: false }).limit(200),"
+   ],
+   "side_effects": [
+    "invoke("
    ],
    "pagination": [
     "200"
@@ -125280,11 +125313,15 @@
   },
   "supabase/functions/rls-audit/index.ts": {
    "path": "supabase/functions/rls-audit/index.ts",
-   "lines": 90,
+   "lines": 102,
    "tables": [
     {
      "table": "pg_class",
      "op": "ref"
+    },
+    {
+     "table": "rls_audit_logs",
+     "op": "insert"
     }
    ],
    "rpc": [
@@ -130285,10 +130322,22 @@
   }
  },
  "git": {
-  "sha": "f0430b09340a871fb1c32f3ab231dfe30f5ede1b",
+  "sha": "2e1994dfdd13c09275e95d039baea06b0e7a3628",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2e1994d",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)",
+    "files": [
+     "deno.lock",
+     "docs/edge-functions/README.md",
+     "src/pages/admin/SecurityAuditDashboard.tsx",
+     "supabase/functions/rls-audit/index.ts"
+    ]
+   },
    {
     "sha": "f0430b0",
     "date": "2026-12-06",
@@ -130726,17 +130775,6 @@
      "supabase/functions/_shared/call-patterns.ts",
      "supabase/functions/_shared/call-patterns_test.ts"
     ]
-   },
-   {
-    "sha": "2017ee8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)",
-    "files": [
-     "src/hooks/__tests__/useContactInsights.coverage.test.tsx",
-     "src/hooks/useContactInsights.ts",
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -130745,15 +130783,15 @@
     8
    ],
    [
+    "docs/edge-functions/README.md",
+    5
+   ],
+   [
     "bun.lock",
     4
    ],
    [
     "package.json",
-    4
-   ],
-   [
-    "docs/edge-functions/README.md",
     4
    ],
    [
@@ -130767,6 +130805,10 @@
    [
     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
     3
+   ],
+   [
+    "src/pages/admin/SecurityAuditDashboard.tsx",
+    2
    ],
    [
     "src/hooks/__tests__/useScorecards.transicao.test.tsx",
@@ -130814,10 +130856,6 @@
    ],
    [
     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     2
    ]
   ]

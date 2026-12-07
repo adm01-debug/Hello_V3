@@ -2135,12 +2135,14 @@
    "nome": "rls-audit",
    "entrada": "supabase/functions/rls-audit/index.ts",
    "arquivos": 1,
-   "linhas": 90,
+   "linhas": 102,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "rls_audit_logs"
+   ],
    "rpcs": [
     "check_all_tables_rls_status",
     "check_rls_enabled"
@@ -2158,10 +2160,12 @@
     "cors.ts",
     "errors.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/pages/admin/SecurityAuditDashboard.tsx"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)",
    "fix(reuniao): copia do resumo usa a serializacao canonica (#649)",
    "fix(scorecards): liga o hook a regra canonica de transicao (#648)",
    "docs: marca pendencias de infra das etapas 013/044/112 como resolvidas em producao (#647)",
-   "fix(rls): passa para authenticated as policies restantes avaliadas por anon/public (#641)",
-   "fix(banco): recria as RPCs de agregacao da etapa 238 (#639)"
+   "fix(rls): passa para authenticated as policies restantes avaliadas por anon/public (#641)"
   ]
  },
  "pr_template": null,

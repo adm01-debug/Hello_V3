@@ -16582,7 +16582,9 @@
    "fks": [],
    "criada_em": "20260522202120_9602a6a5-b48f-402b-a194-f1c009763fbc.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "rls-audit"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false

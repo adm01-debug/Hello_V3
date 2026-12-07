@@ -1936,6 +1936,7 @@
     "realtime-analysis",
     "record-consent",
     "redact-sensitive-audio",
+    "rls-audit",
     "score-call",
     "score-call-attempt",
     "search-calls",
@@ -6799,7 +6800,7 @@
    "modulo": "pages/admin",
    "arquivos": 18,
    "testes": 3,
-   "linhas": 2533,
+   "linhas": 2564,
    "itens_menu": [
     "Alertas de Segurança",
     "Auditoria de Segurança",
@@ -6872,6 +6873,7 @@
    "edges": [
     "export-data-lake",
     "health-check",
+    "rls-audit",
     "voip-trunks-healthcheck",
     "voip-trunks-manage"
    ],
@@ -6930,7 +6932,8 @@
    ],
    "diretos": {
     "edges": [
-     "health-check"
+     "health-check",
+     "rls-audit"
     ],
     "tabelas": [
      "audit_logs",
@@ -7429,6 +7432,7 @@
     "record-consent",
     "redact-sensitive-audio",
     "request-password-reset",
+    "rls-audit",
     "score-call",
     "score-call-attempt",
     "search-calls",

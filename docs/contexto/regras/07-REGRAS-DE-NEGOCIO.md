@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0430b0934` · branch `main` · 2026-12-07 01:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2e1994dfdd` · branch `main` · 2026-12-07 01:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2689,7 +2689,7 @@ _nenhum item encontrado_
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
-| … +246 linhas — lista completa em `context.json` | |
+| … +249 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3170,6 +3170,7 @@ _nenhum item encontrado_
 | `notify_missed_calls` | `src/pages/Settings.tsx` |
 | `notify_sound` | `src/pages/Settings.tsx` |
 | `notify_voicemail` | `src/pages/Settings.tsx` |
+| `invoke(` | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | `invoke(` | `src/pages/admin/SloDashboard.tsx` |
 | `notify_on_critical` | `supabase/functions/check-goals/index.ts` |
 | `notify_on_warning` | `supabase/functions/check-goals/index.ts` |
