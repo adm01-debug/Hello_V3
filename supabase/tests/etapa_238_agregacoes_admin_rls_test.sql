@@ -243,7 +243,9 @@ end $$;
 -- O \gset acima grava a string vazia (nao a variavel ausente) quando o seed
 -- nao tem candidato; sem esta guarda o teste morria com
 -- 'invalid input syntax for type uuid: ""'.
-\if :agente_id
+-- \if so aceita booleano (t/f/1/0), nao comparacao de string: derivar o valor.
+select (:'agente_id' <> '') as tem_agente \gset
+\if :tem_agente
 select set_config('request.jwt.claims', json_build_object('sub', :'agente_id')::text, true);
 do $$
 declare
