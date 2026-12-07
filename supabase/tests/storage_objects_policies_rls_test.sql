@@ -214,4 +214,38 @@ begin
   raise notice '6/6 ok: public mantem % policies, % delas deny WITH CHECK (false) — negacao preservada', v_total, v_deny;
 end $$;
 
+-- ---------------------------------------------------------------------------
+-- Passo 7 (A-STORAGE-DELETE): policy permissiva de DELETE nao pode passar por
+-- cima da regra de admin. Policies permissivas se somam por OR: enquanto
+-- `storage_delete_authenticated` existisse so com `bucket_id IN (...)`, qualquer
+-- usuario autenticado apagava gravacao de chamada pelo Storage API, e as duas
+-- policies restritas (`Authenticated admins can delete call-recordings`,
+-- `queue_audio_delete_staff`) nao valiam nada. Medido no catalogo porque o
+-- trigger do storage barra DELETE por SQL antes da RLS (o teste nao veria).
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  n int;
+  txt text;
+begin
+  select count(*), string_agg(policyname || ':' || coalesce(qual, '<sem USING>'), E'\n  ')
+    into n, txt
+    from pg_policies
+   where schemaname = 'storage'
+     and tablename = 'objects'
+     and cmd = 'DELETE'
+     and 'authenticated' = any (roles)
+     -- avatars_delete_own e legitima: cada usuario apaga so o proprio avatar
+     -- (o USING amarra o prefixo ao auth.uid()). O risco e nos buckets de arquivo,
+     -- onde o objeto e evidencia de negocio, nao arquivo pessoal.
+     and qual like '%call-recordings%'
+     and coalesce(qual, '') not like '%is_admin_or_supervisor%';
+
+  if n > 0 then
+    raise exception 'FALHA 7: % policy(ies) de DELETE em storage.objects dao poder a qualquer autenticado, sem exigir admin/supervisor: %', n, txt;
+  end if;
+
+  raise notice '7/7 ok: toda policy de DELETE em storage.objects exige admin/supervisor';
+end $$;
+
 rollback;
