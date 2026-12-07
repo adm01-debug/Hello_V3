@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2dcf3f3519714c5b93f32e89daba033fc875494c",
+  "sha": "8c0037f11aef3b55a72b3e53c3449d2f2f732efa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 18:58 UTC",
+  "generated_at": "2026-12-07 21:09 UTC",
   "files_total": 2122,
   "code_files": 1895,
-  "code_lines": 232527
+  "code_lines": 232864
  },
  "version": "1.3.2",
- "facts_hash": "4b22719ad92dfefb",
+ "facts_hash": "8270c610c5359b22",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -32057,13 +32057,15 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "agent_skills",
      "agents",
      "audit_logs",
      "chat_sessions",
      "conversation_messages",
      "conversations",
      "rate_limit_logs",
-     "routing_rules"
+     "routing_rules",
+     "skills"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -32614,13 +32616,15 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "agent_skills",
      "agents",
      "audit_logs",
      "contacts",
      "conversation_messages",
      "conversations",
      "email_tickets",
-     "routing_rules"
+     "routing_rules",
+     "skills"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -34339,12 +34343,14 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "agent_skills",
      "agents",
      "audit_logs",
      "contacts",
      "conversation_messages",
      "conversations",
-     "routing_rules"
+     "routing_rules",
+     "skills"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -35882,7 +35888,7 @@
   {
    "module": "src/components",
    "files": 407,
-   "lines": 48648,
+   "lines": 48679,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36646,7 +36652,7 @@
   {
    "module": "src/pages",
    "files": 169,
-   "lines": 26315,
+   "lines": 26321,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -36883,12 +36889,13 @@
   {
    "module": "supabase/functions",
    "files": 244,
-   "lines": 27111,
+   "lines": 27411,
    "tables": [
     "account_lockouts",
     "accounts",
     "agent_goals",
     "agent_shifts",
+    "agent_skills",
     "agent_trunk_assignments",
     "agent_weekly_stats",
     "agents",
@@ -36956,6 +36963,7 @@
     "scorecard_templates",
     "security_alerts",
     "shift_swap_suggestions",
+    "skills",
     "sla_policies",
     "survey_responses",
     "surveys",
@@ -37000,7 +37008,7 @@
     "queue-metrics.ts: QueueCallSample, DEFAULT_SERVICE_LEVEL_THRESHOLD, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
-    "routing-rules.ts: ConversationChannel, ConversationPriority, ConversationStatus, RoutingRuleRow, RoutingContext, RoutingDecision",
+    "routing-rules.ts: ConversationChannel, ConversationPriority, ConversationStatus, SkillRequirement, AgentSkillRow, RoutingRuleRow",
     "scorecard.ts: ScorecardCriterion, ScorecardResponse, ScorecardScore, computeScore",
     "sip-secret.ts: VAULT_PREFIX, nomeDoSegredo, idDoNomeDoSegredo, gravarNoVault, lerDoVault, apagarDoVault",
     "validate-schema.ts: string, uuid, number, boolean, optional, array",
@@ -37439,7 +37447,8 @@
    },
    "agent_skills": {
     "select": [
-     "src/hooks/useSkills.ts"
+     "src/hooks/useSkills.ts",
+     "supabase/functions/_shared/routing-rules.ts"
     ],
     "upsert": [
      "src/hooks/useSkills.ts"
@@ -38905,7 +38914,8 @@
    },
    "skills": {
     "select": [
-     "src/hooks/useSkills.ts"
+     "src/hooks/useSkills.ts",
+     "supabase/functions/_shared/routing-rules.ts"
     ],
     "insert": [
      "src/hooks/useSkills.ts"
@@ -39235,7 +39245,8 @@
      "supabase/functions/voip-recommendations/index.ts"
     ],
     "update": [
-     "src/components/network/QualityAlertsCard.tsx"
+     "src/components/network/QualityAlertsCard.tsx",
+     "src/components/network/VoipRecommendationsPanel.tsx"
     ],
     "insert": [
      "src/hooks/useQualityTrendAnalyzer.ts"
@@ -39383,6 +39394,11 @@
     "id",
     "shift_date",
     "starts_at"
+   ],
+   "agent_skills": [
+    "agent_name",
+    "proficiency",
+    "skill_id"
    ],
    "agent_trunk_assignments": [
     "agent_id",
@@ -40013,6 +40029,10 @@
    ],
    "shift_templates": [
     "is_active"
+   ],
+   "skills": [
+    "id",
+    "name"
    ],
    "sla_policies": [
     "is_active"
@@ -43691,6 +43711,18 @@
     "msg": "Não foi possível carregar relatório SLA"
    },
    {
+    "file": "src/components/network/VoipRecommendationsPanel.tsx",
+    "msg": "Nao foi possivel auto-aplicar a recomendacao"
+   },
+   {
+    "file": "src/components/network/VoipRecommendationsPanel.tsx",
+    "msg": "Nenhum alerta pendente para reconhecer"
+   },
+   {
+    "file": "src/components/network/VoipRecommendationsPanel.tsx",
+    "msg": "Não foi possível aplicar a recomendação"
+   },
+   {
     "file": "src/components/network/VoipVoiceQAPanel.tsx",
     "msg": "Erro no microfone"
    },
@@ -46401,6 +46433,10 @@
    {
     "file": "supabase/functions/_shared/routing-rules.ts",
     "text": "* Primeira regra que casa (menor `priority` vence) com as acoes ja aplicadas. */"
+   },
+   {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "text": "Erro de leitura vira lista vazia: cadastro de skill ausente nao pode impedir"
    },
    {
     "file": "supabase/functions/_shared/scorecard.ts",
@@ -58836,6 +58872,12 @@
     "file": "supabase/functions/chat-widget-session/index.ts",
     "field": "status",
     "value": "available",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/chat-widget-session/index.ts",
+    "field": "status",
+    "value": "open",
     "kind": "filtra"
    },
    {
@@ -76678,6 +76720,10 @@
    },
    {
     "file": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
+    "name": "buildRecommendations - alertas sem reconhecimento viram acao de reconhecer com os ids"
+   },
+   {
+    "file": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
     "name": "buildRecommendations - cap vem do tronco: 5 simultaneas em 10 canais nao alertam"
    },
    {
@@ -87981,6 +88027,7 @@
       "escreve:supabase/functions/global-load-test/index.ts",
       "escreve:supabase/functions/whatsapp-inbound/index.ts",
       "filtra:src/components/executive/CustomerSuccessCard.tsx",
+      "filtra:supabase/functions/chat-widget-session/index.ts",
       "filtra:supabase/functions/email-inbound/index.ts",
       "filtra:supabase/functions/forecast-deals/index.ts",
       "filtra:supabase/functions/generate-coaching-track/index.ts",
@@ -101261,9 +101308,26 @@
   },
   "src/components/network/VoipRecommendationsPanel.tsx": {
    "path": "src/components/network/VoipRecommendationsPanel.tsx",
-   "lines": 311,
+   "lines": 342,
    "exports": [
     "function VoipRecommendationsPanel"
+   ],
+   "tables": [
+    {
+     "table": "voip_quality_alerts",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "voip_quality_alerts": [
+     "acknowledged_at",
+     "id"
+    ]
+   },
+   "errors": [
+    "Nao foi possivel auto-aplicar a recomendacao",
+    "Nenhum alerta pendente para reconhecer",
+    "Não foi possível aplicar a recomendação"
    ],
    "params": [
     {
@@ -121450,7 +121514,7 @@
   },
   "src/pages/RoutingRules.tsx": {
    "path": "src/pages/RoutingRules.tsx",
-   "lines": 190,
+   "lines": 196,
    "exports": [
     "function RoutingRules"
    ]
@@ -124370,26 +124434,50 @@
   },
   "supabase/functions/_shared/routing-rules.ts": {
    "path": "supabase/functions/_shared/routing-rules.ts",
-   "lines": 270,
+   "lines": 400,
    "exports": [
     "type ConversationChannel",
     "type ConversationPriority",
     "type ConversationStatus",
+    "interface SkillRequirement",
+    "interface AgentSkillRow",
     "interface RoutingRuleRow",
     "interface RoutingContext",
     "interface RoutingDecision",
     "function ruleChannelMatches",
     "function ruleMatches",
+    "function parseSkillRequirement",
+    "function applyActions",
     "function matchRoutingRules",
+    "interface AgentCandidate",
+    "function pickAgent",
+    "function loadAgentSkills",
     "function recordRuleMatch"
    ],
    "tables": [
+    {
+     "table": "skills",
+     "op": "select"
+    },
+    {
+     "table": "agent_skills",
+     "op": "select"
+    },
     {
      "table": "routing_rules",
      "op": "update"
     }
    ],
    "table_cols": {
+    "skills": [
+     "id",
+     "name"
+    ],
+    "agent_skills": [
+     "agent_name",
+     "proficiency",
+     "skill_id"
+    ],
     "routing_rules": [
      "id"
     ]
@@ -124412,7 +124500,8 @@
     "* Condicoes sao AND: todas precisam bater para a regra valer. Vence a de menor",
     "`priority` (100 = padrao). Campo desconhecido derruba a condicao - regra com",
     "erro de digitacao nao pode casar com todo mundo.",
-    "* Primeira regra que casa (menor `priority` vence) com as acoes ja aplicadas. */"
+    "* Primeira regra que casa (menor `priority` vence) com as acoes ja aplicadas. */",
+    "Erro de leitura vira lista vazia: cadastro de skill ausente nao pode impedir"
    ],
    "doc": "Roteamento declarativo por `routing_rules`. A tabela e o painel \"Regras de Roteamento\" existiam desde a etapa 006, mas nenhuma entrada usava as regras: WhatsApp, e-mail e chat sorteavam por \"agente com menos conversas\". O formulario grava `conditions` e `actions` como JSON livre; este modulo e o int …",
    "calc_fns": [
@@ -124425,7 +124514,7 @@
   },
   "supabase/functions/_shared/routing-rules_test.ts": {
    "path": "supabase/functions/_shared/routing-rules_test.ts",
-   "lines": 172,
+   "lines": 276,
    "errors": [
     "banco fora"
    ]
@@ -125433,7 +125522,7 @@
   },
   "supabase/functions/chat-widget-session/index.ts": {
    "path": "supabase/functions/chat-widget-session/index.ts",
-   "lines": 218,
+   "lines": 239,
    "tables": [
     {
      "table": "chat_sessions",
@@ -125449,6 +125538,10 @@
     },
     {
      "table": "agents",
+     "op": "select"
+    },
+    {
+     "table": "conversations",
      "op": "select"
     },
     {
@@ -125501,7 +125594,9 @@
      "status"
     ],
     "conversations": [
-     "id"
+     "assigned_agent_name",
+     "id",
+     "status"
     ],
     "conversation_messages": [
      "content",
@@ -125528,6 +125623,11 @@
     {
      "field": "status",
      "value": "available",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "open",
      "kind": "filtra"
     }
    ],
@@ -126934,7 +127034,7 @@
   },
   "supabase/functions/email-inbound/index.ts": {
    "path": "supabase/functions/email-inbound/index.ts",
-   "lines": 269,
+   "lines": 284,
    "exports": [
     "function handler"
    ],
@@ -130641,7 +130741,7 @@
   },
   "supabase/functions/voip-recommendations/index.ts": {
    "path": "supabase/functions/voip-recommendations/index.ts",
-   "lines": 293,
+   "lines": 299,
    "exports": [
     "type RecommendationCategory",
     "type RecommendationSeverity",
@@ -130724,13 +130824,14 @@
   },
   "supabase/functions/voip-recommendations/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
-   "lines": 71,
+   "lines": 80,
    "is_test": true,
    "tests": [
     "buildRecommendations - sistema saudável retorna lista vazia",
     "buildRecommendations - capacidade saturada gera crítico de prioridade máxima",
     "buildRecommendations - múltiplos sinais ordenados por prioridade descendente",
     "buildRecommendations - jitter alto gera ação de função (testar conexão)",
+    "buildRecommendations - alertas sem reconhecimento viram acao de reconhecer com os ids",
     "buildRecommendations - cap vem do tronco: 5 simultaneas em 10 canais nao alertam",
     "buildRecommendations - 8 de 10 canais vira aviso, nao saturacao",
     "buildRecommendations - as mesmas 8 simultaneas em 3 canais sao saturacao"
@@ -131317,7 +131418,7 @@
   },
   "supabase/functions/whatsapp-inbound/index.ts": {
    "path": "supabase/functions/whatsapp-inbound/index.ts",
-   "lines": 243,
+   "lines": 258,
    "exports": [
     "function handler"
    ],
@@ -133807,10 +133908,40 @@
   }
  },
  "git": {
-  "sha": "2dcf3f3519714c5b93f32e89daba033fc875494c",
+  "sha": "8c0037f11aef3b55a72b3e53c3449d2f2f732efa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8c0037f",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(voip): recomendacao de alertas sem reconhecimento passa a reconhecer de verdade (#695)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/network/VoipRecommendationsPanel.tsx",
+     "supabase/functions/voip-recommendations/__tests__/index.test.ts",
+     "supabase/functions/voip-recommendations/index.ts"
+    ]
+   },
+   {
+    "sha": "691690b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: skill do agente passa a decidir a distribuicao de conversas (#689)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/RoutingRules.tsx",
+     "supabase/functions/_shared/routing-rules.ts",
+     "supabase/functions/_shared/routing-rules_test.ts",
+     "supabase/functions/chat-widget-session/index.ts",
+     "supabase/functions/email-inbound/index.ts",
+     "supabase/functions/whatsapp-inbound/index.ts"
+    ]
+   },
    {
     "sha": "2dcf3f3",
     "date": "2026-12-07",
@@ -134195,39 +134326,56 @@
      "src/hooks/__tests__/useWebhookHistory.test.tsx",
      "src/hooks/__tests__/useWebhookQueue.test.tsx"
     ]
-   },
-   {
-    "sha": "a645fac",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore: resgata teste do useLoginLockout que ficou fora da main (#658)",
-    "files": [
-     "src/hooks/__tests__/useLoginLockout.test.ts"
-    ]
-   },
-   {
-    "sha": "c34e1e4",
-    "date": "2026-12-07",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)",
-    "files": [
-     ".github/workflows/contexto.yml",
-     ".github/workflows/inventario-estado-semanal.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    26
+    28
    ],
    [
     "docs/edge-functions/README.md",
-    3
+    5
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
     3
+   ],
+   [
+    "supabase/functions/voip-recommendations/__tests__/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/voip-recommendations/index.ts",
+    2
+   ],
+   [
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    2
+   ],
+   [
+    "src/pages/RoutingRules.tsx",
+    2
+   ],
+   [
+    "supabase/functions/_shared/routing-rules.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/routing-rules_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/chat-widget-session/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/email-inbound/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/index.ts",
+    2
    ],
    [
     "src/pages/Scheduling.tsx",
@@ -134242,31 +134390,7 @@
     2
    ],
    [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
-    1
-   ],
-   [
-    "src/pages/RoutingRules.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/routing-rules.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/routing-rules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/chat-widget-session/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/email-inbound/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/whatsapp-inbound/index.ts",
+    "src/components/network/VoipRecommendationsPanel.tsx",
     1
    ],
    [
@@ -134283,18 +134407,6 @@
    ],
    [
     "supabase/functions/voip-capacity-forecast/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/voip-executive-summary/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/voip-recommendations/__tests__/index.test.ts",
     1
    ]
   ]

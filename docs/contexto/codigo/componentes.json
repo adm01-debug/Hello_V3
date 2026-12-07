@@ -3104,13 +3104,15 @@
     "VoipRecommendationsPanel"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 342,
    "dominio": "components/network",
    "hooks_locais": [
     "useRecordVoipRecommendationAction",
     "useVoipRecommendations"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "voip_quality_alerts"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -7103,7 +7105,7 @@
     "RoutingRules"
    ],
    "export_default": "RoutingRules",
-   "linhas": 190,
+   "linhas": 196,
    "dominio": "pages",
    "hooks_locais": [
     "useDeleteRoutingRule",

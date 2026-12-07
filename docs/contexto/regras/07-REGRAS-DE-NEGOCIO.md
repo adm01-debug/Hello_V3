@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2dcf3f3519` · branch `main` · 2026-12-07 18:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c0037f11a` · branch `main` · 2026-12-07 21:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2525,6 +2525,9 @@ _nenhum item encontrado_
 | Sem ações para exportar | `src/components/network/RecommendationHistoryDrawer.tsx` |
 | HTTP ${res.status} | `src/components/network/SlaReportCards.tsx` |
 | Não foi possível carregar relatório SLA | `src/components/network/SlaReportCards.tsx` |
+| Nao foi possivel auto-aplicar a recomendacao | `src/components/network/VoipRecommendationsPanel.tsx` |
+| Nenhum alerta pendente para reconhecer | `src/components/network/VoipRecommendationsPanel.tsx` |
+| Não foi possível aplicar a recomendação | `src/components/network/VoipRecommendationsPanel.tsx` |
 | Erro no microfone | `src/components/network/VoipVoiceQAPanel.tsx` |
 | Falha ao consultar IA | `src/components/network/VoipVoiceQAPanel.tsx` |
 | Pergunta muito curta | `src/components/network/VoipVoiceQAPanel.tsx` |
@@ -2713,10 +2716,7 @@ _nenhum item encontrado_
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
 | Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
-| Qualidade da chamada degradando | `src/hooks/useQualityTrendAnalyzer.ts` |
-| Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| … +265 linhas — lista completa em `context.json` | |
+| … +268 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2769,7 +2769,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3954 testes em 482 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3955 testes em 482 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2961,6 +2961,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 8 | cors: origem de producao (Vercel) e ecoada · cors: origem desconhecida nao recebe Access-Control-Allow-Origin · cors: subdominio arbitrario de lovable.app nao e aceito por padrao · cors: preview da Lovable em uso continua liberado pela lista … |
 | `supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts` | 8 | cron: aceita o bearer exato do Vault · cron: rejeita quando o secret nao esta configurado · cron: rejeita token errado de mesmo tamanho · cron: rejeita token com tamanho diferente … |
 | `supabase/functions/email-inbound/__tests__/index.test.ts` | 8 | email-inbound: sem message_id devolve 422 (sem chave nao ha idempotencia) · email-inbound: from/subject ausentes continuam devolvendo 400 · email-inbound: subject acima do teto devolve 422 com o campo apontado · email-inbound: ticket ja existente responde 200 idempotent_replay sem escrever … |
+| `supabase/functions/voip-recommendations/__tests__/index.test.ts` | 8 | buildRecommendations - sistema saudável retorna lista vazia · buildRecommendations - capacidade saturada gera crítico de prioridade máxima · buildRecommendations - múltiplos sinais ordenados por prioridade descendente · buildRecommendations - jitter alto gera ação de função (testar conexão) … |
 | `src/components/accounts/__tests__/AccountJourneyControl.test.tsx` | 7 | AccountJourneyControl · mostra o nome da etapa, nao a chave crua · mantem a chave visivel quando a etapa nao esta cadastrada · confirma a troca com motivo e recarrega a lista … |
 | `src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx` | 7 | HealthScoreBadge — 100+ cenários · exibe ícone good (ShieldCheck) quando score >= 80 · exibe ícone warn (AlertTriangle) quando 50-79 · exibe ícone bad (Heart) quando < 50 … |
 | `src/components/calls/__tests__/ActiveCallBar.espera.test.tsx` | 7 | ActiveCallBar: botao de espera · pede a espera ao contexto da chamada, que e quem grava o hold_event · mostra o estado de espera vindo do contexto, nao de um estado local · ActiveCallBar: botao de microfone … |
@@ -3004,7 +3005,6 @@ _nenhum item encontrado_
 | `supabase/functions/cleanup-recordings/__tests__/retencao_test.ts` | 7 | corte de retencao fica exatamente 180 dias atras · gravacao com 179 dias ainda nao vence · gravacao com 181 dias vence · cron: aceita bearer exato do token configurado … |
 | `supabase/functions/score-call-attempt/__tests__/index.test.ts` | 7 | score-call-attempt: 401 sem Authorization · score-call-attempt: validação rejeita phone curto demais · score-call-attempt: DNC força score=0 e recommendation=block · score-call-attempt: fora de horário multiplica score por 0.1 … |
 | `supabase/functions/translate-utterance/__tests__/index.test.ts` | 7 | translate-utterance: 401 sem Authorization · translate-utterance: 400 com body inválido (sem callSessionId) · translate-utterance: rejeita idioma não suportado · translate-utterance: trata 429 (rate limit) sem expor stack … |
-| `supabase/functions/voip-recommendations/__tests__/index.test.ts` | 7 | buildRecommendations - sistema saudável retorna lista vazia · buildRecommendations - capacidade saturada gera crítico de prioridade máxima · buildRecommendations - múltiplos sinais ordenados por prioridade descendente · buildRecommendations - jitter alto gera ação de função (testar conexão) … |
 | `tests/e2e/legado/dashboard.spec.ts` | 7 | Dashboard · sem sessao redireciona para /login · com sessao · carrega a home com o titulo do app … |
 | `scripts/ci/__tests__/verificar-schema.test.mjs` | 6 | objeto existe -> presente · constraint so vale se a definicao contem os valores exigidos · migration com objeto ausente vira veredito ausente e lista o objeto · migration sem objeto conferivel nao conta como falha … |
 | `src/components/auth/__tests__/PermissionGate.test.tsx` | 6 | PermissionGate · nao renderiza nada enquanto as permissoes carregam · mostra o estado padrao de sem permissao quando nao ha fallback · respeita fallback explicito, inclusive null … |
@@ -3427,6 +3427,7 @@ _nenhum item encontrado_
 | `priority` (100 = padrao). Campo desconhecido derruba a condicao - regra com | `supabase/functions/_shared/routing-rules.ts` |
 | erro de digitacao nao pode casar com todo mundo. | `supabase/functions/_shared/routing-rules.ts` |
 | * Primeira regra que casa (menor `priority` vence) com as acoes ja aplicadas. */ | `supabase/functions/_shared/routing-rules.ts` |
+| Erro de leitura vira lista vazia: cadastro de skill ausente nao pode impedir | `supabase/functions/_shared/routing-rules.ts` |
 | - `score-call` dividia pelo maximo de TODOS os criterios do template; | `supabase/functions/_shared/scorecard.ts` |
 | * Denominador escolhido: somente os criterios pontuados. Um criterio que o | `supabase/functions/_shared/scorecard.ts` |
 | avaliador (humano ou IA) nao pode julgar nao deve contar contra o agente. | `supabase/functions/_shared/scorecard.ts` |

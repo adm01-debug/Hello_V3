@@ -1566,6 +1566,7 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useVoipRecommendationActions.ts",
    "src/hooks/useVoipRecommendations.ts",
+   "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts",
    "src/lib/voipRecommendationCoaching.ts"

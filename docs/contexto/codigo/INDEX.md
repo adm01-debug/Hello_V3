@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2dcf3f3519714c5b93f32e89daba033fc875494c` (2026-12-07T15:57:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c0037f11aef3b55a72b3e53c3449d2f2f732efa` (2026-12-07T18:07:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2075 |
 | arquivos_codigo | 1482 |
-| linhas_codigo | 198366 |
+| linhas_codigo | 198703 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,14 +385,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11585 nós · 30058 arestas · 1026 comunidades · grafo do commit `2dcf3f35`
-- comunidades maiores: lucide-react (294), react (205), badge.tsx (177), buildCorsHeaders (138), vitest (136), @tanstack/react-query (135), react-router-dom (131), traceHeaders (125), client.ts (123), ONDA 2 — Fluxos principais quebrados (056–100) (118), usePageTitle.ts (116), sonner (114)
+- 11594 nós · 30089 arestas · 1069 comunidades · grafo do commit `8c0037f1`
+- comunidades maiores: lucide-react (287), usePageTitle (270), vitest (244), cn (238), react (210), client.ts (144), validator.ts (119), buildCorsHeaders (115), 5. Em uso por rota (105), safeFormatDistanceToNow (105), snapshot.py (102), Tabela de funcionalidades (93)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (178)
-- docs/edge-functions/README.md (17)
+- docs/edge-functions/README.md (19)
 - src/integrations/supabase/types.ts (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/banco.md (15)
@@ -402,10 +402,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/03-ACHADOS.md (12)
 - src/components/calls/UnifiedSoftphone.tsx (11)
 - deno.lock (8)
-- docs/agentes/mapa-repo.md (8)
 - .env.example (7)
 - AGENTS.md (7)
 - src/hooks/useContacts.ts (7)
+- supabase/config.toml (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -448,6 +448,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `8c0037f` feat(voip): recomendacao de alertas sem reconhecimento passa a reconhecer de verdade (#695)
+- 2026-12-07 `691690b` feat: skill do agente passa a decidir a distribuicao de conversas (#689)
 - 2026-12-07 `2dcf3f3` feat: roteamento passa a aplicar as routing_rules nas entradas (#688)
 - 2026-12-07 `35fb73a` fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)
 - 2026-12-07 `4400fd2` feat(seguranca): toda rota protegida declara o papel que abre a tela (A-292) (#686)
@@ -461,8 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `3eb4d02` feat(configuracoes): microfone e alto-falante reais aplicados em toda captura de audio (#677)
 - 2026-12-07 `66aa835` feat(crm): botao extrair campos do CRM a partir do transcript (#675)
 - 2026-12-07 `4dbd105` feat(trackers): excluir tracker com confirmacao (#674)
-- 2026-12-07 `d62cab9` fix(docs): remove marcadores de conflito do progresso (#683)
-- 2026-12-07 `dd870eb` feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

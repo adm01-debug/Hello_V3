@@ -2207,7 +2207,9 @@
    ],
    "criada_em": "20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [
     "trg_agent_skills_updated"
    ],
@@ -17832,7 +17834,9 @@
    "fks": [],
    "criada_em": "20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [
     "trg_skills_updated"
    ],
@@ -20992,7 +20996,7 @@
     "call_session_id->call_sessions"
    ],
    "criada_em": "20260417193624_c504362a-a440-413e-9f5e-2bedb08a01a0.sql",
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "voip-diagnostic-voice-qa",
     "voip-executive-narrative",

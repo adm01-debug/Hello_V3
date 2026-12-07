@@ -397,7 +397,7 @@
    "nome": "chat-widget-session",
    "entrada": "supabase/functions/chat-widget-session/index.ts",
    "arquivos": 3,
-   "linhas": 262,
+   "linhas": 283,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1177,7 +1177,7 @@
    "nome": "email-inbound",
    "entrada": "supabase/functions/email-inbound/index.ts",
    "arquivos": 3,
-   "linhas": 325,
+   "linhas": 340,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3371,7 +3371,7 @@
    "nome": "voip-recommendations",
    "entrada": "supabase/functions/voip-recommendations/index.ts",
    "arquivos": 1,
-   "linhas": 293,
+   "linhas": 299,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3666,7 +3666,7 @@
    "nome": "whatsapp-inbound",
    "entrada": "supabase/functions/whatsapp-inbound/index.ts",
    "arquivos": 6,
-   "linhas": 584,
+   "linhas": 599,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
