@@ -175,7 +175,7 @@ São o caso mais claro de "planejado, construído e nunca ligado". Todas confirm
 | Auditoria de segurança (admin) | `pages/admin/SecurityAuditDashboard.tsx` (313 linhas) | ✅ Wireado: rota `/admin/security-audit` + menu **Auditoria de Segurança** | 🟩 |
 | Cadeia WebRTC alternativa | `calls/WebRTCCall.tsx` + 4 filhos (~880 linhas) | Só referenciada por testes; sem rota nem entrada de UI | ⬛ Legado |
 
-**5 Edge Functions sem chamador identificado:** `fuzz-test-runner`, `global-load-test`, `rls-audit`, `sync-crm-queue`, `translate-summary`. Todas são ferramentas internas, não fluxo de produto: as três primeiras só são invocáveis por admin e a última não tem consumidor de UI (a tradução do produto usa `translate-utterance`, wireada em `useLiveTranslation`). (`cleanup-lock-conflicts` agora roda por `pg_cron` semanal desde 22/11.) (`generate-coaching-track` agora wireada via botão em `/coaching`.)
+**5 Edge Functions sem chamador identificado — resolvido.** `fuzz-test-runner` e `global-load-test` passaram a ser chamadas pela aba **Teste de Carga** de `/observability` (A-304: a aba chamava `voip-load-test`, edge inexistente, e lia um contrato que `global-load-test` nunca devolveu). `rls-audit` e chamada pelo `SecurityAuditDashboard.tsx` (rota `/admin/security-audit`), `sync-crm-queue` pelo `BitrixSyncStatus.tsx` e `translate-summary` pelo `MeetingSummaryCard.tsx`. Conferido por `grep -rn "<edge>" src/ --include=*.ts --include=*.tsx` excluindo `__tests__`: 2 a 4 referencias em cada uma. As cinco sao ferramentas internas de admin, nao fluxo de produto.
 
 ---
 
