@@ -233,7 +233,14 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
 
     const parsed = JSON.parse(toolCall.function.arguments);
     const responseTimeMs = Date.now() - startTime;
-     const shouldHandoff = parsed.handoff || parsed.confidence < activeThreshold;
+    // `confidence` esta em `required` no tool schema, mas o modelo pode omitir:
+    // `undefined < threshold` e `false`, entao o handoff por baixa confianca
+    // NUNCA disparava quando o campo faltava -- o visitante ficava preso no bot.
+    // Ausente ou nao numerico passa a valer 0 (pior caso: transfere para humano).
+    const confianca = typeof parsed.confidence === 'number' && Number.isFinite(parsed.confidence)
+      ? parsed.confidence
+      : 0;
+    const shouldHandoff = parsed.handoff === true || confianca < activeThreshold;
 
     // Inserir mensagem do bot na conversa
     const { error: botMsgErr } = await supabase.from('conversation_messages').insert({
@@ -243,7 +250,7 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
       sender_name: 'Assistente IA',
       content: parsed.response,
       content_type: 'markdown',
-      metadata: { intent: parsed.intent, confidence: parsed.confidence },
+      metadata: { intent: parsed.intent, confidence: confianca },
     });
 
     // Essencial: sem a mensagem o cliente nunca recebe a resposta.
@@ -255,7 +262,7 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
       user_message: body.user_message,
       bot_response: parsed.response,
       intent: parsed.intent,
-      confidence: parsed.confidence,
+      confidence: confianca,
       suggested_articles: (articles || []).map((a) => a.id),
       handoff_triggered: shouldHandoff,
       handoff_reason: shouldHandoff ? parsed.handoff_reason || 'baixa_confianca' : null,
@@ -278,7 +285,7 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
       JSON.stringify({
         response: parsed.response,
         intent: parsed.intent,
-        confidence: parsed.confidence,
+        confidence: confianca,
         handoff: shouldHandoff,
         suggested_articles: articles || [],
       }),

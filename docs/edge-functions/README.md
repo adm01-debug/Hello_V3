@@ -40,7 +40,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `auto-scorecard` | Auto-Scorecard — Gera scorecard automático via IA para chamadas com resumo | publico | sim | — | — | src 0 / mig 2 / edge 3 / e2e 0 | `OPENROUTER_API_KEY` | 225 |
 | `bitrix-api` | — | autenticado | — | — | sim | src 4 / mig 0 / edge 3 / e2e 0 | `BITRIX_WEBHOOK_URL` | 286 |
 | `chat-widget-session` | — | publico | sim | — | sim | src 0 / mig 0 / edge 1 / e2e 0 | — | 199 |
-| `chatbot-respond` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 294 |
+| `chatbot-respond` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 301 |
 | `check-alerts` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 115 |
 | `check-calling-hours` | Edge function ausente: existiam apenas os testes. Sem ela o discador nao tinha | autenticado | — | sim | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 51 |
 | `check-contact-alerts` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 100 |
@@ -66,7 +66,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `enforce-sla` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 235 |
 | `enroll-voice` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 108 |
 | `export-data-lake` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 86 |
-| `extract-crm-fields` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 175 |
+| `extract-crm-fields` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 179 |
 | `forecast-call-volume` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 85 |
 | `forecast-deals` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 89 |
 | `fuzz-test-runner` | — | autenticado | sim | sim | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 143 |
