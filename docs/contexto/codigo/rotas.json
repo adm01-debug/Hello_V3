@@ -3402,8 +3402,9 @@
     "check_all_tables_rls_status"
    ],
    "edges": [
+    "fuzz-test-runner",
+    "global-load-test",
     "health-check",
-    "voip-load-test",
     "voip-trunks-manage"
    ],
    "canais_realtime": [

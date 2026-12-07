@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8b864304e6728fbdbe9195b3f0d6ed08700b6577",
+  "commit": "280bf90325f444c202eb0f560242b8f37f9221ce",
   "branch": "main",
-  "data_commit": "2026-12-07T20:09:10-03:00",
+  "data_commit": "2026-12-07T20:11:24-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "280bf90",
+    "data": "2026-12-07",
+    "assunto": "fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)"
+   },
    {
     "sha": "8b86430",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "dbe195d",
     "data": "2026-12-07",
     "assunto": "feat(espera): ouvir o som de aviso e critico na configuracao (#672)"
-   },
-   {
-    "sha": "1cde7d8",
-    "data": "2026-12-07",
-    "assunto": "feat(oportunidades): editar nome, valor e probabilidade do card (#671)"
    }
   ],
-  "arquivos_mudados_7d": 561,
+  "arquivos_mudados_7d": 565,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 176
+    "mudancas": 177
    },
    {
     "pasta": "src/lib/__tests__",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 22
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 176
+    "mudancas": 177
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2080,
-  "arquivos_codigo": 1487,
-  "linhas_codigo": 199413,
+  "arquivos_total": 2081,
+  "arquivos_codigo": 1488,
+  "linhas_codigo": 199639,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 565,
+  "testes": 566,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 408,
-   "linhas": 48773
+   "arquivos": 409,
+   "linhas": 48965
   },
   "src/contexts": {
    "arquivos": 7,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 169,
-   "linhas": 26353
+   "linhas": 26387
   },
   "src/routes": {
    "arquivos": 5,
@@ -618,10 +618,10 @@
    "check-hold-alerts",
    "database-backup",
    "database-cleanup",
-   "global-load-test",
    "process-digest",
    "voip-anomaly-detector",
    "voip-anomaly-remediation",
+   "voip-load-test",
    "voip-quality-alerts-summary",
    "whatsapp-rewrite"
   ],

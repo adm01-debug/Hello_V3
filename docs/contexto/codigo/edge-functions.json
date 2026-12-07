@@ -1498,7 +1498,9 @@
     "errors.ts",
     "resilience.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/pages/ObservabilityDashboard.tsx"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
@@ -1732,10 +1734,12 @@
     "cors.ts",
     "errors.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/pages/ObservabilityDashboard.tsx"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -3163,12 +3167,10 @@
     "cors.ts",
     "errors.ts"
    ],
-   "chamada_pelo_front": [
-    "src/pages/ObservabilityDashboard.tsx"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {

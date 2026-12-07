@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b864304e6` · branch `main` · 2026-12-07 23:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `280bf90325` · branch `main` · 2026-12-07 23:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -202,7 +202,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 173 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 174 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -221,6 +221,7 @@
 - `scripts/migracao-vault-trunks/migrar.mjs`
 - `scripts/regras_negocio/generate.py`
 - `scripts/supabase_snapshot/snapshot.py`
+- `src/pages/ObservabilityDashboard.tsx`
 - `supabase/functions/_shared/__tests__/rate-limit.test.ts`
 - `supabase/functions/_shared/cron-db-token.ts`
 - `supabase/functions/_shared/hmac.ts`
@@ -353,8 +354,7 @@
 - `supabase/migrations/20261128100000_cadence_tick_motor.sql`
 - `supabase/migrations/20261128110000_crm_sync_queue_cron.sql`
 - `supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql`
-- `supabase/migrations/20261129120000_voip_trunk_vault.sql`
-- … +23 (lista completa em `context.json`)
+- … +24 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

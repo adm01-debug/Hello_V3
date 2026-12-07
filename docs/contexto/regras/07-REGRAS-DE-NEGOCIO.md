@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b864304e6` · branch `main` · 2026-12-07 23:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `280bf90325` · branch `main` · 2026-12-07 23:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1062,6 +1062,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `system` | escreve | `supabase/functions/analyze-call/index.ts`<br>`supabase/functions/analyze-live-utterance/index.ts`<br>`supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>… +12 |
 | `role` | `user` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`supabase/functions/analyze-call/index.ts`<br>`supabase/functions/analyze-contact-profile/index.ts`<br>`supabase/functions/analyze-live-utterance/index.ts`<br>… +18 |
 | `role` | `viewer` | compara | `src/pages/roles/RoleStatsCards.tsx` |
+| `system_status` | `optimal` | compara, escreve | `src/components/observability/LoadTestTab.tsx`<br>`src/components/observability/constants.tsx` |
 | `phase` | `error` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `phase` | `idle` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `phase` | `listening` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
@@ -2717,7 +2718,7 @@ _nenhum item encontrado_
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
 | Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
-| … +268 linhas — lista completa em `context.json` | |
+| … +269 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2770,7 +2771,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3975 testes em 484 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3979 testes em 485 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3074,7 +3075,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useConsent.coverage.test.tsx` | 5 | useConsent · carrega registros sem contactId · carrega registros filtrando por contactId · registra consentimento com sucesso … |
 | `src/hooks/__tests__/useDeals.conflict.test.ts` | 5 | useDeals — OPTIMISTIC_LOCK_CONFLICT · trata conflito com toast PT-BR e dispara refetch · envia version da linha lida no update (lock otimista ativo) · updateStage (kanban) também envia version … |
 | `src/hooks/__tests__/useDialerFavorites.rollback.test.tsx` | 5 | useDialerFavorites — rollback das mutações otimistas · restaura a ordem anterior quando a reordenação falha · não registra histórico de reordenação quando a gravação falha · registra histórico uma única vez quando a reordenação é salva … |
-| … +184 linhas — lista completa em `context.json` | | |
+| … +185 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

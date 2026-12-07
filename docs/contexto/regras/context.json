@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8b864304e6728fbdbe9195b3f0d6ed08700b6577",
+  "sha": "280bf90325f444c202eb0f560242b8f37f9221ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 23:12 UTC",
-  "files_total": 2127,
-  "code_files": 1900,
-  "code_lines": 233576
+  "generated_at": "2026-12-07 23:21 UTC",
+  "files_total": 2128,
+  "code_files": 1901,
+  "code_lines": 233802
  },
  "version": "1.3.2",
- "facts_hash": "79846fafe3b8a7be",
+ "facts_hash": "6c01dd46519e6358",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,7 +184,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 746,
+   ".tsx": 747,
    ".ts": 700,
    ".sql": 412,
    ".mjs": 35,
@@ -34693,7 +34693,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 408,
+  "components_count": 409,
   "hooks": [
    {
     "name": "useContacts",
@@ -35889,8 +35889,8 @@
   },
   {
    "module": "src/components",
-   "files": 408,
-   "lines": 48773,
+   "files": 409,
+   "lines": 48965,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35978,8 +35978,8 @@
     "PasswordStrength.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
     "VoicePreferencesPanel.tsx: Painel de preferências do assistente de voz exposto nas configurações rápidas do discador (fora do overlay do assistente). Reutiliza `useVoicePreferences`, garantindo que qualquer alteração feita aqui siga o mesmo caminho de persistência no perfil e de registro no histórico de sincronização usado pe …",
     "phone-utils.ts: Utilidades puras do discador estilo telefone. Mantidas fora dos componentes para permitir testes unitários diretos.",
-    "animations.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
-    "badge.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
+    "LoadTestTab.contrato.test.tsx: A aba \"Teste de Carga\" chamava `voip-load-test` (nao existe no projeto) e lia `data.stats.insert_latency_avg_ms`, campos que `global-load-test` nunca devolveu: o painel recebia undefined e quebrava em toFixed. Estes testes travam o contrato real da edge e a ligacao das duas ferramentas de carga.",
+    "animations.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
    ],
    "deps": [
     "@dnd-kit/sortable",
@@ -36013,6 +36013,7 @@
     "src/hooks",
     "src/integrations",
     "src/lib",
+    "src/pages",
     "src/routes"
    ],
    "file_list": [
@@ -36654,7 +36655,7 @@
   {
    "module": "src/pages",
    "files": 169,
-   "lines": 26353,
+   "lines": 26387,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -41157,6 +41158,9 @@
    "forecast-deals": [
     "src/hooks/useDealForecast.ts"
    ],
+   "fuzz-test-runner": [
+    "src/pages/ObservabilityDashboard.tsx"
+   ],
    "generate-coaching": [
     "src/hooks/useCoaching.ts"
    ],
@@ -41175,6 +41179,9 @@
    ],
    "ghost-edge": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "global-load-test": [
+    "src/pages/ObservabilityDashboard.tsx"
    ],
    "health-check": [
     "src/components/dashboard/SystemIntegrityDashboard.tsx",
@@ -41299,9 +41306,6 @@
    ],
    "voip-executive-summary": [
     "src/hooks/useVoipExecutiveSummary.ts"
-   ],
-   "voip-load-test": [
-    "src/pages/ObservabilityDashboard.tsx"
    ],
    "voip-quality-forecast": [
     "src/hooks/useVoipQualityForecast.ts"
@@ -45212,6 +45216,10 @@
    {
     "file": "src/pages/ObservabilityDashboard.tsx",
     "msg": "Algumas verificações de RLS requerem privilégios elevados."
+   },
+   {
+    "file": "src/pages/ObservabilityDashboard.tsx",
+    "msg": "Erro ao executar o fuzzing"
    },
    {
     "file": "src/pages/ObservabilityDashboard.tsx",
@@ -55699,6 +55707,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/observability/LoadTestTab.tsx",
+    "field": "system_status",
+    "value": "optimal",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/observability/LoadTestTab.tsx",
+    "field": "system_status",
+    "value": "optimal",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/observability/constants.tsx",
+    "field": "system_status",
+    "value": "optimal",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/park/ParkOrbitCard.tsx",
     "field": "status",
     "value": "parked",
@@ -62305,6 +62331,22 @@
    {
     "file": "src/components/notification-center/__tests__/useNotificationCenter.cache.test.tsx",
     "name": "nao mostra as preferencias que ficaram no cache do usuario anterior"
+   },
+   {
+    "file": "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
+    "name": "ObservabilityDashboard - aba Teste de Carga"
+   },
+   {
+    "file": "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
+    "name": "dispara global-load-test e desenha o contrato real da edge"
+   },
+   {
+    "file": "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
+    "name": "liga o fuzzing e avisa quando um payload invalido passa"
+   },
+   {
+    "file": "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
+    "name": "erro da edge nao deixa a aba em carregamento permanente"
    },
    {
     "file": "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
@@ -88809,6 +88851,12 @@
       "escreve:supabase/functions/whatsapp-rewrite/index.ts"
      ]
     },
+    "system_status": {
+     "optimal": [
+      "compara:src/components/observability/LoadTestTab.tsx",
+      "escreve:src/components/observability/constants.tsx"
+     ]
+    },
     "phase": {
      "idle": [
       "compara:src/components/voice/VoiceAssistantDialog.tsx"
@@ -91765,6 +91813,7 @@
    "scripts/migracao-vault-trunks/migrar.mjs",
    "scripts/regras_negocio/generate.py",
    "scripts/supabase_snapshot/snapshot.py",
+   "src/pages/ObservabilityDashboard.tsx",
    "supabase/functions/_shared/__tests__/rate-limit.test.ts",
    "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/hmac.ts",
@@ -101691,9 +101740,21 @@
   },
   "src/components/observability/LoadTestTab.tsx": {
    "path": "src/components/observability/LoadTestTab.tsx",
-   "lines": 70,
+   "lines": 129,
    "exports": [
     "function LoadTestTab"
+   ],
+   "status_values": [
+    {
+     "field": "system_status",
+     "value": "optimal",
+     "kind": "compara"
+    },
+    {
+     "field": "system_status",
+     "value": "optimal",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/observability/SecurityRlsTab.tsx": {
@@ -101712,12 +101773,33 @@
   },
   "src/components/observability/constants.tsx": {
    "path": "src/components/observability/constants.tsx",
-   "lines": 34,
+   "lines": 62,
    "exports": [
     "const vitalConfig",
     "const ratingColors",
     "const statusIcons",
-    "interface LoadTestStats"
+    "interface LoadTestScenario",
+    "interface LoadTestStats",
+    "interface FuzzTestStats"
+   ],
+   "status_values": [
+    {
+     "field": "system_status",
+     "value": "optimal",
+     "kind": "escreve"
+    }
+   ]
+  },
+  "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx": {
+   "path": "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "doc": "A aba \"Teste de Carga\" chamava `voip-load-test` (nao existe no projeto) e lia `data.stats.insert_latency_avg_ms`, campos que `global-load-test` nunca devolveu: o painel recebia undefined e quebrava em toFixed. Estes testes travam o contrato real da edge e a ligacao das duas ferramentas de carga.",
+   "tests": [
+    "ObservabilityDashboard - aba Teste de Carga",
+    "dispara global-load-test e desenha o contrato real da edge",
+    "liga o fuzzing e avisa quando um payload invalido passa",
+    "erro da edge nao deixa a aba em carregamento permanente"
    ]
   },
   "src/components/park/ParkCallDialog.tsx": {
@@ -121285,7 +121367,7 @@
   },
   "src/pages/ObservabilityDashboard.tsx": {
    "path": "src/pages/ObservabilityDashboard.tsx",
-   "lines": 141,
+   "lines": 175,
    "exports": [
     "function ObservabilityDashboard"
    ],
@@ -121293,15 +121375,18 @@
     "check_all_tables_rls_status"
    ],
    "invokes": [
-    "voip-load-test"
+    "fuzz-test-runner",
+    "global-load-test"
    ],
    "errors": [
     "Algumas verificações de RLS requerem privilégios elevados.",
+    "Erro ao executar o fuzzing",
     "Erro ao executar teste de carga"
    ],
    "side_effects": [
     "invoke("
-   ]
+   ],
+   "uses_service_role": true
   },
   "src/pages/Onboarding.tsx": {
    "path": "src/pages/Onboarding.tsx",
@@ -134157,10 +134242,25 @@
   }
  },
  "git": {
-  "sha": "8b864304e6728fbdbe9195b3f0d6ed08700b6577",
+  "sha": "280bf90325f444c202eb0f560242b8f37f9221ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "280bf90",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/estado/funcionalidades-planejadas.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/observability/LoadTestTab.tsx",
+     "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
+     "src/components/observability/constants.tsx",
+     "src/pages/ObservabilityDashboard.tsx"
+    ]
+   },
    {
     "sha": "8b86430",
     "date": "2026-12-07",
@@ -134534,19 +134634,6 @@
      "src/components/calls/UnifiedSoftphone.tsx",
      "src/components/calls/softphone/HeaderDropdowns.tsx"
     ]
-   },
-   {
-    "sha": "d149413",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(callbacks): editar e reagendar retorno agendado (#666)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/callbacks/ScheduleCallbackDialog.tsx",
-     "src/components/callbacks/ScheduledCallbacksList.tsx",
-     "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx",
-     "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134556,7 +134643,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    7
+    8
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -134607,27 +134694,27 @@
     2
    ],
    [
+    "docs/estado/funcionalidades-planejadas.md",
+    1
+   ],
+   [
+    "src/components/observability/LoadTestTab.tsx",
+    1
+   ],
+   [
+    "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
+    1
+   ],
+   [
+    "src/components/observability/constants.tsx",
+    1
+   ],
+   [
+    "src/pages/ObservabilityDashboard.tsx",
+    1
+   ],
+   [
     "src/components/dialer/PredictiveDialerPanel.tsx",
-    1
-   ],
-   [
-    "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/enforce-sla/__tests__/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/enforce-sla/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/tracker-detection.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/tracker-detection_test.ts",
     1
    ]
   ]

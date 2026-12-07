@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (467)",
+   "co-localizado (__tests__) (468)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)",
    "fix(dialer): excluir campanha pede confirmacao antes de apagar fila (etapa 278) (#701)",
    "fix(sla): a varredura por cron valida o segredo enforce_sla_cron_token (#699)",
    "feat: trackers de conversa passam a detectar e gravar matches (#692)",
-   "fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)",
-   "test(status): regressao do bucket de dia em UTC (#696)"
+   "fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)"
   ]
  },
  "pr_template": null,

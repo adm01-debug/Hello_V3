@@ -3198,10 +3198,12 @@
   {
    "arquivo": "src/components/observability/constants.tsx",
    "exports": [
+    "FuzzTestStats",
+    "LoadTestScenario",
     "LoadTestStats"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 62,
    "dominio": "components/observability",
    "hooks_locais": [],
    "tabelas": [],
@@ -3243,7 +3245,7 @@
     "LoadTestTab"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 129,
    "dominio": "components/observability",
    "hooks_locais": [],
    "tabelas": [],
@@ -4756,7 +4758,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -6698,7 +6700,7 @@
     "ObservabilityDashboard"
    ],
    "export_default": "ObservabilityDashboard",
-   "linhas": 141,
+   "linhas": 175,
    "dominio": "pages",
    "hooks_locais": [
     "useHealthCheck",
@@ -6707,7 +6709,8 @@
    ],
    "tabelas": [],
    "edges": [
-    "voip-load-test"
+    "fuzz-test-runner",
+    "global-load-test"
    ],
    "usado_por": 1,
    "orfao": false
