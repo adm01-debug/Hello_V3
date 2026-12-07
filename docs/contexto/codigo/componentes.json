@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 458,
+ "total": 459,
  "orfaos": 13,
  "nomes_duplicados": {
   "KpiCards": [
@@ -903,6 +903,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/calls/AtalhosChamadaDialog.tsx",
+   "exports": [
+    "AtalhosChamadaDialog"
+   ],
+   "export_default": null,
+   "linhas": 40,
+   "dominio": "components/calls",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/calls/AudioOutputSelector.tsx",
    "exports": [
     "AudioOutputSelector"
@@ -1151,10 +1165,11 @@
     "UnifiedSoftphone"
    ],
    "export_default": null,
-   "linhas": 380,
+   "linhas": 397,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAgentStatus",
+    "useAtalhosChamada",
     "useCallContext",
     "useCallRecording",
     "useConferenceRecording",
@@ -4377,7 +4392,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "orfao": false
   },
   {
@@ -6683,9 +6698,10 @@
     "PhoneDialer"
    ],
    "export_default": "PhoneDialer",
-   "linhas": 371,
+   "linhas": 403,
    "dominio": "pages",
    "hooks_locais": [
+    "useAtalhosChamada",
     "useCallContext",
     "useCallHistory",
     "useDNCCompliance",
@@ -7102,7 +7118,7 @@
     "Settings"
    ],
    "export_default": "Settings",
-   "linhas": 415,
+   "linhas": 416,
    "dominio": "pages",
    "hooks_locais": [
     "useNotificationPreferences",

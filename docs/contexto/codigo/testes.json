@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 514,
+ "total": 515,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 423
+  "unit": 424
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 416
+   "arquivos": 417
   },
   {
    "padrao": "tests/",
@@ -709,6 +709,15 @@
     "src/hooks/useAnomalyRemediation.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAtalhosChamada.test.tsx",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/hooks/useAtalhosChamada.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useAudioOutputDevices.test.tsx",
@@ -4211,6 +4220,7 @@
   "src/hooks/useAlertsExport.ts": 1,
   "src/hooks/useAnimatedCounter.ts": 1,
   "src/hooks/useAnomalyRemediation.ts": 1,
+  "src/hooks/useAtalhosChamada.ts": 1,
   "src/hooks/useAudioOutputDevices.ts": 1,
   "src/hooks/useAuditLog.ts": 1,
   "src/hooks/useAuth.ts": 1,

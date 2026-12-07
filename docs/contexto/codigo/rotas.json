@@ -21,6 +21,7 @@
    "arquivo": "src/pages/PhoneDialer.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAtalhosChamada",
     "useAuditLog",
     "useAuth",
     "useAuthActions",
@@ -41,6 +42,7 @@
     "useDialerFavorites",
     "useEffect",
     "useId",
+    "useLayoutEffect",
     "useMemo",
     "useMultiChannelCall",
     "useMutation",
@@ -64,6 +66,7 @@
     "useVoipQualityMonitor"
    ],
    "hooks_locais": [
+    "useAtalhosChamada",
     "useAuditLog",
     "useAuth",
     "useAuthActions",
@@ -147,7 +150,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 83
   },
   {
    "protegida": false,
@@ -1343,6 +1346,7 @@
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
     "useAgentStatus",
+    "useAtalhosChamada",
     "useAudioOutputDevices",
     "useAuth",
     "useAuthActions",
@@ -1364,6 +1368,7 @@
     "useDNCCompliance",
     "useEffect",
     "useHoldReminder",
+    "useLayoutEffect",
     "useLiveSentiment",
     "useLiveTranslation",
     "useMemo",
@@ -1386,6 +1391,7 @@
    ],
    "hooks_locais": [
     "useAgentStatus",
+    "useAtalhosChamada",
     "useAudioOutputDevices",
     "useAuth",
     "useAuthActions",
@@ -1469,7 +1475,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 83
   },
   {
    "protegida": false,

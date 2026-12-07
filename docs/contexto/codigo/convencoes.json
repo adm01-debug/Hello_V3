@@ -7,12 +7,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (322)",
+   "src/components (323)",
    "src/pages (129)",
    "src/contexts (5)"
   ],
   "hooks": [
-   "src/hooks (183)",
+   "src/hooks (184)",
    "src/components (12)",
    "src/contexts (5)"
   ],
@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (416)",
+   "co-localizado (__tests__) (417)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (458)"
+  ".tsx (459)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(softphone): atalhos de teclado da chamada e Central de Ajuda ligada (#638)",
+   "docs(progresso): etapa 065 recebe a causa medida — nao existe tronco SIP real (#645)",
    "chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)",
    "chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)",
-   "chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)",
-   "chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)",
-   "chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory (#612)"
+   "chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)"
   ]
  },
  "pr_template": null,

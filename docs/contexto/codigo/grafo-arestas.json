@@ -449,6 +449,10 @@
    "src/hooks/useMultiChannelCall.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/calls/AtalhosChamadaDialog.tsx": [
+   "src/components/ui/dialog.tsx",
+   "src/hooks/useAtalhosChamada.ts"
+  ],
   "src/components/calls/AudioOutputSelector.tsx": [
    "src/components/ui/select.tsx",
    "src/hooks/useAudioOutputDevices.ts"
@@ -531,6 +535,7 @@
   ],
   "src/components/calls/UnifiedSoftphone.tsx": [
    "src/components/calls/ActiveCallsIndicator.tsx",
+   "src/components/calls/AtalhosChamadaDialog.tsx",
    "src/components/calls/SipConnectionStatus.tsx",
    "src/components/calls/softphone/ActiveCallDisplay.tsx",
    "src/components/calls/softphone/DialpadTab.tsx",
@@ -544,6 +549,7 @@
    "src/components/ui/tooltip.tsx",
    "src/contexts/CallContext.tsx",
    "src/hooks/useAgentStatus.ts",
+   "src/hooks/useAtalhosChamada.ts",
    "src/hooks/useCallRecording.ts",
    "src/hooks/useConferenceRecording.ts",
    "src/hooks/useMultiChannelCall.ts",
@@ -3987,6 +3993,7 @@
    "src/lib/logger.ts"
   ],
   "src/pages/PhoneDialer.tsx": [
+   "src/components/calls/AtalhosChamadaDialog.tsx",
    "src/components/dialer/phone/PhoneCallScreen.tsx",
    "src/components/dialer/phone/PhoneDialpad.tsx",
    "src/components/dialer/phone/PhoneFrame.tsx",
@@ -3998,6 +4005,7 @@
    "src/components/voice/VoiceAssistantOrb.tsx",
    "src/components/voice/voice-intent.ts",
    "src/contexts/CallContext.tsx",
+   "src/hooks/useAtalhosChamada.ts",
    "src/hooks/useCallHistory.ts",
    "src/hooks/useDNCCompliance.ts",
    "src/hooks/useDialerFavorites.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 203,
+ "total": 204,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -997,6 +997,30 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/network/AnomalyDetectionCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useAtalhosChamada.ts",
+   "hooks_exportados": [
+    "useAtalhosChamada"
+   ],
+   "linhas": 67,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useLayoutEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/calls/AtalhosChamadaDialog.tsx",
+    "src/components/calls/UnifiedSoftphone.tsx",
+    "src/pages/PhoneDialer.tsx"
    ],
    "coberto_por_testes": 1
   },

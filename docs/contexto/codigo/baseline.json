@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3c4a2deebb1d4b4884252c7d1594f2a184271190",
+  "commit": "996bee0d3220318f14553fb05bb35e4d5ce29ed3",
   "branch": "main",
-  "data_commit": "2026-12-06T20:18:54-03:00",
+  "data_commit": "2026-12-06T20:39:06-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "996bee0",
+    "data": "2026-12-06",
+    "assunto": "feat(softphone): atalhos de teclado da chamada e Central de Ajuda ligada (#638)"
+   },
+   {
+    "sha": "bb6853d",
+    "data": "2026-12-06",
+    "assunto": "docs(progresso): etapa 065 recebe a causa medida — nao existe tronco SIP real (#645)"
+   },
    {
     "sha": "3c4a2de",
     "data": "2026-12-06",
@@ -121,27 +131,17 @@
     "sha": "0e3d37e",
     "data": "2026-12-04",
     "assunto": "fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)"
-   },
-   {
-    "sha": "967a4fd",
-    "data": "2026-12-04",
-    "assunto": "fix(outbound): fuso configuravel na melhor hora para contatar (etapa 116) (#587)"
-   },
-   {
-    "sha": "906a03b",
-    "data": "2026-12-04",
-    "assunto": "fix(metrics): um limiar, uma janela e um denominador no nivel de servico (etapa 103) (#585)"
    }
   ],
-  "arquivos_mudados_7d": 412,
+  "arquivos_mudados_7d": 418,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 278
+    "mudancas": 277
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 187
+    "mudancas": 186
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 77
+    "mudancas": 79
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 187
+    "mudancas": 186
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -234,11 +234,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 8
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 8
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2006,
-  "arquivos_codigo": 1416,
-  "linhas_codigo": 188254,
+  "arquivos_total": 2009,
+  "arquivos_codigo": 1419,
+  "linhas_codigo": 188473,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
   "modulos": 84,
-  "componentes": 458,
-  "hooks": 203,
+  "componentes": 459,
+  "hooks": 204,
   "edge_functions": 100,
   "tabelas": 174,
   "migrations": 336,
   "cron_jobs": 21,
-  "testes": 514,
+  "testes": 515,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 137
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 396,
-   "linhas": 46845
+   "arquivos": 397,
+   "linhas": 46902
   },
   "src/contexts": {
    "arquivos": 5,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 360,
-   "linhas": 46367
+   "arquivos": 362,
+   "linhas": 46496
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 25048
+   "linhas": 25081
   },
   "src/routes": {
    "arquivos": 4,
@@ -518,15 +518,23 @@
   },
   {
    "arquivo": "src/pages/Settings.tsx",
-   "linhas": 415
+   "linhas": 416
   },
   {
    "arquivo": "src/pages/Contacts.tsx",
    "linhas": 406
   },
   {
+   "arquivo": "src/pages/PhoneDialer.tsx",
+   "linhas": 403
+  },
+  {
    "arquivo": "src/components/calls/ActiveCallBar.tsx",
    "linhas": 398
+  },
+  {
+   "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+   "linhas": 397
   },
   {
    "arquivo": "src/components/layout/AppSidebar.tsx",
@@ -545,20 +553,12 @@
    "linhas": 383
   },
   {
-   "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-   "linhas": 380
-  },
-  {
    "arquivo": "src/components/coaching/CoachingPanel.tsx",
    "linhas": 378
   },
   {
    "arquivo": "src/lib/blf.ts",
    "linhas": 372
-  },
-  {
-   "arquivo": "src/components/ui/empty-state.tsx",
-   "linhas": 371
   }
  ],
  "qualidade": {

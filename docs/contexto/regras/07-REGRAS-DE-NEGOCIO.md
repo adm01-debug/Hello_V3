@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c4a2deebb` · branch `main` · 2026-12-06 23:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `996bee0d32` · branch `main` · 2026-12-07 00:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1096,6 +1096,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ThemeSkin | default \| midnight \| ocean \| sunset \| forest | `src/contexts/ThemeContext.tsx` |
 | ExportScope | all \| critical \| unread | `src/hooks/useAlertsExport.ts` |
 | ExportFormat | csv \| pdf | `src/hooks/useAlertsExport.ts` |
+| AcaoAtalhoChamada | atender \| desligar \| mudo \| espera | `src/hooks/useAtalhosChamada.ts` |
 | DateRange | week \| month \| 3months \| all | `src/hooks/useCallAnalytics.ts` |
 | DateRangePreset | all \| today \| week \| month \| custom | `src/hooks/useCallHistory.ts` |
 | SentimentFilter | all \| positive \| neutral \| negative | `src/hooks/useCallHistory.ts` |
@@ -2738,7 +2739,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3513 testes em 433 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3518 testes em 434 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2997,6 +2998,7 @@ _nenhum item encontrado_
 | `src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx` | 5 | RouteSuspenseFallback · renderiza a rota quando o chunk carrega · sinaliza navegação em andamento enquanto o chunk está pendente · chunk que falha não fica em skeleton eterno: mostra erro explícito, com no máximo 1 recarga automática … |
 | `src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx` | 5 | TrendChartToggle · não monta o gráfico antes do primeiro clique · conserva o gráfico montado ao fechar, para o histórico não zerar · não reinicia o gráfico quando o pai reflete o fechamento … |
 | `src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx` | 5 | useAnimatedCounter · returns 0 initially and animates toward the end value · respects decimals option · early-returns when diff is zero … |
+| `src/hooks/__tests__/useAtalhosChamada.test.tsx` | 5 | useAtalhosChamada · Alt + letra dispara a ação pelo code da tecla (vale para o Option do Mac) · ação ausente não bloqueia a tecla; Ctrl/Shift e repetição são ignorados · Alt + letra funciona com o cursor no campo do número … |
 | `src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx` | 5 | useBlockedAccessLogs · fetches logs and processes stats · handles fetch error · filters logs by search, country, reason; clears filters … |
 | `src/hooks/__tests__/useConsent.coverage.test.tsx` | 5 | useConsent · carrega registros sem contactId · carrega registros filtrando por contactId · registra consentimento com sucesso … |
 | `src/hooks/__tests__/useDeals.conflict.test.ts` | 5 | useDeals — OPTIMISTIC_LOCK_CONFLICT · trata conflito com toast PT-BR e dispara refetch · envia version da linha lida no update (lock otimista ativo) · updateStage (kanban) também envia version … |
@@ -3041,8 +3043,7 @@ _nenhum item encontrado_
 | `tests/e2e/auth.spec.ts` | 5 | Authentication Flow · should redirect to login when not authenticated · should show login form elements · Dashboard and Critical Lists … |
 | `tests/e2e/legado/calls.spec.ts` | 5 | Fluxo de chamadas · /calls carrega o softphone unificado · /call-history carrega · /analytics carrega … |
 | `scripts/inventario/__tests__/gerar-rotas.test.mjs` | 4 | import nomeado simples e com apelido viram entrada no mapa · import default e namespace viram entrada no mapa · rota com componente importado por nome resolve o arquivo · so a pagina que nenhuma rota alcanca entra em paginas_orfas |
-| `src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` | 4 | AICallAnalysis — acoes de triagem (etapa 164) · marcar como resolvido persiste o estado e desabilita o botao · requer follow-up sem telefone nao cria retorno · requer follow-up cria o retorno agendado com os dados preenchidos |
-| … +133 linhas — lista completa em `context.json` | | |
+| … +134 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
