@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "71ff063b23b63cd67b8555d1a3330a93beb3a65c",
+  "sha": "888e59265f0385b288c1606aad1885757880a969",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 07:18 UTC",
-  "files_total": 2087,
-  "code_files": 1861,
-  "code_lines": 227283
+  "generated_at": "2026-12-07 08:36 UTC",
+  "files_total": 2093,
+  "code_files": 1866,
+  "code_lines": 227972
  },
  "version": "1.3.2",
- "facts_hash": "bf8b5c4eadf15c99",
+ "facts_hash": "b4f8ba4ff9542b58",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,8 +184,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 725,
-   ".ts": 682,
+   ".tsx": 729,
+   ".ts": 683,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -30494,9 +30494,12 @@
     "file": "src/pages/CallQueues.tsx",
     "component": "CallQueues",
     "tables_transitive": [
+     "agent_skills",
      "call_queue_members",
      "call_queues",
      "queue_audio_prompts",
+     "queue_skill_requirements",
+     "skills",
      "user_profiles",
      "user_roles"
     ],
@@ -30504,7 +30507,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 35
    },
    {
     "path": "",
@@ -31587,7 +31590,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -34622,7 +34625,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 397,
+  "components_count": 400,
   "hooks": [
    {
     "name": "useContacts",
@@ -35217,6 +35220,10 @@
     "file": "src/hooks/useQueueMetrics.ts"
    },
    {
+    "name": "useQueueSkillRequirements",
+    "file": "src/hooks/useQueueSkillRequirements.ts"
+   },
+   {
     "name": "useRateLimitData",
     "file": "src/hooks/useRateLimitData.ts"
    },
@@ -35798,8 +35805,8 @@
   },
   {
    "module": "src/components",
-   "files": 397,
-   "lines": 46898,
+   "files": 400,
+   "lines": 47299,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36059,8 +36066,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 390,
-   "lines": 51002,
+   "files": 392,
+   "lines": 51243,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36154,6 +36161,7 @@
     "playlist_items",
     "queue_audio_prompts",
     "queue_metrics_settings",
+    "queue_skill_requirements",
     "rate_limit_alerts",
     "rate_limit_logs",
     "rate_limit_settings",
@@ -36556,7 +36564,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 25112,
+   "lines": 25159,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -38589,6 +38597,17 @@
      "src/components/queue-alerts/useQueueMetricsSettings.ts"
     ]
    },
+   "queue_skill_requirements": {
+    "select": [
+     "src/hooks/useQueueSkillRequirements.ts"
+    ],
+    "upsert": [
+     "src/hooks/useQueueSkillRequirements.ts"
+    ],
+    "delete": [
+     "src/hooks/useQueueSkillRequirements.ts"
+    ]
+   },
    "rate_limit_alerts": {
     "select": [
      "src/hooks/useRateLimitData.ts"
@@ -39803,6 +39822,13 @@
    "queue_metrics_settings": [
     "id",
     "service_level_threshold_seconds"
+   ],
+   "queue_skill_requirements": [
+    "id",
+    "min_proficiency",
+    "queue_name",
+    "skill_id",
+    "weight"
    ],
    "rate_limit_alerts": [
     "created_at",
@@ -41537,7 +41563,6 @@
    "migration_status",
    "password_reset_tokens",
    "queue_items",
-   "queue_skill_requirements",
    "retencao_execucoes",
    "schema_migrations",
    "unused_indexes",
@@ -42386,6 +42411,16 @@
     "file": "src/components/queues/QueueFormDialog.tsx",
     "field": "queue-announce-interval",
     "rules": "type=number, min=QUEUE_LIMITS.announceInterval.min, max=QUEUE_LIMITS.announceInterval.max"
+   },
+   {
+    "file": "src/components/queues/QueueSkillRequirements.tsx",
+    "field": "skill-requirement-min",
+    "rules": "min, type=number, min=MIN_PROFICIENCY_RANGE.min, max=MIN_PROFICIENCY_RANGE.max, min"
+   },
+   {
+    "file": "src/components/queues/QueueSkillRequirements.tsx",
+    "field": "skill-requirement-weight",
+    "rules": "type=number, step=0.1, min=WEIGHT_RANGE.min, max=WEIGHT_RANGE.max"
    },
    {
     "file": "src/components/ranking/GoalsConfigDialog.tsx",
@@ -43506,6 +43541,10 @@
     "msg": ";\nimport { AlertTriangle } from "
    },
    {
+    "file": "src/components/queues/QueueSkillRequirements.tsx",
+    "msg": ";\nimport { AlertTriangle, Loader2, Plus, Trash2 } from "
+   },
+   {
     "file": "src/components/ringgroups/RingGroupFormDialog.tsx",
     "msg": ";\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from "
    },
@@ -44236,6 +44275,14 @@
    {
     "file": "src/hooks/useQueueMetrics.ts",
     "msg": "Meta em Aviso: ${goal.name}"
+   },
+   {
+    "file": "src/hooks/useQueueSkillRequirements.ts",
+    "msg": "Nao foi possivel remover o requisito"
+   },
+   {
+    "file": "src/hooks/useQueueSkillRequirements.ts",
+    "msg": "Nao foi possivel salvar o requisito"
    },
    {
     "file": "src/hooks/useRateLimitData.ts",
@@ -53419,6 +53466,11 @@
     "value": "'__none__'"
    },
    {
+    "file": "src/components/queues/QueueSkillRequirements.tsx",
+    "name": "NO_SKILL",
+    "value": "'__none__'"
+   },
+   {
     "file": "src/components/ui/sidebar.tsx",
     "name": "SIDEBAR_COOKIE_MAX_AGE",
     "value": "60"
@@ -60269,6 +60321,14 @@
     "line": "const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();"
    },
    {
+    "file": "src/hooks/useQueueSkillRequirements.ts",
+    "line": "gcTime: 30 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useQueueSkillRequirements.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/useRealtimeHoldAlerts.ts",
     "line": "setTimeout(() => notification.close(), 10000);"
    },
@@ -61791,6 +61851,34 @@
    {
     "file": "src/components/notification-center/__tests__/useNotificationCenter.cache.test.tsx",
     "name": "nao mostra as preferencias que ficaram no cache do usuario anterior"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+    "name": "QueueSkillRequirements"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+    "name": "mostra o nome da habilidade e o vazio quando nao ha requisito"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+    "name": "lista requisito com proficiencia e peso e remove pelo botao"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+    "name": "nao deixa adicionar sem escolher habilidade"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+    "name": "avisa quando o catalogo esta vazio"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+    "name": "mostra erro de leitura"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+    "name": "usuario sem permissao nao ve o formulario de adicao"
    },
    {
     "file": "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
@@ -66187,6 +66275,30 @@
    {
     "file": "src/hooks/__tests__/useQueueMetrics.coverage.test.tsx",
     "name": "usa poll de seguranca de 60 s em vez de 5 s"
+   },
+   {
+    "file": "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+    "name": "useQueueSkillRequirements"
+   },
+   {
+    "file": "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+    "name": "agrupa requisitos por nome da fila"
+   },
+   {
+    "file": "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+    "name": "grava com onConflict queue_name,skill_id e normaliza os limites"
+   },
+   {
+    "file": "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+    "name": "remove requisito por id"
+   },
+   {
+    "file": "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+    "name": "sinaliza erro de leitura sem quebrar a tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+    "name": "clampProficiency e clampWeight respeitam os CHECK do banco"
    },
    {
     "file": "src/hooks/__tests__/useRateLimitData.coverage.test.tsx",
@@ -100814,7 +100926,7 @@
   },
   "src/components/queues/QueueCard.tsx": {
    "path": "src/components/queues/QueueCard.tsx",
-   "lines": 104,
+   "lines": 125,
    "exports": [
     "interface QueueCardProps",
     "function QueueCard"
@@ -100869,6 +100981,55 @@
      "name": "NO_OVERFLOW",
      "value": "'__none__'"
     }
+   ]
+  },
+  "src/components/queues/QueueSkillDialog.tsx": {
+   "path": "src/components/queues/QueueSkillDialog.tsx",
+   "lines": 71,
+   "exports": [
+    "interface QueueSkillDialogProps",
+    "function QueueSkillDialog"
+   ]
+  },
+  "src/components/queues/QueueSkillRequirements.tsx": {
+   "path": "src/components/queues/QueueSkillRequirements.tsx",
+   "lines": 197,
+   "exports": [
+    "interface QueueSkillRequirementsProps",
+    "function QueueSkillRequirements"
+   ],
+   "errors": [
+    ";\nimport { AlertTriangle, Loader2, Plus, Trash2 } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "skill-requirement-min",
+     "rules": "min, type=number, min=MIN_PROFICIENCY_RANGE.min, max=MIN_PROFICIENCY_RANGE.max, min"
+    },
+    {
+     "field": "skill-requirement-weight",
+     "rules": "type=number, step=0.1, min=WEIGHT_RANGE.min, max=WEIGHT_RANGE.max"
+    }
+   ],
+   "params": [
+    {
+     "name": "NO_SKILL",
+     "value": "'__none__'"
+    }
+   ]
+  },
+  "src/components/queues/__tests__/QueueSkillRequirements.test.tsx": {
+   "path": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+   "lines": 112,
+   "is_test": true,
+   "tests": [
+    "QueueSkillRequirements",
+    "mostra o nome da habilidade e o vazio quando nao ha requisito",
+    "lista requisito com proficiencia e peso e remove pelo botao",
+    "nao deixa adicionar sem escolher habilidade",
+    "avisa quando o catalogo esta vazio",
+    "mostra erro de leitura",
+    "usuario sem permissao nao ve o formulario de adicao"
    ]
   },
   "src/components/ranking/AgentGoalsGrid.tsx": {
@@ -107501,6 +107662,52 @@
     "1"
    ]
   },
+  "src/hooks/useQueueSkillRequirements.ts": {
+   "path": "src/hooks/useQueueSkillRequirements.ts",
+   "lines": 122,
+   "exports": [
+    "interface QueueSkillRequirement",
+    "const MIN_PROFICIENCY_RANGE",
+    "const WEIGHT_RANGE",
+    "function clampProficiency",
+    "function clampWeight",
+    "function useQueueSkillRequirements"
+   ],
+   "tables": [
+    {
+     "table": "queue_skill_requirements",
+     "op": "select"
+    },
+    {
+     "table": "queue_skill_requirements",
+     "op": "upsert"
+    },
+    {
+     "table": "queue_skill_requirements",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "queue_skill_requirements": [
+     "id",
+     "min_proficiency",
+     "queue_name",
+     "skill_id",
+     "weight"
+    ]
+   },
+   "errors": [
+    "Nao foi possivel remover o requisito",
+    "Nao foi possivel salvar o requisito"
+   ],
+   "hooks": [
+    "useQueueSkillRequirements"
+   ],
+   "temporal": [
+    "gcTime: 30 * 60 * 1000,",
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/useRateLimitData.ts": {
    "path": "src/hooks/useRateLimitData.ts",
    "lines": 158,
@@ -112464,6 +112671,19 @@
    ],
    "pagination": [
     "1"
+   ]
+  },
+  "src/hooks/__tests__/useQueueSkillRequirements.test.tsx": {
+   "path": "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+   "lines": 119,
+   "is_test": true,
+   "tests": [
+    "useQueueSkillRequirements",
+    "agrupa requisitos por nome da fila",
+    "grava com onConflict queue_name,skill_id e normaliza os limites",
+    "remove requisito por id",
+    "sinaliza erro de leitura sem quebrar a tela",
+    "clampProficiency e clampWeight respeitam os CHECK do banco"
    ]
   },
   "src/hooks/__tests__/useRateLimitData.coverage.test.tsx": {
@@ -119010,7 +119230,7 @@
   },
   "src/pages/CallQueues.tsx": {
    "path": "src/pages/CallQueues.tsx",
-   "lines": 214,
+   "lines": 231,
    "exports": [
     "default CallQueues"
    ],
@@ -120298,7 +120518,7 @@
   },
   "src/pages/Skills.tsx": {
    "path": "src/pages/Skills.tsx",
-   "lines": 108,
+   "lines": 138,
    "exports": [
     "function Skills"
    ]
@@ -132144,10 +132364,45 @@
   }
  },
  "git": {
-  "sha": "71ff063b23b63cd67b8555d1a3330a93beb3a65c",
+  "sha": "888e59265f0385b288c1606aad1885757880a969",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "888e592",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/queues/QueueCard.tsx",
+     "src/components/queues/QueueSkillDialog.tsx",
+     "src/components/queues/QueueSkillRequirements.tsx",
+     "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+     "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+     "src/hooks/useQueueSkillRequirements.ts",
+     "src/pages/CallQueues.tsx",
+     "src/pages/Skills.tsx"
+    ]
+   },
+   {
+    "sha": "353f158",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(qa): auditoria dos 4 stashes pendentes (#662)",
+    "files": [
+     "docs/qa/07-AUDITORIA-BRANCHES.md"
+    ]
+   },
+   {
+    "sha": "270cf75",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)",
+    "files": [
+     "docs/qa/07-AUDITORIA-BRANCHES.md"
+    ]
+   },
    {
     "sha": "71ff063",
     "date": "2026-12-07",
@@ -132476,75 +132731,6 @@
      "scripts/ci/check-csp.mjs",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "f7a860a",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "chore: resgate da etapa 125 e fechamento do CI de banco (#632)",
-    "files": [
-     ".env.example",
-     ".github/workflows/migrations.yml",
-     "docs/agentes/banco.md",
-     "docs/edge-functions/README.md",
-     "scripts/ci/apply-migrations.sh",
-     "src/hooks/__tests__/useSLA.coverage.test.tsx",
-     "src/hooks/useSLA.ts",
-     "src/lib/__tests__/scorecardTransitions.test.ts",
-     "src/lib/scorecardTransitions.ts",
-     "supabase/config.toml",
-     "supabase/functions/enforce-sla/index.ts",
-     "supabase/functions/voip-trunks-healthcheck/index.ts",
-     "supabase/migrations/20261122180000_data_lake_flush_cron_token.sql",
-     "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-     "supabase/migrations/20261205000000_abandono_formula_unica.sql",
-     "supabase/migrations/20261205001000_enforce_sla_cron.sql",
-     "supabase/migrations/20261205002000_trunk_health_cron.sql",
-     "supabase/migrations/20261205003000_call_sessions_status_check_consolidado.sql",
-     "supabase/migrations/20261205004000_colunas_de_tipo_restantes_check.sql",
-     "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
-     "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
-     "supabase/migrations/20261205010000_hold_events_orfaos.sql",
-     "supabase/migrations/20261205091000_hold_events_orfaos_ledger.sql",
-     "supabase/migrations/20261205130000_call_sessions_created_at_idx.sql",
-     "supabase/migrations/20261205140000_queue_metrics_cron_sem_host_literal.sql",
-     "supabase/migrations/20261205150000_jobs_sem_host_literal.sql",
-     "supabase/migrations/20261205160000_jobs_sem_host_literal_restantes.sql",
-     "supabase/migrations/20261205161000_policies_to_authenticated_faltantes.sql",
-     "supabase/migrations/20261205170000_indices_uso_real_etapa242.sql",
-     "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
-     "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql",
-     "supabase/migrations/20261205190000_kb_article_history_create_check.sql",
-     "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
-     "supabase/tests/call_sessions_status_dominio_rls_test.sql",
-     "supabase/tests/colunas_de_tipo_dominio_rls_test.sql",
-     "supabase/tests/etapa_104_abandono_unico_test.sql",
-     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-     "supabase/tests/hold_events_orfaos_rls_test.sql",
-     "supabase/tests/internal_tables_rls_test.sql",
-     "supabase/tests/probe_083_crm_queue_rls_test.sql",
-     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "4d4ba99",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)",
-    "files": [
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "002830a",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/08-FIO-ENTRADA-TELEFONIA.md"
-    ]
    }
   ],
   "hot_files": [
@@ -132554,7 +132740,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    5
+    4
    ],
    [
     "bun.lock",
@@ -132565,11 +132751,11 @@
     4
    ],
    [
-    "src/hooks/__tests__/useLoginLockout.test.ts",
+    "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
    ],
    [
-    "docs/qa/08-FIO-ENTRADA-TELEFONIA.md",
+    "src/hooks/__tests__/useLoginLockout.test.ts",
     2
    ],
    [
@@ -132581,28 +132767,36 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
-    2
+    "src/components/queues/QueueCard.tsx",
+    1
    ],
    [
-    "scripts/ci/apply-migrations.sh",
-    2
+    "src/components/queues/QueueSkillDialog.tsx",
+    1
    ],
    [
-    "supabase/migrations/20261129150000_queue_metrics_cron.sql",
-    2
+    "src/components/queues/QueueSkillRequirements.tsx",
+    1
    ],
    [
-    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-    2
+    "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+    1
    ],
    [
-    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
-    2
+    "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+    1
    ],
    [
-    "vercel.json",
-    2
+    "src/hooks/useQueueSkillRequirements.ts",
+    1
+   ],
+   [
+    "src/pages/CallQueues.tsx",
+    1
+   ],
+   [
+    "src/pages/Skills.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
@@ -132618,14 +132812,6 @@
    ],
    [
     "src/hooks/__tests__/useCallPark.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useCallQueues.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useClientErrors.test.tsx",
     1
    ]
   ]

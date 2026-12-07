@@ -1266,7 +1266,9 @@
     "useQuery",
     "useQueryClient",
     "useQueueAudioPrompts",
+    "useQueueSkillRequirements",
     "useRef",
+    "useSkills",
     "useState"
    ],
    "hooks_locais": [
@@ -1277,12 +1279,17 @@
     "useAuthState",
     "useCallQueues",
     "usePageTitle",
-    "useQueueAudioPrompts"
+    "useQueueAudioPrompts",
+    "useQueueSkillRequirements",
+    "useSkills"
    ],
    "tabelas": [
+    "agent_skills",
     "call_queue_members",
     "call_queues",
     "queue_audio_prompts",
+    "queue_skill_requirements",
+    "skills",
     "user_profiles",
     "user_roles"
    ],
@@ -1294,7 +1301,7 @@
     "admin",
     "alert"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,
@@ -4568,7 +4575,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,

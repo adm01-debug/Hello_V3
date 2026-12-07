@@ -7,12 +7,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (323)",
+   "src/components (325)",
    "src/pages (129)",
    "src/contexts (5)"
   ],
   "hooks": [
-   "src/hooks (184)",
+   "src/hooks (185)",
    "src/components (12)",
    "src/contexts (5)"
   ],
@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (446)",
+   "co-localizado (__tests__) (448)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (459)"
+  ".tsx (461)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)",
+   "docs(qa): auditoria dos 4 stashes pendentes (#662)",
+   "docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)",
    "test: suite real para os 25 hooks sem nenhuma cobertura (A-045-B) (#660)",
-   "chore: resgata teste do useLoginLockout que ficou fora da main (#658)",
-   "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)",
-   "fix(edges): resgata validacao de output de IA perdida na #650 (#657)",
-   "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)"
+   "chore: resgata teste do useLoginLockout que ficou fora da main (#658)"
   ]
  },
  "pr_template": null,

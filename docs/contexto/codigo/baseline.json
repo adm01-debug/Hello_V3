@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "71ff063b23b63cd67b8555d1a3330a93beb3a65c",
+  "commit": "888e59265f0385b288c1606aad1885757880a969",
   "branch": "main",
-  "data_commit": "2026-12-07T04:10:41-03:00",
+  "data_commit": "2026-12-07T05:21:07-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "888e592",
+    "data": "2026-12-07",
+    "assunto": "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)"
+   },
+   {
+    "sha": "353f158",
+    "data": "2026-12-07",
+    "assunto": "docs(qa): auditoria dos 4 stashes pendentes (#662)"
+   },
+   {
+    "sha": "270cf75",
+    "data": "2026-12-07",
+    "assunto": "docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)"
+   },
    {
     "sha": "71ff063",
     "data": "2026-12-07",
@@ -116,28 +131,13 @@
     "sha": "60f9806",
     "data": "2026-12-06",
     "assunto": "chore(tests): remove useLoginLockout.test.ts, espelho que nao exercita o hook (#643)"
-   },
-   {
-    "sha": "94011b0",
-    "data": "2026-12-06",
-    "assunto": "fix(voip): ocupacao por tronco vem do uso real, nao de rateio igual (#642)"
-   },
-   {
-    "sha": "11e760f",
-    "data": "2026-12-06",
-    "assunto": "chore: resgate de migrations e testes que so existiam em branches orfas (#634)"
-   },
-   {
-    "sha": "c2cfcf0",
-    "data": "2026-12-06",
-    "assunto": "fix(vigia): notificacoes_criadas conta inserts gravados e destrava a etapa 232 (#635)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 300
+    "mudancas": 299
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2040,
-  "arquivos_codigo": 1448,
-  "linhas_codigo": 193122,
+  "arquivos_total": 2046,
+  "arquivos_codigo": 1453,
+  "linhas_codigo": 193811,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
   "modulos": 84,
-  "componentes": 459,
-  "hooks": 204,
+  "componentes": 461,
+  "hooks": 205,
   "edge_functions": 100,
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 544,
+  "testes": 546,
   "workflows": 7,
   "scripts": 43,
-  "docs_md": 137
+  "docs_md": 138
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 397,
-   "linhas": 46898
+   "arquivos": 400,
+   "linhas": 47299
   },
   "src/contexts": {
    "arquivos": 5,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 390,
-   "linhas": 51002
+   "arquivos": 392,
+   "linhas": 51243
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 25112
+   "linhas": 25159
   },
   "src/routes": {
    "arquivos": 4,

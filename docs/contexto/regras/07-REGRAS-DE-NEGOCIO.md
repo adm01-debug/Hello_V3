@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71ff063b23` · branch `main` · 2026-12-07 07:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `888e59265f` · branch `main` · 2026-12-07 08:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1552,6 +1552,8 @@ _nenhum item encontrado_
 | `queue-wait` | type=number, min=QUEUE_LIMITS.maxWait.min, max=QUEUE_LIMITS.maxWait.max, max | `src/components/queues/QueueFormDialog.tsx` |
 | `queue-size` | type=number, min=QUEUE_LIMITS.maxSize.min, max=QUEUE_LIMITS.maxSize.max, max | `src/components/queues/QueueFormDialog.tsx` |
 | `queue-announce-interval` | type=number, min=QUEUE_LIMITS.announceInterval.min, max=QUEUE_LIMITS.announceInterval.max | `src/components/queues/QueueFormDialog.tsx` |
+| `skill-requirement-min` | min, type=number, min=MIN_PROFICIENCY_RANGE.min, max=MIN_PROFICIENCY_RANGE.max, min | `src/components/queues/QueueSkillRequirements.tsx` |
+| `skill-requirement-weight` | type=number, step=0.1, min=WEIGHT_RANGE.min, max=WEIGHT_RANGE.max | `src/components/queues/QueueSkillRequirements.tsx` |
 | `calls_target` | type=number, min=1, max=500 | `src/components/ranking/GoalsConfigDialog.tsx` |
 | `satisfaction_target` | type=number, min=1, max=10, step=0.1 | `src/components/ranking/GoalsConfigDialog.tsx` |
 | `performance_target` | type=number, min=1, max=10, step=0.1 | `src/components/ranking/GoalsConfigDialog.tsx` |
@@ -1917,6 +1919,7 @@ _nenhum item encontrado_
 | `MAX_HISTORY` | `5` | `src/components/network/VoipVoiceQAPanel.tsx` |
 | `NONE` | `'__none__'` | `src/components/queues/QueueAudioSlotSelect.tsx` |
 | `NO_OVERFLOW` | `'__none__'` | `src/components/queues/QueueFormDialog.tsx` |
+| `NO_SKILL` | `'__none__'` | `src/components/queues/QueueSkillRequirements.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
@@ -2159,6 +2162,8 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useQueueAudioPrompts.ts` |
 | `const GOAL_NOTIFY_COOLDOWN_MS = 15 * 60 * 1000;` | `src/hooks/useQueueMetrics.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `src/hooks/useQueueMetrics.ts` |
+| `gcTime: 30 * 60 * 1000,` | `src/hooks/useQueueSkillRequirements.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useQueueSkillRequirements.ts` |
 | `setTimeout(() => notification.close(), 10000);` | `src/hooks/useRealtimeHoldAlerts.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useRingGroups.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useRingGroups.ts` |
@@ -2505,6 +2510,7 @@ _nenhum item encontrado_
 | Erro ao salvar configurações | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
 | ; import { AlertTriangle, Music, Play, Trash2, Upload } from  | `src/components/queues/QueueAudioLibrary.tsx` |
 | ; import { AlertTriangle } from  | `src/components/queues/QueueFormDialog.tsx` |
+| ; import { AlertTriangle, Loader2, Plus, Trash2 } from  | `src/components/queues/QueueSkillRequirements.tsx` |
 | ; import {   Select,   SelectContent,   SelectItem,   SelectTrigger,   SelectValue, } from  | `src/components/ringgroups/RingGroupFormDialog.tsx` |
 | ; import { Button } from  | `src/components/security/NotificationPermissionBanner.tsx` |
 |                        className= | `src/components/security-alerts/VirtualTimeline.tsx` |
@@ -2688,8 +2694,7 @@ _nenhum item encontrado_
 | Erro ao verificar metas | `src/hooks/useQueueMetrics.ts` |
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
-| Erro ao carregar dados | `src/hooks/useRateLimitData.ts` |
-| … +249 linhas — lista completa em `context.json` | |
+| … +252 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2740,7 +2745,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3822 testes em 463 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3835 testes em 465 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2934,6 +2939,7 @@ _nenhum item encontrado_
 | `src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx` | 7 | UnifiedSoftphone — estados de falha (etapa 233) · mostra o estado do registro SIP da propria linha no cabecalho · mostra o motivo da falha e tenta de novo quando o operador clica em Tentar agora · repete o registro automaticamente com espera crescente … |
 | `src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts` | 7 | useLiveTranscription · estado inicial é seguro · define erro quando getUserMedia falha · startRecording ativa gravação e stopRecording faz cleanup … |
 | `src/components/contacts/__tests__/ContactCard.test.tsx` | 7 | ContactCard - menu  · expõe o acionador  · o botão de e-mail aponta para mailto e não seleciona o cartão · clicar no cartão continua selecionando o contato … |
+| `src/components/queues/__tests__/QueueSkillRequirements.test.tsx` | 7 | QueueSkillRequirements · mostra o nome da habilidade e o vazio quando nao ha requisito · lista requisito com proficiencia e peso e remove pelo botao · nao deixa adicionar sem escolher habilidade … |
 | `src/hooks/__tests__/use-toast.coverage.test.tsx` | 7 | use-toast (coverage) · adds a toast and exposes state via useToast · dismisses a toast and removes it after delay · updates a toast in place … |
 | `src/hooks/__tests__/useActiveCallsRealtime.coverage.test.tsx` | 7 | useActiveCallsRealtime (coverage) · loads active calls and holds, computes derived data · filters by selected agent and hold status · starts a tick interval when there are active calls … |
 | `src/hooks/__tests__/useAlertHistory.coverage.test.tsx` | 7 | useAlertHistory · loads with empty stats when there are no alerts · computes severity counts, read rate, types and daily stats · applies search, severity and type filters … |
@@ -2989,6 +2995,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx` | 6 | useMultiChannelCall — barreira de compliance (etapa 034) · bloqueia a discagem quando o pre-dial check reprova · libera a discagem quando ha mais de um motivo aprovado · chamada recebida ignora a barreira (skipComplianceCheck) … |
 | `src/hooks/__tests__/useNetworkMonitor.coverage.test.tsx` | 6 | useNetworkMonitor (coverage) · pings /favicon.ico and classifies as online on success · reports offline when navigator is offline · handles ping error -> unstable then offline after repeated failures … |
 | `src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx` | 6 | useOptimisticLockConflicts · aggregates stats for default 24h period · applies table filter via eq and to the RPC · does not filter when tableFilter is  … |
+| `src/hooks/__tests__/useQueueSkillRequirements.test.tsx` | 6 | useQueueSkillRequirements · agrupa requisitos por nome da fila · grava com onConflict queue_name,skill_id e normaliza os limites · remove requisito por id … |
 | `src/hooks/__tests__/useRateLimitData.writeResult.test.tsx` | 6 | useRateLimitData — resultado real das escritas · pede a contagem ao banco nas duas escritas · unblockIP nao anuncia sucesso quando 0 linhas foram alteradas · unblockIP anuncia sucesso quando a linha foi alterada … |
 | `src/hooks/__tests__/useScorecards.transicao.test.tsx` | 6 | useScorecards.updateStatus · aceita draft -> submitted · aceita draft -> approved (aprovacao direta pelo supervisor) · recusa transicao inexistente na maquina de estados … |
 | `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
@@ -3042,9 +3049,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx` | 5 | useTrunkFailoverMonitor · subscribes to channel and cleans up on unmount · fires a warning toast when failover_count increases · does not fire when failover_count did not increase … |
 | `src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx` | 5 | useTrunkUsageReporter · records usage when trunk context present · no-op when no trunk_id · no-op when start given null … |
 | `src/hooks/__tests__/useUnreadConflicts.coverage.test.tsx` | 5 | useUnreadConflicts (coverage) · returns the conflict count for admin · returns 0 when count is null · returns 0 on query error (logged, not thrown) … |
-| `src/hooks/__tests__/useVoipCapacityRecommendations.coverage.test.tsx` | 5 | useVoipCapacityRecommendations (coverage) · fetches recommendations successfully (default horizon) · passes a custom forecast horizon · errors when there is no session … |
-| `src/hooks/__tests__/useVoipExecutiveNarrative.coverage.test.tsx` | 5 | useVoipExecutiveNarrative (coverage) · is disabled by default and does not fetch · fetches when enabled (week) · fetches with month period … |
-| … +163 linhas — lista completa em `context.json` | | |
+| … +165 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -15607,11 +15607,11 @@
     "skill_id->skills"
    ],
    "criada_em": "20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "rate_limit_alerts": {
    "colunas": {

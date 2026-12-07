@@ -1774,6 +1774,23 @@
    "src/lib/call-queue.ts",
    "src/lib/queue-audio.ts"
   ],
+  "src/components/queues/QueueSkillDialog.tsx": [
+   "src/components/queues/QueueSkillRequirements.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/hooks/useQueueSkillRequirements.ts",
+   "src/hooks/useSkills.ts",
+   "src/lib/call-queue.ts"
+  ],
+  "src/components/queues/QueueSkillRequirements.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useQueueSkillRequirements.ts"
+  ],
   "src/components/ranking/AgentGoalsGrid.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
@@ -2816,6 +2833,10 @@
    "src/lib/metrics/queue.ts",
    "src/lib/safe-date.ts"
   ],
+  "src/hooks/useQueueSkillRequirements.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/useRateLimitData.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
@@ -3502,6 +3523,7 @@
    "src/components/queues/QueueAudioLibrary.tsx",
    "src/components/queues/QueueCard.tsx",
    "src/components/queues/QueueFormDialog.tsx",
+   "src/components/queues/QueueSkillDialog.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
@@ -3511,6 +3533,7 @@
    "src/hooks/useCallQueues.ts",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useQueueAudioPrompts.ts",
+   "src/hooks/useQueueSkillRequirements.ts",
    "src/lib/call-queue.ts"
   ],
   "src/pages/Callbacks.tsx": [
@@ -4299,6 +4322,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useSkills.ts"

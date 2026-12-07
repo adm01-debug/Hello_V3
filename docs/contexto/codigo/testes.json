@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 544,
+ "total": 546,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 453
+  "unit": 455
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 446
+   "arquivos": 448
   },
   {
    "padrao": "tests/",
@@ -493,6 +493,15 @@
     "src/components/notification-center/useNotificationCenter.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+   "tipo": "unit",
+   "linhas": 112,
+   "testa": [
+    "src/components/queues/QueueSkillRequirements.tsx"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
@@ -1732,6 +1741,15 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "src/hooks/useQueueSkillRequirements.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useRateLimitData.coverage.test.tsx",
@@ -4456,6 +4474,7 @@
   "src/components/navigation/RouteSuspenseFallback.tsx": 1,
   "src/components/network/QualityForecastCard.tsx": 1,
   "src/components/notification-center/useNotificationCenter.ts": 1,
+  "src/components/queues/QueueSkillRequirements.tsx": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
   "src/components/supervisor/panel/types.ts": 1,
@@ -4587,6 +4606,7 @@
   "src/hooks/useQualityTrendAnalyzer.ts": 1,
   "src/hooks/useQueueAudioPrompts.ts": 1,
   "src/hooks/useQueueMetrics.ts": 1,
+  "src/hooks/useQueueSkillRequirements.ts": 1,
   "src/hooks/useRateLimitData.ts": 2,
   "src/hooks/useRealtimeHoldAlerts.ts": 2,
   "src/hooks/useReauth.ts": 2,

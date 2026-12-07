@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 204,
+ "total": 205,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -3606,6 +3606,33 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useQueueSkillRequirements.ts",
+   "hooks_exportados": [
+    "useQueueSkillRequirements"
+   ],
+   "linhas": 122,
+   "dominio": "hooks",
+   "tabelas": [
+    "queue_skill_requirements"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/queues/QueueSkillDialog.tsx",
+    "src/components/queues/QueueSkillRequirements.tsx",
+    "src/pages/CallQueues.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useRateLimitData.ts",
    "hooks_exportados": [
     "useRateLimitData"
@@ -4166,8 +4193,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/queues/QueueSkillDialog.tsx",
     "src/pages/Skills.tsx"
    ],
    "coberto_por_testes": 2
