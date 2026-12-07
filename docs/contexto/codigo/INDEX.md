@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bcf0566db1ea763662ba0293621655c95449bdd5` (2026-12-07T00:49:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c34e1e41538d58d426c8893b002309e2dd46c332` (2026-12-07T01:54:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -384,13 +384,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11264 nós · 29083 arestas · 1010 comunidades · grafo do commit `bcf0566d`
+- 11264 nós · 29083 arestas · 1010 comunidades · grafo do commit `c34e1e41`
 - comunidades maiores: lucide-react (328), client.ts (274), vitest (240), badge.tsx (185), react (182), traceHeaders (171), usePageTitle (155), @tanstack/react-query (142), utils.ts (141), validator.ts (127), cn (105), buildCorsHeaders (100)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (178)
+- docs/qa/05-PROGRESSO.md (177)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (16)
 - .github/workflows/ci.yml (15)
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `c34e1e4` chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)
 - 2026-12-07 `bcf0566` fix(edges): resgata validacao de output de IA perdida na #650 (#657)
 - 2026-12-06 `737e2ee` docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)
 - 2026-12-06 `c2b5b9b` fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `bb6853d` docs(progresso): etapa 065 recebe a causa medida — nao existe tronco SIP real (#645)
 - 2026-12-06 `3c4a2de` chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)
 - 2026-12-06 `db880a0` chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)
-- 2026-12-06 `218188d` chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)",
    "fix(edges): resgata validacao de output de IA perdida na #650 (#657)",
    "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)",
    "fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)",
-   "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)",
-   "fix(reuniao): copia do resumo usa a serializacao canonica (#649)"
+   "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)"
   ]
  },
  "pr_template": null,

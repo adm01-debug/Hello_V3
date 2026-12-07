@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bcf0566db1ea763662ba0293621655c95449bdd5",
+  "commit": "c34e1e41538d58d426c8893b002309e2dd46c332",
   "branch": "main",
-  "data_commit": "2026-12-07T00:49:59-03:00",
+  "data_commit": "2026-12-07T01:54:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c34e1e4",
+    "data": "2026-12-07",
+    "assunto": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)"
+   },
    {
     "sha": "bcf0566",
     "data": "2026-12-07",
@@ -126,22 +131,17 @@
     "sha": "2ae929e",
     "data": "2026-12-06",
     "assunto": "ci(csp): guard da CSP e cabecalhos de seguranca do deploy (#631)"
-   },
-   {
-    "sha": "f7a860a",
-    "data": "2026-12-06",
-    "assunto": "chore: resgate da etapa 125 e fechamento do CI de banco (#632)"
    }
   ],
-  "arquivos_mudados_7d": 427,
+  "arquivos_mudados_7d": 428,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 277
+    "mudancas": 275
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 178
+    "mudancas": 177
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 178
+    "mudancas": 177
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 274
+    "commits": 273
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 25
+    "commits": 26
    },
    {
     "autor": "Joaquim Ataides",

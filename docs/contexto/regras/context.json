@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bcf0566db1ea763662ba0293621655c95449bdd5",
+  "sha": "c34e1e41538d58d426c8893b002309e2dd46c332",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 03:58 UTC",
+  "generated_at": "2026-12-07 05:18 UTC",
   "files_total": 2059,
   "code_files": 1833,
   "code_lines": 222830
@@ -130428,10 +130428,20 @@
   }
  },
  "git": {
-  "sha": "bcf0566db1ea763662ba0293621655c95449bdd5",
+  "sha": "c34e1e41538d58d426c8893b002309e2dd46c332",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c34e1e4",
+    "date": "2026-12-07",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)",
+    "files": [
+     ".github/workflows/contexto.yml",
+     ".github/workflows/inventario-estado-semanal.yml"
+    ]
+   },
    {
     "sha": "bcf0566",
     "date": "2026-12-07",
@@ -130872,21 +130882,12 @@
     "files": [
      "docs/audits/auditoria-pendencias-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "87ee3b2",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(progresso): marca 104/105/114/151/239/241/242/243/248/294 com evidencia (#596)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    6
    ],
    [
     "docs/edge-functions/README.md",
@@ -130911,6 +130912,10 @@
    [
     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
     3
+   ],
+   [
+    ".github/workflows/inventario-estado-semanal.yml",
+    2
    ],
    [
     "docs/qa/08-FIO-ENTRADA-TELEFONIA.md",
@@ -130958,10 +130963,6 @@
    ],
    [
     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     2
    ]
   ]
