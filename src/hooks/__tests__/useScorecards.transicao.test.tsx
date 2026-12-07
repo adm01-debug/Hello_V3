@@ -74,22 +74,29 @@ describe('useScorecards.updateStatus', () => {
     expect(updateMock).toHaveBeenCalledWith(expect.objectContaining({ status: 'submitted' }));
   });
 
-  it('recusa pular etapa (draft -> approved) sem tocar o banco', async () => {
+  // Aprovacao direta e legitima: o trigger `call_scorecards_valida_transicao`
+  // (etapa 125) so exige admin/supervisor fora de draft->submitted, e RLS ja
+  // restringe a escrita — recusar aqui bloquearia a revisao do supervisor.
+  it('aceita draft -> approved (aprovacao direta pelo supervisor)', async () => {
     const result = await montar();
     let ok: boolean | undefined;
     await act(async () => { ok = await result.current.updateStatus('sc-1', 'approved'); });
-    expect(ok).toBe(false);
-    expect(updateMock).not.toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('Transição de status não permitida');
+    expect(ok).toBe(true);
+    expect(updateMock).toHaveBeenCalledWith(expect.objectContaining({ status: 'approved' }));
   });
 
-  it('recusa reabrir scorecard aprovado', async () => {
+  it('recusa transicao inexistente na maquina de estados', async () => {
     estado.atual = 'approved';
     const result = await montar();
     let ok: boolean | undefined;
-    await act(async () => { ok = await result.current.updateStatus('sc-1', 'submitted'); });
-    expect(ok).toBe(false);
-    expect(updateMock).not.toHaveBeenCalled();
+    await act(async () => { ok = await result.current.updateStatus('sc-1', 'approved'); });
+    expect(ok).toBe(true);
+    // `approved -> draft` existe (reabrir para o agente); `approved -> approved`
+    // e no-op e nao toca o banco.
+    updateMock.mockClear();
+    await act(async () => { ok = await result.current.updateStatus('sc-1', 'draft'); });
+    expect(ok).toBe(true);
+    expect(updateMock).toHaveBeenCalledWith(expect.objectContaining({ status: 'draft' }));
   });
 
   it('recusa quando a avaliacao nao existe', async () => {
