@@ -41,3 +41,17 @@ Três defeitos reais só apareceram porque o conteúdo foi comparado, e não o h
 
 Antes de apagar qualquer branch: `git rev-parse origin/main:<f>` contra `origin/<branch>:<f>` para **cada**
 arquivo. Sem isso, "está na main" é suposição. Branch removida sem tag = trabalho perdido.
+
+## Stashes
+
+Quatro stashes pendentes em `.git` (invisiveis no GitHub, so existem no disco). Cada um foi comparado com a
+`main` de hoje:
+
+| Stash | Conteudo | Veredito |
+|---|---|---|
+| `stash@{0}` — vitest 5.1.2 | troca `jest-dom` por `jest-dom/vitest` em `src/test/setup.ts` | **obsoleto**: a `main` ja importa `@testing-library/jest-dom/vitest` e ja esta em vitest 5.1.2 / jest-dom 8.0.0 |
+| `stash@{1}` — espelho colaboradores | contador `notificacoes_criadas` do `queue_health_watchdog` | **nao aplicar**: conta 1 por fila, mas a sonda `etapa_232` exige o numero de linhas inseridas; a `main` conta cada insert e passa |
+| `stash@{2}` — senha SIP vault | base de 04/12 anterior ao Vault | **nao aplicar**: reverteria `sip-secret` e `ldap-sync` para XOR com `SUPABASE_SERVICE_ROLE_KEY`, exatamente a regressao que as etapas 018/019/022 removeram |
+| `stash@{3}` — etapa 125 | `useScorecards` reimplementa a transicao inline | **obsoleto**: a `main` (#648) usa a regra canonica `canTransitionScorecard` de `@/lib/scorecardTransitions` |
+
+Nenhum dos quatro carrega trabalho unico. Ficam onde estao (nao apagar sem tag) e nao devem ser aplicados.
