@@ -101,7 +101,8 @@ BEGIN
             v_conn := 'dedicado';
           END IF;
         EXCEPTION WHEN OTHERS THEN
-          v_conn := NULL;
+          -- DSN dedicado ausente ou fora do ar: cai no 2o canal abaixo.
+          NULL;
         END;
 
         -- 2o canal: o proprio banco desta sessao. Usado quando o DSN dedicado nao esta
@@ -130,7 +131,9 @@ BEGIN
               v_conn := 'local';
               EXIT;
             EXCEPTION WHEN OTHERS THEN
-              v_conn := NULL;
+              -- dsn_local recusado: tenta o proximo da lista. Nada a fazer aqui;
+              -- o canal so e considerado funcionante se o dblink_exec acima passar.
+              NULL;
             END;
           END LOOP;
         END IF;

@@ -48,7 +48,13 @@ Deno.test('optimistic-lock: detecta divergencia de versao e lanca OPTIMISTIC_LOC
   const { sql } = await carregarDefinicaoDoTrigger();
 
   assertStringIncludes(sql, 'NEW.version <> OLD.version');
-  assertStringIncludes(sql, 'NEW.version IS NOT NULL');
+  // A guarda de version obrigatoria pode aparecer nas duas redacoes equivalentes:
+  // `IF NEW.version IS NOT NULL ... ELSE conflito` ou `IF NEW.version IS NULL` no
+  // ramo de conflito (versao NULL/omitida = escrita cega).
+  assert(
+    sql.includes('NEW.version IS NOT NULL') || sql.includes('NEW.version IS NULL'),
+    'a migration canonica do trigger perdeu a guarda de version obrigatoria',
+  );
   assertStringIncludes(sql, "RAISE EXCEPTION 'OPTIMISTIC_LOCK_CONFLICT'");
 });
 
@@ -69,7 +75,8 @@ Deno.test('optimistic-lock: conflito e auditado em optimistic_lock_conflicts', a
 Deno.test('optimistic-lock: falha na auditoria nao bloqueia o fluxo principal', async () => {
   const { sql } = await carregarDefinicaoDoTrigger();
 
-  const blocosTolerantes = sql.match(/EXCEPTION WHEN OTHERS THEN\s+NULL;/g) ?? [];
+  // `NULL;` pode vir precedido de comentario explicando por que a falha e engolida.
+  const blocosTolerantes = sql.match(/EXCEPTION WHEN OTHERS THEN\s+(?:--[^\n]*\n\s*)*NULL;/g) ?? [];
   assert(
     blocosTolerantes.length >= 2,
     `esperava tolerancia a falha na auditoria (dblink + fallback local); achei ${blocosTolerantes.length} bloco(s)`,
