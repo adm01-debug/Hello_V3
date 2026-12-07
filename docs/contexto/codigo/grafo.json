@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 991,
- "arestas": 3990,
+ "nos": 992,
+ "arestas": 3994,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 286
+   "importado_por": 287
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 212
+   "importado_por": 213
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -223,13 +223,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 17,
+   "depende_de": 18,
    "importado_por": 45
   },
   {
    "modulo": "lib",
    "depende_de": 5,
-   "importado_por": 54
+   "importado_por": 55
   },
   {
    "modulo": "pages",
@@ -244,7 +244,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "modulo": "components/layout",

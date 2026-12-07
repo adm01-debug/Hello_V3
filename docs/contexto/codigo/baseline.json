@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c0037f11aef3b55a72b3e53c3449d2f2f732efa",
+  "commit": "14b607cc2af3cd48f511c83506661c9b2bdc5bb5",
   "branch": "main",
-  "data_commit": "2026-12-07T18:07:46-03:00",
+  "data_commit": "2026-12-07T18:16:09-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "14b607c",
+    "data": "2026-12-07",
+    "assunto": "feat: DNC e horario legal conferidos antes de discar (#691)"
+   },
    {
     "sha": "8c0037f",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "d149413",
     "data": "2026-12-07",
     "assunto": "feat(callbacks): editar e reagendar retorno agendado (#666)"
-   },
-   {
-    "sha": "2932818",
-    "data": "2026-12-07",
-    "assunto": "feat(renovacoes): criar, editar e fechar renovacao pela tela (#665)"
    }
   ],
-  "arquivos_mudados_7d": 551,
+  "arquivos_mudados_7d": 556,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 293
+    "mudancas": 295
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "src/components/calls",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -254,15 +254,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/hooks/useSipCall.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 6
    },
    {
@@ -275,10 +275,6 @@
    },
    {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2075,
-  "arquivos_codigo": 1482,
-  "linhas_codigo": 198703,
+  "arquivos_total": 2077,
+  "arquivos_codigo": 1484,
+  "linhas_codigo": 198975,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 563,
+  "testes": 564,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -412,15 +412,15 @@
   },
   "src/hooks": {
    "arquivos": 397,
-   "linhas": 51969
+   "linhas": 52061
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8490
   },
   "src/lib": {
-   "arquivos": 181,
-   "linhas": 21380
+   "arquivos": 183,
+   "linhas": 21560
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -501,12 +501,12 @@
    "linhas": 473
   },
   {
-   "arquivo": "src/pages/Cadences.tsx",
-   "linhas": 457
+   "arquivo": "src/hooks/useSipCall.ts",
+   "linhas": 462
   },
   {
-   "arquivo": "src/hooks/useSipCall.ts",
-   "linhas": 452
+   "arquivo": "src/pages/Cadences.tsx",
+   "linhas": 457
   },
   {
    "arquivo": "src/hooks/useDNCCompliance.ts",

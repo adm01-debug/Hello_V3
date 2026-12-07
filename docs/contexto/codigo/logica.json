@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 94,
+ "total": 95,
  "por_camada": {
   "data": 1,
   "integrations": 3,
-  "lib": 87,
+  "lib": 88,
   "python": 3
  },
  "arquivos": [
@@ -317,7 +317,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 250,
+   "usado_por": 251,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -346,6 +346,7 @@
     "lib",
     "lib/audit",
     "lib/bitrix",
+    "lib/dialer",
     "lib/mfa",
     "lib/notifications",
     "lib/session",
@@ -1039,6 +1040,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/dialer/dialing-gate.ts",
+   "camada": "lib",
+   "exports": [
+    "DialGateResult",
+    "EMERGENCY_NUMBERS",
+    "checkDialingGate",
+    "isEmergencyNumber",
+    "normalizeDialNumber"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/dialer/predictive-pace.ts",
    "camada": "lib",
    "exports": [
@@ -1608,7 +1636,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 204,
+   "usado_por": 205,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -1634,6 +1662,7 @@
     "lib",
     "lib/audit",
     "lib/bitrix",
+    "lib/dialer",
     "lib/validation",
     "pages",
     "pages/admin",

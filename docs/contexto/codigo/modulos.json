@@ -3846,7 +3846,7 @@
    "modulo": "hooks",
    "arquivos": 181,
    "testes": 0,
-   "linhas": 24145,
+   "linhas": 24164,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4870,6 +4870,7 @@
     "lib/bitrix",
     "lib/compliance",
     "lib/conversations",
+    "lib/dialer",
     "lib/export",
     "lib/metrics",
     "lib/validation",
@@ -5162,6 +5163,7 @@
     "lib",
     "lib/audit",
     "lib/bitrix",
+    "lib/dialer",
     "lib/mfa",
     "lib/notifications",
     "lib/session",
@@ -5576,6 +5578,7 @@
     "integrations/supabase",
     "lib/audit",
     "lib/bitrix",
+    "lib/dialer",
     "lib/dnc",
     "lib/validation",
     "pages",
@@ -5604,7 +5607,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 81,
+   "testes": 82,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5834,9 +5837,9 @@
   },
   {
    "modulo": "lib/dialer",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 56,
+   "linhas": 139,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5848,7 +5851,10 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -5856,8 +5862,13 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [],
-   "depende_de_modulos": [],
+   "importado_por_outros_modulos": [
+    "hooks"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase",
+    "lib"
+   ],
    "pacotes_externos": []
   },
   {

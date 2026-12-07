@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 563,
+ "total": 564,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 472
+  "unit": 473
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 465
+   "arquivos": 466
   },
   {
    "padrao": "tests/",
@@ -2048,11 +2048,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 195,
+   "linhas": 229,
    "testa": [
     "src/hooks/useSipCall.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useSkills.coverage.test.tsx",
@@ -2403,11 +2403,11 @@
   {
    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 236,
+   "linhas": 275,
    "testa": [
     "src/hooks/useWavoipCall.ts"
    ],
-   "casos": 14
+   "casos": 15
   },
   {
    "arquivo": "src/hooks/__tests__/useWebAuthn.coverage.test.tsx",
@@ -2702,6 +2702,15 @@
     "src/lib/ringtone-presets.ts"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "src/lib/__tests__/dialing-gate.test.ts",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/lib/dialer/dialing-gate.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/dnc-reconcile.test.ts",
@@ -4859,6 +4868,7 @@
   "src/lib/dialer-favorite-tags.ts": 5,
   "src/lib/dialer-favorites-order.ts": 1,
   "src/lib/dialer-filter-storage.ts": 1,
+  "src/lib/dialer/dialing-gate.ts": 1,
   "src/lib/dialer/predictive-pace.ts": 1,
   "src/lib/dialerLink.ts": 1,
   "src/lib/dnc/reconcile.ts": 1,
