@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import JsSIP from 'jssip';
+import type JsSIP from 'jssip';
 import type { RTCSession } from 'jssip/lib/RTCSession';
 import type { UAConfiguration, CallOptions } from 'jssip/lib/UA';
 import { logger } from '@/lib/logger';
@@ -12,6 +12,14 @@ import { useVoipAutoRemediation } from './useVoipAutoRemediation';
 import { useTrunkUsageReporter } from './useTrunkUsageReporter';
 
 const log = logger.create('SIP');
+
+/**
+ * JsSIP só entra no navegador no registro do ramal. O SipProvider vive no
+ * layout (todas as rotas), então um import estatico empurraria a biblioteca
+ * para o bundle inicial e estouraria o orcamento por rota.
+ */
+let jsSipPromise: Promise<typeof import('jssip')> | null = null;
+const loadJsSip = () => (jsSipPromise ??= import('jssip'));
 
 export type SipStatus = 'disconnected' | 'connecting' | 'registered' | 'calling' | 'ringing' | 'active' | 'error';
 
@@ -168,7 +176,10 @@ export interface SipCallState {
       const wsServer = `wss://${server}:8089/ws`;
       log.info(`Connecting to ${wsServer}`);
 
-      const socket = new JsSIP.WebSocketInterface(wsServer);
+      const jsSipModule = await loadJsSip();
+      const JsSIPLib =
+        (jsSipModule as { default?: typeof JsSIP }).default ?? (jsSipModule as unknown as typeof JsSIP);
+      const socket = new JsSIPLib.WebSocketInterface(wsServer);
       const configuration: UAConfiguration = {
         sockets: [socket], uri: `sip:${username}@${server}`, password,
         display_name: username, register: true, register_expires: 300,
@@ -177,7 +188,7 @@ export interface SipCallState {
 
       if (uaRef.current) { try { uaRef.current.stop(); } catch (e) { log.warn('Error stopping previous UA', e); } }
 
-      const ua = new JsSIP.UA(configuration);
+      const ua = new JsSIPLib.UA(configuration);
       ua.on('connected', () => { log.debug('WebSocket connected'); });
       ua.on('disconnected', () => { log.debug('WebSocket disconnected'); setState(prev => ({ ...prev, status: 'disconnected', isRegistered: false })); });
       ua.on('registered', () => { log.info('Registered successfully'); setState(prev => ({ ...prev, status: 'registered', isRegistered: true, isConfigured: true, error: null })); toast.success('SIP conectado e registrado'); });
