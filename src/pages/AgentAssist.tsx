@@ -3,6 +3,7 @@ import { Sparkles, TrendingUp, ShieldAlert, MessageSquare } from 'lucide-react';
 import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -17,7 +18,7 @@ import { safeFormatDatePtBR } from "@/lib/safe-date";
 export default function AgentAssist() {
   usePageTitle('Agent Assist em Tempo Real');
   const { data: history = [], isLoading } = useAgentAssistHistory({ limit: 200 });
-  const { objections } = useObjectionLibrary();
+  const { objections, recordWin } = useObjectionLibrary();
 
   const stats = useMemo(() => {
     const total = history.length;
@@ -128,6 +129,24 @@ export default function AgentAssist() {
                       {o.success_rate}% sucesso
                     </Badge>
                   )}
+                  <div className="flex gap-1 mt-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-6 text-[10px] px-2"
+                      onClick={() => recordWin({ id: o.id, won: true })}
+                    >
+                      Contornei
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-6 text-[10px] px-2 text-muted-foreground"
+                      onClick={() => recordWin({ id: o.id, won: false })}
+                    >
+                      Nao colou
+                    </Button>
+                  </div>
                  </Card>
                ))}
             </div>
