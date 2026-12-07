@@ -11,6 +11,10 @@ import {
    DropdownMenuSeparator, DropdownMenuTrigger,
  } from '@/components/ui/dropdown-menu';
  import { AddContactsDialog } from './AddContactsDialog';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 import { ptBR } from 'date-fns/locale';
@@ -94,6 +98,9 @@ export function PredictiveDialerPanel() {
   const { preDialCheck } = useDNCCompliance();
   const { campaigns, queue, isDialing, currentCall, endActiveCall, isLoading, fetchQueue, startCampaign, pauseCampaign, completeCall, deleteCampaign, removeFromQueue, setPriority, setActiveCampaign } = usePredictiveDialer(preDialCheck);
   const [selectedCampaignId, setSelectedCampaignId] = useState<string>('');
+  // E278: excluir campanha apaga a fila junto e nao tem desfazer ? por isso passa
+  // por confirmacao em vez de disparar no clique do menu.
+  const [campaignToDelete, setCampaignToDelete] = useState<DialerCampaign | null>(null);
   const [callTimer, setCallTimer] = useState(0);
 
   useEffect(() => {
@@ -215,7 +222,7 @@ export function PredictiveDialerPanel() {
                       <div className="flex justify-end mt-3">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild><Button aria-label="Mais opções da chamada" variant="ghost" size="icon" className="h-8 w-8" onClick={e => e.stopPropagation()}><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
-                          <DropdownMenuContent><DropdownMenuItem className="text-destructive" onClick={(e) => { e.stopPropagation(); deleteCampaign(c.id); }}><Trash2 className="h-4 w-4 mr-2" />Excluir</DropdownMenuItem></DropdownMenuContent>
+                          <DropdownMenuContent><DropdownMenuItem className="text-destructive" onClick={(e) => { e.stopPropagation(); setCampaignToDelete(c); }}><Trash2 className="h-4 w-4 mr-2" />Excluir</DropdownMenuItem></DropdownMenuContent>
                         </DropdownMenu>
                       </div>
                     </CardContent>
@@ -226,6 +233,29 @@ export function PredictiveDialerPanel() {
           </CardContent>
         </Card>
       )}
+
+      <AlertDialog open={campaignToDelete !== null} onOpenChange={(aberto) => { if (!aberto) setCampaignToDelete(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir a campanha "{campaignToDelete?.name ?? ''}"?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A campanha e a fila de contatos dela saem do discador e nao ha como desfazer.
+              {campaignToDelete && campaignToDelete.total_contacts > 0
+                ? ` Sao ${campaignToDelete.total_contacts} contatos, ${campaignToDelete.completed_contacts} ja trabalhados.`
+                : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => { const alvo = campaignToDelete; setCampaignToDelete(null); if (alvo) void deleteCampaign(alvo.id); }}
+            >
+              Excluir campanha
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
