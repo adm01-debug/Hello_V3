@@ -42,7 +42,7 @@ serve(async (req) => {
       });
     }
 
-    const rl = await checkRateLimitDB(getClientIp(req), "whatsapp-rewrite", user.id);
+    const rl = await checkRateLimitDB(getClientIp(req), "whatsapp-rewrite", user.id, { onError: 'deny' });
     if (!rl.allowed) {
       return new Response(JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido" }), {
         status: 429,

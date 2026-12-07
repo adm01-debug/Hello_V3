@@ -54,7 +54,7 @@ export const handler = withRequestLog('analyze-call', async (req: Request) => {
     }
 
     // Rate limiting
-    const rl = await checkRateLimitDB(getClientIp(req), `analyze-call-${version}`, userId);
+    const rl = await checkRateLimitDB(getClientIp(req), `analyze-call-${version}`, userId, { onError: 'deny' });
     if (!rl.allowed) {
       await trackMetric('rate_limit_exceeded', 1, { userId, endpoint: `analyze-call/${version}` });
       return createErrorResponse('Limite de requisições excedido', 'RATE_LIMIT_EXCEEDED', undefined, 429, {

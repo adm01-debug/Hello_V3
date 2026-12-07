@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
 
     // Rate limit
     const ip = getClientIp(req);
-    const rl = await checkRateLimitDB(ip, "generate-meeting-summary", userId);
+    const rl = await checkRateLimitDB(ip, "generate-meeting-summary", userId, { onError: 'deny' });
     if (!rl.allowed) {
       return new Response(
         JSON.stringify({ code: "RATE_LIMITED", error: "Limite de requisições atingido", retryAfter: rl.retryAfter }),
