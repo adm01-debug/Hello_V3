@@ -25,13 +25,15 @@
 -- sessao), entao a conferencia tambem tem de sair por dblink para enxergar o commit.
 -- Montado das mesmas variaveis que a funcao de trigger usa (porta, banco, usuario e
 -- senha da sessao), para nao depender de parametro do psql nem fixar credencial aqui.
--- Conexao por 127.0.0.1: o pg_hba da imagem autentica loopback por `trust`, entao nao
--- precisa de credencial aqui. E a mesma estrategia que a funcao de trigger usa como
--- 2o canal quando o DSN dedicado nao esta disponivel.
+-- A senha vem da GUC `etapa224.senha`, injetada pelo runner (run-rls-tests.sh) a
+-- partir do DATABASE_URL em todos os arquivos: no CI o banco e a imagem
+-- `postgres:N`, cujo pg_hba padrao exige senha em loopback. Na imagem Supabase o
+-- loopback e `trust`, e a senha simplesmente nao e usada — o mesmo DSN serve nos dois.
 SELECT set_config('etapa225.dsn', format(
-         'host=127.0.0.1 port=%s dbname=%s user=%s',
+         'host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
          COALESCE(current_setting('port', true), '5432'),
-         current_database(), current_user), false);
+         current_database(), current_user,
+         COALESCE(current_setting('etapa224.senha', true), '')), false);
 
 BEGIN;
 

@@ -75,6 +75,7 @@ BEGIN
       v_user     uuid := auth.uid();
       v_dsn      text;
       v_dsn_local text;
+      v_senha     text;
       v_conn     text;
       v_sql      text;
     BEGIN
@@ -108,16 +109,21 @@ BEGIN
         IF v_conn IS NULL THEN
           -- Servidor desta sessao: a porta exposta pode ser diferente da interna,
           -- entao vale a porta que esta sessao de fato usa.
-          -- Loopback primeiro: no Supabase (imagem oficial e CI) o pg_hba autentica
-          -- 127.0.0.1 por trust, entao nao ha credencial a carregar aqui.
+          -- A credencial vem da GUC `etapa224.senha`, que o runner de testes
+          -- (scripts/ci/run-rls-tests.sh) injeta do DATABASE_URL para todos os
+          -- arquivos. Sem ela o pg_hba padrao do Postgres (imagem `postgres:N`
+          -- usada no CI) recusa loopback com "password or GSSAPI delegated
+          -- credentials required"; com ela, funciona tanto ali quanto na
+          -- imagem Supabase (trust, a senha simplesmente nao e usada).
+          v_senha := current_setting('etapa224.senha', true);
           FOREACH v_dsn_local IN ARRAY ARRAY[
-            format('host=127.0.0.1 port=%s dbname=%s user=%s',
+            format('host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
               COALESCE(current_setting('port', true), '5432'),
-              current_database(), current_user),
-            format('host=%s port=%s dbname=%s user=%s',
+              current_database(), current_user, COALESCE(v_senha, '')),
+            format('host=%s port=%s dbname=%s user=%s password=%s',
               COALESCE(inet_server_addr()::text, 'localhost'),
               COALESCE(current_setting('port', true), '5432'),
-              current_database(), current_user)
+              current_database(), current_user, COALESCE(v_senha, ''))
           ] LOOP
             BEGIN
               PERFORM dblink_exec(v_dsn_local, v_sql);
