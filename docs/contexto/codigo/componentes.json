@@ -3455,10 +3455,12 @@
     "QueueAudioLibraryProps"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 324,
    "dominio": "components/queues",
    "hooks_locais": [
-    "useQueueAudioPrompts"
+    "useCallMediaInjection",
+    "useQueueAudioPrompts",
+    "useSipContext"
    ],
    "tabelas": [],
    "edges": [],
@@ -5349,7 +5351,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {

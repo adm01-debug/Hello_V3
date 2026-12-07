@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "64d2d1c59c4f3f56875b2a3f91d2db4c6b58cd81",
+  "commit": "d6e334884efa4727b8d15f2e1bb702895d91464f",
   "branch": "main",
-  "data_commit": "2026-12-07T13:38:26-03:00",
+  "data_commit": "2026-12-07T14:14:36-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d6e3348",
+    "data": "2026-12-07",
+    "assunto": "feat(telefonia): toca audios de fila na chamada (musica em espera) (#684)"
+   },
    {
     "sha": "64d2d1c",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "a645fac",
     "data": "2026-12-07",
     "assunto": "chore: resgata teste do useLoginLockout que ficou fora da main (#658)"
-   },
-   {
-    "sha": "c34e1e4",
-    "data": "2026-12-07",
-    "assunto": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)"
    }
   ],
-  "arquivos_mudados_7d": 523,
+  "arquivos_mudados_7d": 529,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 99
+    "mudancas": 100
    },
    {
     "pasta": "src/components/calls",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2064,
-  "arquivos_codigo": 1471,
-  "linhas_codigo": 196858,
+  "arquivos_total": 2069,
+  "arquivos_codigo": 1476,
+  "linhas_codigo": 197454,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
   "modulos": 87,
   "componentes": 465,
-  "hooks": 207,
+  "hooks": 208,
   "edge_functions": 100,
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 558,
+  "testes": 561,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 406,
-   "linhas": 48523
+   "arquivos": 407,
+   "linhas": 48643
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,16 +411,16 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 395,
-   "linhas": 51752
+   "arquivos": 397,
+   "linhas": 51969
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8490
   },
   "src/lib": {
-   "arquivos": 179,
-   "linhas": 21121
+   "arquivos": 181,
+   "linhas": 21380
   },
   "src/main.tsx": {
    "arquivos": 1,

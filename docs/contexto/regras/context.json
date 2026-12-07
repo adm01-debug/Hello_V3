@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "64d2d1c59c4f3f56875b2a3f91d2db4c6b58cd81",
+  "sha": "d6e334884efa4727b8d15f2e1bb702895d91464f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 17:01 UTC",
-  "files_total": 2111,
-  "code_files": 1884,
-  "code_lines": 231019
+  "generated_at": "2026-12-07 17:17 UTC",
+  "files_total": 2116,
+  "code_files": 1889,
+  "code_lines": 231615
  },
  "version": "1.3.2",
- "facts_hash": "160a819222a88905",
+ "facts_hash": "746205cf050c412b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,8 +184,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 742,
-   ".ts": 688,
+   ".tsx": 743,
+   ".ts": 692,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -30496,19 +30496,34 @@
     "tables_transitive": [
      "agent_skills",
      "agents",
+     "call_quality_metrics",
      "call_queue_members",
      "call_queues",
+     "call_sessions",
+     "calling_hours_config",
+     "compliance_settings",
+     "consent_history",
+     "dnc_list",
+     "hold_events",
      "queue_audio_prompts",
      "queue_skill_requirements",
      "skills",
      "user_profiles",
-     "user_roles"
+     "user_roles",
+     "voip_quality_alerts"
     ],
     "invokes_transitive": [
-     "charge"
+     "charge",
+     "sip-config",
+     "turn-credentials"
     ],
-    "rpc_transitive": [],
-    "deps_count": 35
+    "rpc_transitive": [
+     "add_to_dnc",
+     "check_calling_hours",
+     "check_dnc",
+     "record_trunk_usage"
+    ],
+    "deps_count": 47
    },
    {
     "path": "",
@@ -34640,7 +34655,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 406,
+  "components_count": 407,
   "hooks": [
    {
     "name": "useContacts",
@@ -34845,6 +34860,10 @@
    {
     "name": "useCallHistory",
     "file": "src/hooks/useCallHistory.ts"
+   },
+   {
+    "name": "useCallMediaInjection",
+    "file": "src/hooks/useCallMediaInjection.ts"
    },
    {
     "name": "useCallPark",
@@ -35832,8 +35851,8 @@
   },
   {
    "module": "src/components",
-   "files": 406,
-   "lines": 48523,
+   "files": 407,
+   "lines": 48643,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36099,8 +36118,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 395,
-   "lines": 51752,
+   "files": 397,
+   "lines": 51969,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36270,6 +36289,7 @@
     "useCadences.ts: Cadence, CadenceStep, CadenceEnrollment, useCadences, useCadenceEnrollments",
     "useCallAnalytics.ts: DateRange, useCallAnalytics",
     "useCallHistory.ts: CallSession, SessionWithSummary, Transcription, Analysis, CallSummary, DateRangePreset",
+    "useCallMediaInjection.ts: InjectedAudioHandle, InjectAudio, UseCallMediaInjectionResult, useCallMediaInjection",
     "useCallPark.ts: ParkCallInput, useCallPark",
     "useCallPlaylists.ts: CallPlaylist, PlaylistItem, useCallPlaylists, usePlaylistItems",
     "useCallQueues.ts: CallQueueMember, useCallQueues",
@@ -36279,8 +36299,7 @@
     "useCallSession.ts: useCallSession",
     "useCallTimers.ts: useCallTimers",
     "useCallTransfer.ts: useCallTransfer",
-    "useChatbot.ts: ChatbotResponse, useChatbot",
-    "useChurnRisk.ts: ChurnSignal, useChurnRisk"
+    "useChatbot.ts: ChatbotResponse, useChatbot"
    ],
    "docs": [
     "usePageVisibility.ts: usePageVisibility — retorna `true` quando a aba está visível. Fonte: Page Visibility API (document.visibilityState). Uso típico: const isVisible = usePageVisibility(); useEffect(() => { if (!isVisible) return; // subscribe... }, [isVisible]); SSR-safe: assume visível quando `document` não existe.",
@@ -36341,6 +36360,7 @@
     "src/hooks/useCadences.ts",
     "src/hooks/useCallAnalytics.ts",
     "src/hooks/useCallHistory.ts",
+    "src/hooks/useCallMediaInjection.ts",
     "src/hooks/useCallPark.ts",
     "src/hooks/useCallPlaylists.ts",
     "src/hooks/useCallQueues.ts",
@@ -36390,8 +36410,7 @@
     "src/hooks/useGoalViolations.ts",
     "src/hooks/useHealthCheck.ts",
     "src/hooks/useHoldMetrics.ts",
-    "src/hooks/useHoldReminder.ts",
-    "src/hooks/useHoldSoundAlert.ts"
+    "src/hooks/useHoldReminder.ts"
    ]
   },
   {
@@ -36425,8 +36444,8 @@
   },
   {
    "module": "src/lib",
-   "files": 179,
-   "lines": 21121,
+   "files": 181,
+   "lines": 21380,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -36439,6 +36458,7 @@
     "agent-assist-utils.ts: IntentType, MinimalSignal, INTENT_LABELS, INTENT_COLORS, matchesKeywords, buildRecentContext",
     "agentStatus.ts: AGENT_STATUSES, AgentStatus, AGENT_STATUS_PADRAO, normalizarStatus, estaOcupado, estaDisponivel",
     "blf.ts: LAMP_STATES, LampState, LAMP_LABELS, AGENT_STATUS_LABELS, AgentStatusKey, rotuloStatusAgente",
+    "call-audio.ts: CallAudioError, AudioSenderLike, PeerConnectionLike, CallAudioDeps, CallAudioHandle, findAudioSender",
     "call-park.ts: PARK_TIMEOUT_ACTIONS, ParkTimeoutAction, PARK_TIMEOUT_ACTION_LABELS, ACTIONS_REQUIRING_TARGET, PARKED_CALL_STATUSES, ParkedCallStatus",
     "call-queue.ts: QUEUE_STRATEGIES, QueueStrategy, OVERFLOW_ACTIONS, OverflowAction, QUEUE_LIMITS, CallQueueDraft",
     "device-identity.ts: MAX_DEVICE_LABEL_LENGTH, FALLBACK_DEVICE_LABEL, sanitizeDeviceLabel, detectDeviceLabel, getCurrentDeviceLabel, setCurrentDeviceLabel",
@@ -36473,8 +36493,7 @@
     "safe-date.ts: safeFormatDate, safeFormatDatePtBR, safeFormatDistanceToNow, safeToLocaleString, safeToLocaleDateString, safeToLocaleTimeString",
     "safe-number.ts: SafeNumberRejectionReason, SafeNumberRejection, SafeNumberOptions, onSafeNumberRejection, getSafeNumberMetrics, resetSafeNumberMetrics",
     "schema.ts: zodFormErrors",
-    "scorecardTransitions.ts: SCORECARD_STATUSES, ScorecardStatus, ehStatusScorecardValido, ScorecardTransitionCheck, canTransitionScorecard",
-    "security-alerts-export.ts: ExportableAlert, exportAlertsToCsv, exportAlertsToPdf"
+    "scorecardTransitions.ts: SCORECARD_STATUSES, ScorecardStatus, ehStatusScorecardValido, ScorecardTransitionCheck, canTransitionScorecard"
    ],
    "docs": [
     "agent-assist-utils.ts: Utilitários puros para Real-Time Agent Assist. Sem efeitos colaterais — fáceis de testar.",
@@ -36516,6 +36535,7 @@
     "src/lib/agent-assist-utils.ts",
     "src/lib/agentStatus.ts",
     "src/lib/blf.ts",
+    "src/lib/call-audio.ts",
     "src/lib/call-park.ts",
     "src/lib/call-queue.ts",
     "src/lib/device-identity.ts",
@@ -36580,6 +36600,7 @@
     "src/lib/__tests__/bitrix-sync-status.test.ts",
     "src/lib/__tests__/blf.test.ts",
     "src/lib/__tests__/blfLabels.test.ts",
+    "src/lib/__tests__/call-audio.test.ts",
     "src/lib/__tests__/call-park.test.ts",
     "src/lib/__tests__/call-queue.test.ts",
     "src/lib/__tests__/callHistoryCsv.test.ts",
@@ -36589,9 +36610,7 @@
     "src/lib/__tests__/dialer-favorites-and-alert.test.ts",
     "src/lib/__tests__/dialer-filter-storage.test.ts",
     "src/lib/__tests__/dialer-tag-filter.test.ts",
-    "src/lib/__tests__/dialer-tags-and-ringtone.test.ts",
-    "src/lib/__tests__/dnc-reconcile.test.ts",
-    "src/lib/__tests__/edge-cases-stress.test.ts"
+    "src/lib/__tests__/dialer-tags-and-ringtone.test.ts"
    ]
   },
   {
@@ -43636,7 +43655,7 @@
    },
    {
     "file": "src/components/queues/QueueAudioLibrary.tsx",
-    "msg": ";\nimport { AlertTriangle, Music, Play, Trash2, Upload } from "
+    "msg": ";\nimport { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from "
    },
    {
     "file": "src/components/queues/QueueFormDialog.tsx",
@@ -44935,6 +44954,26 @@
     "msg": "Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY. Check your .env file (see .env.example)."
    },
    {
+    "file": "src/lib/call-audio.ts",
+    "msg": "A chamada atual nao tem trilha de audio para substituir"
+   },
+   {
+    "file": "src/lib/call-audio.ts",
+    "msg": "Audio sem URL de acesso"
+   },
+   {
+    "file": "src/lib/call-audio.ts",
+    "msg": "Nao foi possivel baixar o audio (HTTP ${response.status})"
+   },
+   {
+    "file": "src/lib/call-audio.ts",
+    "msg": "Nenhuma chamada ativa para tocar o audio"
+   },
+   {
+    "file": "src/lib/call-audio.ts",
+    "msg": "O navegador nao gerou a trilha de audio"
+   },
+   {
     "file": "src/lib/security-alerts-presets.ts",
     "msg": "Nome do preset é obrigatório"
    },
@@ -45921,6 +45960,10 @@
    {
     "file": "src/lib/blf.ts",
     "text": "* Mascara telefone preservando apenas os 4 últimos dígitos. */"
+   },
+   {
+    "file": "src/lib/call-audio.ts",
+    "text": "* O softphone envia apenas o microfone. Para o cliente ouvir musica em espera"
    },
    {
     "file": "src/lib/call-park.ts",
@@ -57207,6 +57250,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/call-audio.ts",
+    "field": "state",
+    "value": "suspended",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/call-park.ts",
     "field": "status",
     "value": "parked",
@@ -62071,6 +62120,18 @@
     "name": "nao mostra as preferencias que ficaram no cache do usuario anterior"
    },
    {
+    "file": "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
+    "name": "QueueAudioLibrary — audio na chamada"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
+    "name": "sem chamada ativa o botao de tocar na chamada fica desligado"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
+    "name": "com chamada ativa toca o audio assinado na chamada"
+   },
+   {
     "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
     "name": "QueueSkillRequirements"
    },
@@ -63501,6 +63562,34 @@
    {
     "file": "src/hooks/__tests__/useCallHistory.coverage.test.tsx",
     "name": "descarta a pagina que chega depois da troca de filtro (E206)"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+    "name": "useCallMediaInjection"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+    "name": "marca o audio como tocando quando a injecao funciona"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+    "name": "tocar o mesmo audio de novo para a reproducao"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+    "name": "troca de audio encerrando o anterior"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+    "name": "devolve false e a mensagem de erro quando a injecao falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+    "name": "limpa o audio quando a chamada termina"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+    "name": "para o audio ao desmontar"
    },
    {
     "file": "src/hooks/__tests__/useCallPark.test.tsx",
@@ -69689,6 +69778,54 @@
    {
     "file": "src/lib/__tests__/blfLabels.test.ts",
     "name": "rotuloStatusAgente traduz e trata ausente/desconhecido"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "findAudioSender"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "prefere o sender com trilha de audio"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "cai para o primeiro sender quando nao ha trilha de audio"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "devolve null sem senders"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "playAudioIntoCall"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "recusa chamada inexistente"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "recusa URL vazia"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "recusa chamada sem trilha para substituir"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "troca a trilha enviada e devolve o microfone no stop"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "stop e idempotente"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "respeita loop desligado"
+   },
+   {
+    "file": "src/lib/__tests__/call-audio.test.ts",
+    "name": "fecha o contexto quando a decodificacao falha"
    },
    {
     "file": "src/lib/__tests__/call-park.test.ts",
@@ -88233,6 +88370,7 @@
      "suspended": [
       "compara:src/hooks/useCriticalAlertNotifications.ts",
       "compara:src/hooks/useHoldSoundAlert.ts",
+      "compara:src/lib/call-audio.ts",
       "compara:src/lib/incoming-call-alert.ts"
      ],
      "parked": [
@@ -94910,6 +95048,7 @@
     "where": [
      "compara:src/hooks/useCriticalAlertNotifications.ts",
      "compara:src/hooks/useHoldSoundAlert.ts",
+     "compara:src/lib/call-audio.ts",
      "compara:src/lib/incoming-call-alert.ts"
     ]
    },
@@ -101459,13 +101598,13 @@
   },
   "src/components/queues/QueueAudioLibrary.tsx": {
    "path": "src/components/queues/QueueAudioLibrary.tsx",
-   "lines": 278,
+   "lines": 324,
    "exports": [
     "interface QueueAudioLibraryProps",
     "function QueueAudioLibrary"
    ],
    "errors": [
-    ";\nimport { AlertTriangle, Music, Play, Trash2, Upload } from "
+    ";\nimport { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from "
    ],
    "html_constraints": [
     {
@@ -101594,6 +101733,16 @@
      "name": "NO_SKILL",
      "value": "'__none__'"
     }
+   ]
+  },
+  "src/components/queues/__tests__/QueueAudioLibrary.test.tsx": {
+   "path": "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "QueueAudioLibrary — audio na chamada",
+    "sem chamada ativa o botao de tocar na chamada fica desligado",
+    "com chamada ativa toca o audio assinado na chamada"
    ]
   },
   "src/components/queues/__tests__/QueueSkillRequirements.test.tsx": {
@@ -104390,6 +104539,19 @@
    "temporal": [
     "case 'month': return { from: subMonths(now, 1), to: now };",
     "case 'week': return { from: subWeeks(now, 1), to: now };"
+   ]
+  },
+  "src/hooks/useCallMediaInjection.ts": {
+   "path": "src/hooks/useCallMediaInjection.ts",
+   "lines": 103,
+   "exports": [
+    "interface InjectedAudioHandle",
+    "type InjectAudio",
+    "interface UseCallMediaInjectionResult",
+    "function useCallMediaInjection"
+   ],
+   "hooks": [
+    "useCallMediaInjection"
    ]
   },
   "src/hooks/useCallPark.ts": {
@@ -111952,6 +112114,20 @@
     "descarta a pagina que chega depois da troca de filtro (E206)"
    ]
   },
+  "src/hooks/__tests__/useCallMediaInjection.test.ts": {
+   "path": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+   "lines": 114,
+   "is_test": true,
+   "tests": [
+    "useCallMediaInjection",
+    "marca o audio como tocando quando a injecao funciona",
+    "tocar o mesmo audio de novo para a reproducao",
+    "troca de audio encerrando o anterior",
+    "devolve false e a mensagem de erro quando a injecao falha",
+    "limpa o audio quando a chamada termina",
+    "para o audio ao desmontar"
+   ]
+  },
   "src/hooks/__tests__/useCallPark.test.tsx": {
    "path": "src/hooks/__tests__/useCallPark.test.tsx",
    "lines": 174,
@@ -115122,6 +115298,36 @@
    ],
    "doc": "Lógica pura do painel BLF (Busy Lamp Field) — Onda #5 do roadmap 3CX. Deriva o estado de \"lâmpada\" de cada ramal a partir de três fontes voláteis: agentes (`public.agents`), sessões ativas (`public.call_sessions`) e chamadas estacionadas (`public.parked_calls`). Toda a lógica é determinística e livr …"
   },
+  "src/lib/call-audio.ts": {
+   "path": "src/lib/call-audio.ts",
+   "lines": 111,
+   "exports": [
+    "class CallAudioError",
+    "interface AudioSenderLike",
+    "interface PeerConnectionLike",
+    "interface CallAudioDeps",
+    "interface CallAudioHandle",
+    "function findAudioSender",
+    "function playAudioIntoCall"
+   ],
+   "errors": [
+    "A chamada atual nao tem trilha de audio para substituir",
+    "Audio sem URL de acesso",
+    "Nao foi possivel baixar o audio (HTTP ${response.status})",
+    "Nenhuma chamada ativa para tocar o audio",
+    "O navegador nao gerou a trilha de audio"
+   ],
+   "status_values": [
+    {
+     "field": "state",
+     "value": "suspended",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* O softphone envia apenas o microfone. Para o cliente ouvir musica em espera"
+   ]
+  },
   "src/lib/call-park.ts": {
    "path": "src/lib/call-park.ts",
    "lines": 325,
@@ -116899,6 +117105,28 @@
     "available, away e offline também vêm do dicionário de lâmpadas",
     "não sobrou o rótulo antigo divergente",
     "rotuloStatusAgente traduz e trata ausente/desconhecido"
+   ]
+  },
+  "src/lib/__tests__/call-audio.test.ts": {
+   "path": "src/lib/__tests__/call-audio.test.ts",
+   "lines": 148,
+   "is_test": true,
+   "errors": [
+    "codec invalido"
+   ],
+   "tests": [
+    "findAudioSender",
+    "prefere o sender com trilha de audio",
+    "cai para o primeiro sender quando nao ha trilha de audio",
+    "devolve null sem senders",
+    "playAudioIntoCall",
+    "recusa chamada inexistente",
+    "recusa URL vazia",
+    "recusa chamada sem trilha para substituir",
+    "troca a trilha enviada e devolve o microfone no stop",
+    "stop e idempotente",
+    "respeita loop desligado",
+    "fecha o contexto quando a decodificacao falha"
    ]
   },
   "src/lib/__tests__/call-park.test.ts": {
@@ -133283,10 +133511,25 @@
   }
  },
  "git": {
-  "sha": "64d2d1c59c4f3f56875b2a3f91d2db4c6b58cd81",
+  "sha": "d6e334884efa4727b8d15f2e1bb702895d91464f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d6e3348",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(telefonia): toca audios de fila na chamada (musica em espera) (#684)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/queues/QueueAudioLibrary.tsx",
+     "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
+     "src/hooks/__tests__/useCallMediaInjection.test.ts",
+     "src/hooks/useCallMediaInjection.ts",
+     "src/lib/__tests__/call-audio.test.ts",
+     "src/lib/call-audio.ts"
+    ]
+   },
    {
     "sha": "64d2d1c",
     "date": "2026-12-07",
@@ -133658,21 +133901,12 @@
      "src/pages/admin/SecurityAuditDashboard.tsx",
      "supabase/functions/rls-audit/index.ts"
     ]
-   },
-   {
-    "sha": "f0430b0",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(reuniao): copia do resumo usa a serializacao canonica (#649)",
-    "files": [
-     "src/components/calls/MeetingSummaryCard.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    22
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
@@ -133693,6 +133927,30 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "src/components/queues/QueueAudioLibrary.tsx",
+    1
+   ],
+   [
+    "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useCallMediaInjection.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useCallMediaInjection.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/call-audio.test.ts",
+    1
+   ],
+   [
+    "src/lib/call-audio.ts",
+    1
    ],
    [
     "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
@@ -133724,30 +133982,6 @@
    ],
    [
     "src/hooks/useSipCall.ts",
-    1
-   ],
-   [
-    "src/pages/Calls.tsx",
-    1
-   ],
-   [
-    "src/pages/PhoneDialer.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/PhoneDialer.compliance.test.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useTimeOff.ts",
     1
    ]
   ]

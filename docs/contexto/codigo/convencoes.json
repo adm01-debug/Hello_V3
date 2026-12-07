@@ -12,17 +12,17 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (186)",
+   "src/hooks (187)",
    "src/components (12)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (86)",
+   "src/lib (87)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (460)",
+   "co-localizado (__tests__) (463)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(telefonia): toca audios de fila na chamada (musica em espera) (#684)",
    "fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)",
    "feat(escala): botao e dialog para solicitar folga (#682)",
    "feat(onboarding): progresso do setup persiste por usuario (#681)",
-   "feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)",
-   "feat(gamificacao): progresso de metas usa as chamadas e notas reais do agente (#678)"
+   "feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)"
   ]
  },
  "pr_template": null,

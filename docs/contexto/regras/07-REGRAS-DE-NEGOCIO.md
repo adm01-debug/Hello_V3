@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `64d2d1c59c` · branch `main` · 2026-12-07 17:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d6e334884e` · branch `main` · 2026-12-07 17:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1052,7 +1052,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `open` | compara | `src/lib/bitrix/circuit-breaker.ts` |
 | `state` | `parked` | escreve | `src/lib/blf.ts` |
 | `state` | `recording` | compara | `src/components/calls/live-transcription/useLiveTranscription.ts`<br>`src/hooks/useVoiceCommand.ts` |
-| `state` | `suspended` | compara | `src/hooks/useCriticalAlertNotifications.ts`<br>`src/hooks/useHoldSoundAlert.ts`<br>`src/lib/incoming-call-alert.ts` |
+| `state` | `suspended` | compara | `src/hooks/useCriticalAlertNotifications.ts`<br>`src/hooks/useHoldSoundAlert.ts`<br>`src/lib/call-audio.ts`<br>`src/lib/incoming-call-alert.ts` |
 | `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/Permissions.tsx`<br>… +13 |
 | `role` | `agent` | compara, escreve | `src/lib/talkRatio.ts`<br>`src/pages/roles/RoleStatsCards.tsx`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `button` | escreve | `src/lib/a11y-clickable.ts` |
@@ -2527,7 +2527,7 @@ _nenhum item encontrado_
 | Erro ao carregar configurações | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
 | Erro ao inicializar configurações | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
 | Erro ao salvar configurações | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
-| ; import { AlertTriangle, Music, Play, Trash2, Upload } from  | `src/components/queues/QueueAudioLibrary.tsx` |
+| ; import { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from  | `src/components/queues/QueueAudioLibrary.tsx` |
 | ; import { AlertTriangle } from  | `src/components/queues/QueueFormDialog.tsx` |
 | ; import { AlertTriangle, Loader2, Plus, Trash2 } from  | `src/components/queues/QueueSkillRequirements.tsx` |
 | ; import {   Select,   SelectContent,   SelectItem,   SelectTrigger,   SelectValue, } from  | `src/components/ringgroups/RingGroupFormDialog.tsx` |
@@ -2711,7 +2711,7 @@ _nenhum item encontrado_
 | Qualidade da chamada degradando | `src/hooks/useQualityTrendAnalyzer.ts` |
 | Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
 | Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| … +258 linhas — lista completa em `context.json` | |
+| … +263 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2764,7 +2764,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3918 testes em 477 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3940 testes em 480 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2840,6 +2840,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
 | `src/hooks/__tests__/useWebhookSecrets.test.tsx` | 12 | useWebhookSecrets · lista os segredos ordenados por provedor · cadastra provedor normalizado e invalida o cache · distingue rotação de cadastro na mensagem de sucesso … |
+| `src/lib/__tests__/call-audio.test.ts` | 12 | findAudioSender · prefere o sender com trilha de audio · cai para o primeiro sender quando nao ha trilha de audio · devolve null sem senders … |
 | `src/lib/__tests__/edgeError.test.ts` | 12 | etapa 213 — leitor unico de erro das edges · le o envelope padrao { code, message, fields } · le o formato legado { error: string } — o mais comum no repositorio · le o formato { success: false, error: { message } } do wavoip/webauthn … |
 | `src/lib/__tests__/guard-edge-numeric.test.ts` | 12 | guard-edge-numeric — Regra 1 (z.number sem .finite) · detecta z.number() em qualquer disposição de whitespace · aceita z.number().finite() com whitespace variável · ignora z.number() dentro de comentários e strings … |
 | `src/lib/__tests__/meeting-summary-utils.test.ts` | 12 | isValidActionItem · aceita item válido · rejeita prioridade inválida · rejeita sem descrição … |
@@ -2968,6 +2969,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAlertHistory.coverage.test.tsx` | 7 | useAlertHistory · loads with empty stats when there are no alerts · computes severity counts, read rate, types and daily stats · applies search, severity and type filters … |
 | `src/hooks/__tests__/useAuditLog.coverage.test.tsx` | 7 | useAuditLog · logEvent chama rpc com os parâmetros corretos · logEvent registra erro quando rpc retorna error · logEvent captura exceção lançada … |
 | `src/hooks/__tests__/useBestTimeToContact.coverage.test.tsx` | 7 | useBestTimeToContact (coverage) · loads pattern and top patterns when contactId provided · does not query single pattern when no contactId (disabled) · recompute success path … |
+| `src/hooks/__tests__/useCallMediaInjection.test.ts` | 7 | useCallMediaInjection · marca o audio como tocando quando a injecao funciona · tocar o mesmo audio de novo para a reproducao · troca de audio encerrando o anterior … |
 | `src/hooks/__tests__/useCallTransfer.coverage.test.tsx` | 7 | useCallTransfer · blind transfer stays pending until confirmed instead of auto-completing on a timer · attended transfer puts call on hold and does not auto-complete · completeTransfer returns early when call not found … |
 | `src/hooks/__tests__/useDashboardLayout.coverage.test.tsx` | 7 | useDashboardLayout · initializes with default layout when nothing stored · initializes from stored layout · saves a new layout and persists to localStorage … |
 | `src/hooks/__tests__/useDeviceDetection.coverage.test.tsx` | 7 | useDeviceDetection · returns device info helpers · detects new device when existing sessions and new IP · no notification when no existing sessions … |
@@ -3066,9 +3068,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDialerFavorites.rollback.test.tsx` | 5 | useDialerFavorites — rollback das mutações otimistas · restaura a ordem anterior quando a reordenação falha · não registra histórico de reordenação quando a gravação falha · registra histórico uma única vez quando a reordenação é salva … |
 | `src/hooks/__tests__/useExtensionAuditHistory.coverage.test.tsx` | 5 | useExtensionAuditHistory · fica desabilitado quando agentId é null · carrega histórico com sucesso · retorna lista vazia quando data é null … |
 | `src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx` | 5 | useExtensionsOverview · aggregates agents with trunks, devices, profiles and calls · handles empty datasets · throws when agents query errors … |
-| `src/hooks/__tests__/useHoldSoundAlert.coverage.test.tsx` | 5 | useHoldSoundAlert · toggles sound and persists to localStorage · reads persisted disabled state · plays test sounds … |
-| `src/hooks/__tests__/useLearning.coverage.test.tsx` | 5 | useLearning · loads modules and completions · markComplete success shows toast · markComplete error shows toast … |
-| … +177 linhas — lista completa em `context.json` | | |
+| … +180 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3330,6 +3330,7 @@ _nenhum item encontrado_
 | (botao, link) nao pode ativar a linha por borbulhamento. | `src/lib/a11y-clickable.ts` |
 | — apenas duplicatas próximas no tempo (ruído da IA) são colapsadas. | `src/lib/agent-assist-utils.ts` |
 | * Mascara telefone preservando apenas os 4 últimos dígitos. */ | `src/lib/blf.ts` |
+| * O softphone envia apenas o microfone. Para o cliente ouvir musica em espera | `src/lib/call-audio.ts` |
 | * slot_end - slot_start <= 99 → no máximo 100 vagas por órbita. */ | `src/lib/call-park.ts` |
 | `otherActiveOrbits` deve conter apenas órbitas ativas diferentes da editada. | `src/lib/call-park.ts` |
 | * Rótulo do resumo de tempo limite ("3 min", "45 s"). */ | `src/lib/call-park.ts` |

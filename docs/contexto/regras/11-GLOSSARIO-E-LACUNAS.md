@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `64d2d1c59c` · branch `main` · 2026-12-07 17:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d6e334884e` · branch `main` · 2026-12-07 17:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -348,7 +348,7 @@
 | status | valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/wavoip-call/index.ts` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/layout/AppSidebar.tsx`<br>`compara:src/components/ui/sidebar.tsx` |
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
-| status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCriticalAlertNotifications.ts`<br>`compara:src/hooks/useHoldSoundAlert.ts`<br>`compara:src/lib/incoming-call-alert.ts` |
+| status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCriticalAlertNotifications.ts`<br>`compara:src/hooks/useHoldSoundAlert.ts`<br>`compara:src/lib/call-audio.ts`<br>`compara:src/lib/incoming-call-alert.ts` |
 | status | valor `ok` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/admin/database-health/types.ts` |
 | status | valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactInsights.ts` |
 | coluna | coluna `agent_alias` usada no código não existe no schema de `call_sessions` |  |

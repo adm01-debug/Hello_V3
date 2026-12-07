@@ -1750,6 +1750,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/contexts/SipContext.tsx",
+   "src/hooks/useCallMediaInjection.ts",
    "src/hooks/useQueueAudioPrompts.ts",
    "src/lib/queue-audio.ts",
    "src/lib/utils.ts"
@@ -2488,6 +2490,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useCallMediaInjection.ts": [
+   "src/lib/call-audio.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/useCallPark.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/call-park.ts",
@@ -3198,6 +3204,9 @@
   "src/lib/bitrix/sync-log.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/lib/call-audio.ts": [
    "src/lib/logger.ts"
   ],
   "src/lib/dialer-filter-storage.ts": [

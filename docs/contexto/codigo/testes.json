@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 558,
+ "total": 561,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 467
+  "unit": 470
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 460
+   "arquivos": 463
   },
   {
    "padrao": "tests/",
@@ -513,6 +513,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/components/queues/QueueAudioLibrary.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
    "tipo": "unit",
    "linhas": 112,
@@ -922,6 +931,15 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCallMediaInjection.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "src/hooks/useCallMediaInjection.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useCallPark.test.tsx",
@@ -2581,6 +2599,15 @@
     "src/lib/blf.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/call-audio.test.ts",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "src/lib/call-audio.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/lib/__tests__/call-park.test.ts",
@@ -4591,6 +4618,7 @@
   "src/components/navigation/RouteSuspenseFallback.tsx": 1,
   "src/components/network/QualityForecastCard.tsx": 1,
   "src/components/notification-center/useNotificationCenter.ts": 1,
+  "src/components/queues/QueueAudioLibrary.tsx": 1,
   "src/components/queues/QueueSkillRequirements.tsx": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
   "src/components/renewals/RenewalDialog.tsx": 1,
@@ -4641,6 +4669,7 @@
   "src/hooks/useCadences.ts": 2,
   "src/hooks/useCallAnalytics.ts": 1,
   "src/hooks/useCallHistory.ts": 1,
+  "src/hooks/useCallMediaInjection.ts": 1,
   "src/hooks/useCallPark.ts": 1,
   "src/hooks/useCallPlaylists.ts": 1,
   "src/hooks/useCallQueues.ts": 1,
@@ -4802,6 +4831,7 @@
   "src/lib/bitrix/retry.ts": 1,
   "src/lib/bitrix/sync-log.ts": 1,
   "src/lib/blf.ts": 2,
+  "src/lib/call-audio.ts": 1,
   "src/lib/call-park.ts": 1,
   "src/lib/call-queue.ts": 1,
   "src/lib/chunk-reload/index.ts": 1,
