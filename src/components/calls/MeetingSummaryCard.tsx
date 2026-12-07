@@ -22,6 +22,7 @@ import { useMeetingSummary, type ActionItem, type ParticipantSentiment } from '@
 import { SUPPORTED_LANGS, langLabel } from '@/lib/language-detection';
 
 import { safeFormatDatePtBR } from "@/lib/safe-date";
+import { serializeSummaryAsText } from '@/lib/meeting-summary-utils';
 
 interface Props {
   callSessionId: string;
@@ -102,14 +103,9 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
   }
 
   const copyAll = () => {
-    const text = [
-      `RESUMO\n${summary.summary ?? ''}`,
-      summary.key_points.length ? `\nPONTOS-CHAVE\n${summary.key_points.map(k => `• ${k}`).join('\n')}` : '',
-      summary.action_items.length ? `\nAÇÕES\n${summary.action_items.map(a => `• [${a.priority.toUpperCase()}] ${a.description}${a.owner ? ` (${a.owner})` : ''}`).join('\n')}` : '',
-      summary.decisions.length ? `\nDECISÕES\n${summary.decisions.map(d => `• ${d}`).join('\n')}` : '',
-      summary.next_steps.length ? `\nPRÓXIMOS PASSOS\n${summary.next_steps.map(n => `• ${n}`).join('\n')}` : '',
-    ].filter(Boolean).join('\n');
-    navigator.clipboard.writeText(text);
+    // Serializacao canonica (etapa: meeting-summary-utils): a copia local omitia
+    // prazo das acoes (due_suggestion), sentimento por participante e o follow-up.
+    navigator.clipboard.writeText(serializeSummaryAsText(summary));
     toast.success('Resumo copiado');
   };
 
