@@ -14,7 +14,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 - **17** públicas (sem leitura de JWT no código)
 - **81** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
-- **6** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
+- **5** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
 ## Colunas
 
@@ -87,7 +87,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `record-consent` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 104 |
 | `redact-sensitive-audio` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 125 |
 | `request-password-reset` | — | publico | sim | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | — | 132 |
-| `rls-audit` | RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor. | publico | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 90 |
+| `rls-audit` | RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor. | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 102 |
 | `score-call` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 3 / e2e 0 | `OPENROUTER_API_KEY` | 145 |
 | `score-call-attempt` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 118 |
 | `search-calls` | — | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 138 |
@@ -141,7 +141,6 @@ Invocadas fora do repositório (cron, webhook de terceiro) ou disponíveis apena
 - `email-inbound`
 - `fuzz-test-runner`
 - `global-load-test`
-- `rls-audit` — RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor.
 
 ## Funções públicas que usam `service_role`
 
