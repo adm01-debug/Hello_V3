@@ -579,6 +579,8 @@ Quando a etapa descrever algo que o código atual não tem mais (porque alguém 
 
 ---
 
+**A-303 - a varredura de SLA voltou a rodar por cron (etapa 151).** O job `enforce-sla` (jobid 90, */10) mandava `Bearer <enforce_sla_cron_token>` do Vault e recebia 401 a cada 10 minutos desde 2026-12-06: `supabase/functions/enforce-sla/index.ts:18` chamava `tokenCronValido(admin, token)` sem o nome do segredo, e o helper cai no padrao `crm_sync_cron_token` - a comparacao nunca batia, `viaCron` era sempre falso e o caminho de sessao recusava o token opaco. Resultado no banco: 17 respostas 401 `{"error":"Nao autorizado"}` na janela de 3 h de 2026-12-07 (uma a cada 10 min) e nenhuma conformidade de SLA recalculada por esse job. Correcao: a chamada passa a informar `'enforce_sla_cron_token'`, o mesmo nome que a migration `20261205001000_enforce_sla_cron.sql` grava no Vault. Verificado: `deno test --allow-read --allow-net --allow-env supabase/functions/enforce-sla/__tests__/index.test.ts` 13/13 ok (2 testes novos travam o par edge x migration e a porta de sessao), `deno check` rc=0. Publicado com `supabase functions deploy enforce-sla` em 2026-12-07 e conferido em producao: `pg_net` devolveu 200 `{"ok":true,"applied":0,"breaches":0}` no teste de ponta a ponta em producao: mesma chamada `net.http_post` com o bearer do Vault devolveu `401 {"code":"UNAUTHORIZED","error":"Nao autorizado"}` antes do deploy (request 24295) e 200 depois (request 24297, 2026-12-07 22:03 UTC).
+
 ## Decisões que o dono tomou
 
 Várias etapas dependem de uma escolha de negócio. Registre cada resposta aqui, com data — o executor seguinte vai precisar dela.
