@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Music, Users, Timer, ArrowRightLeft, Pencil, Trash2, Megaphone } from 'lucide-react';
+import { Music, Users, Timer, ArrowRightLeft, Pencil, Trash2, Megaphone, Award } from 'lucide-react';
 import {
   OVERFLOW_LABELS,
   STRATEGY_LABELS,
@@ -18,6 +18,8 @@ export interface QueueCardProps {
   onEdit: (queue: CallQueue) => void;
   onDelete: (queue: CallQueue) => void;
   onToggleActive: (queue: CallQueue, isActive: boolean) => void;
+  skillRequirementCount?: number;
+  onManageSkills?: (queue: CallQueue) => void;
 }
 
 export function QueueCard({
@@ -28,6 +30,8 @@ export function QueueCard({
   onEdit,
   onDelete,
   onToggleActive,
+  skillRequirementCount = 0,
+  onManageSkills,
 }: QueueCardProps) {
   return (
     <Card className={queue.is_active ? undefined : 'opacity-70'}>
@@ -83,10 +87,27 @@ export function QueueCard({
             {OVERFLOW_LABELS[queue.overflow_action]}
             {overflowName ? `: ${overflowName}` : ''}
           </Badge>
+          {queue.strategy === 'skillbased' && (
+            <Badge
+              variant={skillRequirementCount > 0 ? 'default' : 'destructive'}
+              className="gap-1"
+            >
+              <Award className="h-3 w-3" aria-hidden="true" />
+              {skillRequirementCount > 0
+                ? `${skillRequirementCount} habilidade(s)`
+                : 'Sem habilidade exigida'}
+            </Badge>
+          )}
         </div>
 
         {canManage && (
           <div className="flex justify-end gap-2">
+            {onManageSkills && (
+              <Button variant="outline" size="sm" onClick={() => onManageSkills(queue)}>
+                <Award className="mr-2 h-4 w-4" aria-hidden="true" />
+                Habilidades
+              </Button>
+            )}
             <Button variant="outline" size="sm" onClick={() => onEdit(queue)}>
               <Pencil className="mr-2 h-4 w-4" aria-hidden="true" />
               Editar

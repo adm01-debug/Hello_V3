@@ -9,12 +9,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Star, Plus, Award } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function Skills() {
   usePageTitle('Habilidades');
-  const { skills, agentSkills, createSkill } = useSkills();
+  const { skills, agentSkills, createSkill, upsertAgentSkill } = useSkills();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: '', category: 'general', description: '' });
   const [creating, setCreating] = useState(false);
@@ -32,6 +33,18 @@ export default function Skills() {
     grouped[s.category] = grouped[s.category] || [];
     grouped[s.category].push(s);
   });
+
+  const handleProficiency = (agentName: string, skillId: string, value: string) => {
+    const proficiency = Number(value);
+    if (!Number.isInteger(proficiency) || proficiency < 1 || proficiency > 5) return;
+    const existing = agentSkills.find(as => as.agent_name === agentName && as.skill_id === skillId);
+    upsertAgentSkill({
+      agent_name: agentName,
+      skill_id: skillId,
+      proficiency,
+      ...(existing?.certified_at ? { certified_at: existing.certified_at } : {}),
+    });
+  };
 
   const agentMap: Record<string, Record<string, number>> = {};
   agentSkills.forEach(as => {
@@ -88,7 +101,24 @@ export default function Skills() {
                       <td className="p-2 font-medium">{agent}</td>
                       {skills.map(s => (
                         <td key={s.id} className="p-2 text-center">
-                          {skillMap[s.id] ? <Badge variant="secondary">{skillMap[s.id]}/5</Badge> : <span className="text-muted-foreground">-</span>}
+                          <Select
+                            value={skillMap[s.id] ? String(skillMap[s.id]) : undefined}
+                            onValueChange={(value) => handleProficiency(agent, s.id, value)}
+                          >
+                            <SelectTrigger
+                              className="mx-auto h-7 w-16 text-xs"
+                              aria-label={`Profici?ncia de ${agent} em ${s.name}`}
+                            >
+                              <SelectValue placeholder="-" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {[1, 2, 3, 4, 5].map(level => (
+                                <SelectItem key={level} value={String(level)}>
+                                  {level}/5
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </td>
                       ))}
                     </tr>
