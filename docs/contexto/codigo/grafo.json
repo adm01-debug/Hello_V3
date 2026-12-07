@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 983,
- "arestas": 3967,
+ "arestas": 3968,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 209
+   "importado_por": 210
   },
   {
    "arquivo": "src/components/ui/badge.tsx",

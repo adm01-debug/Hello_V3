@@ -2561,11 +2561,13 @@
     "AgentGoalsProgress"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 178,
    "dominio": "components/gamification",
    "hooks_locais": [],
    "tabelas": [
-    "agent_goals"
+    "agent_goals",
+    "call_sessions",
+    "call_summaries"
    ],
    "edges": [],
    "usado_por": 1,

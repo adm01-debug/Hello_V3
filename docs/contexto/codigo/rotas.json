@@ -2314,7 +2314,9 @@
     "agent_goals",
     "agent_weekly_stats",
     "agents",
-    "badges"
+    "badges",
+    "call_sessions",
+    "call_summaries"
    ],
    "rpcs": [
     "increment_weekly_stats"
@@ -2322,7 +2324,9 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "arquivos_puxados": 21
   },
   {

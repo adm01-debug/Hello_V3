@@ -1579,7 +1579,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 201,
+   "usado_por": 202,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -1594,6 +1594,7 @@
     "components/dashboard",
     "components/error-boundary",
     "components/executive",
+    "components/gamification",
     "components/layout",
     "components/network",
     "components/queue-alerts",

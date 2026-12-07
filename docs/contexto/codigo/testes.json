@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 552,
+ "total": 553,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 461
+  "unit": 462
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 454
+   "arquivos": 455
   },
   {
    "padrao": "tests/",
@@ -444,6 +444,15 @@
     "src/components/executive/OmnichannelCard.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/components/gamification/AgentGoalsProgress.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
@@ -4529,6 +4538,7 @@
   "src/components/executive/ConversationIntelligenceCard.tsx": 1,
   "src/components/executive/DealPipelineTrendCard.tsx": 1,
   "src/components/executive/OmnichannelCard.tsx": 1,
+  "src/components/gamification/AgentGoalsProgress.tsx": 1,
   "src/components/gamification/WeeklyRanking.tsx": 1,
   "src/components/knowledge/ArticleHistoryCard.tsx": 1,
   "src/components/layout/AppSidebar.tsx": 1,

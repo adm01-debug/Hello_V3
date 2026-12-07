@@ -1295,7 +1295,8 @@
   ],
   "src/components/gamification/AgentGoalsProgress.tsx": [
    "src/components/ui/progress.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/components/gamification/BadgeCard.tsx": [
    "src/components/ui/tooltip.tsx",

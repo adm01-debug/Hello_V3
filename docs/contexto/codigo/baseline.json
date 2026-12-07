@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3eb4d024d044b0cc0dc5445dc6f66c8e84e11f80",
+  "commit": "07837c8999cb5742195c09cc3807bea0a69d035d",
   "branch": "main",
-  "data_commit": "2026-12-07T11:49:11-03:00",
+  "data_commit": "2026-12-07T11:58:18-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "07837c8",
+    "data": "2026-12-07",
+    "assunto": "feat(gamificacao): progresso de metas usa as chamadas e notas reais do agente (#678)"
+   },
    {
     "sha": "3eb4d02",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "2e1994d",
     "data": "2026-12-06",
     "assunto": "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)"
-   },
-   {
-    "sha": "f0430b0",
-    "data": "2026-12-06",
-    "assunto": "fix(reuniao): copia do resumo usa a serializacao canonica (#649)"
    }
   ],
-  "arquivos_mudados_7d": 501,
+  "arquivos_mudados_7d": 503,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 81
+    "mudancas": 77
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -169,15 +169,15 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 37
+    "mudancas": 35
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 34
+    "mudancas": 31
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 32
+    "mudancas": 30
    },
    {
     "pasta": "src/components/executive",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/dialer",
-    "mudancas": 25
+    "mudancas": 23
    },
    {
     "pasta": "src/components/network",
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2056,
-  "arquivos_codigo": 1463,
-  "linhas_codigo": 195977,
+  "arquivos_total": 2057,
+  "arquivos_codigo": 1464,
+  "linhas_codigo": 196155,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 552,
+  "testes": 553,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 405,
-   "linhas": 48335
+   "arquivos": 406,
+   "linhas": 48513
   },
   "src/contexts": {
    "arquivos": 5,

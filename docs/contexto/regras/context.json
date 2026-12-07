@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3eb4d024d044b0cc0dc5445dc6f66c8e84e11f80",
+  "sha": "07837c8999cb5742195c09cc3807bea0a69d035d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 14:50 UTC",
-  "files_total": 2103,
-  "code_files": 1876,
-  "code_lines": 230138
+  "generated_at": "2026-12-07 15:10 UTC",
+  "files_total": 2104,
+  "code_files": 1877,
+  "code_lines": 230316
  },
  "version": "1.3.2",
- "facts_hash": "3b5478db4e22245b",
+ "facts_hash": "e3556226a9e0d4f1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,7 +184,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 736,
+   ".tsx": 737,
    ".ts": 686,
    ".sql": 412,
    ".mjs": 35,
@@ -30806,7 +30806,9 @@
      "agent_goals",
      "agent_weekly_stats",
      "agents",
-     "badges"
+     "badges",
+     "call_sessions",
+     "call_summaries"
     ],
     "invokes_transitive": [
      "charge"
@@ -34635,7 +34637,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 405,
+  "components_count": 406,
   "hooks": [
    {
     "name": "useContacts",
@@ -35819,8 +35821,8 @@
   },
   {
    "module": "src/components",
-   "files": 405,
-   "lines": 48335,
+   "files": 406,
+   "lines": 48513,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35834,6 +35836,7 @@
     "call_quality_metrics",
     "call_recordings",
     "call_sessions",
+    "call_summaries",
     "call_transcriptions",
     "call_translations",
     "calling_hours_config",
@@ -37735,6 +37738,7 @@
     "select": [
      "src/components/dashboard/HoldTrendChart.tsx",
      "src/components/executive/ConversationIntelligenceCard.tsx",
+     "src/components/gamification/AgentGoalsProgress.tsx",
      "src/hooks/useActiveCallsRealtime.ts",
      "src/hooks/useAgentRanking.ts",
      "src/hooks/useAlerts.ts",
@@ -37782,6 +37786,7 @@
    },
    "call_summaries": {
     "select": [
+     "src/components/gamification/AgentGoalsProgress.tsx",
      "src/hooks/useAgentRanking.ts",
      "src/hooks/useCallAnalytics.ts",
      "src/hooks/useCallHistory.ts",
@@ -39429,6 +39434,7 @@
     "status"
    ],
    "call_sessions": [
+    "agent_alias",
     "agent_name",
     "caller_name",
     "caller_phone",
@@ -41597,6 +41603,10 @@
   ],
   "columns_unknown": [
    {
+    "table": "call_sessions",
+    "column": "agent_alias"
+   },
+   {
     "table": "agent_weekly_stats",
     "column": "adherence_percent"
    },
@@ -43517,6 +43527,10 @@
    {
     "file": "src/components/error-boundary/ErrorBoundary.tsx",
     "msg": ">\n        <Card className="
+   },
+   {
+    "file": "src/components/gamification/AgentGoalsProgress.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/layout/CommandPalette.tsx",
@@ -60875,6 +60889,10 @@
     "line": "delay: Math.random() * 0.5,"
    },
    {
+    "file": "src/components/gamification/AgentGoalsProgress.tsx",
+    "line": "// `current_calls: 0` fixo, entao toda meta aparecia sempre em 0%."
+   },
+   {
     "file": "src/components/network/AnomalyDetectionCard.tsx",
     "line": "value: +(baseline + (Math.sin(i * 1.3 + a.bucket_hour) * a.std * 0.4)).toFixed(2),"
    },
@@ -61859,6 +61877,26 @@
    {
     "file": "src/components/executive/__tests__/OmnichannelCard.test.tsx",
     "name": "lista todos os canais com contagem"
+   },
+   {
+    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    "name": "AgentGoalsProgress"
+   },
+   {
+    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    "name": "conta as chamadas do agente no periodo em vez de mostrar zero fixo"
+   },
+   {
+    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    "name": "casa a meta pelo apelido do agente quando a sessao vem por apelido"
+   },
+   {
+    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    "name": "mostra as notas medias quando existe resumo da chamada"
+   },
+   {
+    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    "name": "avisa quando a leitura das metas falha em vez de dizer que nao ha meta"
    },
    {
     "file": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
@@ -94711,6 +94749,11 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `agent_alias` usada no código não existe no schema de `call_sessions`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `adherence_percent` usada no código não existe no schema de `agent_weekly_stats`",
     "where": []
    },
@@ -100149,7 +100192,7 @@
   },
   "src/components/gamification/AgentGoalsProgress.tsx": {
    "path": "src/components/gamification/AgentGoalsProgress.tsx",
-   "lines": 90,
+   "lines": 178,
    "exports": [
     "function AgentGoalsProgress"
    ],
@@ -100157,7 +100200,33 @@
     {
      "table": "agent_goals",
      "op": "select"
+    },
+    {
+     "table": "call_sessions",
+     "op": "select"
+    },
+    {
+     "table": "call_summaries",
+     "op": "select"
     }
+   ],
+   "table_cols": {
+    "call_sessions": [
+     "agent_alias",
+     "agent_name",
+     "id"
+    ],
+    "call_summaries": [
+     "agent_performance_score",
+     "call_session_id",
+     "customer_satisfaction"
+    ]
+   },
+   "errors": [
+    " className="
+   ],
+   "percents": [
+    "// `current_calls: 0` fixo, entao toda meta aparecia sempre em 0%."
    ]
   },
   "src/components/gamification/BadgeCard.tsx": {
@@ -100204,6 +100273,18 @@
      "params": "",
      "body": "try { const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - weekStart.getDay()); weekStart.setHours(0, 0, 0, 0); const { data: stats, error: statsError } = await supabase .from(\"agent_weekly_stats\") .select(\"*, agents(name)\") .gte(\"week_start\", weekStart.toISOString().split(\"T\")[0]) .order(\"points_earned\", { ascending: false }); if (statsError) { // Ranking vazio por falha de consulta parece desempenho (\"ninguém // produziu nada\"), não cegueira (A-009, etapa 201). setError(statsE …"
     }
+   ]
+  },
+  "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx": {
+   "path": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "AgentGoalsProgress",
+    "conta as chamadas do agente no periodo em vez de mostrar zero fixo",
+    "casa a meta pelo apelido do agente quando a sessao vem por apelido",
+    "mostra as notas medias quando existe resumo da chamada",
+    "avisa quando a leitura das metas falha em vez de dizer que nao ha meta"
    ]
   },
   "src/components/gamification/__tests__/WeeklyRanking.test.tsx": {
@@ -132895,10 +132976,21 @@
   }
  },
  "git": {
-  "sha": "3eb4d024d044b0cc0dc5445dc6f66c8e84e11f80",
+  "sha": "07837c8999cb5742195c09cc3807bea0a69d035d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "07837c8",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(gamificacao): progresso de metas usa as chamadas e notas reais do agente (#678)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/gamification/AgentGoalsProgress.tsx",
+     "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx"
+    ]
+   },
    {
     "sha": "3eb4d02",
     "date": "2026-12-07",
@@ -133245,15 +133337,6 @@
     "files": [
      "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
     ]
-   },
-   {
-    "sha": "11e0922",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs(progresso): etapas 018/019/022 ja estao aplicadas em producao (#646)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -133272,6 +133355,14 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "src/components/gamification/AgentGoalsProgress.tsx",
+    1
+   ],
+   [
+    "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    1
    ],
    [
     "src/components/calls/live-transcription/useLiveTranscription.ts",
@@ -133327,14 +133418,6 @@
    ],
    [
     "src/pages/Trackers.tsx",
-    1
-   ],
-   [
-    "src/pages/Scorecards.tsx",
-    1
-   ],
-   [
-    "src/pages/HoldAlertSettings.tsx",
     1
    ]
   ]

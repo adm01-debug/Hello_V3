@@ -5924,7 +5924,7 @@
     "trunk_id->voip_trunks"
    ],
    "criada_em": "20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql",
-   "usada_no_front": 17,
+   "usada_no_front": 18,
    "usada_em_edges": [
     "auto-scorecard",
     "check-goals",
@@ -6052,7 +6052,7 @@
     "call_session_id->call_sessions"
    ],
    "criada_em": "20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql",
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "analyze-sentiment",
     "compute-account-health",

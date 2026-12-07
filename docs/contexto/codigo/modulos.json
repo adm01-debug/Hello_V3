@@ -1515,8 +1515,8 @@
   {
    "modulo": "components/gamification",
    "arquivos": 7,
-   "testes": 1,
-   "linhas": 629,
+   "testes": 2,
+   "linhas": 717,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1533,7 +1533,9 @@
     "agent_goals",
     "agent_weekly_stats",
     "agents",
-    "badges"
+    "badges",
+    "call_sessions",
+    "call_summaries"
    ],
    "rpcs": [
     "increment_weekly_stats"
@@ -1549,12 +1551,16 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
      "agent_goals",
-     "agent_weekly_stats"
+     "agent_weekly_stats",
+     "call_sessions",
+     "call_summaries"
     ],
     "rpcs": []
    },

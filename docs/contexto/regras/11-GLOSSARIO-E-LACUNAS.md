@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3eb4d024d0` · branch `main` · 2026-12-07 14:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07837c8999` · branch `main` · 2026-12-07 15:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -350,6 +350,7 @@
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCriticalAlertNotifications.ts`<br>`compara:src/hooks/useHoldSoundAlert.ts`<br>`compara:src/lib/incoming-call-alert.ts` |
 | status | valor `ok` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/admin/database-health/types.ts` |
 | status | valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactInsights.ts` |
+| coluna | coluna `agent_alias` usada no código não existe no schema de `call_sessions` |  |
 | coluna | coluna `adherence_percent` usada no código não existe no schema de `agent_weekly_stats` |  |
 | coluna | coluna `avg_call_score` usada no código não existe no schema de `agent_weekly_stats` |  |
 | coluna | coluna `agent_id` usada no código não existe no schema de `agent_shifts` |  |

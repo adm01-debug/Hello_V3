@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3eb4d024d0` · branch `main` · 2026-12-07 14:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07837c8999` · branch `main` · 2026-12-07 15:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1874,6 +1874,7 @@ _nenhum item encontrado_
 | `: <>Ideal: agente fala entre 40% e 60%. {data.benchmark.status !== 'optimal' && 'Ajuste para escutar mais o cliente ou conduzir melhor a conversa.'}</>}` | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `// Sem transcrições o talk ratio fica 0%: registro o motivo para o` | `src/components/executive/ConversationIntelligenceCard.tsx` |
 | `delay: Math.random() * 0.5,` | `src/components/gamification/AchievementCelebration.tsx` |
+| `// `current_calls: 0` fixo, entao toda meta aparecia sempre em 0%.` | `src/components/gamification/AgentGoalsProgress.tsx` |
 | `value: +(baseline + (Math.sin(i * 1.3 + a.bucket_hour) * a.std * 0.4)).toFixed(2),` | `src/components/network/AnomalyDetectionCard.tsx` |
 | `: `hsl(var(--primary) / ${0.2 + intensity * 0.8})`,` | `src/components/network/RecommendationInsightsCard.tsx` |
 | `<strong>Fórmula:</strong> 40% SLA + 30% MOS + 20% Alertas + 10% Capacidade.` | `src/components/network/VoipHealthScoreCard.tsx` |
@@ -2500,6 +2501,7 @@ _nenhum item encontrado_
 | >       <Card className= | `src/components/error-boundary/ChunkOutdatedFallback.tsx` |
 | >           <div className= | `src/components/error-boundary/ErrorBoundary.tsx` |
 | >         <Card className= | `src/components/error-boundary/ErrorBoundary.tsx` |
+|  className= | `src/components/gamification/AgentGoalsProgress.tsx` |
 | Não foi possível encerrar a sessão | `src/components/layout/CommandPalette.tsx` |
 | Falha ao carregar ranking de agentes | `src/components/network/AgentQualityRanking.tsx` |
 | Falha ao exportar relatório | `src/components/network/ExecutiveReportExport.tsx` |
@@ -2704,8 +2706,7 @@ _nenhum item encontrado_
 | Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
 | Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
 | Erro ao verificar metas | `src/hooks/useQueueMetrics.ts` |
-| Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
-| … +256 linhas — lista completa em `context.json` | |
+| … +257 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2758,7 +2759,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3878 testes em 471 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3883 testes em 472 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3045,6 +3046,7 @@ _nenhum item encontrado_
 | `src/components/calls/__tests__/AudioOutputSelector.test.tsx` | 5 | AudioOutputSelector · mostra mensagem quando não suportado · renderiza o combobox quando suportado · desabilita quando não há dispositivos disponíveis (usa fallback padrão) … |
 | `src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx` | 5 | MeetingSummaryCard — tradução do resumo (etapa 161) · oferece o seletor de tradução quando há resumo · chama a edge translate-summary e exibe a tradução · mostra erro sem quebrar a tela quando a edge falha … |
 | `src/components/calls/__tests__/NextBestActionPanel.test.tsx` | 5 | NextBestActionPanel · mostra o erro da consulta em vez de um painel vazio · distingue carregando de sem sugestao · lista o sinal e marca como usado … |
+| `src/components/gamification/__tests__/AgentGoalsProgress.test.tsx` | 5 | AgentGoalsProgress · conta as chamadas do agente no periodo em vez de mostrar zero fixo · casa a meta pelo apelido do agente quando a sessao vem por apelido · mostra as notas medias quando existe resumo da chamada … |
 | `src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx` | 5 | RouteSuspenseFallback · renderiza a rota quando o chunk carrega · sinaliza navegação em andamento enquanto o chunk está pendente · chunk que falha não fica em skeleton eterno: mostra erro explícito, com no máximo 1 recarga automática … |
 | `src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx` | 5 | TrendChartToggle · não monta o gráfico antes do primeiro clique · conserva o gráfico montado ao fechar, para o histórico não zerar · não reinicia o gráfico quando o pai reflete o fechamento … |
 | `src/hooks/__tests__/callLifecycle-integration.test.tsx` | 5 | Ciclo de vida da chamada — integracao (E064) · INSERT em call_sessions ao ficar ativa com campos corretos · UPDATE em call_sessions ao encerrar chamada · registra a chamada perdida que nunca ficou ativa (doc 08 §5, Lado B) … |
@@ -3061,8 +3063,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLearning.coverage.test.tsx` | 5 | useLearning · loads modules and completions · markComplete success shows toast · markComplete error shows toast … |
 | `src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx` | 5 | useMultiDeviceRing · loads devices and default settings, runs mutations · updateSettings updates existing record · não cria outra linha de configurações quando a leitura falha … |
 | `src/hooks/__tests__/useProfile.coverage.test.tsx` | 5 | useProfile · loads profile on mount · updates profile successfully · strips id/role from updates and rolls back on error … |
-| `src/hooks/__tests__/useQualityAlerts.coverage.test.tsx` | 5 | useQualityAlerts · does not alert when there are no metrics · does not alert when quality is good · alerts when quality_label is poor … |
-| … +171 linhas — lista completa em `context.json` | | |
+| … +172 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
