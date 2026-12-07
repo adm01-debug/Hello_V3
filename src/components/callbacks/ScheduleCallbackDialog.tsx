@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Phone, 
   User, 
@@ -28,7 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useScheduledCallbacks, CreateCallbackInput } from '@/hooks/useScheduledCallbacks';
+import { useScheduledCallbacks, CreateCallbackInput, ScheduledCallback } from '@/hooks/useScheduledCallbacks';
 import { format, addHours, addDays, setHours, setMinutes } from 'date-fns';
 
 import { safeFormatDate } from "@/lib/safe-date";
@@ -38,28 +38,57 @@ interface ScheduleCallbackDialogProps {
   defaultName?: string;
   contactId?: string;
   onScheduled?: () => void;
+  /** Retorno existente: quando presente o dialogo edita em vez de criar. */
+  callback?: ScheduledCallback;
+  /** Modo controlado; sem estas props o proprio dialogo abre pelo trigger. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
+
+const buildInitialForm = (
+  callback: ScheduledCallback | undefined,
+  defaultName: string,
+  defaultPhone: string
+) => {
+  const parsed = callback ? new Date(callback.scheduled_at) : null;
+  const when = parsed && !Number.isNaN(parsed.getTime()) ? parsed : addHours(new Date(), 1);
+  return {
+    caller_name: callback?.caller_name ?? defaultName,
+    caller_phone: callback?.caller_phone ?? defaultPhone,
+    scheduled_date: format(when, 'yyyy-MM-dd'),
+    scheduled_time: format(when, 'HH:mm'),
+    notes: callback?.notes ?? '',
+    priority: callback?.priority ?? 'normal',
+    assigned_agent: callback?.assigned_agent ?? ''
+  };
+};
 
 export function ScheduleCallbackDialog({
   trigger,
   defaultPhone = '',
   defaultName = '',
   contactId,
-  onScheduled
+  onScheduled,
+  callback,
+  open: controlledOpen,
+  onOpenChange
 }: ScheduleCallbackDialogProps) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = onOpenChange ?? setInternalOpen;
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { createCallback } = useScheduledCallbacks();
+  const { createCallback, updateCallback } = useScheduledCallbacks();
+  const isEdit = Boolean(callback);
 
-  const [formData, setFormData] = useState({
-    caller_name: defaultName,
-    caller_phone: defaultPhone,
-    scheduled_date: safeFormatDate(new Date(), 'yyyy-MM-dd'),
-    scheduled_time: format(addHours(new Date(), 1), 'HH:mm'),
-    notes: '',
-    priority: 'normal',
-    assigned_agent: ''
-  });
+  const [formData, setFormData] = useState(() =>
+    buildInitialForm(callback, defaultName, defaultPhone)
+  );
+
+  useEffect(() => {
+    if (isEdit && open) {
+      setFormData(buildInitialForm(callback, defaultName, defaultPhone));
+    }
+  }, [isEdit, open, callback, defaultName, defaultPhone]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,20 +112,14 @@ export function ScheduleCallbackDialog({
       created_by: 'Agente Demo'
     };
 
-    const result = await createCallback(input);
+    const result = isEdit && callback
+      ? await updateCallback(callback.id, input)
+      : await createCallback(input);
     setIsSubmitting(false);
 
     if (result) {
       setOpen(false);
-      setFormData({
-        caller_name: '',
-        caller_phone: '',
-        scheduled_date: safeFormatDate(new Date(), 'yyyy-MM-dd'),
-        scheduled_time: format(addHours(new Date(), 1), 'HH:mm'),
-        notes: '',
-        priority: 'normal',
-        assigned_agent: ''
-      });
+      if (!isEdit) setFormData(buildInitialForm(undefined, defaultName, defaultPhone));
       onScheduled?.();
     }
   };
@@ -128,6 +151,7 @@ export function ScheduleCallbackDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
+      {controlledOpen === undefined && (
       <DialogTrigger asChild>
         {trigger || (
           <Button className="gap-2">
@@ -136,14 +160,17 @@ export function ScheduleCallbackDialog({
           </Button>
         )}
       </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-primary" />
-            Agendar Callback
+            {isEdit ? 'Editar callback' : 'Agendar Callback'}
           </DialogTitle>
           <DialogDescription>
-            Agende um retorno de ligação para o cliente
+            {isEdit
+              ? 'Altere a data, o horario ou os dados do retorno'
+              : 'Agende um retorno de ligacao para o cliente'}
           </DialogDescription>
         </DialogHeader>
 
@@ -206,7 +233,7 @@ export function ScheduleCallbackDialog({
                 type="date"
                 value={formData.scheduled_date}
                 onChange={(e) => setFormData(prev => ({ ...prev, scheduled_date: e.target.value }))}
-                min={safeFormatDate(new Date(), 'yyyy-MM-dd')}
+                min={isEdit ? undefined : safeFormatDate(new Date(), 'yyyy-MM-dd')}
                 required
               />
             </div>
@@ -283,7 +310,7 @@ export function ScheduleCallbackDialog({
               ) : (
                 <Calendar className="h-4 w-4" />
               )}
-              Agendar
+              {isEdit ? 'Salvar' : 'Agendar'}
             </Button>
           </DialogFooter>
         </form>

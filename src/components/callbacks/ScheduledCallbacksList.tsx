@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Phone, User, Calendar, Check, X, Trash2, Bell, AlertTriangle, MoreHorizontal, Loader2 } from 'lucide-react';
+import { Phone, User, Calendar, Check, X, Trash2, Bell, AlertTriangle, MoreHorizontal, Loader2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -33,13 +33,17 @@ export function ScheduledCallbacksList() {
   const { 
     callbacks, 
     isLoading, 
+    upcomingCount,
     fetchCallbacks,
+    fetchUpcomingCount,
     completeCallback, 
     cancelCallback,
     deleteCallback 
   } = useScheduledCallbacks();
   
   const [activeTab, setActiveTab] = useState('pending');
+  const [editing, setEditing] = useState<ScheduledCallback | null>(null);
+  const [isEditOpen, setIsEditOpen] = useState(false);
   const notifiedCallbacks = useRef<Set<string>>(new Set());
   const { runLocked, isLocked } = useLockedWrite();
   const navigate = useNavigate();
@@ -84,6 +88,11 @@ export function ScheduledCallbacksList() {
     return () => clearInterval(interval);
   }, [callbacks]);
 
+  // O contador do hook cobre so os proximos 60 minutos; recarrega quando a lista muda.
+  useEffect(() => {
+    fetchUpcomingCount();
+  }, [callbacks.length, fetchUpcomingCount]);
+
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
     if (tab === 'all') {
@@ -107,6 +116,11 @@ export function ScheduledCallbacksList() {
 
   const handleDelete = (callback: ScheduledCallback) =>
     runLocked(callback.id, () => deleteCallback(callback.id));
+
+  const handleEdit = (callback: ScheduledCallback) => {
+    setEditing(callback);
+    setIsEditOpen(true);
+  };
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
@@ -168,6 +182,11 @@ export function ScheduledCallbacksList() {
                 {overdueCallbacks.length} atrasados
               </Badge>
             )}
+            {upcomingCount > 0 && (
+              <Badge variant="outline" className="ml-2 border-warning text-warning">
+                {upcomingCount} na proxima hora
+              </Badge>
+            )}
           </CardTitle>
           <ScheduleCallbackDialog />
         </div>
@@ -214,6 +233,7 @@ export function ScheduledCallbacksList() {
                       onComplete={handleComplete}
                       onCancel={handleCancel}
                       onDelete={handleDelete}
+                      onEdit={handleEdit}
                       getPriorityColor={getPriorityColor}
                       getPriorityLabel={getPriorityLabel}
                       getTimeStatus={getTimeStatus}
@@ -225,6 +245,16 @@ export function ScheduledCallbacksList() {
           </TabsContent>
         </Tabs>
       </CardContent>
+
+      {editing && (
+        <ScheduleCallbackDialog
+          key={editing.id}
+          callback={editing}
+          open={isEditOpen}
+          onOpenChange={setIsEditOpen}
+          onScheduled={() => fetchCallbacks(activeTab === 'all' ? undefined : activeTab)}
+        />
+      )}
     </Card>
   );
 }
@@ -236,6 +266,7 @@ interface CallbackCardProps {
   onComplete: (callback: ScheduledCallback) => void;
   onCancel: (callback: ScheduledCallback) => void;
   onDelete: (callback: ScheduledCallback) => void;
+  onEdit: (callback: ScheduledCallback) => void;
   getPriorityColor: (priority: string) => string;
   getPriorityLabel: (priority: string) => string;
   getTimeStatus: (scheduledAt: string) => { status: string; label: string; color: string };
@@ -248,6 +279,7 @@ function CallbackCard({
   onComplete,
   onCancel,
   onDelete,
+  onEdit,
   getPriorityColor,
   getPriorityLabel,
   getTimeStatus
@@ -335,6 +367,10 @@ function CallbackCard({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => onEdit(callback)} className="gap-2">
+                    <Pencil className="h-4 w-4" />
+                    Editar
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => onComplete(callback)} className="gap-2">
                     <Check className="h-4 w-4 text-success" />
                     Marcar como Concluído

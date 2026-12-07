@@ -29,7 +29,9 @@ vi.mock('@/hooks/useScheduledCallbacks', () => ({
   useScheduledCallbacks: () => ({
     callbacks: [mocks.callback],
     isLoading: false,
+    upcomingCount: 0,
     fetchCallbacks: vi.fn(),
+    fetchUpcomingCount: vi.fn(),
     completeCallback: mocks.completeCallback,
     cancelCallback: vi.fn(),
     deleteCallback: vi.fn(),
