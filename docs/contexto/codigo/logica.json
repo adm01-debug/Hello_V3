@@ -353,7 +353,7 @@
     "pages/admin",
     "pages/roles"
    ],
-   "coberto_por_testes": 35,
+   "coberto_por_testes": 36,
    "orfao": false
   },
   {
