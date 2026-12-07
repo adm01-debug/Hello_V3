@@ -146,8 +146,12 @@ serve(async (req) => {
       });
     }
 
+    // O modelo nem sempre devolve todos os campos do tool schema: `source_quote`
+    // ausente virava `undefined.slice()` e a edge morria em 500, perdendo todas as
+    // sugestoes daquela chamada. A coluna e nullable e o card ja trata null.
     const rows = suggestions
-      .filter((s) => s.suggested_value && s.suggested_value.trim().length > 0 && s.confidence >= 0.4)
+      .filter((s) => typeof s?.suggested_value === 'string' && s.suggested_value.trim().length > 0
+        && typeof s.confidence === 'number' && s.confidence >= 0.4)
       .map((s) => ({
         call_session_id: callSessionId,
         contact_id: contactId,
@@ -155,7 +159,7 @@ serve(async (req) => {
         current_value: contactId ? String((currentContact as Record<string, unknown>)[s.field_name] ?? '') : null,
         suggested_value: s.suggested_value.slice(0, 1000),
         confidence: Math.min(1, Math.max(0, s.confidence)),
-        source_quote: s.source_quote.slice(0, 500),
+        source_quote: typeof s.source_quote === 'string' ? s.source_quote.slice(0, 500) : null,
         status: 'pending',
       }));
 
