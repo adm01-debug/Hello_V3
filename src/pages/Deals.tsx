@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Plus, TrendingUp, Sparkles } from "lucide-react";
+import { Plus, TrendingUp, Sparkles, Pencil } from "lucide-react";
 import { useDeals, DEAL_STAGES, type Deal } from "@/hooks/useDeals";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -31,8 +31,9 @@ function healthClass(score: number | null) {
 
 export default function Deals() {
   usePageTitle("Oportunidades");
-  const { deals, loading, totalCount, hasMore, loadingMore, loadMore, createDeal, updateStage, computeHealth } = useDeals();
+  const { deals, loading, totalCount, hasMore, loadingMore, loadMore, createDeal, updateDeal, updateStage, computeHealth } = useDeals();
   const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState<Deal | null>(null);
   const [form, setForm] = useState({ name: "", value: "", stage: "prospecting", probability: "10" });
   const { runLocked, isLocked } = useLockedWrite();
 
@@ -52,15 +53,33 @@ export default function Deals() {
     };
   }, [deals]);
 
-  const handleCreate = () =>
-    runLocked("nova-oportunidade", async () => {
+  const resetForm = () => setForm({ name: "", value: "", stage: "prospecting", probability: "10" });
+
+  const closeDialog = () => {
+    setOpen(false);
+    setEditing(null);
+    resetForm();
+  };
+
+  const handleEdit = (deal: Deal) => {
+    setForm({
+      name: deal.name,
+      value: (deal.value_cents / 100).toString(),
+      stage: deal.stage,
+      probability: String(deal.probability ?? 10),
+    });
+    setEditing(deal);
+  };
+
+  const handleSave = () =>
+    runLocked(editing ? `editar-oportunidade-${editing.id}` : "nova-oportunidade", async () => {
       const value_cents = Math.round(safeParseFloat(form.value, { min: 0, fallback: 0 }) * 100);
       const probability = safeParseFloat(form.probability, { min: 0, max: 100, fallback: 10 });
-      const ok = await createDeal({
-        name: form.name, value_cents, stage: form.stage,
-        probability, status: "open", currency: "BRL",
-      });
-      if (ok) { setOpen(false); setForm({ name: "", value: "", stage: "prospecting", probability: "10" }); }
+      const payload = { name: form.name, value_cents, stage: form.stage, probability };
+      const ok = editing
+        ? await updateDeal(editing.id, payload)
+        : await createDeal({ ...payload, status: "open", currency: "BRL" });
+      if (ok) closeDialog();
     });
 
   return (
@@ -70,12 +89,12 @@ export default function Deals() {
           <h1 className="text-3xl font-bold">Oportunidades</h1>
           <p className="text-muted-foreground">Pipeline com health score por IA</p>
         </div>
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open || Boolean(editing)} onOpenChange={(next) => { if (!next) closeDialog(); else setOpen(true); }}>
           <DialogTrigger asChild>
             <Button><Plus className="h-4 w-4 mr-2" />Nova oportunidade</Button>
           </DialogTrigger>
           <DialogContent>
-            <DialogHeader><DialogTitle>Nova oportunidade</DialogTitle></DialogHeader>
+            <DialogHeader><DialogTitle>{editing ? "Editar oportunidade" : "Nova oportunidade"}</DialogTitle></DialogHeader>
             <div className="space-y-3">
               <div><Label>Nome</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
               <div><Label>Valor (R$)</Label><Input type="number" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} /></div>
@@ -89,7 +108,7 @@ export default function Deals() {
                 </Select>
               </div>
               <div><Label>Probabilidade (%)</Label><Input type="number" min={0} max={100} value={form.probability} onChange={(e) => setForm({ ...form, probability: e.target.value })} /></div>
-              <Button onClick={handleCreate} disabled={isLocked("nova-oportunidade") || !form.name}>Criar</Button>
+              <Button onClick={handleSave} disabled={isLocked(editing ? `editar-oportunidade-${editing.id}` : "nova-oportunidade") || !form.name}>{editing ? "Salvar" : "Criar"}</Button>
             </div>
           </DialogContent>
         </Dialog>
@@ -132,6 +151,9 @@ export default function Deals() {
                           {DEAL_STAGES.map((st) => <SelectItem key={st.id} value={st.id}>{st.label}</SelectItem>)}
                         </SelectContent>
                       </Select>
+                      <Button size="sm" variant="ghost" className="h-7 px-2" onClick={() => handleEdit(d)} title="Editar oportunidade">
+                        <Pencil className="h-3 w-3" />
+                      </Button>
                       <Button size="sm" variant="ghost" className="h-7 px-2" onClick={() => computeHealth(d.id)} title="Recalcular health">
                         <Sparkles className="h-3 w-3" />
                       </Button>

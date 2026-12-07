@@ -442,6 +442,16 @@ presente e indisponível.
 
 Ligado: item **Offline** no menu de status (`HeaderDropdowns.tsx`), prop `onSetOffline` repassada
 pelo `UnifiedSoftphone` (l.296). Desabilitado durante chamada, igual aos demais itens.
+### A-279 — Oportunidade criada sem como editar
+
+`useDeals.updateDeal` (l.109) já tinha o lock otimista (`version` preenchido quando o cliente
+não manda, senão o gatilho `enforce_optimistic_lock` nunca detecta sobrescrita) e estava órfão:
+`Deals.tsx` só criava e trocava estágio. Nome, valor e probabilidade ficavam congelados para
+sempre — e o forecast ponderado usa `probability`, então o cardápio ficava errado.
+
+Ligado: lápis em cada cartão abre o mesmo diálogo em modo edição; `handleSave` decide
+`updateDeal` (com `version`) vs `createDeal`; trava por id (`editar-oportunidade-<id>`) para
+impedir gravação dupla. `closeDialog` limpa o formulário.
 
 **A-275 - turno da escala sem como editar (2026-12-08).** `src/hooks/useShifts.ts:71` ja tinha `updateShift` (update por id, invalidacao de `agent_shifts` e toast) e **nenhuma tela o chamava**: `src/pages/Scheduling.tsx` so criava (`createShift`) e removia (`deleteShift`), entao corrigir o horario ou o agente de um turno exigia remover e criar de novo - o que descartava `template_id`, `status` e `notes` do turno original e trocava o `id`, quebrando qualquer referencia (aderencia, folga). Export orfao encontrado na varredura de hooks sem consumidor em `.tsx`. Entregue: o dialogo da grade passou a servir os dois caminhos (`handleSubmit` decide entre `updateShift` com o `id` do turno e `createShift`), botao de lapis "Editar" em cada cartao preenche o formulario com `agent_name`, `shift_date`, horarios HH:mm derivados do ISO e `break_minutes`, e o titulo/botao viram "Editar Turno"/"Salvar". `updateShift` recebe so os cinco campos editaveis, preservando `template_id`, `status` e `notes`. Suite completa: **3011 testes em 382 arquivos, 0 falhas**; `npx tsc --noEmit` rc=0; `npx eslint` em `Scheduling.tsx` rc=0. **NAO VERIFICADO**: edicao em sessao autenticada real contra producao e o clique no lapis em navegador.
 **A-276 - biblioteca de objecoes sem como registrar resultado (2026-12-08).** `src/hooks/useObjectionLibrary.ts:68` ja tinha `recordWin({ id, won })`, que incrementa `times_used`, `times_won` e recalcula `success_rate`, e **nenhuma tela o chamava**: `src/pages/AgentAssist.tsx` so listava as cinco objecoes mais usadas em modo leitura, entao `times_used` e `success_rate` ficavam congelados no seed e a tela exibia uma taxa de sucesso que nunca refletia a operacao. Export orfao encontrado na varredura de hooks sem consumidor em `.tsx`. Entregue: cada cartao do bloco "Top objecoes" ganhou dois botoes - "Contornei" (`won: true`, soma `times_won`) e "Nao colou" (`won: false`, soma so `times_used` e derruba a taxa) -, ambos ligados ao `recordWin` do hook, que ja invalida a query e reordena o top 5 pelo uso. Testes: `AgentAssist.recordWin` 2/2 (as duas chamadas com o id da objecao e o `won` correto); o hook ja tinha 3 testes em `useObjectionLibrary.coverage` cobrindo os dois caminhos e o no-op. Suite completa: **3010 testes em 382 arquivos, 0 falhas**; `npx tsc --noEmit` rc=0; `npx eslint` em `AgentAssist.tsx` rc=0. **NAO VERIFICADO**: clique em sessao autenticada real contra producao - o update depende de RLS em `objection_library`.
