@@ -4,6 +4,8 @@
  * e um tom curto na saída. Nada vai para o backend.
  */
 
+
+import { getUserMediaWithPreferredMicrophone } from '@/lib/audio/preferredDevices';
 export class AudioTestError extends Error {
   constructor(message: string, readonly cause?: unknown) {
     super(message);
@@ -52,7 +54,7 @@ export async function startMicLevel(onLevel: (level: number) => void): Promise<M
 
   let stream: MediaStream;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream = await getUserMediaWithPreferredMicrophone({ audio: true });
   } catch (error) {
     throw new AudioTestError(describeMicError(error), error);
   }

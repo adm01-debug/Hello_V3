@@ -7,6 +7,8 @@
  * mas serve como linha de base honesta sem custo de inferência.
  */
 
+
+import { getUserMediaWithPreferredMicrophone } from './audio/preferredDevices';
 const VECTOR_DIM = 64;
 const FFT_SIZE = 1024;
 const SAMPLE_DURATION_MS = 4000;
@@ -24,7 +26,7 @@ export interface ExtractedFeatures {
 
 /** Captura ~4s de microfone e devolve o embedding. */
 export async function captureVoiceSample(durationMs = SAMPLE_DURATION_MS): Promise<ExtractedFeatures> {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const stream = await getUserMediaWithPreferredMicrophone({ audio: true });
   try {
     return await analyzeStream(stream, durationMs);
   } finally {

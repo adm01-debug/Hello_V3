@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { logger } from '@/lib/logger';
 import type { TranscriptEntry, TranscriptSegment, SpeakerStats } from './types';
+import { getUserMediaWithPreferredMicrophone } from '@/lib/audio/preferredDevices';
 
 const speakerRoles: Record<string, 'agent' | 'customer'> = {};
 let speakerOrder = 0;
@@ -116,7 +117,7 @@ export function useLiveTranscription({ onTranscript, onNewText }: Options) {
       setError(null);
       resetSpeakerMapping();
       setSpeakerStats({ agent: 0, customer: 0 });
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await getUserMediaWithPreferredMicrophone({
         audio: { sampleRate: 16000, channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       });
       streamRef.current = stream;
