@@ -469,6 +469,7 @@ contra o período anterior de igual duração. "Hoje" continua nas RPCs (tempo r
 15s). Agentes ativos seguem sendo estado atual.
 
 RLS respeitada: admin/supervisor veem o período inteiro, agente vê as próprias sessões.
+<<<<<<< HEAD
 ### A-280 — Alerta sonoro de espera sem como ouvir antes de confiar
 
 `useHoldSoundAlert.testSound` (l.152) existia e nunca era chamado: `HoldAlertSettings` deixava
@@ -477,6 +478,16 @@ navegador do agente (autoplay bloqueado, volume do sistema, fone errado).
 
 Ligado: botões **Ouvir aviso** e **Ouvir crítico** na card de visualização dos alertas, que
 chamam `testSound('warning' | 'critical')` no mesmo hook usado pelo `useActiveCallsRealtime`.
+=======
+### A-281 — Modelo de avaliação criado sem como ver os critérios
+
+`useScorecards` carrega `scorecard_criteria` (l.58) e devolvia `criteria`, mas `Scorecards.tsx` só
+consumia `templates`. O usuário montava o modelo com critérios, pesos e nota máxima e depois
+não tinha onde conferir o que ficou gravado — nem o avaliador sabia o que seria pontuado.
+
+Ligado: painel **Critérios do modelo selecionado** abaixo do seletor, listando label, peso e nota
+máxima na ordem de `display_order`, filtrado por `template_id`.
+>>>>>>> 58360ce8 (feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado)
 
 **Sobram 9 tabelas sem nenhum `.from()` — nenhuma é lacuna de tela:**
 
