@@ -5,6 +5,7 @@ import type JsSIP from 'jssip';
 import type { RTCSession } from 'jssip/lib/RTCSession';
 import type { UAConfiguration, CallOptions } from 'jssip/lib/UA';
 import { logger } from '@/lib/logger';
+import { checkDialingGate } from '@/lib/dialer/dialing-gate';
 import { getIceServers } from '@/lib/webrtc-config';
 import { useVoipQualityMonitor } from './useVoipQualityMonitor';
 import { useQualityTrendAnalyzer } from './useQualityTrendAnalyzer';
@@ -276,6 +277,15 @@ export interface SipCallState {
   }, [usageReporter]);
 
   const startCall = useCallback(async (phoneNumber: string): Promise<boolean> => {
+    // Etapa 297: lista de nao-perturbe e horario legal antes de qualquer convite
+    // SIP. Numero de emergencia passa direto; falha de verificacao bloqueia.
+    const gate = await checkDialingGate(phoneNumber);
+    if (!gate.allowed) {
+      for (const reason of gate.reasons) toast.error(reason);
+      return false;
+    }
+    if (gate.emergency) log.info(`Discagem de emergencia liberada: ${phoneNumber}`);
+
     if (!uaRef.current || !state.isRegistered) {
       const connected = await connect();
       if (!connected) { toast.error('Não foi possível conectar ao servidor SIP'); return false; }

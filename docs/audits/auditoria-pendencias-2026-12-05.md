@@ -252,7 +252,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [alta] Mesmo lint ALTA view_security_definer em 3 outras views (index_usage, migration_status, unused_indexes) (PR-B2b)
 - [alta] Guard contra remoção do último admin (user_roles) (R6)
 - [alta] Trackers de conversa sem detector: nada grava tracker_matches (worker previsto nunca feito) (005)
-- [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016)
+- [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016) - **porta unica de conformidade entregue em A-297** (`src/lib/dialer/dialing-gate.ts`): DNC e horario conferidos antes de discar nos dois canais, emergencia liberada sem consulta.
 - [alta] AgentGoalsProgress: current_calls sempre 0 (barra 0%) (paginas-C2-05)
 - [alta] useTrunkRealtimeMetrics: ocupação de tronco por rateio fictício (H4-02)
 - [alta] Prioridade de tronco contraditória entre manage (asc) e failover (desc) (E2-23)
