@@ -28,6 +28,7 @@ import { AgentSelector, ChannelSelector } from './softphone/HeaderDropdowns';
 import { channelIcons, channelColors } from './softphone/constants';
 import { AtalhosChamadaDialog } from './AtalhosChamadaDialog';
 import { useAtalhosChamada } from '@/hooks/useAtalhosChamada';
+import { getUserMediaWithPreferredMicrophone } from '@/lib/audio/preferredDevices';
 
 interface UnifiedSoftphoneProps {
   onCallStart?: (call: CallSession) => void;
@@ -123,7 +124,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
 
     if (activeChannel === 'webrtc') {
       try {
-        await navigator.mediaDevices.getUserMedia({ audio: true });
+        await getUserMediaWithPreferredMicrophone({ audio: true });
       } catch (error) {
         // Microfone negado/ausente: instrui o agente em vez de deixar a tela em silêncio.
         const motivo = describeMicError(error);

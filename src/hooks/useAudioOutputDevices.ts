@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
-import { logger } from "@/lib/logger";
+import { useCallback, useEffect, useState } from 'react';
+import { logger } from '@/lib/logger';
 
-const STORAGE_KEY = "webrtc:preferred-sink-id";
+const STORAGE_KEY = 'webrtc:preferred-sink-id';
 
 export interface AudioOutputDevice {
   deviceId: string;
@@ -21,19 +21,19 @@ interface UseAudioOutputDevicesResult {
  * O suporte a setSinkId varia por navegador (Chromium-based sim, Safari/Firefox limitado).
  */
 export function useAudioOutputDevices(
-  audioRef: React.RefObject<HTMLAudioElement | null>,
+  audioRef: React.RefObject<HTMLAudioElement | null>
 ): UseAudioOutputDevicesResult {
   const supported =
-    typeof window !== "undefined" &&
-    typeof navigator !== "undefined" &&
+    typeof window !== 'undefined' &&
+    typeof navigator !== 'undefined' &&
     !!navigator.mediaDevices?.enumerateDevices &&
-    typeof (HTMLMediaElement.prototype as unknown as { setSinkId?: unknown })
-      .setSinkId === "function";
+    typeof (HTMLMediaElement.prototype as unknown as { setSinkId?: unknown }).setSinkId ===
+      'function';
 
   const [devices, setDevices] = useState<AudioOutputDevice[]>([]);
   const [selectedSinkId, setSelectedSinkId] = useState<string>(() => {
-    if (typeof window === "undefined") return "default";
-    return window.localStorage.getItem(STORAGE_KEY) ?? "default";
+    if (typeof window === 'undefined') return 'default';
+    return window.localStorage.getItem(STORAGE_KEY) ?? 'default';
   });
 
   const refresh = useCallback(async () => {
@@ -41,38 +41,43 @@ export function useAudioOutputDevices(
     try {
       const all = await navigator.mediaDevices.enumerateDevices();
       const outputs = all
-        .filter((d) => d.kind === "audiooutput")
+        .filter((d) => d.kind === 'audiooutput')
         .map((d, i) => ({
-          deviceId: d.deviceId || "default",
+          deviceId: d.deviceId || 'default',
           label: d.label || `Saída ${i + 1}`,
         }));
       setDevices(outputs);
     } catch (err) {
-      logger.warn("Falha ao enumerar dispositivos de áudio:", err);
+      logger.warn('Falha ao enumerar dispositivos de áudio:', err);
     }
   }, [supported]);
 
   const setSinkId = useCallback(
     async (deviceId: string) => {
       const audio = audioRef.current as
-        | (HTMLAudioElement & { setSinkId?: (id: string) => Promise<void> })
-        | null;
-      if (!supported || !audio || typeof audio.setSinkId !== "function") {
+        (HTMLAudioElement & { setSinkId?: (id: string) => Promise<void> }) | null;
+      const persist = () => {
+        if (typeof window !== 'undefined') {
+          window.localStorage.setItem(STORAGE_KEY, deviceId);
+        }
+      };
+      // Sem elemento de audio montado (ex.: Configuracoes) a escolha ainda vale:
+      // fica salva e o softphone aplica quando a chamada abrir.
+      if (!supported || !audio || typeof audio.setSinkId !== 'function') {
         setSelectedSinkId(deviceId);
+        persist();
         return;
       }
       try {
         await audio.setSinkId(deviceId);
         setSelectedSinkId(deviceId);
-        if (typeof window !== "undefined") {
-          window.localStorage.setItem(STORAGE_KEY, deviceId);
-        }
+        persist();
       } catch (err) {
-        logger.warn("setSinkId falhou:", err);
+        logger.warn('setSinkId falhou:', err);
         throw err;
       }
     },
-    [audioRef, supported],
+    [audioRef, supported]
   );
 
   useEffect(() => {
@@ -81,9 +86,9 @@ export function useAudioOutputDevices(
     const handler = () => {
       void refresh();
     };
-    navigator.mediaDevices.addEventListener("devicechange", handler);
+    navigator.mediaDevices.addEventListener('devicechange', handler);
     return () => {
-      navigator.mediaDevices.removeEventListener("devicechange", handler);
+      navigator.mediaDevices.removeEventListener('devicechange', handler);
     };
   }, [supported, refresh]);
 
@@ -93,9 +98,9 @@ export function useAudioOutputDevices(
     const audio = audioRef.current as HTMLAudioElement & {
       setSinkId?: (id: string) => Promise<void>;
     };
-    if (typeof audio.setSinkId === "function" && selectedSinkId) {
+    if (typeof audio.setSinkId === 'function' && selectedSinkId) {
       audio.setSinkId(selectedSinkId).catch((err) => {
-        logger.warn("Falha ao reaplicar sinkId preferido:", err);
+        logger.warn('Falha ao reaplicar sinkId preferido:', err);
       });
     }
   }, [supported, selectedSinkId, audioRef]);
