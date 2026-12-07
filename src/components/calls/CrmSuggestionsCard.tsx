@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Database, Check, X, Pencil } from 'lucide-react';
+import { Database, Check, X, Pencil, Sparkles, Loader2 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { toast } from 'sonner';
+import { supabase } from '@/integrations/supabase/client';
 import { useCrmFieldSuggestions, type CrmFieldSuggestion } from '@/hooks/useCrmFieldSuggestions';
 
 const FIELD_LABELS: Record<string, string> = {
@@ -24,7 +26,7 @@ interface CrmSuggestionsCardProps {
 }
 
 export function CrmSuggestionsCard({ callSessionId, contactId }: CrmSuggestionsCardProps) {
-  const { pending, accept, reject, isLoading, error } = useCrmFieldSuggestions(callSessionId);
+  const { pending, accept, reject, isLoading, error, triggerExtraction, extracting } = useCrmFieldSuggestions(callSessionId);
   const [editing, setEditing] = useState<Record<string, string>>({});
 
   if (error) {
@@ -41,14 +43,47 @@ export function CrmSuggestionsCard({ callSessionId, contactId }: CrmSuggestionsC
     );
   }
 
+  // A extração automática só roda em chamada de 60s ou mais (ActiveCallBar). Sem gatilho manual,
+  // uma chamada curta ou antiga nunca gerava sugestão - o `triggerExtraction` do hook não tinha leitor.
+  const extractFromTranscript = async () => {
+    const { data, error: transcriptsError } = await supabase
+      .from('call_transcriptions')
+      .select('speaker, text')
+      .eq('call_session_id', callSessionId)
+      .order('created_at', { ascending: true });
+
+    if (transcriptsError) {
+      toast.error('Não foi possível ler a transcrição desta chamada');
+      return;
+    }
+
+    const transcript = (data ?? [])
+      .map((t) => `[${t.speaker}] ${t.text}`)
+      .join('\n');
+
+    if (!transcript) {
+      toast.info('Esta chamada não tem transcrição gravada');
+      return;
+    }
+
+    triggerExtraction({ transcript, contactId: contactId ?? null });
+  };
+
   // Painel em branco sem explicacao parece defeito (A-001): sempre diz o que esta acontecendo.
   if (pending.length === 0) {
     return (
-      <p className="text-xs text-muted-foreground py-1">
-        {isLoading
-          ? 'Buscando sugestões de CRM...'
-          : 'Nenhum campo de CRM identificado nesta chamada.'}
-      </p>
+      <div className="flex items-center justify-between gap-2 py-1">
+        <p className="text-xs text-muted-foreground">
+          {isLoading
+            ? 'Buscando sugestões de CRM...'
+            : extracting
+              ? 'Extraindo campos do CRM a partir da transcrição...'
+              : 'Nenhum campo de CRM identificado nesta chamada.'}
+        </p>
+        <Button size="sm" variant="outline" className="h-6 text-xs gap-1 shrink-0" disabled={extracting} onClick={extractFromTranscript}>
+          {extracting ? <Loader2 className="h-3 w-3 animate-spin" /> : <Sparkles className="h-3 w-3" />} Extrair do transcript
+        </Button>
+      </div>
     );
   }
 
