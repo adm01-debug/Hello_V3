@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `account_id` | `uuid` | não |  |  |  |
-| 3 | `signal_type` | `text` | não |  |  |  |
+| 3 | `signal_type` | `text` | não |  |  | contact_drop\|contract_renewal\|expansion_opportunity\|low_usage\|payment_failure\|support_complaint (medido, 6 linhas) \| negative_sentiment\|competitor_mention\|objection_pattern\|support_escalation (vocabulario documentado na origem). Etapa 140. |
 | 4 | `severity` | `text` | não | `'medium'::text` |  |  |
 | 5 | `score_delta` | `integer` | não | `0` |  |  |
 | 6 | `description` | `text` | não |  |  |  |
@@ -37,7 +37,7 @@
 |---|---|---|---|---|---|
 | churn_risk_signals_account_id_fkey | FOREIGN KEY | `FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | churn_risk_signals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| churn_risk_signals_signal_type_check | CHECK | `CHECK (signal_type = ANY (ARRAY['low_usage'::text, 'payment_failure'::text, 'contract_renewal'::text, 'contact_drop'::text, 'support_complaint'::text, 'expansion_opportunity'::text, 'competitor_mention'::text, 'negative_sentiment'::text, 'objection_pattern'::text]))` |  |  | sim |
+| churn_risk_signals_signal_type_check | CHECK | `CHECK (signal_type = ANY (ARRAY['contact_drop'::text, 'contract_renewal'::text, 'expansion_opportunity'::text, 'low_usage'::text, 'payment_failure'::text, 'support_complaint'::text, 'negative_sentiment'::text, 'competitor_mention'::text, 'objection_pattern'::text, 'support_escalation'::text]))` |  |  | sim |
 
 
 ## Índices

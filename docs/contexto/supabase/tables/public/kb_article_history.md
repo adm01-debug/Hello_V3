@@ -23,7 +23,7 @@
 | 5 | `new_content` | `text` | sim |  |  |  |
 | 6 | `previous_title` | `text` | sim |  |  |  |
 | 7 | `new_title` | `text` | sim |  |  |  |
-| 8 | `change_type` | `text` | não |  |  |  |
+| 8 | `change_type` | `text` | não |  |  | update\|status_change\|publish (comentario da coluna em 20260507221454). Tabela vazia em 2026-12-05. Etapa 140. |
 | 9 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 
 
@@ -32,6 +32,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | kb_article_history_article_id_fkey | FOREIGN KEY | `FOREIGN KEY (article_id) REFERENCES kb_articles(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| kb_article_history_change_type_check | CHECK | `CHECK (change_type = ANY (ARRAY['create'::text, 'update'::text, 'status_change'::text, 'publish'::text]))` |  |  | sim |
 | kb_article_history_changed_by_fkey | FOREIGN KEY | `FOREIGN KEY (changed_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | kb_article_history_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 

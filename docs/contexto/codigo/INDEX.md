@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2b5b9babba8f6405a9d6b6f7e775e23f323c95c` (2026-12-06T22:19:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `737e2eed409c2e49f82350ac684a4b47736b751d` (2026-12-06T22:39:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -384,13 +384,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11259 nós · 29070 arestas · 1010 comunidades · grafo do commit `c2b5b9ba`
+- 11259 nós · 29070 arestas · 1010 comunidades · grafo do commit `737e2eed`
 - comunidades maiores: lucide-react (289), vitest (256), client.ts (251), cn (250), usePageTitle (193), react (171), traceHeaders (169), protectedRoutes.tsx (134), @tanstack/react-query (122), getCorrelationId (111), validator.ts (109), buildCorsHeaders (98)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (180)
+- docs/qa/05-PROGRESSO.md (179)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (16)
 - .github/workflows/ci.yml (15)
@@ -399,9 +399,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/edge-functions/README.md (13)
 - .github/workflows/migrations.yml (12)
 - docs/qa/03-ACHADOS.md (12)
-- src/components/calls/UnifiedSoftphone.tsx (9)
 - deno.lock (8)
 - docs/agentes/mapa-repo.md (8)
+- src/components/calls/UnifiedSoftphone.tsx (8)
 - src/hooks/useContacts.ts (8)
 - supabase/functions/validate-geo/index.ts (8)
 - .env.example (7)
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `737e2ee` docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)
 - 2026-12-06 `c2b5b9b` fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)
 - 2026-12-06 `2e1994d` feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)
 - 2026-12-06 `f0430b0` fix(reuniao): copia do resumo usa a serializacao canonica (#649)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `db880a0` chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)
 - 2026-12-06 `218188d` chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)
 - 2026-12-06 `ffaa9b5` chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)
-- 2026-12-06 `3062eef` chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory (
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

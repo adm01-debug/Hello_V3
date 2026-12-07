@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `call_session_id` | `text` | sim |  |  |  |
-| 3 | `event_type` | `text` | não |  |  |  |
+| 3 | `event_type` | `text` | não |  |  | table_modification = trigger audit_table_change (20260515173641); call_start/... = acoes de controle de chamada (20260509184955); listen_start/listen_stop = useSupervisorPanel:257/276; create/update/delete = voip-trunks-manage. Medido em producao: 95 linhas, table_modification e call_start. Etapa 140. |
 | 4 | `source` | `text` | não |  |  |  |
 | 5 | `details` | `jsonb` | sim |  |  |  |
 | 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
@@ -28,7 +28,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| call_control_audit_logs_event_type_check | CHECK | `CHECK (event_type = ANY (ARRAY['call_start'::text, 'call_end'::text, 'table_modification'::text, 'create'::text, 'update'::text, 'delete'::text, 'listen_start'::text, 'listen_stop'::text]))` |  |  | sim |
+| call_control_audit_logs_event_type_check | CHECK | `CHECK (event_type = ANY (ARRAY['table_modification'::text, 'call_start'::text, 'call_end'::text, 'listen_start'::text, 'listen_stop'::text, 'hold'::text, 'unhold'::text, 'mute'::text, 'unmute'::text, 'transfer'::text, 'create'::text, 'update'::text, 'delete'::text]))` |  |  | sim |
 | call_control_audit_logs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

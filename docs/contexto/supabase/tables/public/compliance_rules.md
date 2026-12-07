@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `rule_name` | `text` | não |  |  |  |
-| 3 | `rule_type` | `text` | não |  |  | Tipo de regra: forbidden_term \| forbidden_topic \| required_disclaimer \| required_phrase \| required_topic. |
+| 3 | `rule_type` | `text` | não |  |  | forbidden_term\|forbidden_topic\|required_disclaimer\|required_phrase\|required_topic. Medido em producao em 2026-12-05 (6 linhas). Etapa 139. |
 | 4 | `pattern` | `text` | não |  |  |  |
 | 5 | `severity` | `text` | não | `'warning'::text` |  |  |
 | 6 | `message` | `text` | não |  |  |  |

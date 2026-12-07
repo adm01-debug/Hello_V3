@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `enabled` | `boolean` | não | `false` |  |  |
-| 3 | `mode` | `text` | não | `'blocklist'::text` |  |  |
+| 3 | `mode` | `text` | não | `'blocklist'::text` |  | allowlist = so os itens listados podem discar; blocklist = os listados nao podem. Era texto livre e validate-geo nunca lia a coluna (A-068). Etapa 139. |
 | 4 | `log_blocked_attempts` | `boolean` | não | `true` |  |  |
 | 5 | `notify_on_block` | `boolean` | não | `false` |  |  |
 | 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
@@ -29,7 +29,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| geo_settings_mode_check | CHECK | `CHECK (mode = ANY (ARRAY['blocklist'::text, 'allowlist'::text]))` |  |  | sim |
+| geo_settings_mode_check | CHECK | `CHECK (mode = ANY (ARRAY['allowlist'::text, 'blocklist'::text]))` |  |  | sim |
 | geo_settings_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

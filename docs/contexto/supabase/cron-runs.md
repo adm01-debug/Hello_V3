@@ -3,40 +3,6 @@
 Últimas 3 por job (7 dias). Definições em `cron.md`.
 
 
-## 11 · generate-coaching-tracks-daily
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-12-06 03:15:00 | succeeded | 0.01 | 1 row |
-| 2026-12-05 03:15:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 03:15:00 | succeeded | 0.08 | 1 row |
-
-
-## 12 · dialer-pacing-tick
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-12-06 20:12:00 | succeeded | 0.03 | 1 row |
-| 2026-12-06 20:11:00 | succeeded | 0.02 | 1 row |
-| 2026-12-06 20:10:00 | succeeded | 0.02 | 1 row |
-
-
-## 14 · cleanup-lock-conflicts-weekly
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-12-06 03:00:00 | succeeded | 0.02 | 1 row |
-
-
-## 33 · cleanup-recordings-daily
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-12-06 03:45:00 | succeeded | 0.02 | 1 row |
-| 2026-12-05 03:45:00 | succeeded | 0.03 | 1 row |
-| 2026-12-04 03:45:00 | succeeded | 0.07 | 1 row |
-
-
 ## 56 · deal-pipeline-snapshot-daily
 
 | início (UTC) | status | duração (s) | mensagem |
@@ -50,27 +16,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 20:10:00 | succeeded | 0.01 | 0 rows |
-| 2026-12-06 20:05:00 | succeeded | 0.03 | 0 rows |
-| 2026-12-06 20:00:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-07 02:20:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-07 02:15:00 | succeeded | 0.03 | 0 rows |
+| 2026-12-07 02:10:00 | succeeded | 0.01 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 20:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-06 19:45:00 | succeeded | 0.07 | 1 row |
-| 2026-12-06 19:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 02:15:00 | succeeded | 0.06 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 01:45:00 | succeeded | 0.01 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 20:05:00 | succeeded | 1.02 | 1 row |
-| 2026-12-06 19:05:00 | succeeded | 1.04 | 1 row |
-| 2026-12-06 18:05:00 | succeeded | 1.12 | 1 row |
+| 2026-12-07 02:05:00 | succeeded | 1.09 | 1 row |
+| 2026-12-07 01:05:00 | succeeded | 1.00 | 1 row |
+| 2026-12-07 00:05:00 | succeeded | 1.17 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
@@ -86,9 +52,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 20:10:00 | succeeded | 0.02 | 1 row |
-| 2026-12-06 20:05:00 | succeeded | 0.04 | 1 row |
-| 2026-12-06 20:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 02:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 02:15:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 02:10:00 | succeeded | 0.02 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
@@ -105,3 +71,50 @@
 |---|---|---|---|
 | 2026-12-06 03:00:00 | succeeded | 0.00 | 1 row |
 | 2026-12-05 03:00:00 | succeeded | 0.02 | 1 row |
+
+
+## 90 · enforce-sla
+
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-07 02:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 02:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.03 | 1 row |
+
+
+## 91 · voip-trunks-healthcheck
+
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-07 02:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 02:15:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 02:10:00 | succeeded | 0.02 | 1 row |
+
+
+## 92 · retencao_logs_diaria
+
+_nenhum_
+
+
+## 93 · cleanup-lock-conflicts-weekly
+
+_nenhum_
+
+
+## 94 · cleanup-recordings-daily
+
+_nenhum_
+
+
+## 95 · dialer-pacing-tick
+
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-07 02:22:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 02:21:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 02:20:00 | succeeded | 0.02 | 1 row |
+
+
+## 96 · generate-coaching-tracks-daily
+
+_nenhum_

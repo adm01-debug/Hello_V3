@@ -18,18 +18,18 @@ BEGIN
     RETURN jsonb_build_object('error', 'campaign_not_found');
   END IF;
 
-  -- Agentes disponíveis
+  -- Agentes disponiveis
   SELECT COUNT(*) INTO v_free_agents
   FROM public.agents
   WHERE status = 'available';
 
-  -- AHT dos últimos 60 min (fallback 180s)
+  -- AHT dos ultimos 60 min (fallback 180s)
   SELECT COALESCE(AVG(duration_seconds), 180) INTO v_aht_seconds
   FROM public.call_sessions
   WHERE status = 'completed'
     AND started_at > now() - interval '1 hour';
 
-  -- Taxa de conexão dos últimos 15 min (0..1)
+  -- Taxa de conexao dos ultimos 15 min (0..1)
   SELECT COALESCE(
     COUNT(*) FILTER (WHERE status = 'completed')::NUMERIC
       / NULLIF(COUNT(*), 0),
@@ -38,16 +38,20 @@ BEGIN
   FROM public.call_sessions
   WHERE started_at > now() - interval '15 minutes';
 
-  -- Taxa de abandono corrente (0..1)
+  -- Taxa de abandono corrente dos ultimos 15 min (0..1), formula unificada
   SELECT COALESCE(
-    COUNT(*) FILTER (WHERE status = 'abandoned')::NUMERIC
-      / NULLIF(COUNT(*), 0),
+    COUNT(*) FILTER (WHERE status IN ('abandoned', 'missed'))::NUMERIC
+      / NULLIF(
+          COUNT(*) FILTER (
+            WHERE status IN ('completed', 'abandoned', 'missed', 'failed', 'cancelled', 'no_answer')
+          ), 0
+        ),
     0
   ) INTO v_abandon_rate
   FROM public.call_sessions
   WHERE started_at > now() - interval '15 minutes';
 
-  -- Cálculo base: pace = agentes livres / taxa de conexão
+  -- Calculo base: pace = agentes livres / taxa de conexao
   -- Se abandono > alvo, reduz. Se abandono muito baixo, sobe.
   IF v_free_agents = 0 THEN
     v_suggested := v_campaign.min_pace;
@@ -64,6 +68,19 @@ BEGIN
   ELSE
     v_suggested := v_campaign.max_concurrent_calls;
     v_reason := 'stable';
+  END IF;
+
+  -- Etapa 114 (A-031): a funcao que de fato roda nao aplicava o limite. O porte
+  -- em src/lib/dialer/predictive-pace.ts faz Math.max(minPace, Math.min(maxPace,
+  -- suggested)); aqui `headroom_available` podia sugerir acima do max_pace e o
+  -- ramo `stable` devolvia max_concurrent_calls cru. O ritmo subia acima do
+  -- maximo configurado e o teste de propriedade do TS, verde, dizia o contrario.
+  v_suggested := GREATEST(
+    v_campaign.min_pace,
+    LEAST(v_campaign.max_pace, v_suggested)
+  );
+  IF v_suggested <> v_campaign.max_concurrent_calls AND v_reason = 'stable' THEN
+    v_reason := 'clamped_to_max_pace';
   END IF;
 
   RETURN jsonb_build_object(

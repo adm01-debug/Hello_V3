@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `name` | `text` | não |  |  |  |
-| 3 | `survey_type` | `text` | não | `'nps'::text` |  |  |
+| 3 | `survey_type` | `text` | não | `'nps'::text` |  | nps\|csat\|ces\|custom. Medido em producao: nps e csat. Etapa 140. |
 | 4 | `description` | `text` | sim |  |  |  |
 | 5 | `questions` | `jsonb` | não | `'[]'::jsonb` |  |  |
 | 6 | `trigger_event` | `text` | sim |  |  |  |

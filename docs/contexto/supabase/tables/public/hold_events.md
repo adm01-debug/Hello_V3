@@ -32,6 +32,7 @@
 | hold_events_call_session_id_fkey | FOREIGN KEY | `FOREIGN KEY (call_session_id) REFERENCES call_sessions(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | hold_events_exige_chamada | CHECK | `CHECK (call_session_id IS NOT NULL)` |  |  | sim |
 | hold_events_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| hold_events_sem_dono_check | CHECK | `CHECK (call_session_id IS NOT NULL) NOT VALID` |  |  | não |
 
 
 ## Índices
@@ -40,6 +41,7 @@
 |---|---|---|---|---|---|---|
 | hold_events_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX hold_events_pkey ON public.hold_events USING btree (id)` |
 | idx_hold_events_call_session_id | btree | call_session_id | não | sim |  | `CREATE INDEX idx_hold_events_call_session_id ON public.hold_events USING btree (call_session_id)` |
+| idx_hold_events_em_espera | btree | started_at | não | sim | `(ended_at IS NULL)` | `CREATE INDEX idx_hold_events_em_espera ON public.hold_events USING btree (started_at) WHERE (ended_at IS NULL)` |
 | idx_hold_events_session | btree | call_session_id, started_at | não | sim |  | `CREATE INDEX idx_hold_events_session ON public.hold_events USING btree (call_session_id, started_at DESC)` |
 | idx_hold_events_started_at | btree | started_at | não | sim |  | `CREATE INDEX idx_hold_events_started_at ON public.hold_events USING btree (started_at DESC)` |
 

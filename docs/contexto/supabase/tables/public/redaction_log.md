@@ -20,7 +20,7 @@
 | 2 | `call_session_id` | `uuid` | sim |  |  |  |
 | 3 | `recording_path` | `text` | sim |  |  |  |
 | 4 | `redacted_path` | `text` | sim |  |  |  |
-| 5 | `pattern_type` | `text` | não |  |  |  |
+| 5 | `pattern_type` | `text` | não |  |  | Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140). |
 | 6 | `match_count` | `integer` | não | `0` |  |  |
 | 7 | `segments` | `jsonb` | não | `'[]'::jsonb` |  |  |
 | 8 | `status` | `text` | não | `'completed'::text` |  |  |

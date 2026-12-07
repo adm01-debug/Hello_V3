@@ -21,7 +21,7 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `contact_id` | `uuid` | não |  |  |  |
 | 3 | `call_session_id` | `uuid` | sim |  |  |  |
-| 4 | `interaction_type` | `text` | não | `'call'::text` |  |  |
+| 4 | `interaction_type` | `text` | não | `'call'::text` |  | call\|chat\|email\|note (vocabulario do comentario da coluna em 20251223013407). Tabela vazia em 2026-12-05: nao houve dado para validar. Etapa 140. |
 | 5 | `direction` | `text` | sim |  |  |  |
 | 6 | `summary` | `text` | sim |  |  |  |
 | 7 | `transcript` | `text` | sim |  |  |  |
@@ -39,7 +39,7 @@
 |---|---|---|---|---|---|
 | contact_interactions_call_session_id_fkey | FOREIGN KEY | `FOREIGN KEY (call_session_id) REFERENCES call_sessions(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | contact_interactions_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| contact_interactions_interaction_type_check | CHECK | `CHECK (interaction_type = ANY (ARRAY['call'::text, 'email'::text, 'meeting'::text, 'whatsapp'::text, 'note'::text, 'task'::text, 'survey'::text, 'visit'::text]))` |  |  | sim |
+| contact_interactions_interaction_type_check | CHECK | `CHECK (interaction_type = ANY (ARRAY['call'::text, 'chat'::text, 'email'::text, 'note'::text]))` |  |  | sim |
 | contact_interactions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

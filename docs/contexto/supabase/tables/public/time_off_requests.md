@@ -21,7 +21,7 @@
 | 3 | `requested_by` | `uuid` | sim |  |  |  |
 | 4 | `start_date` | `date` | não |  |  |  |
 | 5 | `end_date` | `date` | não |  |  |  |
-| 6 | `request_type` | `text` | não | `'vacation'::text` |  |  |
+| 6 | `request_type` | `text` | não | `'vacation'::text` |  | Tabela vazia em 2026-12-05; default vacation. Sem vocabulario completo no codigo: CHECK adiado de proposito (etapa 140). |
 | 7 | `reason` | `text` | sim |  |  |  |
 | 8 | `status` | `text` | não | `'pending'::text` |  |  |
 | 9 | `reviewed_by` | `uuid` | sim |  |  |  |

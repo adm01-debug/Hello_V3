@@ -19,10 +19,10 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `goal_id` | `uuid` | não |  |  |  |
 | 3 | `goal_name` | `text` | não |  |  |  |
-| 4 | `metric_type` | `text` | não |  |  |  |
+| 4 | `metric_type` | `text` | não |  |  | Mesmo dominio de dashboard_goals.metric_type. Etapa 140. |
 | 5 | `target_value` | `numeric` | não |  |  |  |
 | 6 | `actual_value` | `numeric` | não |  |  |  |
-| 7 | `threshold_type` | `text` | não | `'warning'::text` |  |  |
+| 7 | `threshold_type` | `text` | não | `'warning'::text` |  | warning = estourou o limiar de alerta; critical = limiar critico. Etapa 140. |
 | 8 | `deviation_percentage` | `numeric` | sim |  |  |  |
 | 9 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 

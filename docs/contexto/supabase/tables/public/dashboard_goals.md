@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `name` | `text` | não |  |  |  |
-| 3 | `metric_type` | `text` | não |  |  |  |
+| 3 | `metric_type` | `text` | não |  |  | service_level\|abandonment_rate\|avg_wait_time\|avg_handle_time (seed de 20251224142716). Etapa 140. |
 | 4 | `target_value` | `numeric` | não |  |  |  |
 | 5 | `warning_threshold` | `numeric` | não |  |  |  |
 | 6 | `critical_threshold` | `numeric` | não |  |  |  |

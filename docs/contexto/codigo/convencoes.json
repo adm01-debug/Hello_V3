@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)",
    "fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)",
    "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)",
    "fix(reuniao): copia do resumo usa a serializacao canonica (#649)",
-   "fix(scorecards): liga o hook a regra canonica de transicao (#648)",
-   "docs: marca pendencias de infra das etapas 013/044/112 como resolvidas em producao (#647)"
+   "fix(scorecards): liga o hook a regra canonica de transicao (#648)"
   ]
  },
  "pr_template": null,

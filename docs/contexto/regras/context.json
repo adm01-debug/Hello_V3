@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c2b5b9babba8f6405a9d6b6f7e775e23f323c95c",
+  "sha": "737e2eed409c2e49f82350ac684a4b47736b751d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 01:30 UTC",
+  "generated_at": "2026-12-07 02:32 UTC",
   "files_total": 2058,
   "code_files": 1832,
   "code_lines": 222726
@@ -130387,10 +130387,19 @@
   }
  },
  "git": {
-  "sha": "c2b5b9babba8f6405a9d6b6f7e775e23f323c95c",
+  "sha": "737e2eed409c2e49f82350ac684a4b47736b751d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "737e2ee",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)",
+    "files": [
+     "docs/qa/08-FIO-ENTRADA-TELEFONIA.md"
+    ]
+   },
    {
     "sha": "c2b5b9b",
     "date": "2026-12-06",
@@ -130828,17 +130837,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "541004c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(scorecards): status de origem lido do banco antes da transicao (etapa 125) (#598)",
-    "files": [
-     "src/hooks/__tests__/useScorecards.transicao.test.tsx",
-     "src/hooks/useScorecards.ts",
-     "tsconfig.tsbuildinfo"
-    ]
    }
   ],
   "hot_files": [
@@ -130871,15 +130869,11 @@
     3
    ],
    [
+    "docs/qa/08-FIO-ENTRADA-TELEFONIA.md",
+    2
+   ],
+   [
     "src/pages/admin/SecurityAuditDashboard.tsx",
-    2
-   ],
-   [
-    "src/hooks/__tests__/useScorecards.transicao.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/useScorecards.ts",
     2
    ],
    [
@@ -130920,6 +130914,10 @@
    ],
    [
     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     2
    ]
   ]

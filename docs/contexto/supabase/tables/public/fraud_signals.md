@@ -19,7 +19,7 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `call_session_id` | `uuid` | não |  |  |  |
 | 3 | `agent_name` | `text` | sim |  |  |  |
-| 4 | `signal_type` | `text` | não |  |  |  |
+| 4 | `signal_type` | `text` | não |  |  | Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140). |
 | 5 | `risk_score` | `integer` | não | `0` |  |  |
 | 6 | `severity` | `text` | não | `'low'::text` |  |  |
 | 7 | `evidence` | `jsonb` | não | `'{}'::jsonb` |  |  |

@@ -1,0 +1,12 @@
+# Edge Function `webauthn-authenticate`
+
+| campo | valor |
+|---|---|
+| nome | webauthn-authenticate |
+| status | ACTIVE |
+| versão | 19 |
+| verify_jwt | não |
+| entrypoint | file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/webauthn-authenticate/index.ts |
+| import_map |  |
+| URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/webauthn-authenticate |
+| fonte no repo | `supabase/functions/webauthn-authenticate/` |

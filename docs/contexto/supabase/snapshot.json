@@ -4,13 +4,1221 @@
     "backups_config": null,
     "branches": null,
     "custom_hostname": null,
-    "edge_functions": [],
+    "edge_functions": [
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/analyze-call/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "analyze-call",
+        "slug": "analyze-call",
+        "status": "ACTIVE",
+        "updated_at": 1795506881074,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/analyze-contact-profile/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "analyze-contact-profile",
+        "slug": "analyze-contact-profile",
+        "status": "ACTIVE",
+        "updated_at": 1795332942583,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/analyze-live-utterance/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "analyze-live-utterance",
+        "slug": "analyze-live-utterance",
+        "status": "ACTIVE",
+        "updated_at": 1795332946370,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/analyze-sentiment/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "analyze-sentiment",
+        "slug": "analyze-sentiment",
+        "status": "ACTIVE",
+        "updated_at": 1795506885118,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/analyze-talk-ratio/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "analyze-talk-ratio",
+        "slug": "analyze-talk-ratio",
+        "status": "ACTIVE",
+        "updated_at": 1795332952967,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/approve-password-reset/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "approve-password-reset",
+        "slug": "approve-password-reset",
+        "status": "ACTIVE",
+        "updated_at": 1795332955869,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/auto-scorecard/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "auto-scorecard",
+        "slug": "auto-scorecard",
+        "status": "ACTIVE",
+        "updated_at": 1795506889901,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/bitrix-api/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "bitrix-api",
+        "slug": "bitrix-api",
+        "status": "ACTIVE",
+        "updated_at": 1795506894720,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/chat-widget-session/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "chat-widget-session",
+        "slug": "chat-widget-session",
+        "status": "ACTIVE",
+        "updated_at": 1795332958940,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/chatbot-respond/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "chatbot-respond",
+        "slug": "chatbot-respond",
+        "status": "ACTIVE",
+        "updated_at": 1795506900497,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/check-alerts/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "check-alerts",
+        "slug": "check-alerts",
+        "status": "ACTIVE",
+        "updated_at": 1795332965904,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1795319321279,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/check-calling-hours/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "check-calling-hours",
+        "slug": "check-calling-hours",
+        "status": "ACTIVE",
+        "updated_at": 1795319321862,
+        "verify_jwt": true,
+        "version": 8
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/check-contact-alerts/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "check-contact-alerts",
+        "slug": "check-contact-alerts",
+        "status": "ACTIVE",
+        "updated_at": 1795332969617,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1795319319650,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/check-dnc/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "check-dnc",
+        "slug": "check-dnc",
+        "status": "ACTIVE",
+        "updated_at": 1795319321862,
+        "verify_jwt": true,
+        "version": 8
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/check-goals/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "check-goals",
+        "slug": "check-goals",
+        "status": "ACTIVE",
+        "updated_at": 1795332973546,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/check-hold-alerts/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "check-hold-alerts",
+        "slug": "check-hold-alerts",
+        "status": "ACTIVE",
+        "updated_at": 1795332977709,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/check-queue-metrics/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "check-queue-metrics",
+        "slug": "check-queue-metrics",
+        "status": "ACTIVE",
+        "updated_at": 1796499718784,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/cleanup-lock-conflicts/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "cleanup-lock-conflicts",
+        "slug": "cleanup-lock-conflicts",
+        "status": "ACTIVE",
+        "updated_at": 1796506882554,
+        "verify_jwt": false,
+        "version": 68
+      },
+      {
+        "created_at": 1795363063644,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/cleanup-recordings/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "cleanup-recordings",
+        "slug": "cleanup-recordings",
+        "status": "ACTIVE",
+        "updated_at": 1796506890286,
+        "verify_jwt": false,
+        "version": 50
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/compute-account-health/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "compute-account-health",
+        "slug": "compute-account-health",
+        "status": "ACTIVE",
+        "updated_at": 1795332987440,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_fd0df46d-b3bd-44b7-87f4-57eb14144152_4/source/supabase/functions/compute-adherence/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "compute-adherence",
+        "slug": "compute-adherence",
+        "status": "ACTIVE",
+        "updated_at": 1785932577061,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/compute-best-time/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "compute-best-time",
+        "slug": "compute-best-time",
+        "status": "ACTIVE",
+        "updated_at": 1795332990167,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/compute-deal-health/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "compute-deal-health",
+        "slug": "compute-deal-health",
+        "status": "ACTIVE",
+        "updated_at": 1795317744771,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/data-lake-flush/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "data-lake-flush",
+        "slug": "data-lake-flush",
+        "status": "ACTIVE",
+        "updated_at": 1796506901006,
+        "verify_jwt": false,
+        "version": 66
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/database-backup/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "database-backup",
+        "slug": "database-backup",
+        "status": "ACTIVE",
+        "updated_at": 1795332992885,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/database-cleanup/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "database-cleanup",
+        "slug": "database-cleanup",
+        "status": "ACTIVE",
+        "updated_at": 1795332995567,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/detect-churn-risk/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "detect-churn-risk",
+        "slug": "detect-churn-risk",
+        "status": "ACTIVE",
+        "updated_at": 1795332998375,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/detect-key-moments/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "detect-key-moments",
+        "slug": "detect-key-moments",
+        "status": "ACTIVE",
+        "updated_at": 1795506903614,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/dialer-pacing-tick/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "dialer-pacing-tick",
+        "slug": "dialer-pacing-tick",
+        "status": "ACTIVE",
+        "updated_at": 1796506875814,
+        "verify_jwt": false,
+        "version": 64
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/elevenlabs-conversation-token/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "elevenlabs-conversation-token",
+        "slug": "elevenlabs-conversation-token",
+        "status": "ACTIVE",
+        "updated_at": 1795506908688,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/email-inbound/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "email-inbound",
+        "slug": "email-inbound",
+        "status": "ACTIVE",
+        "updated_at": 1795333007898,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/embed-kb-article/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "embed-kb-article",
+        "slug": "embed-kb-article",
+        "status": "ACTIVE",
+        "updated_at": 1795506913684,
+        "verify_jwt": false,
+        "version": 22
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/enforce-sla/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "enforce-sla",
+        "slug": "enforce-sla",
+        "status": "ACTIVE",
+        "updated_at": 1795333014892,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/enroll-voice/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "enroll-voice",
+        "slug": "enroll-voice",
+        "status": "ACTIVE",
+        "updated_at": 1795333018729,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/export-data-lake/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "export-data-lake",
+        "slug": "export-data-lake",
+        "status": "ACTIVE",
+        "updated_at": 1795333022505,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/extract-crm-fields/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "extract-crm-fields",
+        "slug": "extract-crm-fields",
+        "status": "ACTIVE",
+        "updated_at": 1795506917608,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_6792b51c-824b-43a9-931f-f9bd6b8328fa_5/source/supabase/functions/forecast-call-volume/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "forecast-call-volume",
+        "slug": "forecast-call-volume",
+        "status": "ACTIVE",
+        "updated_at": 1785932577061,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/forecast-deals/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "forecast-deals",
+        "slug": "forecast-deals",
+        "status": "ACTIVE",
+        "updated_at": 1795317744771,
+        "verify_jwt": false,
+        "version": 22
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/fuzz-test-runner/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "fuzz-test-runner",
+        "slug": "fuzz-test-runner",
+        "status": "ACTIVE",
+        "updated_at": 1795333030175,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/generate-coaching/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "generate-coaching",
+        "slug": "generate-coaching",
+        "status": "ACTIVE",
+        "updated_at": 1795506924373,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/generate-coaching-plan/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "generate-coaching-plan",
+        "slug": "generate-coaching-plan",
+        "status": "ACTIVE",
+        "updated_at": 1795506930203,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/generate-coaching-track/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "generate-coaching-track",
+        "slug": "generate-coaching-track",
+        "status": "ACTIVE",
+        "updated_at": 1796506869121,
+        "verify_jwt": false,
+        "version": 23
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/generate-meeting-summary/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "generate-meeting-summary",
+        "slug": "generate-meeting-summary",
+        "status": "ACTIVE",
+        "updated_at": 1795506935539,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/generate-summary/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "generate-summary",
+        "slug": "generate-summary",
+        "status": "ACTIVE",
+        "updated_at": 1795506940413,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/global-load-test/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "global-load-test",
+        "slug": "global-load-test",
+        "status": "ACTIVE",
+        "updated_at": 1795317310852,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928345786,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/health-check/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "health-check",
+        "slug": "health-check",
+        "status": "ACTIVE",
+        "updated_at": 1795333048371,
+        "verify_jwt": false,
+        "version": 23
+      },
+      {
+        "created_at": 1795295547558,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/ldap-sync/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "ldap-sync",
+        "slug": "ldap-sync",
+        "status": "ACTIVE",
+        "updated_at": 1795316813075,
+        "verify_jwt": true,
+        "version": 12
+      },
+      {
+        "created_at": 1795651991637,
+        "entrypoint_path": "file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/login-attempt/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "login-attempt",
+        "slug": "login-attempt",
+        "status": "ACTIVE",
+        "updated_at": 1796588365770,
+        "verify_jwt": false,
+        "version": 3
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/notify-blocked-ip/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "notify-blocked-ip",
+        "slug": "notify-blocked-ip",
+        "status": "ACTIVE",
+        "updated_at": 1795506867845,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/notify-new-device/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "notify-new-device",
+        "slug": "notify-new-device",
+        "status": "ACTIVE",
+        "updated_at": 1795506945298,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/ocr-virtual-fax/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "ocr-virtual-fax",
+        "slug": "ocr-virtual-fax",
+        "status": "ACTIVE",
+        "updated_at": 1795506950217,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/process-digest/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "process-digest",
+        "slug": "process-digest",
+        "status": "ACTIVE",
+        "updated_at": 1795333059178,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/realtime-analysis/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "realtime-analysis",
+        "slug": "realtime-analysis",
+        "status": "ACTIVE",
+        "updated_at": 1795506954063,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/record-consent/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "record-consent",
+        "slug": "record-consent",
+        "status": "ACTIVE",
+        "updated_at": 1795333065764,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/redact-sensitive-audio/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "redact-sensitive-audio",
+        "slug": "redact-sensitive-audio",
+        "status": "ACTIVE",
+        "updated_at": 1795333069553,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/request-password-reset/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "request-password-reset",
+        "slug": "request-password-reset",
+        "status": "ACTIVE",
+        "updated_at": 1795333072330,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/rls-audit/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "rls-audit",
+        "slug": "rls-audit",
+        "status": "ACTIVE",
+        "updated_at": 1795333075956,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/score-call/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "score-call",
+        "slug": "score-call",
+        "status": "ACTIVE",
+        "updated_at": 1795506959680,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/score-call-attempt/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "score-call-attempt",
+        "slug": "score-call-attempt",
+        "status": "ACTIVE",
+        "updated_at": 1795333078715,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/search-calls/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "search-calls",
+        "slug": "search-calls",
+        "status": "ACTIVE",
+        "updated_at": 1795469912426,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/send-notification/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-notification",
+        "slug": "send-notification",
+        "status": "ACTIVE",
+        "updated_at": 1795333084446,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/send-survey/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-survey",
+        "slug": "send-survey",
+        "status": "ACTIVE",
+        "updated_at": 1795333087284,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/sip-config/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "sip-config",
+        "slug": "sip-config",
+        "status": "ACTIVE",
+        "updated_at": 1796507297120,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/suggest-shift-swaps/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "suggest-shift-swaps",
+        "slug": "suggest-shift-swaps",
+        "status": "ACTIVE",
+        "updated_at": 1795333094965,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///app/supabase/functions/sync-crm-queue/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "sync-crm-queue",
+        "slug": "sync-crm-queue",
+        "status": "ACTIVE",
+        "updated_at": 1795882483459,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/teams-fetch-recordings/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "teams-fetch-recordings",
+        "slug": "teams-fetch-recordings",
+        "status": "ACTIVE",
+        "updated_at": 1795506962562,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/transcribe-recording/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "transcribe-recording",
+        "slug": "transcribe-recording",
+        "status": "ACTIVE",
+        "updated_at": 1795506967535,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/translate-summary/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "translate-summary",
+        "slug": "translate-summary",
+        "status": "ACTIVE",
+        "updated_at": 1795506972937,
+        "verify_jwt": false,
+        "version": 22
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/translate-utterance/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "translate-utterance",
+        "slug": "translate-utterance",
+        "status": "ACTIVE",
+        "updated_at": 1795506978324,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1796507475346,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/turn-credentials/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "turn-credentials",
+        "slug": "turn-credentials",
+        "status": "ACTIVE",
+        "updated_at": 1796507475346,
+        "verify_jwt": true,
+        "version": 1
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/validate-geo/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "validate-geo",
+        "slug": "validate-geo",
+        "status": "ACTIVE",
+        "updated_at": 1795509202890,
+        "verify_jwt": false,
+        "version": 24
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/validate-ip/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "validate-ip",
+        "slug": "validate-ip",
+        "status": "ACTIVE",
+        "updated_at": 1795333116761,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/verify-voice/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "verify-voice",
+        "slug": "verify-voice",
+        "status": "ACTIVE",
+        "updated_at": 1795333120701,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voice-command/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voice-command",
+        "slug": "voice-command",
+        "status": "ACTIVE",
+        "updated_at": 1795506983779,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voice-transcribe/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voice-transcribe",
+        "slug": "voice-transcribe",
+        "status": "ACTIVE",
+        "updated_at": 1795333127321,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-anomaly-detector/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-anomaly-detector",
+        "slug": "voip-anomaly-detector",
+        "status": "ACTIVE",
+        "updated_at": 1795333130178,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-anomaly-remediation/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-anomaly-remediation",
+        "slug": "voip-anomaly-remediation",
+        "status": "ACTIVE",
+        "updated_at": 1795333133042,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-capacity-forecast/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-capacity-forecast",
+        "slug": "voip-capacity-forecast",
+        "status": "ACTIVE",
+        "updated_at": 1795333135863,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-capacity-recommendations/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-capacity-recommendations",
+        "slug": "voip-capacity-recommendations",
+        "status": "ACTIVE",
+        "updated_at": 1795507601813,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-diagnostic-voice-qa/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-diagnostic-voice-qa",
+        "slug": "voip-diagnostic-voice-qa",
+        "status": "ACTIVE",
+        "updated_at": 1795507604984,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-executive-narrative/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-executive-narrative",
+        "slug": "voip-executive-narrative",
+        "status": "ACTIVE",
+        "updated_at": 1795506986640,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-executive-summary/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-executive-summary",
+        "slug": "voip-executive-summary",
+        "status": "ACTIVE",
+        "updated_at": 1795333147103,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/voip-failover-notifier/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-failover-notifier",
+        "slug": "voip-failover-notifier",
+        "status": "ACTIVE",
+        "updated_at": 1796507172541,
+        "verify_jwt": false,
+        "version": 22
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-load-test/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-load-test",
+        "slug": "voip-load-test",
+        "status": "ACTIVE",
+        "updated_at": 1795325023550,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-quality-alerts-summary/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-quality-alerts-summary",
+        "slug": "voip-quality-alerts-summary",
+        "status": "ACTIVE",
+        "updated_at": 1795333154296,
+        "verify_jwt": false,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-quality-forecast/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-quality-forecast",
+        "slug": "voip-quality-forecast",
+        "status": "ACTIVE",
+        "updated_at": 1795333157323,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-quality-heatmap/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-quality-heatmap",
+        "slug": "voip-quality-heatmap",
+        "status": "ACTIVE",
+        "updated_at": 1795333160206,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-recommendation-history/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-recommendation-history",
+        "slug": "voip-recommendation-history",
+        "status": "ACTIVE",
+        "updated_at": 1795333163184,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-recommendation-insights/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-recommendation-insights",
+        "slug": "voip-recommendation-insights",
+        "status": "ACTIVE",
+        "updated_at": 1795333166171,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-recommendation-simulate/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-recommendation-simulate",
+        "slug": "voip-recommendation-simulate",
+        "status": "ACTIVE",
+        "updated_at": 1795333168881,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-recommendations/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-recommendations",
+        "slug": "voip-recommendations",
+        "status": "ACTIVE",
+        "updated_at": 1795333171674,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-sla-report/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-sla-report",
+        "slug": "voip-sla-report",
+        "status": "ACTIVE",
+        "updated_at": 1795333174373,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/voip-trunks-healthcheck/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-trunks-healthcheck",
+        "slug": "voip-trunks-healthcheck",
+        "status": "ACTIVE",
+        "updated_at": 1796507182573,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/voip-trunks-manage/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-trunks-manage",
+        "slug": "voip-trunks-manage",
+        "status": "ACTIVE",
+        "updated_at": 1795333182513,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/wavoip-call/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "wavoip-call",
+        "slug": "wavoip-call",
+        "status": "ACTIVE",
+        "updated_at": 1795333186788,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/webauthn-authenticate/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "webauthn-authenticate",
+        "slug": "webauthn-authenticate",
+        "status": "ACTIVE",
+        "updated_at": 1795332756314,
+        "verify_jwt": false,
+        "version": 19
+      },
+      {
+        "created_at": 1795332753483,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/webauthn-challenge/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "webauthn-challenge",
+        "slug": "webauthn-challenge",
+        "status": "ACTIVE",
+        "updated_at": 1795332822435,
+        "verify_jwt": false,
+        "version": 6
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/webhook-handler/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "webhook-handler",
+        "slug": "webhook-handler",
+        "status": "ACTIVE",
+        "updated_at": 1795333192747,
+        "verify_jwt": false,
+        "version": 18
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/whatsapp-inbound/index.ts",
+        "import_map": true,
+        "import_map_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/whatsapp-inbound/deno.json",
+        "name": "whatsapp-inbound",
+        "slug": "whatsapp-inbound",
+        "status": "ACTIVE",
+        "updated_at": 1796507288284,
+        "verify_jwt": false,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/whatsapp-rewrite/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "whatsapp-rewrite",
+        "slug": "whatsapp-rewrite",
+        "status": "ACTIVE",
+        "updated_at": 1795506990782,
+        "verify_jwt": false,
+        "version": 20
+      }
+    ],
     "enabled": true,
     "network_restrictions": null,
     "pooler_config": null,
     "postgres_config": null,
     "postgrest_config": null,
-    "project": null,
+    "project": {
+      "created_at": "2026-07-24T16:10:14.832447Z",
+      "id": "cfmlmcdyjuotqobjapng",
+      "name": "Hello_V3",
+      "organization_id": "ociubxjrvookukkejdfm",
+      "region": "us-east-2",
+      "status": "ACTIVE_HEALTHY"
+    },
     "ref": "cfmlmcdyjuotqobjapng",
     "secrets_names": null,
     "ssl_enforcement": null,
@@ -1934,7 +3142,7 @@
         "type": "integer"
       },
       {
-        "comment": "Como o badge e conquistado: total_calls | avg_satisfaction | weekly_duration | daily_calls | weekly_rank.",
+        "comment": "total_calls|avg_satisfaction|daily_calls|weekly_duration|weekly_rank. Medido em producao em 2026-12-05 (6 linhas); weekly_rank vem do seed de 20251224023654. Etapa 140.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -3507,7 +4715,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "table_modification = trigger audit_table_change (20260515173641); call_start/... = acoes de controle de chamada (20260509184955); listen_start/listen_stop = useSupervisorPanel:257/276; create/update/delete = voip-trunks-manage. Medido em producao: 95 linhas, table_modification e call_start. Etapa 140.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -5288,7 +6496,7 @@
         "type": "integer"
       },
       {
-        "comment": "Ciclo da chamada: active|ringing|on_hold|completed|abandoned|missed|failed (etapa 147).",
+        "comment": "active|ringing|on_hold = chamada em curso (CHAMADA_EM_CURSO em useQueueMetrics); completed = atendida e encerrada; missed = nao atendida; abandoned = desistiu na espera; failed = erro; cancelled = cancelada antes de completar. Etapa 147.",
         "default": "'active'::text",
         "generated": null,
         "identity": null,
@@ -6276,7 +7484,7 @@
         "type": "uuid"
       },
       {
-        "comment": null,
+        "comment": "contact_drop|contract_renewal|expansion_opportunity|low_usage|payment_failure|support_complaint (medido, 6 linhas) | negative_sentiment|competitor_mention|objection_pattern|support_escalation (vocabulario documentado na origem). Etapa 140.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -7056,7 +8264,7 @@
         "type": "text"
       },
       {
-        "comment": "Tipo de regra: forbidden_term | forbidden_topic | required_disclaimer | required_phrase | required_topic.",
+        "comment": "forbidden_term|forbidden_topic|required_disclaimer|required_phrase|required_topic. Medido em producao em 2026-12-05 (6 linhas). Etapa 139.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -8083,7 +9291,7 @@
         "type": "uuid"
       },
       {
-        "comment": null,
+        "comment": "call|chat|email|note (vocabulario do comentario da coluna em 20251223013407). Tabela vazia em 2026-12-05: nao houve dado para validar. Etapa 140.",
         "default": "'call'::text",
         "generated": null,
         "identity": null,
@@ -9227,7 +10435,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
         "default": null,
         "generated": null,
         "identity": null,
@@ -9474,7 +10682,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "service_level|abandonment_rate|avg_wait_time|avg_handle_time (seed de 20251224142716). Etapa 140.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -11632,7 +12840,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
         "default": null,
         "generated": null,
         "identity": null,
@@ -12061,7 +13269,7 @@
         "type": "boolean"
       },
       {
-        "comment": null,
+        "comment": "allowlist = so os itens listados podem discar; blocklist = os listados nao podem. Era texto livre e validate-geo nunca lia a coluna (A-068). Etapa 139.",
         "default": "'blocklist'::text",
         "generated": null,
         "identity": null,
@@ -12165,7 +13373,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Mesmo dominio de dashboard_goals.metric_type. Etapa 140.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -12204,7 +13412,7 @@
         "type": "numeric"
       },
       {
-        "comment": null,
+        "comment": "warning = estourou o limiar de alerta; critical = limiar critico. Etapa 140.",
         "default": "'warning'::text",
         "generated": null,
         "identity": null,
@@ -13036,7 +14244,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "update|status_change|publish (comentario da coluna em 20260507221454). Tabela vazia em 2026-12-05. Etapa 140.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -15350,7 +16558,7 @@
         "type": "uuid"
       },
       {
-        "comment": "Tipo de objecao: price | timing | competitor | authority | need | trust (contrato da tabela).",
+        "comment": "price|timing|competitor|authority|need|trust (comentario da coluna em 20260417110551). Tabela vazia em 2026-12-05. Etapa 140.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -17352,7 +18560,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
         "default": null,
         "generated": null,
         "identity": null,
@@ -17456,7 +18664,7 @@
         "type": "uuid"
       },
       {
-        "comment": null,
+        "comment": "renewal|expansion|upsell|cross_sell (comentario da coluna em 20260416235642). Tabela vazia em 2026-12-05. Etapa 140.",
         "default": "'renewal'::text",
         "generated": null,
         "identity": null,
@@ -20186,7 +21394,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "nps|csat|ces|custom. Medido em producao: nps e csat. Etapa 140.",
         "default": "'nps'::text",
         "generated": null,
         "identity": null,
@@ -20420,7 +21628,7 @@
         "type": "date"
       },
       {
-        "comment": null,
+        "comment": "Tabela vazia em 2026-12-05; default vacation. Sem vocabulario completo no codigo: CHECK adiado de proposito (etapa 140).",
         "default": "'vacation'::text",
         "generated": null,
         "identity": null,
@@ -25067,7 +26275,7 @@
           "requirement_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (requirement_type = ANY (ARRAY['total_calls'::text, 'avg_satisfaction'::text, 'weekly_duration'::text, 'daily_calls'::text, 'weekly_rank'::text]))",
+        "definition": "CHECK (requirement_type = ANY (ARRAY['total_calls'::text, 'avg_satisfaction'::text, 'daily_calls'::text, 'weekly_duration'::text, 'weekly_rank'::text]))",
         "name": "badges_requirement_type_check",
         "on_delete": null,
         "on_update": null,
@@ -25639,7 +26847,7 @@
           "event_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (event_type = ANY (ARRAY['call_start'::text, 'call_end'::text, 'table_modification'::text, 'create'::text, 'update'::text, 'delete'::text, 'listen_start'::text, 'listen_stop'::text]))",
+        "definition": "CHECK (event_type = ANY (ARRAY['table_modification'::text, 'call_start'::text, 'call_end'::text, 'listen_start'::text, 'listen_stop'::text, 'hold'::text, 'unhold'::text, 'mute'::text, 'unmute'::text, 'transfer'::text, 'create'::text, 'update'::text, 'delete'::text]))",
         "name": "call_control_audit_logs_event_type_check",
         "on_delete": null,
         "on_update": null,
@@ -26628,7 +27836,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text, 'completed'::text, 'abandoned'::text, 'missed'::text, 'failed'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text, 'completed'::text, 'missed'::text, 'abandoned'::text, 'failed'::text, 'cancelled'::text]))",
         "name": "call_sessions_status_check",
         "on_delete": null,
         "on_update": null,
@@ -26946,7 +28154,7 @@
           "signal_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (signal_type = ANY (ARRAY['low_usage'::text, 'payment_failure'::text, 'contract_renewal'::text, 'contact_drop'::text, 'support_complaint'::text, 'expansion_opportunity'::text, 'competitor_mention'::text, 'negative_sentiment'::text, 'objection_pattern'::text]))",
+        "definition": "CHECK (signal_type = ANY (ARRAY['contact_drop'::text, 'contract_renewal'::text, 'expansion_opportunity'::text, 'low_usage'::text, 'payment_failure'::text, 'support_complaint'::text, 'negative_sentiment'::text, 'competitor_mention'::text, 'objection_pattern'::text, 'support_escalation'::text]))",
         "name": "churn_risk_signals_signal_type_check",
         "on_delete": null,
         "on_update": null,
@@ -27616,7 +28824,7 @@
           "interaction_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (interaction_type = ANY (ARRAY['call'::text, 'email'::text, 'meeting'::text, 'whatsapp'::text, 'note'::text, 'task'::text, 'survey'::text, 'visit'::text]))",
+        "definition": "CHECK (interaction_type = ANY (ARRAY['call'::text, 'chat'::text, 'email'::text, 'note'::text]))",
         "name": "contact_interactions_interaction_type_check",
         "on_delete": null,
         "on_update": null,
@@ -28786,7 +29994,7 @@
           "mode"
         ],
         "deferrable": false,
-        "definition": "CHECK (mode = ANY (ARRAY['blocklist'::text, 'allowlist'::text]))",
+        "definition": "CHECK (mode = ANY (ARRAY['allowlist'::text, 'blocklist'::text]))",
         "name": "geo_settings_mode_check",
         "on_delete": null,
         "on_update": null,
@@ -28957,6 +30165,23 @@
       },
       {
         "columns": [
+          "call_session_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (call_session_id IS NOT NULL) NOT VALID",
+        "name": "hold_events_sem_dono_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "hold_events",
+        "type": "CHECK",
+        "validated": false
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -29074,6 +30299,23 @@
         "schema": "public",
         "table": "kb_article_history",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "change_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (change_type = ANY (ARRAY['create'::text, 'update'::text, 'status_change'::text, 'publish'::text]))",
+        "name": "kb_article_history_change_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "kb_article_history",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -30650,7 +31892,7 @@
           "renewal_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (renewal_type = ANY (ARRAY['renewal'::text, 'expansion'::text]))",
+        "definition": "CHECK (renewal_type = ANY (ARRAY['renewal'::text, 'expansion'::text, 'upsell'::text, 'cross_sell'::text]))",
         "name": "renewals_renewal_type_check",
         "on_delete": null,
         "on_update": null,
@@ -33103,42 +34345,6 @@
       "jobs": [
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('generate-coaching-track'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'coaching_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
-          "database": "postgres",
-          "jobid": 11,
-          "jobname": "generate-coaching-tracks-daily",
-          "schedule": "15 3 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('dialer-pacing-tick'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'dialer_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
-          "database": "postgres",
-          "jobid": 12,
-          "jobname": "dialer-pacing-tick",
-          "schedule": "* * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('cleanup-lock-conflicts'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'cleanup_lock_conflicts_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
-          "database": "postgres",
-          "jobid": 14,
-          "jobname": "cleanup-lock-conflicts-weekly",
-          "schedule": "0 3 * * 0",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('cleanup-recordings'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'cleanup_recordings_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
-          "database": "postgres",
-          "jobid": 33,
-          "jobname": "cleanup-recordings-daily",
-          "schedule": "45 3 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": " SELECT public.snapshot_deals_daily(); ",
           "database": "postgres",
           "jobid": 56,
@@ -33207,6 +34413,69 @@
           "jobid": 89,
           "jobname": "data-lake-flush-daily",
           "schedule": "0 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('enforce-sla'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'enforce_sla_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
+          "database": "postgres",
+          "jobid": 90,
+          "jobname": "enforce-sla",
+          "schedule": "*/10 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('voip-trunks-healthcheck'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'trunk_health_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
+          "database": "postgres",
+          "jobid": 91,
+          "jobname": "voip-trunks-healthcheck",
+          "schedule": "*/5 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n      SELECT public.purgar_logs_por_classe(5000);\n      SELECT public.purgar_cron_job_run_details(30);\n    ",
+          "database": "postgres",
+          "jobid": 92,
+          "jobname": "retencao_logs_diaria",
+          "schedule": "20 4 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('cleanup-lock-conflicts'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'cleanup_lock_conflicts_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
+          "database": "postgres",
+          "jobid": 93,
+          "jobname": "cleanup-lock-conflicts-weekly",
+          "schedule": "0 3 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('cleanup-recordings'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'cleanup_recordings_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
+          "database": "postgres",
+          "jobid": 94,
+          "jobname": "cleanup-recordings-daily",
+          "schedule": "45 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('dialer-pacing-tick'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'dialer_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
+          "database": "postgres",
+          "jobid": 95,
+          "jobname": "dialer-pacing-tick",
+          "schedule": "* * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('generate-coaching-track'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'coaching_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
+          "database": "postgres",
+          "jobid": 96,
+          "jobname": "generate-coaching-tracks-daily",
+          "schedule": "15 3 * * *",
           "username": "postgres"
         }
       ]
@@ -33707,12 +34976,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Etapa 104/114: taxa de abandono = (abandoned + missed) / chamadas encerradas nos ultimos 15 min (mesma formula de abandonmentRate() no front e nas edges) e sugestao de ritmo sempre dentro de min_pace..max_pace.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ed23d2c4ac00642f",
+        "definition_sha": "43e56124654fae7a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -33765,8 +35034,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -34685,6 +35959,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_indice text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 294: derruba indice medido como sem uso e guarda o DDL para recriar. Nunca aceita indice nao medido.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "224bde6e1eb93b9b",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "descartar_indice",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -34810,13 +36119,15 @@
           ],
           "code_total_files": 11,
           "cron": [
-            "11:generate-coaching-tracks-daily",
-            "12:dialer-pacing-tick",
-            "14:cleanup-lock-conflicts-weekly",
-            "33:cleanup-recordings-daily",
             "67:crm-sync-queue",
             "85:queue-metrics-check",
-            "89:data-lake-flush-daily"
+            "89:data-lake-flush-daily",
+            "90:enforce-sla",
+            "91:voip-trunks-healthcheck",
+            "93:cleanup-lock-conflicts-weekly",
+            "94:cleanup-recordings-daily",
+            "95:dialer-pacing-tick",
+            "96:generate-coaching-tracks-daily"
           ],
           "db": [
             "public.trigger_auto_scorecard"
@@ -36363,11 +37674,15 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
               "hits": 4
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.agent_quality_ranking",
@@ -36775,7 +38090,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 91,
+          "code_total_files": 92,
           "cron": [],
           "db": [
             "public.call_scorecards_valida_transicao",
@@ -37750,6 +39065,80 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "92:retencao_logs_diaria"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "f3c6ebdf6ba06808",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "purgar_cron_job_run_details",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_lote integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "92:retencao_logs_diaria"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 255: apaga em lotes os logs fora do prazo de cada classe. audit_logs NAO entra — guarda definida pelo dono.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "258d538d1b58f9b4",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "purgar_logs_por_classe",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_dias integer",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261129240000_webhook_inbox.sql",
               "hits": 1
             }
@@ -38019,6 +39408,43 @@
         "name": "record_trunk_usage",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.descartar_indice"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "730b0c55ba5348ff",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_indices_sem_uso",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -38466,7 +39892,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Etapa 083/151: confere o bearer opaco dos jobs pg_cron (crm_sync_cron_token, enforce_sla_cron_token) sem expor o segredo.",
         "config": [
           "search_path=\"\""
         ],
@@ -47110,6 +48536,20 @@
       },
       {
         "columns": [
+          "started_at"
+        ],
+        "definition": "CREATE INDEX idx_hold_events_em_espera ON public.hold_events USING btree (started_at) WHERE (ended_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_hold_events_em_espera",
+        "predicate": "(ended_at IS NULL)",
+        "schema": "public",
+        "table": "hold_events"
+      },
+      {
+        "columns": [
           "call_session_id",
           "started_at"
         ],
@@ -50921,6 +52361,30 @@
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_preferences.Users can view own preferences",
         "severity": "BAIXA"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.descartar_indice(p_indice text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.purgar_cron_job_run_details(p_dias integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.purgar_logs_por_classe(p_lote integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.registrar_indices_sem_uso()",
+        "severity": "INFO"
       },
       {
         "code": "rpc_anon_executable",
@@ -62585,6 +64049,11 @@
         "name": "edge_functions_base_url"
       },
       {
+        "created_at": "2026-12-06T20:13:34.769793+00:00",
+        "description": "Token do job de 10 min que dispara a edge enforce-sla",
+        "name": "enforce_sla_cron_token"
+      },
+      {
         "created_at": "2026-11-22T02:36:16.535732+00:00",
         "description": "Role de privilegio minimo usado pelo trigger enforce_optimistic_lock via dblink",
         "name": "optimistic_lock_dblink_dsn"
@@ -62598,6 +64067,11 @@
         "created_at": "2026-12-04T12:19:12.596799+00:00",
         "description": "Tronco Principal Teste - senha SIP (etapa 018/019)",
         "name": "sip_trunk_a141b4f8-3f38-4698-90c7-8e0d898ca10f"
+      },
+      {
+        "created_at": "2026-12-06T20:13:35.822389+00:00",
+        "description": "Token do job de 5 min que dispara a edge voip-trunks-healthcheck",
+        "name": "trunk_health_cron_token"
       }
     ],
     "views": [
@@ -62666,59 +64140,51 @@
   },
   "errors": [
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng",
-      "section": "api.project"
-    },
-    {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/functions",
-      "section": "api.edge_functions"
-    },
-    {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/secrets",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/secrets",
       "section": "api.secrets"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/config/auth",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/config/auth",
       "section": "api.auth_config"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/postgrest",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/postgrest",
       "section": "api.postgrest_config"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/config/database/postgres",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/config/database/postgres",
       "section": "api.postgres_config"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/config/database/pooler",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/config/database/pooler",
       "section": "api.pooler_config"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/config/storage",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/config/storage",
       "section": "api.storage_config"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/network-restrictions",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/network-restrictions",
       "section": "api.network_restrictions"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/ssl-enforcement",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/ssl-enforcement",
       "section": "api.ssl_enforcement"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/custom-hostname",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/custom-hostname",
       "section": "api.custom_hostname"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/branches",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/branches",
       "section": "api.branches"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/database/backups",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/database/backups",
       "section": "api.backups"
     },
     {
-      "error": "HTTP 401 em /projects/cfmlmcdyjuotqobjapng/health?services=auth,db,pooler,realtime,rest,storage",
+      "error": "HTTP 502 em /projects/cfmlmcdyjuotqobjapng/health?services=auth,db,pooler,realtime,rest,storage",
       "section": "api.health"
     }
   ],

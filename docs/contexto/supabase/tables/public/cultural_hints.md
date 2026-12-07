@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `locale` | `text` | não |  |  |  |
-| 3 | `context_type` | `text` | não |  |  |  |
+| 3 | `context_type` | `text` | não |  |  | Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140). |
 | 4 | `hint_text` | `text` | não |  |  |  |
 | 5 | `severity` | `text` | não | `'info'::text` |  |  |
 | 6 | `is_active` | `boolean` | não | `true` |  |  |

@@ -298,6 +298,7 @@ Uso e tamanho em `stats.md`.
 | public.hold_alert_settings | hold_alert_settings_pkey | btree | id | sim | sim |  |
 | public.hold_events | hold_events_pkey | btree | id | sim | sim |  |
 | public.hold_events | idx_hold_events_call_session_id | btree | call_session_id | não | sim |  |
+| public.hold_events | idx_hold_events_em_espera | btree | started_at | não | sim | `(ended_at IS NULL)` |
 | public.hold_events | idx_hold_events_session | btree | call_session_id, started_at | não | sim |  |
 | public.hold_events | idx_hold_events_started_at | btree | started_at | não | sim |  |
 | public.holidays | holidays_pkey | btree | id | sim | sim |  |

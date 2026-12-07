@@ -22,20 +22,20 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | tabelas | 171 |
 | colunas | 1864 |
 | views | 4 |
-| functions | 131 |
+| functions | 135 |
 | triggers | 129 |
 | policies (RLS) | 479 |
-| índices | 552 |
+| índices | 553 |
 | tipos/enums | 3 |
 | extensões | 10 |
-| cron jobs | 12 |
+| cron jobs | 15 |
 | filas pgmq | 0 |
 | migrations | 279 |
 | buckets | 5 |
-| edge functions | 0 |
+| edge functions | 100 |
 | webhooks | 0 |
 | lints ALTA | 3 |
-| lints total | 28 |
+| lints total | 32 |
 
 ## Estado das fontes do mapa de referências
 
@@ -60,8 +60,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | timezone |  |
 | max_connections | 60 |
 | statement_timeout (global) | 90000 |
-| projeto |  |
-| região |  |
+| projeto | Hello_V3 |
+| região | us-east-2 |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co |
 
 
@@ -95,17 +95,15 @@ Seções reaproveitadas da coleta anterior: `src/integrations/supabase/types.ts`
 
 | seção | erro |
 |---|---|
-| api.project | HTTP 401 em /projects/cfmlmcdyjuotqobjapng |
-| api.edge_functions | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/functions |
-| api.secrets | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/secrets |
-| api.auth_config | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/config/auth |
-| api.postgrest_config | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/postgrest |
-| api.postgres_config | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/config/database/postgres |
-| api.pooler_config | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/config/database/pooler |
-| api.storage_config | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/config/storage |
-| api.network_restrictions | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/network-restrictions |
-| api.ssl_enforcement | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/ssl-enforcement |
-| api.custom_hostname | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/custom-hostname |
-| api.branches | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/branches |
-| api.backups | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/database/backups |
-| api.health | HTTP 401 em /projects/cfmlmcdyjuotqobjapng/health?services=auth,db,pooler,realtime,rest,storage |
+| api.secrets | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/secrets |
+| api.auth_config | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/config/auth |
+| api.postgrest_config | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/postgrest |
+| api.postgres_config | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/config/database/postgres |
+| api.pooler_config | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/config/database/pooler |
+| api.storage_config | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/config/storage |
+| api.network_restrictions | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/network-restrictions |
+| api.ssl_enforcement | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/ssl-enforcement |
+| api.custom_hostname | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/custom-hostname |
+| api.branches | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/branches |
+| api.backups | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/database/backups |
+| api.health | HTTP 502 em /projects/cfmlmcdyjuotqobjapng/health?services=auth,db,pooler,realtime,rest,storage |

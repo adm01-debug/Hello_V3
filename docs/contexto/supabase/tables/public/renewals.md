@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `account_id` | `uuid` | não |  |  |  |
-| 3 | `renewal_type` | `text` | não | `'renewal'::text` |  |  |
+| 3 | `renewal_type` | `text` | não | `'renewal'::text` |  | renewal\|expansion\|upsell\|cross_sell (comentario da coluna em 20260416235642). Tabela vazia em 2026-12-05. Etapa 140. |
 | 4 | `current_value` | `numeric(12,2)` | não | `0` |  |  |
 | 5 | `proposed_value` | `numeric(12,2)` | não | `0` |  |  |
 | 6 | `probability` | `integer` | não | `50` |  |  |
@@ -40,7 +40,7 @@
 | renewals_account_id_fkey | FOREIGN KEY | `FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | renewals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | renewals_probability_check | CHECK | `CHECK (probability >= 0 AND probability <= 100)` |  |  | sim |
-| renewals_renewal_type_check | CHECK | `CHECK (renewal_type = ANY (ARRAY['renewal'::text, 'expansion'::text]))` |  |  | sim |
+| renewals_renewal_type_check | CHECK | `CHECK (renewal_type = ANY (ARRAY['renewal'::text, 'expansion'::text, 'upsell'::text, 'cross_sell'::text]))` |  |  | sim |
 
 
 ## Índices

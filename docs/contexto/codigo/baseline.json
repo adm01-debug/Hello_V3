@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c2b5b9babba8f6405a9d6b6f7e775e23f323c95c",
+  "commit": "737e2eed409c2e49f82350ac684a4b47736b751d",
   "branch": "main",
-  "data_commit": "2026-12-06T22:19:57-03:00",
+  "data_commit": "2026-12-06T22:39:38-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "737e2ee",
+    "data": "2026-12-06",
+    "assunto": "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)"
+   },
    {
     "sha": "c2b5b9b",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "4d4ba99",
     "data": "2026-12-05",
     "assunto": "fix(infra): cabeçalhos de segurança completos no deploy da Vercel (etapa 025) (#568)"
-   },
-   {
-    "sha": "002830a",
-    "data": "2026-12-05",
-    "assunto": "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)"
    }
   ],
   "arquivos_mudados_7d": 424,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 180
+    "mudancas": 179
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 180
+    "mudancas": 179
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -234,15 +234,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "deno.lock",
     "mudancas": 8
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 8
    },
    {

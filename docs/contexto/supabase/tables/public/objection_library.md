@@ -17,7 +17,7 @@
 | # | coluna | tipo | nullable | default | identity/generated | comentário |
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
-| 2 | `objection_type` | `text` | não |  |  | Tipo de objecao: price \| timing \| competitor \| authority \| need \| trust (contrato da tabela). |
+| 2 | `objection_type` | `text` | não |  |  | price\|timing\|competitor\|authority\|need\|trust (comentario da coluna em 20260417110551). Tabela vazia em 2026-12-05. Etapa 140. |
 | 3 | `trigger_keywords` | `text[]` | não | `'{}'::text[]` |  |  |
 | 4 | `objection_example` | `text` | não |  |  |  |
 | 5 | `recommended_response` | `text` | não |  |  |  |

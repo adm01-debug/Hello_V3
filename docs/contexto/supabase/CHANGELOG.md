@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 02:22 UTC
+
+- **colunas** alterado (18): `public.badges.requirement_type`, `public.call_control_audit_logs.event_type`, `public.call_sessions.status`, `public.churn_risk_signals.signal_type`, `public.compliance_rules.rule_type`, `public.contact_interactions.interaction_type`, `public.cultural_hints.context_type`, `public.dashboard_goals.metric_type`, `public.fraud_signals.signal_type`, `public.geo_settings.mode`, `public.goal_violations.metric_type`, `public.goal_violations.threshold_type`, `public.kb_article_history.change_type`, `public.objection_library.objection_type`, `public.redaction_log.pattern_type`, `public.renewals.renewal_type`, `public.surveys.survey_type`, `public.time_off_requests.request_type`
+- **constraints** adicionado (2): `public.hold_events.hold_events_sem_dono_check`, `public.kb_article_history.kb_article_history_change_type_check`
+- **constraints** alterado (7): `public.badges.badges_requirement_type_check`, `public.call_control_audit_logs.call_control_audit_logs_event_type_check`, `public.call_sessions.call_sessions_status_check`, `public.churn_risk_signals.churn_risk_signals_signal_type_check`, `public.contact_interactions.contact_interactions_interaction_type_check`, `public.geo_settings.geo_settings_mode_check`, `public.renewals.renewals_renewal_type_check`
+- **cron jobs** adicionado (7): `90:enforce-sla`, `91:voip-trunks-healthcheck`, `92:retencao_logs_diaria`, `93:cleanup-lock-conflicts-weekly`, `94:cleanup-recordings-daily`, `95:dialer-pacing-tick`, `96:generate-coaching-tracks-daily`
+- **cron jobs** removido (4): `11:generate-coaching-tracks-daily`, `12:dialer-pacing-tick`, `14:cleanup-lock-conflicts-weekly`, `33:cleanup-recordings-daily`
+- **edge functions** adicionado (100): `analyze-call`, `analyze-contact-profile`, `analyze-live-utterance`, `analyze-sentiment`, `analyze-talk-ratio`, `approve-password-reset`, `auto-scorecard`, `bitrix-api`, `chat-widget-session`, `chatbot-respond`, `check-alerts`, `check-calling-hours`, `check-contact-alerts`, `check-dnc`, `check-goals`, `check-hold-alerts`, `check-queue-metrics`, `cleanup-lock-conflicts`, `cleanup-recordings`, `compute-account-health`, `compute-adherence`, `compute-best-time`, `compute-deal-health`, `data-lake-flush`, `database-backup`, `database-cleanup`, `detect-churn-risk`, `detect-key-moments`, `dialer-pacing-tick`, `elevenlabs-conversation-token`, `email-inbound`, `embed-kb-article`, `enforce-sla`, `enroll-voice`, `export-data-lake`, `extract-crm-fields`, `forecast-call-volume`, `forecast-deals`, `fuzz-test-runner`, `generate-coaching` … (+60)
+- **functions** adicionado (4): `public.descartar_indice(p_indice text)`, `public.purgar_cron_job_run_details(p_dias integer)`, `public.purgar_logs_por_classe(p_lote integer)`, `public.registrar_indices_sem_uso()`
+- **functions** alterado (6): `public.calculate_predictive_pace(p_campaign_id uuid)`, `public.call_scorecards_valida_transicao()`, `public.edge_function_url(p_slug text)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_admin_or_supervisor()`, `public.token_cron_valido(p_nome text, p_token text)`
+- **indexes** adicionado (1): `public.idx_hold_events_em_espera`
+- **lints** adicionado (4): `rpc_anon_executable:public.descartar_indice(p_indice text)`, `rpc_anon_executable:public.purgar_cron_job_run_details(p_dias integer)`, `rpc_anon_executable:public.purgar_logs_por_classe(p_lote integer)`, `rpc_anon_executable:public.registrar_indices_sem_uso()`
+- **vault secrets (nomes)** adicionado (2): `enforce_sla_cron_token`, `trunk_health_cron_token`
+
 ## 2026-12-06 11:36 UTC
 
 - **constraints** alterado (1): `public.notifications.notifications_source_type_check`
