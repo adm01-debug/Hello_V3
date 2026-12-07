@@ -56,6 +56,7 @@ export default function SecurityAuditDashboard() {
   const [rlsLogs, setRlsLogs] = useState<RlsLogRow[]>([]);
   const [flushMetrics, setFlushMetrics] = useState<FlushMetricRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [rlsAuditing, setRlsAuditing] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
 
@@ -128,6 +129,30 @@ export default function SecurityAuditDashboard() {
     return Array.from(map.values()).map((d) => ({ ...d, avg_age_s: Math.round(d.avg_age_s) }));
   })();
 
+  // Dispara a edge `rls-audit`, que grava uma linha em rls_audit_logs por execucao.
+  // Antes deste botao nenhum escritor existia e a aba RLS ficava sempre vazia (etapa 098/A-080).
+  const runRlsAudit = async () => {
+    setRlsAuditing(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('rls-audit', { method: 'POST' });
+      if (error) throw error;
+      const resumo = (data as { resumo?: { sem_rls?: number; com_erro?: number }; persist_error?: string | null }) ?? {};
+      if (resumo.persist_error) {
+        toast.warning(`Auditoria executada, mas não foi gravada: ${resumo.persist_error}`);
+      } else if ((resumo.resumo?.sem_rls ?? 0) > 0 || (resumo.resumo?.com_erro ?? 0) > 0) {
+        toast.warning(`Auditoria concluída com achados: ${resumo.resumo?.sem_rls ?? 0} sem RLS, ${resumo.resumo?.com_erro ?? 0} com erro.`);
+      } else {
+        toast.success('Auditoria RLS concluída e registrada.');
+      }
+      await fetchData();
+    } catch (err) {
+      logger.error('RLS audit invoke failed', err);
+      toast.error('Não foi possível rodar a auditoria de RLS.');
+    } finally {
+      setRlsAuditing(false);
+    }
+  };
+
   const filteredAudit = auditLogs.filter(log => {
     const matchesSearch = 
       log.user_email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -151,10 +176,16 @@ export default function SecurityAuditDashboard() {
             <p className="text-muted-foreground">Monitoramento de acessos, falhas de validação e eventos críticos</p>
           </div>
         </div>
-        <Button onClick={fetchData} variant="outline" disabled={loading}>
-          <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-          Atualizar
-        </Button>
+        <div className="flex gap-2">
+          <Button onClick={runRlsAudit} variant="default" disabled={rlsAuditing}>
+            <Shield className={`h-4 w-4 mr-2 ${rlsAuditing ? 'animate-pulse' : ''}`} />
+            {rlsAuditing ? 'Auditando…' : 'Rodar auditoria RLS'}
+          </Button>
+          <Button onClick={fetchData} variant="outline" disabled={loading}>
+            <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+            Atualizar
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -71,11 +71,23 @@ serve(async (req) => {
         TABELAS_CRITICAS.includes(r.table_name)
       );
 
+    // Persiste uma linha por execucao em public.rls_audit_logs, que e o que a tela
+    // /admin/security-audit (aba RLS) le. Sem isso a auditoria so existia na resposta
+    // HTTP e a tabela ficava sempre vazia (nenhum trigger, nenhum outro escritor).
+    const { error: logErr } = await admin.from("rls_audit_logs").insert({
+      table_name: TABELAS_CRITICAS.join(","),
+      operation: "RLS_AUDIT",
+      user_id: acesso.user.id ?? null,
+      client_ip: req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? null,
+      details: { rls_check, policies, policies_error: todasErr ? todasErr.message : null },
+    });
+
     return json({
       audit_timestamp: new Date().toISOString(),
       rls_check,
       policies,
       policies_error: todasErr ? todasErr.message : null,
+      persist_error: logErr ? logErr.message : null,
       resumo: {
         verificadas: rls_check.length,
         com_rls: rls_check.filter((r) => r.rls_enabled === true).length,
