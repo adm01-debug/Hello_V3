@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35fb73a981` · branch `main` · 2026-12-07 18:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2dcf3f3519` · branch `main` · 2026-12-07 18:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1180,6 +1180,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ROLES_ATRIBUIVEIS | 'admin', 'supervisor', 'agent' | `src/pages/roles/types.ts` |
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `supabase/functions/_shared/mos.ts` |
 | CircuitState | CLOSED \| OPEN \| HALF_OPEN | `supabase/functions/_shared/resilience.ts` |
+| ConversationChannel | voice \| whatsapp \| email \| chat \| sms | `supabase/functions/_shared/routing-rules.ts` |
+| ConversationPriority | low \| normal \| high \| urgent | `supabase/functions/_shared/routing-rules.ts` |
+| ConversationStatus | open \| pending \| snoozed | `supabase/functions/_shared/routing-rules.ts` |
 | HmacResult | valid \| invalid \| missing \| not_configured | `supabase/functions/_shared/webhook-signature.ts` |
 | TalkRatioStatus | agent_low \| agent_high \| optimal \| insufficient_data | `supabase/functions/analyze-talk-ratio/index.ts` |
 | STATUS_AVALIADOS | "open", "pending", "snoozed", "closed" | `supabase/functions/enforce-sla/index.ts` |
@@ -1812,6 +1815,10 @@ _nenhum item encontrado_
 - **defaultShouldRetry(err: unknown)** — `supabase/functions/_shared/resilience.ts`
   ```
   // Retry on network-ish errors and 5xx / 429; skip 4xx (except 429) const msg = String((err as Error)?.message ?? err ?? "").toLowerCase(); if (err instanceof CircuitOpenError) return false; // Best-effort HTTP status extraction const status = (err as { status?: number })?.status; if (typeof status === "number") { if (status === 429) return true; if (status >= 500 && status < 600) return true; if (status >= 400 && status < 500) return false; } return /timeout|network|fetch|econn|socket|aborted/. …
+  ```
+- **applyActions(actions: unknown, decision: RoutingDecision)** — `supabase/functions/_shared/routing-rules.ts`
+  ```
+  for (const raw of asArray(actions)) { if (!raw || typeof raw !== 'object') continue; const action = raw as { action?: unknown; value?: unknown }; const value = typeof action.value === 'string' ? action.value.trim() : action.value; switch (text(action.action)) { case 'assign': { const agent = typeof value === 'string' ? value : ''; if (agent) decision.agentName = agent; break; } case 'set_priority': { const priority = text(value) as ConversationPriority; if (PRIORITIES.includes(priority)) decisio …
   ```
 - **computeScore(criteria: ScorecardCriterion[], responses: ScorecardResponse[],)** — `supabase/functions/_shared/scorecard.ts`
   ```
@@ -2709,7 +2716,7 @@ _nenhum item encontrado_
 | Qualidade da chamada degradando | `src/hooks/useQualityTrendAnalyzer.ts` |
 | Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
 | Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| … +264 linhas — lista completa em `context.json` | |
+| … +265 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3416,6 +3423,10 @@ _nenhum item encontrado_
 | * Prazo padrao de uma chamada externa: 15 s. */ | `supabase/functions/_shared/resilience.ts` |
 | * `fetch` com prazo. Sem signal do chamador, uma chamada pendurada aborta em | `supabase/functions/_shared/resilience.ts` |
 | `timeoutMs` em vez de esperar o limite da plataforma. O erro e um | `supabase/functions/_shared/resilience.ts` |
+| * Condicoes sao AND: todas precisam bater para a regra valer. Vence a de menor | `supabase/functions/_shared/routing-rules.ts` |
+| `priority` (100 = padrao). Campo desconhecido derruba a condicao - regra com | `supabase/functions/_shared/routing-rules.ts` |
+| erro de digitacao nao pode casar com todo mundo. | `supabase/functions/_shared/routing-rules.ts` |
+| * Primeira regra que casa (menor `priority` vence) com as acoes ja aplicadas. */ | `supabase/functions/_shared/routing-rules.ts` |
 | - `score-call` dividia pelo maximo de TODOS os criterios do template; | `supabase/functions/_shared/scorecard.ts` |
 | * Denominador escolhido: somente os criterios pontuados. Um criterio que o | `supabase/functions/_shared/scorecard.ts` |
 | avaliador (humano ou IA) nao pode julgar nao deve contar contra o agente. | `supabase/functions/_shared/scorecard.ts` |
@@ -3489,6 +3500,7 @@ _nenhum item encontrado_
 | Segue para validacao de schema/banco: nao e 401 de assinatura. | `supabase/functions/whatsapp-inbound/hmac_test.ts` |
 | * Normaliza telefone para comparação (apenas dígitos). */ | `supabase/functions/whatsapp-inbound/idempotency.ts` |
 | Erro de dedup não pode derrubar a entrega: registra e segue. | `supabase/functions/whatsapp-inbound/index.ts` |
+| carregado é só o fallback quando nenhuma regra casa. | `supabase/functions/whatsapp-inbound/index.ts` |
 | Required but empty | `supabase/functions/whatsapp-inbound/schema_test.ts` |
 | ')` em `contact_interactions` sem limite | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | ) AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |

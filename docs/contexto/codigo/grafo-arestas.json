@@ -5013,6 +5013,9 @@
   "supabase/functions/_shared/queue-metrics_test.ts": [
    "supabase/functions/_shared/queue-metrics.ts"
   ],
+  "supabase/functions/_shared/routing-rules_test.ts": [
+   "supabase/functions/_shared/routing-rules.ts"
+  ],
   "supabase/functions/_shared/scorecard_test.ts": [
    "supabase/functions/_shared/scorecard.ts"
   ],
@@ -5087,6 +5090,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/_shared/routing-rules.ts",
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/chat-widget-session/schema.ts"
   ],
@@ -5212,6 +5216,7 @@
   "supabase/functions/email-inbound/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/routing-rules.ts",
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/_shared/webhook-signature.ts",
    "supabase/functions/email-inbound/schema.ts"
@@ -5620,6 +5625,7 @@
   "supabase/functions/whatsapp-inbound/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/routing-rules.ts",
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/_shared/webhook-signature.ts",
    "supabase/functions/whatsapp-inbound/idempotency.ts",

@@ -7103,7 +7103,7 @@
     "RoutingRules"
    ],
    "export_default": "RoutingRules",
-   "linhas": 184,
+   "linhas": 190,
    "dominio": "pages",
    "hooks_locais": [
     "useDeleteRoutingRule",

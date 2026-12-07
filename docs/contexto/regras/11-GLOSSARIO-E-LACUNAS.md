@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35fb73a981` · branch `main` · 2026-12-07 18:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2dcf3f3519` · branch `main` · 2026-12-07 18:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -292,6 +292,9 @@
 | `ROLES_ATRIBUIVEIS` (TS) | 'admin', 'supervisor', 'agent' |  | `src/pages/roles/types.ts` |
 | `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `supabase/functions/_shared/mos.ts` |
 | `CircuitState` (TS) | CLOSED \| OPEN \| HALF_OPEN |  | `supabase/functions/_shared/resilience.ts` |
+| `ConversationChannel` (TS) | voice \| whatsapp \| email \| chat \| sms |  | `supabase/functions/_shared/routing-rules.ts` |
+| `ConversationPriority` (TS) | low \| normal \| high \| urgent |  | `supabase/functions/_shared/routing-rules.ts` |
+| `ConversationStatus` (TS) | open \| pending \| snoozed |  | `supabase/functions/_shared/routing-rules.ts` |
 | `HmacResult` (TS) | valid \| invalid \| missing \| not_configured |  | `supabase/functions/_shared/webhook-signature.ts` |
 | `TalkRatioStatus` (TS) | agent_low \| agent_high \| optimal \| insufficient_data |  | `supabase/functions/analyze-talk-ratio/index.ts` |
 | `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed" |  | `supabase/functions/enforce-sla/index.ts` |

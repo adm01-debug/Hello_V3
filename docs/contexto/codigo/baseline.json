@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "35fb73a981a69dd90e8ea2333f0b1cf75e67afc1",
+  "commit": "2dcf3f3519714c5b93f32e89daba033fc875494c",
   "branch": "main",
-  "data_commit": "2026-12-07T15:28:05-03:00",
+  "data_commit": "2026-12-07T15:57:15-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2dcf3f3",
+    "data": "2026-12-07",
+    "assunto": "feat: roteamento passa a aplicar as routing_rules nas entradas (#688)"
+   },
    {
     "sha": "35fb73a",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "888e592",
     "data": "2026-12-07",
     "assunto": "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)"
-   },
-   {
-    "sha": "353f158",
-    "data": "2026-12-07",
-    "assunto": "docs(qa): auditoria dos 4 stashes pendentes (#662)"
    }
   ],
-  "arquivos_mudados_7d": 544,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 74
+    "mudancas": 76
    },
    {
     "pasta": "src/components/ui",
@@ -202,12 +202,12 @@
     "mudancas": 178
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "docs/edge-functions/README.md",
     "mudancas": 17
    },
    {
-    "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 16
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 17
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2073,
-  "arquivos_codigo": 1480,
-  "linhas_codigo": 197857,
+  "arquivos_total": 2075,
+  "arquivos_codigo": 1482,
+  "linhas_codigo": 198366,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 169,
-   "linhas": 26309
+   "linhas": 26315
   },
   "src/routes": {
    "arquivos": 5,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 242,
-   "linhas": 26608
+   "arquivos": 244,
+   "linhas": 27111
   },
   "tailwind.config.ts": {
    "arquivos": 1,

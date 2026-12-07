@@ -16773,7 +16773,12 @@
    "fks": [],
    "criada_em": "20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared",
+    "chat-widget-session",
+    "email-inbound",
+    "whatsapp-inbound"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "35fb73a981a69dd90e8ea2333f0b1cf75e67afc1",
+  "sha": "2dcf3f3519714c5b93f32e89daba033fc875494c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 18:29 UTC",
-  "files_total": 2120,
-  "code_files": 1893,
-  "code_lines": 232018
+  "generated_at": "2026-12-07 18:58 UTC",
+  "files_total": 2122,
+  "code_files": 1895,
+  "code_lines": 232527
  },
  "version": "1.3.2",
- "facts_hash": "69e34d22c2f93ff0",
+ "facts_hash": "4b22719ad92dfefb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 694,
+   ".ts": 696,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -32062,7 +32062,8 @@
      "chat_sessions",
      "conversation_messages",
      "conversations",
-     "rate_limit_logs"
+     "rate_limit_logs",
+     "routing_rules"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -32618,7 +32619,8 @@
      "contacts",
      "conversation_messages",
      "conversations",
-     "email_tickets"
+     "email_tickets",
+     "routing_rules"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -34341,7 +34343,8 @@
      "audit_logs",
      "contacts",
      "conversation_messages",
-     "conversations"
+     "conversations",
+     "routing_rules"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -36643,7 +36646,7 @@
   {
    "module": "src/pages",
    "files": 169,
-   "lines": 26309,
+   "lines": 26315,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -36879,8 +36882,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 242,
-   "lines": 26608,
+   "files": 244,
+   "lines": 27111,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36947,6 +36950,7 @@
     "rate_limit_logs",
     "redaction_log",
     "rls_audit_logs",
+    "routing_rules",
     "scorecard_criteria",
     "scorecard_responses",
     "scorecard_templates",
@@ -36996,6 +37000,7 @@
     "queue-metrics.ts: QueueCallSample, DEFAULT_SERVICE_LEVEL_THRESHOLD, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
+    "routing-rules.ts: ConversationChannel, ConversationPriority, ConversationStatus, RoutingRuleRow, RoutingContext, RoutingDecision",
     "scorecard.ts: ScorecardCriterion, ScorecardResponse, ScorecardScore, computeScore",
     "sip-secret.ts: VAULT_PREFIX, nomeDoSegredo, idDoNomeDoSegredo, gravarNoVault, lerDoVault, apagarDoVault",
     "validate-schema.ts: string, uuid, number, boolean, optional, array",
@@ -37010,8 +37015,7 @@
     "index.ts: TalkRatioStatus, talkRatioStatus",
     "index.ts: handler",
     "schema.ts: ChatWidgetSessionSchema, ChatWidgetSession",
-    "index.ts: handler",
-    "schema.ts: ChatbotRespondSchema, ChatbotRespond"
+    "index.ts: handler"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
@@ -37070,6 +37074,8 @@
     "supabase/functions/_shared/queue-metrics_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/resilience.ts",
+    "supabase/functions/_shared/routing-rules.ts",
+    "supabase/functions/_shared/routing-rules_test.ts",
     "supabase/functions/_shared/scorecard.ts",
     "supabase/functions/_shared/scorecard_test.ts",
     "supabase/functions/_shared/sip-secret.ts",
@@ -37105,9 +37111,7 @@
     "supabase/functions/analyze-sentiment/index.ts",
     "supabase/functions/analyze-talk-ratio/index.ts",
     "supabase/functions/analyze-talk-ratio/__tests__/index.test.ts",
-    "supabase/functions/approve-password-reset/index.ts",
-    "supabase/functions/auto-scorecard/index.ts",
-    "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts"
+    "supabase/functions/approve-password-reset/index.ts"
    ]
   },
   {
@@ -38793,13 +38797,19 @@
    },
    "routing_rules": {
     "select": [
-     "src/hooks/useRoutingRules.ts"
+     "src/hooks/useRoutingRules.ts",
+     "supabase/functions/chat-widget-session/index.ts",
+     "supabase/functions/email-inbound/index.ts",
+     "supabase/functions/whatsapp-inbound/index.ts"
     ],
     "upsert": [
      "src/hooks/useRoutingRules.ts"
     ],
     "delete": [
      "src/hooks/useRoutingRules.ts"
+    ],
+    "update": [
+     "supabase/functions/_shared/routing-rules.ts"
     ]
    },
    "runtime_table": {
@@ -39653,7 +39663,8 @@
     "personality_insights",
     "phone",
     "position",
-    "source"
+    "source",
+    "tags"
    ],
    "conversation_messages": [
     "content",
@@ -39957,7 +39968,14 @@
     "role"
    ],
    "routing_rules": [
-    "id"
+    "actions",
+    "channel",
+    "conditions",
+    "id",
+    "is_active",
+    "match_count",
+    "name",
+    "priority"
    ],
    "saved_filters": [
     "entity_type",
@@ -43165,6 +43183,21 @@
     "values": "CLOSED | OPEN | HALF_OPEN"
    },
    {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "name": "ConversationChannel",
+    "values": "voice | whatsapp | email | chat | sms"
+   },
+   {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "name": "ConversationPriority",
+    "values": "low | normal | high | urgent"
+   },
+   {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "name": "ConversationStatus",
+    "values": "open | pending | snoozed"
+   },
+   {
     "file": "supabase/functions/_shared/webhook-signature.ts",
     "name": "HmacResult",
     "values": "valid | invalid | missing | not_configured"
@@ -45346,6 +45379,10 @@
     "msg": "offline"
    },
    {
+    "file": "supabase/functions/_shared/routing-rules_test.ts",
+    "msg": "banco fora"
+   },
+   {
     "file": "supabase/functions/_shared/sip-secret.ts",
     "msg": "vault: ${error.message ?? error}"
    },
@@ -46350,6 +46387,22 @@
     "text": "`timeoutMs` em vez de esperar o limite da plataforma. O erro e um"
    },
    {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "text": "* Condicoes sao AND: todas precisam bater para a regra valer. Vence a de menor"
+   },
+   {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "text": "`priority` (100 = padrao). Campo desconhecido derruba a condicao - regra com"
+   },
+   {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "text": "erro de digitacao nao pode casar com todo mundo."
+   },
+   {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "text": "* Primeira regra que casa (menor `priority` vence) com as acoes ja aplicadas. */"
+   },
+   {
     "file": "supabase/functions/_shared/scorecard.ts",
     "text": "- `score-call` dividia pelo maximo de TODOS os criterios do template;"
    },
@@ -46640,6 +46693,10 @@
    {
     "file": "supabase/functions/whatsapp-inbound/index.ts",
     "text": "Erro de dedup não pode derrubar a entrega: registra e segue."
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/index.ts",
+    "text": "carregado é só o fallback quando nenhuma regra casa."
    },
    {
     "file": "supabase/functions/whatsapp-inbound/schema_test.ts",
@@ -58778,12 +58835,6 @@
    {
     "file": "supabase/functions/chat-widget-session/index.ts",
     "field": "status",
-    "value": "open",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/chat-widget-session/index.ts",
-    "field": "status",
     "value": "available",
     "kind": "filtra"
    },
@@ -59056,12 +59107,6 @@
     "field": "type",
     "value": "string",
     "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/email-inbound/index.ts",
-    "field": "status",
-    "value": "open",
-    "kind": "escreve"
    },
    {
     "file": "supabase/functions/email-inbound/index.ts",
@@ -59883,12 +59928,6 @@
     "file": "supabase/functions/whatsapp-inbound/index.ts",
     "field": "status",
     "value": "open",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/whatsapp-inbound/index.ts",
-    "field": "status",
-    "value": "open",
     "kind": "filtra"
    },
    {
@@ -60246,6 +60285,12 @@
     "name": "defaultShouldRetry",
     "params": "err: unknown",
     "body": "// Retry on network-ish errors and 5xx / 429; skip 4xx (except 429) const msg = String((err as Error)?.message ?? err ?? \"\").toLowerCase(); if (err instanceof CircuitOpenError) return false; // Best-effort HTTP status extraction const status = (err as { status?: number })?.status; if (typeof status === \"number\") { if (status === 429) return true; if (status >= 500 && status < 600) return true; if (status >= 400 && status < 500) return false; } return /timeout|network|fetch|econn|socket|aborted/. …"
+   },
+   {
+    "file": "supabase/functions/_shared/routing-rules.ts",
+    "name": "applyActions",
+    "params": "actions: unknown, decision: RoutingDecision",
+    "body": "for (const raw of asArray(actions)) { if (!raw || typeof raw !== 'object') continue; const action = raw as { action?: unknown; value?: unknown }; const value = typeof action.value === 'string' ? action.value.trim() : action.value; switch (text(action.action)) { case 'assign': { const agent = typeof value === 'string' ? value : ''; if (agent) decision.agentName = agent; break; } case 'set_priority': { const priority = text(value) as ConversationPriority; if (PRIORITIES.includes(priority)) decisio …"
    },
    {
     "file": "supabase/functions/_shared/scorecard.ts",
@@ -121405,7 +121450,7 @@
   },
   "src/pages/RoutingRules.tsx": {
    "path": "src/pages/RoutingRules.tsx",
-   "lines": 184,
+   "lines": 190,
    "exports": [
     "function RoutingRules"
    ]
@@ -124323,6 +124368,68 @@
     }
    ]
   },
+  "supabase/functions/_shared/routing-rules.ts": {
+   "path": "supabase/functions/_shared/routing-rules.ts",
+   "lines": 270,
+   "exports": [
+    "type ConversationChannel",
+    "type ConversationPriority",
+    "type ConversationStatus",
+    "interface RoutingRuleRow",
+    "interface RoutingContext",
+    "interface RoutingDecision",
+    "function ruleChannelMatches",
+    "function ruleMatches",
+    "function matchRoutingRules",
+    "function recordRuleMatch"
+   ],
+   "tables": [
+    {
+     "table": "routing_rules",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "routing_rules": [
+     "id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "ConversationChannel",
+     "values": "voice | whatsapp | email | chat | sms"
+    },
+    {
+     "name": "ConversationPriority",
+     "values": "low | normal | high | urgent"
+    },
+    {
+     "name": "ConversationStatus",
+     "values": "open | pending | snoozed"
+    }
+   ],
+   "rule_comments": [
+    "* Condicoes sao AND: todas precisam bater para a regra valer. Vence a de menor",
+    "`priority` (100 = padrao). Campo desconhecido derruba a condicao - regra com",
+    "erro de digitacao nao pode casar com todo mundo.",
+    "* Primeira regra que casa (menor `priority` vence) com as acoes ja aplicadas. */"
+   ],
+   "doc": "Roteamento declarativo por `routing_rules`. A tabela e o painel \"Regras de Roteamento\" existiam desde a etapa 006, mas nenhuma entrada usava as regras: WhatsApp, e-mail e chat sorteavam por \"agente com menos conversas\". O formulario grava `conditions` e `actions` como JSON livre; este modulo e o int …",
+   "calc_fns": [
+    {
+     "name": "applyActions",
+     "params": "actions: unknown, decision: RoutingDecision",
+     "body": "for (const raw of asArray(actions)) { if (!raw || typeof raw !== 'object') continue; const action = raw as { action?: unknown; value?: unknown }; const value = typeof action.value === 'string' ? action.value.trim() : action.value; switch (text(action.action)) { case 'assign': { const agent = typeof value === 'string' ? value : ''; if (agent) decision.agentName = agent; break; } case 'set_priority': { const priority = text(value) as ConversationPriority; if (PRIORITIES.includes(priority)) decisio …"
+    }
+   ]
+  },
+  "supabase/functions/_shared/routing-rules_test.ts": {
+   "path": "supabase/functions/_shared/routing-rules_test.ts",
+   "lines": 172,
+   "errors": [
+    "banco fora"
+   ]
+  },
   "supabase/functions/_shared/scorecard.ts": {
    "path": "supabase/functions/_shared/scorecard.ts",
    "lines": 67,
@@ -125326,7 +125433,7 @@
   },
   "supabase/functions/chat-widget-session/index.ts": {
    "path": "supabase/functions/chat-widget-session/index.ts",
-   "lines": 199,
+   "lines": 218,
    "tables": [
     {
      "table": "chat_sessions",
@@ -125334,6 +125441,10 @@
     },
     {
      "table": "chat_sessions",
+     "op": "select"
+    },
+    {
+     "table": "routing_rules",
      "op": "select"
     },
     {
@@ -125375,6 +125486,16 @@
      "id",
      "visitor_token"
     ],
+    "routing_rules": [
+     "actions",
+     "channel",
+     "conditions",
+     "id",
+     "is_active",
+     "match_count",
+     "name",
+     "priority"
+    ],
     "agents": [
      "name",
      "status"
@@ -125399,11 +125520,6 @@
     "SUPABASE_URL"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "open",
@@ -126818,7 +126934,7 @@
   },
   "supabase/functions/email-inbound/index.ts": {
    "path": "supabase/functions/email-inbound/index.ts",
-   "lines": 249,
+   "lines": 269,
    "exports": [
     "function handler"
    ],
@@ -126837,6 +126953,10 @@
     },
     {
      "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "routing_rules",
      "op": "select"
     },
     {
@@ -126883,7 +127003,19 @@
     ],
     "contacts": [
      "email",
-     "id"
+     "id",
+     "name",
+     "tags"
+    ],
+    "routing_rules": [
+     "actions",
+     "channel",
+     "conditions",
+     "id",
+     "is_active",
+     "match_count",
+     "name",
+     "priority"
     ],
     "agents": [
      "name",
@@ -126896,11 +127028,6 @@
     "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "open",
@@ -131190,7 +131317,7 @@
   },
   "supabase/functions/whatsapp-inbound/index.ts": {
    "path": "supabase/functions/whatsapp-inbound/index.ts",
-   "lines": 221,
+   "lines": 243,
    "exports": [
     "function handler"
    ],
@@ -131209,6 +131336,10 @@
     },
     {
      "table": "conversations",
+     "op": "select"
+    },
+    {
+     "table": "routing_rules",
      "op": "select"
     },
     {
@@ -131251,7 +131382,19 @@
     ],
     "contacts": [
      "id",
-     "phone"
+     "name",
+     "phone",
+     "tags"
+    ],
+    "routing_rules": [
+     "actions",
+     "channel",
+     "conditions",
+     "id",
+     "is_active",
+     "match_count",
+     "name",
+     "priority"
     ],
     "agents": [
      "name",
@@ -131264,11 +131407,6 @@
     "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "open",
@@ -131291,7 +131429,8 @@
     }
    ],
    "rule_comments": [
-    "Erro de dedup não pode derrubar a entrega: registra e segue."
+    "Erro de dedup não pode derrubar a entrega: registra e segue.",
+    "carregado é só o fallback quando nenhuma regra casa."
    ],
    "doc": "edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC (etapa 013), não por JWT de usuário.",
    "pagination": [
@@ -133668,10 +133807,27 @@
   }
  },
  "git": {
-  "sha": "35fb73a981a69dd90e8ea2333f0b1cf75e67afc1",
+  "sha": "2dcf3f3519714c5b93f32e89daba033fc875494c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2dcf3f3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: roteamento passa a aplicar as routing_rules nas entradas (#688)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/RoutingRules.tsx",
+     "supabase/functions/_shared/routing-rules.ts",
+     "supabase/functions/_shared/routing-rules_test.ts",
+     "supabase/functions/chat-widget-session/index.ts",
+     "supabase/functions/email-inbound/index.ts",
+     "supabase/functions/whatsapp-inbound/index.ts"
+    ]
+   },
    {
     "sha": "35fb73a",
     "date": "2026-12-07",
@@ -134058,24 +134214,12 @@
      ".github/workflows/contexto.yml",
      ".github/workflows/inventario-estado-semanal.yml"
     ]
-   },
-   {
-    "sha": "bcf0566",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(edges): resgata validacao de output de IA perdida na #650 (#657)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
-     "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/extract-crm-fields/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    25
+    26
    ],
    [
     "docs/edge-functions/README.md",
@@ -134096,6 +134240,34 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    1
+   ],
+   [
+    "src/pages/RoutingRules.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/routing-rules.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/routing-rules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/chat-widget-session/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/email-inbound/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/index.ts",
+    1
    ],
    [
     "supabase/functions/_shared/operation-capacity.ts",
@@ -134123,34 +134295,6 @@
    ],
    [
     "supabase/functions/voip-recommendations/__tests__/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/voip-recommendations/index.ts",
-    1
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/AppSidebar.test.tsx",
-    1
-   ],
-   [
-    "src/routes/__tests__/protectedRoutes.roles.test.tsx",
-    1
-   ],
-   [
-    "src/routes/protectedRoutes.tsx",
-    1
-   ],
-   [
-    "src/components/park/ParkCallDialog.tsx",
-    1
-   ],
-   [
-    "src/pages/CallPark.tsx",
     1
    ]
   ]
