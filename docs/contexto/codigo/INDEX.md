@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dd870eb4307c3be4b19e10b874efb0825b0be157` (2026-12-07T10:33:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4dbd10582def9bab0c85291cc84ba3d2adf5be79` (2026-12-07T11:20:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2054 |
 | arquivos_codigo | 1461 |
-| linhas_codigo | 195559 |
+| linhas_codigo | 195606 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,8 +385,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11464 nós · 29677 arestas · 1004 comunidades · grafo do commit `dd870eb4`
-- comunidades maiores: lucide-react (351), cn (255), usePageTitle (205), vitest (204), react (202), client.ts (191), traceHeaders (190), 5. Em uso por rota (160), buildCorsHeaders (157), safeFormatDatePtBR (145), sonner (142), Logger (128)
+- 11465 nós · 29690 arestas · 1011 comunidades · grafo do commit `4dbd1058`
+- comunidades maiores: lucide-react (330), badge.tsx (301), cn (206), vitest (202), sonner (196), react (189), security-alerts-webhook.ts (156), @tanstack/react-query (142), client.ts (139), validator.ts (132), Onda 5 — Robustez: erros, estados, concorrência (181–235, 55 etapas) (130), 5. Em uso por rota (120)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -448,6 +448,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `4dbd105` feat(trackers): excluir tracker com confirmacao (#674)
+- 2026-12-07 `d62cab9` fix(docs): remove marcadores de conflito do progresso (#683)
 - 2026-12-07 `dd870eb` feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)
 - 2026-12-07 `dbe195d` feat(espera): ouvir o som de aviso e critico na configuracao (#672)
 - 2026-12-07 `1cde7d8` feat(oportunidades): editar nome, valor e probabilidade do card (#671)
@@ -461,8 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `888e592` feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)
 - 2026-12-07 `353f158` docs(qa): auditoria dos 4 stashes pendentes (#662)
 - 2026-12-07 `270cf75` docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)
-- 2026-12-07 `71ff063` test: suite real para os 25 hooks sem nenhuma cobertura (A-045-B) (#660)
-- 2026-12-07 `a645fac` chore: resgata teste do useLoginLockout que ficou fora da main (#658)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

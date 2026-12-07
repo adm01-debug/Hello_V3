@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 982,
- "arestas": 3956,
+ "arestas": 3957,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -154,7 +154,7 @@
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 13
+   "importado_por": 14
   },
   {
    "arquivo": "supabase/functions/_shared/ai-body-schemas.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd870eb430` · branch `main` · 2026-12-07 13:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4dbd10582d` · branch `main` · 2026-12-07 14:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2701,7 +2701,7 @@ _nenhum item encontrado_
 | Erro ao verificar metas | `src/hooks/useQueueMetrics.ts` |
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
 | Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
-| … +254 linhas — lista completa em `context.json` | |
+| … +255 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

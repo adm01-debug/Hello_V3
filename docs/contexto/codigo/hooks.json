@@ -4436,7 +4436,7 @@
     "useTrackerMatches",
     "useTrackers"
    ],
-   "linhas": 87,
+   "linhas": 99,
    "dominio": "hooks",
    "tabelas": [
     "tracker_matches",

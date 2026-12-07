@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dd870eb4307c3be4b19e10b874efb0825b0be157",
+  "commit": "4dbd10582def9bab0c85291cc84ba3d2adf5be79",
   "branch": "main",
-  "data_commit": "2026-12-07T10:33:58-03:00",
+  "data_commit": "2026-12-07T11:20:59-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4dbd105",
+    "data": "2026-12-07",
+    "assunto": "feat(trackers): excluir tracker com confirmacao (#674)"
+   },
+   {
+    "sha": "d62cab9",
+    "data": "2026-12-07",
+    "assunto": "fix(docs): remove marcadores de conflito do progresso (#683)"
+   },
    {
     "sha": "dd870eb",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "b66c75c",
     "data": "2026-12-06",
     "assunto": "docs: marca pendencias de infra das etapas 013/044/112 como resolvidas em producao (#647)"
-   },
-   {
-    "sha": "83bed10",
-    "data": "2026-12-06",
-    "assunto": "fix(rls): passa para authenticated as policies restantes avaliadas por anon/public (#641)"
-   },
-   {
-    "sha": "c5c88c9",
-    "data": "2026-12-06",
-    "assunto": "fix(banco): recria as RPCs de agregacao da etapa 238 (#639)"
    }
   ],
-  "arquivos_mudados_7d": 489,
+  "arquivos_mudados_7d": 491,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/Contacts.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2054,
   "arquivos_codigo": 1461,
-  "linhas_codigo": 195559,
+  "linhas_codigo": 195606,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 393,
-   "linhas": 51528
+   "linhas": 51540
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 25680
+   "linhas": 25715
   },
   "src/routes": {
    "arquivos": 4,

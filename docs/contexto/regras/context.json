@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dd870eb4307c3be4b19e10b874efb0825b0be157",
+  "sha": "4dbd10582def9bab0c85291cc84ba3d2adf5be79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 13:41 UTC",
+  "generated_at": "2026-12-07 14:23 UTC",
   "files_total": 2101,
   "code_files": 1874,
-  "code_lines": 229720
+  "code_lines": 229767
  },
  "version": "1.3.2",
- "facts_hash": "78a0cde6c3f12a02",
+ "facts_hash": "0c7b78b00a90114c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -31678,7 +31678,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -36081,7 +36081,7 @@
   {
    "module": "src/hooks",
    "files": 393,
-   "lines": 51528,
+   "lines": 51540,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36578,7 +36578,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 25680,
+   "lines": 25715,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -38960,6 +38960,9 @@
      "src/hooks/useTrackers.ts"
     ],
     "update": [
+     "src/hooks/useTrackers.ts"
+    ],
+    "delete": [
      "src/hooks/useTrackers.ts"
     ]
    },
@@ -44721,6 +44724,10 @@
    {
     "file": "src/hooks/useTrackers.ts",
     "msg": "Erro ao criar tracker"
+   },
+   {
+    "file": "src/hooks/useTrackers.ts",
+    "msg": "Erro ao excluir o tracker"
    },
    {
     "file": "src/hooks/useTrunkFailoverMonitor.ts",
@@ -109730,7 +109737,7 @@
   },
   "src/hooks/useTrackers.ts": {
    "path": "src/hooks/useTrackers.ts",
-   "lines": 87,
+   "lines": 99,
    "exports": [
     "interface Tracker",
     "interface TrackerMatch",
@@ -109751,6 +109758,10 @@
      "op": "update"
     },
     {
+     "table": "trackers",
+     "op": "delete"
+    },
+    {
      "table": "tracker_matches",
      "op": "select"
     }
@@ -109762,7 +109773,8 @@
    },
    "errors": [
     "Erro ao alterar o tracker",
-    "Erro ao criar tracker"
+    "Erro ao criar tracker",
+    "Erro ao excluir o tracker"
    ],
    "rule_comments": [
     "\").order(\"created_at\", { ascending: false }).limit(500);"
@@ -121037,7 +121049,7 @@
   },
   "src/pages/Trackers.tsx": {
    "path": "src/pages/Trackers.tsx",
-   "lines": 163,
+   "lines": 198,
    "exports": [
     "function Trackers"
    ]
@@ -132763,10 +132775,30 @@
   }
  },
  "git": {
-  "sha": "dd870eb4307c3be4b19e10b874efb0825b0be157",
+  "sha": "4dbd10582def9bab0c85291cc84ba3d2adf5be79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "4dbd105",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(trackers): excluir tracker com confirmacao (#674)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useTrackers.ts",
+     "src/pages/Trackers.tsx"
+    ]
+   },
+   {
+    "sha": "d62cab9",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(docs): remove marcadores de conflito do progresso (#683)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "dd870eb",
     "date": "2026-12-07",
@@ -133095,32 +133127,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "3c4a2de",
-    "date": "2026-12-06",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "db880a0",
-    "date": "2026-12-06",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    17
    ],
    [
     "docs/edge-functions/README.md",
@@ -133135,12 +133147,12 @@
     2
    ],
    [
-    "bun.lock",
-    2
+    "src/hooks/useTrackers.ts",
+    1
    ],
    [
-    "package.json",
-    2
+    "src/pages/Trackers.tsx",
+    1
    ],
    [
     "src/pages/Scorecards.tsx",
