@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5165c59c5c7d58d461a8686a1e931c9827b6f802",
+  "commit": "6d54ca30ca9e829f488bb9ff29acc7174927c479",
   "branch": "main",
-  "data_commit": "2026-12-07T07:58:35-03:00",
+  "data_commit": "2026-12-07T08:41:45-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6d54ca3",
+    "data": "2026-12-07",
+    "assunto": "feat(escala): editar turno existente na grade semanal (#667)"
+   },
    {
     "sha": "5165c59",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "db880a0",
     "data": "2026-12-06",
     "assunto": "chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)"
-   },
-   {
-    "sha": "218188d",
-    "data": "2026-12-06",
-    "assunto": "chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)"
    }
   ],
-  "arquivos_mudados_7d": 480,
+  "arquivos_mudados_7d": 481,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2052,
   "arquivos_codigo": 1459,
-  "linhas_codigo": 195200,
+  "linhas_codigo": 195234,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 164,
-   "linhas": 25496
+   "linhas": 25530
   },
   "src/routes": {
    "arquivos": 4,

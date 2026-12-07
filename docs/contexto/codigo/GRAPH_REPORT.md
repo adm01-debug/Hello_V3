@@ -1,17 +1,17 @@
 # Graph Report - Hello_V3  (2026-12-07)
 
 ## Corpus Check
-- 2081 files · ~1,263,474 words
+- 2081 files · ~1,263,779 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 4, .lock 3, .example 1)
 
 ## Summary
-- 11448 nodes · 29638 edges · 1030 communities (548 shown, 482 thin omitted)
+- 11448 nodes · 29639 edges · 1030 communities (548 shown, 482 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2018 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5165c59c`
+- Built from commit: `6d54ca30`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3015,8 +3015,8 @@ Cohesion: 0.67
 Nodes (3): 6.1 Supervisão, 6.2 Coaching, 6. 👨‍💼 Supervisão & Coaching
 
 ## Knowledge Gaps
-- **3518 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+3513 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4980 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3517 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+3512 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4979 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **482 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -3031,7 +3031,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Auditoria de testes` and `Núcleo de utilidades e observabilidade`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _3518 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _3517 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `lucide-react` be split into smaller, more focused modules?**
   _Cohesion score 0.022731216380357452 - nodes in this community are weakly interconnected._
 - **Should `cn` be split into smaller, more focused modules?**
