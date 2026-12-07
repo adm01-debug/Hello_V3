@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8747551a1c` · branch `main` · 2026-12-07 16:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `64d2d1c59c` · branch `main` · 2026-12-07 17:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2550,6 +2550,7 @@ _nenhum item encontrado_
 | useAuthContext must be used within an AuthProvider | `src/contexts/AuthContext.tsx` |
 | useCallContext must be used within CallProvider | `src/contexts/CallContext.tsx` |
 | useReauthContext must be used within a ReauthProvider | `src/contexts/ReauthContext.tsx` |
+| useSipContext must be used within SipProvider | `src/contexts/SipContext.tsx` |
 | useTheme must be used within ThemeProvider | `src/contexts/ThemeContext.tsx` |
 | Esta conta foi alterada por outro usuario. Recarregue antes de salvar. | `src/hooks/useAccountJourney.ts` |
 | Etapa alterada, mas o historico nao foi registrado | `src/hooks/useAccountJourney.ts` |
@@ -2710,8 +2711,7 @@ _nenhum item encontrado_
 | Qualidade da chamada degradando | `src/hooks/useQualityTrendAnalyzer.ts` |
 | Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
 | Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| Erro ao verificar metas | `src/hooks/useQueueMetrics.ts` |
-| … +257 linhas — lista completa em `context.json` | |
+| … +258 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2764,7 +2764,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3912 testes em 476 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3918 testes em 477 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3003,6 +3003,7 @@ _nenhum item encontrado_
 | `src/components/call-library/__tests__/SurveysPanel.test.tsx` | 6 | SurveysPanel · envia a pesquisa escolhida pelo id real (nao um valor fixo) · sem pesquisa cadastrada bloqueia o envio e explica o motivo · cria pesquisa com o nome informado … |
 | `src/components/compliance/dnc/__tests__/DNCTable.test.tsx` | 6 | DNCTable — rastreabilidade e edicao (etapa 175) · tem rotulo acessivel para editar e para remover, com o telefone · pede confirmacao mostrando o numero antes de remover · mostra autor e data quando a entrada foi removida … |
 | `src/components/contacts/__tests__/SavedFiltersBar.test.tsx` | 6 | SavedFiltersBar · avisa quando o usuário ainda não salvou nenhum filtro · aplica o preset clicado · aplica o filtro padrão uma única vez, mesmo com onApply trocando de identidade … |
+| `src/contexts/__tests__/SipContext.test.tsx` | 6 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |
 | `src/hooks/__tests__/useAudioOutputDevices.test.tsx` | 6 | useAudioOutputDevices · reporta não suportado quando setSinkId ausente · enumera dispositivos de saída e ignora inputs · persiste a preferência ao chamar setSinkId com sucesso … |
 | `src/hooks/__tests__/useBattleCardDetection.test.ts` | 6 | useBattleCardDetection · does nothing when inactive · matches contains keyword · matches exact keyword as a whole word … |
 | `src/hooks/__tests__/useBitrixAndWebAuthn.test.ts` | 6 | useBitrix · gets contacts from Bitrix · handles unconfigured service · useWebAuthn … |
@@ -3067,8 +3068,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx` | 5 | useExtensionsOverview · aggregates agents with trunks, devices, profiles and calls · handles empty datasets · throws when agents query errors … |
 | `src/hooks/__tests__/useHoldSoundAlert.coverage.test.tsx` | 5 | useHoldSoundAlert · toggles sound and persists to localStorage · reads persisted disabled state · plays test sounds … |
 | `src/hooks/__tests__/useLearning.coverage.test.tsx` | 5 | useLearning · loads modules and completions · markComplete success shows toast · markComplete error shows toast … |
-| `src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx` | 5 | useMultiDeviceRing · loads devices and default settings, runs mutations · updateSettings updates existing record · não cria outra linha de configurações quando a leitura falha … |
-| … +176 linhas — lista completa em `context.json` | | |
+| … +177 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3258,6 +3258,7 @@ _nenhum item encontrado_
 | Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor. | `src/components/coaching/CoachingPanel.tsx` |
 | LGPD Consent Required */} | `src/components/compliance/ComplianceSettings.tsx` |
 | Renderiza nada quando há apenas a opção "Todos" (nenhuma etiqueta em uso), | `src/components/dialer/phone/FavoriteTagFilter.tsx` |
+| o index.js ja opera no limite e o motor cresce com cada hook de VoIP. | `src/components/layout/AppLayout.tsx` |
 | não carrega (profile === null), mantém apenas os itens sem `roles`, | `src/components/layout/AppSidebar.tsx` |
 | não carrega, cada grupo mantém apenas os itens sem `roles` (menu mínimo). | `src/components/layout/AppSidebar.tsx` |
 | e usa `location.pathname` apenas para reiniciar a animação ao trocar de página. | `src/components/navigation/NavigationProgress.tsx` |

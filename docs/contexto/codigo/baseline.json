@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8747551a1cb423c6453fb6c1b690d4dc8e87683c",
+  "commit": "64d2d1c59c4f3f56875b2a3f91d2db4c6b58cd81",
   "branch": "main",
-  "data_commit": "2026-12-07T12:43:52-03:00",
+  "data_commit": "2026-12-07T13:38:26-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "64d2d1c",
+    "data": "2026-12-07",
+    "assunto": "fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)"
+   },
    {
     "sha": "8747551",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "c34e1e4",
     "data": "2026-12-07",
     "assunto": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#611)"
-   },
-   {
-    "sha": "bcf0566",
-    "data": "2026-12-07",
-    "assunto": "fix(edges): resgata validacao de output de IA perdida na #650 (#657)"
    }
   ],
-  "arquivos_mudados_7d": 512,
+  "arquivos_mudados_7d": 523,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 298
+    "mudancas": 296
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 77
+    "mudancas": 79
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 40
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/dialer",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "src/components/network",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "deno.lock",
@@ -254,7 +254,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 7
    },
    {
@@ -266,15 +274,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/useCadences.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/usePredictiveDialer.ts",
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
@@ -286,16 +290,12 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/PhoneDialer.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/validate-geo/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2062,
-  "arquivos_codigo": 1469,
-  "linhas_codigo": 196723,
+  "arquivos_total": 2064,
+  "arquivos_codigo": 1471,
+  "linhas_codigo": 196858,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 86,
-  "componentes": 464,
-  "hooks": 206,
+  "modulos": 87,
+  "componentes": 465,
+  "hooks": 207,
   "edge_functions": 100,
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 557,
+  "testes": 558,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -400,11 +400,11 @@
   },
   "src/components": {
    "arquivos": 406,
-   "linhas": 48513
+   "linhas": 48523
   },
   "src/contexts": {
-   "arquivos": 5,
-   "linhas": 588
+   "arquivos": 7,
+   "linhas": 702
   },
   "src/data": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 395,
-   "linhas": 51741
+   "linhas": 51752
   },
   "src/integrations": {
    "arquivos": 4,
@@ -505,12 +505,12 @@
    "linhas": 457
   },
   {
-   "arquivo": "src/hooks/useDNCCompliance.ts",
-   "linhas": 444
+   "arquivo": "src/hooks/useSipCall.ts",
+   "linhas": 452
   },
   {
-   "arquivo": "src/hooks/useSipCall.ts",
-   "linhas": 441
+   "arquivo": "src/hooks/useDNCCompliance.ts",
+   "linhas": 444
   },
   {
    "arquivo": "src/pages/Inbox.tsx",

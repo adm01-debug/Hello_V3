@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 464,
+ "total": 465,
  "orfaos": 13,
  "nomes_duplicados": {
   "KpiCards": [
@@ -1176,7 +1176,7 @@
     "useCallRecording",
     "useConferenceRecording",
     "useConversation",
-    "useSipCall",
+    "useSipContext",
     "useWavoipCall"
    ],
    "tabelas": [],
@@ -1994,7 +1994,7 @@
    "linhas": 174,
    "dominio": "components/dialer",
    "hooks_locais": [
-    "useSipCall"
+    "useSipContext"
    ],
    "tabelas": [],
    "edges": [],
@@ -2700,7 +2700,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 110,
+   "linhas": 120,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuthContext",
@@ -5292,7 +5292,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -5331,6 +5331,25 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/contexts/SipContext.tsx",
+   "exports": [
+    "SipEngine",
+    "SipProvider"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "dominio": "contexts",
+   "hooks_locais": [
+    "useCallContext",
+    "useSipCall",
+    "useSipContext"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -6053,7 +6072,7 @@
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
-    "useSipCall"
+    "useSipContext"
    ],
    "tabelas": [],
    "edges": [],
@@ -6797,7 +6816,7 @@
     "useDNCCompliance",
     "useDialerFavorites",
     "usePageTitle",
-    "useSipCall"
+    "useSipContext"
    ],
    "tabelas": [],
    "edges": [],

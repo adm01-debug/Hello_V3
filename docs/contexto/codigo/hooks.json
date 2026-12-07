@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 206,
+ "total": 207,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -383,11 +383,12 @@
     "useMultiChannelCall"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/calls/ActiveCallBar.tsx",
     "src/components/calls/UnifiedSoftphone.tsx",
+    "src/contexts/SipContext.tsx",
     "src/hooks/usePredictiveDialer.ts",
     "src/pages/PhoneDialer.tsx"
    ],
@@ -443,6 +444,34 @@
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
     "src/components/auth/SessionExpiredDialog.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/contexts/SipContext.tsx",
+   "hooks_exportados": [
+    "useSipContext"
+   ],
+   "linhas": 44,
+   "dominio": "contexts",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallContext",
+    "useContext",
+    "useEffect",
+    "useSipCall"
+   ],
+   "canais_realtime": [],
+   "usado_por": 6,
+   "usado_por_arquivos": [
+    "src/components/calls/UnifiedSoftphone.tsx",
+    "src/components/dialer/DialerControlPanel.tsx",
+    "src/components/layout/AppLayout.tsx",
+    "src/hooks/usePredictiveDialer.ts",
+    "src/pages/Calls.tsx",
+    "src/pages/PhoneDialer.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -3436,7 +3465,7 @@
     "useCallContext",
     "useCallback",
     "useEffect",
-    "useSipCall",
+    "useSipContext",
     "useState"
    ],
    "canais_realtime": [
@@ -4179,7 +4208,7 @@
    "hooks_exportados": [
     "useSipCall"
    ],
-   "linhas": 441,
+   "linhas": 452,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4195,14 +4224,10 @@
     "useVoipQualityMonitor"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 2,
    "usado_por_arquivos": [
     "src/components/calls/SipConnectionStatus.tsx",
-    "src/components/calls/UnifiedSoftphone.tsx",
-    "src/components/dialer/DialerControlPanel.tsx",
-    "src/hooks/usePredictiveDialer.ts",
-    "src/pages/Calls.tsx",
-    "src/pages/PhoneDialer.tsx"
+    "src/contexts/SipContext.tsx"
    ],
    "coberto_por_testes": 1
   },

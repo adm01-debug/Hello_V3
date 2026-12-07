@@ -674,6 +674,7 @@
     "useRedactCall",
     "useRedactionLog",
     "useSipCall",
+    "useSipContext",
     "useTrunkUsageReporter",
     "useVoiceCommand",
     "useVoicePrints",
@@ -1218,6 +1219,7 @@
     "useQualityTrendAnalyzer",
     "useRingtoneSettings",
     "useSipCall",
+    "useSipContext",
     "useSyncHistory",
     "useTrunkUsageReporter",
     "useVoicePreferences",
@@ -1291,6 +1293,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "contexts",
     "hooks",
     "lib"
    ],
@@ -1660,7 +1663,7 @@
    "modulo": "components/layout",
    "arquivos": 9,
    "testes": 1,
-   "linhas": 1045,
+   "linhas": 1055,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1848,6 +1851,7 @@
     "useShifts",
     "useSidebar",
     "useSipCall",
+    "useSipContext",
     "useSkills",
     "useSlaCompliance",
     "useSlaPolicies",
@@ -3621,13 +3625,13 @@
   },
   {
    "modulo": "contexts",
-   "arquivos": 5,
+   "arquivos": 6,
    "testes": 0,
-   "linhas": 588,
+   "linhas": 632,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 5,
+   "componentes": 6,
    "hooks_locais": [
     "useAuth",
     "useAuthActions",
@@ -3642,28 +3646,38 @@
     "useCallTransfer",
     "useDNCCompliance",
     "useMultiChannelCall",
+    "useQualityTrendAnalyzer",
     "useReauthContext",
     "useSessionExpiry",
-    "useTheme"
+    "useSipCall",
+    "useSipContext",
+    "useTheme",
+    "useTrunkUsageReporter",
+    "useVoipAutoRemediation",
+    "useVoipQualityMonitor"
    ],
    "hooks_definidos": [
     "useAuthContext",
     "useCallContext",
     "useReauthContext",
     "useSessionExpiry",
+    "useSipContext",
     "useTheme"
    ],
    "edges": [
     "analyze-talk-ratio",
     "bitrix-api",
     "detect-key-moments",
-    "generate-meeting-summary"
+    "generate-meeting-summary",
+    "sip-config",
+    "turn-credentials"
    ],
    "tabelas": [
     "agents",
     "bitrix_departments",
     "bitrix_users",
     "call_analyses",
+    "call_quality_metrics",
     "call_sessions",
     "call_summaries",
     "call_transcriptions",
@@ -3675,12 +3689,14 @@
     "dnc_list",
     "hold_events",
     "user_profiles",
-    "user_roles"
+    "user_roles",
+    "voip_quality_alerts"
    ],
    "rpcs": [
     "add_to_dnc",
     "check_calling_hours",
-    "check_dnc"
+    "check_dnc",
+    "record_trunk_usage"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -3700,6 +3716,7 @@
    "importado_por_outros_modulos": [
     "components/auth",
     "components/calls",
+    "components/dialer",
     "components/layout",
     "hooks",
     "hooks/telemetry",
@@ -3715,6 +3732,34 @@
     "@supabase/supabase-js",
     "@tanstack/react-query"
    ]
+  },
+  {
+   "modulo": "contexts/__tests__",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
   },
   {
    "modulo": "data",
@@ -3748,7 +3793,7 @@
    "modulo": "hooks",
    "arquivos": 180,
    "testes": 0,
-   "linhas": 24031,
+   "linhas": 24042,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3921,6 +3966,7 @@
     "useShiftSwapSuggestions",
     "useShifts",
     "useSipCall",
+    "useSipContext",
     "useSkills",
     "useSlaCompliance",
     "useSlaPolicies",
@@ -5192,6 +5238,7 @@
     "useScheduledCallbacks",
     "useSendMessage",
     "useSipCall",
+    "useSipContext",
     "useSkills",
     "useSlaCompliance",
     "useSlaPolicies",
@@ -6428,6 +6475,7 @@
     "useShiftSwapSuggestions",
     "useShifts",
     "useSipCall",
+    "useSipContext",
     "useSkills",
     "useSlaCompliance",
     "useSlaPolicies",
@@ -7477,6 +7525,7 @@
     "useShiftSwapSuggestions",
     "useShifts",
     "useSipCall",
+    "useSipContext",
     "useSkills",
     "useSlaCompliance",
     "useSlaPolicies",

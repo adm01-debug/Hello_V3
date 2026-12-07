@@ -550,12 +550,12 @@
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
    "src/contexts/CallContext.tsx",
+   "src/contexts/SipContext.tsx",
    "src/hooks/useAgentStatus.ts",
    "src/hooks/useAtalhosChamada.ts",
    "src/hooks/useCallRecording.ts",
    "src/hooks/useConferenceRecording.ts",
    "src/hooks/useMultiChannelCall.ts",
-   "src/hooks/useSipCall.ts",
    "src/hooks/useWavoipCall.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/audio/deviceTest.ts",
@@ -1065,8 +1065,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
-   "src/hooks/usePredictiveDialer.ts",
-   "src/hooks/useSipCall.ts"
+   "src/contexts/SipContext.tsx",
+   "src/hooks/usePredictiveDialer.ts"
   ],
   "src/components/dialer/PredictiveDialerPanel.tsx": [
    "src/components/dialer/AddContactsDialog.tsx",
@@ -1368,6 +1368,7 @@
    "src/components/ui/sidebar.tsx",
    "src/components/ui/tooltip.tsx",
    "src/contexts/AuthContext.tsx",
+   "src/contexts/SipContext.tsx",
    "src/hooks/telemetry/useTelemetry.ts"
   ],
   "src/components/layout/AppSidebar.tsx": [
@@ -2323,6 +2324,10 @@
    "src/lib/logger.ts",
    "src/lib/session-expiry.ts"
   ],
+  "src/contexts/SipContext.tsx": [
+   "src/contexts/CallContext.tsx",
+   "src/hooks/useSipCall.ts"
+  ],
   "src/hooks/auth/index.ts": [
    "src/hooks/auth/useAuthActions.ts",
    "src/hooks/auth/useAuthProfile.ts",
@@ -2821,10 +2826,10 @@
   ],
   "src/hooks/usePredictiveDialer.ts": [
    "src/contexts/CallContext.tsx",
+   "src/contexts/SipContext.tsx",
    "src/hooks/predictive-dialer/api.ts",
    "src/hooks/predictive-dialer/types.ts",
    "src/hooks/useMultiChannelCall.ts",
-   "src/hooks/useSipCall.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -3588,8 +3593,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/hooks/usePageTitle.ts",
-   "src/hooks/useSipCall.ts"
+   "src/contexts/SipContext.tsx",
+   "src/hooks/usePageTitle.ts"
   ],
   "src/pages/Coaching.tsx": [
    "src/components/coaching/CoachingAssignmentsPanel.tsx",
@@ -4074,13 +4079,13 @@
    "src/components/voice/VoiceAssistantOrb.tsx",
    "src/components/voice/voice-intent.ts",
    "src/contexts/CallContext.tsx",
+   "src/contexts/SipContext.tsx",
    "src/hooks/useAtalhosChamada.ts",
    "src/hooks/useCallHistory.ts",
    "src/hooks/useDNCCompliance.ts",
    "src/hooks/useDialerFavorites.ts",
    "src/hooks/useMultiChannelCall.ts",
    "src/hooks/usePageTitle.ts",
-   "src/hooks/useSipCall.ts",
    "src/lib/incoming-call-alert.ts",
    "src/lib/utils.ts"
   ],

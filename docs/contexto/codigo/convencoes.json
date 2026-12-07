@@ -9,12 +9,12 @@
   "componentes": [
    "src/components (328)",
    "src/pages (129)",
-   "src/contexts (5)"
+   "src/contexts (6)"
   ],
   "hooks": [
    "src/hooks (186)",
    "src/components (12)",
-   "src/contexts (5)"
+   "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (86)",
@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (459)",
+   "co-localizado (__tests__) (460)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (464)"
+  ".tsx (465)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)",
    "feat(escala): botao e dialog para solicitar folga (#682)",
    "feat(onboarding): progresso do setup persiste por usuario (#681)",
    "feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)",
-   "feat(gamificacao): progresso de metas usa as chamadas e notas reais do agente (#678)",
-   "feat(configuracoes): microfone e alto-falante reais aplicados em toda captura de audio (#677)"
+   "feat(gamificacao): progresso de metas usa as chamadas e notas reais do agente (#678)"
   ]
  },
  "pr_template": null,

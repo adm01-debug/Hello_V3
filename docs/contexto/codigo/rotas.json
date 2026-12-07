@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "lazy": 111
+  "lazy": 112
  },
  "urls": [
   {
@@ -57,6 +57,7 @@
     "useRingtoneSettings",
     "useSearchParams",
     "useSipCall",
+    "useSipContext",
     "useState",
     "useSyncHistory",
     "useTrunkUsageReporter",
@@ -90,6 +91,7 @@
     "useQualityTrendAnalyzer",
     "useRingtoneSettings",
     "useSipCall",
+    "useSipContext",
     "useSyncHistory",
     "useTrunkUsageReporter",
     "useVoiceCommand",
@@ -150,7 +152,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": false,
@@ -1392,6 +1394,7 @@
     "useQueryClient",
     "useRef",
     "useSipCall",
+    "useSipContext",
     "useState",
     "useTrunkUsageReporter",
     "useVoiceCommand",
@@ -1427,6 +1430,7 @@
     "usePageTitle",
     "useQualityTrendAnalyzer",
     "useSipCall",
+    "useSipContext",
     "useTrunkUsageReporter",
     "useVoiceCommand",
     "useVoipAutoRemediation",
@@ -1485,7 +1489,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": false,
@@ -1951,6 +1955,7 @@
     "useQueryClient",
     "useRef",
     "useSipCall",
+    "useSipContext",
     "useState",
     "useTrunkUsageReporter",
     "useVirtualizer",
@@ -1976,6 +1981,7 @@
     "usePredictiveDialer",
     "useQualityTrendAnalyzer",
     "useSipCall",
+    "useSipContext",
     "useTrunkUsageReporter",
     "useVoipAutoRemediation",
     "useVoipQualityMonitor"
@@ -2027,7 +2033,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -6414,6 +6420,7 @@
   "SessionManagement": "src/pages/SessionManagement.tsx",
   "Settings": "src/pages/Settings.tsx",
   "ShiftSwapSuggestions": "src/pages/ShiftSwapSuggestions.tsx",
+  "SipProvider": "src/contexts/SipContext.tsx",
   "Skills": "src/pages/Skills.tsx",
   "SlaViolations": "src/pages/SlaViolations.tsx",
   "SloDashboard": "src/pages/admin/SloDashboard.tsx",
