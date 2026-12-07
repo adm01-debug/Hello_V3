@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "996bee0d3220318f14553fb05bb35e4d5ce29ed3",
+  "sha": "c5c88c9098fb64757f4eae3754690305ba4699bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 00:03 UTC",
-  "files_total": 2056,
-  "code_files": 1830,
-  "code_lines": 222487
+  "generated_at": "2026-12-07 00:34 UTC",
+  "files_total": 2057,
+  "code_files": 1831,
+  "code_lines": 222584
  },
  "version": "1.3.2",
- "facts_hash": "310e8215886de93e",
+ "facts_hash": "2fe5ab02a81a6466",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,7 @@
   "languages": {
    ".tsx": 700,
    ".ts": 678,
-   ".sql": 410,
+   ".sql": 411,
    ".mjs": 35,
    ".py": 5,
    ".js": 2
@@ -23382,6 +23382,39 @@
      "jsonb_array_elements"
     ]
    },
+   "agent_quality_ranking": {
+    "args": "p_since timestamptz",
+    "returns": "TABLE (\n  agent_name text,\n  total_calls bigint,\n  mos_avg numeric,\n  sla_pct numeric,\n  alerts_count bigint,\n  alerts_per_agent bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total_alertas bigint; v_agentes bigint; BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; SELECT count(*) INTO v_total_alertas FROM public.voip_quality_alerts a WHERE a.created_at >= p_since; RETURN QUERY WITH por_agente AS ( SELECT m.agent_name AS nome, count(*) AS chamadas, round(avg(m.mos_avg), 2) AS mos, round(100.0 * count(*) FILTER ( WHERE m.quality_label IN ('excellent', 'good') ) / count(*), 1) AS sla FROM public.call_quality_metrics m WHERE m.created_at >= p_since AND m.agent_name IS NOT NULL GROUP BY m.agent_name ) SELECT …",
+    "raises": [
+     "nao autorizado"
+    ],
+    "tables": [
+     "call_quality_metrics",
+     "por_agente",
+     "v_total_alertas",
+     "voip_quality_alerts"
+    ]
+   },
+   "security_alert_sources": {
+    "args": "p_since timestamptz",
+    "returns": "TABLE (source_type text, total bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT n.source_type, count(*) FROM public.notifications n WHERE n.category = 'security' AND n.created_at >= p_since AND n.source_type IS NOT NULL GROUP BY n.source_type ORDER BY n.source_type; END;",
+    "raises": [
+     "nao autorizado"
+    ],
+    "tables": [
+     "notifications"
+    ]
+   },
    "status_trunk_daily": {
     "args": "p_days integer DEFAULT 90",
     "returns": "TABLE (dia date, ok bigint, total bigint)",
@@ -23514,39 +23547,6 @@
     ],
     "tables": [
      "webhook_flush_metrics"
-    ]
-   },
-   "agent_quality_ranking": {
-    "args": "p_since timestamptz",
-    "returns": "TABLE (\n  agent_name text,\n  total_calls bigint,\n  mos_avg numeric,\n  sla_pct numeric,\n  alerts_count bigint,\n  alerts_per_agent bigint\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_total_alertas bigint; v_agentes bigint; BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; SELECT count(*) INTO v_total_alertas FROM public.voip_quality_alerts a WHERE a.created_at >= p_since; RETURN QUERY WITH por_agente AS ( SELECT m.agent_name AS nome, count(*) AS chamadas, round(avg(m.mos_avg), 2) AS mos, round(100.0 * count(*) FILTER ( WHERE m.quality_label IN ('excellent', 'good') ) / count(*), 1) AS sla FROM public.call_quality_metrics m WHERE m.created_at >= p_since AND m.agent_name IS NOT NULL GROUP BY m.agent_name ) SELECT …",
-    "raises": [
-     "nao autorizado"
-    ],
-    "tables": [
-     "call_quality_metrics",
-     "por_agente",
-     "v_total_alertas",
-     "voip_quality_alerts"
-    ]
-   },
-   "security_alert_sources": {
-    "args": "p_since timestamptz",
-    "returns": "TABLE (source_type text, total bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT n.source_type, count(*) FROM public.notifications n WHERE n.category = 'security' AND n.created_at >= p_since AND n.source_type IS NOT NULL GROUP BY n.source_type ORDER BY n.source_type; END;",
-    "raises": [
-     "nao autorizado"
-    ],
-    "tables": [
-     "notifications"
     ]
    },
    "geo_settings_exige_lista": {
@@ -27480,6 +27480,7 @@
    "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/migrations/20261203210000_call_sessions_created_at_idx.sql",
    "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
+   "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql",
    "supabase/migrations/20261204011000_status_diario_publico.sql",
    "supabase/migrations/20261204030000_contact_insights_metrics.sql",
    "supabase/migrations/20261204050000_indices_uso_real.sql",
@@ -29390,6 +29391,54 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
    },
    {
     "kind": "revoke",
@@ -36972,8 +37021,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 336,
-   "lines": 24713,
+   "files": 337,
+   "lines": 24810,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -83708,6 +83757,39 @@
      "jsonb_array_elements"
     ]
    },
+   "agent_quality_ranking": {
+    "args": "p_since timestamptz",
+    "returns": "TABLE (\n  agent_name text,\n  total_calls bigint,\n  mos_avg numeric,\n  sla_pct numeric,\n  alerts_count bigint,\n  alerts_per_agent bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total_alertas bigint; v_agentes bigint; BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; SELECT count(*) INTO v_total_alertas FROM public.voip_quality_alerts a WHERE a.created_at >= p_since; RETURN QUERY WITH por_agente AS ( SELECT m.agent_name AS nome, count(*) AS chamadas, round(avg(m.mos_avg), 2) AS mos, round(100.0 * count(*) FILTER ( WHERE m.quality_label IN ('excellent', 'good') ) / count(*), 1) AS sla FROM public.call_quality_metrics m WHERE m.created_at >= p_since AND m.agent_name IS NOT NULL GROUP BY m.agent_name ) SELECT …",
+    "raises": [
+     "nao autorizado"
+    ],
+    "tables": [
+     "call_quality_metrics",
+     "por_agente",
+     "v_total_alertas",
+     "voip_quality_alerts"
+    ]
+   },
+   "security_alert_sources": {
+    "args": "p_since timestamptz",
+    "returns": "TABLE (source_type text, total bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT n.source_type, count(*) FROM public.notifications n WHERE n.category = 'security' AND n.created_at >= p_since AND n.source_type IS NOT NULL GROUP BY n.source_type ORDER BY n.source_type; END;",
+    "raises": [
+     "nao autorizado"
+    ],
+    "tables": [
+     "notifications"
+    ]
+   },
    "status_trunk_daily": {
     "args": "p_days integer DEFAULT 90",
     "returns": "TABLE (dia date, ok bigint, total bigint)",
@@ -83840,39 +83922,6 @@
     ],
     "tables": [
      "webhook_flush_metrics"
-    ]
-   },
-   "agent_quality_ranking": {
-    "args": "p_since timestamptz",
-    "returns": "TABLE (\n  agent_name text,\n  total_calls bigint,\n  mos_avg numeric,\n  sla_pct numeric,\n  alerts_count bigint,\n  alerts_per_agent bigint\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_total_alertas bigint; v_agentes bigint; BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; SELECT count(*) INTO v_total_alertas FROM public.voip_quality_alerts a WHERE a.created_at >= p_since; RETURN QUERY WITH por_agente AS ( SELECT m.agent_name AS nome, count(*) AS chamadas, round(avg(m.mos_avg), 2) AS mos, round(100.0 * count(*) FILTER ( WHERE m.quality_label IN ('excellent', 'good') ) / count(*), 1) AS sla FROM public.call_quality_metrics m WHERE m.created_at >= p_since AND m.agent_name IS NOT NULL GROUP BY m.agent_name ) SELECT …",
-    "raises": [
-     "nao autorizado"
-    ],
-    "tables": [
-     "call_quality_metrics",
-     "por_agente",
-     "v_total_alertas",
-     "voip_quality_alerts"
-    ]
-   },
-   "security_alert_sources": {
-    "args": "p_since timestamptz",
-    "returns": "TABLE (source_type text, total bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role)) THEN RAISE EXCEPTION 'nao autorizado' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT n.source_type, count(*) FROM public.notifications n WHERE n.category = 'security' AND n.created_at >= p_since AND n.source_type IS NOT NULL GROUP BY n.source_type ORDER BY n.source_type; END;",
-    "raises": [
-     "nao autorizado"
-    ],
-    "tables": [
-     "notifications"
     ]
    },
    "geo_settings_exige_lista": {
@@ -84931,6 +84980,10 @@
    {
     "file": "supabase/functions/whatsapp-inbound/index.ts",
     "limit": "10"
+   },
+   {
+    "file": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql",
+    "limit": "5000"
    },
    {
     "file": "supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql",
@@ -91275,6 +91328,54 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "agent_quality_ranking",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "security_alert_sources",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
    },
    {
     "kind": "revoke",
@@ -129212,6 +129313,13 @@
    "lines": 63,
    "uses_service_role": true
   },
+  "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql": {
+   "path": "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql",
+   "lines": 97,
+   "pagination": [
+    "5000"
+   ]
+  },
   "supabase/migrations/20261204011000_status_diario_publico.sql": {
    "path": "supabase/migrations/20261204011000_status_diario_publico.sql",
    "lines": 47
@@ -130170,10 +130278,28 @@
   }
  },
  "git": {
-  "sha": "996bee0d3220318f14553fb05bb35e4d5ce29ed3",
+  "sha": "c5c88c9098fb64757f4eae3754690305ba4699bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c5c88c9",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(banco): recria as RPCs de agregacao da etapa 238 (#639)",
+    "files": [
+     "supabase/migrations/20261203233000_agregacoes_listagens_admin.sql"
+    ]
+   },
+   {
+    "sha": "11e0922",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): etapas 018/019/022 ja estao aplicadas em producao (#646)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "996bee0",
     "date": "2026-12-06",
@@ -130631,26 +130757,6 @@
      "supabase/functions/score-call/index.test.ts",
      "supabase/functions/score-call/index.ts"
     ]
-   },
-   {
-    "sha": "a7527b6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(docs): regenera o catalogo de edge functions (#588)",
-    "files": [
-     "docs/edge-functions/README.md"
-    ]
-   },
-   {
-    "sha": "167db31",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: guard da fila de migrations no CI (etapa 289) (#531)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/check-migrations.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -130660,7 +130766,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    9
+    8
    ],
    [
     "bun.lock",
@@ -130669,10 +130775,6 @@
    [
     "package.json",
     4
-   ],
-   [
-    ".github/workflows/ci.yml",
-    3
    ],
    [
     "scripts/ci/apply-migrations.sh",
@@ -130700,6 +130802,10 @@
    ],
    [
     "scripts/ci/run-rls-tests.sh",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
     2
    ],
    [

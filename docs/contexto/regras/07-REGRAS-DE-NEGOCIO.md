@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `996bee0d32` · branch `main` · 2026-12-07 00:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5c88c9098` · branch `main` · 2026-12-07 00:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2382,6 +2382,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/webauthn-authenticate/index.ts` |
 | 1 | `supabase/functions/whatsapp-inbound/index.ts` |
 | 10 | `supabase/functions/whatsapp-inbound/index.ts` |
+| 5000 | `supabase/migrations/20261203233000_agregacoes_listagens_admin.sql` |
 | 1 | `supabase/migrations/20261205005600_queue_metrics_service_level_threshold.sql` |
 
 ## I. Regras implícitas em mensagens de erro/validação

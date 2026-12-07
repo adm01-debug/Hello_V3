@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "996bee0d3220318f14553fb05bb35e4d5ce29ed3",
+  "commit": "c5c88c9098fb64757f4eae3754690305ba4699bc",
   "branch": "main",
-  "data_commit": "2026-12-06T20:39:06-03:00",
+  "data_commit": "2026-12-06T21:25:29-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c5c88c9",
+    "data": "2026-12-06",
+    "assunto": "fix(banco): recria as RPCs de agregacao da etapa 238 (#639)"
+   },
+   {
+    "sha": "11e0922",
+    "data": "2026-12-06",
+    "assunto": "docs(progresso): etapas 018/019/022 ja estao aplicadas em producao (#646)"
+   },
    {
     "sha": "996bee0",
     "data": "2026-12-06",
@@ -121,27 +131,17 @@
     "sha": "ad3bf46",
     "data": "2026-12-04",
     "assunto": "feat(edge): agregacao dos padroes de chamada sem N+1 (etapa 248) (#590)"
-   },
-   {
-    "sha": "2017ee8",
-    "data": "2026-12-04",
-    "assunto": "feat(insights): painel usa a RPC agregada em vez da tabela inteira (etapa 239) (#593)"
-   },
-   {
-    "sha": "0e3d37e",
-    "data": "2026-12-04",
-    "assunto": "fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (etapa 112) (#581)"
    }
   ],
-  "arquivos_mudados_7d": 418,
+  "arquivos_mudados_7d": 419,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 277
+    "mudancas": 276
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 186
+    "mudancas": 185
    },
    {
     "pasta": "src/lib/__tests__",
@@ -184,12 +184,12 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 26
+    "pasta": "src/components/dialer",
+    "mudancas": 25
    },
    {
-    "pasta": "src/components/dialer",
-    "mudancas": 26
+    "pasta": "src/components/contacts",
+    "mudancas": 24
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 186
+    "mudancas": 185
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -262,18 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/usePredictiveDialer.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Contacts.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
@@ -286,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/useCadences.ts",
     "mudancas": 6
    },
@@ -294,7 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/usePredictiveDialer.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/Cadences.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Contacts.tsx",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2009,
+  "arquivos_total": 2010,
   "arquivos_codigo": 1419,
   "linhas_codigo": 188473,
   "rotas": 108,
@@ -326,7 +326,7 @@
   "hooks": 204,
   "edge_functions": 100,
   "tabelas": 174,
-  "migrations": 336,
+  "migrations": 337,
   "cron_jobs": 21,
   "testes": 515,
   "workflows": 7,

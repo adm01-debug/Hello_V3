@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): recria as RPCs de agregacao da etapa 238 (#639)",
+   "docs(progresso): etapas 018/019/022 ja estao aplicadas em producao (#646)",
    "feat(softphone): atalhos de teclado da chamada e Central de Ajuda ligada (#638)",
    "docs(progresso): etapa 065 recebe a causa medida — nao existe tronco SIP real (#645)",
-   "chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)",
-   "chore(deps-dev): Bump eslint-config-prettier from 9.1.2 to 10.1.9 (#616)",
-   "chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)"
+   "chore(deps-dev): bump @testing-library/jest-dom from 6.10.0 to 8.0.0 (#613)"
   ]
  },
  "pr_template": null,
