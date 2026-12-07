@@ -19,6 +19,9 @@ export interface ParkCallDialogProps {
   orbit: CallParkOrbit | null;
   slot: number | null;
   saving: boolean;
+  /** Dados da chamada viva, usados para nao redigitar telefone e nome. */
+  defaultContactName?: string | null;
+  defaultContactPhone?: string | null;
   onConfirm: (input: { contactName: string | null; contactPhone: string | null; notes: string | null }) => void;
 }
 
@@ -29,6 +32,8 @@ export function ParkCallDialog({
   orbit,
   slot,
   saving,
+  defaultContactName,
+  defaultContactPhone,
   onConfirm,
 }: ParkCallDialogProps) {
   const [contactName, setContactName] = useState('');
@@ -37,10 +42,10 @@ export function ParkCallDialog({
 
   useEffect(() => {
     if (!open) return;
-    setContactName('');
-    setContactPhone('');
+    setContactName(defaultContactName ?? '');
+    setContactPhone(defaultContactPhone ?? '');
     setNotes('');
-  }, [open]);
+  }, [open, defaultContactName, defaultContactPhone]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
