@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1cde7d88b61744159e9a2a8a1a0718efd3c970df",
+  "sha": "dbe195de5a4878fc70772955e8bf261ee139daa9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 13:17 UTC",
+  "generated_at": "2026-12-07 13:25 UTC",
   "files_total": 2101,
   "code_files": 1874,
-  "code_lines": 229687
+  "code_lines": 229702
  },
  "version": "1.3.2",
- "facts_hash": "b87392fa946562bd",
+ "facts_hash": "c3a2a311f1f91d58",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -30841,7 +30841,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "",
@@ -36578,7 +36578,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 25647,
+   "lines": 25662,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -119777,7 +119777,7 @@
   },
   "src/pages/HoldAlertSettings.tsx": {
    "path": "src/pages/HoldAlertSettings.tsx",
-   "lines": 320,
+   "lines": 335,
    "tables": [
     {
      "table": "hold_alert_settings",
@@ -132763,10 +132763,20 @@
   }
  },
  "git": {
-  "sha": "1cde7d88b61744159e9a2a8a1a0718efd3c970df",
+  "sha": "dbe195de5a4878fc70772955e8bf261ee139daa9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "dbe195d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(espera): ouvir o som de aviso e critico na configuracao (#672)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/HoldAlertSettings.tsx"
+    ]
+   },
    {
     "sha": "1cde7d8",
     "date": "2026-12-07",
@@ -133102,34 +133112,15 @@
     "author": "dependabot[bot]",
     "subject": "chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)",
     "files": []
-   },
-   {
-    "sha": "ffaa9b5",
-    "date": "2026-12-06",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)",
-    "files": [
-     "bun.lock",
-     "package.json",
-     "src/test/setup.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    14
    ],
    [
     "docs/edge-functions/README.md",
-    3
-   ],
-   [
-    "bun.lock",
-    3
-   ],
-   [
-    "package.json",
     3
    ],
    [
@@ -133139,6 +133130,18 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "bun.lock",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "src/pages/HoldAlertSettings.tsx",
+    1
    ],
    [
     "src/pages/Deals.tsx",
@@ -133190,10 +133193,6 @@
    ],
    [
     "src/components/renewals/RenewalDialog.tsx",
-    1
-   ],
-   [
-    "src/components/renewals/__tests__/RenewalDialog.test.tsx",
     1
    ]
   ]

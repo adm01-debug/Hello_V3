@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1cde7d88b61744159e9a2a8a1a0718efd3c970df",
+  "commit": "dbe195de5a4878fc70772955e8bf261ee139daa9",
   "branch": "main",
-  "data_commit": "2026-12-07T10:07:47-03:00",
+  "data_commit": "2026-12-07T10:22:45-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "dbe195d",
+    "data": "2026-12-07",
+    "assunto": "feat(espera): ouvir o som de aviso e critico na configuracao (#672)"
+   },
    {
     "sha": "1cde7d8",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "11e0922",
     "data": "2026-12-06",
     "assunto": "docs(progresso): etapas 018/019/022 ja estao aplicadas em producao (#646)"
-   },
-   {
-    "sha": "996bee0",
-    "data": "2026-12-06",
-    "assunto": "feat(softphone): atalhos de teclado da chamada e Central de Ajuda ligada (#638)"
    }
   ],
-  "arquivos_mudados_7d": 487,
+  "arquivos_mudados_7d": 488,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -250,10 +250,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/validate-geo/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".env.example",
     "mudancas": 7
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2054,
   "arquivos_codigo": 1461,
-  "linhas_codigo": 195526,
+  "linhas_codigo": 195541,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 25647
+   "linhas": 25662
   },
   "src/routes": {
    "arquivos": 4,

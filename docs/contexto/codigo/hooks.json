@@ -2693,9 +2693,10 @@
    "canais_realtime": [
     "hold-sound-settings"
    ],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/hooks/useActiveCallsRealtime.ts"
+    "src/hooks/useActiveCallsRealtime.ts",
+    "src/pages/HoldAlertSettings.tsx"
    ],
    "coberto_por_testes": 1
   },

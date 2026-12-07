@@ -6302,9 +6302,10 @@
     "HoldAlertSettings"
    ],
    "export_default": "HoldAlertSettings",
-   "linhas": 320,
+   "linhas": 335,
    "dominio": "pages",
    "hooks_locais": [
+    "useHoldSoundAlert",
     "usePageTitle"
    ],
    "tabelas": [

@@ -2515,11 +2515,15 @@
    "arquivo": "src/pages/HoldAlertSettings.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useCallback",
     "useEffect",
+    "useHoldSoundAlert",
+    "useMemo",
     "usePageTitle",
     "useState"
    ],
    "hooks_locais": [
+    "useHoldSoundAlert",
     "usePageTitle"
    ],
    "tabelas": [
@@ -2527,10 +2531,12 @@
    ],
    "rpcs": [],
    "edges": [],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "hold-sound-settings"
+   ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 12
   },
   {
    "protegida": false,
