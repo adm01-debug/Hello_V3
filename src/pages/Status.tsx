@@ -30,6 +30,8 @@ function groupByDay(rows: { at: string; ok: number; total: number }[]): DailySam
   const map = new Map<string, DailySample>();
   const now = new Date();
   for (let i = DAYS - 1; i >= 0; i--) {
+    // A chave e o dia UTC (as linhas chegam em UTC e o banco agrupa em UTC);
+    // meia-noite local em fuso negativo caia no dia seguinte.
     const d = startOfUtcDay(now);
     d.setUTCDate(d.getUTCDate() - i);
     const key = d.toISOString().slice(0, 10);

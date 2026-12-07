@@ -108,3 +108,33 @@ describe('Status — agregacao no banco (etapa 240)', () => {
     await waitFor(() => expect(screen.getByText('50.00%')).toBeInTheDocument());
   });
 });
+
+describe('Status - janela de dias em UTC (fuso de Sao Paulo)', () => {
+  beforeEach(() => {
+    rpcData.status_trunk_daily = [];
+    rpcData.status_webhook_daily = [];
+    delete rpcError.status_trunk_daily;
+    delete rpcError.status_webhook_daily;
+    vi.mocked(supabase.rpc).mockClear();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('conta a amostra do dia de hoje no dia UTC de hoje, nao no dia seguinte', async () => {
+    // 01:00Z de 06/12 = 22:00 de 05/12 em Sao Paulo. Com a chave em meia-noite
+    // LOCAL a ultima coluna da janela caia em 05/12 e a amostra de hoje (que o
+    // banco devolve por dia UTC) nao era encontrada.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-06T01:00:00Z'));
+    const at = '2026-12-06';
+    rpcData.status_trunk_daily = [{ dia: at, ok: 1, total: 1 }];
+    rpcData.status_webhook_daily = [{ dia: at, ok: 1, total: 1 }];
+    const { container } = renderPage();
+    await waitFor(() => expect(screen.getAllByText('100.00%')).toHaveLength(2));
+    const titulos = Array.from(container.querySelectorAll('[title]')).map((e) => e.getAttribute('title'));
+    expect(titulos[titulos.length - 1]).toBe(`${at}: 1/1 ok`);
+    expect(screen.getAllByText('sem incidentes')).toHaveLength(2);
+  });
+});
