@@ -66,6 +66,7 @@ const Deals = lazy(() => import("@/pages/Deals"));
 const Cadences = lazy(() => import("@/pages/Cadences"));
 const Trackers = lazy(() => import("@/pages/Trackers"));
 const Accounts = lazy(() => import("@/pages/Accounts"));
+const Colaboradores = lazy(() => import("@/pages/Colaboradores"));
 const Renewals = lazy(() => import("@/pages/Renewals"));
 const SuccessPlans = lazy(() => import("@/pages/SuccessPlans"));
 const Scheduling = lazy(() => import("@/pages/Scheduling"));
@@ -147,6 +148,7 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/cadences", element: Cadences, roles: ["supervisor", "admin"] },
   { path: "/trackers", element: Trackers, roles: ["supervisor", "admin"] },
   { path: "/accounts", element: Accounts, roles: ["agent", "supervisor", "admin"] },
+  { path: "/colaboradores", element: Colaboradores, roles: ["supervisor", "admin"] },
   { path: "/renewals", element: Renewals, roles: ["agent", "supervisor", "admin"] },
   { path: "/success-plans", element: SuccessPlans, roles: ["agent", "supervisor", "admin"] },
   { path: "/scheduling", element: Scheduling, roles: ["supervisor", "admin"] },

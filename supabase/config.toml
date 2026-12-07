@@ -353,3 +353,8 @@ verify_jwt = false
 
 [functions.whatsapp-rewrite]
 verify_jwt = true
+
+# Espelho de colaboradores (DP V3): o cron manda bearer opaco conferido no banco
+# (vault.colaboradores_dp_cron_token), entao nao ha JWT de usuario.
+[functions.sync-colaboradores-dp]
+verify_jwt = false
