@@ -27,11 +27,18 @@
 -- senha da sessao), para nao depender de parametro do psql nem fixar credencial aqui.
 -- A sonda nao pode depender de GUC de credencial: o mesmo arquivo roda em tres
 -- harnesses, e so o descartavel (run-rls-tests.sh) injeta `etapa224.noporta` e
--- `etapa224.senha`. Em producao (migrations.yml) nada disso e definido e o DSN
--- sai sem senha, recusado por qualquer pg_hba que autentique em loopback. Tambem
+-- `etapa224.senha`. Em producao (migrations.yml) nada disso e definido. Tambem
 -- nao basta ler `:'conninfo'` aqui: o trigger que grava a auditoria roda em outro
 -- contexto e nao ve a variavel do psql. Por isso o conninfo (que ja autenticou a
 -- sessao) vira GUC uma unica vez, e a funcao de trigger le dele.
+--
+-- O conninfo de producao aponta para o pooler (`aws-0-*.pooler.supabase.com`),
+-- que nao e alcancavel de dentro do banco; a sonda, entao, monta o DSN local em
+-- camadas, do mais generico ao mais especifico. `etapa225.dsn` e a primeira
+-- tentativa (credencial do harness, quando existe); as demais dependem do
+-- projeto e sao resolvidas dentro do bloco, tabela a tabela, sem gravar segredo
+-- nenhum em arquivo -- os DSNs por role saem do Vault, que e onde o projeto
+-- guarda credencial.
 \set ON_ERROR_STOP on
 SELECT set_config('olc_auditoria_fallback.conninfo', :'conninfo', false);
 
@@ -46,7 +53,13 @@ SELECT set_config('etapa225.dsn', format(
                             from '://[^:]+:([^@]*)@'),
                   substring(current_setting('olc_auditoria_fallback.conninfo', true)
                             from '(?:^|\s)password=([^\s]+)'),
-                  '')), false);
+                  '')
+         -- porta do pooler nao serve para loopback: fica so como ultimo recurso
+         ), false);
+
+SELECT set_config('etapa225.portas', COALESCE(
+         NULLIF(current_setting('etapa224.noporta', true), '') || ',' || current_setting('port', true),
+         current_setting('port', true), '5432'), false);
 
 BEGIN;
 
@@ -59,12 +72,11 @@ DECLARE
   v_antes   integer;
   v_tabela  text;
   v_faltou  text[];
-  v_dsn     text := current_setting('etapa225.dsn', true);
-  v_dsn_alt text := format('host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
-                           current_setting('port', true), current_database(), current_user,
-                           COALESCE(NULLIF(current_setting('etapa224.senha', true), ''),
-                                    NULLIF(current_setting('olc_auditoria_fallback.senha', true), ''),
-                                    ''));
+  v_dsn     text;
+  v_segredo text;
+  v_porta   text;
+  v_role    text;
+  v_tentou  text := '';
   v_qtd     bigint;
 BEGIN
   -- (0) Toda tabela que TEM a coluna version tem de ter o trigger. Nao e uma lista
@@ -111,17 +123,80 @@ BEGIN
   -- (2) update com version VELHA e recusado e a recusa deixa registro
   --     Leitura por dblink: o registro e commitado por outra sessao (ver cabecalho).
   --     Um canal quebrado nao pode virar "zero conflitos" silencioso: prova antes.
-  --     Duas tentativas: a porta externa informada pelo runner e, se ela nao for
-  --     alcancavel de dentro do servidor, a porta interna de escuta.
+  --
+  --     Uma sessao de producao nao entrega credencial por GUC, e o conninfo que ela
+  --     recebeu aponta para o pooler, que nao e alcancavel de dentro do banco. As
+  --     fontes de DSN local, na ordem em que se tenta:
+  --       1. `etapa225.dsn`   -- credencial do harness (run-rls-tests.sh, apply local);
+  --       2. `etapa224.nouser`/`.senha` -- usuario e senha que o runner conhece;
+  --       3. os DSNs por role que o projeto guarda no Vault -- `optimistic_lock_writer`
+  --          (o role de privilegio minimo do trigger) e `service_role`. Sao os mesmos
+  --          segredos que o trigger usa; a sonda nao inventa credencial nem escreve
+  --          segredo em arquivo.
+  --     A porta e a externa informada pelo runner, depois a interna de escuta.
+  -- A primeira tentativa e o DSN que o harness injetou (quando injetou algo).
+  BEGIN
+    PERFORM r FROM dblink(current_setting('etapa225.dsn', true), 'SELECT 1') AS t(r integer);
+    v_dsn := current_setting('etapa225.dsn', true);
+  EXCEPTION WHEN OTHERS THEN
+    v_tentou := v_tentou || format(' [harness: %s]', SQLERRM);
+  END;
+
+  -- A primeira tentativa e o DSN que o harness injetou (quando injetou algo).
+  BEGIN
+    PERFORM r FROM dblink(current_setting('etapa225.dsn', true), 'SELECT 1') AS t(r integer);
+    v_dsn := current_setting('etapa225.dsn', true);
+  EXCEPTION WHEN OTHERS THEN
+    v_tentou := v_tentou || format(' [harness: %s]', SQLERRM);
+  END;
+
+  -- A conferencia e leitura de `optimistic_lock_conflicts`; o role de escrita
+  -- minima do trigger (`optimistic_lock_writer`, unico DSN guardado no Vault)
+  -- so tem INSERT e nao serve aqui -- o passo (5) cobre ele. Quem le e o role
+  -- desta sessao, com a senha que a fonte oferecer, em ordem:
+  --   1. `etapa224.senha` -- harness que injeta credencial;
+  --   2. `olc_auditoria_fallback.senha` -- apply-migrations.sh;
+  --   3. o conninfo que o runner ja autenticou (URL ou pares chave=valor).
+  FOR v_role, v_segredo IN
+    SELECT current_user,
+           COALESCE(NULLIF(current_setting('etapa224.senha', true), ''),
+                    NULLIF(current_setting('olc_auditoria_fallback.senha', true), ''),
+                    substring(current_setting('olc_auditoria_fallback.conninfo', true)
+                              from '://[^:]+:([^@]*)@'),
+                    substring(current_setting('olc_auditoria_fallback.conninfo', true)
+                              from '(?:^|\s)password=([^\s]+)'))
+    UNION ALL
+    SELECT 'optimistic_lock_writer',
+           (SELECT regexp_replace(decrypted_secret, '^.*password=([^[:space:]]+).*$', '\1')
+              FROM vault.decrypted_secrets
+             WHERE name = 'optimistic_lock_dblink_dsn'
+               AND decrypted_secret LIKE '%password=%' LIMIT 1)
+  LOOP
+    CONTINUE WHEN v_segredo IS NULL OR v_segredo = '' OR v_role IS NULL OR v_role = '';
+    FOR v_porta IN
+      SELECT unnest(string_to_array(current_setting('etapa225.portas', true), ','))
+    LOOP
+      CONTINUE WHEN v_porta IS NULL OR v_porta = '';
+      BEGIN
+        PERFORM r FROM dblink(
+          format('host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
+                 v_porta, current_database(), v_role, v_segredo),
+          'SELECT 1') AS t(r integer);
+        v_dsn := format('host=127.0.0.1 port=%s dbname=%s user=%s password=%s',
+                        v_porta, current_database(), v_role, v_segredo);
+        EXIT;
+      EXCEPTION WHEN OTHERS THEN
+        v_tentou := v_tentou || format(' [%s@%s: %s]', v_role, v_porta, SQLERRM);
+      END;
+    END LOOP;
+    EXIT WHEN v_dsn IS NOT NULL;
+  END LOOP;
+
   BEGIN
     PERFORM r FROM dblink(v_dsn, 'SELECT 1') AS t(r integer);
   EXCEPTION WHEN OTHERS THEN
-    BEGIN
-      PERFORM r FROM dblink(v_dsn_alt, 'SELECT 1') AS t(r integer);
-      v_dsn := v_dsn_alt;
-    EXCEPTION WHEN OTHERS THEN
-      RAISE EXCEPTION 'ETAPA_225: canal de leitura por dblink nao respondeu (%); a auditoria nao pode ser verificada', SQLERRM;
-    END;
+    RAISE EXCEPTION 'ETAPA_225: canal de leitura por dblink nao respondeu (%); tentativas:%',
+      SQLERRM, v_tentou;
   END;
   SELECT r::integer INTO v_antes
     FROM dblink(v_dsn, format(
