@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useShifts } from '@/hooks/useShifts';
+import { useShifts, AgentShift } from '@/hooks/useShifts';
 import { useTimeOff } from '@/hooks/useTimeOff';
 import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
-import { Calendar, CalendarDays, Plus, CheckCircle2, XCircle, Clock3 } from 'lucide-react';
+import { Calendar, CalendarDays, Plus, CheckCircle2, XCircle, Clock3, Pencil } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { AdherencePanel } from '@/components/scheduling/AdherencePanel';
 
@@ -30,7 +30,8 @@ export default function Scheduling() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ agent_name: '', shift_date: '', start_time: '09:00', end_time: '18:00', break_minutes: 60 });
   const [creating, setCreating] = useState(false);
-  const { shifts, templates, isLoading, createShift, deleteShift } = useShifts(weekStart);
+  const [editingShift, setEditingShift] = useState<AgentShift | null>(null);
+  const { shifts, templates, isLoading, createShift, updateShift, deleteShift } = useShifts(weekStart);
   const { requests, review } = useTimeOff();
 
   const days = Array.from({ length: 7 }, (_, i) => {
@@ -38,22 +39,50 @@ export default function Scheduling() {
     return d;
   });
 
-  const handleCreate = () => {
+  const closeDialog = () => {
+    setOpen(false);
+    setEditingShift(null);
+  };
+
+  const handleEdit = (shift: AgentShift) => {
+    const toClock = (iso: string) => {
+      const parsed = new Date(iso);
+      return Number.isNaN(parsed.getTime()) ? '09:00' : parsed.toTimeString().slice(0, 5);
+    };
+    setForm({
+      agent_name: shift.agent_name,
+      shift_date: shift.shift_date,
+      start_time: toClock(shift.start_time),
+      end_time: toClock(shift.end_time),
+      break_minutes: shift.break_minutes,
+    });
+    setEditingShift(shift);
+  };
+
+  const handleSubmit = () => {
     if (creating || !form.agent_name || !form.shift_date) return;
     setCreating(true);
     const start = new Date(`${form.shift_date}T${form.start_time}:00`).toISOString();
     const end = new Date(`${form.shift_date}T${form.end_time}:00`).toISOString();
-    createShift({
+    const payload = {
       agent_name: form.agent_name,
       shift_date: form.shift_date,
       start_time: start,
       end_time: end,
       break_minutes: form.break_minutes,
-      template_id: null,
-      status: 'scheduled',
-      notes: null,
-    }, { onSettled: () => setCreating(false) });
-    setOpen(false);
+    };
+    if (editingShift) {
+      // updateShift preserva id, template_id, status e notes do turno original.
+      updateShift({ id: editingShift.id, ...payload }, { onSettled: () => setCreating(false) });
+    } else {
+      createShift({
+        ...payload,
+        template_id: null,
+        status: 'scheduled',
+        notes: null,
+      }, { onSettled: () => setCreating(false) });
+    }
+    closeDialog();
   };
 
   return (
@@ -79,12 +108,12 @@ export default function Scheduling() {
                 const d = new Date(weekStart); d.setDate(d.getDate() + 7); setWeekStart(d.toISOString().split('T')[0]);
               }}>Próxima semana →</Button>
             </div>
-            <Dialog open={open} onOpenChange={setOpen}>
+            <Dialog open={open || Boolean(editingShift)} onOpenChange={(value) => { setOpen(value); if (!value) setEditingShift(null); }}>
               <DialogTrigger asChild>
                 <Button size="sm"><Plus className="h-4 w-4 mr-1" /> Novo Turno</Button>
               </DialogTrigger>
               <DialogContent>
-                <DialogHeader><DialogTitle>Novo Turno</DialogTitle></DialogHeader>
+                <DialogHeader><DialogTitle>{editingShift ? 'Editar Turno' : 'Novo Turno'}</DialogTitle></DialogHeader>
                 <div className="space-y-3">
                   <div><Label>Agente</Label><Input value={form.agent_name} onChange={e => setForm({ ...form, agent_name: e.target.value })} /></div>
                   <div><Label>Data</Label><Input type="date" value={form.shift_date} onChange={e => setForm({ ...form, shift_date: e.target.value })} /></div>
@@ -94,7 +123,7 @@ export default function Scheduling() {
                   </div>
                   <div><Label>Intervalo (min)</Label><Input type="number" value={form.break_minutes} onChange={e => setForm({ ...form, break_minutes: Number(e.target.value) })} /></div>
                 </div>
-                <DialogFooter><Button onClick={handleCreate} disabled={creating}>Criar</Button></DialogFooter>
+                <DialogFooter><Button onClick={handleSubmit} disabled={creating}>{editingShift ? 'Salvar' : 'Criar'}</Button></DialogFooter>
               </DialogContent>
             </Dialog>
           </div>
@@ -117,7 +146,12 @@ export default function Scheduling() {
                             <div className="text-muted-foreground">
                               {safeToLocaleTimeString(s.start_time, 'pt-BR', { hour: '2-digit', minute: '2-digit' })} - {safeToLocaleTimeString(s.end_time, 'pt-BR', { hour: '2-digit', minute: '2-digit' })}
                             </div>
-                            <Button variant="ghost" size="sm" className="h-6 w-full text-destructive" onClick={() => deleteShift(s.id)}>Remover</Button>
+                            <div className="flex gap-1">
+                              <Button variant="ghost" size="sm" className="h-6 flex-1" onClick={() => handleEdit(s)}>
+                                <Pencil className="h-3 w-3 mr-1" />Editar
+                              </Button>
+                              <Button variant="ghost" size="sm" className="h-6 flex-1 text-destructive" onClick={() => deleteShift(s.id)}>Remover</Button>
+                            </div>
                           </div>
                         ))}
                     </div>
