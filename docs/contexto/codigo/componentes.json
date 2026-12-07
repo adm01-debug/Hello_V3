@@ -6147,7 +6147,7 @@
     "Deals"
    ],
    "export_default": "Deals",
-   "linhas": 159,
+   "linhas": 181,
    "dominio": "pages",
    "hooks_locais": [
     "useDeals",

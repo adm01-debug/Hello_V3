@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(oportunidades): editar nome, valor e probabilidade do card (#671)",
    "feat(relatorios): seletor de periodo passa a filtrar KPIs e grafico (#670)",
    "feat(agent assist): registrar objecao contornada ou perdida (#668)",
    "feat(escala): editar turno existente na grade semanal (#667)",
-   "feat(softphone): permitir agente ficar Offline pela tela (#669)",
-   "feat(callbacks): editar e reagendar retorno agendado (#666)"
+   "feat(softphone): permitir agente ficar Offline pela tela (#669)"
   ]
  },
  "pr_template": null,

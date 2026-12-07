@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e51a10bca28cbd8f7122c11a0ea293cb605ba661",
+  "sha": "1cde7d88b61744159e9a2a8a1a0718efd3c970df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 12:54 UTC",
+  "generated_at": "2026-12-07 13:17 UTC",
   "files_total": 2101,
   "code_files": 1874,
-  "code_lines": 229665
+  "code_lines": 229687
  },
  "version": "1.3.2",
- "facts_hash": "66724158eb968281",
+ "facts_hash": "b87392fa946562bd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36578,7 +36578,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 25625,
+   "lines": 25647,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -57560,14 +57560,14 @@
    },
    {
     "file": "src/pages/Deals.tsx",
-    "field": "status",
-    "value": "open",
+    "field": "stage",
+    "value": "prospecting",
     "kind": "escreve"
    },
    {
     "file": "src/pages/Deals.tsx",
-    "field": "stage",
-    "value": "prospecting",
+    "field": "status",
+    "value": "open",
     "kind": "escreve"
    },
    {
@@ -119667,7 +119667,7 @@
   },
   "src/pages/Deals.tsx": {
    "path": "src/pages/Deals.tsx",
-   "lines": 159,
+   "lines": 181,
    "exports": [
     "function Deals"
    ],
@@ -119678,13 +119678,13 @@
      "kind": "escreve"
     },
     {
-     "field": "status",
-     "value": "open",
+     "field": "stage",
+     "value": "prospecting",
      "kind": "escreve"
     },
     {
-     "field": "stage",
-     "value": "prospecting",
+     "field": "status",
+     "value": "open",
      "kind": "escreve"
     }
    ],
@@ -132763,10 +132763,20 @@
   }
  },
  "git": {
-  "sha": "e51a10bca28cbd8f7122c11a0ea293cb605ba661",
+  "sha": "1cde7d88b61744159e9a2a8a1a0718efd3c970df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "1cde7d8",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(oportunidades): editar nome, valor e probabilidade do card (#671)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/Deals.tsx"
+    ]
+   },
    {
     "sha": "e51a10b",
     "date": "2026-12-07",
@@ -133103,33 +133113,23 @@
      "package.json",
      "src/test/setup.ts"
     ]
-   },
-   {
-    "sha": "3062eef",
-    "date": "2026-12-06",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory (#612)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
-   ],
-   [
-    "bun.lock",
-    4
-   ],
-   [
-    "package.json",
-    4
+    13
    ],
    [
     "docs/edge-functions/README.md",
+    3
+   ],
+   [
+    "bun.lock",
+    3
+   ],
+   [
+    "package.json",
     3
    ],
    [
@@ -133139,6 +133139,10 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "src/pages/Deals.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
@@ -133190,10 +133194,6 @@
    ],
    [
     "src/components/renewals/__tests__/RenewalDialog.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useRenewals.ts",
     1
    ]
   ]
