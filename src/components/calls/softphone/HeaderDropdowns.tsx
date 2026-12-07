@@ -40,11 +40,12 @@ interface AgentSelectorProps {
   onClearAgent: () => void;
   onSetAvailable: () => void;
   onSetAway: () => void;
+  onSetOffline: () => void;
 }
 
 export function AgentSelector({
   currentAgent, agents, isInCall,
-  onSetAgent, onClearAgent, onSetAvailable, onSetAway,
+  onSetAgent, onClearAgent, onSetAvailable, onSetAway, onSetOffline,
 }: AgentSelectorProps) {
   return (
     <DropdownMenu>
@@ -84,6 +85,9 @@ export function AgentSelector({
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onSetAway} disabled={isInCall} className="gap-2">
               <span className="h-2 w-2 rounded-full bg-warning" /> Ausente
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={onSetOffline} disabled={isInCall} className="gap-2">
+              <span className="h-2 w-2 rounded-full bg-muted-foreground" /> Offline
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={onClearAgent} disabled={isInCall} className="text-destructive">

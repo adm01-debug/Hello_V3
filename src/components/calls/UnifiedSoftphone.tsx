@@ -61,7 +61,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
   const sipConnect = sipCall.connect;
   const sipToggleMute = sipCall.toggleMute;
   const recording = useCallRecording();
-  const { currentAgent, agents, setAgent, clearAgent, setStatusBusy, setStatusAvailable, setStatusAway } = useAgentStatus();
+  const { currentAgent, agents, setAgent, clearAgent, setStatusBusy, setStatusAvailable, setStatusAway, setStatusOffline } = useAgentStatus();
 
   useConferenceRecording({
     conference,
@@ -293,7 +293,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
             <AgentSelector
               currentAgent={currentAgent} agents={agents} isInCall={isInCall}
               onSetAgent={setAgent} onClearAgent={clearAgent}
-              onSetAvailable={setStatusAvailable} onSetAway={setStatusAway}
+              onSetAvailable={setStatusAvailable} onSetAway={setStatusAway} onSetOffline={setStatusOffline}
             />
 
             <ChannelSelector
