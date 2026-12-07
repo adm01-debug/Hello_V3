@@ -7,6 +7,7 @@ import { useCallTransfer } from './useCallTransfer';
 import { useCallSession } from './useCallSession';
 import { useBitrix, type BitrixCallData } from './useBitrix';
 import { useAuthContext } from '@/contexts/AuthContext';
+import type { EndedCallStatus } from '@/lib/pendingCallWrites';
 
 const log = logger.create('MultiChannelCall');
 export type CallChannel = 'webrtc' | 'wavoip' | 'sip';
@@ -301,6 +302,28 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
         } else {
           log.warn('Chamada sem bitrixCallId: telephony.externalcall.finish nao enviado', { callId: targetId });
         }
+      } else if (!ended.dbSessionId) {
+        // Sem sessão no banco (nunca chegou a "active") a chamada perdida não
+        // deixava rastro: a taxa de abandono e o nível de serviço (etapas 103/104)
+        // ignoravam justamente as chamadas que ninguém atendeu. Grava agora, já
+        // no desfecho final, como o doc 08 §5 (Lado B) recomenda.
+        const wasAnswered = ended.status === 'active' || ended.status === 'on-hold' ||
+          ended.status === 'conference' || ended.status === 'transferring';
+        const finalStatus: EndedCallStatus = wasAnswered
+          ? 'completed'
+          : ended.status === 'ringing' ? 'missed' : 'abandoned';
+        void (async () => {
+          const { error } = await supabase.from('call_sessions').insert({
+            caller_name: ended.contactName ?? 'Cliente',
+            caller_phone: ended.phoneNumber ?? '',
+            agent_name: profile?.full_name ?? undefined,
+            direction: ended.direction ?? 'inbound',
+            status: finalStatus,
+            ended_at: new Date().toISOString(),
+            duration_seconds: Math.max(0, Math.round(ended.duration)),
+          });
+          if (error) log.error(`call_sessions não gravado (${finalStatus}):`, error);
+        })();
       }
     }
     setActiveCalls(prev => {
@@ -309,7 +332,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
       else if (remaining.length === 0) setActiveCallId(null);
       return remaining;
     });
-  }, [activeCallId, activeCalls, stopDurationTimer, endSession, currentSession, finishCall]);
+  }, [activeCallId, activeCalls, stopDurationTimer, endSession, currentSession, finishCall, profile]);
 
   const endAllCalls = useCallback(() => {
     stopAllTimers();
