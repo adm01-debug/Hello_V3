@@ -38,7 +38,7 @@ export function useRenewals() {
     } finally { setLoading(false); }
   }, []);
 
-  const upsert = useCallback(async (payload: Partial<Renewal> & { id?: string }) => {
+  const upsert = useCallback(async (payload: Partial<Renewal> & { id?: string }): Promise<boolean> => {
     try {
       const { id, ...rest } = payload;
       const { error } = id
@@ -47,9 +47,11 @@ export function useRenewals() {
       if (error) throw error;
       toast.success(id ? 'Renovação atualizada' : 'Renovação criada');
       await load();
+      return true;
     } catch (err) {
       logger.error('upsert renewal failed', err);
       toast.error('Falha ao salvar renovação');
+      return false;
     }
   }, [load]);
 
