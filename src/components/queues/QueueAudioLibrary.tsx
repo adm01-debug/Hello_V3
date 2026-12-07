@@ -14,9 +14,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { AlertTriangle, Music, Play, Trash2, Upload } from 'lucide-react';
+import { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useQueueAudioPrompts } from '@/hooks/useQueueAudioPrompts';
+import { useCallMediaInjection } from '@/hooks/useCallMediaInjection';
+import { useSipContext } from '@/contexts/SipContext';
 import {
   AUDIO_PROMPT_KINDS,
   AUDIO_PROMPT_KIND_LABELS,
@@ -57,6 +59,21 @@ export interface QueueAudioLibraryProps {
 export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryProps) {
   const { prompts, isLoading, uploadPrompt, updatePrompt, deletePrompt, getPreviewUrl } =
     useQueueAudioPrompts();
+
+  // Audio na chamada: injeta a faixa no RTP da chamada SIP ativa (musica em
+  // espera / anuncio). Sem chamada nao ha onde tocar — o botao fica desligado.
+  const { pc, isInCall } = useSipContext();
+  const callAudio = useCallMediaInjection(pc);
+  const canPlayOnCall = Boolean(pc) && isInCall;
+
+  const handlePlayOnCall = useCallback(
+    async (id: string, storagePath: string) => {
+      const url = await getPreviewUrl(storagePath);
+      if (!url) return;
+      await callAudio.play(id, url);
+    },
+    [callAudio, getPreviewUrl],
+  );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -208,6 +225,13 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
           </p>
         )}
 
+        {callAudio.error && (
+          <Alert variant="destructive">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertDescription>{callAudio.error}</AlertDescription>
+          </Alert>
+        )}
+
         {grouped.map((group) => (
           <div key={group.kind} className="space-y-2">
             <h3 className="text-sm font-medium text-muted-foreground">
@@ -239,6 +263,28 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
                       aria-label={`Pré-escutar ${prompt.name}`}
                     >
                       <Play className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                    <Button
+                      variant={callAudio.playingId === prompt.id ? 'default' : 'outline'}
+                      size="sm"
+                      disabled={!canPlayOnCall}
+                      title={
+                        canPlayOnCall
+                          ? 'Tocar este áudio para quem está na chamada'
+                          : 'Disponível durante uma chamada ativa'
+                      }
+                      onClick={() => void handlePlayOnCall(prompt.id, prompt.storage_path)}
+                      aria-label={
+                        callAudio.playingId === prompt.id
+                          ? `Parar ${prompt.name} na chamada`
+                          : `Tocar ${prompt.name} na chamada`
+                      }
+                    >
+                      {callAudio.playingId === prompt.id ? (
+                        <Square className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Headphones className="h-4 w-4" aria-hidden="true" />
+                      )}
                     </Button>
                     {canManage && (
                       <>
