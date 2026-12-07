@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { checkDialingGate } from '@/lib/dialer/dialing-gate';
 import { logger } from '@/lib/logger';
 
 export type WavoipStatus = 'disconnected' | 'connecting' | 'connected' | 'calling' | 'active' | 'error';
@@ -75,6 +76,14 @@ export function useWavoipCall() {
   const startCall = useCallback(async (phoneNumber: string): Promise<boolean> => {
     if (!phoneNumber) {
       toast.error('Número de telefone é obrigatório');
+      return false;
+    }
+
+    // Etapa 297: mesma porta de conformidade do softphone SIP — lista de
+    // nao-perturbe e horario legal valem para o canal WhatsApp-Voz tambem.
+    const gate = await checkDialingGate(phoneNumber);
+    if (!gate.allowed) {
+      for (const reason of gate.reasons) toast.error(reason);
       return false;
     }
 

@@ -59,12 +59,33 @@ vi.mock('jssip', () => ({
   UA: class { constructor(c: unknown) { return new MockUA(c); } },
 }));
 
+// Etapa 297: as edges de conformidade passam a ser consultadas antes de discar.
+// O roteador responde a elas e deixa o restante para o valor do teste.
+const complianceResponses: Record<string, unknown> = {
+  'check-dnc': { blocked: false },
+  'check-calling-hours': { can_call: true },
+};
+let nextInvoke: { data?: unknown; error?: unknown } | (() => never) = {
+  data: { configured: true, server: 'sip.example.com', username: 'u', password: 'p' },
+  error: null,
+};
+const setInvoke = (value: { data?: unknown; error?: unknown }) => {
+  nextInvoke = value;
+};
+const installInvokeRouter = () => {
+  invokeMock.mockImplementation(async (fn: string) => {
+    if (complianceResponses[fn]) return { data: complianceResponses[fn], error: null };
+    return typeof nextInvoke === 'function' ? (nextInvoke as () => never)() : nextInvoke;
+  });
+};
+
 describe('useSipCall (coverage)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    installInvokeRouter();
     MockUA.lastInstance = null;
     MockSession.last = null;
-    invokeMock.mockResolvedValue({
+    setInvoke({
       data: { configured: true, server: 'sip.example.com', username: 'u', password: 'p' },
       error: null,
     });
@@ -95,7 +116,7 @@ describe('useSipCall (coverage)', () => {
   });
 
   it('connect with failover shows warning', async () => {
-    invokeMock.mockResolvedValue({
+    setInvoke({
       data: { configured: true, server: 's', username: 'u', password: 'p', failover: true, failover_reason: 'down', trunk_id: 't2', original_trunk_id: 't1' },
       error: null,
     });
@@ -106,7 +127,7 @@ describe('useSipCall (coverage)', () => {
   });
 
   it('connect fails when not configured', async () => {
-    invokeMock.mockResolvedValue({ data: { configured: false, error: 'no creds' }, error: null });
+    setInvoke({ data: { configured: false, error: 'no creds' }, error: null });
     const { result } = renderHook(() => useSipCall());
     let ok: boolean | undefined;
     await act(async () => { ok = await result.current.connect(); });
@@ -147,6 +168,19 @@ describe('useSipCall (coverage)', () => {
     await act(async () => { MockUA.lastInstance!.registered = true; MockUA.lastInstance?.emit('registered'); });
     await waitFor(() => expect(result.current.isRegistered).toBe(true));
   }
+
+  it('startCall is blocked outside the legal calling hours', async () => {
+    complianceResponses['check-calling-hours'] = { can_call: false, reason: 'Fora da janela' };
+    try {
+      const { result } = renderHook(() => useSipCall());
+      await act(async () => {
+        expect(await result.current.startCall('5511988887777')).toBe(false);
+      });
+      expect(MockUA.lastInstance?.handlers.newRTCSession).toBeUndefined();
+    } finally {
+      complianceResponses['check-calling-hours'] = { can_call: true };
+    }
+  });
 
   it('startCall dials and progresses through session events', async () => {
     const { result } = renderHook(() => useSipCall());
