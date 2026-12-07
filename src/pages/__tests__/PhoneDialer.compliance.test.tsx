@@ -41,8 +41,8 @@ vi.mock('@/contexts/CallContext', () => ({
   }),
 }));
 vi.mock('@/hooks/useCallHistory', () => ({ useCallHistory: () => ({ sessions: [], isLoading: false }) }));
-vi.mock('@/hooks/useSipCall', () => ({
-  useSipCall: () => ({ startCall: vi.fn(() => Promise.resolve(true)), endCall: vi.fn(), toggleMute: vi.fn(), answerCall: vi.fn(), rejectCall: vi.fn(), incomingCall: null }),
+vi.mock('@/contexts/SipContext', () => ({
+  useSipContext: () => ({ startCall: vi.fn(() => Promise.resolve(true)), endCall: vi.fn(), toggleMute: vi.fn(), answerCall: vi.fn(), rejectCall: vi.fn(), incomingCall: null }),
 }));
 vi.mock('@/hooks/useDialerFavorites', () => ({
   useDialerFavorites: () => ({ favorites: [], isFavorite: () => false, toggleFavorite: vi.fn(), moveFavorite: vi.fn(), setFavoriteTag: vi.fn() }),

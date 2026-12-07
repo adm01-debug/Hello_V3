@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import type { InitiateCallOptions } from '@/hooks/useMultiChannelCall';
-import { useSipCall } from '@/hooks/useSipCall';
+import { useSipContext } from '@/contexts/SipContext';
 import { useCallContext } from '@/contexts/CallContext';
 import {
   apiAddToQueue,
@@ -196,7 +196,7 @@ export const usePredictiveDialer = (preDialCheck?: PreDialCheck, dialCall?: Dial
   // estado da tela de chamada) e o startCall do JsSIP, o mesmo par que o
   // PhoneDialer usa. Se o PABX recusar, a sessao e encerrada e o contato volta
   // para a fila em vez de ficar em `dialing`.
-  const sip = useSipCall();
+  const sip = useSipContext();
   const call = useCallContext();
   const dialSip = useCallback(async (
     phone: string,

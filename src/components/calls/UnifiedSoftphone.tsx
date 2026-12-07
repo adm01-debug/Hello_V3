@@ -18,7 +18,7 @@ import { useCallContext } from '@/contexts/CallContext';
 import { useCallRecording } from '@/hooks/useCallRecording';
 import { useWavoipCall } from '@/hooks/useWavoipCall';
 import { useConferenceRecording } from '@/hooks/useConferenceRecording';
-import { useSipCall } from '@/hooks/useSipCall';
+import { useSipContext } from '@/contexts/SipContext';
 import { useAgentStatus } from '@/hooks/useAgentStatus';
 import { ActiveCallsIndicator } from './ActiveCallsIndicator';
 import { ActiveCallDisplay } from './softphone/ActiveCallDisplay';
@@ -58,7 +58,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
   } = useCallContext();
 
   const wavoip = useWavoipCall();
-  const sipCall = useSipCall();
+  const sipCall = useSipContext();
   const sipConnect = sipCall.connect;
   const sipToggleMute = sipCall.toggleMute;
   const recording = useCallRecording();

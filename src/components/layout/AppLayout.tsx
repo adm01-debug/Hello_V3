@@ -19,6 +19,7 @@ import { CommandPalette } from './CommandPalette';
  import { MobileBottomNav } from './MobileBottomNav';
  import { OnboardingWizard } from './OnboardingWizard';
 import { useAuthContext } from '@/contexts/AuthContext';
+import { SipProvider } from '@/contexts/SipContext';
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -31,6 +32,7 @@ interface AppLayoutProps {
    // mostrar o sino a quem nao le a tabela so gera "Nenhum alerta" falso.
    const canSeeContactAlerts = profile?.role === 'admin' || profile?.role === 'supervisor';
   return (
+    <SipProvider>
      <SidebarProvider defaultOpen={true}>
        {/* Global Utilities */}
        <CommandPalette />
@@ -105,5 +107,6 @@ interface AppLayoutProps {
       {/* Mobile bottom navigation */}
       <MobileBottomNav />
     </SidebarProvider>
+    </SipProvider>
   );
 }

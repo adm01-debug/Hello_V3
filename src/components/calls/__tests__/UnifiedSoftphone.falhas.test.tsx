@@ -44,7 +44,7 @@ const callContext = {
 };
 
 vi.mock('@/contexts/CallContext', () => ({ useCallContext: () => callContext }));
-vi.mock('@/hooks/useSipCall', () => ({ useSipCall: () => sipState }));
+vi.mock('@/contexts/SipContext', () => ({ useSipContext: () => sipState }));
 vi.mock('@/hooks/useWavoipCall', () => ({
   useWavoipCall: () => ({ isConfigured: false, status: 'idle', error: null, checkConfiguration: vi.fn(), startCall: vi.fn(), endCall: vi.fn() }),
 }));

@@ -32,8 +32,8 @@ vi.mock('@/contexts/CallContext', () => ({
   }),
 }));
 vi.mock('@/hooks/useCallHistory', () => ({ useCallHistory: () => ({ sessions: [], isLoading: false }) }));
-vi.mock('@/hooks/useSipCall', () => ({
-  useSipCall: () => ({
+vi.mock('@/contexts/SipContext', () => ({
+  useSipContext: () => ({
     startCall: mocks.sipStartCall,
     endCall: vi.fn(),
     toggleMute: vi.fn(),

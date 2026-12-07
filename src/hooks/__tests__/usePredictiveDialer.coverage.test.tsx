@@ -94,8 +94,8 @@ vi.mock('@/contexts/CallContext', () => ({
     endCall: vi.fn(),
   }),
 }));
-vi.mock('@/hooks/useSipCall', () => ({
-  useSipCall: () => ({ startCall: vi.fn(() => Promise.resolve(true)), endCall: vi.fn() }),
+vi.mock('@/contexts/SipContext', () => ({
+  useSipContext: () => ({ startCall: vi.fn(() => Promise.resolve(true)), endCall: vi.fn() }),
 }));
 
 import { usePredictiveDialer, type DialCall } from '@/hooks/usePredictiveDialer';
