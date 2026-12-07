@@ -166,6 +166,12 @@ export default function RoutingRules() {
               <label className="text-xs uppercase tracking-wider text-muted-foreground">
                 Ações (JSON)
               </label>
+              <p className="text-[11px] text-muted-foreground/70 mb-1">
+                assign (nome do agente) · set_priority (low/normal/high/urgent) · add_tag ·
+                set_status (open/pending/snoozed) · require_skill (&quot;Gráfica&quot; ou
+                &quot;Gráfica:4&quot;) — exige a skill cadastrada no agente, com nota mínima,
+                e escolhe entre os habilitados quem tem menos conversas abertas.
+              </p>
               <Textarea
                 placeholder='[{"action":"assign","value":"agent_name"},{"action":"set_priority","value":"high"}]'
                 value={typeof editing?.actions === 'string' ? editing.actions : JSON.stringify(editing?.actions || [], null, 2)}

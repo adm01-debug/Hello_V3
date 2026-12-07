@@ -39,7 +39,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `approve-password-reset` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 161 |
 | `auto-scorecard` | Auto-Scorecard — Gera scorecard automático via IA para chamadas com resumo | publico | sim | — | — | src 0 / mig 2 / edge 3 / e2e 0 | `OPENROUTER_API_KEY` | 225 |
 | `bitrix-api` | — | autenticado | — | — | sim | src 4 / mig 0 / edge 3 / e2e 0 | `BITRIX_WEBHOOK_URL` | 286 |
-| `chat-widget-session` | — | publico | sim | — | sim | src 0 / mig 0 / edge 1 / e2e 0 | — | 218 |
+| `chat-widget-session` | — | publico | sim | — | sim | src 0 / mig 0 / edge 1 / e2e 0 | — | 239 |
 | `chatbot-respond` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 301 |
 | `check-alerts` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 115 |
 | `check-calling-hours` | Edge function ausente: existiam apenas os testes. Sem ela o discador nao tinha | autenticado | — | sim | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 51 |
@@ -61,7 +61,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `detect-key-moments` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 192 |
 | `dialer-pacing-tick` | Tick do discador preditivo — invocado por pg_cron a cada minuto ou manualmente. | autenticado | sim | — | — | src 2 / mig 1 / edge 0 / e2e 0 | — | 74 |
 | `elevenlabs-conversation-token` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_AGENT_ID`, `ELEVENLABS_API_KEY` | 94 |
-| `email-inbound` | — | publico | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | `WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE` | 269 |
+| `email-inbound` | — | publico | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | `WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE` | 284 |
 | `embed-kb-article` | — | publico | sim | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 120 |
 | `enforce-sla` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 235 |
 | `enroll-voice` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 108 |
@@ -129,7 +129,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `webauthn-authenticate` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `WEBAUTHN_ALLOWED_ORIGINS` | 232 |
 | `webauthn-challenge` | Emite o desafio de autenticacao WebAuthn para um login SEM sessao ativa. | publico | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 85 |
 | `webhook-handler` | — | publico | sim | — | — | src 2 / mig 0 / edge 1 / e2e 0 | — | 135 |
-| `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | sim | sim | — | src 0 / mig 0 / edge 1 / e2e 0 | `WEBHOOK_ENFORCE_WAVOIP_SIGNATURE` | 243 |
+| `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | sim | sim | — | src 0 / mig 0 / edge 1 / e2e 0 | `WEBHOOK_ENFORCE_WAVOIP_SIGNATURE` | 258 |
 | `whatsapp-rewrite` | — | autenticado | — | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 138 |
 
 ## Funções sem chamador no repositório

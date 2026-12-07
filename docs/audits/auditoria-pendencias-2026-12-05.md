@@ -184,7 +184,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] Seed de dados demo aplicado direto em produção sem migration/script (VB-seed-producao)
 - [méd] 'Estatísticas de Hoje' da Central de Chamadas são números fixos (ACHADO-calls-stats-fixos)
 - [méd] Gravação de conferência é só um booleano na UI, sem mixagem de áudio (004)
-- [méd] Roteamento por skill (agent_skills / queue_skill_requirements) não participa de nenhuma distribuição (007)
+- [méd] Roteamento por skill (agent_skills / queue_skill_requirements) não participa de nenhuma distribuição (007) — **agent_skills entregue em A-295**; `queue_skill_requirements`/`call_queues.strategy` seguem sem consumidor porque nenhuma conversa pertence a uma fila
 - [méd] CONCURRENT_CAP=3 fixo em 3 edges, ignora voip_trunks.max_channels (029, E2-07, E2-11) — **entregue em A-293**
 - [méd] Selos 'VoIP Panel 10/10' e 'Maturidade 10/10' sem fonte de dados (painel decorativo) (058, 059)
 - [méd] CallQualityIndicator (sinal 1-5 + toast) no softphone (agentes-mem-14)

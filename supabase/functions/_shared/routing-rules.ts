@@ -15,6 +15,17 @@ export type ConversationChannel = 'voice' | 'whatsapp' | 'email' | 'chat' | 'sms
 export type ConversationPriority = 'low' | 'normal' | 'high' | 'urgent';
 export type ConversationStatus = 'open' | 'pending' | 'snoozed';
 
+export interface SkillRequirement {
+  name: string;
+  minProficiency: number;
+}
+
+export interface AgentSkillRow {
+  agentName: string;
+  skillName: string;
+  proficiency: number;
+}
+
 export interface RoutingRuleRow {
   id: string;
   name: string;
@@ -47,6 +58,7 @@ export interface RoutingDecision {
   priority: ConversationPriority | null;
   tags: string[];
   status: ConversationStatus | null;
+  requiredSkills: SkillRequirement[];
 }
 
 const PRIORITIES: ConversationPriority[] = ['low', 'normal', 'high', 'urgent'];
@@ -60,6 +72,7 @@ const EMPTY: RoutingDecision = {
   priority: null,
   tags: [],
   status: null,
+  requiredSkills: [],
 };
 
 function asArray(value: unknown): unknown[] {
@@ -181,7 +194,33 @@ export function ruleMatches(rule: RoutingRuleRow, ctx: RoutingContext): boolean 
   return conditions.every((condition) => conditionMatches(condition, ctx));
 }
 
-function applyActions(actions: unknown, decision: RoutingDecision): RoutingDecision {
+/**
+ * Aceita as tres formas que o painel permite digitar: `"Orcamentos"`,
+ * `"Orcamentos:4"` ou `{ "skill": "Orcamentos", "min_proficiency": 4 }`.
+ */
+export function parseSkillRequirement(value: unknown): SkillRequirement | null {
+  if (value && typeof value === 'object') {
+    const obj = value as { skill?: unknown; name?: unknown; min_proficiency?: unknown; minProficiency?: unknown };
+    const name = String(obj.skill ?? obj.name ?? '').trim();
+    if (!name) return null;
+    const raw = Number(obj.min_proficiency ?? obj.minProficiency ?? 1);
+    return { name, minProficiency: clampProficiency(raw) };
+  }
+  const raw = typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
+  if (!raw) return null;
+  const [namePart, levelPart] = raw.split(':');
+  const name = namePart.trim();
+  if (!name) return null;
+  const level = levelPart !== undefined ? Number(levelPart) : 1;
+  return { name, minProficiency: clampProficiency(level) };
+}
+
+function clampProficiency(value: number): number {
+  if (!Number.isFinite(value)) return 1;
+  return Math.min(5, Math.max(1, Math.trunc(value)));
+}
+
+export function applyActions(actions: unknown, decision: RoutingDecision): RoutingDecision {
   for (const raw of asArray(actions)) {
     if (!raw || typeof raw !== 'object') continue;
     const action = raw as { action?: unknown; value?: unknown };
@@ -207,6 +246,11 @@ function applyActions(actions: unknown, decision: RoutingDecision): RoutingDecis
         if (STATUSES.includes(status)) decision.status = status;
         break;
       }
+      case 'require_skill': {
+        const requirement = parseSkillRequirement(value);
+        if (requirement) decision.requiredSkills.push(requirement);
+        break;
+      }
       default:
         break;
     }
@@ -230,6 +274,7 @@ export function matchRoutingRules(rules: RoutingRuleRow[], ctx: RoutingContext):
     const decision = applyActions(rule.actions, {
       ...EMPTY,
       tags: [],
+      requiredSkills: [],
       ruleId: rule.id,
       ruleName: rule.name ?? null,
       ruleMatchCount: typeof rule.match_count === 'number' ? rule.match_count : 0,
@@ -237,7 +282,92 @@ export function matchRoutingRules(rules: RoutingRuleRow[], ctx: RoutingContext):
     return decision;
   }
 
-  return { ...EMPTY, tags: [] };
+  return { ...EMPTY, tags: [], requiredSkills: [] };
+}
+
+export interface AgentCandidate {
+  name: string;
+  activeConversations: number;
+}
+
+/**
+ * Quem atende: exige `requiredSkills`, depois desempata por menos conversas
+ * abertas. Agente sem a skill fica de fora enquanto houver alguem habilitado;
+ * se ninguem tem a skill, o chamador cai no fallback antigo (nao se perde
+ * atendimento por falta de cadastro de skill).
+ */
+export function pickAgent(
+  candidates: AgentCandidate[],
+  requiredSkills: SkillRequirement[],
+  agentSkills: AgentSkillRow[],
+): { agentName: string | null; qualifiedCount: number } {
+  const pool = (candidates ?? []).filter((c) => c && c.name);
+  if (pool.length === 0) return { agentName: null, qualifiedCount: 0 };
+
+  const needs = (requiredSkills ?? []).filter((r) => r && r.name);
+  const eligible = needs.length === 0
+    ? pool
+    : pool.filter((candidate) =>
+      needs.every((need) =>
+        (agentSkills ?? []).some((skill) =>
+          text(skill.agentName) === text(candidate.name) &&
+          text(skill.skillName) === text(need.name) &&
+          Number(skill.proficiency) >= need.minProficiency
+        )
+      )
+    );
+
+  const ranked = [...eligible].sort((a, b) => {
+    const diff = (a.activeConversations ?? 0) - (b.activeConversations ?? 0);
+    if (diff !== 0) return diff;
+    return String(a.name).localeCompare(String(b.name));
+  });
+
+  return { agentName: ranked[0]?.name ?? null, qualifiedCount: eligible.length };
+}
+
+interface SkillTablesClient {
+  from(table: string): {
+    select(columns: string): PromiseLike<{ data: unknown[] | null; error: unknown }>;
+  };
+}
+
+/**
+ * Le `skills` e `agent_skills` e devolve no formato do `pickAgent`.
+ * Erro de leitura vira lista vazia: cadastro de skill ausente nao pode impedir
+ * a conversa de ser distribuida.
+ */
+export async function loadAgentSkills(client: SkillTablesClient): Promise<AgentSkillRow[]> {
+  try {
+    const [skillsRes, agentSkillsRes] = await Promise.all([
+      client.from('skills').select('id, name'),
+      client.from('agent_skills').select('agent_name, skill_id, proficiency'),
+    ]);
+    if (skillsRes.error || agentSkillsRes.error) {
+      console.error('routing-rules: falha ao ler skills', skillsRes.error ?? agentSkillsRes.error);
+      return [];
+    }
+    const nameById = new Map<string, string>();
+    for (const row of skillsRes.data ?? []) {
+      const skill = row as { id?: string; name?: string };
+      if (skill.id && skill.name) nameById.set(skill.id, skill.name);
+    }
+    const result: AgentSkillRow[] = [];
+    for (const row of agentSkillsRes.data ?? []) {
+      const link = row as { agent_name?: string; skill_id?: string; proficiency?: number };
+      const skillName = link.skill_id ? nameById.get(link.skill_id) : undefined;
+      if (!link.agent_name || !skillName) continue;
+      result.push({
+        agentName: link.agent_name,
+        skillName,
+        proficiency: Number(link.proficiency ?? 0),
+      });
+    }
+    return result;
+  } catch (err) {
+    console.error('routing-rules: excecao ao ler skills', err);
+    return [];
+  }
 }
 
 interface MatchRecorderClient {
