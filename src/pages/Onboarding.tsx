@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Link } from "react-router-dom";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { useOnboardingProgress } from "@/hooks/useOnboardingProgress";
+import { useAuthContext } from "@/contexts/AuthContext";
 import {
   CheckCircle2,
   Circle,
@@ -73,17 +75,9 @@ const STEPS: Step[] = [
 
 export default function Onboarding() {
   usePageTitle("Onboarding rápido");
-  const [completed, setCompleted] = useState<Set<string>>(new Set());
+  const { user } = useAuthContext();
+  const { completed, toggle, reset } = useOnboardingProgress(user?.id);
   const [current, setCurrent] = useState(0);
-
-  const toggle = (key: string) => {
-    setCompleted((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-  };
 
   const total = STEPS.length;
   const done = completed.size;
@@ -112,6 +106,13 @@ export default function Onboarding() {
           <span className="text-muted-foreground">{progress}%</span>
         </div>
         <Progress value={progress} className="h-2" />
+        {done > 0 && (
+          <div className="mt-2 flex justify-end">
+            <Button variant="ghost" size="sm" onClick={reset}>
+              Reiniciar progresso
+            </Button>
+          </div>
+        )}
       </div>
 
       <div className="mb-6 grid grid-cols-4 gap-2">
