@@ -1,6 +1,7 @@
 -- Etapa 232 — sonda do vigia das filas.
 -- Prova, contra o banco real:
---   1. queue_health_rows() devolve uma linha por fila e sempre com estado valido;
+--   1. queue_health_rows() devolve uma linha por fila (3: crm_sync_queue,
+--      notifications_nao_lidas, webhook_inbox) e sempre com estado valido;
 --   2. fila com item antigo sai como 'travada' e acima de 100 como 'enchendo';
 --   3. check_queue_health() notifica admin e respeita o debounce de 6h;
 --   4. o job horario existe e chama os dois vigias;
@@ -30,8 +31,14 @@ BEGIN
 
   -- (1) uma linha por fila, estado valido
   SELECT count(*) INTO v_filas FROM public.queue_health_rows();
-  IF v_filas < 2 THEN
-    RAISE EXCEPTION 'ETAPA_232: esperava ao menos 2 filas, veio %', v_filas;
+  IF v_filas < 3 THEN
+    RAISE EXCEPTION 'ETAPA_232: esperava ao menos 3 filas, veio %', v_filas;
+  END IF;
+  -- a fila de entrada de webhook precisa estar no vigia (achado de 2026-12-07)
+  SELECT count(*) INTO v_filas FROM public.queue_health_rows() q
+   WHERE q.fila IN ('crm_sync_queue', 'notifications_nao_lidas', 'webhook_inbox');
+  IF v_filas <> 3 THEN
+    RAISE EXCEPTION 'ETAPA_232: fila esperada ausente no vigia (% de 3)', v_filas;
   END IF;
   SELECT q.estado INTO v_estado FROM public.queue_health_rows() q
    WHERE q.estado NOT IN ('ok', 'enchendo', 'travada', 'falhas_demais') LIMIT 1;
@@ -77,6 +84,16 @@ BEGIN
   IF v_estado <> 'enchendo' THEN
     RAISE EXCEPTION 'ETAPA_232: 102 pendentes deveria dar enchendo, deu % (%)', v_estado, v_antes;
   END IF;
+
+  -- fila de entrada de webhook: item parado tambem vira 'travada'
+  INSERT INTO public.webhook_inbox (provider, event_id, event_type, payload, status, received_at)
+  VALUES ('sonda_232', 'sonda-232-travada', 'sonda', '{}'::jsonb, 'received',
+          now() - interval '3 hours');
+  SELECT q.estado INTO v_estado FROM public.queue_health_rows() q WHERE q.fila = 'webhook_inbox';
+  IF v_estado <> 'travada' THEN
+    RAISE EXCEPTION 'ETAPA_232: webhook_inbox com item de 3h deveria dar travada, deu %', v_estado;
+  END IF;
+  DELETE FROM public.webhook_inbox WHERE provider = 'sonda_232';
 
   -- (3) notifica admin uma vez e cala na segunda chamada
   SELECT count(*) INTO v_antes FROM public.notifications
