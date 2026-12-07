@@ -32,6 +32,12 @@ export interface SuccessMilestone {
   assigned_to: string | null;
 }
 
+export interface NewMilestonePayload {
+  title: string;
+  description?: string | null;
+  due_date?: string | null;
+}
+
 export function useSuccessPlans(accountId?: string) {
   const [plans, setPlans] = useState<SuccessPlan[]>([]);
   const [milestones, setMilestones] = useState<Record<string, SuccessMilestone[]>>({});
@@ -77,9 +83,11 @@ export function useSuccessPlans(accountId?: string) {
       if (error) throw error;
       toast.success('Plano criado');
       await load();
+      return true;
     } catch (err) {
       logger.error('create plan failed', err);
       toast.error('Falha ao criar plano');
+      return false;
     }
   }, [load]);
 
@@ -100,7 +108,44 @@ export function useSuccessPlans(accountId?: string) {
     }
   }, [load]);
 
+  const createMilestone = useCallback(async (planId: string, payload: NewMilestonePayload) => {
+    try {
+      const { error } = await supabase.from('success_plan_milestones').insert({
+        success_plan_id: planId,
+        title: payload.title,
+        description: payload.description || null,
+        due_date: payload.due_date || null,
+      } as never);
+      if (error) throw error;
+      toast.success('Marco criado');
+      await load();
+      return true;
+    } catch (err) {
+      logger.error('create milestone failed', err);
+      toast.error('Falha ao criar marco');
+      return false;
+    }
+  }, [load]);
+
+  const deletePlan = useCallback(async (id: string) => {
+    try {
+      // Os marcos saem junto: success_plan_milestones.success_plan_id e ON DELETE CASCADE.
+      const { error } = await supabase.from('success_plans').delete().eq('id', id);
+      if (error) throw error;
+      toast.success('Plano excluido');
+      await load();
+      return true;
+    } catch (err) {
+      logger.error('delete plan failed', err);
+      toast.error('Falha ao excluir plano');
+      return false;
+    }
+  }, [load]);
+
   useEffect(() => { load(); }, [load]);
 
-  return { plans, milestones, loading, error, refresh: load, createPlan, toggleMilestone };
+  return {
+    plans, milestones, loading, error, refresh: load,
+    createPlan, createMilestone, deletePlan, toggleMilestone,
+  };
 }

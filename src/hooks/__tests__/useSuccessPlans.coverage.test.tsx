@@ -38,6 +38,7 @@ const state = {
   planError: null as unknown,
   msError: null as unknown,
   insertError: null as unknown,
+  deleteError: null as unknown,
   updateError: null as unknown,
   emptyPlans: false,
 };
@@ -51,6 +52,9 @@ vi.mock('@/integrations/supabase/client', () => ({
       builder.in = vi.fn().mockReturnValue(builder);
       builder.insert = vi.fn().mockResolvedValue({ data: null, error: state.insertError });
       builder.update = vi.fn().mockReturnValue(builder);
+      builder.delete = vi.fn().mockReturnValue({
+        eq: vi.fn().mockResolvedValue({ data: null, error: state.deleteError }),
+      });
 
       if (table === 'success_plans') {
         // order() is terminal for plans (when no accountId), eq() terminal when accountId
@@ -79,6 +83,7 @@ beforeEach(() => {
   state.planError = null;
   state.msError = null;
   state.insertError = null;
+  state.deleteError = null;
   state.updateError = null;
   state.emptyPlans = false;
 });
@@ -135,22 +140,80 @@ describe('useSuccessPlans', () => {
   it('createPlan success', async () => {
     const { result } = renderHook(() => useSuccessPlans());
     await waitFor(() => expect(result.current.loading).toBe(false));
+    let created: unknown;
     await act(async () => {
-      await result.current.createPlan({ title: 'New plan' });
+      created = await result.current.createPlan({ title: 'New plan' });
     });
     const { toast } = await import('sonner');
     expect(toast.success).toHaveBeenCalledWith('Plano criado');
+    expect(created).toBe(true);
   });
 
   it('createPlan error', async () => {
     const { result } = renderHook(() => useSuccessPlans());
     await waitFor(() => expect(result.current.loading).toBe(false));
     state.insertError = new Error('insert fail');
+    let created: unknown;
     await act(async () => {
-      await result.current.createPlan({ title: 'X' });
+      created = await result.current.createPlan({ title: 'X' });
     });
     const { toast } = await import('sonner');
     expect(toast.error).toHaveBeenCalledWith('Falha ao criar plano');
+    expect(created).toBe(false);
+  });
+
+  it('createMilestone grava no plano certo e devolve true', async () => {
+    const { result } = renderHook(() => useSuccessPlans());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    let created: unknown;
+    await act(async () => {
+      created = await result.current.createMilestone('pl1', {
+        title: 'Kickoff',
+        description: '  ',
+        due_date: '',
+      });
+    });
+    const { toast } = await import('sonner');
+    expect(toast.success).toHaveBeenCalledWith('Marco criado');
+    expect(created).toBe(true);
+  });
+
+  it('createMilestone devolve false quando o banco recusa', async () => {
+    const { result } = renderHook(() => useSuccessPlans());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    state.insertError = new Error('insert fail');
+    let created: unknown;
+    await act(async () => {
+      created = await result.current.createMilestone('pl1', { title: 'X' });
+    });
+    const { toast } = await import('sonner');
+    expect(toast.error).toHaveBeenCalledWith('Falha ao criar marco');
+    expect(created).toBe(false);
+  });
+
+  it('deletePlan devolve true depois de excluir', async () => {
+    const { result } = renderHook(() => useSuccessPlans());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    let deleted: unknown;
+    await act(async () => {
+      deleted = await result.current.deletePlan('pl1');
+    });
+    const { toast } = await import('sonner');
+    expect(toast.success).toHaveBeenCalledWith('Plano excluido');
+    expect(deleted).toBe(true);
+  });
+
+  it('deletePlan devolve false quando o banco recusa', async () => {
+    const { result } = renderHook(() => useSuccessPlans());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    state.deleteError = new Error('delete fail');
+    let deleted: unknown;
+    await act(async () => {
+      deleted = await result.current.deletePlan('pl1');
+    });
+    const { toast } = await import('sonner');
+    expect(toast.error).toHaveBeenCalledWith('Falha ao excluir plano');
+    expect(deleted).toBe(false);
   });
 
   it('toggleMilestone completed and error', async () => {
