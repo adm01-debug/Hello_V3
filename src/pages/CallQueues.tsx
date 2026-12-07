@@ -20,7 +20,9 @@ import { useCallQueues } from '@/hooks/useCallQueues';
 import { QueueCard } from '@/components/queues/QueueCard';
 import { QueueFormDialog } from '@/components/queues/QueueFormDialog';
 import { QueueAudioLibrary } from '@/components/queues/QueueAudioLibrary';
+import { QueueSkillDialog } from '@/components/queues/QueueSkillDialog';
 import { useQueueAudioPrompts } from '@/hooks/useQueueAudioPrompts';
+import { useQueueSkillRequirements } from '@/hooks/useQueueSkillRequirements';
 import type { CallQueue, CallQueueDraft } from '@/lib/call-queue';
 
 const CallQueues = () => {
@@ -41,12 +43,14 @@ const CallQueues = () => {
   } = useCallQueues();
 
   const { prompts: audioPrompts } = useQueueAudioPrompts();
+  const { byQueueName: skillRequirementsByQueue } = useQueueSkillRequirements();
 
 
   const [search, setSearch] = useState('');
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<CallQueue | null>(null);
   const [pendingDelete, setPendingDelete] = useState<CallQueue | null>(null);
+  const [skillQueue, setSkillQueue] = useState<CallQueue | null>(null);
 
   const nameById = useMemo(
     () => new Map(queues.map((queue) => [queue.id, queue.name] as const)),
@@ -161,12 +165,25 @@ const CallQueues = () => {
               onToggleActive={(item, isActive) =>
                 toggleActive.mutate({ id: item.id, isActive })
               }
+              skillRequirementCount={(skillRequirementsByQueue[queue.name] ?? []).length}
+              onManageSkills={(item) => setSkillQueue(item)}
             />
           ))}
         </div>
       )}
 
       <QueueAudioLibrary canManage={canManage} />
+
+      {canManage && (
+        <QueueSkillDialog
+          queue={skillQueue}
+          open={skillQueue !== null}
+          onOpenChange={(open) => {
+            if (!open) setSkillQueue(null);
+          }}
+          canManage={canManage}
+        />
+      )}
 
 
       <QueueFormDialog
