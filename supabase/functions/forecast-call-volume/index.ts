@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
 import { buildCorsHeaders } from "../_shared/cors.ts";
+import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 Deno.serve(async (req) => {
   const corsHeaders = buildCorsHeaders(req);
@@ -34,7 +35,7 @@ Deno.serve(async (req) => {
       .limit(10000);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message }), { status: 500, headers: corsHeaders });
+      return internalErrorResponse(error, getCorrelationId(req), corsHeaders);
     }
 
     // Agregar por dia da semana × hora

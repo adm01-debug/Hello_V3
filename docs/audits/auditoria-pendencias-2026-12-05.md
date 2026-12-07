@@ -37,7 +37,7 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **030** A trilha de produção foi documentada em `trilha-de-producao.md`, não em `lovable-deploy.md` como o plano mandava.
 - **038** Importação de DNC: a RPC `add_to_dnc` ainda engole erro.
 - **040** O conserto da chave anon nas migrations existe, mas o resíduo continua.
-- **050** 10 edges ainda devolvem o `error.message` do PostgREST no 500 (ex.: `forecast-call-volume`).
+- **050** [resolvido 2026-12-09] as 10 edges que ainda devolviam o `error.message` do PostgREST no 500 passaram a usar `internalErrorResponse` (mensagem generica + `correlation_id`, erro completo no log). Ver `A-313` no ledger.
 - **058** (crít) call_sessions não é gravada no SIP: a transição para 'active' nunca acontece no `UnifiedSoftphone`.
 - **059** (crít) A chamada não fecha no banco quando cai tocando: só fecha com `dbSessionId`, que nasce em 'active' (`useMultiChannelCall.ts:285-292`).
 - **063** Resumo automático: no erro, os trechos voltam à fila e são duplicados (`useCallSession.ts:74,87`).

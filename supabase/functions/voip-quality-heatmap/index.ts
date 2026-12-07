@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
       .limit(10_000);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, requestId }), { status: 500, headers });
+      return internalErrorResponse(error, getCorrelationId(req), headers);
     }
 
     // Inicializa matriz 7x24

@@ -1,5 +1,5 @@
 import { assertEquals, assertMatch, assertThrows } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalError, internalErrorResponse } from "./errors.ts";
+import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalError, internalErrorResponse, type InternalErrorBody } from "./errors.ts";
 
 /** Erro no formato que o supabase-js devolve quando uma policy recusa. */
 function postgrestError(): Error {
@@ -87,4 +87,20 @@ Deno.test("internalErrorResponse: 500, CORS e id de correlacao no header", () =>
     assertEquals(body.message, GENERIC_INTERNAL_MESSAGE);
     assertEquals(JSON.stringify(body).includes("row-level security"), false);
   });
+});
+
+Deno.test("internalErrorResponse: nao devolve a mensagem do PostgREST (etapa 050)", async () => {
+  const res = internalErrorResponse(
+    new Error('relation "public.call_sessions" does not exist'),
+    "corr-050",
+    { "Access-Control-Allow-Origin": "*" },
+  );
+  const texto = await res.text();
+  const body = JSON.parse(texto) as InternalErrorBody;
+  assertEquals(res.status, 500);
+  assertEquals(texto.includes("call_sessions"), false);
+  assertEquals(body.message, GENERIC_INTERNAL_MESSAGE);
+  assertEquals(body.correlation_id, "corr-050");
+  assertEquals(res.headers.get("x-correlation-id"), "corr-050");
+  assertEquals(res.headers.get("Access-Control-Allow-Origin"), "*");
 });

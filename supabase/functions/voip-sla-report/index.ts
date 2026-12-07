@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
       .limit(2000);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, requestId }), { status: 500, headers: baseHeaders });
+      return internalErrorResponse(error, getCorrelationId(req), baseHeaders);
     }
 
     const rows = (data ?? []) as QualityRow[];
