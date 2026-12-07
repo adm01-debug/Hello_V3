@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "66aa8354a6177104296534183d4e9c2fee3cc2c7",
+  "commit": "3eb4d024d044b0cc0dc5445dc6f66c8e84e11f80",
   "branch": "main",
-  "data_commit": "2026-12-07T11:33:49-03:00",
+  "data_commit": "2026-12-07T11:49:11-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3eb4d02",
+    "data": "2026-12-07",
+    "assunto": "feat(configuracoes): microfone e alto-falante reais aplicados em toda captura de audio (#677)"
+   },
    {
     "sha": "66aa835",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "f0430b0",
     "data": "2026-12-06",
     "assunto": "fix(reuniao): copia do resumo usa a serializacao canonica (#649)"
-   },
-   {
-    "sha": "42bffa6",
-    "data": "2026-12-06",
-    "assunto": "fix(scorecards): liga o hook a regra canonica de transicao (#648)"
    }
   ],
-  "arquivos_mudados_7d": 493,
+  "arquivos_mudados_7d": 501,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 177
+    "mudancas": 178
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 79
+    "mudancas": 81
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 177
+    "mudancas": 178
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "deno.lock",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2054,
-  "arquivos_codigo": 1461,
-  "linhas_codigo": 195699,
+  "arquivos_total": 2056,
+  "arquivos_codigo": 1463,
+  "linhas_codigo": 195977,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 551,
+  "testes": 552,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 405,
-   "linhas": 48333
+   "linhas": 48335
   },
   "src/contexts": {
    "arquivos": 5,
@@ -412,15 +412,15 @@
   },
   "src/hooks": {
    "arquivos": 393,
-   "linhas": 51541
+   "linhas": 51548
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8490
   },
   "src/lib": {
-   "arquivos": 177,
-   "linhas": 20926
+   "arquivos": 179,
+   "linhas": 21121
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 25715
+   "linhas": 25789
   },
   "src/routes": {
    "arquivos": 4,
@@ -493,6 +493,10 @@
    "linhas": 497
   },
   {
+   "arquivo": "src/pages/Settings.tsx",
+   "linhas": 490
+  },
+  {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
    "linhas": 473
   },
@@ -517,10 +521,6 @@
    "linhas": 417
   },
   {
-   "arquivo": "src/pages/Settings.tsx",
-   "linhas": 416
-  },
-  {
    "arquivo": "src/pages/Contacts.tsx",
    "linhas": 406
   },
@@ -538,7 +538,7 @@
   },
   {
    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-   "linhas": 397
+   "linhas": 398
   },
   {
    "arquivo": "src/components/layout/AppSidebar.tsx",

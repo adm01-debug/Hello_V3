@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "66aa8354a6177104296534183d4e9c2fee3cc2c7",
+  "sha": "3eb4d024d044b0cc0dc5445dc6f66c8e84e11f80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 14:39 UTC",
-  "files_total": 2101,
-  "code_files": 1874,
-  "code_lines": 229860
+  "generated_at": "2026-12-07 14:50 UTC",
+  "files_total": 2103,
+  "code_files": 1876,
+  "code_lines": 230138
  },
  "version": "1.3.2",
- "facts_hash": "961a2c400ce092c8",
+ "facts_hash": "3b5478db4e22245b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 736,
-   ".ts": 684,
+   ".ts": 686,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -30565,7 +30565,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -31231,7 +31231,7 @@
      "record_trunk_usage",
      "reorder_dialer_favorites"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -31567,7 +31567,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 38
+    "deps_count": 41
    },
    {
     "path": "",
@@ -31770,7 +31770,7 @@
      "verify-voice"
     ],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
@@ -35820,7 +35820,7 @@
   {
    "module": "src/components",
    "files": 405,
-   "lines": 48333,
+   "lines": 48335,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36081,7 +36081,7 @@
   {
    "module": "src/hooks",
    "files": 393,
-   "lines": 51541,
+   "lines": 51548,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36406,8 +36406,8 @@
   },
   {
    "module": "src/lib",
-   "files": 177,
-   "lines": 20926,
+   "files": 179,
+   "lines": 21121,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -36578,7 +36578,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 25715,
+   "lines": 25789,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -46067,6 +46067,10 @@
     "text": "caracteres de controle ou acima do limite do banco)."
    },
    {
+    "file": "src/lib/audio/preferredDevices.ts",
+    "text": "Se o aparelho sumiu (desconectado, permissao revogada) cai para o padrao do sistema"
+   },
+   {
     "file": "src/lib/bitrix/circuit-breaker.ts",
     "text": "* Retorna true se a chamada deve ser bloqueada (circuito aberto). */"
    },
@@ -46125,6 +46129,10 @@
    {
     "file": "src/pages/SecurityMonitoring.tsx",
     "text": "').order('created_at', { ascending: false }).limit(100);"
+   },
+   {
+    "file": "src/pages/Settings.tsx",
+    "text": "Sem permissão o navegador esconde os nomes dos aparelhos: reenumera agora."
    },
    {
     "file": "src/pages/Status.tsx",
@@ -60015,6 +60023,12 @@
     "body": "if (!isProactiveEnabled()) return false; try { const raw = localStorage.getItem(SNAPSHOT_KEY); if (!raw) return true; const snap = JSON.parse(raw) as Partial<Snapshot> | null; if (typeof snap?.takenAt !== 'number' || !Number.isFinite(snap.takenAt)) return true; return Date.now() - snap.takenAt >= CHECK_INTERVAL_MS; } catch { return true; }"
    },
    {
+    "file": "src/lib/audio/preferredDevices.ts",
+    "name": "applyPreferredMic",
+    "params": "constraints: MediaStreamConstraints, deviceId: string",
+    "body": "const audio = constraints.audio; const audioConstraints = typeof audio === 'object' && audio !== null ? { ...audio } : {}; return { ...constraints, audio: { ...audioConstraints, deviceId: { exact: deviceId } }, };"
+   },
+   {
     "file": "src/lib/bitrix/circuit-breaker.ts",
     "name": "shouldShortCircuit",
     "params": "",
@@ -73821,6 +73835,38 @@
    {
     "file": "src/lib/audio/__tests__/deviceTest.test.ts",
     "name": "falha com mensagem clara sem Web Audio"
+   },
+   {
+    "file": "src/lib/audio/__tests__/preferredDevices.test.ts",
+    "name": "preferredDevices"
+   },
+   {
+    "file": "src/lib/audio/__tests__/preferredDevices.test.ts",
+    "name": "guarda e le a preferencia por aparelho e limpa no padrao"
+   },
+   {
+    "file": "src/lib/audio/__tests__/preferredDevices.test.ts",
+    "name": "sem preferencia usa o padrao do sistema"
+   },
+   {
+    "file": "src/lib/audio/__tests__/preferredDevices.test.ts",
+    "name": "aplica o aparelho escolhido preservando as opcoes da chamada"
+   },
+   {
+    "file": "src/lib/audio/__tests__/preferredDevices.test.ts",
+    "name": "cai para o padrao e esquece o aparelho quando ele sumiu"
+   },
+   {
+    "file": "src/lib/audio/__tests__/preferredDevices.test.ts",
+    "name": "nao engole recusa de permissao"
+   },
+   {
+    "file": "src/lib/audio/__tests__/preferredDevices.test.ts",
+    "name": "lista microfones e usa rotulo generico quando o navegador esconde o nome"
+   },
+   {
+    "file": "src/lib/audio/__tests__/preferredDevices.test.ts",
+    "name": "devolve lista vazia quando a enumeracao falha"
    },
    {
     "file": "src/lib/audit/__tests__/index.coverage.test.ts",
@@ -97977,7 +98023,7 @@
   },
   "src/components/calls/UnifiedSoftphone.tsx": {
    "path": "src/components/calls/UnifiedSoftphone.tsx",
-   "lines": 397,
+   "lines": 398,
    "exports": [
     "function UnifiedSoftphone"
    ],
@@ -98195,7 +98241,7 @@
   },
   "src/components/calls/live-transcription/useLiveTranscription.ts": {
    "path": "src/components/calls/live-transcription/useLiveTranscription.ts",
-   "lines": 164,
+   "lines": 165,
    "exports": [
     "function useLiveTranscription"
    ],
@@ -103495,7 +103541,7 @@
   },
   "src/hooks/useAudioOutputDevices.ts": {
    "path": "src/hooks/useAudioOutputDevices.ts",
-   "lines": 105,
+   "lines": 110,
    "exports": [
     "interface AudioOutputDevice",
     "function useAudioOutputDevices"
@@ -104260,7 +104306,7 @@
   },
   "src/hooks/useCallRecording.ts": {
    "path": "src/hooks/useCallRecording.ts",
-   "lines": 99,
+   "lines": 100,
    "exports": [
     "function useCallRecording"
    ],
@@ -110072,7 +110118,7 @@
   },
   "src/hooks/useVoiceCommand.ts": {
    "path": "src/hooks/useVoiceCommand.ts",
-   "lines": 83,
+   "lines": 84,
    "exports": [
     "interface VoiceCommandResult",
     "function useVoiceCommand"
@@ -116056,7 +116102,7 @@
   },
   "src/lib/voice-biometrics.ts": {
    "path": "src/lib/voice-biometrics.ts",
-   "lines": 123,
+   "lines": 125,
    "exports": [
     "interface ExtractedFeatures",
     "function captureVoiceSample",
@@ -118275,7 +118321,7 @@
   },
   "src/lib/audio/deviceTest.ts": {
    "path": "src/lib/audio/deviceTest.ts",
-   "lines": 128,
+   "lines": 130,
    "exports": [
     "class AudioTestError",
     "interface MicTestHandle",
@@ -118290,6 +118336,28 @@
    ],
    "doc": "Testes de áudio do navegador usados em Configurações. Tudo aqui é local: microfone via getUserMedia (com liberação obrigatória do stream) e um tom curto na saída. Nada vai para o backend."
   },
+  "src/lib/audio/preferredDevices.ts": {
+   "path": "src/lib/audio/preferredDevices.ts",
+   "lines": 90,
+   "exports": [
+    "interface AudioInputDevice",
+    "function getPreferredMicrophoneId",
+    "function setPreferredMicrophoneId",
+    "function listAudioInputDevices",
+    "function getUserMediaWithPreferredMicrophone"
+   ],
+   "rule_comments": [
+    "Se o aparelho sumiu (desconectado, permissao revogada) cai para o padrao do sistema"
+   ],
+   "doc": "Preferencia de microfone do agente. O aparelho escolhido em Configuracoes -> Audio precisa valer em tudo que abre o microfone (softphone, gravacao, transcricao, comando de voz, biometria e o teste de microfone). Sem isso o seletor da tela era decorativo.",
+   "calc_fns": [
+    {
+     "name": "applyPreferredMic",
+     "params": "constraints: MediaStreamConstraints, deviceId: string",
+     "body": "const audio = constraints.audio; const audioConstraints = typeof audio === 'object' && audio !== null ? { ...audio } : {}; return { ...constraints, audio: { ...audioConstraints, deviceId: { exact: deviceId } }, };"
+    }
+   ]
+  },
   "src/lib/audio/__tests__/deviceTest.test.ts": {
    "path": "src/lib/audio/__tests__/deviceTest.test.ts",
    "lines": 132,
@@ -118301,6 +118369,21 @@
     "avisa quando não há microfone disponível",
     "toca o tom de saída e fecha o contexto",
     "falha com mensagem clara sem Web Audio"
+   ]
+  },
+  "src/lib/audio/__tests__/preferredDevices.test.ts": {
+   "path": "src/lib/audio/__tests__/preferredDevices.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "preferredDevices",
+    "guarda e le a preferencia por aparelho e limpa no padrao",
+    "sem preferencia usa o padrao do sistema",
+    "aplica o aparelho escolhido preservando as opcoes da chamada",
+    "cai para o padrao e esquece o aparelho quando ele sumiu",
+    "nao engole recusa de permissao",
+    "lista microfones e usa rotulo generico quando o navegador esconde o nome",
+    "devolve lista vazia quando a enumeracao falha"
    ]
   },
   "src/lib/audit/index.ts": {
@@ -120868,13 +120951,16 @@
   },
   "src/pages/Settings.tsx": {
    "path": "src/pages/Settings.tsx",
-   "lines": 416,
+   "lines": 490,
    "exports": [
     "default Settings"
    ],
    "errors": [
     "Teste de microfone",
     "Teste de áudio"
+   ],
+   "rule_comments": [
+    "Sem permissão o navegador esconde os nomes dos aparelhos: reenumera agora."
    ],
    "side_effects": [
     "notify_incoming_calls",
@@ -132809,10 +132895,29 @@
   }
  },
  "git": {
-  "sha": "66aa8354a6177104296534183d4e9c2fee3cc2c7",
+  "sha": "3eb4d024d044b0cc0dc5445dc6f66c8e84e11f80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "3eb4d02",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(configuracoes): microfone e alto-falante reais aplicados em toda captura de audio (#677)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/calls/UnifiedSoftphone.tsx",
+     "src/components/calls/live-transcription/useLiveTranscription.ts",
+     "src/hooks/useAudioOutputDevices.ts",
+     "src/hooks/useCallRecording.ts",
+     "src/hooks/useVoiceCommand.ts",
+     "src/lib/audio/__tests__/preferredDevices.test.ts",
+     "src/lib/audio/deviceTest.ts",
+     "src/lib/audio/preferredDevices.ts",
+     "src/lib/voice-biometrics.ts",
+     "src/pages/Settings.tsx"
+    ]
+   },
    {
     "sha": "66aa835",
     "date": "2026-12-07",
@@ -133149,27 +133254,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "996bee0",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(softphone): atalhos de teclado da chamada e Central de Ajuda ligada (#638)",
-    "files": [
-     "scripts/bundle-budget.json",
-     "src/components/calls/AtalhosChamadaDialog.tsx",
-     "src/components/calls/UnifiedSoftphone.tsx",
-     "src/hooks/__tests__/useAtalhosChamada.test.tsx",
-     "src/hooks/useAtalhosChamada.ts",
-     "src/pages/PhoneDialer.tsx",
-     "src/pages/Settings.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    17
+    18
    ],
    [
     "docs/edge-functions/README.md",
@@ -133182,6 +133272,42 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "src/components/calls/live-transcription/useLiveTranscription.ts",
+    1
+   ],
+   [
+    "src/hooks/useAudioOutputDevices.ts",
+    1
+   ],
+   [
+    "src/hooks/useCallRecording.ts",
+    1
+   ],
+   [
+    "src/hooks/useVoiceCommand.ts",
+    1
+   ],
+   [
+    "src/lib/audio/__tests__/preferredDevices.test.ts",
+    1
+   ],
+   [
+    "src/lib/audio/deviceTest.ts",
+    1
+   ],
+   [
+    "src/lib/audio/preferredDevices.ts",
+    1
+   ],
+   [
+    "src/lib/voice-biometrics.ts",
+    1
+   ],
+   [
+    "src/pages/Settings.tsx",
+    1
    ],
    [
     "src/components/calls/CrmSuggestionsCard.tsx",
@@ -133209,42 +133335,6 @@
    ],
    [
     "src/pages/HoldAlertSettings.tsx",
-    1
-   ],
-   [
-    "src/pages/Deals.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useDashboardData.ts",
-    1
-   ],
-   [
-    "src/pages/Reports.tsx",
-    1
-   ],
-   [
-    "src/pages/AgentAssist.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/AgentAssist.recordWin.test.tsx",
-    1
-   ],
-   [
-    "src/pages/Scheduling.tsx",
-    1
-   ],
-   [
-    "src/components/calls/softphone/HeaderDropdowns.tsx",
-    1
-   ],
-   [
-    "src/components/callbacks/ScheduleCallbackDialog.tsx",
     1
    ]
   ]

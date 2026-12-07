@@ -559,6 +559,7 @@
    "src/hooks/useWavoipCall.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/audio/deviceTest.ts",
+   "src/lib/audio/preferredDevices.ts",
    "src/lib/blf.ts",
    "src/lib/elevenlabs-stub.ts",
    "src/lib/logger.ts",
@@ -585,6 +586,7 @@
   ],
   "src/components/calls/live-transcription/useLiveTranscription.ts": [
    "src/components/calls/live-transcription/types.ts",
+   "src/lib/audio/preferredDevices.ts",
    "src/lib/logger.ts"
   ],
   "src/components/calls/softphone/ActiveCallDisplay.tsx": [
@@ -2496,6 +2498,7 @@
   ],
   "src/hooks/useCallRecording.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/audio/preferredDevices.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useCallScoring.ts": [
@@ -3050,6 +3053,7 @@
   ],
   "src/hooks/useVoiceCommand.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/audio/preferredDevices.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useVoicePreferences.ts": [
@@ -3176,6 +3180,9 @@
   "src/integrations/supabase/client.ts": [
    "src/integrations/supabase/types.ts",
    "src/lib/tracing.ts"
+  ],
+  "src/lib/audio/deviceTest.ts": [
+   "src/lib/audio/preferredDevices.ts"
   ],
   "src/lib/audit/index.ts": [
    "src/integrations/supabase/client.ts",
@@ -3309,6 +3316,9 @@
   ],
   "src/lib/validation/voip-trunk.ts": [
    "src/hooks/useVoipTrunks.ts"
+  ],
+  "src/lib/voice-biometrics.ts": [
+   "src/lib/audio/preferredDevices.ts"
   ],
   "src/lib/voice-preferences.ts": [
    "src/lib/voice-command-history.ts"
@@ -4320,6 +4330,7 @@
    "src/hooks/useSessionManager.ts"
   ],
   "src/pages/Settings.tsx": [
+   "src/components/calls/AudioOutputSelector.tsx",
    "src/components/settings/BitrixIntegration.tsx",
    "src/components/settings/ProfileSettings.tsx",
    "src/components/settings/SystemMaintenancePanel.tsx",
@@ -4331,9 +4342,11 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAudioOutputDevices.ts",
    "src/hooks/useNotificationPreferences.ts",
    "src/hooks/usePageTitle.ts",
-   "src/lib/audio/deviceTest.ts"
+   "src/lib/audio/deviceTest.ts",
+   "src/lib/audio/preferredDevices.ts"
   ],
   "src/pages/ShiftSwapSuggestions.tsx": [
    "src/components/layout/NeonPageHeader.tsx",

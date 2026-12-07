@@ -927,7 +927,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1167,7 +1167,7 @@
     "UnifiedSoftphone"
    ],
    "export_default": null,
-   "linhas": 397,
+   "linhas": 398,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAgentStatus",
@@ -7207,9 +7207,10 @@
     "Settings"
    ],
    "export_default": "Settings",
-   "linhas": 416,
+   "linhas": 490,
    "dominio": "pages",
    "hooks_locais": [
+    "useAudioOutputDevices",
     "useNotificationPreferences",
     "usePageTitle"
    ],

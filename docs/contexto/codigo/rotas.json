@@ -150,7 +150,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "protegida": false,
@@ -1484,7 +1484,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "protegida": false,
@@ -4475,6 +4475,7 @@
    "arquivo": "src/pages/Settings.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAudioOutputDevices",
     "useAuth",
     "useAuthActions",
     "useAuthContext",
@@ -4498,6 +4499,7 @@
     "useState"
    ],
    "hooks_locais": [
+    "useAudioOutputDevices",
     "useAuth",
     "useAuthActions",
     "useAuthContext",
@@ -4532,7 +4534,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 41
   },
   {
    "protegida": false,
@@ -5172,7 +5174,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "protegida": false,

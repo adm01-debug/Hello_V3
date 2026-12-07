@@ -629,7 +629,7 @@
    "modulo": "components/calls",
    "arquivos": 24,
    "testes": 11,
-   "linhas": 3448,
+   "linhas": 3450,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3740,7 +3740,7 @@
    "modulo": "hooks",
    "arquivos": 179,
    "testes": 0,
-   "linhas": 23919,
+   "linhas": 23926,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4755,6 +4755,7 @@
     "hooks/predictive-dialer",
     "integrations/supabase",
     "lib",
+    "lib/audio",
     "lib/bitrix",
     "lib/compliance",
     "lib/conversations",
@@ -5068,7 +5069,7 @@
    "modulo": "lib",
    "arquivos": 60,
    "testes": 0,
-   "linhas": 7194,
+   "linhas": 7196,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5471,6 +5472,7 @@
    "depende_de_modulos": [
     "hooks",
     "integrations/supabase",
+    "lib/audio",
     "lib/validation",
     "pages"
    ],
@@ -5515,9 +5517,9 @@
   },
   {
    "modulo": "lib/audio",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 128,
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 220,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5539,6 +5541,8 @@
    },
    "importado_por_outros_modulos": [
     "components/calls",
+    "hooks",
+    "lib",
     "pages"
    ],
    "depende_de_modulos": [],
@@ -6063,7 +6067,7 @@
    "modulo": "pages",
    "arquivos": 94,
    "testes": 0,
-   "linhas": 18462,
+   "linhas": 18536,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",

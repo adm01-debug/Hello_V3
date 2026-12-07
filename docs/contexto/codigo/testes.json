@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 551,
+ "total": 552,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 460
+  "unit": 461
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 453
+   "arquivos": 454
   },
   {
    "padrao": "tests/",
@@ -3232,6 +3232,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/audio/__tests__/preferredDevices.test.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/lib/audio/preferredDevices.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/audit/__tests__/index.coverage.test.ts",
    "tipo": "unit",
    "linhas": 68,
@@ -4730,6 +4739,7 @@
   "src/lib/agent-assist-utils.ts": 2,
   "src/lib/agentStatus.ts": 1,
   "src/lib/audio/deviceTest.ts": 1,
+  "src/lib/audio/preferredDevices.ts": 1,
   "src/lib/audit/index.ts": 2,
   "src/lib/bitrix/retry.ts": 1,
   "src/lib/bitrix/sync-log.ts": 1,

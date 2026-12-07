@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 982,
- "arestas": 3958,
+ "nos": 983,
+ "arestas": 3967,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -223,18 +223,18 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 16,
+   "depende_de": 17,
    "importado_por": 45
+  },
+  {
+   "modulo": "lib",
+   "depende_de": 5,
+   "importado_por": 54
   },
   {
    "modulo": "pages",
    "depende_de": 57,
    "importado_por": 2
-  },
-  {
-   "modulo": "lib",
-   "depende_de": 4,
-   "importado_por": 54
   },
   {
    "modulo": "components/ui",

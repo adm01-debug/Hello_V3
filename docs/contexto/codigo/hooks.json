@@ -87,7 +87,7 @@
    "hooks_exportados": [
     "useLiveTranscription"
    ],
-   "linhas": 164,
+   "linhas": 165,
    "dominio": "components/calls",
    "tabelas": [],
    "rpcs": [],
@@ -1033,7 +1033,7 @@
    "hooks_exportados": [
     "useAudioOutputDevices"
    ],
-   "linhas": 105,
+   "linhas": 110,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1043,10 +1043,11 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/calls/AudioOutputSelector.tsx",
-    "src/components/calls/softphone/ActiveCallDisplay.tsx"
+    "src/components/calls/softphone/ActiveCallDisplay.tsx",
+    "src/pages/Settings.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -1449,7 +1450,7 @@
    "hooks_exportados": [
     "useCallRecording"
    ],
-   "linhas": 99,
+   "linhas": 100,
    "dominio": "hooks",
    "tabelas": [
     "call_recordings"
@@ -4663,7 +4664,7 @@
    "hooks_exportados": [
     "useVoiceCommand"
    ],
-   "linhas": 83,
+   "linhas": 84,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

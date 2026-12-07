@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `66aa8354a6` · branch `main` · 2026-12-07 14:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3eb4d024d0` · branch `main` · 2026-12-07 14:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1748,6 +1748,10 @@ _nenhum item encontrado_
   ```
   if (!isProactiveEnabled()) return false; try { const raw = localStorage.getItem(SNAPSHOT_KEY); if (!raw) return true; const snap = JSON.parse(raw) as Partial<Snapshot> | null; if (typeof snap?.takenAt !== 'number' || !Number.isFinite(snap.takenAt)) return true; return Date.now() - snap.takenAt >= CHECK_INTERVAL_MS; } catch { return true; }
   ```
+- **applyPreferredMic(constraints: MediaStreamConstraints, deviceId: string)** — `src/lib/audio/preferredDevices.ts`
+  ```
+  const audio = constraints.audio; const audioConstraints = typeof audio === 'object' && audio !== null ? { ...audio } : {}; return { ...constraints, audio: { ...audioConstraints, deviceId: { exact: deviceId } }, };
+  ```
 - **shouldShortCircuit()** — `src/lib/bitrix/circuit-breaker.ts`
   ```
   maybeHalfOpen(); return breaker.state === 'open';
@@ -2754,7 +2758,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3870 testes em 470 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3878 testes em 471 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2937,6 +2941,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook.property.test.ts` | 8 | sendExportWebhook — property-based (fast-check) · URL inválida sempre curto-circuita sem tentativas · 4xx não-retriável (exceto 408/429) ⇒ attempts === 1 · status retriável persistente ⇒ attempts === maxAttempts … |
 | `src/lib/__tests__/voice-command-history.test.ts` | 8 | voice-command-history · sanitiza qualquer entrada sem lançar e respeita o limite de tamanho · nunca excede o número máximo de entradas · faz dedupe case-insensitive mantendo o comando no topo … |
 | `src/lib/__tests__/webrtc-config.test.ts` | 8 | getIceServers · sem TURN configurado devolve so STUN · inclui TURN com a credencial efemera da edge · reaproveita a credencial em cache entre chamadas … |
+| `src/lib/audio/__tests__/preferredDevices.test.ts` | 8 | preferredDevices · guarda e le a preferencia por aparelho e limpa no padrao · sem preferencia usa o padrao do sistema · aplica o aparelho escolhido preservando as opcoes da chamada … |
 | `src/pages/__tests__/Status.test.tsx` | 8 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `src/pages/admin/__tests__/CronHealthCard.test.tsx` | 8 | CronHealthCard · mostra esqueleto enquanto carrega · avisa quando nao ha cron agendado · exibe job saudavel com cadencia e execucoes … |
 | `src/pages/roles/__tests__/useRoles.test.ts` | 8 | useRoles · carrega roles e enriquece com email/nome · mostra erro ao carregar falhar · addRole retorna false quando usuário não existe … |
@@ -3057,8 +3062,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx` | 5 | useMultiDeviceRing · loads devices and default settings, runs mutations · updateSettings updates existing record · não cria outra linha de configurações quando a leitura falha … |
 | `src/hooks/__tests__/useProfile.coverage.test.tsx` | 5 | useProfile · loads profile on mount · updates profile successfully · strips id/role from updates and rolls back on error … |
 | `src/hooks/__tests__/useQualityAlerts.coverage.test.tsx` | 5 | useQualityAlerts · does not alert when there are no metrics · does not alert when quality is good · alerts when quality_label is poor … |
-| `src/hooks/__tests__/useRateLimitData.coverage.test.tsx` | 5 | useRateLimitData · loads data and exposes derived state · filters logs by search term · runs refresh, resolveAlert, unblockIP and cleanOldLogs … |
-| … +170 linhas — lista completa em `context.json` | | |
+| … +171 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3366,6 +3370,7 @@ _nenhum item encontrado_
 | truncado no limite aceito pelo banco. | `src/lib/voice-preferences.ts` |
 | * Limite espelhado do CHECK `user_profiles_voice_tts_voice_len`. */ | `src/lib/voice-preferences.ts` |
 | caracteres de controle ou acima do limite do banco). | `src/lib/voice-preferences.ts` |
+| Se o aparelho sumiu (desconectado, permissao revogada) cai para o padrao do sistema | `src/lib/audio/preferredDevices.ts` |
 | * Retorna true se a chamada deve ser bloqueada (circuito aberto). */ | `src/lib/bitrix/circuit-breaker.ts` |
 | * A regra e conservadora de proposito: repetir o que nao e transitorio so | `src/lib/bitrix/retry.ts` |
 | * Status HTTP que valem nova tentativa: concorrencia, limite e falha do provedor. */ | `src/lib/bitrix/retry.ts` |
@@ -3381,6 +3386,7 @@ _nenhum item encontrado_
 | (etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa. | `src/pages/Permissions.tsx` |
 | Gesto do usuário: momento válido para pedir permissão de notificação. | `src/pages/PhoneDialer.tsx` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/pages/SecurityMonitoring.tsx` |
+| Sem permissão o navegador esconde os nomes dos aparelhos: reenumera agora. | `src/pages/Settings.tsx` |
 | consulta devolve no maximo 90 linhas em vez de ate 20.000. | `src/pages/Status.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/TranslationCenter.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
