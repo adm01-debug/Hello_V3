@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 13:02 UTC
+
+- **config: auth_config** adicionado (1): `auth_config`
+- **config: network_restrictions** adicionado (1): `network_restrictions`
+- **config: pooler_config** adicionado (1): `pooler_config`
+- **config: postgres_config** adicionado (1): `postgres_config`
+- **config: postgrest_config** adicionado (1): `postgrest_config`
+- **config: storage_config** adicionado (1): `storage_config`
+
 ## 2026-12-07 02:22 UTC
 
 - **colunas** alterado (18): `public.badges.requirement_type`, `public.call_control_audit_logs.event_type`, `public.call_sessions.status`, `public.churn_risk_signals.signal_type`, `public.compliance_rules.rule_type`, `public.contact_interactions.interaction_type`, `public.cultural_hints.context_type`, `public.dashboard_goals.metric_type`, `public.fraud_signals.signal_type`, `public.geo_settings.mode`, `public.goal_violations.metric_type`, `public.goal_violations.threshold_type`, `public.kb_article_history.change_type`, `public.objection_library.objection_type`, `public.redaction_log.pattern_type`, `public.renewals.renewal_type`, `public.surveys.survey_type`, `public.time_off_requests.request_type`
