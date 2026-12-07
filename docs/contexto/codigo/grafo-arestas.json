@@ -5029,6 +5029,9 @@
   "supabase/functions/_shared/sip-secret_test.ts": [
    "supabase/functions/_shared/sip-secret.ts"
   ],
+  "supabase/functions/_shared/tracker-detection_test.ts": [
+   "supabase/functions/_shared/tracker-detection.ts"
+  ],
   "supabase/functions/_shared/validator.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/observability.ts",
@@ -5445,6 +5448,7 @@
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/resilience.ts",
+   "supabase/functions/_shared/tracker-detection.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/translate-summary/index.ts": [

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2cce38a85f2b0dd68647f25a330ab4c2322a3f0f",
+  "commit": "ecf5da915ea6eb1c1c600973680a8e02400f6745",
   "branch": "main",
-  "data_commit": "2026-12-07T18:26:12-03:00",
+  "data_commit": "2026-12-07T18:31:57-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ecf5da9",
+    "data": "2026-12-07",
+    "assunto": "feat: trackers de conversa passam a detectar e gravar matches (#692)"
+   },
    {
     "sha": "2cce38a",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "7a043e4",
     "data": "2026-12-07",
     "assunto": "feat(agent assist): registrar objecao contornada ou perdida (#668)"
-   },
-   {
-    "sha": "6d54ca3",
-    "data": "2026-12-07",
-    "assunto": "feat(escala): editar turno existente na grade semanal (#667)"
    }
   ],
-  "arquivos_mudados_7d": 556,
+  "arquivos_mudados_7d": 559,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 295
+    "mudancas": 289
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -148,12 +148,12 @@
     "mudancas": 101
    },
    {
-    "pasta": "src/components/calls",
-    "mudancas": 79
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 80
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 78
+    "pasta": "src/components/calls",
+    "mudancas": 79
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -266,23 +266,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useCadences.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Cadences.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Contacts.tsx",
     "mudancas": 6
    },
    {
@@ -296,6 +280,22 @@
    {
     "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/audit-edge-functions.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2077,
-  "arquivos_codigo": 1484,
-  "linhas_codigo": 199007,
+  "arquivos_total": 2079,
+  "arquivos_codigo": 1486,
+  "linhas_codigo": 199286,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 244,
-   "linhas": 27411
+   "arquivos": 246,
+   "linhas": 27690
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -563,7 +563,7 @@
  ],
  "qualidade": {
   "any": 74,
-  "console_log": 181,
+  "console_log": 182,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

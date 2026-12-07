@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2cce38a85f` · branch `main` · 2026-12-07 21:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ecf5da915e` · branch `main` · 2026-12-07 21:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2090,6 +2090,7 @@ _nenhum item encontrado_
 | `DEFAULT_SERVICE_LEVEL_THRESHOLD` | `20` | `supabase/functions/_shared/queue-metrics.ts` |
 | `DEFAULT_FETCH_TIMEOUT_MS` | `15` | `supabase/functions/_shared/resilience.ts` |
 | `TRUNK` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/_shared/sip-secret_test.ts` |
+| `TRACKER_QUOTE_MAX` | `240` | `supabase/functions/_shared/tracker-detection.ts` |
 | `DEFAULT_THRESHOLD` | `0.7` | `supabase/functions/chatbot-respond/index.ts` |
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/chatbot-respond/index.ts` |
 | `RETENCAO_DIAS` | `180` | `supabase/functions/cleanup-recordings/index.ts` |
@@ -3437,6 +3438,10 @@ _nenhum item encontrado_
 | * Respostas usadas no calculo, com a nota ja limitada ao maximo do criterio. */ | `supabase/functions/_shared/scorecard.ts` |
 | (a IA pode devolver nota acima do maximo) e ignorando criterios desconhecidos. | `supabase/functions/_shared/scorecard.ts` |
 | Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho | `supabase/functions/_shared/sip-secret_test.ts` |
+| a regra pura que decide o que casa, para o chamador so persistir o resultado. | `supabase/functions/_shared/tracker-detection.ts` |
+| * Minusculas e sem acento: "Prazo" casa com "prazo" e "atraso" com "Atraso". */ | `supabase/functions/_shared/tracker-detection.ts` |
+| aparecem na conversa (uma regra "cliente insatisfeito + reembolso" nao pode | `supabase/functions/_shared/tracker-detection.ts` |
+| `match_type` desconhecido e ignorado - regra quebrada nunca casa com todos. | `supabase/functions/_shared/tracker-detection.ts` |
 | * Lightweight input validation helpers for Edge Functions. | `supabase/functions/_shared/validate-schema.ts` |
 | Provides Zod-like schema validation without external dependencies. | `supabase/functions/_shared/validate-schema.ts` |
 | Um unico modulo de validacao para as edge functions. Os helpers declarativos | `supabase/functions/_shared/validator.ts` |
@@ -3478,6 +3483,7 @@ _nenhum item encontrado_
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/sync-crm-queue/index.ts` |
 | Token app-only nao resolve /me; usar /groups (Application permission Group.Read.All) | `supabase/functions/teams-fetch-recordings/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/teams-fetch-recordings/index.ts` |
+| transcricao (o texto e o dado de negocio; o match e derivado). | `supabase/functions/transcribe-recording/index.ts` |
 | tela nao mudava nada. A regra fica aqui, isolada e testavel, porque um erro | `supabase/functions/validate-geo/decide.ts` |
 | * - `allowlist`: permite apenas os paises da lista configurada. | `supabase/functions/validate-geo/decide.ts` |
 | - `blocklist`: bloqueia apenas os paises da lista configurada. | `supabase/functions/validate-geo/decide.ts` |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2cce38a85f2b0dd68647f25a330ab4c2322a3f0f",
+  "sha": "ecf5da915ea6eb1c1c600973680a8e02400f6745",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 21:26 UTC",
-  "files_total": 2124,
-  "code_files": 1897,
-  "code_lines": 233170
+  "generated_at": "2026-12-07 21:32 UTC",
+  "files_total": 2126,
+  "code_files": 1899,
+  "code_lines": 233449
  },
  "version": "1.3.2",
- "facts_hash": "f7d45012c52b227f",
+ "facts_hash": "42bf2c9d8f4c9684",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 698,
+   ".ts": 700,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -33536,7 +33536,9 @@
     "tables": [
      "audit_logs",
      "call_recordings",
-     "call_transcriptions"
+     "call_transcriptions",
+     "tracker_matches",
+     "trackers"
     ],
     "env": [
      "ELEVENLABS_API_KEY",
@@ -33550,7 +33552,7 @@
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "translate-summary",
@@ -36888,8 +36890,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 244,
-   "lines": 27411,
+   "files": 246,
+   "lines": 27690,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36968,6 +36970,8 @@
     "survey_responses",
     "surveys",
     "system_settings",
+    "tracker_matches",
+    "trackers",
     "user_allowed_ips",
     "user_ip_restrictions",
     "user_passkeys",
@@ -37011,6 +37015,7 @@
     "routing-rules.ts: ConversationChannel, ConversationPriority, ConversationStatus, SkillRequirement, AgentSkillRow, RoutingRuleRow",
     "scorecard.ts: ScorecardCriterion, ScorecardResponse, ScorecardScore, computeScore",
     "sip-secret.ts: VAULT_PREFIX, nomeDoSegredo, idDoNomeDoSegredo, gravarNoVault, lerDoVault, apagarDoVault",
+    "tracker-detection.ts: TrackerRule, TranscriptSegment, DetectedMatch, TRACKER_QUOTE_MAX, normalizeForMatch, detectTrackerMatches",
     "validate-schema.ts: string, uuid, number, boolean, optional, array",
     "validator.ts: ValidationError, StandardErrorResponse, createErrorResponse, validateBody",
     "voice-utils.ts: VoiceFeatures, cosineSimilarity, averageEmbeddings, verifyVerdict, REDACTION_PATTERNS, RedactionMatch",
@@ -37022,8 +37027,7 @@
     "schema.ts: AnalyzeCallSchema, AnalyzeCall",
     "index.ts: TalkRatioStatus, talkRatioStatus",
     "index.ts: handler",
-    "schema.ts: ChatWidgetSessionSchema, ChatWidgetSession",
-    "index.ts: handler"
+    "schema.ts: ChatWidgetSessionSchema, ChatWidgetSession"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
@@ -37088,6 +37092,8 @@
     "supabase/functions/_shared/scorecard_test.ts",
     "supabase/functions/_shared/sip-secret.ts",
     "supabase/functions/_shared/sip-secret_test.ts",
+    "supabase/functions/_shared/tracker-detection.ts",
+    "supabase/functions/_shared/tracker-detection_test.ts",
     "supabase/functions/_shared/validate-schema.ts",
     "supabase/functions/_shared/validator.ts",
     "supabase/functions/_shared/validator_test.ts",
@@ -37117,9 +37123,7 @@
     "supabase/functions/analyze-contact-profile/index.ts",
     "supabase/functions/analyze-live-utterance/index.ts",
     "supabase/functions/analyze-sentiment/index.ts",
-    "supabase/functions/analyze-talk-ratio/index.ts",
-    "supabase/functions/analyze-talk-ratio/__tests__/index.test.ts",
-    "supabase/functions/approve-password-reset/index.ts"
+    "supabase/functions/analyze-talk-ratio/index.ts"
    ]
   },
   {
@@ -39039,12 +39043,17 @@
    },
    "tracker_matches": {
     "select": [
-     "src/hooks/useTrackers.ts"
+     "src/hooks/useTrackers.ts",
+     "supabase/functions/transcribe-recording/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/transcribe-recording/index.ts"
     ]
    },
    "trackers": {
     "select": [
-     "src/hooks/useTrackers.ts"
+     "src/hooks/useTrackers.ts",
+     "supabase/functions/transcribe-recording/index.ts"
     ],
     "insert": [
      "src/hooks/useTrackers.ts"
@@ -40060,8 +40069,18 @@
    "time_off_requests": [
     "id"
    ],
+   "tracker_matches": [
+    "call_session_id",
+    "matched_keyword",
+    "quote",
+    "timestamp_seconds",
+    "tracker_id"
+   ],
    "trackers": [
-    "id"
+    "id",
+    "is_active",
+    "keywords",
+    "match_type"
    ],
    "user_allowed_ips": [
     "id",
@@ -46471,6 +46490,22 @@
     "text": "Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho"
    },
    {
+    "file": "supabase/functions/_shared/tracker-detection.ts",
+    "text": "a regra pura que decide o que casa, para o chamador so persistir o resultado."
+   },
+   {
+    "file": "supabase/functions/_shared/tracker-detection.ts",
+    "text": "* Minusculas e sem acento: \"Prazo\" casa com \"prazo\" e \"atraso\" com \"Atraso\". */"
+   },
+   {
+    "file": "supabase/functions/_shared/tracker-detection.ts",
+    "text": "aparecem na conversa (uma regra \"cliente insatisfeito + reembolso\" nao pode"
+   },
+   {
+    "file": "supabase/functions/_shared/tracker-detection.ts",
+    "text": "`match_type` desconhecido e ignorado - regra quebrada nunca casa com todos."
+   },
+   {
     "file": "supabase/functions/_shared/validate-schema.ts",
     "text": "* Lightweight input validation helpers for Edge Functions."
    },
@@ -46633,6 +46668,10 @@
    {
     "file": "supabase/functions/teams-fetch-recordings/index.ts",
     "text": "entao a anon key publica nao pode ser suficiente para invoca-las."
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/index.ts",
+    "text": "transcricao (o texto e o dado de negocio; o match e derivado)."
    },
    {
     "file": "supabase/functions/validate-geo/decide.ts",
@@ -54521,6 +54560,11 @@
     "file": "supabase/functions/_shared/sip-secret_test.ts",
     "name": "TRUNK",
     "value": "\"11111111-2222-3333-4444-555555555555\""
+   },
+   {
+    "file": "supabase/functions/_shared/tracker-detection.ts",
+    "name": "TRACKER_QUOTE_MAX",
+    "value": "240"
    },
    {
     "file": "supabase/functions/chatbot-respond/index.ts",
@@ -124696,6 +124740,36 @@
     "Etapa 022: o XOR saiu. Tronco sem segredo no Vault NAO pode ser lido por caminho"
    ]
   },
+  "supabase/functions/_shared/tracker-detection.ts": {
+   "path": "supabase/functions/_shared/tracker-detection.ts",
+   "lines": 122,
+   "exports": [
+    "interface TrackerRule",
+    "interface TranscriptSegment",
+    "interface DetectedMatch",
+    "const TRACKER_QUOTE_MAX",
+    "function normalizeForMatch",
+    "function detectTrackerMatches",
+    "function matchSignature"
+   ],
+   "params": [
+    {
+     "name": "TRACKER_QUOTE_MAX",
+     "value": "240"
+    }
+   ],
+   "rule_comments": [
+    "a regra pura que decide o que casa, para o chamador so persistir o resultado.",
+    "* Minusculas e sem acento: \"Prazo\" casa com \"prazo\" e \"atraso\" com \"Atraso\". */",
+    "aparecem na conversa (uma regra \"cliente insatisfeito + reembolso\" nao pode",
+    "`match_type` desconhecido e ignorado - regra quebrada nunca casa com todos."
+   ],
+   "doc": "Deteccao de trackers de conversa (etapa 005). O painel /trackers cria regras (palavra-chave + match_type) e a aba de matches ja existia lendo `tracker_matches` - mas nada nunca gravava ali. Este modulo e a regra pura que decide o que casa, para o chamador so persistir o resultado."
+  },
+  "supabase/functions/_shared/tracker-detection_test.ts": {
+   "path": "supabase/functions/_shared/tracker-detection_test.ts",
+   "lines": 87
+  },
   "supabase/functions/_shared/validate-schema.ts": {
    "path": "supabase/functions/_shared/validate-schema.ts",
    "lines": 105,
@@ -129508,7 +129582,7 @@
   },
   "supabase/functions/transcribe-recording/index.ts": {
    "path": "supabase/functions/transcribe-recording/index.ts",
-   "lines": 187,
+   "lines": 257,
    "tables": [
     {
      "table": "call_recordings",
@@ -129517,12 +129591,37 @@
     {
      "table": "call_transcriptions",
      "op": "insert"
+    },
+    {
+     "table": "trackers",
+     "op": "select"
+    },
+    {
+     "table": "tracker_matches",
+     "op": "select"
+    },
+    {
+     "table": "tracker_matches",
+     "op": "insert"
     }
    ],
    "table_cols": {
     "call_recordings": [
      "call_session_id",
      "id"
+    ],
+    "trackers": [
+     "id",
+     "is_active",
+     "keywords",
+     "match_type"
+    ],
+    "tracker_matches": [
+     "call_session_id",
+     "matched_keyword",
+     "quote",
+     "timestamp_seconds",
+     "tracker_id"
     ]
    },
    "storage": [
@@ -129539,6 +129638,9 @@
      "name": "MAX_AUDIO_BYTES",
      "value": "25"
     }
+   ],
+   "rule_comments": [
+    "transcricao (o texto e o dado de negocio; o match e derivado)."
    ],
    "uses_service_role": true
   },
@@ -134018,10 +134120,24 @@
   }
  },
  "git": {
-  "sha": "2cce38a85f2b0dd68647f25a330ab4c2322a3f0f",
+  "sha": "ecf5da915ea6eb1c1c600973680a8e02400f6745",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "ecf5da9",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: trackers de conversa passam a detectar e gravar matches (#692)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/tracker-detection.ts",
+     "supabase/functions/_shared/tracker-detection_test.ts",
+     "supabase/functions/transcribe-recording/index.ts"
+    ]
+   },
    {
     "sha": "2cce38a",
     "date": "2026-12-07",
@@ -134400,23 +134516,6 @@
      "src/pages/SuccessPlans.tsx",
      "src/pages/__tests__/SuccessPlans.test.tsx"
     ]
-   },
-   {
-    "sha": "888e592",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/queues/QueueCard.tsx",
-     "src/components/queues/QueueSkillDialog.tsx",
-     "src/components/queues/QueueSkillRequirements.tsx",
-     "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
-     "src/hooks/__tests__/useQueueSkillRequirements.test.tsx",
-     "src/hooks/useQueueSkillRequirements.ts",
-     "src/pages/CallQueues.tsx",
-     "src/pages/Skills.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134426,11 +134525,11 @@
    ],
    [
     "docs/edge-functions/README.md",
-    5
+    6
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    3
+    4
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
@@ -134477,8 +134576,16 @@
     2
    ],
    [
-    "src/pages/Skills.tsx",
-    2
+    "supabase/functions/_shared/tracker-detection.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/tracker-detection_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/transcribe-recording/index.ts",
+    1
    ],
    [
     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
@@ -134490,14 +134597,6 @@
    ],
    [
     "src/pages/__tests__/Status.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useSipCall.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
     1
    ]
   ]

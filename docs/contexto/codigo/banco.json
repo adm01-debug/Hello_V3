@@ -19243,7 +19243,9 @@
    ],
    "criada_em": "20260416234921_cc18cae3-c0a2-4ffd-a96e-7bc43be82ec5.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "transcribe-recording"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -19347,7 +19349,9 @@
    "fks": [],
    "criada_em": "20260416234921_cc18cae3-c0a2-4ffd-a96e-7bc43be82ec5.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "transcribe-recording"
+   ],
    "triggers": [
     "trg_trackers_updated"
    ],

@@ -86,6 +86,8 @@
   "supabase/functions/_shared/sip-secret.ts",
   "supabase/functions/_shared/sip-secret_test.ts",
   "supabase/functions/_shared/testing/backend-falso.ts",
+  "supabase/functions/_shared/tracker-detection.ts",
+  "supabase/functions/_shared/tracker-detection_test.ts",
   "supabase/functions/_shared/validate-schema.ts",
   "supabase/functions/_shared/validator.ts",
   "supabase/functions/_shared/validator_test.ts",
@@ -2514,14 +2516,16 @@
    "nome": "transcribe-recording",
    "entrada": "supabase/functions/transcribe-recording/index.ts",
    "arquivos": 1,
-   "linhas": 187,
+   "linhas": 257,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "call_recordings",
-    "call_transcriptions"
+    "call_transcriptions",
+    "tracker_matches",
+    "trackers"
    ],
    "rpcs": [],
    "env": [
@@ -2539,6 +2543,7 @@
     "ai-body-schemas.ts",
     "cors.ts",
     "resilience.ts",
+    "tracker-detection.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
