@@ -50,6 +50,7 @@ class MockSession {
   hold() { /* noop */ }
   unhold() { /* noop */ }
   sendDTMF() { /* noop */ }
+  refer = vi.fn();
 }
 vi.mock('jssip', () => ({
   default: {
@@ -224,5 +225,39 @@ describe('useSipCall (coverage)', () => {
     act(() => result.current.endCall());
     act(() => result.current.disconnect());
     await waitFor(() => expect(result.current.status).toBe('disconnected'));
+  });
+
+  // Item 073: antes o painel mostrava a transferencia e nada chegava ao PBX.
+  it('transferCall envia REFER com o destino limpo', async () => {
+    const { result } = renderHook(() => useSipCall());
+    await connectAndRegister(result);
+    await act(async () => { await result.current.startCall('123'); });
+    const session = MockSession.last!;
+    act(() => { expect(result.current.transferCall('(11) 98888-7777')).toBe(true); });
+    expect(session.refer).toHaveBeenCalledWith('sip:11988887777@sip.example.com');
+  });
+
+  it('transferCall sem chamada ativa falha alto em vez de fingir sucesso', async () => {
+    const { result } = renderHook(() => useSipCall());
+    await connectAndRegister(result);
+    expect(() => result.current.transferCall('1234')).toThrow(/sem chamada SIP ativa/i);
+  });
+
+  it('transferCall sem digitos nao envia nada', async () => {
+    const { result } = renderHook(() => useSipCall());
+    await connectAndRegister(result);
+    await act(async () => { await result.current.startCall('123'); });
+    const session = MockSession.last!;
+    act(() => { expect(result.current.transferCall('--')).toBe(false); });
+    expect(session.refer).not.toHaveBeenCalled();
+  });
+
+  it('transferCall propaga a recusa da operadora', async () => {
+    const { result } = renderHook(() => useSipCall());
+    await connectAndRegister(result);
+    await act(async () => { await result.current.startCall('123'); });
+    const session = MockSession.last!;
+    session.refer.mockImplementationOnce(() => { throw new Error('REFER rejected'); });
+    expect(() => result.current.transferCall('1234')).toThrow(/recusou a transferencia/i);
   });
 });

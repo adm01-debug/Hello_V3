@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { useSipCall } from '@/hooks/useSipCall';
 import { useCallContext } from '@/contexts/CallContext';
+import { toast } from 'sonner';
 
 export type SipEngine = ReturnType<typeof useSipCall>;
 
@@ -19,7 +20,8 @@ const SipContext = createContext<SipEngine | null>(null);
  */
 export function SipProvider({ children }: { children: ReactNode }) {
   const sip = useSipCall();
-  const { activeCalls, activeCallId } = useCallContext();
+  const { activeCalls, activeCallId, cancelTransfer } = useCallContext();
+  const transferredRef = useRef<string | null>(null);
 
   const call = activeCalls.find(c => c.id === activeCallId) ?? null;
   const isSip = call?.channel === 'sip';
@@ -31,6 +33,28 @@ export function SipProvider({ children }: { children: ReactNode }) {
   // altera `activeCalls` e o SIP aplica no `RTCSession` de verdade.
   useEffect(() => { if (isSip) toggleMute(muted); }, [isSip, muted, toggleMute]);
   useEffect(() => { if (isSip) toggleHold(onHold); }, [isSip, onHold, toggleHold]);
+
+  // Item 073: antes a transferencia so trocava o estado do painel. O destino que
+  // o agente escolheu agora vai para o PBX por REFER; se a operadora recusar, o
+  // painel nao pode mostrar a chamada como transferida.
+  const { transferCall } = sip;
+  const transferPhone = call?.transferTarget?.phoneNumber ?? null;
+  const isTransferring = Boolean(call?.isTransferring);
+  const callId = call?.id ?? null;
+  useEffect(() => {
+    // Desistir (cancelar) libera a proxima tentativa na mesma chamada.
+    if (!isTransferring) { transferredRef.current = null; return; }
+    if (!isSip || !transferPhone || !callId) return;
+    if (transferredRef.current === callId) return;
+    transferredRef.current = callId;
+    try {
+      transferCall(transferPhone);
+    } catch (e) {
+      transferredRef.current = null;
+      toast.error(e instanceof Error ? e.message : 'Nao foi possivel transferir a chamada');
+      cancelTransfer(callId);
+    }
+  }, [isSip, isTransferring, transferPhone, callId, transferCall, cancelTransfer]);
 
   return <SipContext.Provider value={sip}>{children}</SipContext.Provider>;
 }

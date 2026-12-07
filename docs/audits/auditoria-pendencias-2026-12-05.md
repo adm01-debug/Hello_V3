@@ -43,7 +43,7 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **063** Resumo automático: no erro, os trechos voltam à fila e são duplicados (`useCallSession.ts:74,87`).
 - **064** O teste E2E do ciclo da chamada mocka o cliente e não valida o encerramento.
 - **072** A fila de retentativa do encerramento existe, mas não é usada no caminho real (`useCallSession.ts:227`).
-- **073** Transferir só muda estado em memória (`useCallTransfer.ts:42-67`); nenhuma transferência SIP acontece.
+- **073** Transferir só muda estado em memória (`useCallTransfer.ts:42-67`); nenhuma transferência SIP acontece. **[resolvido 2026-12-09]** A transferência passou a sair para o PBX por REFER (`useSipCall.transferCall`, ponte no `SipContext`).
 - **077** Os switches de eco/ruído/ganho são gravados, mas nunca lidos na captura.
 - **112** SLA não avalia 'resolved': resolver a conversa atrasada tira a violação (`enforce-sla/index.ts:168`).
 - **121** Limite de tentativas/LGPD: o pré-discagem conta `direction='outbound'`, que o único insert não grava.
