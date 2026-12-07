@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2e1994dfdd13c09275e95d039baea06b0e7a3628",
+  "commit": "c2b5b9babba8f6405a9d6b6f7e775e23f323c95c",
   "branch": "main",
-  "data_commit": "2026-12-06T22:11:34-03:00",
+  "data_commit": "2026-12-06T22:19:57-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c2b5b9b",
+    "data": "2026-12-06",
+    "assunto": "fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)"
+   },
    {
     "sha": "2e1994d",
     "data": "2026-12-06",
@@ -126,22 +131,17 @@
     "sha": "002830a",
     "data": "2026-12-05",
     "assunto": "docs(qa): diagnostica o fio de entrada da telefonia e fecha a etapa 068 (#619)"
-   },
-   {
-    "sha": "5ae4b63",
-    "data": "2026-12-05",
-    "assunto": "chore(ci): recupera etapas orfas e faz o banco descartavel aplicar 314/314 migrations (#618)"
    }
   ],
-  "arquivos_mudados_7d": 422,
+  "arquivos_mudados_7d": 424,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 276
+    "mudancas": 277
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 181
+    "mudancas": 180
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 181
+    "mudancas": 180
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/pages/Contacts.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/auto-scorecard/index.ts",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2011,
   "arquivos_codigo": 1419,
-  "linhas_codigo": 188516,
+  "linhas_codigo": 188565,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 362,
-   "linhas": 46500
+   "linhas": 46549
   },
   "src/integrations": {
    "arquivos": 4,
@@ -493,12 +493,12 @@
    "linhas": 497
   },
   {
-   "arquivo": "src/pages/Cadences.tsx",
-   "linhas": 457
+   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "linhas": 473
   },
   {
-   "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "linhas": 450
+   "arquivo": "src/pages/Cadences.tsx",
+   "linhas": 457
   },
   {
    "arquivo": "src/hooks/useDNCCompliance.ts",

@@ -2731,7 +2731,8 @@
    "src/hooks/useCallTimers.ts",
    "src/hooks/useCallTransfer.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/pendingCallWrites.ts"
   ],
   "src/hooks/useMultiDeviceRing.ts": [
    "src/contexts/AuthContext.tsx",

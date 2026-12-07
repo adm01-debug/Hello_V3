@@ -3072,7 +3072,7 @@
    "hooks_exportados": [
     "useMultiChannelCall"
    ],
-   "linhas": 450,
+   "linhas": 473,
    "dominio": "hooks",
    "tabelas": [
     "agents",

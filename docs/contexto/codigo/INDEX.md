@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e1994dfdd13c09275e95d039baea06b0e7a3628` (2026-12-06T22:11:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2b5b9babba8f6405a9d6b6f7e775e23f323c95c` (2026-12-06T22:19:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2011 |
 | arquivos_codigo | 1419 |
-| linhas_codigo | 188516 |
+| linhas_codigo | 188565 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -384,13 +384,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11259 nós · 29068 arestas · 1010 comunidades · grafo do commit `2e1994df`
+- 11259 nós · 29070 arestas · 1010 comunidades · grafo do commit `c2b5b9ba`
 - comunidades maiores: lucide-react (289), vitest (256), client.ts (251), cn (250), usePageTitle (193), react (171), traceHeaders (169), protectedRoutes.tsx (134), @tanstack/react-query (122), getCorrelationId (111), validator.ts (109), buildCorsHeaders (98)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (181)
+- docs/qa/05-PROGRESSO.md (180)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (16)
 - .github/workflows/ci.yml (15)
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `c2b5b9b` fix(telefonia): gravada a chamada que nunca chegou a ativa (#652)
 - 2026-12-06 `2e1994d` feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)
 - 2026-12-06 `f0430b0` fix(reuniao): copia do resumo usa a serializacao canonica (#649)
 - 2026-12-06 `42bffa6` fix(scorecards): liga o hook a regra canonica de transicao (#648)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `218188d` chore(deps-dev): Bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (#615)
 - 2026-12-06 `ffaa9b5` chore(deps-dev): bump vitest from 4.1.12 to 5.1.2 (#614)
 - 2026-12-06 `3062eef` chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.8 in the minor-and-patch group across 1 directory (
-- 2026-12-06 `a9c0295` fix(a11y): alvos de toque abaixo do piso AA da etapa 272 (#644)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

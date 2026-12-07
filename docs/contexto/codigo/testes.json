@@ -545,11 +545,11 @@
   {
    "arquivo": "src/hooks/__tests__/callLifecycle-integration.test.tsx",
    "tipo": "unit",
-   "linhas": 167,
+   "linhas": 193,
    "testa": [
     "src/hooks/useMultiChannelCall.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/pageVisibility.gating.test.tsx",
