@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Tag } from "lucide-react";
+import { Plus, Tag, Trash2 } from "lucide-react";
 import { useTrackerMatches, useTrackers } from "@/hooks/useTrackers";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useLockedWrite } from "@/hooks/useLockedWrite";
@@ -65,7 +76,7 @@ function TrackerMatches({ trackerId, days }: { trackerId: string; days: number }
 
 export default function Trackers() {
   usePageTitle("Trackers");
-  const { trackers, loading, createTracker, toggleTracker } = useTrackers();
+  const { trackers, loading, createTracker, toggleTracker, deleteTracker } = useTrackers();
   const [open, setOpen] = useState(false);
   const [days, setDays] = useState(30);
   const [form, setForm] = useState({
@@ -86,6 +97,9 @@ export default function Trackers() {
       });
       if (ok) { setOpen(false); setForm({ name: "", category: "general", description: "", keywords: "", match_type: "any" }); }
     });
+
+  const handleDelete = (id: string) =>
+    runLocked(`excluir-tracker-${id}`, () => deleteTracker(id));
 
   return (
     <NeonPageLayout>
@@ -141,7 +155,28 @@ export default function Trackers() {
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   <span className="flex items-center gap-2"><Tag className="h-4 w-4 text-primary" />{t.name}</span>
-                  <Switch checked={t.is_active} onCheckedChange={(v) => toggleTracker(t.id, v)} />
+                  <div className="flex items-center gap-2">
+                    <Switch checked={t.is_active} onCheckedChange={(v) => toggleTracker(t.id, v)} />
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="icon" aria-label={`Excluir tracker ${t.name}`} disabled={isLocked(`excluir-tracker-${t.id}`)}>
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Excluir o tracker &quot;{t.name}&quot;?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Os acertos já gravados para este tracker também são apagados. Não dá para desfazer.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => handleDelete(t.id)}>Excluir</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
                 </CardTitle>
                 <Badge variant="outline" className="w-fit">{t.category}</Badge>
               </CardHeader>

@@ -60,7 +60,19 @@ export function useTrackers() {
     refresh();
   }, [refresh]);
 
-  return { trackers, loading, refresh, createTracker, toggleTracker };
+  const deleteTracker = useCallback(async (id: string) => {
+    const { error } = await supabase.from("trackers").delete().eq("id", id);
+    if (error) {
+      logger.error("Erro ao excluir tracker:", error);
+      toast.error("Erro ao excluir o tracker");
+      return false;
+    }
+    toast.success("Tracker excluído");
+    refresh();
+    return true;
+  }, [refresh]);
+
+  return { trackers, loading, refresh, createTracker, toggleTracker, deleteTracker };
 }
 
 export function useTrackerMatches(filters?: { trackerId?: string; agentName?: string; days?: number }) {
