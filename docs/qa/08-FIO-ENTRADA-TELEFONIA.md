@@ -89,6 +89,21 @@ de terceiro:
 Recomendação registrada: **executar o lado B** (garante o registro de toda chamada, mesmo
 perdida) e tratá-lo junto com a decisão 037/162, que resolve o lado A.
 
+**Atualização 07/12: Lado B feito** (PR #652). `useMultiChannelCall.endCall` passou a
+inserir em `call_sessions` quando a chamada termina sem sessão aberta — `missed` se
+chegou a `ringing`, `abandoned` caso contrário. Nenhuma migration: o CHECK
+`call_sessions_status_check` já aceitava os dois status e `direction` tem default
+`'inbound'`. O teste `callLifecycle-integration.test.tsx` que afirmava o contrário
+("sem INSERT se encerrada antes de ativa") codificava o bug e foi substituído por dois
+testes do comportamento correto. **Só o Lado A continua pendente** de decisão sua.
+
+Medição de hoje (07/12), confirmando o Lado A parado: `call_sessions` 101 linhas
+(100% `completed`, última em 22/11) e **zero** em `call_summaries`,
+`call_quality_metrics`, `conversation_messages`, `hold_events` e `voip_quality_alerts`.
+O único tronco em `voip_trunks` é `Tronco Principal Teste` (`sip.exemplo.com`,
+placeholder) com `last_health_status = 'offline'` desde 22/11 06:13. Nenhum dado de
+qualidade VoIP entra enquanto o tronco real não for cadastrado.
+
 ## 6. Como isto é conferido depois
 
 - No banco: `select max(started_at) from call_sessions` deve ficar a menos de 24h de hoje
