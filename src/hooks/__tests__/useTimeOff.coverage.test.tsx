@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useTimeOff } from '../useTimeOff';
+import { useTimeOff, timeOffTypeLabel, validateTimeOffRequest, TIME_OFF_TYPES } from '../useTimeOff';
 
 const order = vi.fn();
 const select = vi.fn(() => ({ order }));
@@ -92,5 +92,41 @@ describe('useTimeOff', () => {
       result.current.review({ id: 't1', status: 'rejected' });
     });
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro ao revisar'));
+  });
+});
+
+describe('validateTimeOffRequest', () => {
+  const base = { agent_name: 'Ana', start_date: '2026-01-10', end_date: '2026-01-12' };
+
+  it('aceita periodo valido', () => {
+    expect(validateTimeOffRequest(base)).toBeNull();
+  });
+
+  it('recusa agente vazio ou so espacos', () => {
+    expect(validateTimeOffRequest({ ...base, agent_name: '   ' })).toBe('Informe o agente');
+  });
+
+  it('recusa data faltando', () => {
+    expect(validateTimeOffRequest({ ...base, end_date: '' })).toContain('Informe o per');
+  });
+
+  it('recusa fim anterior ao inicio', () => {
+    expect(validateTimeOffRequest({ ...base, start_date: '2026-01-12', end_date: '2026-01-10' })).toContain('anterior');
+  });
+
+  it('aceita um unico dia', () => {
+    expect(validateTimeOffRequest({ ...base, start_date: '2026-01-10', end_date: '2026-01-10' })).toBeNull();
+  });
+});
+
+describe('timeOffTypeLabel', () => {
+  it('traduz os tipos conhecidos', () => {
+    expect(timeOffTypeLabel('vacation')).toBe('F\u00e9rias');
+    expect(timeOffTypeLabel('sick_leave')).toBe('Atestado m\u00e9dico');
+    for (const tipo of TIME_OFF_TYPES) expect(timeOffTypeLabel(tipo.value)).toBe(tipo.label);
+  });
+
+  it('devolve o valor cru quando desconhecido', () => {
+    expect(timeOffTypeLabel('banco_de_horas')).toBe('banco_de_horas');
   });
 });
