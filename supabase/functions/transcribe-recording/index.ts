@@ -1,9 +1,15 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { resilientFetch } from "../_shared/resilience.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { TranscribeRecordingBodySchema } from "../_shared/ai-body-schemas.ts";
+import {
+  detectTrackerMatches,
+  matchSignature,
+  type TrackerRule,
+  type TranscriptSegment,
+} from "../_shared/tracker-detection.ts";
 
 
 serve(async (req) => {
@@ -119,6 +125,8 @@ serve(async (req) => {
       .eq('id', recordingId)
       .maybeSingle();
 
+    let trackerMatches = 0;
+
     if (recording?.call_session_id && transcription.words) {
       let currentSpeaker = '';
       let currentText = '';
@@ -164,6 +172,16 @@ serve(async (req) => {
         const { error: entriesErr } = await supabaseAdmin.from('call_transcriptions').insert(transcriptionEntries);
         // Essencial: sem os trechos a transcricao fica inutilizavel na tela.
         if (entriesErr) throw entriesErr;
+
+        // Etapa 005: os trackers existiam sem detector - nada gravava
+        // tracker_matches. A transcricao e o unico lugar com o texto da
+        // conversa, entao a deteccao acontece aqui. Falhar aqui nunca derruba a
+        // transcricao (o texto e o dado de negocio; o match e derivado).
+        trackerMatches = await persistTrackerMatches(
+          supabaseAdmin,
+          recording.call_session_id,
+          transcriptionEntries,
+        );
       }
     }
 
@@ -173,6 +191,7 @@ serve(async (req) => {
         text: transcription.text,
         words: transcription.words,
         audioEvents: transcription.audio_events,
+        trackerMatches,
       }),
       { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
@@ -184,3 +203,54 @@ serve(async (req) => {
     );
   }
 });
+
+/**
+ * Casou as regras ativas de tracker contra os trechos recem-gravados e persiste
+ * os matches da sessao. Idempotente: reprocessar a mesma gravacao nao duplica
+ * (a assinatura usa tracker + palavra + segundo + trecho).
+ */
+async function persistTrackerMatches(
+  supabaseAdmin: SupabaseClient<any, 'public', any>,
+  callSessionId: string,
+  segments: TranscriptSegment[],
+): Promise<number> {
+  try {
+    const { data: trackers, error: trackersErr } = await supabaseAdmin
+      .from('trackers')
+      .select('id, keywords, match_type, is_active')
+      .eq('is_active', true);
+    if (trackersErr) {
+      console.error('trackers: falha ao ler regras', trackersErr);
+      return 0;
+    }
+
+    const detected = detectTrackerMatches((trackers ?? []) as TrackerRule[], segments);
+    if (detected.length === 0) return 0;
+
+    const { data: existing } = await supabaseAdmin
+      .from('tracker_matches')
+      .select('tracker_id, matched_keyword, timestamp_seconds, quote')
+      .eq('call_session_id', callSessionId);
+    const seen = new Set(
+      (existing ?? []).map((m) => matchSignature(m as Parameters<typeof matchSignature>[0])),
+    );
+
+    const rows = detected
+      .filter((match) => !seen.has(matchSignature(match)))
+      .map((match) => ({ ...match, call_session_id: callSessionId }));
+
+    if (rows.length === 0) return 0;
+
+    const { error: insertErr } = await supabaseAdmin.from('tracker_matches').insert(rows);
+    if (insertErr) {
+      console.error('trackers: falha ao gravar matches', insertErr);
+      return 0;
+    }
+
+    console.log(`trackers: ${rows.length} match(es) gravado(s) na sessao ${callSessionId}`);
+    return rows.length;
+  } catch (err) {
+    console.error('trackers: erro na deteccao', err);
+    return 0;
+  }
+}
