@@ -53,6 +53,8 @@ export interface SignalContext {
   avgJitter: number | null;
   unackAlerts: number;
   totalAlerts: number;
+  /** Ids dos alertas sem reconhecimento: o que a acao `acknowledge` marca. */
+  unackAlertIds?: string[];
   peakConcurrent: number;
   /** Canais simultaneos dos troncos ativos; ausente = padrao da operacao. */
   concurrentCap?: number;
@@ -170,9 +172,12 @@ export function buildRecommendations(ctx: SignalContext): Recommendation[] {
       title: `${ctx.unackAlerts} alerta(s) sem reconhecimento`,
       description: 'Alertas acumulados podem indicar falha no processo de monitoramento. Reconheça ou escalone.',
       impact_estimate: 'Médio — atrasa resposta a degradações',
-      action_type: 'link',
-      action_label: 'Abrir central de alertas',
-      action_payload: { route: '/network-diagnostics#quality-alerts' },
+      action_type: 'acknowledge',
+      action_label: 'Reconhecer todos',
+      action_payload: {
+        ids: (ctx.unackAlertIds ?? []).slice(0, 200),
+        route: '/network-diagnostics#quality-alerts',
+      },
       priority_score: ctx.unackAlerts >= 10 ? 80 : 50,
     });
   }
@@ -269,6 +274,7 @@ Deno.serve(async (req) => {
       avgMos: avg(mosVals),
       avgJitter: avg(jitterVals),
       unackAlerts: alerts.filter(a => !a.acknowledged_at).length,
+      unackAlertIds: alerts.filter(a => !a.acknowledged_at).map(a => a.id),
       totalAlerts: alerts.length,
       peakConcurrent: computePeak(sessions),
       concurrentCap: cap,

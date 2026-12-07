@@ -572,6 +572,8 @@ Quando a etapa descrever algo que o código atual não tem mais (porque alguém 
 |---|---|---|---|
 | 236 | "Paginação nas listagens do histórico e das gravações" | O histórico já estava paginado (RPC com `p_limit`/`p_offset` + botão "Carregar mais chamadas"); só a lista de gravações ainda carregava tudo de uma vez. | 2026-11-24 |
 
+**A-300 - a recomendacao de alertas sem reconhecimento passou a agir (etapa 030).** O painel de recomendacoes (`src/components/network/VoipRecommendationsPanel.tsx`) oferecia tres tipos de acao; `link` navega e `function` dispara o teste de conexao, mas `acknowledge` nao fazia nada - o botao so gravava `applied` no historico e os alertas de `voip_quality_alerts` continuavam abertos no card de qualidade da mesma tela. Fechamento ponta a ponta: o motor (`supabase/functions/voip-recommendations/index.ts`, `buildRecommendations`) passou a devolver `action_type: 'acknowledge'` com os ids dos alertas pendentes em `action_payload.ids`; o painel grava `acknowledged_at` nesses ids (com `.is('acknowledged_at', null)`, entao nao sobrescreve reconhecimento feito por outro operador), mostra a contagem real e recarrega o painel. Falha no caminho agora e visivel: `executeAction` virou `async` e o `handleApply` registra `dismissed` + toast de erro em vez de anunciar sucesso. O auto-aplicar e o "aplicar com simulacao" tambem esperam a promessa. Verificado: `deno test supabase/functions/voip-recommendations/__tests__/index.test.ts` 8/8 ok (teste novo "alertas sem reconhecimento viram acao de reconhecer com os ids"), `bunx tsc --noEmit` rc=0, `bunx eslint` do arquivo rc=0, `bunx vitest run src/components/network/` 3/3 ok, `node scripts/ci/check-migrations.mjs` OK.
+
 ---
 
 ## Decisões que o dono tomou

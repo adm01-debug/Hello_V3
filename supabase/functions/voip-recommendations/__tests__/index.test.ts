@@ -53,6 +53,15 @@ Deno.test('buildRecommendations - jitter alto gera ação de função (testar co
   assertEquals(rec!.severity, 'critical');
 });
 
+Deno.test('buildRecommendations - alertas sem reconhecimento viram acao de reconhecer com os ids', () => {
+  const recs = buildRecommendations(ctx({ unackAlerts: 4, unackAlertIds: ['a1', 'a2', 'a3', 'a4'] }));
+  const rec = recs.find(r => r.id === 'process-unack-alerts');
+  assert(rec);
+  assertEquals(rec!.action_type, 'acknowledge');
+  assertEquals(rec!.action_payload.ids, ['a1', 'a2', 'a3', 'a4']);
+  assertEquals(rec!.action_payload.route, '/network-diagnostics#quality-alerts');
+});
+
 Deno.test('buildRecommendations - cap vem do tronco: 5 simultaneas em 10 canais nao alertam', () => {
   const recs = buildRecommendations(ctx({ peakConcurrent: 5, concurrentCap: 10 }));
   assertEquals(recs.filter((r) => r.category === 'capacity').length, 0);

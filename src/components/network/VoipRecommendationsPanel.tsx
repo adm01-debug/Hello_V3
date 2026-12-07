@@ -13,6 +13,7 @@ import {
   type RecommendationOutcome,
 } from '@/hooks/useVoipRecommendationActions';
 import { cn } from '@/lib/utils';
+import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { RecommendationHistoryDrawer } from './RecommendationHistoryDrawer';
@@ -89,7 +90,7 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
       notes,
     }), [recordVoipAction]);
 
-  const executeAction = useCallback((rec: VoipRecommendation) => {
+  const executeAction = useCallback(async (rec: VoipRecommendation) => {
     if (rec.action_type === 'link') {
       const route = rec.action_payload.route as string | undefined;
       if (route) {
@@ -104,15 +105,37 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
       if (action === 'run_connectivity_test') {
         window.dispatchEvent(new CustomEvent('voip:run-connectivity-test'));
       }
+    } else if (rec.action_type === 'acknowledge') {
+      // Etapa 030: o botão grava `acknowledged_at` de verdade. Antes só registrava
+      // `applied` no histórico e os alertas continuavam abertos no painel de
+      // qualidade (NetworkDiagnostics#quality-alerts), que é a mesma contagem.
+      const ids = Array.isArray(rec.action_payload.ids) ? (rec.action_payload.ids as string[]) : [];
+      if (ids.length === 0) {
+        throw new Error('Nenhum alerta pendente para reconhecer');
+      }
+      const { error: ackError } = await supabase
+        .from('voip_quality_alerts')
+        .update({ acknowledged_at: new Date().toISOString() })
+        .in('id', ids)
+        .is('acknowledged_at', null);
+      if (ackError) throw ackError;
+      toast.success(`${ids.length} alerta(s) reconhecido(s)`);
+      await refetch();
     }
-  }, [navigate]);
+  }, [navigate, refetch]);
 
-  const handleApply = useCallback((rec: VoipRecommendation) => {
+  const handleApply = useCallback(async (rec: VoipRecommendation) => {
     log.info('Aplicando recomendação', { id: rec.id });
-    executeAction(rec);
-    toast.success(`Aplicado: ${rec.action_label}`);
-    void recordAction(rec, 'applied');
-    void scheduleCoachingCheck(rec.id, rec.title);
+    try {
+      await executeAction(rec);
+      if (rec.action_type !== 'acknowledge') toast.success(`Aplicado: ${rec.action_label}`);
+      void recordAction(rec, 'applied');
+      void scheduleCoachingCheck(rec.id, rec.title);
+    } catch (err) {
+      log.error('Falha ao aplicar recomendação', { id: rec.id, err });
+      toast.error(err instanceof Error ? err.message : 'Não foi possível aplicar a recomendação');
+      void recordAction(rec, 'dismissed', err instanceof Error ? err.message : undefined);
+    }
   }, [executeAction, recordAction]);
 
   // Processa fila de coaching ao montar o painel (uma vez por sessão)
@@ -165,10 +188,14 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
       if (remaining <= 0) {
         if (autoTimerRef.current) window.clearInterval(autoTimerRef.current);
         autoTimerRef.current = null;
-        executeAction(candidate);
-        toast.success(`Auto-aplicado: ${candidate.action_label}`);
-        void recordAction(candidate, 'auto_applied', 'Disparado automaticamente após countdown');
-        void scheduleCoachingCheck(candidate.id, candidate.title);
+        executeAction(candidate).then(() => {
+          toast.success(`Auto-aplicado: ${candidate.action_label}`);
+          void recordAction(candidate, 'auto_applied', 'Disparado automaticamente apos countdown');
+          void scheduleCoachingCheck(candidate.id, candidate.title);
+        }).catch((err: unknown) => {
+          log.error('Falha no auto-aplicar', { id: candidate.id, err });
+          toast.error('Nao foi possivel auto-aplicar a recomendacao');
+        });
         setPendingAuto(null);
       } else {
         setPendingAuto({ id: candidate.id, secondsLeft: remaining });
@@ -292,9 +319,13 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
                 <WhatIfSimulatorDialog
                   recommendation={rec}
                   onApplyWithSimulation={(notes) => {
-                    executeAction(rec);
-                    void recordAction(rec, 'applied', notes);
-                    void scheduleCoachingCheck(rec.id, rec.title);
+                    executeAction(rec)
+                      .then(() => recordAction(rec, 'applied', notes))
+                      .then(() => scheduleCoachingCheck(rec.id, rec.title))
+                      .catch((err: unknown) => {
+                        log.error('Falha ao aplicar com simulação', { id: rec.id, err });
+                        toast.error('Não foi possível aplicar a recomendação');
+                      });
                   }}
                 />
                 <Button size="sm" variant="ghost" onClick={() => handleSnooze(rec)} className="gap-1.5 text-xs">
