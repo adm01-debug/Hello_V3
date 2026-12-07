@@ -146,7 +146,7 @@ describe('Ciclo de vida da chamada — integracao (E064)', () => {
     expect(result.current.activeCalls).toHaveLength(0);
   }, 15000);
 
-  it('sem INSERT se chamada for encerrada antes de ficar ativa', async () => {
+  it('registra a chamada perdida que nunca ficou ativa (doc 08 §5, Lado B)', async () => {
     const { result } = renderHook(() => useMultiChannelCall());
 
     let callId = '';
@@ -155,13 +155,39 @@ describe('Ciclo de vida da chamada — integracao (E064)', () => {
       callId = call!.id;
     });
 
-    // Encerra sem chamar updateCallStatus('active')
+    // Nunca passou por updateCallStatus('active') — não existe sessão aberta.
+    expect(insertMock).not.toHaveBeenCalled();
+
     act(() => { result.current.endCall(callId); });
 
-    // Aguardar tick async
-    await act(async () => { await new Promise<void>(r => setTimeout(r, 300)); });
-
-    expect(insertMock).not.toHaveBeenCalled();
+    // Antes desta correção nada era gravado e a chamada desaparecia do banco:
+    // a taxa de abandono e o nível de serviço ignoravam quem não foi atendido.
+    await waitFor(() => expect(insertMock).toHaveBeenCalled(), { timeout: 3000 });
+    const linha = insertMock.mock.calls[0][0] as Record<string, unknown>;
+    expect(linha.caller_phone).toBe('+5511000000003');
+    // 'connecting' não é 'ringing': a chamada nem chegou a tocar.
+    expect(linha.status).toBe('abandoned');
+    expect(linha.ended_at).toBeTruthy();
     expect(result.current.activeCalls).toHaveLength(0);
+  }, 10000);
+
+  it('grava como missed a chamada que tocou e não foi atendida', async () => {
+    const { result } = renderHook(() => useMultiChannelCall());
+
+    let callId = '';
+    await act(async () => {
+      const call = await result.current.initiateCall('webrtc', '+5511000000004', 'Nao atendeu');
+      callId = call!.id;
+    });
+
+    act(() => { result.current.updateCallStatus('ringing', callId); });
+    await act(async () => { await new Promise<void>(r => setTimeout(r, 100)); });
+    insertMock.mockClear();
+
+    act(() => { result.current.endCall(callId); });
+
+    await waitFor(() => expect(insertMock).toHaveBeenCalled(), { timeout: 3000 });
+    const linha = insertMock.mock.calls[0][0] as Record<string, unknown>;
+    expect(linha.status).toBe('missed');
   }, 10000);
 });
