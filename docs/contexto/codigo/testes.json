@@ -4239,11 +4239,11 @@
   {
    "arquivo": "supabase/functions/voip-capacity-forecast/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 45,
+   "linhas": 57,
    "testa": [
     "supabase/functions/voip-capacity-forecast/index.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/voip-capacity-recommendations/__tests__/index.test.ts",
@@ -4271,11 +4271,11 @@
   {
    "arquivo": "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 72,
    "testa": [
     "supabase/functions/voip-executive-summary/index.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
@@ -4330,11 +4330,11 @@
   {
    "arquivo": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 55,
+   "linhas": 71,
    "testa": [
     "supabase/functions/voip-recommendations/index.ts"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/voip-sla-report/__tests__/index.test.ts",

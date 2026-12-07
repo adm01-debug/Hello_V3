@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)",
    "feat(seguranca): toda rota protegida declara o papel que abre a tela (A-292) (#686)",
    "feat(telefonia): estacionar chamada coloca o cliente em espera (#685)",
    "feat(telefonia): toca audios de fila na chamada (musica em espera) (#684)",
-   "fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)",
-   "feat(escala): botao e dialog para solicitar folga (#682)"
+   "fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)"
   ]
  },
  "pr_template": null,

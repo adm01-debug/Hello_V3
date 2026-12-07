@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4400fd2b3bcc679d3c7c1e11acbf8400774d6264",
+  "commit": "35fb73a981a69dd90e8ea2333f0b1cf75e67afc1",
   "branch": "main",
-  "data_commit": "2026-12-07T14:45:15-03:00",
+  "data_commit": "2026-12-07T15:28:05-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "35fb73a",
+    "data": "2026-12-07",
+    "assunto": "fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)"
+   },
    {
     "sha": "4400fd2",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "353f158",
     "data": "2026-12-07",
     "assunto": "docs(qa): auditoria dos 4 stashes pendentes (#662)"
-   },
-   {
-    "sha": "270cf75",
-    "data": "2026-12-07",
-    "assunto": "docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)"
    }
   ],
-  "arquivos_mudados_7d": 536,
+  "arquivos_mudados_7d": 544,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 72
+    "mudancas": 74
    },
    {
     "pasta": "src/components/ui",
@@ -206,15 +206,15 @@
     "mudancas": 17
    },
    {
+    "arquivo": "docs/edge-functions/README.md",
+    "mudancas": 16
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 15
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "docs/edge-functions/README.md",
     "mudancas": 15
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2071,
-  "arquivos_codigo": 1478,
-  "linhas_codigo": 197643,
+  "arquivos_total": 2073,
+  "arquivos_codigo": 1480,
+  "linhas_codigo": 197857,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 240,
-   "linhas": 26394
+   "arquivos": 242,
+   "linhas": 26608
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -562,7 +562,7 @@
   }
  ],
  "qualidade": {
-  "any": 71,
+  "any": 74,
   "console_log": 181,
   "ts_ignore": 0,
   "eslint_disable": 1,

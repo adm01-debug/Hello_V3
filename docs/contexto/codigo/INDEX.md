@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4400fd2b3bcc679d3c7c1e11acbf8400774d6264` (2026-12-07T14:45:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `35fb73a981a69dd90e8ea2333f0b1cf75e67afc1` (2026-12-07T15:28:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1437), SQL (412), Markdown (138), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1439), SQL (412), Markdown (138), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2071 |
-| arquivos_codigo | 1478 |
-| linhas_codigo | 197643 |
+| arquivos_total | 2073 |
+| arquivos_codigo | 1480 |
+| linhas_codigo | 197857 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,17 +385,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11551 nós · 29952 arestas · 1012 comunidades · grafo do commit `4400fd2b`
-- comunidades maiores: lucide-react (291), client.ts (228), vitest (227), react (172), utils.ts (170), buildCorsHeaders (158), input.tsx (156), badge.tsx (135), CallDetailDialog.tsx (129), sonner (125), @tanstack/react-query (122), 5. Em uso por rota (118)
+- 11559 nós · 29988 arestas · 1086 comunidades · grafo do commit `35fb73a9`
+- comunidades maiores: lucide-react (326), cn (303), react (275), button.tsx (238), vitest (198), protectedRoutes.tsx (196), usePageTitle (175), 5. Em uso por rota (128), buildCorsHeaders (121), validator.ts (117), snapshot.py (102), ONDA 2 — Fluxos principais quebrados (056–100) (100)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (178)
 - src/integrations/supabase/types.ts (17)
+- docs/edge-functions/README.md (16)
 - .github/workflows/ci.yml (15)
 - docs/agentes/banco.md (15)
-- docs/edge-functions/README.md (15)
 - package.json (15)
 - bun.lock (13)
 - .github/workflows/migrations.yml (12)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `35fb73a` fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)
 - 2026-12-07 `4400fd2` feat(seguranca): toda rota protegida declara o papel que abre a tela (A-292) (#686)
 - 2026-12-07 `611d4bc` feat(telefonia): estacionar chamada coloca o cliente em espera (#685)
 - 2026-12-07 `d6e3348` feat(telefonia): toca audios de fila na chamada (musica em espera) (#684)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `d62cab9` fix(docs): remove marcadores de conflito do progresso (#683)
 - 2026-12-07 `dd870eb` feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)
 - 2026-12-07 `dbe195d` feat(espera): ouvir o som de aviso e critico na configuracao (#672)
-- 2026-12-07 `1cde7d8` feat(oportunidades): editar nome, valor e probabilidade do card (#671)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

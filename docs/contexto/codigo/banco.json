@@ -21619,6 +21619,7 @@
    "criada_em": "20260418141900_bac7392a-79fd-4a8d-8497-2144c6f23337.sql",
    "usada_no_front": 3,
    "usada_em_edges": [
+    "_shared",
     "voip-failover-notifier",
     "voip-trunks-healthcheck",
     "voip-trunks-manage"

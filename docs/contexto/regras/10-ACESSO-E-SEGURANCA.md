@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4400fd2b3b` · branch `main` · 2026-12-07 17:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35fb73a981` · branch `main` · 2026-12-07 18:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -202,7 +202,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 170 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 173 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -297,8 +297,11 @@
 - `supabase/functions/validate-ip/index.ts`
 - `supabase/functions/verify-voice/index.ts`
 - `supabase/functions/voice-command/index.ts`
+- `supabase/functions/voip-capacity-forecast/index.ts`
+- `supabase/functions/voip-executive-summary/index.ts`
 - `supabase/functions/voip-failover-notifier/index.ts`
 - `supabase/functions/voip-load-test/index.ts`
+- `supabase/functions/voip-recommendations/index.ts`
 - `supabase/functions/voip-trunks-healthcheck/index.test.ts`
 - `supabase/functions/voip-trunks-healthcheck/index.ts`
 - `supabase/functions/voip-trunks-manage/index.ts`
@@ -351,10 +354,7 @@
 - `supabase/migrations/20261128110000_crm_sync_queue_cron.sql`
 - `supabase/migrations/20261128130000_crm_sync_queue_enqueue_author.sql`
 - `supabase/migrations/20261129120000_voip_trunk_vault.sql`
-- `supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql`
-- `supabase/migrations/20261129220000_queue_health_watchdog.sql`
-- `supabase/migrations/20261129240000_webhook_inbox.sql`
-- … +20 (lista completa em `context.json`)
+- … +23 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4400fd2b3b` · branch `main` · 2026-12-07 17:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35fb73a981` · branch `main` · 2026-12-07 18:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1914,11 +1914,11 @@ _nenhum item encontrado_
 | `score = 0.3 + pattern.answer_rate * 0.4;` | `supabase/functions/score-call-attempt/index.ts` |
 | `// 0% alertas = 100, 10%+ = 0` | `supabase/functions/voip-executive-summary/index.ts` |
 | `// linear entre 60% e 100% do cap` | `supabase/functions/voip-executive-summary/index.ts` |
-| `const ratio = (peakConcurrent - CONCURRENT_CAP * 0.6) / (CONCURRENT_CAP * 0.4);` | `supabase/functions/voip-executive-summary/index.ts` |
-| `if (peakConcurrent <= CONCURRENT_CAP * 0.6) return 100;` | `supabase/functions/voip-executive-summary/index.ts` |
+| `const ratio = (peakConcurrent - capacityCap * 0.6) / (capacityCap * 0.4);` | `supabase/functions/voip-executive-summary/index.ts` |
+| `if (peakConcurrent <= capacityCap * 0.6) return 100;` | `supabase/functions/voip-executive-summary/index.ts` |
 | `mos_avg: 4.2 + (Math.random() * 0.5),` | `supabase/functions/voip-load-test/index.ts` |
 | `const idx = Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95));` | `supabase/functions/voip-quality-heatmap/index.ts` |
-| `} else if (ctx.peakConcurrent >= CONCURRENT_CAP * 0.8) {` | `supabase/functions/voip-recommendations/index.ts` |
+| `} else if (ctx.peakConcurrent >= cap * 0.8) {` | `supabase/functions/voip-recommendations/index.ts` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -2079,6 +2079,7 @@ _nenhum item encontrado_
 | `FUSO_PADRAO` | `'America/Sao_Paulo'` | `supabase/functions/_shared/fuso-operacao.ts` |
 | `IPV4_BYTES` | `4` | `supabase/functions/_shared/ip-range.ts` |
 | `IPV6_BYTES` | `16` | `supabase/functions/_shared/ip-range.ts` |
+| `DEFAULT_OPERATION_CAP` | `3` | `supabase/functions/_shared/operation-capacity.ts` |
 | `DEFAULT_SERVICE_LEVEL_THRESHOLD` | `20` | `supabase/functions/_shared/queue-metrics.ts` |
 | `DEFAULT_FETCH_TIMEOUT_MS` | `15` | `supabase/functions/_shared/resilience.ts` |
 | `TRUNK` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/_shared/sip-secret_test.ts` |
@@ -2104,16 +2105,13 @@ _nenhum item encontrado_
 | `ITENS_POR_EXECUCAO` | `50` | `supabase/functions/sync-crm-queue/index.ts` |
 | `MAX_AUDIO_BYTES` | `25` | `supabase/functions/transcribe-recording/index.ts` |
 | `VALIDADE_SEGUNDOS` | `3600` | `supabase/functions/turn-credentials/index.ts` |
-| `CONCURRENT_CAP` | `3` | `supabase/functions/voip-capacity-forecast/index.ts` |
 | `AI_GATEWAY` | `'https://openrouter.ai/api/v1/chat/completions'` | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
 | `AI_GATEWAY` | `'https://openrouter.ai/api/v1/chat/completions'` | `supabase/functions/voip-executive-narrative/index.ts` |
 | `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/voip-executive-narrative/index.ts` |
-| `CONCURRENT_CAP` | `3` | `supabase/functions/voip-executive-summary/index.ts` |
 | `MOS_RISK_THRESHOLD` | `3.5` | `supabase/functions/voip-quality-forecast/index.ts` |
 | `EFFECTIVENESS_WINDOW_MS` | `2` | `supabase/functions/voip-recommendation-insights/index.ts` |
 | `BASELINE_DAYS` | `7` | `supabase/functions/voip-recommendation-simulate/index.ts` |
-| `CONCURRENT_CAP` | `3` | `supabase/functions/voip-recommendations/index.ts` |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2711,7 +2709,7 @@ _nenhum item encontrado_
 | Qualidade da chamada degradando | `src/hooks/useQualityTrendAnalyzer.ts` |
 | Não foi possível atualizar o áudio | `src/hooks/useQueueAudioPrompts.ts` |
 | Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
-| … +263 linhas — lista completa em `context.json` | |
+| … +264 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2764,7 +2762,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3948 testes em 482 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3954 testes em 482 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2836,6 +2834,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSurveys.coverage.test.tsx` | 13 | useSurveys · carrega respostas e calcula nps · npsScore null quando sem scores válidos · trata erro de carregamento … |
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
 | `src/lib/__tests__/executive-dashboard-utils.test.ts` | 13 | getPeriodLabel · returns correct label for today · returns correct label for week · returns correct label for month … |
+| `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
@@ -2866,7 +2865,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/resilient-fetch.test.ts` | 11 | resilientFetch: sucesso em 2xx passa direto · resilientFetch: 500 é reciclado e sucede na 3ª tentativa · resilientFetch: 404 NÃO é reciclado · resilientFetch: 500 esgota retries e propaga … |
 | `supabase/functions/enforce-sla/__tests__/index.test.ts` | 11 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
 | `supabase/functions/health-check/__tests__/slo-budget_test.ts` | 11 | budget - sem falhas mantem o budget intacto · budget - falha igual a tolerancia zera o budget · budget - falha acima da tolerancia escala o burn rate · budget - metade da tolerancia entra em warning … |
-| `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 11 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx` | 10 | WebhookSecretsCard · mostra estado vazio com chamada para cadastrar quando nao ha segredo · nunca renderiza o segredo completo antes de revelar · revela e copia o valor completo quando o admin pede … |
 | `src/components/dialer/phone/__tests__/phone-dialer.test.ts` | 10 | phone-utils · sanitiza entrada removendo caracteres inválidos · formata número BR no display · valida se o número é discável … |
 | `src/components/layout/__tests__/AppSidebar.test.tsx` | 10 | routeRoles (E088) · declara o papel em cada nivel da hierarquia (A-292 fechou as rotas sem papel) · AppSidebar — filtro por papel (E089) · agente não vê itens de rota com roles (Executivo, Logs de Auditoria) … |
@@ -2999,6 +2997,7 @@ _nenhum item encontrado_
 | `supabase/functions/cleanup-recordings/__tests__/retencao_test.ts` | 7 | corte de retencao fica exatamente 180 dias atras · gravacao com 179 dias ainda nao vence · gravacao com 181 dias vence · cron: aceita bearer exato do token configurado … |
 | `supabase/functions/score-call-attempt/__tests__/index.test.ts` | 7 | score-call-attempt: 401 sem Authorization · score-call-attempt: validação rejeita phone curto demais · score-call-attempt: DNC força score=0 e recommendation=block · score-call-attempt: fora de horário multiplica score por 0.1 … |
 | `supabase/functions/translate-utterance/__tests__/index.test.ts` | 7 | translate-utterance: 401 sem Authorization · translate-utterance: 400 com body inválido (sem callSessionId) · translate-utterance: rejeita idioma não suportado · translate-utterance: trata 429 (rate limit) sem expor stack … |
+| `supabase/functions/voip-recommendations/__tests__/index.test.ts` | 7 | buildRecommendations - sistema saudável retorna lista vazia · buildRecommendations - capacidade saturada gera crítico de prioridade máxima · buildRecommendations - múltiplos sinais ordenados por prioridade descendente · buildRecommendations - jitter alto gera ação de função (testar conexão) … |
 | `tests/e2e/legado/dashboard.spec.ts` | 7 | Dashboard · sem sessao redireciona para /login · com sessao · carrega a home com o titulo do app … |
 | `scripts/ci/__tests__/verificar-schema.test.mjs` | 6 | objeto existe -> presente · constraint so vale se a definicao contem os valores exigidos · migration com objeto ausente vira veredito ausente e lista o objeto · migration sem objeto conferivel nao conta como falha … |
 | `src/components/auth/__tests__/PermissionGate.test.tsx` | 6 | PermissionGate · nao renderiza nada enquanto as permissoes carregam · mostra o estado padrao de sem permissao quando nao ha fallback · respeita fallback explicito, inclusive null … |
@@ -3067,7 +3066,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDeals.conflict.test.ts` | 5 | useDeals — OPTIMISTIC_LOCK_CONFLICT · trata conflito com toast PT-BR e dispara refetch · envia version da linha lida no update (lock otimista ativo) · updateStage (kanban) também envia version … |
 | `src/hooks/__tests__/useDialerFavorites.rollback.test.tsx` | 5 | useDialerFavorites — rollback das mutações otimistas · restaura a ordem anterior quando a reordenação falha · não registra histórico de reordenação quando a gravação falha · registra histórico uma única vez quando a reordenação é salva … |
 | `src/hooks/__tests__/useExtensionAuditHistory.coverage.test.tsx` | 5 | useExtensionAuditHistory · fica desabilitado quando agentId é null · carrega histórico com sucesso · retorna lista vazia quando data é null … |
-| `src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx` | 5 | useExtensionsOverview · aggregates agents with trunks, devices, profiles and calls · handles empty datasets · throws when agents query errors … |
 | … +182 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

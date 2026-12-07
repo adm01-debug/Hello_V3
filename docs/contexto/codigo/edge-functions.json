@@ -73,6 +73,8 @@
   "supabase/functions/_shared/numeric-schemas_test.ts",
   "supabase/functions/_shared/observability.ts",
   "supabase/functions/_shared/observability_test.ts",
+  "supabase/functions/_shared/operation-capacity.ts",
+  "supabase/functions/_shared/operation-capacity_test.ts",
   "supabase/functions/_shared/queue-metrics.ts",
   "supabase/functions/_shared/queue-metrics_test.ts",
   "supabase/functions/_shared/rate-limit.ts",
@@ -2905,7 +2907,7 @@
    "nome": "voip-capacity-forecast",
    "entrada": "supabase/functions/voip-capacity-forecast/index.ts",
    "arquivos": 1,
-   "linhas": 173,
+   "linhas": 182,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2916,6 +2918,7 @@
    "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2923,6 +2926,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "operation-capacity.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -3051,7 +3055,7 @@
    "nome": "voip-executive-summary",
    "entrada": "supabase/functions/voip-executive-summary/index.ts",
    "arquivos": 1,
-   "linhas": 239,
+   "linhas": 250,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3064,6 +3068,7 @@
    "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3072,6 +3077,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
+    "operation-capacity.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -3359,7 +3365,7 @@
    "nome": "voip-recommendations",
    "entrada": "supabase/functions/voip-recommendations/index.ts",
    "arquivos": 1,
-   "linhas": 282,
+   "linhas": 293,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3372,6 +3378,7 @@
    "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3380,6 +3387,7 @@
    "usa_shared": [
     "cors.ts",
     "errors.ts",
+    "operation-capacity.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4400fd2b3bcc679d3c7c1e11acbf8400774d6264",
+  "sha": "35fb73a981a69dd90e8ea2333f0b1cf75e67afc1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 17:53 UTC",
-  "files_total": 2118,
-  "code_files": 1891,
-  "code_lines": 231804
+  "generated_at": "2026-12-07 18:29 UTC",
+  "files_total": 2120,
+  "code_files": 1893,
+  "code_lines": 232018
  },
  "version": "1.3.2",
- "facts_hash": "023219213b632520",
+ "facts_hash": "69e34d22c2f93ff0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 692,
+   ".ts": 694,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -33806,10 +33806,12 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_logs",
-     "call_sessions"
+     "call_sessions",
+     "voip_trunks"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -33907,10 +33909,12 @@
      "audit_logs",
      "call_quality_metrics",
      "call_sessions",
-     "voip_quality_alerts"
+     "voip_quality_alerts",
+     "voip_trunks"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -34122,10 +34126,12 @@
      "audit_logs",
      "call_quality_metrics",
      "call_sessions",
-     "voip_quality_alerts"
+     "voip_quality_alerts",
+     "voip_trunks"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -36873,8 +36879,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 240,
-   "lines": 26394,
+   "files": 242,
+   "lines": 26608,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36986,6 +36992,7 @@
     "numeric-body-schemas.ts: ExportDataLakeBodySchema, ForecastDealsBodySchema, AccountIdBodySchema, ComputeAdherenceBodySchema, ComputeDealHealthBodySchema, CheckAlertsBodySchema",
     "numeric-schemas.ts: finiteNumber, finiteInt, nonNegativeInt, positiveInt, percent, latitude",
     "observability.ts: logInfo, logError, logRequest, comCorrelacao, withRequestLog, trackMetric",
+    "operation-capacity.ts: DEFAULT_OPERATION_CAP, TrunkCapacityRow, sumActiveChannels, resolveOperationCap, loadOperationCap",
     "queue-metrics.ts: QueueCallSample, DEFAULT_SERVICE_LEVEL_THRESHOLD, serviceLevel, abandonmentRate, averageWaitTime",
     "rate-limit.ts: RateLimitResult, RateLimitOptions, checkRateLimitDB, getClientIp",
     "resilience.ts: CircuitState, CircuitBreakerOptions, getCircuitState, resetCircuit, _resetAllCircuits, CircuitOpenError",
@@ -37004,8 +37011,7 @@
     "index.ts: handler",
     "schema.ts: ChatWidgetSessionSchema, ChatWidgetSession",
     "index.ts: handler",
-    "schema.ts: ChatbotRespondSchema, ChatbotRespond",
-    "index.ts: handler"
+    "schema.ts: ChatbotRespondSchema, ChatbotRespond"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
@@ -37058,6 +37064,8 @@
     "supabase/functions/_shared/numeric-schemas_test.ts",
     "supabase/functions/_shared/observability.ts",
     "supabase/functions/_shared/observability_test.ts",
+    "supabase/functions/_shared/operation-capacity.ts",
+    "supabase/functions/_shared/operation-capacity_test.ts",
     "supabase/functions/_shared/queue-metrics.ts",
     "supabase/functions/_shared/queue-metrics_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
@@ -37099,9 +37107,7 @@
     "supabase/functions/analyze-talk-ratio/__tests__/index.test.ts",
     "supabase/functions/approve-password-reset/index.ts",
     "supabase/functions/auto-scorecard/index.ts",
-    "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
-    "supabase/functions/bitrix-api/index.test.ts",
-    "supabase/functions/bitrix-api/index.ts"
+    "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts"
    ]
   },
   {
@@ -39260,6 +39266,7 @@
      "src/components/admin/extensions/BulkAssignTrunkDialog.tsx",
      "src/hooks/useTrunkMetrics.ts",
      "src/hooks/useTrunkRealtimeMetrics.ts",
+     "supabase/functions/_shared/operation-capacity.ts",
      "supabase/functions/voip-failover-notifier/index.ts",
      "supabase/functions/voip-trunks-healthcheck/index.ts",
      "supabase/functions/voip-trunks-manage/index.ts"
@@ -40573,8 +40580,11 @@
     "supabase/functions/validate-ip/index.ts",
     "supabase/functions/verify-voice/index.ts",
     "supabase/functions/voice-command/index.ts",
+    "supabase/functions/voip-capacity-forecast/index.ts",
+    "supabase/functions/voip-executive-summary/index.ts",
     "supabase/functions/voip-failover-notifier/index.ts",
     "supabase/functions/voip-load-test/index.ts",
+    "supabase/functions/voip-recommendations/index.ts",
     "supabase/functions/voip-trunks-healthcheck/index.ts",
     "supabase/functions/voip-trunks-manage/index.ts",
     "supabase/functions/webauthn-authenticate/index.ts",
@@ -45330,6 +45340,10 @@
    {
     "file": "supabase/functions/_shared/observability_test.ts",
     "msg": "falhou"
+   },
+   {
+    "file": "supabase/functions/_shared/operation-capacity_test.ts",
+    "msg": "offline"
    },
    {
     "file": "supabase/functions/_shared/sip-secret.ts",
@@ -54388,6 +54402,11 @@
     "value": "16"
    },
    {
+    "file": "supabase/functions/_shared/operation-capacity.ts",
+    "name": "DEFAULT_OPERATION_CAP",
+    "value": "3"
+   },
+   {
     "file": "supabase/functions/_shared/queue-metrics.ts",
     "name": "DEFAULT_SERVICE_LEVEL_THRESHOLD",
     "value": "20"
@@ -54513,11 +54532,6 @@
     "value": "3600"
    },
    {
-    "file": "supabase/functions/voip-capacity-forecast/index.ts",
-    "name": "CONCURRENT_CAP",
-    "value": "3"
-   },
-   {
     "file": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
     "name": "AI_GATEWAY",
     "value": "'https://openrouter.ai/api/v1/chat/completions'"
@@ -54536,11 +54550,6 @@
     "file": "supabase/functions/voip-executive-narrative/index.ts",
     "name": "MODEL",
     "value": "'google/gemini-2.5-flash'"
-   },
-   {
-    "file": "supabase/functions/voip-executive-summary/index.ts",
-    "name": "CONCURRENT_CAP",
-    "value": "3"
    },
    {
     "file": "supabase/functions/voip-quality-forecast/index.ts",
@@ -54556,11 +54565,6 @@
     "file": "supabase/functions/voip-recommendation-simulate/index.ts",
     "name": "BASELINE_DAYS",
     "value": "7"
-   },
-   {
-    "file": "supabase/functions/voip-recommendations/index.ts",
-    "name": "CONCURRENT_CAP",
-    "value": "3"
    }
   ],
   "transition_maps": [],
@@ -61147,11 +61151,11 @@
    },
    {
     "file": "supabase/functions/voip-executive-summary/index.ts",
-    "line": "const ratio = (peakConcurrent - CONCURRENT_CAP * 0.6) / (CONCURRENT_CAP * 0.4);"
+    "line": "const ratio = (peakConcurrent - capacityCap * 0.6) / (capacityCap * 0.4);"
    },
    {
     "file": "supabase/functions/voip-executive-summary/index.ts",
-    "line": "if (peakConcurrent <= CONCURRENT_CAP * 0.6) return 100;"
+    "line": "if (peakConcurrent <= capacityCap * 0.6) return 100;"
    },
    {
     "file": "supabase/functions/voip-load-test/index.ts",
@@ -61163,7 +61167,7 @@
    },
    {
     "file": "supabase/functions/voip-recommendations/index.ts",
-    "line": "} else if (ctx.peakConcurrent >= CONCURRENT_CAP * 0.8) {"
+    "line": "} else if (ctx.peakConcurrent >= cap * 0.8) {"
    }
   ],
   "tests": [
@@ -76392,6 +76396,10 @@
     "name": "forecastNextDays — sinaliza exceeds_capacity quando peak > cap"
    },
    {
+    "file": "supabase/functions/voip-capacity-forecast/__tests__/index.test.ts",
+    "name": "forecastNextDays — limite de capacidade vem do tronco"
+   },
+   {
     "file": "supabase/functions/voip-capacity-recommendations/__tests__/index.test.ts",
     "name": "buildRecommendations — vazio quando não há risco"
    },
@@ -76474,6 +76482,14 @@
    {
     "file": "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
     "name": "normalizeCapacity — atingir cap penaliza forte"
+   },
+   {
+    "file": "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
+    "name": "normalizeCapacity — o limiar vem do tronco, nao de constante"
+   },
+   {
+    "file": "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
+    "name": "normalizeCapacity — sem sessao ou cap invalido nao inventa nota"
    },
    {
     "file": "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
@@ -76614,6 +76630,18 @@
    {
     "file": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
     "name": "buildRecommendations - jitter alto gera ação de função (testar conexão)"
+   },
+   {
+    "file": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
+    "name": "buildRecommendations - cap vem do tronco: 5 simultaneas em 10 canais nao alertam"
+   },
+   {
+    "file": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
+    "name": "buildRecommendations - 8 de 10 canais vira aviso, nao saturacao"
+   },
+   {
+    "file": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
+    "name": "buildRecommendations - as mesmas 8 simultaneas em 3 canais sao saturacao"
    },
    {
     "file": "supabase/functions/voip-sla-report/__tests__/index.test.ts",
@@ -91585,8 +91613,11 @@
    "supabase/functions/validate-ip/index.ts",
    "supabase/functions/verify-voice/index.ts",
    "supabase/functions/voice-command/index.ts",
+   "supabase/functions/voip-capacity-forecast/index.ts",
+   "supabase/functions/voip-executive-summary/index.ts",
    "supabase/functions/voip-failover-notifier/index.ts",
    "supabase/functions/voip-load-test/index.ts",
+   "supabase/functions/voip-recommendations/index.ts",
    "supabase/functions/voip-trunks-healthcheck/index.test.ts",
    "supabase/functions/voip-trunks-healthcheck/index.ts",
    "supabase/functions/voip-trunks-manage/index.ts",
@@ -124114,6 +124145,43 @@
     "falhou"
    ]
   },
+  "supabase/functions/_shared/operation-capacity.ts": {
+   "path": "supabase/functions/_shared/operation-capacity.ts",
+   "lines": 59,
+   "exports": [
+    "const DEFAULT_OPERATION_CAP",
+    "interface TrunkCapacityRow",
+    "function sumActiveChannels",
+    "function resolveOperationCap",
+    "function loadOperationCap"
+   ],
+   "tables": [
+    {
+     "table": "voip_trunks",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "voip_trunks": [
+     "is_active",
+     "max_channels"
+    ]
+   },
+   "params": [
+    {
+     "name": "DEFAULT_OPERATION_CAP",
+     "value": "3"
+    }
+   ],
+   "doc": "Capacidade de canais simultaneos da operacao, na fonte que a administracao controla (`voip_trunks.max_channels`) em vez de constante no codigo. Ate aqui as tres edges de VoIP comparavam o pico de chamadas simultaneas com um `CONCURRENT_CAP = 3` fixo: um tronco de 10 canais era reportado como saturad …"
+  },
+  "supabase/functions/_shared/operation-capacity_test.ts": {
+   "path": "supabase/functions/_shared/operation-capacity_test.ts",
+   "lines": 80,
+   "errors": [
+    "offline"
+   ]
+  },
   "supabase/functions/_shared/queue-metrics.ts": {
    "path": "supabase/functions/_shared/queue-metrics.ts",
    "lines": 69,
@@ -129585,7 +129653,7 @@
   },
   "supabase/functions/voip-capacity-forecast/index.ts": {
    "path": "supabase/functions/voip-capacity-forecast/index.ts",
-   "lines": 173,
+   "lines": 182,
    "exports": [
     "interface ForecastDay",
     "interface HistoryDay",
@@ -129606,27 +129674,24 @@
    },
    "env": [
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "params": [
-    {
-     "name": "CONCURRENT_CAP",
-     "value": "3"
-    }
    ],
    "pagination": [
     "10000"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/voip-capacity-forecast/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-capacity-forecast/__tests__/index.test.ts",
-   "lines": 45,
+   "lines": 57,
    "is_test": true,
    "tests": [
     "buildHistory — agrupa sessões por dia e identifica pico",
     "forecastNextDays — vazio quando histórico < 7 dias",
     "forecastNextDays — gera 7 dias com confiança quando há histórico",
-    "forecastNextDays — sinaliza exceeds_capacity quando peak > cap"
+    "forecastNextDays — sinaliza exceeds_capacity quando peak > cap",
+    "forecastNextDays — limite de capacidade vem do tronco"
    ]
   },
   "supabase/functions/voip-capacity-recommendations/index.ts": {
@@ -129882,7 +129947,7 @@
   },
   "supabase/functions/voip-executive-summary/index.ts": {
    "path": "supabase/functions/voip-executive-summary/index.ts",
-   "lines": 239,
+   "lines": 250,
    "exports": [
     "interface HealthBreakdown",
     "function computeHealthScore",
@@ -129925,13 +129990,8 @@
    },
    "env": [
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "params": [
-    {
-     "name": "CONCURRENT_CAP",
-     "value": "3"
-    }
    ],
    "rule_comments": [
     "JWT obrigatório, CORS centralizado, validação via _shared/validate."
@@ -129952,17 +130012,18 @@
    "percents": [
     "// 0% alertas = 100, 10%+ = 0",
     "// linear entre 60% e 100% do cap",
-    "const ratio = (peakConcurrent - CONCURRENT_CAP * 0.6) / (CONCURRENT_CAP * 0.4);",
-    "if (peakConcurrent <= CONCURRENT_CAP * 0.6) return 100;"
+    "const ratio = (peakConcurrent - capacityCap * 0.6) / (capacityCap * 0.4);",
+    "if (peakConcurrent <= capacityCap * 0.6) return 100;"
    ],
    "pagination": [
     "2000",
     "500"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/voip-executive-summary/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
-   "lines": 56,
+   "lines": 72,
    "is_test": true,
    "tests": [
     "computeHealthScore — perfeito = 100",
@@ -129975,7 +130036,9 @@
     "normalizeAlerts — 10% unack zera o score",
     "normalizeCapacity — sem sessões retorna null",
     "normalizeCapacity — pico baixo retorna 100",
-    "normalizeCapacity — atingir cap penaliza forte"
+    "normalizeCapacity — atingir cap penaliza forte",
+    "normalizeCapacity — o limiar vem do tronco, nao de constante",
+    "normalizeCapacity — sem sessao ou cap invalido nao inventa nota"
    ]
   },
   "supabase/functions/voip-failover-notifier/index.ts": {
@@ -130451,7 +130514,7 @@
   },
   "supabase/functions/voip-recommendations/index.ts": {
    "path": "supabase/functions/voip-recommendations/index.ts",
-   "lines": 282,
+   "lines": 293,
    "exports": [
     "type RecommendationCategory",
     "type RecommendationSeverity",
@@ -130495,6 +130558,7 @@
    },
    "env": [
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "enums": [
@@ -130511,12 +130575,6 @@
      "values": "link | function | acknowledge"
     }
    ],
-   "params": [
-    {
-     "name": "CONCURRENT_CAP",
-     "value": "3"
-    }
-   ],
    "rule_comments": [
     "JWT obrigatório, CORS centralizado, validação via _shared/validate."
    ],
@@ -130529,22 +130587,26 @@
     }
    ],
    "percents": [
-    "} else if (ctx.peakConcurrent >= CONCURRENT_CAP * 0.8) {"
+    "} else if (ctx.peakConcurrent >= cap * 0.8) {"
    ],
    "pagination": [
     "2000",
     "500"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/voip-recommendations/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-recommendations/__tests__/index.test.ts",
-   "lines": 55,
+   "lines": 71,
    "is_test": true,
    "tests": [
     "buildRecommendations - sistema saudável retorna lista vazia",
     "buildRecommendations - capacidade saturada gera crítico de prioridade máxima",
     "buildRecommendations - múltiplos sinais ordenados por prioridade descendente",
-    "buildRecommendations - jitter alto gera ação de função (testar conexão)"
+    "buildRecommendations - jitter alto gera ação de função (testar conexão)",
+    "buildRecommendations - cap vem do tronco: 5 simultaneas em 10 canais nao alertam",
+    "buildRecommendations - 8 de 10 canais vira aviso, nao saturacao",
+    "buildRecommendations - as mesmas 8 simultaneas em 3 canais sao saturacao"
    ]
   },
   "supabase/functions/voip-sla-report/index.ts": {
@@ -133606,10 +133668,28 @@
   }
  },
  "git": {
-  "sha": "4400fd2b3bcc679d3c7c1e11acbf8400774d6264",
+  "sha": "35fb73a981a69dd90e8ea2333f0b1cf75e67afc1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "35fb73a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/operation-capacity.ts",
+     "supabase/functions/_shared/operation-capacity_test.ts",
+     "supabase/functions/voip-capacity-forecast/__tests__/index.test.ts",
+     "supabase/functions/voip-capacity-forecast/index.ts",
+     "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
+     "supabase/functions/voip-executive-summary/index.ts",
+     "supabase/functions/voip-recommendations/__tests__/index.test.ts",
+     "supabase/functions/voip-recommendations/index.ts"
+    ]
+   },
    {
     "sha": "4400fd2",
     "date": "2026-12-07",
@@ -133990,21 +134070,16 @@
      "supabase/functions/chatbot-respond/index.ts",
      "supabase/functions/extract-crm-fields/index.ts"
     ]
-   },
-   {
-    "sha": "737e2ee",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs: registra o Lado B do fio de telefonia como feito e mede o Lado A (#653)",
-    "files": [
-     "docs/qa/08-FIO-ENTRADA-TELEFONIA.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    24
+    25
+   ],
+   [
+    "docs/edge-functions/README.md",
+    3
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
@@ -134023,8 +134098,36 @@
     2
    ],
    [
-    "docs/edge-functions/README.md",
-    2
+    "supabase/functions/_shared/operation-capacity.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/operation-capacity_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/voip-capacity-forecast/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/voip-capacity-forecast/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/voip-executive-summary/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/voip-recommendations/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/voip-recommendations/index.ts",
+    1
    ],
    [
     "docs/agentes/mapa-repo.md",
@@ -134048,38 +134151,6 @@
    ],
    [
     "src/pages/CallPark.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/CallPark.hold.test.tsx",
-    1
-   ],
-   [
-    "src/components/queues/QueueAudioLibrary.tsx",
-    1
-   ],
-   [
-    "src/components/queues/__tests__/QueueAudioLibrary.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useCallMediaInjection.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useCallMediaInjection.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/call-audio.test.ts",
-    1
-   ],
-   [
-    "src/lib/call-audio.ts",
-    1
-   ],
-   [
-    "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
     1
    ]
   ]
