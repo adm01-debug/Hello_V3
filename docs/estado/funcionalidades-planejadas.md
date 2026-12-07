@@ -50,7 +50,7 @@ Origem: `docs/audits/pendencias-2026-07.md`. Reverificado no código **e no banc
 | B6 | CHECK/enums nas colunas `text` | 🟩 Fechado onde há domínio inequívoco | **8 CHECKs criados** em `20261123002000_b6_text_domain_checks.sql`, cada um validado dos dois lados antes de aplicar: `call_playlists.playlist_type`, `call_quality_metrics.quality_label`, `accounts.segment`, `accounts.current_stage`, `agent_shifts.status`, `agent_devices.device_type`, `agent_ring_settings.ring_strategy`, `agent_ring_settings.fallback_action`. Dry-run dentro de `BEGIN...ROLLBACK` passou nos 8 antes do apply. Testado depois: insert válido passa, inválido dá `23514`. `call_quality_metrics.channel` **ficou de fora de propósito** — três grafias convivem (`SIP`/`WebRTC` nos dados, `sip`/`webrtc` no front, `SIP/test-trunk` na edge) e um CHECK rejeitaria um dos produtores; precisa de normalização em código primeiro. A edge `voip-load-test` já foi corrigida (`Good`→`good`, `SIP/test-trunk`→`SIP`). |
 | B8 | Whitelist de hosts (SSRF) `_shared/allowed-hosts.ts` | 🟢 Concluído | `assertSafeOutboundUrl` criado e aplicado em `bitrix-api`, `voip-trunks-healthcheck` (onde faixa privada é legítima, via `allowPrivate`) e `fuzz-test-runner` (alvo travado numa allowlist + admin). |
 | C1 | SLO/SLI + error budget alerts | 🟢 | `health-check` expõe bloco `error_budget` por componente (`remaining_pct`, `burn_rate`, `status`); emite `slo_budget_exhausted` quando a margem acaba antes do SLO estourar. Cálculo em `supabase/functions/health-check/slo-budget.ts`, 11 testes Deno. Exibido em `/admin/slo` |
-| C3 | Squash das 100 primeiras migrations | 🟡 **Decisão de negócio: não fazer** | 207 migrations. O squash exigiria recriar o histórico aplicado, o que (a) quebra `supabase_migrations.schema_migrations` de qualquer ambiente já provisionado, (b) impossibilita `db reset` idempotente em branches de preview, e (c) destrói a rastreabilidade de qual mudança introduziu cada policy/índice — a base de toda auditoria de segurança das PRs #107/#108. **Custo real:** zero. O CI aplica as 207 em ~40s. **Decisão:** manter o histórico. Não é gap de implementação. |
+| C3 | Squash das 100 primeiras migrations | 🟡 **Decisão de negócio: não fazer** | 338 migrations. O squash exigiria recriar o histórico aplicado, o que (a) quebra `supabase_migrations.schema_migrations` de qualquer ambiente já provisionado, (b) impossibilita `db reset` idempotente em branches de preview, e (c) destrói a rastreabilidade de qual mudança introduziu cada policy/índice — a base de toda auditoria de segurança das PRs #107/#108. **Custo real:** zero. O CI aplica as 338 em ~40s. **Decisão:** manter o histórico. Não é gap de implementação. |
 | C6 | Auditoria de crons `pg_cron` | 🟢 Concluído | **Medido no banco (2026-11-22):** 5 jobs ativos — `data-lake-flush-daily` (`0 3 * * *`), `dialer-pacing-tick` (`* * * * *`, PR #93), `generate-coaching-tracks-daily` (`15 3 * * *`, PR #89), `cleanup-lock-conflicts-weekly` (`0 3 * * 0`, PR #137 — nunca autenticava, agora devolve 200) e `cleanup-recordings-daily` (`45 3 * * *`, PR #138). Os 5 apontam para `cfmlmcdyjuotqobjapng` e todos têm `verify_jwt=false` declarado no `supabase/config.toml`. Os 5 usam token dedicado do Vault comparado em tempo constante — `data-lake-flush-daily` era o único que aceitava a anon key pública, corrigido na PR #144. O "7 jobs, 2 no projeto errado" não existe em produção. |
 | C7 | Bundle budget por rota no CI | 🟢 Concluído | `ci.yml` ganhou a etapa `Guard • Bundle budget por rota` acionando `scripts/check-bundle-budget.mjs`. O gate está ativo, mas a meta de <200 kB gzip por rota **não** está cumprida: o entry media 271,1 kB gzip em 2026-11-24 (etapa 251); limites fixados à mão na etapa 252, com a meta em `_meta`. |
 | E2 | Re-linter + re-scorecard pós-plano | 🟢 Concluído | `docs/audit/scorecard-final.md` reescrito em 2026-11-22 com 27 métricas medidas: **8,7/10 real**. O 10/10 anterior era herdado e estava obsoleto. |
@@ -61,20 +61,22 @@ Origem: `docs/audits/pendencias-2026-07.md`. Reverificado no código **e no banc
 
 **Veredito:** dos 13 itens, 10 estão concluídos e medidos, 2 são decisões de negócio fechadas nesta auditoria (B1 = adiar por volume; C3 = não fazer, preserva rastreabilidade) e 1 está concluído (E2). **Nenhum item aberto bloqueia operação nem segurança em produção.** O item A1, antes tratado como risco material, foi refutado por medição direta.
 
-### 3.1 Achado de 22/11: o mesmo "Nível de Serviço" tem 4 implementações e 2 limiares
+### 3.1 Achado de 22/11: o mesmo "Nível de Serviço" tinha 4 implementações e 2 limiares — **corrigido na etapa 103**
 
-A métrica **Nível de Serviço** (percentual de chamadas atendidas rápido) é calculada em **4 lugares independentes**, com regra diferente em cada um:
+A métrica **Nível de Serviço** (percentual de chamadas atendidas rápido) era calculada em **4 lugares independentes**, com regra diferente em cada um:
 
-| Local | Limiar | Comparação | Janela |
-|---|---|---|---|
-| `src/hooks/useQueueMetrics.ts:106` | **20 s** | `< 20` | última 1 h |
-| `supabase/functions/check-goals/index.ts:118` | **20 s** | `< 20` | hoje |
-| `supabase/functions/check-queue-metrics/index.ts:110` | **30 s** | `<= 30` | última 1 h |
-| `src/hooks/useSupervisorPanel.ts:127` | **30 s** | `<= 30` | hoje |
+| Local | Limiar antes | Janela antes |
+|---|---|---|
+| `src/hooks/useQueueMetrics.ts` | **20 s** | última 1 h |
+| `supabase/functions/check-goals/index.ts` | **20 s** | hoje |
+| `supabase/functions/check-queue-metrics/index.ts` | **30 s** | última 1 h |
+| `src/hooks/useSupervisorPanel.ts` | **30 s** | hoje |
 
-**Efeito no negócio:** duas telas do produto mostram percentuais diferentes para a mesma pergunta ("quantas chamadas atendemos dentro do alvo?"), e o alerta automático dispara num limiar enquanto o dashboard do supervisor usa outro. Não há tabela de configuração do alvo — `queue_metrics_settings` guarda apenas o *limite de alerta* do percentual (`service_level_warning`/`critical`), não o tempo-alvo que define o percentual. `sla_policies` (`first_response_minutes`) é de outro domínio (omnichannel) e não é usada por nenhum desses 4 cálculos.
+**Estado agora (reconferido no código e no banco em 07/12/2026):** o alvo virou **dado**, não código. A migration `20261205005600_queue_metrics_service_level_threshold.sql` criou `public.queue_metrics_settings.service_level_threshold_seconds` (`integer NOT NULL DEFAULT 20`, CHECK 1..600) e o comentário da coluna a declara como fonte única. Os quatro leitores consultam a coluna com `.limit(1).maybeSingle()` e caem em `DEFAULT_SERVICE_LEVEL_THRESHOLD` (20 s) quando não há linha; os quatro passaram a usar a **mesma função** `calcularServiceLevel` e a **mesma janela** (última hora). O painel do supervisor e o alerta automático não discordam mais no mesmo instante.
 
-**Não corrigido nesta rodada por ser decisão de negócio, não bug:** é preciso definir **qual é o alvo oficial** (20 s ou 30 s) e **onde ele mora** (constante compartilhada ou coluna em `queue_metrics_settings`). O `hold_time_seconds` e o vocabulário de status (`active`/`ringing`/`on_hold`) já foram corrigidos na PR #129.
+**Por que 20 s e não 30 s:** 20 s era o valor que o dashboard já exibia e é o mais exigente dos dois — adotá-lo não infla o indicador. Mudar o alvo agora é editar uma linha na configuração, sem deploy.
+
+**Verificação:** `grep -rn "service_level_threshold_seconds" src/ supabase/functions/` devolve os 4 consumidores e o tipo gerado; a coluna existe em produção (`information_schema.columns` devolve 1 linha). `src/hooks/__tests__/useQueueMetrics.coverage.test.tsx` cobre o caminho com limiar próprio.
 
 ### 3.2 Achado de 22/11: taxa de abandono — corrigida em 2 etapas
 
@@ -148,7 +150,7 @@ O `record-consent` é o registro de consentimento **LGPD**: exige admin (`is_adm
 | Substituir testes sintéticos por testes reais | 🟦 **Não realizado.** 35 de 268 arquivos de teste (13%) ainda não importam nada do projeto. |
 | Testes Deno reais das Edge Functions críticas | 🟩 **Executados.** 33 arquivos de teste Deno. `deno test -A supabase/functions/` na `main` → **274 passed / 0 failed** (14 ignored), rodado em 22/11; na branch da PR #138 (com a edge nova) → **281 passed**. `cleanup-lock-conflicts/__tests__/cron_auth_test.ts` (8) e `cleanup-recordings/__tests__/retencao_test.ts` (7) vieram das PRs #137/#138. `bitrix-api` continua sem teste dedicado (cobertura, não defeito). |
 | "Suíte verde sem falhas relevantes" (critério de aceite) | 🟩 **Atingido.** `vitest run`: **3292/3292 testes, 274 arquivos, 0 falhas** (22/11, após PRs #125–#129); `tsc --noEmit` limpo; CI da main em `success`. Os 2 arquivos que apareciam como falha só exigem `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` no ambiente — com elas, 5/5 passam. O PBT `agent-assist.pbt.test.ts` (antes intermitente com seed 1434598619) foi corrigido na PR #122 e revalidado em **20 execuções consecutivas sem falha**. |
-| "Sistema em estado confiável para produção" | 🟨 **Parcial.** R1–R5 fechados: RLS sem `USING(true)`, 0 funções `SECURITY DEFINER` com UUID acessíveis por `anon` (PRs #107/#108), lock conflicts auditados e purgados, InitPlan nas 12 policies. Restam itens de **decisão de negócio**, não de correção: B1 (`pg_partman` — volume não justifica, maior tabela 1664 kB) e C3 (squash de 207 migrations). |
+| "Sistema em estado confiável para produção" | 🟨 **Parcial.** R1–R5 fechados: RLS sem `USING(true)`, 0 funções `SECURITY DEFINER` com UUID acessíveis por `anon` (PRs #107/#108), lock conflicts auditados e purgados, InitPlan nas 12 policies. Restam itens de **decisão de negócio**, não de correção: B1 (`pg_partman` — volume não justifica, maior tabela 1664 kB) e C3 (squash de 338 migrations). |
 
 ---
 
@@ -175,7 +177,7 @@ São o caso mais claro de "planejado, construído e nunca ligado". Todas confirm
 | Auditoria de segurança (admin) | `pages/admin/SecurityAuditDashboard.tsx` (313 linhas) | ✅ Wireado: rota `/admin/security-audit` + menu **Auditoria de Segurança** | 🟩 |
 | Cadeia WebRTC alternativa | `calls/WebRTCCall.tsx` + 4 filhos (~880 linhas) | Só referenciada por testes; sem rota nem entrada de UI | ⬛ Legado |
 
-**5 Edge Functions sem chamador identificado:** `fuzz-test-runner`, `global-load-test`, `rls-audit`, `sync-crm-queue`, `translate-summary`. Todas são ferramentas internas, não fluxo de produto: as três primeiras só são invocáveis por admin e a última não tem consumidor de UI (a tradução do produto usa `translate-utterance`, wireada em `useLiveTranslation`). (`cleanup-lock-conflicts` agora roda por `pg_cron` semanal desde 22/11.) (`generate-coaching-track` agora wireada via botão em `/coaching`.)
+**5 Edge Functions sem chamador identificado — resolvido.** `fuzz-test-runner` e `global-load-test` passaram a ser chamadas pela aba **Teste de Carga** de `/observability` (A-304: a aba chamava `voip-load-test`, edge inexistente, e lia um contrato que `global-load-test` nunca devolveu). `rls-audit` e chamada pelo `SecurityAuditDashboard.tsx` (rota `/admin/security-audit`), `sync-crm-queue` pelo `BitrixSyncStatus.tsx` e `translate-summary` pelo `MeetingSummaryCard.tsx`. Conferido por `grep -rn "<edge>" src/ --include=*.ts --include=*.tsx` excluindo `__tests__`: 2 a 4 referencias em cada uma. As cinco sao ferramentas internas de admin, nao fluxo de produto.
 
 ---
 
@@ -214,7 +216,7 @@ Diferente de "dormente": aqui havia UI completa e navegável que **simulava** o 
 ## 8. Resumo: o que responder ao dono
 
 - **Nada relevante do que foi planejado está "não começado".** Para praticamente todo item de roadmap existe backend construído.
-- **O gargalo era de ligação, não de construção:** 16 unidades completas sem consumidor, 7 Edge Functions sem gatilho, 6 rotas sem link de menu. **Resolvido em 21/11:** WIRING-01/03/05 CONCLUÍDOS; WIRING-02 DESCARTADO (sem chamadas ativas); WIRING-04/06 wireados (gamificação, surveys, churn, playlists, compliance, coaching com dados reais); `generate-coaching-track` reescrita contra schema real e wireada via botão em `/coaching` (PR #74). Restam 5 edges órfãs legítimas/ferramentas (`fuzz-test-runner`, `global-load-test`, `rls-audit`, `sync-crm-queue`, `translate-summary`) sem consumidor no fluxo do produto. (`cleanup-lock-conflicts` foi wireada ao `pg_cron` semanal em 22/11.)
+- **O gargalo era de ligação, não de construção:** 16 unidades completas sem consumidor, 7 Edge Functions sem gatilho, 6 rotas sem link de menu. **Resolvido em 21/11:** WIRING-01/03/05 CONCLUÍDOS; WIRING-02 DESCARTADO (sem chamadas ativas); WIRING-04/06 wireados (gamificação, surveys, churn, playlists, compliance, coaching com dados reais); `generate-coaching-track` reescrita contra schema real e wireada via botão em `/coaching` (PR #74). Não restam edges órfãs: `fuzz-test-runner` e `global-load-test` são chamadas pela aba **Teste de Carga** de `/observability` (A-304), `rls-audit` pelo `SecurityAuditDashboard`, `sync-crm-queue` pelo `BitrixSyncStatus` e `translate-summary` pelo `MeetingSummaryCard` — 2 a 4 referências em cada, conferido por grep sem `__tests__`. (`cleanup-lock-conflicts` roda por `pg_cron` semanal desde 22/11.)
 - **Seis módulos deixaram de ser fachada** — três ganharam função real (LDAP, escuta, Marketplace) e três foram rotulados honestamente (WebRTC indisponível, Zoom/Meet em breve, simulação declarada como demonstração). Ver §7.
 - **A documentação de conclusão (`SYSTEM_FEATURES.md`, ADRs) não deve ser usada para decidir nada** enquanto não for reconciliada: ela marca 100% de conclusão sobre um sistema com 16 features dormentes e 6 fachadas.
 

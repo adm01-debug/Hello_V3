@@ -14,7 +14,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
-import { statusIcons, type LoadTestStats } from '@/components/observability/constants';
+import { statusIcons, type FuzzTestStats, type LoadTestStats } from '@/components/observability/constants';
 import { VitalsTab } from '@/components/observability/VitalsTab';
 import { HealthTab } from '@/components/observability/HealthTab';
 import { LoadTestTab } from '@/components/observability/LoadTestTab';
@@ -32,19 +32,46 @@ export default function ObservabilityDashboard() {
   const [rlsSearch, setRlsSearch] = useState('');
   const [loadTestResult, setLoadTestResult] = useState<LoadTestStats | null>(null);
   const [isRunningLoadTest, setIsRunningLoadTest] = useState(false);
+  const [fuzzResult, setFuzzResult] = useState<FuzzTestStats | null>(null);
+  const [isFuzzing, setIsFuzzing] = useState(false);
 
+  // Etapa A-304: o botao chamava `voip-load-test`, que nao existe no projeto (404).
+  // O teste de carga real e `global-load-test` -- 50 insercoes em 4 tabelas com
+  // service_role, exige admin.
   const runLoadTest = useCallback(async () => {
     setIsRunningLoadTest(true);
     try {
-      const { data, error } = await supabase.functions.invoke('voip-load-test');
+      const { data, error } = await supabase.functions.invoke('global-load-test');
       if (error) throw error;
-      setLoadTestResult((data as { stats: LoadTestStats }).stats);
+      setLoadTestResult(data as LoadTestStats);
       toast.success('Teste de carga concluído com sucesso!');
     } catch (err) {
       logger.error('Observability: load test failed', err);
       toast.error('Erro ao executar teste de carga');
     } finally {
       setIsRunningLoadTest(false);
+    }
+  }, []);
+
+  // `fuzz-test-runner` estava no repositorio sem chamador, apesar de a aba de Carga
+  // ser o lugar natural. Dispara 100 payloads hostis no alvo padrao.
+  const runFuzz = useCallback(async () => {
+    setIsFuzzing(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('fuzz-test-runner');
+      if (error) throw error;
+      const stats = data as FuzzTestStats;
+      setFuzzResult(stats);
+      if (stats.system_integrity === 'high') {
+        toast.success(`Fuzzing: ${stats.failures_caught} payloads invalidos recusados.`);
+      } else {
+        toast.error(`Fuzzing: ${stats.unexpected_successes} payload(s) invalido(s) aceito(s).`);
+      }
+    } catch (err) {
+      logger.error('Observability: fuzz test failed', err);
+      toast.error('Erro ao executar o fuzzing');
+    } finally {
+      setIsFuzzing(false);
     }
   }, []);
 
@@ -128,7 +155,14 @@ export default function ObservabilityDashboard() {
           <RealtimeQualityDashboard />
         </TabsContent>
         <TabsContent value="load-test">
-          <LoadTestTab result={loadTestResult} isRunning={isRunningLoadTest} onRun={runLoadTest} />
+          <LoadTestTab
+            result={loadTestResult}
+            isRunning={isRunningLoadTest}
+            onRun={runLoadTest}
+            fuzzResult={fuzzResult}
+            isFuzzing={isFuzzing}
+            onRunFuzz={runFuzz}
+          />
         </TabsContent>
         <TabsContent value="security">
           <SecurityRlsTab rlsStatus={rlsStatus} loading={loadingRls} search={rlsSearch} onSearchChange={setRlsSearch} />
