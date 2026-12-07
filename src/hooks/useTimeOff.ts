@@ -16,6 +16,24 @@ export interface TimeOffRequest {
   created_at: string;
 }
 
+export const TIME_OFF_TYPES = [
+  { value: 'vacation', label: 'Férias' },
+  { value: 'day_off', label: 'Folga' },
+  { value: 'sick_leave', label: 'Atestado médico' },
+  { value: 'personal', label: 'Pessoal' },
+] as const;
+
+export function timeOffTypeLabel(value: string): string {
+  return TIME_OFF_TYPES.find(item => item.value === value)?.label ?? value;
+}
+
+export function validateTimeOffRequest(req: { agent_name: string; start_date: string; end_date: string }): string | null {
+  if (!req.agent_name.trim()) return 'Informe o agente';
+  if (!req.start_date || !req.end_date) return 'Informe o período';
+  if (req.end_date < req.start_date) return 'A data final não pode ser anterior à inicial';
+  return null;
+}
+
 export function useTimeOff() {
   const qc = useQueryClient();
 

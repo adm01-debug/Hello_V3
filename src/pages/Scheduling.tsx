@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useShifts, AgentShift } from '@/hooks/useShifts';
-import { useTimeOff } from '@/hooks/useTimeOff';
+import { useTimeOff, TIME_OFF_TYPES, timeOffTypeLabel, validateTimeOffRequest } from '@/hooks/useTimeOff';
 import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,9 +9,12 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Calendar, CalendarDays, Plus, CheckCircle2, XCircle, Clock3, Pencil } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { toast } from 'sonner';
 import { AdherencePanel } from '@/components/scheduling/AdherencePanel';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
@@ -32,7 +35,17 @@ export default function Scheduling() {
   const [creating, setCreating] = useState(false);
   const [editingShift, setEditingShift] = useState<AgentShift | null>(null);
   const { shifts, templates, isLoading, createShift, updateShift, deleteShift } = useShifts(weekStart);
-  const { requests, review } = useTimeOff();
+  const { requests, review, create } = useTimeOff();
+  const [timeOffOpen, setTimeOffOpen] = useState(false);
+  const [requesting, setRequesting] = useState(false);
+  const today = new Date().toISOString().split('T')[0];
+  const [timeOffForm, setTimeOffForm] = useState({
+    agent_name: '',
+    start_date: today,
+    end_date: today,
+    request_type: 'vacation',
+    reason: '',
+  });
 
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(weekStart); d.setDate(d.getDate() + i);
@@ -83,6 +96,27 @@ export default function Scheduling() {
       }, { onSettled: () => setCreating(false) });
     }
     closeDialog();
+  };
+
+  const handleRequestTimeOff = () => {
+    const problem = validateTimeOffRequest(timeOffForm);
+    if (problem) {
+      toast.error(problem);
+      return;
+    }
+    setRequesting(true);
+    create(
+      {
+        agent_name: timeOffForm.agent_name.trim(),
+        start_date: timeOffForm.start_date,
+        end_date: timeOffForm.end_date,
+        request_type: timeOffForm.request_type,
+        reason: timeOffForm.reason.trim() || null,
+      },
+      { onSettled: () => setRequesting(false) },
+    );
+    setTimeOffOpen(false);
+    setTimeOffForm({ agent_name: '', start_date: today, end_date: today, request_type: 'vacation', reason: '' });
   };
 
   return (
@@ -163,6 +197,39 @@ export default function Scheduling() {
         </TabsContent>
 
         <TabsContent value="timeoff" className="space-y-3 mt-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm text-muted-foreground">Aprovação fica com administrador ou supervisor.</p>
+            <Dialog open={timeOffOpen} onOpenChange={setTimeOffOpen}>
+              <DialogTrigger asChild>
+                <Button size="sm"><Plus className="h-4 w-4 mr-1" /> Solicitar Folga</Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader><DialogTitle>Solicitar Folga</DialogTitle></DialogHeader>
+                <div className="space-y-3">
+                  <div><Label>Agente</Label><Input value={timeOffForm.agent_name} onChange={e => setTimeOffForm({ ...timeOffForm, agent_name: e.target.value })} /></div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div><Label>Início</Label><Input type="date" value={timeOffForm.start_date} onChange={e => setTimeOffForm({ ...timeOffForm, start_date: e.target.value })} /></div>
+                    <div><Label>Fim</Label><Input type="date" value={timeOffForm.end_date} onChange={e => setTimeOffForm({ ...timeOffForm, end_date: e.target.value })} /></div>
+                  </div>
+                  <div>
+                    <Label>Tipo</Label>
+                    <Select value={timeOffForm.request_type} onValueChange={value => setTimeOffForm({ ...timeOffForm, request_type: value })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {TIME_OFF_TYPES.map(type => (
+                          <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div><Label>Motivo</Label><Textarea value={timeOffForm.reason} onChange={e => setTimeOffForm({ ...timeOffForm, reason: e.target.value })} /></div>
+                </div>
+                <DialogFooter>
+                  <Button onClick={handleRequestTimeOff} disabled={requesting}>Enviar solicitação</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </div>
           {requests.length === 0 ? (
             <Card><CardContent className="py-12 text-center text-muted-foreground">Nenhuma solicitação</CardContent></Card>
           ) : requests.map(r => (
@@ -170,7 +237,7 @@ export default function Scheduling() {
               <CardContent className="p-4 flex items-center justify-between">
                 <div>
                   <div className="font-medium">{r.agent_name}</div>
-                  <div className="text-sm text-muted-foreground">{r.start_date} → {r.end_date} • {r.request_type}</div>
+                  <div className="text-sm text-muted-foreground">{r.start_date} → {r.end_date} • {timeOffTypeLabel(r.request_type)}</div>
                   {r.reason && <div className="text-sm mt-1">{r.reason}</div>}
                 </div>
                 <div className="flex items-center gap-2">
