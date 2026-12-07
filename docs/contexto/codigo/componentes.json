@@ -6944,12 +6944,13 @@
     "Reports"
    ],
    "export_default": "Reports",
-   "linhas": 302,
+   "linhas": 328,
    "dominio": "pages",
    "hooks_locais": [
     "useCallVolumeData",
     "useDashboardStats",
-    "usePageTitle"
+    "usePageTitle",
+    "useReportStats"
    ],
    "tabelas": [],
    "edges": [],

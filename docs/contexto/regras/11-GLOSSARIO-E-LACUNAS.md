@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a043e4629` · branch `main` · 2026-12-07 12:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e51a10bca2` · branch `main` · 2026-12-07 12:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -219,6 +219,7 @@
 | `ConversationChannel` (TS) | voice \| whatsapp \| email \| chat \| sms |  | `src/hooks/useConversations.ts` |
 | `ConversationStatus` (TS) | open \| pending \| resolved \| closed \| snoozed |  | `src/hooks/useConversations.ts` |
 | `ConversationPriority` (TS) | low \| normal \| high \| urgent |  | `src/hooks/useConversations.ts` |
+| `ReportPeriod` (TS) | today \| week \| month \| quarter |  | `src/hooks/useDashboardData.ts` |
 | `WidgetId` (TS) | stats \| active-calls \| call-volume \| queue-status \| callbacks \| supervisor \| recent-calls \| agents-list |  | `src/hooks/useDashboardLayout.ts` |
 | `ExportDataset` (TS) | call_sessions \| call_summaries \| deals \| contacts \| audit_logs |  | `src/hooks/useDataLakeExports.ts` |
 | `ExportFormat` (TS) | csv \| ndjson \| parquet |  | `src/hooks/useDataLakeExports.ts` |

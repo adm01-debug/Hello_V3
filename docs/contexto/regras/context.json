@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7a043e462907ad0e2042b2204541bf160da2ad05",
+  "sha": "e51a10bca28cbd8f7122c11a0ea293cb605ba661",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 12:28 UTC",
-  "files_total": 2100,
-  "code_files": 1873,
-  "code_lines": 229464
+  "generated_at": "2026-12-07 12:54 UTC",
+  "files_total": 2101,
+  "code_files": 1874,
+  "code_lines": 229665
  },
  "version": "1.3.2",
- "facts_hash": "df2d628e9e9c197d",
+ "facts_hash": "66724158eb968281",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 736,
-   ".ts": 683,
+   ".ts": 684,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -34974,6 +34974,10 @@
     "file": "src/hooks/useDashboardData.ts"
    },
    {
+    "name": "useReportStats",
+    "file": "src/hooks/useDashboardData.ts"
+   },
+   {
     "name": "useDashboardGoals",
     "file": "src/hooks/useDashboardGoals.ts"
    },
@@ -36076,8 +36080,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 392,
-   "lines": 51353,
+   "files": 393,
+   "lines": 51528,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36574,7 +36578,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 25599,
+   "lines": 25625,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -42712,6 +42716,11 @@
     "file": "src/hooks/useConversations.ts",
     "name": "ConversationPriority",
     "values": "low | normal | high | urgent"
+   },
+   {
+    "file": "src/hooks/useDashboardData.ts",
+    "name": "ReportPeriod",
+    "values": "today | week | month | quarter"
    },
    {
     "file": "src/hooks/useDashboardLayout.ts",
@@ -56104,6 +56113,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useDashboardData.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useDataLakeExports.ts",
     "field": "status",
     "value": "pending",
@@ -64354,6 +64369,30 @@
    {
     "file": "src/hooks/__tests__/useDashboardData.coverage.test.tsx",
     "name": "useQueueStatsData error"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+    "name": "reportPeriodBounds"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+    "name": "semana comeca na segunda-feira do dia atual"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+    "name": "mes comeca no dia 1 do mes corrente"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+    "name": "trimestre comeca em um mes multiplo de 3"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+    "name": "periodo anterior tem a mesma duracao e termina onde o atual comeca"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+    "name": "tem rotulo para todo periodo do seletor"
    },
    {
     "file": "src/hooks/__tests__/useDashboardGoals.coverage.test.tsx",
@@ -87173,6 +87212,7 @@
       "compara:src/components/dialer/PredictiveDialerPanel.tsx",
       "compara:src/hooks/useAgentRanking.ts",
       "compara:src/hooks/useCoaching.ts",
+      "compara:src/hooks/useDashboardData.ts",
       "compara:src/hooks/useExecutiveDashboard.ts",
       "compara:src/hooks/useQueueMetrics.ts",
       "compara:src/hooks/useRedactionLog.ts",
@@ -105181,12 +105221,24 @@
   },
   "src/hooks/useDashboardData.ts": {
    "path": "src/hooks/useDashboardData.ts",
-   "lines": 127,
+   "lines": 258,
    "exports": [
     "function useRecentCallsData",
-    "function useQueueStatsData"
+    "function useQueueStatsData",
+    "type ReportPeriod",
+    "const REPORT_PERIOD_LABELS",
+    "function reportPeriodBounds",
+    "function useReportStats"
    ],
    "tables": [
+    {
+     "table": "call_sessions",
+     "op": "select"
+    },
+    {
+     "table": "call_sessions",
+     "op": "select"
+    },
     {
      "table": "call_sessions",
      "op": "select"
@@ -105197,6 +105249,7 @@
      "agent_name",
      "caller_name",
      "caller_phone",
+     "direction",
      "duration_seconds",
      "ended_at",
      "id",
@@ -105210,9 +105263,23 @@
     "get_dashboard_stats",
     "get_queue_stats"
    ],
+   "enums": [
+    {
+     "name": "ReportPeriod",
+     "values": "today | week | month | quarter"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    }
+   ],
    "hooks": [
     "useRecentCallsData",
-    "useQueueStatsData"
+    "useQueueStatsData",
+    "useReportStats"
    ],
    "pagination": [
     "10"
@@ -111924,6 +111991,19 @@
     "useCallVolumeData error",
     "useQueueStatsData success",
     "useQueueStatsData error"
+   ]
+  },
+  "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts": {
+   "path": "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "reportPeriodBounds",
+    "semana comeca na segunda-feira do dia atual",
+    "mes comeca no dia 1 do mes corrente",
+    "trimestre comeca em um mes multiplo de 3",
+    "periodo anterior tem a mesma duracao e termina onde o atual comeca",
+    "tem rotulo para todo periodo do seletor"
    ]
   },
   "src/hooks/__tests__/useDashboardGoals.coverage.test.tsx": {
@@ -120470,7 +120550,7 @@
   },
   "src/pages/Reports.tsx": {
    "path": "src/pages/Reports.tsx",
-   "lines": 302,
+   "lines": 328,
    "exports": [
     "default Reports"
    ],
@@ -132683,10 +132763,22 @@
   }
  },
  "git": {
-  "sha": "7a043e462907ad0e2042b2204541bf160da2ad05",
+  "sha": "e51a10bca28cbd8f7122c11a0ea293cb605ba661",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "e51a10b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(relatorios): seletor de periodo passa a filtrar KPIs e grafico (#670)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+     "src/hooks/useDashboardData.ts",
+     "src/pages/Reports.tsx"
+    ]
+   },
    {
     "sha": "7a043e4",
     "date": "2026-12-07",
@@ -133021,22 +133113,12 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "a9c0295",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): alvos de toque abaixo do piso AA da etapa 272 (#644)",
-    "files": [
-     "src/components/contacts/ContactAlertsDropdown.tsx",
-     "src/components/dialer/phone/VoicePreferencesPanel.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    12
    ],
    [
     "bun.lock",
@@ -133057,6 +133139,18 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useDashboardData.ts",
+    1
+   ],
+   [
+    "src/pages/Reports.tsx",
+    1
    ],
    [
     "src/pages/AgentAssist.tsx",
@@ -133100,18 +133194,6 @@
    ],
    [
     "src/hooks/useRenewals.ts",
-    1
-   ],
-   [
-    "src/pages/Renewals.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/Renewals.test.tsx",
-    1
-   ],
-   [
-    "src/components/success/NewMilestoneDialog.tsx",
     1
    ]
   ]

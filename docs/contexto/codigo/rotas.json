@@ -1792,6 +1792,7 @@
     "useQueueStatsData",
     "useRecentCallsData",
     "useRef",
+    "useReportStats",
     "useScheduledCallbacks",
     "useSensor",
     "useSensors",
@@ -1822,6 +1823,7 @@
     "useQueueMetrics",
     "useQueueStatsData",
     "useRecentCallsData",
+    "useReportStats",
     "useScheduledCallbacks",
     "useSupervisorPanel"
    ],
@@ -3898,7 +3900,8 @@
     "usePageVisibility",
     "useQuery",
     "useQueueStatsData",
-    "useRecentCallsData"
+    "useRecentCallsData",
+    "useReportStats"
    ],
    "hooks_locais": [
     "useAgentsListData",
@@ -3907,7 +3910,8 @@
     "usePageTitle",
     "usePageVisibility",
     "useQueueStatsData",
-    "useRecentCallsData"
+    "useRecentCallsData",
+    "useReportStats"
    ],
    "tabelas": [
     "call_sessions"

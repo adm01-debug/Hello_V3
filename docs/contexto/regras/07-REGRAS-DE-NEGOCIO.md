@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a043e4629` · branch `main` · 2026-12-07 12:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e51a10bca2` · branch `main` · 2026-12-07 12:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -895,7 +895,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `calling` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useScheduledCallbacks.ts` |
 | `status` | `checking` | compara, escreve | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts`<br>`src/hooks/useNetworkMonitor.ts` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/call-history/CallSessionsList.tsx`<br>`src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingAssignmentsPanel.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dashboard/RecentCalls.tsx`<br>… +32 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/call-history/CallSessionsList.tsx`<br>`src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingAssignmentsPanel.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dashboard/RecentCalls.tsx`<br>… +33 |
 | `status` | `conference` | compara, escreve | `src/hooks/useMultiChannelCall.ts` |
 | `status` | `connected` | escreve | `src/data/mockData.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `connecting` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>… +2 |
@@ -1107,6 +1107,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ConversationChannel | voice \| whatsapp \| email \| chat \| sms | `src/hooks/useConversations.ts` |
 | ConversationStatus | open \| pending \| resolved \| closed \| snoozed | `src/hooks/useConversations.ts` |
 | ConversationPriority | low \| normal \| high \| urgent | `src/hooks/useConversations.ts` |
+| ReportPeriod | today \| week \| month \| quarter | `src/hooks/useDashboardData.ts` |
 | WidgetId | stats \| active-calls \| call-volume \| queue-status \| callbacks \| supervisor \| recent-calls \| agents-list | `src/hooks/useDashboardLayout.ts` |
 | ExportDataset | call_sessions \| call_summaries \| deals \| contacts \| audit_logs | `src/hooks/useDataLakeExports.ts` |
 | ExportFormat | csv \| ndjson \| parquet | `src/hooks/useDataLakeExports.ts` |
@@ -2753,7 +2754,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3861 testes em 469 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3867 testes em 470 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2997,6 +2998,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCallSearch.test.ts` | 6 | useCallSearch · inicia vazio · não chama backend quando query vazia · preenche resultados em sucesso … |
 | `src/hooks/__tests__/useCoachingAssignments.coverage.test.tsx` | 6 | useCoachingAssignments · carrega assignments · cria assignment com sucesso · completa assignment com sucesso … |
 | `src/hooks/__tests__/useCulturalHints.coverage.test.tsx` | 6 | useCulturalHints (coverage) · returns empty hints when no langCode provided · loads hints for a language code · handles null data gracefully … |
+| `src/hooks/__tests__/useDashboardData.reportPeriod.test.ts` | 6 | reportPeriodBounds · semana comeca na segunda-feira do dia atual · mes comeca no dia 1 do mes corrente · trimestre comeca em um mes multiplo de 3 … |
 | `src/hooks/__tests__/useFinancialImpact.property.test.ts` | 6 | useFinancialImpact helpers (PBT) · summarize: linearidade dos totais e sinal do lucro coerente · summarize: aditividade — summarize(A∪B) == somar totais individuais · pct: identidade, previous=0 e simetria de sinal … |
 | `src/hooks/__tests__/useGoalViolations.coverage.test.tsx` | 6 | useGoalViolations · fetches violations and processes chart data · subscribes to realtime channel and cleans up · handles fetch error … |
 | `src/hooks/__tests__/useLiveSentiment.coverage.test.tsx` | 6 | useLiveSentiment · does nothing without callSessionId · loads snapshots and subscribes to realtime channel · handles null data from initial load … |
@@ -3056,8 +3058,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useProfile.coverage.test.tsx` | 5 | useProfile · loads profile on mount · updates profile successfully · strips id/role from updates and rolls back on error … |
 | `src/hooks/__tests__/useQualityAlerts.coverage.test.tsx` | 5 | useQualityAlerts · does not alert when there are no metrics · does not alert when quality is good · alerts when quality_label is poor … |
 | `src/hooks/__tests__/useRateLimitData.coverage.test.tsx` | 5 | useRateLimitData · loads data and exposes derived state · filters logs by search term · runs refresh, resolveAlert, unblockIP and cleanOldLogs … |
-| `src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx` | 5 | useTrunkFailoverMonitor · subscribes to channel and cleans up on unmount · fires a warning toast when failover_count increases · does not fire when failover_count did not increase … |
-| … +169 linhas — lista completa em `context.json` | | |
+| … +170 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -2013,9 +2013,10 @@
     "useCallVolumeData",
     "useDashboardStats",
     "useQueueStatsData",
-    "useRecentCallsData"
+    "useRecentCallsData",
+    "useReportStats"
    ],
-   "linhas": 127,
+   "linhas": 258,
    "dominio": "hooks",
    "tabelas": [
     "call_sessions"
@@ -2040,7 +2041,7 @@
     "src/pages/Index.tsx",
     "src/pages/Reports.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useDashboardGoals.ts",

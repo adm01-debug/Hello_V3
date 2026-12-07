@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 550,
+ "total": 551,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 459
+  "unit": 460
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 452
+   "arquivos": 453
   },
   {
    "padrao": "tests/",
@@ -1166,6 +1166,15 @@
     "src/hooks/useDashboardData.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/hooks/useDashboardData.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useDashboardGoals.coverage.test.tsx",
@@ -4592,7 +4601,7 @@
   "src/hooks/useCrmFieldSuggestions.ts": 1,
   "src/hooks/useCulturalHints.ts": 1,
   "src/hooks/useDNCCompliance.ts": 2,
-  "src/hooks/useDashboardData.ts": 1,
+  "src/hooks/useDashboardData.ts": 2,
   "src/hooks/useDashboardGoals.ts": 1,
   "src/hooks/useDashboardLayout.ts": 1,
   "src/hooks/useDataLakeExports.ts": 1,
