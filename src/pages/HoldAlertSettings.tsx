@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
  import { formatDuration } from '@/lib/utils';
 import { logger } from '@/lib/logger';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { useHoldSoundAlert } from '@/hooks/useHoldSoundAlert';
 
 interface HoldAlertSettings {
   id: string;
@@ -22,6 +23,9 @@ interface HoldAlertSettings {
 
  export default function HoldAlertSettings() {
    usePageTitle('Config. Alertas de Espera');
+  const noHolds = useMemo(() => [], []);
+  // `testSound` do hook nunca tinha consumidor: a tela permitia configurar o alerta sonoro sem poder ouvi-lo.
+  const { testSound } = useHoldSoundAlert(noHolds);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [settings, setSettings] = useState<HoldAlertSettings | null>(null);
@@ -291,6 +295,17 @@ interface HoldAlertSettings {
                 Ação imediata necessária!
               </p>
             </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-2 mt-4">
+            <Button variant="outline" className="gap-2" onClick={() => testSound('warning')}>
+              <Bell className="h-4 w-4 text-warning" />
+              Ouvir aviso
+            </Button>
+            <Button variant="outline" className="gap-2" onClick={() => testSound('critical')}>
+              <Bell className="h-4 w-4 text-destructive" />
+              Ouvir crítico
+            </Button>
           </div>
         </CardContent>
       </Card>

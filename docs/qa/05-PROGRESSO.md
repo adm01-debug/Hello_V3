@@ -469,6 +469,14 @@ contra o período anterior de igual duração. "Hoje" continua nas RPCs (tempo r
 15s). Agentes ativos seguem sendo estado atual.
 
 RLS respeitada: admin/supervisor veem o período inteiro, agente vê as próprias sessões.
+### A-280 — Alerta sonoro de espera sem como ouvir antes de confiar
+
+`useHoldSoundAlert.testSound` (l.152) existia e nunca era chamado: `HoldAlertSettings` deixava
+configurar limiar de aviso e crítico, mas não dava para conferir se o som realmente toca no
+navegador do agente (autoplay bloqueado, volume do sistema, fone errado).
+
+Ligado: botões **Ouvir aviso** e **Ouvir crítico** na card de visualização dos alertas, que
+chamam `testSound('warning' | 'critical')` no mesmo hook usado pelo `useActiveCallsRealtime`.
 
 **Sobram 9 tabelas sem nenhum `.from()` — nenhuma é lacuna de tela:**
 
