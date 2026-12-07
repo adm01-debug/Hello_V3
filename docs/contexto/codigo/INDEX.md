@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4dbd10582def9bab0c85291cc84ba3d2adf5be79` (2026-12-07T11:20:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `66aa8354a6177104296534183d4e9c2fee3cc2c7` (2026-12-07T11:33:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2054 |
 | arquivos_codigo | 1461 |
-| linhas_codigo | 195606 |
+| linhas_codigo | 195699 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,8 +385,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11465 nós · 29690 arestas · 1011 comunidades · grafo do commit `4dbd1058`
-- comunidades maiores: lucide-react (330), badge.tsx (301), cn (206), vitest (202), sonner (196), react (189), security-alerts-webhook.ts (156), @tanstack/react-query (142), client.ts (139), validator.ts (132), Onda 5 — Robustez: erros, estados, concorrência (181–235, 55 etapas) (130), 5. Em uso por rota (120)
+- 11466 nós · 29698 arestas · 1027 comunidades · grafo do commit `66aa8354`
+- comunidades maiores: lucide-react (320), cn (258), client.ts (253), usePageTitle (243), react (243), vitest (224), traceHeaders (191), Onda 6 — Performance (236–258, 23 etapas) (127), validator.ts (124), @tanstack/react-query (121), buildCorsHeaders (111), PredictiveDialerPanel.tsx (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `66aa835` feat(crm): botao extrair campos do CRM a partir do transcript (#675)
 - 2026-12-07 `4dbd105` feat(trackers): excluir tracker com confirmacao (#674)
 - 2026-12-07 `d62cab9` fix(docs): remove marcadores de conflito do progresso (#683)
 - 2026-12-07 `dd870eb` feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `e98c8aa` feat(planos de sucesso): tela para criar plano, marco e excluir (#664)
 - 2026-12-07 `888e592` feat(filas): tela para declarar a habilidade que a fila exige (A-247) (#663)
 - 2026-12-07 `353f158` docs(qa): auditoria dos 4 stashes pendentes (#662)
-- 2026-12-07 `270cf75` docs(qa): auditoria das 78 branches orfas, prova por conteudo (#661)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

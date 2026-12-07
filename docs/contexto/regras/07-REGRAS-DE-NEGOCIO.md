@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4dbd10582d` · branch `main` · 2026-12-07 14:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `66aa8354a6` · branch `main` · 2026-12-07 14:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2461,6 +2461,7 @@ _nenhum item encontrado_
 | Erro ao gerar resumo, salvando sem resumo | `src/components/calls/ActiveCallBar.tsx` |
 | Não foi possível alterar a saída de áudio | `src/components/calls/AudioOutputSelector.tsx` |
 |  className= | `src/components/calls/CrmSuggestionsCard.tsx` |
+| Não foi possível ler a transcrição desta chamada | `src/components/calls/CrmSuggestionsCard.tsx` |
 | Não foi possível traduzir o resumo | `src/components/calls/MeetingSummaryCard.tsx` |
 |  className= | `src/components/calls/NextBestActionPanel.tsx` |
 | ; import { Button } from  | `src/components/calls/UnifiedSoftphone.tsx` |
@@ -2700,8 +2701,7 @@ _nenhum item encontrado_
 | Não foi possível remover o áudio | `src/hooks/useQueueAudioPrompts.ts` |
 | Erro ao verificar metas | `src/hooks/useQueueMetrics.ts` |
 | Meta Crítica: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
-| Meta em Aviso: ${goal.name} | `src/hooks/useQueueMetrics.ts` |
-| … +255 linhas — lista completa em `context.json` | |
+| … +256 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2754,7 +2754,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3867 testes em 470 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3870 testes em 470 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2911,6 +2911,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/resilience.test.ts` | 9 | retry: sucesso na primeira tentativa não dorme · retry: exponencial sem jitter é determinístico · retry: respeita shouldRetry (não repete em 4xx) · retry: repete em 429 e 5xx … |
 | `supabase/functions/compute-deal-health/__tests__/index.test.ts` | 9 | compute-deal-health: recencyScore decresce 5 pts/dia, mín 0 · compute-deal-health: recencyScore = 100 quando hoje · compute-deal-health: sentimentScore neutro = 50 · compute-deal-health: sentimentScore 100% positivo = 100 … |
 | `supabase/functions/webauthn-authenticate/__tests__/verify.test.ts` | 9 | verify: assercao legitima e aceita e devolve signCount · verify: assinatura de OUTRA chave e rejeitada · verify: desafio diferente e rejeitado (replay) · verify: origem estranha e rejeitada (phishing) … |
+| `src/components/calls/__tests__/CrmSuggestionsCard.test.tsx` | 8 | CrmSuggestionsCard · explica o vazio em vez de sumir da tela · mostra carregando enquanto a consulta roda · mostra o erro da consulta … |
 | `src/components/executive/__tests__/DealPipelineTrendCard.test.tsx` | 8 | DealPipelineTrendCard · mostra carregamento enquanto a serie nao chega · explica quando ainda nao existe retrato no periodo · mostra erro com opcao de tentar de novo … |
 | `src/components/knowledge/__tests__/ArticleHistoryCard.test.tsx` | 8 | ArticleHistoryCard · mostra carregamento enquanto a leitura nao termina · explica o vazio em vez de deixar a area muda · mostra erro e permite tentar de novo … |
 | `src/hooks/__tests__/pageVisibility.gating.test.tsx` | 8 | etapa 253: poll de painel respeita a visibilidade da aba · ${file} usa usePageVisibility · ${file} nao tem refetchInterval sempre ligado · useQualityMetrics entrega refetchInterval falso com a aba oculta … |
@@ -3037,7 +3038,6 @@ _nenhum item encontrado_
 | `supabase/functions/whatsapp-inbound/contract.test.ts` | 6 | WhatsApp Inbound V1 - Valid Payload · WhatsApp Inbound V1 - Missing Required Fields · WhatsApp Inbound V1 - Invalid Attachment URL · WhatsApp Inbound V2 - Valid Payload (New ID field) … |
 | `tests/e2e/legado/login.spec.ts` | 6 | Login — estrutura da tela · exibe o formulario de login · nao envia com campos vazios (email required) · credencial invalida nao entra … |
 | `src/components/calls/__tests__/AudioOutputSelector.test.tsx` | 5 | AudioOutputSelector · mostra mensagem quando não suportado · renderiza o combobox quando suportado · desabilita quando não há dispositivos disponíveis (usa fallback padrão) … |
-| `src/components/calls/__tests__/CrmSuggestionsCard.test.tsx` | 5 | CrmSuggestionsCard · explica o vazio em vez de sumir da tela · mostra carregando enquanto a consulta roda · mostra o erro da consulta … |
 | `src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx` | 5 | MeetingSummaryCard — tradução do resumo (etapa 161) · oferece o seletor de tradução quando há resumo · chama a edge translate-summary e exibe a tradução · mostra erro sem quebrar a tela quando a edge falha … |
 | `src/components/calls/__tests__/NextBestActionPanel.test.tsx` | 5 | NextBestActionPanel · mostra o erro da consulta em vez de um painel vazio · distingue carregando de sem sugestao · lista o sinal e marca como usado … |
 | `src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx` | 5 | RouteSuspenseFallback · renderiza a rota quando o chunk carrega · sinaliza navegação em andamento enquanto o chunk está pendente · chunk que falha não fica em skeleton eterno: mostra erro explícito, com no máximo 1 recarga automática … |

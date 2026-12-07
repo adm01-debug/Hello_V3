@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4dbd10582def9bab0c85291cc84ba3d2adf5be79",
+  "commit": "66aa8354a6177104296534183d4e9c2fee3cc2c7",
   "branch": "main",
-  "data_commit": "2026-12-07T11:20:59-03:00",
+  "data_commit": "2026-12-07T11:33:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "66aa835",
+    "data": "2026-12-07",
+    "assunto": "feat(crm): botao extrair campos do CRM a partir do transcript (#675)"
+   },
    {
     "sha": "4dbd105",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "42bffa6",
     "data": "2026-12-06",
     "assunto": "fix(scorecards): liga o hook a regra canonica de transicao (#648)"
-   },
-   {
-    "sha": "b66c75c",
-    "data": "2026-12-06",
-    "assunto": "docs: marca pendencias de infra das etapas 013/044/112 como resolvidas em producao (#647)"
    }
   ],
-  "arquivos_mudados_7d": 491,
+  "arquivos_mudados_7d": 493,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 80
+    "mudancas": 79
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -188,12 +188,12 @@
     "mudancas": 25
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 24
-   },
-   {
     "pasta": "src/components/network",
     "mudancas": 23
+   },
+   {
+    "pasta": "package-lock.json",
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2054,
   "arquivos_codigo": 1461,
-  "linhas_codigo": 195606,
+  "linhas_codigo": 195699,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 405,
-   "linhas": 48241
+   "linhas": 48333
   },
   "src/contexts": {
    "arquivos": 5,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 393,
-   "linhas": 51540
+   "linhas": 51541
   },
   "src/integrations": {
    "arquivos": 4,

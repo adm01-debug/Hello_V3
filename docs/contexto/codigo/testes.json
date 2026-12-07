@@ -210,11 +210,11 @@
   {
    "arquivo": "src/components/calls/__tests__/CrmSuggestionsCard.test.tsx",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 124,
    "testa": [
     "src/components/calls/CrmSuggestionsCard.tsx"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",

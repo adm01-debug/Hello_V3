@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(crm): botao extrair campos do CRM a partir do transcript (#675)",
    "feat(trackers): excluir tracker com confirmacao (#674)",
    "fix(docs): remove marcadores de conflito do progresso (#683)",
    "feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)",
-   "feat(espera): ouvir o som de aviso e critico na configuracao (#672)",
-   "feat(oportunidades): editar nome, valor e probabilidade do card (#671)"
+   "feat(espera): ouvir o som de aviso e critico na configuracao (#672)"
   ]
  },
  "pr_template": null,

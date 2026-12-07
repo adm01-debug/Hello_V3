@@ -6157,7 +6157,7 @@
     "call_session_id->call_sessions"
    ],
    "criada_em": "20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql",
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "generate-coaching",
     "generate-meeting-summary",
