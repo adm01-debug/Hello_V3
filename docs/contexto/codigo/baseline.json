@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d6e334884efa4727b8d15f2e1bb702895d91464f",
+  "commit": "611d4bc524090dcf9a9be633889e7df3f0ef20a0",
   "branch": "main",
-  "data_commit": "2026-12-07T14:14:36-03:00",
+  "data_commit": "2026-12-07T14:26:06-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "611d4bc",
+    "data": "2026-12-07",
+    "assunto": "feat(telefonia): estacionar chamada coloca o cliente em espera (#685)"
+   },
    {
     "sha": "d6e3348",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "71ff063",
     "data": "2026-12-07",
     "assunto": "test: suite real para os 25 hooks sem nenhuma cobertura (A-045-B) (#660)"
-   },
-   {
-    "sha": "a645fac",
-    "data": "2026-12-07",
-    "assunto": "chore: resgata teste do useLoginLockout que ficou fora da main (#658)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 296
+    "mudancas": 294
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/admin",
@@ -254,15 +254,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 7
    },
    {
@@ -274,7 +266,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/useCadences.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/usePredictiveDialer.ts",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2069,
-  "arquivos_codigo": 1476,
-  "linhas_codigo": 197454,
+  "arquivos_total": 2070,
+  "arquivos_codigo": 1477,
+  "linhas_codigo": 197604,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 561,
+  "testes": 562,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 407,
-   "linhas": 48643
+   "linhas": 48648
   },
   "src/contexts": {
    "arquivos": 7,
@@ -427,8 +427,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 168,
-   "linhas": 26164
+   "arquivos": 169,
+   "linhas": 26309
   },
   "src/routes": {
    "arquivos": 4,

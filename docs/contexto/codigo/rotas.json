@@ -1201,13 +1201,22 @@
    "hooks": [
     "useAuth",
     "useAuthActions",
+    "useAuthContext",
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
+    "useBitrix",
+    "useCallContext",
     "useCallPark",
+    "useCallSession",
+    "useCallTimers",
+    "useCallTransfer",
     "useCallback",
+    "useContext",
+    "useDNCCompliance",
     "useEffect",
     "useMemo",
+    "useMultiChannelCall",
     "useMutation",
     "usePageTitle",
     "useQuery",
@@ -1218,29 +1227,60 @@
    "hooks_locais": [
     "useAuth",
     "useAuthActions",
+    "useAuthContext",
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
+    "useBitrix",
+    "useCallContext",
     "useCallPark",
+    "useCallSession",
+    "useCallTimers",
+    "useCallTransfer",
+    "useDNCCompliance",
+    "useMultiChannelCall",
     "usePageTitle"
    ],
    "tabelas": [
+    "agents",
+    "bitrix_departments",
+    "bitrix_users",
+    "call_analyses",
     "call_park_orbits",
+    "call_sessions",
+    "call_summaries",
+    "call_transcriptions",
+    "call_transcripts_searchable",
+    "calling_hours_config",
+    "compliance_settings",
+    "consent_history",
+    "crm_sync_queue",
+    "dnc_list",
+    "hold_events",
     "parked_calls",
     "user_profiles",
     "user_roles"
    ],
    "rpcs": [
+    "add_to_dnc",
+    "check_calling_hours",
+    "check_dnc",
     "expire_parked_calls"
    ],
-   "edges": [],
+   "edges": [
+    "analyze-talk-ratio",
+    "bitrix-api",
+    "detect-key-moments",
+    "generate-meeting-summary"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
-    "alert"
+    "alert",
+    "user"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 41
   },
   {
    "protegida": false,

@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (463)",
+   "co-localizado (__tests__) (464)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(telefonia): estacionar chamada coloca o cliente em espera (#685)",
    "feat(telefonia): toca audios de fila na chamada (musica em espera) (#684)",
    "fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)",
    "feat(escala): botao e dialog para solicitar folga (#682)",
-   "feat(onboarding): progresso do setup persiste por usuario (#681)",
-   "feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)"
+   "feat(onboarding): progresso do setup persiste por usuario (#681)"
   ]
  },
  "pr_template": null,

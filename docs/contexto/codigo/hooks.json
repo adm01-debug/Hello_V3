@@ -383,13 +383,14 @@
     "useMultiChannelCall"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/calls/ActiveCallBar.tsx",
     "src/components/calls/UnifiedSoftphone.tsx",
     "src/contexts/SipContext.tsx",
     "src/hooks/usePredictiveDialer.ts",
+    "src/pages/CallPark.tsx",
     "src/pages/PhoneDialer.tsx"
    ],
    "coberto_por_testes": 0

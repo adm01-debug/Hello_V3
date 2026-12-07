@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d6e334884efa4727b8d15f2e1bb702895d91464f",
+  "sha": "611d4bc524090dcf9a9be633889e7df3f0ef20a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 17:17 UTC",
-  "files_total": 2116,
-  "code_files": 1889,
-  "code_lines": 231615
+  "generated_at": "2026-12-07 17:27 UTC",
+  "files_total": 2117,
+  "code_files": 1890,
+  "code_lines": 231765
  },
  "version": "1.3.2",
- "facts_hash": "746205cf050c412b",
+ "facts_hash": "b47451f1d6236cc7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,7 +184,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 743,
+   ".tsx": 744,
    ".ts": 692,
    ".sql": 412,
    ".mjs": 35,
@@ -30476,18 +30476,39 @@
     "file": "src/pages/CallPark.tsx",
     "component": "CallPark",
     "tables_transitive": [
+     "agents",
+     "bitrix_departments",
+     "bitrix_users",
+     "call_analyses",
      "call_park_orbits",
+     "call_sessions",
+     "call_summaries",
+     "call_transcriptions",
+     "call_transcripts_searchable",
+     "calling_hours_config",
+     "compliance_settings",
+     "consent_history",
+     "crm_sync_queue",
+     "dnc_list",
+     "hold_events",
      "parked_calls",
      "user_profiles",
      "user_roles"
     ],
     "invokes_transitive": [
-     "charge"
+     "analyze-talk-ratio",
+     "bitrix-api",
+     "charge",
+     "detect-key-moments",
+     "generate-meeting-summary"
     ],
     "rpc_transitive": [
+     "add_to_dnc",
+     "check_calling_hours",
+     "check_dnc",
      "expire_parked_calls"
     ],
-    "deps_count": 28
+    "deps_count": 41
    },
    {
     "path": "",
@@ -35852,7 +35873,7 @@
   {
    "module": "src/components",
    "files": 407,
-   "lines": 48643,
+   "lines": 48648,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36615,8 +36636,8 @@
   },
   {
    "module": "src/pages",
-   "files": 168,
-   "lines": 26164,
+   "files": 169,
+   "lines": 26309,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -57664,6 +57685,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/CallPark.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/Calls.tsx",
     "field": "status",
     "value": "connecting",
@@ -74636,6 +74663,18 @@
     "name": "nao repete a abertura quando a lista e re-renderizada"
    },
    {
+    "file": "src/pages/__tests__/CallPark.hold.test.tsx",
+    "name": "CallPark — estacionar chamada viva"
+   },
+   {
+    "file": "src/pages/__tests__/CallPark.hold.test.tsx",
+    "name": "coloca a chamada ativa em espera e grava a sessao da chamada na vaga"
+   },
+   {
+    "file": "src/pages/__tests__/CallPark.hold.test.tsx",
+    "name": "nao mexe no hold quando nao ha chamada ativa"
+   },
+   {
     "file": "src/pages/__tests__/ConcurrencyConflicts.test.tsx",
     "name": "ConcurrencyConflicts — estado vazio honesto (E174)"
    },
@@ -87603,6 +87642,7 @@
       "compara:src/hooks/useSipCall.ts",
       "compara:src/hooks/useWavoipCall.ts",
       "compara:src/pages/Cadences.tsx",
+      "compara:src/pages/CallPark.tsx",
       "compara:src/pages/SuccessPlans.tsx",
       "compara:src/pages/TollFreeNumbers.tsx",
       "compara:src/pages/VideoConference.tsx",
@@ -101374,7 +101414,7 @@
   },
   "src/components/park/ParkCallDialog.tsx": {
    "path": "src/components/park/ParkCallDialog.tsx",
-   "lines": 113,
+   "lines": 118,
    "exports": [
     "interface ParkCallDialogProps",
     "function ParkCallDialog"
@@ -120293,9 +120333,16 @@
   },
   "src/pages/CallPark.tsx": {
    "path": "src/pages/CallPark.tsx",
-   "lines": 219,
+   "lines": 235,
    "exports": [
     "default CallPark"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    }
    ],
    "role_checks": [
     "supervisor"
@@ -122099,6 +122146,16 @@
     "sem o parametro session nao abre nenhuma chamada",
     "com ?session=<id> abre a chamada correspondente",
     "nao repete a abertura quando a lista e re-renderizada"
+   ]
+  },
+  "src/pages/__tests__/CallPark.hold.test.tsx": {
+   "path": "src/pages/__tests__/CallPark.hold.test.tsx",
+   "lines": 129,
+   "is_test": true,
+   "tests": [
+    "CallPark — estacionar chamada viva",
+    "coloca a chamada ativa em espera e grava a sessao da chamada na vaga",
+    "nao mexe no hold quando nao ha chamada ativa"
    ]
   },
   "src/pages/__tests__/ConcurrencyConflicts.test.tsx": {
@@ -133511,10 +133568,22 @@
   }
  },
  "git": {
-  "sha": "d6e334884efa4727b8d15f2e1bb702895d91464f",
+  "sha": "611d4bc524090dcf9a9be633889e7df3f0ef20a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "611d4bc",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(telefonia): estacionar chamada coloca o cliente em espera (#685)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/park/ParkCallDialog.tsx",
+     "src/pages/CallPark.tsx",
+     "src/pages/__tests__/CallPark.hold.test.tsx"
+    ]
+   },
    {
     "sha": "d6e3348",
     "date": "2026-12-07",
@@ -133889,31 +133958,15 @@
      "src/hooks/__tests__/callLifecycle-integration.test.tsx",
      "src/hooks/useMultiChannelCall.ts"
     ]
-   },
-   {
-    "sha": "2e1994d",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): liga a edge rls-audit e persiste o resultado (#651)",
-    "files": [
-     "deno.lock",
-     "docs/edge-functions/README.md",
-     "src/pages/admin/SecurityAuditDashboard.tsx",
-     "supabase/functions/rls-audit/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    22
+    23
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
-    3
-   ],
-   [
-    "docs/edge-functions/README.md",
     3
    ],
    [
@@ -133927,6 +133980,22 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    "docs/edge-functions/README.md",
+    2
+   ],
+   [
+    "src/components/park/ParkCallDialog.tsx",
+    1
+   ],
+   [
+    "src/pages/CallPark.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/CallPark.hold.test.tsx",
+    1
    ],
    [
     "src/components/queues/QueueAudioLibrary.tsx",
@@ -133970,18 +134039,6 @@
    ],
    [
     "src/contexts/__tests__/SipContext.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/usePredictiveDialer.ts",
-    1
-   ],
-   [
-    "src/hooks/useSipCall.ts",
     1
    ]
   ]

@@ -3284,7 +3284,7 @@
     "ParkCallDialogProps"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 118,
    "dominio": "components/park",
    "hooks_locais": [],
    "tabelas": [],
@@ -5294,7 +5294,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -6032,10 +6032,11 @@
     "CallPark"
    ],
    "export_default": "CallPark",
-   "linhas": 219,
+   "linhas": 235,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
+    "useCallContext",
     "useCallPark",
     "usePageTitle"
    ],

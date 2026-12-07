@@ -2580,7 +2580,7 @@
    "modulo": "components/park",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 536,
+   "linhas": 541,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6181,7 +6181,7 @@
    "modulo": "pages",
    "arquivos": 94,
    "testes": 0,
-   "linhas": 18678,
+   "linhas": 18694,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7015,7 +7015,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 30,
+   "testes": 31,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

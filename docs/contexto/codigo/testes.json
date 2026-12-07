@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 561,
+ "total": 562,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 470
+  "unit": 471
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 463
+   "arquivos": 464
   },
   {
    "padrao": "tests/",
@@ -3423,6 +3423,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/__tests__/CallPark.hold.test.tsx",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [
+    "src/pages/CallPark.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/__tests__/ConcurrencyConflicts.test.tsx",
    "tipo": "unit",
    "linhas": 68,
@@ -4901,6 +4910,7 @@
   "src/pages/AgentAssist.tsx": 1,
   "src/pages/Cadences.tsx": 1,
   "src/pages/CallHistory.tsx": 1,
+  "src/pages/CallPark.tsx": 1,
   "src/pages/ConcurrencyConflicts.tsx": 1,
   "src/pages/Contacts.tsx": 1,
   "src/pages/ExecutiveDashboard.tsx": 1,
@@ -4995,7 +5005,6 @@
    "src/pages/CallAnalytics.tsx",
    "src/pages/CallFlowDesigner.tsx",
    "src/pages/CallLibrary.tsx",
-   "src/pages/CallPark.tsx",
    "src/pages/CallQueues.tsx",
    "src/pages/Callbacks.tsx",
    "src/pages/Calls.tsx",
