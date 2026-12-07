@@ -25,9 +25,37 @@ export const statusIcons: Record<string, ReactNode> = {
   checking: <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />,
 };
 
+/**
+ * Resposta de `global-load-test`. A pagina lia `data.stats` com outro formato de
+ * campo (`insert_latency_avg_ms`, `records_processed`), que a edge nunca devolveu:
+ * o painel recebia `undefined` e quebrava em `toFixed`. O contrato real esta em
+ * `supabase/functions/global-load-test/index.ts`.
+ */
+export interface LoadTestScenario {
+  entity: string;
+  count: number;
+  latency_ms: number;
+  success: boolean;
+  error?: string;
+}
+
 export interface LoadTestStats {
-  insert_latency_avg_ms: number;
-  select_latency_ms: number;
+  status: string;
+  total_scenarios: number;
+  total_records: number;
   total_duration_ms: number;
-  records_processed: number;
+  breakdown: LoadTestScenario[];
+  system_status: 'optimal' | 'degraded';
+  latency_p50_ms: number;
+}
+
+/** Resposta de `fuzz-test-runner` (100 payloads hostis no alvo escolhido). */
+export interface FuzzTestStats {
+  target: string;
+  mode: string;
+  total_runs: number;
+  duration_ms: number;
+  failures_caught: number;
+  unexpected_successes: number;
+  system_integrity: 'high' | 'compromised';
 }
