@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed14048d3065258e9bb20ba4e78af6e613904bee",
+  "commit": "8b864304e6728fbdbe9195b3f0d6ed08700b6577",
   "branch": "main",
-  "data_commit": "2026-12-07T19:37:25-03:00",
+  "data_commit": "2026-12-07T20:09:10-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "8b86430",
+    "data": "2026-12-07",
+    "assunto": "fix(dialer): excluir campanha pede confirmacao antes de apagar fila (etapa 278) (#701)"
+   },
    {
     "sha": "ed14048",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "1cde7d8",
     "data": "2026-12-07",
     "assunto": "feat(oportunidades): editar nome, valor e probabilidade do card (#671)"
-   },
-   {
-    "sha": "e51a10b",
-    "data": "2026-12-07",
-    "assunto": "feat(relatorios): seletor de periodo passa a filtrar KPIs e grafico (#670)"
    }
   ],
-  "arquivos_mudados_7d": 559,
+  "arquivos_mudados_7d": 561,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -180,12 +180,12 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/components/executive",
+    "pasta": "src/components/dialer",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/dialer",
-    "mudancas": 24
+    "pasta": "src/components/executive",
+    "mudancas": 26
    },
    {
     "pasta": "src/components/network",
@@ -219,14 +219,14 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2079,
-  "arquivos_codigo": 1486,
-  "linhas_codigo": 199319,
+  "arquivos_total": 2080,
+  "arquivos_codigo": 1487,
+  "linhas_codigo": 199413,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 564,
+  "testes": 565,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 407,
-   "linhas": 48679
+   "arquivos": 408,
+   "linhas": 48773
   },
   "src/contexts": {
    "arquivos": 7,

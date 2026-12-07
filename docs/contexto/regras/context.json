@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ed14048d3065258e9bb20ba4e78af6e613904bee",
+  "sha": "8b864304e6728fbdbe9195b3f0d6ed08700b6577",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 22:51 UTC",
-  "files_total": 2126,
-  "code_files": 1899,
-  "code_lines": 233482
+  "generated_at": "2026-12-07 23:12 UTC",
+  "files_total": 2127,
+  "code_files": 1900,
+  "code_lines": 233576
  },
  "version": "1.3.2",
- "facts_hash": "30d24d7c5d1bc63a",
+ "facts_hash": "79846fafe3b8a7be",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,7 +184,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 745,
+   ".tsx": 746,
    ".ts": 700,
    ".sql": 412,
    ".mjs": 35,
@@ -30752,7 +30752,7 @@
      "check_dnc",
      "claim_next_dialer_contact"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -34693,7 +34693,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 407,
+  "components_count": 408,
   "hooks": [
    {
     "name": "useContacts",
@@ -35889,8 +35889,8 @@
   },
   {
    "module": "src/components",
-   "files": 407,
-   "lines": 48679,
+   "files": 408,
+   "lines": 48773,
    "tables": [
     "accounts",
     "agent_goals",
@@ -62001,6 +62001,22 @@
    {
     "file": "src/components/dashboard/__tests__/RecentCalls.test.tsx",
     "name": "RecentCalls — navegacao (etapa 165)"
+   },
+   {
+    "file": "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx",
+    "name": "PredictiveDialerPanel — exclusao de campanha"
+   },
+   {
+    "file": "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx",
+    "name": "excluir pelo menu pede confirmacao em vez de apagar na hora"
+   },
+   {
+    "file": "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx",
+    "name": "cancelar mantem a campanha e nao chama o banco"
+   },
+   {
+    "file": "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx",
+    "name": "confirmar exclui exatamente a campanha escolhida"
    },
    {
     "file": "src/components/dialer/phone/__tests__/phone-dialer.test.ts",
@@ -100147,7 +100163,7 @@
   },
   "src/components/dialer/PredictiveDialerPanel.tsx": {
    "path": "src/components/dialer/PredictiveDialerPanel.tsx",
-   "lines": 232,
+   "lines": 262,
    "exports": [
     "function PredictiveDialerPanel"
    ],
@@ -100225,6 +100241,17 @@
      "value": "pending",
      "kind": "compara"
     }
+   ]
+  },
+  "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx": {
+   "path": "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "PredictiveDialerPanel — exclusao de campanha",
+    "excluir pelo menu pede confirmacao em vez de apagar na hora",
+    "cancelar mantem a campanha e nao chama o banco",
+    "confirmar exclui exatamente a campanha escolhida"
    ]
   },
   "src/components/dialer/phone/DeviceNameSetting.tsx": {
@@ -134130,10 +134157,21 @@
   }
  },
  "git": {
-  "sha": "ed14048d3065258e9bb20ba4e78af6e613904bee",
+  "sha": "8b864304e6728fbdbe9195b3f0d6ed08700b6577",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8b86430",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(dialer): excluir campanha pede confirmacao antes de apagar fila (etapa 278) (#701)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/dialer/PredictiveDialerPanel.tsx",
+     "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx"
+    ]
+   },
    {
     "sha": "ed14048",
     "date": "2026-12-07",
@@ -134509,20 +134547,6 @@
      "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx",
      "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx"
     ]
-   },
-   {
-    "sha": "2932818",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(renovacoes): criar, editar e fechar renovacao pela tela (#665)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/renewals/RenewalDialog.tsx",
-     "src/components/renewals/__tests__/RenewalDialog.test.tsx",
-     "src/hooks/useRenewals.ts",
-     "src/pages/Renewals.tsx",
-     "src/pages/__tests__/Renewals.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134583,6 +134607,14 @@
     2
    ],
    [
+    "src/components/dialer/PredictiveDialerPanel.tsx",
+    1
+   ],
+   [
+    "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx",
+    1
+   ],
+   [
     "supabase/functions/enforce-sla/__tests__/index.test.ts",
     1
    ],
@@ -134596,14 +134628,6 @@
    ],
    [
     "supabase/functions/_shared/tracker-detection_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/transcribe-recording/index.ts",
-    1
-   ],
-   [
-    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
     1
    ]
   ]

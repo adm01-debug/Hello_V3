@@ -1072,6 +1072,7 @@
    "src/components/dialer/AddContactsDialog.tsx",
    "src/components/dialer/CreateCampaignDialog.tsx",
    "src/components/dialer/DialerControlPanel.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

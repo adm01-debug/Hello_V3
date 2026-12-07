@@ -1192,8 +1192,8 @@
   {
    "modulo": "components/dialer",
    "arquivos": 16,
-   "testes": 1,
-   "linhas": 2261,
+   "testes": 2,
+   "linhas": 2291,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

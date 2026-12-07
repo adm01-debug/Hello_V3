@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed14048d30` · branch `main` · 2026-12-07 22:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b864304e6` · branch `main` · 2026-12-07 23:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2770,7 +2770,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3971 testes em 483 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3975 testes em 484 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3074,7 +3074,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useConsent.coverage.test.tsx` | 5 | useConsent · carrega registros sem contactId · carrega registros filtrando por contactId · registra consentimento com sucesso … |
 | `src/hooks/__tests__/useDeals.conflict.test.ts` | 5 | useDeals — OPTIMISTIC_LOCK_CONFLICT · trata conflito com toast PT-BR e dispara refetch · envia version da linha lida no update (lock otimista ativo) · updateStage (kanban) também envia version … |
 | `src/hooks/__tests__/useDialerFavorites.rollback.test.tsx` | 5 | useDialerFavorites — rollback das mutações otimistas · restaura a ordem anterior quando a reordenação falha · não registra histórico de reordenação quando a gravação falha · registra histórico uma única vez quando a reordenação é salva … |
-| … +183 linhas — lista completa em `context.json` | | |
+| … +184 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

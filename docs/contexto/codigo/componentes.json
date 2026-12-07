@@ -2174,7 +2174,7 @@
     "PredictiveDialerPanel"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 262,
    "dominio": "components/dialer",
    "hooks_locais": [
     "useDNCCompliance",
@@ -4209,7 +4209,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
