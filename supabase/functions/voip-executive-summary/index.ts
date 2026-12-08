@@ -184,7 +184,7 @@ Deno.serve(async (req) => {
         .gte('started_at', since).limit(2000),
     ]);
 
-    if (qualityRes.error) return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: qualityRes.error.message, requestId }), { status: 500, headers });
+    if (qualityRes.error) return internalErrorResponse(qualityRes.error, getCorrelationId(req), headers);
 
     const allQuality = (qualityRes.data ?? []) as QualityRow[];
     const current = allQuality.filter(r => r.created_at >= since);

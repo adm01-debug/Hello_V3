@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
       .limit(limit);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, requestId }), { status: 500, headers });
+      return internalErrorResponse(error, getCorrelationId(req), headers);
     }
 
     const items = (data ?? []) as ActionRow[];

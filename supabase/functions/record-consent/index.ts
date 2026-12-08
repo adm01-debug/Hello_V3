@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
       .single();
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return internalErrorResponse(error, getCorrelationId(req), { ...cors, 'Content-Type': 'application/json' });
     }
 
     // Best-effort: o consentimento ja esta gravado; negar o direito do titular

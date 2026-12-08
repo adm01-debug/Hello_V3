@@ -189,7 +189,7 @@ Deno.serve(async (req) => {
     ]);
 
     if (actionsRes.error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: actionsRes.error.message, requestId }), { status: 500, headers });
+      return internalErrorResponse(actionsRes.error, getCorrelationId(req), headers);
     }
 
     const actions = (actionsRes.data ?? []) as ActionRow[];

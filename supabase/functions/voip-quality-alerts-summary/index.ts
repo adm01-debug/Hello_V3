@@ -5,7 +5,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, oneOf } from '../_shared/validator.ts';
-import { internalErrorResponse } from '../_shared/errors.ts';
+import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 interface AlertRow {
   user_id: string;
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
       .limit(5000);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, requestId }), { status: 500, headers });
+      return internalErrorResponse(error, getCorrelationId(req), headers);
     }
 
     const rows = (data ?? []) as AlertRow[];
