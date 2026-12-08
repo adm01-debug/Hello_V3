@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ff022fe8ff` · branch `main` · 2026-12-08 10:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eec59186da` · branch `main` · 2026-12-08 11:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1186,7 +1186,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ConversationStatus | open \| pending \| snoozed | `supabase/functions/_shared/routing-rules.ts` |
 | HmacResult | valid \| invalid \| missing \| not_configured | `supabase/functions/_shared/webhook-signature.ts` |
 | TalkRatioStatus | agent_low \| agent_high \| optimal \| insufficient_data | `supabase/functions/analyze-talk-ratio/index.ts` |
-| STATUS_AVALIADOS | "open", "pending", "snoozed", "closed" | `supabase/functions/enforce-sla/index.ts` |
+| STATUS_AVALIADOS | "open", "pending", "snoozed", "closed", "resolved" | `supabase/functions/enforce-sla/index.ts` |
 | BudgetStatus | healthy \| warning \| exhausted \| unknown | `supabase/functions/health-check/slo-budget.ts` |
 | GeoMode | allowlist \| blocklist | `supabase/functions/validate-geo/decide.ts` |
 | GeoVerdict | allowed \| blocked \| not_configured \| unknown_country \| invalid_mode | `supabase/functions/validate-geo/decide.ts` |
@@ -2771,7 +2771,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3983 testes em 486 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3984 testes em 486 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2838,12 +2838,12 @@ _nenhum item encontrado_
 | `src/lib/__tests__/voice-preferences.test.ts` | 14 | voice-preferences (PBT) · clampTtsRate sempre devolve valor finito no intervalo permitido · nextTtsRate percorre apenas passos válidos · ciclo de velocidades é fechado e volta ao início … |
 | `src/lib/__tests__/webhook-health-utils.test.ts` | 14 | ratioColor · retorna muted quando attempts=0 · classifica faixas por ratio · aggregateEndpoints … |
 | `src/lib/notifications/__tests__/index.coverage.test.ts` | 14 | notifications · sendNotification · returns success when edge function succeeds · returns error when edge function returns error … |
+| `supabase/functions/enforce-sla/__tests__/index.test.ts` | 14 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
 | `src/hooks/__tests__/useCadences.crud.test.tsx` | 13 | useCadences: edicao e exclusao · updateCadence envia o patch junto com a version atual e recarrega · updateCadence alterna is_active mantendo a version do registro · updateCadence trata conflito de version recarregando a lista … |
 | `src/hooks/__tests__/useDashboardData.coverage.test.tsx` | 13 | useDashboardData · useDashboardStats success · useDashboardStats error · useAgentsListData success returns data … |
 | `src/hooks/__tests__/useSurveys.coverage.test.tsx` | 13 | useSurveys · carrega respostas e calcula nps · npsScore null quando sem scores válidos · trata erro de carregamento … |
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
 | `src/lib/__tests__/executive-dashboard-utils.test.ts` | 13 | getPeriodLabel · returns correct label for today · returns correct label for week · returns correct label for month … |
-| `supabase/functions/enforce-sla/__tests__/index.test.ts` | 13 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
@@ -3470,8 +3470,11 @@ _nenhum item encontrado_
 | fechada nao desfaz o prazo que ja passou. | `supabase/functions/enforce-sla/index.ts` |
 | Sem configuração ativa, `business_hours_only` cai no prazo por tempo | `supabase/functions/enforce-sla/index.ts` |
 | depois do prazo violou o SLA. Resolucao ATE o prazo nao viola. | `supabase/functions/enforce-sla/index.ts` |
-| * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapa 112). | `supabase/functions/enforce-sla/index.ts` |
-| Ficam de fora apenas as que ainda nao comecaram a contar para o atendente. | `supabase/functions/enforce-sla/index.ts` |
+| * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e | `supabase/functions/enforce-sla/index.ts` |
+| 2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o | `supabase/functions/enforce-sla/index.ts` |
+| * `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era | `supabase/functions/enforce-sla/index.ts` |
+| `sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua | `supabase/functions/enforce-sla/index.ts` |
+| protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento. | `supabase/functions/enforce-sla/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/enforce-sla/index.ts` |
 | ').limit(50000); | `supabase/functions/export-data-lake/index.ts` |
 | Alvos permitidos: apenas Edge Functions deste projeto. Um `target` arbitrário | `supabase/functions/fuzz-test-runner/index.ts` |

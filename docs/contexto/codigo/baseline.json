@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ff022fe8ffb35e6bc7a552250a4c044552625b76",
+  "commit": "eec59186da954e34426c65a0760603338756005e",
   "branch": "main",
-  "data_commit": "2026-12-08T10:40:40Z",
+  "data_commit": "2026-12-08T11:14:56Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "eec5918",
+    "data": "2026-12-08",
+    "assunto": "fix(sla): conversa resolvida fora do prazo volta a contar violacao (etapa 112) (#705)"
+   },
+   {
+    "sha": "7de45c3",
+    "data": "2026-12-08",
+    "assunto": "feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)"
+   },
    {
     "sha": "ff022fe",
     "data": "2026-12-08",
@@ -121,16 +131,6 @@
     "sha": "cef7975",
     "data": "2026-12-07",
     "assunto": "feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)"
-   },
-   {
-    "sha": "07837c8",
-    "data": "2026-12-07",
-    "assunto": "feat(gamificacao): progresso de metas usa as chamadas e notas reais do agente (#678)"
-   },
-   {
-    "sha": "3eb4d02",
-    "data": "2026-12-07",
-    "assunto": "feat(configuracoes): microfone e alto-falante reais aplicados em toda captura de audio (#677)"
    }
   ],
   "arquivos_mudados_7d": 578,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "package-lock.json",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,15 +246,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
     "mudancas": 6
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/enforce-sla/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/validate-geo/index.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2082,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 199755,
+  "linhas_codigo": 199783,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 27810
+   "linhas": 27838
   },
   "tailwind.config.ts": {
    "arquivos": 1,

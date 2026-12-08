@@ -4122,11 +4122,11 @@
   {
    "arquivo": "supabase/functions/enforce-sla/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 157,
    "testa": [
     "supabase/functions/enforce-sla/index.ts"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/export-data-lake/__tests__/csv.test.ts",

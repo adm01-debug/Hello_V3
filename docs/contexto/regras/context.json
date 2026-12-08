@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ff022fe8ffb35e6bc7a552250a4c044552625b76",
+  "sha": "eec59186da954e34426c65a0760603338756005e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 10:50 UTC",
+  "generated_at": "2026-12-08 11:24 UTC",
   "files_total": 2129,
   "code_files": 1902,
-  "code_lines": 233918
+  "code_lines": 233946
  },
  "version": "1.3.2",
- "facts_hash": "a3fdbcc04c68dc97",
+ "facts_hash": "c82aa3cd18d703cd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36892,7 +36892,7 @@
   {
    "module": "supabase/functions",
    "files": 247,
-   "lines": 27810,
+   "lines": 27838,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -43252,7 +43252,7 @@
    {
     "file": "supabase/functions/enforce-sla/index.ts",
     "name": "STATUS_AVALIADOS",
-    "values": "\"open\", \"pending\", \"snoozed\", \"closed\""
+    "values": "\"open\", \"pending\", \"snoozed\", \"closed\", \"resolved\""
    },
    {
     "file": "supabase/functions/health-check/slo-budget.ts",
@@ -46622,11 +46622,23 @@
    },
    {
     "file": "supabase/functions/enforce-sla/index.ts",
-    "text": "* Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapa 112)."
+    "text": "* Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e"
    },
    {
     "file": "supabase/functions/enforce-sla/index.ts",
-    "text": "Ficam de fora apenas as que ainda nao comecaram a contar para o atendente."
+    "text": "2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o"
+   },
+   {
+    "file": "supabase/functions/enforce-sla/index.ts",
+    "text": "* `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era"
+   },
+   {
+    "file": "supabase/functions/enforce-sla/index.ts",
+    "text": "`sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua"
+   },
+   {
+    "file": "supabase/functions/enforce-sla/index.ts",
+    "text": "protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento."
    },
    {
     "file": "supabase/functions/enforce-sla/index.ts",
@@ -76333,7 +76345,11 @@
    },
    {
     "file": "supabase/functions/enforce-sla/__tests__/index.test.ts",
-    "name": "enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)"
+    "name": "enforce-sla: avalia snoozed, closed e resolved (etapas 112 e 2026-12-07)"
+   },
+   {
+    "file": "supabase/functions/enforce-sla/__tests__/index.test.ts",
+    "name": "enforce-sla: conversa resolvida no prazo nao vira violacao, atrasada vira"
    },
    {
     "file": "supabase/functions/enforce-sla/__tests__/index.test.ts",
@@ -127593,7 +127609,7 @@
   },
   "supabase/functions/enforce-sla/index.ts": {
    "path": "supabase/functions/enforce-sla/index.ts",
-   "lines": 243,
+   "lines": 250,
    "exports": [
     "const STATUS_AVALIADOS",
     "function pickPolicy"
@@ -127668,7 +127684,7 @@
    "enums": [
     {
      "name": "STATUS_AVALIADOS",
-     "values": "\"open\", \"pending\", \"snoozed\", \"closed\""
+     "values": "\"open\", \"pending\", \"snoozed\", \"closed\", \"resolved\""
     }
    ],
    "status_values": [
@@ -127682,16 +127698,23 @@
     "fechada nao desfaz o prazo que ja passou.",
     "Sem configuração ativa, `business_hours_only` cai no prazo por tempo",
     "depois do prazo violou o SLA. Resolucao ATE o prazo nao viola.",
-    "* Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapa 112).",
-    "Ficam de fora apenas as que ainda nao comecaram a contar para o atendente.",
+    "* Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e",
+    "2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o",
+    "* `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era",
+    "`sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua",
+    "protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento.",
     "entao a anon key publica nao pode ser suficiente para invoca-las."
    ],
    "uses_service_role": true
   },
   "supabase/functions/enforce-sla/__tests__/index.test.ts": {
    "path": "supabase/functions/enforce-sla/__tests__/index.test.ts",
-   "lines": 136,
+   "lines": 157,
    "is_test": true,
+   "rule_comments": [
+    "A regra que protege quem resolveu no prazo tem de continuar valendo agora",
+    "E a edge precisa mesmo comparar `resolved_at` com o vencimento - se essa"
+   ],
    "doc": "Testes unitários da edge function enforce-sla. Valida: matching de política (canal/prioridade exatos > 'all'), independente da ordem devolvida pelo banco.",
    "tests": [
     "enforce-sla: prioriza política de canal específico sobre ",
@@ -127704,7 +127727,8 @@
     "enforce-sla: detecta breach de primeira resposta",
     "enforce-sla: não marca breach se já houve primeira resposta",
     "enforce-sla: idempotente — não recalcula se já tem due",
-    "enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)",
+    "enforce-sla: avalia snoozed, closed e resolved (etapas 112 e 2026-12-07)",
+    "enforce-sla: conversa resolvida no prazo nao vira violacao, atrasada vira",
     "enforce-sla: confere o token do cron contra o segredo que o job usa",
     "enforce-sla: sem sessao e sem token do cron a funcao continua fechada"
    ]
@@ -134286,10 +134310,33 @@
   }
  },
  "git": {
-  "sha": "ff022fe8ffb35e6bc7a552250a4c044552625b76",
+  "sha": "eec59186da954e34426c65a0760603338756005e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "eec5918",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(sla): conversa resolvida fora do prazo volta a contar violacao (etapa 112) (#705)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/enforce-sla/__tests__/index.test.ts",
+     "supabase/functions/enforce-sla/index.ts"
+    ]
+   },
+   {
+    "sha": "7de45c3",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "ff022fe",
     "date": "2026-12-08",
@@ -134674,26 +134721,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "dd870eb",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/Scorecards.tsx"
-    ]
-   },
-   {
-    "sha": "dbe195d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(espera): ouvir o som de aviso e critico na configuracao (#672)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/HoldAlertSettings.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134703,11 +134730,19 @@
    ],
    [
     "docs/edge-functions/README.md",
-    9
+    10
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    5
+    6
+   ],
+   [
+    "supabase/functions/enforce-sla/__tests__/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/enforce-sla/index.ts",
+    2
    ],
    [
     "src/hooks/useSipCall.ts",
@@ -134750,6 +134785,10 @@
     2
    ],
    [
+    "vercel.json",
+    1
+   ],
+   [
     "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
     1
    ],
@@ -134763,18 +134802,6 @@
    ],
    [
     "src/components/ui/chart.tsx",
-    1
-   ],
-   [
-    "src/pages/RateLimitDashboard.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/database-health/BloatCard.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/database-health/SlowQueriesCard.tsx",
     1
    ]
   ]
