@@ -23,6 +23,8 @@ export interface SlaPolicy {
 const SLA_COMPLIANCE_BREACHES_LIMIT = 50;
 /** Amostra maxima para a media de atraso (o total vem do `count` exato). */
 const SLA_VIOLATION_STATS_SAMPLE = 2000;
+/** Quantas conversas em atraso *agora* a tela carrega por vez. */
+const SLA_LIVE_OVERDUE_LIMIT = 20;
 
 export interface SlaComplianceRow {
   id: string;
@@ -236,6 +238,35 @@ export function formatDelay(minutes: number): string {
 const VIOLATION_COLUMNS =
   'id, channel, priority, status, created_at, first_response_at, sla_first_response_due_at, sla_resolution_due_at, resolved_at, assigned_agent_name, contacts(name, phone)';
 
+/**
+ * Conversas que estao fora do prazo neste instante e que o `enforce-sla` ainda
+ * nao marcou (`sla_breached` false/null). Motivo: a tela lia so a flag gravada
+ * pelo cron, entao um atraso em curso ficava invisivel ate a proxima varredura
+ * (item 179) — e o supervisor precisa agir no que esta estourando agora.
+ */
+async function fetchLiveOverdue(
+  limit: number,
+  channel: string,
+): Promise<{ rows: SlaViolationRow[]; total: number }> {
+  const now = new Date().toISOString();
+  let query = supabase
+    .from('conversations')
+    .select(VIOLATION_COLUMNS, { count: 'exact' })
+    .or(
+      `and(sla_first_response_due_at.lt.${now},first_response_at.is.null),and(sla_resolution_due_at.lt.${now},resolved_at.is.null)`,
+    )
+    .in('status', SLA_OPEN_STATUSES)
+    .not('sla_breached', 'is', true);
+  if (channel !== 'all') query = query.eq('channel', channel);
+  const { data, error, count } = await query.order('created_at', { ascending: true }).limit(limit);
+  if (error) {
+    // Motivo: e uma lista auxiliar; falhar aqui nao pode derrubar a lista principal.
+    logger.error('useSlaViolations.live', { error });
+    return { rows: [], total: 0 };
+  }
+  return { rows: (data ?? []) as unknown as SlaViolationRow[], total: count ?? (data ?? []).length };
+}
+
 export function useSlaViolations({ days, channel, onlyOpen, page }: SlaViolationFilters) {
   return useQuery({
     queryKey: ['sla-violations', days, channel, onlyOpen, page],
@@ -257,7 +288,16 @@ export function useSlaViolations({ days, channel, onlyOpen, page }: SlaViolation
         logger.error('useSlaViolations.fetch', { error });
         throw error;
       }
-      return { rows: (data ?? []) as unknown as SlaViolationRow[], total: count ?? 0 };
+      const live =
+        page === 0
+          ? await fetchLiveOverdue(SLA_LIVE_OVERDUE_LIMIT, channel)
+          : { rows: [], total: 0 };
+      return {
+        rows: (data ?? []) as unknown as SlaViolationRow[],
+        total: count ?? 0,
+        live: live.rows,
+        liveTotal: live.total,
+      };
     },
   });
 }
