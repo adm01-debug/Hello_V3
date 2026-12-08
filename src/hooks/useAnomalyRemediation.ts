@@ -21,6 +21,8 @@ interface RemediationResponse {
   action_id?: string;
   applied_at?: string;
   existing_action_id?: string;
+  /** true quando a ação não é destrutiva: a edge registra a sugestão e não executa nada. */
+  suggestion?: boolean;
   plan: RemediationPlan;
   request_id: string;
 }
@@ -58,6 +60,10 @@ export function useAnomalyRemediation() {
         });
       } else if (data.dryRun) {
         toast.info('Simulação (dry-run)', { description: data.plan.description });
+      } else if (data.suggestion) {
+        // Motivo: a edge grava a ação como `suggested` (etapa 177); dizer "aplicada" ou
+        // "sem ação mapeada" mentia sobre o que aconteceu.
+        toast.info('Sugestão registrada no histórico', { description: data.plan.description });
       } else {
         toast.warning('Sem ação automática mapeada', { description: data.plan.description });
       }

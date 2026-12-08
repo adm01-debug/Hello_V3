@@ -654,6 +654,8 @@ Várias etapas dependem de uma escolha de negócio. Registre cada resposta aqui,
 | 255 | Por quanto tempo guardar `audit_logs`? | | |
 | 280 | O que ajustar nas páginas públicas que prometem mais do que o sistema faz? | | |
 | 293 | Os 4 scripts destrutivos ainda são usados? | | |
+- **A-331** (2026-12-08) **177 fechado: o front deixou de dizer "aplicado" para ação que só foi sugerida.** A PR #443 mudou a edge de remediação para gravar `outcome: 'suggested'` e devolver `suggestion: true`, mas `RemediationResponse` não tinha o campo, então o `onSuccess` caía no último `else` e anunciava "Sem ação automática mapeada" para uma ação que existia e tinha sido registrada. Agora `suggestion` está no tipo e o toast é "Sugestão registrada no histórico". O filtro de outcome do `RecommendationHistoryDrawer` ganhou "Sugerida" — os rótulos já existiam, mas a linha gravada pela edge não podia ser filtrada. Teste novo no `useAnomalyRemediation.coverage.test.tsx` (10 casos) garante `toast.info` e ausência de `toast.warning`/`success`.
+
 
 ---
 
