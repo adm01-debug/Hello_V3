@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a171fe6e7c` · branch `main` · 2026-12-08 22:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `97277da866` · branch `main` · 2026-12-08 22:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -20,6 +20,7 @@
 | `agent_ring_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `agent_shifts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `agent_skills` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `agent_status_history` | Transicoes de agents.status (etapa 296). Fonte de compute-adherence para minutos reais em atendimento; escrita exclusiva do gatilho trg_agents_status_history. | 6 colunas | migration |
 | `agent_trunk_assignments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `agent_weekly_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `agents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -306,8 +307,7 @@
 | `GeoMode` (TS) | allowlist \| blocklist |  | `supabase/functions/validate-geo/decide.ts` |
 | `GeoVerdict` (TS) | allowed \| blocked \| not_configured \| unknown_country \| invalid_mode |  | `supabase/functions/validate-geo/decide.ts` |
 | `AnomalyKind` (TS) | spike \| drift \| outage |  | `supabase/functions/voip-anomaly-remediation/index.ts` |
-| `AnomalyMetric` (TS) | mos \| jitter \| volume |  | `supabase/functions/voip-anomaly-remediation/index.ts` |
-| … +3 linhas — lista completa em `context.json` | | | |
+| … +4 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -485,9 +485,10 @@
 - `cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `agent_status_history.status` tem valores ['available', 'away', 'busy', 'offline'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 176/186 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 176/187 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

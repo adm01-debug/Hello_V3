@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a171fe6e7c` · branch `main` · 2026-12-08 22:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `97277da866` · branch `main` · 2026-12-08 22:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracker_matches` | Supervisors insert matches | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
 | `accounts` | Admin/supervisor full access on accounts | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `accounts` | CSM can view their accounts | SELECT | authenticated | permissive | `csm_agent_name = get_user_agent_name()` |  |
-| … +252 linhas — lista completa em `context.json` | | | | | | |
+| … +253 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| … +1112 linhas — lista completa em `context.json` | | |
+| … +1119 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -741,6 +741,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | dialer_queue_espelha_campanha_upd | AFTER UPDATE OF STATUS | `dialer_queue` | `dialer_queue_espelha_campanha` | `NEW.status IS DISTINCT FROM OLD.status` |
 | trg_interactions_recalc_deals | AFTER INSERT | `contact_interactions` | `trg_recalc_deals_on_interaction` |  |
 | call_scorecards_valida_transicao | BEFORE UPDATE OR INSERT | `call_scorecards` | `call_scorecards_valida_transicao` |  |
+| trg_agents_status_history | AFTER INSERT OR UPDATE OF STATUS | `agents` | `registrar_mudanca_status_agente` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -869,6 +870,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cadence_step_runs` | `status` | `done`, `failed`, `skipped` |  |
 | `webhook_inbox` | `status` | `failed`, `ignored`, `processed`, `queued`, `received` | `received` |
 | `rh_colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
+| `agent_status_history` | `status` | `available`, `away`, `busy`, `offline` |  |
 | `_s` | `status` | **livre (sem enum/CHECK)** |  |
 | `migration_status` | `status` | **livre (sem enum/CHECK)** |  |
 
@@ -894,10 +896,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `agent_low` | escreve | `src/hooks/useTalkRatio.ts`<br>`src/lib/talkRatio.ts` |
 | `status` | `approved` | compara, escreve | `src/hooks/useScorecards.ts`<br>`src/hooks/useShiftSwapSuggestions.ts`<br>`src/hooks/useTimeOff.ts`<br>`src/pages/PasswordResetApproval.tsx`<br>`src/pages/Scheduling.tsx`<br>… +2 |
 | `status` | `ativo` | compara, escreve | `src/hooks/useColaboradores.ts`<br>`src/pages/Colaboradores.tsx` |
-| `status` | `available` | compara, escreve, filtra | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +5 |
-| `status` | `away` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/data/mockData.ts`<br>`supabase/functions/compute-adherence/index.ts` |
+| `status` | `available` | compara, escreve, filtra | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +4 |
+| `status` | `away` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/data/mockData.ts`<br>`supabase/functions/_shared/adherence.ts` |
 | `status` | `beta` | escreve | `src/pages/Marketplace.tsx` |
-| `status` | `busy` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +2 |
+| `status` | `busy` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +1 |
 | `status` | `calling` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useScheduledCallbacks.ts` |
 | `status` | `checking` | compara, escreve | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts`<br>`src/hooks/useNetworkMonitor.ts` |
@@ -934,7 +936,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `missed` | compara, escreve | `src/components/dashboard/RecentCalls.tsx`<br>`src/data/mockData.ts`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/CallHistory.tsx` |
 | `status` | `no_matches` | compara | `src/hooks/useRedactionLog.ts` |
 | `status` | `number` | compara | `src/lib/bitrix/retry.ts`<br>`src/lib/security-alerts-webhook-history.ts`<br>`supabase/functions/_shared/resilience.ts` |
-| `status` | `offline` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/network/NetworkStatusIndicator.tsx`<br>`src/hooks/useAgentStatus.ts`<br>`src/hooks/useExtensionsAdmin.ts`<br>… +4 |
+| `status` | `offline` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/network/NetworkStatusIndicator.tsx`<br>`src/hooks/useAgentStatus.ts`<br>`src/hooks/useExtensionsAdmin.ts`<br>… +5 |
 | `status` | `ok` | compara, escreve | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/index.ts`<br>`supabase/functions/data-lake-flush/index.ts` |
 | `status` | `on-hold` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useCallTransfer.ts`<br>`src/hooks/useMultiChannelCall.ts` |
 | `status` | `on_hold` | compara | `src/hooks/useQueueMetrics.ts` |
@@ -986,7 +988,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `authentication` | escreve, filtra | `supabase/functions/webauthn-authenticate/index.ts`<br>`supabase/functions/webauthn-challenge/index.ts` |
 | `type` | `avg_handle_time` | compara | `supabase/functions/check-goals/index.ts` |
 | `type` | `avg_wait_time` | compara | `supabase/functions/check-goals/index.ts` |
-| `type` | `away_too_long` | escreve | `supabase/functions/compute-adherence/index.ts` |
+| `type` | `away_too_long` | escreve | `src/hooks/useAdherence.ts`<br>`supabase/functions/_shared/adherence.ts`<br>`supabase/functions/_shared/adherence_test.ts` |
 | `type` | `boolean` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `buying_signal` | compara | `src/components/contacts/ContactAlertsDropdown.tsx` |
 | `type` | `candidate-pair` | compara | `src/hooks/useVoipQualityMonitor.ts` |
@@ -1019,6 +1021,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `nextWeek` | compara | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `type` | `number` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `object` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
+| `type` | `offline_during_shift` | escreve | `supabase/functions/_shared/adherence.ts`<br>`supabase/functions/_shared/adherence_test.ts` |
 | `type` | `outbound` | escreve | `supabase/functions/analyze-call/analyze-call_test.ts` |
 | `type` | `outgoing` | escreve | `src/data/mockData.ts` |
 | `type` | `phone` | compara, escreve | `src/hooks/useMFA.ts`<br>`src/pages/TwoFactorAuth.tsx` |
@@ -1824,6 +1827,10 @@ _nenhum item encontrado_
   ```
   let ok = 0; let total = 0; for (const s of samples) { ok += s.ok; total += s.total; } if (!total) return null; return Math.round((ok / total) * 10000) / 100;
   ```
+- **computeShiftAdherence(shift: AdherenceShift, history: AdherenceStatusPoint[], now: Date,)** — `supabase/functions/_shared/adherence.ts`
+  ```
+  const { from, to, inProgress } = shiftWindow(shift, now); const totalShiftMinutes = minutesBetween(new Date(shift.start_time).getTime(), new Date(shift.end_time).getTime()); const windowMinutes = minutesBetween(from, to); const breakMinutes = Math.max(0, shift.break_minutes ?? 0); const breakShare = totalShiftMinutes > 0 ? breakMinutes * (windowMinutes / totalShiftMinutes) : 0; const scheduledMinutes = Math.max(0, Math.round(windowMinutes - breakShare)); const points = [...history] .filter((p) = …
+  ```
 - **computeBackoff(attempt: number, baseDelayMs: number, maxDelayMs: number, jitter: boolean, rng: ()** — `supabase/functions/_shared/resilience.ts`
   ```
   number = Math.random,
@@ -1928,7 +1935,10 @@ _nenhum item encontrado_
 | `Webhooks, REST e edge functions abertas. Fale com a equipe — 80% das integrações` | `src/pages/Marketplace.tsx` |
 | `Meta Anatel: abandono &lt; 3%.` | `src/pages/PredictiveDialer.tsx` |
 | `SLA contratual: 99,9% mensal. Métricas alimentadas diretamente pelos health checks internos —` | `src/pages/Status.tsx` |
+| `// 100% para todo agente, todo dia. A tabela passou a existir com gatilho em` | `supabase/functions/_shared/adherence.ts` |
 | `// a mesma chamada dava 53,33%. Agora as duas usam so os pontuados.` | `supabase/functions/_shared/scorecard_test.ts` |
+| `// e a funcao devolvia 100% para todos).` | `supabase/functions/compute-adherence/index.ts` |
+| `// nulo; inventar 100% (o comportamento antigo) escondia a falta de dado.` | `supabase/functions/compute-adherence/index.ts` |
 | `recencyScore * 0.2 + sentimentScore * 0.25 + momentScore * 0.25 +` | `supabase/functions/compute-deal-health/index.ts` |
 | `satScore * 0.15 + probabilityScore * 0.15` | `supabase/functions/compute-deal-health/index.ts` |
 | `const TARGET_SL = 0.8; // 80% atendidas em 30s` | `supabase/functions/forecast-call-volume/index.ts` |
@@ -2089,6 +2099,8 @@ _nenhum item encontrado_
 | `DAYS` | `90` | `src/pages/Status.tsx` |
 | `ALL_SOURCES` | `"__all__"` | `src/pages/admin/SecurityAlerts.tsx` |
 | `PAGE_SIZE` | `25` | `src/pages/roles/RoleAuditTrail.tsx` |
+| `ADHERENCE_AWAY_TOLERANCE_MINUTES` | `15` | `supabase/functions/_shared/adherence.ts` |
+| `ADHERENCE_OFFLINE_TOLERANCE_MINUTES` | `5` | `supabase/functions/_shared/adherence.ts` |
 | `PROMPT_TEXT_MAX` | `20` | `supabase/functions/_shared/ai-body-schemas.ts` |
 | `UTTERANCE_TEXT_MAX` | `5` | `supabase/functions/_shared/ai-body-schemas.ts` |
 | `VOICE_COMMAND_TEXT_MAX` | `4` | `supabase/functions/_shared/ai-body-schemas.ts` |
@@ -3442,6 +3454,7 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/TranslationCenter.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
+| * Historico deve vir ordenado por `changed_at` e pode incluir o ultimo ponto | `supabase/functions/_shared/adherence.ts` |
 | * Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração | `supabase/functions/_shared/allowed-hosts.ts` |
 | deve sair sem passar por `assertSafeOutboundUrl`. | `supabase/functions/_shared/allowed-hosts.ts` |
 | `allowPrivate` remove apenas o bloqueio de faixas privadas. | `supabase/functions/_shared/allowed-hosts.ts` |

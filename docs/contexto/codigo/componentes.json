@@ -3719,7 +3719,7 @@
     "AdherencePanel"
    ],
    "export_default": null,
-   "linhas": 50,
+   "linhas": 69,
    "dominio": "components/scheduling",
    "hooks_locais": [
     "useAdherence"

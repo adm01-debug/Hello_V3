@@ -41,6 +41,8 @@
   "supabase/functions/_shared/__tests__/validate-schema_test.ts",
   "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
+  "supabase/functions/_shared/adherence.ts",
+  "supabase/functions/_shared/adherence_test.ts",
   "supabase/functions/_shared/ai-body-schemas.ts",
   "supabase/functions/_shared/ai-body-schemas_test.ts",
   "supabase/functions/_shared/allowed-hosts.ts",
@@ -824,7 +826,7 @@
    "nome": "compute-adherence",
    "entrada": "supabase/functions/compute-adherence/index.ts",
    "arquivos": 1,
-   "linhas": 96,
+   "linhas": 101,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -842,6 +844,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "adherence.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a171fe6e7cd7e5e1102f3b01e9d81cd66886a1c3",
+  "commit": "97277da86650ae9db0203807e3d902157ecc0b93",
   "branch": "main",
-  "data_commit": "2026-12-08T19:23:44-03:00",
+  "data_commit": "2026-12-08T19:28:39-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "97277da",
+    "data": "2026-12-08",
+    "assunto": "fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)"
+   },
+   {
+    "sha": "abb035f",
+    "data": "2026-12-08",
+    "assunto": "fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)"
+   },
    {
     "sha": "a171fe6",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "f496f59",
     "data": "2026-12-08",
     "assunto": "feat(videoconferencia): encerrar a reuniao grava fim e duracao, e o selo que mentia saiu (#715)"
-   },
-   {
-    "sha": "40faf1c",
-    "data": "2026-12-08",
-    "assunto": "fix(edges): escritas best-effort deixam de sumir caladas (etapa 188) (#720)"
-   },
-   {
-    "sha": "15c07fd",
-    "data": "2026-12-08",
-    "assunto": "fix(supervisor): leituras de chamadas e metricas deixam de engolir erro (achado 201) (#719)"
    }
   ],
-  "arquivos_mudados_7d": 664,
+  "arquivos_mudados_7d": 671,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 183
+    "mudancas": 185
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 82
+    "mudancas": 84
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 71
+    "mudancas": 67
    },
    {
     "pasta": "src/components/ui",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/components/executive",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 183
+    "mudancas": 185
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -238,15 +238,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
     "arquivo": ".env.example",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2101,
-  "arquivos_codigo": 1497,
-  "linhas_codigo": 201562,
+  "arquivos_total": 2105,
+  "arquivos_codigo": 1499,
+  "linhas_codigo": 201877,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -325,8 +325,8 @@
   "componentes": 467,
   "hooks": 211,
   "edge_functions": 101,
-  "tabelas": 177,
-  "migrations": 346,
+  "tabelas": 178,
+  "migrations": 348,
   "cron_jobs": 23,
   "testes": 571,
   "workflows": 7,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 411,
-   "linhas": 49218
+   "linhas": 49237
   },
   "src/contexts": {
    "arquivos": 7,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 401,
-   "linhas": 52761
+   "linhas": 52765
   },
   "src/integrations": {
    "arquivos": 4,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 248,
-   "linhas": 27979
+   "arquivos": 250,
+   "linhas": 28271
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -630,9 +630,7 @@
    "migration_rollbacks",
    "schema_migrations"
   ],
-  "tabelas_usadas_sem_definicao": [
-   "agent_status_history"
-  ],
+  "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [

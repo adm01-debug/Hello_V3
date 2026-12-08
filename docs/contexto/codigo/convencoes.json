@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)",
+   "fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)",
    "fix(testes): sonda do vigia das filas conta notificacoes de todas as filas (#734)",
    "feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)",
-   "infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)",
-   "feat(banco): resgatar funcoes que existiam apenas em producao (#731)",
-   "fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)"
+   "infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)"
   ]
  },
  "pr_template": null,

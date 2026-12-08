@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a171fe6e7cd7e5e1102f3b01e9d81cd66886a1c3",
+  "sha": "97277da86650ae9db0203807e3d902157ecc0b93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 22:36 UTC",
-  "files_total": 2148,
-  "code_files": 1920,
-  "code_lines": 236941
+  "generated_at": "2026-12-08 22:45 UTC",
+  "files_total": 2152,
+  "code_files": 1924,
+  "code_lines": 237479
  },
  "version": "1.3.2",
- "facts_hash": "a67a4908fe5a6180",
+ "facts_hash": "ef767fd67c3b9faa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,8 +185,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 751,
-   ".ts": 705,
-   ".sql": 422,
+   ".ts": 707,
+   ".sql": 424,
    ".mjs": 35,
    ".py": 5,
    ".js": 2
@@ -14865,6 +14865,58 @@
     "comment": "Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp.",
     "origin": "migration"
    },
+   "agent_status_history": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+     },
+     {
+      "name": "agent_id",
+      "type": "UUID REFERENCES public.agents(id) ON DELETE SET NULL",
+      "fk": "agents.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+     },
+     {
+      "name": "agent_name",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+     },
+     {
+      "name": "status",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+     },
+     {
+      "name": "changed_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+     },
+     {
+      "name": "source",
+      "type": "TEXT NOT NULL DEFAULT 'app'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT agent_status_history_status_check CHECK (status IN ('available', 'busy', 'away', 'offline'))"
+    ],
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql",
+    "comment": "Transicoes de agents.status (etapa 296). Fonte de compute-adherence para minutos reais em atendimento; escrita exclusiva do gatilho trg_agents_status_history.",
+    "origin": "migration"
+   },
    "ai_call_triage": {
     "columns": [
      {
@@ -20899,6 +20951,16 @@
     "src": "supabase/migrations/20261207030000_storage_delete_so_admin.sql"
    },
    {
+    "name": "Agentes veem o proprio historico, supervisores todos",
+    "table": "agent_status_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_admin_or_supervisor() OR get_user_agent_name() = agent_name",
+    "check": "",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+   },
+   {
     "name": "Analista grava a propria triagem",
     "table": "ai_call_triage",
     "cmd": "INSERT",
@@ -21991,6 +22053,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql"
+   },
+   {
+    "name": "trg_agents_status_history",
+    "when": "AFTER INSERT OR UPDATE OF STATUS",
+    "table": "agents",
+    "function": "registrar_mudanca_status_agente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql"
    }
   ],
   "functions": {
@@ -23601,7 +23672,7 @@
     "args": "",
     "returns": "TABLE (\n  fila text,\n  pendentes bigint,\n  falhas bigint,\n  mais_antigo_horas numeric,\n  tentativas_max integer,\n  estado text\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
+    "src": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
     "security_definer": true,
     "search_path": true,
     "body": "#variable_conflict use_column DECLARE v_pend bigint; v_falha bigint; v_idade numeric; v_max_att integer; BEGIN SELECT count(*) FILTER (WHERE status IN ('pending', 'processing')), count(*) FILTER (WHERE status = 'failed'), COALESCE(round(EXTRACT(EPOCH FROM (now() - min(created_at) FILTER ( WHERE status IN ('pending', 'processing')))) / 3600.0, 1), 0), COALESCE(max(attempts), 0) INTO v_pend, v_falha, v_idade, v_max_att FROM public.crm_sync_queue; fila := 'crm_sync_queue'; pendentes := v_pend; falhas := v_falha; mais_antigo_horas := v_idade; tentativas_max := v_max_att; estado := CASE WHEN v_falha > 50 THEN 'falhas_demais' WHEN v_pend > 100 THEN 'enchendo' WHEN v_idade > 1 THEN 'travada' ELSE ' …",
@@ -23609,7 +23680,8 @@
     "tables": [
      "crm_sync_queue",
      "notifications",
-     "v_pend"
+     "v_pend",
+     "webhook_inbox"
     ]
    },
    "check_queue_health": {
@@ -24074,6 +24146,20 @@
     "tables": [
      "SET",
      "rh_colaboradores_espelho_estado"
+    ]
+   },
+   "registrar_mudanca_status_agente": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'UPDATE' AND NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; INSERT INTO public.agent_status_history (agent_id, agent_name, status, source) VALUES (NEW.id, NEW.name, NEW.status, 'gatilho'); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "OLD",
+     "agent_status_history"
     ]
    },
    "hold_events_orfaos": {
@@ -27476,6 +27562,22 @@
     "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
    },
    {
+    "name": "idx_agent_status_history_agent_time",
+    "table": "agent_status_history",
+    "columns": "agent_name, changed_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+   },
+   {
+    "name": "idx_agent_status_history_time",
+    "table": "agent_status_history",
+    "columns": "changed_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+   },
+   {
     "name": "ai_call_triage_hash_analista_uidx",
     "table": "ai_call_triage",
     "columns": "transcript_hash, created_by",
@@ -27944,6 +28046,8 @@
    "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
    "supabase/migrations/20261206230000_olc_policy_owner_fallback.sql",
    "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
+   "supabase/migrations/20261207190000_agent_status_history.sql",
+   "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
    "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
    "supabase/migrations/20261208080000_ai_call_triage.sql",
    "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
@@ -28188,6 +28292,7 @@
    "contact_interactions": "enabled",
    "rh_colaboradores_espelho": "enabled",
    "rh_colaboradores_espelho_estado": "enabled",
+   "agent_status_history": "enabled",
    "ai_call_triage": "enabled"
   },
   "grants": [
@@ -30344,6 +30449,30 @@
     "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "agent_status_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "queue_health_rows",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "queue_health_rows",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "ai_call_triage",
@@ -30828,6 +30957,7 @@
    "column:agents.colaborador_origem_id": "public.colaboradores.id no DP V3. Fonte do cargo/departamento; o Hello nao edita.",
    "column:user_profiles.colaborador_origem_id": "public.colaboradores.id no DP V3 (frjbfeamybqsejlvmqbl).",
    "table:rh_colaboradores_espelho_estado": "Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp.",
+   "table:agent_status_history": "Transicoes de agents.status (etapa 296). Fonte de compute-adherence para minutos reais em atendimento; escrita exclusiva do gatilho trg_agents_status_history.",
    "table:ai_call_triage": "Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista.",
    "column:ai_call_triage.transcript_hash": "SHA-256 (hex) da transcricao analisada. Ancora da triagem: AICallAnalysis nao tem call_session_id.",
    "column:ai_call_triage.follow_up_callback_id": "Retorno criado em scheduled_callbacks quando a triagem foi follow_up."
@@ -32992,6 +33122,7 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "agent_shifts",
+     "agent_status_history",
      "audit_logs"
     ],
     "env": [
@@ -36559,7 +36690,7 @@
   {
    "module": "src/components",
    "files": 411,
-   "lines": 49218,
+   "lines": 49237,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36828,7 +36959,7 @@
   {
    "module": "src/hooks",
    "files": 401,
-   "lines": 52761,
+   "lines": 52765,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37566,14 +37697,15 @@
   },
   {
    "module": "supabase/functions",
-   "files": 248,
-   "lines": 27979,
+   "files": 250,
+   "lines": 28271,
    "tables": [
     "account_lockouts",
     "accounts",
     "agent_goals",
     "agent_shifts",
     "agent_skills",
+    "agent_status_history",
     "agent_trunk_assignments",
     "agent_weekly_stats",
     "agents",
@@ -37665,6 +37797,7 @@
     "webhook_secrets"
    ],
    "exports": [
+    "adherence.ts: ADHERENCE_PRESENT_STATUSES, ADHERENCE_AWAY_TOLERANCE_MINUTES, ADHERENCE_OFFLINE_TOLERANCE_MINUTES, AdherenceShift, AdherenceStatusPoint, AdherenceDeviation",
     "ai-body-schemas.ts: PROMPT_TEXT_MAX, UTTERANCE_TEXT_MAX, VOICE_COMMAND_TEXT_MAX, ID_MAX, STORAGE_PATH_MAX, ScoreCallBodySchema",
     "allowed-hosts.ts: SsrfBlockedError, OutboundUrlOptions, classifyHost, isHostAllowed, assertSafeOutboundUrl",
     "auth.ts: AuthContext, RoleContext, requireUser, roleAllowed, requireRole, requireCronToken",
@@ -37703,16 +37836,15 @@
     "index.ts: handler",
     "schema.ts: AnalyzeCallSchema, AnalyzeCall",
     "index.ts: TalkRatioStatus, talkRatioStatus",
-    "index.ts: handler",
-    "schema.ts: ChatWidgetSessionSchema, ChatWidgetSession"
+    "index.ts: handler"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
     "optimistic-lock.test.ts: Guarda de contrato do trigger enforce_optimistic_lock. O trigger vive em SQL e e aplicado pelo banco, nao por codigo TypeScript, entao nao ha como exercita-lo sem uma conexao Postgres real. A versao anterior deste arquivo simulava o teste (runSql devolvia `{ sql }` e a assercao era `typeof result == …",
+    "adherence.ts: Etapa 296 - Aderencia a escala calculada de historico real. `compute-adherence` lia `agent_status_history` (tabela inexistente), `statusHistory` vinha nulo e o codigo caia em \"assume aderencia total\": 100% para todo agente, todo dia. A tabela passou a existir com gatilho em `agents.status` (migratio …",
     "allowed-hosts.ts: Guarda contra SSRF para chamadas de saída feitas por Edge Functions. Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração deve sair sem passar por `assertSafeOutboundUrl`. Bloqueios sempre ativos: esquemas não HTTP(S), loopback, link-local (inclui 169.254.169.254 - metadata d …",
     "auth.ts: Autenticacao compartilhada das edge functions. Antes desta etapa cada funcao que verificava o chamador reimplementava a checagem — e seis nao verificavam nada (achados A-013 a A-017). Aqui ficam os tres casos que as funcoes realmente precisam: usuario logado, usuario logado com papel especifico e ch …",
-    "business-hours.ts: Cálculo de prazo em minutos úteis, respeitando o horário comercial da operação (tabela `calling_hours_config` + `holidays`). Fuso: o runtime roda em UTC, então nada aqui usa `getHours()` — todo cálculo de parede passa por `Intl.DateTimeFormat` com o `timeZone` da configuração (A-033).",
-    "call-patterns.ts: Etapa 248 — agregação do histórico de chamadas por contato. Antes, `compute-best-time` buscava até 500 linhas por contato (200 contatos → até 200 consultas) e agrupava no TypeScript. Hoje a contagem por hora/dia vem pronta da RPC `call_patterns_by_contact`, e este módulo só monta o registro. As funç …"
+    "business-hours.ts: Cálculo de prazo em minutos úteis, respeitando o horário comercial da operação (tabela `calling_hours_config` + `holidays`). Fuso: o runtime roda em UTC, então nada aqui usa `getHours()` — todo cálculo de parede passa por `Intl.DateTimeFormat` com o `timeZone` da configuração (A-033)."
    ],
    "deps": [
     "https:",
@@ -37723,6 +37855,8 @@
    "file_list": [
     "supabase/functions/__tests__/geo-decision.test.ts",
     "supabase/functions/__tests__/optimistic-lock.test.ts",
+    "supabase/functions/_shared/adherence.ts",
+    "supabase/functions/_shared/adherence_test.ts",
     "supabase/functions/_shared/ai-body-schemas.ts",
     "supabase/functions/_shared/ai-body-schemas_test.ts",
     "supabase/functions/_shared/allowed-hosts.ts",
@@ -37798,15 +37932,13 @@
     "supabase/functions/analyze-call/__tests__/schema.property.test.ts",
     "supabase/functions/analyze-call/__tests__/schema_test.ts",
     "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
-    "supabase/functions/analyze-contact-profile/index.ts",
-    "supabase/functions/analyze-live-utterance/index.ts",
-    "supabase/functions/analyze-sentiment/index.ts"
+    "supabase/functions/analyze-contact-profile/index.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 346,
-   "lines": 25686,
+   "files": 348,
+   "lines": 25871,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37898,7 +38030,7 @@
   {
    "module": "supabase/tests",
    "files": 74,
-   "lines": 9482,
+   "lines": 9520,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38135,6 +38267,11 @@
     ],
     "upsert": [
      "src/hooks/useSkills.ts"
+    ]
+   },
+   "agent_status_history": {
+    "select": [
+     "supabase/functions/compute-adherence/index.ts"
     ]
    },
    "agent_trunk_assignments": {
@@ -40104,15 +40241,24 @@
    ],
    "agent_shifts": [
     "agent_id",
+    "agent_name",
+    "break_minutes",
+    "end_time",
     "ends_at",
     "id",
     "shift_date",
+    "start_time",
     "starts_at"
    ],
    "agent_skills": [
     "agent_name",
     "proficiency",
     "skill_id"
+   ],
+   "agent_status_history": [
+    "agent_name",
+    "changed_at",
+    "status"
    ],
    "agent_trunk_assignments": [
     "agent_id",
@@ -47209,6 +47355,10 @@
    {
     "file": "src/pages/admin/SecurityAuditDashboard.tsx",
     "text": "').order('created_at', { ascending: false }).limit(200),"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "text": "* Historico deve vir ordenado por `changed_at` e pode incluir o ultimo ponto"
    },
    {
     "file": "supabase/functions/_shared/allowed-hosts.ts",
@@ -54622,6 +54772,41 @@
     "rule": "default now()"
    },
    {
+    "table": "agent_status_history",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "agent_status_history",
+    "column": "agent_id",
+    "rule": "FK → agents.id ON DELETE SET NULL"
+   },
+   {
+    "table": "agent_status_history",
+    "column": "agent_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "agent_status_history",
+    "column": "status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "agent_status_history",
+    "column": "changed_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "agent_status_history",
+    "column": "source",
+    "rule": "default 'app'"
+   },
+   {
+    "table": "agent_status_history",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT agent_status_history_status_check CHECK (status IN ('available', 'busy', 'away', 'offline'))"
+   },
+   {
     "table": "ai_call_triage",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -55417,6 +55602,16 @@
     "file": "src/pages/roles/RoleAuditTrail.tsx",
     "name": "PAGE_SIZE",
     "value": "25"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "name": "ADHERENCE_AWAY_TOLERANCE_MINUTES",
+    "value": "15"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "name": "ADHERENCE_OFFLINE_TOLERANCE_MINUTES",
+    "value": "5"
    },
    {
     "file": "supabase/functions/_shared/ai-body-schemas.ts",
@@ -57130,6 +57325,12 @@
     "field": "status",
     "value": "active",
     "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useAdherence.ts",
+    "field": "type",
+    "value": "away_too_long",
+    "kind": "escreve"
    },
    {
     "file": "src/hooks/useAgentRanking.ts",
@@ -59712,6 +59913,54 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "field": "type",
+    "value": "away_too_long",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "field": "type",
+    "value": "away_too_long",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "field": "type",
+    "value": "offline_during_shift",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "field": "status",
+    "value": "away",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "field": "status",
+    "value": "offline",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence_test.ts",
+    "field": "type",
+    "value": "away_too_long",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence_test.ts",
+    "field": "type",
+    "value": "offline_during_shift",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/adherence_test.ts",
+    "field": "type",
+    "value": "away_too_long",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/auth.ts",
     "field": "role",
     "value": "string",
@@ -60147,30 +60396,6 @@
     "file": "supabase/functions/cleanup-recordings/index.ts",
     "field": "role",
     "value": "admin",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/compute-adherence/index.ts",
-    "field": "type",
-    "value": "away_too_long",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/compute-adherence/index.ts",
-    "field": "status",
-    "value": "available",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/compute-adherence/index.ts",
-    "field": "status",
-    "value": "busy",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/compute-adherence/index.ts",
-    "field": "status",
-    "value": "away",
     "kind": "compara"
    },
    {
@@ -61424,6 +61649,12 @@
     "body": "let ok = 0; let total = 0; for (const s of samples) { ok += s.ok; total += s.total; } if (!total) return null; return Math.round((ok / total) * 10000) / 100;"
    },
    {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "name": "computeShiftAdherence",
+    "params": "shift: AdherenceShift, history: AdherenceStatusPoint[], now: Date,",
+    "body": "const { from, to, inProgress } = shiftWindow(shift, now); const totalShiftMinutes = minutesBetween(new Date(shift.start_time).getTime(), new Date(shift.end_time).getTime()); const windowMinutes = minutesBetween(from, to); const breakMinutes = Math.max(0, shift.break_minutes ?? 0); const breakShare = totalShiftMinutes > 0 ? breakMinutes * (windowMinutes / totalShiftMinutes) : 0; const scheduledMinutes = Math.max(0, Math.round(windowMinutes - breakShare)); const points = [...history] .filter((p) = …"
+   },
+   {
     "file": "supabase/functions/_shared/resilience.ts",
     "name": "computeBackoff",
     "params": "attempt: number, baseDelayMs: number, maxDelayMs: number, jitter: boolean, rng: (",
@@ -62324,8 +62555,20 @@
     "line": "SLA contratual: 99,9% mensal. Métricas alimentadas diretamente pelos health checks internos —"
    },
    {
+    "file": "supabase/functions/_shared/adherence.ts",
+    "line": "// 100% para todo agente, todo dia. A tabela passou a existir com gatilho em"
+   },
+   {
     "file": "supabase/functions/_shared/scorecard_test.ts",
     "line": "// a mesma chamada dava 53,33%. Agora as duas usam so os pontuados."
+   },
+   {
+    "file": "supabase/functions/compute-adherence/index.ts",
+    "line": "// e a funcao devolvia 100% para todos)."
+   },
+   {
+    "file": "supabase/functions/compute-adherence/index.ts",
+    "line": "// nulo; inventar 100% (o comportamento antigo) escondia a falta de dado."
    },
    {
     "file": "supabase/functions/compute-deal-health/index.ts",
@@ -84585,6 +84828,16 @@
     "src": "supabase/migrations/20261207030000_storage_delete_so_admin.sql"
    },
    {
+    "name": "Agentes veem o proprio historico, supervisores todos",
+    "table": "agent_status_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_admin_or_supervisor() OR get_user_agent_name() = agent_name",
+    "check": "",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+   },
+   {
     "name": "Analista grava a propria triagem",
     "table": "ai_call_triage",
     "cmd": "INSERT",
@@ -85677,6 +85930,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql"
+   },
+   {
+    "name": "trg_agents_status_history",
+    "when": "AFTER INSERT OR UPDATE OF STATUS",
+    "table": "agents",
+    "function": "registrar_mudanca_status_agente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql"
    }
   ],
   "db_functions": {
@@ -87287,7 +87549,7 @@
     "args": "",
     "returns": "TABLE (\n  fila text,\n  pendentes bigint,\n  falhas bigint,\n  mais_antigo_horas numeric,\n  tentativas_max integer,\n  estado text\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
+    "src": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
     "security_definer": true,
     "search_path": true,
     "body": "#variable_conflict use_column DECLARE v_pend bigint; v_falha bigint; v_idade numeric; v_max_att integer; BEGIN SELECT count(*) FILTER (WHERE status IN ('pending', 'processing')), count(*) FILTER (WHERE status = 'failed'), COALESCE(round(EXTRACT(EPOCH FROM (now() - min(created_at) FILTER ( WHERE status IN ('pending', 'processing')))) / 3600.0, 1), 0), COALESCE(max(attempts), 0) INTO v_pend, v_falha, v_idade, v_max_att FROM public.crm_sync_queue; fila := 'crm_sync_queue'; pendentes := v_pend; falhas := v_falha; mais_antigo_horas := v_idade; tentativas_max := v_max_att; estado := CASE WHEN v_falha > 50 THEN 'falhas_demais' WHEN v_pend > 100 THEN 'enchendo' WHEN v_idade > 1 THEN 'travada' ELSE ' …",
@@ -87295,7 +87557,8 @@
     "tables": [
      "crm_sync_queue",
      "notifications",
-     "v_pend"
+     "v_pend",
+     "webhook_inbox"
     ]
    },
    "check_queue_health": {
@@ -87760,6 +88023,20 @@
     "tables": [
      "SET",
      "rh_colaboradores_espelho_estado"
+    ]
+   },
+   "registrar_mudanca_status_agente": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'UPDATE' AND NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; INSERT INTO public.agent_status_history (agent_id, agent_name, status, source) VALUES (NEW.id, NEW.name, NEW.status, 'gatilho'); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "OLD",
+     "agent_status_history"
     ]
    },
    "hold_events_orfaos": {
@@ -89181,6 +89458,19 @@
      "type": "TEXT NOT NULL"
     },
     {
+     "table": "agent_status_history",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "available",
+      "away",
+      "busy",
+      "offline"
+     ],
+     "default": "",
+     "type": "TEXT NOT NULL"
+    },
+    {
      "table": "_s",
      "column": "status",
      "enum": "",
@@ -89216,7 +89506,6 @@
       "compara:src/components/calls/softphone/HeaderDropdowns.tsx",
       "compara:src/components/dashboard/AgentsList.tsx",
       "compara:src/hooks/useExtensionsAdmin.ts",
-      "compara:supabase/functions/compute-adherence/index.ts",
       "escreve:src/data/mockData.ts",
       "filtra:supabase/functions/chat-widget-session/index.ts",
       "filtra:supabase/functions/email-inbound/index.ts",
@@ -89228,14 +89517,13 @@
       "compara:src/components/calls/softphone/HeaderDropdowns.tsx",
       "compara:src/components/dashboard/AgentsList.tsx",
       "compara:src/hooks/useExtensionsAdmin.ts",
-      "compara:supabase/functions/compute-adherence/index.ts",
       "escreve:src/data/mockData.ts"
      ],
      "away": [
       "compara:src/components/admin/extensions/ExtensionStatusBadge.tsx",
       "compara:src/components/calls/UnifiedSoftphone.tsx",
       "compara:src/components/calls/softphone/HeaderDropdowns.tsx",
-      "compara:supabase/functions/compute-adherence/index.ts",
+      "compara:supabase/functions/_shared/adherence.ts",
       "escreve:src/data/mockData.ts"
      ],
      "offline": [
@@ -89244,6 +89532,7 @@
       "compara:src/components/network/NetworkStatusIndicator.tsx",
       "compara:src/hooks/useExtensionsOverview.ts",
       "compara:src/pages/NetworkDiagnostics.tsx",
+      "compara:supabase/functions/_shared/adherence.ts",
       "compara:supabase/functions/voip-trunks-healthcheck/index.ts",
       "escreve:src/hooks/useAgentStatus.ts",
       "escreve:src/hooks/useExtensionsAdmin.ts",
@@ -89869,6 +90158,11 @@
       "compara:src/hooks/use-toast.ts",
       "escreve:src/hooks/use-toast.ts"
      ],
+     "away_too_long": [
+      "escreve:src/hooks/useAdherence.ts",
+      "escreve:supabase/functions/_shared/adherence.ts",
+      "escreve:supabase/functions/_shared/adherence_test.ts"
+     ],
      "success": [
       "escreve:src/hooks/useAgentRanking.ts"
      ],
@@ -89971,6 +90265,10 @@
      "email": [
       "compara:src/pages/VerifyEmail.tsx"
      ],
+     "offline_during_shift": [
+      "escreve:supabase/functions/_shared/adherence.ts",
+      "escreve:supabase/functions/_shared/adherence_test.ts"
+     ],
      "hour": [
       "compara:supabase/functions/_shared/call-patterns.ts"
      ],
@@ -90016,9 +90314,6 @@
      ],
      "avg_handle_time": [
       "compara:supabase/functions/check-goals/index.ts"
-     ],
-     "away_too_long": [
-      "escreve:supabase/functions/compute-adherence/index.ts"
      ],
      "positive": [
       "escreve:supabase/functions/detect-key-moments/index.ts"
@@ -90493,6 +90788,15 @@
     "DELETE": [
      "authenticated: is_admin_or_supervisor()"
     ]
+   },
+   "agent_status_history": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: is_admin_or_supervisor() OR get_user_agent_name() = agent_name"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "agent_trunk_assignments": {
     "rls": "enabled",
@@ -93341,6 +93645,7 @@
    "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
    "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
    "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+   "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
    "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
    "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
@@ -93456,6 +93761,7 @@
    "record_successful_login",
    "record_trunk_usage",
    "registrar_indices_sem_uso",
+   "registrar_mudanca_status_agente",
    "reset_public_index_stats",
    "retencao_apagar_lote",
    "retencao_limpar_cron_detalhes",
@@ -95658,6 +95964,30 @@
     "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "agent_status_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207190000_agent_status_history.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "queue_health_rows",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "queue_health_rows",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "ai_call_triage",
@@ -96528,6 +96858,7 @@
    "retencao_execucoes": [],
    "rh_colaboradores_espelho": [],
    "rh_colaboradores_espelho_estado": [],
+   "agent_status_history": [],
    "ai_call_triage": [
     "created_at",
     "created_by",
@@ -97574,9 +97905,10 @@
    "`cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`agent_status_history.status` tem valores ['available', 'away', 'busy', 'offline'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "176/186 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "176/187 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -103998,7 +104330,7 @@
   },
   "src/components/scheduling/AdherencePanel.tsx": {
    "path": "src/components/scheduling/AdherencePanel.tsx",
-   "lines": 50,
+   "lines": 69,
    "exports": [
     "function AdherencePanel"
    ]
@@ -105615,13 +105947,20 @@
   },
   "src/hooks/useAdherence.ts": {
    "path": "src/hooks/useAdherence.ts",
-   "lines": 26,
+   "lines": 30,
    "exports": [
     "interface AdherenceData",
     "function useAdherence"
    ],
    "invokes": [
     "compute-adherence"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "away_too_long",
+     "kind": "escreve"
+    }
    ],
    "hooks": [
     "useAdherence"
@@ -125678,6 +126017,94 @@
     "optimistic-lock: trigger aplicado em deals e contacts"
    ]
   },
+  "supabase/functions/_shared/adherence.ts": {
+   "path": "supabase/functions/_shared/adherence.ts",
+   "lines": 141,
+   "exports": [
+    "const ADHERENCE_PRESENT_STATUSES",
+    "const ADHERENCE_AWAY_TOLERANCE_MINUTES",
+    "const ADHERENCE_OFFLINE_TOLERANCE_MINUTES",
+    "interface AdherenceShift",
+    "interface AdherenceStatusPoint",
+    "interface AdherenceDeviation",
+    "interface ShiftAdherence",
+    "function shiftWindow",
+    "function computeShiftAdherence",
+    "function mergeShiftAdherences"
+   ],
+   "params": [
+    {
+     "name": "ADHERENCE_AWAY_TOLERANCE_MINUTES",
+     "value": "15"
+    },
+    {
+     "name": "ADHERENCE_OFFLINE_TOLERANCE_MINUTES",
+     "value": "5"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "away_too_long",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "away_too_long",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "offline_during_shift",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "away",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "offline",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Historico deve vir ordenado por `changed_at` e pode incluir o ultimo ponto"
+   ],
+   "doc": "Etapa 296 - Aderencia a escala calculada de historico real. `compute-adherence` lia `agent_status_history` (tabela inexistente), `statusHistory` vinha nulo e o codigo caia em \"assume aderencia total\": 100% para todo agente, todo dia. A tabela passou a existir com gatilho em `agents.status` (migratio …",
+   "calc_fns": [
+    {
+     "name": "computeShiftAdherence",
+     "params": "shift: AdherenceShift, history: AdherenceStatusPoint[], now: Date,",
+     "body": "const { from, to, inProgress } = shiftWindow(shift, now); const totalShiftMinutes = minutesBetween(new Date(shift.start_time).getTime(), new Date(shift.end_time).getTime()); const windowMinutes = minutesBetween(from, to); const breakMinutes = Math.max(0, shift.break_minutes ?? 0); const breakShare = totalShiftMinutes > 0 ? breakMinutes * (windowMinutes / totalShiftMinutes) : 0; const scheduledMinutes = Math.max(0, Math.round(windowMinutes - breakShare)); const points = [...history] .filter((p) = …"
+    }
+   ],
+   "percents": [
+    "// 100% para todo agente, todo dia. A tabela passou a existir com gatilho em"
+   ]
+  },
+  "supabase/functions/_shared/adherence_test.ts": {
+   "path": "supabase/functions/_shared/adherence_test.ts",
+   "lines": 146,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "away_too_long",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "offline_during_shift",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "away_too_long",
+     "kind": "escreve"
+    }
+   ]
+  },
   "supabase/functions/_shared/ai-body-schemas.ts": {
    "path": "supabase/functions/_shared/ai-body-schemas.ts",
    "lines": 90,
@@ -128801,43 +129228,38 @@
   },
   "supabase/functions/compute-adherence/index.ts": {
    "path": "supabase/functions/compute-adherence/index.ts",
-   "lines": 96,
+   "lines": 101,
    "tables": [
     {
      "table": "agent_shifts",
+     "op": "select"
+    },
+    {
+     "table": "agent_status_history",
      "op": "select"
     }
    ],
    "table_cols": {
     "agent_shifts": [
-     "shift_date"
+     "agent_name",
+     "break_minutes",
+     "end_time",
+     "shift_date",
+     "start_time"
+    ],
+    "agent_status_history": [
+     "agent_name",
+     "changed_at",
+     "status"
     ]
    },
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "away_too_long",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "available",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "busy",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "away",
-     "kind": "compara"
-    }
+   "percents": [
+    "// e a funcao devolvia 100% para todos).",
+    "// nulo; inventar 100% (o comportamento antigo) escondia a falta de dado."
    ]
   },
   "supabase/functions/compute-best-time/index.ts": {
@@ -135560,6 +135982,15 @@
    "path": "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
    "lines": 21
   },
+  "supabase/migrations/20261207190000_agent_status_history.sql": {
+   "path": "supabase/migrations/20261207190000_agent_status_history.sql",
+   "lines": 81
+  },
+  "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql": {
+   "path": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
+   "lines": 104,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql": {
    "path": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
    "lines": 63,
@@ -135759,11 +136190,12 @@
   },
   "supabase/tests/etapa_232_vigia_filas_rls_test.sql": {
    "path": "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
-   "lines": 125,
+   "lines": 163,
    "is_test": true,
    "temporal": [
     "UPDATE public.crm_sync_queue SET created_at = now() - interval '5 minutes'",
-    "VALUES ('sonda_232', '{}'::jsonb, 'pending', now() - interval '3 hours')"
+    "VALUES ('sonda_232', '{}'::jsonb, 'pending', now() - interval '3 hours')",
+    "now() - interval '3 hours');"
    ]
   },
   "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql": {
@@ -136319,10 +136751,38 @@
   }
  },
  "git": {
-  "sha": "a171fe6e7cd7e5e1102f3b01e9d81cd66886a1c3",
+  "sha": "97277da86650ae9db0203807e3d902157ecc0b93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "97277da",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
+     "supabase/tests/etapa_232_vigia_filas_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "abb035f",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/scheduling/AdherencePanel.tsx",
+     "src/hooks/useAdherence.ts",
+     "supabase/functions/_shared/adherence.ts",
+     "supabase/functions/_shared/adherence_test.ts",
+     "supabase/functions/compute-adherence/index.ts",
+     "supabase/migrations/20261207190000_agent_status_history.sql",
+     "supabase/migrations/manifest.json"
+    ]
+   },
    {
     "sha": "a171fe6",
     "date": "2026-12-08",
@@ -136720,29 +137180,6 @@
      "supabase/functions/enforce-sla/__tests__/index.test.ts",
      "supabase/functions/enforce-sla/index.ts"
     ]
-   },
-   {
-    "sha": "7de45c3",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "ff022fe",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
-     "supabase/functions/auto-scorecard/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -136752,11 +137189,19 @@
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    13
+    12
    ],
    [
     "docs/edge-functions/README.md",
     6
+   ],
+   [
+    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/migrations/manifest.json",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -136799,31 +137244,23 @@
     2
    ],
    [
-    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
+    "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
     1
    ],
    [
-    "src/components/ai/AICallAnalysis.tsx",
+    "src/components/scheduling/AdherencePanel.tsx",
     1
    ],
    [
-    "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+    "src/hooks/useAdherence.ts",
     1
    ],
    [
-    "src/hooks/useCallTriage.ts",
+    "supabase/functions/_shared/adherence.ts",
     1
    ],
    [
-    "supabase/migrations/20261208080000_ai_call_triage.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+    "supabase/functions/_shared/adherence_test.ts",
     1
    ]
   ]

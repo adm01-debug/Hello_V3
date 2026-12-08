@@ -4987,6 +4987,9 @@
    "src/pages/marketing/Pricing.tsx",
    "src/pages/marketing/VsThreeCPlus.tsx"
   ],
+  "supabase/functions/_shared/adherence_test.ts": [
+   "supabase/functions/_shared/adherence.ts"
+  ],
   "supabase/functions/_shared/ai-body-schemas_test.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts"
   ],
@@ -5207,6 +5210,7 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/compute-adherence/index.ts": [
+   "supabase/functions/_shared/adherence.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
    "supabase/functions/_shared/validator.ts"

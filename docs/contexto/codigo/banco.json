@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 346,
+ "migrations": 348,
  "seeds": [],
  "avisos": [
   "43 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -156,6 +156,7 @@
   "record_successful_login",
   "record_trunk_usage",
   "registrar_indices_sem_uso",
+  "registrar_mudanca_status_agente",
   "reorder_dialer_favorites",
   "reset_public_index_stats",
   "retencao_apagar_lote",
@@ -261,6 +262,13 @@
    "evento": "insert or update or delete",
    "tabela": "agents",
    "funcao": "process_audit_log"
+  },
+  {
+   "nome": "trg_agents_status_history",
+   "quando": "after",
+   "evento": "insert or update of status",
+   "tabela": "agents",
+   "funcao": "registrar_mudanca_status_agente"
   },
   {
    "nome": "update_agents_updated_at",
@@ -2231,6 +2239,84 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "agent_status_history": {
+   "colunas": {
+    "agent_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "agents"
+    },
+    "agent_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "changed_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "source": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'app'",
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Agentes veem o proprio historico, supervisores todos",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_agent_status_history_agent_time",
+     "colunas": "agent_name, changed_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_agent_status_history_time",
+     "colunas": "changed_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "agent_id->agents"
+   ],
+   "criada_em": "20261207190000_agent_status_history.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "compute-adherence"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "agent_trunk_assignments": {
    "colunas": {
     "agent_id": {
@@ -2587,6 +2673,7 @@
    "triggers": [
     "agents_optimistic_lock",
     "audit_agents_trigger",
+    "trg_agents_status_history",
     "update_agents_updated_at"
    ],
    "sem_rls": false,
@@ -22470,9 +22557,7 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [
-  "agent_status_history"
- ],
+ "tabelas_usadas_no_codigo_sem_definicao": [],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "add_to_dnc",

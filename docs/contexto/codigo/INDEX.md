@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a171fe6e7cd7e5e1102f3b01e9d81cd66886a1c3` (2026-12-08T19:23:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `97277da86650ae9db0203807e3d902157ecc0b93` (2026-12-08T19:28:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1456), SQL (422), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1458), SQL (424), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2101 |
-| arquivos_codigo | 1497 |
-| linhas_codigo | 201562 |
+| arquivos_total | 2105 |
+| arquivos_codigo | 1499 |
+| linhas_codigo | 201877 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -45,8 +45,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 467 |
 | hooks | 211 |
 | edge_functions | 101 |
-| tabelas | 177 |
-| migrations | 346 |
+| tabelas | 178 |
+| migrations | 348 |
 | cron_jobs | 23 |
 | testes | 571 |
 | workflows | 7 |
@@ -378,7 +378,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_orfas: 12 — ex.: check-alerts, check-calling-hours, check-dnc
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 2 — ex.: migration_rollbacks, schema_migrations
-- tabelas_usadas_sem_definicao: 1 — ex.: agent_status_history
+- tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 0
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 13 — ex.: src/components/SearchInput.tsx, src/components/ui/animations.tsx, src/components/ui/breadcrumb.tsx
@@ -389,14 +389,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11731 nós · 30477 arestas · 1091 comunidades · grafo do commit `a171fe6e`
-- comunidades maiores: client.ts (267), cn (242), vitest (229), card.tsx (217), buildCorsHeaders (163), lucide-react (152), react (148), badge.tsx (136), protectedRoutes.tsx (127), usePageTitle (110), safeFormatDistanceToNow (105), A-283 — Extração de campos CRM sem gatilho manual (99)
+- 11758 nós · 30521 arestas · 1029 comunidades · grafo do commit `97277da8`
+- comunidades maiores: card.tsx (303), cn (250), vitest (213), usePageTitle (204), react (200), @tanstack/react-query (161), traceHeaders (157), logger.ts (137), PredictiveDialerPanel.tsx (135), sonner (124), client.ts (122), react-router-dom (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (183)
-- docs/edge-functions/README.md (29)
+- docs/qa/05-PROGRESSO.md (185)
+- docs/edge-functions/README.md (30)
 - docs/audits/auditoria-pendencias-2026-12-05.md (19)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (15)
@@ -405,9 +405,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (12)
 - docs/qa/03-ACHADOS.md (12)
 - deno.lock (8)
-- src/components/calls/UnifiedSoftphone.tsx (8)
 - supabase/config.toml (8)
 - .env.example (7)
+- src/components/calls/UnifiedSoftphone.tsx (7)
 - src/hooks/useSipCall.ts (7)
 - supabase/functions/analyze-live-utterance/index.ts (7)
 
@@ -452,6 +452,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `97277da` fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)
+- 2026-12-08 `abb035f` fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)
 - 2026-12-08 `a171fe6` fix(testes): sonda do vigia das filas conta notificacoes de todas as filas (#734)
 - 2026-12-08 `6732b80` feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)
 - 2026-12-08 `3f2b8e9` infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)
@@ -465,8 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `2244a32` fix(voip): cartão de anomalias mostra o que já foi remediado (item 176) (#728)
 - 2026-12-08 `fe9b197` fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)
 - 2026-12-08 `451b959` fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)
-- 2026-12-08 `9626d0d` fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)
-- 2026-12-08 `432b5a3` fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
