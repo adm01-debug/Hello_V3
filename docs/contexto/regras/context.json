@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f496f590e271f5d9e287de68f8f83f3ee6ba072c",
+  "sha": "8d3e52807020a796b7d1f2d6c34c6c4a0ff805af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 12:33 UTC",
+  "generated_at": "2026-12-08 13:10 UTC",
   "files_total": 2129,
   "code_files": 1902,
-  "code_lines": 234220
+  "code_lines": 234226
  },
  "version": "1.3.2",
- "facts_hash": "ea718396a0132a0b",
+ "facts_hash": "dcf489a42e58b510",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35890,7 +35890,7 @@
   {
    "module": "src/components",
    "files": 409,
-   "lines": 48978,
+   "lines": 48984,
    "tables": [
     "accounts",
     "agent_goals",
@@ -42625,6 +42625,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/ringgroups/RingGroupCard.tsx",
+    "field": "components-ringgroups-ringgroupcard-165",
+    "rules": "type=number, min=0, max=300, disabled=!canManage"
+   },
+   {
     "file": "src/components/ringgroups/RingGroupFormDialog.tsx",
     "field": "ring-group-name",
     "rules": "max"
@@ -42695,6 +42700,16 @@
     "rules": "type=date"
    },
    {
+    "file": "src/pages/CallLibrary.tsx",
+    "field": "pages-calllibrary-89",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/CallLibrary.tsx",
+    "field": "pages-calllibrary-96",
+    "rules": "type=number, min=0, min"
+   },
+   {
     "file": "src/pages/ForgotPassword.tsx",
     "field": "email",
     "rules": "type=email"
@@ -42708,6 +42723,16 @@
     "file": "src/pages/Register.tsx",
     "field": "email",
     "rules": "type=email"
+   },
+   {
+    "file": "src/pages/SLAPolicies.tsx",
+    "field": "pages-slapolicies-203",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/SLAPolicies.tsx",
+    "field": "pages-slapolicies-211",
+    "rules": "type=number"
    },
    {
     "file": "src/pages/roles/AddRoleDialog.tsx",
@@ -97906,7 +97931,7 @@
   },
   "src/components/admin/webhook-health/HealthHeatmap.tsx": {
    "path": "src/components/admin/webhook-health/HealthHeatmap.tsx",
-   "lines": 88,
+   "lines": 90,
    "exports": [
     "function HealthHeatmap"
    ]
@@ -101135,7 +101160,7 @@
   },
   "src/components/hold-alerts/HoldAlertsFilters.tsx": {
    "path": "src/components/hold-alerts/HoldAlertsFilters.tsx",
-   "lines": 122,
+   "lines": 123,
    "exports": [
     "interface HoldAlertsFiltersValue",
     "function HoldAlertsFilters"
@@ -102438,6 +102463,12 @@
    "exports": [
     "interface RingGroupCardProps",
     "function RingGroupCard"
+   ],
+   "html_constraints": [
+    {
+     "field": "components-ringgroups-ringgroupcard-165",
+     "rules": "type=number, min=0, max=300, disabled=!canManage"
+    }
    ]
   },
   "src/components/ringgroups/RingGroupFormDialog.tsx": {
@@ -102725,7 +102756,7 @@
   },
   "src/components/settings/ProfileSettings.tsx": {
    "path": "src/components/settings/ProfileSettings.tsx",
-   "lines": 128,
+   "lines": 129,
    "html_constraints": [
     {
      "field": "email",
@@ -102836,7 +102867,7 @@
   },
   "src/components/supervisor/panel/ActiveCallsList.tsx": {
    "path": "src/components/supervisor/panel/ActiveCallsList.tsx",
-   "lines": 71,
+   "lines": 72,
    "exports": [
     "function ActiveCallsList"
    ]
@@ -102897,7 +102928,7 @@
   },
   "src/components/translation/LiveTranslationPanel.tsx": {
    "path": "src/components/translation/LiveTranslationPanel.tsx",
-   "lines": 126,
+   "lines": 127,
    "exports": [
     "function LiveTranslationPanel"
    ],
@@ -120908,6 +120939,16 @@
    "exports": [
     "function CallLibrary"
    ],
+   "html_constraints": [
+    {
+     "field": "pages-calllibrary-89",
+     "rules": "type=date"
+    },
+    {
+     "field": "pages-calllibrary-96",
+     "rules": "type=number, min=0, min"
+    }
+   ],
    "params": [
     {
      "name": "PAGE_SIZE",
@@ -121950,6 +121991,16 @@
    "lines": 240,
    "exports": [
     "function SLAPolicies"
+   ],
+   "html_constraints": [
+    {
+     "field": "pages-slapolicies-203",
+     "rules": "type=number"
+    },
+    {
+     "field": "pages-slapolicies-211",
+     "rules": "type=number"
+    }
    ]
   },
   "src/pages/Scheduling.tsx": {
@@ -134446,10 +134497,38 @@
   }
  },
  "git": {
-  "sha": "f496f590e271f5d9e287de68f8f83f3ee6ba072c",
+  "sha": "8d3e52807020a796b7d1f2d6c34c6c4a0ff805af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8d3e528",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): rotulo de formulario aponta para o campo e jsx-a11y vira erro (achado 264) (#722)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "eslint.config.js",
+     "src/components/admin/webhook-health/HealthHeatmap.tsx",
+     "src/components/contacts/ContactFilters.tsx",
+     "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx",
+     "src/components/hold-alerts/HoldAlertsFilters.tsx",
+     "src/components/queues/QueueAudioLibrary.tsx",
+     "src/components/ringgroups/RingGroupCard.tsx",
+     "src/components/settings/ProfileSettings.tsx",
+     "src/components/supervisor/panel/ActiveCallsList.tsx",
+     "src/components/translation/LiveTranslationPanel.tsx",
+     "src/pages/Alerts.tsx",
+     "src/pages/CallHistory.tsx",
+     "src/pages/CallLibrary.tsx",
+     "src/pages/PasswordResetApproval.tsx",
+     "src/pages/RoutingRules.tsx",
+     "src/pages/SLAPolicies.tsx",
+     "src/pages/admin/DataExport.tsx",
+     "src/pages/marketing/VsThreeCPlus.tsx"
+    ]
+   },
    {
     "sha": "f496f59",
     "date": "2026-12-08",
@@ -134862,18 +134941,6 @@
      "src/pages/Onboarding.tsx",
      "src/pages/__tests__/Onboarding.persistencia.test.tsx"
     ]
-   },
-   {
-    "sha": "cef7975",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useSkills.ts",
-     "src/pages/Skills.tsx",
-     "src/pages/__tests__/Skills.matriz.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134887,7 +134954,11 @@
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    8
+    9
+   ],
+   [
+    "src/pages/RoutingRules.tsx",
+    3
    ],
    [
     "src/hooks/useSipCall.ts",
@@ -134896,6 +134967,10 @@
    [
     "supabase/functions/voip-recommendations/index.ts",
     3
+   ],
+   [
+    "src/components/queues/QueueAudioLibrary.tsx",
+    2
    ],
    [
     "supabase/functions/analyze-live-utterance/index.ts",
@@ -134934,10 +135009,6 @@
     2
    ],
    [
-    "src/pages/RoutingRules.tsx",
-    2
-   ],
-   [
     "supabase/functions/_shared/routing-rules.ts",
     2
    ],
@@ -134951,10 +135022,6 @@
    ],
    [
     "supabase/functions/email-inbound/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/whatsapp-inbound/index.ts",
     2
    ]
   ]

@@ -381,7 +381,7 @@
     "HealthHeatmap"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 90,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -2640,7 +2640,7 @@
     "HoldAlertsFiltersValue"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 123,
    "dominio": "components/hold-alerts",
    "hooks_locais": [],
    "tabelas": [],
@@ -3926,7 +3926,7 @@
     "ProfileSettings"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 129,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAvatar",
@@ -4032,7 +4032,7 @@
     "ActiveCallsList"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 72,
    "dominio": "components/supervisor",
    "hooks_locais": [],
    "tabelas": [],
@@ -4162,7 +4162,7 @@
     "LiveTranslationPanel"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 127,
    "dominio": "components/translation",
    "hooks_locais": [
     "useCulturalHints",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f496f590e271f5d9e287de68f8f83f3ee6ba072c",
+  "commit": "8d3e52807020a796b7d1f2d6c34c6c4a0ff805af",
   "branch": "main",
-  "data_commit": "2026-12-08T12:25:35Z",
+  "data_commit": "2026-12-08T12:45:37Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "8d3e528",
+    "data": "2026-12-08",
+    "assunto": "fix(a11y): rotulo de formulario aponta para o campo e jsx-a11y vira erro (achado 264) (#722)"
+   },
    {
     "sha": "f496f59",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "4400fd2",
     "data": "2026-12-07",
     "assunto": "feat(seguranca): toda rota protegida declara o papel que abre a tela (A-292) (#686)"
-   },
-   {
-    "sha": "611d4bc",
-    "data": "2026-12-07",
-    "assunto": "feat(telefonia): estacionar chamada coloca o cliente em espera (#685)"
    }
   ],
-  "arquivos_mudados_7d": 597,
+  "arquivos_mudados_7d": 611,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 254
+    "mudancas": 253
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "pasta": "src/components/ui",
@@ -169,15 +169,15 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 35
+    "mudancas": 36
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 31
    },
    {
     "pasta": "src/components/compliance",
     "mudancas": 31
-   },
-   {
-    "pasta": "src/components/admin",
-    "mudancas": 30
    },
    {
     "pasta": "docs/edge-functions/README.md",
@@ -234,11 +234,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2082,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 200057,
+  "linhas_codigo": 200063,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 409,
-   "linhas": 48978
+   "linhas": 48984
   },
   "src/contexts": {
    "arquivos": 7,

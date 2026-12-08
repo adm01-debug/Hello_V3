@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f496f590e2` · branch `main` · 2026-12-08 12:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d3e528070` · branch `main` · 2026-12-08 13:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1567,6 +1567,7 @@ _nenhum item encontrado_
 | `renewal-proposed` | type=number, min=0, step=0.01 | `src/components/renewals/RenewalDialog.tsx` |
 | `renewal-probability` | type=number, min=0, max=100 | `src/components/renewals/RenewalDialog.tsx` |
 | `renewal-due` | type=date | `src/components/renewals/RenewalDialog.tsx` |
+| `components-ringgroups-ringgroupcard-165` | type=number, min=0, max=300, disabled=!canManage | `src/components/ringgroups/RingGroupCard.tsx` |
 | `ring-group-name` | max | `src/components/ringgroups/RingGroupFormDialog.tsx` |
 | `ring-group-extension` | max | `src/components/ringgroups/RingGroupFormDialog.tsx` |
 | `ring-group-description` | max | `src/components/ringgroups/RingGroupFormDialog.tsx` |
@@ -1581,9 +1582,13 @@ _nenhum item encontrado_
 | `role` | disabled | `src/components/settings/ProfileSettings.tsx` |
 | `milestone-due` | type=date | `src/components/success/NewMilestoneDialog.tsx` |
 | `plan-target` | type=date | `src/components/success/NewSuccessPlanDialog.tsx` |
+| `pages-calllibrary-89` | type=date | `src/pages/CallLibrary.tsx` |
+| `pages-calllibrary-96` | type=number, min=0, min | `src/pages/CallLibrary.tsx` |
 | `email` | type=email | `src/pages/ForgotPassword.tsx` |
 | `email` | type=email | `src/pages/Login.tsx` |
 | `email` | type=email | `src/pages/Register.tsx` |
+| `pages-slapolicies-203` | type=number | `src/pages/SLAPolicies.tsx` |
+| `pages-slapolicies-211` | type=number | `src/pages/SLAPolicies.tsx` |
 | `email` | type=email | `src/pages/roles/AddRoleDialog.tsx` |
 
 ## G. Fórmulas e derivações (como valores são calculados)

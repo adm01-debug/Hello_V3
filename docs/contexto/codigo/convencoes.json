@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): rotulo de formulario aponta para o campo e jsx-a11y vira erro (achado 264) (#722)",
    "feat(videoconferencia): encerrar a reuniao grava fim e duracao, e o selo que mentia saiu (#715)",
    "fix(edges): escritas best-effort deixam de sumir caladas (etapa 188) (#720)",
    "fix(supervisor): leituras de chamadas e metricas deixam de engolir erro (achado 201) (#719)",
-   "feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)",
-   "fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)"
+   "feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)"
   ]
  },
  "pr_template": null,
