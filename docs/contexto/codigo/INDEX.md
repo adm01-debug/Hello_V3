@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `97277da86650ae9db0203807e3d902157ecc0b93` (2026-12-08T19:28:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d3c147fbb090c113165fa71d556ddf8592550592` (2026-12-08T23:50:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1458), SQL (424), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1458), SQL (425), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2105 |
+| arquivos_total | 2106 |
 | arquivos_codigo | 1499 |
 | linhas_codigo | 201877 |
 | rotas | 109 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 211 |
 | edge_functions | 101 |
 | tabelas | 178 |
-| migrations | 348 |
+| migrations | 349 |
 | cron_jobs | 23 |
 | testes | 571 |
 | workflows | 7 |
@@ -389,15 +389,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11758 nós · 30521 arestas · 1029 comunidades · grafo do commit `97277da8`
+- 11759 nós · 30521 arestas · 1030 comunidades · grafo do commit `d3c147fb`
 - comunidades maiores: card.tsx (303), cn (250), vitest (213), usePageTitle (204), react (200), @tanstack/react-query (161), traceHeaders (157), logger.ts (137), PredictiveDialerPanel.tsx (135), sonner (124), client.ts (122), react-router-dom (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (185)
+- docs/qa/05-PROGRESSO.md (184)
 - docs/edge-functions/README.md (30)
-- docs/audits/auditoria-pendencias-2026-12-05.md (19)
+- docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (15)
 - package.json (14)
@@ -452,6 +452,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `d3c147f` fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)
+- 2026-12-08 `5150a90` docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)
+- 2026-12-08 `41a3e3b` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)
 - 2026-12-08 `97277da` fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)
 - 2026-12-08 `abb035f` fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)
 - 2026-12-08 `a171fe6` fix(testes): sonda do vigia das filas conta notificacoes de todas as filas (#734)
@@ -464,9 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `1dce7cb` feat: espelho de colaboradores do DP e vinculo ramal -> colaborador (#694)
 - 2026-12-08 `58e44eb` fix(ci): deploy-edge volta a publicar edge function pela CLI (#698)
 - 2026-12-08 `85baca6` infra(ci): orcamento de 25 min no job de qualidade (#733)
-- 2026-12-08 `2244a32` fix(voip): cartão de anomalias mostra o que já foi remediado (item 176) (#728)
-- 2026-12-08 `fe9b197` fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)
-- 2026-12-08 `451b959` fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

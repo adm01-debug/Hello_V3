@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "97277da86650ae9db0203807e3d902157ecc0b93",
+  "commit": "d3c147fbb090c113165fa71d556ddf8592550592",
   "branch": "main",
-  "data_commit": "2026-12-08T19:28:39-03:00",
+  "data_commit": "2026-12-08T23:50:58Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d3c147f",
+    "data": "2026-12-08",
+    "assunto": "fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)"
+   },
+   {
+    "sha": "5150a90",
+    "data": "2026-12-08",
+    "assunto": "docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)"
+   },
+   {
+    "sha": "41a3e3b",
+    "data": "2026-12-08",
+    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)"
+   },
    {
     "sha": "97277da",
     "data": "2026-12-08",
@@ -116,32 +131,17 @@
     "sha": "0a8ef0c",
     "data": "2026-12-08",
     "assunto": "fix(edges): 22 edges param de vazar mensagem interna no 500 (item 213) (#723)"
-   },
-   {
-    "sha": "57f3209",
-    "data": "2026-12-08",
-    "assunto": "docs(auditoria): marca 5 pendencias ja corrigidas com a evidencia do codigo atual (#721)"
-   },
-   {
-    "sha": "8d3e528",
-    "data": "2026-12-08",
-    "assunto": "fix(a11y): rotulo de formulario aponta para o campo e jsx-a11y vira erro (achado 264) (#722)"
-   },
-   {
-    "sha": "f496f59",
-    "data": "2026-12-08",
-    "assunto": "feat(videoconferencia): encerrar a reuniao grava fim e duracao, e o selo que mentia saiu (#715)"
    }
   ],
-  "arquivos_mudados_7d": 671,
+  "arquivos_mudados_7d": 673,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 260
+    "mudancas": 258
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 185
+    "mudancas": 184
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 44
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 185
+    "mudancas": 184
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useSLA.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "AGENTS.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/audit-edge-functions.ts",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2105,
+  "arquivos_total": 2106,
   "arquivos_codigo": 1499,
   "linhas_codigo": 201877,
   "rotas": 109,
@@ -326,7 +326,7 @@
   "hooks": 211,
   "edge_functions": 101,
   "tabelas": 178,
-  "migrations": 348,
+  "migrations": 349,
   "cron_jobs": 23,
   "testes": 571,
   "workflows": 7,

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `97277da866` · branch `main` · 2026-12-08 22:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d3c147fbb0` · branch `main` · 2026-12-08 23:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -206,7 +206,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 181 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 182 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -358,7 +358,7 @@
 - `supabase/migrations/20261127280000_is_own_call_session_grants.sql`
 - `supabase/migrations/20261128100000_cadence_tick_motor.sql`
 - `supabase/migrations/20261128110000_crm_sync_queue_cron.sql`
-- … +31 (lista completa em `context.json`)
+- … +32 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -530,7 +530,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated | execute | `check_login_lockout`, `record_failed_login`, `record_successful_login`, `check_ip_allowed`, `status_trunk_daily`, `status_webhook_daily` |
 | grant | authenticated | execute | `log_audit_event`, `get_dashboard_stats`, `get_queue_stats`, `log_audit_event`, `get_agent_performance`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `check_all_tables_rls_status`, `has_role`, `has_permission`, `get_user_role`, `get_user_agent_name`, `get_auth_agent_id`, `get_user_agent_id` … +32 |
 | grant | authenticated | insert | `client_errors` |
-| grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs`, `retencao_execucoes`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `agent_status_history` |
+| grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs`, `retencao_execucoes`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `agent_status_history`, `agent_status_history` |
 | grant | authenticated | select, insert | `webhook_flush_metrics` |
 | grant | authenticated | select, insert, update | `ai_call_triage` |
 | grant | authenticated | select, insert, update, delete | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `user_preferences` |
@@ -550,13 +550,14 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health`, `webhook_inbox_receive`, `purge_webhook_inbox`, `call_patterns_by_contact`, `dp_ler_colaboradores`, `rh_espelho_registrar_sync`, `queue_health_rows` |
 | revoke | PUBLIC, anon, authenticated | execute | `update_saved_filters_updated_at` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `cron_health_rows` |
-| revoke | anon | all | `financial_impact_daily`, `cadence_step_runs`, `agent_quality_ranking`, `security_alert_sources`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources`, `ai_call_triage` |
+| revoke | anon | all | `financial_impact_daily`, `cadence_step_runs`, `agent_quality_ranking`, `security_alert_sources`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources`, `ai_call_triage`, `agent_status_history` |
 | revoke | anon | execute | `cleanup_old_logs` |
 | revoke | anon | update, delete | `rate_limit_logs` |
 | revoke | anon, PUBLIC | execute | `get_agent_financial_leaderboard`, `get_agent_financial_leaderboard` |
 | revoke | anon, authenticated | all | `webhook_inbox`, `retencao_execucoes`, `voip_trunk_senha_pendente`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado` |
 | revoke | anon, authenticated | execute | `cleanup_old_data`, `check_all_tables_rls_status`, `cleanup_expired_challenges`, `check_all_tables_rls_status`, `cleanup_old_data`, `cleanup_expired_challenges`, `check_rls_enabled` |
 | revoke | anon, authenticated, service_role | all | `cron_health_rows` |
+| revoke | authenticated | all | `agent_status_history` |
 | revoke | authenticated | insert, update, delete, truncate, references, trigger | `cadence_step_runs` |
 | revoke | public | all | `get_agent_financial_leaderboard` |
 | revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete`, `ldap_bind_password_upsert`, `ldap_bind_password_read`, `hold_events_orfaos`, `hold_events_marcar_orfaos` |
