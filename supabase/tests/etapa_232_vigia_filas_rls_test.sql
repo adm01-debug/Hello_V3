@@ -79,13 +79,16 @@ BEGIN
   END IF;
 
   -- (3) notifica admin uma vez e cala na segunda chamada
+  -- O contador de check_queue_health() e global: soma cada insert de qualquer
+  -- fila com problema. Contar so crm_sync_queue fazia a sonda divergir assim
+  -- que outra fila da producao entrava em estado ruim.
   SELECT count(*) INTO v_antes FROM public.notifications
-   WHERE source_type = 'queue_health' AND source_id = 'crm_sync_queue';
+   WHERE source_type = 'queue_health';
 
   v_problema := public.check_queue_health();
 
   SELECT count(*) INTO v_depois FROM public.notifications
-   WHERE source_type = 'queue_health' AND source_id = 'crm_sync_queue';
+   WHERE source_type = 'queue_health';
   IF v_depois <= v_antes THEN
     RAISE EXCEPTION 'ETAPA_232: fila travada nao gerou notificacao (antes=%, depois=%)', v_antes, v_depois;
   END IF;
@@ -96,7 +99,7 @@ BEGIN
   v_antes := v_depois;
   PERFORM public.check_queue_health();
   SELECT count(*) INTO v_depois FROM public.notifications
-   WHERE source_type = 'queue_health' AND source_id = 'crm_sync_queue';
+   WHERE source_type = 'queue_health';
   IF v_depois <> v_antes THEN
     RAISE EXCEPTION 'ETAPA_232: debounce falhou, % -> %', v_antes, v_depois;
   END IF;
