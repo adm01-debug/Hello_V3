@@ -29,8 +29,15 @@ export interface Account {
 }
 
 const ACCOUNTS_PAGE_SIZE = 50;
+// Teto da carga automatica: acima disso a tela precisa paginar de verdade.
+const ACCOUNTS_MAX_AUTO = 2000;
 
-export function useAccounts() {
+export interface UseAccountsOptions {
+  /** true = pagina de 50 em 50 (para telas com "Carregar mais"); default carrega tudo. */
+  paginar?: boolean;
+}
+
+export function useAccounts({ paginar = false }: UseAccountsOptions = {}) {
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalCount, setTotalCount] = useState<number | null>(null);
@@ -40,26 +47,49 @@ export function useAccounts() {
 
   // Paginas de 50: sem range() o PostgREST corta em 1000 linhas em silencio e a
   // tela mostra o resultado como se fosse a carteira inteira.
-  const fetchPage = useCallback(async (pageToFetch: number) => {
+  const consultarPagina = useCallback(async (pageToFetch: number) => {
     const from = pageToFetch * ACCOUNTS_PAGE_SIZE;
+    const { data, error, count } = await supabase
+      .from('accounts')
+      .select('*', pageToFetch === 0 ? { count: 'exact' } : undefined)
+      // Desempate por id: sem ordem estavel a paginacao repete/pula linha.
+      .order('updated_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range(from, from + ACCOUNTS_PAGE_SIZE - 1);
+    if (error) throw error;
+    if (pageToFetch === 0 && typeof count === 'number') setTotalCount(count);
+    return (data ?? []) as unknown as Account[];
+  }, []);
+
+  const fetchPage = useCallback(async (pageToFetch: number) => {
     try {
-      const { data, error, count } = await supabase
-        .from('accounts')
-        .select('*', pageToFetch === 0 ? { count: 'exact' } : undefined)
-        // Desempate por id: sem ordem estavel a paginacao repete/pula linha.
-        .order('updated_at', { ascending: false })
-        .order('id', { ascending: false })
-        .range(from, from + ACCOUNTS_PAGE_SIZE - 1);
-      if (error) throw error;
-      const rows = (data ?? []) as unknown as Account[];
-      if (pageToFetch === 0 && typeof count === 'number') setTotalCount(count);
+      const rows = await consultarPagina(pageToFetch);
+
+      // Achado 237: os selects de conta (Renovacoes, Planos de Sucesso) liam a
+      // lista inteira e passaram a receber so a primeira pagina de 50. Sem
+      // `paginar`, a carga segue ate o fim (com teto) para esses consumidores.
+      if (!paginar && rows.length === ACCOUNTS_PAGE_SIZE) {
+        const acumulado = [...rows];
+        let pagina = pageToFetch;
+        let lidas = rows;
+        while (lidas.length === ACCOUNTS_PAGE_SIZE && acumulado.length < ACCOUNTS_MAX_AUTO) {
+          pagina += 1;
+          lidas = await consultarPagina(pagina);
+          acumulado.push(...lidas);
+        }
+        pageRef.current = pagina;
+        setAccounts((prev) => (pageToFetch === 0 ? acumulado : [...prev, ...acumulado]));
+        setHasMore(lidas.length === ACCOUNTS_PAGE_SIZE);
+        return;
+      }
+
       setHasMore(rows.length === ACCOUNTS_PAGE_SIZE);
       setAccounts((prev) => (pageToFetch === 0 ? rows : [...prev, ...rows]));
     } catch (err) {
       logger.error('useAccounts load failed', err);
       toast.error('Falha ao carregar contas');
     }
-  }, []);
+  }, [consultarPagina, paginar]);
 
   const load = useCallback(async () => {
     setLoading(true);

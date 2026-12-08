@@ -66,8 +66,15 @@ export interface CreateContactInput {
 }
 
 const CONTACTS_PAGE_SIZE = 50;
+// Teto da carga automatica: acima disso a tela precisa paginar de verdade.
+const CONTACTS_MAX_AUTO = 2000;
 
-export const useContacts = () => {
+export interface UseContactsOptions {
+  /** true = pagina de 50 em 50 (telas com "Carregar mais"); default carrega tudo. */
+  paginar?: boolean;
+}
+
+export const useContacts = ({ paginar = false }: UseContactsOptions = {}) => {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -107,7 +114,24 @@ export const useContacts = () => {
     searchRef.current = search;
     pageRef.current = 0;
     try {
-      return await fetchPage(search, 0);
+      const primeiraPagina = await fetchPage(search, 0);
+
+      // Achado 237: selects e agregacoes (dialer, cadencias, insights) liam a
+      // lista inteira e passaram a receber so a primeira pagina de 50.
+      if (!paginar && primeiraPagina.length === CONTACTS_PAGE_SIZE) {
+        const acumulado = [...primeiraPagina];
+        let pagina = 0;
+        let lidas = primeiraPagina;
+        while (lidas.length === CONTACTS_PAGE_SIZE && acumulado.length < CONTACTS_MAX_AUTO) {
+          pagina += 1;
+          lidas = await fetchPage(search, pagina);
+          acumulado.push(...lidas);
+        }
+        pageRef.current = pagina;
+        setContacts(acumulado);
+        setHasMore(lidas.length === CONTACTS_PAGE_SIZE);
+      }
+      return primeiraPagina;
     
     } catch (err: unknown) {
       log.error('Error fetching contacts', err);
@@ -128,7 +152,7 @@ export const useContacts = () => {
     }
     // Motivo: `contacts.length` so e lido no caminho de erro; incluido, recriaria `fetchContacts` a cada carga e o efeito que a consome buscaria em laco.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [paginar]);
 
   const loadMore = useCallback(async () => {
     if (!hasMore || isLoading || loadingMore) return;
