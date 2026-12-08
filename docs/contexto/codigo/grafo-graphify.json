@@ -4,20 +4,20 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "b59ae81ce67dcfa6d98f762acf8cb9b0d1d81b34",
+ "commit_do_grafo": "15c07fd2bb5c4a87d0f4939d5a3244b240be5f46",
  "grafo_atual": true,
  "nos": 11642,
- "arestas": 30217,
- "comunidades_total": 1019,
+ "arestas": 30222,
+ "comunidades_total": 1016,
  "relacoes": {
-  "calls": 2859,
+  "calls": 2860,
   "cites": 10,
   "contains": 8475,
   "defines": 24,
   "dynamic_import": 185,
   "implements": 1,
-  "imports": 7956,
-  "imports_from": 7161,
+  "imports": 7957,
+  "imports_from": 7163,
   "indexes": 411,
   "indirect_call": 190,
   "inherits": 12,
@@ -25,12 +25,12 @@
   "rationale_for": 24,
   "re_exports": 48,
   "reads_from": 162,
-  "references": 2400,
+  "references": 2401,
   "triggers": 115
  },
  "origem": {
-  "EXTRACTED": 28114,
-  "INFERRED": 2103
+  "EXTRACTED": 28118,
+  "INFERRED": 2104
  },
  "comunidades": [
   {
@@ -53,8 +53,8 @@
   {
    "id": 1,
    "nome": "client.ts",
-   "nos": 254,
-   "callables": 125,
+   "nos": 256,
+   "callables": 126,
    "arquivos": 80,
    "exemplos_arquivos": [
     "package.json",
@@ -70,7 +70,7 @@
   {
    "id": 2,
    "nome": "vitest",
-   "nos": 250,
+   "nos": 249,
    "callables": 52,
    "arquivos": 85,
    "exemplos_arquivos": [
@@ -155,35 +155,35 @@
   {
    "id": 7,
    "nome": "@tanstack/react-query",
-   "nos": 142,
-   "callables": 65,
-   "arquivos": 39,
+   "nos": 138,
+   "callables": 62,
+   "arquivos": 38,
    "exemplos_arquivos": [
     "package.json",
     "src/components/financial/AgentFinancialLeaderboard.tsx",
     "src/components/notification-center/__tests__/useNotificationCenter.cache.test.tsx",
     "src/hooks/__tests__/useAdherence.test.tsx",
     "src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx",
+    "src/hooks/__tests__/useCallPark.test.tsx",
     "src/hooks/__tests__/useCoachingTrack.test.tsx",
-    "src/hooks/__tests__/useComplianceRules.coverage.test.tsx",
-    "src/hooks/__tests__/useGeoBlocking.coverage.test.tsx"
+    "src/hooks/__tests__/useComplianceRules.coverage.test.tsx"
    ]
   },
   {
    "id": 8,
-   "nome": "useSipCall",
-   "nos": 139,
-   "callables": 48,
-   "arquivos": 37,
+   "nome": "sonner",
+   "nos": 133,
+   "callables": 44,
+   "arquivos": 32,
    "exemplos_arquivos": [
-    "ESTADO_ATUAL.md",
-    "docs/adr/013-real-time-agent-assist.md",
-    "docs/agentes/telefonia-voip.md",
-    "docs/audit/scorecard-final.md",
-    "docs/estado/componentes-parte1.md",
-    "docs/estado/hooks-parte2.md",
-    "docs/qa/01-INVENTARIO.md",
-    "docs/qa/03-ACHADOS.md"
+    "docs/estado/lib-parte1.md",
+    "docs/qa/onda-39-varredura-branches-e-prs.md",
+    "package.json",
+    "src/components/call-library/__tests__/SurveysPanel.test.tsx",
+    "src/components/queue/QueueGoalsTab.tsx",
+    "src/hooks/__tests__/useAlerts.coverage.test.tsx",
+    "src/hooks/__tests__/useCadences.crud.test.tsx",
+    "src/hooks/__tests__/useCoachingAssignments.coverage.test.tsx"
    ]
   },
   {
@@ -205,36 +205,36 @@
   },
   {
    "id": 10,
-   "nome": "sonner",
-   "nos": 122,
-   "callables": 38,
-   "arquivos": 27,
-   "exemplos_arquivos": [
-    "package.json",
-    "src/components/call-library/__tests__/SurveysPanel.test.tsx",
-    "src/components/queue/QueueGoalsTab.tsx",
-    "src/hooks/__tests__/useAlerts.coverage.test.tsx",
-    "src/hooks/__tests__/useCadences.crud.test.tsx",
-    "src/hooks/__tests__/useCoachingAssignments.coverage.test.tsx",
-    "src/hooks/__tests__/useDashboardGoals.coverage.test.tsx",
-    "src/hooks/__tests__/useLearning.coverage.test.tsx"
-   ]
-  },
-  {
-   "id": 11,
    "nome": "Rotas protegidas sem `roles:` (etapa 090)",
-   "nos": 120,
-   "callables": 64,
-   "arquivos": 60,
+   "nos": 122,
+   "callables": 67,
+   "arquivos": 57,
    "exemplos_arquivos": [
     "docs/agentes/mapa-repo.md",
     "docs/estado/hooks-parte1.md",
     "docs/estado/infra-ci-rotas-integracoes.md",
-    "docs/estado/lib-parte1.md",
     "docs/estado/paginas-parte2.md",
     "docs/pendencias/WIRING-05-securityauditdashboard.md",
-    "docs/qa/onda-39-varredura-branches-e-prs.md",
-    "package.json"
+    "package.json",
+    "src/components/contacts/useBitrixSync.ts",
+    "src/contexts/AuthContext.tsx"
+   ]
+  },
+  {
+   "id": 11,
+   "nome": "useSipCall",
+   "nos": 117,
+   "callables": 37,
+   "arquivos": 33,
+   "exemplos_arquivos": [
+    "ESTADO_ATUAL.md",
+    "docs/adr/013-real-time-agent-assist.md",
+    "docs/agentes/telefonia-voip.md",
+    "docs/audit/scorecard-final.md",
+    "docs/estado/componentes-parte1.md",
+    "docs/estado/hooks-parte2.md",
+    "docs/qa/01-INVENTARIO.md",
+    "docs/qa/03-ACHADOS.md"
    ]
   },
   {
@@ -773,6 +773,23 @@
   },
   {
    "id": 46,
+   "nome": "tracing.ts",
+   "nos": 46,
+   "callables": 26,
+   "arquivos": 11,
+   "exemplos_arquivos": [
+    "mem/features/security-hardening-10-10.md",
+    "src/hooks/__tests__/useVoipCapacityRecommendations.coverage.test.tsx",
+    "src/hooks/__tests__/useVoipQualityForecast.coverage.test.tsx",
+    "src/hooks/__tests__/useVoipRecommendationHistory.coverage.test.tsx",
+    "src/hooks/useVoipCapacityRecommendations.ts",
+    "src/hooks/useVoipQualityForecast.ts",
+    "src/hooks/useVoipRecommendationHistory.ts",
+    "src/integrations/supabase/__tests__/client.correlation.test.ts"
+   ]
+  },
+  {
+   "id": 47,
    "nome": "ONDA 5 — Robustez: erros, estados e concorrência (181–235)",
    "nos": 45,
    "callables": 0,
@@ -782,7 +799,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 48,
    "nome": "20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
    "nos": 43,
    "callables": 0,
@@ -792,7 +809,24 @@
    ]
   },
   {
-   "id": 48,
+   "id": 49,
+   "nome": "useCrmFieldSuggestions.coverage.test.tsx",
+   "nos": 43,
+   "callables": 20,
+   "arquivos": 8,
+   "exemplos_arquivos": [
+    "src/components/recordings/TranscriptionDialog.tsx",
+    "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
+    "src/hooks/__tests__/useConsent.coverage.test.tsx",
+    "src/hooks/__tests__/useCrmFieldSuggestions.coverage.test.tsx",
+    "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+    "src/hooks/useConsent.ts",
+    "src/hooks/useCrmFieldSuggestions.ts",
+    "src/hooks/useRecordings.ts"
+   ]
+  },
+  {
+   "id": 50,
    "nome": "comBackendFalso",
    "nos": 43,
    "callables": 27,
@@ -809,7 +843,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 51,
    "nome": "schemas.ts",
    "nos": 42,
    "callables": 16,
@@ -822,7 +856,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 52,
    "nome": ".collect",
    "nos": 41,
    "callables": 39,
@@ -832,7 +866,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 53,
    "nome": "main",
    "nos": 40,
    "callables": 36,
@@ -842,24 +876,7 @@
    ]
   },
   {
-   "id": 52,
-   "nome": "tracing.ts",
-   "nos": 40,
-   "callables": 23,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "mem/features/security-hardening-10-10.md",
-    "src/hooks/__tests__/useVoipRecommendationHistory.coverage.test.tsx",
-    "src/hooks/__tests__/useVoipRecommendations.coverage.test.tsx",
-    "src/hooks/useVoipRecommendationHistory.ts",
-    "src/hooks/useVoipRecommendations.ts",
-    "src/integrations/supabase/__tests__/client.correlation.test.ts",
-    "src/lib/__tests__/tracing.coverage.test.ts",
-    "src/lib/logger.ts"
-   ]
-  },
-  {
-   "id": 53,
+   "id": 54,
    "nome": "WebhookHealth.tsx",
    "nos": 40,
    "callables": 21,
@@ -876,7 +893,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 55,
    "nome": "20260416234921_cc18cae3-c0a2-4ffd-a96e-7bc43be82ec5.sql",
    "nos": 40,
    "callables": 0,
@@ -886,7 +903,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 56,
    "nome": "voip-recommendation-insights/index.ts",
    "nos": 39,
    "callables": 18,
@@ -903,7 +920,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 57,
    "nome": "03-ACHADOS.md",
    "nos": 39,
    "callables": 0,
@@ -913,7 +930,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 58,
    "nome": "safeParseInt",
    "nos": 39,
    "callables": 16,
@@ -930,7 +947,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "nome": "adr/README.md",
    "nos": 38,
    "callables": 0,
@@ -947,7 +964,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "nome": "AppLayout.tsx",
    "nos": 38,
    "callables": 23,
@@ -964,7 +981,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 61,
    "nome": "useConversations.ts",
    "nos": 37,
    "callables": 21,
@@ -981,7 +998,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 62,
    "nome": "Scorecard — Maturidade Técnica (re-avaliação E2)",
    "nos": 36,
    "callables": 4,
@@ -997,7 +1014,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 63,
    "nome": "@playwright/test",
    "nos": 36,
    "callables": 13,
@@ -1014,7 +1031,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 64,
    "nome": "useTimeOff.coverage.test.tsx",
    "nos": 36,
    "callables": 16,
@@ -1030,7 +1047,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 65,
    "nome": "webauthn-authenticate/index.ts",
    "nos": 36,
    "callables": 27,
@@ -1047,7 +1064,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 66,
    "nome": "20260416235642_e9fe6fa3-4307-49a3-9253-09718c07703d.sql",
    "nos": 35,
    "callables": 0,
@@ -1057,7 +1074,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 67,
    "nome": "sync-history.ts",
    "nos": 34,
    "callables": 24,
@@ -1071,7 +1088,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 68,
    "nome": "02 — Matriz de cenários por jornada",
    "nos": 34,
    "callables": 5,
@@ -1084,7 +1101,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 69,
    "nome": "RingGroupFormDialog.tsx",
    "nos": 34,
    "callables": 19,
@@ -1098,7 +1115,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 70,
    "nome": "test_snapshot.py",
    "nos": 33,
    "callables": 9,
@@ -1110,7 +1127,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 71,
    "nome": "Contacts.tsx",
    "nos": 33,
    "callables": 14,
@@ -1127,7 +1144,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 72,
    "nome": "useExecutiveDashboard.ts",
    "nos": 33,
    "callables": 22,
@@ -1141,7 +1158,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 73,
    "nome": "useAuth",
    "nos": 33,
    "callables": 14,
@@ -1158,7 +1175,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 74,
    "nome": "security-alerts-webhook.ts",
    "nos": 33,
    "callables": 23,
@@ -1172,7 +1189,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 75,
    "nome": "VoipHealthScoreCard",
    "nos": 32,
    "callables": 11,
@@ -1189,7 +1206,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 76,
    "nome": "Onda 6 — Performance (236–258, 23 etapas)",
    "nos": 32,
    "callables": 16,
@@ -1206,7 +1223,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 77,
    "nome": "useWebhookSecrets.test.tsx",
    "nos": 32,
    "callables": 13,
@@ -1220,7 +1237,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 78,
    "nome": "ONDA 2 — Fluxos principais quebrados (056–100)",
    "nos": 32,
    "callables": 0,
@@ -1230,7 +1247,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 79,
    "nome": "resilience.ts",
    "nos": 32,
    "callables": 24,
@@ -1241,23 +1258,6 @@
     "supabase/functions/_shared/resilience.ts",
     "supabase/functions/voip-capacity-recommendations/__tests__/index.test.ts",
     "supabase/functions/voip-capacity-recommendations/index.ts"
-   ]
-  },
-  {
-   "id": 79,
-   "nome": "useDataLakeExports.test.tsx",
-   "nos": 31,
-   "callables": 20,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "docs/estado/funcionalidades-planejadas.md",
-    "src/components/whatsapp/WhatsappComposer.tsx",
-    "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "src/hooks/__tests__/useShiftSwapSuggestions.test.tsx",
-    "src/hooks/__tests__/useWhatsappRewrite.test.tsx",
-    "src/hooks/useDataLakeExports.ts",
-    "src/hooks/useShiftSwapSuggestions.ts",
-    "src/hooks/useWhatsappRewrite.ts"
    ]
   }
  ],
@@ -1287,7 +1287,7 @@
    "id": "ref_lucide_react",
    "rotulo": "lucide-react",
    "arquivo": "package.json",
-   "grau": 377,
+   "grau": 378,
    "comunidade": "lucide-react"
   },
   {
@@ -1813,6 +1813,10 @@
    "chamadas": 9
   },
   {
+   "simbolo": "mensagemDeErro() (src/lib/error-message.ts)",
+   "chamadas": 9
+  },
+  {
    "simbolo": "sanitizeDeviceLabel() (src/lib/device-identity.ts)",
    "chamadas": 9
   },
@@ -1830,10 +1834,6 @@
   },
   {
    "simbolo": "invoke() (src/hooks/useVoipTrunks.ts)",
-   "chamadas": 8
-  },
-  {
-   "simbolo": "mensagemDeErro() (src/lib/error-message.ts)",
    "chamadas": 8
   },
   {
@@ -2099,7 +2099,7 @@
   ".lovable/plan.md": "O que vou fazer",
   "AGENTS.md": "AGENTS.md — Hello V3",
   "CLAUDE.md": "CLAUDE.md",
-  "ESTADO_ATUAL.md": "Cobertura backend → tela: varredura final (2026-11-26, depois de A-222)",
+  "ESTADO_ATUAL.md": "useSipCall",
   "README.md": "📞 Bitrix Call Connect - VoIP Enterprise & AI Intelligence",
   "SYSTEM_FEATURES.md": "usePermissions.ts",
   "components.json": "components.json",
@@ -2119,7 +2119,7 @@
   "docs/adr/011-workforce-management-suite.md": "ADR 011 — Workforce Management & Operational Excellence Suite",
   "docs/adr/012-meeting-summary-ai.md": "ADR 012: Meeting Summary AI (Notas Executivas Pós-Call)",
   "docs/adr/012-omnichannel-suite.md": "ADR 012 — Suíte Omnichannel (Inbox, Knowledge Base, Roteamento, SLA, Chatbot)",
-  "docs/adr/013-real-time-agent-assist.md": "ADR 013 — Real-Time Agent Assist & Next-Best-Action",
+  "docs/adr/013-real-time-agent-assist.md": "useSipCall",
   "docs/adr/014-voice-biometrics-fraud.md": "ADR-014: Voice Biometrics & Fraud Detection",
   "docs/adr/015-outbound-compliance-predictive.md": "generate.py",
   "docs/adr/016-multilingual-translation.md": "language-detection.ts",
@@ -2165,17 +2165,17 @@
   "docs/agentes/lovable-deploy.md": "Lovable e deploy — referência para agentes",
   "docs/agentes/mapa-repo.md": "Rotas protegidas sem `roles:` (etapa 090)",
   "docs/agentes/seguranca-cliente.md": "buildCorsHeaders",
-  "docs/agentes/telefonia-voip.md": "useDNCCompliance.ts",
+  "docs/agentes/telefonia-voip.md": "useSipCall",
   "docs/agentes/trilha-de-producao.md": "Qual trilha serve produção",
   "docs/analises/comparativo-3cx.md": "MockSession",
-  "docs/audit/scorecard-final.md": "A-283 — Extração de campos CRM sem gatilho manual",
+  "docs/audit/scorecard-final.md": "useSipCall",
   "docs/audits/2026-07-12-backend-audit.md": "ObservabilityDashboard",
   "docs/audits/auditoria-pendencias-2026-12-05.md": "Hello V3 — o que falta das correções e melhorias catalogadas",
   "docs/audits/pendencias-2026-07.md": "useReauth",
   "docs/contexto/regras/manual/README.md": "manual/README.md",
   "docs/contexto/regras/manual/TEMPLATE-regras-de-negocio.md": "Regras de negócio — preencha o que o código não diz",
   "docs/edge-functions/README.md": "Catálogo de edge functions",
-  "docs/estado/componentes-parte1.md": "ESTADO_ATUAL.md",
+  "docs/estado/componentes-parte1.md": "useSipCall",
   "docs/estado/componentes-parte2.md": "SystemIntegrityDashboard",
   "docs/estado/componentes-parte3.md": "5. Em uso por rota",
   "docs/estado/componentes-parte4.md": "VoiceAssistantDialog.tsx",
@@ -2185,12 +2185,12 @@
   "docs/estado/funcionalidades-planejadas.md": "useQueueMetrics",
   "docs/estado/hooks-dormentes.md": "useQualityMetrics",
   "docs/estado/hooks-parte1.md": "Rotas protegidas sem `roles:` (etapa 090)",
-  "docs/estado/hooks-parte2.md": "useQualityMetrics",
+  "docs/estado/hooks-parte2.md": "useSipCall",
   "docs/estado/hooks-parte3.md": "5. Em uso por rota",
   "docs/estado/hooks-parte4.md": "useTestWebhook.ts",
   "docs/estado/infra-ci-rotas-integracoes.md": "Rotas protegidas sem `roles:` (etapa 090)",
   "docs/estado/integracoes.md": "Integrações de Terceiros — Implementadas, Parciais e Planejadas",
-  "docs/estado/lib-parte1.md": "Rotas protegidas sem `roles:` (etapa 090)",
+  "docs/estado/lib-parte1.md": "ESTADO_ATUAL.md",
   "docs/estado/lib-parte2.md": "ExecutiveReportExport.tsx",
   "docs/estado/paginas-parte1.md": "Achados graves",
   "docs/estado/paginas-parte2.md": "Rotas protegidas sem `roles:` (etapa 090)",
@@ -2209,9 +2209,9 @@
   "docs/pendencias/_verificado-banco.md": "VERIFICADO no banco vivo (service_role, 2026-11-20)",
   "docs/prod-readiness.md": "prod-readiness.md",
   "docs/qa/00-RESUMO.md": "00 — Resumo para o dono",
-  "docs/qa/01-INVENTARIO.md": "01 — Inventário do sistema e registro de cobertura",
+  "docs/qa/01-INVENTARIO.md": "useSipCall",
   "docs/qa/02-CENARIOS.md": "5c. Auto-auditoria — erros encontrados na primeira versão deste documento",
-  "docs/qa/03-ACHADOS.md": "agent",
+  "docs/qa/03-ACHADOS.md": "useSipCall",
   "docs/qa/04-PLANO.md": "lucide-react",
   "docs/qa/05-PROGRESSO.md": "validator.ts",
   "docs/qa/06-ONDA1-FECHAMENTO.md": "Onda 1 — o que o sistema passou a proteger",
@@ -2227,7 +2227,7 @@
   "docs/qa/08-FIO-ENTRADA-TELEFONIA.md": "Chamadas que não voltaram a ser gravadas — o fio de entrada da telefonia",
   "docs/qa/onda-37-relatorio-massivo.md": "useContacts.ts",
   "docs/qa/onda-38-auditoria-producao.md": "agent-assist-utils.ts",
-  "docs/qa/onda-39-varredura-branches-e-prs.md": "Rotas protegidas sem `roles:` (etapa 090)",
+  "docs/qa/onda-39-varredura-branches-e-prs.md": "6. Segunda passada — auditoria do que foi descartado (2026-11-27)",
   "docs/runbooks/incident-response.md": "Runbook — Resposta a Incidentes",
   "eslint.config.js": "package.json",
   "inventario/estado/README.md": "Estado real do projeto — inventário gerado",
@@ -2646,8 +2646,8 @@
   "src/components/ranking/AgentSummaryStats.tsx": "useAgentRanking.ts",
   "src/components/ranking/GoalsConfigDialog.tsx": "useAgentRanking.ts",
   "src/components/ranking/PerformanceEvolutionChart.tsx": "useAgentRanking.ts",
-  "src/components/recordings/TranscriptionDialog.tsx": "useRecordings.ts",
-  "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx": "useRecordings.ts",
+  "src/components/recordings/TranscriptionDialog.tsx": "useCrmFieldSuggestions.coverage.test.tsx",
+  "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx": "useCrmFieldSuggestions.coverage.test.tsx",
   "src/components/renewals/RenewalDialog.tsx": "react",
   "src/components/renewals/__tests__/RenewalDialog.test.tsx": "vitest",
   "src/components/ringgroups/RingGroupCard.tsx": "RingGroupFormDialog.tsx",
@@ -2799,7 +2799,7 @@
   "src/hooks/__tests__/useCallAnalytics.coverage.test.tsx": "vitest",
   "src/hooks/__tests__/useCallHistory.coverage.test.tsx": "useCallHistory.ts",
   "src/hooks/__tests__/useCallMediaInjection.test.ts": "call-audio.ts",
-  "src/hooks/__tests__/useCallPark.test.tsx": "vitest",
+  "src/hooks/__tests__/useCallPark.test.tsx": ".then",
   "src/hooks/__tests__/useCallPlaylists.coverage.test.tsx": "5. Em uso por rota",
   "src/hooks/__tests__/useCallQueues.test.tsx": "vitest",
   "src/hooks/__tests__/useCallRecording.coverage.test.tsx": "FakeMediaRecorder",
@@ -2817,7 +2817,7 @@
   "src/hooks/__tests__/useCoachingTrack.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/useComplianceRules.coverage.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/useConferenceRecording.coverage.test.tsx": "useConferenceRecording.coverage.test.tsx",
-  "src/hooks/__tests__/useConsent.coverage.test.tsx": "useConsent.coverage.test.tsx",
+  "src/hooks/__tests__/useConsent.coverage.test.tsx": "useCrmFieldSuggestions.coverage.test.tsx",
   "src/hooks/__tests__/useContactAlerts.coverage.test.tsx": "useCallRecording.ts",
   "src/hooks/__tests__/useContactInsights.coverage.test.tsx": "vitest",
   "src/hooks/__tests__/useContacts.conflict.test.ts": "vitest",
@@ -2830,7 +2830,7 @@
   "src/hooks/__tests__/useDashboardData.coverage.test.tsx": "Onda 6 — Performance (236–258, 23 etapas)",
   "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts": "useDashboardData.ts",
   "src/hooks/__tests__/useDashboardGoals.coverage.test.tsx": "sonner",
-  "src/hooks/__tests__/useDashboardLayout.coverage.test.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
+  "src/hooks/__tests__/useDashboardLayout.coverage.test.tsx": "sonner",
   "src/hooks/__tests__/useDataLakeExports.test.tsx": "useDataLakeExports.test.tsx",
   "src/hooks/__tests__/useDealForecast.test.ts": "client.ts",
   "src/hooks/__tests__/useDealPipelineTrend.test.tsx": "DealPipelineTrendCard.tsx",
@@ -2899,7 +2899,7 @@
   "src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx": "useQualityMetrics",
   "src/hooks/__tests__/useReauth.coverage.test.tsx": "useReauth",
   "src/hooks/__tests__/useReauth.grant.test.tsx": "ReauthContext.tsx",
-  "src/hooks/__tests__/useRecordings.coverage.test.tsx": "useRecordings.ts",
+  "src/hooks/__tests__/useRecordings.coverage.test.tsx": "useCrmFieldSuggestions.coverage.test.tsx",
   "src/hooks/__tests__/useRedactionLog.test.tsx": "useRedactionLog.ts",
   "src/hooks/__tests__/useRenewals.test.ts": "vitest",
   "src/hooks/__tests__/useRingGroups.test.tsx": "useRingGroups",
@@ -2930,7 +2930,7 @@
   "src/hooks/__tests__/useTalkRatio.test.ts": "client.ts",
   "src/hooks/__tests__/useTestWebhook.test.tsx": "useTestWebhook.ts",
   "src/hooks/__tests__/useTimeOff.coverage.test.tsx": "useTimeOff.coverage.test.tsx",
-  "src/hooks/__tests__/useTrackers.coverage.test.tsx": "useTrackers.ts",
+  "src/hooks/__tests__/useTrackers.coverage.test.tsx": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx": "useQualityMetrics",
   "src/hooks/__tests__/useTrunkHealth.coverage.test.tsx": "Memories",
   "src/hooks/__tests__/useTrunkMetrics.coverage.test.tsx": "@tanstack/react-query",
@@ -2943,21 +2943,21 @@
   "src/hooks/__tests__/useVoicePreferences.test.tsx": "useVoicePreferences.ts",
   "src/hooks/__tests__/useVoipAnomalies.coverage.test.tsx": "vitest",
   "src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx": "useSipCall",
-  "src/hooks/__tests__/useVoipCapacityRecommendations.coverage.test.tsx": "@tanstack/react-query",
+  "src/hooks/__tests__/useVoipCapacityRecommendations.coverage.test.tsx": "tracing.ts",
   "src/hooks/__tests__/useVoipDiagnosticVoiceQA.coverage.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/useVoipExecutiveNarrative.coverage.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/useVoipExecutiveSummary.coverage.test.tsx": "vitest",
   "src/hooks/__tests__/useVoipMonitoringSettings.coverage.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/useVoipQualityAlertsSummary.coverage.test.tsx": "vitest",
-  "src/hooks/__tests__/useVoipQualityForecast.coverage.test.tsx": "@tanstack/react-query",
+  "src/hooks/__tests__/useVoipQualityForecast.coverage.test.tsx": "tracing.ts",
   "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx": "useVoipQualityMonitor.ts",
   "src/hooks/__tests__/useVoipRecommendationActions.test.tsx": "Memories",
   "src/hooks/__tests__/useVoipRecommendationHistory.coverage.test.tsx": "tracing.ts",
   "src/hooks/__tests__/useVoipRecommendationInsights.coverage.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/useVoipRecommendationSimulate.coverage.test.tsx": "@tanstack/react-query",
-  "src/hooks/__tests__/useVoipRecommendations.coverage.test.tsx": "tracing.ts",
+  "src/hooks/__tests__/useVoipRecommendations.coverage.test.tsx": "vitest",
   "src/hooks/__tests__/useVoipTrunks.coverage.test.tsx": "useVoipTrunks.ts",
-  "src/hooks/__tests__/useWavoipCall.coverage.test.tsx": "useSipCall",
+  "src/hooks/__tests__/useWavoipCall.coverage.test.tsx": "dialing-gate.ts",
   "src/hooks/__tests__/useWebAuthn.coverage.test.tsx": "useWebAuthn.ts",
   "src/hooks/__tests__/useWebVitals.coverage.test.tsx": "web-vitals.ts",
   "src/hooks/__tests__/useWebhookConfig.test.tsx": "security-alerts-webhook.ts",
@@ -3025,7 +3025,7 @@
   "src/hooks/useCoachingTrack.ts": "@tanstack/react-query",
   "src/hooks/useComplianceRules.ts": "client.ts",
   "src/hooks/useConferenceRecording.ts": "formatDuration",
-  "src/hooks/useConsent.ts": "useConsent.coverage.test.tsx",
+  "src/hooks/useConsent.ts": "useCrmFieldSuggestions.coverage.test.tsx",
   "src/hooks/useContactAlerts.ts": "useCallRecording.ts",
   "src/hooks/useContactInsights.ts": "client.ts",
   "src/hooks/useContacts.ts": "CreateContactDialog.tsx",
@@ -3097,7 +3097,7 @@
   "src/hooks/useRateLimitData.ts": "client.ts",
   "src/hooks/useRealtimeHoldAlerts.ts": "useQualityMetrics",
   "src/hooks/useReauth.ts": "useReauth",
-  "src/hooks/useRecordings.ts": "useRecordings.ts",
+  "src/hooks/useRecordings.ts": "useCrmFieldSuggestions.coverage.test.tsx",
   "src/hooks/useRedactionLog.ts": "useRedactionLog.ts",
   "src/hooks/useRenewals.ts": "vitest",
   "src/hooks/useRingGroups.ts": "RingGroupFormDialog.tsx",
@@ -3114,16 +3114,16 @@
   "src/hooks/useSessionManager.ts": "client.ts",
   "src/hooks/useShiftSwapSuggestions.ts": "useDataLakeExports.test.tsx",
   "src/hooks/useShifts.ts": "useTimeOff.coverage.test.tsx",
-  "src/hooks/useSipCall.ts": "formatDuration",
+  "src/hooks/useSipCall.ts": "useSipCall",
   "src/hooks/useSkills.ts": "@tanstack/react-query",
-  "src/hooks/useSuccessPlans.ts": "sonner",
-  "src/hooks/useSupervisorPanel.ts": "client.ts",
+  "src/hooks/useSuccessPlans.ts": "react",
+  "src/hooks/useSupervisorPanel.ts": "VoiceAssistantDialog.tsx",
   "src/hooks/useSurveys.ts": "useSurveys.coverage.test.tsx",
   "src/hooks/useSyncHistory.ts": "sync-history.ts",
   "src/hooks/useTalkRatio.ts": "lucide-react",
   "src/hooks/useTestWebhook.ts": "useTestWebhook.ts",
   "src/hooks/useTimeOff.ts": "useTimeOff.coverage.test.tsx",
-  "src/hooks/useTrackers.ts": "useTrackers.ts",
+  "src/hooks/useTrackers.ts": "Rotas protegidas sem `roles:` (etapa 090)",
   "src/hooks/useTrunkFailoverMonitor.ts": "useQualityMetrics",
   "src/hooks/useTrunkHealth.ts": "Memories",
   "src/hooks/useTrunkMetrics.ts": "@tanstack/react-query",
@@ -3136,13 +3136,13 @@
   "src/hooks/useVoicePreferences.ts": "useVoicePreferences.ts",
   "src/hooks/useVoipAnomalies.ts": "useVoipAnomalies.ts",
   "src/hooks/useVoipAutoRemediation.ts": "useSipCall",
-  "src/hooks/useVoipCapacityRecommendations.ts": "@tanstack/react-query",
+  "src/hooks/useVoipCapacityRecommendations.ts": "tracing.ts",
   "src/hooks/useVoipDiagnosticVoiceQA.ts": "@tanstack/react-query",
   "src/hooks/useVoipExecutiveNarrative.ts": "@tanstack/react-query",
   "src/hooks/useVoipExecutiveSummary.ts": "client.ts",
   "src/hooks/useVoipMonitoringSettings.ts": "@tanstack/react-query",
   "src/hooks/useVoipQualityAlertsSummary.ts": "client.ts",
-  "src/hooks/useVoipQualityForecast.ts": "@tanstack/react-query",
+  "src/hooks/useVoipQualityForecast.ts": "tracing.ts",
   "src/hooks/useVoipQualityMonitor.ts": "useVoipQualityMonitor.ts",
   "src/hooks/useVoipRecommendationActions.ts": "Memories",
   "src/hooks/useVoipRecommendationHistory.ts": "tracing.ts",
@@ -3150,7 +3150,7 @@
   "src/hooks/useVoipRecommendationSimulate.ts": "@tanstack/react-query",
   "src/hooks/useVoipRecommendations.ts": "lucide-react",
   "src/hooks/useVoipTrunks.ts": "useVoipTrunks.ts",
-  "src/hooks/useWavoipCall.ts": "useSipCall",
+  "src/hooks/useWavoipCall.ts": "dialing-gate.ts",
   "src/hooks/useWebAuthn.ts": "useWebAuthn.ts",
   "src/hooks/useWebVitals.ts": "web-vitals.ts",
   "src/hooks/useWebhookConfig.ts": "security-alerts-webhook.ts",
@@ -3182,7 +3182,7 @@
   "src/lib/__tests__/dialer-filter-storage.test.ts": "PhoneQuickAccess.tsx",
   "src/lib/__tests__/dialer-tag-filter.test.ts": "PhoneQuickAccess.tsx",
   "src/lib/__tests__/dialer-tags-and-ringtone.test.ts": "useRingtoneSettings.ts",
-  "src/lib/__tests__/dialing-gate.test.ts": "useSipCall",
+  "src/lib/__tests__/dialing-gate.test.ts": "dialing-gate.ts",
   "src/lib/__tests__/dnc-reconcile.test.ts": "reconcile.ts",
   "src/lib/__tests__/edge-cases-stress.test.ts": "utilities-comprehensive.test.ts",
   "src/lib/__tests__/edgeError.test.ts": "useLDAPSync.ts",
@@ -3271,7 +3271,7 @@
   "src/lib/dialer-favorite-tags.ts": "PhoneQuickAccess.tsx",
   "src/lib/dialer-favorites-order.ts": "useRingtoneSettings.ts",
   "src/lib/dialer-filter-storage.ts": "PhoneQuickAccess.tsx",
-  "src/lib/dialer/dialing-gate.ts": "useSipCall",
+  "src/lib/dialer/dialing-gate.ts": "dialing-gate.ts",
   "src/lib/dialer/predictive-pace.ts": "CR-6 — A mesma regra de negócio com duas fórmulas",
   "src/lib/dialerLink.ts": "PhoneDialer.tsx",
   "src/lib/dnc/reconcile.ts": "reconcile.ts",
@@ -3489,7 +3489,7 @@
   "src/pages/admin/WebhookHealth.tsx": "WebhookHealth.tsx",
   "src/pages/admin/__tests__/ClientErrors.test.tsx": "useClientErrors.ts",
   "src/pages/admin/__tests__/CronHealthCard.test.tsx": "lucide-react",
-  "src/pages/admin/__tests__/SloDashboard.meta.test.tsx": "SloDashboard.meta.test.tsx",
+  "src/pages/admin/__tests__/SloDashboard.meta.test.tsx": "@tanstack/react-query",
   "src/pages/admin/database-health/ActivityCards.tsx": "lucide-react",
   "src/pages/admin/database-health/BloatCard.tsx": "lucide-react",
   "src/pages/admin/database-health/CronHealthCard.tsx": "lucide-react",

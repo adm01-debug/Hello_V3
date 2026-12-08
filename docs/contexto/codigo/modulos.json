@@ -3278,7 +3278,7 @@
    "modulo": "components/supervisor",
    "arquivos": 11,
    "testes": 1,
-   "linhas": 580,
+   "linhas": 593,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3318,6 +3318,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "button"
    ],
    "diretos": {
@@ -3848,7 +3849,7 @@
    "modulo": "hooks",
    "arquivos": 181,
    "testes": 0,
-   "linhas": 24192,
+   "linhas": 24211,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

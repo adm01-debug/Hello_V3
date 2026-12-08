@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(supervisor): leituras de chamadas e metricas deixam de engolir erro (achado 201) (#719)",
    "feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)",
    "fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)",
    "fix(sla): conversa resolvida fora do prazo volta a contar violacao (etapa 112) (#705)",
-   "feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)",
-   "fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)"
+   "feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)"
   ]
  },
  "pr_template": null,

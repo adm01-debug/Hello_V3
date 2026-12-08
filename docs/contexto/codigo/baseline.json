@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b59ae81ce67dcfa6d98f762acf8cb9b0d1d81b34",
+  "commit": "15c07fd2bb5c4a87d0f4939d5a3244b240be5f46",
   "branch": "main",
-  "data_commit": "2026-12-08T11:51:44Z",
+  "data_commit": "2026-12-08T12:06:10Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "15c07fd",
+    "data": "2026-12-08",
+    "assunto": "fix(supervisor): leituras de chamadas e metricas deixam de engolir erro (achado 201) (#719)"
+   },
    {
     "sha": "b59ae81",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "64d2d1c",
     "data": "2026-12-07",
     "assunto": "fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)"
-   },
-   {
-    "sha": "8747551",
-    "data": "2026-12-07",
-    "assunto": "feat(escala): botao e dialog para solicitar folga (#682)"
    }
   ],
-  "arquivos_mudados_7d": 587,
+  "arquivos_mudados_7d": 589,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 253
+    "mudancas": 254
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/validate-geo/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/voip-recommendations/index.ts",
     "mudancas": 6
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2082,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 199909,
+  "linhas_codigo": 199953,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 409,
-   "linhas": 48965
+   "linhas": 48978
   },
   "src/contexts": {
    "arquivos": 7,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 397,
-   "linhas": 52143
+   "linhas": 52174
   },
   "src/integrations": {
    "arquivos": 4,

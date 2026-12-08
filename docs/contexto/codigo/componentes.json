@@ -4146,7 +4146,7 @@
     "SupervisorPanel"
    ],
    "export_default": null,
-   "linhas": 31,
+   "linhas": 44,
    "dominio": "components/supervisor",
    "hooks_locais": [
     "useSupervisorPanel"

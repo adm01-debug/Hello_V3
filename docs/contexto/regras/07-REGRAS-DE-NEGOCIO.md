@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b59ae81ce6` · branch `main` · 2026-12-08 11:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15c07fd2bb` · branch `main` · 2026-12-08 12:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2551,6 +2551,7 @@ _nenhum item encontrado_
 | Não foi possível processar a fila agora | `src/components/settings/BitrixSyncStatus.tsx` |
 | ${fnName} executado, mas a auditoria não registrou a ação | `src/components/settings/SystemMaintenancePanel.tsx` |
 | Erro ao executar ${fnName} | `src/components/settings/SystemMaintenancePanel.tsx` |
+|              className= | `src/components/supervisor/SupervisorPanel.tsx` |
 | ; import { useLiveTranslation } from  | `src/components/translation/LiveTranslationPanel.tsx` |
 |  className={cn(alertVariants({ variant }), className)} {...props} /> )); Alert.displayName =  | `src/components/ui/alert.tsx` |
 | useCarousel must be used within a <Carousel /> | `src/components/ui/carousel.tsx` |
@@ -2717,8 +2718,7 @@ _nenhum item encontrado_
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
-| Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
-| … +271 linhas — lista completa em `context.json` | |
+| … +272 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2771,7 +2771,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3991 testes em 486 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3993 testes em 486 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2801,6 +2801,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/logger.test.ts` | 21 | Logger Module · Basic logging methods · logger.debug calls console.debug · logger.info calls console.info … |
 | `src/lib/__tests__/queue-metrics.test.ts` | 21 | serviceLevel · devolve null para lista vazia · conta atendida dentro do limiar como 100% · limiar e inclusivo … |
 | `src/hooks/__tests__/useConversations.coverage.test.tsx` | 20 | useConversations · fetches with filters applied · handles fetch error · useConversationMessages … |
+| `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 20 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `src/hooks/__tests__/useExtensionsAdmin.test.tsx` | 19 | useExtensionsAdmin · sem filtro devolve todos os ramais · repassa o estado de carregamento · estatisticas separam online, sem trunk e media de saude … |
 | `src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx` | 19 | useVoicePrints · loads voice prints list · enrolls successfully · enroll error path triggers toast.error … |
 | `src/lib/__tests__/dialer-favorites-and-alert.test.ts` | 19 | dialer-favorites-order — simulação de centenas de cenários · preserva o conjunto de itens em qualquer movimento (PBT) · sempre gera posições densas 0..n-1 (PBT) · é imutável: nunca altera o array original … |
@@ -2809,7 +2810,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useQueueMetrics.coverage.test.tsx` | 18 | useQueueMetrics · fetches metrics and computes values · conta em espera apenas chamadas on_hold, nunca um status inventado · checkGoalStatus handles gte and lte operators … |
 | `src/hooks/__tests__/useSecurityAlertNotifications.test.tsx` | 18 | useSecurityAlertNotifications · carrega a primeira pagina e expoe os alertas · sempre filtra categoria security e janela de 30 dias · filtro de origem vira eq em source_type … |
 | `src/hooks/__tests__/useSecurityHooks.test.ts` | 18 | usePermissions · Permission checking logic · hasPermission returns true for existing permission · hasPermission returns false for missing permission … |
-| `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 18 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `src/lib/__tests__/security-alerts-presets.test.ts` | 18 | security-alerts-presets · loadPresets · retorna [] quando storage vazio · retorna [] quando JSON inválido … |
 | `src/hooks/__tests__/useClientErrors.test.tsx` | 17 | clientErrorTypeLabel · traduz os tipos conhecidos · tipo desconhecido aparece cru · useClientErrors … |
 | `src/lib/__tests__/softphone-utils.test.ts` | 17 | formatCallDuration · formats 0 seconds · formats under a minute · formats exact minutes … |

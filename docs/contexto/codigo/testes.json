@@ -2120,11 +2120,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 330,
+   "linhas": 342,
    "testa": [
     "src/hooks/useSupervisorPanel.ts"
    ],
-   "casos": 17
+   "casos": 19
   },
   {
    "arquivo": "src/hooks/__tests__/useSurveys.coverage.test.tsx",

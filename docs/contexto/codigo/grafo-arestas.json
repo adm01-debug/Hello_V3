@@ -3005,6 +3005,7 @@
    "src/hooks/useCriticalAlertNotifications.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/error-message.ts",
    "src/lib/logger.ts",
    "src/lib/metrics/queue.ts",
    "src/lib/safe-date.ts",
