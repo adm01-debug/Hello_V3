@@ -176,7 +176,7 @@
    "nome": "analyze-live-utterance",
    "entrada": "supabase/functions/analyze-live-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 237,
+   "linhas": 236,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -202,6 +202,7 @@
    ],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "rate-limit.ts",
     "resilience.ts",
     "validator.ts"
@@ -285,7 +286,7 @@
    "nome": "approve-password-reset",
    "entrada": "supabase/functions/approve-password-reset/index.ts",
    "arquivos": 1,
-   "linhas": 161,
+   "linhas": 155,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -650,7 +651,7 @@
    "nome": "check-hold-alerts",
    "entrada": "supabase/functions/check-hold-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 127,
+   "linhas": 126,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -670,7 +671,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "cors.ts"
+    "cors.ts",
+    "errors.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -717,7 +719,7 @@
    "nome": "cleanup-lock-conflicts",
    "entrada": "supabase/functions/cleanup-lock-conflicts/index.ts",
    "arquivos": 1,
-   "linhas": 105,
+   "linhas": 100,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -737,7 +739,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "cron-db-token.ts"
+    "cron-db-token.ts",
+    "errors.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -781,7 +784,7 @@
    "nome": "compute-account-health",
    "entrada": "supabase/functions/compute-account-health/index.ts",
    "arquivos": 1,
-   "linhas": 178,
+   "linhas": 176,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -804,6 +807,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"
    ],
@@ -1032,7 +1036,7 @@
    "nome": "detect-churn-risk",
    "entrada": "supabase/functions/detect-churn-risk/index.ts",
    "arquivos": 1,
-   "linhas": 196,
+   "linhas": 194,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1055,6 +1059,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"
    ],
@@ -1298,7 +1303,7 @@
    "nome": "enroll-voice",
    "entrada": "supabase/functions/enroll-voice/index.ts",
    "arquivos": 1,
-   "linhas": 108,
+   "linhas": 107,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1317,6 +1322,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "rate-limit.ts",
     "validator.ts",
     "voice-utils.ts"
@@ -1371,7 +1377,7 @@
    "nome": "extract-crm-fields",
    "entrada": "supabase/functions/extract-crm-fields/index.ts",
    "arquivos": 1,
-   "linhas": 179,
+   "linhas": 178,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1394,6 +1400,7 @@
    ],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "rate-limit.ts",
     "resilience.ts",
     "validator.ts"
@@ -2080,7 +2087,7 @@
    "nome": "redact-sensitive-audio",
    "entrada": "supabase/functions/redact-sensitive-audio/index.ts",
    "arquivos": 1,
-   "linhas": 127,
+   "linhas": 126,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2100,6 +2107,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "rate-limit.ts",
     "validator.ts",
     "voice-utils.ts"
@@ -2267,7 +2275,7 @@
    "nome": "search-calls",
    "entrada": "supabase/functions/search-calls/index.ts",
    "arquivos": 1,
-   "linhas": 138,
+   "linhas": 136,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2336,7 +2344,7 @@
    "nome": "send-survey",
    "entrada": "supabase/functions/send-survey/index.ts",
    "arquivos": 1,
-   "linhas": 108,
+   "linhas": 106,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2357,6 +2365,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "cors.ts",
+    "errors.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2394,6 +2403,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "numeric-body-schemas.ts",
     "sip-secret.ts",
     "validator.ts"
@@ -2755,7 +2765,7 @@
    "nome": "verify-voice",
    "entrada": "supabase/functions/verify-voice/index.ts",
    "arquivos": 1,
-   "linhas": 100,
+   "linhas": 99,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2777,6 +2787,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "cors.ts",
+    "errors.ts",
     "rate-limit.ts",
     "validator.ts",
     "voice-utils.ts"
@@ -2863,7 +2874,7 @@
    "nome": "voip-anomaly-detector",
    "entrada": "supabase/functions/voip-anomaly-detector/index.ts",
    "arquivos": 1,
-   "linhas": 194,
+   "linhas": 191,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2881,6 +2892,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [],
@@ -2893,7 +2905,7 @@
    "nome": "voip-anomaly-remediation",
    "entrada": "supabase/functions/voip-anomaly-remediation/index.ts",
    "arquivos": 1,
-   "linhas": 256,
+   "linhas": 248,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2912,6 +2924,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [],
@@ -2924,7 +2937,7 @@
    "nome": "voip-capacity-forecast",
    "entrada": "supabase/functions/voip-capacity-forecast/index.ts",
    "arquivos": 1,
-   "linhas": 182,
+   "linhas": 179,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2943,6 +2956,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "operation-capacity.ts",
     "validator.ts"
    ],
@@ -2958,7 +2972,7 @@
    "nome": "voip-capacity-recommendations",
    "entrada": "supabase/functions/voip-capacity-recommendations/index.ts",
    "arquivos": 1,
-   "linhas": 201,
+   "linhas": 200,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2978,6 +2992,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "resilience.ts"
    ],
    "chamada_pelo_front": [
@@ -3210,7 +3225,7 @@
    "nome": "voip-quality-forecast",
    "entrada": "supabase/functions/voip-quality-forecast/index.ts",
    "arquivos": 1,
-   "linhas": 248,
+   "linhas": 245,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3228,6 +3243,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "errors.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -3450,7 +3466,7 @@
    "nome": "voip-trunks-healthcheck",
    "entrada": "supabase/functions/voip-trunks-healthcheck/index.ts",
    "arquivos": 1,
-   "linhas": 200,
+   "linhas": 199,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3478,6 +3494,7 @@
     "allowed-hosts.ts",
     "cors.ts",
     "cron-db-token.ts",
+    "errors.ts",
     "resilience.ts"
    ],
    "chamada_pelo_front": [

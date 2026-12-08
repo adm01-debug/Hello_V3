@@ -5063,6 +5063,7 @@
   ],
   "supabase/functions/analyze-live-utterance/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validator.ts"
@@ -5149,7 +5150,8 @@
    "supabase/functions/_shared/queue-metrics.ts"
   ],
   "supabase/functions/check-hold-alerts/index.ts": [
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts"
   ],
   "supabase/functions/check-queue-metrics/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5159,7 +5161,8 @@
   ],
   "supabase/functions/cleanup-lock-conflicts/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/cron-db-token.ts"
+   "supabase/functions/_shared/cron-db-token.ts",
+   "supabase/functions/_shared/errors.ts"
   ],
   "supabase/functions/cleanup-recordings/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5167,6 +5170,7 @@
   ],
   "supabase/functions/compute-account-health/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
    "supabase/functions/_shared/validator.ts"
   ],
@@ -5206,6 +5210,7 @@
   ],
   "supabase/functions/detect-churn-risk/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
    "supabase/functions/_shared/validator.ts"
   ],
@@ -5253,6 +5258,7 @@
   ],
   "supabase/functions/enroll-voice/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/_shared/voice-utils.ts"
@@ -5266,6 +5272,7 @@
   ],
   "supabase/functions/extract-crm-fields/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validator.ts"
@@ -5386,6 +5393,7 @@
   ],
   "supabase/functions/redact-sensitive-audio/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/_shared/voice-utils.ts"
@@ -5426,10 +5434,12 @@
   "supabase/functions/send-survey/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/sip-config/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
    "supabase/functions/_shared/sip-secret.ts",
    "supabase/functions/_shared/validator.ts"
@@ -5492,6 +5502,7 @@
   "supabase/functions/verify-voice/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/_shared/voice-utils.ts"
@@ -5508,19 +5519,23 @@
   ],
   "supabase/functions/voip-anomaly-detector/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/voip-anomaly-remediation/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/voip-capacity-forecast/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/operation-capacity.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/voip-capacity-recommendations/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/resilience.ts"
   ],
   "supabase/functions/voip-diagnostic-voice-qa/index.ts": [
@@ -5559,6 +5574,7 @@
   ],
   "supabase/functions/voip-quality-forecast/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/voip-quality-heatmap/index.ts": [
@@ -5597,6 +5613,7 @@
    "supabase/functions/_shared/allowed-hosts.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-db-token.ts",
+   "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/resilience.ts"
   ],
   "supabase/functions/voip-trunks-manage/index.ts": [

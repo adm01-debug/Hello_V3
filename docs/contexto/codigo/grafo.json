@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 994,
- "arestas": 4000,
+ "arestas": 4017,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -53,16 +53,16 @@
    "importado_por": 79
   },
   {
+   "arquivo": "supabase/functions/_shared/errors.ts",
+   "importado_por": 77
+  },
+  {
    "arquivo": "supabase/functions/_shared/validator.ts",
    "importado_por": 73
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 63
-  },
-  {
-   "arquivo": "supabase/functions/_shared/errors.ts",
-   "importado_por": 60
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8d3e52807020a796b7d1f2d6c34c6c4a0ff805af",
+  "sha": "0a8ef0c5aed4b59c696e3318c90b2643d9294650",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 13:10 UTC",
+  "generated_at": "2026-12-08 13:59 UTC",
   "files_total": 2129,
   "code_files": 1902,
-  "code_lines": 234226
+  "code_lines": 234182
  },
  "version": "1.3.2",
- "facts_hash": "dcf489a42e58b510",
+ "facts_hash": "329ba05943a44801",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36893,7 +36893,7 @@
   {
    "module": "supabase/functions",
    "files": 247,
-   "lines": 27893,
+   "lines": 27849,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -125643,7 +125643,7 @@
   },
   "supabase/functions/analyze-live-utterance/index.ts": {
    "path": "supabase/functions/analyze-live-utterance/index.ts",
-   "lines": 237,
+   "lines": 236,
    "tables": [
     {
      "table": "compliance_rules",
@@ -125796,7 +125796,7 @@
   },
   "supabase/functions/approve-password-reset/index.ts": {
    "path": "supabase/functions/approve-password-reset/index.ts",
-   "lines": 161,
+   "lines": 155,
    "tables": [
     {
      "table": "password_reset_requests",
@@ -126692,7 +126692,7 @@
   },
   "supabase/functions/check-hold-alerts/index.ts": {
    "path": "supabase/functions/check-hold-alerts/index.ts",
-   "lines": 127,
+   "lines": 126,
    "tables": [
     {
      "table": "hold_alert_settings",
@@ -126835,7 +126835,7 @@
   },
   "supabase/functions/cleanup-lock-conflicts/index.ts": {
    "path": "supabase/functions/cleanup-lock-conflicts/index.ts",
-   "lines": 105,
+   "lines": 100,
    "tables": [
     {
      "table": "user_profiles",
@@ -126994,7 +126994,7 @@
   },
   "supabase/functions/compute-account-health/index.ts": {
    "path": "supabase/functions/compute-account-health/index.ts",
-   "lines": 178,
+   "lines": 176,
    "tables": [
     {
      "table": "accounts",
@@ -127434,7 +127434,7 @@
   },
   "supabase/functions/detect-churn-risk/index.ts": {
    "path": "supabase/functions/detect-churn-risk/index.ts",
-   "lines": 196,
+   "lines": 194,
    "tables": [
     {
      "table": "call_sessions",
@@ -127919,7 +127919,7 @@
   },
   "supabase/functions/enroll-voice/index.ts": {
    "path": "supabase/functions/enroll-voice/index.ts",
-   "lines": 108,
+   "lines": 107,
    "tables": [
     {
      "table": "voice_prints",
@@ -128054,7 +128054,7 @@
   },
   "supabase/functions/extract-crm-fields/index.ts": {
    "path": "supabase/functions/extract-crm-fields/index.ts",
-   "lines": 179,
+   "lines": 178,
    "tables": [
     {
      "table": "contacts",
@@ -129372,7 +129372,7 @@
   },
   "supabase/functions/redact-sensitive-audio/index.ts": {
    "path": "supabase/functions/redact-sensitive-audio/index.ts",
-   "lines": 127,
+   "lines": 126,
    "tables": [
     {
      "table": "call_transcriptions",
@@ -129624,7 +129624,7 @@
   },
   "supabase/functions/search-calls/index.ts": {
    "path": "supabase/functions/search-calls/index.ts",
-   "lines": 138,
+   "lines": 136,
    "exports": [
     "function handler"
    ],
@@ -129716,7 +129716,7 @@
   },
   "supabase/functions/send-survey/index.ts": {
    "path": "supabase/functions/send-survey/index.ts",
-   "lines": 108,
+   "lines": 106,
    "tables": [
     {
      "table": "surveys",
@@ -130281,7 +130281,7 @@
   },
   "supabase/functions/verify-voice/index.ts": {
    "path": "supabase/functions/verify-voice/index.ts",
-   "lines": 100,
+   "lines": 99,
    "tables": [
     {
      "table": "voice_prints",
@@ -130356,7 +130356,7 @@
   },
   "supabase/functions/voip-anomaly-detector/index.ts": {
    "path": "supabase/functions/voip-anomaly-detector/index.ts",
-   "lines": 194,
+   "lines": 191,
    "exports": [
     "function detectAnomalies"
    ],
@@ -130401,7 +130401,7 @@
   },
   "supabase/functions/voip-anomaly-remediation/index.ts": {
    "path": "supabase/functions/voip-anomaly-remediation/index.ts",
-   "lines": 256,
+   "lines": 248,
    "exports": [
     "type AnomalyKind",
     "type AnomalyMetric",
@@ -130469,7 +130469,7 @@
   },
   "supabase/functions/voip-capacity-forecast/index.ts": {
    "path": "supabase/functions/voip-capacity-forecast/index.ts",
-   "lines": 182,
+   "lines": 179,
    "exports": [
     "interface ForecastDay",
     "interface HistoryDay",
@@ -130512,7 +130512,7 @@
   },
   "supabase/functions/voip-capacity-recommendations/index.ts": {
    "path": "supabase/functions/voip-capacity-recommendations/index.ts",
-   "lines": 201,
+   "lines": 200,
    "exports": [
     "interface CapacityRecommendation",
     "interface CapacityResult",
@@ -130998,7 +130998,7 @@
   },
   "supabase/functions/voip-quality-forecast/index.ts": {
    "path": "supabase/functions/voip-quality-forecast/index.ts",
-   "lines": 248,
+   "lines": 245,
    "exports": [
     "interface QualitySample",
     "interface ForecastPoint",
@@ -131489,7 +131489,7 @@
   },
   "supabase/functions/voip-trunks-healthcheck/index.ts": {
    "path": "supabase/functions/voip-trunks-healthcheck/index.ts",
-   "lines": 200,
+   "lines": 199,
    "tables": [
     {
      "table": "voip_trunks",
@@ -134497,10 +134497,53 @@
   }
  },
  "git": {
-  "sha": "8d3e52807020a796b7d1f2d6c34c6c4a0ff805af",
+  "sha": "0a8ef0c5aed4b59c696e3318c90b2643d9294650",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0a8ef0c",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edges): 22 edges param de vazar mensagem interna no 500 (item 213) (#723)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/analyze-live-utterance/index.ts",
+     "supabase/functions/approve-password-reset/index.ts",
+     "supabase/functions/check-hold-alerts/index.ts",
+     "supabase/functions/cleanup-lock-conflicts/index.ts",
+     "supabase/functions/compute-account-health/index.ts",
+     "supabase/functions/detect-churn-risk/index.ts",
+     "supabase/functions/enroll-voice/index.ts",
+     "supabase/functions/export-data-lake/index.ts",
+     "supabase/functions/extract-crm-fields/index.ts",
+     "supabase/functions/forecast-call-volume/index.ts",
+     "supabase/functions/ocr-virtual-fax/index.ts",
+     "supabase/functions/redact-sensitive-audio/index.ts",
+     "supabase/functions/search-calls/index.ts",
+     "supabase/functions/send-survey/index.ts",
+     "supabase/functions/sip-config/index.ts",
+     "supabase/functions/verify-voice/index.ts",
+     "supabase/functions/voip-anomaly-detector/index.ts",
+     "supabase/functions/voip-anomaly-remediation/index.ts",
+     "supabase/functions/voip-capacity-forecast/index.ts",
+     "supabase/functions/voip-capacity-recommendations/index.ts",
+     "supabase/functions/voip-quality-forecast/index.ts",
+     "supabase/functions/voip-trunks-healthcheck/index.ts"
+    ]
+   },
+   {
+    "sha": "57f3209",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): marca 5 pendencias ja corrigidas com a evidencia do codigo atual (#721)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "8d3e528",
     "date": "2026-12-08",
@@ -134915,32 +134958,6 @@
      "src/pages/__tests__/PhoneDialer.compliance.test.tsx",
      "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx"
     ]
-   },
-   {
-    "sha": "8747551",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(escala): botao e dialog para solicitar folga (#682)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
-     "src/hooks/useTimeOff.ts",
-     "src/pages/Scheduling.tsx",
-     "src/pages/__tests__/Scheduling.folga.test.tsx"
-    ]
-   },
-   {
-    "sha": "b9212bd",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(onboarding): progresso do setup persiste por usuario (#681)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useOnboardingProgress.test.ts",
-     "src/hooks/useOnboardingProgress.ts",
-     "src/pages/Onboarding.tsx",
-     "src/pages/__tests__/Onboarding.persistencia.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134950,11 +134967,15 @@
    ],
    [
     "docs/edge-functions/README.md",
-    12
+    13
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    9
+    11
+   ],
+   [
+    "supabase/functions/analyze-live-utterance/index.ts",
+    3
    ],
    [
     "src/pages/RoutingRules.tsx",
@@ -134969,11 +134990,35 @@
     3
    ],
    [
-    "src/components/queues/QueueAudioLibrary.tsx",
+    "supabase/functions/export-data-lake/index.ts",
     2
    ],
    [
-    "supabase/functions/analyze-live-utterance/index.ts",
+    "supabase/functions/extract-crm-fields/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/forecast-call-volume/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/ocr-virtual-fax/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/redact-sensitive-audio/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/verify-voice/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/voip-capacity-forecast/index.ts",
+    2
+   ],
+   [
+    "src/components/queues/QueueAudioLibrary.tsx",
     2
    ],
    [
@@ -134994,34 +135039,6 @@
    ],
    [
     "supabase/functions/voip-executive-summary/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/enforce-sla/__tests__/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/enforce-sla/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/voip-recommendations/__tests__/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/routing-rules.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/routing-rules_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/chat-widget-session/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/email-inbound/index.ts",
     2
    ]
   ]

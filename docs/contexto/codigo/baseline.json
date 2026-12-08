@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d3e52807020a796b7d1f2d6c34c6c4a0ff805af",
+  "commit": "0a8ef0c5aed4b59c696e3318c90b2643d9294650",
   "branch": "main",
-  "data_commit": "2026-12-08T12:45:37Z",
+  "data_commit": "2026-12-08T13:43:50Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0a8ef0c",
+    "data": "2026-12-08",
+    "assunto": "fix(edges): 22 edges param de vazar mensagem interna no 500 (item 213) (#723)"
+   },
+   {
+    "sha": "57f3209",
+    "data": "2026-12-08",
+    "assunto": "docs(auditoria): marca 5 pendencias ja corrigidas com a evidencia do codigo atual (#721)"
+   },
    {
     "sha": "8d3e528",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "2dcf3f3",
     "data": "2026-12-07",
     "assunto": "feat: roteamento passa a aplicar as routing_rules nas entradas (#688)"
-   },
-   {
-    "sha": "35fb73a",
-    "data": "2026-12-07",
-    "assunto": "fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)"
-   },
-   {
-    "sha": "4400fd2",
-    "data": "2026-12-07",
-    "assunto": "feat(seguranca): toda rota protegida declara o papel que abre a tela (A-292) (#686)"
    }
   ],
-  "arquivos_mudados_7d": 611,
+  "arquivos_mudados_7d": 622,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "src/components/dialer",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -230,12 +230,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/qa/03-ACHADOS.md",
+    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 10
+    "arquivo": "docs/qa/03-ACHADOS.md",
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "AGENTS.md",
     "mudancas": 6
    },
@@ -274,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
    },
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/extract-crm-fields/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/voip-recommendations/index.ts",
     "mudancas": 6
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2082,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 200063,
+  "linhas_codigo": 200019,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 27893
+   "linhas": 27849
   },
   "tailwind.config.ts": {
    "arquivos": 1,
