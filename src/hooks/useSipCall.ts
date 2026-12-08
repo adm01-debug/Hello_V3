@@ -434,6 +434,24 @@ export interface SipCallState {
 
   const sendDTMF = useCallback((tone: string) => { if (sessionRef.current) sessionRef.current.sendDTMF(tone); }, []);
 
+  // Item 073: o painel ja mostrava o destino e os botoes de confirmar/cancelar a
+  // transferencia, mas nada chegava ao PBX - a chamada continuava no ramal do
+  // agente e o destino nunca tocava. JsSIP nao faz transferencia assistida com
+  // segunda perna; o que o PBX honra e o REFER (RFC 5589) para o destino.
+  const transferCall = useCallback((target: string): boolean => {
+    const clean = (target ?? '').replace(/\D/g, '');
+    if (!clean) return false;
+    if (!sessionRef.current || !serverRef.current) throw new Error('sem chamada SIP ativa');
+    try {
+      sessionRef.current.refer(`sip:${clean}@${serverRef.current}`);
+      log.info('Transferencia enviada (REFER)', { target: clean });
+      return true;
+    } catch (e) {
+      log.error('Falha ao enviar a transferencia (REFER)', e);
+      throw new Error('A operadora recusou a transferencia');
+    }
+  }, []);
+
   const disconnect = useCallback(() => {
     if (sessionRef.current) { try { sessionRef.current.terminate(); } catch { /* ignore */ } sessionRef.current = null; }
     if (uaRef.current) { try { uaRef.current.stop(); } catch { /* ignore */ } uaRef.current = null; }
@@ -455,7 +473,7 @@ export interface SipCallState {
       pc: activePc,
       // elemento <audio> do áudio remoto, exposto para o seletor de saída (setSinkId)
       remoteAudioRef,
-      connect, disconnect, startCall, endCall, answerCall, rejectCall, toggleMute, toggleHold, sendDTMF,
+      connect, disconnect, startCall, endCall, answerCall, rejectCall, toggleMute, toggleHold, sendDTMF, transferCall,
       setDbSessionId,
    };
 }
