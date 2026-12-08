@@ -3660,12 +3660,12 @@
   {
    "arquivo": "src/pages/__tests__/SlaViolations.test.tsx",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 164,
    "testa": [
     "src/hooks/useSLA.ts",
     "src/pages/SlaViolations.tsx"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/pages/__tests__/Status.test.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `451b9599f1` · branch `main` · 2026-12-08 15:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe9b19772d` · branch `main` · 2026-12-08 17:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1999,6 +1999,7 @@ _nenhum item encontrado_
 | `REDACTION_LOG_LIMIT` | `50` | `src/hooks/useRedactionLog.ts` |
 | `SLA_COMPLIANCE_BREACHES_LIMIT` | `50` | `src/hooks/useSLA.ts` |
 | `SLA_VIOLATION_STATS_SAMPLE` | `2000` | `src/hooks/useSLA.ts` |
+| `SLA_LIVE_OVERDUE_LIMIT` | `20` | `src/hooks/useSLA.ts` |
 | `SLA_VIOLATIONS_PAGE_SIZE` | `20` | `src/hooks/useSLA.ts` |
 | `ALL_SOURCES` | `"__all__"` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useSecurityAlertNotifications.ts` |
@@ -2778,7 +2779,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4005 testes em 486 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4007 testes em 486 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2936,6 +2937,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useWebhookHistory.test.tsx` | 9 | useWebhookHistory · carrega o historico persistido na montagem · refreshKey positivo recarrega o historico · refreshKey 0 nao recarrega … |
 | `src/lib/__tests__/device-identity.test.ts` | 9 | device-identity · sanitize sempre respeita o CHECK do banco (trim + limite) · sanitize é idempotente · sanitize rejeita não-strings … |
 | `src/lib/__tests__/errorReporter.test.ts` | 9 | errorReporter · nao monta linha sem usuario autenticado · grava so o pathname da rota (query e hash ficam de fora) · trunca mensagem e stack nos limites da tabela … |
+| `src/pages/__tests__/SlaViolations.test.tsx` | 9 | SlaViolations · mostra os indicadores do periodo · lista contato, motivo e atraso de cada violacao · mostra vazio quando nao ha violacao … |
 | `supabase/functions/__tests__/geo-decision.test.ts` | 9 | allowlist: pais listado e permitido · allowlist: pais fora da lista e bloqueado · blocklist: pais listado e bloqueado · blocklist: pais fora da lista e permitido … |
 | `supabase/functions/_shared/__tests__/auth_test.ts` | 9 | auth: requireUser sem header Authorization devolve 401 · auth: requireUser com header que nao e Bearer devolve 401 · auth: header Bearer vazio devolve 401 · auth: erro de credencial devolve o envelope com CORS da origem do chamador … |
 | `supabase/functions/_shared/__tests__/resilience.test.ts` | 9 | retry: sucesso na primeira tentativa não dorme · retry: exponencial sem jitter é determinístico · retry: respeita shouldRetry (não repete em 4xx) · retry: repete em 429 e 5xx … |
@@ -3012,7 +3014,6 @@ _nenhum item encontrado_
 | `src/lib/metrics/__tests__/mos.test.ts` | 7 | classifyMos · usa 3.5 como fronteira de ruim · separa mediano, bom e excelente · trata ausência e valores inválidos como unknown … |
 | `src/lib/mfa/__tests__/index.coverage.test.ts` | 7 | mfa (coverage) · returns disabled default when no settings row · maps existing settings row including backup codes · handles settings row with falsy/missing fields … |
 | `src/lib/session/__tests__/index.coverage.test.ts` | 7 | session/index · getActiveSessions maps rows · getActiveSessions handles null data and is_active falsy · terminateSession returns true when no error … |
-| `src/pages/__tests__/SlaViolations.test.tsx` | 7 | SlaViolations · mostra os indicadores do periodo · lista contato, motivo e atraso de cada violacao · mostra vazio quando nao ha violacao … |
 | `supabase/functions/cleanup-recordings/__tests__/retencao_test.ts` | 7 | corte de retencao fica exatamente 180 dias atras · gravacao com 179 dias ainda nao vence · gravacao com 181 dias vence · cron: aceita bearer exato do token configurado … |
 | `supabase/functions/score-call-attempt/__tests__/index.test.ts` | 7 | score-call-attempt: 401 sem Authorization · score-call-attempt: validação rejeita phone curto demais · score-call-attempt: DNC força score=0 e recommendation=block · score-call-attempt: fora de horário multiplica score por 0.1 … |
 | `supabase/functions/translate-utterance/__tests__/index.test.ts` | 7 | translate-utterance: 401 sem Authorization · translate-utterance: 400 com body inválido (sem callSessionId) · translate-utterance: rejeita idioma não suportado · translate-utterance: trata 429 (rate limit) sem expor stack … |
@@ -3325,6 +3326,8 @@ _nenhum item encontrado_
 | Etapa 238: a conta (situacoes avaliadas E prazo vencido -- etapa 112) roda | `src/hooks/useSLA.ts` |
 | * Classifica o prazo estourado de uma conversa marcada como sla_breached. | `src/hooks/useSLA.ts` |
 | Marcada como violada mas sem prazo vencido calculável: mantém o rótulo genérico | `src/hooks/useSLA.ts` |
+| * Conversas que estao fora do prazo neste instante e que o `enforce-sla` ainda | `src/hooks/useSLA.ts` |
+| Motivo: e uma lista auxiliar; falhar aqui nao pode derrubar a lista principal. | `src/hooks/useSLA.ts` |
 | Etapa 238: o `.limit(2000)` era o PostgREST cortando em silencio — a | `src/hooks/useSLA.ts` |
 | ').order('created_at', { ascending: false }).limit(5); | `src/hooks/useSecurityDashboard.ts` |
 | ').order('created_at', { ascending: false }).limit(50); | `src/hooks/useSecurityMonitoringData.ts` |

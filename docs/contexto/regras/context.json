@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "451b9599f18ed1dc3d19336b72076fc941459ff9",
+  "sha": "fe9b19772d326a3c09113b6e666f577c18ef8bc8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 15:44 UTC",
+  "generated_at": "2026-12-08 17:02 UTC",
   "files_total": 2130,
   "code_files": 1902,
-  "code_lines": 234502
+  "code_lines": 234641
  },
  "version": "1.3.2",
- "facts_hash": "1ec9d84d2999d436",
+ "facts_hash": "413082659fbdea87",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36159,7 +36159,7 @@
   {
    "module": "src/hooks",
    "files": 397,
-   "lines": 52340,
+   "lines": 52380,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36656,7 +36656,7 @@
   {
    "module": "src/pages",
    "files": 169,
-   "lines": 26453,
+   "lines": 26552,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -46058,6 +46058,14 @@
    },
    {
     "file": "src/hooks/useSLA.ts",
+    "text": "* Conversas que estao fora do prazo neste instante e que o `enforce-sla` ainda"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "text": "Motivo: e uma lista auxiliar; falhar aqui nao pode derrubar a lista principal."
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
     "text": "Etapa 238: o `.limit(2000)` era o PostgREST cortando em silencio — a"
    },
    {
@@ -54154,6 +54162,11 @@
     "file": "src/hooks/useSLA.ts",
     "name": "SLA_VIOLATION_STATS_SAMPLE",
     "value": "2000"
+   },
+   {
+    "file": "src/hooks/useSLA.ts",
+    "name": "SLA_LIVE_OVERDUE_LIMIT",
+    "value": "20"
    },
    {
     "file": "src/hooks/useSLA.ts",
@@ -75428,6 +75441,14 @@
    {
     "file": "src/pages/__tests__/SlaViolations.test.tsx",
     "name": "o filtro de abertas volta para a primeira pagina e pede so abertas"
+   },
+   {
+    "file": "src/pages/__tests__/SlaViolations.test.tsx",
+    "name": "lista quem esta em atraso agora mesmo sem marcacao do enforcement"
+   },
+   {
+    "file": "src/pages/__tests__/SlaViolations.test.tsx",
+    "name": "explica que ha atraso em curso quando nenhuma violacao foi registrada"
    },
    {
     "file": "src/pages/__tests__/Status.test.tsx",
@@ -109711,7 +109732,7 @@
   },
   "src/hooks/useSLA.ts": {
    "path": "src/hooks/useSLA.ts",
-   "lines": 329,
+   "lines": 369,
    "exports": [
     "interface SlaPolicy",
     "interface SlaComplianceRow",
@@ -109743,6 +109764,10 @@
     {
      "table": "sla_policies",
      "op": "select,upsert"
+    },
+    {
+     "table": "conversations",
+     "op": "select"
     },
     {
      "table": "conversations",
@@ -109792,6 +109817,10 @@
      "value": "2000"
     },
     {
+     "name": "SLA_LIVE_OVERDUE_LIMIT",
+     "value": "20"
+    },
+    {
      "name": "SLA_VIOLATIONS_PAGE_SIZE",
      "value": "20"
     }
@@ -109802,6 +109831,8 @@
     "Etapa 238: a conta (situacoes avaliadas E prazo vencido -- etapa 112) roda",
     "* Classifica o prazo estourado de uma conversa marcada como sla_breached.",
     "Marcada como violada mas sem prazo vencido calculável: mantém o rótulo genérico",
+    "* Conversas que estao fora do prazo neste instante e que o `enforce-sla` ainda",
+    "Motivo: e uma lista auxiliar; falhar aqui nao pode derrubar a lista principal.",
     "Etapa 238: o `.limit(2000)` era o PostgREST cortando em silencio — a"
    ],
    "hooks": [
@@ -122363,7 +122394,7 @@
   },
   "src/pages/SlaViolations.tsx": {
    "path": "src/pages/SlaViolations.tsx",
-   "lines": 260,
+   "lines": 335,
    "exports": [
     "function SlaViolations"
    ]
@@ -123126,7 +123157,7 @@
   },
   "src/pages/__tests__/SlaViolations.test.tsx": {
    "path": "src/pages/__tests__/SlaViolations.test.tsx",
-   "lines": 140,
+   "lines": 164,
    "is_test": true,
    "tests": [
     "SlaViolations",
@@ -123135,7 +123166,9 @@
     "mostra vazio quando nao ha violacao",
     "mostra erro com a mensagem real",
     "o botao atualizar refaz a consulta",
-    "o filtro de abertas volta para a primeira pagina e pede so abertas"
+    "o filtro de abertas volta para a primeira pagina e pede so abertas",
+    "lista quem esta em atraso agora mesmo sem marcacao do enforcement",
+    "explica que ha atraso em curso quando nenhuma violacao foi registrada"
    ]
   },
   "src/pages/__tests__/Status.test.tsx": {
@@ -134571,10 +134604,23 @@
   }
  },
  "git": {
-  "sha": "451b9599f18ed1dc3d19336b72076fc941459ff9",
+  "sha": "fe9b19772d326a3c09113b6e666f577c18ef8bc8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "fe9b197",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useSLA.ts",
+     "src/pages/SlaViolations.tsx",
+     "src/pages/__tests__/SlaViolations.test.tsx"
+    ]
+   },
    {
     "sha": "451b959",
     "date": "2026-12-08",
@@ -134991,19 +135037,6 @@
      "src/lib/__tests__/dialing-gate.test.ts",
      "src/lib/dialer/dialing-gate.ts"
     ]
-   },
-   {
-    "sha": "8c0037f",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(voip): recomendacao de alertas sem reconhecimento passa a reconhecer de verdade (#695)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/network/VoipRecommendationsPanel.tsx",
-     "supabase/functions/voip-recommendations/__tests__/index.test.ts",
-     "supabase/functions/voip-recommendations/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -135013,11 +135046,11 @@
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    13
+    14
    ],
    [
     "docs/edge-functions/README.md",
-    10
+    9
    ],
    [
     "supabase/functions/analyze-live-utterance/index.ts",
@@ -135060,10 +135093,6 @@
     2
    ],
    [
-    "supabase/functions/voip-recommendations/index.ts",
-    2
-   ],
-   [
     "supabase/functions/enforce-sla/__tests__/index.test.ts",
     2
    ],
@@ -135072,19 +135101,23 @@
     2
    ],
    [
+    "src/hooks/useSLA.ts",
+    1
+   ],
+   [
+    "src/pages/SlaViolations.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/SlaViolations.test.tsx",
+    1
+   ],
+   [
     "src/components/network/RecommendationHistoryDrawer.tsx",
     1
    ],
    [
     "src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAnomalyRemediation.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx",
     1
    ]
   ]

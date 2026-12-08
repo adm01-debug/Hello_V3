@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `451b9599f18ed1dc3d19336b72076fc941459ff9` (2026-12-08T15:23:16Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe9b19772d326a3c09113b6e666f577c18ef8bc8` (2026-12-08T16:55:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2083 |
 | arquivos_codigo | 1489 |
-| linhas_codigo | 200339 |
+| linhas_codigo | 200478 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,16 +385,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11659 nós · 30318 arestas · 1047 comunidades · grafo do commit `451b9599`
-- comunidades maiores: client.ts (305), cn (277), vitest (275), card.tsx (273), @tanstack/react-query (228), 5. Em uso por rota (211), react (200), usePageTitle (159), protectedRoutes.tsx (157), CallDetailDialog.tsx (125), buildCorsHeaders (122), validator.ts (111)
+- 11660 nós · 30324 arestas · 1015 comunidades · grafo do commit `fe9b1977`
+- comunidades maiores: card.tsx (300), cn (284), client.ts (272), vitest (267), react (218), traceHeaders (183), buildCorsHeaders (155), usePageTitle.ts (149), @tanstack/react-query (140), snapshot.py (102), protectedRoutes.tsx (99), 5. Em uso por rota (98)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (178)
+- docs/qa/05-PROGRESSO.md (179)
 - docs/edge-functions/README.md (28)
+- docs/audits/auditoria-pendencias-2026-12-05.md (17)
 - src/integrations/supabase/types.ts (17)
-- docs/audits/auditoria-pendencias-2026-12-05.md (16)
 - docs/agentes/banco.md (15)
 - package.json (14)
 - .github/workflows/ci.yml (13)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `fe9b197` fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)
 - 2026-12-08 `451b959` fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)
 - 2026-12-08 `9626d0d` fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)
 - 2026-12-08 `432b5a3` fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `40faf1c` fix(edges): escritas best-effort deixam de sumir caladas (etapa 188) (#720)
 - 2026-12-08 `15c07fd` fix(supervisor): leituras de chamadas e metricas deixam de engolir erro (achado 201) (#719)
 - 2026-12-08 `b59ae81` feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)
-- 2026-12-08 `a3075fe` fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

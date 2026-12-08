@@ -7312,7 +7312,7 @@
     "SlaViolations"
    ],
    "export_default": "SlaViolations",
-   "linhas": 260,
+   "linhas": 335,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
