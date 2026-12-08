@@ -67,9 +67,9 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **268** Só 2 telas ganharam estado vazio explicativo.
 - **272** O teste de toque 44px é flaky no CI (o "Close" do tour).
 - **275** O guard do tema escuro existe, mas há gráfico que esconde informação.
-- **277** `check-locale-format.mjs` → rc=1, com 7 ocorrências sem locale.
-- **278** Ação destrutiva sem confirmação em `PredictiveDialerPanel.tsx:218` (PR #468 parcial).
-- **283** 5 entradas R7-ssrf continuam no baseline (PR #472).
+- **277** `check-locale-format.mjs` é rc=1, com 7 ocorrências sem locale. **[resolvido 2026-12-10]** O guard roda limpo no código atual: `node scripts/ci/check-locale-format.mjs` devolve `Formatacao: nenhum toLocale*String() sem locale.` com rc=0, então as 7 ocorrências foram corrigidas depois da medição.
+- **278** Ação destrutiva sem confirmação em `PredictiveDialerPanel.tsx:218` (PR #468 parcial). **[resolvido 2026-12-10: sem defeito no código atual]** O `AlertDialog` existe e bloqueia a exclusão: `PredictiveDialerPanel.tsx:237-257` (`open={campaignToDelete !== null}`, título `Excluir a campanha "..."?`, aviso de quantos contatos serão perdidos) e `setCampaignToDelete` em `:103`; a ação do diálogo chama `deleteCampaign(alvo.id)` em `:252`, e o botão da lista não apaga direto.
+- **283** 5 entradas R7-ssrf continuam no baseline (PR #472). **[resolvido 2026-12-10]** `scripts/audit-edge-functions.ts:200-224` agora resolve o destino até a declaração: constante literal (`const GRAPH_URL = "https://..."`), `Deno.env.get(...)` e template que começa por uma delas, em cascata (3 voltas) — o host vem do código ou do ambiente, nunca do request. Os 5 falsos positivos sumiram e saíram do baseline: `scripts/audit-edge-baseline.json` foi de 22 para 17 chaves, e a comparação completa dos achados (baseline + novos) dá 26 antes contra 21 depois, com zero achado novo e nenhuma remoção além dos 5 R7.
 - **299** `appType:"spa"` foi colocado dentro de `preview:{}` em `vite.config.ts:20-23`.
 
 ### Fora do plano (42)

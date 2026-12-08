@@ -205,13 +205,46 @@ for (const file of entrypoints) {
   // configuracao do servidor, nao entrada do usuario.
   const fetches = code.match(/fetch\s*\(/g)?.length ?? 0;
   const chamadas = [...code.matchAll(/fetch(?:ComPrazo)?\s*\(\s*([^,\n]{1,160})/g)].map((m) => m[1].trim());
+  // Item 283: destino montado a partir de constante literal do codigo
+  // (`const GRAPH_URL = "https://graph.microsoft.com/v1.0"`) ou de variavel de ambiente do
+  // servidor nao e escolhido pelo atacante, logo nao e SSRF.
+  // Item 283: destino montado a partir de constante literal do codigo
+  // (`const GRAPH_URL = "https://graph.microsoft.com/v1.0"`) ou de variavel de ambiente do
+  // servidor nao e escolhido pelo atacante, logo nao e SSRF. Resolve em cascata
+  // (`const endpoint = `${supabaseUrl}/functions/v1/...``), porque o host chega por variavel.
+  const hostDoCodigo = new Set<string>();
+  const declaracoes = [...code.matchAll(/(?:const|let|var)\s+(\w+)\s*(?::\s*[\w.<>[\]]+\s*)?=\s*([^;\n]{1,200})/g)].map((m) => ({ nome: m[1], rhs: m[2].trim() }));
+  const ehHostSeguro = (rhs: string): boolean => {
+    if (/^["'`]https?:\/\//.test(rhs)) return true;
+    if (/^Deno\.env\.get\s*\(/.test(rhs)) return true;
+    if (/^`\$\{\s*Deno\.env\.get\s*\(/.test(rhs)) return true;
+    const base = rhs.match(/^`\$\{\s*([\w$.]+)\s*\}/);
+    if (base) {
+      const nome = base[1].split('.')[0];
+      return hostDoCodigo.has(nome) || /Deno\.env\.get/.test(base[1]);
+    }
+    return false;
+  };
+  for (let volta = 0; volta < 3; volta++) {
+    for (const d of declaracoes) if (!hostDoCodigo.has(d.nome) && ehHostSeguro(d.rhs)) hostDoCodigo.add(d.nome);
+  }
   const semGuarda = chamadas.filter((alvo) => {
     // literal simples
     if (/^["'`]https:\/\//.test(alvo)) return false;
     // template com host constante na frente, mesmo que tenha ${...} no meio
     if (/^`https:\/\/[^`$]*/.test(alvo) && !/^`\$\{/.test(alvo)) return false;
-    // `https://${Deno.env.get(...)}/...` — host vem do ambiente do servidor
+    // `https://${Deno.env.get(...)}/...` ou `${Deno.env.get("SUPABASE_URL")}/...`: host do ambiente
     if (/^`https:\/\/\$\{\s*Deno\.env\.get\(/.test(alvo)) return false;
+    // `${CONST}/caminho` ou `${ENV}/caminho`
+    const inicio = alvo.match(/^`\$\{\s*([^}]+?)\s*\}/);
+    if (inicio) {
+      const ref = inicio[1];
+      if (/Deno\.env\.get/.test(ref)) return false;
+      const nome = ref.split(/[.[]/)[0].replace(/[^\w$]/g, '');
+      if (hostDoCodigo.has(nome)) return false;
+    }
+    // identificador simples que aponta para constante/env (`fetchComPrazo(GRAPH_URL, ...)`)
+    if (/^[\w$]+$/.test(alvo) && hostDoCodigo.has(alvo)) return false;
     return true;
   });
   if (semGuarda.length > 0 && !/assertSafeOutboundUrl|allowed-hosts/.test(code)) {
