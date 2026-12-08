@@ -118,7 +118,8 @@ export function useLiveTranscription({ onTranscript, onNewText }: Options) {
       resetSpeakerMapping();
       setSpeakerStats({ agent: 0, customer: 0 });
       const stream = await getUserMediaWithPreferredMicrophone({
-        audio: { sampleRate: 16000, channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        // Eco/ruido/ganho vem da preferencia do usuario (item 077); aqui so o formato do audio.
+        audio: { sampleRate: 16000, channelCount: 1 },
       });
       streamRef.current = stream;
       chunksRef.current = [];
