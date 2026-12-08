@@ -686,6 +686,53 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_call_triage: {
+        Row: {
+          created_at: string
+          created_by: string
+          follow_up_callback_id: string | null
+          id: string
+          key_topics: string[]
+          sentiment: string | null
+          transcript_excerpt: string | null
+          transcript_hash: string
+          triage: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string
+          follow_up_callback_id?: string | null
+          id?: string
+          key_topics?: string[]
+          sentiment?: string | null
+          transcript_excerpt?: string | null
+          transcript_hash: string
+          triage: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          follow_up_callback_id?: string | null
+          id?: string
+          key_topics?: string[]
+          sentiment?: string | null
+          transcript_excerpt?: string | null
+          transcript_hash?: string
+          triage?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_call_triage_follow_up_callback_id_fkey"
+            columns: ["follow_up_callback_id"]
+            isOneToOne: false
+            referencedRelation: "scheduled_callbacks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string

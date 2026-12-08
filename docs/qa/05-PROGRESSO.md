@@ -632,6 +632,15 @@ Quando a etapa descrever algo que o código atual não tem mais (porque alguém 
 
 ---
 **A-310 - as ultimas 10 funcoes SECURITY DEFINER abertas a `anon` foram fechadas.** A auditoria de 2026-12-05 apontava "~69 funcoes SECURITY DEFINER abertas a anon"; as migrations 20261122183000 e 20261205005500 baixaram isso. Medido em producao em 2026-12-07 (`pg_proc` + `has_proc_privilege`): sobraram **10** - `call_scorecards_valida_transicao`, `dialer_queue_espelha_campanha`, `geo_restrictions_protege_ultimo`, `geo_settings_exige_lista`, `descartar_indice`, `purgar_logs_por_classe`, `purgar_cron_job_run_details`, `registrar_indices_sem_uso`, `status_trunk_daily`, `status_webhook_daily`. O ACL delas mostra o motivo: as migrations fazem `REVOKE ALL ... FROM PUBLIC` e `GRANT ... TO service_role`, mas o Supabase concede EXECUTE a `anon`/`authenticated` por *default privilege* em funcao nova de `public`, e o REVOKE FROM PUBLIC nao tira essa concessao explicita. Gravidade: sem login era possivel **apagar log e historico de cron** (`purgar_logs_por_classe`, `purgar_cron_job_run_details`) e **escrever na tabela de indices sem uso / derrubar indice** (`registrar_indices_sem_uso`, `descartar_indice`). Correcao: migration `20261207233000_revoke_anon_definer_restantes.sql` revoga `PUBLIC, anon, authenticated` das 8 administrativas/de trigger (reconcedendo `service_role`) e revoga **so `anon`** das duas de relatorio, mantendo `authenticated` porque a tela `/status` as chama logada. As 4 funcoes de trigger continuam funcionando com o grant revogado (prova em Postgres descartavel: trigger BEFORE INSERT dispara e barra o insert com `REVOKE ALL ... FROM anon` aplicado - trigger nao checa EXECUTE). **Dry-run em producao dentro de transacao com ROLLBACK** (12 assercoes): `anon_descartar=false`, `auth_descartar=false`, `svc_descartar=true`, `anon_purgar_logs=false`, `anon_purgar_cron=false`, `auth_indices=false`, `anon_trunk=false`, `auth_trunk=true`, `anon_webhook=false`, `auth_webhook=true`, `anon_scorecard=false`, `anon_geo=false`. `node scripts/ci/check-migrations.mjs` rc=0. PENDENTE: aplicar em producao - e DDL, entao vai pelo pipeline `supabase/migrations` (modo `pendentes`).
+### A-319 - triagem da analise de IA passa a ser gravada (etapa 164)
+O botao "Marcar como resolvido" de `AICallAnalysis` so fazia `setTriage('resolved')` (estado local); o retorno
+agendado, no caminho irmao, ja ia para `scheduled_callbacks`. Nova tabela `ai_call_triage` (uma linha por
+transcricao e analista, chave = SHA-256 do texto), hook `useCallTriage` e o componente passam a gravar a
+triagem e a reexibir a anterior ao reanalisar a mesma transcricao. RLS: analista grava/le/atualiza a propria
+linha, admin e supervisor leem todas; `anon` sem acesso. Migration `20261208080000_ai_call_triage.sql`.
+Verificado: `tsc --noEmit` rc=0, `eslint` rc=0, `check-migrations.mjs` rc=0 e 2 testes novos em
+`src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx` (grava com hash de 64 hex; nada e inserido
+quando a triagem ja existe).
 
 ## Decisões que o dono tomou
 

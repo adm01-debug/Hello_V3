@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { useScheduledCallbacks } from '@/hooks/useScheduledCallbacks';
+import { useCallTriage, hashTranscricao } from '@/hooks/useCallTriage';
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog';
@@ -70,12 +71,14 @@ export function AICallAnalysis() {
   const [transcript, setTranscript] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
-  // Etapa 164: triagem da chamada analisada. Fica na sessão (o componente trabalha sobre
-  // transcrição colada, sem call_session_id) e some quando a transcrição muda.
+  // Etapa 164: triagem da chamada analisada, gravada em `ai_call_triage` pela chave
+  // SHA-256 da transcricao. Reanalisar o mesmo texto devolve a triagem anterior.
   const [triage, setTriage] = useState<'resolved' | 'follow_up' | null>(null);
   const [followUpOpen, setFollowUpOpen] = useState(false);
   const [followUp, setFollowUp] = useState({ name: '', phone: '', when: '', notes: '' });
+  const [triageHash, setTriageHash] = useState<string | null>(null);
   const { createCallback } = useScheduledCallbacks();
+  const { carregar, salvar, salvando } = useCallTriage();
 
   const handleAnalyze = async () => {
     if (!transcript.trim()) {
@@ -114,6 +117,13 @@ export function AICallAnalysis() {
       const result: AnalysisResult = await response.json();
       setAnalysis(result);
 
+      // Etapa 164: a triagem e ancorada no hash da transcricao analisada; se ja
+      // existe, volta preenchida (antes ela morria junto com o componente).
+      const hash = await hashTranscricao(transcript);
+      setTriageHash(hash);
+      const anterior = await carregar(hash);
+      setTriage(anterior?.triage ?? null);
+
       toast.success('✨ Análise concluída', { description: 'A chamada foi analisada com sucesso.' });
     } catch (error) {
       logger.error('Analysis error:', error);
@@ -127,10 +137,26 @@ export function AICallAnalysis() {
     setTranscript(exampleTranscripts[index].transcript);
     setAnalysis(null);
     setTriage(null);
+    setTriageHash(null);
   };
 
-  const marcarResolvido = () => {
+  const marcarResolvido = async () => {
     if (triage === 'resolved') return;
+    if (!analysis || !triageHash) {
+      toast.error('Analise a transcricao antes de marcar como resolvida');
+      return;
+    }
+    const registro = await salvar({
+      hash: triageHash,
+      triage: 'resolved',
+      sentiment: analysis.sentiment,
+      keyTopics: analysis.keyTopics,
+      excerpt: transcript.slice(0, 500),
+    });
+    if (!registro) {
+      toast.error('Nao foi possivel gravar a triagem');
+      return;
+    }
     setTriage('resolved');
     toast.success('Chamada marcada como resolvida');
   };
@@ -164,7 +190,18 @@ export function AICallAnalysis() {
       notes: followUp.notes.trim() || `Follow-up da análise de IA (${analysis?.keyTopics.join(', ') ?? 'sem tópicos'})`,
       priority: 'high',
     });
-    if (!criado) return; // o hook já mostrou o erro; não marcamos a triagem como feita
+    if (!criado) return; // o hook ja mostrou o erro; nao marcamos a triagem como feita
+    if (triageHash) {
+      const registro = await salvar({
+        hash: triageHash,
+        triage: 'follow_up',
+        sentiment: analysis?.sentiment,
+        keyTopics: analysis?.keyTopics,
+        excerpt: transcript.slice(0, 500),
+        followUpCallbackId: criado.id,
+      });
+      if (!registro) toast.warning('Retorno agendado, mas a triagem nao foi gravada');
+    }
     setTriage('follow_up');
     setFollowUpOpen(false);
   };
@@ -411,7 +448,7 @@ Cliente: Preciso de suporte técnico..."
                     size="sm"
                     className="gap-2"
                     onClick={marcarResolvido}
-                    disabled={triage === 'resolved'}
+                    disabled={triage === 'resolved' || salvando}
                     aria-pressed={triage === 'resolved'}
                   >
                     <ThumbsUp className="h-4 w-4" />
