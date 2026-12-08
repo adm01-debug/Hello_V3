@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "15c07fd2bb5c4a87d0f4939d5a3244b240be5f46",
+  "sha": "f496f590e271f5d9e287de68f8f83f3ee6ba072c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 12:21 UTC",
+  "generated_at": "2026-12-08 12:33 UTC",
   "files_total": 2129,
   "code_files": 1902,
-  "code_lines": 234116
+  "code_lines": 234220
  },
  "version": "1.3.2",
- "facts_hash": "dc290148d0d5ee24",
+ "facts_hash": "ea718396a0132a0b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36656,7 +36656,7 @@
   {
    "module": "src/pages",
    "files": 169,
-   "lines": 26387,
+   "lines": 26453,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -36893,7 +36893,7 @@
   {
    "module": "supabase/functions",
    "files": 247,
-   "lines": 27855,
+   "lines": 27893,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -39906,6 +39906,7 @@
     "objection_type",
     "recommended_response",
     "talking_points",
+    "times_suggested",
     "trigger_keywords"
    ],
    "optimistic_lock_conflicts": [
@@ -45355,6 +45356,10 @@
    },
    {
     "file": "src/pages/VideoConference.tsx",
+    "msg": "Erro ao encerrar reunião"
+   },
+   {
+    "file": "src/pages/VideoConference.tsx",
     "msg": "Erro ao iniciar reunião"
    },
    {
@@ -46684,6 +46689,10 @@
    {
     "file": "supabase/functions/health-check/slo-budget.ts",
     "text": "que uma tendencia: burn_rate de 1 e o alvo, nao o limite."
+   },
+   {
+    "file": "supabase/functions/redact-sensitive-audio/index.ts",
+    "text": "A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir."
    },
    {
     "file": "supabase/functions/request-password-reset/index.ts",
@@ -58499,6 +58508,12 @@
    {
     "file": "src/pages/VideoConference.tsx",
     "field": "status",
+    "value": "ended",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/VideoConference.tsx",
+    "field": "status",
     "value": "scheduled",
     "kind": "escreve"
    },
@@ -58554,6 +58569,12 @@
     "file": "src/pages/VideoConference.tsx",
     "field": "status",
     "value": "ended",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/VideoConference.tsx",
+    "field": "status",
+    "value": "active",
     "kind": "compara"
    },
    {
@@ -75445,6 +75466,18 @@
     "name": "inicia uma unica vez quando o botao de iniciar e tocado duas vezes rapido"
    },
    {
+    "file": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
+    "name": "VideoConference - encerrar reuniao (fluxo completo)"
+   },
+   {
+    "file": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
+    "name": "mostra Encerrar so na reuniao ativa e grava status, fim e duracao"
+   },
+   {
+    "file": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
+    "name": "nao oferece Encerrar em reuniao apenas agendada"
+   },
+   {
     "file": "src/pages/admin/__tests__/ClientErrors.test.tsx",
     "name": "pagina Erros do Cliente"
    },
@@ -88371,6 +88404,7 @@
       "escreve:src/hooks/useCallTransfer.ts",
       "escreve:src/hooks/useMultiChannelCall.ts",
       "escreve:src/hooks/useSupervisorPanel.ts",
+      "escreve:src/pages/VideoConference.tsx",
       "escreve:supabase/functions/wavoip-call/index.ts"
      ],
      "transferring": [
@@ -122498,11 +122532,15 @@
   },
   "src/pages/VideoConference.tsx": {
    "path": "src/pages/VideoConference.tsx",
-   "lines": 193,
+   "lines": 228,
    "exports": [
     "function VideoConference"
    ],
    "tables": [
+    {
+     "table": "video_conferences",
+     "op": "update"
+    },
     {
      "table": "video_conferences",
      "op": "update"
@@ -122522,6 +122560,7 @@
     ]
    },
    "errors": [
+    "Erro ao encerrar reunião",
     "Erro ao iniciar reunião"
    ],
    "status_values": [
@@ -122532,6 +122571,11 @@
     },
     {
      "field": "status",
+     "value": "ended",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "scheduled",
      "kind": "escreve"
     },
@@ -122578,6 +122622,11 @@
     {
      "field": "status",
      "value": "ended",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
      "kind": "compara"
     },
     {
@@ -123025,12 +123074,15 @@
   },
   "src/pages/__tests__/VideoConference.duploClique.test.tsx": {
    "path": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
-   "lines": 74,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "VideoConference - duplo clique (etapa 218)",
     "cria uma unica reuniao quando o botao e clicado duas vezes rapido",
-    "inicia uma unica vez quando o botao de iniciar e tocado duas vezes rapido"
+    "inicia uma unica vez quando o botao de iniciar e tocado duas vezes rapido",
+    "VideoConference - encerrar reuniao (fluxo completo)",
+    "mostra Encerrar so na reuniao ativa e grava status, fim e duracao",
+    "nao oferece Encerrar em reuniao apenas agendada"
    ]
   },
   "src/pages/admin/ClientErrors.tsx": {
@@ -125540,7 +125592,7 @@
   },
   "supabase/functions/analyze-live-utterance/index.ts": {
    "path": "supabase/functions/analyze-live-utterance/index.ts",
-   "lines": 225,
+   "lines": 237,
    "tables": [
     {
      "table": "compliance_rules",
@@ -125553,6 +125605,10 @@
     {
      "table": "live_assist_signals",
      "op": "insert"
+    },
+    {
+     "table": "objection_library",
+     "op": "select"
     },
     {
      "table": "objection_library",
@@ -125575,6 +125631,7 @@
      "objection_type",
      "recommended_response",
      "talking_points",
+     "times_suggested",
      "trigger_keywords"
     ]
    },
@@ -127852,7 +127909,7 @@
   },
   "supabase/functions/export-data-lake/index.ts": {
    "path": "supabase/functions/export-data-lake/index.ts",
-   "lines": 86,
+   "lines": 93,
    "tables": [
     {
      "table": "user_roles",
@@ -128424,7 +128481,7 @@
   },
   "supabase/functions/generate-meeting-summary/index.ts": {
    "path": "supabase/functions/generate-meeting-summary/index.ts",
-   "lines": 303,
+   "lines": 307,
    "tables": [
     {
      "table": "meeting_summaries",
@@ -128887,7 +128944,7 @@
   },
   "supabase/functions/ldap-sync/index.ts": {
    "path": "supabase/functions/ldap-sync/index.ts",
-   "lines": 383,
+   "lines": 384,
    "tables": [
     {
      "table": "system_settings",
@@ -129090,7 +129147,7 @@
   },
   "supabase/functions/ocr-virtual-fax/index.ts": {
    "path": "supabase/functions/ocr-virtual-fax/index.ts",
-   "lines": 105,
+   "lines": 111,
    "tables": [
     {
      "table": "virtual_fax",
@@ -129264,7 +129321,7 @@
   },
   "supabase/functions/redact-sensitive-audio/index.ts": {
    "path": "supabase/functions/redact-sensitive-audio/index.ts",
-   "lines": 125,
+   "lines": 127,
    "tables": [
     {
      "table": "call_transcriptions",
@@ -129289,6 +129346,9 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir."
    ],
    "uses_service_role": true
   },
@@ -129912,7 +129972,7 @@
   },
   "supabase/functions/translate-summary/index.ts": {
    "path": "supabase/functions/translate-summary/index.ts",
-   "lines": 115,
+   "lines": 117,
    "tables": [
     {
      "table": "call_summaries",
@@ -129956,7 +130016,7 @@
   },
   "supabase/functions/translate-utterance/index.ts": {
    "path": "supabase/functions/translate-utterance/index.ts",
-   "lines": 95,
+   "lines": 96,
    "tables": [
     {
      "table": "call_translations",
@@ -130170,7 +130230,7 @@
   },
   "supabase/functions/verify-voice/index.ts": {
    "path": "supabase/functions/verify-voice/index.ts",
-   "lines": 97,
+   "lines": 100,
    "tables": [
     {
      "table": "voice_prints",
@@ -134386,10 +134446,40 @@
   }
  },
  "git": {
-  "sha": "15c07fd2bb5c4a87d0f4939d5a3244b240be5f46",
+  "sha": "f496f590e271f5d9e287de68f8f83f3ee6ba072c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f496f59",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(videoconferencia): encerrar a reuniao grava fim e duracao, e o selo que mentia saiu (#715)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/VideoConference.tsx",
+     "src/pages/__tests__/VideoConference.duploClique.test.tsx"
+    ]
+   },
+   {
+    "sha": "40faf1c",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edges): escritas best-effort deixam de sumir caladas (etapa 188) (#720)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/analyze-live-utterance/index.ts",
+     "supabase/functions/export-data-lake/index.ts",
+     "supabase/functions/generate-meeting-summary/index.ts",
+     "supabase/functions/ldap-sync/index.ts",
+     "supabase/functions/ocr-virtual-fax/index.ts",
+     "supabase/functions/redact-sensitive-audio/index.ts",
+     "supabase/functions/translate-summary/index.ts",
+     "supabase/functions/translate-utterance/index.ts",
+     "supabase/functions/verify-voice/index.ts"
+    ]
+   },
    {
     "sha": "15c07fd",
     "date": "2026-12-08",
@@ -134784,36 +134874,6 @@
      "src/pages/Skills.tsx",
      "src/pages/__tests__/Skills.matriz.test.tsx"
     ]
-   },
-   {
-    "sha": "07837c8",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(gamificacao): progresso de metas usa as chamadas e notas reais do agente (#678)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/gamification/AgentGoalsProgress.tsx",
-     "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx"
-    ]
-   },
-   {
-    "sha": "3eb4d02",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(configuracoes): microfone e alto-falante reais aplicados em toda captura de audio (#677)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/calls/UnifiedSoftphone.tsx",
-     "src/components/calls/live-transcription/useLiveTranscription.ts",
-     "src/hooks/useAudioOutputDevices.ts",
-     "src/hooks/useCallRecording.ts",
-     "src/hooks/useVoiceCommand.ts",
-     "src/lib/audio/__tests__/preferredDevices.test.ts",
-     "src/lib/audio/deviceTest.ts",
-     "src/lib/audio/preferredDevices.ts",
-     "src/lib/voice-biometrics.ts",
-     "src/pages/Settings.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134823,7 +134883,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    11
+    12
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -134836,6 +134896,14 @@
    [
     "supabase/functions/voip-recommendations/index.ts",
     3
+   ],
+   [
+    "supabase/functions/analyze-live-utterance/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-meeting-summary/index.ts",
+    2
    ],
    [
     "src/contexts/SipContext.tsx",
@@ -134888,14 +134956,6 @@
    [
     "supabase/functions/whatsapp-inbound/index.ts",
     2
-   ],
-   [
-    "src/components/calls/UnifiedSoftphone.tsx",
-    2
-   ],
-   [
-    "src/components/supervisor/SupervisorPanel.tsx",
-    1
    ]
   ]
  }

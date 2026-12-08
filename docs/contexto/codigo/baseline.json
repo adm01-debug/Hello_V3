@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15c07fd2bb5c4a87d0f4939d5a3244b240be5f46",
+  "commit": "f496f590e271f5d9e287de68f8f83f3ee6ba072c",
   "branch": "main",
-  "data_commit": "2026-12-08T12:06:10Z",
+  "data_commit": "2026-12-08T12:25:35Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f496f59",
+    "data": "2026-12-08",
+    "assunto": "feat(videoconferencia): encerrar a reuniao grava fim e duracao, e o selo que mentia saiu (#715)"
+   },
+   {
+    "sha": "40faf1c",
+    "data": "2026-12-08",
+    "assunto": "fix(edges): escritas best-effort deixam de sumir caladas (etapa 188) (#720)"
+   },
    {
     "sha": "15c07fd",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "611d4bc",
     "data": "2026-12-07",
     "assunto": "feat(telefonia): estacionar chamada coloca o cliente em espera (#685)"
-   },
-   {
-    "sha": "d6e3348",
-    "data": "2026-12-07",
-    "assunto": "feat(telefonia): toca audios de fila na chamada (musica em espera) (#684)"
-   },
-   {
-    "sha": "64d2d1c",
-    "data": "2026-12-07",
-    "assunto": "fix(softphone): motor SIP unico faz mute e espera chegarem ao audio (#680)"
    }
   ],
-  "arquivos_mudados_7d": 589,
+  "arquivos_mudados_7d": 597,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "pasta": "src/components/compliance",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/dialer",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -274,7 +274,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/auto-scorecard/index.ts",
+    "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2082,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 199953,
+  "linhas_codigo": 200057,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 169,
-   "linhas": 26387
+   "linhas": 26453
   },
   "src/routes": {
    "arquivos": 5,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 27855
+   "linhas": 27893
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -553,11 +553,11 @@
    "linhas": 396
   },
   {
-   "arquivo": "src/pages/marketing/Landing.tsx",
-   "linhas": 383
+   "arquivo": "supabase/functions/ldap-sync/index.ts",
+   "linhas": 384
   },
   {
-   "arquivo": "supabase/functions/ldap-sync/index.ts",
+   "arquivo": "src/pages/marketing/Landing.tsx",
    "linhas": 383
   }
  ],

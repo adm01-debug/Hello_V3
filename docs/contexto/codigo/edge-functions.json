@@ -176,7 +176,7 @@
    "nome": "analyze-live-utterance",
    "entrada": "supabase/functions/analyze-live-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 225,
+   "linhas": 237,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1333,7 +1333,7 @@
    "nome": "export-data-lake",
    "entrada": "supabase/functions/export-data-lake/index.ts",
    "arquivos": 2,
-   "linhas": 123,
+   "linhas": 130,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1636,7 +1636,7 @@
    "nome": "generate-meeting-summary",
    "entrada": "supabase/functions/generate-meeting-summary/index.ts",
    "arquivos": 1,
-   "linhas": 303,
+   "linhas": 307,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1784,7 +1784,7 @@
    "nome": "ldap-sync",
    "entrada": "supabase/functions/ldap-sync/index.ts",
    "arquivos": 1,
-   "linhas": 383,
+   "linhas": 384,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1934,7 +1934,7 @@
    "nome": "ocr-virtual-fax",
    "entrada": "supabase/functions/ocr-virtual-fax/index.ts",
    "arquivos": 1,
-   "linhas": 105,
+   "linhas": 111,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2080,7 +2080,7 @@
    "nome": "redact-sensitive-audio",
    "entrada": "supabase/functions/redact-sensitive-audio/index.ts",
    "arquivos": 1,
-   "linhas": 125,
+   "linhas": 127,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2564,7 +2564,7 @@
    "nome": "translate-summary",
    "entrada": "supabase/functions/translate-summary/index.ts",
    "arquivos": 1,
-   "linhas": 115,
+   "linhas": 117,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2603,7 +2603,7 @@
    "nome": "translate-utterance",
    "entrada": "supabase/functions/translate-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 95,
+   "linhas": 96,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2755,7 +2755,7 @@
    "nome": "verify-voice",
    "entrada": "supabase/functions/verify-voice/index.ts",
    "arquivos": 1,
-   "linhas": 97,
+   "linhas": 100,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

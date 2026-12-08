@@ -3710,11 +3710,11 @@
   {
    "arquivo": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
    "tipo": "unit",
-   "linhas": 74,
+   "linhas": 105,
    "testa": [
     "src/pages/VideoConference.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/pages/admin/__tests__/ClientErrors.test.tsx",

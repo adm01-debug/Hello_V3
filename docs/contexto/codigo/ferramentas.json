@@ -660,6 +660,10 @@
     "arquivos": 2
    },
    {
+    "host": "meet.jit.si",
+    "arquivos": 2
+   },
+   {
     "host": "x.supabase.co",
     "arquivos": 2
    },
@@ -717,10 +721,6 @@
    },
    {
     "host": "login.microsoftonline.com",
-    "arquivos": 1
-   },
-   {
-    "host": "meet.jit.si",
     "arquivos": 1
    },
    {
