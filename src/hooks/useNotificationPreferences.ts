@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
+import { setAudioCapturePreferences } from '@/lib/audio/preferredDevices';
 
 export interface NotificationPreferences {
   notify_incoming_calls: boolean;
@@ -39,7 +40,14 @@ export function useNotificationPreferences() {
         .eq('user_id', user.id)
         .maybeSingle();
       if (error) throw error;
-      return (data as unknown as NotificationPreferences | null) ?? DEFAULT_PREFERENCES;
+      const prefs = (data as unknown as NotificationPreferences | null) ?? DEFAULT_PREFERENCES;
+      // A captura de audio le esta copia local antes de abrir o microfone.
+      setAudioCapturePreferences({
+        echoCancellation: prefs.audio_echo_cancellation,
+        noiseSuppression: prefs.audio_noise_suppression,
+        autoGainControl: prefs.audio_auto_gain_control,
+      });
+      return prefs;
     },
     enabled: !!user,
   });
@@ -51,6 +59,17 @@ export function useNotificationPreferences() {
         .from('user_preferences')
         .upsert({ user_id: user.id, ...prefs }, { onConflict: 'user_id' });
       if (error) throw error;
+      if (
+        prefs.audio_echo_cancellation !== undefined ||
+        prefs.audio_noise_suppression !== undefined ||
+        prefs.audio_auto_gain_control !== undefined
+      ) {
+        setAudioCapturePreferences({
+          ...(prefs.audio_echo_cancellation !== undefined && { echoCancellation: prefs.audio_echo_cancellation }),
+          ...(prefs.audio_noise_suppression !== undefined && { noiseSuppression: prefs.audio_noise_suppression }),
+          ...(prefs.audio_auto_gain_control !== undefined && { autoGainControl: prefs.audio_auto_gain_control }),
+        });
+      }
     },
     onMutate: async (prefs) => {
       await queryClient.cancelQueries({ queryKey: ['user-preferences', user?.id] });
