@@ -89,6 +89,14 @@
       "objetos": [
         { "tipo": "constraint", "tabela": "agents", "nome": "agents_status_check" }
       ]
+    },
+    {
+      "arquivo": "20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+      "objetos": [
+        { "tipo": "funcao", "nome": "hold_events_orfaos" },
+        { "tipo": "funcao", "nome": "hold_events_marcar_orfaos" },
+        { "tipo": "funcao", "nome": "exec_sql" }
+      ]
     }
   ]
 }
