@@ -82,24 +82,24 @@ export default function CallLibrary() {
           </div>
           <div className="space-y-3">
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Agente</label>
-              <Input value={agent} onChange={(e) => setAgent(e.target.value)} placeholder="Nome do agente" className="h-9" />
+              <label htmlFor="pages-calllibrary-85" className="text-xs text-muted-foreground mb-1 block">Agente</label>
+              <Input id="pages-calllibrary-85" value={agent} onChange={(e) => setAgent(e.target.value)} placeholder="Nome do agente" className="h-9" />
             </div>
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Período</label>
+              <label htmlFor="pages-calllibrary-89" className="text-xs text-muted-foreground mb-1 block">Período</label>
               <div className="space-y-2">
-                <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="h-9" />
+                <Input id="pages-calllibrary-89" type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="h-9" />
                 <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="h-9" />
               </div>
             </div>
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Duração mínima (min)</label>
-              <Input type="number" min="0" value={minDuration} onChange={(e) => setMinDuration(e.target.value)} className="h-9" />
+              <label htmlFor="pages-calllibrary-96" className="text-xs text-muted-foreground mb-1 block">Duração mínima (min)</label>
+              <Input id="pages-calllibrary-96" type="number" min="0" value={minDuration} onChange={(e) => setMinDuration(e.target.value)} className="h-9" />
             </div>
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Momento-chave</label>
+              <label htmlFor="pages-calllibrary-100" className="text-xs text-muted-foreground mb-1 block">Momento-chave</label>
               <Select value={momentType} onValueChange={setMomentType}>
-                <SelectTrigger className="h-9"><SelectValue /></SelectTrigger>
+                <SelectTrigger id="pages-calllibrary-100" className="h-9"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {MOMENT_OPTIONS.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
                 </SelectContent>

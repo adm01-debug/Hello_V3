@@ -27,6 +27,7 @@ export function ActiveCallsList({ s }: { s: SupervisorPanelState }) {
 <div
       role="button"
       tabIndex={0}
+      aria-label={`Selecionar chamada ${call.caller_name || call.caller_phone || call.id}`}
       onKeyDown={activateOnKey}
                   key={call.id}
                   onClick={() => s.setSelectedCall(call)}

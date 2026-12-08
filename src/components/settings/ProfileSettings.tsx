@@ -65,6 +65,7 @@
              <input
                ref={fileInputRef}
                type="file"
+               aria-label="Escolher foto do perfil"
                accept={AVATAR_ACCEPT}
                className="hidden"
                onChange={handleFileChange}

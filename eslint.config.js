@@ -36,12 +36,12 @@ const sharedRules = {
   ],
 };
 
-// Acessibilidade — etapa 264 (achados A-123/A-046). Ficam em `warn` enquanto houver
-// ocorrência; viram `error` quando a contagem zerar, como o plano pede.
+// Acessibilidade — etapa 264 (achados A-123/A-046). A contagem em `src` zerou
+// (2026-12-08), então as regras passam a barrar a CI: nova ocorrência quebra o build.
 const a11yRules = {
-  "jsx-a11y/control-has-associated-label": "warn",
-  "jsx-a11y/alt-text": "warn",
-  "jsx-a11y/label-has-associated-control": "warn",
+  "jsx-a11y/control-has-associated-label": "error",
+  "jsx-a11y/alt-text": "error",
+  "jsx-a11y/label-has-associated-control": "error",
 };
 
 export default tseslint.config(

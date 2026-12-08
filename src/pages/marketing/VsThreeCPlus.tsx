@@ -101,13 +101,13 @@ export default function VsThreeCPlus() {
             <thead>
               <tr className="border-b border-border/50 bg-muted/30">
                 <th className="px-6 py-4 text-left font-semibold">Recurso</th>
-                <th className="w-40 px-6 py-4 text-center">
+                <th scope="col" aria-label="CallCenter Pro" className="w-40 px-6 py-4 text-center">
                   <div className="flex flex-col items-center gap-1">
                     <span className="font-bold text-primary">CallCenter Pro</span>
                     <Badge variant="outline" className="text-[10px] border-primary/40 text-primary">Nós</Badge>
                   </div>
                 </th>
-                <th className="w-40 px-6 py-4 text-center">
+                <th scope="col" aria-label="3C Plus" className="w-40 px-6 py-4 text-center">
                   <div className="flex flex-col items-center gap-1">
                     <span className="font-bold text-muted-foreground">3C Plus</span>
                     <Badge variant="outline" className="text-[10px]">Concorrente</Badge>

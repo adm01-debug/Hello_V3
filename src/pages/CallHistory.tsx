@@ -133,9 +133,9 @@ export default function CallHistory() {
             <CardContent className="pt-4">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium flex items-center gap-2"><Calendar className="h-4 w-4" /> Período</label>
+                  <label htmlFor="pages-callhistory-136" className="text-sm font-medium flex items-center gap-2"><Calendar className="h-4 w-4" /> Período</label>
                   <Select value={dateRangePreset} onValueChange={(v) => setDateRangePreset(v as DateRangePreset)}>
-                    <SelectTrigger><SelectValue placeholder="Selecionar período" /></SelectTrigger>
+                    <SelectTrigger id="pages-callhistory-136"><SelectValue placeholder="Selecionar período" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">Todos os períodos</SelectItem>
                       <SelectItem value="today">Hoje</SelectItem>
@@ -158,9 +158,9 @@ export default function CallHistory() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium flex items-center gap-2"><TrendingUp className="h-4 w-4" /> Sentimento</label>
+                  <label htmlFor="pages-callhistory-161" className="text-sm font-medium flex items-center gap-2"><TrendingUp className="h-4 w-4" /> Sentimento</label>
                   <Select value={sentimentFilter} onValueChange={(v) => setSentimentFilter(v as SentimentFilter)}>
-                    <SelectTrigger><SelectValue placeholder="Selecionar sentimento" /></SelectTrigger>
+                    <SelectTrigger id="pages-callhistory-161"><SelectValue placeholder="Selecionar sentimento" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">Todos</SelectItem>
                       <SelectItem value="positive"><span className="flex items-center gap-2"><TrendingUp className="h-3 w-3 text-success" /> Positivo</span></SelectItem>
@@ -170,9 +170,9 @@ export default function CallHistory() {
                   </Select>
                 </div>
                  <div className="space-y-2">
-                   <label className="text-sm font-medium flex items-center gap-2"><Phone className="h-4 w-4" /> Status</label>
+                   <label htmlFor="pages-callhistory-173" className="text-sm font-medium flex items-center gap-2"><Phone className="h-4 w-4" /> Status</label>
                    <Select value={statusFilter} onValueChange={setStatusFilter}>
-                     <SelectTrigger><SelectValue placeholder="Status" /></SelectTrigger>
+                     <SelectTrigger id="pages-callhistory-173"><SelectValue placeholder="Status" /></SelectTrigger>
                      <SelectContent>
                        <SelectItem value="all">Todos</SelectItem>
                        <SelectItem value="completed">Atendidas</SelectItem>
@@ -182,9 +182,9 @@ export default function CallHistory() {
                    </Select>
                  </div>
                  <div className="space-y-2">
-                   <label className="text-sm font-medium flex items-center gap-2"><Clock className="h-4 w-4" /> Duração</label>
+                   <label htmlFor="pages-callhistory-185" className="text-sm font-medium flex items-center gap-2"><Clock className="h-4 w-4" /> Duração</label>
                   <Select value={durationFilter} onValueChange={(v) => setDurationFilter(v as DurationFilter)}>
-                    <SelectTrigger><SelectValue placeholder="Selecionar duração" /></SelectTrigger>
+                    <SelectTrigger id="pages-callhistory-185"><SelectValue placeholder="Selecionar duração" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">Todas</SelectItem>
                       <SelectItem value="short">Curta (&lt; 1 min)</SelectItem>
@@ -194,10 +194,10 @@ export default function CallHistory() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium flex items-center gap-2"><Tag className="h-4 w-4" /> Tópico</label>
+                  <label htmlFor="pages-callhistory-197" className="text-sm font-medium flex items-center gap-2"><Tag className="h-4 w-4" /> Tópico</label>
                   {allTopics.length > 0 ? (
                     <Select value={topicFilter} onValueChange={setTopicFilter}>
-                      <SelectTrigger><SelectValue placeholder="Selecionar tópico" /></SelectTrigger>
+                      <SelectTrigger id="pages-callhistory-197"><SelectValue placeholder="Selecionar tópico" /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="">Todos os tópicos</SelectItem>
                         {allTopics.map(topic => <SelectItem key={topic} value={topic}>{topic}</SelectItem>)}

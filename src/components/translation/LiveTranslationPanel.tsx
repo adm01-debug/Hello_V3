@@ -83,6 +83,7 @@ export function LiveTranslationPanel({ callSessionId, onTranslate }: Props) {
         <div className="flex gap-2">
           <input
             type="text"
+            aria-label="Texto para traduzir"
             value={manualText}
             onChange={(e) => setManualText(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleManual()}

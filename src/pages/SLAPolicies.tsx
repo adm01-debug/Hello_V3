@@ -200,16 +200,16 @@ export default function SLAPolicies() {
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-xs uppercase text-muted-foreground">Primeira resposta (min)</label>
-                <Input
+                <label htmlFor="pages-slapolicies-203" className="text-xs uppercase text-muted-foreground">Primeira resposta (min)</label>
+                <Input id="pages-slapolicies-203"
                   type="number"
                   value={editing?.first_response_minutes ?? 60}
                   onChange={(e) => setEditing({ ...editing, first_response_minutes: Number(e.target.value) })}
                 />
               </div>
               <div>
-                <label className="text-xs uppercase text-muted-foreground">Resolução (min)</label>
-                <Input
+                <label htmlFor="pages-slapolicies-211" className="text-xs uppercase text-muted-foreground">Resolução (min)</label>
+                <Input id="pages-slapolicies-211"
                   type="number"
                   value={editing?.resolution_minutes ?? 1440}
                   onChange={(e) => setEditing({ ...editing, resolution_minutes: Number(e.target.value) })}

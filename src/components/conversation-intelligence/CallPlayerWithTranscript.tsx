@@ -97,7 +97,7 @@ export function CallPlayerWithTranscript({ audioUrl, segments, seekTo, markers =
 
   return (
     <Card className="p-4 space-y-3">
-      {audioUrl ? <audio ref={audioRef} src={audioUrl} preload="metadata" /> : null}
+      {audioUrl ? <audio ref={audioRef} src={audioUrl} preload="metadata" aria-label="Gravacao da chamada" /> : null}
 
       <div className="flex items-center gap-2">
         <Button size="icon" variant="outline" onClick={() => skip(-10)} aria-label="Voltar 10s" disabled={!audioUrl}>

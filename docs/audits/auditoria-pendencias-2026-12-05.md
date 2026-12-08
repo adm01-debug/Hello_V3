@@ -63,7 +63,7 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **237** Paginação de 50 quebrou consumidores que esperavam a lista inteira.
 - **251** O chunk index.js segue acima de 280 kB gzip.
 - **252** O orçamento de bundle foi regravado de 285 para 334,9 kB (PR #504), contra a regra de limite fixado à mão.
-- **264** Regras jsx-a11y só como "warn", não "error".
+- **264** Regras jsx-a11y só como "warn", não "error". **[resolvido 2026-12-08]** As 31 violacoes medidas em `src` foram corrigidas (22 `label-has-associated-control` com `htmlFor`+`id`, 9 `control-has-associated-label` com `aria-label`) e `eslint.config.js` passou as tres regras para `error`: `bunx eslint src` = 0 erro. Ledger A-324.
 - **268** Só 2 telas ganharam estado vazio explicativo.
 - **272** O teste de toque 44px é flaky no CI (o "Close" do tour).
 - **275** O guard do tema escuro existe, mas há gráfico que esconde informação.
