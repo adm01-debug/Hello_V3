@@ -41,4 +41,19 @@ describe('useTrunkUsageReporter', () => {
     await act(async () => { await result.current.endTracking('cs1'); });
     expect(rpc).toHaveBeenCalled();
   });
+  it('registra tronco, chamada e segundos no log quando o rpc falha (etapa 193)', async () => {
+    const erro = vi.spyOn(console, 'error').mockImplementation(() => {});
+    rpc.mockResolvedValue({ error: new Error('rpc fail') });
+    const inicio = new Date('2026-12-10T10:00:00.000Z');
+    vi.useFakeTimers();
+    vi.setSystemTime(inicio);
+    const { result } = renderHook(() => useTrunkUsageReporter());
+    act(() => { result.current.startTracking({ trunk_id: 't1', failover: false }); });
+    vi.setSystemTime(new Date('2026-12-10T10:01:30.000Z'));
+    await act(async () => { await result.current.endTracking('cs1'); });
+    vi.useRealTimers();
+    const dados = erro.mock.calls.at(-1)?.[1] as Record<string, unknown>;
+    expect(dados).toMatchObject({ trunk_id: 't1', call_id: 'cs1', seconds: 90 });
+    erro.mockRestore();
+  });
 });
