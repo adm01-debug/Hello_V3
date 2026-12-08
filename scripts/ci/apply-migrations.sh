@@ -57,6 +57,13 @@ if [[ -z "${DATABASE_URL_USUARIO:-}" ]]; then
   done
 fi
 export PGOPTIONS="$PGOPTIONS_ROLE"
+# A auditoria do lock otimista (trigger enforce_optimistic_lock) grava o conflito
+# por dblink em outra sessao; quando o DSN dedicado do Vault nao existe (banco
+# descartavel, projeto novo) ela cai no loopback desta sessao e precisa da senha.
+# O trigger roda aqui no apply, nao nos testes, entao a GUC e carimbada agora.
+if [[ -n "${DATABASE_URL_SENHA:-}" ]]; then
+  export PGOPTIONS="$PGOPTIONS -c olc_auditoria_fallback.senha=$DATABASE_URL_SENHA"
+fi
 # A role da imagem oficial ja resolve `extensions` no search_path; forcar por
 # PGOPTIONS so e necessario no Postgres puro.
 if [[ "$DATABASE_URL_USUARIO" == "postgres" ]]; then
