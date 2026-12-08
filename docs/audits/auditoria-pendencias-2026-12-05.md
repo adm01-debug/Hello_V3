@@ -176,7 +176,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [alta] Busca semântica pgvector: embeddings nunca gerados; agente não consegue buscar; Agent Assist depende disso (010, 011, 092, E1-18)
 - [alta] Link de reset de senha aponta para domínio .lovable.app derivado do ref do Supabase, não para a produção (Vercel) (agentes-lov-07)
 - [alta] Jobs pg_cron versionados ausentes em produção (bloat semanal, reset trimestral de índices) (agentes-db-13, agentes-mem-02, agentes-mem-05)
-- [alta] Aderência de escala (compute-adherence) sempre 100% — lê tabela inexistente (agentes-mem-15)
+- [alta] Aderência de escala (compute-adherence) sempre 100% — lê tabela inexistente (agentes-mem-15) — **entregue em A-296** (tabela `agent_status_history` + gatilho; percentual nulo quando não há histórico)
 - [méd] Recomendação VoIP 'Aplicar' grava outcome 'applied' sem aplicar nada (R7b-front, 030)
 - [méd] Arquivos >400 linhas (11) não refatorados (A4, 040)
 - [méd] Script de CI audit-edge-functions.ts cobrando validateBody, hmac, rateLimit e corsHeaders (B2)
