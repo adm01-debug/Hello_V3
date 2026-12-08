@@ -14,13 +14,12 @@ export default defineConfig(async ({ mode }) => {
     mode === "development" ? (await import("lovable-tagger")).componentTagger() : false;
 
   return {
+    // SPA: qualquer rota profunda (ex.: /history) cai no index.html, tanto no dev
+    // quanto no `vite preview` (appType dentro de `preview` nao tem efeito).
+    appType: "spa",
     server: {
       host: "::",
       port: 8080,
-    },
-    preview: {
-      // SPA: qualquer rota profunda (ex.: /history) cai no index.html.
-      appType: "spa",
     },
     plugins: [react(), tagger].filter(Boolean),
     resolve: {
