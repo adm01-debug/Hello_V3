@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a7e71c5f52cdab6b4dbdf950bc0b0a9807ea7f23",
+  "sha": "7ba0f16dfb5b604bbb5f2c6d493e9b1e2fc0bedd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-07 23:47 UTC",
+  "generated_at": "2026-12-08 02:51 UTC",
   "files_total": 2128,
   "code_files": 1901,
   "code_lines": 233831
@@ -134258,10 +134258,20 @@
   }
  },
  "git": {
-  "sha": "a7e71c5f52cdab6b4dbdf950bc0b0a9807ea7f23",
+  "sha": "7ba0f16dfb5b604bbb5f2c6d493e9b1e2fc0bedd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "7ba0f16",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)",
+    "files": [
+     "docs/agentes/lovable-deploy.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "a7e71c5",
     "date": "2026-12-07",
@@ -134641,16 +134651,6 @@
      "src/pages/AgentAssist.tsx",
      "src/pages/__tests__/AgentAssist.recordWin.test.tsx"
     ]
-   },
-   {
-    "sha": "6d54ca3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(escala): editar turno existente na grade semanal (#667)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/Scheduling.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134707,8 +134707,8 @@
     2
    ],
    [
-    "src/pages/Scheduling.tsx",
-    2
+    "docs/agentes/lovable-deploy.md",
+    1
    ],
    [
     "src/hooks/__tests__/useCallSession.coverage.test.tsx",

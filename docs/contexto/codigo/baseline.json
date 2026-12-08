@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a7e71c5f52cdab6b4dbdf950bc0b0a9807ea7f23",
+  "commit": "7ba0f16dfb5b604bbb5f2c6d493e9b1e2fc0bedd",
   "branch": "main",
-  "data_commit": "2026-12-07T20:39:18-03:00",
+  "data_commit": "2026-12-07T20:58:07-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7ba0f16",
+    "data": "2026-12-07",
+    "assunto": "docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)"
+   },
    {
     "sha": "a7e71c5",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "d62cab9",
     "data": "2026-12-07",
     "assunto": "fix(docs): remove marcadores de conflito do progresso (#683)"
-   },
-   {
-    "sha": "dd870eb",
-    "data": "2026-12-07",
-    "assunto": "feat(avaliacoes): mostrar criterios do modelo de avaliacao selecionado (#673)"
    }
   ],
-  "arquivos_mudados_7d": 567,
+  "arquivos_mudados_7d": 568,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 290
+    "mudancas": 279
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a7e71c5f52cdab6b4dbdf950bc0b0a9807ea7f23` (2026-12-07T20:39:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7ba0f16dfb5b604bbb5f2c6d493e9b1e2fc0bedd` (2026-12-07T20:58:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -385,8 +385,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11637 nós · 30198 arestas · 1024 comunidades · grafo do commit `a7e71c5f`
-- comunidades maiores: lucide-react (269), protectedRoutes.tsx (260), vitest (253), cn (245), client.ts (212), react (157), buildCorsHeaders (143), badge.tsx (140), @tanstack/react-query (140), UnifiedSoftphone.tsx (112), validator.ts (103), sonner (103)
+- 11638 nós · 30199 arestas · 1020 comunidades · grafo do commit `7ba0f16d`
+- comunidades maiores: client.ts (296), card.tsx (294), vitest (279), cn (219), usePageTitle (216), react (214), 5. Em uso por rota (188), react-router-dom (170), Onda 6 — Performance (236–258, 23 etapas) (148), @tanstack/react-query (130), buildCorsHeaders (118), validator.ts (113)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `7ba0f16` docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)
 - 2026-12-07 `a7e71c5` fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)
 - 2026-12-07 `280bf90` fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)
 - 2026-12-07 `8b86430` fix(dialer): excluir campanha pede confirmacao antes de apagar fila (etapa 278) (#701)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `35fb73a` fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)
 - 2026-12-07 `4400fd2` feat(seguranca): toda rota protegida declara o papel que abre a tela (A-292) (#686)
 - 2026-12-07 `611d4bc` feat(telefonia): estacionar chamada coloca o cliente em espera (#685)
-- 2026-12-07 `d6e3348` feat(telefonia): toca audios de fila na chamada (musica em espera) (#684)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

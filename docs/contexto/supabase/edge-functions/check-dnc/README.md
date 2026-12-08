@@ -4,9 +4,9 @@
 |---|---|
 | nome | check-dnc |
 | status | ACTIVE |
-| versão | 8 |
+| versão | 9 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/check-dnc/index.ts |
+| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/check-dnc/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/check-dnc |
 | fonte no repo | `supabase/functions/check-dnc/` |

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)",
    "fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)",
    "fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)",
    "fix(dialer): excluir campanha pede confirmacao antes de apagar fila (etapa 278) (#701)",
-   "fix(sla): a varredura por cron valida o segredo enforce_sla_cron_token (#699)",
-   "feat: trackers de conversa passam a detectar e gravar matches (#692)"
+   "fix(sla): a varredura por cron valida o segredo enforce_sla_cron_token (#699)"
   ]
  },
  "pr_template": null,
