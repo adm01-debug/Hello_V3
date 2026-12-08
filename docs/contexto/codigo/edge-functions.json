@@ -1411,7 +1411,7 @@
    "nome": "forecast-call-volume",
    "entrada": "supabase/functions/forecast-call-volume/index.ts",
    "arquivos": 1,
-   "linhas": 85,
+   "linhas": 86,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1428,7 +1428,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "cors.ts"
+    "cors.ts",
+    "errors.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useForecastVolume.ts"

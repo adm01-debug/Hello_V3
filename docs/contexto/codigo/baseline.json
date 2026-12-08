@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eec59186da954e34426c65a0760603338756005e",
+  "commit": "a3075fe1b90de124b082a3e55c172334fdead3f7",
   "branch": "main",
-  "data_commit": "2026-12-08T11:14:56Z",
+  "data_commit": "2026-12-08T11:28:34Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a3075fe",
+    "data": "2026-12-08",
+    "assunto": "fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)"
+   },
    {
     "sha": "eec5918",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "b9212bd",
     "data": "2026-12-07",
     "assunto": "feat(onboarding): progresso do setup persiste por usuario (#681)"
-   },
-   {
-    "sha": "cef7975",
-    "data": "2026-12-07",
-    "assunto": "feat(habilidades): matriz lista todos os agentes para permitir a primeira nota (#679)"
    }
   ],
-  "arquivos_mudados_7d": 578,
+  "arquivos_mudados_7d": 587,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/components/calls",
@@ -180,16 +180,16 @@
     "mudancas": 30
    },
    {
+    "pasta": "docs/edge-functions/README.md",
+    "mudancas": 26
+   },
+   {
     "pasta": "src/components/dialer",
     "mudancas": 26
    },
    {
     "pasta": "src/components/executive",
     "mudancas": 26
-   },
-   {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 25
    },
    {
     "pasta": "package-lock.json",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -242,11 +242,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 7
+    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 8
    },
    {
-    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "arquivo": ".env.example",
     "mudancas": 7
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 5
+    "arquivo": "supabase/functions/voip-recommendations/index.ts",
+    "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2082,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 199783,
+  "linhas_codigo": 199800,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 27838
+   "linhas": 27855
   },
   "tailwind.config.ts": {
    "arquivos": 1,

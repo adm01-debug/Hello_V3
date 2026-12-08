@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)",
    "fix(sla): conversa resolvida fora do prazo volta a contar violacao (etapa 112) (#705)",
    "feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)",
    "fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)",
-   "fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)",
-   "fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)"
+   "fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)"
   ]
  },
  "pr_template": null,
