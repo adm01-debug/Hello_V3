@@ -5,6 +5,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, string, oneOf, boolean, optional } from '../_shared/validator.ts';
+import { internalErrorResponse } from '../_shared/errors.ts';
 
 export type AnomalyKind = 'spike' | 'drift' | 'outage';
 export type AnomalyMetric = 'mos' | 'jitter' | 'volume';
@@ -223,13 +224,7 @@ Deno.serve(async (req) => {
       .single();
 
     if (insertErr) {
-      return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: insertErr.message, request_id: requestId }),
-        {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
-        },
-      );
+      return internalErrorResponse(insertErr, requestId, { ...corsHeaders, 'x-request-id': requestId }, { edge: 'voip-anomaly-remediation' });
     }
 
     return new Response(
@@ -247,9 +242,6 @@ Deno.serve(async (req) => {
       },
     );
   } catch (err) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err), request_id: requestId }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
-    });
+    return internalErrorResponse(err, requestId, { ...corsHeaders, 'x-request-id': requestId }, { edge: 'voip-anomaly-remediation' });
   }
 });

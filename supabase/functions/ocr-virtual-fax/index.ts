@@ -43,7 +43,7 @@ serve(async (req) => {
     // Baixa arquivo
     const { data: file, error: dlErr } = await admin.storage.from('virtual-fax-docs').download(fax.file_path);
     if (dlErr || !file) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Falha ao baixar arquivo', details: dlErr?.message }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return internalErrorResponse(dlErr, getCorrelationId(req), buildCorsHeaders(req), { edge: 'ocr-virtual-fax' });
     }
 
     // Teto de tamanho: o PDF inteiro vira base64 no prompt de visao (A-129 / etapa 048).

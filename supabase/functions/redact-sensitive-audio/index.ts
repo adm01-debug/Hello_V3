@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
+import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validate, string } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { findSensitiveMatches, maskText } from "../_shared/voice-utils.ts";
@@ -119,8 +120,6 @@ serve(async (req) => {
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
   } catch (e) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno', message: String(e) }), {
-      status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-    });
+    return internalErrorResponse(e, getCorrelationId(req), buildCorsHeaders(req), { edge: 'redact-sensitive-audio' });
   }
 });

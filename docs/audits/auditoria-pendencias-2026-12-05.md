@@ -57,7 +57,7 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **188** Restam 19 escritas em edges com o resultado descartado (PRs #256-258). **[resolvido]** PR #720: 9 escritas passaram a ler o `error` (3 viram 500, 6 viraram log com contexto) e `analyze-live-utterance` deixou de zerar `times_suggested`.
 - **193** O log do relatório de tronco sai sem contexto (tronco/chamada/segundos).
 - **201** Restam 3 leituras cegas (`useQueueMetrics.ts:152`, `useSupervisorPanel.ts:147`); PR #585. **[resolvido]** PR #719: `useSupervisorPanel` passou a expor o erro de leitura em vez de engolir.
-- **213** O contrato de erro das edges não segue `{code,message,fields}` (PR #461 parcial; 6 edges fora).
+- **213** O contrato de erro das edges não segue `{code,message,fields}` (PR #461 parcial; 6 edges fora). **[resolvido 2026-12-10]** Varredura de `supabase/functions/*/index.ts` por `code: "INTERNAL_ERROR"`: 48 edges montavam o 500 à mão e 22 delas devolviam texto vindo do banco ou de serviço externo (`error.message`, `(e as Error).message`, `String(err)`, `details: dlErr?.message`, `upErr?.message ?? ...`) — nome de coluna/constraint e mensagem do PostgREST chegando ao navegador, e corpo sem `correlation_id` para suporte. Passaram a usar `internalErrorResponse` (corpo `{code:"internal_error", message:<genérica>, correlation_id}` + header `x-correlation-id`), mantendo o `requestId` das edges que já o geravam. As 26 restantes devolvem mensagem estática e ficam como estão (sem vazamento). Ver `A-325` no ledger.
 - **229** O correlation-id não chega aos logs das edges nem ao `audit_logs`.
 - **232** O watchdog vigia só 2 filas; a fila de webhooks de entrada ficou de fora.
 - **237** Paginação de 50 quebrou consumidores que esperavam a lista inteira.

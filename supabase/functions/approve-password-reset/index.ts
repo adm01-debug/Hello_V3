@@ -107,10 +107,7 @@ Deno.serve(async (req) => {
 
     if (linkError) {
       console.error('Error generating reset link:', linkError);
-      return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: 'Failed to generate reset link' }),
-        { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
+      return internalErrorResponse(linkError, getCorrelationId(req), buildCorsHeaders(req), { edge: 'approve-password-reset' });
     }
 
     // Update request status
@@ -126,10 +123,7 @@ Deno.serve(async (req) => {
     if (approveErr) {
       // Essencial: sem isso o pedido continua pendente e o painel mente sobre a aprovacao.
       console.error('approve-password-reset: falha ao aprovar o pedido', approveErr);
-      return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: 'Failed to approve request' }),
-        { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
+      return internalErrorResponse(approveErr, getCorrelationId(req), buildCorsHeaders(req), { edge: 'approve-password-reset' });
     }
 
     // Log audit event

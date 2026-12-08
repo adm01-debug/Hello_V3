@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
+import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { assertSafeOutboundUrl, SsrfBlockedError } from "../_shared/allowed-hosts.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { tokenCronValido } from "../_shared/cron-db-token.ts";
@@ -188,9 +189,7 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
       status: 200, headers: { ...cors, "Content-Type": "application/json" },
     });
   } catch (e) {
-     return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: (e as Error).message }), {
-       status: 500, headers: { ...cors, "Content-Type": "application/json" },
-     });
+     return internalErrorResponse(e, getCorrelationId(req), cors, { edge: 'voip-trunks-healthcheck' });
    }
  };
  

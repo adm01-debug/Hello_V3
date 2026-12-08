@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
+import { internalErrorResponse } from "../_shared/errors.ts";
 
 export interface CapacityRecommendation {
   id: string;
@@ -193,8 +194,6 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
     });
   } catch (err) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err), request_id: requestId }), {
-      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
-    });
+    return internalErrorResponse(err, requestId, { ...corsHeaders, 'x-request-id': requestId }, { edge: 'voip-capacity-recommendations' });
   }
 });
