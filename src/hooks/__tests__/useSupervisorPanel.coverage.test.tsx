@@ -326,4 +326,16 @@ describe('useSupervisorPanel (coverage)', () => {
     expect(auditorias).toHaveLength(1);
     expect((auditorias[0].details as { supervisor: string }).supervisor).toBe('Maria Souza');
   });
+  it('expõe erro de leitura em vez de mostrar painel vazio (achado 201)', async () => {
+    setTable('call_sessions', null, new Error('db fora'));
+    const { result } = renderHook(() => useSupervisorPanel());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.erroLeitura).toBeTruthy();
+  });
+
+  it('nao acusa erro quando a leitura das chamadas ativas funciona', async () => {
+    const { result } = renderHook(() => useSupervisorPanel());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.erroLeitura).toBeNull();
+  });
 });

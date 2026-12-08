@@ -149,8 +149,10 @@ export function useQueueMetrics() {
       // Etapa 103: o limiar do nivel de servico deixou de ser o 20 s escrito aqui
       // e passou a vir de queue_metrics_settings — a mesma fonte do painel do
       // supervisor e das duas edges de alerta. Falha de leitura cai no padrao.
-      const { data: settingsRow } = await supabase.from('queue_metrics_settings')
+      const { data: settingsRow, error: settingsError } = await supabase.from('queue_metrics_settings')
         .select('service_level_threshold_seconds').limit(1).maybeSingle();
+      // Achado 201: a leitura do limiar era cega ? falha caia no padrao sem deixar rastro.
+      if (settingsError) logger.warn('Falha ao ler o limiar de nivel de servico; usando o padrao', settingsError);
       const limiarSegundos = settingsRow?.service_level_threshold_seconds ?? LIMIAR_PADRAO_SEGUNDOS;
 
       // Falha de leitura devolve data null. Com o `|| 0` antigo o painel

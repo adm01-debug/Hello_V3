@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useCriticalAlertNotifications, AlertSoundConfig } from '@/hooks/useCriticalAlertNotifications';
 import { logger } from '@/lib/logger';
+import { mensagemDeErro } from '@/lib/error-message';
 import { serviceLevel as calcularServiceLevel, DEFAULT_SERVICE_LEVEL_THRESHOLD } from '@/lib/metrics/queue';
 import type { Json } from '@/integrations/supabase/types';
 
@@ -75,6 +76,9 @@ export function useSupervisorPanel() {
   const [activeListen, setActiveListen] = useState<BargeInSession | null>(null);
   const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
+  // Achado 201: as tres leituras deste painel engoliam o erro e a tela dizia
+  // "sem chamadas ativas" com o banco fora do ar ? indistinguivel de um dia calmo.
+  const [erroLeitura, setErroLeitura] = useState<string | null>(null);
   const [showTrendChart, setShowTrendChart] = useState(false);
   const DEFAULT_SOUND_CONFIG: AlertSoundConfig = {
     warningFrequency: 520, warningPattern: 'single', warningVolume: 0.2,
@@ -134,7 +138,13 @@ export function useSupervisorPanel() {
 
   const fetchActiveCalls = async () => {
     const { data, error } = await supabase.from('call_sessions').select('*').eq('status', 'active').order('started_at', { ascending: false });
-    if (!error && data) setActiveCalls(data);
+    if (error) {
+      logger.error('Falha ao ler as chamadas ativas do painel do supervisor', error);
+      setErroLeitura(mensagemDeErro(error));
+    } else {
+      setActiveCalls(data ?? []);
+      setErroLeitura(null);
+    }
     setLoading(false);
   };
 
@@ -149,6 +159,11 @@ export function useSupervisorPanel() {
     const limiarSegundos = settingsRow?.service_level_threshold_seconds ?? DEFAULT_SERVICE_LEVEL_THRESHOLD;
     const { data: completedCalls, error: ce } = await supabase.from('call_sessions').select('duration_seconds, hold_time_seconds, started_at, ended_at').eq('status', 'completed').gte('created_at', umaHoraAtras);
     const { data: abandonedCalls, error: ae } = await supabase.from('call_sessions').select('hold_time_seconds, status').in('status', ['abandoned', 'missed']).gte('created_at', umaHoraAtras);
+    if (ce || ae) {
+      logger.error('Falha ao ler as metricas de fila do supervisor', ce ?? ae);
+      setErroLeitura(mensagemDeErro(ce ?? ae));
+      return;
+    }
     if (!ce && !ae) {
       const completed = completedCalls || []; const abandoned = abandonedCalls || [];
       const total = completed.length + abandoned.length;
@@ -166,12 +181,14 @@ export function useSupervisorPanel() {
 
   const fetchActiveBargeIn = async () => {
     const { data, error } = await supabase.from('barge_in_sessions').select('*').eq('supervisor_name', supervisorName).eq('status', 'active').maybeSingle();
-    if (!error && data) setActiveBargeIn(data);
+    if (error) { logger.error('Falha ao ler a sessao de barge-in ativa', error); return; }
+    if (data) setActiveBargeIn(data);
   };
 
   const fetchWhisperHistory = async (callId: string) => {
     const { data, error } = await supabase.from('whisper_messages').select('*').eq('call_session_id', callId).order('created_at', { ascending: false }).limit(20);
-    if (!error && data) setWhisperHistory(data);
+    if (error) { logger.error('Falha ao ler o historico de whisper', error); return; }
+    setWhisperHistory(data ?? []);
   };
 
   useEffect(() => {
@@ -293,7 +310,7 @@ export function useSupervisorPanel() {
   return {
     activeCalls, selectedCall, setSelectedCall,
     whisperMessage, setWhisperMessage, whisperHistory,
-    activeBargeIn, sending, loading,
+    activeBargeIn, sending, loading, erroLeitura,
     activeListen, startListening, stopListening,
     showTrendChart, setShowTrendChart,
     soundEnabled, soundConfig, queueMetrics,

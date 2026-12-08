@@ -1,3 +1,4 @@
+import { AlertTriangle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useSupervisorPanel } from '@/hooks/useSupervisorPanel';
 import { ActiveCallsList } from './panel/ActiveCallsList';
@@ -14,6 +15,18 @@ export const SupervisorPanel = () => {
     <Card className="h-full">
       <PanelHeader s={s} />
       <CardContent className="space-y-4">
+        {s.erroLeitura && (
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-2.5 text-sm text-destructive"
+          >
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              <p className="font-medium">Nao foi possivel ler as chamadas agora</p>
+              <p className="text-xs">{s.erroLeitura}</p>
+            </div>
+          </div>
+        )}
         <QueueMetricsGrid metrics={s.queueMetrics} />
         <TrendChartToggle s={s} />
         <BargeInBanner s={s} />
