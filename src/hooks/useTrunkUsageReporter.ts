@@ -38,20 +38,33 @@ export function useTrunkUsageReporter() {
     ctxRef.current = null;
     if (!ctx) return;
 
+    const endedAt = new Date();
+    const segundos = Math.max(
+      0,
+      Math.round((endedAt.getTime() - new Date(ctx.started_at).getTime()) / 1000),
+    );
+
     try {
       const { error } = await supabase.rpc('record_trunk_usage', {
         p_trunk_id: ctx.trunk_id,
         p_call_session_id: (callSessionId ?? null) as unknown as string,
         p_started_at: ctx.started_at,
-        p_ended_at: new Date().toISOString(),
+        p_ended_at: endedAt.toISOString(),
         p_was_failover: ctx.was_failover,
         p_failover_reason: (ctx.failover_reason ?? null) as unknown as string,
         p_original_trunk_id: (ctx.original_trunk_id ?? null) as unknown as string,
       });
       if (error) throw error;
     } catch (err) {
-      // E070: falha de rateio de custo é erro, não aviso
-      log.error('Falha ao registrar uso de trunk', err);
+      // Etapa 193: sem tronco/chamada/segundos no log a falha de rateio de custo
+      // nao e rastreavel ate a ligacao que ficou sem registro.
+      log.error('Falha ao registrar uso de trunk', {
+        error: err,
+        trunk_id: ctx.trunk_id,
+        call_id: callSessionId ?? null,
+        seconds: segundos,
+        was_failover: ctx.was_failover,
+      });
     }
   }, []);
 
