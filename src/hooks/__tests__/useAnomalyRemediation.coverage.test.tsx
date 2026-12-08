@@ -90,6 +90,16 @@ describe('useAnomalyRemediation', () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
+  it('ação não destrutiva vira sugestão registrada, não "sem ação mapeada" (item 177)', async () => {
+    invoke.mockResolvedValue({ data: { applied: false, suggestion: true, plan, request_id: 'r' }, error: null });
+    const { result } = renderHook(() => useAnomalyRemediation(), { wrapper });
+    await act(async () => { result.current.mutate(baseInput); });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(toast.info).toHaveBeenCalledWith('Sugestão registrada no histórico', { description: 'desc' });
+    expect(toast.warning).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
   it('empty data throws', async () => {
     invoke.mockResolvedValue({ data: null, error: null });
     const { result } = renderHook(() => useAnomalyRemediation(), { wrapper });

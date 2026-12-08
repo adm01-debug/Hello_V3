@@ -131,6 +131,7 @@ export function RecommendationHistoryDrawer() {
                 <SelectItem value="all">Todos outcomes</SelectItem>
                 <SelectItem value="applied">Aplicada</SelectItem>
                 <SelectItem value="auto_applied">Auto-aplicada</SelectItem>
+                <SelectItem value="suggested">Sugerida</SelectItem>
                 <SelectItem value="snoozed">Adiada</SelectItem>
                 <SelectItem value="dismissed">Dispensada</SelectItem>
               </SelectContent>
