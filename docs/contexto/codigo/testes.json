@@ -673,11 +673,11 @@
   {
    "arquivo": "src/hooks/__tests__/useAccounts.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 158,
+   "linhas": 173,
    "testa": [
     "src/hooks/useAccounts.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useAccounts.test.ts",
@@ -1168,11 +1168,11 @@
   {
    "arquivo": "src/hooks/__tests__/useContacts.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 162,
+   "linhas": 196,
    "testa": [
     "src/hooks/useContacts.ts"
    ],
-   "casos": 10
+   "casos": 12
   },
   {
    "arquivo": "src/hooks/__tests__/useConversations.coverage.test.tsx",
@@ -2222,11 +2222,11 @@
   {
    "arquivo": "src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 45,
+   "linhas": 60,
    "testa": [
     "src/hooks/useTrunkUsageReporter.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useUnreadConflicts.coverage.test.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a712c38420` · branch `main` · 2026-12-08 14:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9626d0dc54` · branch `main` · 2026-12-08 15:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1962,6 +1962,7 @@ _nenhum item encontrado_
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
 | `HISTORY_LIMIT` | `20` | `src/hooks/useAccountJourney.ts` |
 | `ACCOUNTS_PAGE_SIZE` | `50` | `src/hooks/useAccounts.ts` |
+| `ACCOUNTS_MAX_AUTO` | `2000` | `src/hooks/useAccounts.ts` |
 | `ACTIVE_ROWS_LIMIT` | `200` | `src/hooks/useActiveCallsRealtime.ts` |
 | `ALL_SOURCES` | `"__all__"` | `src/hooks/useAlertPresets.ts` |
 | `ALL_SOURCES` | `"__all__"` | `src/hooks/useAlertsExport.ts` |
@@ -1976,6 +1977,7 @@ _nenhum item encontrado_
 | `CLIENT_ERRORS_PAGE_SIZE` | `25` | `src/hooks/useClientErrors.ts` |
 | `INSIGHTS_WINDOW_DAYS` | `30` | `src/hooks/useContactInsights.ts` |
 | `CONTACTS_PAGE_SIZE` | `50` | `src/hooks/useContacts.ts` |
+| `CONTACTS_MAX_AUTO` | `2000` | `src/hooks/useContacts.ts` |
 | `DEALS_PAGE_SIZE` | `50` | `src/hooks/useDeals.ts` |
 | `MAX_FAVORITES` | `12` | `src/hooks/useDialerFavorites.ts` |
 | `KB_ARTICLE_HISTORY_LIMIT` | `20` | `src/hooks/useKbArticleHistory.ts` |
@@ -2776,7 +2778,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (3999 testes em 486 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4004 testes em 486 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2846,6 +2848,7 @@ _nenhum item encontrado_
 | `src/lib/notifications/__tests__/index.coverage.test.ts` | 14 | notifications · sendNotification · returns success when edge function succeeds · returns error when edge function returns error … |
 | `supabase/functions/enforce-sla/__tests__/index.test.ts` | 14 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
 | `src/hooks/__tests__/useCadences.crud.test.tsx` | 13 | useCadences: edicao e exclusao · updateCadence envia o patch junto com a version atual e recarrega · updateCadence alterna is_active mantendo a version do registro · updateCadence trata conflito de version recarregando a lista … |
+| `src/hooks/__tests__/useContacts.coverage.test.tsx` | 13 | useContacts (coverage) · fetches contacts on mount · fetchContacts with search filter · getContactByPhone success and not found … |
 | `src/hooks/__tests__/useDashboardData.coverage.test.tsx` | 13 | useDashboardData · useDashboardStats success · useDashboardStats error · useAgentsListData success returns data … |
 | `src/hooks/__tests__/useSurveys.coverage.test.tsx` | 13 | useSurveys · carrega respostas e calcula nps · npsScore null quando sem scores válidos · trata erro de carregamento … |
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
@@ -2861,8 +2864,8 @@ _nenhum item encontrado_
 | `src/lib/__tests__/meeting-summary-utils.test.ts` | 12 | isValidActionItem · aceita item válido · rejeita prioridade inválida · rejeita sem descrição … |
 | `src/lib/__tests__/security-alerts-webhook-validation.test.ts` | 12 | validateWebhookConfig · aceita config mínima válida sem erros nem avisos · aceita URL vazia (= remover config) · rejeita URL inválida: %s … |
 | `src/lib/validation/__tests__/zod-schemas.property.test.ts` | 12 | Zod schemas — property-based (1000 runs cada) · uuidSchema aceita UUIDs válidos · uuidSchema rejeita strings arbitrárias não-UUID · emailSchema aceita emails válidos … |
+| `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 11 | useAccounts coverage · handles load error · create success · create error returns null … |
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
-| `src/hooks/__tests__/useContacts.coverage.test.tsx` | 11 | useContacts (coverage) · fetches contacts on mount · fetchContacts with search filter · getContactByPhone success and not found … |
 | `src/hooks/__tests__/useDNCCompliance.coverage.test.tsx` | 11 | useDNCCompliance · loads queries and getSettingValue parses values · checkDNC success and error branches · checkCallingHours success and error branches … |
 | `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 11 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
 | `src/hooks/__tests__/useLoginLockout.coverage.test.tsx` | 11 | useLoginLockout · checkLockout success returns parsed status · checkLockout handles error from rpc · checkLockout handles thrown exception … |
@@ -2911,7 +2914,6 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/search-input.test.tsx` | 9 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/contexts/__tests__/SipContext.test.tsx` | 9 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |
-| `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 9 | useAccounts coverage · handles load error · create success · create error returns null … |
 | `src/hooks/__tests__/useAlertPresets.test.tsx` | 9 | useAlertPresets · carrega os presets ja salvos na montagem · applyPreset entrega o preset ao chamador e avisa o usuario · savePreset sem nome nao grava nada … |
 | `src/hooks/__tests__/useAlertsExport.test.ts` | 9 | useAlertsExport · exporta CSV com escopo  · filtra por scope= · filtra por scope= … |
 | `src/hooks/__tests__/useCallPlaylists.coverage.test.tsx` | 9 | useCallPlaylists (coverage) · loads playlists on mount · handles list error · createPlaylist success and error … |
@@ -3040,6 +3042,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRateLimitData.writeResult.test.tsx` | 6 | useRateLimitData — resultado real das escritas · pede a contagem ao banco nas duas escritas · unblockIP nao anuncia sucesso quando 0 linhas foram alteradas · unblockIP anuncia sucesso quando a linha foi alterada … |
 | `src/hooks/__tests__/useScorecards.transicao.test.tsx` | 6 | useScorecards.updateStatus · aceita draft -> submitted · aceita draft -> approved (aprovacao direta pelo supervisor) · recusa transicao inexistente na maquina de estados … |
 | `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
+| `src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx` | 6 | useTrunkUsageReporter · records usage when trunk context present · no-op when no trunk_id · no-op when start given null … |
 | `src/hooks/__tests__/useVoiceCommand.coverage.test.tsx` | 6 | useVoiceCommand (coverage) · processes audio successfully via start/stop · handles transcribe error · handles command error but keeps transcription … |
 | `src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` | 6 | useVoipAutoRemediation · sugere remediação e dispara toast de erro · throttle impede segunda sugestão dentro de 30s · ação reconectar chama reconnect e toast de sucesso … |
 | `src/hooks/__tests__/useVoipRecommendationActions.test.tsx` | 6 | useRecordVoipRecommendationAction · grava a acao com o usuario autenticado e devolve true · sem usuario autenticado nao grava e devolve false · erro de gravacao devolve false em vez de afirmar sucesso … |
@@ -3079,7 +3082,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useBlfBoard.test.tsx` | 5 | useBlfBoard · monta o mural com agentes, sessao ativa e chamada estacionada · filtra pelo termo de busca sem perder o total do resumo · propaga o erro do banco em vez de mostrar mural vazio como sucesso … |
 | `src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx` | 5 | useBlockedAccessLogs · fetches logs and processes stats · handles fetch error · filters logs by search, country, reason; clears filters … |
 | `src/hooks/__tests__/useConsent.coverage.test.tsx` | 5 | useConsent · carrega registros sem contactId · carrega registros filtrando por contactId · registra consentimento com sucesso … |
-| `src/hooks/__tests__/useDeals.conflict.test.ts` | 5 | useDeals — OPTIMISTIC_LOCK_CONFLICT · trata conflito com toast PT-BR e dispara refetch · envia version da linha lida no update (lock otimista ativo) · updateStage (kanban) também envia version … |
 | … +186 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

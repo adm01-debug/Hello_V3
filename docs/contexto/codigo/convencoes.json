@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(audio): eco/ruido/ganho escolhidos em Configuracoes chegam na captura (item 077) (#726)",
-   "fix(ci): guard R7-ssrf resolve destino ate a declaracao e fecha itens 277/278/283 (#725)",
-   "fix(edges): 22 edges param de vazar mensagem interna no 500 (item 213) (#723)",
-   "docs(auditoria): marca 5 pendencias ja corrigidas com a evidencia do codigo atual (#721)",
-   "fix(a11y): rotulo de formulario aponta para o campo e jsx-a11y vira erro (achado 264) (#722)"
+   "fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)",
+   "fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)",
+   "docs(auditoria): 110 PRs fechadas sem merge lidas uma a uma, nenhuma perda de trabalho (#724)",
+   "chore: appType do Vite na raiz (etapa 299) (#716)",
+   "fix(audio): eco/ruido/ganho escolhidos em Configuracoes chegam na captura (item 077) (#726)"
   ]
  },
  "pr_template": null,

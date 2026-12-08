@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a712c3842023bdcdfbd7c52379465dc5bb43e1dc` (2026-12-08T14:15:34Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9626d0dc545917ed8864c6ab2b1ac959ba08a750` (2026-12-08T14:43:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1448), SQL (412), Markdown (138), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1448), SQL (412), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2082 |
+| arquivos_total | 2083 |
 | arquivos_codigo | 1489 |
-| linhas_codigo | 200192 |
+| linhas_codigo | 200322 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 567 |
 | workflows | 7 |
 | scripts | 43 |
-| docs_md | 138 |
+| docs_md | 139 |
 
 ## Onde ficam as coisas
 - telas: src/pages (107), src/routes (1)
@@ -385,8 +385,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11647 nós · 30295 arestas · 1025 comunidades · grafo do commit `a712c384`
-- comunidades maiores: vitest (311), lucide-react (290), react (240), cn (221), supabase (211), buildCorsHeaders (179), 5. Em uso por rota (173), client.ts (167), badge.tsx (164), useMultiChannelCall.ts (140), sonner (138), Rotas protegidas sem `roles:` (etapa 090) (132)
+- 11659 nós · 30315 arestas · 1029 comunidades · grafo do commit `9626d0dc`
+- comunidades maiores: lucide-react (322), cn (208), usePageTitle.ts (199), vitest (196), 5. Em uso por rota (193), usePageTitle (185), client.ts (147), A-283 — Extração de campos CRM sem gatilho manual (144), @tanstack/react-query (141), react (136), validator.ts (132), logger.ts (113)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -394,15 +394,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (177)
 - docs/edge-functions/README.md (28)
 - src/integrations/supabase/types.ts (17)
-- .github/workflows/ci.yml (15)
 - docs/agentes/banco.md (15)
-- docs/audits/auditoria-pendencias-2026-12-05.md (14)
+- docs/audits/auditoria-pendencias-2026-12-05.md (15)
+- .github/workflows/ci.yml (14)
 - package.json (14)
 - .github/workflows/migrations.yml (12)
 - bun.lock (12)
 - docs/qa/03-ACHADOS.md (12)
-- src/components/calls/UnifiedSoftphone.tsx (9)
 - deno.lock (8)
+- src/components/calls/UnifiedSoftphone.tsx (8)
 - .env.example (7)
 - src/hooks/useSipCall.ts (7)
 - supabase/config.toml (7)
@@ -444,10 +444,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/CONTEXTO-PARA-AGENTES.md` — Contexto para agentes de IA — leia ANTES de qualquer tarefa (41 linhas)
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (3), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
+- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (4), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
 
 
 ## Últimos commits
+- 2026-12-08 `9626d0d` fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)
+- 2026-12-08 `432b5a3` fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)
+- 2026-12-08 `b3bd539` docs(auditoria): 110 PRs fechadas sem merge lidas uma a uma, nenhuma perda de trabalho (#724)
+- 2026-12-08 `83207ad` chore: appType do Vite na raiz (etapa 299) (#716)
 - 2026-12-08 `a712c38` fix(audio): eco/ruido/ganho escolhidos em Configuracoes chegam na captura (item 077) (#726)
 - 2026-12-08 `3285b62` fix(ci): guard R7-ssrf resolve destino ate a declaracao e fecha itens 277/278/283 (#725)
 - 2026-12-08 `0a8ef0c` fix(edges): 22 edges param de vazar mensagem interna no 500 (item 213) (#723)
@@ -459,10 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `b59ae81` feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)
 - 2026-12-08 `a3075fe` fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)
 - 2026-12-08 `eec5918` fix(sla): conversa resolvida fora do prazo volta a contar violacao (etapa 112) (#705)
-- 2026-12-08 `7de45c3` feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)
-- 2026-12-08 `ff022fe` fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)
-- 2026-12-08 `fe34518` fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)
-- 2026-12-08 `661bdda` fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -706,7 +706,7 @@
    "hooks_exportados": [
     "useAccounts"
    ],
-   "linhas": 165,
+   "linhas": 195,
    "dominio": "hooks",
    "tabelas": [
     "accounts"
@@ -1916,7 +1916,7 @@
    "hooks_exportados": [
     "useContacts"
    ],
-   "linhas": 417,
+   "linhas": 441,
    "dominio": "hooks",
    "tabelas": [
     "contact_interactions",
@@ -4633,7 +4633,7 @@
    "hooks_exportados": [
     "useTrunkUsageReporter"
    ],
-   "linhas": 61,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
