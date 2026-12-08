@@ -14,7 +14,10 @@ jobs:
   quality:
     name: Lint • Type-check • Test • Build
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 15 min nao cobre o caminho completo: vitest leva ~4 min (401 arquivos) e
+    # `playwright install --with-deps` leva ~9 min; o job era cancelado no meio
+    # do E2E e a PR ficava BLOCKED para sempre (#728/#730 em 2026-12-08).
+    timeout-minutes: 25
     environment: e2e
 
     steps:
