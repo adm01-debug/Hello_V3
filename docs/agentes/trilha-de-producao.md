@@ -5,7 +5,7 @@ Medido em 2026-11-23 e reconfirmado em 2026-11-29 com `curl -sI https://hello-v3
 
 ## Resposta curta
 
-**Produção é a Vercel**, projeto `hello-v3`, team `juca1`. É a URL que está em
+**Produção é a Vercel**, projeto `hello-v3`, team `tipromos-projects`. É a URL que está em
 `package.json` → `homepage` e a que responde no domínio público.
 
 - Vercel publica **cada PR** deste repositório (preview) e a `main` (produção).
@@ -35,6 +35,6 @@ de produção não rodou depois dela.
 ## Pendência do dono (não é código)
 
 Para o agente operar o painel da Vercel (variáveis de ambiente, domínio, rollback)
-é preciso conectar a conta do team `juca1` nas sessões de agente. Enquanto isso não
+é preciso conectar a conta do team `tipromos-projects` nas sessões de agente. Enquanto isso não
 acontece, toda mudança de deploy entra por arquivo versionado (`vercel.json`), que é
 o caminho que já está em uso.
