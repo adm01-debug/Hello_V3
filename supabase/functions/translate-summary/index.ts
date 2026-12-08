@@ -104,7 +104,9 @@ Deno.serve(async (req) => {
 
     const service = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const merged = { ...existing, [body.targetLang]: translation };
-    await service.from('call_summaries').update({ translated_summary: merged }).eq('id', summary.id);
+    const { error: cacheErr } = await service.from('call_summaries').update({ translated_summary: merged }).eq('id', summary.id);
+    // A traducao ja vai no corpo; sem persistir, a proxima chamada paga o modelo de novo.
+    if (cacheErr) console.error('[translate-summary] falha ao gravar a traducao no resumo', cacheErr);
 
     return new Response(JSON.stringify({ translation, cached: false }), { headers: { ...cors, 'Content-Type': 'application/json' } });
   } catch (e) {

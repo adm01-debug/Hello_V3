@@ -87,11 +87,17 @@ serve(async (req) => {
     const aiJson = await aiResp.json();
     const text: string = aiJson?.choices?.[0]?.message?.content ?? '';
 
-    await admin.from('virtual_fax').update({
+    const { error: upErr } = await admin.from('virtual_fax').update({
       ocr_text: text,
       ocr_confidence: text.length > 100 ? 0.92 : 0.55,
       ocr_completed_at: new Date().toISOString(),
     }).eq('id', faxId);
+    if (upErr) {
+      console.error('[ocr-virtual-fax] falha ao gravar o texto reconhecido', upErr);
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Falha ao gravar o texto reconhecido' }), {
+        status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    }
 
     return new Response(JSON.stringify({ fax_id: faxId, chars: text.length }), {
       headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },

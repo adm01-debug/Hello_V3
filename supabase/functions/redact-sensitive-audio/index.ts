@@ -101,13 +101,15 @@ serve(async (req) => {
     }
 
     // Log único agregado
-    await adminClient.from('redaction_log').insert({
+    const { error: logErr } = await adminClient.from('redaction_log').insert({
       call_session_id: callSessionId,
       pattern_type: Object.keys(patternCounts).join(',') || 'none',
       match_count: totalMatches,
       segments,
       status: totalMatches > 0 ? 'completed' : 'no_matches',
     });
+    // A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir.
+    if (logErr) console.error('[redact-sensitive-audio] falha ao gravar o log de redacao', logErr);
 
     return new Response(JSON.stringify({
       matches: totalMatches,

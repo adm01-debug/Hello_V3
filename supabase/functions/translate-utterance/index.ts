@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
     const latency = Date.now() - startedAt;
 
     const service = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-    await service.from('call_translations').insert({
+    const { error: insertErr } = await service.from('call_translations').insert({
       call_session_id: body.callSessionId,
       segment_id: body.segmentId ?? null,
       speaker: body.speaker,
@@ -84,6 +84,7 @@ Deno.serve(async (req) => {
       model_used: 'google/gemini-2.5-flash-lite',
       latency_ms: latency,
     });
+    if (insertErr) console.error('[translate-utterance] falha ao gravar a traducao', insertErr);
 
     return new Response(JSON.stringify({ translated, latency_ms: latency, target_lang: body.targetLang }), {
       headers: { ...cors, 'Content-Type': 'application/json' },

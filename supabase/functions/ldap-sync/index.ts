@@ -148,7 +148,7 @@ async function recordAudit(
   durationMs: number,
   error?: string,
 ): Promise<void> {
-  await admin.from("audit_logs").insert({
+  const { error: auditErr } = await admin.from("audit_logs").insert({
     user_id: userId,
     user_email: userEmail,
     action: "LDAP_SYNC",
@@ -156,6 +156,7 @@ async function recordAudit(
     resource_id: "ldap",
     details: { status, ...counters, durationMs, error: error ?? null },
   });
+  if (auditErr) console.error("ldap-sync: falha ao gravar a auditoria da sincronizacao", auditErr);
 }
 
 serve(async (req) => {

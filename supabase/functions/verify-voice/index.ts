@@ -67,14 +67,15 @@ serve(async (req) => {
     const verdict = verifyVerdict(sim, Number(vp.confidence_baseline ?? 0.85)); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
 
     // Atualiza última verificação
-    await adminClient.from('voice_prints').update({ last_verified_at: new Date().toISOString() }).eq('id', vp.id);
+    const { error: vpErr } = await adminClient.from('voice_prints').update({ last_verified_at: new Date().toISOString() }).eq('id', vp.id);
+    if (vpErr) console.error('[verify-voice] falha ao atualizar a ultima verificacao da voice print', vpErr);
 
     // Se mismatch e estiver atrelado a uma chamada, registra fraud_signal
     if (!verdict.match && callSessionId) {
       // Pega agent_name da chamada (RLS via service role permite)
       const { data: cs } = await adminClient.from('call_sessions')
         .select('agent_name').eq('id', callSessionId).maybeSingle();
-      await adminClient.from('fraud_signals').insert({
+      const { error: fraudErr } = await adminClient.from('fraud_signals').insert({
         call_session_id: callSessionId,
         agent_name: cs?.agent_name ?? null,
         signal_type: 'voice_mismatch',
@@ -83,6 +84,8 @@ serve(async (req) => {
         evidence: { similarity: sim, baseline: vp.confidence_baseline, sample_count: vp.sample_count },
         description: `Similaridade ${verdict.confidence}% abaixo do baseline ${(vp.confidence_baseline * 100).toFixed(0)}%`,
       });
+      // Sem registro o sinal de fraude evapora e a evidencia da chamada some.
+      if (fraudErr) console.error('[verify-voice] falha ao registrar o sinal de fraude', fraudErr);
     }
 
     return new Response(JSON.stringify({ enrolled: true, similarity: sim, ...verdict }), {

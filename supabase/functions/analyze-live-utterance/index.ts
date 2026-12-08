@@ -197,7 +197,8 @@ Retorne intent="none" se nada relevante for detectado.`;
         metadata: s.metadata ?? {},
         timestamp_seconds: timestampSeconds,
       }));
-      await adminClient.from('live_assist_signals').insert(rows);
+      const { error: signaisErr } = await adminClient.from('live_assist_signals').insert(rows);
+      if (signaisErr) console.error('[analyze-live-utterance] falha ao gravar os sinais da assistencia', signaisErr);
 
       // Incrementa contador de sugestões para objeções
       const objIds = signals
@@ -206,9 +207,20 @@ Retorne intent="none" se nada relevante for detectado.`;
       if (objIds.length > 0) {
         for (const oid of objIds) {
           try { await adminClient.rpc('check_rate_limit', { _ip_address: 'noop', _endpoint: 'noop' }); } catch { /* best-effort */ }
-          await adminClient.from('objection_library')
-            .update({ times_suggested: (signals.length) }) // best-effort; uso real conta no front
+          // Contador acumulado: gravar signals.length aqui zerava o historico a cada chamada.
+          const { data: atual, error: leituraErr } = await adminClient
+            .from('objection_library')
+            .select('times_suggested')
+            .eq('id', oid)
+            .maybeSingle();
+          if (leituraErr) {
+            console.error('[analyze-live-utterance] falha ao ler times_suggested', leituraErr);
+            continue;
+          }
+          const { error: contadorErr } = await adminClient.from('objection_library')
+            .update({ times_suggested: (atual?.times_suggested ?? 0) + 1 })
             .eq('id', oid);
+          if (contadorErr) console.error('[analyze-live-utterance] falha ao incrementar times_suggested', contadorErr);
         }
       }
     }

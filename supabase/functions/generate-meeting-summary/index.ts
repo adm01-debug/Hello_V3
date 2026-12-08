@@ -176,7 +176,7 @@ Deno.serve(async (req) => {
     }
 
     // Marca como gerando
-    await admin
+    const { error: marcacaoErr } = await admin
       .from("meeting_summaries")
       .upsert(
         {
@@ -186,6 +186,10 @@ Deno.serve(async (req) => {
         },
         { onConflict: "call_session_id" }
       );
+    if (marcacaoErr) {
+      console.error("[generate-meeting-summary] falha ao marcar o resumo como em geracao", marcacaoErr);
+      return internalErrorResponse(marcacaoErr, getCorrelationId(req), corsHeaders, { fn: 'generate-meeting-summary' });
+    }
 
     const transcriptText = transcripts
       .map((t: { speaker: string; text: string }) => `[${t.speaker === "agent" ? "Agente" : "Cliente"}] ${t.text}`)
