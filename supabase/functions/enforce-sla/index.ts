@@ -182,10 +182,17 @@ Deno.serve(async (req) => {
 });
 
 /**
- * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapa 112).
- * Ficam de fora apenas as que ainda nao comecaram a contar para o atendente.
+ * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e
+ * 2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o
+ * atendente.
+ *
+ * `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era
+ * avaliada - saia da varredura no mesmo instante em que `resolved_at` era
+ * gravado (Inbox grava status+resolved_at juntos), entao a violacao nunca virava
+ * `sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua
+ * protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento.
  */
-export const STATUS_AVALIADOS = ["open", "pending", "snoozed", "closed"] as const;
+export const STATUS_AVALIADOS = ["open", "pending", "snoozed", "closed", "resolved"] as const;
 
 /**
  * Escolhe a política SLA mais específica para a conversa.

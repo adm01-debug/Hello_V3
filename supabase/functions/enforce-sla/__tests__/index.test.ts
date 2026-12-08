@@ -105,12 +105,33 @@ Deno.test("enforce-sla: idempotente — não recalcula se já tem due", () => {
   if (!conv.sla_first_response_due_at) updates.sla_first_response_due_at = "would-set";
   assertEquals(Object.keys(updates).length, 0);
 });
-Deno.test("enforce-sla: avalia snoozed e closed, nao so open/pending (etapa 112)", () => {
+Deno.test("enforce-sla: avalia snoozed, closed e resolved (etapas 112 e 2026-12-07)", () => {
   // Adiar ou fechar tirava a conversa da avaliacao antes de a violacao ser
   // registrada: a atrasada sumia do numerador e a conformidade subia sozinha.
-  assertEquals([...STATUS_AVALIADOS].sort(), ["closed", "open", "pending", "snoozed"]);
-  assert(!STATUS_AVALIADOS.includes("resolved" as never));
+  // `resolved` tinha o mesmo furo: o Inbox grava status+resolved_at no mesmo
+  // update, entao resolver atrasado escondia a violacao em vez de conta-la.
+  assertEquals(
+    [...STATUS_AVALIADOS].sort(),
+    ["closed", "open", "pending", "resolved", "snoozed"],
+  );
   assert(!STATUS_AVALIADOS.includes("archived" as never));
+});
+
+Deno.test("enforce-sla: conversa resolvida no prazo nao vira violacao, atrasada vira", () => {
+  // A regra que protege quem resolveu no prazo tem de continuar valendo agora
+  // que `resolved` entra na varredura.
+  const due = new Date("2026-01-01T12:00:00Z");
+  const noPrazo = new Date("2026-01-01T11:59:00Z");
+  const atrasada = new Date("2026-01-01T12:01:00Z");
+  assertEquals(noPrazo <= due, true);
+  assertEquals(atrasada <= due, false);
+
+  // E a edge precisa mesmo comparar `resolved_at` com o vencimento - se essa
+  // linha sumir, resolved-atrasado volta a escapar.
+  return ler("enforce-sla/index.ts").then((edge) => {
+    assertStringIncludes(edge, "resolvidaNoPrazo");
+    assertStringIncludes(edge, 'conv.resolved_at as string) <= (resolutionDue as Date)');
+  });
 });
 
 // A edge e o job de cron precisam ler o MESMO segredo: o job monta
