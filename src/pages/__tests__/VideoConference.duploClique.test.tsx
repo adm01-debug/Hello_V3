@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 const h = vi.hoisted(() => {
   let liberarInsert: (v: unknown) => void = () => {};
   const insert = vi.fn(() => new Promise((resolve) => { liberarInsert = resolve; }));
-  const update = vi.fn(() => ({ eq: () => Promise.resolve({ error: null }) }));
+  const update = vi.fn((_payload: Record<string, unknown>) => ({ eq: () => Promise.resolve({ error: null }) }));
   const state = { rows: [] as Array<Record<string, unknown>> };
   const from = vi.fn(() => ({
     select: () => ({ order: () => Promise.resolve({ data: state.rows, error: null }) }),
