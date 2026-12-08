@@ -72,9 +72,16 @@ serve(async (req) => {
       return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: upErr.message }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
-    await admin.from('data_lake_exports').update({
+    const { error: doneErr } = await admin.from('data_lake_exports').update({
       status: 'completed', file_path: path, row_count: rows.length, size_bytes: content.length, completed_at: new Date().toISOString(),
     }).eq('id', expRow.id);
+    if (doneErr) {
+      // O arquivo ja esta no storage: falhar aqui deixaria o registro preso em "running".
+      console.error('[export-data-lake] falha ao marcar a exportacao como concluida', doneErr);
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Falha ao registrar a exportacao concluida' }), {
+        status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    }
 
     return new Response(JSON.stringify({ export_id: expRow.id, rows: rows.length, file_path: path }), {
       headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
