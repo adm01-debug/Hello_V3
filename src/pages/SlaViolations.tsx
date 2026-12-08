@@ -59,6 +59,8 @@ export default function SlaViolations() {
 
   const rows = data?.rows ?? [];
   const total = data?.total ?? 0;
+  const liveRows = data?.live ?? [];
+  const liveTotal = data?.liveTotal ?? 0;
   const pageCount = Math.max(1, Math.ceil(total / SLA_VIOLATIONS_PAGE_SIZE));
 
   const channelOptions = useMemo(
@@ -151,9 +153,78 @@ export default function SlaViolations() {
           </div>
           <div className="ml-auto pb-2 text-sm text-muted-foreground">
             {total} {total === 1 ? "violação" : "violações"} no filtro
+            {liveTotal > 0 && (
+              <span className="text-warning"> · {liveTotal} em atraso agora</span>
+            )}
           </div>
         </div>
       </Card>
+
+      {!isLoading && !isError && liveRows.length > 0 && (
+        <Card className="mb-4 bg-warning/5 backdrop-blur border-warning/40 overflow-hidden">
+          <div className="flex flex-wrap items-center gap-2 p-4 border-b border-warning/20">
+            <AlertTriangle className="h-4 w-4 text-warning" />
+            <span className="font-semibold">Em atraso agora</span>
+            <Badge variant="outline" className="border-warning/40 text-warning">
+              {liveTotal} {liveTotal === 1 ? "conversa" : "conversas"}
+            </Badge>
+            <span className="text-xs text-muted-foreground">
+              Prazo já venceu e o enforcement ainda não marcou — ação imediata evita virar violação
+            </span>
+          </div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Contato</TableHead>
+                <TableHead>Canal</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Início</TableHead>
+                <TableHead>Prazo estourado</TableHead>
+                <TableHead>Atraso</TableHead>
+                <TableHead>Agente</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {liveRows.map((row) => {
+                const breach = describeSlaBreach(row);
+                return (
+                  <TableRow key={row.id}>
+                    <TableCell className="font-medium">
+                      {row.contacts?.name ?? (
+                        <span className="text-muted-foreground">Sem contato</span>
+                      )}
+                      {row.contacts?.phone && (
+                        <span className="block text-xs text-muted-foreground">{row.contacts.phone}</span>
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline">{row.channel}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline">{row.status}</Badge>
+                    </TableCell>
+                    <TableCell className="text-sm text-muted-foreground">
+                      {safeFormatDatePtBR(row.created_at, "dd/MM/yyyy HH:mm")}
+                    </TableCell>
+                    <TableCell className="text-sm">{BREACH_LABEL[breach.kind]}</TableCell>
+                    <TableCell className="font-mono text-warning">
+                      {breach.delayMinutes === null ? "—" : formatDelay(breach.delayMinutes)}
+                    </TableCell>
+                    <TableCell className="text-sm text-muted-foreground">
+                      {row.assigned_agent_name ?? "—"}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+          {liveTotal > liveRows.length && (
+            <div className="p-3 border-t border-warning/20 text-xs text-muted-foreground">
+              Mostrando as {liveRows.length} mais antigas de {liveTotal}.
+            </div>
+          )}
+        </Card>
+      )}
 
       {isError ? (
         <EmptyState
@@ -170,7 +241,11 @@ export default function SlaViolations() {
         <EmptyState
           icon={<ClockIcon />}
           title="Nenhuma violação no período"
-          description="Nenhuma conversa estourou o prazo de SLA com os filtros atuais."
+          description={
+            liveRows.length > 0
+              ? "Nenhuma violação já registrada no período — mas há conversas em atraso agora, listadas acima."
+              : "Nenhuma conversa estourou o prazo de SLA com os filtros atuais."
+          }
         />
       ) : (
         <Card className="bg-card/50 backdrop-blur border-primary/20 overflow-hidden">

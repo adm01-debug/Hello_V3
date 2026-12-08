@@ -6,6 +6,8 @@ import SlaViolations from '../SlaViolations';
 const state = vi.hoisted(() => ({
   rows: [] as unknown[],
   total: 0,
+  live: [] as unknown[],
+  liveTotal: 0,
   isLoading: false,
   isError: false,
   refetch: vi.fn(),
@@ -25,7 +27,7 @@ vi.mock('@/hooks/useSLA', async () => {
     useSlaViolations: (filters: unknown) => {
       state.lastFilters = filters;
       return {
-        data: { rows: state.rows, total: state.total },
+        data: { rows: state.rows, total: state.total, live: state.live, liveTotal: state.liveTotal },
         isLoading: state.isLoading,
         isError: state.isError,
         error: state.isError ? new Error('falha ao consultar') : null,
@@ -136,5 +138,26 @@ describe('SlaViolations', () => {
 
     fireEvent.click(screen.getByRole('switch'));
     expect(state.lastFilters).toMatchObject({ onlyOpen: true, page: 0 });
+  });
+
+  it('lista quem esta em atraso agora mesmo sem marcacao do enforcement', () => {
+    state.rows = [row()];
+    state.total = 1;
+    state.live = [row({ id: 'conv-live', status: 'pending', assigned_agent_name: 'Bruno' })];
+    state.liveTotal = 1;
+    renderPage();
+    expect(screen.getByText('Em atraso agora')).toBeInTheDocument();
+    expect(screen.getByText('Bruno')).toBeInTheDocument();
+    expect(screen.getByText(/1 em atraso agora/)).toBeInTheDocument();
+  });
+
+  it('explica que ha atraso em curso quando nenhuma violacao foi registrada', () => {
+    state.rows = [];
+    state.total = 0;
+    state.live = [row({ id: 'conv-live' })];
+    state.liveTotal = 1;
+    renderPage();
+    expect(screen.getByText('Nenhuma viola\u00e7\u00e3o no per\u00edodo')).toBeInTheDocument();
+    expect(screen.getByText(/h\u00e1 conversas em atraso agora/i)).toBeInTheDocument();
   });
 });
