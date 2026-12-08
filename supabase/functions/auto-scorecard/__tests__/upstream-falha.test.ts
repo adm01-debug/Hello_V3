@@ -59,7 +59,13 @@ async function chamaComIa(falha: {
   headers?: Record<string, string>;
 }) {
   return await comBackendFalso(
-    { tabelas, insercoes, falhas: [{ contem: "openrouter.ai", ...falha }] },
+    {
+      tabelas,
+      insercoes,
+      // E006: o caminho manual exige supervisor/admin - o fake precisa dizer o papel.
+      rpc: { get_user_role: { body: "supervisor" } },
+      falhas: [{ contem: "openrouter.ai", ...falha }],
+    },
     async (registro: Registro[]) => {
       const resp = await handler(pedido());
       const body = await resp.json();
@@ -131,4 +137,37 @@ Deno.test("auto-scorecard: token de cron errado nao e aceito como prova de chama
   );
   Deno.env.delete("AUTO_SCORECARD_CRON_TOKEN");
   assertEquals(recusado instanceof Response, true, "token errado nao passa como cron");
+});
+
+Deno.test("auto-scorecard: usuario logado sem papel supervisor/admin recebe 403", async () => {
+  const { resp, body, registro } = await comBackendFalso(
+    { tabelas, insercoes, rpc: { get_user_role: { body: "agent" } } },
+    async (registro: Registro[]) => {
+      const r = await handler(pedido());
+      return { resp: r, body: await r.json(), registro };
+    },
+  );
+  assertEquals(resp.status, 403);
+  assertEquals(body.code, "FORBIDDEN");
+  assertEquals(chamadasDe(registro, "openrouter.ai").length, 0, "nao pode gastar credito de IA");
+  assertEquals(escritasDeNegocio(registro).length, 0, "nao pode gravar scorecard");
+});
+
+Deno.test("auto-scorecard: token de cron continua aceito sem sessao", async () => {
+  Deno.env.set("AUTO_SCORECARD_CRON_TOKEN", "token-cron-teste");
+  const { resp } = await comBackendFalso(
+    { tabelas, insercoes, falhas: [{ contem: "openrouter.ai", status: 200, body: respostaIa }] },
+    async () => {
+      const r = await handler(
+        new Request(URL_FN, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer token-cron-teste" },
+          body: JSON.stringify({ call_session_id: SESSAO }),
+        }),
+      );
+      return { resp: r };
+    },
+  );
+  Deno.env.delete("AUTO_SCORECARD_CRON_TOKEN");
+  assertEquals(resp.status, 200);
 });

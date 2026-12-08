@@ -4,16 +4,22 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
-import { requireUser, requireCronToken } from "../_shared/auth.ts";
+import { requireRole, requireCronToken } from "../_shared/auth.ts";
 import { computeScore } from "../_shared/scorecard.ts";
 
 /**
- * Chamador aceito: trigger via pg_net (`AUTO_SCORECARD_CRON_TOKEN`) ou usuario logado.
- * A funcao roda com service_role; sem prova de chamador a chamada e recusada.
+ * Chamador aceito: trigger via pg_net (`AUTO_SCORECARD_CRON_TOKEN`) ou supervisor/admin logado.
+ *
+ * E069/etapa 006: qualquer usuario logado passava, e a funcao gasta credito de IA
+ * (OpenRouter) e grava scorecard com service_role - um viewer conseguia disparar
+ * analise em qualquer sesao. O manual so existe para supervisor/admin conferir
+ * uma chamada; o resto entra pelo trigger com o token de cron.
+ * Devolve a resposta de recusa ja pronta (401 sem sessao, 403 sem papel).
  */
-async function chamadorAutorizado(req: Request): Promise<boolean> {
-  if (await requireCronToken(req, 'AUTO_SCORECARD_CRON_TOKEN') === true) return true;
-  return !((await requireUser(req)) instanceof Response);
+async function recusaDoChamador(req: Request): Promise<Response | null> {
+  if (await requireCronToken(req, 'AUTO_SCORECARD_CRON_TOKEN') === true) return null;
+  const acesso = await requireRole(req, ['admin', 'supervisor']);
+  return acesso instanceof Response ? acesso : null;
 }
 
 interface Criterion {
@@ -42,7 +48,8 @@ function json(payload: unknown, status = 200): Response {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
-    if (!(await chamadorAutorizado(req))) return json({ error: 'Unauthorized' }, 401);
+    const recusa = await recusaDoChamador(req);
+    if (recusa) return recusa;
 
     const body = await req.json().catch(() => ({}));
     const callSessionId: string | undefined = body.call_session_id ?? body.callSessionId;
