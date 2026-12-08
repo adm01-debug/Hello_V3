@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6732b80b27948d8aadf36a9b80465844910a3431",
+  "commit": "a171fe6e7cd7e5e1102f3b01e9d81cd66886a1c3",
   "branch": "main",
-  "data_commit": "2026-12-08T18:52:19-03:00",
+  "data_commit": "2026-12-08T19:23:44-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a171fe6",
+    "data": "2026-12-08",
+    "assunto": "fix(testes): sonda do vigia das filas conta notificacoes de todas as filas (#734)"
+   },
    {
     "sha": "6732b80",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "15c07fd",
     "data": "2026-12-08",
     "assunto": "fix(supervisor): leituras de chamadas e metricas deixam de engolir erro (achado 201) (#719)"
-   },
-   {
-    "sha": "b59ae81",
-    "data": "2026-12-08",
-    "assunto": "feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)"
    }
   ],
   "arquivos_mudados_7d": 664,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "pasta": "src/components/ui",
