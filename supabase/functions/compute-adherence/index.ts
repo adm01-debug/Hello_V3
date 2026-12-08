@@ -1,5 +1,12 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
+import {
+  computeShiftAdherence,
+  mergeShiftAdherences,
+  type AdherenceShift,
+  type AdherenceStatusPoint,
+  type ShiftAdherence,
+} from "../_shared/adherence.ts";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { ComputeAdherenceBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
@@ -29,64 +36,62 @@ Deno.serve(async (req) => {
     if (validation.errorResponse) return validation.errorResponse;
     const body = validation.data!;
     const date = body.date || new Date().toISOString().split("T")[0];
+    const now = new Date();
 
-    // Buscar shifts do dia
-    const { data: shifts } = await supabase
+    // RLS de `agent_shifts` ja limita a escala do proprio agente a quem nao e
+    // admin/supervisor: a conta sai certa para os dois papeis com a mesma query.
+    const { data: shifts, error: shiftsError } = await supabase
       .from("agent_shifts")
-      .select("*")
+      .select("agent_name, start_time, end_time, break_minutes")
       .eq("shift_date", date);
 
-    const adherenceByAgent: Record<string, { scheduled_minutes: number; actual_minutes: number; adherence_percent: number; deviations: Array<{ type: string; minutes: number }> }> = {};
-
-    for (const shift of shifts || []) {
-      const start = new Date(shift.start_time).getTime();
-      const end = new Date(shift.end_time).getTime();
-      const scheduledMinutes = Math.round((end - start) / 60000) - (shift.break_minutes || 0);
-
-      // Buscar histórico de status (presumindo agent_status_history existe; se não, usa fallback)
-      interface StatusHistoryRow {
-        status: string;
-        created_at: string;
-      }
-
-      const { data: statusHistory } = await (supabase
-        .from("agent_status_history" as never)
-        .select("*")
-        .eq("agent_name", shift.agent_name)
-        .gte("created_at", shift.start_time)
-        .lte("created_at", shift.end_time)
-        .order("created_at", { ascending: true }) as unknown as Promise<{ data: StatusHistoryRow[] | null }>);
-
-      let actualMinutes = 0;
-      const deviations: Array<{ type: string; minutes: number }> = [];
-
-      if (statusHistory && statusHistory.length > 0) {
-        for (let i = 0; i < statusHistory.length - 1; i++) {
-          const cur = statusHistory[i];
-          const next = statusHistory[i + 1];
-          const dur = (new Date(next.created_at).getTime() - new Date(cur.created_at).getTime()) / 60000;
-          if (cur.status === "available" || cur.status === "busy") {
-            actualMinutes += dur;
-          } else if (cur.status === "away" && dur > 15) {
-            deviations.push({ type: "away_too_long", minutes: Math.round(dur) });
-          }
-        }
-      } else {
-        // Fallback: assume aderência total se não há histórico
-        actualMinutes = scheduledMinutes;
-      }
-
-      const adherence = scheduledMinutes > 0 ? Math.min(100, Math.round((actualMinutes / scheduledMinutes) * 100)) : 100;
-      const existing = adherenceByAgent[shift.agent_name] || { scheduled_minutes: 0, actual_minutes: 0, adherence_percent: 0, deviations: [] };
-      adherenceByAgent[shift.agent_name] = {
-        scheduled_minutes: existing.scheduled_minutes + scheduledMinutes,
-        actual_minutes: existing.actual_minutes + Math.round(actualMinutes),
-        adherence_percent: adherence,
-        deviations: [...existing.deviations, ...deviations],
-      };
+    if (shiftsError) {
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(shiftsError.message) }), { status: 500, headers: corsHeaders });
     }
 
-    return new Response(JSON.stringify({ date, adherence: adherenceByAgent }), {
+    const rows = (shifts ?? []) as AdherenceShift[];
+    const agents = [...new Set(rows.map((s) => s.agent_name))];
+
+    // Historico do dia inteiro em uma query por conjunto de agentes (etapa 296:
+    // a tabela existe desde a migration 20261209180000; antes a leitura falhava
+    // e a funcao devolvia 100% para todos).
+    const historyByAgent = new Map<string, AdherenceStatusPoint[]>();
+    if (agents.length > 0) {
+      const dayEnd = `${date}T23:59:59.999Z`;
+      // Anteriores ao dia tambem vem: o ultimo deles e o status vigente quando a
+      // escala abriu (quem ficou `available` desde ontem tem que contar).
+      const lookbackStart = new Date(`${date}T00:00:00.000Z`);
+      lookbackStart.setUTCDate(lookbackStart.getUTCDate() - 7);
+      const { data: history, error: historyError } = await supabase
+        .from("agent_status_history")
+        .select("agent_name, status, changed_at")
+        .in("agent_name", agents)
+        .gte("changed_at", lookbackStart.toISOString())
+        .lte("changed_at", dayEnd)
+        .order("changed_at", { ascending: true });
+
+      if (historyError) {
+        // Sem historico a resposta sai com `has_history: false` e percentual
+        // nulo; inventar 100% (o comportamento antigo) escondia a falta de dado.
+        console.error("compute-adherence: falha ao ler agent_status_history", historyError.message);
+      }
+      for (const point of (history ?? []) as Array<AdherenceStatusPoint & { agent_name: string }>) {
+        const list = historyByAgent.get(point.agent_name) ?? [];
+        list.push(point);
+        historyByAgent.set(point.agent_name, list);
+      }
+    }
+
+    const adherenceByAgent: Record<string, ShiftAdherence> = {};
+    for (const shift of rows) {
+      const parts = [computeShiftAdherence(shift, historyByAgent.get(shift.agent_name) ?? [], now)];
+      const existing = adherenceByAgent[shift.agent_name];
+      adherenceByAgent[shift.agent_name] = existing
+        ? mergeShiftAdherences([existing, ...parts])
+        : mergeShiftAdherences(parts);
+    }
+
+    return new Response(JSON.stringify({ date, generated_at: now.toISOString(), adherence: adherenceByAgent }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
