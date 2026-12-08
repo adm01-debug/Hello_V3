@@ -5346,7 +5346,7 @@
     "SipProvider"
    ],
    "export_default": null,
-   "linhas": 44,
+   "linhas": 68,
    "dominio": "contexts",
    "hooks_locais": [
     "useCallContext",

@@ -609,11 +609,11 @@
   {
    "arquivo": "src/contexts/__tests__/SipContext.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 102,
    "testa": [
     "src/contexts/SipContext.tsx"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/callLifecycle-integration.test.tsx",
@@ -2066,11 +2066,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 229,
+   "linhas": 264,
    "testa": [
     "src/hooks/useSipCall.ts"
    ],
-   "casos": 11
+   "casos": 15
   },
   {
    "arquivo": "src/hooks/__tests__/useSkills.coverage.test.tsx",

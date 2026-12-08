@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a3075fe1b90de124b082a3e55c172334fdead3f7",
+  "commit": "b59ae81ce67dcfa6d98f762acf8cb9b0d1d81b34",
   "branch": "main",
-  "data_commit": "2026-12-08T11:28:34Z",
+  "data_commit": "2026-12-08T11:51:44Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b59ae81",
+    "data": "2026-12-08",
+    "assunto": "feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)"
+   },
    {
     "sha": "a3075fe",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "8747551",
     "data": "2026-12-07",
     "assunto": "feat(escala): botao e dialog para solicitar folga (#682)"
-   },
-   {
-    "sha": "b9212bd",
-    "data": "2026-12-07",
-    "assunto": "feat(onboarding): progresso do setup persiste por usuario (#681)"
    }
   ],
   "arquivos_mudados_7d": 587,
@@ -238,15 +238,19 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "deno.lock",
     "mudancas": 8
    },
    {
-    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 8
+    "arquivo": ".env.example",
+    "mudancas": 7
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 7
    },
    {
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2082,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 199800,
+  "linhas_codigo": 199909,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -404,7 +404,7 @@
   },
   "src/contexts": {
    "arquivos": 7,
-   "linhas": 702
+   "linhas": 758
   },
   "src/data": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 397,
-   "linhas": 52090
+   "linhas": 52143
   },
   "src/integrations": {
    "arquivos": 4,
@@ -497,12 +497,12 @@
    "linhas": 490
   },
   {
-   "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "linhas": 474
+   "arquivo": "src/hooks/useSipCall.ts",
+   "linhas": 480
   },
   {
-   "arquivo": "src/hooks/useSipCall.ts",
-   "linhas": 462
+   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "linhas": 474
   },
   {
    "arquivo": "src/pages/Cadences.tsx",

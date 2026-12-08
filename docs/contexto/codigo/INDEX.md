@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a3075fe1b90de124b082a3e55c172334fdead3f7` (2026-12-08T11:28:34Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b59ae81ce67dcfa6d98f762acf8cb9b0d1d81b34` (2026-12-08T11:51:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2082 |
 | arquivos_codigo | 1489 |
-| linhas_codigo | 199800 |
+| linhas_codigo | 199909 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,8 +385,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11641 nós · 30213 arestas · 1027 comunidades · grafo do commit `a3075fe1`
-- comunidades maiores: lucide-react (345), vitest (271), react (250), cn (232), protectedRoutes.tsx (220), client.ts (200), 5. Em uso por rota (170), usePageTitle (168), react-router-dom (138), Tabela de funcionalidades (136), sonner (113), validator.ts (110)
+- 11642 nós · 30217 arestas · 1019 comunidades · grafo do commit `b59ae81c`
+- comunidades maiores: lucide-react (308), client.ts (254), vitest (250), react (204), 5. Em uso por rota (197), CallDetailDialog.tsx (186), usePageTitle (185), @tanstack/react-query (142), useSipCall (139), badge.tsx (129), sonner (122), Rotas protegidas sem `roles:` (etapa 090) (120)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -401,11 +401,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (12)
 - docs/qa/03-ACHADOS.md (12)
 - src/components/calls/UnifiedSoftphone.tsx (10)
+- docs/audits/auditoria-pendencias-2026-12-05.md (9)
 - deno.lock (8)
-- docs/audits/auditoria-pendencias-2026-12-05.md (8)
 - .env.example (7)
+- src/hooks/useSipCall.ts (7)
 - supabase/config.toml (7)
-- AGENTS.md (6)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `b59ae81` feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)
 - 2026-12-08 `a3075fe` fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)
 - 2026-12-08 `eec5918` fix(sla): conversa resolvida fora do prazo volta a contar violacao (etapa 112) (#705)
 - 2026-12-08 `7de45c3` feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `ecf5da9` feat: trackers de conversa passam a detectar e gravar matches (#692)
 - 2026-12-07 `2cce38a` fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)
 - 2026-12-07 `eb2e3f1` test(status): regressao do bucket de dia em UTC (#696)
-- 2026-12-07 `14b607c` feat: DNC e horario legal conferidos antes de discar (#691)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

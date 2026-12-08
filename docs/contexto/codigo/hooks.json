@@ -453,7 +453,7 @@
    "hooks_exportados": [
     "useSipContext"
    ],
-   "linhas": 44,
+   "linhas": 68,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -4231,7 +4231,7 @@
    "hooks_exportados": [
     "useSipCall"
    ],
-   "linhas": 462,
+   "linhas": 480,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

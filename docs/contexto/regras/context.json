@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a3075fe1b90de124b082a3e55c172334fdead3f7",
+  "sha": "b59ae81ce67dcfa6d98f762acf8cb9b0d1d81b34",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 11:30 UTC",
+  "generated_at": "2026-12-08 11:54 UTC",
   "files_total": 2129,
   "code_files": 1902,
-  "code_lines": 233963
+  "code_lines": 234072
  },
  "version": "1.3.2",
- "facts_hash": "36e2c0ce53d61095",
+ "facts_hash": "07d7016aa9e8c37b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36102,7 +36102,7 @@
   {
    "module": "src/contexts",
    "files": 7,
-   "lines": 702,
+   "lines": 758,
    "tables": [],
    "exports": [
     "AuthContext.tsx: UserRole, UserProfile, AuthProvider, useAuthContext",
@@ -36123,6 +36123,7 @@
     "@tanstack/react-query",
     "@testing-library/react",
     "react",
+    "sonner",
     "vitest"
    ],
    "imports_modules": [
@@ -36158,7 +36159,7 @@
   {
    "module": "src/hooks",
    "files": 397,
-   "lines": 52090,
+   "lines": 52143,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -44758,6 +44759,10 @@
    },
    {
     "file": "src/hooks/useSipCall.ts",
+    "msg": "A operadora recusou a transferencia"
+   },
+   {
+    "file": "src/hooks/useSipCall.ts",
     "msg": "Chamada em espera"
    },
    {
@@ -44803,6 +44808,10 @@
    {
     "file": "src/hooks/useSipCall.ts",
     "msg": "Servidor SIP não disponível"
+   },
+   {
+    "file": "src/hooks/useSipCall.ts",
+    "msg": "sem chamada SIP ativa"
    },
    {
     "file": "src/hooks/useSkills.ts",
@@ -45835,6 +45844,10 @@
    {
     "file": "src/components/queues/QueueAudioSlotSelect.tsx",
     "text": "Uma faixa desativada depois de salva não pode permanecer selecionada."
+   },
+   {
+    "file": "src/contexts/SipContext.tsx",
+    "text": "painel nao pode mostrar a chamada como transferida."
    },
    {
     "file": "src/hooks/useActiveCallsRealtime.ts",
@@ -62565,6 +62578,18 @@
    },
    {
     "file": "src/contexts/__tests__/SipContext.test.tsx",
+    "name": "manda o destino da transferencia para o SIP"
+   },
+   {
+    "file": "src/contexts/__tests__/SipContext.test.tsx",
+    "name": "reverte a transferencia quando a operadora recusa"
+   },
+   {
+    "file": "src/contexts/__tests__/SipContext.test.tsx",
+    "name": "nao envia transferencia quando a chamada nao esta transferindo"
+   },
+   {
+    "file": "src/contexts/__tests__/SipContext.test.tsx",
     "name": "exige o provider"
    },
    {
@@ -67990,6 +68015,22 @@
    {
     "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
     "name": "toggleMute, toggleHold, sendDTMF, endCall, disconnect operate on session"
+   },
+   {
+    "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    "name": "transferCall envia REFER com o destino limpo"
+   },
+   {
+    "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    "name": "transferCall sem chamada ativa falha alto em vez de fingir sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    "name": "transferCall sem digitos nao envia nada"
+   },
+   {
+    "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    "name": "transferCall propaga a recusa da operadora"
    },
    {
     "file": "src/hooks/__tests__/useSkills.coverage.test.tsx",
@@ -103495,7 +103536,7 @@
   },
   "src/contexts/SipContext.tsx": {
    "path": "src/contexts/SipContext.tsx",
-   "lines": 44,
+   "lines": 68,
    "exports": [
     "type SipEngine",
     "function SipProvider",
@@ -103503,6 +103544,9 @@
    ],
    "errors": [
     "useSipContext must be used within SipProvider"
+   ],
+   "rule_comments": [
+    "painel nao pode mostrar a chamada como transferida."
    ],
    "hooks": [
     "useSipContext"
@@ -103540,14 +103584,20 @@
   },
   "src/contexts/__tests__/SipContext.test.tsx": {
    "path": "src/contexts/__tests__/SipContext.test.tsx",
-   "lines": 70,
+   "lines": 102,
    "is_test": true,
+   "errors": [
+    "A operadora recusou a transferencia"
+   ],
    "tests": [
     "SipProvider",
     "exp?e o motor compartilhado para os filhos",
     "aplica mute pedido no estado da chamada SIP",
     "aplica espera pedida no estado da chamada SIP",
     "n?o mexe no SIP quando a chamada ? de outro canal",
+    "manda o destino da transferencia para o SIP",
+    "reverte a transferencia quando a operadora recusa",
+    "nao envia transferencia quando a chamada nao esta transferindo",
     "exige o provider"
    ]
   },
@@ -110204,7 +110254,7 @@
   },
   "src/hooks/useSipCall.ts": {
    "path": "src/hooks/useSipCall.ts",
-   "lines": 462,
+   "lines": 480,
    "exports": [
     "type SipStatus",
     "interface IncomingCallInfo",
@@ -110214,6 +110264,7 @@
     "sip-config"
    ],
    "errors": [
+    "A operadora recusou a transferencia",
     "Chamada em espera",
     "Chamada encerrada: ${e.cause}",
     "Chamada falhou: ${cause}",
@@ -110225,7 +110276,8 @@
     "Não foi possível conectar ao servidor SIP",
     "Registro SIP falhou: ${cause}",
     "SIP não registrado. Tente reconectar.",
-    "Servidor SIP não disponível"
+    "Servidor SIP não disponível",
+    "sem chamada SIP ativa"
    ],
    "enums": [
     {
@@ -114596,8 +114648,11 @@
   },
   "src/hooks/__tests__/useSipCall.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
-   "lines": 229,
+   "lines": 264,
    "is_test": true,
+   "errors": [
+    "REFER rejected"
+   ],
    "tests": [
     "useSipCall (coverage)",
     "initial state is disconnected",
@@ -114610,7 +114665,11 @@
     "startCall is blocked outside the legal calling hours",
     "startCall dials and progresses through session events",
     "startCall failed branch",
-    "toggleMute, toggleHold, sendDTMF, endCall, disconnect operate on session"
+    "toggleMute, toggleHold, sendDTMF, endCall, disconnect operate on session",
+    "transferCall envia REFER com o destino limpo",
+    "transferCall sem chamada ativa falha alto em vez de fingir sucesso",
+    "transferCall sem digitos nao envia nada",
+    "transferCall propaga a recusa da operadora"
    ]
   },
   "src/hooks/__tests__/useSkills.coverage.test.tsx": {
@@ -134310,10 +134369,24 @@
   }
  },
  "git": {
-  "sha": "a3075fe1b90de124b082a3e55c172334fdead3f7",
+  "sha": "b59ae81ce67dcfa6d98f762acf8cb9b0d1d81b34",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "b59ae81",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/contexts/SipContext.tsx",
+     "src/contexts/__tests__/SipContext.test.tsx",
+     "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+     "src/hooks/useSipCall.ts"
+    ]
+   },
    {
     "sha": "a3075fe",
     "date": "2026-12-08",
@@ -134723,17 +134796,6 @@
      "src/components/calls/__tests__/CrmSuggestionsCard.test.tsx",
      "src/hooks/useCrmFieldSuggestions.ts"
     ]
-   },
-   {
-    "sha": "4dbd105",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(trackers): excluir tracker com confirmacao (#674)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useTrackers.ts",
-     "src/pages/Trackers.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134747,11 +134809,27 @@
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    7
+    8
+   ],
+   [
+    "src/hooks/useSipCall.ts",
+    3
    ],
    [
     "supabase/functions/voip-recommendations/index.ts",
     3
+   ],
+   [
+    "src/contexts/SipContext.tsx",
+    2
+   ],
+   [
+    "src/contexts/__tests__/SipContext.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    2
    ],
    [
     "supabase/functions/voip-executive-summary/index.ts",
@@ -134763,10 +134841,6 @@
    ],
    [
     "supabase/functions/enforce-sla/index.ts",
-    2
-   ],
-   [
-    "src/hooks/useSipCall.ts",
     2
    ],
    [
@@ -134803,18 +134877,6 @@
    ],
    [
     "supabase/functions/_shared/errors_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/forecast-call-volume/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/record-consent/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/voip-quality-alerts-summary/index.ts",
     1
    ]
   ]
