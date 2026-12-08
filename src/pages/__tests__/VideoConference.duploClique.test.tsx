@@ -72,3 +72,33 @@ describe('VideoConference - duplo clique (etapa 218)', () => {
     expect(h.update).toHaveBeenCalledTimes(1);
   });
 });
+describe('VideoConference - encerrar reuniao (fluxo completo)', () => {
+  it('mostra Encerrar so na reuniao ativa e grava status, fim e duracao', async () => {
+    h.state.rows = [{
+      id: 'conf-2',
+      title: 'Kickoff',
+      status: 'active',
+      meeting_url: 'https://meet.jit.si/Kickoff-conf-2',
+      started_at: new Date(Date.now() - 90_000).toISOString(),
+      participants: [],
+    }];
+    montar();
+
+    const encerrar = await screen.findByRole('button', { name: 'Encerrar' });
+    fireEvent.click(encerrar);
+
+    await vi.waitFor(() => expect(h.update).toHaveBeenCalled());
+    const gravado = h.update.mock.calls[0][0] as Record<string, unknown>;
+    expect(gravado.status).toBe('ended');
+    expect(typeof gravado.ended_at).toBe('string');
+    expect(Number(gravado.duration_seconds)).toBeGreaterThanOrEqual(80);
+  });
+
+  it('nao oferece Encerrar em reuniao apenas agendada', async () => {
+    h.state.rows = [{ id: 'conf-3', title: 'Semanal', status: 'scheduled', meeting_url: null, participants: [] }];
+    montar();
+
+    await screen.findByRole('button', { name: 'Iniciar' });
+    expect(screen.queryByRole('button', { name: 'Encerrar' })).toBeNull();
+  });
+});

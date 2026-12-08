@@ -36,7 +36,7 @@ export default function VideoConference() {
         return runLocked(`start-${conf.id}`, async () => {
      setIsStarting(conf.id);
      try {
-       // Simulação de ativação de reunião (em um sistema real, isso chamaria uma Edge Function de integração)
+       // Sala publica do Jitsi: a URL e derivada do titulo + id, entao nao precisa de edge de provisionamento.
        const meetingUrl = `https://meet.jit.si/${conf.title.replace(/\s+/g, '-')}-${conf.id.slice(0, 8)}`;
        
        const { error } = await supabase
@@ -62,7 +62,32 @@ export default function VideoConference() {
      });
    };
  
-   const [copiedId, setCopiedId] = useState<string | null>(null);
+   const handleEndMeeting = (conf: VideoConferenceRow) => {
+    return runLocked(`end-${conf.id}`, async () => {
+      try {
+        const endedAt = new Date();
+        const startedAt = conf.started_at ? new Date(conf.started_at) : null;
+        const duration = startedAt
+          ? Math.max(0, Math.round((endedAt.getTime() - startedAt.getTime()) / 1000))
+          : null;
+
+        const { error } = await supabase
+          .from('video_conferences')
+          .update({ status: 'ended', ended_at: endedAt.toISOString(), duration_seconds: duration })
+          .eq('id', conf.id);
+
+        if (error) throw error;
+
+        queryClient.invalidateQueries({ queryKey: ['video-conferences'] });
+        toast.success('Reunião encerrada');
+      } catch (error) {
+        logger.error('Error ending meeting:', error);
+        toast.error('Erro ao encerrar reunião');
+      }
+    });
+  };
+
+  const [copiedId, setCopiedId] = useState<string | null>(null);
  
    const copyToClipboard = (text: string, id: string) => {
      navigator.clipboard.writeText(text);
@@ -108,7 +133,6 @@ export default function VideoConference() {
             Videoconferência
           </h1>
           <p className="text-muted-foreground">Reuniões em vídeo com compartilhamento de tela</p>
-          <Badge variant="outline" className="mt-2">⚠️ Aguardando integração com provedor de vídeo</Badge>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
@@ -182,6 +206,17 @@ export default function VideoConference() {
                     {isStarting === conf.id ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                     {conf.status === 'active' ? 'Entrar' : 'Iniciar'}
                   </Button>
+
+                 {conf.status === 'active' && (
+                   <Button
+                     variant="outline"
+                     size="sm"
+                     disabled={isLocked(`end-${conf.id}`)}
+                     onClick={() => handleEndMeeting(conf)}
+                   >
+                     Encerrar
+                   </Button>
+                 )}
                </div>
             </CardContent>
           </Card>
