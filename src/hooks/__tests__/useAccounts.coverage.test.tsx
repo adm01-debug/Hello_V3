@@ -141,7 +141,7 @@ describe('useAccounts coverage', () => {
 
   it('pagina de 50 em 50 sem repetir e informa o total', async () => {
     state.rows = Array.from({ length: 55 }, (_, i) => ({ ...account, id: `a${i}`, name: `Conta ${i}` }));
-    const { result } = renderHook(() => useAccounts());
+    const { result } = renderHook(() => useAccounts({ paginar: true }));
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.accounts).toHaveLength(50);
@@ -153,5 +153,20 @@ describe('useAccounts coverage', () => {
     expect(result.current.accounts).toHaveLength(55);
     expect(new Set(result.current.accounts.map((a) => a.id)).size).toBe(55);
     expect(result.current.hasMore).toBe(false);
+  });
+  it('carrega a carteira inteira por padrao (achado 237: consumidores esperavam a lista toda)', async () => {
+    state.rows = Array.from({ length: 55 }, (_, i) => ({ ...account, id: `a${i}` }));
+    const { result } = renderHook(() => useAccounts());
+    await waitFor(() => expect(result.current.accounts).toHaveLength(55));
+    expect(result.current.hasMore).toBe(false);
+    expect(new Set(result.current.accounts.map((a) => a.id)).size).toBe(55);
+  });
+
+  it('continua paginando de 50 em 50 quando a tela pede paginar', async () => {
+    state.rows = Array.from({ length: 55 }, (_, i) => ({ ...account, id: `a${i}` }));
+    const { result } = renderHook(() => useAccounts({ paginar: true }));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.accounts).toHaveLength(50);
+    expect(result.current.hasMore).toBe(true);
   });
 });

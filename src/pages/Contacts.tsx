@@ -63,7 +63,7 @@ const Contacts = () => {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(DEFAULT_PAGE_SIZE);
 
-  const { contacts, isLoading, totalCount, hasMore, loadingMore, loadMore, fetchContacts, deleteContact, createContact } = useContacts();
+  const { contacts, isLoading, totalCount, hasMore, loadingMore, loadMore, fetchContacts, deleteContact, createContact } = useContacts({ paginar: true });
   const navigate = useNavigate();
   const applySavedFilter = useCallback(
     (preset: ContactsSavedFilter) => {

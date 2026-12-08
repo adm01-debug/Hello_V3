@@ -20,7 +20,7 @@ function healthVariant(score: number): 'default' | 'secondary' | 'destructive' {
 
 export default function Accounts() {
   usePageTitle('Customer Success — Contas');
-  const { accounts, loading, totalCount, hasMore, loadingMore, loadMore, recomputeHealth, detectChurn, refresh } = useAccounts();
+  const { accounts, loading, totalCount, hasMore, loadingMore, loadMore, recomputeHealth, detectChurn, refresh } = useAccounts({ paginar: true });
   const journey = useAccountJourney();
   const [filter, setFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');

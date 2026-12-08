@@ -158,4 +158,38 @@ describe('useContacts (coverage)', () => {
     await act(async () => { res = await result.current.findOrCreateContact('55119998888', 'NameX'); });
     expect(res).toEqual(contact);
   });
+  it('carrega todos os contatos por padrao (achado 237: o dialer lia a lista inteira)', async () => {
+    const muitos = Array.from({ length: 55 }, (_, i) => ({ ...contact, id: `c${i}` }));
+    fromMock.mockReturnValue({
+      select: vi.fn(() => {
+        const q: Record<string, unknown> = {};
+        q.order = vi.fn(() => q);
+        q.or = vi.fn(() => q);
+        q.range = vi.fn((from: number) => Promise.resolve({ data: muitos.slice(from, from + 50), error: null, count: muitos.length }));
+        q.then = (r: (v: unknown) => unknown) => Promise.resolve({ data: muitos, error: null, count: muitos.length }).then(r);
+        return q;
+      }),
+    });
+    const { result } = renderHook(() => useContacts());
+    await waitFor(() => expect(result.current.contacts).toHaveLength(55));
+    expect(result.current.hasMore).toBe(false);
+  });
+
+  it('mantem 50 por pagina quando a tela pede paginar', async () => {
+    const muitos = Array.from({ length: 55 }, (_, i) => ({ ...contact, id: `c${i}` }));
+    fromMock.mockReturnValue({
+      select: vi.fn(() => {
+        const q: Record<string, unknown> = {};
+        q.order = vi.fn(() => q);
+        q.or = vi.fn(() => q);
+        q.range = vi.fn((from: number) => Promise.resolve({ data: muitos.slice(from, from + 50), error: null, count: muitos.length }));
+        q.then = (r: (v: unknown) => unknown) => Promise.resolve({ data: muitos, error: null, count: muitos.length }).then(r);
+        return q;
+      }),
+    });
+    const { result } = renderHook(() => useContacts({ paginar: true }));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.contacts).toHaveLength(50);
+    expect(result.current.hasMore).toBe(true);
+  });
 });
