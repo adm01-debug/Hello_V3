@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2244a3211cde5b666141f126be42eec375fca135",
+  "commit": "85baca65430805b94b48ce9d84efec5fad80b667",
   "branch": "main",
-  "data_commit": "2026-12-08T21:01:28Z",
+  "data_commit": "2026-12-08T18:26:17-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "85baca6",
+    "data": "2026-12-08",
+    "assunto": "infra(ci): orcamento de 25 min no job de qualidade (#733)"
+   },
    {
     "sha": "2244a32",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "a7e71c5",
     "data": "2026-12-07",
     "assunto": "fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)"
-   },
-   {
-    "sha": "280bf90",
-    "data": "2026-12-07",
-    "assunto": "fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)"
    }
   ],
   "arquivos_mudados_7d": 641,
@@ -226,16 +226,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 12
-   },
-   {
     "arquivo": "bun.lock",
     "mudancas": 12
    },
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "deno.lock",

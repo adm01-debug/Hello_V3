@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2244a3211cde5b666141f126be42eec375fca135` (2026-12-08T21:01:28Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `85baca65430805b94b48ce9d84efec5fad80b667` (2026-12-08T18:26:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -385,7 +385,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11673 nós · 30359 arestas · 1030 comunidades · grafo do commit `2244a321`
+- 11673 nós · 30359 arestas · 1030 comunidades · grafo do commit `85baca65`
 - comunidades maiores: lucide-react (294), client.ts (261), vitest (227), react (199), 5. Em uso por rota (194), protectedRoutes.tsx (193), badge.tsx (156), gerar.mjs (148), @tanstack/react-query (137), buildCorsHeaders (134), cn (128), Onda 6 — Performance (236–258, 23 etapas) (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -398,9 +398,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/agentes/banco.md (15)
 - package.json (14)
 - .github/workflows/ci.yml (13)
-- .github/workflows/migrations.yml (12)
 - bun.lock (12)
 - docs/qa/03-ACHADOS.md (12)
+- .github/workflows/migrations.yml (11)
 - deno.lock (8)
 - src/components/calls/UnifiedSoftphone.tsx (8)
 - .env.example (7)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `85baca6` infra(ci): orcamento de 25 min no job de qualidade (#733)
 - 2026-12-08 `2244a32` fix(voip): cartão de anomalias mostra o que já foi remediado (item 176) (#728)
 - 2026-12-08 `fe9b197` fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)
 - 2026-12-08 `451b959` fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `8d3e528` fix(a11y): rotulo de formulario aponta para o campo e jsx-a11y vira erro (achado 264) (#722)
 - 2026-12-08 `f496f59` feat(videoconferencia): encerrar a reuniao grava fim e duracao, e o selo que mentia saiu (#715)
 - 2026-12-08 `40faf1c` fix(edges): escritas best-effort deixam de sumir caladas (etapa 188) (#720)
-- 2026-12-08 `15c07fd` fix(supervisor): leituras de chamadas e metricas deixam de engolir erro (achado 201) (#719)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

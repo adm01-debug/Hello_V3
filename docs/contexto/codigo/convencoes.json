@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(ci): orcamento de 25 min no job de qualidade (#733)",
    "fix(voip): cartão de anomalias mostra o que já foi remediado (item 176) (#728)",
    "fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)",
    "fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)",
-   "fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)",
-   "fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)"
+   "fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)"
   ]
  },
  "pr_template": null,
