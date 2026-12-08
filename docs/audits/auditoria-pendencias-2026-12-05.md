@@ -33,7 +33,7 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **006** auto-scorecard: aceita token de cron OU qualquer usuário logado; o papel supervisor/admin ficou de fora (`auto-scorecard/index.ts:14-16`).
 - **012** Rate limit que falha fechado: só 3 edges passam `onError:'deny'` (`_shared/rate-limit.ts:19,33`); o chatbot e as outras edges que gastam dinheiro continuam abertos. **[resolvido 2026-12-09]** As 13 edges que pagam modelo de IA passam `onError: 'deny'` (10 corrigidas).
 - **019** (crít) Senha do tronco no Vault: a coluna XOR `sip_password_encrypted` continua `NOT NULL` na main (`voip-trunks-manage/index.ts:82-91`). O conserto está na PR #576/#578.
-- **026** CSP inexistente: `vercel.json:1-15` não tem Content-Security-Policy (grep = 0).
+- **026** CSP inexistente: `vercel.json:1-15` não tem Content-Security-Policy (grep = 0). **[resolvido 2026-12-08]** CSP bloqueante com `script-src 'self'` e Report-Only como sensor; guard `scripts/ci/check-csp.mjs` no CI.
 - **030** A trilha de produção foi documentada em `trilha-de-producao.md`, não em `lovable-deploy.md` como o plano mandava.
 - **038** Importação de DNC: a RPC `add_to_dnc` ainda engole erro.
 - **040** O conserto da chave anon nas migrations existe, mas o resíduo continua.
