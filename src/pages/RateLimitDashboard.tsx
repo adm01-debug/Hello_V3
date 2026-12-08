@@ -41,10 +41,10 @@ export default function RateLimitDashboard() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-4">
-        <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Total de Requests</p><p className="text-2xl font-bold">{stats.totalRequests.toLocaleString()}</p></div><Activity className="h-8 w-8 text-primary opacity-50" /></div></CardContent></Card>
+        <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Total de Requests</p><p className="text-2xl font-bold">{stats.totalRequests.toLocaleString('pt-BR')}</p></div><Activity className="h-8 w-8 text-primary opacity-50" /></div></CardContent></Card>
         <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">IPs Bloqueados</p><p className="text-2xl font-bold">{stats.blockedIPs}</p></div><Ban className="h-8 w-8 text-destructive opacity-50" /></div></CardContent></Card>
         <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Alertas Ativos</p><p className="text-2xl font-bold">{stats.activeAlerts}</p></div><AlertTriangle className="h-8 w-8 text-warning opacity-50" /></div></CardContent></Card>
-        <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Requests (24h)</p><p className="text-2xl font-bold">{stats.requestsLast24h.toLocaleString()}</p></div><TrendingUp className="h-8 w-8 text-success opacity-50" /></div></CardContent></Card>
+        <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Requests (24h)</p><p className="text-2xl font-bold">{stats.requestsLast24h.toLocaleString('pt-BR')}</p></div><TrendingUp className="h-8 w-8 text-success opacity-50" /></div></CardContent></Card>
       </div>
 
       {stats.activeAlerts > 0 && (
