@@ -25,7 +25,7 @@ serve(async (req) => {
       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const rl = await checkRateLimitDB(getClientIp(req), 'generate-summary', user.id);
+    const rl = await checkRateLimitDB(getClientIp(req), 'generate-summary', user.id, { onError: 'deny' });
     if (!rl.allowed) {
       return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido', retryAfter: rl.retryAfter }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json', 'Retry-After': String(rl.retryAfter ?? 60) }

@@ -94,7 +94,7 @@ export async function handler(req: Request): Promise<Response> {
       actorUserId = auth.user.id;
     }
 
-    const rl = await checkRateLimitDB(getClientIp(req), 'chatbot-respond', actorUserId);
+    const rl = await checkRateLimitDB(getClientIp(req), 'chatbot-respond', actorUserId, { onError: 'deny' });
     if (!rl.allowed) {
       return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisicoes excedido' }), {
         status: 429,

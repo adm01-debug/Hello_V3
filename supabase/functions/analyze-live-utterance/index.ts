@@ -39,7 +39,7 @@ serve(async (req) => {
       });
     }
 
-    const rl = await checkRateLimitDB(getClientIp(req), 'analyze-live-utterance', user.id);
+    const rl = await checkRateLimitDB(getClientIp(req), 'analyze-live-utterance', user.id, { onError: 'deny' });
     if (!rl.allowed) {
       return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json' },
