@@ -57,10 +57,19 @@ beforeEach(() => {
   installInvokeRouter();
   // default: configured + connected
   setInvoke({ data: { success: true, connected: true }, error: null });
+  // Roteador instalado antes do reset: o mockImplementation e recriado a cada
+  // teste, entao as respostas precisam voltar ao padrao aqui.
+  complianceResponses['check-dnc'] = { blocked: false };
+  complianceResponses['check-calling-hours'] = { can_call: true };
 });
 
 afterEach(() => {
   vi.useRealTimers();
+  // O teste troca a resposta do roteador; sem reset o primeiro render do teste
+  // seguinte ja pega a resposta do anterior e a espera por status/erro nunca
+  // fecha (passava local, falhava em runner lento).
+  complianceResponses['check-dnc'] = { blocked: false };
+  complianceResponses['check-calling-hours'] = { can_call: true };
 });
 
 describe('useWavoipCall', () => {

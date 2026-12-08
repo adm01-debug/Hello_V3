@@ -50,6 +50,8 @@ export function useAnomalyRemediation() {
       return data;
     },
     onSuccess: (data, vars) => {
+      // Motivo: mesmo no modo silencioso (auto-remediação) o selo de "já remediado" precisa aparecer.
+      void queryClient.invalidateQueries({ queryKey: ['voip-anomaly-remediation-history'] });
       if (vars.silent) return;
       void queryClient.invalidateQueries({ queryKey: ['voip-anomalies'] });
       if (data.applied) {
