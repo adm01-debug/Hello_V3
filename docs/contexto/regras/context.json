@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ba0f16dfb5b604bbb5f2c6d493e9b1e2fc0bedd",
+  "sha": "661bdda569651a515462f0beb8ee647df2868eb1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 02:51 UTC",
-  "files_total": 2128,
-  "code_files": 1901,
-  "code_lines": 233831
+  "generated_at": "2026-12-08 09:26 UTC",
+  "files_total": 2129,
+  "code_files": 1902,
+  "code_lines": 233872
  },
  "version": "1.3.2",
- "facts_hash": "d9c2124ad8c59bac",
+ "facts_hash": "2e2c30e660050baf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 747,
-   ".ts": 700,
+   ".ts": 701,
    ".sql": 412,
    ".mjs": 35,
    ".py": 5,
@@ -36891,8 +36891,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 246,
-   "lines": 27723,
+   "files": 247,
+   "lines": 27764,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -37107,6 +37107,7 @@
     "supabase/functions/_shared/__tests__/cors.test.ts",
     "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
     "supabase/functions/_shared/__tests__/local-supabase.ts",
+    "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
     "supabase/functions/_shared/__tests__/rate-limit.test.ts",
     "supabase/functions/_shared/__tests__/resilience.test.ts",
     "supabase/functions/_shared/__tests__/resilient-fetch.test.ts",
@@ -37123,8 +37124,7 @@
     "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
     "supabase/functions/analyze-contact-profile/index.ts",
     "supabase/functions/analyze-live-utterance/index.ts",
-    "supabase/functions/analyze-sentiment/index.ts",
-    "supabase/functions/analyze-talk-ratio/index.ts"
+    "supabase/functions/analyze-sentiment/index.ts"
    ]
   },
   {
@@ -75738,6 +75738,10 @@
    {
     "file": "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
     "name": "tokenCronValido: excecao do cliente vira false (cai no caminho de sessao)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
+    "name": "toda edge que paga IA fecha o rate limit quando a checagem cai"
    },
    {
     "file": "supabase/functions/_shared/__tests__/rate-limit.test.ts",
@@ -125123,6 +125127,20 @@
    ],
    "doc": "Deteccao de Supabase local para testes de edge que batem em HTTP. Antes, cada teste so perguntava \"a porta 54321 responde?\". Isso da falso positivo quando OUTRO projeto Supabase esta rodando na mesma maquina: o Kong responde, os testes deixam de ser ignorados, batem numa edge que nao existe naquele …"
   },
+  "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts": {
+   "path": "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
+   "lines": 41,
+   "is_test": true,
+   "rule_comments": [
+    "* Etapa 012: rate limit que falha fechado nas edges que gastam dinheiro.",
+    "* Se a checagem de rate limit cair (RPC `check_rate_limit` fora do ar, banco",
+    "seguir - e cada chamada paga modelo de IA. A regra vale para toda edge que"
+   ],
+   "doc": "Etapa 012: rate limit que falha fechado nas edges que gastam dinheiro. Se a checagem de rate limit cair (RPC `check_rate_limit` fora do ar, banco indisponivel), o caminho antigo (`onError: 'allow'`, o padrao) deixava a edge seguir - e cada chamada paga modelo de IA. A regra vale para toda edge que f …",
+   "tests": [
+    "toda edge que paga IA fecha o rate limit quando a checagem cai"
+   ]
+  },
   "supabase/functions/_shared/__tests__/rate-limit.test.ts": {
    "path": "supabase/functions/_shared/__tests__/rate-limit.test.ts",
    "lines": 91,
@@ -134258,10 +134276,31 @@
   }
  },
  "git": {
-  "sha": "7ba0f16dfb5b604bbb5f2c6d493e9b1e2fc0bedd",
+  "sha": "661bdda569651a515462f0beb8ee647df2868eb1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "661bdda",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
+     "supabase/functions/analyze-call/index.ts",
+     "supabase/functions/analyze-contact-profile/index.ts",
+     "supabase/functions/analyze-live-utterance/index.ts",
+     "supabase/functions/analyze-sentiment/index.ts",
+     "supabase/functions/chatbot-respond/index.ts",
+     "supabase/functions/extract-crm-fields/index.ts",
+     "supabase/functions/generate-meeting-summary/index.ts",
+     "supabase/functions/generate-summary/index.ts",
+     "supabase/functions/realtime-analysis/index.ts",
+     "supabase/functions/whatsapp-rewrite/index.ts"
+    ]
+   },
    {
     "sha": "7ba0f16",
     "date": "2026-12-07",
@@ -134640,17 +134679,6 @@
      "src/hooks/useDashboardData.ts",
      "src/pages/Reports.tsx"
     ]
-   },
-   {
-    "sha": "7a043e4",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(agent assist): registrar objecao contornada ou perdida (#668)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/AgentAssist.tsx",
-     "src/pages/__tests__/AgentAssist.recordWin.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134664,7 +134692,7 @@
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    4
+    5
    ],
    [
     "src/hooks/useSipCall.ts",
@@ -134707,31 +134735,31 @@
     2
    ],
    [
-    "docs/agentes/lovable-deploy.md",
+    "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useCallSession.coverage.test.tsx",
+    "supabase/functions/analyze-call/index.ts",
     1
    ],
    [
-    "src/hooks/useCallSession.ts",
+    "supabase/functions/analyze-contact-profile/index.ts",
     1
    ],
    [
-    "src/hooks/useMultiChannelCall.ts",
+    "supabase/functions/analyze-live-utterance/index.ts",
     1
    ],
    [
-    "docs/estado/funcionalidades-planejadas.md",
+    "supabase/functions/analyze-sentiment/index.ts",
     1
    ],
    [
-    "src/components/observability/LoadTestTab.tsx",
+    "supabase/functions/chatbot-respond/index.ts",
     1
    ],
    [
-    "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
+    "supabase/functions/extract-crm-fields/index.ts",
     1
    ]
   ]

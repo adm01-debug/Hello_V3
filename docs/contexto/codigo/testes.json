@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 566,
+ "total": 567,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 475
+  "unit": 476
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 468
+   "arquivos": 469
   },
   {
    "padrao": "tests/",
@@ -3872,6 +3872,13 @@
    "linhas": 33,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/rate-limit.test.ts",

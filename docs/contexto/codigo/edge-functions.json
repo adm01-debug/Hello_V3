@@ -33,6 +33,7 @@
   "supabase/functions/_shared/__tests__/cors.test.ts",
   "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
   "supabase/functions/_shared/__tests__/local-supabase.ts",
+  "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
   "supabase/functions/_shared/__tests__/rate-limit.test.ts",
   "supabase/functions/_shared/__tests__/resilience.test.ts",
   "supabase/functions/_shared/__tests__/resilient-fetch.test.ts",

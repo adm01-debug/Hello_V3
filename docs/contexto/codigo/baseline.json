@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ba0f16dfb5b604bbb5f2c6d493e9b1e2fc0bedd",
+  "commit": "661bdda569651a515462f0beb8ee647df2868eb1",
   "branch": "main",
-  "data_commit": "2026-12-07T20:58:07-03:00",
+  "data_commit": "2026-12-08T06:25:43-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "661bdda",
+    "data": "2026-12-08",
+    "assunto": "fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)"
+   },
    {
     "sha": "7ba0f16",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "4dbd105",
     "data": "2026-12-07",
     "assunto": "feat(trackers): excluir tracker com confirmacao (#674)"
-   },
-   {
-    "sha": "d62cab9",
-    "data": "2026-12-07",
-    "assunto": "fix(docs): remove marcadores de conflito do progresso (#683)"
    }
   ],
-  "arquivos_mudados_7d": 568,
+  "arquivos_mudados_7d": 577,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 279
+    "mudancas": 255
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 101
+    "mudancas": 99
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "pasta": "src/components/calls",
@@ -254,6 +254,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
     "mudancas": 6
    },
@@ -290,10 +294,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 5
    }
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2081,
-  "arquivos_codigo": 1488,
-  "linhas_codigo": 199668,
+  "arquivos_total": 2082,
+  "arquivos_codigo": 1489,
+  "linhas_codigo": 199709,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 566,
+  "testes": 567,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 138
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 246,
-   "linhas": 27723
+   "arquivos": 247,
+   "linhas": 27764
   },
   "tailwind.config.ts": {
    "arquivos": 1,
