@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe34518062efc5510322ed969069ff88151e952b` (2026-12-08T10:25:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ff022fe8ffb35e6bc7a552250a4c044552625b76` (2026-12-08T10:40:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2082 |
 | arquivos_codigo | 1489 |
-| linhas_codigo | 199709 |
+| linhas_codigo | 199755 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,14 +385,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11641 nós · 30203 arestas · 1021 comunidades · grafo do commit `fe345180`
-- comunidades maiores: lucide-react (324), cn (265), vitest (230), client.ts (228), react (204), 5. Em uso por rota (186), safe-date.ts (184), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (144), usePageTitle (143), protectedRoutes.tsx (142), validator.ts (132), useAdherence (117)
+- 11641 nós · 30204 arestas · 1026 comunidades · grafo do commit `ff022fe8`
+- comunidades maiores: lucide-react (319), vitest (240), react (230), cn (204), badge.tsx (185), client.ts (179), 5. Em uso por rota (161), usePageTitle (144), Tabela de funcionalidades (138), validator.ts (129), Logger (121), snapshot.py (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (177)
-- docs/edge-functions/README.md (23)
+- docs/edge-functions/README.md (24)
 - src/integrations/supabase/types.ts (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/banco.md (15)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `ff022fe` fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)
 - 2026-12-08 `fe34518` fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)
 - 2026-12-08 `661bdda` fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)
 - 2026-12-07 `7ba0f16` docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `8c0037f` feat(voip): recomendacao de alertas sem reconhecimento passa a reconhecer de verdade (#695)
 - 2026-12-07 `691690b` feat: skill do agente passa a decidir a distribuicao de conversas (#689)
 - 2026-12-07 `2dcf3f3` feat: roteamento passa a aplicar as routing_rules nas entradas (#688)
-- 2026-12-07 `35fb73a` fix: capacidade dos troncos substitui o numero 3 fixo nas edges de VoIP (#687)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

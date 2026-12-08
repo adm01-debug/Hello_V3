@@ -3982,13 +3982,13 @@
   {
    "arquivo": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
    "tipo": "unit",
-   "linhas": 135,
+   "linhas": 174,
    "testa": [
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/auto-scorecard/index.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/bitrix-api/__tests__/index.test.ts",

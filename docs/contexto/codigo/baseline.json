@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe34518062efc5510322ed969069ff88151e952b",
+  "commit": "ff022fe8ffb35e6bc7a552250a4c044552625b76",
   "branch": "main",
-  "data_commit": "2026-12-08T10:25:32Z",
+  "data_commit": "2026-12-08T10:40:40Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ff022fe",
+    "data": "2026-12-08",
+    "assunto": "fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)"
+   },
    {
     "sha": "fe34518",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "3eb4d02",
     "data": "2026-12-07",
     "assunto": "feat(configuracoes): microfone e alto-falante reais aplicados em toda captura de audio (#677)"
-   },
-   {
-    "sha": "66aa835",
-    "data": "2026-12-07",
-    "assunto": "feat(crm): botao extrair campos do CRM a partir do transcript (#675)"
    }
   ],
-  "arquivos_mudados_7d": 577,
+  "arquivos_mudados_7d": 578,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 255
+    "mudancas": 253
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "package-lock.json",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -274,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/auto-scorecard/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "scripts/audit-edge-functions.ts",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2082,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 199709,
+  "linhas_codigo": 199755,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 27764
+   "linhas": 27810
   },
   "tailwind.config.ts": {
    "arquivos": 1,

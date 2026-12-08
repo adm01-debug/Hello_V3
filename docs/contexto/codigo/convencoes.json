@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)",
    "fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)",
    "fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)",
    "docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)",
-   "fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)",
-   "fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)"
+   "fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)"
   ]
  },
  "pr_template": null,

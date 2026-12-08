@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe34518062efc5510322ed969069ff88151e952b",
+  "sha": "ff022fe8ffb35e6bc7a552250a4c044552625b76",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 10:26 UTC",
+  "generated_at": "2026-12-08 10:50 UTC",
   "files_total": 2129,
   "code_files": 1902,
-  "code_lines": 233872
+  "code_lines": 233918
  },
  "version": "1.3.2",
- "facts_hash": "2e2c30e660050baf",
+ "facts_hash": "a3fdbcc04c68dc97",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36892,7 +36892,7 @@
   {
    "module": "supabase/functions",
    "files": 247,
-   "lines": 27764,
+   "lines": 27810,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -75994,6 +75994,14 @@
    {
     "file": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
     "name": "auto-scorecard: token de cron errado nao e aceito como prova de chamador"
+   },
+   {
+    "file": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
+    "name": "auto-scorecard: usuario logado sem papel supervisor/admin recebe 403"
+   },
+   {
+    "file": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
+    "name": "auto-scorecard: token de cron continua aceito sem sessao"
    },
    {
     "file": "supabase/functions/bitrix-api/index.test.ts",
@@ -125646,7 +125654,7 @@
   },
   "supabase/functions/auto-scorecard/index.ts": {
    "path": "supabase/functions/auto-scorecard/index.ts",
-   "lines": 225,
+   "lines": 232,
    "exports": [
     "const handler"
    ],
@@ -125780,7 +125788,7 @@
   },
   "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts": {
    "path": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
-   "lines": 135,
+   "lines": 174,
    "is_test": true,
    "params": [
     {
@@ -125796,7 +125804,9 @@
     "auto-scorecard: 500 do provedor devolve 503 sem gravar nada",
     "auto-scorecard: corpo invalido do provedor devolve 5xx sem gravar nada",
     "auto-scorecard: sem token de cron e sem usuario logado devolve 401",
-    "auto-scorecard: token de cron errado nao e aceito como prova de chamador"
+    "auto-scorecard: token de cron errado nao e aceito como prova de chamador",
+    "auto-scorecard: usuario logado sem papel supervisor/admin recebe 403",
+    "auto-scorecard: token de cron continua aceito sem sessao"
    ],
    "uses_service_role": true
   },
@@ -134276,10 +134286,22 @@
   }
  },
  "git": {
-  "sha": "fe34518062efc5510322ed969069ff88151e952b",
+  "sha": "ff022fe8ffb35e6bc7a552250a4c044552625b76",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "ff022fe",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
+     "supabase/functions/auto-scorecard/index.ts"
+    ]
+   },
    {
     "sha": "fe34518",
     "date": "2026-12-08",
@@ -134672,16 +134694,6 @@
      "docs/qa/05-PROGRESSO.md",
      "src/pages/HoldAlertSettings.tsx"
     ]
-   },
-   {
-    "sha": "1cde7d8",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(oportunidades): editar nome, valor e probabilidade do card (#671)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/Deals.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134691,7 +134703,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    8
+    9
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -134738,6 +134750,14 @@
     2
    ],
    [
+    "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/auto-scorecard/index.ts",
+    1
+   ],
+   [
     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
     1
    ],
@@ -134755,14 +134775,6 @@
    ],
    [
     "src/pages/admin/database-health/SlowQueriesCard.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/database-health/TopTablesCard.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
     1
    ]
   ]
