@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -17,6 +18,10 @@ interface Props {
   open: boolean;
   onOpenChange: (o: boolean) => void;
 }
+
+// O seletor carrega a lista de colaboradores do DP: fica fora do chunk da tela
+// administrativa e só desce quando o drawer abre.
+const SeletorColaborador = lazy(() => import('./SeletorColaborador'));
 
 export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props) {
   const navigate = useNavigate();
@@ -70,6 +75,14 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
               <div className="flex justify-between"><span className="text-muted-foreground">Ramal</span><span className="font-mono font-bold">{extension.extension}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Departamento</span><span>{extension.department ?? '—'}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">E-mail</span><span>{extension.email ?? '—'}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Colaborador (DP)</span><span>{extension.colaborador_nome ?? 'sem vínculo'}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Cargo (DP)</span><span>{extension.colaborador_cargo ?? '—'}</span></div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted-foreground">Vincular ao DP</span>
+                <Suspense fallback={<span className="text-xs text-muted-foreground">Carregando…</span>}>
+                  <SeletorColaborador extension={extension} />
+                </Suspense>
+              </div>
               <div className="flex justify-between"><span className="text-muted-foreground">Dispositivos extras</span><span className="font-bold">{extension.device_count}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Trunk primário</span><span>{extension.primary_trunk_name ?? '—'}</span></div>
             </CardContent></Card>

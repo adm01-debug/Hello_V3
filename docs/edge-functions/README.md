@@ -10,11 +10,11 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 
 ## Resumo
 
-- **100** edge functions
+- **101** edge functions
 - **17** públicas (sem leitura de JWT no código)
-- **81** exigem usuário autenticado
+- **82** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
-- **1** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
+- **2** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
 ## Colunas
 
@@ -95,6 +95,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `send-survey` | Send a survey trigger record (in-app notification) — channel delivery handled elsewhere | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 106 |
 | `sip-config` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `SIP_PASSWORD`, `SIP_SERVER`, `SIP_USERNAME` | 165 |
 | `suggest-shift-swaps` | — | admin/supervisor | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 111 |
+| `sync-colaboradores-dp` | — | header-only | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 120 |
 | `sync-crm-queue` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 144 |
 | `teams-fetch-recordings` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_TENANT_ID` | 191 |
 | `transcribe-recording` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_API_KEY` | 257 |
@@ -137,6 +138,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 Invocadas fora do repositório (cron, webhook de terceiro) ou disponíveis apenas para operação manual.
 
 - `email-inbound`
+- `sync-colaboradores-dp`
 
 ## Funções públicas que usam `service_role`
 

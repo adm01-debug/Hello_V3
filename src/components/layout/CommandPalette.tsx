@@ -33,6 +33,7 @@ const allRoutes = [
   { title: 'Trackers', url: '/trackers', icon: Tag, group: 'CRM' },
   { title: 'Renovações', url: '/renewals', icon: RefreshCw, group: 'CRM' },
   { title: 'Planos de Sucesso', url: '/success-plans', icon: Target, group: 'CRM' },
+  { title: 'Colaboradores', url: '/colaboradores', icon: Users, group: 'CRM' },
   { title: 'Caixa de Entrada Omnichannel', url: '/inbox', icon: InboxIcon, group: 'Atendimento' },
   { title: 'Base de Conhecimento', url: '/knowledge', icon: BookOpen, group: 'Atendimento' },
   { title: 'Regras de Roteamento', url: '/routing-rules', icon: GitBranch, group: 'Atendimento' },
