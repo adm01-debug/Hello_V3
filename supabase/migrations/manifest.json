@@ -97,6 +97,14 @@
         { "tipo": "funcao", "nome": "hold_events_marcar_orfaos" },
         { "tipo": "funcao", "nome": "exec_sql" }
       ]
+    },
+    {
+      "arquivo": "20261207190000_agent_status_history.sql",
+      "objetos": [
+        { "tipo": "tabela", "nome": "agent_status_history" },
+        { "tipo": "funcao", "nome": "registrar_mudanca_status_agente" },
+        { "tipo": "trigger", "nome": "trg_agents_status_history" }
+      ]
     }
   ]
 }
