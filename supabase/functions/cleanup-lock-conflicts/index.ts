@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildCorsHeaders } from '../_shared/cors.ts';
+import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
 
 Deno.serve(async (req) => {
@@ -73,10 +74,7 @@ Deno.serve(async (req) => {
       .select('id');
 
     if (delErr) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: delErr.message }), {
-        status: 500,
-        headers: { ...cors, 'Content-Type': 'application/json' },
-      });
+      return internalErrorResponse(delErr, getCorrelationId(req), cors, { edge: 'cleanup-lock-conflicts' });
     }
 
     const { data: oldest } = await admin
@@ -95,10 +93,7 @@ Deno.serve(async (req) => {
       { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } },
     );
   } catch (e) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: (e as Error).message }), {
-      status: 500,
-      headers: { ...cors, 'Content-Type': 'application/json' },
-    });
+    return internalErrorResponse(e, getCorrelationId(req), cors, { edge: 'cleanup-lock-conflicts' });
   }
 });
 

@@ -93,9 +93,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const { data, error, count } = await q;
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message }), {
-        status: 500, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
+      return internalErrorResponse(error, getCorrelationId(req), cors, { edge: 'search-calls' });
     }
 
     const queryWords = query

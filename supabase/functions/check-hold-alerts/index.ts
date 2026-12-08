@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
+import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 
 
 serve(async (req) => {
@@ -119,8 +120,6 @@ serve(async (req) => {
     });
   } catch (error) {
     console.error('Error:', error);
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'Erro interno' }), {
-      status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-    });
+    return internalErrorResponse(error, getCorrelationId(req), buildCorsHeaders(req), { edge: 'check-hold-alerts' });
   }
 });

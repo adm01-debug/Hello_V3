@@ -50,7 +50,7 @@ serve(async (req) => {
     const { data: expRow, error: expErr } = await admin.from('data_lake_exports').insert({
       requested_by: user.id, dataset, format, since_date: since, status: 'processing',
     }).select().single();
-    if (expErr || !expRow) return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: expErr?.message ?? 'insert falhou' }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+    if (expErr || !expRow) return internalErrorResponse(expErr, getCorrelationId(req), buildCorsHeaders(req), { edge: 'export-data-lake' });
 
     // Executa query
     let query = admin.from(dataset).select('*').limit(50000);
@@ -59,7 +59,7 @@ serve(async (req) => {
 
     if (qErr || !rows) {
       await admin.from('data_lake_exports').update({ status: 'failed', error_message: qErr?.message ?? 'query falhou' }).eq('id', expRow.id);
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: qErr?.message ?? 'query falhou' }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return internalErrorResponse(qErr, getCorrelationId(req), buildCorsHeaders(req), { edge: 'export-data-lake' });
     }
 
     const content = format === 'csv' ? toCsv(rows as Record<string, unknown>[]) : rows.map((r) => JSON.stringify(r)).join('\n');
@@ -69,7 +69,7 @@ serve(async (req) => {
     });
     if (upErr) {
       await admin.from('data_lake_exports').update({ status: 'failed', error_message: upErr.message }).eq('id', expRow.id);
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: upErr.message }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+      return internalErrorResponse(upErr, getCorrelationId(req), buildCorsHeaders(req), { edge: 'export-data-lake' });
     }
 
     const { error: doneErr } = await admin.from('data_lake_exports').update({

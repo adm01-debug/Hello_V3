@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
+import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { SipConfigBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { resolverSenhaDoTrunk } from "../_shared/sip-secret.ts";
@@ -158,7 +159,6 @@ serve(async (req) => {
     }), { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
   } catch (error) {
     log('error', 'sip-config exception', { error: (error as Error).message });
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: (error as Error).message }),
-      { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
+    return internalErrorResponse(error, getCorrelationId(req), cors, { edge: 'sip-config' });
   }
 });

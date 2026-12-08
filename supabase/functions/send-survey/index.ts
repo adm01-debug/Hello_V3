@@ -1,6 +1,7 @@
 // Send a survey trigger record (in-app notification) — channel delivery handled elsewhere
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
+import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from "../_shared/validator.ts";
 import { SendSurveyBodySchema } from "../_shared/ai-body-schemas.ts";
 
@@ -70,10 +71,7 @@ Deno.serve(async (req: Request) => {
       { headers: { ...cors, "Content-Type": "application/json" } },
     );
   } catch (e) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: (e as Error).message }), {
-      status: 500,
-      headers: { ...cors, "Content-Type": "application/json" },
-    });
+    return internalErrorResponse(e, getCorrelationId(req), cors, { edge: 'send-survey' });
   }
 });
 

@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validate, number } from "../_shared/validator.ts";
+import { internalErrorResponse } from "../_shared/errors.ts";
 
 export interface QualitySample {
   created_at: string;
@@ -216,9 +217,7 @@ Deno.serve(async (req) => {
       .limit(10000);
 
     if (error) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: error.message, request_id: requestId }), {
-        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
-      });
+      return internalErrorResponse(error, requestId, { ...corsHeaders, 'x-request-id': requestId }, { edge: 'voip-quality-forecast' });
     }
 
     if (!samples || samples.length < 24) {
@@ -240,8 +239,6 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
     });
   } catch (err) {
-    return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: String(err), request_id: requestId }), {
-      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
-    });
+    return internalErrorResponse(err, requestId, { ...corsHeaders, 'x-request-id': requestId }, { edge: 'voip-quality-forecast' });
   }
 });

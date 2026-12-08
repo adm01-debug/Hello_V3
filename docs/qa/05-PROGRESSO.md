@@ -618,6 +618,8 @@ Quando a etapa descrever algo que o código atual não tem mais (porque alguém 
 
 ---
 
+**A-325 - o contrato de erro das edges fechou os 22 ultimos vazamentos de mensagem interna (item 213).** Varredura de `supabase/functions/*/index.ts` por `code: "INTERNAL_ERROR"`: 48 edges ainda montavam o 500 a mao. Destas, 22 devolviam texto que vinha do banco ou de servico externo (`error.message`, `(e as Error).message`, `String(err)`, `details: dlErr?.message`, `upErr?.message ?? '...'`) - vazamento de nome de coluna/constraint e de mensagem do PostgREST para o navegador, alem de corpo sem `correlation_id` para suporte. Correcao: `internalErrorResponse(<causa>, <id>, <cors>, { edge: '<nome>' })`, que entrega `{code:"internal_error", message:<generico>, correlation_id}` e o header `x-correlation-id`; as edges que ja geravam `requestId` mantem o mesmo id. As 26 edges que devolvem mensagem estatica ficam como estao (sem vazamento) - migracao mecanica delas anotada como proximo passo. Verificado: `deno check` rc=0 nas 22 edges; `deno test` das pastas com teste = 36/36; `npx tsx scripts/audit-edge-functions.ts` = 0 erro novo (12 warnings herdados do baseline). **NAO VERIFICADO**: nenhuma dessas edges foi derrubada em producao para ver o 500 real.
+
 ## Decisões que o dono tomou
 
 Várias etapas dependem de uma escolha de negócio. Registre cada resposta aqui, com data — o executor seguinte vai precisar dela.
