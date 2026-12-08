@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "661bdda569651a515462f0beb8ee647df2868eb1",
+  "commit": "fe34518062efc5510322ed969069ff88151e952b",
   "branch": "main",
-  "data_commit": "2026-12-08T06:25:43-03:00",
+  "data_commit": "2026-12-08T10:25:32Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "fe34518",
+    "data": "2026-12-08",
+    "assunto": "fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)"
+   },
    {
     "sha": "661bdda",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "66aa835",
     "data": "2026-12-07",
     "assunto": "feat(crm): botao extrair campos do CRM a partir do transcript (#675)"
-   },
-   {
-    "sha": "4dbd105",
-    "data": "2026-12-07",
-    "assunto": "feat(trackers): excluir tracker com confirmacao (#674)"
    }
   ],
   "arquivos_mudados_7d": 577,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "src/lib/security",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 44
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 33
+    "mudancas": 36
    },
    {
     "pasta": "src/components/compliance",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/components/dialer",
@@ -274,10 +274,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/PhoneDialer.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/audit-edge-functions.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 5
    }
   ],

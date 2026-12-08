@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "661bdda569651a515462f0beb8ee647df2868eb1",
+  "sha": "fe34518062efc5510322ed969069ff88151e952b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 09:26 UTC",
+  "generated_at": "2026-12-08 10:26 UTC",
   "files_total": 2129,
   "code_files": 1902,
   "code_lines": 233872
@@ -134276,10 +134276,25 @@
   }
  },
  "git": {
-  "sha": "661bdda569651a515462f0beb8ee647df2868eb1",
+  "sha": "fe34518062efc5510322ed969069ff88151e952b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "fe34518",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
+     "src/components/ui/chart.tsx",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/admin/database-health/BloatCard.tsx",
+     "src/pages/admin/database-health/SlowQueriesCard.tsx",
+     "src/pages/admin/database-health/TopTablesCard.tsx"
+    ]
+   },
    {
     "sha": "661bdda",
     "date": "2026-12-08",
@@ -134667,18 +134682,6 @@
      "docs/qa/05-PROGRESSO.md",
      "src/pages/Deals.tsx"
     ]
-   },
-   {
-    "sha": "e51a10b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(relatorios): seletor de periodo passa a filtrar KPIs e grafico (#670)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useDashboardData.reportPeriod.test.ts",
-     "src/hooks/useDashboardData.ts",
-     "src/pages/Reports.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134735,31 +134738,31 @@
     2
    ],
    [
+    "src/components/admin/webhook-health/EndpointsToolbar.tsx",
+    1
+   ],
+   [
+    "src/components/ui/chart.tsx",
+    1
+   ],
+   [
+    "src/pages/RateLimitDashboard.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/database-health/BloatCard.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/database-health/SlowQueriesCard.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/database-health/TopTablesCard.tsx",
+    1
+   ],
+   [
     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-call/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-contact-profile/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-live-utterance/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-sentiment/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/chatbot-respond/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/extract-crm-fields/index.ts",
     1
    ]
   ]
