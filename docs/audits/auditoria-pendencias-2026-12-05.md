@@ -32,17 +32,17 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 ### Etapas do plano (41)
 - **006** auto-scorecard: aceita token de cron OU qualquer usuário logado; o papel supervisor/admin ficou de fora (`auto-scorecard/index.ts:14-16`).
 - **012** Rate limit que falha fechado: só 3 edges passam `onError:'deny'` (`_shared/rate-limit.ts:19,33`); o chatbot e as outras edges que gastam dinheiro continuam abertos. **[resolvido 2026-12-09]** As 13 edges que pagam modelo de IA passam `onError: 'deny'` (10 corrigidas).
-- **019** (crít) Senha do tronco no Vault: a coluna XOR `sip_password_encrypted` continua `NOT NULL` na main (`voip-trunks-manage/index.ts:82-91`). O conserto está na PR #576/#578.
+- **019** (crít) Senha do tronco no Vault: a coluna XOR `sip_password_encrypted` continua `NOT NULL` na main (`voip-trunks-manage/index.ts:82-91`). O conserto está na PR #576/#578. **[resolvido 2026-12-08]** A coluna saiu: `20261204340000_voip_trunk_senha_pendente_etapa021.sql:199` tem `drop column if exists sip_password_encrypted`, a migration esta na main (#618) e a medicao em producao devolve 0 colunas (`information_schema.columns`, `voip_trunks`, `%sip_password%` -> `[]`).
 - **026** CSP inexistente: `vercel.json:1-15` não tem Content-Security-Policy (grep = 0). **[resolvido 2026-12-08]** CSP bloqueante com `script-src 'self'` e Report-Only como sensor; guard `scripts/ci/check-csp.mjs` no CI.
 - **030** A trilha de produção foi documentada em `trilha-de-producao.md`, não em `lovable-deploy.md` como o plano mandava.
 - **038** Importação de DNC: a RPC `add_to_dnc` ainda engole erro.
 - **040** O conserto da chave anon nas migrations existe, mas o resíduo continua.
 - **050** [resolvido 2026-12-09] as 10 edges que ainda devolviam o `error.message` do PostgREST no 500 passaram a usar `internalErrorResponse` (mensagem generica + `correlation_id`, erro completo no log). Ver `A-313` no ledger.
-- **058** (crít) call_sessions não é gravada no SIP: a transição para 'active' nunca acontece no `UnifiedSoftphone`.
-- **059** (crít) A chamada não fecha no banco quando cai tocando: só fecha com `dbSessionId`, que nasce em 'active' (`useMultiChannelCall.ts:285-292`).
-- **063** Resumo automático: no erro, os trechos voltam à fila e são duplicados (`useCallSession.ts:74,87`).
+- **058** (crít) call_sessions não é gravada no SIP: a transição para 'active' nunca acontece no `UnifiedSoftphone`. **[verificado 2026-12-08: sem defeito no codigo atual]** `UnifiedSoftphone.tsx:153,170` chamam `updateCallStatus(active, call.id)` e `useMultiChannelCall.ts:246-269` fazem o `startSession` nessa transicao; `callLifecycle-integration.test.tsx` prova o INSERT em `call_sessions`. Nao nasceu linha nova desde 22/11 porque nao houve chamada real, nao por falta de fio.
+- **059** (crít) A chamada não fecha no banco quando cai tocando: só fecha com `dbSessionId`, que nasce em 'active' (`useMultiChannelCall.ts:285-292`). **[resolvido]** `useMultiChannelCall.ts:291,315-317`: encerramento sem `dbSessionId` grava a propria linha com `missed` ou `abandoned`, e `callLifecycle-integration.test.tsx` cobre os dois casos.
+- **063** Resumo automático: no erro, os trechos voltam à fila e são duplicados (`useCallSession.ts:74,87`). **[resolvido 2026-12-08]** `useCallSession.ts:82-88`: a fila e esvaziada antes do insert e, no erro, os trechos voltam uma unica vez (`[...transcriptsToSave, ...pendentes]`).
 - **064** O teste E2E do ciclo da chamada mocka o cliente e não valida o encerramento.
-- **072** A fila de retentativa do encerramento existe, mas não é usada no caminho real (`useCallSession.ts:227`).
+- **072** A fila de retentativa do encerramento existe, mas não é usada no caminho real (`useCallSession.ts:227`). **[resolvido 2026-12-08]** `useCallSession.ts:229-255`: `retryPending` roda no mount e no evento `online`.
 - **073** Transferir só muda estado em memória (`useCallTransfer.ts:42-67`); nenhuma transferência SIP acontece. **[resolvido 2026-12-09]** A transferência passou a sair para o PBX por REFER (`useSipCall.transferCall`, ponte no `SipContext`).
 - **077** Os switches de eco/ruído/ganho são gravados, mas nunca lidos na captura.
 - **112** SLA não avalia 'resolved': resolver a conversa atrasada tira a violação (`enforce-sla/index.ts:168`).
@@ -54,9 +54,9 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **176** A remediação invalida o cache (PR #210), mas a lista é recalculada pela edge e não muda.
 - **177** Edge correta (PR #443), mas o front ainda mostra "aplicado".
 - **179** A tela /sla-violations existe (PR #352) com furo na regra.
-- **188** Restam 19 escritas em edges com o resultado descartado (PRs #256-258).
+- **188** Restam 19 escritas em edges com o resultado descartado (PRs #256-258). **[resolvido]** PR #720: 9 escritas passaram a ler o `error` (3 viram 500, 6 viraram log com contexto) e `analyze-live-utterance` deixou de zerar `times_suggested`.
 - **193** O log do relatório de tronco sai sem contexto (tronco/chamada/segundos).
-- **201** Restam 3 leituras cegas (`useQueueMetrics.ts:152`, `useSupervisorPanel.ts:147`); PR #585.
+- **201** Restam 3 leituras cegas (`useQueueMetrics.ts:152`, `useSupervisorPanel.ts:147`); PR #585. **[resolvido]** PR #719: `useSupervisorPanel` passou a expor o erro de leitura em vez de engolir.
 - **213** O contrato de erro das edges não segue `{code,message,fields}` (PR #461 parcial; 6 edges fora).
 - **229** O correlation-id não chega aos logs das edges nem ao `audit_logs`.
 - **232** O watchdog vigia só 2 filas; a fila de webhooks de entrada ficou de fora.
