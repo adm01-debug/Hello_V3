@@ -1,6 +1,7 @@
 -- Etapa 232 — sonda do vigia das filas.
 -- Prova, contra o banco real:
---   1. queue_health_rows() devolve uma linha por fila e sempre com estado valido;
+--   1. queue_health_rows() devolve uma linha por fila (3: crm_sync_queue,
+--      notifications_nao_lidas, webhook_inbox) e sempre com estado valido;
 --   2. fila com item antigo sai como 'travada' e acima de 100 como 'enchendo';
 --   3. check_queue_health() notifica admin e respeita o debounce de 6h;
 --   4. o job horario existe e chama os dois vigias;
@@ -19,6 +20,7 @@ DECLARE
   v_cmd text;
   v_lixo uuid;
   v_admin uuid;
+  v_webhook_no_vigia boolean;
 BEGIN
   -- (5) permissoes
   IF has_function_privilege('anon', 'public.queue_health_rows()', 'EXECUTE') THEN
@@ -32,6 +34,30 @@ BEGIN
   SELECT count(*) INTO v_filas FROM public.queue_health_rows();
   IF v_filas < 2 THEN
     RAISE EXCEPTION 'ETAPA_232: esperava ao menos 2 filas, veio %', v_filas;
+  END IF;
+  -- A terceira fila (webhook_inbox) depende da 20261207230000. Enquanto ela nao
+  -- estiver no ledger, a sonda avisa e pula o bloco - senao a suite de RLS fica
+  -- vermelha por uma migration que ainda aguarda autorizacao para ser aplicada.
+  -- Duas pistas, para nao perder cobertura: o ledger pode nao receber a linha
+  -- (banco virgem do CI aplica o SQL sem registrar) e o contrario tambem ocorre.
+  SELECT EXISTS (
+    SELECT 1 FROM public.queue_health_rows() q WHERE q.fila = 'webhook_inbox'
+  ) INTO v_webhook_no_vigia;
+  -- O banco descartavel do CI aplica o SQL das migrations sem manter o ledger
+  -- (public.schema_migrations nem existe la), entao a pista do ledger so pode ser
+  -- consultada em SQL dinamico: referencia direta derruba o parse do arquivo.
+  IF NOT v_webhook_no_vigia AND to_regclass('public.schema_migrations') IS NOT NULL THEN
+    EXECUTE 'SELECT EXISTS (SELECT 1 FROM public.schema_migrations WHERE version = ''20261207230000'')'
+      INTO v_webhook_no_vigia;
+  END IF;
+  IF v_webhook_no_vigia THEN
+    SELECT count(*) INTO v_filas FROM public.queue_health_rows() q
+     WHERE q.fila IN ('crm_sync_queue', 'notifications_nao_lidas', 'webhook_inbox');
+    IF v_filas <> 3 THEN
+      RAISE EXCEPTION 'ETAPA_232: fila esperada ausente no vigia (% de 3)', v_filas;
+    END IF;
+  ELSE
+    RAISE NOTICE 'ETAPA_232: 20261207230000 pendente - assercoes de webhook_inbox puladas';
   END IF;
   SELECT q.estado INTO v_estado FROM public.queue_health_rows() q
    WHERE q.estado NOT IN ('ok', 'enchendo', 'travada', 'falhas_demais') LIMIT 1;
@@ -76,6 +102,18 @@ BEGIN
    WHERE q.fila = 'crm_sync_queue';
   IF v_estado <> 'enchendo' THEN
     RAISE EXCEPTION 'ETAPA_232: 102 pendentes deveria dar enchendo, deu % (%)', v_estado, v_antes;
+  END IF;
+
+  -- fila de entrada de webhook: item parado tambem vira 'travada'
+  IF v_webhook_no_vigia THEN
+    INSERT INTO public.webhook_inbox (provider, event_id, event_type, payload, status, received_at)
+    VALUES ('sonda_232', 'sonda-232-travada', 'sonda', '{}'::jsonb, 'received',
+            now() - interval '3 hours');
+    SELECT q.estado INTO v_estado FROM public.queue_health_rows() q WHERE q.fila = 'webhook_inbox';
+    IF v_estado <> 'travada' THEN
+      RAISE EXCEPTION 'ETAPA_232: webhook_inbox com item de 3h deveria dar travada, deu %', v_estado;
+    END IF;
+    DELETE FROM public.webhook_inbox WHERE provider = 'sonda_232';
   END IF;
 
   -- (3) notifica admin uma vez e cala na segunda chamada
