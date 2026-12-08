@@ -77,7 +77,7 @@ describe('useAnomalyRemediation', () => {
     await waitFor(() => expect(spy).toHaveBeenCalledWith({ queryKey: ['voip-anomalies'] }));
   });
 
-  it('modo silencioso nao invalida a lista', async () => {
+  it('modo silencioso nao invalida a lista, mas atualiza o histórico', async () => {
     invoke.mockResolvedValue({ data: { applied: true, plan, request_id: 'r' }, error: null });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
     const spy = vi.spyOn(client, 'invalidateQueries');
@@ -87,7 +87,9 @@ describe('useAnomalyRemediation', () => {
     const { result } = renderHook(() => useAnomalyRemediation(), { wrapper: shared });
     await act(async () => { result.current.mutate({ ...baseInput, silent: true }); });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(spy).not.toHaveBeenCalled();
+    // Motivo: a auto-remediação é silenciosa quanto ao toast, mas o selo de "já remediado" depende do histórico.
+    expect(spy).not.toHaveBeenCalledWith({ queryKey: ['voip-anomalies'] });
+    expect(spy).toHaveBeenCalledWith({ queryKey: ['voip-anomaly-remediation-history'] });
   });
 
   it('ação não destrutiva vira sugestão registrada, não "sem ação mapeada" (item 177)', async () => {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, Activity, Zap, ShieldCheck, X } from 'lucide-react';
+import { AlertTriangle, Activity, CheckCircle2, Zap, ShieldCheck, X } from 'lucide-react';
 import { LineChart, Line, ResponsiveContainer, ReferenceLine, YAxis, Tooltip } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -20,6 +20,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useVoipAnomalies, type DetectedAnomaly, type AnomalyKind } from '@/hooks/useVoipAnomalies';
 import { useAnomalyRemediation } from '@/hooks/useAnomalyRemediation';
+import { useAnomalyRemediationHistory } from '@/hooks/useAnomalyRemediationHistory';
 
 const DOW_LABEL = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const METRIC_LABEL: Record<string, string> = { mos: 'MOS', jitter: 'Jitter', volume: 'Volume' };
@@ -47,9 +48,27 @@ function buildSparkline(a: DetectedAnomaly) {
   return points;
 }
 
+function formatWhen(iso: string | null): string {
+  if (!iso) return 'recentemente';
+  const when = new Date(iso);
+  if (Number.isNaN(when.getTime())) return 'recentemente';
+  return when.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+}
+
+function relativeWhen(iso: string | null): string {
+  if (!iso) return '';
+  const elapsed = Date.now() - new Date(iso).getTime();
+  if (!Number.isFinite(elapsed) || elapsed < 0) return '';
+  const minutes = Math.floor(elapsed / 60_000);
+  if (minutes < 1) return 'agora';
+  if (minutes < 60) return `há ${minutes} min`;
+  return `há ${Math.floor(minutes / 60)}h`;
+}
+
 export const AnomalyDetectionCard = () => {
   const { data, isLoading } = useVoipAnomalies();
   const remediate = useAnomalyRemediation();
+  const remediationHistory = useAnomalyRemediationHistory();
   // Motivo: valor derivado de `data` e recriado a cada render; incluido no array o calculo refaria sem parar.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const anomalies = data ?? [];
@@ -61,6 +80,11 @@ export const AnomalyDetectionCard = () => {
   });
   const [confirming, setConfirming] = useState<DetectedAnomaly | null>(null);
   const autoFiredRef = useRef<Set<string>>(new Set());
+  // Motivo: a anomalia continua na lista depois de remediada (a edge recalcula pelas métricas).
+  const alreadyRemediated = useMemo(
+    () => new Set(Object.keys(remediationHistory.data ?? {})),
+    [remediationHistory.data],
+  );
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -70,19 +94,22 @@ export const AnomalyDetectionCard = () => {
 
   // Auto-remediação para outages quando toggle ativo
   useEffect(() => {
-    if (!autoEnabled) return;
+    // Motivo: sem o histórico carregado o toggle repetiria ação já registrada na janela.
+    if (!autoEnabled || !remediationHistory.isSuccess) return;
     anomalies
-      .filter((a) => a.kind === 'outage' && !dismissed.has(a.id) && !autoFiredRef.current.has(a.id))
+      .filter(
+        (a) =>
+          a.kind === 'outage' &&
+          !dismissed.has(a.id) &&
+          !autoFiredRef.current.has(a.id) &&
+          !alreadyRemediated.has(a.id),
+      )
       .forEach((a) => {
         autoFiredRef.current.add(a.id);
         remediate.mutate({ anomalyId: a.id, metric: a.metric, kind: a.kind, silent: false });
       });
-  // Motivo: valor derivado de `data` e recriado a cada render; incluido no array o calculo refaria sem parar.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-      // Motivo: valor derivado de `data` e recriado a cada render; incluido no array o calculo refaria sem parar.
-  }, [autoEnabled, anomalies, dismissed, remediate]);
+  }, [autoEnabled, anomalies, dismissed, remediate, alreadyRemediated, remediationHistory.isSuccess]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const visible = useMemo(() => anomalies.filter((a) => !dismissed.has(a.id)), [anomalies, dismissed]);
 
   const handleApply = (a: DetectedAnomaly) => {
@@ -137,6 +164,7 @@ export const AnomalyDetectionCard = () => {
                 const KindIcon = KIND_ICON[a.kind];
                 const isCritical = a.severity === 'critical';
                 const spark = buildSparkline(a);
+                const previous = remediationHistory.data?.[a.id];
                 return (
                   <div
                     key={a.id}
@@ -211,15 +239,26 @@ export const AnomalyDetectionCard = () => {
                       </ResponsiveContainer>
                     </div>
                     <div className="flex items-center gap-1 flex-shrink-0">
-                      <Button
-                        size="sm"
-                        variant="default"
-                        className="h-7 text-xs"
-                        disabled={remediate.isPending}
-                        onClick={() => setConfirming(a)}
-                      >
-                        Remediar
-                      </Button>
+                      {previous ? (
+                        <Badge
+                          variant="outline"
+                          className="h-7 gap-1 border-success/40 font-mono text-[10px] text-success"
+                          title={`Ação "${previous.action_type}" registrada em ${formatWhen(previous.applied_at)}`}
+                        >
+                          <CheckCircle2 className="h-3 w-3" />
+                          {`Remediado ${relativeWhen(previous.applied_at)}`}
+                        </Badge>
+                      ) : (
+                        <Button
+                          size="sm"
+                          variant="default"
+                          className="h-7 text-xs"
+                          disabled={remediate.isPending}
+                          onClick={() => setConfirming(a)}
+                        >
+                          Remediar
+                        </Button>
+                      )}
                       <Button
                         size="icon"
                         variant="ghost"
