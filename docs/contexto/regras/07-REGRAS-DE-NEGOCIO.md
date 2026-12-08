@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe9b19772d` · branch `main` · 2026-12-08 17:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2244a3211c` · branch `main` · 2026-12-08 21:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1968,6 +1968,7 @@ _nenhum item encontrado_
 | `ALL_SOURCES` | `"__all__"` | `src/hooks/useAlertsExport.ts` |
 | `CHUNK` | `1000` | `src/hooks/useAlertsExport.ts` |
 | `MAX_ROWS` | `20000` | `src/hooks/useAlertsExport.ts` |
+| `WINDOW_HOURS` | `24` | `src/hooks/useAnomalyRemediationHistory.ts` |
 | `BUCKET` | `'avatars'` | `src/hooks/useAvatar.ts` |
 | `MAX_BYTES` | `2` | `src/hooks/useAvatar.ts` |
 | `CADENCES_PAGE_SIZE` | `50` | `src/hooks/useCadences.ts` |
@@ -2312,6 +2313,7 @@ _nenhum item encontrado_
 | 30 | `src/components/settings/BitrixSyncStatus.tsx` |
 | 10 | `src/components/settings/SystemLogs.tsx` |
 | 1 | `src/hooks/useAlerts.ts` |
+| 200 | `src/hooks/useAnomalyRemediationHistory.ts` |
 | 50 | `src/hooks/useBestTimeToContact.ts` |
 | 0 | `src/hooks/useCadences.ts` |
 | 200 | `src/hooks/useConsent.ts` |
@@ -2779,7 +2781,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4007 testes em 486 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4013 testes em 488 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3083,7 +3085,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useBlfBoard.test.tsx` | 5 | useBlfBoard · monta o mural com agentes, sessao ativa e chamada estacionada · filtra pelo termo de busca sem perder o total do resumo · propaga o erro do banco em vez de mostrar mural vazio como sucesso … |
 | `src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx` | 5 | useBlockedAccessLogs · fetches logs and processes stats · handles fetch error · filters logs by search, country, reason; clears filters … |
 | `src/hooks/__tests__/useConsent.coverage.test.tsx` | 5 | useConsent · carrega registros sem contactId · carrega registros filtrando por contactId · registra consentimento com sucesso … |
-| … +186 linhas — lista completa em `context.json` | | |
+| … +188 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

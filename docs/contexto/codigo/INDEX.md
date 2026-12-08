@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe9b19772d326a3c09113b6e666f577c18ef8bc8` (2026-12-08T16:55:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2244a3211cde5b666141f126be42eec375fca135` (2026-12-08T21:01:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1448), SQL (412), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1451), SQL (412), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2083 |
-| arquivos_codigo | 1489 |
-| linhas_codigo | 200478 |
+| arquivos_total | 2086 |
+| arquivos_codigo | 1492 |
+| linhas_codigo | 200717 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
 | itens_menu | 98 |
 | modulos | 87 |
 | componentes | 465 |
-| hooks | 208 |
+| hooks | 209 |
 | edge_functions | 100 |
 | tabelas | 174 |
 | migrations | 338 |
 | cron_jobs | 21 |
-| testes | 567 |
+| testes | 569 |
 | workflows | 7 |
 | scripts | 43 |
 | docs_md | 139 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (107), src/routes (1)
 - componentes: src/components (328), src/pages (129), src/contexts (6)
-- hooks: src/hooks (187), src/components (12), src/contexts (6)
+- hooks: src/hooks (188), src/components (12), src/contexts (6)
 - servicos_logica: src/lib (88), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (469), tests/ (16), co-localizado (*.test) (5)
+- testes: co-localizado (__tests__) (471), tests/ (16), co-localizado (*.test) (5)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/diagnostico (12), scripts/ci (11), scripts/inventario (7)
@@ -80,9 +80,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/dialer | 0 | 0 | 16 | 26 | 6 | 22 |
 | components/executive | 0 | 0 | 18 | 29 | 6 | 22 |
 | components/gamification | 0 | 0 | 7 | 3 | 0 | 7 |
-| components/layout | 0 | 0 | 9 | 244 | 73 | 157 |
+| components/layout | 0 | 0 | 9 | 245 | 73 | 157 |
 | components/navigation | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/network | 0 | 0 | 17 | 16 | 12 | 3 |
+| components/network | 0 | 0 | 17 | 17 | 12 | 3 |
 | components/observability | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/queue-alerts | 0 | 0 | 8 | 1 | 0 | 1 |
 | components/queues | 0 | 0 | 6 | 23 | 6 | 22 |
@@ -93,16 +93,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 56 | 7 | 0 | 0 |
 | components/voice | 0 | 0 | 7 | 4 | 2 | 1 |
 | contexts | 0 | 0 | 6 | 22 | 6 | 18 |
-| hooks | 0 | 0 | 181 | 228 | 59 | 136 |
+| hooks | 0 | 0 | 182 | 229 | 59 | 136 |
 | hooks/auth | 0 | 0 | 5 | 5 | 0 | 2 |
 | lib | 0 | 0 | 61 | 130 | 34 | 83 |
 | lib/validation | 0 | 0 | 5 | 7 | 1 | 0 |
-| pages | 88 | 94 | 94 | 208 | 72 | 145 |
+| pages | 88 | 94 | 94 | 209 | 72 | 145 |
 | pages/admin | 10 | 10 | 18 | 40 | 5 | 20 |
 | pages/call-analytics | 0 | 0 | 7 | 1 | 0 | 2 |
 | pages/marketing | 0 | 3 | 4 | 0 | 0 | 0 |
 | pages/roles | 0 | 0 | 6 | 1 | 0 | 3 |
-| routes | 0 | 1 | 3 | 231 | 75 | 155 |
+| routes | 0 | 1 | 3 | 232 | 75 | 155 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/PhoneDialer.tsx
@@ -385,16 +385,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11660 nós · 30324 arestas · 1015 comunidades · grafo do commit `fe9b1977`
-- comunidades maiores: card.tsx (300), cn (284), client.ts (272), vitest (267), react (218), traceHeaders (183), buildCorsHeaders (155), usePageTitle.ts (149), @tanstack/react-query (140), snapshot.py (102), protectedRoutes.tsx (99), 5. Em uso por rota (98)
+- 11673 nós · 30359 arestas · 1030 comunidades · grafo do commit `2244a321`
+- comunidades maiores: lucide-react (294), client.ts (261), vitest (227), react (199), 5. Em uso por rota (194), protectedRoutes.tsx (193), badge.tsx (156), gerar.mjs (148), @tanstack/react-query (137), buildCorsHeaders (134), cn (128), Onda 6 — Performance (236–258, 23 etapas) (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (179)
 - docs/edge-functions/README.md (28)
-- docs/audits/auditoria-pendencias-2026-12-05.md (17)
-- src/integrations/supabase/types.ts (17)
+- docs/audits/auditoria-pendencias-2026-12-05.md (18)
+- src/integrations/supabase/types.ts (16)
 - docs/agentes/banco.md (15)
 - package.json (14)
 - .github/workflows/ci.yml (13)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `2244a32` fix(voip): cartão de anomalias mostra o que já foi remediado (item 176) (#728)
 - 2026-12-08 `fe9b197` fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)
 - 2026-12-08 `451b959` fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)
 - 2026-12-08 `9626d0d` fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `f496f59` feat(videoconferencia): encerrar a reuniao grava fim e duracao, e o selo que mentia saiu (#715)
 - 2026-12-08 `40faf1c` fix(edges): escritas best-effort deixam de sumir caladas (etapa 188) (#720)
 - 2026-12-08 `15c07fd` fix(supervisor): leituras de chamadas e metricas deixam de engolir erro (achado 201) (#719)
-- 2026-12-08 `b59ae81` feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

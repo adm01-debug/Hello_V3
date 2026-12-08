@@ -2893,10 +2893,11 @@
     "AnomalyDetectionCard"
    ],
    "export_default": null,
-   "linhas": 267,
+   "linhas": 306,
    "dominio": "components/network",
    "hooks_locais": [
     "useAnomalyRemediation",
+    "useAnomalyRemediationHistory",
     "useVoipAnomalies"
    ],
    "tabelas": [],

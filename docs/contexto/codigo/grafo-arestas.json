@@ -1448,6 +1448,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useAnomalyRemediation.ts",
+   "src/hooks/useAnomalyRemediationHistory.ts",
    "src/hooks/useVoipAnomalies.ts",
    "src/lib/utils.ts"
   ],
@@ -2426,6 +2427,10 @@
   ],
   "src/hooks/useAnomalyRemediation.ts": [
    "src/hooks/useVoipAnomalies.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/useAnomalyRemediationHistory.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],

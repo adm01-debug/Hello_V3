@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 208,
+ "total": 209,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1019,7 +1019,7 @@
    "hooks_exportados": [
     "useAnomalyRemediation"
    ],
-   "linhas": 77,
+   "linhas": 79,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1028,6 +1028,26 @@
     "useMutation",
     "useQueryClient"
    ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/network/AnomalyDetectionCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useAnomalyRemediationHistory.ts",
+   "hooks_exportados": [
+    "useAnomalyRemediationHistory"
+   ],
+   "linhas": 55,
+   "dominio": "hooks",
+   "tabelas": [
+    "voip_recommendation_actions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [

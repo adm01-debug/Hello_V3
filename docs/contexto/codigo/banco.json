@@ -21123,7 +21123,7 @@
    ],
    "fks": [],
    "criada_em": "20260418011716_3af60ac2-4c97-49a3-9070-de71020046dd.sql",
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "voip-anomaly-remediation",
     "voip-diagnostic-voice-qa",

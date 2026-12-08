@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe9b19772d326a3c09113b6e666f577c18ef8bc8",
+  "commit": "2244a3211cde5b666141f126be42eec375fca135",
   "branch": "main",
-  "data_commit": "2026-12-08T16:55:58Z",
+  "data_commit": "2026-12-08T21:01:28Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2244a32",
+    "data": "2026-12-08",
+    "assunto": "fix(voip): cartão de anomalias mostra o que já foi remediado (item 176) (#728)"
+   },
    {
     "sha": "fe9b197",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "280bf90",
     "data": "2026-12-07",
     "assunto": "fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)"
-   },
-   {
-    "sha": "8b86430",
-    "data": "2026-12-07",
-    "assunto": "fix(dialer): excluir campanha pede confirmacao antes de apagar fila (etapa 278) (#701)"
    }
   ],
-  "arquivos_mudados_7d": 637,
+  "arquivos_mudados_7d": 641,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 257
+    "mudancas": 260
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 74
+    "mudancas": 72
    },
    {
     "pasta": "src/components/ui",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/network",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "pasta": "package-lock.json",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2083,
-  "arquivos_codigo": 1489,
-  "linhas_codigo": 200478,
+  "arquivos_total": 2086,
+  "arquivos_codigo": 1492,
+  "linhas_codigo": 200717,
   "rotas": 108,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 98,
   "modulos": 87,
   "componentes": 465,
-  "hooks": 208,
+  "hooks": 209,
   "edge_functions": 100,
   "tabelas": 174,
   "migrations": 338,
   "cron_jobs": 21,
-  "testes": 567,
+  "testes": 569,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 139
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 409,
-   "linhas": 48990
+   "arquivos": 410,
+   "linhas": 49088
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 397,
-   "linhas": 52380
+   "arquivos": 399,
+   "linhas": 52521
   },
   "src/integrations": {
    "arquivos": 4,
