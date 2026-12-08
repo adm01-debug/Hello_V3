@@ -23,5 +23,13 @@ grant select on public.agent_status_history to authenticated;
 -- por testes em banco descartavel (neg224, restore224, queue_health_watchdog x2,
 -- webhook_inbox x2). Nao existe arquivo correspondente em supabase/migrations,
 -- entao a fila do workflow os ignora; ficam so como ruido, sugerindo migrations
--- aplicadas que nunca existiram. Remocao idempotente e restrita a essa faixa.
-delete from public.schema_migrations where version like '2099%';
+-- aplicadas que nunca existiram.
+--
+-- A tabela do ledger e criada pelo proprio workflow, nao por migration: num
+-- banco vazio (`recriar`) ela nao existe, entao o DELETE e guardado.
+do $$
+begin
+  if to_regclass('public.schema_migrations') is not null then
+    delete from public.schema_migrations where version like '2099%';
+  end if;
+end $$;
