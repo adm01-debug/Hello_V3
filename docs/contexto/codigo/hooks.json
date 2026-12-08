@@ -87,7 +87,7 @@
    "hooks_exportados": [
     "useLiveTranscription"
    ],
-   "linhas": 165,
+   "linhas": 166,
    "dominio": "components/calls",
    "tabelas": [],
    "rpcs": [],
@@ -3231,7 +3231,7 @@
    "hooks_exportados": [
     "useNotificationPreferences"
    ],
-   "linhas": 85,
+   "linhas": 104,
    "dominio": "hooks",
    "tabelas": [
     "user_preferences"
@@ -3245,8 +3245,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/layout/GlobalServices.tsx",
     "src/pages/Settings.tsx"
    ],
    "coberto_por_testes": 1

@@ -3315,11 +3315,11 @@
   {
    "arquivo": "src/lib/audio/__tests__/preferredDevices.test.ts",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 153,
    "testa": [
     "src/lib/audio/preferredDevices.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/lib/audit/__tests__/index.coverage.test.ts",

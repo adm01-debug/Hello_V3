@@ -1389,6 +1389,7 @@
    "src/lib/logger.ts"
   ],
   "src/components/layout/GlobalServices.tsx": [
+   "src/hooks/useNotificationPreferences.ts",
    "src/hooks/useQualityAlerts.ts",
    "src/hooks/useTrunkFailoverMonitor.ts"
   ],
@@ -2806,7 +2807,8 @@
   ],
   "src/hooks/useNotificationPreferences.ts": [
    "src/contexts/AuthContext.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/audio/preferredDevices.ts"
   ],
   "src/hooks/useNotifications.ts": [
    "src/hooks/useAuth.ts",

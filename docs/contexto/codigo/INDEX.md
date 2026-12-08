@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0a8ef0c5aed4b59c696e3318c90b2643d9294650` (2026-12-08T13:43:50Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a712c3842023bdcdfbd7c52379465dc5bb43e1dc` (2026-12-08T14:15:34Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2082 |
 | arquivos_codigo | 1489 |
-| linhas_codigo | 200019 |
+| linhas_codigo | 200192 |
 | rotas | 108 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -385,8 +385,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11642 nós · 30271 arestas · 1008 comunidades · grafo do commit `0a8ef0c5`
-- comunidades maiores: lucide-react (267), client.ts (247), vitest (239), 5. Em uso por rota (199), badge.tsx (163), Tabela de funcionalidades (156), react (145), buildCorsHeaders (137), usePageTitle (137), @tanstack/react-query (127), select.tsx (114), Rotas protegidas sem `roles:` (etapa 090) (111)
+- 11647 nós · 30295 arestas · 1025 comunidades · grafo do commit `a712c384`
+- comunidades maiores: vitest (311), lucide-react (290), react (240), cn (221), supabase (211), buildCorsHeaders (179), 5. Em uso por rota (173), client.ts (167), badge.tsx (164), useMultiChannelCall.ts (140), sonner (138), Rotas protegidas sem `roles:` (etapa 090) (132)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -396,10 +396,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/banco.md (15)
+- docs/audits/auditoria-pendencias-2026-12-05.md (14)
 - package.json (14)
 - .github/workflows/migrations.yml (12)
 - bun.lock (12)
-- docs/audits/auditoria-pendencias-2026-12-05.md (12)
 - docs/qa/03-ACHADOS.md (12)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - deno.lock (8)
@@ -448,6 +448,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `a712c38` fix(audio): eco/ruido/ganho escolhidos em Configuracoes chegam na captura (item 077) (#726)
+- 2026-12-08 `3285b62` fix(ci): guard R7-ssrf resolve destino ate a declaracao e fecha itens 277/278/283 (#725)
 - 2026-12-08 `0a8ef0c` fix(edges): 22 edges param de vazar mensagem interna no 500 (item 213) (#723)
 - 2026-12-08 `57f3209` docs(auditoria): marca 5 pendencias ja corrigidas com a evidencia do codigo atual (#721)
 - 2026-12-08 `8d3e528` fix(a11y): rotulo de formulario aponta para o campo e jsx-a11y vira erro (achado 264) (#722)
@@ -461,8 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `ff022fe` fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)
 - 2026-12-08 `fe34518` fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)
 - 2026-12-08 `661bdda` fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)
-- 2026-12-07 `7ba0f16` docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)
-- 2026-12-07 `a7e71c5` fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

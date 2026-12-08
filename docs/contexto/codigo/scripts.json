@@ -43,8 +43,9 @@
   {
    "arquivo": "scripts/audit-edge-functions.ts",
    "descricao": "* Auditoria estática das Edge Functions.",
-   "linhas": 326,
+   "linhas": 359,
    "env": [
+    "SUPABASE_URL",
     "X"
    ],
    "npm_scripts": [],
