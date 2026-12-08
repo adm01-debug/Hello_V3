@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)",
    "fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)",
    "fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)",
    "docs(auditoria): 110 PRs fechadas sem merge lidas uma a uma, nenhuma perda de trabalho (#724)",
-   "chore: appType do Vite na raiz (etapa 299) (#716)",
-   "fix(audio): eco/ruido/ganho escolhidos em Configuracoes chegam na captura (item 077) (#726)"
+   "chore: appType do Vite na raiz (etapa 299) (#716)"
   ]
  },
  "pr_template": null,

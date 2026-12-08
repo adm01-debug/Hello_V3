@@ -1019,7 +1019,7 @@
    "hooks_exportados": [
     "useAnomalyRemediation"
    ],
-   "linhas": 71,
+   "linhas": 77,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

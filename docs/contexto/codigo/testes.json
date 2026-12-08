@@ -796,11 +796,11 @@
   {
    "arquivo": "src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 110,
    "testa": [
     "src/hooks/useAnomalyRemediation.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useAtalhosChamada.test.tsx",
