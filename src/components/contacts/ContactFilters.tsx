@@ -147,20 +147,20 @@ export const ContactFilters = ({ contacts, value, onChange }: Props) => {
 
         <div className="space-y-2">
           <Label className="text-xs text-muted-foreground">Requisitos</Label>
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox
+          <div className="flex items-center gap-2 text-sm">
+            <Checkbox aria-label="Com telefone" id="components-contacts-contactfilters-150"
               checked={value.hasPhone}
               onCheckedChange={(c) => update('hasPhone', Boolean(c))}
             />
-            Com telefone
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox
+            <span>Com telefone</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm">
+            <Checkbox aria-label="Com email" id="components-contacts-contactfilters-157"
               checked={value.hasEmail}
               onCheckedChange={(c) => update('hasEmail', Boolean(c))}
             />
-            Com email
-          </label>
+            <span>Com email</span>
+          </div>
         </div>
 
         <div className="space-y-2">

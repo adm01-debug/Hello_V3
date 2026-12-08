@@ -43,9 +43,9 @@ export default function DataExport() {
         <CardContent className="p-4 flex flex-col md:flex-row gap-3 items-end">
           <div className="flex-1 grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Dataset</label>
+              <label htmlFor="pages-admin-dataexport-46" className="text-xs text-muted-foreground mb-1 block">Dataset</label>
               <Select value={dataset} onValueChange={(v) => setDataset(v as ExportDataset)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="pages-admin-dataexport-46"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="call_sessions">Chamadas</SelectItem>
                   <SelectItem value="call_summaries">Resumos de chamada (transcrições)</SelectItem>
@@ -56,9 +56,9 @@ export default function DataExport() {
               </Select>
             </div>
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Formato</label>
+              <label htmlFor="pages-admin-dataexport-59" className="text-xs text-muted-foreground mb-1 block">Formato</label>
               <Select value={format} onValueChange={(v) => setFormat(v as ExportFormat)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="pages-admin-dataexport-59"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="csv">CSV</SelectItem>
                   <SelectItem value="ndjson">NDJSON</SelectItem>

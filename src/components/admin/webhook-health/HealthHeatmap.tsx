@@ -51,6 +51,8 @@ export function HealthHeatmap({ loading, days, buckets, endpointFilter }: Props)
                       return (
                         <td key={h} className="p-0.5">
                           <div
+                            role="img"
+                            aria-label={title}
                             title={title}
                             className={`h-6 w-8 rounded-sm ${ratioColor(ratio, attempts)}`}
                           />

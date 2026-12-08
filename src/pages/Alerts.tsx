@@ -48,9 +48,9 @@ export default function Alerts() {
           <CardContent>
             <div className="flex flex-wrap gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium">Severidade</label>
+                <label htmlFor="pages-alerts-51" className="text-sm font-medium">Severidade</label>
                 <Select value={alerts.severityFilter} onValueChange={alerts.setSeverityFilter}>
-                  <SelectTrigger className="w-[180px]"><SelectValue placeholder="Todas" /></SelectTrigger>
+                  <SelectTrigger id="pages-alerts-51" className="w-[180px]"><SelectValue placeholder="Todas" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Todas</SelectItem>
                     <SelectItem value="critical">Crítico</SelectItem>
@@ -60,9 +60,9 @@ export default function Alerts() {
                 </Select>
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium">Tipo</label>
+                <label htmlFor="pages-alerts-63" className="text-sm font-medium">Tipo</label>
                 <Select value={alerts.typeFilter} onValueChange={alerts.setTypeFilter}>
-                  <SelectTrigger className="w-[200px]"><SelectValue placeholder="Todos" /></SelectTrigger>
+                  <SelectTrigger id="pages-alerts-63" className="w-[200px]"><SelectValue placeholder="Todos" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Todos</SelectItem>
                     {alerts.activeTab === 'contacts' ? (
@@ -83,9 +83,9 @@ export default function Alerts() {
                 </Select>
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium">Status</label>
+                <label htmlFor="pages-alerts-86" className="text-sm font-medium">Status</label>
                 <Select value={alerts.statusFilter} onValueChange={alerts.setStatusFilter}>
-                  <SelectTrigger className="w-[150px]"><SelectValue placeholder="Todos" /></SelectTrigger>
+                  <SelectTrigger id="pages-alerts-86" className="w-[150px]"><SelectValue placeholder="Todos" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Todos</SelectItem>
                     <SelectItem value="unread">Não Lidos</SelectItem>

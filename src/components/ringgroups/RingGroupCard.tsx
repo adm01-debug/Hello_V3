@@ -162,9 +162,9 @@ export function RingGroupCard({
                     {index + 1}. {agentNameById.get(member.agent_id) ?? 'Agente removido'}
                   </span>
 
-                  <label className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <label htmlFor="components-ringgroups-ringgroupcard-165" className="flex items-center gap-1 text-xs text-muted-foreground">
                     Atraso
-                    <Input
+                    <Input id="components-ringgroups-ringgroupcard-165"
                       type="number"
                       min={0}
                       max={300}

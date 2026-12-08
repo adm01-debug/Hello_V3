@@ -146,7 +146,7 @@ export default function RoutingRules() {
               />
             </div>
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground">
+              <label htmlFor="pages-routingrules-149" className="text-xs uppercase tracking-wider text-muted-foreground">
                 Condições (JSON)
               </label>
               <p className="text-[11px] text-muted-foreground/70 mb-1">
@@ -155,7 +155,7 @@ export default function RoutingRules() {
                 contains, not_contains, starts_with, ends_with, in, exists, regex, gt, lt.
                 Todas as condições precisam bater e a regra de menor prioridade vence.
               </p>
-              <Textarea
+              <Textarea id="pages-routingrules-149"
                 placeholder='[{"field":"tags","op":"contains","value":"vip"}]'
                 value={typeof editing?.conditions === 'string' ? editing.conditions : JSON.stringify(editing?.conditions || [], null, 2)}
                 onChange={(e) => setEditing({ ...editing, conditions: e.target.value as unknown as RoutingRule['conditions'] })}
@@ -163,7 +163,7 @@ export default function RoutingRules() {
               />
             </div>
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground">
+              <label htmlFor="pages-routingrules-166" className="text-xs uppercase tracking-wider text-muted-foreground">
                 Ações (JSON)
               </label>
               <p className="text-[11px] text-muted-foreground/70 mb-1">
@@ -172,7 +172,7 @@ export default function RoutingRules() {
                 &quot;Gráfica:4&quot;) — exige a skill cadastrada no agente, com nota mínima,
                 e escolhe entre os habilitados quem tem menos conversas abertas.
               </p>
-              <Textarea
+              <Textarea id="pages-routingrules-166"
                 placeholder='[{"action":"assign","value":"agent_name"},{"action":"set_priority","value":"high"}]'
                 value={typeof editing?.actions === 'string' ? editing.actions : JSON.stringify(editing?.actions || [], null, 2)}
                 onChange={(e) => setEditing({ ...editing, actions: e.target.value as unknown as RoutingRule['actions'] })}

@@ -272,8 +272,8 @@ export default function PasswordResetApproval() {
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium">Motivo da rejeição</label>
-              <Textarea
+              <label htmlFor="pages-passwordresetapproval-275" className="text-sm font-medium">Motivo da rejeição</label>
+              <Textarea id="pages-passwordresetapproval-275"
                 placeholder="Informe o motivo da rejeição..."
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}

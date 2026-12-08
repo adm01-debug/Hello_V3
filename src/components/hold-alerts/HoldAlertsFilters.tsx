@@ -108,6 +108,7 @@ export function HoldAlertsFilters({ value, onChange }: Props) {
           <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
+              aria-label="Mostrar alertas lidos"
               checked={value.showRead}
               onChange={(e) => update({ showRead: e.target.checked })}
               className="rounded border-input"

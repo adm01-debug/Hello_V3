@@ -308,7 +308,7 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
                   </div>
 
                   {previewId === prompt.id && previewUrl && (
-                    <audio className="w-full sm:w-64" controls autoPlay src={previewUrl}>
+                    <audio className="w-full sm:w-64" controls autoPlay src={previewUrl} aria-label="Previa do audio">
                       <track kind="captions" />
                     </audio>
                   )}
