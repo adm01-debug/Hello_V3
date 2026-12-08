@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3f2b8e9e638d912e95e11bb5bdef9ffd0810cec9",
+  "sha": "6732b80b27948d8aadf36a9b80465844910a3431",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 21:44 UTC",
-  "files_total": 2146,
-  "code_files": 1918,
-  "code_lines": 236675
+  "generated_at": "2026-12-08 21:57 UTC",
+  "files_total": 2148,
+  "code_files": 1920,
+  "code_lines": 236938
  },
  "version": "1.3.2",
- "facts_hash": "6212a8de1aadfa46",
+ "facts_hash": "4ebb603082e6afbc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,8 +185,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 751,
-   ".ts": 704,
-   ".sql": 421,
+   ".ts": 705,
+   ".sql": 422,
    ".mjs": 35,
    ".py": 5,
    ".js": 2
@@ -14865,6 +14865,87 @@
     "comment": "Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp.",
     "origin": "migration"
    },
+   "ai_call_triage": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "transcript_hash",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "triage",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "sentiment",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "key_topics",
+      "type": "text[] NOT NULL DEFAULT '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "transcript_excerpt",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "follow_up_callback_id",
+      "type": "uuid REFERENCES public.scheduled_callbacks(id) ON DELETE SET NULL",
+      "fk": "scheduled_callbacks.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid NOT NULL DEFAULT auth.uid() REFERENCES auth.users(id) ON DELETE CASCADE",
+      "fk": "users.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT ai_call_triage_triage_check CHECK (triage IN ('resolved', 'follow_up'))",
+     "CONSTRAINT ai_call_triage_transcript_hash_check CHECK (transcript_hash ~ '^[0-9a-f]{64}$')"
+    ],
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql",
+    "comment": "Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista.",
+    "origin": "migration"
+   },
    "_r": {
     "columns": [
      {
@@ -20816,6 +20897,36 @@
     "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs') AND public.is_admin_or_supervisor()",
     "check": "",
     "src": "supabase/migrations/20261207030000_storage_delete_so_admin.sql"
+   },
+   {
+    "name": "Analista grava a propria triagem",
+    "table": "ai_call_triage",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = auth.uid()",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "name": "Analista le a propria triagem e gestao le todas",
+    "table": "ai_call_triage",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = auth.uid() OR is_admin_or_supervisor()",
+    "check": "",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "name": "Analista atualiza a propria triagem",
+    "table": "ai_call_triage",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = auth.uid()",
+    "check": "created_by = auth.uid()",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
    }
   ],
   "triggers": [
@@ -27365,6 +27476,14 @@
     "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
    },
    {
+    "name": "ai_call_triage_hash_analista_uidx",
+    "table": "ai_call_triage",
+    "columns": "transcript_hash, created_by",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
     "name": "idx_cqm_created",
     "table": "call_quality_metrics",
     "columns": "created_at desc",
@@ -27826,6 +27945,7 @@
    "supabase/migrations/20261206230000_olc_policy_owner_fallback.sql",
    "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
    "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+   "supabase/migrations/20261208080000_ai_call_triage.sql",
    "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
@@ -28067,7 +28187,8 @@
    "retencao_execucoes": "enabled",
    "contact_interactions": "enabled",
    "rh_colaboradores_espelho": "enabled",
-   "rh_colaboradores_espelho_estado": "enabled"
+   "rh_colaboradores_espelho_estado": "enabled",
+   "ai_call_triage": "enabled"
   },
   "grants": [
    {
@@ -30225,6 +30346,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ai_call_triage",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "ai_call_triage",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "hold_events_orfaos",
     "objkind": "function",
     "roles": "public, anon",
@@ -30690,7 +30827,10 @@
    "column:rh_colaboradores_espelho.origem_id": "public.colaboradores.id no DP V3 (frjbfeamybqsejlvmqbl). Chave de referencia para qualquer vinculo no Hello.",
    "column:agents.colaborador_origem_id": "public.colaboradores.id no DP V3. Fonte do cargo/departamento; o Hello nao edita.",
    "column:user_profiles.colaborador_origem_id": "public.colaboradores.id no DP V3 (frjbfeamybqsejlvmqbl).",
-   "table:rh_colaboradores_espelho_estado": "Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp."
+   "table:rh_colaboradores_espelho_estado": "Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp.",
+   "table:ai_call_triage": "Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista.",
+   "column:ai_call_triage.transcript_hash": "SHA-256 (hex) da transcricao analisada. Ancora da triagem: AICallAnalysis nao tem call_session_id.",
+   "column:ai_call_triage.follow_up_callback_id": "Retorno criado em scheduled_callbacks quando a triagem foi follow_up."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -30701,6 +30841,7 @@
     "file": "src/pages/AIAssistant.tsx",
     "component": "AIAssistant",
     "tables_transitive": [
+     "ai_call_triage",
      "live_sentiment_snapshots",
      "scheduled_callbacks"
     ],
@@ -30708,7 +30849,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -35452,6 +35593,10 @@
     "file": "src/hooks/useCallTransfer.ts"
    },
    {
+    "name": "useCallTriage",
+    "file": "src/hooks/useCallTriage.ts"
+   },
+   {
     "name": "useChatbot",
     "file": "src/hooks/useChatbot.ts"
    },
@@ -36414,7 +36559,7 @@
   {
    "module": "src/components",
    "files": 411,
-   "lines": 49154,
+   "lines": 49218,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36682,8 +36827,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 400,
-   "lines": 52670,
+   "files": 401,
+   "lines": 52761,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36697,6 +36842,7 @@
     "agent_trunk_assignments",
     "agent_weekly_stats",
     "agents",
+    "ai_call_triage",
     "audit_logs",
     "badges",
     "barge_in_sessions",
@@ -36938,6 +37084,7 @@
     "src/hooks/useCallSession.ts",
     "src/hooks/useCallTimers.ts",
     "src/hooks/useCallTransfer.ts",
+    "src/hooks/useCallTriage.ts",
     "src/hooks/useChatbot.ts",
     "src/hooks/useChurnRisk.ts",
     "src/hooks/useClientErrors.ts",
@@ -36976,14 +37123,13 @@
     "src/hooks/useForecastVolume.ts",
     "src/hooks/useGamification.ts",
     "src/hooks/useGeoBlocking.ts",
-    "src/hooks/useGoalViolations.ts",
-    "src/hooks/useHealthCheck.ts"
+    "src/hooks/useGoalViolations.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8596,
+   "lines": 8643,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -37659,8 +37805,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 345,
-   "lines": 25625,
+   "files": 346,
+   "lines": 25686,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38043,6 +38189,17 @@
      "src/hooks/useAgentStatus.ts",
      "src/hooks/useColaboradores.ts",
      "src/hooks/useExtensionsAdmin.ts"
+    ]
+   },
+   "ai_call_triage": {
+    "select": [
+     "src/hooks/useCallTriage.ts"
+    ],
+    "update": [
+     "src/hooks/useCallTriage.ts"
+    ],
+    "insert": [
+     "src/hooks/useCallTriage.ts"
     ]
    },
    "audit_logs": {
@@ -39981,6 +40138,13 @@
     "max_concurrent_calls",
     "name",
     "status"
+   ],
+   "ai_call_triage": [
+    "follow_up_callback_id",
+    "id",
+    "transcript_hash",
+    "triage",
+    "updated_at"
    ],
    "audit_logs": [
     "action",
@@ -42143,7 +42307,8 @@
     "user_passkeys",
     "webauthn_challenges",
     "voice_prints",
-    "user_preferences"
+    "user_preferences",
+    "ai_call_triage"
    ],
    "call_sessions": [
     "call_transcriptions",
@@ -43438,6 +43603,11 @@
     "values": "all | short | medium | long"
    },
    {
+    "file": "src/hooks/useCallTriage.ts",
+    "name": "TriagemIA",
+    "values": "resolved | follow_up"
+   },
+   {
     "file": "src/hooks/useClientErrors.ts",
     "name": "CLIENT_ERRORS_QUERY_KEY",
     "values": "'client-errors'"
@@ -44098,6 +44268,10 @@
    },
    {
     "file": "src/components/ai/AICallAnalysis.tsx",
+    "msg": "Analise a transcricao antes de marcar como resolvida"
+   },
+   {
+    "file": "src/components/ai/AICallAnalysis.tsx",
     "msg": "Data do retorno inválida"
    },
    {
@@ -44106,7 +44280,15 @@
    },
    {
     "file": "src/components/ai/AICallAnalysis.tsx",
+    "msg": "Nao foi possivel gravar a triagem"
+   },
+   {
+    "file": "src/components/ai/AICallAnalysis.tsx",
     "msg": "Preencha nome, telefone e data do retorno"
+   },
+   {
+    "file": "src/components/ai/AICallAnalysis.tsx",
+    "msg": "Retorno agendado, mas a triagem nao foi gravada"
    },
    {
     "file": "src/components/ai/AICallAnalysis.tsx",
@@ -54440,6 +54622,56 @@
     "rule": "default now()"
    },
    {
+    "table": "ai_call_triage",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "transcript_hash",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "triage",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "key_topics",
+    "rule": "default '{}'"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "follow_up_callback_id",
+    "rule": "FK → scheduled_callbacks.id ON DELETE SET NULL"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "created_by",
+    "rule": "default auth.uid(); FK → users.id ON DELETE CASCADE"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT ai_call_triage_triage_check CHECK (triage IN ('resolved', 'follow_up'))"
+   },
+   {
+    "table": "ai_call_triage",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT ai_call_triage_transcript_hash_check CHECK (transcript_hash ~ '^[0-9a-f]{64}$')"
+   },
+   {
     "table": "_c",
     "column": "id",
     "rule": "PK"
@@ -62287,19 +62519,15 @@
    },
    {
     "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
-    "name": "AICallAnalysis — acoes de triagem (etapa 164)"
+    "name": "AICallAnalysis - triagem persistida (etapa 164)"
    },
    {
     "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
-    "name": "marcar como resolvido persiste o estado e desabilita o botao"
+    "name": "grava a triagem em ai_call_triage ao marcar como resolvido"
    },
    {
     "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
-    "name": "requer follow-up sem telefone nao cria retorno"
-   },
-   {
-    "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
-    "name": "requer follow-up cria o retorno agendado com os dados preenchidos"
+    "name": "reanalisar a mesma transcricao devolve a triagem ja gravada"
    },
    {
     "file": "src/components/auth/__tests__/PermissionGate.test.tsx",
@@ -84355,6 +84583,36 @@
     "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs') AND public.is_admin_or_supervisor()",
     "check": "",
     "src": "supabase/migrations/20261207030000_storage_delete_so_admin.sql"
+   },
+   {
+    "name": "Analista grava a propria triagem",
+    "table": "ai_call_triage",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = auth.uid()",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "name": "Analista le a propria triagem e gestao le todas",
+    "table": "ai_call_triage",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = auth.uid() OR is_admin_or_supervisor()",
+    "check": "",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "name": "Analista atualiza a propria triagem",
+    "table": "ai_call_triage",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = auth.uid()",
+    "check": "created_by = auth.uid()",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
    }
   ],
   "db_triggers": [
@@ -90291,6 +90549,19 @@
      "public: public.is_admin_or_supervisor()"
     ]
    },
+   "ai_call_triage": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: created_by = auth.uid() OR is_admin_or_supervisor()"
+    ],
+    "INSERT": [
+     "authenticated: created_by = auth.uid()"
+    ],
+    "UPDATE": [
+     "authenticated: created_by = auth.uid()"
+    ],
+    "DELETE": []
+   },
    "audit_logs": {
     "rls": "enabled",
     "SELECT": [
@@ -95389,6 +95660,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ai_call_triage",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "ai_call_triage",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "hold_events_orfaos",
     "objkind": "function",
     "roles": "public, anon",
@@ -96241,6 +96528,11 @@
    "retencao_execucoes": [],
    "rh_colaboradores_espelho": [],
    "rh_colaboradores_espelho_estado": [],
+   "ai_call_triage": [
+    "created_at",
+    "created_by",
+    "updated_at"
+   ],
    "_r": [],
    "_c": [],
    "_s": [],
@@ -97284,7 +97576,7 @@
    "`rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "176/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "176/186 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -99228,7 +99520,7 @@
   },
   "src/components/ai/AICallAnalysis.tsx": {
    "path": "src/components/ai/AICallAnalysis.tsx",
-   "lines": 497,
+   "lines": 534,
    "exports": [
     "function AICallAnalysis"
    ],
@@ -99237,9 +99529,12 @@
     "VITE_SUPABASE_URL"
    ],
    "errors": [
+    "Analise a transcricao antes de marcar como resolvida",
     "Data do retorno inválida",
     "Erro na análise",
+    "Nao foi possivel gravar a triagem",
     "Preencha nome, telefone e data do retorno",
+    "Retorno agendado, mas a triagem nao foi gravada",
     "Transcrição vazia"
    ],
    "html_constraints": [
@@ -99275,13 +99570,12 @@
   },
   "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx": {
    "path": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
-   "lines": 70,
+   "lines": 97,
    "is_test": true,
    "tests": [
-    "AICallAnalysis — acoes de triagem (etapa 164)",
-    "marcar como resolvido persiste o estado e desabilita o botao",
-    "requer follow-up sem telefone nao cria retorno",
-    "requer follow-up cria o retorno agendado com os dados preenchidos"
+    "AICallAnalysis - triagem persistida (etapa 164)",
+    "grava a triagem em ai_call_triage ao marcar como resolvido",
+    "reanalisar a mesma transcricao devolve a triagem ja gravada"
    ]
   },
   "src/components/ai/live-call/InsightPanels.tsx": {
@@ -106771,6 +107065,48 @@
    ],
    "hooks": [
     "useCallTransfer"
+   ]
+  },
+  "src/hooks/useCallTriage.ts": {
+   "path": "src/hooks/useCallTriage.ts",
+   "lines": 91,
+   "exports": [
+    "type TriagemIA",
+    "interface TriagemRegistro",
+    "function hashTranscricao",
+    "function useCallTriage"
+   ],
+   "tables": [
+    {
+     "table": "ai_call_triage",
+     "op": "select"
+    },
+    {
+     "table": "ai_call_triage",
+     "op": "select,update"
+    },
+    {
+     "table": "ai_call_triage",
+     "op": "insert,select"
+    }
+   ],
+   "table_cols": {
+    "ai_call_triage": [
+     "follow_up_callback_id",
+     "id",
+     "transcript_hash",
+     "triage",
+     "updated_at"
+    ]
+   },
+   "enums": [
+    {
+     "name": "TriagemIA",
+     "values": "resolved | follow_up"
+    }
+   ],
+   "hooks": [
+    "useCallTriage"
    ]
   },
   "src/hooks/useChatbot.ts": {
@@ -117101,7 +117437,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8462,
+   "lines": 8509,
    "exports": [
     "type Json",
     "type Database",
@@ -135229,6 +135565,10 @@
    "lines": 63,
    "uses_service_role": true
   },
+  "supabase/migrations/20261208080000_ai_call_triage.sql": {
+   "path": "supabase/migrations/20261208080000_ai_call_triage.sql",
+   "lines": 61
+  },
   "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql": {
    "path": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
    "lines": 86,
@@ -135979,10 +136319,25 @@
   }
  },
  "git": {
-  "sha": "3f2b8e9e638d912e95e11bb5bdef9ffd0810cec9",
+  "sha": "6732b80b27948d8aadf36a9b80465844910a3431",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6732b80",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/ai/AICallAnalysis.tsx",
+     "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+     "src/hooks/useCallTriage.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261208080000_ai_call_triage.sql"
+    ]
+   },
    {
     "sha": "3f2b8e9",
     "date": "2026-12-08",
@@ -136394,27 +136749,6 @@
      "src/pages/admin/database-health/SlowQueriesCard.tsx",
      "src/pages/admin/database-health/TopTablesCard.tsx"
     ]
-   },
-   {
-    "sha": "661bdda",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
-     "supabase/functions/analyze-call/index.ts",
-     "supabase/functions/analyze-contact-profile/index.ts",
-     "supabase/functions/analyze-live-utterance/index.ts",
-     "supabase/functions/analyze-sentiment/index.ts",
-     "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/extract-crm-fields/index.ts",
-     "supabase/functions/generate-meeting-summary/index.ts",
-     "supabase/functions/generate-summary/index.ts",
-     "supabase/functions/realtime-analysis/index.ts",
-     "supabase/functions/whatsapp-rewrite/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -136431,8 +136765,8 @@
     6
    ],
    [
-    "supabase/functions/analyze-live-utterance/index.ts",
-    3
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "supabase/tests/storage_objects_policies_rls_test.sql",
@@ -136447,11 +136781,11 @@
     2
    ],
    [
-    "supabase/functions/export-data-lake/index.ts",
+    "supabase/functions/analyze-live-utterance/index.ts",
     2
    ],
    [
-    "supabase/functions/extract-crm-fields/index.ts",
+    "supabase/functions/export-data-lake/index.ts",
     2
    ],
    [
@@ -136471,8 +136805,20 @@
     2
    ],
    [
-    "supabase/functions/generate-meeting-summary/index.ts",
-    2
+    "src/components/ai/AICallAnalysis.tsx",
+    1
+   ],
+   [
+    "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCallTriage.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261208080000_ai_call_triage.sql",
+    1
    ],
    [
     "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
@@ -136484,18 +136830,6 @@
    ],
    [
     "supabase/migrations/manifest.json",
-    1
-   ],
-   [
-    "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
-    1
-   ],
-   [
-    "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
-    1
-   ],
-   [
-    "scripts/ci/apply-migrations.sh",
     1
    ]
   ]

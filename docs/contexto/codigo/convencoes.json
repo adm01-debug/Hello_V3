@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (189)",
+   "src/hooks (190)",
    "src/components (12)",
    "src/contexts (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)",
    "infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)",
    "feat(banco): resgatar funcoes que existiam apenas em producao (#731)",
    "fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)",
-   "fix: resgata correção do lock otimista que ficou fora da main (etapa 225) (#654)",
-   "infra(banco): revoga EXECUTE de anon nas ultimas 10 SECURITY DEFINER (#706)"
+   "fix: resgata correção do lock otimista que ficou fora da main (etapa 225) (#654)"
   ]
  },
  "pr_template": null,

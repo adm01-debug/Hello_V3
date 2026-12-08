@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f2b8e9e63` · branch `main` · 2026-12-08 21:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6732b80b27` · branch `main` · 2026-12-08 21:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -32,6 +32,7 @@
 | `agent_trunk_assignments` | enabled | authenticated: public.is_admin_user(auth.uid())<br>authenticated: agent_id = public.get_user_agent_id() | authenticated: public.is_admin_user(auth.uid()) | authenticated: public.is_admin_user(auth.uid()) | authenticated: public.is_admin_user(auth.uid()) |
 | `agent_weekly_stats` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR agent_id = get_user_agent_id() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
 | `agents` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR id = get_user_agent_id()<br>public: auth.uid() IS NOT NULL | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
+| `ai_call_triage` | enabled | authenticated: created_by = auth.uid() OR is_admin_or_supervisor() | authenticated: created_by = auth.uid() | authenticated: created_by = auth.uid() | — |
 | `audit_logs` | enabled | public: get_user_role() = 'admin' | public: false<br>authenticated: false | — | authenticated: false |
 | `badges` | enabled | public: true<br>public: auth.uid() IS NOT NULL<br>public: public.get_user_role() = 'admin' | public: true<br>public: public.get_user_role() = 'admin' | public: public.get_user_role() = 'admin' | public: public.get_user_role() = 'admin' |
 | `barge_in_sessions` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() OR supervisor_name = get_user_agent_name() OR agent_name = get_user_agent_name() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() |
@@ -529,6 +530,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | insert | `client_errors` |
 | grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs`, `retencao_execucoes`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado` |
 | grant | authenticated | select, insert | `webhook_flush_metrics` |
+| grant | authenticated | select, insert, update | `ai_call_triage` |
 | grant | authenticated | select, insert, update, delete | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `user_preferences` |
 | grant | authenticated | select, update | `client_errors` |
 | grant | authenticated | update, delete | `rate_limit_logs` |
@@ -546,7 +548,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health`, `webhook_inbox_receive`, `purge_webhook_inbox`, `call_patterns_by_contact`, `dp_ler_colaboradores`, `rh_espelho_registrar_sync` |
 | revoke | PUBLIC, anon, authenticated | execute | `update_saved_filters_updated_at` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `cron_health_rows` |
-| revoke | anon | all | `financial_impact_daily`, `cadence_step_runs`, `agent_quality_ranking`, `security_alert_sources`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources` |
+| revoke | anon | all | `financial_impact_daily`, `cadence_step_runs`, `agent_quality_ranking`, `security_alert_sources`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources`, `ai_call_triage` |
 | revoke | anon | execute | `cleanup_old_logs` |
 | revoke | anon | update, delete | `rate_limit_logs` |
 | revoke | anon, PUBLIC | execute | `get_agent_financial_leaderboard`, `get_agent_financial_leaderboard` |
@@ -783,6 +785,7 @@ Middleware matcher (Next.js): nenhum
 | `deal_pipeline_snapshots` | `created_at`, `updated_at` |
 | `cadence_step_runs` | `created_at` |
 | `webhook_inbox` | `created_at`, `updated_at` |
+| `ai_call_triage` | `created_at`, `created_by`, `updated_at` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 

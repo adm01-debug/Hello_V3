@@ -761,6 +761,7 @@
    "arquivo": "src/pages/AIAssistant.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useCallTriage",
     "useCallback",
     "useEffect",
     "useLiveInsights",
@@ -770,11 +771,13 @@
     "useState"
    ],
    "hooks_locais": [
+    "useCallTriage",
     "useLiveInsights",
     "usePageTitle",
     "useScheduledCallbacks"
    ],
    "tabelas": [
+    "ai_call_triage",
     "live_sentiment_snapshots",
     "scheduled_callbacks"
    ],
@@ -788,7 +791,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,

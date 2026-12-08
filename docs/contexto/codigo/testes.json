@@ -108,11 +108,11 @@
   {
    "arquivo": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 97,
    "testa": [
     "src/components/ai/AICallAnalysis.tsx"
    ],
-   "casos": 3
+   "casos": 2
   },
   {
    "arquivo": "src/components/auth/__tests__/PermissionGate.test.tsx",
@@ -5152,6 +5152,7 @@
    "src/contexts/CallContext.tsx",
    "src/contexts/ThemeContext.tsx",
    "src/hooks/auth/index.ts",
+   "src/hooks/useCallTriage.ts",
    "src/hooks/useColaboradores.ts",
    "src/lib/elevenlabs-stub.ts"
   ],

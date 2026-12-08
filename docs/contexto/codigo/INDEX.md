@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3f2b8e9e638d912e95e11bb5bdef9ffd0810cec9` (2026-12-08T18:27:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6732b80b27948d8aadf36a9b80465844910a3431` (2026-12-08T18:52:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1455), SQL (421), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1456), SQL (422), Markdown (139), JavaScript (37), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,19 +34,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2099 |
-| arquivos_codigo | 1496 |
-| linhas_codigo | 201360 |
+| arquivos_total | 2101 |
+| arquivos_codigo | 1497 |
+| linhas_codigo | 201562 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
 | itens_menu | 99 |
 | modulos | 87 |
 | componentes | 467 |
-| hooks | 210 |
+| hooks | 211 |
 | edge_functions | 101 |
-| tabelas | 176 |
-| migrations | 345 |
+| tabelas | 177 |
+| migrations | 346 |
 | cron_jobs | 23 |
 | testes | 571 |
 | workflows | 7 |
@@ -56,7 +56,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (108), src/routes (1)
 - componentes: src/components (329), src/pages (130), src/contexts (6)
-- hooks: src/hooks (189), src/components (12), src/contexts (6)
+- hooks: src/hooks (190), src/components (12), src/contexts (6)
 - servicos_logica: src/lib (88), src/integrations (3), scripts/regras_negocio (2)
 - testes: co-localizado (__tests__) (471), tests/ (16), co-localizado (*.test) (5)
 - edge_functions: supabase/functions
@@ -70,7 +70,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | components/admin | 0 | 0 | 25 | 20 | 2 | 13 |
-| components/ai | 0 | 0 | 7 | 2 | 2 | 2 |
+| components/ai | 0 | 0 | 7 | 3 | 2 | 3 |
 | components/auth | 0 | 0 | 8 | 13 | 2 | 6 |
 | components/calls | 0 | 0 | 24 | 46 | 18 | 31 |
 | components/compliance | 0 | 0 | 19 | 3 | 0 | 8 |
@@ -80,7 +80,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/dialer | 0 | 0 | 16 | 26 | 6 | 22 |
 | components/executive | 0 | 0 | 18 | 29 | 6 | 22 |
 | components/gamification | 0 | 0 | 7 | 3 | 0 | 7 |
-| components/layout | 0 | 0 | 9 | 249 | 73 | 159 |
+| components/layout | 0 | 0 | 9 | 250 | 73 | 160 |
 | components/navigation | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/network | 0 | 0 | 17 | 17 | 12 | 3 |
 | components/observability | 0 | 0 | 6 | 0 | 0 | 0 |
@@ -93,16 +93,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 56 | 7 | 0 | 0 |
 | components/voice | 0 | 0 | 7 | 4 | 2 | 1 |
 | contexts | 0 | 0 | 6 | 22 | 6 | 18 |
-| hooks | 0 | 0 | 183 | 233 | 59 | 138 |
+| hooks | 0 | 0 | 184 | 234 | 59 | 139 |
 | hooks/auth | 0 | 0 | 5 | 5 | 0 | 2 |
-| lib | 0 | 0 | 61 | 130 | 34 | 83 |
+| lib | 0 | 0 | 61 | 131 | 34 | 84 |
 | lib/validation | 0 | 0 | 5 | 7 | 1 | 0 |
-| pages | 89 | 95 | 95 | 213 | 72 | 147 |
+| pages | 89 | 95 | 95 | 214 | 72 | 148 |
 | pages/admin | 10 | 10 | 18 | 44 | 5 | 22 |
 | pages/call-analytics | 0 | 0 | 7 | 1 | 0 | 2 |
 | pages/marketing | 0 | 3 | 4 | 0 | 0 | 0 |
 | pages/roles | 0 | 0 | 6 | 1 | 0 | 3 |
-| routes | 0 | 1 | 3 | 236 | 75 | 157 |
+| routes | 0 | 1 | 3 | 237 | 75 | 158 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/PhoneDialer.tsx
@@ -389,16 +389,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11720 nós · 30455 arestas · 1071 comunidades · grafo do commit `3f2b8e9e`
-- comunidades maiores: lucide-react (279), vitest (214), buildCorsHeaders (162), usePageTitle (149), safe-date.ts (144), sonner (132), react (127), client.ts (114), select.tsx (113), cn (111), @tanstack/react-query (109), snapshot.py (102)
+- 11731 nós · 30477 arestas · 1091 comunidades · grafo do commit `6732b80b`
+- comunidades maiores: client.ts (267), cn (242), vitest (229), card.tsx (217), buildCorsHeaders (163), lucide-react (152), react (148), badge.tsx (136), protectedRoutes.tsx (127), usePageTitle (110), safeFormatDistanceToNow (105), A-283 — Extração de campos CRM sem gatilho manual (99)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (182)
+- docs/qa/05-PROGRESSO.md (183)
 - docs/edge-functions/README.md (29)
-- docs/audits/auditoria-pendencias-2026-12-05.md (18)
-- src/integrations/supabase/types.ts (17)
+- docs/audits/auditoria-pendencias-2026-12-05.md (19)
+- src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (15)
 - package.json (14)
 - .github/workflows/ci.yml (13)
@@ -452,6 +452,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `6732b80` feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)
 - 2026-12-08 `3f2b8e9` infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)
 - 2026-12-08 `39cade6` feat(banco): resgatar funcoes que existiam apenas em producao (#731)
 - 2026-12-08 `1d29eca` fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)
@@ -466,7 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `9626d0d` fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)
 - 2026-12-08 `432b5a3` fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)
 - 2026-12-08 `b3bd539` docs(auditoria): 110 PRs fechadas sem merge lidas uma a uma, nenhuma perda de trabalho (#724)
-- 2026-12-08 `83207ad` chore: appType do Vite na raiz (etapa 299) (#716)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

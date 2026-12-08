@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3f2b8e9e638d912e95e11bb5bdef9ffd0810cec9",
+  "commit": "6732b80b27948d8aadf36a9b80465844910a3431",
   "branch": "main",
-  "data_commit": "2026-12-08T18:27:44-03:00",
+  "data_commit": "2026-12-08T18:52:19-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6732b80",
+    "data": "2026-12-08",
+    "assunto": "feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)"
+   },
    {
     "sha": "3f2b8e9",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "b59ae81",
     "data": "2026-12-08",
     "assunto": "feat(voip): transferencia de chamada passa a enviar REFER ao PBX (#712)"
-   },
-   {
-    "sha": "a3075fe",
-    "data": "2026-12-08",
-    "assunto": "fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)"
    }
   ],
-  "arquivos_mudados_7d": 660,
+  "arquivos_mudados_7d": 664,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 182
+    "mudancas": 183
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 182
+    "mudancas": 183
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -294,7 +294,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
+    "arquivo": "AGENTS.md",
     "mudancas": 5
    }
   ],
@@ -314,19 +314,19 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2099,
-  "arquivos_codigo": 1496,
-  "linhas_codigo": 201360,
+  "arquivos_total": 2101,
+  "arquivos_codigo": 1497,
+  "linhas_codigo": 201562,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 99,
   "modulos": 87,
   "componentes": 467,
-  "hooks": 210,
+  "hooks": 211,
   "edge_functions": 101,
-  "tabelas": 176,
-  "migrations": 345,
+  "tabelas": 177,
+  "migrations": 346,
   "cron_jobs": 23,
   "testes": 571,
   "workflows": 7,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 411,
-   "linhas": 49154
+   "linhas": 49218
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,12 +411,12 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 400,
-   "linhas": 52670
+   "arquivos": 401,
+   "linhas": 52761
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8596
+   "linhas": 8643
   },
   "src/lib": {
    "arquivos": 183,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8462
+   "linhas": 8509
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -485,12 +485,12 @@
    "linhas": 632
   },
   {
-   "arquivo": "src/hooks/usePredictiveDialer.ts",
-   "linhas": 503
+   "arquivo": "src/components/ai/AICallAnalysis.tsx",
+   "linhas": 534
   },
   {
-   "arquivo": "src/components/ai/AICallAnalysis.tsx",
-   "linhas": 497
+   "arquivo": "src/hooks/usePredictiveDialer.ts",
+   "linhas": 503
   },
   {
    "arquivo": "src/pages/Settings.tsx",
@@ -567,7 +567,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 7
+  "arquivos_acima_500_linhas": 8
  },
  "todos": [
   {

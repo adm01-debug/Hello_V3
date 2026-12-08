@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f2b8e9e63` · branch `main` · 2026-12-08 21:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6732b80b27` · branch `main` · 2026-12-08 21:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -23,6 +23,7 @@
 | `agent_trunk_assignments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `agent_weekly_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `agents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `ai_call_triage` | Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista. | 10 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `barge_in_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -215,6 +216,7 @@
 | `DateRangePreset` (TS) | all \| today \| week \| month \| custom |  | `src/hooks/useCallHistory.ts` |
 | `SentimentFilter` (TS) | all \| positive \| neutral \| negative |  | `src/hooks/useCallHistory.ts` |
 | `DurationFilter` (TS) | all \| short \| medium \| long |  | `src/hooks/useCallHistory.ts` |
+| `TriagemIA` (TS) | resolved \| follow_up |  | `src/hooks/useCallTriage.ts` |
 | `CLIENT_ERRORS_QUERY_KEY` (TS) | 'client-errors' |  | `src/hooks/useClientErrors.ts` |
 | `ConsentChannel` (TS) | voice \| sms \| whatsapp \| email |  | `src/hooks/useConsent.ts` |
 | `ConsentType` (TS) | marketing \| transactional \| recording \| data_processing |  | `src/hooks/useConsent.ts` |
@@ -305,9 +307,7 @@
 | `GeoVerdict` (TS) | allowed \| blocked \| not_configured \| unknown_country \| invalid_mode |  | `supabase/functions/validate-geo/decide.ts` |
 | `AnomalyKind` (TS) | spike \| drift \| outage |  | `supabase/functions/voip-anomaly-remediation/index.ts` |
 | `AnomalyMetric` (TS) | mos \| jitter \| volume |  | `supabase/functions/voip-anomaly-remediation/index.ts` |
-| `RecommendationCategory` (TS) | capacity \| quality \| infra \| process |  | `supabase/functions/voip-recommendations/index.ts` |
-| `RecommendationSeverity` (TS) | info \| warning \| critical |  | `supabase/functions/voip-recommendations/index.ts` |
-| … +1 linhas — lista completa em `context.json` | | | |
+| … +3 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -487,7 +487,7 @@
 - `rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 176/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 176/186 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

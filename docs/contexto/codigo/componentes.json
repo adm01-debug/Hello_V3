@@ -474,9 +474,10 @@
     "AICallAnalysis"
    ],
    "export_default": null,
-   "linhas": 497,
+   "linhas": 534,
    "dominio": "components/ai",
    "hooks_locais": [
+    "useCallTriage",
     "useScheduledCallbacks"
    ],
    "tabelas": [],

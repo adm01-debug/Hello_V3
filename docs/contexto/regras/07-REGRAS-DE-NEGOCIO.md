@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f2b8e9e63` · branch `main` · 2026-12-08 21:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6732b80b27` · branch `main` · 2026-12-08 21:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracker_matches` | Supervisors insert matches | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
 | `accounts` | Admin/supervisor full access on accounts | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `accounts` | CSM can view their accounts | SELECT | authenticated | permissive | `csm_agent_name = get_user_agent_name()` |  |
-| … +249 linhas — lista completa em `context.json` | | | | | | |
+| … +252 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| … +1102 linhas — lista completa em `context.json` | | |
+| … +1112 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1111,6 +1111,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | DateRangePreset | all \| today \| week \| month \| custom | `src/hooks/useCallHistory.ts` |
 | SentimentFilter | all \| positive \| neutral \| negative | `src/hooks/useCallHistory.ts` |
 | DurationFilter | all \| short \| medium \| long | `src/hooks/useCallHistory.ts` |
+| TriagemIA | resolved \| follow_up | `src/hooks/useCallTriage.ts` |
 | CLIENT_ERRORS_QUERY_KEY | 'client-errors' | `src/hooks/useClientErrors.ts` |
 | ConsentChannel | voice \| sms \| whatsapp \| email | `src/hooks/useConsent.ts` |
 | ConsentType | marketing \| transactional \| recording \| data_processing | `src/hooks/useConsent.ts` |
@@ -2492,9 +2493,12 @@ _nenhum item encontrado_
 | Falha ao vincular | `src/components/admin/extensions/SeletorColaborador.tsx` |
 | ; import { Badge } from  | `src/components/admin/webhook-health/WebhookSecretsCard.tsx` |
 | O navegador bloqueou a cópia | `src/components/admin/webhook-health/WebhookSecretsCard.tsx` |
+| Analise a transcricao antes de marcar como resolvida | `src/components/ai/AICallAnalysis.tsx` |
 | Data do retorno inválida | `src/components/ai/AICallAnalysis.tsx` |
 | Erro na análise | `src/components/ai/AICallAnalysis.tsx` |
+| Nao foi possivel gravar a triagem | `src/components/ai/AICallAnalysis.tsx` |
 | Preencha nome, telefone e data do retorno | `src/components/ai/AICallAnalysis.tsx` |
+| Retorno agendado, mas a triagem nao foi gravada | `src/components/ai/AICallAnalysis.tsx` |
 | Transcrição vazia | `src/components/ai/AICallAnalysis.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogFooter,   DialogHeader,   DialogTitle,   DialogTrigger, } from  | `src/components/auth/PasskeyManager.tsx` |
 | Senha comprometida detectada | `src/components/auth/PasswordStrength.tsx` |
@@ -2741,10 +2745,7 @@ _nenhum item encontrado_
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
-| Não foi possível reservar o contato na fila. Campanha pausada. | `src/hooks/usePredictiveDialer.ts` |
-| Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
-| Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
-| … +274 linhas — lista completa em `context.json` | |
+| … +277 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2797,7 +2798,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4013 testes em 488 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4012 testes em 488 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
