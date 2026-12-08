@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1451)",
-   "SQL (412)",
+   "TypeScript (1455)",
+   "SQL (421)",
    "Markdown (139)",
    "JavaScript (37)",
    "JSON (15)",
@@ -273,11 +273,11 @@
    "scripts_usados": [],
    "npm_scripts": [],
    "secrets": [
-    "SUPABASE_ACCESS_TOKEN",
-    "VITE_SUPABASE_PROJECT_ID"
+    "SUPABASE_ACCESS_TOKEN"
    ],
    "actions": [
-    "actions/checkout"
+    "actions/checkout",
+    "supabase/setup-cli"
    ]
   },
   {
@@ -575,7 +575,6 @@
    "SUPABASE_DB_URL",
    "SUPABASE_SECRET_KEY",
    "SUPABASE_URL",
-   "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL"
   ]
@@ -805,6 +804,7 @@
    "ldap-sync",
    "login-attempt",
    "request-password-reset",
+   "sync-colaboradores-dp",
    "sync-crm-queue",
    "webauthn-authenticate",
    "webauthn-challenge",
@@ -1032,6 +1032,7 @@
    "/callbacks",
    "/calls",
    "/coaching",
+   "/colaboradores",
    "/compliance",
    "/concurrency-conflicts",
    "/contacts",

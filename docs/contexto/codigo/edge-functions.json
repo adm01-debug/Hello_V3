@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 100,
+ "total": 101,
  "verify_jwt_false": [
   "approve-password-reset",
   "auto-scorecard",
@@ -19,6 +19,7 @@
   "ldap-sync",
   "login-attempt",
   "request-password-reset",
+  "sync-colaboradores-dp",
   "sync-crm-queue",
   "webauthn-authenticate",
   "webauthn-challenge",
@@ -2447,6 +2448,41 @@
    "chamada_pelo_front": [
     "src/hooks/useShiftSwapSuggestions.ts"
    ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "sync-colaboradores-dp",
+   "entrada": "supabase/functions/sync-colaboradores-dp/index.ts",
+   "arquivos": 1,
+   "linhas": 120,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "rh_colaboradores_espelho"
+   ],
+   "rpcs": [
+    "dp_ler_colaboradores",
+    "rh_espelho_registrar_sync"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cors.ts",
+    "cron-db-token.ts",
+    "errors.ts"
+   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

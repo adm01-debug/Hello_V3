@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 338,
+ "migrations": 345,
  "seeds": [],
  "avisos": [
-  "40 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "43 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -84,9 +84,11 @@
   "descartar_indice",
   "dialer_queue_espelha_campanha",
   "dnc_track_removal",
+  "dp_ler_colaboradores",
   "edge_function_url",
   "enforce_optimistic_lock",
   "ensure_single_default_filter",
+  "exec_sql",
   "expire_parked_calls",
   "geo_restrictions_protege_ultimo",
   "geo_settings_exige_lista",
@@ -118,6 +120,8 @@
   "has_permission",
   "has_role",
   "helpers",
+  "hold_events_marcar_orfaos",
+  "hold_events_orfaos",
   "increment_weekly_stats",
   "is_active_agent",
   "is_admin",
@@ -156,6 +160,7 @@
   "reset_public_index_stats",
   "retencao_apagar_lote",
   "retencao_limpar_cron_detalhes",
+  "rh_espelho_registrar_sync",
   "rollback_migration",
   "security_alert_sources",
   "snapshot_deals_daily",
@@ -1029,6 +1034,16 @@
    "nome": "retencao-logs-diaria",
    "agenda": "5 4 * * *",
    "migration": "20261204240000_retencao_logs_em_lotes.sql"
+  },
+  {
+   "nome": "sync-colaboradores-dp-hourly",
+   "agenda": "20 * * * *",
+   "migration": "20261206210000_espelho_colaboradores_dp.sql"
+  },
+  {
+   "nome": "sync-colaboradores-dp-limpar-respostas",
+   "agenda": "25 * * * *",
+   "migration": "20261206210000_espelho_colaboradores_dp.sql"
   },
   {
    "nome": "voip-trunks-healthcheck",
@@ -2451,6 +2466,13 @@
      "default": null,
      "ref": null
     },
+    "colaborador_origem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -2553,7 +2575,7 @@
    "indices": [],
    "fks": [],
    "criada_em": "20250102000000_hello_production.sql",
-   "usada_no_front": 13,
+   "usada_no_front": 14,
    "usada_em_edges": [
     "chat-widget-session",
     "email-inbound",
@@ -14450,12 +14472,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "olc_writer_insert",
-     "comando": "insert",
-     "para": "optimistic_lock_writer",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -16276,6 +16292,208 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "rh_colaboradores_espelho": {
+   "colunas": {
+    "cargo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cargo_cbo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cargo_nivel": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "data_admissao": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "data_desligamento": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "departamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "matricula": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome_social": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "sincronizacao_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sincronizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Equipe ve o espelho de colaboradores",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_rh_colaboradores_espelho_email",
+     "colunas": "lower(email",
+     "unico": false
+    },
+    {
+     "nome": "idx_rh_colaboradores_espelho_status",
+     "colunas": "status",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261206210000_espelho_colaboradores_dp.sql",
+   "usada_no_front": 2,
+   "usada_em_edges": [
+    "sync-colaboradores-dp"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "rh_colaboradores_espelho_estado": {
+   "colunas": {
+    "id": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": true,
+     "default": "true",
+     "ref": null
+    },
+    "origem_max_atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_total": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sincronizado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "verificado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Equipe ve o estado do espelho de colaboradores",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261206210000_espelho_colaboradores_dp.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "ring_group_members": {
    "colunas": {
@@ -19898,6 +20116,13 @@
      "default": null,
      "ref": null
     },
+    "colaborador_origem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -22208,6 +22433,11 @@
    "usada_em": 1
   },
   {
+   "nome": "dp_ler_colaboradores",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "expire_parked_calls",
    "definida": true,
    "usada_em": 1
@@ -22305,7 +22535,7 @@
   {
    "nome": "log_audit_event",
    "definida": true,
-   "usada_em": 5
+   "usada_em": 6
   },
   {
    "nome": "log_index_drop_copy",
@@ -22324,6 +22554,11 @@
   },
   {
    "nome": "reorder_dialer_favorites",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "rh_espelho_registrar_sync",
    "definida": true,
    "usada_em": 1
   },

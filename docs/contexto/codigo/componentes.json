@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 465,
+ "total": 467,
  "orfaos": 13,
  "nomes_duplicados": {
   "KpiCards": [
@@ -137,7 +137,7 @@
     "ExtensionDetailsDrawer"
    ],
    "export_default": null,
-   "linhas": 184,
+   "linhas": 197,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -200,6 +200,23 @@
    "linhas": 61,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/extensions/SeletorColaborador.tsx",
+   "exports": [
+    "SeletorColaborador"
+   ],
+   "export_default": "SeletorColaborador",
+   "linhas": 51,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useColaboradores",
+    "useVincularColaborador"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -2717,7 +2734,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 397,
+   "linhas": 398,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuthContext",
@@ -2735,7 +2752,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 210,
    "dominio": "components/layout",
    "hooks_locais": [
     "useTheme"
@@ -2784,7 +2801,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -4273,7 +4290,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 207,
+   "usado_por": 208,
    "orfao": false
   },
   {
@@ -4358,7 +4375,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 241,
+   "usado_por": 242,
    "orfao": false
   },
   {
@@ -4626,7 +4643,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "orfao": false
   },
   {
@@ -4843,7 +4860,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 79,
+   "usado_por": 81,
    "orfao": false
   },
   {
@@ -6101,6 +6118,24 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/Colaboradores.tsx",
+   "exports": [
+    "Colaboradores"
+   ],
+   "export_default": "Colaboradores",
+   "linhas": 190,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useColaboradores",
+    "useEstadoEspelhoColaboradores",
+    "usePageTitle"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "85baca65430805b94b48ce9d84efec5fad80b667",
+  "sha": "3f2b8e9e638d912e95e11bb5bdef9ffd0810cec9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-08 21:34 UTC",
-  "files_total": 2133,
-  "code_files": 1905,
-  "code_lines": 234880
+  "generated_at": "2026-12-08 21:44 UTC",
+  "files_total": 2146,
+  "code_files": 1918,
+  "code_lines": 236675
  },
  "version": "1.3.2",
- "facts_hash": "bd52127da0a120c0",
+ "facts_hash": "6212a8de1aadfa46",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,9 +184,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 749,
-   ".ts": 702,
-   ".sql": 412,
+   ".tsx": 751,
+   ".ts": 704,
+   ".sql": 421,
    ".mjs": 35,
    ".py": 5,
    ".js": 2
@@ -215,7 +215,8 @@
     "webauthn-authenticate",
     "webauthn-challenge",
     "webhook-handler",
-    "whatsapp-inbound"
+    "whatsapp-inbound",
+    "sync-colaboradores-dp"
    ],
    "auth": {}
   },
@@ -810,6 +811,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261129200000_agents_max_concurrent_calls.sql"
+     },
+     {
+      "name": "colaborador_origem_id",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
      },
      {
       "name": "avatar_url",
@@ -2579,6 +2587,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260726184736_593727ca-c093-422e-875a-51a8a1755773.sql"
+     },
+     {
+      "name": "colaborador_origem_id",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
      },
      {
       "name": "dialer_filter_updated_at",
@@ -14687,6 +14702,169 @@
     "comment": "Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario.",
     "origin": "migration"
    },
+   "rh_colaboradores_espelho": {
+    "columns": [
+     {
+      "name": "origem_id",
+      "type": "UUID PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "nome",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "nome_social",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "cargo",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "departamento",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "matricula",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "email",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "status",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "data_admissao",
+      "type": "DATE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "data_desligamento",
+      "type": "DATE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "cargo_nivel",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "cargo_cbo",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "origem_atualizado_em",
+      "type": "TIMESTAMPTZ",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "sincronizado_em",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "sincronizacao_erro",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "comment": "Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3.",
+    "origin": "migration"
+   },
+   "rh_colaboradores_espelho_estado": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "boolean PRIMARY KEY DEFAULT true CHECK (id)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "origem_max_atualizado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "origem_total",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "sincronizado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "verificado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "ultimo_erro",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "comment": "Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp.",
+    "origin": "migration"
+   },
    "_r": {
     "columns": [
      {
@@ -20360,16 +20538,6 @@
     "src": "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql"
    },
    {
-    "name": "storage_delete_authenticated",
-    "table": "storage.objects",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs')",
-    "check": "",
-    "src": "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql"
-   },
-   {
     "name": "avatars_select_own",
     "table": "storage.objects",
     "cmd": "SELECT",
@@ -20618,6 +20786,36 @@
     "using": "",
     "check": "public.is_admin_or_supervisor() or public.is_active_agent(agent_name)",
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql"
+   },
+   {
+    "name": "Equipe ve o espelho de colaboradores",
+    "table": "rh_colaboradores_espelho",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "name": "Equipe ve o estado do espelho de colaboradores",
+    "table": "rh_colaboradores_espelho_estado",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "name": "storage_delete_authenticated",
+    "table": "storage.objects",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs') AND public.is_admin_or_supervisor()",
+    "check": "",
+    "src": "supabase/migrations/20261207030000_storage_delete_so_admin.sql"
    }
   ],
   "triggers": [
@@ -22266,11 +22464,12 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql",
+    "src": "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_table text := TG_TABLE_NAME; v_record text := COALESCE(NEW.id::text, OLD.id::text); v_user uuid := auth.uid(); v_dsn text; BEGIN IF NEW.version IS NOT NULL AND NEW.version <> OLD.version THEN BEGIN SELECT decrypted_secret::text INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'optimistic_lock_dblink_dsn'; IF v_dsn IS NOT NULL THEN PERFORM dblink_exec( v_dsn, format( 'INSERT INTO public.optimistic_lock_conflicts ' '(table_name, record_id, user_id, client_version, current_version) ' 'VALUES (%L, %L, %L, %s, %s)', v_table, v_record, v_user, NEW.version, OLD.version ) ); END IF; EXCEPTION WHEN OTHERS THEN NULL; END; BEGIN INSERT INTO public.optimistic_lock_conflicts ( table_name, r …",
+    "body": "DECLARE v_table text := TG_TABLE_NAME; v_record text := COALESCE(NEW.id::text, OLD.id::text); v_user uuid := auth.uid(); v_dsn text; BEGIN IF NEW.version IS NULL THEN BEGIN SELECT decrypted_secret::text INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'optimistic_lock_dblink_dsn'; IF v_dsn IS NOT NULL THEN PERFORM dblink_exec( v_dsn, format( 'INSERT INTO public.optimistic_lock_conflicts ' '(table_name, record_id, user_id, client_version, current_version) ' 'VALUES (%L, %L, %L, %s, %s)', v_table, v_record, v_user, NULL, OLD.version ) ); END IF; EXCEPTION WHEN OTHERS THEN NULL; END; BEGIN INSERT INTO public.optimistic_lock_conflicts ( table_name, record_id, user_id, client_version, current …",
     "raises": [
+     "OPTIMISTIC_LOCK_CONFLICT",
      "OPTIMISTIC_LOCK_CONFLICT"
     ],
     "tables": [
@@ -23490,10 +23689,10 @@
     "args": "p_days integer DEFAULT 7",
     "returns": "TABLE (\n  channel text,\n  total bigint,\n  breached bigint,\n  compliance_pct numeric\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem a conformidade de SLA' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT coalesce(c.channel, 'unknown')::text AS channel, count(*)::bigint AS total, count(*) FILTER (WHERE c.sla_breached)::bigint AS breached, round(100.0 * (count(*) - count(*) FILTER (WHERE c.sla_breached)) / greatest(count(*), 1), 0) AS compliance_pct FROM public.conversations c WHERE c.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 7), 1)) AND c.sla_resolution_due_at IS NOT NULL AND c.sla_resolution_due_at < now() GROUP BY 1 ORDER BY 2 DESC, 1; END;",
+    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem a conformidade de SLA' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT coalesce(c.channel, 'unknown')::text AS channel, count(*)::bigint AS total, count(*) FILTER (WHERE c.sla_breached)::bigint AS breached, round(100.0 * (count(*) - count(*) FILTER (WHERE c.sla_breached)) / greatest(count(*), 1), 0) AS compliance_pct FROM public.conversations c WHERE c.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 7), 1)) AND c.status IN ('open', 'pending', 'snoozed', 'closed') AND c.sla_resolution_due_at IS NOT NULL AND c.sla_resolution_due_at < now() GROUP BY 1 ORDER BY …",
     "raises": [
      "apenas administradores e supervisores veem a conformidade de SLA"
     ],
@@ -23731,6 +23930,81 @@
      "index_drop_audit",
      "v_ddl",
      "v_medido"
+    ]
+   },
+   "dp_ler_colaboradores": {
+    "args": "",
+    "returns": "TABLE (\n  origem_id uuid,\n  nome text,\n  nome_social text,\n  cargo text,\n  departamento text,\n  matricula text,\n  email text,\n  status text,\n  data_admissao date,\n  data_desligamento date,\n  cargo_nivel text,\n  cargo_cbo text,\n  origem_atualizado_em timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_dsn text; v_sql text; BEGIN SELECT decrypted_secret INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'dp_hellov3_dsn'; IF v_dsn IS NULL OR position('PENDENTE' in v_dsn) > 0 THEN RAISE EXCEPTION 'dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)'; END IF; v_sql := $rem$ SELECT c.id, COALESCE(NULLIF(btrim(c.nome_social), ''), c.nome_completo), NULLIF(btrim(c.nome_social), ''), c.cargo, c.departamento, c.matricula, COALESCE(NULLIF(btrim(c.email), ''), NULLIF(btrim(c.email_corporativo), '')), c.status, c.data_admissao, c.data_desligamento, k.nivel, k.cbo, c.updated_at FROM public.colaboradores c LEFT JOIN public.cargos k ON k.id = c.cargo_id $rem$; R …",
+    "raises": [
+     "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)"
+    ],
+    "tables": [
+     "cargos",
+     "colaboradores",
+     "dblink",
+     "v_dsn",
+     "vault"
+    ]
+   },
+   "rh_espelho_registrar_sync": {
+    "args": "p_origem_max timestamptz DEFAULT NULL, p_total integer DEFAULT NULL, p_erro text DEFAULT NULL",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "INSERT INTO public.rh_colaboradores_espelho_estado AS e (id, origem_max_atualizado_em, origem_total, sincronizado_em, verificado_em, ultimo_erro) VALUES ( true, p_origem_max, p_total, CASE WHEN p_erro IS NULL THEN now() END, now(), p_erro ) ON CONFLICT (id) DO UPDATE SET origem_max_atualizado_em = COALESCE(EXCLUDED.origem_max_atualizado_em, e.origem_max_atualizado_em), origem_total = COALESCE(EXCLUDED.origem_total, e.origem_total), sincronizado_em = COALESCE(EXCLUDED.sincronizado_em, e.sincronizado_em), verificado_em = EXCLUDED.verificado_em, ultimo_erro = EXCLUDED.ultimo_erro;",
+    "raises": [],
+    "tables": [
+     "SET",
+     "rh_colaboradores_espelho_estado"
+    ]
+   },
+   "hold_events_orfaos": {
+    "args": "",
+    "returns": "table (sem_sessao bigint, sem_fim bigint, sem_sessao_e_fim bigint)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select count(*) filter (where call_session_id is null), count(*) filter (where ended_at is null), count(*) filter (where call_session_id is null and ended_at is null) from public.hold_events;",
+    "raises": [],
+    "tables": [
+     "hold_events"
+    ]
+   },
+   "hold_events_marcar_orfaos": {
+    "args": "p_dry_run boolean default true",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_alvo integer; begin if not (public.is_admin_or_supervisor() or auth.role() = 'service_role') then raise exception 'hold_events_marcar_orfaos: exige admin ou supervisor' using errcode = '42501'; end if; select count(*) into v_alvo from public.hold_events where ended_at is null; if p_dry_run or v_alvo = 0 then return v_alvo; end if; update public.hold_events set ended_at = started_at, duration_seconds = 0, agent_name = coalesce(agent_name, '') || ' [orfao etapa 068]' where ended_at is null; return v_alvo; end;",
+    "raises": [
+     "hold_events_marcar_orfaos: exige admin ou supervisor"
+    ],
+    "tables": [
+     "hold_events",
+     "v_alvo"
+    ]
+   },
+   "exec_sql": {
+    "args": "query text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare result jsonb; begin execute 'select coalesce(jsonb_agg(t), ''[]''::jsonb) from (' || query || ') t' into result; return result; exception when others then execute query; return '[]'::jsonb; end;",
+    "raises": [],
+    "tables": [
+     "result"
     ]
    },
    "_chk248": {
@@ -27075,6 +27349,22 @@
     "src": "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql"
    },
    {
+    "name": "idx_rh_colaboradores_espelho_email",
+    "table": "rh_colaboradores_espelho",
+    "columns": "lower(email",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "name": "idx_rh_colaboradores_espelho_status",
+    "table": "rh_colaboradores_espelho",
+    "columns": "status",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
     "name": "idx_cqm_created",
     "table": "call_quality_metrics",
     "columns": "created_at desc",
@@ -27477,6 +27767,7 @@
    "supabase/migrations/20261129180000_revoke_anon_match_kb_articles.sql",
    "supabase/migrations/20261129200000_agents_max_concurrent_calls.sql",
    "supabase/migrations/20261129220000_queue_health_watchdog.sql",
+   "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql",
    "supabase/migrations/20261129240000_webhook_inbox.sql",
    "supabase/migrations/20261203210000_call_sessions_created_at_idx.sql",
    "supabase/migrations/20261203230000_reorder_dialer_favorites.sql",
@@ -27530,6 +27821,12 @@
    "supabase/migrations/20261205180000_indices_trigram_buscas_etapa243.sql",
    "supabase/migrations/20261205190000_kb_article_history_create_check.sql",
    "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
+   "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+   "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
+   "supabase/migrations/20261206230000_olc_policy_owner_fallback.sql",
+   "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
+   "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+   "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -27558,6 +27855,7 @@
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
    "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+   "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
@@ -27567,6 +27865,7 @@
    "supabase/tests/etapa_243_indices_trigram_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
+   "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
    "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -27766,7 +28065,9 @@
    "cadence_step_runs": "enabled",
    "webhook_inbox": "enabled",
    "retencao_execucoes": "enabled",
-   "contact_interactions": "enabled"
+   "contact_interactions": "enabled",
+   "rh_colaboradores_espelho": "enabled",
+   "rh_colaboradores_espelho_estado": "enabled"
   },
   "grants": [
    {
@@ -29824,6 +30125,150 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rh_colaboradores_espelho",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "rh_colaboradores_espelho",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "rh_colaboradores_espelho",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_ler_colaboradores",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dp_ler_colaboradores",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rh_colaboradores_espelho_estado",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "rh_colaboradores_espelho_estado",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "rh_colaboradores_espelho_estado",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rh_espelho_registrar_sync",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rh_espelho_registrar_sync",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_sla_compliance",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_sla_compliance",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hold_events_orfaos",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hold_events_marcar_orfaos",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "exec_sql",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "hold_events_orfaos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "hold_events_marcar_orfaos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "exec_sql",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
    }
   ],
   "raises": [
@@ -29973,11 +30418,6 @@
     "src": "supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql"
    },
    {
-    "function": "enforce_optimistic_lock",
-    "msg": "OPTIMISTIC_LOCK_CONFLICT",
-    "src": "supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql"
-   },
-   {
     "function": "edge_function_url",
     "msg": "segredo edge_functions_base_url ausente no Vault",
     "src": "supabase/migrations/20261126100000_edge_function_urls_from_vault.sql"
@@ -30023,6 +30463,16 @@
     "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
    },
    {
+    "function": "enforce_optimistic_lock",
+    "msg": "OPTIMISTIC_LOCK_CONFLICT",
+    "src": "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql"
+   },
+   {
+    "function": "enforce_optimistic_lock",
+    "msg": "OPTIMISTIC_LOCK_CONFLICT",
+    "src": "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql"
+   },
+   {
     "function": "webhook_inbox_receive",
     "msg": "webhook_inbox_receive: provider obrigatorio",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
@@ -30065,11 +30515,6 @@
    {
     "function": "get_agent_quality_ranking",
     "msg": "apenas administradores e supervisores veem o ranking de qualidade",
-    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
-   },
-   {
-    "function": "get_sla_compliance",
-    "msg": "apenas administradores e supervisores veem a conformidade de SLA",
     "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
    },
    {
@@ -30141,6 +30586,21 @@
     "function": "descartar_indice",
     "msg": "indice % nao existe",
     "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "function": "dp_ler_colaboradores",
+    "msg": "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "function": "get_sla_compliance",
+    "msg": "apenas administradores e supervisores veem a conformidade de SLA",
+    "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
+   },
+   {
+    "function": "hold_events_marcar_orfaos",
+    "msg": "hold_events_marcar_orfaos: exige admin ou supervisor",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
    }
   ],
   "seed": [
@@ -30225,7 +30685,12 @@
    "column:fraud_signals.signal_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
    "column:time_off_requests.request_type": "Tabela vazia em 2026-12-05; default vacation. Sem vocabulario completo no codigo: CHECK adiado de proposito (etapa 140).",
    "column:redaction_log.pattern_type": "Tabela vazia em 2026-12-05 e sem vocabulario no codigo: CHECK adiado de proposito (etapa 140).",
-   "column:queue_metrics_settings.service_level_threshold_seconds": "Etapa 103: espera maxima, em segundos, para a chamada contar como atendida dentro do nivel de servico. Fonte unica do dashboard, do painel do supervisor e dos alertas."
+   "column:queue_metrics_settings.service_level_threshold_seconds": "Etapa 103: espera maxima, em segundos, para a chamada contar como atendida dentro do nivel de servico. Fonte unica do dashboard, do painel do supervisor e dos alertas.",
+   "table:rh_colaboradores_espelho": "Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3.",
+   "column:rh_colaboradores_espelho.origem_id": "public.colaboradores.id no DP V3 (frjbfeamybqsejlvmqbl). Chave de referencia para qualquer vinculo no Hello.",
+   "column:agents.colaborador_origem_id": "public.colaboradores.id no DP V3. Fonte do cargo/departamento; o Hello nao edita.",
+   "column:user_profiles.colaborador_origem_id": "public.colaboradores.id no DP V3 (frjbfeamybqsejlvmqbl).",
+   "table:rh_colaboradores_espelho_estado": "Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -30625,6 +31090,23 @@
      "log_audit_event"
     ],
     "deps_count": 28
+   },
+   {
+    "path": "",
+    "file": "src/pages/Colaboradores.tsx",
+    "component": "Colaboradores",
+    "tables_transitive": [
+     "agents",
+     "rh_colaboradores_espelho",
+     "rh_colaboradores_espelho_estado"
+    ],
+    "invokes_transitive": [
+     "charge"
+    ],
+    "rpc_transitive": [
+     "log_audit_event"
+    ],
+    "deps_count": 12
    },
    {
     "path": "",
@@ -33472,6 +33954,28 @@
     "idempotency": false
    },
    {
+    "name": "sync-colaboradores-dp",
+    "file": "supabase/functions/sync-colaboradores-dp/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "rh_colaboradores_espelho"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "sync-crm-queue",
     "file": "supabase/functions/sync-crm-queue/index.ts",
     "methods": [
@@ -34693,7 +35197,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 410,
+  "components_count": 411,
   "hooks": [
    {
     "name": "useContacts",
@@ -34978,6 +35482,22 @@
    {
     "name": "useCoachingTrack",
     "file": "src/hooks/useCoachingTrack.ts"
+   },
+   {
+    "name": "useColaboradores",
+    "file": "src/hooks/useColaboradores.ts"
+   },
+   {
+    "name": "useColaborador",
+    "file": "src/hooks/useColaboradores.ts"
+   },
+   {
+    "name": "useEstadoEspelhoColaboradores",
+    "file": "src/hooks/useColaboradores.ts"
+   },
+   {
+    "name": "useVincularColaborador",
+    "file": "src/hooks/useColaboradores.ts"
    },
    {
     "name": "useComplianceRules",
@@ -35893,8 +36413,8 @@
   },
   {
    "module": "src/components",
-   "files": 410,
-   "lines": 49088,
+   "files": 411,
+   "lines": 49154,
    "tables": [
     "accounts",
     "agent_goals",
@@ -35948,6 +36468,7 @@
     "ExtensionsFilters.tsx: HealthFilter, ExtensionsFiltersProps, ExtensionsFilters",
     "ExtensionsTable.tsx: ExtensionsTableProps, ExtensionsTable",
     "HealthScoreBadge.tsx: HealthScoreBadge",
+    "SeletorColaborador.tsx: SeletorColaborador",
     "StatCard.tsx: StatCardProps, StatCard",
     "LDAPConfigTab.tsx: LDAPConfigTab",
     "LDAPLogsTab.tsx: LDAPLogsTab",
@@ -35974,8 +36495,7 @@
     "useLiveInsights.ts: useLiveInsights",
     "AlertStatsCards.tsx: AlertStatsCards",
     "AlertsTrendChart.tsx: AlertsTrendChart",
-    "CallAlertsList.tsx: CallAlertsList",
-    "ContactAlertsList.tsx: ContactAlertsList"
+    "CallAlertsList.tsx: CallAlertsList"
    ],
    "docs": [
     "SearchInput.tsx: Componente de Input de Busca @module components/SearchInput",
@@ -36034,6 +36554,7 @@
     "src/components/admin/extensions/ExtensionsFilters.tsx",
     "src/components/admin/extensions/ExtensionsTable.tsx",
     "src/components/admin/extensions/HealthScoreBadge.tsx",
+    "src/components/admin/extensions/SeletorColaborador.tsx",
     "src/components/admin/extensions/StatCard.tsx",
     "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
     "src/components/admin/ldap/LDAPConfigTab.tsx",
@@ -36099,8 +36620,7 @@
     "src/components/calls/MeetingSummaryCard.tsx",
     "src/components/calls/NetworkStatusBadge.tsx",
     "src/components/calls/NextBestActionPanel.tsx",
-    "src/components/calls/SipConnectionStatus.tsx",
-    "src/components/calls/TransferCallDialog.tsx"
+    "src/components/calls/SipConnectionStatus.tsx"
    ]
   },
   {
@@ -36162,8 +36682,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 399,
-   "lines": 52521,
+   "files": 400,
+   "lines": 52670,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -36263,6 +36783,8 @@
     "rate_limit_settings",
     "redaction_log",
     "renewals",
+    "rh_colaboradores_espelho",
+    "rh_colaboradores_espelho_estado",
     "ring_group_members",
     "ring_groups",
     "role_permissions",
@@ -36346,6 +36868,7 @@
     "useCallTransfer.ts: useCallTransfer"
    ],
    "docs": [
+    "useColaboradores.ts: Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.",
     "usePageVisibility.ts: usePageVisibility — retorna `true` quando a aba está visível. Fonte: Page Visibility API (document.visibilityState). Uso típico: const isVisible = usePageVisibility(); useEffect(() => { if (!isVisible) return; // subscribe... }, [isVisible]); SSR-safe: assume visível quando `document` não existe.",
     "useVoicePreferences.ts: Preferências do assistente de voz sincronizadas com o perfil do usuário. Estratégia local-first: o estado local responde imediatamente e a persistência remota (`public.user_profiles`) acontece em segundo plano. O histórico de comandos é fundido entre estação local e perfil, para que um agente veja s …",
     "useFinancialImpact.property.test.ts: Property-based tests para os helpers puros do módulo Financial Impact. Invariantes cobertos: linearidade de summarize, aditividade parcial, coerência de ROI/CAC/lucro e propriedades de `pct` (identidade, simetria de sinal, robustez a previous=0, monotonicidade).",
@@ -36421,6 +36944,7 @@
     "src/hooks/useCoaching.ts",
     "src/hooks/useCoachingAssignments.ts",
     "src/hooks/useCoachingTrack.ts",
+    "src/hooks/useColaboradores.ts",
     "src/hooks/useComplianceRules.ts",
     "src/hooks/useConferenceRecording.ts",
     "src/hooks/useConsent.ts",
@@ -36453,14 +36977,13 @@
     "src/hooks/useGamification.ts",
     "src/hooks/useGeoBlocking.ts",
     "src/hooks/useGoalViolations.ts",
-    "src/hooks/useHealthCheck.ts",
-    "src/hooks/useHoldMetrics.ts"
+    "src/hooks/useHealthCheck.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8490,
+   "lines": 8596,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -36659,8 +37182,8 @@
   },
   {
    "module": "src/pages",
-   "files": 169,
-   "lines": 26552,
+   "files": 170,
+   "lines": 26742,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -36714,6 +37237,7 @@
     "Callbacks.tsx: Callbacks",
     "Calls.tsx: Calls",
     "Coaching.tsx: Coaching",
+    "Colaboradores.tsx: Colaboradores",
     "Compliance.tsx: CompliancePage",
     "ConcurrencyConflicts.tsx: ConcurrencyConflicts",
     "ContactInsights.tsx: ContactInsights",
@@ -36732,10 +37256,10 @@
     "IPWhitelist.tsx: IPWhitelist",
     "Inbox.tsx: Inbox",
     "Index.tsx: Index",
-    "Knowledge.tsx: Knowledge",
-    "LDAPSync.tsx: LDAPSync"
+    "Knowledge.tsx: Knowledge"
    ],
    "docs": [
+    "Colaboradores.tsx: Colaboradores da Promo Brindes — leitura do espelho do Departamento Pessoal V3. Nada nesta tela e editavel: o DP e o dono. Mostrar aqui com um selo de origem evita que alguem recadastre a mesma pessoa em dois lugares.",
     "ClientErrors.test.tsx: Etapa 230 (A-097): a tela de erros do cliente lista, filtra e resolve.",
     "CronHealthCard.test.tsx: Etapa 231 - card de saude dos crons agendados na pagina de saude do banco.",
     "SloDashboard.meta.test.tsx: Etapa 170 - o painel admin nao declara meta propria: exibe a que a edge devolve.",
@@ -36785,6 +37309,7 @@
     "src/pages/Callbacks.tsx",
     "src/pages/Calls.tsx",
     "src/pages/Coaching.tsx",
+    "src/pages/Colaboradores.tsx",
     "src/pages/Compliance.tsx",
     "src/pages/ConcurrencyConflicts.tsx",
     "src/pages/ContactInsights.tsx",
@@ -36843,14 +37368,13 @@
     "src/pages/SecurityReport.tsx",
     "src/pages/SessionManagement.tsx",
     "src/pages/Settings.tsx",
-    "src/pages/ShiftSwapSuggestions.tsx",
-    "src/pages/Skills.tsx"
+    "src/pages/ShiftSwapSuggestions.tsx"
    ]
   },
   {
    "module": "src/routes",
    "files": 5,
-   "lines": 376,
+   "lines": 378,
    "tables": [],
    "exports": [
     "CallHistoryAlias.tsx: CallHistoryAlias",
@@ -36896,8 +37420,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 247,
-   "lines": 27849,
+   "files": 248,
+   "lines": 27979,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -36964,6 +37488,7 @@
     "rate_limit_alerts",
     "rate_limit_logs",
     "redaction_log",
+    "rh_colaboradores_espelho",
     "rls_audit_logs",
     "routing_rules",
     "scorecard_criteria",
@@ -37134,8 +37659,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 338,
-   "lines": 24860,
+   "files": 345,
+   "lines": 25625,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37226,8 +37751,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 72,
-   "lines": 9092,
+   "files": 74,
+   "lines": 9479,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37262,6 +37787,7 @@
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
@@ -37271,6 +37797,7 @@
     "supabase/tests/etapa_243_indices_trigram_test.sql",
     "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
+    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
     "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -37514,6 +38041,7 @@
     ],
     "update": [
      "src/hooks/useAgentStatus.ts",
+     "src/hooks/useColaboradores.ts",
      "src/hooks/useExtensionsAdmin.ts"
     ]
    },
@@ -38765,6 +39293,20 @@
      "src/hooks/useRenewals.ts"
     ]
    },
+   "rh_colaboradores_espelho": {
+    "select": [
+     "src/hooks/useColaboradores.ts",
+     "src/hooks/useExtensionsOverview.ts"
+    ],
+    "upsert": [
+     "supabase/functions/sync-colaboradores-dp/index.ts"
+    ]
+   },
+   "rh_colaboradores_espelho_estado": {
+    "select": [
+     "src/hooks/useColaboradores.ts"
+    ]
+   },
    "ring_group_members": {
     "select": [
      "src/hooks/useRingGroups.ts"
@@ -39431,6 +39973,7 @@
    ],
    "agents": [
     "avatar_url",
+    "colaborador_origem_id",
     "department",
     "email",
     "extension",
@@ -39983,6 +40526,29 @@
     "probability",
     "proposed_value",
     "status"
+   ],
+   "rh_colaboradores_espelho": [
+    "cargo",
+    "cargo_cbo",
+    "cargo_nivel",
+    "data_admissao",
+    "data_desligamento",
+    "departamento",
+    "email",
+    "matricula",
+    "nome",
+    "nome_social",
+    "origem_id",
+    "sincronizacao_erro",
+    "sincronizado_em",
+    "status"
+   ],
+   "rh_colaboradores_espelho_estado": [
+    "origem_max_atualizado_em",
+    "origem_total",
+    "sincronizado_em",
+    "ultimo_erro",
+    "verificado_em"
    ],
    "ring_group_members": [
     "agent_id",
@@ -40635,6 +41201,7 @@
     "supabase/functions/send-survey/index.ts",
     "supabase/functions/sip-config/index.ts",
     "supabase/functions/suggest-shift-swaps/index.ts",
+    "supabase/functions/sync-colaboradores-dp/index.ts",
     "supabase/functions/sync-crm-queue/index.ts",
     "supabase/functions/teams-fetch-recordings/index.ts",
     "supabase/functions/transcribe-recording/index.ts",
@@ -40738,6 +41305,7 @@
     "supabase/functions/send-survey/index.ts",
     "supabase/functions/sip-config/index.ts",
     "supabase/functions/suggest-shift-swaps/index.ts",
+    "supabase/functions/sync-colaboradores-dp/index.ts",
     "supabase/functions/sync-crm-queue/index.ts",
     "supabase/functions/teams-fetch-recordings/index.ts",
     "supabase/functions/transcribe-recording/index.ts",
@@ -40924,6 +41492,9 @@
    "demo": [
     "scripts/supabase_snapshot/test_snapshot.py"
    ],
+   "dp_ler_colaboradores": [
+    "supabase/functions/sync-colaboradores-dp/index.ts"
+   ],
    "expire_parked_calls": [
     "src/hooks/useCallPark.ts"
    ],
@@ -41007,6 +41578,7 @@
     "src/components/settings/SystemMaintenancePanel.tsx",
     "src/hooks/__tests__/useSecurityHooks.test.ts",
     "src/hooks/useAuditLog.ts",
+    "src/hooks/useColaboradores.ts",
     "src/hooks/useExtensionAudit.ts",
     "src/lib/audit/index.ts",
     "supabase/functions/record-consent/index.ts"
@@ -41034,6 +41606,9 @@
    ],
    "reorder_dialer_favorites": [
     "src/hooks/useDialerFavorites.ts"
+   ],
+   "rh_espelho_registrar_sync": [
+    "supabase/functions/sync-colaboradores-dp/index.ts"
    ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -43508,6 +44083,10 @@
    {
     "file": "src/components/admin/extensions/BulkAssignTrunkDialog.tsx",
     "msg": "Falha ao atribuir trunk"
+   },
+   {
+    "file": "src/components/admin/extensions/SeletorColaborador.tsx",
+    "msg": "Falha ao vincular"
    },
    {
     "file": "src/components/admin/webhook-health/WebhookSecretsCard.tsx",
@@ -46888,6 +47467,10 @@
    {
     "file": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
     "text": ") AS qtd FROM base WHERE user_id IS NOT NULL GROUP BY user_id ORDER BY 2 DESC, 1 LIMIT 5"
+   },
+   {
+    "file": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "text": "o DP e lido por dblink com um papel de privilegio minimo cujo DSN mora no"
    }
   ],
   "db_constraints": [
@@ -53822,6 +54405,41 @@
     "rule": "default now()"
    },
    {
+    "table": "rh_colaboradores_espelho",
+    "column": "origem_id",
+    "rule": "PK"
+   },
+   {
+    "table": "rh_colaboradores_espelho",
+    "column": "nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "rh_colaboradores_espelho",
+    "column": "cargo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "rh_colaboradores_espelho",
+    "column": "status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "rh_colaboradores_espelho",
+    "column": "sincronizado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "rh_colaboradores_espelho_estado",
+    "column": "id",
+    "rule": "PK; default true; CHECK id"
+   },
+   {
+    "table": "rh_colaboradores_espelho_estado",
+    "column": "verificado_em",
+    "rule": "default now()"
+   },
+   {
     "table": "_c",
     "column": "id",
     "rule": "PK"
@@ -53868,6 +54486,11 @@
    }
   ],
   "params": [
+   {
+    "file": "src/components/admin/extensions/SeletorColaborador.tsx",
+    "name": "SEM_VINCULO",
+    "value": "'sem-vinculo'"
+   },
    {
     "file": "src/components/calls/MeetingSummaryCard.tsx",
     "name": "IDIOMA_VAZIO",
@@ -54774,6 +55397,16 @@
     "value": "20"
    },
    {
+    "file": "supabase/functions/sync-colaboradores-dp/index.ts",
+    "name": "SEGREDO_CRON",
+    "value": "\"colaboradores_dp_cron_token\""
+   },
+   {
+    "file": "supabase/functions/sync-colaboradores-dp/index.ts",
+    "name": "TAMANHO_LOTE",
+    "value": "500"
+   },
+   {
     "file": "supabase/functions/sync-crm-queue/index.ts",
     "name": "ITENS_POR_EXECUCAO",
     "value": "50"
@@ -54860,6 +55493,12 @@
     "file": "src/components/admin/extensions/ExtensionStatusBadge.tsx",
     "field": "status",
     "value": "inactive",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/extensions/SeletorColaborador.tsx",
+    "field": "status",
+    "value": "desligado",
     "kind": "compara"
    },
    {
@@ -56447,6 +57086,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useColaboradores.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useContactInsights.ts",
     "field": "relationship_status",
     "value": "vip",
@@ -57974,6 +58619,42 @@
     "file": "src/pages/Calls.tsx",
     "field": "status",
     "value": "connecting",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Colaboradores.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Colaboradores.tsx",
+    "field": "status",
+    "value": "desligado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Colaboradores.tsx",
+    "field": "status",
+    "value": "ferias",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Colaboradores.tsx",
+    "field": "status",
+    "value": "afastado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Colaboradores.tsx",
+    "field": "status",
+    "value": "todos",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Colaboradores.tsx",
+    "field": "status",
+    "value": "ativo",
     "kind": "compara"
    },
    {
@@ -60765,6 +61446,14 @@
     "line": "const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
    },
    {
+    "file": "src/hooks/useColaboradores.ts",
+    "line": "staleTime: 10 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useColaboradores.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/useCriticalAlertNotifications.ts",
     "line": "if (alert.severity !== 'critical') setTimeout(() => notification.close(), 10000);"
    },
@@ -61251,6 +61940,14 @@
    {
     "file": "supabase/migrations/20261205010000_hold_events_orfaos.sql",
     "line": "AND started_at < now() - interval '1 day';"
+   },
+   {
+    "file": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "line": "'host=db.frjbfeamybqsejlvmqbl.supabase.co port=5432 dbname=postgres user=dp_reader password=PENDENTE sslmode=require connect_timeout=5',"
+   },
+   {
+    "file": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "line": "DELETE FROM net._http_response WHERE created < now() - interval '1 day';"
    }
   ],
   "percents": [
@@ -83380,16 +84077,6 @@
     "src": "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql"
    },
    {
-    "name": "storage_delete_authenticated",
-    "table": "storage.objects",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs')",
-    "check": "",
-    "src": "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql"
-   },
-   {
     "name": "avatars_select_own",
     "table": "storage.objects",
     "cmd": "SELECT",
@@ -83638,6 +84325,36 @@
     "using": "",
     "check": "public.is_admin_or_supervisor() or public.is_active_agent(agent_name)",
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql"
+   },
+   {
+    "name": "Equipe ve o espelho de colaboradores",
+    "table": "rh_colaboradores_espelho",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "name": "Equipe ve o estado do espelho de colaboradores",
+    "table": "rh_colaboradores_espelho_estado",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "name": "storage_delete_authenticated",
+    "table": "storage.objects",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs') AND public.is_admin_or_supervisor()",
+    "check": "",
+    "src": "supabase/migrations/20261207030000_storage_delete_so_admin.sql"
    }
   ],
   "db_triggers": [
@@ -85286,11 +86003,12 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql",
+    "src": "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_table text := TG_TABLE_NAME; v_record text := COALESCE(NEW.id::text, OLD.id::text); v_user uuid := auth.uid(); v_dsn text; BEGIN IF NEW.version IS NOT NULL AND NEW.version <> OLD.version THEN BEGIN SELECT decrypted_secret::text INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'optimistic_lock_dblink_dsn'; IF v_dsn IS NOT NULL THEN PERFORM dblink_exec( v_dsn, format( 'INSERT INTO public.optimistic_lock_conflicts ' '(table_name, record_id, user_id, client_version, current_version) ' 'VALUES (%L, %L, %L, %s, %s)', v_table, v_record, v_user, NEW.version, OLD.version ) ); END IF; EXCEPTION WHEN OTHERS THEN NULL; END; BEGIN INSERT INTO public.optimistic_lock_conflicts ( table_name, r …",
+    "body": "DECLARE v_table text := TG_TABLE_NAME; v_record text := COALESCE(NEW.id::text, OLD.id::text); v_user uuid := auth.uid(); v_dsn text; BEGIN IF NEW.version IS NULL THEN BEGIN SELECT decrypted_secret::text INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'optimistic_lock_dblink_dsn'; IF v_dsn IS NOT NULL THEN PERFORM dblink_exec( v_dsn, format( 'INSERT INTO public.optimistic_lock_conflicts ' '(table_name, record_id, user_id, client_version, current_version) ' 'VALUES (%L, %L, %L, %s, %s)', v_table, v_record, v_user, NULL, OLD.version ) ); END IF; EXCEPTION WHEN OTHERS THEN NULL; END; BEGIN INSERT INTO public.optimistic_lock_conflicts ( table_name, record_id, user_id, client_version, current …",
     "raises": [
+     "OPTIMISTIC_LOCK_CONFLICT",
      "OPTIMISTIC_LOCK_CONFLICT"
     ],
     "tables": [
@@ -86510,10 +87228,10 @@
     "args": "p_days integer DEFAULT 7",
     "returns": "TABLE (\n  channel text,\n  total bigint,\n  breached bigint,\n  compliance_pct numeric\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql",
+    "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem a conformidade de SLA' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT coalesce(c.channel, 'unknown')::text AS channel, count(*)::bigint AS total, count(*) FILTER (WHERE c.sla_breached)::bigint AS breached, round(100.0 * (count(*) - count(*) FILTER (WHERE c.sla_breached)) / greatest(count(*), 1), 0) AS compliance_pct FROM public.conversations c WHERE c.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 7), 1)) AND c.sla_resolution_due_at IS NOT NULL AND c.sla_resolution_due_at < now() GROUP BY 1 ORDER BY 2 DESC, 1; END;",
+    "body": "BEGIN IF NOT public.is_admin_or_supervisor() THEN RAISE EXCEPTION 'apenas administradores e supervisores veem a conformidade de SLA' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT coalesce(c.channel, 'unknown')::text AS channel, count(*)::bigint AS total, count(*) FILTER (WHERE c.sla_breached)::bigint AS breached, round(100.0 * (count(*) - count(*) FILTER (WHERE c.sla_breached)) / greatest(count(*), 1), 0) AS compliance_pct FROM public.conversations c WHERE c.created_at >= now() - make_interval(days => greatest(coalesce(p_days, 7), 1)) AND c.status IN ('open', 'pending', 'snoozed', 'closed') AND c.sla_resolution_due_at IS NOT NULL AND c.sla_resolution_due_at < now() GROUP BY 1 ORDER BY …",
     "raises": [
      "apenas administradores e supervisores veem a conformidade de SLA"
     ],
@@ -86753,6 +87471,81 @@
      "v_medido"
     ]
    },
+   "dp_ler_colaboradores": {
+    "args": "",
+    "returns": "TABLE (\n  origem_id uuid,\n  nome text,\n  nome_social text,\n  cargo text,\n  departamento text,\n  matricula text,\n  email text,\n  status text,\n  data_admissao date,\n  data_desligamento date,\n  cargo_nivel text,\n  cargo_cbo text,\n  origem_atualizado_em timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_dsn text; v_sql text; BEGIN SELECT decrypted_secret INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'dp_hellov3_dsn'; IF v_dsn IS NULL OR position('PENDENTE' in v_dsn) > 0 THEN RAISE EXCEPTION 'dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)'; END IF; v_sql := $rem$ SELECT c.id, COALESCE(NULLIF(btrim(c.nome_social), ''), c.nome_completo), NULLIF(btrim(c.nome_social), ''), c.cargo, c.departamento, c.matricula, COALESCE(NULLIF(btrim(c.email), ''), NULLIF(btrim(c.email_corporativo), '')), c.status, c.data_admissao, c.data_desligamento, k.nivel, k.cbo, c.updated_at FROM public.colaboradores c LEFT JOIN public.cargos k ON k.id = c.cargo_id $rem$; R …",
+    "raises": [
+     "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)"
+    ],
+    "tables": [
+     "cargos",
+     "colaboradores",
+     "dblink",
+     "v_dsn",
+     "vault"
+    ]
+   },
+   "rh_espelho_registrar_sync": {
+    "args": "p_origem_max timestamptz DEFAULT NULL, p_total integer DEFAULT NULL, p_erro text DEFAULT NULL",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "INSERT INTO public.rh_colaboradores_espelho_estado AS e (id, origem_max_atualizado_em, origem_total, sincronizado_em, verificado_em, ultimo_erro) VALUES ( true, p_origem_max, p_total, CASE WHEN p_erro IS NULL THEN now() END, now(), p_erro ) ON CONFLICT (id) DO UPDATE SET origem_max_atualizado_em = COALESCE(EXCLUDED.origem_max_atualizado_em, e.origem_max_atualizado_em), origem_total = COALESCE(EXCLUDED.origem_total, e.origem_total), sincronizado_em = COALESCE(EXCLUDED.sincronizado_em, e.sincronizado_em), verificado_em = EXCLUDED.verificado_em, ultimo_erro = EXCLUDED.ultimo_erro;",
+    "raises": [],
+    "tables": [
+     "SET",
+     "rh_colaboradores_espelho_estado"
+    ]
+   },
+   "hold_events_orfaos": {
+    "args": "",
+    "returns": "table (sem_sessao bigint, sem_fim bigint, sem_sessao_e_fim bigint)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select count(*) filter (where call_session_id is null), count(*) filter (where ended_at is null), count(*) filter (where call_session_id is null and ended_at is null) from public.hold_events;",
+    "raises": [],
+    "tables": [
+     "hold_events"
+    ]
+   },
+   "hold_events_marcar_orfaos": {
+    "args": "p_dry_run boolean default true",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_alvo integer; begin if not (public.is_admin_or_supervisor() or auth.role() = 'service_role') then raise exception 'hold_events_marcar_orfaos: exige admin ou supervisor' using errcode = '42501'; end if; select count(*) into v_alvo from public.hold_events where ended_at is null; if p_dry_run or v_alvo = 0 then return v_alvo; end if; update public.hold_events set ended_at = started_at, duration_seconds = 0, agent_name = coalesce(agent_name, '') || ' [orfao etapa 068]' where ended_at is null; return v_alvo; end;",
+    "raises": [
+     "hold_events_marcar_orfaos: exige admin ou supervisor"
+    ],
+    "tables": [
+     "hold_events",
+     "v_alvo"
+    ]
+   },
+   "exec_sql": {
+    "args": "query text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare result jsonb; begin execute 'select coalesce(jsonb_agg(t), ''[]''::jsonb) from (' || query || ') t' into result; return result; exception when others then execute query; return '[]'::jsonb; end;",
+    "raises": [],
+    "tables": [
+     "result"
+    ]
+   },
    "_chk248": {
     "args": "cond boolean, txt text",
     "returns": "void",
@@ -86952,11 +87745,6 @@
     "src": "supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql"
    },
    {
-    "function": "enforce_optimistic_lock",
-    "msg": "OPTIMISTIC_LOCK_CONFLICT",
-    "src": "supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql"
-   },
-   {
     "function": "edge_function_url",
     "msg": "segredo edge_functions_base_url ausente no Vault",
     "src": "supabase/migrations/20261126100000_edge_function_urls_from_vault.sql"
@@ -87002,6 +87790,16 @@
     "src": "supabase/migrations/20261129120000_voip_trunk_vault.sql"
    },
    {
+    "function": "enforce_optimistic_lock",
+    "msg": "OPTIMISTIC_LOCK_CONFLICT",
+    "src": "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql"
+   },
+   {
+    "function": "enforce_optimistic_lock",
+    "msg": "OPTIMISTIC_LOCK_CONFLICT",
+    "src": "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql"
+   },
+   {
     "function": "webhook_inbox_receive",
     "msg": "webhook_inbox_receive: provider obrigatorio",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
@@ -87044,11 +87842,6 @@
    {
     "function": "get_agent_quality_ranking",
     "msg": "apenas administradores e supervisores veem o ranking de qualidade",
-    "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
-   },
-   {
-    "function": "get_sla_compliance",
-    "msg": "apenas administradores e supervisores veem a conformidade de SLA",
     "src": "supabase/migrations/20261204120000_admin_listagens_agregadas.sql"
    },
    {
@@ -87120,6 +87913,21 @@
     "function": "descartar_indice",
     "msg": "indice % nao existe",
     "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "function": "dp_ler_colaboradores",
+    "msg": "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "function": "get_sla_compliance",
+    "msg": "apenas administradores e supervisores veem a conformidade de SLA",
+    "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
+   },
+   {
+    "function": "hold_events_marcar_orfaos",
+    "msg": "hold_events_marcar_orfaos: exige admin ou supervisor",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
    }
   ],
   "db_generated": [],
@@ -88107,6 +88915,14 @@
      "type": "text NOT NULL DEFAULT 'received'"
     },
     {
+     "table": "rh_colaboradores_espelho",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "TEXT NOT NULL"
+    },
+    {
      "table": "_s",
      "column": "status",
      "enum": "",
@@ -88180,6 +88996,10 @@
       "compara:src/hooks/useExtensionsOverview.ts",
       "compara:supabase/migrations/20260403173646_6cd26a7c-d9a5-46fd-a088-d45d6a7899b8.sql",
       "filtra:supabase/functions/voip-capacity-recommendations/index.ts"
+     ],
+     "desligado": [
+      "compara:src/components/admin/extensions/SeletorColaborador.tsx",
+      "compara:src/pages/Colaboradores.tsx"
      ],
      "success": [
       "compara:src/components/admin/ldap/LDAPLogsTab.tsx",
@@ -88542,6 +89362,10 @@
       "compara:src/hooks/useMultiChannelCall.ts",
       "escreve:src/hooks/useCallTransfer.ts"
      ],
+     "ativo": [
+      "compara:src/pages/Colaboradores.tsx",
+      "escreve:src/hooks/useColaboradores.ts"
+     ],
      "accepted": [
       "escreve:src/hooks/useCrmFieldSuggestions.ts"
      ],
@@ -88650,6 +89474,15 @@
      "implemented": [
       "compara:src/pages/SecurityReport.tsx",
       "escreve:src/lib/security-report-data.ts"
+     ],
+     "ferias": [
+      "compara:src/pages/Colaboradores.tsx"
+     ],
+     "afastado": [
+      "compara:src/pages/Colaboradores.tsx"
+     ],
+     "todos": [
+      "compara:src/pages/Colaboradores.tsx"
      ],
      "resolved": [
       "compara:src/pages/Inbox.tsx",
@@ -91177,6 +92010,24 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "rh_colaboradores_espelho": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: true"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "rh_colaboradores_espelho_estado": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: true"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "ring_group_members": {
     "rls": "enabled",
     "SELECT": [
@@ -92138,6 +92989,7 @@
    "supabase/functions/send-survey/index.ts",
    "supabase/functions/sip-config/index.ts",
    "supabase/functions/suggest-shift-swaps/index.ts",
+   "supabase/functions/sync-colaboradores-dp/index.ts",
    "supabase/functions/sync-crm-queue/index.ts",
    "supabase/functions/teams-fetch-recordings/index.ts",
    "supabase/functions/transcribe-recording/index.ts",
@@ -92217,9 +93069,14 @@
    "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
    "supabase/migrations/20261205171000_notifications_source_type_voip_quality.sql",
    "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
+   "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+   "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+   "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
+   "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
+   "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
@@ -92263,8 +93120,10 @@
    "descartar_indice",
    "dialer_queue_espelha_campanha",
    "dnc_track_removal",
+   "dp_ler_colaboradores",
    "edge_function_url",
    "enforce_optimistic_lock",
+   "exec_sql",
    "expire_parked_calls",
    "geo_restrictions_protege_ultimo",
    "geo_settings_exige_lista",
@@ -92294,6 +93153,8 @@
    "handle_new_user",
    "has_permission",
    "has_role",
+   "hold_events_marcar_orfaos",
+   "hold_events_orfaos",
    "increment_weekly_stats",
    "is_active_agent",
    "is_admin",
@@ -92327,6 +93188,7 @@
    "reset_public_index_stats",
    "retencao_apagar_lote",
    "retencao_limpar_cron_detalhes",
+   "rh_espelho_registrar_sync",
    "security_alert_sources",
    "snapshot_deals_daily",
    "status_trunk_daily",
@@ -92367,7 +93229,8 @@
    "webauthn-authenticate",
    "webauthn-challenge",
    "webhook-handler",
-   "whatsapp-inbound"
+   "whatsapp-inbound",
+   "sync-colaboradores-dp"
   ],
   "auth_config": {},
   "grants": [
@@ -94426,6 +95289,150 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rh_colaboradores_espelho",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "rh_colaboradores_espelho",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "rh_colaboradores_espelho",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_ler_colaboradores",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dp_ler_colaboradores",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rh_colaboradores_espelho_estado",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "rh_colaboradores_espelho_estado",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "rh_colaboradores_espelho_estado",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rh_espelho_registrar_sync",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rh_espelho_registrar_sync",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_sla_compliance",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_sla_compliance",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hold_events_orfaos",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hold_events_marcar_orfaos",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "exec_sql",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "hold_events_orfaos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "hold_events_marcar_orfaos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "exec_sql",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
    }
   ],
   "guards": [
@@ -95232,6 +96239,8 @@
     "updated_at"
    ],
    "retencao_execucoes": [],
+   "rh_colaboradores_espelho": [],
+   "rh_colaboradores_espelho_estado": [],
    "_r": [],
    "_c": [],
    "_s": [],
@@ -95353,6 +96362,10 @@
    [
     "dialer_favorites",
     "phone"
+   ],
+   [
+    "rh_colaboradores_espelho",
+    "email"
    ]
   ],
   "money_float": [],
@@ -95436,6 +96449,14 @@
  },
  "audit": {
   "issues": [
+   {
+    "kind": "status",
+    "msg": "valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/admin/extensions/SeletorColaborador.tsx",
+     "compara:src/pages/Colaboradores.tsx"
+    ]
+   },
    {
     "kind": "status",
     "msg": "valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS",
@@ -95525,6 +96546,14 @@
    },
    {
     "kind": "status",
+    "msg": "valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/Colaboradores.tsx",
+     "escreve:src/hooks/useColaboradores.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `accepted` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/hooks/useCrmFieldSuggestions.ts"
@@ -95602,6 +96631,27 @@
     "where": [
      "compara:src/pages/SecurityReport.tsx",
      "escreve:src/lib/security-report-data.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ferias` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/Colaboradores.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `afastado` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/Colaboradores.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `todos` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/Colaboradores.tsx"
     ]
    },
    {
@@ -96231,9 +97281,10 @@
    "`cadence_step_runs.step_type` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "176/183 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "176/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -97803,7 +98854,7 @@
   },
   "src/components/admin/extensions/ExtensionDetailsDrawer.tsx": {
    "path": "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
-   "lines": 184,
+   "lines": 197,
    "exports": [
     "function ExtensionDetailsDrawer"
    ],
@@ -97884,6 +98935,29 @@
    "lines": 61,
    "exports": [
     "function HealthScoreBadge"
+   ]
+  },
+  "src/components/admin/extensions/SeletorColaborador.tsx": {
+   "path": "src/components/admin/extensions/SeletorColaborador.tsx",
+   "lines": 51,
+   "exports": [
+    "function SeletorColaborador"
+   ],
+   "errors": [
+    "Falha ao vincular"
+   ],
+   "params": [
+    {
+     "name": "SEM_VINCULO",
+     "value": "'sem-vinculo'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/admin/extensions/StatCard.tsx": {
@@ -101336,7 +102410,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 397,
+   "lines": 398,
    "exports": [
     "const sidebarNavItems",
     "function AppSidebar"
@@ -101364,7 +102438,7 @@
   },
   "src/components/layout/CommandPalette.tsx": {
    "path": "src/components/layout/CommandPalette.tsx",
-   "lines": 209,
+   "lines": 210,
    "exports": [
     "function CommandPalette"
    ],
@@ -105948,6 +107022,81 @@
     "invoke("
    ]
   },
+  "src/hooks/useColaboradores.ts": {
+   "path": "src/hooks/useColaboradores.ts",
+   "lines": 114,
+   "exports": [
+    "interface ColaboradorEspelho",
+    "function useColaboradores",
+    "function useColaborador",
+    "interface EstadoEspelhoColaboradores",
+    "function useEstadoEspelhoColaboradores",
+    "function useVincularColaborador"
+   ],
+   "tables": [
+    {
+     "table": "rh_colaboradores_espelho",
+     "op": "select"
+    },
+    {
+     "table": "rh_colaboradores_espelho_estado",
+     "op": "select"
+    },
+    {
+     "table": "agents",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "rh_colaboradores_espelho": [
+     "cargo",
+     "cargo_cbo",
+     "cargo_nivel",
+     "data_admissao",
+     "data_desligamento",
+     "departamento",
+     "email",
+     "matricula",
+     "nome",
+     "nome_social",
+     "origem_id",
+     "sincronizacao_erro",
+     "sincronizado_em",
+     "status"
+    ],
+    "rh_colaboradores_espelho_estado": [
+     "origem_max_atualizado_em",
+     "origem_total",
+     "sincronizado_em",
+     "ultimo_erro",
+     "verificado_em"
+    ],
+    "agents": [
+     "id"
+    ]
+   },
+   "rpc": [
+    "log_audit_event"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.",
+   "hooks": [
+    "useColaboradores",
+    "useColaborador",
+    "useEstadoEspelhoColaboradores",
+    "useVincularColaborador"
+   ],
+   "temporal": [
+    "staleTime: 10 * 60 * 1000,",
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/useComplianceRules.ts": {
    "path": "src/hooks/useComplianceRules.ts",
    "lines": 85,
@@ -107149,7 +108298,7 @@
   },
   "src/hooks/useExtensionsOverview.ts": {
    "path": "src/hooks/useExtensionsOverview.ts",
-   "lines": 212,
+   "lines": 247,
    "exports": [
     "type AgentStatus",
     "interface ExtensionOverview",
@@ -107175,11 +108324,16 @@
     {
      "table": "call_sessions",
      "op": "select"
+    },
+    {
+     "table": "rh_colaboradores_espelho",
+     "op": "select"
     }
    ],
    "table_cols": {
     "agents": [
      "avatar_url",
+     "colaborador_origem_id",
      "department",
      "email",
      "extension",
@@ -107206,6 +108360,11 @@
      "agent_name",
      "duration_seconds",
      "started_at"
+    ],
+    "rh_colaboradores_espelho": [
+     "cargo",
+     "nome",
+     "origem_id"
     ]
    },
    "channels": [
@@ -115942,7 +117101,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8356,
+   "lines": 8462,
    "exports": [
     "type Json",
     "type Database",
@@ -121216,6 +122375,46 @@
     "function Coaching"
    ]
   },
+  "src/pages/Colaboradores.tsx": {
+   "path": "src/pages/Colaboradores.tsx",
+   "lines": 190,
+   "exports": [
+    "function Colaboradores"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ferias",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "afastado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Colaboradores da Promo Brindes — leitura do espelho do Departamento Pessoal V3. Nada nesta tela e editavel: o DP e o dono. Mostrar aqui com um selo de origem evita que alguem recadastre a mesma pessoa em dois lugares."
+  },
   "src/pages/Compliance.tsx": {
    "path": "src/pages/Compliance.tsx",
    "lines": 72,
@@ -124046,7 +125245,7 @@
   },
   "src/routes/protectedRoutes.tsx": {
    "path": "src/routes/protectedRoutes.tsx",
-   "lines": 220,
+   "lines": 222,
    "exports": [
     "interface RouteConfig",
     "const protectedRoutes",
@@ -124131,7 +125330,7 @@
   },
   "supabase/functions/__tests__/optimistic-lock.test.ts": {
    "path": "supabase/functions/__tests__/optimistic-lock.test.ts",
-   "lines": 95,
+   "lines": 105,
    "is_test": true,
    "doc": "Guarda de contrato do trigger enforce_optimistic_lock. O trigger vive em SQL e e aplicado pelo banco, nao por codigo TypeScript, entao nao ha como exercita-lo sem uma conexao Postgres real. A versao anterior deste arquivo simulava o teste (runSql devolvia `{ sql }` e a assercao era `typeof result == …",
    "tests": [
@@ -130052,6 +131251,35 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/sync-colaboradores-dp/index.ts": {
+   "path": "supabase/functions/sync-colaboradores-dp/index.ts",
+   "lines": 120,
+   "tables": [
+    {
+     "table": "rh_colaboradores_espelho",
+     "op": "upsert"
+    }
+   ],
+   "rpc": [
+    "dp_ler_colaboradores",
+    "rh_espelho_registrar_sync"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "SEGREDO_CRON",
+     "value": "\"colaboradores_dp_cron_token\""
+    },
+    {
+     "name": "TAMANHO_LOTE",
+     "value": "500"
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/sync-crm-queue/index.ts": {
    "path": "supabase/functions/sync-crm-queue/index.ts",
    "lines": 144,
@@ -133718,6 +134946,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql": {
+   "path": "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql",
+   "lines": 101
+  },
   "supabase/migrations/20261129240000_webhook_inbox.sql": {
    "path": "supabase/migrations/20261129240000_webhook_inbox.sql",
    "lines": 167,
@@ -133968,6 +135200,40 @@
    "lines": 52,
    "uses_service_role": true
   },
+  "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql": {
+   "path": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+   "lines": 260,
+   "rule_comments": [
+    "o DP e lido por dblink com um papel de privilegio minimo cujo DSN mora no"
+   ],
+   "temporal": [
+    "'host=db.frjbfeamybqsejlvmqbl.supabase.co port=5432 dbname=postgres user=dp_reader password=PENDENTE sslmode=require connect_timeout=5',",
+    "DELETE FROM net._http_response WHERE created < now() - interval '1 day';"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql": {
+   "path": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
+   "lines": 52
+  },
+  "supabase/migrations/20261206230000_olc_policy_owner_fallback.sql": {
+   "path": "supabase/migrations/20261206230000_olc_policy_owner_fallback.sql",
+   "lines": 182
+  },
+  "supabase/migrations/20261207030000_storage_delete_so_admin.sql": {
+   "path": "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
+   "lines": 21
+  },
+  "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql": {
+   "path": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+   "lines": 63,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql": {
+   "path": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+   "lines": 86,
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -134059,7 +135325,7 @@
   },
   "supabase/tests/crm_sync_queue_enqueue_rls_test.sql": {
    "path": "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
-   "lines": 181,
+   "lines": 179,
    "is_test": true
   },
   "supabase/tests/crm_sync_queue_update_rls_test.sql": {
@@ -134135,6 +135401,12 @@
    "temporal": [
     "select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'"
    ]
+  },
+  "supabase/tests/etapa_225_lock_otimista_rls_test.sql": {
+   "path": "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
+   "lines": 271,
+   "is_test": true,
+   "uses_service_role": true
   },
   "supabase/tests/etapa_226_webhook_inbox_rls_test.sql": {
    "path": "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
@@ -134222,6 +135494,12 @@
    "path": "supabase/tests/etapa_254_volumes_rls_test.sql",
    "lines": 15,
    "is_test": true
+  },
+  "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql": {
+   "path": "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
+   "lines": 57,
+   "is_test": true,
+   "uses_service_role": true
   },
   "supabase/tests/geo_tables_retroativo_rls_test.sql": {
    "path": "supabase/tests/geo_tables_retroativo_rls_test.sql",
@@ -134430,7 +135708,7 @@
   },
   "supabase/tests/storage_objects_policies_rls_test.sql": {
    "path": "supabase/tests/storage_objects_policies_rls_test.sql",
-   "lines": 217,
+   "lines": 278,
    "is_test": true
   },
   "supabase/tests/unique_conversation_message_id_rls_test.sql": {
@@ -134701,10 +135979,97 @@
   }
  },
  "git": {
-  "sha": "85baca65430805b94b48ce9d84efec5fad80b667",
+  "sha": "3f2b8e9e638d912e95e11bb5bdef9ffd0810cec9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "3f2b8e9",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
+     "supabase/tests/storage_objects_policies_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "39cade6",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(banco): resgatar funcoes que existiam apenas em producao (#731)",
+    "files": [
+     "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
+     "supabase/migrations/manifest.json"
+    ]
+   },
+   {
+    "sha": "1d29eca",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)",
+    "files": [
+     "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
+     "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
+     "supabase/tests/storage_objects_policies_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "5da1cf6",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: resgata correção do lock otimista que ficou fora da main (etapa 225) (#654)",
+    "files": [
+     "scripts/ci/apply-migrations.sh",
+     "supabase/functions/__tests__/optimistic-lock.test.ts",
+     "supabase/migrations/20261129230000_optimistic_lock_requires_version.sql",
+     "supabase/migrations/20261206230000_olc_policy_owner_fallback.sql",
+     "supabase/tests/etapa_225_lock_otimista_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "be5a201",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "infra(banco): revoga EXECUTE de anon nas ultimas 10 SECURITY DEFINER (#706)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql"
+    ]
+   },
+   {
+    "sha": "1dce7cb",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat: espelho de colaboradores do DP e vinculo ramal -> colaborador (#694)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
+     "src/components/admin/extensions/SeletorColaborador.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/CommandPalette.tsx",
+     "src/hooks/useColaboradores.ts",
+     "src/hooks/useExtensionsOverview.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/Colaboradores.tsx",
+     "src/routes/protectedRoutes.tsx",
+     "supabase/config.toml",
+     "supabase/functions/sync-colaboradores-dp/index.ts",
+     "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+     "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "58e44eb",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(ci): deploy-edge volta a publicar edge function pela CLI (#698)",
+    "files": [
+     ".github/workflows/deploy-edge.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "85baca6",
     "date": "2026-12-08",
@@ -135050,107 +136415,28 @@
      "supabase/functions/realtime-analysis/index.ts",
      "supabase/functions/whatsapp-rewrite/index.ts"
     ]
-   },
-   {
-    "sha": "7ba0f16",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)",
-    "files": [
-     "docs/agentes/lovable-deploy.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "a7e71c5",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useCallSession.coverage.test.tsx",
-     "src/hooks/useCallSession.ts",
-     "src/hooks/useMultiChannelCall.ts"
-    ]
-   },
-   {
-    "sha": "280bf90",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(observabilidade): aba Teste de Carga usa as edges reais (global-load-test + fuzz) (#700)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "docs/estado/funcionalidades-planejadas.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/observability/LoadTestTab.tsx",
-     "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
-     "src/components/observability/constants.tsx",
-     "src/pages/ObservabilityDashboard.tsx"
-    ]
-   },
-   {
-    "sha": "8b86430",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(dialer): excluir campanha pede confirmacao antes de apagar fila (etapa 278) (#701)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/dialer/PredictiveDialerPanel.tsx",
-     "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx"
-    ]
-   },
-   {
-    "sha": "ed14048",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(sla): a varredura por cron valida o segredo enforce_sla_cron_token (#699)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/enforce-sla/__tests__/index.test.ts",
-     "supabase/functions/enforce-sla/index.ts"
-    ]
-   },
-   {
-    "sha": "ecf5da9",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: trackers de conversa passam a detectar e gravar matches (#692)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/tracker-detection.ts",
-     "supabase/functions/_shared/tracker-detection_test.ts",
-     "supabase/functions/transcribe-recording/index.ts"
-    ]
-   },
-   {
-    "sha": "2cce38a",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(tests): guarda 5/5 da etapa 238 falhava com agente_id vazio (#697)",
-    "files": [
-     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    27
+    24
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    14
+    13
    ],
    [
     "docs/edge-functions/README.md",
-    8
+    6
    ],
    [
     "supabase/functions/analyze-live-utterance/index.ts",
     3
+   ],
+   [
+    "supabase/tests/storage_objects_policies_rls_test.sql",
+    2
    ],
    [
     "src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx",
@@ -135189,31 +136475,27 @@
     2
    ],
    [
-    "supabase/functions/enforce-sla/__tests__/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/enforce-sla/index.ts",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
+    "supabase/migrations/20261207030000_storage_delete_so_admin.sql",
     1
    ],
    [
-    "src/components/network/AnomalyDetectionCard.tsx",
+    "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
     1
    ],
    [
-    "src/components/network/__tests__/AnomalyDetectionCard.history.test.tsx",
+    "supabase/migrations/manifest.json",
     1
    ],
    [
-    "src/hooks/__tests__/useAnomalyRemediationHistory.test.tsx",
+    "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
     1
    ],
    [
-    "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
+    "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
+    1
+   ],
+   [
+    "scripts/ci/apply-migrations.sh",
     1
    ]
   ]

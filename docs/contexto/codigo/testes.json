@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 569,
+ "total": 571,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
@@ -3828,7 +3828,7 @@
   {
    "arquivo": "supabase/functions/__tests__/optimistic-lock.test.ts",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 105,
    "testa": [],
    "casos": 7
   },
@@ -4591,6 +4591,7 @@
   "supabase/tests/etapa_150_conferencia_rls_test.sql",
   "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+  "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
   "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
   "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
   "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
@@ -4600,6 +4601,7 @@
   "supabase/tests/etapa_243_indices_trigram_test.sql",
   "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
   "supabase/tests/etapa_254_volumes_rls_test.sql",
+  "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
   "supabase/tests/geo_tables_retroativo_rls_test.sql",
   "supabase/tests/geo_write_policies_rls_test.sql",
   "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -5075,6 +5077,7 @@
    "src/pages/Callbacks.tsx",
    "src/pages/Calls.tsx",
    "src/pages/Coaching.tsx",
+   "src/pages/Colaboradores.tsx",
    "src/pages/Compliance.tsx",
    "src/pages/ContactInsights.tsx",
    "src/pages/Deals.tsx",
@@ -5149,6 +5152,7 @@
    "src/contexts/CallContext.tsx",
    "src/contexts/ThemeContext.tsx",
    "src/hooks/auth/index.ts",
+   "src/hooks/useColaboradores.ts",
    "src/lib/elevenlabs-stub.ts"
   ],
   "edges": [
@@ -5193,6 +5197,7 @@
    "send-survey",
    "sip-config",
    "suggest-shift-swaps",
+   "sync-colaboradores-dp",
    "sync-crm-queue",
    "teams-fetch-recordings",
    "transcribe-recording",

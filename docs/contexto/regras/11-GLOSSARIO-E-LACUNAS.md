@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85baca6543` · branch `main` · 2026-12-08 21:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f2b8e9e63` · branch `main` · 2026-12-08 21:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -22,7 +22,7 @@
 | `agent_skills` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `agent_trunk_assignments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `agent_weekly_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `agents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `agents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `barge_in_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -139,6 +139,8 @@
 | `redaction_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `renewals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `retencao_execucoes` | Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario. | 4 colunas | migration |
+| `rh_colaboradores_espelho` | Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3. | 15 colunas | migration |
+| `rh_colaboradores_espelho_estado` | Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp. | 6 colunas | migration |
 | `ring_group_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ring_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `rls_audit_logs` | Logs security-related events and RLS access patterns. | 7 colunas | migration |
@@ -173,7 +175,7 @@
 | `user_mfa_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `user_passkeys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `user_preferences` | Preferências de notificação e áudio por usuário (E076/E077) | 12 colunas | migration |
-| `user_profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `user_profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `video_conferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `virtual_fax` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
@@ -305,7 +307,7 @@
 | `AnomalyMetric` (TS) | mos \| jitter \| volume |  | `supabase/functions/voip-anomaly-remediation/index.ts` |
 | `RecommendationCategory` (TS) | capacity \| quality \| infra \| process |  | `supabase/functions/voip-recommendations/index.ts` |
 | `RecommendationSeverity` (TS) | info \| warning \| critical |  | `supabase/functions/voip-recommendations/index.ts` |
-| `RecommendationActionType` (TS) | link \| function \| acknowledge |  | `supabase/functions/voip-recommendations/index.ts` |
+| … +1 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -321,6 +323,7 @@
 
 | Tipo | Problema | Onde |
 |---|---|---|
+| status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/extensions/SeletorColaborador.tsx`<br>`compara:src/pages/Colaboradores.tsx` |
 | status | valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/ldap/LDAPLogsTab.tsx`<br>`compara:src/pages/SecurityReport.tsx` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/ReauthDialog.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/pages/TwoFactorAuth.tsx`<br>`compara:src/pages/two-factor/DevicesCard.tsx` |
 | status | valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/callbacks/ScheduledCallbacksList.tsx`<br>`escreve:src/components/callbacks/ScheduledCallbacksList.tsx` |
@@ -331,6 +334,7 @@
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`compara:src/components/executive/VoipInfrastructureTab.tsx`<br>`compara:src/components/observability/HealthTab.tsx`<br>`compara:src/pages/admin/SloDashboard.tsx` |
 | status | valor `down` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/observability/HealthTab.tsx`<br>`compara:src/hooks/useHealthCheck.ts`<br>`escreve:src/hooks/useHealthCheck.ts` |
 | status | valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/queue/QueueGoalsTab.tsx`<br>`compara:src/hooks/useQueueMetrics.ts`<br>`compara:src/pages/QueueMetricsDashboard.tsx`<br>`compara:supabase/functions/check-goals/index.ts` |
+| status | valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx`<br>`escreve:src/hooks/useColaboradores.ts` |
 | status | valor `accepted` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useCrmFieldSuggestions.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useHealthCheck.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useHealthCheck.ts` |
@@ -342,6 +346,9 @@
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/conversations/transitions.ts`<br>`compara:src/lib/scorecardTransitions.ts` |
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/bitrix/retry.ts`<br>`compara:src/lib/security-alerts-webhook-history.ts`<br>`compara:supabase/functions/_shared/resilience.ts` |
 | status | valor `implemented` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SecurityReport.tsx`<br>`escreve:src/lib/security-report-data.ts` |
+| status | valor `ferias` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx` |
+| status | valor `afastado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx` |
+| status | valor `todos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx` |
 | status | valor `disponivel` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
 | status | valor `beta` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
 | status | valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyEmail.tsx` |
@@ -477,9 +484,10 @@
 - `cadence_step_runs.step_type` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `cadence_step_runs.status` tem valores ['done', 'failed', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 176/183 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 176/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

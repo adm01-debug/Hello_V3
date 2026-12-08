@@ -2,11 +2,46 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85baca65430805b94b48ce9d84efec5fad80b667",
+  "commit": "3f2b8e9e638d912e95e11bb5bdef9ffd0810cec9",
   "branch": "main",
-  "data_commit": "2026-12-08T18:26:17-03:00",
+  "data_commit": "2026-12-08T18:27:44-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3f2b8e9",
+    "data": "2026-12-08",
+    "assunto": "infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)"
+   },
+   {
+    "sha": "39cade6",
+    "data": "2026-12-08",
+    "assunto": "feat(banco): resgatar funcoes que existiam apenas em producao (#731)"
+   },
+   {
+    "sha": "1d29eca",
+    "data": "2026-12-08",
+    "assunto": "fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)"
+   },
+   {
+    "sha": "5da1cf6",
+    "data": "2026-12-08",
+    "assunto": "fix: resgata correção do lock otimista que ficou fora da main (etapa 225) (#654)"
+   },
+   {
+    "sha": "be5a201",
+    "data": "2026-12-08",
+    "assunto": "infra(banco): revoga EXECUTE de anon nas ultimas 10 SECURITY DEFINER (#706)"
+   },
+   {
+    "sha": "1dce7cb",
+    "data": "2026-12-08",
+    "assunto": "feat: espelho de colaboradores do DP e vinculo ramal -> colaborador (#694)"
+   },
+   {
+    "sha": "58e44eb",
+    "data": "2026-12-08",
+    "assunto": "fix(ci): deploy-edge volta a publicar edge function pela CLI (#698)"
+   },
    {
     "sha": "85baca6",
     "data": "2026-12-08",
@@ -96,44 +131,9 @@
     "sha": "a3075fe",
     "data": "2026-12-08",
     "assunto": "fix(edges): 10 edges deixam de devolver a mensagem do PostgREST no 500 (etapa 050) (#711)"
-   },
-   {
-    "sha": "eec5918",
-    "data": "2026-12-08",
-    "assunto": "fix(sla): conversa resolvida fora do prazo volta a contar violacao (etapa 112) (#705)"
-   },
-   {
-    "sha": "7de45c3",
-    "data": "2026-12-08",
-    "assunto": "feat(infra): CSP bloqueante com fontes liberadas e report-only como sensor (etapa 026) (#714)"
-   },
-   {
-    "sha": "ff022fe",
-    "data": "2026-12-08",
-    "assunto": "fix(auto-scorecard): so cron ou supervisor/admin dispara scorecard de IA (etapa 006) (#703)"
-   },
-   {
-    "sha": "fe34518",
-    "data": "2026-12-08",
-    "assunto": "fix(i18n): formatacao numerica e de hora passa a declarar pt-BR (etapa 277) (#702)"
-   },
-   {
-    "sha": "661bdda",
-    "data": "2026-12-08",
-    "assunto": "fix(edges): rate limit das edges que pagam IA volta a falhar fechado (#713)"
-   },
-   {
-    "sha": "7ba0f16",
-    "data": "2026-12-07",
-    "assunto": "docs: producao do front esta em 402 DEPLOYMENT_DISABLED desde 2026-12-07 (#709)"
-   },
-   {
-    "sha": "a7e71c5",
-    "data": "2026-12-07",
-    "assunto": "fix(discador): sessao de chamada grava a direcao real, e o limite de tentativas volta a contar (etapa 121) (#710)"
    }
   ],
-  "arquivos_mudados_7d": 641,
+  "arquivos_mudados_7d": 660,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 179
+    "mudancas": 182
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 31
+    "mudancas": 33
    },
    {
     "pasta": "src/components/compliance",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "src/components/executive",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 179
+    "mudancas": 182
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -234,10 +234,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 11
-   },
-   {
     "arquivo": "deno.lock",
     "mudancas": 8
    },
@@ -246,15 +242,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".env.example",
     "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useSipCall.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2086,
-  "arquivos_codigo": 1492,
-  "linhas_codigo": 200717,
-  "rotas": 108,
+  "arquivos_total": 2099,
+  "arquivos_codigo": 1496,
+  "linhas_codigo": 201360,
+  "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
-  "itens_menu": 98,
+  "itens_menu": 99,
   "modulos": 87,
-  "componentes": 465,
-  "hooks": 209,
-  "edge_functions": 100,
-  "tabelas": 174,
-  "migrations": 338,
-  "cron_jobs": 21,
-  "testes": 569,
+  "componentes": 467,
+  "hooks": 210,
+  "edge_functions": 101,
+  "tabelas": 176,
+  "migrations": 345,
+  "cron_jobs": 23,
+  "testes": 571,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 139
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 410,
-   "linhas": 49088
+   "arquivos": 411,
+   "linhas": 49154
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,12 +411,12 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 399,
-   "linhas": 52521
+   "arquivos": 400,
+   "linhas": 52670
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8490
+   "linhas": 8596
   },
   "src/lib": {
    "arquivos": 183,
@@ -427,20 +427,20 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 169,
-   "linhas": 26552
+   "arquivos": 170,
+   "linhas": 26742
   },
   "src/routes": {
    "arquivos": 5,
-   "linhas": 376
+   "linhas": 378
   },
   "src/test": {
    "arquivos": 2,
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 247,
-   "linhas": 27849
+   "arquivos": 248,
+   "linhas": 27979
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8356
+   "linhas": 8462
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -546,7 +546,7 @@
   },
   {
    "arquivo": "src/components/layout/AppSidebar.tsx",
-   "linhas": 397
+   "linhas": 398
   },
   {
    "arquivo": "src/components/queues/QueueFormDialog.tsx",

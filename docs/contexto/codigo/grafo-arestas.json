@@ -73,6 +73,7 @@
   "src/components/admin/extensions/ExtensionDetailsDrawer.tsx": [
    "src/components/admin/extensions/ExtensionAuditTimeline.tsx",
    "src/components/admin/extensions/ExtensionStatusBadge.tsx",
+   "src/components/admin/extensions/SeletorColaborador.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/sheet.tsx",
@@ -103,6 +104,11 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/admin/extensions/SeletorColaborador.tsx": [
+   "src/components/ui/select.tsx",
+   "src/hooks/useColaboradores.ts",
+   "src/hooks/useExtensionsOverview.ts"
   ],
   "src/components/admin/extensions/StatCard.tsx": [
    "src/components/ui/card.tsx"
@@ -2566,6 +2572,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useColaboradores.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/useComplianceRules.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
@@ -3627,6 +3637,15 @@
    "src/components/coaching/CoachingAssignmentsPanel.tsx",
    "src/components/coaching/CoachingCopilotCard.tsx",
    "src/components/coaching/CoachingPanel.tsx",
+   "src/hooks/usePageTitle.ts"
+  ],
+  "src/pages/Colaboradores.tsx": [
+   "src/components/layout/NeonPageLayout.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useColaboradores.ts",
    "src/hooks/usePageTitle.ts"
   ],
   "src/pages/Compliance.tsx": [
@@ -4871,6 +4890,7 @@
    "src/pages/Callbacks.tsx",
    "src/pages/Calls.tsx",
    "src/pages/Coaching.tsx",
+   "src/pages/Colaboradores.tsx",
    "src/pages/Compliance.tsx",
    "src/pages/ConcurrencyConflicts.tsx",
    "src/pages/ContactInsights.tsx",
@@ -5453,6 +5473,11 @@
   ],
   "supabase/functions/suggest-shift-swaps/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts"
+  ],
+  "supabase/functions/sync-colaboradores-dp/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/errors.ts"
   ],
   "supabase/functions/sync-crm-queue/index.ts": [

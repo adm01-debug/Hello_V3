@@ -3,16 +3,16 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (107)",
+   "src/pages (108)",
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (328)",
-   "src/pages (129)",
+   "src/components (329)",
+   "src/pages (130)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (188)",
+   "src/hooks (189)",
    "src/components (12)",
    "src/contexts (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (465)"
+  ".tsx (467)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "infra(ci): orcamento de 25 min no job de qualidade (#733)",
-   "fix(voip): cartão de anomalias mostra o que já foi remediado (item 176) (#728)",
-   "fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)",
-   "fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)",
-   "fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)"
+   "infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)",
+   "feat(banco): resgatar funcoes que existiam apenas em producao (#731)",
+   "fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)",
+   "fix: resgata correção do lock otimista que ficou fora da main (etapa 225) (#654)",
+   "infra(banco): revoga EXECUTE de anon nas ultimas 10 SECURITY DEFINER (#706)"
   ]
  },
  "pr_template": null,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 209,
+ "total": 210,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1806,6 +1806,38 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useColaboradores.ts",
+   "hooks_exportados": [
+    "useColaborador",
+    "useColaboradores",
+    "useEstadoEspelhoColaboradores",
+    "useVincularColaborador"
+   ],
+   "linhas": 114,
+   "dominio": "hooks",
+   "tabelas": [
+    "agents",
+    "rh_colaboradores_espelho",
+    "rh_colaboradores_espelho_estado"
+   ],
+   "rpcs": [
+    "log_audit_event"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/extensions/SeletorColaborador.tsx",
+    "src/pages/Colaboradores.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useComplianceRules.ts",
    "hooks_exportados": [
     "useComplianceRules"
@@ -2513,13 +2545,14 @@
    "hooks_exportados": [
     "useExtensionsOverview"
    ],
-   "linhas": 212,
+   "linhas": 247,
    "dominio": "hooks",
    "tabelas": [
     "agent_devices",
     "agent_trunk_assignments",
     "agents",
     "call_sessions",
+    "rh_colaboradores_espelho",
     "user_profiles"
    ],
    "rpcs": [],
@@ -2533,11 +2566,12 @@
    "canais_realtime": [
     "extensions-overview-realtime"
    ],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
     "src/components/admin/extensions/ExtensionStatusBadge.tsx",
     "src/components/admin/extensions/ExtensionsTable.tsx",
+    "src/components/admin/extensions/SeletorColaborador.tsx",
     "src/hooks/useExtensionsAdmin.ts"
    ],
    "coberto_por_testes": 1
@@ -3382,7 +3416,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "usado_por_arquivos": [
     "src/pages/AIAssistant.tsx",
     "src/pages/Accounts.tsx",
@@ -3404,6 +3438,7 @@
     "src/pages/Callbacks.tsx",
     "src/pages/Calls.tsx",
     "src/pages/Coaching.tsx",
+    "src/pages/Colaboradores.tsx",
     "src/pages/Compliance.tsx",
     "src/pages/ConcurrencyConflicts.tsx",
     "src/pages/ContactInsights.tsx",
@@ -3412,8 +3447,7 @@
     "src/pages/Dialer.tsx",
     "src/pages/ExecutiveDashboard.tsx",
     "src/pages/ExternalRecordingsImport.tsx",
-    "src/pages/FinancialImpact.tsx",
-    "src/pages/ForgotPassword.tsx"
+    "src/pages/FinancialImpact.tsx"
    ],
    "coberto_por_testes": 1
   },

@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 108,
+  "urls": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
-  "itens_menu": 98,
-  "lazy": 112
+  "itens_menu": 99,
+  "lazy": 114
  },
  "urls": [
   {
@@ -360,13 +360,17 @@
     "useAuthSession",
     "useAuthState",
     "useCallback",
+    "useColaborador",
+    "useColaboradores",
     "useContext",
     "useEffect",
+    "useEstadoEspelhoColaboradores",
     "useExtensionAudit",
     "useExtensionAuditHistory",
     "useExtensionsAdmin",
     "useExtensionsOverview",
     "useMemo",
+    "useMutation",
     "useNavigate",
     "usePageTitle",
     "usePageVisibility",
@@ -374,7 +378,8 @@
     "useQuery",
     "useQueryClient",
     "useRef",
-    "useState"
+    "useState",
+    "useVincularColaborador"
    ],
    "hooks_locais": [
     "useAuth",
@@ -383,13 +388,17 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
+    "useColaborador",
+    "useColaboradores",
+    "useEstadoEspelhoColaboradores",
     "useExtensionAudit",
     "useExtensionAuditHistory",
     "useExtensionsAdmin",
     "useExtensionsOverview",
     "usePageTitle",
     "usePageVisibility",
-    "usePermissions"
+    "usePermissions",
+    "useVincularColaborador"
    ],
    "tabelas": [
     "agent_devices",
@@ -397,6 +406,8 @@
     "agents",
     "audit_logs",
     "call_sessions",
+    "rh_colaboradores_espelho",
+    "rh_colaboradores_espelho_estado",
     "role_permissions",
     "user_profiles",
     "user_roles",
@@ -413,7 +424,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 49
   },
   {
    "protegida": false,
@@ -1665,6 +1676,51 @@
     "status"
    ],
    "arquivos_puxados": 33
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/colaboradores",
+   "componente": "Colaboradores",
+   "arquivo": "src/pages/Colaboradores.tsx",
+   "definida_em": "src/routes/protectedRoutes.tsx",
+   "hooks": [
+    "useColaborador",
+    "useColaboradores",
+    "useEffect",
+    "useEstadoEspelhoColaboradores",
+    "useMemo",
+    "useMutation",
+    "usePageTitle",
+    "useQuery",
+    "useQueryClient",
+    "useState",
+    "useVincularColaborador"
+   ],
+   "hooks_locais": [
+    "useColaborador",
+    "useColaboradores",
+    "useEstadoEspelhoColaboradores",
+    "usePageTitle",
+    "useVincularColaborador"
+   ],
+   "tabelas": [
+    "agents",
+    "rh_colaboradores_espelho",
+    "rh_colaboradores_espelho_estado"
+   ],
+   "rpcs": [
+    "log_audit_event"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 12
   },
   {
    "protegida": false,
@@ -5764,6 +5820,15 @@
    "resolve_para": "src/pages/Coaching.tsx"
   },
   {
+   "rotulo": "Colaboradores",
+   "destino": "/colaboradores",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "resolve_para": "src/pages/Colaboradores.tsx"
+  },
+  {
    "rotulo": "Compliance",
    "destino": "/compliance",
    "grupo": null,
@@ -6452,6 +6517,7 @@
   "Calls": "src/pages/Calls.tsx",
   "ClientErrors": "src/pages/admin/ClientErrors.tsx",
   "Coaching": "src/pages/Coaching.tsx",
+  "Colaboradores": "src/pages/Colaboradores.tsx",
   "Compliance": "src/pages/Compliance.tsx",
   "ConcurrencyConflicts": "src/pages/ConcurrencyConflicts.tsx",
   "ContactDetailSheet": "src/components/contacts/ContactDetailSheet.tsx",
@@ -6519,6 +6585,7 @@
   "SecurityDashboard": "src/pages/SecurityDashboard.tsx",
   "SecurityMonitoring": "src/pages/SecurityMonitoring.tsx",
   "SecurityReport": "src/pages/SecurityReport.tsx",
+  "SeletorColaborador": "src/components/admin/extensions/SeletorColaborador.tsx",
   "SessionManagement": "src/pages/SessionManagement.tsx",
   "Settings": "src/pages/Settings.tsx",
   "ShiftSwapSuggestions": "src/pages/ShiftSwapSuggestions.tsx",

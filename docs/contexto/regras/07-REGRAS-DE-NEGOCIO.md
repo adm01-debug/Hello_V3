@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85baca6543` · branch `main` · 2026-12-08 21:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f2b8e9e63` · branch `main` · 2026-12-08 21:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracker_matches` | Supervisors insert matches | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
 | `accounts` | Admin/supervisor full access on accounts | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `accounts` | CSM can view their accounts | SELECT | authenticated | permissive | `csm_agent_name = get_user_agent_name()` |  |
-| … +247 linhas — lista completa em `context.json` | | | | | | |
+| … +249 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| … +1095 linhas — lista completa em `context.json` | | |
+| … +1102 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -775,7 +775,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_parked_call` | Órbita de estacionamento inexistente | `supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql` |
 | `validate_parked_call` | Não é possível estacionar em uma órbita desativada | `supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql` |
 | `validate_parked_call` | Vaga % fora da faixa da órbita (%-%) | `supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql` |
-| `enforce_optimistic_lock` | OPTIMISTIC_LOCK_CONFLICT | `supabase/migrations/20261122210000_optimistic_lock_audit_survives_rollback.sql` |
 | `edge_function_url` | segredo edge_functions_base_url ausente no Vault | `supabase/migrations/20261126100000_edge_function_urls_from_vault.sql` |
 | `get_cron_health` | apenas administradores podem consultar a saude do cron | `supabase/migrations/20261126170000_cron_watchdog.sql` |
 | `increment_weekly_stats` | increment_weekly_stats: p_agent_id obrigatorio | `supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql` |
@@ -785,6 +784,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `assert_voip_trunk_admin` | voip_trunk_secret: somente admin | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
 | `voip_trunk_secret_upsert` | voip_trunk_secret_upsert: nome invalido (%) | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
 | `voip_trunk_secret_upsert` | voip_trunk_secret_upsert: senha vazia | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
+| `enforce_optimistic_lock` | OPTIMISTIC_LOCK_CONFLICT | `supabase/migrations/20261129230000_optimistic_lock_requires_version.sql` |
+| `enforce_optimistic_lock` | OPTIMISTIC_LOCK_CONFLICT | `supabase/migrations/20261129230000_optimistic_lock_requires_version.sql` |
 | `webhook_inbox_receive` | webhook_inbox_receive: provider obrigatorio | `supabase/migrations/20261129240000_webhook_inbox.sql` |
 | `webhook_inbox_receive` | webhook_inbox_receive: event_id obrigatorio (chave de idempotencia) | `supabase/migrations/20261129240000_webhook_inbox.sql` |
 | `purge_webhook_inbox` | purge_webhook_inbox: retencao minima de 1 dia (recebido %) | `supabase/migrations/20261129240000_webhook_inbox.sql` |
@@ -794,7 +795,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reorder_dialer_favorites` | position inválida | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `reorder_dialer_favorites` | favorito % não pertence ao usuário | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `get_agent_quality_ranking` | apenas administradores e supervisores veem o ranking de qualidade | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
-| `get_sla_compliance` | apenas administradores e supervisores veem a conformidade de SLA | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | `get_contact_interaction_metrics` | autenticacao obrigatoria | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | `get_optimistic_lock_stats` | autenticacao obrigatoria | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | `get_webhook_flush_daily` | apenas administradores e supervisores veem as metricas de flush | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
@@ -809,6 +809,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `voip_trunks_sem_senha_legada` | etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault) | `supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql` |
 | `descartar_indice` | indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
 | `descartar_indice` | indice % nao existe | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
+| `dp_ler_colaboradores` | dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn) | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
+| `get_sla_compliance` | apenas administradores e supervisores veem a conformidade de SLA | `supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql` |
+| `hold_events_marcar_orfaos` | hold_events_marcar_orfaos: exige admin ou supervisor | `supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -865,6 +868,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cadence_step_runs` | `step_type` | **livre (sem enum/CHECK)** |  |
 | `cadence_step_runs` | `status` | `done`, `failed`, `skipped` |  |
 | `webhook_inbox` | `status` | `failed`, `ignored`, `processed`, `queued`, `received` | `received` |
+| `rh_colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
 | `_s` | `status` | **livre (sem enum/CHECK)** |  |
 | `migration_status` | `status` | **livre (sem enum/CHECK)** |  |
 
@@ -885,9 +889,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `abandoned` | compara, filtra | `src/components/dashboard/RecentCalls.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/hooks/useSupervisorPanel.ts`<br>`src/pages/CallHistory.tsx`<br>`supabase/functions/check-goals/index.ts`<br>… +1 |
 | `status` | `accepted` | escreve | `src/hooks/useCrmFieldSuggestions.ts` |
 | `status` | `active` | compara, escreve, filtra | `src/components/agent/BargeInNotification.tsx`<br>`src/components/calls/ActiveCallBar.tsx`<br>`src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>… +20 |
+| `status` | `afastado` | compara | `src/pages/Colaboradores.tsx` |
 | `status` | `agent_high` | compara | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `status` | `agent_low` | escreve | `src/hooks/useTalkRatio.ts`<br>`src/lib/talkRatio.ts` |
 | `status` | `approved` | compara, escreve | `src/hooks/useScorecards.ts`<br>`src/hooks/useShiftSwapSuggestions.ts`<br>`src/hooks/useTimeOff.ts`<br>`src/pages/PasswordResetApproval.tsx`<br>`src/pages/Scheduling.tsx`<br>… +2 |
+| `status` | `ativo` | compara, escreve | `src/hooks/useColaboradores.ts`<br>`src/pages/Colaboradores.tsx` |
 | `status` | `available` | compara, escreve, filtra | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +5 |
 | `status` | `away` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/data/mockData.ts`<br>`supabase/functions/compute-adherence/index.ts` |
 | `status` | `beta` | escreve | `src/pages/Marketplace.tsx` |
@@ -902,6 +908,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `created` | escreve | `supabase/functions/auto-scorecard/index.ts` |
 | `status` | `critical` | compara | `src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/index.ts` |
 | `status` | `degraded` | compara | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
+| `status` | `desligado` | compara | `src/components/admin/extensions/SeletorColaborador.tsx`<br>`src/pages/Colaboradores.tsx` |
 | `status` | `dialing` | compara | `src/components/dialer/PredictiveDialerPanel.tsx` |
 | `status` | `disconnected` | compara, escreve | `src/components/calls/UnifiedSoftphone.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>`src/lib/elevenlabs-stub.ts` |
 | `status` | `disponivel` | escreve | `src/pages/Marketplace.tsx` |
@@ -912,6 +919,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `exhausted` | compara | `src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
 | `status` | `expired` | compara, escreve | `src/pages/PasswordResetApproval.tsx`<br>`src/pages/VerifyEmail.tsx`<br>`supabase/functions/approve-password-reset/index.ts` |
 | `status` | `failed` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VirtualFax.tsx`<br>`supabase/functions/_shared/call-patterns.ts`<br>… +4 |
+| `status` | `ferias` | compara | `src/pages/Colaboradores.tsx` |
 | `status` | `fulfilled` | compara | `supabase/functions/health-check/index.ts` |
 | `status` | `future` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `generating` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/hooks/useMeetingSummary.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
@@ -957,6 +965,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `success` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/admin/ldap/types.ts`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VerifyEmail.tsx`<br>… +2 |
 | `status` | `system` | escreve | `supabase/functions/check-goals/index.ts` |
 | `status` | `today` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
+| `status` | `todos` | compara | `src/pages/Colaboradores.tsx` |
 | `status` | `tomorrow` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `transferring` | compara, escreve | `src/hooks/useCallTransfer.ts`<br>`src/hooks/useMultiChannelCall.ts` |
 | `status` | `unknown` | compara, escreve | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`supabase/functions/health-check/index.ts`<br>`supabase/functions/health-check/slo-budget.ts` |
@@ -1939,6 +1948,7 @@ _nenhum item encontrado_
 
 | Constante | Valor | Arquivo |
 |---|---|---|
+| `SEM_VINCULO` | `'sem-vinculo'` | `src/components/admin/extensions/SeletorColaborador.tsx` |
 | `IDIOMA_VAZIO` | `'__nenhum__'` | `src/components/calls/MeetingSummaryCard.tsx` |
 | `PREVIEW_TEXT` | `'Assistente de voz pronto para discar.'` | `src/components/dialer/phone/VoicePreferencesPanel.tsx` |
 | `SEVEN_DAYS_MS` | `7` | `src/components/executive/AgentAssistDashboardCard.tsx` |
@@ -2120,6 +2130,8 @@ _nenhum item encontrado_
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-blocked-ip/index.ts` |
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-new-device/index.ts` |
 | `MAX_FAX_BYTES` | `20` | `supabase/functions/ocr-virtual-fax/index.ts` |
+| `SEGREDO_CRON` | `"colaboradores_dp_cron_token"` | `supabase/functions/sync-colaboradores-dp/index.ts` |
+| `TAMANHO_LOTE` | `500` | `supabase/functions/sync-colaboradores-dp/index.ts` |
 | `ITENS_POR_EXECUCAO` | `50` | `supabase/functions/sync-crm-queue/index.ts` |
 | `MAX_AUDIO_BYTES` | `25` | `supabase/functions/transcribe-recording/index.ts` |
 | `VALIDADE_SEGUNDOS` | `3600` | `supabase/functions/turn-credentials/index.ts` |
@@ -2174,6 +2186,8 @@ _nenhum item encontrado_
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useCallQueues.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useCallQueues.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useClientErrors.ts` |
+| `staleTime: 10 * 60 * 1000,` | `src/hooks/useColaboradores.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useColaboradores.ts` |
 | `if (alert.severity !== 'critical') setTimeout(() => notification.close(), 10000);` | `src/hooks/useCriticalAlertNotifications.ts` |
 | `const start = new Date(now.getTime() - Math.max(days - 1, 0) * 24 * 60 * 60 * 1000);` | `src/hooks/useDealPipelineTrend.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDealPipelineTrend.ts` |
@@ -2296,6 +2310,8 @@ _nenhum item encontrado_
 | `WHERE created_at < now() - interval '30 days'` | `supabase/migrations/20261205005000_retencao_logs_por_classe.sql` |
 | `WHERE created_at < now() - interval '90 days'` | `supabase/migrations/20261205005000_retencao_logs_por_classe.sql` |
 | `AND started_at < now() - interval '1 day';` | `supabase/migrations/20261205010000_hold_events_orfaos.sql` |
+| `'host=db.frjbfeamybqsejlvmqbl.supabase.co port=5432 dbname=postgres user=dp_reader password=PENDENTE sslmode=require connect_timeout=5',` | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
+| `DELETE FROM net._http_response WHERE created < now() - interval '1 day';` | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
 
 ### H.3 Limites de paginação
 
@@ -2473,6 +2489,7 @@ _nenhum item encontrado_
 | >{stagesError}</span>}        {pendingStage && (         <div           className= | `src/components/accounts/AccountJourneyControl.tsx` |
 | Erro ao carregar trunks | `src/components/admin/extensions/BulkAssignTrunkDialog.tsx` |
 | Falha ao atribuir trunk | `src/components/admin/extensions/BulkAssignTrunkDialog.tsx` |
+| Falha ao vincular | `src/components/admin/extensions/SeletorColaborador.tsx` |
 | ; import { Badge } from  | `src/components/admin/webhook-health/WebhookSecretsCard.tsx` |
 | O navegador bloqueou a cópia | `src/components/admin/webhook-health/WebhookSecretsCard.tsx` |
 | Data do retorno inválida | `src/components/ai/AICallAnalysis.tsx` |
@@ -2727,8 +2744,7 @@ _nenhum item encontrado_
 | Não foi possível reservar o contato na fila. Campanha pausada. | `src/hooks/usePredictiveDialer.ts` |
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
-| Not authenticated | `src/hooks/useProfile.ts` |
-| … +273 linhas — lista completa em `context.json` | |
+| … +274 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3535,3 +3551,4 @@ _nenhum item encontrado_
 | ')` em `contact_interactions` sem limite | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | ) AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | ) AS qtd FROM base WHERE user_id IS NOT NULL GROUP BY user_id ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| o DP e lido por dblink com um papel de privilegio minimo cujo DSN mora no | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
