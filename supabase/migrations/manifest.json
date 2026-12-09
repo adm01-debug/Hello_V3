@@ -111,6 +111,12 @@
       "objetos": [
         { "tipo": "tabela", "nome": "agent_status_history" }
       ]
+    },
+    {
+      "arquivo": "20261209200000_hold_events_exige_chamada.sql",
+      "objetos": [
+        { "tipo": "constraint", "tabela": "hold_events", "nome": "hold_events_exige_chamada", "exigeTexto": ["call_session_id"] }
+      ]
     }
   ]
 }
