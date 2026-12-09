@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d3c147fbb090c113165fa71d556ddf8592550592` (2026-12-08T23:50:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `28fa988ef36fddaa6fad394e6548321bbd90bb02` (2026-12-08T21:27:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2106 |
 | arquivos_codigo | 1499 |
-| linhas_codigo | 201877 |
+| linhas_codigo | 201884 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -389,13 +389,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11759 nós · 30521 arestas · 1030 comunidades · grafo do commit `d3c147fb`
+- 11759 nós · 30521 arestas · 1030 comunidades · grafo do commit `28fa988e`
 - comunidades maiores: card.tsx (303), cn (250), vitest (213), usePageTitle (204), react (200), @tanstack/react-query (161), traceHeaders (157), logger.ts (137), PredictiveDialerPanel.tsx (135), sonner (124), client.ts (122), react-router-dom (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (184)
+- docs/qa/05-PROGRESSO.md (183)
 - docs/edge-functions/README.md (30)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - src/integrations/supabase/types.ts (18)
@@ -452,6 +452,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `28fa988` fix(auditoria): desempate por id na paginacao da trilha de roles (#737)
 - 2026-12-08 `d3c147f` fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)
 - 2026-12-08 `5150a90` docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)
 - 2026-12-08 `41a3e3b` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)
@@ -466,7 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `be5a201` infra(banco): revoga EXECUTE de anon nas ultimas 10 SECURITY DEFINER (#706)
 - 2026-12-08 `1dce7cb` feat: espelho de colaboradores do DP e vinculo ramal -> colaborador (#694)
 - 2026-12-08 `58e44eb` fix(ci): deploy-edge volta a publicar edge function pela CLI (#698)
-- 2026-12-08 `85baca6` infra(ci): orcamento de 25 min no job de qualidade (#733)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

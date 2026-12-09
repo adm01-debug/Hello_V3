@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auditoria): desempate por id na paginacao da trilha de roles (#737)",
    "fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)",
    "docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)",
    "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)",
-   "fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)",
-   "fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)"
+   "fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)"
   ]
  },
  "pr_template": null,

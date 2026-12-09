@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d3c147fbb090c113165fa71d556ddf8592550592",
+  "commit": "28fa988ef36fddaa6fad394e6548321bbd90bb02",
   "branch": "main",
-  "data_commit": "2026-12-08T23:50:58Z",
+  "data_commit": "2026-12-08T21:27:15-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "28fa988",
+    "data": "2026-12-08",
+    "assunto": "fix(auditoria): desempate por id na paginacao da trilha de roles (#737)"
+   },
    {
     "sha": "d3c147f",
     "data": "2026-12-08",
@@ -126,22 +131,17 @@
     "sha": "3285b62",
     "data": "2026-12-08",
     "assunto": "fix(ci): guard R7-ssrf resolve destino ate a declaracao e fecha itens 277/278/283 (#725)"
-   },
-   {
-    "sha": "0a8ef0c",
-    "data": "2026-12-08",
-    "assunto": "fix(edges): 22 edges param de vazar mensagem interna no 500 (item 213) (#723)"
    }
   ],
   "arquivos_mudados_7d": 673,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 258
+    "mudancas": 257
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 184
+    "mudancas": 183
    },
    {
     "pasta": "src/lib/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 67
+    "mudancas": 65
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 184
+    "mudancas": 183
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2106,
   "arquivos_codigo": 1499,
-  "linhas_codigo": 201877,
+  "linhas_codigo": 201884,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 170,
-   "linhas": 26742
+   "linhas": 26749
   },
   "src/routes": {
    "arquivos": 5,
