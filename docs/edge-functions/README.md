@@ -126,7 +126,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voip-sla-report` | Edge Function: voip-sla-report | header-only | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 120 |
 | `voip-trunks-healthcheck` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `FAILOVER_NOTIFY_TOKEN` | 199 |
 | `voip-trunks-manage` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 217 |
-| `wavoip-call` | edge-stub-ok: NÃO implementa a API Wavoip. Os 4 `case` devolvem objetos fabricados sem | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `WAVOIP_TOKEN` | 121 |
+| `wavoip-call` | edge-stub-ok: NÃO implementa a API Wavoip — e não finge que implementa. | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 65 |
 | `webauthn-authenticate` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `WEBAUTHN_ALLOWED_ORIGINS` | 232 |
 | `webauthn-challenge` | Emite o desafio de autenticacao WebAuthn para um login SEM sessao ativa. | publico | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 85 |
 | `webhook-handler` | — | publico | sim | — | — | src 2 / mig 0 / edge 1 / e2e 0 | — | 135 |

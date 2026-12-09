@@ -181,6 +181,66 @@ describe('useWavoipCall', () => {
     expect(mockToast.error).toHaveBeenCalledWith('Falha ao iniciar chamada');
   });
 
+  it('startCall failure (edge 501) surfaces the edge message instead of the generic fallback', async () => {
+    const { result } = renderHook(() => useWavoipCall());
+    await waitFor(() => expect(result.current.isConfigured).toBe(true));
+
+    const corpo = JSON.stringify({
+      success: false,
+      code: 'NOT_IMPLEMENTED',
+      error: 'Chamada por WhatsApp-Voz nao esta implementada neste ambiente.',
+    });
+    setInvoke({
+      data: null,
+      error: {
+        name: 'FunctionsHttpError',
+        message: 'Edge Function returned a non-2xx status code',
+        context: new Response(corpo, {
+          status: 501,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      },
+    });
+
+    let ok: boolean | undefined;
+    await act(async () => {
+      ok = await result.current.startCall('111');
+    });
+    expect(ok).toBe(false);
+    expect(result.current.status).toBe('error');
+    expect(result.current.error).toBe(
+      'Chamada por WhatsApp-Voz nao esta implementada neste ambiente.',
+    );
+    expect(mockToast.error).toHaveBeenCalledWith(
+      'Chamada por WhatsApp-Voz nao esta implementada neste ambiente.',
+    );
+    expect(mockToast.success).not.toHaveBeenCalled();
+  });
+
+  it('checkConfiguration with edge 501 reports the edge message', async () => {
+    const corpo = JSON.stringify({
+      success: false,
+      code: 'NOT_IMPLEMENTED',
+      error: 'Canal WhatsApp-Voz indisponivel.',
+    });
+    setInvoke({
+      data: null,
+      error: {
+        name: 'FunctionsHttpError',
+        message: 'Edge Function returned a non-2xx status code',
+        context: new Response(corpo, {
+          status: 501,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      },
+    });
+
+    const { result } = renderHook(() => useWavoipCall());
+    await waitFor(() => expect(result.current.error).toBe('Canal WhatsApp-Voz indisponivel.'));
+    expect(result.current.isConfigured).toBe(false);
+    expect(result.current.status).toBe('disconnected');
+  });
+
   it('startCall thrown error sets error message from exception', async () => {
     const { result } = renderHook(() => useWavoipCall());
     await waitFor(() => expect(result.current.isConfigured).toBe(true));

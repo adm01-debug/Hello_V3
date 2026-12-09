@@ -100,7 +100,7 @@ export function DialpadTab({
             {wavoipConfigured ? 'WhatsApp Conectado' : 'WhatsApp Calls'}
           </p>
           <p className="text-xs text-muted-foreground mt-1">
-            {wavoipConfigured ? 'Pronto para fazer chamadas de voz via WhatsApp' : 'Configure o token Wavoip nas configurações'}
+            {wavoipConfigured ? 'Pronto para fazer chamadas de voz via WhatsApp' : 'Canal de voz por WhatsApp não implementado neste sistema'}
           </p>
           {wavoipConfigured && (
             <div className="flex items-center justify-center gap-1 mt-2">
