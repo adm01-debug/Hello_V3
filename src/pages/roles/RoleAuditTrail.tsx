@@ -136,8 +136,13 @@ export function RoleAuditTrail() {
       try {
         const from = page * PAGE_SIZE;
         const to = from + PAGE_SIZE - 1;
+        // `id` como desempate: varias linhas de auditoria nascem no mesmo
+        // `created_at` (mesma transacao) e, sem ordem secundaria, o Postgres nao
+        // garante a mesma ordem entre duas paginas -- a linha pode repetir numa
+        // pagina e sumir na seguinte.
         const { data, error, count } = await buildBase()
           .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
           .range(from, to);
         if (error) throw error;
         if (!cancelled) {
@@ -165,7 +170,9 @@ export function RoleAuditTrail() {
     setIsExporting(true);
     try {
       const data = await lerTodasAsPaginas<AuditEntry>(() =>
-        buildBase().order('created_at', { ascending: false }),
+        buildBase()
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false }),
       );
       const csv = toCsv(data);
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
