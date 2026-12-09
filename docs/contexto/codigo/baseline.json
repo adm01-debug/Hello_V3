@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d75e27c2e751e676066191f71e4494a40df366b4",
+  "commit": "96dd8764ef971efce6de1bf1fcedafd49579fb8c",
   "branch": "main",
-  "data_commit": "2026-12-09T17:01:32-03:00",
+  "data_commit": "2026-12-09T17:41:29-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "96dd876",
+    "data": "2026-12-09",
+    "assunto": "fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)"
+   },
    {
     "sha": "d75e27c",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "1dce7cb",
     "data": "2026-12-08",
     "assunto": "feat: espelho de colaboradores do DP e vinculo ramal -> colaborador (#694)"
-   },
-   {
-    "sha": "58e44eb",
-    "data": "2026-12-08",
-    "assunto": "fix(ci): deploy-edge volta a publicar edge function pela CLI (#698)"
    }
   ],
-  "arquivos_mudados_7d": 694,
+  "arquivos_mudados_7d": 697,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 178
+    "mudancas": 179
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 178
+    "mudancas": 179
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -238,11 +238,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 8
+    "arquivo": ".env.example",
+    "mudancas": 7
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/qa/06-PAGINAS-PUBLICAS.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "scripts/audit-edge-functions.ts",
     "mudancas": 5
    },
    {
     "arquivo": "scripts/ci/apply-migrations.sh",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2114,
   "arquivos_codigo": 1506,
-  "linhas_codigo": 202358,
+  "linhas_codigo": 202357,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 171,
-   "linhas": 26837
+   "linhas": 26836
   },
   "src/routes": {
    "arquivos": 5,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d75e27c2e751e676066191f71e4494a40df366b4` (2026-12-09T17:01:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `96dd8764ef971efce6de1bf1fcedafd49579fb8c` (2026-12-09T17:41:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2114 |
 | arquivos_codigo | 1506 |
-| linhas_codigo | 202358 |
+| linhas_codigo | 202357 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -389,13 +389,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11804 nós · 30616 arestas · 1027 comunidades · grafo do commit `d75e27c2`
-- comunidades maiores: card.tsx (312), cn (225), vitest (222), client.ts (209), react (206), usePageTitle (170), buildCorsHeaders (141), CallDetailDialog.tsx (140), @tanstack/react-query (124), sonner (118), ONDA 2 — Fluxos principais quebrados (056–100) (115), traceHeaders (112)
+- 11805 nós · 30617 arestas · 1094 comunidades · grafo do commit `96dd8764`
+- comunidades maiores: card.tsx (284), client.ts (208), vitest (196), react (195), cn (181), protectedRoutes.tsx (168), buildCorsHeaders (140), traceHeaders (137), react-router-dom (110), utils.ts (110), 5. Em uso por rota (106), lucide-react (100)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (178)
+- docs/qa/05-PROGRESSO.md (179)
 - docs/edge-functions/README.md (32)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - src/integrations/supabase/types.ts (18)
@@ -405,8 +405,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (12)
 - docs/qa/03-ACHADOS.md (12)
 - deno.lock (8)
-- supabase/config.toml (8)
 - .env.example (7)
+- supabase/config.toml (7)
 - supabase/functions/analyze-live-utterance/index.ts (7)
 - src/components/calls/UnifiedSoftphone.tsx (6)
 - src/hooks/useSipCall.ts (6)
@@ -452,6 +452,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `96dd876` fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)
 - 2026-12-09 `d75e27c` fix(teams): edge e pagina deixam de gravar registro fantasma de gravacao (#749)
 - 2026-12-09 `6d84115` chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)
 - 2026-12-09 `f7fc11c` chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)
@@ -466,7 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `d3c147f` fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)
 - 2026-12-08 `5150a90` docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)
 - 2026-12-08 `41a3e3b` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)
-- 2026-12-08 `97277da` fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
