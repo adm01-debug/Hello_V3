@@ -783,6 +783,16 @@
           ]
         }
       ]
+    },
+    {
+      "arquivo": "20261209210000_revoke_anon_registrar_mudanca_status.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "registrar_mudanca_status_agente"
+        }
+      ],
+      "observacao": "Hardening: a funcao de gatilho e SECURITY DEFINER e ainda tinha EXECUTE para PUBLIC/anon em producao (medido 2026-12-09)."
     }
   ],
   "medicao20261209": {
