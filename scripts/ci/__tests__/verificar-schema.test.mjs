@@ -38,6 +38,26 @@ test('migration do repo sem entrada no manifesto e acusada', () => {
   assert.deepEqual(migrationsForaDoManifesto(manifesto, ['20261128170000_hold_time_from_events.sql']), []);
 });
 
+test('indice e policy sao conferidos pelo `existe`, como os demais tipos', () => {
+  assert.equal(avaliar({ tipo: 'indice', tabela: 't', nome: 'idx_t' }, [{ existe: true }]), true);
+  assert.equal(avaliar({ tipo: 'indice', tabela: 't', nome: 'idx_t' }, [{ existe: false }]), false);
+  assert.equal(avaliar({ tipo: 'policy', tabela: 't', nome: 'p' }, [{ existe: true }]), true);
+  assert.equal(avaliar({ tipo: 'policy', tabela: 't', nome: 'p' }, [{ existe: false }]), false);
+});
+
+test('o manifesto so usa tipos que o script sabe conferir', () => {
+  const aceitos = new Set(['funcao', 'tabela', 'coluna', 'trigger', 'constraint', 'cron', 'indice', 'policy']);
+  for (const m of manifesto.migrations) {
+    for (const o of m.objetos) {
+      assert.ok(aceitos.has(o.tipo), `${m.arquivo}: tipo "${o.tipo}" nao conferivel`);
+      assert.ok(o.nome && typeof o.nome === 'string', `${m.arquivo}: objeto sem nome`);
+      if (['coluna', 'indice', 'policy', 'constraint'].includes(o.tipo)) {
+        assert.ok(o.tabela, `${m.arquivo}: ${o.tipo} ${o.nome} sem tabela`);
+      }
+    }
+  }
+});
+
 test('o manifesto cobre as 10 migrations recentes que a medicao listou', () => {
   const cobertos = new Set(manifesto.migrations.map((m) => m.arquivo.slice(0, 14)));
   for (const ts of manifesto.medicao20261204.recentesForaDoLedger) {

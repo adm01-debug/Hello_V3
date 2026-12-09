@@ -16,6 +16,9 @@
  *
  * O banco e consultado pela RPC public.exec_sql (somente-leitura no uso normal). O token vem de
  * SUPABASE_URL + SUPABASE_SECRET_KEY no ambiente; sem eles, --banco e obrigatorio.
+ *
+ * Tipos de objeto aceitos no manifesto: funcao, tabela, coluna, trigger, constraint, cron, indice,
+ * policy. Tipo fora dessa lista aborta a execucao — nao vira "presente" por omissao.
  */
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -44,6 +47,13 @@ const CONSULTAS = {
        '') as definicao`,
   cron: ({ nome }) =>
     `select exists(select 1 from cron.job where jobname = ${lit(nome)}) as existe`,
+  indice: ({ nome }) =>
+    `select exists(select 1 from pg_indexes
+      where schemaname = 'public' and indexname = ${lit(nome)}) as existe`,
+  policy: ({ nome, tabela }) =>
+    `select exists(select 1 from pg_policies
+      where schemaname = 'public' and policyname = ${lit(nome)}
+        and (${lit(tabela ?? '')} = '' or tablename = ${lit(tabela ?? '')})) as existe`,
 };
 
 function lit(valor) {
@@ -107,6 +117,9 @@ async function consultarBanco(manifesto, url, chave) {
   for (const m of manifesto.migrations) {
     resultados[m.arquivo] = {};
     for (const o of m.objetos) {
+      if (!CONSULTAS[o.tipo]) {
+        throw new Error(`tipo desconhecido no manifesto: "${o.tipo}" (${m.arquivo}). Tipos aceitos: ${Object.keys(CONSULTAS).join(', ')}.`);
+      }
       const chaveObjeto = `${o.tipo}:${o.tabela ?? ''}:${o.nome}`;
       const resposta = await fetch(`${url}/rest/v1/rpc/exec_sql`, {
         method: 'POST',
