@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "326fd60bddd13560bdac8e18347c5f111086f4f2",
+  "commit": "2280bb2c47c1761edd40de094cbde7fec7aa6d8e",
   "branch": "main",
-  "data_commit": "2026-12-09T13:07:13-03:00",
+  "data_commit": "2026-12-09T14:46:08-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2280bb2",
+    "data": "2026-12-09",
+    "assunto": "test(edges): cobre as 3 edges criticas sem teste (#743)"
+   },
    {
     "sha": "326fd60",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "432b5a3",
     "data": "2026-12-08",
     "assunto": "fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)"
-   },
-   {
-    "sha": "b3bd539",
-    "data": "2026-12-08",
-    "assunto": "docs(auditoria): 110 PRs fechadas sem merge lidas uma a uma, nenhuma perda de trabalho (#724)"
    }
   ],
-  "arquivos_mudados_7d": 676,
+  "arquivos_mudados_7d": 683,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 51
+    "mudancas": 48
    },
    {
     "pasta": "src/lib/security",
@@ -176,12 +176,12 @@
     "mudancas": 33
    },
    {
-    "pasta": "src/components/compliance",
+    "pasta": "docs/edge-functions/README.md",
     "mudancas": 31
    },
    {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 30
+    "pasta": "src/components/compliance",
+    "mudancas": 31
    },
    {
     "pasta": "src/components/executive",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2107,
-  "arquivos_codigo": 1499,
-  "linhas_codigo": 201898,
+  "arquivos_total": 2113,
+  "arquivos_codigo": 1505,
+  "linhas_codigo": 202261,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 178,
   "migrations": 350,
   "cron_jobs": 23,
-  "testes": 571,
+  "testes": 574,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 139
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 250,
-   "linhas": 28277
+   "arquivos": 256,
+   "linhas": 28640
   },
   "tailwind.config.ts": {
    "arquivos": 1,

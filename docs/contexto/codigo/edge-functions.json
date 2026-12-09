@@ -288,8 +288,8 @@
   {
    "nome": "approve-password-reset",
    "entrada": "supabase/functions/approve-password-reset/index.ts",
-   "arquivos": 1,
-   "linhas": 155,
+   "arquivos": 2,
+   "linhas": 183,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -321,7 +321,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "auto-scorecard",
@@ -653,8 +653,8 @@
   {
    "nome": "check-hold-alerts",
    "entrada": "supabase/functions/check-hold-alerts/index.ts",
-   "arquivos": 1,
-   "linhas": 126,
+   "arquivos": 2,
+   "linhas": 167,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -681,7 +681,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "check-queue-metrics",
@@ -2127,8 +2127,8 @@
   {
    "nome": "request-password-reset",
    "entrada": "supabase/functions/request-password-reset/index.ts",
-   "arquivos": 1,
-   "linhas": 132,
+   "arquivos": 2,
+   "linhas": 140,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2157,7 +2157,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "rls-audit",

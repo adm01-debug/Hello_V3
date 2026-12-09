@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `326fd60bdd` · branch `main` · 2026-12-09 16:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2280bb2c47` · branch `main` · 2026-12-09 17:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -302,12 +302,12 @@
 | `ConversationStatus` (TS) | open \| pending \| snoozed |  | `supabase/functions/_shared/routing-rules.ts` |
 | `HmacResult` (TS) | valid \| invalid \| missing \| not_configured |  | `supabase/functions/_shared/webhook-signature.ts` |
 | `TalkRatioStatus` (TS) | agent_low \| agent_high \| optimal \| insufficient_data |  | `supabase/functions/analyze-talk-ratio/index.ts` |
+| `AcaoPedido` (TS) | aprovar \| nao_encontrado \| ja_processado \| expirado |  | `supabase/functions/approve-password-reset/regra.ts` |
+| `SeveridadeEspera` (TS) | critical \| warning |  | `supabase/functions/check-hold-alerts/severity.ts` |
 | `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed", "resolved" |  | `supabase/functions/enforce-sla/index.ts` |
 | `BudgetStatus` (TS) | healthy \| warning \| exhausted \| unknown |  | `supabase/functions/health-check/slo-budget.ts` |
 | `GeoMode` (TS) | allowlist \| blocklist |  | `supabase/functions/validate-geo/decide.ts` |
-| `GeoVerdict` (TS) | allowed \| blocked \| not_configured \| unknown_country \| invalid_mode |  | `supabase/functions/validate-geo/decide.ts` |
-| `AnomalyKind` (TS) | spike \| drift \| outage |  | `supabase/functions/voip-anomaly-remediation/index.ts` |
-| … +4 linhas — lista completa em `context.json` | | | |
+| … +6 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

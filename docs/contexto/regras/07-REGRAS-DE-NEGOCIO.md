@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `326fd60bdd` · branch `main` · 2026-12-09 16:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2280bb2c47` · branch `main` · 2026-12-09 17:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1199,6 +1199,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ConversationStatus | open \| pending \| snoozed | `supabase/functions/_shared/routing-rules.ts` |
 | HmacResult | valid \| invalid \| missing \| not_configured | `supabase/functions/_shared/webhook-signature.ts` |
 | TalkRatioStatus | agent_low \| agent_high \| optimal \| insufficient_data | `supabase/functions/analyze-talk-ratio/index.ts` |
+| AcaoPedido | aprovar \| nao_encontrado \| ja_processado \| expirado | `supabase/functions/approve-password-reset/regra.ts` |
+| SeveridadeEspera | critical \| warning | `supabase/functions/check-hold-alerts/severity.ts` |
 | STATUS_AVALIADOS | "open", "pending", "snoozed", "closed", "resolved" | `supabase/functions/enforce-sla/index.ts` |
 | BudgetStatus | healthy \| warning \| exhausted \| unknown | `supabase/functions/health-check/slo-budget.ts` |
 | GeoMode | allowlist \| blocklist | `supabase/functions/validate-geo/decide.ts` |
@@ -2143,6 +2145,7 @@ _nenhum item encontrado_
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-blocked-ip/index.ts` |
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-new-device/index.ts` |
 | `MAX_FAX_BYTES` | `20` | `supabase/functions/ocr-virtual-fax/index.ts` |
+| `TAMANHO_MAXIMO_EMAIL` | `255` | `supabase/functions/request-password-reset/email.ts` |
 | `SEGREDO_CRON` | `"colaboradores_dp_cron_token"` | `supabase/functions/sync-colaboradores-dp/index.ts` |
 | `TAMANHO_LOTE` | `500` | `supabase/functions/sync-colaboradores-dp/index.ts` |
 | `ITENS_POR_EXECUCAO` | `50` | `supabase/functions/sync-crm-queue/index.ts` |
@@ -2810,7 +2813,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4013 testes em 488 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4030 testes em 491 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3004,6 +3007,7 @@ _nenhum item encontrado_
 | `src/pages/admin/__tests__/CronHealthCard.test.tsx` | 8 | CronHealthCard · mostra esqueleto enquanto carrega · avisa quando nao ha cron agendado · exibe job saudavel com cadencia e execucoes … |
 | `src/pages/roles/__tests__/useRoles.test.ts` | 8 | useRoles · carrega roles e enriquece com email/nome · mostra erro ao carregar falhar · addRole retorna false quando usuário não existe … |
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 8 | cors: origem de producao (Vercel) e ecoada · cors: origem desconhecida nao recebe Access-Control-Allow-Origin · cors: subdominio arbitrario de lovable.app nao e aceito por padrao · cors: preview da Lovable em uso continua liberado pela lista … |
+| `supabase/functions/check-hold-alerts/__tests__/index.test.ts` | 8 | check-hold-alerts: abaixo do limiar de aviso nao gera alerta · check-hold-alerts: limiar de aviso gera warning · check-hold-alerts: limiar critico gera critical · check-hold-alerts: warning existente e promovido a critical … |
 | `supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts` | 8 | cron: aceita o bearer exato do Vault · cron: rejeita quando o secret nao esta configurado · cron: rejeita token errado de mesmo tamanho · cron: rejeita token com tamanho diferente … |
 | `supabase/functions/email-inbound/__tests__/index.test.ts` | 8 | email-inbound: sem message_id devolve 422 (sem chave nao ha idempotencia) · email-inbound: from/subject ausentes continuam devolvendo 400 · email-inbound: subject acima do teto devolve 422 com o campo apontado · email-inbound: ticket ja existente responde 200 idempotent_replay sem escrever … |
 | `supabase/functions/voip-recommendations/__tests__/index.test.ts` | 8 | buildRecommendations - sistema saudável retorna lista vazia · buildRecommendations - capacidade saturada gera crítico de prioridade máxima · buildRecommendations - múltiplos sinais ordenados por prioridade descendente · buildRecommendations - jitter alto gera ação de função (testar conexão) … |
@@ -3113,8 +3117,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAtalhosChamada.test.tsx` | 5 | useAtalhosChamada · Alt + letra dispara a ação pelo code da tecla (vale para o Option do Mac) · ação ausente não bloqueia a tecla; Ctrl/Shift e repetição são ignorados · Alt + letra funciona com o cursor no campo do número … |
 | `src/hooks/__tests__/useBlfBoard.test.tsx` | 5 | useBlfBoard · monta o mural com agentes, sessao ativa e chamada estacionada · filtra pelo termo de busca sem perder o total do resumo · propaga o erro do banco em vez de mostrar mural vazio como sucesso … |
 | `src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx` | 5 | useBlockedAccessLogs · fetches logs and processes stats · handles fetch error · filters logs by search, country, reason; clears filters … |
-| `src/hooks/__tests__/useConsent.coverage.test.tsx` | 5 | useConsent · carrega registros sem contactId · carrega registros filtrando por contactId · registra consentimento com sucesso … |
-| … +188 linhas — lista completa em `context.json` | | |
+| … +191 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3495,11 +3498,13 @@ _nenhum item encontrado_
 | * Escritas de negócio (tabelas), sem contar as RPCs de controle como o rate limit. */ | `supabase/functions/_shared/testing/backend-falso.ts` |
 | Limit is 10000 | `supabase/functions/analyze-call/analyze-call_test.ts` |
 | Input validation with auditing for 422 errors | `supabase/functions/analyze-call/index.ts` |
+| * Um vencimento ilegivel nao vira "expirado": o pedido segue para aprovacao. */ | `supabase/functions/approve-password-reset/regra.ts` |
 | `confidence` esta em `required` no tool schema, mas o modelo pode omitir: | `supabase/functions/chatbot-respond/index.ts` |
 | Edge function ausente: existiam apenas os testes. Sem ela o discador nao tinha | `supabase/functions/check-calling-hours/index.ts` |
 | Edge function ausente: existiam apenas os testes. As regras de negocio | `supabase/functions/check-dnc/index.ts` |
 | Create a dummy call session for the alert (since call_session_id is required) | `supabase/functions/check-goals/index.ts` |
 | ').limit(1).maybeSingle(); | `supabase/functions/check-hold-alerts/index.ts` |
+| Regra de severidade do alerta de tempo de espera, fora do handler HTTP para | `supabase/functions/check-hold-alerts/severity.ts` |
 | Apenas admin pode invocar manualmente | `supabase/functions/cleanup-lock-conflicts/index.ts` |
 | nao toca storage, e o bucket `call-recordings` cresceria sem limite. A regra | `supabase/functions/cleanup-recordings/index.ts` |
 | de negocio e 180 dias. | `supabase/functions/cleanup-recordings/index.ts` |
@@ -3526,6 +3531,7 @@ _nenhum item encontrado_
 | Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
 | que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
 | A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir. | `supabase/functions/redact-sensitive-audio/index.ts` |
+| ser exercitada por teste. Mantem a regra que ja existia no handler: valor | `supabase/functions/request-password-reset/email.ts` |
 | Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o | `supabase/functions/request-password-reset/index.ts` |
 | busca passa a devolver apenas as chamadas que aquele agente pode ver. | `supabase/functions/search-calls/index.ts` |
 | de sistema e nao deve carregar markup (E011). | `supabase/functions/send-notification/index.ts` |

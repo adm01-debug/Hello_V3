@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "326fd60bddd13560bdac8e18347c5f111086f4f2",
+  "sha": "2280bb2c47c1761edd40de094cbde7fec7aa6d8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-09 16:26 UTC",
-  "files_total": 2154,
-  "code_files": 1926,
-  "code_lines": 237626
+  "generated_at": "2026-12-09 17:54 UTC",
+  "files_total": 2160,
+  "code_files": 1932,
+  "code_lines": 237989
  },
  "version": "1.3.2",
- "facts_hash": "6dcafcb3848bb0df",
+ "facts_hash": "deff63852b8b95e6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 751,
-   ".ts": 707,
+   ".ts": 713,
    ".sql": 426,
    ".mjs": 35,
    ".py": 5,
@@ -37723,8 +37723,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 250,
-   "lines": 28277,
+   "files": 256,
+   "lines": 28640,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -37862,7 +37862,7 @@
     "index.ts: handler",
     "schema.ts: AnalyzeCallSchema, AnalyzeCall",
     "index.ts: TalkRatioStatus, talkRatioStatus",
-    "index.ts: handler"
+    "regra.ts: AcaoPedido, PedidoReset, decidirPedido, marcarExpirado"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
@@ -42414,6 +42414,11 @@
    ]
   },
   "external": {
+   "http://localhost:54321": [
+    "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+    "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "supabase/functions/request-password-reset/__tests__/index.test.ts"
+   ],
    "https://...": [
     "scripts/audit-edge-functions.ts"
    ],
@@ -44198,6 +44203,16 @@
     "file": "supabase/functions/analyze-talk-ratio/index.ts",
     "name": "TalkRatioStatus",
     "values": "agent_low | agent_high | optimal | insufficient_data"
+   },
+   {
+    "file": "supabase/functions/approve-password-reset/regra.ts",
+    "name": "AcaoPedido",
+    "values": "aprovar | nao_encontrado | ja_processado | expirado"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/severity.ts",
+    "name": "SeveridadeEspera",
+    "values": "critical | warning"
    },
    {
     "file": "supabase/functions/enforce-sla/index.ts",
@@ -47547,6 +47562,10 @@
     "text": "Input validation with auditing for 422 errors"
    },
    {
+    "file": "supabase/functions/approve-password-reset/regra.ts",
+    "text": "* Um vencimento ilegivel nao vira \"expirado\": o pedido segue para aprovacao. */"
+   },
+   {
     "file": "supabase/functions/chatbot-respond/index.ts",
     "text": "`confidence` esta em `required` no tool schema, mas o modelo pode omitir:"
    },
@@ -47565,6 +47584,10 @@
    {
     "file": "supabase/functions/check-hold-alerts/index.ts",
     "text": "').limit(1).maybeSingle();"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/severity.ts",
+    "text": "Regra de severidade do alerta de tempo de espera, fora do handler HTTP para"
    },
    {
     "file": "supabase/functions/cleanup-lock-conflicts/index.ts",
@@ -47669,6 +47692,10 @@
    {
     "file": "supabase/functions/redact-sensitive-audio/index.ts",
     "text": "A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir."
+   },
+   {
+    "file": "supabase/functions/request-password-reset/email.ts",
+    "text": "ser exercitada por teste. Mantem a regra que ja existia no handler: valor"
    },
    {
     "file": "supabase/functions/request-password-reset/index.ts",
@@ -55850,6 +55877,11 @@
     "value": "20"
    },
    {
+    "file": "supabase/functions/request-password-reset/email.ts",
+    "name": "TAMANHO_MAXIMO_EMAIL",
+    "value": "255"
+   },
+   {
     "file": "supabase/functions/sync-colaboradores-dp/index.ts",
     "name": "SEGREDO_CRON",
     "value": "\"colaboradores_dp_cron_token\""
@@ -60167,7 +60199,7 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/approve-password-reset/index.ts",
+    "file": "supabase/functions/approve-password-reset/regra.ts",
     "field": "status",
     "value": "pending",
     "kind": "compara"
@@ -77391,6 +77423,26 @@
     "name": "com áudio, classifica pelo intervalo 40–60%"
    },
    {
+    "file": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+    "name": "approve-password-reset: pedido inexistente"
+   },
+   {
+    "file": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+    "name": "approve-password-reset: pedido pendente dentro do prazo e aprovavel"
+   },
+   {
+    "file": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+    "name": "approve-password-reset: pedido ja aprovado nao e reaprovado"
+   },
+   {
+    "file": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+    "name": "approve-password-reset: pedido vencido e recusado e marcado como expirado"
+   },
+   {
+    "file": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+    "name": "approve-password-reset: vencimento ilegivel segue para aprovacao"
+   },
+   {
     "file": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
     "name": "auto-scorecard: caminho feliz grava scorecard e respostas"
    },
@@ -77549,6 +77601,38 @@
    {
     "file": "supabase/functions/check-dnc/__tests__/index.test.ts",
     "name": "check-dnc: normaliza telefone removendo não-numéricos (contrato)"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "name": "check-hold-alerts: abaixo do limiar de aviso nao gera alerta"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "name": "check-hold-alerts: limiar de aviso gera warning"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "name": "check-hold-alerts: limiar critico gera critical"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "name": "check-hold-alerts: warning existente e promovido a critical"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "name": "check-hold-alerts: nao repete alerta no mesmo nivel"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "name": "check-hold-alerts: limiar configurado substitui o padrao"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "name": "check-hold-alerts: settings vazio usa 60/180"
+   },
+   {
+    "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    "name": "check-hold-alerts: settings preenchido e respeitado"
    },
    {
     "file": "supabase/functions/check-queue-metrics/__tests__/index.test.ts",
@@ -77929,6 +78013,22 @@
    {
     "file": "supabase/functions/record-consent/__tests__/index.test.ts",
     "name": "record-consent: JSON quebrado nao vira 200"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/index.test.ts",
+    "name": "request-password-reset: normaliza caixa e espacos"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/index.test.ts",
+    "name": "request-password-reset: recusa valor vazio ou que nao e string"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/index.test.ts",
+    "name": "request-password-reset: recusa email acima do limite"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/index.test.ts",
+    "name": "request-password-reset: resposta generica nao revela existencia da conta"
    },
    {
     "file": "supabase/functions/score-call/index.test.ts",
@@ -89711,7 +89811,7 @@
       "compara:src/pages/SecurityReport.tsx",
       "compara:src/pages/ShiftSwapSuggestions.tsx",
       "compara:src/pages/VirtualFax.tsx",
-      "compara:supabase/functions/approve-password-reset/index.ts",
+      "compara:supabase/functions/approve-password-reset/regra.ts",
       "escreve:src/hooks/predictive-dialer/api.ts",
       "escreve:src/hooks/useBitrix.ts",
       "escreve:src/hooks/useCoaching.ts",
@@ -93551,6 +93651,7 @@
    "supabase/functions/check-contact-alerts/index.ts",
    "supabase/functions/check-goals/index.ts",
    "supabase/functions/check-hold-alerts/index.ts",
+   "supabase/functions/check-hold-alerts/severity.ts",
    "supabase/functions/check-queue-metrics/index.ts",
    "supabase/functions/cleanup-lock-conflicts/index.ts",
    "supabase/functions/cleanup-recordings/index.ts",
@@ -128018,7 +128119,7 @@
   },
   "supabase/functions/approve-password-reset/index.ts": {
    "path": "supabase/functions/approve-password-reset/index.ts",
-   "lines": 155,
+   "lines": 158,
    "tables": [
     {
      "table": "password_reset_requests",
@@ -128065,14 +128166,55 @@
      "field": "status",
      "value": "approved",
      "kind": "escreve"
-    },
+    }
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/approve-password-reset/regra.ts": {
+   "path": "supabase/functions/approve-password-reset/regra.ts",
+   "lines": 25,
+   "exports": [
+    "type AcaoPedido",
+    "interface PedidoReset",
+    "function decidirPedido",
+    "function marcarExpirado"
+   ],
+   "enums": [
+    {
+     "name": "AcaoPedido",
+     "values": "aprovar | nao_encontrado | ja_processado | expirado"
+    }
+   ],
+   "status_values": [
     {
      "field": "status",
      "value": "pending",
      "kind": "compara"
     }
    ],
-   "uses_service_role": true
+   "rule_comments": [
+    "* Um vencimento ilegivel nao vira \"expirado\": o pedido segue para aprovacao. */"
+   ],
+   "doc": "Regras do pedido de reset de senha que o handler aplica depois de conferir o admin — extraidas para poderem ser testadas sem banco. `decidirPedido` responde o que fazer com o pedido; `marcarExpirado` diz se o pedido vencido precisa ser gravado como `expired` antes de recusar."
+  },
+  "supabase/functions/approve-password-reset/__tests__/index.test.ts": {
+   "path": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "external_urls": [
+    "http://localhost:54321/functions/v1/…"
+   ],
+   "rule_comments": [
+    "As regras de estado do pedido vivem em ../regra.ts e sao as mesmas que o"
+   ],
+   "doc": "Testes Deno para edge function approve-password-reset. As regras de estado do pedido vivem em ../regra.ts e sao as mesmas que o handler usa; o resto e smoke contra o Supabase local.",
+   "tests": [
+    "approve-password-reset: pedido inexistente",
+    "approve-password-reset: pedido pendente dentro do prazo e aprovavel",
+    "approve-password-reset: pedido ja aprovado nao e reaprovado",
+    "approve-password-reset: pedido vencido e recusado e marcado como expirado",
+    "approve-password-reset: vencimento ilegivel segue para aprovacao"
+   ]
   },
   "supabase/functions/auto-scorecard/index.ts": {
    "path": "supabase/functions/auto-scorecard/index.ts",
@@ -128914,7 +129056,7 @@
   },
   "supabase/functions/check-hold-alerts/index.ts": {
    "path": "supabase/functions/check-hold-alerts/index.ts",
-   "lines": 126,
+   "lines": 119,
    "tables": [
     {
      "table": "hold_alert_settings",
@@ -128960,6 +129102,50 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/check-hold-alerts/severity.ts": {
+   "path": "supabase/functions/check-hold-alerts/severity.ts",
+   "lines": 48,
+   "exports": [
+    "interface LimiarEspera",
+    "const LIMIAR_PADRAO",
+    "type SeveridadeEspera",
+    "function classificarSeveridade",
+    "function limiarDeSettings"
+   ],
+   "enums": [
+    {
+     "name": "SeveridadeEspera",
+     "values": "critical | warning"
+    }
+   ],
+   "rule_comments": [
+    "Regra de severidade do alerta de tempo de espera, fora do handler HTTP para"
+   ],
+   "doc": "Regra de severidade do alerta de tempo de espera, fora do handler HTTP para poder ser exercitada por teste sem Supabase local nem service_role.",
+   "uses_service_role": true
+  },
+  "supabase/functions/check-hold-alerts/__tests__/index.test.ts": {
+   "path": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "external_urls": [
+    "http://localhost:54321/functions/v1/…"
+   ],
+   "rule_comments": [
+    "A regra de severidade e exercitada na funcao real (../severity.ts) usada pelo"
+   ],
+   "doc": "Testes Deno para edge function check-hold-alerts. A regra de severidade e exercitada na funcao real (../severity.ts) usada pelo handler; o resto e smoke contra o Supabase local, ignorado quando ele nao serve a edge.",
+   "tests": [
+    "check-hold-alerts: abaixo do limiar de aviso nao gera alerta",
+    "check-hold-alerts: limiar de aviso gera warning",
+    "check-hold-alerts: limiar critico gera critical",
+    "check-hold-alerts: warning existente e promovido a critical",
+    "check-hold-alerts: nao repete alerta no mesmo nivel",
+    "check-hold-alerts: limiar configurado substitui o padrao",
+    "check-hold-alerts: settings vazio usa 60/180",
+    "check-hold-alerts: settings preenchido e respeitado"
+   ]
   },
   "supabase/functions/check-queue-metrics/index.ts": {
    "path": "supabase/functions/check-queue-metrics/index.ts",
@@ -131620,9 +131806,28 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/request-password-reset/email.ts": {
+   "path": "supabase/functions/request-password-reset/email.ts",
+   "lines": 17,
+   "exports": [
+    "const RESPOSTA_GENERICA",
+    "const TAMANHO_MAXIMO_EMAIL",
+    "function normalizarEmail"
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_MAXIMO_EMAIL",
+     "value": "255"
+    }
+   ],
+   "rule_comments": [
+    "ser exercitada por teste. Mantem a regra que ja existia no handler: valor"
+   ],
+   "doc": "Normalizacao do email do pedido publico de reset, fora do handler para poder ser exercitada por teste. Mantem a regra que ja existia no handler: valor vazio, tipo diferente de string ou mais de 255 caracteres sao recusados antes do trim/lowercase."
+  },
   "supabase/functions/request-password-reset/index.ts": {
    "path": "supabase/functions/request-password-reset/index.ts",
-   "lines": 132,
+   "lines": 123,
    "tables": [
     {
      "table": "password_reset_requests",
@@ -131667,6 +131872,21 @@
     "expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/request-password-reset/__tests__/index.test.ts": {
+   "path": "supabase/functions/request-password-reset/__tests__/index.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "external_urls": [
+    "http://localhost:54321/functions/v1/…"
+   ],
+   "doc": "Testes Deno para edge function request-password-reset. `normalizarEmail` e a constante de resposta generica sao as regras reais do handler; o resto e smoke contra o Supabase local.",
+   "tests": [
+    "request-password-reset: normaliza caixa e espacos",
+    "request-password-reset: recusa valor vazio ou que nao e string",
+    "request-password-reset: recusa email acima do limite",
+    "request-password-reset: resposta generica nao revela existencia da conta"
+   ]
   },
   "supabase/functions/rls-audit/index.ts": {
    "path": "supabase/functions/rls-audit/index.ts",
@@ -136816,10 +137036,29 @@
   }
  },
  "git": {
-  "sha": "326fd60bddd13560bdac8e18347c5f111086f4f2",
+  "sha": "2280bb2c47c1761edd40de094cbde7fec7aa6d8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2280bb2",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "test(edges): cobre as 3 edges criticas sem teste (#743)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+     "supabase/functions/approve-password-reset/index.ts",
+     "supabase/functions/approve-password-reset/regra.ts",
+     "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+     "supabase/functions/check-hold-alerts/index.ts",
+     "supabase/functions/check-hold-alerts/severity.ts",
+     "supabase/functions/request-password-reset/__tests__/index.test.ts",
+     "supabase/functions/request-password-reset/email.ts",
+     "supabase/functions/request-password-reset/index.ts"
+    ]
+   },
    {
     "sha": "326fd60",
     "date": "2026-12-09",
@@ -137187,16 +137426,6 @@
      "supabase/functions/voip-quality-forecast/index.ts",
      "supabase/functions/voip-trunks-healthcheck/index.ts"
     ]
-   },
-   {
-    "sha": "57f3209",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): marca 5 pendencias ja corrigidas com a evidencia do codigo atual (#721)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -137206,15 +137435,23 @@
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    10
+    9
+   ],
+   [
+    "docs/edge-functions/README.md",
+    4
    ],
    [
     "supabase/migrations/manifest.json",
     4
    ],
    [
-    "docs/edge-functions/README.md",
-    3
+    "supabase/functions/approve-password-reset/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/check-hold-alerts/index.ts",
+    2
    ],
    [
     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
@@ -137237,47 +137474,39 @@
     2
    ],
    [
+    "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/approve-password-reset/regra.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-hold-alerts/severity.ts",
+    1
+   ],
+   [
+    "supabase/functions/request-password-reset/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/request-password-reset/email.ts",
+    1
+   ],
+   [
+    "supabase/functions/request-password-reset/index.ts",
+    1
+   ],
+   [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     1
    ],
    [
     "supabase/migrations/20261209200000_hold_events_exige_chamada.sql",
-    1
-   ],
-   [
-    "src/lib/__tests__/queue-metrics.test.ts",
-    1
-   ],
-   [
-    "src/lib/metrics/queue.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/queue-metrics.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/queue-metrics_test.ts",
-    1
-   ],
-   [
-    "supabase/tests/hold_events_orfaos_rls_test.sql",
-    1
-   ],
-   [
-    "src/pages/roles/RoleAuditTrail.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261209180000_agent_status_history_privilegios.sql",
-    1
-   ],
-   [
-    "docs/agentes/lovable-deploy.md",
-    1
-   ],
-   [
-    "docs/agentes/trilha-de-producao.md",
     1
    ]
   ]

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1458)",
+   "TypeScript (1464)",
    "SQL (426)",
    "Markdown (139)",
    "JavaScript (37)",
@@ -632,7 +632,7 @@
    },
    {
     "host": "lovable.dev",
-    "arquivos": 6
+    "arquivos": 9
    },
    {
     "host": "exemplo.test",

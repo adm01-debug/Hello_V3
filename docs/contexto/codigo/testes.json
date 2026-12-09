@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 571,
+ "total": 574,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 478
+  "unit": 481
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 471
+   "arquivos": 474
   },
   {
    "padrao": "tests/",
@@ -3998,6 +3998,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+   "tipo": "unit",
+   "linhas": 94,
+   "testa": [
+    "supabase/functions/approve-password-reset/regra.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
    "tipo": "unit",
    "linhas": 174,
@@ -4079,6 +4088,15 @@
    "linhas": 94,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "supabase/functions/check-hold-alerts/severity.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/check-queue-metrics/__tests__/index.test.ts",
@@ -4219,6 +4237,15 @@
     "supabase/functions/record-consent/index.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/request-password-reset/__tests__/index.test.ts",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "supabase/functions/request-password-reset/email.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/score-call-attempt/__tests__/index.test.ts",
@@ -5027,9 +5054,11 @@
   "supabase/functions/analyze-call/index.ts": 1,
   "supabase/functions/analyze-call/schema.ts": 3,
   "supabase/functions/analyze-talk-ratio/index.ts": 1,
+  "supabase/functions/approve-password-reset/regra.ts": 1,
   "supabase/functions/auto-scorecard/index.ts": 1,
   "supabase/functions/bitrix-api/index.ts": 3,
   "supabase/functions/chatbot-respond/index.ts": 3,
+  "supabase/functions/check-hold-alerts/severity.ts": 1,
   "supabase/functions/email-inbound/index.ts": 1,
   "supabase/functions/embed-kb-article/index.ts": 1,
   "supabase/functions/enforce-sla/index.ts": 1,
@@ -5039,6 +5068,7 @@
   "supabase/functions/notify-blocked-ip/index.ts": 1,
   "supabase/functions/notify-new-device/index.ts": 2,
   "supabase/functions/record-consent/index.ts": 1,
+  "supabase/functions/request-password-reset/email.ts": 1,
   "supabase/functions/score-call/index.ts": 1,
   "supabase/functions/search-calls/index.ts": 1,
   "supabase/functions/send-notification/index.ts": 1,
@@ -5160,12 +5190,10 @@
    "analyze-contact-profile",
    "analyze-live-utterance",
    "analyze-sentiment",
-   "approve-password-reset",
    "chat-widget-session",
    "check-alerts",
    "check-contact-alerts",
    "check-goals",
-   "check-hold-alerts",
    "compute-account-health",
    "compute-adherence",
    "compute-best-time",
@@ -5193,7 +5221,6 @@
    "process-digest",
    "realtime-analysis",
    "redact-sensitive-audio",
-   "request-password-reset",
    "rls-audit",
    "send-survey",
    "sip-config",
