@@ -27,7 +27,7 @@ export interface QueueCallSample {
 export const DEFAULT_SERVICE_LEVEL_THRESHOLD = 20;
 
 const ATENDIDAS = new Set(['completed', 'answered']);
-const ABANDONADAS = new Set(['abandoned']);
+const ABANDONADAS = new Set(['abandoned', 'missed']);
 
 function espera(call: QueueCallSample): number | null {
   const valor = call.hold_time_seconds;
@@ -56,8 +56,10 @@ export function serviceLevel(calls: QueueCallSample[], thresholdSeconds: number)
 
 /**
  * Percentual (0-100) de abandonos sobre o total de chamadas que entraram na
- * fila e tiveram desfecho — atendidas ou abandonadas. `missed` (nao atendida
- * pelo agente e nao abandonada pelo cliente) fica fora dos dois lados.
+ * fila e tiveram desfecho — atendidas ou abandonadas. `missed` conta como
+ * abandono: a chamada chegou a tocar e ninguem atendeu, entao o cliente
+ * esperou e desistiu — mesma definicao do `calculate_predictive_pace` e das
+ * edges check-goals/check-queue-metrics.
  */
 export function abandonmentRate(calls: QueueCallSample[]): number | null {
   const atendidas = calls.filter((call) => ATENDIDAS.has(String(call.status))).length;

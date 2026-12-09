@@ -56,7 +56,13 @@ describe('abandonmentRate', () => {
   });
 
   it('devolve null quando so ha chamadas sem desfecho', () => {
-    expect(abandonmentRate([chamada('missed', 12)])).toBeNull();
+    expect(abandonmentRate([chamada('active', 12)])).toBeNull();
+    expect(abandonmentRate([chamada('ringing', 12)])).toBeNull();
+  });
+
+  it('conta missed como abandono (mesma formula do banco e das edges)', () => {
+    expect(abandonmentRate([chamada('missed', 12)])).toBe(100);
+    expect(abandonmentRate([chamada('completed', 5), chamada('missed', 12)])).toBe(50);
   });
 
   it('1 de 4 = 25%', () => {
