@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "28fa988ef36fddaa6fad394e6548321bbd90bb02",
+  "sha": "d1749eb81846feebddb948aea3cb2e6bd55385a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-09 00:34 UTC",
+  "generated_at": "2026-12-09 00:46 UTC",
   "files_total": 2153,
   "code_files": 1925,
-  "code_lines": 237521
+  "code_lines": 237554
  },
  "version": "1.3.2",
- "facts_hash": "f68bca51ffcef7f2",
+ "facts_hash": "9acc0a421004f643",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38055,7 +38055,7 @@
   {
    "module": "supabase/tests",
    "files": 74,
-   "lines": 9520,
+   "lines": 9553,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -136354,7 +136354,7 @@
   },
   "supabase/tests/hold_events_orfaos_rls_test.sql": {
    "path": "supabase/tests/hold_events_orfaos_rls_test.sql",
-   "lines": 33,
+   "lines": 66,
    "is_test": true
   },
   "supabase/tests/hold_events_write_rls_test.sql": {
@@ -136806,10 +136806,19 @@
   }
  },
  "git": {
-  "sha": "28fa988ef36fddaa6fad394e6548321bbd90bb02",
+  "sha": "d1749eb81846feebddb948aea3cb2e6bd55385a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d1749eb",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "test(banco): gate da etapa 068 cobre existencia e dry-run das rotinas (#738)",
+    "files": [
+     "supabase/tests/hold_events_orfaos_rls_test.sql"
+    ]
+   },
    {
     "sha": "28fa988",
     "date": "2026-12-08",
@@ -137193,42 +137202,23 @@
      "src/pages/VideoConference.tsx",
      "src/pages/__tests__/VideoConference.duploClique.test.tsx"
     ]
-   },
-   {
-    "sha": "40faf1c",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edges): escritas best-effort deixam de sumir caladas (etapa 188) (#720)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/analyze-live-utterance/index.ts",
-     "supabase/functions/export-data-lake/index.ts",
-     "supabase/functions/generate-meeting-summary/index.ts",
-     "supabase/functions/ldap-sync/index.ts",
-     "supabase/functions/ocr-virtual-fax/index.ts",
-     "supabase/functions/redact-sensitive-audio/index.ts",
-     "supabase/functions/translate-summary/index.ts",
-     "supabase/functions/translate-utterance/index.ts",
-     "supabase/functions/verify-voice/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    18
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
     11
    ],
    [
-    "docs/edge-functions/README.md",
-    4
+    "supabase/migrations/manifest.json",
+    3
    ],
    [
-    "supabase/migrations/manifest.json",
+    "docs/edge-functions/README.md",
     3
    ],
    [
@@ -137252,24 +137242,8 @@
     2
    ],
    [
-    "supabase/functions/analyze-live-utterance/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/export-data-lake/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/ocr-virtual-fax/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/redact-sensitive-audio/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/verify-voice/index.ts",
-    2
+    "supabase/tests/hold_events_orfaos_rls_test.sql",
+    1
    ],
    [
     "src/pages/roles/RoleAuditTrail.tsx",
@@ -137293,6 +137267,22 @@
    ],
    [
     "src/components/scheduling/AdherencePanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAdherence.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/adherence.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/adherence_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/compute-adherence/index.ts",
     1
    ]
   ]

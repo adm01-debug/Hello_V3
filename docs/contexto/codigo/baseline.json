@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "28fa988ef36fddaa6fad394e6548321bbd90bb02",
+  "commit": "d1749eb81846feebddb948aea3cb2e6bd55385a9",
   "branch": "main",
-  "data_commit": "2026-12-08T21:27:15-03:00",
+  "data_commit": "2026-12-08T21:36:04-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d1749eb",
+    "data": "2026-12-08",
+    "assunto": "test(banco): gate da etapa 068 cobre existencia e dry-run das rotinas (#738)"
+   },
    {
     "sha": "28fa988",
     "data": "2026-12-08",
@@ -126,38 +131,33 @@
     "sha": "a712c38",
     "data": "2026-12-08",
     "assunto": "fix(audio): eco/ruido/ganho escolhidos em Configuracoes chegam na captura (item 077) (#726)"
-   },
-   {
-    "sha": "3285b62",
-    "data": "2026-12-08",
-    "assunto": "fix(ci): guard R7-ssrf resolve destino ate a declaracao e fecha itens 277/278/283 (#725)"
    }
   ],
   "arquivos_mudados_7d": 673,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 257
+    "mudancas": 256
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 183
+    "mudancas": 182
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 99
+    "mudancas": 98
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 84
    },
    {
-    "pasta": "src/components/calls",
+    "pasta": "src/components/ui",
     "mudancas": 65
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 65
+    "pasta": "src/components/calls",
+    "mudancas": 51
    },
    {
     "pasta": "src/lib/security",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 183
+    "mudancas": 182
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -246,16 +246,12 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useSipCall.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 6
    },
    {
     "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "src/hooks/usePredictiveDialer.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(banco): gate da etapa 068 cobre existencia e dry-run das rotinas (#738)",
    "fix(auditoria): desempate por id na paginacao da trilha de roles (#737)",
    "fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)",
    "docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)",
-   "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)",
-   "fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)"
+   "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)"
   ]
  },
  "pr_template": null,
