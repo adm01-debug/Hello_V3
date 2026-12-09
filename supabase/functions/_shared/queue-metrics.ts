@@ -22,7 +22,7 @@ export interface QueueCallSample {
 export const DEFAULT_SERVICE_LEVEL_THRESHOLD = 20;
 
 const ATENDIDAS = new Set(['completed', 'answered']);
-const ABANDONADAS = new Set(['abandoned']);
+const ABANDONADAS = new Set(['abandoned', 'missed']);
 
 function espera(call: QueueCallSample): number | null {
   const valor = call.hold_time_seconds;
@@ -48,7 +48,7 @@ export function serviceLevel(calls: QueueCallSample[], thresholdSeconds: number)
   return (dentroDoLimiar.length / mensuraveis.length) * 100;
 }
 
-/** Percentual (0-100) de abandonos sobre atendidas + abandonadas. */
+/** Percentual (0-100) de abandonos sobre atendidas + abandonadas (`missed` incluso). */
 export function abandonmentRate(calls: QueueCallSample[]): number | null {
   const atendidas = calls.filter((call) => ATENDIDAS.has(String(call.status))).length;
   const abandonadas = calls.filter((call) => ABANDONADAS.has(String(call.status))).length;

@@ -42,7 +42,13 @@ Deno.test("serviceLevel: limiar invalido devolve null", () => {
 
 Deno.test("abandonmentRate: sem desfecho devolve null", () => {
   assertEquals(abandonmentRate([]), null);
-  assertEquals(abandonmentRate([chamada("missed", 12)]), null);
+  assertEquals(abandonmentRate([chamada("active", 12)]), null);
+  assertEquals(abandonmentRate([chamada("ringing", 12)]), null);
+});
+
+Deno.test("abandonmentRate: missed conta como abandono", () => {
+  assertEquals(abandonmentRate([chamada("missed", 12)]), 100);
+  assertEquals(abandonmentRate([chamada("completed", 5), chamada("missed", 12)]), 50);
 });
 
 Deno.test("abandonmentRate: proporcao e extremos", () => {
