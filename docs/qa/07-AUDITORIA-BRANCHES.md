@@ -69,11 +69,29 @@ Correção em `supabase/migrations/20261209200000_hold_events_exige_chamada.sql`
 contagem se houver órfão, remove a duplicata `NOT VALID` só depois de garantir a validada; entrada nova no
 `supabase/migrations/manifest.json`).
 
+## Arquivamento do que esta auditoria provou obsoleto (2026-12-09)
+
+Esta auditoria **não apagou nada**; o arquivamento veio depois, com a prova por branch já no papel.
+Foram **80 branches** para tag remota `arquivo/20261209/orfa-<nome>` e só então removidas do remoto:
+
+| Grupo | Branches | Prova |
+|---|---:|---|
+| Divergentes catalogadas acima (69 com linha ausente, todas versão anterior ou reescrita) | 76 | tabela de arquivos desta auditoria |
+| `claude/fix-aderencia-escala-261209-1400` | 1 | `_shared/adherence.ts`, `adherence_test.ts`, `compute-adherence/index.ts`, `AdherencePanel.tsx`, `useAdherence.ts`, `20261207190000_agent_status_history.sql` têm **blob idêntico** na `main`; `manifest.json`/docs da `main` são superset |
+| `claude/feat-espelho-colaboradores-resgate-261208-0330` | 1 | 11 dos 14 arquivos idênticos; `protectedRoutes.tsx` da `main` tem as `roles` que a branch não tem, `types.ts` da `main` tem mais tabelas, `README` regenerado |
+| `claude/fix-storage-delete-so-admin-261209-1900` e `claude/fix-storage-delete-admin-261207-0240` | 2 | `20261207030000_storage_delete_so_admin.sql` idêntico; a sonda da `main` tem o passo 7 que a branch não tem |
+
+Mantidas de propósito, por terem PR aberta: `claude/feat-vigia-schema-producao-261209-1330` (#742) e
+`claude/docs-vercel-equipe-pro-261209-1315` (#741).
+
+Estado do remoto depois: **5 refs** — `main`, `computador_local`, `contexto` e as duas branches com PR.
+Antes eram 3.263. Os commits e arquivos de toda branch removida continuam recuperáveis pelas tags
+`arquivo/` (104 do dia 07 + 80 do dia 09).
+
 ## Garantia de não perda
 
-- Nenhuma branch foi apagada nesta rodada.
 - O resgate do dia 07 deixou tag remota `arquivo/20261207/orfa-<nome>` em cada branch absorvida — o registro
-  permanente existe.
+  permanente existe. O arquivamento do dia 09 fez o mesmo com `arquivo/20261209/orfa-<nome>`.
 - As 4 stashes continuam no disco e seguem o veredito do documento de 07/12 (nenhuma carrega trabalho único).
 
 ## Regra que fica
