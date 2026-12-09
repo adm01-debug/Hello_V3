@@ -3,13 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { clientIpFromHeaders } from "../_shared/client-ip.ts";
 import { checkRateLimitDB } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-
-// A-021: conta inexistente, pedido pendente, pedido criado e falha ao listar usuarios
-// respondem o mesmo corpo (status 200); distinguir os casos descobria quais emails existem.
-const RESPOSTA_GENERICA = {
-  success: true,
-  message: 'Se o email existir, uma solicitação será enviada para aprovação.',
-};
+import { normalizarEmail, RESPOSTA_GENERICA } from './email.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -32,17 +26,14 @@ Deno.serve(async (req) => {
     }
 
     const body = await req.json();
-    const { email } = body;
+    const sanitizedEmail = normalizarEmail(body?.email);
 
-    if (!email || typeof email !== 'string' || email.length > 255) {
+    if (sanitizedEmail === null) {
       return new Response(
         JSON.stringify({ code: "BAD_REQUEST", error: 'Valid email is required' }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
-
-    // Sanitize email
-    const sanitizedEmail = email.trim().toLowerCase();
 
     // Get IP address (validado como literal antes de gravar em auditoria)
     const clientIp = clientIpFromHeaders(req.headers);

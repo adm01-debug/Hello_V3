@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
+import { classificarSeveridade, limiarDeSettings, type SeveridadeEspera } from "./severity.ts";
 
 
 serve(async (req) => {
@@ -36,10 +37,7 @@ serve(async (req) => {
     const { data: settingsData } = await supabaseAdmin
       .from('hold_alert_settings').select('*').limit(1).maybeSingle();
 
-    const config = {
-      warningThresholdSeconds: settingsData?.warning_threshold_seconds || 60,
-      criticalThresholdSeconds: settingsData?.critical_threshold_seconds || 180,
-    };
+    const config = limiarDeSettings(settingsData);
 
     if (settingsData && !settingsData.enabled) {
       return new Response(JSON.stringify({ success: true, message: 'Alertas desabilitados' }), {
@@ -92,12 +90,7 @@ serve(async (req) => {
       const holdDurationSeconds = Math.floor((now.getTime() - new Date(hold.started_at).getTime()) / 1000);
       const lastSeverity = latestAlertsMap.get(hold.call_session_id);
       
-      let severity: string | null = null;
-      if (holdDurationSeconds >= config.criticalThresholdSeconds && lastSeverity !== 'critical') {
-        severity = 'critical';
-      } else if (holdDurationSeconds >= config.warningThresholdSeconds && !lastSeverity) {
-        severity = 'warning';
-      }
+      const severity: SeveridadeEspera | null = classificarSeveridade(holdDurationSeconds, lastSeverity, config);
 
       if (severity) {
         alerts.push({
