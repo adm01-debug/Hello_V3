@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 575,
+ "total": 576,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 482
+  "unit": 483
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 475
+   "arquivos": 476
   },
   {
    "padrao": "tests/",
@@ -50,6 +50,15 @@
     "scripts/ci/verificar-schema.mjs"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "scripts/ci/vigia-schema-producao.mjs"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "scripts/inventario/__tests__/gerar-rotas.test.mjs",
@@ -4676,6 +4685,7 @@
  ],
  "cobertura_por_arquivo": {
   "scripts/ci/verificar-schema.mjs": 1,
+  "scripts/ci/vigia-schema-producao.mjs": 1,
   "scripts/inventario/gerar-rotas.mjs": 1,
   "src/components/accounts/AccountJourneyControl.tsx": 1,
   "src/components/admin/extensions/HealthScoreBadge.tsx": 1,

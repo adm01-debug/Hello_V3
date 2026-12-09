@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c6ba7ce6767492d05763d372d419a92f59d7294f",
+  "sha": "52d4e019ceaa31ee26f6d63208989f30d76f3687",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-09 21:20 UTC",
-  "files_total": 2165,
-  "code_files": 1934,
-  "code_lines": 238105
+  "generated_at": "2026-12-09 21:28 UTC",
+  "files_total": 2167,
+  "code_files": 1936,
+  "code_lines": 238383
  },
  "version": "1.3.2",
- "facts_hash": "23ff9c7dbbae732b",
+ "facts_hash": "ca6aa21629ee8ef6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
    ".tsx": 752,
    ".ts": 713,
    ".sql": 427,
-   ".mjs": 35,
+   ".mjs": 37,
    ".py": 5,
    ".js": 2
   },
@@ -36574,8 +36574,8 @@
   },
   {
    "module": "scripts",
-   "files": 43,
-   "lines": 11121,
+   "files": 45,
+   "lines": 11399,
    "tables": [
     "a",
     "contacts",
@@ -36596,6 +36596,7 @@
    "exports": [
     "gerar.unit.mjs: AppRoutes, useContacts",
     "verificar-schema.mjs: avaliar, migrationsForaDoManifesto, montarRelatorio",
+    "vigia-schema-producao.mjs: lerMigrations, blocosDeTabela, encontrarOrfaos",
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo, LEDGER_TOLERANCIA",
     "gerar-rotas.mjs: resolverImport, extrairImports, extrairChamadas, MAX_SALTOS_FEATURE, fechoDaTela, ARQUIVOS_DE_ROTA",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
@@ -36666,7 +36667,9 @@
     "scripts/ci/check-migrations.mjs",
     "scripts/ci/check-verify-jwt.mjs",
     "scripts/ci/verificar-schema.mjs",
+    "scripts/ci/vigia-schema-producao.mjs",
     "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
     "scripts/diagnostico/check-cfmlmc-db.mjs",
     "scripts/diagnostico/check-data.mjs",
     "scripts/diagnostico/check-rls.mjs",
@@ -41473,6 +41476,7 @@
     "scripts/inventario/gerar-banco.mjs"
    ],
    "SUPABASE_DB_URL": [
+    "scripts/ci/vigia-schema-producao.mjs",
     "scripts/diagnostico/check-cfmlmc-db.mjs",
     "scripts/diagnostico/check-rls.mjs",
     "scripts/diagnostico/inspect-schema.mjs",
@@ -62737,6 +62741,30 @@
    {
     "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
     "name": "o manifesto cobre as 10 migrations recentes que a medicao listou"
+   },
+   {
+    "file": "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+    "name": "objeto citado no texto nao e orfao"
+   },
+   {
+    "file": "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+    "name": "objeto que nenhuma migration cria e orfao, com motivo"
+   },
+   {
+    "file": "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+    "name": "CHECK inline so e orfao quando a tabela nao declara CHECK nenhum"
+   },
+   {
+    "file": "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+    "name": "CHECK de tabela com CHECK inline nunca vira orfao, mesmo com nome gerado"
+   },
+   {
+    "file": "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+    "name": "bloco de tabela acompanha parenteses internos"
+   },
+   {
+    "file": "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+    "name": "policy com nome em portugues e espacos e provada por texto, nao por token"
    },
    {
     "file": "scripts/inventario/__tests__/gerar-rotas.test.mjs",
@@ -98817,6 +98845,29 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/ci/vigia-schema-producao.mjs": {
+   "path": "scripts/ci/vigia-schema-producao.mjs",
+   "lines": 203,
+   "exports": [
+    "function lerMigrations",
+    "function blocosDeTabela",
+    "function encontrarOrfaos"
+   ],
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "params": [
+    {
+     "name": "DIR",
+     "value": "'supabase/migrations'"
+    }
+   ],
+   "rule_comments": [
+    "regra, os 65 CHECKs inline do repo apareceriam como falsos orfaos.",
+    "* Limite conhecido: a prova e textual. Nome citado num comentario ou num select sem DDL conta"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/ci/__tests__/verificar-schema.test.mjs": {
    "path": "scripts/ci/__tests__/verificar-schema.test.mjs",
    "lines": 67,
@@ -98830,6 +98881,22 @@
     "indice e policy sao conferidos pelo ",
     "o manifesto so usa tipos que o script sabe conferir",
     "o manifesto cobre as 10 migrations recentes que a medicao listou"
+   ]
+  },
+  "scripts/ci/__tests__/vigia-schema-producao.test.mjs": {
+   "path": "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+   "lines": 75,
+   "is_test": true,
+   "rule_comments": [
+    "este era o falso positivo que obrigava a regra do bloco: 65 CHECKs inline no repo"
+   ],
+   "tests": [
+    "objeto citado no texto nao e orfao",
+    "objeto que nenhuma migration cria e orfao, com motivo",
+    "CHECK inline so e orfao quando a tabela nao declara CHECK nenhum",
+    "CHECK de tabela com CHECK inline nunca vira orfao, mesmo com nome gerado",
+    "bloco de tabela acompanha parenteses internos",
+    "policy com nome em portugues e espacos e provada por texto, nao por token"
    ]
   },
   "scripts/diagnostico/check-cfmlmc-db.mjs": {
@@ -137117,10 +137184,22 @@
   }
  },
  "git": {
-  "sha": "c6ba7ce6767492d05763d372d419a92f59d7294f",
+  "sha": "52d4e019ceaa31ee26f6d63208989f30d76f3687",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "52d4e01",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)",
+    "files": [
+     ".github/workflows/migrations.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+     "scripts/ci/vigia-schema-producao.mjs"
+    ]
+   },
    {
     "sha": "c6ba7ce",
     "date": "2026-12-09",
@@ -137467,19 +137546,6 @@
      "src/hooks/useAnomalyRemediation.ts",
      "src/hooks/useAnomalyRemediationHistory.ts"
     ]
-   },
-   {
-    "sha": "fe9b197",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useSLA.ts",
-     "src/pages/SlaViolations.tsx",
-     "src/pages/__tests__/SlaViolations.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -137496,11 +137562,11 @@
     4
    ],
    [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
-    4
+    "docs/qa/06-PAGINAS-PUBLICAS.md",
+    3
    ],
    [
-    "docs/qa/06-PAGINAS-PUBLICAS.md",
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
     3
    ],
    [
@@ -137518,6 +137584,18 @@
    [
     "supabase/tests/storage_objects_policies_rls_test.sql",
     2
+   ],
+   [
+    ".github/workflows/migrations.yml",
+    1
+   ],
+   [
+    "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
+    1
+   ],
+   [
+    "scripts/ci/vigia-schema-producao.mjs",
+    1
    ],
    [
     "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
@@ -137549,18 +137627,6 @@
    ],
    [
     "docs/estado/infra-ci-rotas-integracoes.md",
-    1
-   ],
-   [
-    "docs/estado/integracoes.md",
-    1
-   ],
-   [
-    "docs/estado/paginas-parte1.md",
-    1
-   ],
-   [
-    "src/pages/ExternalRecordingsImport.tsx",
     1
    ]
   ]

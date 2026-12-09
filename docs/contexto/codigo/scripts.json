@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 43,
+ "total": 44,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -184,6 +184,19 @@
    "npm_scripts": [],
    "workflows": [
     "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/vigia-schema-producao.mjs",
+   "descricao": "* Objeto que vive em producao e nenhuma migration do repositorio cria (etapa 283, A-003).",
+   "linhas": 203,
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "migrations.yml"
    ],
    "orfao": false
   },

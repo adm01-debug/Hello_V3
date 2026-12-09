@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c6ba7ce6767492d05763d372d419a92f59d7294f",
+  "commit": "52d4e019ceaa31ee26f6d63208989f30d76f3687",
   "branch": "main",
-  "data_commit": "2026-12-09T18:05:31-03:00",
+  "data_commit": "2026-12-09T18:05:35-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "52d4e01",
+    "data": "2026-12-09",
+    "assunto": "feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)"
+   },
    {
     "sha": "c6ba7ce",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "5da1cf6",
     "data": "2026-12-08",
     "assunto": "fix: resgata correção do lock otimista que ficou fora da main (etapa 225) (#654)"
-   },
-   {
-    "sha": "be5a201",
-    "data": "2026-12-08",
-    "assunto": "infra(banco): revoga EXECUTE de anon nas ultimas 10 SECURITY DEFINER (#706)"
    }
   ],
-  "arquivos_mudados_7d": 698,
+  "arquivos_mudados_7d": 700,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -282,6 +282,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 5
+   },
+   {
     "arquivo": "AGENTS.md",
     "mudancas": 5
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "scripts/audit-edge-functions.ts",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2115,
-  "arquivos_codigo": 1506,
-  "linhas_codigo": 202357,
+  "arquivos_total": 2117,
+  "arquivos_codigo": 1508,
+  "linhas_codigo": 202635,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 178,
   "migrations": 351,
   "cron_jobs": 23,
-  "testes": 575,
+  "testes": 576,
   "workflows": 7,
-  "scripts": 43,
+  "scripts": 44,
   "docs_md": 139
  },
  "por_pasta": {
@@ -359,8 +359,8 @@
    "linhas": 104
   },
   "scripts/ci": {
-   "arquivos": 9,
-   "linhas": 769
+   "arquivos": 11,
+   "linhas": 1047
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -563,7 +563,7 @@
  ],
  "qualidade": {
   "any": 74,
-  "console_log": 182,
+  "console_log": 185,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

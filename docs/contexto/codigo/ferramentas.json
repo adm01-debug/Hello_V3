@@ -6,7 +6,7 @@
    "TypeScript (1465)",
    "SQL (427)",
    "Markdown (139)",
-   "JavaScript (37)",
+   "JavaScript (39)",
    "JSON (15)",
    "YAML (8)",
    "Python (5)",
@@ -337,7 +337,9 @@
     "contents: read",
     "issues: write"
    ],
-   "scripts_usados": [],
+   "scripts_usados": [
+    "scripts/ci/vigia-schema-producao.mjs"
+   ],
    "npm_scripts": [],
    "secrets": [
     "GITHUB_TOKEN",
