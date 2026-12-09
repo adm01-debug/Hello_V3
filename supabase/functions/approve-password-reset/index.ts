@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ApprovePasswordResetBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { decidirPedido, marcarExpirado } from "./regra.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -69,21 +70,23 @@ Deno.serve(async (req) => {
       .eq('id', requestId)
       .single();
 
-    if (fetchError || !resetRequest) {
+    const acao = decidirPedido(fetchError ? null : resetRequest);
+
+    if (acao === 'nao_encontrado') {
       return new Response(
         JSON.stringify({ code: "NOT_FOUND", error: 'Reset request not found' }),
         { status: 404, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
 
-    if (resetRequest.status !== 'pending') {
+    if (acao === 'ja_processado') {
       return new Response(
         JSON.stringify({ code: "BAD_REQUEST", error: 'Request already processed' }),
         { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
       );
     }
 
-    if (new Date(resetRequest.expires_at) < new Date()) {
+    if (marcarExpirado(acao)) {
       const { error: expireErr } = await supabase
         .from('password_reset_requests')
         .update({ status: 'expired' })
@@ -140,9 +143,9 @@ Deno.serve(async (req) => {
     });
     if (auditErr) console.error('approve-password-reset: falha ao auditar aprovacao', auditErr);
     return new Response(
-      JSON.stringify({ 
-        success: true, 
-        message: 'Password reset approved and email sent'
+      JSON.stringify({
+        success: true,
+        message: 'Pedido aprovado e link de redefinição gerado'
       }),
       { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );
