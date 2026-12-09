@@ -5,9 +5,16 @@
     "ledger": 279,
     "migrationsNoRepo": 289,
     "recentesForaDoLedger": [
-      "20261128170000", "20261129120000", "20261129140000", "20261129150000",
-      "20261129180000", "20261129200000", "20261129220000", "20261129240000",
-      "20261203230000", "20261204150000"
+      "20261128170000",
+      "20261129120000",
+      "20261129140000",
+      "20261129150000",
+      "20261129180000",
+      "20261129200000",
+      "20261129220000",
+      "20261129240000",
+      "20261203230000",
+      "20261204150000"
     ],
     "comObjetoAusente": {
       "20261129150000_queue_metrics_cron": "nenhum cron job com queue-metrics (dos 10 jobs, nenhum e este)",
@@ -15,39 +22,79 @@
       "20261203230000_reorder_dialer_favorites": "funcao public.reorder_dialer_favorites NAO existe"
     },
     "comObjetoPresente": [
-      "20261128170000", "20261129120000", "20261129140000", "20261129200000",
-      "20261129220000", "20261129240000", "20261204150000"
+      "20261128170000",
+      "20261129120000",
+      "20261129140000",
+      "20261129200000",
+      "20261129220000",
+      "20261129240000",
+      "20261204150000"
     ]
   },
   "migrations": [
     {
       "arquivo": "20261128170000_hold_time_from_events.sql",
       "objetos": [
-        { "tipo": "funcao", "nome": "recalc_hold_time_from_events" },
-        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time" },
-        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time_ins" },
-        { "tipo": "trigger", "nome": "trg_hold_events_recalc_hold_time_del" }
+        {
+          "tipo": "funcao",
+          "nome": "recalc_hold_time_from_events"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time_ins"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_hold_events_recalc_hold_time_del"
+        }
       ]
     },
     {
       "arquivo": "20261129120000_voip_trunk_vault.sql",
       "objetos": [
-        { "tipo": "coluna", "tabela": "voip_trunks", "nome": "vault_secret_name" },
-        { "tipo": "funcao", "nome": "assert_voip_trunk_admin" },
-        { "tipo": "funcao", "nome": "voip_trunk_secret_upsert" },
-        { "tipo": "funcao", "nome": "voip_trunk_secret_read" }
+        {
+          "tipo": "coluna",
+          "tabela": "voip_trunks",
+          "nome": "vault_secret_name"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "assert_voip_trunk_admin"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "voip_trunk_secret_upsert"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "voip_trunk_secret_read"
+        }
       ]
     },
     {
       "arquivo": "20261129140000_voip_outcome_suggested.sql",
       "objetos": [
-        { "tipo": "constraint", "tabela": "voip_recommendation_actions", "nome": "voip_recommendation_actions_outcome_check", "exigeTexto": ["suggested"] }
+        {
+          "tipo": "constraint",
+          "tabela": "voip_recommendation_actions",
+          "nome": "voip_recommendation_actions_outcome_check",
+          "exigeTexto": [
+            "suggested"
+          ]
+        }
       ]
     },
     {
       "arquivo": "20261129150000_queue_metrics_cron.sql",
       "objetos": [
-        { "tipo": "cron", "nome": "queue-metrics-check" }
+        {
+          "tipo": "cron",
+          "nome": "queue-metrics-check"
+        }
       ]
     },
     {
@@ -58,65 +105,692 @@
     {
       "arquivo": "20261129200000_agents_max_concurrent_calls.sql",
       "objetos": [
-        { "tipo": "coluna", "tabela": "agents", "nome": "max_concurrent_calls" },
-        { "tipo": "constraint", "tabela": "agents", "nome": "agents_max_concurrent_calls_check" }
+        {
+          "tipo": "coluna",
+          "tabela": "agents",
+          "nome": "max_concurrent_calls"
+        },
+        {
+          "tipo": "constraint",
+          "tabela": "agents",
+          "nome": "agents_max_concurrent_calls_check"
+        }
       ]
     },
     {
       "arquivo": "20261129220000_queue_health_watchdog.sql",
       "objetos": [
-        { "tipo": "funcao", "nome": "queue_health_rows" },
-        { "tipo": "funcao", "nome": "check_queue_health" }
+        {
+          "tipo": "funcao",
+          "nome": "queue_health_rows"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "check_queue_health"
+        }
       ]
     },
     {
       "arquivo": "20261129240000_webhook_inbox.sql",
       "objetos": [
-        { "tipo": "tabela", "nome": "webhook_inbox" },
-        { "tipo": "funcao", "nome": "webhook_inbox_touch" },
-        { "tipo": "trigger", "nome": "webhook_inbox_touch" },
-        { "tipo": "funcao", "nome": "webhook_inbox_receive" }
+        {
+          "tipo": "tabela",
+          "nome": "webhook_inbox"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "webhook_inbox_touch"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "webhook_inbox_touch"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "webhook_inbox_receive"
+        }
       ]
     },
     {
       "arquivo": "20261203230000_reorder_dialer_favorites.sql",
       "objetos": [
-        { "tipo": "funcao", "nome": "reorder_dialer_favorites" }
+        {
+          "tipo": "funcao",
+          "nome": "reorder_dialer_favorites"
+        }
       ]
+    },
+    {
+      "arquivo": "20261204011000_status_diario_publico.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "status_trunk_daily"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "status_webhook_daily"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204030000_contact_insights_metrics.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "contact_insights_metrics"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204050000_indices_uso_real.sql",
+      "objetos": [
+        {
+          "tipo": "indice",
+          "tabela": "call_quality_metrics",
+          "nome": "idx_cqm_created_agent"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204060000_indices_trigram_buscas.sql",
+      "objetos": [
+        {
+          "tipo": "indice",
+          "tabela": "audit_logs",
+          "nome": "idx_audit_logs_user_email_trgm"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "client_errors",
+          "nome": "idx_client_errors_route_trgm"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "conversations",
+          "nome": "idx_conversations_subject_trgm"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204070000_fuso_melhor_horario.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204071000_rpc_padroes_chamada.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "call_patterns_by_contact"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204120000_admin_listagens_agregadas.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "get_agent_quality_ranking"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_sla_compliance"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_contact_interaction_metrics"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_optimistic_lock_stats"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "get_webhook_flush_daily"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "agent_quality_ranking"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "security_alert_sources"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204140000_engagement_patterns_timezone.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
     },
     {
       "arquivo": "20261204150000_agents_status_vocabulario.sql",
       "objetos": [
-        { "tipo": "constraint", "tabela": "agents", "nome": "agents_status_check" }
+        {
+          "tipo": "constraint",
+          "tabela": "agents",
+          "nome": "agents_status_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204160000_drop_redundant_indexes.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204180000_geo_bloqueio_exige_lista.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204190000_compliance_intervalo_segundos.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204200000_call_sessions_status_check.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204210000_dialer_queue_status_check.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "dialer_queue_espelha_campanha"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204220000_check_colunas_governadas.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204230000_check_colunas_tipo_restantes.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204240000_retencao_logs_em_lotes.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "retencao_execucoes"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "retencao_apagar_lote"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "retencao_limpar_cron_detalhes"
+        },
+        {
+          "tipo": "cron",
+          "nome": "retencao-logs-diaria"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204250000_contact_interactions_estrutura_ausente.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "contact_interactions"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "trg_recalc_deals_on_interaction"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "contact_interactions",
+          "nome": "idx_contact_interactions_contact_id"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "contact_interactions",
+          "nome": "idx_contact_interactions_call_session_id"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "contact_interactions",
+          "nome": "idx_contact_interactions_created"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "contact_interactions",
+          "nome": "idx_contact_interactions_type"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204260000_audit_logs_resource_type_check.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "log_critical_rls_event"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "process_audit_log"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204270000_cadence_steps_step_type_check.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204280000_drop_redundant_indexes.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204290000_notifications_source_type_vigias.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204300000_ldap_bind_secret_vault.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "ldap_bind_password_upsert"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ldap_bind_password_read"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204310000_call_scorecards_status_check.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "call_scorecards",
+          "nome": "call_scorecards_status_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204320000_call_scorecards_transicao_status.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204330000_contact_patterns_timezone.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261204340000_voip_trunk_senha_pendente_etapa021.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "log_critical_rls_event"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261204350000_policies_to_authenticated_lote5.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261205000000_abandono_formula_unica.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "calculate_predictive_pace"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205001000_enforce_sla_cron.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "enforce-sla"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205002000_trunk_health_cron.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "voip-trunks-healthcheck"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205002500_policies_anon_restantes_authenticated.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261205003000_call_sessions_status_check_consolidado.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "conversations",
+          "nome": "conversations_status_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205004000_colunas_de_tipo_restantes_check.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261205005000_retencao_logs_por_classe.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "purgar_logs_por_classe"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "purgar_cron_job_run_details"
+        },
+        {
+          "tipo": "cron",
+          "nome": "retencao_logs_diaria"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205005500_indices_sem_uso_drop_and_recreate.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "registrar_indices_sem_uso"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "descartar_indice"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205005600_queue_metrics_service_level_threshold.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "queue_metrics_settings",
+          "nome": "queue_metrics_settings_service_level_threshold_check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205010000_hold_events_orfaos.sql",
+      "objetos": [
+        {
+          "tipo": "indice",
+          "tabela": "hold_events",
+          "nome": "idx_hold_events_em_espera"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205091000_hold_events_orfaos_ledger.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261205130000_call_sessions_created_at_idx.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261205140000_queue_metrics_cron_sem_host_literal.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "queue-metrics-check"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205150000_jobs_sem_host_literal.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "data-lake-flush-daily"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205160000_jobs_sem_host_literal_restantes.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "cleanup-lock-conflicts-weekly"
+        },
+        {
+          "tipo": "cron",
+          "nome": "cleanup-recordings-daily"
+        },
+        {
+          "tipo": "cron",
+          "nome": "dialer-pacing-tick"
+        },
+        {
+          "tipo": "cron",
+          "nome": "generate-coaching-tracks-daily"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205161000_policies_to_authenticated_faltantes.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261205170000_indices_uso_real_etapa242.sql",
+      "objetos": [
+        {
+          "tipo": "indice",
+          "tabela": "call_quality_metrics",
+          "nome": "idx_cqm_created_agent"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205171000_notifications_source_type_voip_quality.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261205180000_indices_trigram_buscas_etapa243.sql",
+      "objetos": [
+        {
+          "tipo": "indice",
+          "tabela": "audit_logs",
+          "nome": "idx_audit_logs_user_email_trgm"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "client_errors",
+          "nome": "idx_client_errors_route_trgm"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "conversations",
+          "nome": "idx_conversations_subject_trgm"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261205190000_kb_article_history_create_check.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261206180000_voip_quality_source_type_check.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261206210000_espelho_colaboradores_dp.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "rh_colaboradores_espelho"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "rh_colaboradores_espelho_estado"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "dp_ler_colaboradores"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "rh_espelho_registrar_sync"
+        },
+        {
+          "tipo": "cron",
+          "nome": "sync-colaboradores-dp-hourly"
+        },
+        {
+          "tipo": "cron",
+          "nome": "sync-colaboradores-dp-limpar-respostas"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "rh_colaboradores_espelho",
+          "nome": "idx_rh_colaboradores_espelho_email"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "rh_colaboradores_espelho",
+          "nome": "idx_rh_colaboradores_espelho_status"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261206220000_get_sla_compliance_filtro_status.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "get_sla_compliance"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261206230000_olc_policy_owner_fallback.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "enforce_optimistic_lock"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261207030000_storage_delete_so_admin.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261207190000_agent_status_history.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "agent_status_history"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "registrar_mudanca_status_agente"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_agents_status_history"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261207230000_queue_health_webhook_inbox.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "queue_health_rows"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261207233000_revoke_anon_definer_restantes.sql",
+      "objetos": [],
+      "observacao": "sem objeto conferivel hoje: a migration cria e derruba o proprio objeto, ou so ajusta privilegio/comentario"
+    },
+    {
+      "arquivo": "20261208080000_ai_call_triage.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "ai_call_triage"
+        },
+        {
+          "tipo": "indice",
+          "tabela": "ai_call_triage",
+          "nome": "ai_call_triage_hash_analista_uidx"
+        }
       ]
     },
     {
       "arquivo": "20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
       "objetos": [
-        { "tipo": "funcao", "nome": "hold_events_orfaos" },
-        { "tipo": "funcao", "nome": "hold_events_marcar_orfaos" },
-        { "tipo": "funcao", "nome": "exec_sql" }
-      ]
-    },
-    {
-      "arquivo": "20261207190000_agent_status_history.sql",
-      "objetos": [
-        { "tipo": "tabela", "nome": "agent_status_history" },
-        { "tipo": "funcao", "nome": "registrar_mudanca_status_agente" },
-        { "tipo": "trigger", "nome": "trg_agents_status_history" }
+        {
+          "tipo": "funcao",
+          "nome": "hold_events_orfaos"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "hold_events_marcar_orfaos"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "exec_sql"
+        }
       ]
     },
     {
       "arquivo": "20261209180000_agent_status_history_privilegios.sql",
       "objetos": [
-        { "tipo": "tabela", "nome": "agent_status_history" }
+        {
+          "tipo": "tabela",
+          "nome": "agent_status_history"
+        }
       ]
     },
     {
       "arquivo": "20261209200000_hold_events_exige_chamada.sql",
       "objetos": [
-        { "tipo": "constraint", "tabela": "hold_events", "nome": "hold_events_exige_chamada", "exigeTexto": ["call_session_id"] }
+        {
+          "tipo": "constraint",
+          "tabela": "hold_events",
+          "nome": "hold_events_exige_chamada",
+          "exigeTexto": [
+            "call_session_id"
+          ]
+        }
       ]
     }
-  ]
+  ],
+  "medicao20261209": {
+    "migrationsNoRepo": 350,
+    "recentesNoManifesto": 69,
+    "comObjetoConferido": 44,
+    "semObjetoConferivel": 25,
+    "origem": "objetos extraidos do SQL de cada migration e so gravados depois de confirmados no banco de producao (cfmlmcdyjuotqobjapng) por pg_proc/pg_class/pg_trigger/pg_constraint/cron.job/pg_indexes/pg_policies",
+    "nota": "migration que cria e derruba o proprio objeto, ou que so muda privilegio/comentario, fica com objetos vazio mais observacao; o vigia semanal (scripts/ci/vigia-schema-producao.mjs) cobre o resto comparando producao com o texto de todas as migrations"
+  }
 }
