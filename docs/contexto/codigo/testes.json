@@ -45,11 +45,11 @@
   {
    "arquivo": "scripts/ci/__tests__/verificar-schema.test.mjs",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 67,
    "testa": [
     "scripts/ci/verificar-schema.mjs"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "scripts/inventario/__tests__/gerar-rotas.test.mjs",

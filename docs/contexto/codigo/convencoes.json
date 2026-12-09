@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "test(edges): cobre as 3 edges criticas sem teste (#743)",
-   "chore(auditoria): varredura das 3.263 branches e migration da guarda hold_events (#740)",
-   "fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)",
-   "test(banco): gate da etapa 068 cobre existencia e dry-run das rotinas (#738)",
-   "fix(auditoria): desempate por id na paginacao da trilha de roles (#737)"
+   "chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)",
+   "chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)",
+   "docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)",
+   "docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)",
+   "docs(mem): cria os 3 documentos que o indice do repositorio apontava sem existir (#744)"
   ]
  },
  "pr_template": null,

@@ -176,7 +176,7 @@
   {
    "arquivo": "scripts/ci/verificar-schema.mjs",
    "descricao": "* \"Esta migration esta aplicada?\" respondido pelo objeto, nao pelo ledger (etapa 135, A-093).",
-   "linhas": 189,
+   "linhas": 202,
    "env": [
     "SUPABASE_SECRET_KEY",
     "SUPABASE_URL"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2280bb2c47c1761edd40de094cbde7fec7aa6d8e",
+  "sha": "6d8411547c5fa8aae4ea06153734330d65701b02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-09 17:54 UTC",
-  "files_total": 2160,
+  "generated_at": "2026-12-09 19:48 UTC",
+  "files_total": 2163,
   "code_files": 1932,
-  "code_lines": 237989
+  "code_lines": 238022
  },
  "version": "1.3.2",
- "facts_hash": "deff63852b8b95e6",
+ "facts_hash": "a05b86d9ed5ed765",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36561,7 +36561,7 @@
   {
    "module": "scripts",
    "files": 43,
-   "lines": 11088,
+   "lines": 11121,
    "tables": [
     "a",
     "contacts",
@@ -44268,6 +44268,10 @@
    {
     "file": "scripts/ci/verificar-schema.mjs",
     "msg": "exec_sql falhou em ${m.arquivo} (${o.nome}): ${resposta.status} ${await resposta.text()}"
+   },
+   {
+    "file": "scripts/ci/verificar-schema.mjs",
+    "msg": "tipo desconhecido no manifesto: "
    },
    {
     "file": "scripts/diagnostico/check-cfmlmc-db.mjs",
@@ -62701,6 +62705,14 @@
    {
     "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
     "name": "migration do repo sem entrada no manifesto e acusada"
+   },
+   {
+    "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "name": "indice e policy sao conferidos pelo "
+   },
+   {
+    "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
+    "name": "o manifesto so usa tipos que o script sabe conferir"
    },
    {
     "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
@@ -98719,7 +98731,7 @@
   },
   "scripts/ci/verificar-schema.mjs": {
    "path": "scripts/ci/verificar-schema.mjs",
-   "lines": 189,
+   "lines": 202,
    "exports": [
     "function avaliar",
     "function migrationsForaDoManifesto",
@@ -98730,7 +98742,8 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "exec_sql falhou em ${m.arquivo} (${o.nome}): ${resposta.status} ${await resposta.text()}"
+    "exec_sql falhou em ${m.arquivo} (${o.nome}): ${resposta.status} ${await resposta.text()}",
+    "tipo desconhecido no manifesto: "
    ],
    "params": [
     {
@@ -98753,7 +98766,7 @@
   },
   "scripts/ci/__tests__/verificar-schema.test.mjs": {
    "path": "scripts/ci/__tests__/verificar-schema.test.mjs",
-   "lines": 47,
+   "lines": 67,
    "is_test": true,
    "tests": [
     "objeto existe -> presente",
@@ -98761,6 +98774,8 @@
     "migration com objeto ausente vira veredito ausente e lista o objeto",
     "migration sem objeto conferivel nao conta como falha",
     "migration do repo sem entrada no manifesto e acusada",
+    "indice e policy sao conferidos pelo ",
+    "o manifesto so usa tipos que o script sabe conferir",
     "o manifesto cobre as 10 migrations recentes que a medicao listou"
    ]
   },
@@ -137036,10 +137051,61 @@
   }
  },
  "git": {
-  "sha": "2280bb2c47c1761edd40de094cbde7fec7aa6d8e",
+  "sha": "6d8411547c5fa8aae4ea06153734330d65701b02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6d84115",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)",
+    "files": [
+     "inventario/estado/migrations.json",
+     "scripts/ci/__tests__/verificar-schema.test.mjs",
+     "scripts/ci/verificar-schema.mjs",
+     "supabase/migrations/manifest.json"
+    ]
+   },
+   {
+    "sha": "f7fc11c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)",
+    "files": [
+     "docs/qa/07-AUDITORIA-BRANCHES.md"
+    ]
+   },
+   {
+    "sha": "c29acbe",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/06-PAGINAS-PUBLICAS.md"
+    ]
+   },
+   {
+    "sha": "3a89239",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)",
+    "files": [
+     "docs/qa/06-PAGINAS-PUBLICAS.md"
+    ]
+   },
+   {
+    "sha": "49856a6",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(mem): cria os 3 documentos que o indice do repositorio apontava sem existir (#744)",
+    "files": [
+     "mem/features/conversation-intelligence.md",
+     "mem/features/sales-enablement.md",
+     "mem/voip/painel-ramais-unificado.md"
+    ]
+   },
    {
     "sha": "2280bb2",
     "date": "2026-12-09",
@@ -137347,110 +137413,31 @@
      "src/pages/Accounts.tsx",
      "src/pages/Contacts.tsx"
     ]
-   },
-   {
-    "sha": "b3bd539",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): 110 PRs fechadas sem merge lidas uma a uma, nenhuma perda de trabalho (#724)",
-    "files": [
-     "docs/audits/prs-fechadas-sem-merge-2026-12-10.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "83207ad",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore: appType do Vite na raiz (etapa 299) (#716)",
-    "files": [
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "a712c38",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(audio): eco/ruido/ganho escolhidos em Configuracoes chegam na captura (item 077) (#726)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/calls/live-transcription/useLiveTranscription.ts",
-     "src/components/layout/GlobalServices.tsx",
-     "src/hooks/useNotificationPreferences.ts",
-     "src/lib/audio/__tests__/preferredDevices.test.ts",
-     "src/lib/audio/preferredDevices.ts"
-    ]
-   },
-   {
-    "sha": "3285b62",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard R7-ssrf resolve destino ate a declaracao e fecha itens 277/278/283 (#725)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/audit-edge-baseline.json",
-     "scripts/audit-edge-functions.ts"
-    ]
-   },
-   {
-    "sha": "0a8ef0c",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edges): 22 edges param de vazar mensagem interna no 500 (item 213) (#723)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/analyze-live-utterance/index.ts",
-     "supabase/functions/approve-password-reset/index.ts",
-     "supabase/functions/check-hold-alerts/index.ts",
-     "supabase/functions/cleanup-lock-conflicts/index.ts",
-     "supabase/functions/compute-account-health/index.ts",
-     "supabase/functions/detect-churn-risk/index.ts",
-     "supabase/functions/enroll-voice/index.ts",
-     "supabase/functions/export-data-lake/index.ts",
-     "supabase/functions/extract-crm-fields/index.ts",
-     "supabase/functions/forecast-call-volume/index.ts",
-     "supabase/functions/ocr-virtual-fax/index.ts",
-     "supabase/functions/redact-sensitive-audio/index.ts",
-     "supabase/functions/search-calls/index.ts",
-     "supabase/functions/send-survey/index.ts",
-     "supabase/functions/sip-config/index.ts",
-     "supabase/functions/verify-voice/index.ts",
-     "supabase/functions/voip-anomaly-detector/index.ts",
-     "supabase/functions/voip-anomaly-remediation/index.ts",
-     "supabase/functions/voip-capacity-forecast/index.ts",
-     "supabase/functions/voip-capacity-recommendations/index.ts",
-     "supabase/functions/voip-quality-forecast/index.ts",
-     "supabase/functions/voip-trunks-healthcheck/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    17
+    14
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    9
-   ],
-   [
-    "docs/edge-functions/README.md",
-    4
+    6
    ],
    [
     "supabase/migrations/manifest.json",
-    4
+    5
    ],
    [
-    "supabase/functions/approve-password-reset/index.ts",
+    "docs/edge-functions/README.md",
+    3
+   ],
+   [
+    "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
    ],
    [
-    "supabase/functions/check-hold-alerts/index.ts",
+    "docs/qa/06-PAGINAS-PUBLICAS.md",
     2
    ],
    [
@@ -137474,39 +137461,39 @@
     2
    ],
    [
+    "inventario/estado/migrations.json",
+    1
+   ],
+   [
+    "scripts/ci/__tests__/verificar-schema.test.mjs",
+    1
+   ],
+   [
+    "scripts/ci/verificar-schema.mjs",
+    1
+   ],
+   [
+    "mem/features/conversation-intelligence.md",
+    1
+   ],
+   [
+    "mem/features/sales-enablement.md",
+    1
+   ],
+   [
+    "mem/voip/painel-ramais-unificado.md",
+    1
+   ],
+   [
     "supabase/functions/approve-password-reset/__tests__/index.test.ts",
     1
    ],
    [
+    "supabase/functions/approve-password-reset/index.ts",
+    1
+   ],
+   [
     "supabase/functions/approve-password-reset/regra.ts",
-    1
-   ],
-   [
-    "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/check-hold-alerts/severity.ts",
-    1
-   ],
-   [
-    "supabase/functions/request-password-reset/__tests__/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/request-password-reset/email.ts",
-    1
-   ],
-   [
-    "supabase/functions/request-password-reset/index.ts",
-    1
-   ],
-   [
-    "docs/qa/07-AUDITORIA-BRANCHES.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261209200000_hold_events_exige_chamada.sql",
     1
    ]
   ]

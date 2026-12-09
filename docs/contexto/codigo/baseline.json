@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2280bb2c47c1761edd40de094cbde7fec7aa6d8e",
+  "commit": "6d8411547c5fa8aae4ea06153734330d65701b02",
   "branch": "main",
-  "data_commit": "2026-12-09T14:46:08-03:00",
+  "data_commit": "2026-12-09T16:41:23-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6d84115",
+    "data": "2026-12-09",
+    "assunto": "chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)"
+   },
+   {
+    "sha": "f7fc11c",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)"
+   },
+   {
+    "sha": "c29acbe",
+    "data": "2026-12-09",
+    "assunto": "docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)"
+   },
+   {
+    "sha": "3a89239",
+    "data": "2026-12-09",
+    "assunto": "docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)"
+   },
+   {
+    "sha": "49856a6",
+    "data": "2026-12-09",
+    "assunto": "docs(mem): cria os 3 documentos que o indice do repositorio apontava sem existir (#744)"
+   },
    {
     "sha": "2280bb2",
     "data": "2026-12-09",
@@ -106,42 +131,17 @@
     "sha": "85baca6",
     "data": "2026-12-08",
     "assunto": "infra(ci): orcamento de 25 min no job de qualidade (#733)"
-   },
-   {
-    "sha": "2244a32",
-    "data": "2026-12-08",
-    "assunto": "fix(voip): cartão de anomalias mostra o que já foi remediado (item 176) (#728)"
-   },
-   {
-    "sha": "fe9b197",
-    "data": "2026-12-08",
-    "assunto": "fix: tela de SLA passa a mostrar o atraso em curso, nao so o que o cron marcou (item 179) (#730)"
-   },
-   {
-    "sha": "451b959",
-    "data": "2026-12-08",
-    "assunto": "fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)"
-   },
-   {
-    "sha": "9626d0d",
-    "data": "2026-12-08",
-    "assunto": "fix(voip): log da falha de rateio passa a dizer tronco, chamada e segundos (item 193) (#727)"
-   },
-   {
-    "sha": "432b5a3",
-    "data": "2026-12-08",
-    "assunto": "fix(hooks): consumidores da lista de contas e contatos voltam a ver todos os registros (achado 237) (#718)"
    }
   ],
-  "arquivos_mudados_7d": 683,
+  "arquivos_mudados_7d": 686,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 256
+    "mudancas": 252
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 181
+    "mudancas": 179
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 181
+    "mudancas": 179
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -254,18 +254,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/usePredictiveDialer.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
@@ -286,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/migrations/manifest.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 5
    },
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "scripts/audit-edge-functions.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2113,
   "arquivos_codigo": 1505,
-  "linhas_codigo": 202261,
+  "linhas_codigo": 202294,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -360,7 +360,7 @@
   },
   "scripts/ci": {
    "arquivos": 9,
-   "linhas": 736
+   "linhas": 769
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,

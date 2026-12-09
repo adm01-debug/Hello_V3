@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2280bb2c47c1761edd40de094cbde7fec7aa6d8e` (2026-12-09T14:46:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d8411547c5fa8aae4ea06153734330d65701b02` (2026-12-09T16:41:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2113 |
 | arquivos_codigo | 1505 |
-| linhas_codigo | 202261 |
+| linhas_codigo | 202294 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -389,13 +389,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11784 nós · 30576 arestas · 1033 comunidades · grafo do commit `2280bb2c`
-- comunidades maiores: lucide-react (307), react (194), vitest (192), traceHeaders (181), buildCorsHeaders (163), utils.ts (149), logger.ts (136), badge.tsx (135), client.ts (133), @tanstack/react-query (129), 5. Em uso por rota (126), cn (113)
+- 11801 nós · 30605 arestas · 1041 comunidades · grafo do commit `6d841154`
+- comunidades maiores: lucide-react (306), vitest (284), client.ts (275), cn (267), usePageTitle.ts (210), react (164), buildCorsHeaders (155), badge.tsx (149), @tanstack/react-query (146), protectedRoutes.tsx (111), Tabela de funcionalidades (87), ONDA 2 — Fluxos principais quebrados (056–100) (84)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (181)
+- docs/qa/05-PROGRESSO.md (179)
 - docs/edge-functions/README.md (31)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - src/integrations/supabase/types.ts (18)
@@ -409,7 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .env.example (7)
 - supabase/functions/analyze-live-utterance/index.ts (7)
 - src/components/calls/UnifiedSoftphone.tsx (6)
-- src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx (6)
+- src/hooks/useSipCall.ts (6)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -452,6 +452,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `6d84115` chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)
+- 2026-12-09 `f7fc11c` chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)
+- 2026-12-09 `c29acbe` docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)
+- 2026-12-09 `3a89239` docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)
+- 2026-12-09 `49856a6` docs(mem): cria os 3 documentos que o indice do repositorio apontava sem existir (#744)
 - 2026-12-09 `2280bb2` test(edges): cobre as 3 edges criticas sem teste (#743)
 - 2026-12-09 `326fd60` chore(auditoria): varredura das 3.263 branches e migration da guarda hold_events (#740)
 - 2026-12-09 `5cdf1b1` fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)
@@ -462,11 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `41a3e3b` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)
 - 2026-12-08 `97277da` fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)
 - 2026-12-08 `abb035f` fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)
-- 2026-12-08 `a171fe6` fix(testes): sonda do vigia das filas conta notificacoes de todas as filas (#734)
-- 2026-12-08 `6732b80` feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)
-- 2026-12-08 `3f2b8e9` infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)
-- 2026-12-08 `39cade6` feat(banco): resgatar funcoes que existiam apenas em producao (#731)
-- 2026-12-08 `1d29eca` fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
