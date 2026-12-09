@@ -6,14 +6,18 @@
 #   transacao: linhas BEGIN;/COMMIT;/ROLLBACK; do proprio arquivo sao neutralizadas antes de
 #     executar -- o COMMIT do arquivo encerraria a transacao externa e o dry-run gravaria de
 #     verdade. Quem controla a transacao e o psql (--single-transaction / begin+rollback)
-#   modos: arquivo | pendentes | registrar | verificar
+#   modos: arquivo | pendentes | registrar | verificar | vigia
 #     arquivo    -> aplica (ou simula) UM arquivo de supabase/migrations/
 #     registrar  -> anota no historico um arquivo que ja esta no banco, SEM executar o SQL
 #     pendentes  -> lista o que existe no repositorio e nao esta em public.schema_migrations e aplica em ordem
 #     verificar  -> roda supabase/tests/*_rls_test.sql (transacoes revertidas no fim, nada fica gravado)
+#     vigia      -> confere o caminho inverso: objeto que existe em producao e nenhuma migration cria
 #   falha: nome fora do padrao, arquivo inexistente, versao ja aplicada, erro de SQL, secret ausente
 #   alerta: toda segunda 12:00 UTC o levantamento da fila roda sozinho e abre uma issue quando ha
 #     pendencia (fecha sozinho quando a fila zera). O agendamento NUNCA aplica nada: so lista.
+#   vigia: no mesmo cron, lista tabela/funcao/policy/trigger/CHECK de producao e compara com o texto
+#     de todas as migrations. Objeto que nenhuma migration cria = issue (fecha sozinha quando zerar).
+#     Foi assim que a hold_events_exige_chamada passou meses invisivel ate a varredura de 09/12.
 #   sondas: toda segunda 12:00 UTC os testes de RLS rodam tambem (mesmo cron, mesmo job, read-only).
 name: Aplicar migration (manual)
 
@@ -21,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'arquivo = aplica um | pendentes = fila do que falta | registrar = anota sem executar | verificar = testes de RLS'
+        description: 'arquivo = aplica um | pendentes = fila do que falta | registrar = anota sem executar | verificar = testes de RLS | vigia = objeto de producao sem migration'
         required: true
         default: arquivo
         type: choice
@@ -30,6 +34,7 @@ on:
           - pendentes
           - registrar
           - verificar
+          - vigia
       arquivo:
         description: 'Nome do arquivo em supabase/migrations (obrigatorio no modo arquivo)'
         required: false
@@ -332,3 +337,42 @@ jobs:
           else
             gh issue create --title "$titulo" --body "$corpo"
           fi
+
+      - name: Testes do vigia (logica pura, sem banco)
+        if: github.event_name == 'schedule' || inputs.modo == 'vigia'
+        run: node --test scripts/ci/__tests__/vigia-schema-producao.test.mjs
+
+      - name: Vigiar objetos de producao sem migration (semanal)
+        if: github.event_name == 'schedule' || inputs.modo == 'vigia'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -uo pipefail
+          titulo="Objetos do banco de producao sem migration no repositorio"
+          codigo=0
+          node scripts/ci/vigia-schema-producao.mjs --json /tmp/orfaos.json || codigo=$?
+          if [ "$codigo" -eq 0 ]; then
+            existente=$(gh issue list --state open --limit 200 --json number,title \
+              --jq "[.[] | select(.title == \"${titulo}\")][0].number // empty")
+            if [ -n "$existente" ]; then
+              gh issue close "$existente" --comment "Producao e repositorio em sincronia em $(date -u +%Y-%m-%d): todo objeto de producao aparece em alguma migration."
+            else
+              echo "producao e repositorio em sincronia; nenhuma issue aberta"
+            fi
+            exit 0
+          fi
+          if [ "$codigo" -ne 1 ]; then
+            echo "::error::vigia nao conseguiu consultar o banco (codigo ${codigo})"
+            exit "$codigo"
+          fi
+          total=$(node -e "console.log(require('/tmp/orfaos.json').orfaos.length)")
+          lista=$(node -e "for (const x of require('/tmp/orfaos.json').orfaos.slice(0,60)) console.log('- ' + x.tipo + ' ' + (x.tabela ? x.tabela + '.' : '') + x.nome)")
+          corpo=$(printf 'A producao tem %s objeto(s) que nenhuma migration do repositorio cria -- banco novo nasceria sem eles e um restore os perderia em silencio:\n\n%s\n\nO restante da lista esta no log desta execucao (o JSON completo e /tmp/orfaos.json no runner).\n\nCorrigir: migration de resgate + entrada no supabase/migrations/manifest.json. Esta issue fecha sozinha na proxima execucao semanal, quando zerar.' "$total" "$lista")
+          if [ -n "$existente" ]; then
+            gh issue comment "$existente" --body "$corpo"
+          else
+            gh issue create --title "$titulo" --body "$corpo"
+          fi
+          echo "::error::${total} objeto(s) de producao sem DDL no repositorio"
+          exit 1
