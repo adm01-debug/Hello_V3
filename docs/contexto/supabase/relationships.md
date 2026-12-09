@@ -9,9 +9,12 @@
 | public.agent_badges | badge_id | public.badges | id | CASCADE | NO ACTION |
 | public.agent_shifts | template_id | public.shift_templates | id | SET NULL | NO ACTION |
 | public.agent_skills | skill_id | public.skills | id | CASCADE | NO ACTION |
+| public.agent_status_history | agent_id | public.agents | id | SET NULL | NO ACTION |
 | public.agent_trunk_assignments | agent_id | public.agents | id | CASCADE | NO ACTION |
 | public.agent_trunk_assignments | trunk_id | public.voip_trunks | id | CASCADE | NO ACTION |
 | public.agent_weekly_stats | agent_id | public.agents | id | CASCADE | NO ACTION |
+| public.ai_call_triage | created_by | auth.users | id | CASCADE | NO ACTION |
+| public.ai_call_triage | follow_up_callback_id | public.scheduled_callbacks | id | SET NULL | NO ACTION |
 | public.audit_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.barge_in_sessions | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.battle_card_triggers | battle_card_id | public.battle_cards | id | CASCADE | NO ACTION |

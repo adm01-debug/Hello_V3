@@ -39,6 +39,13 @@
 | scheduled_callbacks_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.ai_call_triage | ai_call_triage_follow_up_callback_id_fkey | follow_up_callback_id | SET NULL |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |

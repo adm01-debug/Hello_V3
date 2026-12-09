@@ -27,6 +27,7 @@
 | 9 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 10 | `version` | `integer` | não | `1` |  |  |
 | 11 | `max_concurrent_calls` | `integer` | não | `1` |  | Quantas chamadas este agente atende ao mesmo tempo. Teto absoluto de 5 na interface. |
+| 12 | `colaborador_origem_id` | `uuid` | sim |  |  | public.colaboradores.id no DP V3. Fonte do cargo/departamento; o Hello nao edita. |
 
 
 ## Constraints
@@ -44,6 +45,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.agent_badges | agent_badges_agent_id_fkey | agent_id | CASCADE |
+| public.agent_status_history | agent_status_history_agent_id_fkey | agent_id | SET NULL |
 | public.agent_trunk_assignments | agent_trunk_assignments_agent_id_fkey | agent_id | CASCADE |
 | public.agent_weekly_stats | agent_weekly_stats_agent_id_fkey | agent_id | CASCADE |
 | public.call_queue_members | call_queue_members_agent_id_fkey | agent_id | CASCADE |
@@ -102,6 +104,7 @@
 |---|---|---|---|---|---|
 | agents_optimistic_lock | BEFORE | UPDATE | ROW | enabled | public.enforce_optimistic_lock |
 | audit_agents_trigger | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
+| trg_agents_status_history | AFTER | INSERT OR UPDATE | ROW | enabled | public.registrar_mudanca_status_agente |
 | update_agents_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

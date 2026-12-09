@@ -2902,6 +2902,84 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "agent_status_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "agent_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "agent_status_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "agent_name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "agent_status_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "agent_status_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "changed_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "agent_status_history",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'app'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "agent_status_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "agent_trunk_assignments",
         "type": "uuid"
       },
@@ -3281,6 +3359,149 @@
         "schema": "public",
         "table": "agents",
         "type": "integer"
+      },
+      {
+        "comment": "public.colaboradores.id no DP V3. Fonte do cargo/departamento; o Hello nao edita.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_origem_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "agents",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "uuid"
+      },
+      {
+        "comment": "SHA-256 (hex) da transcricao analisada. Ancora da triagem: AICallAnalysis nao tem call_session_id.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "transcript_hash",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "triage",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sentiment",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "key_topics",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "transcript_excerpt",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "text"
+      },
+      {
+        "comment": "Retorno criado em scheduled_callbacks quando a triagem foi follow_up.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "follow_up_callback_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -19260,6 +19481,279 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "public.colaboradores.id no DP V3 (frjbfeamybqsejlvmqbl). Chave de referencia para qualquer vinculo no Hello.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_social",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "departamento",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "matricula",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_admissao",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_desligamento",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo_nivel",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo_cbo",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_atualizado_em",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sincronizado_em",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sincronizacao_erro",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_max_atualizado_em",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_total",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sincronizado_em",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "verificado_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_erro",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -23615,6 +24109,19 @@
         "type": "text"
       },
       {
+        "comment": "public.colaboradores.id no DP V3 (frjbfeamybqsejlvmqbl).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_origem_id",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "user_profiles",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -26385,6 +26892,59 @@
           "agent_id"
         ],
         "deferrable": false,
+        "definition": "FOREIGN KEY (agent_id) REFERENCES agents(id) ON DELETE SET NULL",
+        "name": "agent_status_history_agent_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "agents",
+        "schema": "public",
+        "table": "agent_status_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "agent_status_history_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "agent_status_history",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['available'::text, 'busy'::text, 'away'::text, 'offline'::text]))",
+        "name": "agent_status_history_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "agent_status_history",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "agent_id"
+        ],
+        "deferrable": false,
         "definition": "FOREIGN KEY (agent_id) REFERENCES agents(id) ON DELETE CASCADE",
         "name": "agent_trunk_assignments_agent_id_fkey",
         "on_delete": "CASCADE",
@@ -26572,6 +27132,95 @@
         "ref_table": null,
         "schema": "public",
         "table": "agents",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "ai_call_triage_created_by_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "follow_up_callback_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (follow_up_callback_id) REFERENCES scheduled_callbacks(id) ON DELETE SET NULL",
+        "name": "ai_call_triage_follow_up_callback_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "scheduled_callbacks",
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "ai_call_triage_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "transcript_hash"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (transcript_hash ~ '^[0-9a-f]{64}$'::text)",
+        "name": "ai_call_triage_transcript_hash_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_call_triage",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "triage"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (triage = ANY (ARRAY['resolved'::text, 'follow_up'::text]))",
+        "name": "ai_call_triage_triage_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_call_triage",
         "type": "CHECK",
         "validated": true
       },
@@ -32298,6 +32947,57 @@
       },
       {
         "columns": [
+          "origem_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (origem_id)",
+        "name": "rh_colaboradores_espelho_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (id)",
+        "name": "rh_colaboradores_espelho_estado_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "rh_colaboradores_espelho_estado_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "agent_id"
         ],
         "deferrable": false,
@@ -34852,6 +35552,24 @@
           "jobname": "generate-coaching-tracks-daily",
           "schedule": "15 3 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    SELECT net.http_post(\n      url := public.edge_function_url('sync-colaboradores-dp'),\n      headers := jsonb_build_object(\n        'Content-Type', 'application/json',\n        'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'colaboradores_dp_cron_token')\n      ),\n      body := '{}'::jsonb,\n      timeout_milliseconds := 120000\n    );\n  ",
+          "database": "postgres",
+          "jobid": 97,
+          "jobname": "sync-colaboradores-dp-hourly",
+          "schedule": "20 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    DELETE FROM net._http_response WHERE created < now() - interval '1 day';\n  ",
+          "database": "postgres",
+          "jobid": 98,
+          "jobname": "sync-colaboradores-dp-limpar-respostas",
+          "schedule": "25 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -35413,9 +36131,13 @@
             {
               "file": "supabase/migrations/20261204320000_call_scorecards_transicao_status.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -35429,8 +36151,8 @@
         ],
         "definition": null,
         "definition_sha": "6c9d3834af4f7963",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -35873,9 +36595,13 @@
             {
               "file": "supabase/migrations/20261204290000_notifications_source_type_vigias.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "80:cron-watchdog-hourly"
           ],
@@ -36340,21 +37066,25 @@
             {
               "file": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Etapa 294: derruba indice medido como sem uso e guarda o DDL para recriar. Nunca aceita indice nao medido.",
+        "comment": "Admin: derruba indice medido como sem uso. service_role apenas (hardening 2026-12-07).",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
         "definition_sha": "224bde6e1eb93b9b",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36375,9 +37105,13 @@
             {
               "file": "supabase/migrations/20261204210000_dialer_queue_status_check.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36392,7 +37126,7 @@
         ],
         "definition": null,
         "definition_sha": "1bb1c35c2994d5e9",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -36438,6 +37172,41 @@
         "name": "dnc_track_removal",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/sync-colaboradores-dp/index.ts",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Le public.colaboradores (DP V3) por dblink com vault.dp_hellov3_dsn. Chamada apenas pela edge sync-colaboradores-dp.",
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "4387f3fc814a37ee",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dp_ler_colaboradores",
+        "owner": "postgres",
+        "returns": "TABLE(origem_id uuid, nome text, nome_social text, cargo text, departamento text, matricula text, email text, status text, data_admissao date, data_desligamento date, cargo_nivel text, cargo_cbo text, origem_atualizado_em timestamp with time zone)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -36490,9 +37259,13 @@
             {
               "file": "supabase/migrations/20261205160000_jobs_sem_host_literal_restantes.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [
             "67:crm-sync-queue",
             "85:queue-metrics-check",
@@ -36502,7 +37275,8 @@
             "93:cleanup-lock-conflicts-weekly",
             "94:cleanup-recordings-daily",
             "95:dialer-pacing-tick",
-            "96:generate-coaching-tracks-daily"
+            "96:generate-coaching-tracks-daily",
+            "97:sync-colaboradores-dp-hourly"
           ],
           "db": [
             "public.trigger_auto_scorecard"
@@ -36578,12 +37352,12 @@
           ],
           "views": []
         },
-        "comment": "Trigger BEFORE UPDATE de locking otimista. Sem version no NEW (NULL) ou com version divergente, grava o conflito em optimistic_lock_conflicts (dblink com role minimo, fallback local) e lanca OPTIMISTIC_LOCK_CONFLICT. No caminho feliz faz NEW.version = OLD.version + 1. Etapa 225: a versao passou a ser obrigatoria — aceitar NULL aqui era escrita cega.",
+        "comment": "Trigger BEFORE UPDATE de locking otimista. Sem version no NEW (NULL) ou com version divergente, audita o conflito em optimistic_lock_conflicts via dblink — canal dedicado de privilegio minimo e, se indisponivel, o proprio banco desta sessao (o RAISE EXCEPTION que se segue desfaria um INSERT direto) — e lanca OPTIMISTIC_LOCK_CONFLICT. No caminho feliz faz NEW.version := OLD.version + 1.",
         "config": [
-          "search_path=public"
+          "search_path=public, public"
         ],
         "definition": null,
-        "definition_sha": "76d18a9d0643273d",
+        "definition_sha": "2881f909a38b79b4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -36652,12 +37426,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Somente service_role: executa SQL e devolve jsonb. Usada por scripts/ci/verificar-schema.mjs.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "44ac76ab6530e47f",
+        "definition_sha": "0225e83f495b74a6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -36718,9 +37492,13 @@
             {
               "file": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36734,8 +37512,8 @@
         ],
         "definition": null,
         "definition_sha": "b951691f4df373fc",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -36755,9 +37533,13 @@
             {
               "file": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -36771,8 +37553,8 @@
         ],
         "definition": null,
         "definition_sha": "b523973ade9ddf71",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -37416,7 +38198,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e2953b6057fdad8d",
+        "definition_sha": "62e454be2322d23d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37664,7 +38446,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 39,
+          "code_total_files": 40,
           "cron": [],
           "db": [
             "public.can_access_agent_data",
@@ -38096,7 +38878,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Etapa 068: fecha hold_events sem ended_at. p_dry_run=true so conta (padrao).",
         "config": [
           "search_path=public"
         ],
@@ -38126,7 +38908,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Etapa 068: conta hold_events sem chamada e/ou sem fim. Base para a decisao de limpeza.",
+        "comment": "Etapa 068: conta hold_events sem sessao, sem fim e nos dois casos.",
         "config": [
           "search_path=public"
         ],
@@ -38465,7 +39247,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 92,
+          "code_total_files": 97,
           "cron": [],
           "db": [
             "public.call_scorecards_valida_transicao",
@@ -38838,6 +39620,10 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useColaboradores.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useExtensionAudit.ts",
               "hits": 1
             },
@@ -38866,7 +39652,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.validate_audit_insert"
@@ -39442,9 +40228,13 @@
             {
               "file": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "92:retencao_logs_diaria"
           ],
@@ -39458,7 +40248,7 @@
         ],
         "definition": null,
         "definition_sha": "f3c6ebdf6ba06808",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39479,9 +40269,13 @@
             {
               "file": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "92:retencao_logs_diaria"
           ],
@@ -39495,7 +40289,7 @@
         ],
         "definition": null,
         "definition_sha": "258d538d1b58f9b4",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39553,9 +40347,13 @@
             {
               "file": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207230000_queue_health_webhook_inbox.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.check_queue_health"
@@ -39563,12 +40361,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Saude das filas internas (etapa 232): pendentes, falhas, idade do item mais antigo e tentativas. Consumida por check_cron_health.",
+        "comment": "Saude das filas internas (etapa 232, em 2026-12-07 inclui webhook_inbox): pendentes, falhas, idade do item mais antigo e tentativas. Consumida por check_cron_health.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "06ed27ef98cfcc68",
+        "definition_sha": "4fafb0e7f56ccde4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -39795,9 +40593,13 @@
             {
               "file": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.descartar_indice"
@@ -39811,7 +40613,7 @@
         ],
         "definition": null,
         "definition_sha": "730b0c55ba5348ff",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39820,6 +40622,47 @@
         "name": "registrar_indices_sem_uso",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261207190000_agent_status_history.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209180000_agent_status_history_privilegios.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.agents.trg_agents_status_history"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "77a0ecb93db03193",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_mudanca_status_agente",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -39972,6 +40815,41 @@
         "name": "retencao_limpar_cron_detalhes",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_origem_max timestamp with time zone, p_total integer, p_erro text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/sync-colaboradores-dp/index.ts",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a7ec3ae9dc3986e8",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "rh_espelho_registrar_sync",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -40132,9 +41010,13 @@
             {
               "file": "src/pages/Status.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40146,7 +41028,7 @@
         ],
         "definition": null,
         "definition_sha": "98cf291676ccf091",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -40167,9 +41049,13 @@
             {
               "file": "src/pages/Status.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40181,7 +41067,7 @@
         ],
         "definition": null,
         "definition_sha": "f66ce6ea721c42d6",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -41736,6 +42622,24 @@
           "grantee": "anon",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "agent_status_history"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "agent_status_history"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "agent_status_history"
+        },
+        {
+          "grantee": "anon",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "agent_trunk_assignments"
         },
         {
@@ -41785,6 +42689,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "agents"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ai_call_triage"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ai_call_triage"
         },
         {
           "grantee": "anon",
@@ -43755,6 +44671,30 @@
           "table": "retencao_execucoes"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "rh_colaboradores_espelho"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "rh_colaboradores_espelho"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "rh_colaboradores_espelho_estado"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "rh_colaboradores_espelho_estado"
+        },
+        {
           "grantee": "anon",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -45212,6 +46152,49 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX agent_status_history_pkey ON public.agent_status_history USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "agent_status_history_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "agent_status_history"
+      },
+      {
+        "columns": [
+          "agent_name",
+          "changed_at"
+        ],
+        "definition": "CREATE INDEX idx_agent_status_history_agent_time ON public.agent_status_history USING btree (agent_name, changed_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_agent_status_history_agent_time",
+        "predicate": null,
+        "schema": "public",
+        "table": "agent_status_history"
+      },
+      {
+        "columns": [
+          "changed_at"
+        ],
+        "definition": "CREATE INDEX idx_agent_status_history_time ON public.agent_status_history USING btree (changed_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_agent_status_history_time",
+        "predicate": null,
+        "schema": "public",
+        "table": "agent_status_history"
+      },
+      {
+        "columns": [
           "agent_id",
           "trunk_id"
         ],
@@ -45352,6 +46335,35 @@
         "predicate": null,
         "schema": "public",
         "table": "agents"
+      },
+      {
+        "columns": [
+          "transcript_hash",
+          "created_by"
+        ],
+        "definition": "CREATE UNIQUE INDEX ai_call_triage_hash_analista_uidx ON public.ai_call_triage USING btree (transcript_hash, created_by)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ai_call_triage_hash_analista_uidx",
+        "predicate": null,
+        "schema": "public",
+        "table": "ai_call_triage"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ai_call_triage_pkey ON public.ai_call_triage USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ai_call_triage_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ai_call_triage"
       },
       {
         "columns": [
@@ -50625,6 +51637,60 @@
         "table": "retencao_execucoes"
       },
       {
+        "columns": [],
+        "definition": "CREATE INDEX idx_rh_colaboradores_espelho_email ON public.rh_colaboradores_espelho USING btree (lower(email)) WHERE (email IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_rh_colaboradores_espelho_email",
+        "predicate": "(email IS NOT NULL)",
+        "schema": "public",
+        "table": "rh_colaboradores_espelho"
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "definition": "CREATE INDEX idx_rh_colaboradores_espelho_status ON public.rh_colaboradores_espelho USING btree (status)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_rh_colaboradores_espelho_status",
+        "predicate": null,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho"
+      },
+      {
+        "columns": [
+          "origem_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX rh_colaboradores_espelho_pkey ON public.rh_colaboradores_espelho USING btree (origem_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "rh_colaboradores_espelho_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX rh_colaboradores_espelho_estado_pkey ON public.rh_colaboradores_espelho_estado USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "rh_colaboradores_espelho_estado_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado"
+      },
+      {
         "columns": [
           "agent_id"
         ],
@@ -52637,6 +53703,24 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['agent_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.agent_status_history.agent_status_history_agent_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.ai_call_triage.ai_call_triage_created_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['follow_up_callback_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.ai_call_triage.ai_call_triage_follow_up_callback_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['parent_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.bitrix_departments.bitrix_departments_parent_id_fkey",
         "severity": "BAIXA"
@@ -52698,6 +53782,24 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ai_call_triage.Analista atualiza a propria triagem",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ai_call_triage.Analista grava a propria triagem",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ai_call_triage.Analista le a propria triagem e gestao le todas",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.crm_sync_queue.Agente enfileira a propria acao",
         "severity": "BAIXA"
       },
@@ -52736,42 +53838,6 @@
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_preferences.Users can view own preferences",
         "severity": "BAIXA"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.descartar_indice(p_indice text)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.purgar_cron_job_run_details(p_dias integer)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.purgar_logs_por_classe(p_lote integer)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.registrar_indices_sem_uso()",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.status_trunk_daily(p_days integer)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.status_webhook_daily(p_days integer)",
-        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -54572,6 +55638,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "Agentes veem o proprio historico, supervisores todos",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "agent_status_history",
+        "using": "(is_admin_or_supervisor() OR (get_user_agent_name() = agent_name))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "assignments_admin_all",
         "permissive": "PERMISSIVE",
@@ -54653,6 +55731,42 @@
         "schema": "public",
         "table": "agents",
         "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "Analista atualiza a propria triagem",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ai_call_triage",
+        "using": "(created_by = auth.uid())",
+        "with_check": "(created_by = auth.uid())"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Analista grava a propria triagem",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ai_call_triage",
+        "using": null,
+        "with_check": "(created_by = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Analista le a propria triagem e gestao le todas",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ai_call_triage",
+        "using": "((created_by = auth.uid()) OR is_admin_or_supervisor())",
         "with_check": null
       },
       {
@@ -57816,7 +58930,8 @@
         "name": "olc_writer_insert",
         "permissive": "PERMISSIVE",
         "roles": [
-          "optimistic_lock_writer"
+          "optimistic_lock_writer",
+          "postgres"
         ],
         "schema": "public",
         "table": "optimistic_lock_conflicts",
@@ -58289,6 +59404,30 @@
         "schema": "public",
         "table": "retencao_execucoes",
         "using": "(EXISTS ( SELECT 1\n   FROM user_roles\n  WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Equipe ve o espelho de colaboradores",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "rh_colaboradores_espelho",
+        "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Equipe ve o estado do espelho de colaboradores",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "rh_colaboradores_espelho_estado",
+        "using": "true",
         "with_check": null
       },
       {
@@ -59944,7 +61083,7 @@
         ],
         "schema": "storage",
         "table": "objects",
-        "using": "(bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text]))",
+        "using": "((bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text])) AND is_admin_or_supervisor())",
         "with_check": null
       },
       {
@@ -60512,6 +61651,21 @@
         "schema": "public"
       },
       {
+        "comment": "Transicoes de agents.status (etapa 296). Fonte de compute-adherence para minutos reais em atendimento; escrita exclusiva do gatilho trg_agents_status_history.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "agent_status_history",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -60547,6 +61701,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "agents",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ai_call_triage",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -62192,6 +63361,36 @@
         "schema": "public"
       },
       {
+        "comment": "Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "rh_colaboradores_espelho",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "rh_colaboradores_espelho_estado",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -63044,6 +64243,17 @@
         "function": "public.process_audit_log",
         "level": "ROW",
         "name": "audit_agents_trigger",
+        "schema": "public",
+        "status": "enabled",
+        "table": "agents",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_agents_status_history AFTER INSERT OR UPDATE OF status ON agents FOR EACH ROW EXECUTE FUNCTION registrar_mudanca_status_agente()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.registrar_mudanca_status_agente",
+        "level": "ROW",
+        "name": "trg_agents_status_history",
         "schema": "public",
         "status": "enabled",
         "table": "agents",
@@ -64404,6 +65614,11 @@
         "name": "coaching_cron_token"
       },
       {
+        "created_at": "2026-12-08T22:15:56.393925+00:00",
+        "description": "Token do cron horario da edge sync-colaboradores-dp",
+        "name": "colaboradores_dp_cron_token"
+      },
+      {
         "created_at": "2026-11-26T21:46:00.832533+00:00",
         "description": "Token do job de 5 min que processa public.crm_sync_queue pela edge sync-crm-queue",
         "name": "crm_sync_cron_token"
@@ -64417,6 +65632,11 @@
         "created_at": "2026-11-22T00:52:23.452551+00:00",
         "description": "Token do cron do discador preditivo",
         "name": "dialer_cron_token"
+      },
+      {
+        "created_at": "2026-12-08T22:15:56.393925+00:00",
+        "description": "DSN de leitura (role dp_reader) do Departamento Pessoal V3 usado pelo espelho rh_colaboradores_espelho",
+        "name": "dp_hellov3_dsn"
       },
       {
         "created_at": "2026-11-26T00:15:15.447994+00:00",

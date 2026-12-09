@@ -36,6 +36,9 @@ Uso e tamanho em `stats.md`.
 | public.agent_skills | agent_skills_pkey | btree | id | sim | sim |  |
 | public.agent_skills | idx_agent_skills_agent | btree | agent_name | não | sim |  |
 | public.agent_skills | idx_agent_skills_skill_id | btree | skill_id | não | sim |  |
+| public.agent_status_history | agent_status_history_pkey | btree | id | sim | sim |  |
+| public.agent_status_history | idx_agent_status_history_agent_time | btree | agent_name, changed_at | não | sim |  |
+| public.agent_status_history | idx_agent_status_history_time | btree | changed_at | não | sim |  |
 | public.agent_trunk_assignments | agent_trunk_assignments_agent_id_trunk_id_key | btree | agent_id, trunk_id | sim | sim |  |
 | public.agent_trunk_assignments | agent_trunk_assignments_pkey | btree | id | sim | sim |  |
 | public.agent_trunk_assignments | idx_agent_trunk_assignments_agent_id | btree | agent_id | não | sim |  |
@@ -46,6 +49,8 @@ Uso e tamanho em `stats.md`.
 | public.agent_weekly_stats | idx_agent_weekly_stats_agent_id | btree | agent_id | não | sim |  |
 | public.agents | agents_extension_key | btree | extension | sim | sim |  |
 | public.agents | agents_pkey | btree | id | sim | sim |  |
+| public.ai_call_triage | ai_call_triage_hash_analista_uidx | btree | transcript_hash, created_by | sim | sim |  |
+| public.ai_call_triage | ai_call_triage_pkey | btree | id | sim | sim |  |
 | public.audit_logs | audit_logs_pkey | btree | id | sim | sim |  |
 | public.audit_logs | idx_audit_action_timestamp | btree | action, created_at | não | sim |  |
 | public.audit_logs | idx_audit_logs_action | btree | action | não | sim |  |
@@ -419,6 +424,10 @@ Uso e tamanho em `stats.md`.
 | public.renewals | idx_renewals_status | btree | status | não | sim |  |
 | public.renewals | renewals_pkey | btree | id | sim | sim |  |
 | public.retencao_execucoes | retencao_execucoes_pkey | btree | id | sim | sim |  |
+| public.rh_colaboradores_espelho | idx_rh_colaboradores_espelho_email | btree |  | não | sim | `(email IS NOT NULL)` |
+| public.rh_colaboradores_espelho | idx_rh_colaboradores_espelho_status | btree | status | não | sim |  |
+| public.rh_colaboradores_espelho | rh_colaboradores_espelho_pkey | btree | origem_id | sim | sim |  |
+| public.rh_colaboradores_espelho_estado | rh_colaboradores_espelho_estado_pkey | btree | id | sim | sim |  |
 | public.ring_group_members | idx_ring_group_members_agent | btree | agent_id | não | sim |  |
 | public.ring_group_members | idx_ring_group_members_group | btree | group_id, ring_order | não | sim |  |
 | public.ring_group_members | ring_group_members_group_id_agent_id_key | btree | group_id, agent_id | sim | sim |  |

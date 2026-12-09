@@ -563,9 +563,91 @@ export type Database = {
           },
         ]
       }
+      rh_colaboradores_espelho: {
+        Row: {
+          cargo: string
+          cargo_cbo: string | null
+          cargo_nivel: string | null
+          data_admissao: string | null
+          data_desligamento: string | null
+          departamento: string | null
+          email: string | null
+          matricula: string | null
+          nome: string
+          nome_social: string | null
+          origem_atualizado_em: string | null
+          origem_id: string
+          sincronizacao_erro: string | null
+          sincronizado_em: string
+          status: string
+        }
+        Insert: {
+          cargo: string
+          cargo_cbo?: string | null
+          cargo_nivel?: string | null
+          data_admissao?: string | null
+          data_desligamento?: string | null
+          departamento?: string | null
+          email?: string | null
+          matricula?: string | null
+          nome: string
+          nome_social?: string | null
+          origem_atualizado_em?: string | null
+          origem_id: string
+          sincronizacao_erro?: string | null
+          sincronizado_em?: string
+          status: string
+        }
+        Update: {
+          cargo?: string
+          cargo_cbo?: string | null
+          cargo_nivel?: string | null
+          data_admissao?: string | null
+          data_desligamento?: string | null
+          departamento?: string | null
+          email?: string | null
+          matricula?: string | null
+          nome?: string
+          nome_social?: string | null
+          origem_atualizado_em?: string | null
+          origem_id?: string
+          sincronizacao_erro?: string | null
+          sincronizado_em?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      rh_colaboradores_espelho_estado: {
+        Row: {
+          id: boolean
+          origem_max_atualizado_em: string | null
+          origem_total: number | null
+          sincronizado_em: string | null
+          ultimo_erro: string | null
+          verificado_em: string
+        }
+        Insert: {
+          id?: boolean
+          origem_max_atualizado_em?: string | null
+          origem_total?: number | null
+          sincronizado_em?: string | null
+          ultimo_erro?: string | null
+          verificado_em?: string
+        }
+        Update: {
+          id?: boolean
+          origem_max_atualizado_em?: string | null
+          origem_total?: number | null
+          sincronizado_em?: string | null
+          ultimo_erro?: string | null
+          verificado_em?: string
+        }
+        Relationships: []
+      }
       agents: {
         Row: {
           avatar_url: string | null
+          colaborador_origem_id: string | null
           created_at: string
           department: string | null
           email: string | null
@@ -578,6 +660,7 @@ export type Database = {
         }
         Insert: {
           avatar_url?: string | null
+          colaborador_origem_id?: string | null
           created_at?: string
           department?: string | null
           email?: string | null
@@ -590,6 +673,7 @@ export type Database = {
         }
         Update: {
           avatar_url?: string | null
+          colaborador_origem_id?: string | null
           created_at?: string
           department?: string | null
           email?: string | null
@@ -601,6 +685,53 @@ export type Database = {
           version?: number
         }
         Relationships: []
+      }
+      ai_call_triage: {
+        Row: {
+          created_at: string
+          created_by: string
+          follow_up_callback_id: string | null
+          id: string
+          key_topics: string[]
+          sentiment: string | null
+          transcript_excerpt: string | null
+          transcript_hash: string
+          triage: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string
+          follow_up_callback_id?: string | null
+          id?: string
+          key_topics?: string[]
+          sentiment?: string | null
+          transcript_excerpt?: string | null
+          transcript_hash: string
+          triage: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          follow_up_callback_id?: string | null
+          id?: string
+          key_topics?: string[]
+          sentiment?: string | null
+          transcript_excerpt?: string | null
+          transcript_hash?: string
+          triage?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_call_triage_follow_up_callback_id_fkey"
+            columns: ["follow_up_callback_id"]
+            isOneToOne: false
+            referencedRelation: "scheduled_callbacks"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       audit_logs: {
         Row: {
@@ -7862,6 +7993,28 @@ export type Database = {
       }
     }
     Functions: {
+      dp_ler_colaboradores: {
+        Args: never
+        Returns: {
+          cargo: string
+          cargo_cbo: string | null
+          cargo_nivel: string | null
+          data_admissao: string | null
+          data_desligamento: string | null
+          departamento: string | null
+          email: string | null
+          matricula: string | null
+          nome: string
+          nome_social: string | null
+          origem_atualizado_em: string | null
+          origem_id: string
+          status: string
+        }[]
+      }
+      rh_espelho_registrar_sync: {
+        Args: { p_origem_max?: string | null; p_total?: number | null; p_erro?: string | null }
+        Returns: undefined
+      }
       contact_insights_metrics: {
         Args: { p_days?: number }
         Returns: Json

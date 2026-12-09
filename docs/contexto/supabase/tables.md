@@ -14,9 +14,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.agent_ring_settings](tables/public/agent_ring_settings.md) | table | sim | 4 | 9 | não |  |
 | [public.agent_shifts](tables/public/agent_shifts.md) | table | sim | 2 | 12 | não |  |
 | [public.agent_skills](tables/public/agent_skills.md) | table | sim | 2 | 8 | não |  |
+| [public.agent_status_history](tables/public/agent_status_history.md) | table | sim | 1 | 6 | não | Transicoes de agents.status (etapa 296). Fonte de compute-adherence para minutos reais em atendimento; escrita exclusiva do gatilho trg_agents_status_history. |
 | [public.agent_trunk_assignments](tables/public/agent_trunk_assignments.md) | table | sim | 2 | 8 | não |  |
 | [public.agent_weekly_stats](tables/public/agent_weekly_stats.md) | table | sim | 2 | 11 | não |  |
-| [public.agents](tables/public/agents.md) | table | sim | 3 | 11 | não |  |
+| [public.agents](tables/public/agents.md) | table | sim | 3 | 12 | não |  |
+| [public.ai_call_triage](tables/public/ai_call_triage.md) | table | sim | 3 | 10 | não | Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista. |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 4 | 11 | não |  |
 | [public.badges](tables/public/badges.md) | table | sim | 2 | 10 | não |  |
 | [public.barge_in_sessions](tables/public/barge_in_sessions.md) | table | sim | 2 | 8 | não |  |
@@ -126,6 +128,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.redaction_log](tables/public/redaction_log.md) | table | sim | 1 | 10 | não |  |
 | [public.renewals](tables/public/renewals.md) | table | sim | 3 | 15 | não |  |
 | [public.retencao_execucoes](tables/public/retencao_execucoes.md) | table | sim | 1 | 4 | não | Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario. |
+| [public.rh_colaboradores_espelho](tables/public/rh_colaboradores_espelho.md) | table | sim | 1 | 15 | não | Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3. |
+| [public.rh_colaboradores_espelho_estado](tables/public/rh_colaboradores_espelho_estado.md) | table | sim | 1 | 6 | não | Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp. |
 | [public.ring_group_members](tables/public/ring_group_members.md) | table | sim | 2 | 8 | não |  |
 | [public.ring_groups](tables/public/ring_groups.md) | table | sim | 2 | 13 | não |  |
 | [public.rls_audit_logs](tables/public/rls_audit_logs.md) | table | sim | 1 | 7 | não |  |
@@ -158,7 +162,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_mfa_settings](tables/public/user_mfa_settings.md) | table | sim | 5 | 9 | não |  |
 | [public.user_passkeys](tables/public/user_passkeys.md) | table | sim | 4 | 11 | não |  |
 | [public.user_preferences](tables/public/user_preferences.md) | table | sim | 3 | 12 | não | Preferências de notificação e áudio por usuário (E076/E077) |
-| [public.user_profiles](tables/public/user_profiles.md) | table | sim | 6 | 22 | não |  |
+| [public.user_profiles](tables/public/user_profiles.md) | table | sim | 6 | 23 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 9 | não |  |
 | [public.video_conferences](tables/public/video_conferences.md) | table | sim | 4 | 14 | não |  |
 | [public.virtual_fax](tables/public/virtual_fax.md) | table | sim | 4 | 17 | não |  |

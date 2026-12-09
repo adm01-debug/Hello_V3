@@ -4,14 +4,14 @@ CREATE OR REPLACE FUNCTION public.exec_sql(query text)
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-DECLARE
+declare
   result jsonb;
-BEGIN
-  EXECUTE 'SELECT COALESCE(jsonb_agg(t), ''[]''::jsonb) FROM (' || query || ') t'
-    INTO result;
-  RETURN result;
-EXCEPTION WHEN OTHERS THEN
-  EXECUTE query;
-  RETURN '[]'::jsonb;
-END;
+begin
+  execute 'select coalesce(jsonb_agg(t), ''[]''::jsonb) from (' || query || ') t'
+    into result;
+  return result;
+exception when others then
+  execute query;
+  return '[]'::jsonb;
+end;
 $function$

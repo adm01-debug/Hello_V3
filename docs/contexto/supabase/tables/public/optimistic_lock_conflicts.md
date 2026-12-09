@@ -59,7 +59,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | optimistic_lock_writer |
+| roles | optimistic_lock_writer, postgres |
 | USING |  |
 | WITH CHECK | `((table_name IS NOT NULL) AND (record_id IS NOT NULL) AND (attempted_at IS NOT NULL))` |
 

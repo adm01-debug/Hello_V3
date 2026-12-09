@@ -34,6 +34,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.agent_shifts | Agents view own shifts, supervisors all | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (get_user_agent_name() = agent_name))` |  |
 | public.agent_skills | Admin/supervisor manage agent skills | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.agent_skills | Authenticated view agent skills | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
+| public.agent_status_history | Agentes veem o proprio historico, supervisores todos | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (get_user_agent_name() = agent_name))` |  |
 | public.agent_trunk_assignments | assignments_admin_all | ALL | PERMISSIVE | authenticated | `is_admin_user(( SELECT auth.uid() AS uid))` | `is_admin_user(( SELECT auth.uid() AS uid))` |
 | public.agent_trunk_assignments | assignments_agent_select_own | SELECT | PERMISSIVE | authenticated | `(agent_id = get_user_agent_id())` |  |
 | public.agent_weekly_stats | Admins can manage agent_weekly_stats | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
@@ -41,6 +42,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.agents | Admins can manage agents | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.agents | Agents can view own record, admins/supervisors view all | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (id = get_user_agent_id()))` |  |
 | public.agents | Users can view agents | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
+| public.ai_call_triage | Analista atualiza a propria triagem | UPDATE | PERMISSIVE | authenticated | `(created_by = auth.uid())` | `(created_by = auth.uid())` |
+| public.ai_call_triage | Analista grava a propria triagem | INSERT | PERMISSIVE | authenticated |  | `(created_by = auth.uid())` |
+| public.ai_call_triage | Analista le a propria triagem e gestao le todas | SELECT | PERMISSIVE | authenticated | `((created_by = auth.uid()) OR is_admin_or_supervisor())` |  |
 | public.audit_logs | Admins can view audit_logs | SELECT | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
 | public.audit_logs | Block direct delete audit_logs | DELETE | PERMISSIVE | authenticated | `false` |  |
 | public.audit_logs | Block direct insert audit_logs | INSERT | PERMISSIVE | authenticated |  | `false` |
@@ -304,7 +308,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.objection_library | Admin/supervisor gerenciam biblioteca de objeções | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.objection_library | Todos autenticados leem biblioteca de objeções | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.optimistic_lock_conflicts | olc_admin_supervisor_select | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
-| public.optimistic_lock_conflicts | olc_writer_insert | INSERT | PERMISSIVE | optimistic_lock_writer |  | `((table_name IS NOT NULL) AND (record_id IS NOT NULL) AND (attempted_at IS NOT NULL))` |
+| public.optimistic_lock_conflicts | olc_writer_insert | INSERT | PERMISSIVE | optimistic_lock_writer, postgres |  | `((table_name IS NOT NULL) AND (record_id IS NOT NULL) AND (attempted_at IS NOT NULL))` |
 | public.parked_calls | parked_calls_delete_admin | DELETE | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.parked_calls | parked_calls_insert_self | INSERT | PERMISSIVE | authenticated |  | `((parked_by = ( SELECT auth.uid() AS uid)) AND (status = 'parked'::text))` |
 | public.parked_calls | parked_calls_select_auth | SELECT | PERMISSIVE | authenticated | `true` |  |
@@ -344,6 +348,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.renewals | CSM can update their renewals | UPDATE | PERMISSIVE | authenticated | `(owner_agent_name = get_user_agent_name())` | `(owner_agent_name = get_user_agent_name())` |
 | public.renewals | CSM can view their renewals | SELECT | PERMISSIVE | authenticated | `((owner_agent_name = get_user_agent_name()) OR (EXISTS ( SELECT 1    FROM accounts a   WHERE ((a.id = renewals.account_id) AND (a.csm_agent_name = get_user_agent_name())))))` |  |
 | public.retencao_execucoes | Admin le execucoes de retencao | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |  |
+| public.rh_colaboradores_espelho | Equipe ve o espelho de colaboradores | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.rh_colaboradores_espelho_estado | Equipe ve o estado do espelho de colaboradores | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.ring_group_members | ring_group_members_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.ring_group_members | ring_group_members_write_staff | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.ring_groups | ring_groups_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
@@ -481,6 +487,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | avatars_insert_own | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` |
 | storage.objects | avatars_select_own | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` |  |
 | storage.objects | avatars_update_own | UPDATE | PERMISSIVE | authenticated | `((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` | `((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` |
-| storage.objects | storage_delete_authenticated | DELETE | PERMISSIVE | authenticated | `(bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text]))` |  |
+| storage.objects | storage_delete_authenticated | DELETE | PERMISSIVE | authenticated | `((bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text])) AND is_admin_or_supervisor())` |  |
 | storage.objects | storage_insert_authenticated | INSERT | PERMISSIVE | authenticated |  | `(bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text]))` |
 | storage.objects | storage_select_authenticated | SELECT | PERMISSIVE | authenticated | `(bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text]))` |  |
