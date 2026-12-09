@@ -112,8 +112,27 @@ confirma via toast action`, primeira linha do comentário do hook). Se quiser al
 pequena e está localizada: executar `reconnect` sem esperar o clique (o hook já tem o throttle e já recebe a
 ação).
 
+## 6. D-03 também caiu (tradução em tempo real existe e está na tela de chamadas)
+
+A auditoria de 04/12 olhou apenas `TranslationCenter.tsx` (`:22`, `:110` — que renderiza `translated_text`
+já gravado) e concluiu que não havia tradução durante a chamada. Existe, em outro arquivo:
+
+| Passo | Evidência |
+|---|---|
+| Hook de tradução ao vivo | `src/hooks/useLiveTranslation.ts:27` — throttle padrão de 1500ms, mínimo de 4 palavras |
+| Painel na tela de chamadas | `src/pages/Calls.tsx:66` — `<LiveTranslationPanel callSessionId={sip.callId ?? undefined} />`, carregado por `lazy` (`:17`) |
+| Segmentos traduzidos | `src/components/translation/LiveTranslationPanel.tsx:25` — `useLiveTranslation(...)` alimenta original × traduzido, dicas culturais e entrada manual |
+| Edge que traduz | `translate-utterance` (gemini-2.5-flash-lite, ADR-016) |
+
+O `/translation-center` é o histórico e a configuração de idiomas; a tradução durante a conversa acontece no
+painel dentro de `/calls`. A promessa "multilíngue com tradução em tempo real" está **sustentada**: o texto
+não precisa mudar.
+
 ### Revisão da decisão pendente
 
-D-01 (SSO/SAML), D-03 (tradução em tempo real), D-05 (prazo de migração) e D-06 (BigQuery/Snowflake)
-continuam **texto comercial ou entrega de arquitetura**. D-02 sai da lista de divergências e entra na de
-ajustes de redação.
+D-01 (SSO/SAML), D-05 (prazo de migração) e D-06 (BigQuery/Snowflake) continuam **texto comercial ou
+entrega de arquitetura** — os três foram reverificados em 09/12: `grep -ril saml src/ supabase/` devolve
+apenas `src/pages/marketing/Pricing.tsx`; `grep -ril "bigquery\|snowflake" src/ supabase/` devolve apenas
+`src/pages/Marketplace.tsx`, e o que existe é `export-data-lake` gravando NDJSON no bucket do próprio
+Supabase. D-02 e D-03 saem da lista de divergências; D-02 entra como ajuste de redação.
+
