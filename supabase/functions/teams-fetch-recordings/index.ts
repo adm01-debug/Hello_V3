@@ -110,44 +110,20 @@ Deno.serve(async (req) => {
     const teamsData = await teamsResp.json();
     const teams = teamsData.value || [];
 
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    );
-
-    let imported = 0;
-    const errors: string[] = [];
-
-    // Note: Microsoft Graph API for call recordings requires onlineMeetings + recordings endpoints.
-    // For simplicity, this endpoint logs available teams and creates placeholder records.
-    // Full implementation requires onlineMeeting IDs which depend on user permissions.
-    for (const team of teams.slice(0, 20)) {
-      try {
-        const { error: insErr } = await supabase.from("call_recordings").insert(
-          {
-            file_path: `teams-imports/${team.id}-${Date.now()}.placeholder`,
-            source: "teams",
-            duration_seconds: null,
-            file_size_bytes: 0,
-            participant_count: null,
-          },
-        );
-        if (insErr) errors.push(insErr.message);
-        else imported++;
-      } catch (e) {
-        console.error('[teams-fetch-recordings] falha ao importar gravacao', e);
-        errors.push('Falha ao importar esta gravacao');
-      }
-    }
-
+    // Nada e gravado em call_recordings aqui. A versao anterior criava uma linha por grupo com
+    // file_path "<grupo>.placeholder" e file_size_bytes 0: nao era gravacao, era registro fantasma
+    // que aparecia na biblioteca sem audio e sem sessao de chamada. O audio de uma reuniao do Teams
+    // so sai do Graph pela permissao de aplicativo OnlineMeetingArtifact.Read.All (consentimento de
+    // admin no Entra ID) aplicada ao id da reuniao online de cada usuario - sem isso, a resposta
+    // correta e dizer que nada foi importado, nao inventar linha.
     return new Response(
       JSON.stringify({
-        success: true,
-        teams_found: teams.length,
-        imported,
-        errors,
-        note:
-          "Importação completa de gravações requer permissões adicionais no Microsoft Graph (OnlineMeetingArtifact.Read.All).",
+        configurado: true,
+        conectado: true,
+        grupos_encontrados: teams.length,
+        gravacoes_importadas: 0,
+        motivo:
+          "O Microsoft Graph nao entrega o audio da gravacao com as permissoes atuais. Importar gravacoes reais exige a permissao de aplicativo OnlineMeetingArtifact.Read.All (com consentimento de admin no Entra ID) e o id da reuniao online de cada usuario.",
       }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },

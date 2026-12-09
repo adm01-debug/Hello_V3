@@ -3,28 +3,43 @@ import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Cloud, Loader2, Download } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Cloud, Loader2, Download, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
+interface ResultadoTeams {
+  configurado?: boolean;
+  conectado?: boolean;
+  grupos_encontrados?: number;
+  gravacoes_importadas?: number;
+  motivo?: string;
+}
+
 export default function ExternalRecordingsImport() {
   usePageTitle('Importar Gravações Externas');
   const [loading, setLoading] = useState(false);
-  const [lastResult, setLastResult] = useState<string | null>(null);
+  const [resultado, setResultado] = useState<ResultadoTeams | null>(null);
+  const [falha, setFalha] = useState<string | null>(null);
 
-  const importTeams = async () => {
+  const consultarTeams = async () => {
     setLoading(true);
-    setLastResult(null);
+    setResultado(null);
+    setFalha(null);
     try {
       const { data, error } = await supabase.functions.invoke('teams-fetch-recordings', { body: {} });
-      if (error) throw error;
-      setLastResult(JSON.stringify(data, null, 2));
-      toast.success(`Importação concluída: ${data?.imported ?? 0} registros`);
+      if (error) {
+        // 503 = credenciais do Entra ID ausentes; o corpo traz a instrução.
+        const corpo = (data as { detail?: string } | null)?.detail;
+        throw new Error(corpo || error.message);
+      }
+      setResultado(data as ResultadoTeams);
+      toast.success('Consulta ao Microsoft Teams concluída');
     } catch (e) {
-      const msg = e instanceof Error ? e.message : 'Erro ao importar';
+      const msg = e instanceof Error ? e.message : 'Erro ao consultar o Microsoft Teams';
       toast.error(msg);
-      setLastResult(msg);
+      setFalha(msg);
     } finally {
       setLoading(false);
     }
@@ -35,7 +50,7 @@ export default function ExternalRecordingsImport() {
       <NeonPageHeader
         icon={<Cloud className="h-5 w-5" />}
         title="Importar Gravações Externas"
-        description="Importe gravações de reuniões de plataformas externas para a biblioteca interna"
+        description="Conecta ao Microsoft Teams para verificar se as gravações de reuniões podem ser importadas para a biblioteca interna"
       />
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -47,13 +62,13 @@ export default function ExternalRecordingsImport() {
             <div>
               <h3 className="font-semibold">Microsoft Teams</h3>
               <p className="text-sm text-muted-foreground">
-                Importa metadados de gravações dos seus times no Teams.
+                Testa a conexão com o Microsoft Graph e informa quantos grupos a conta enxerga.
               </p>
             </div>
           </div>
-          <Button onClick={importTeams} disabled={loading} className="w-full">
+          <Button onClick={consultarTeams} disabled={loading} className="w-full">
             {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Download className="h-4 w-4 mr-2" />}
-            Importar do Teams
+            Consultar Teams
           </Button>
           <p className="text-xs text-muted-foreground mt-3">
             Requer app registration no Entra ID com permissão Group.Read.All (secrets MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET).
@@ -68,20 +83,36 @@ export default function ExternalRecordingsImport() {
             <div>
               <h3 className="font-semibold">Zoom / Google Meet</h3>
               <p className="text-sm text-muted-foreground">
-                Em breve. Requer configuração OAuth dedicada.
+                Não disponível. Requer configuração OAuth dedicada de cada plataforma.
               </p>
             </div>
           </div>
-          <Button disabled className="w-full">Em breve</Button>
+          <Button disabled className="w-full">Não disponível</Button>
         </Card>
       </div>
 
-      {lastResult && (
-        <Card className="p-4 mt-6">
-          <h4 className="font-semibold mb-2 text-sm">Resultado da última importação</h4>
-          <pre className="text-xs bg-muted p-3 rounded overflow-auto max-h-64">{lastResult}</pre>
+      {falha && (
+        <Alert variant="destructive" className="mt-6">
+          <AlertTriangle className="h-4 w-4" />
+          <AlertTitle>Não foi possível consultar</AlertTitle>
+          <AlertDescription>{falha}</AlertDescription>
+        </Alert>
+      )}
+
+      {resultado && (
+        <Card className="p-4 mt-6 space-y-2">
+          <h4 className="font-semibold text-sm flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-primary" />
+            Resultado
+          </h4>
+          <p className="text-sm">
+            Grupos encontrados: <strong>{resultado.grupos_encontrados ?? 0}</strong> · Gravações importadas:{' '}
+            <strong>{resultado.gravacoes_importadas ?? 0}</strong>
+          </p>
+          {resultado.motivo && <p className="text-xs text-muted-foreground">{resultado.motivo}</p>}
         </Card>
       )}
     </NeonPageLayout>
   );
 }
+

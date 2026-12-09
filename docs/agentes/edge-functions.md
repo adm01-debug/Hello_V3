@@ -76,8 +76,9 @@ comportamento em produção, vai para PR própria.
 plataforma. Os demais precisam existir como secret e **não estão em `.env.example`**:
 
 `LOVABLE_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID`, `RESEND_API_KEY`, `FROM_EMAIL`,
-`WAVOIP_TOKEN`, `MICROSOFT_TEAMS_API_KEY`, `BITRIX_WEBHOOK_URL`, `ADMIN_EMAIL`, `SIP_SERVER`,
-`SIP_USERNAME`, `SIP_PASSWORD`, `SUPABASE_DB_URL`.
+`WAVOIP_TOKEN`, `BITRIX_WEBHOOK_URL`, `ADMIN_EMAIL`, `SIP_SERVER`,
+`SIP_USERNAME`, `SIP_PASSWORD`, `SUPABASE_DB_URL`. (O Teams usa `MS_TENANT_ID`, `MS_CLIENT_ID` e
+`MS_CLIENT_SECRET`, que já estão em `.env.example:103-105`.)
 
 Sem eles o deploy degrada em silêncio (`wavoip-call:43` e `voice-command:46` respondem 500/503;
 `voip-trunks-manage:7` cai no `"fallback-key"`). **Ao usar um secret novo, registre o nome em `.env.example`

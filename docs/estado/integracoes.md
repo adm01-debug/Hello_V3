@@ -32,9 +32,9 @@ Medição direta (`grep -rhoE "https://…"` em `src/` e `supabase/functions/`, 
 
 Extraídos de `Deno.env.get(...)` em `supabase/functions/`:
 
-`BITRIX_WEBHOOK_URL`, `ELEVENLABS_API_KEY`, `LOVABLE_API_KEY`, `MICROSOFT_TEAMS_API_KEY`, `SIP_PASSWORD`, `SIP_SERVER`, `SIP_USERNAME`, `SUPABASE_ANON_KEY`, `SUPABASE_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL`, `WAVOIP_TOKEN`
+`BITRIX_WEBHOOK_URL`, `ELEVENLABS_API_KEY`, `LOVABLE_API_KEY`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_TENANT_ID`, `SIP_PASSWORD`, `SIP_SERVER`, `SIP_USERNAME`, `SUPABASE_ANON_KEY`, `SUPABASE_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL`, `WAVOIP_TOKEN`
 
-⚠️ **Nenhum destes 11 segredos está documentado em `.env.example`** (o arquivo cobre apenas as variáveis `VITE_*` do frontend). Um operador que precise reprovisionar o ambiente não tem, no repositório, a lista do que configurar.
+⚠️ **Nenhum destes 14 segredos está documentado em `.env.example`** (exceção: `MS_TENANT_ID`, `MS_CLIENT_ID` e `MS_CLIENT_SECRET` estão em `.env.example:103-105`) (o arquivo cobre apenas as variáveis `VITE_*` do frontend). Um operador que precise reprovisionar o ambiente não tem, no repositório, a lista do que configurar.
 
 ---
 
@@ -49,7 +49,7 @@ Extraídos de `Deno.env.get(...)` em `supabase/functions/`:
 | **ElevenLabs** (speech-to-text) | `voice-transcribe/index.ts:63`, `useLiveTranscription.ts:54` | Chamada real a `api.elevenlabs.io/v1/speech-to-text` | `ELEVENLABS_API_KEY` |
 | **JsSIP / WebRTC (telefonia SIP)** | `src/hooks/useSipCall.ts` | **Telefonia real** — biblioteca `jssip` de fato integrada, não simulação | `SIP_*` |
 | **Bitrix24 (CRM)** | edge `bitrix-api`, `src/hooks/useBitrix.ts`, `src/lib/bitrix/circuit-breaker.ts` | Chamada real, com circuit breaker (closed/open/half-open, threshold 5, cooldown 30s) e fila de retentativa | `BITRIX_WEBHOOK_URL` |
-| **Microsoft Teams** | edge `teams-fetch-recordings` | Busca real de gravações | `MICROSOFT_TEAMS_API_KEY` |
+| **Microsoft Teams** | edge `teams-fetch-recordings` | Consulta real ao Graph (`client credentials`); a importação de áudio exige a permissão de aplicativo `OnlineMeetingArtifact.Read.All` e hoje responde `gravacoes_importadas: 0` | `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` |
 | **HIBP (Have I Been Pwned)** | `api.pwnedpasswords.com` | Verificação de senha vazada (Onda 23) | — (API pública) |
 | **ipapi.co** | `src/hooks/useDeviceDetection.ts:48,64,109` | Geolocalização para detecção de novo dispositivo | — |
 | **Resend** (e-mail) | `api.resend.com` | Envio de notificações | — |
