@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d1749eb81846feebddb948aea3cb2e6bd55385a9",
+  "commit": "5cdf1b1394e624fb06e8f1fa5f828e42ffdbe1d1",
   "branch": "main",
-  "data_commit": "2026-12-08T21:36:04-03:00",
+  "data_commit": "2026-12-09T10:18:48-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5cdf1b1",
+    "data": "2026-12-09",
+    "assunto": "fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)"
+   },
    {
     "sha": "d1749eb",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "83207ad",
     "data": "2026-12-08",
     "assunto": "chore: appType do Vite na raiz (etapa 299) (#716)"
-   },
-   {
-    "sha": "a712c38",
-    "data": "2026-12-08",
-    "assunto": "fix(audio): eco/ruido/ganho escolhidos em Configuracoes chegam na captura (item 077) (#726)"
    }
   ],
-  "arquivos_mudados_7d": 673,
+  "arquivos_mudados_7d": 675,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 84
+    "mudancas": 86
    },
    {
     "pasta": "src/components/ui",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2106,
   "arquivos_codigo": 1499,
-  "linhas_codigo": 201884,
+  "linhas_codigo": 201898,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 183,
-   "linhas": 21676
+   "linhas": 21684
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 250,
-   "linhas": 28271
+   "linhas": 28277
   },
   "tailwind.config.ts": {
    "arquivos": 1,

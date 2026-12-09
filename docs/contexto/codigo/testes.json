@@ -3007,11 +3007,11 @@
   {
    "arquivo": "src/lib/__tests__/queue-metrics.test.ts",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 109,
    "testa": [
     "src/lib/metrics/queue.ts"
    ],
-   "casos": 18
+   "casos": 19
   },
   {
    "arquivo": "src/lib/__tests__/reportCsv.test.ts",

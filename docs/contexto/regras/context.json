@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d1749eb81846feebddb948aea3cb2e6bd55385a9",
+  "sha": "5cdf1b1394e624fb06e8f1fa5f828e42ffdbe1d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-09 00:46 UTC",
+  "generated_at": "2026-12-09 13:28 UTC",
   "files_total": 2153,
   "code_files": 1925,
-  "code_lines": 237554
+  "code_lines": 237568
  },
  "version": "1.3.2",
- "facts_hash": "9acc0a421004f643",
+ "facts_hash": "6b7bac9b28926fd6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37314,7 +37314,7 @@
   {
    "module": "src/lib",
    "files": 183,
-   "lines": 21676,
+   "lines": 21684,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -37723,7 +37723,7 @@
   {
    "module": "supabase/functions",
    "files": 250,
-   "lines": 28271,
+   "lines": 28277,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -73896,6 +73896,10 @@
    {
     "file": "src/lib/__tests__/queue-metrics.test.ts",
     "name": "devolve null quando so ha chamadas sem desfecho"
+   },
+   {
+    "file": "src/lib/__tests__/queue-metrics.test.ts",
+    "name": "conta missed como abandono (mesma formula do banco e das edges)"
    },
    {
     "file": "src/lib/__tests__/queue-metrics.test.ts",
@@ -120783,7 +120787,7 @@
   },
   "src/lib/__tests__/queue-metrics.test.ts": {
    "path": "src/lib/__tests__/queue-metrics.test.ts",
-   "lines": 103,
+   "lines": 109,
    "is_test": true,
    "tests": [
     "serviceLevel",
@@ -120798,6 +120802,7 @@
     "abandonmentRate",
     "devolve null para lista vazia (divisao por zero)",
     "devolve null quando so ha chamadas sem desfecho",
+    "conta missed como abandono (mesma formula do banco e das edges)",
     "1 de 4 = 25%",
     "todas abandonadas = 100",
     "todas atendidas = 0, nao null",
@@ -122125,7 +122130,7 @@
   },
   "src/lib/metrics/queue.ts": {
    "path": "src/lib/metrics/queue.ts",
-   "lines": 79,
+   "lines": 81,
    "exports": [
     "interface QueueCallSample",
     "const DEFAULT_SERVICE_LEVEL_THRESHOLD",
@@ -127027,7 +127032,7 @@
   },
   "supabase/functions/_shared/queue-metrics_test.ts": {
    "path": "supabase/functions/_shared/queue-metrics_test.ts",
-   "lines": 69
+   "lines": 75
   },
   "supabase/functions/_shared/rate-limit.ts": {
    "path": "supabase/functions/_shared/rate-limit.ts",
@@ -136806,10 +136811,23 @@
   }
  },
  "git": {
-  "sha": "d1749eb81846feebddb948aea3cb2e6bd55385a9",
+  "sha": "5cdf1b1394e624fb06e8f1fa5f828e42ffdbe1d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5cdf1b1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/lib/__tests__/queue-metrics.test.ts",
+     "src/lib/metrics/queue.ts",
+     "supabase/functions/_shared/queue-metrics.ts",
+     "supabase/functions/_shared/queue-metrics_test.ts"
+    ]
+   },
    {
     "sha": "d1749eb",
     "date": "2026-12-08",
@@ -137191,17 +137209,6 @@
      "src/pages/admin/DataExport.tsx",
      "src/pages/marketing/VsThreeCPlus.tsx"
     ]
-   },
-   {
-    "sha": "f496f59",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(videoconferencia): encerrar a reuniao grava fim e duracao, e o selo que mentia saiu (#715)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/VideoConference.tsx",
-     "src/pages/__tests__/VideoConference.duploClique.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -137242,6 +137249,22 @@
     2
    ],
    [
+    "src/lib/__tests__/queue-metrics.test.ts",
+    1
+   ],
+   [
+    "src/lib/metrics/queue.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/queue-metrics.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/queue-metrics_test.ts",
+    1
+   ],
+   [
     "supabase/tests/hold_events_orfaos_rls_test.sql",
     1
    ],
@@ -137267,22 +137290,6 @@
    ],
    [
     "src/components/scheduling/AdherencePanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAdherence.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/adherence.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/adherence_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/compute-adherence/index.ts",
     1
    ]
   ]
