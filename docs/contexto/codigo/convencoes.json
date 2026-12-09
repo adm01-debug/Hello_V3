@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)",
    "fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)",
    "fix(teams): edge e pagina deixam de gravar registro fantasma de gravacao (#749)",
    "chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)",
-   "chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)",
-   "docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)"
+   "chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "96dd8764ef971efce6de1bf1fcedafd49579fb8c",
+  "commit": "c6ba7ce6767492d05763d372d419a92f59d7294f",
   "branch": "main",
-  "data_commit": "2026-12-09T17:41:29-03:00",
+  "data_commit": "2026-12-09T18:05:31-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c6ba7ce",
+    "data": "2026-12-09",
+    "assunto": "fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)"
+   },
    {
     "sha": "96dd876",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "be5a201",
     "data": "2026-12-08",
     "assunto": "infra(banco): revoga EXECUTE de anon nas ultimas 10 SECURITY DEFINER (#706)"
-   },
-   {
-    "sha": "1dce7cb",
-    "data": "2026-12-08",
-    "assunto": "feat: espelho de colaboradores do DP e vinculo ramal -> colaborador (#694)"
    }
   ],
-  "arquivos_mudados_7d": 697,
+  "arquivos_mudados_7d": 698,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 179
+    "mudancas": 178
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 179
+    "mudancas": 178
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -250,6 +250,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/migrations/manifest.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 6
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "supabase/functions/voip-recommendations/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/migrations/manifest.json",
     "mudancas": 6
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2114,
+  "arquivos_total": 2115,
   "arquivos_codigo": 1506,
   "linhas_codigo": 202357,
   "rotas": 109,
@@ -326,7 +326,7 @@
   "hooks": 211,
   "edge_functions": 101,
   "tabelas": 178,
-  "migrations": 350,
+  "migrations": 351,
   "cron_jobs": 23,
   "testes": 575,
   "workflows": 7,

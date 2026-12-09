@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "96dd8764ef971efce6de1bf1fcedafd49579fb8c",
+  "sha": "c6ba7ce6767492d05763d372d419a92f59d7294f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-09 20:46 UTC",
-  "files_total": 2164,
-  "code_files": 1933,
-  "code_lines": 238085
+  "generated_at": "2026-12-09 21:20 UTC",
+  "files_total": 2165,
+  "code_files": 1934,
+  "code_lines": 238105
  },
  "version": "1.3.2",
- "facts_hash": "163375d6660a4128",
+ "facts_hash": "23ff9c7dbbae732b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,7 @@
   "languages": {
    ".tsx": 752,
    ".ts": 713,
-   ".sql": 426,
+   ".sql": 427,
    ".mjs": 35,
    ".py": 5,
    ".js": 2
@@ -28053,6 +28053,7 @@
    "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
    "supabase/migrations/20261209180000_agent_status_history_privilegios.sql",
    "supabase/migrations/20261209200000_hold_events_exige_chamada.sql",
+   "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -30561,6 +30562,22 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261209180000_agent_status_history_privilegios.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_mudanca_status_agente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_mudanca_status_agente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql"
    }
   ],
   "raises": [
@@ -37960,8 +37977,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 350,
-   "lines": 25964,
+   "files": 351,
+   "lines": 25984,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -93811,6 +93828,7 @@
    "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
    "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
    "supabase/migrations/20261209180000_agent_status_history_privilegios.sql",
+   "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_test.sql",
@@ -96237,6 +96255,22 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261209180000_agent_status_history_privilegios.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_mudanca_status_agente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_mudanca_status_agente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql"
    }
   ],
   "guards": [
@@ -136332,6 +136366,11 @@
    "path": "supabase/migrations/20261209200000_hold_events_exige_chamada.sql",
    "lines": 58
   },
+  "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql": {
+   "path": "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
+   "lines": 20,
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -137078,10 +137117,20 @@
   }
  },
  "git": {
-  "sha": "96dd8764ef971efce6de1bf1fcedafd49579fb8c",
+  "sha": "c6ba7ce6767492d05763d372d419a92f59d7294f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c6ba7ce",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)",
+    "files": [
+     "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
+     "supabase/migrations/manifest.json"
+    ]
+   },
    {
     "sha": "96dd876",
     "date": "2026-12-09",
@@ -137431,36 +137480,23 @@
      "src/pages/SlaViolations.tsx",
      "src/pages/__tests__/SlaViolations.test.tsx"
     ]
-   },
-   {
-    "sha": "451b959",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(voip): ação sugerida deixa de ser anunciada como aplicada (item 177) (#729)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/network/RecommendationHistoryDrawer.tsx",
-     "src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx",
-     "src/hooks/useAnomalyRemediation.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    12
    ],
    [
     "supabase/migrations/manifest.json",
-    5
-   ],
-   [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
-    5
+    6
    ],
    [
     "docs/edge-functions/README.md",
+    4
+   ],
+   [
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
     4
    ],
    [
@@ -137484,12 +137520,8 @@
     2
    ],
    [
-    "src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/useAnomalyRemediation.ts",
-    2
+    "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
+    1
    ],
    [
     "src/pages/Marketplace.tsx",
@@ -137525,6 +137557,10 @@
    ],
    [
     "docs/estado/paginas-parte1.md",
+    1
+   ],
+   [
+    "src/pages/ExternalRecordingsImport.tsx",
     1
    ]
   ]
