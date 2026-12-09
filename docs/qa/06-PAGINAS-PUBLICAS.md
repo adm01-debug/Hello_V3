@@ -51,7 +51,7 @@ Páginas auditadas: `src/pages/marketing/{Pricing,VsThreeCPlus,Landing}.tsx` e `
 - [x] levantamento feito nas 4 páginas
 - [x] cada afirmação ligada a código real ou marcada como divergente, com evidência
 - [x] nenhum texto comercial alterado (decisão do dono)
-- [ ] decisão do dono sobre D-01 a D-05
+- [ ] decisão do dono sobre D-01, D-05 e D-06 (D-02 e D-03 caíram na reauditoria de 09/12 — seções 5 e 6)
 
 ---
 
