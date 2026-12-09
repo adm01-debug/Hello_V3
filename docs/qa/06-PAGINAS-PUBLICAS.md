@@ -51,7 +51,7 @@ Páginas auditadas: `src/pages/marketing/{Pricing,VsThreeCPlus,Landing}.tsx` e `
 - [x] levantamento feito nas 4 páginas
 - [x] cada afirmação ligada a código real ou marcada como divergente, com evidência
 - [x] nenhum texto comercial alterado (decisão do dono)
-- [ ] decisão do dono sobre D-01, D-05 e D-06 (D-02 e D-03 caíram na reauditoria de 09/12 — seções 5 e 6)
+- [x] decisão aplicada em 09/12 (seção 7): D-01, D-05 e D-06 corrigidos no código; D-02 e D-03 caíram na reauditoria — seções 5 e 6
 
 ---
 
@@ -136,3 +136,27 @@ apenas `src/pages/marketing/Pricing.tsx`; `grep -ril "bigquery\|snowflake" src/ 
 `src/pages/Marketplace.tsx`, e o que existe é `export-data-lake` gravando NDJSON no bucket do próprio
 Supabase. D-02 e D-03 saem da lista de divergências; D-02 entra como ajuste de redação.
 
+---
+
+## 7. Decisão aplicada em 09/12 (etapa 280 fechada)
+
+Não existe SSO/SAML no sistema — nenhuma linha em `src/` ou `supabase/`. Implementar SSO é arquitetura nova,
+não texto; o que estava ao alcance era parar de vender o que não existe. Mesma lógica para o prazo de
+migração (nenhuma migração de cliente medida no repositório) e para o warehouse (a entrega é NDJSON no bucket
+do próprio Supabase). Texto comercial não se sustenta por intenção, se sustenta pelo que a tela faz.
+
+| # | Antes | Depois | Onde |
+|---|-------|--------|------|
+| D-01 | `SSO/SAML, auditoria avançada, dedicated tenant` | `Auditoria avançada, 2FA/WebAuthn e RBAC por papel` | `Pricing.tsx:55` |
+| D-01 | linha comparativa `SSO / SAML` em Enterprise | linha removida | `Pricing.tsx:72` |
+| D-04 | `Row-Level Security em 100% das tabelas` | `Row-Level Security nas tabelas de dados de cliente` | `VsThreeCPlus.tsx:50`, `Landing.tsx:79`, `Landing.tsx:129` |
+| D-05 | `Migre em menos de 48 horas` | `Migração assistida, sem downtime` | `VsThreeCPlus.tsx:153` |
+| D-06 | `Data Lake (BigQuery / Snowflake)` + "para o seu warehouse" | `Data Lake (export NDJSON)` + "em NDJSON, pronto para carga no seu warehouse" | `Marketplace.tsx:90-92` |
+| D-02 | `Anomaly detection e auto-remediation de trunks` | `Detecção de degradação de trunk com remediação sugerida na tela` | `Pricing.tsx:53`, `Landing.tsx:84` |
+
+O que **continua** vendido e é verdade: `dedicated tenant` saiu (não existe), `SLA dedicado + CSM` ficou (é
+contrato, não software), `multilíngue com tradução em tempo real` ficou (seção 6 — a tradução roda durante a
+conversa em `/calls`).
+
+**NÃO VERIFICADO**: não houve navegador nesta sessão para ver as quatro páginas renderizadas; a conferência é
+código, type-check, lint e o build do CI.

@@ -50,9 +50,9 @@ const plans = [
       "Workforce Management (escalas, adherence, forecast de volume)",
       "Voice Biometrics + anti-fraude",
       "Multilíngue com tradução em tempo real",
-      "Anomaly detection e auto-remediation de trunks",
+      "Detecção de degradação de trunk com remediação sugerida na tela",
       "SLA dedicado + CSM",
-      "SSO/SAML, auditoria avançada, dedicated tenant",
+      "Auditoria avançada, 2FA/WebAuthn e RBAC por papel",
     ],
     cta: "Falar com vendas",
     ctaTo: "/landing#demo",
@@ -69,7 +69,6 @@ const comparisonRows = [
   { feature: "Workforce Management", starter: false, growth: false, enterprise: true },
   { feature: "Voice Biometrics anti-fraude", starter: false, growth: false, enterprise: true },
   { feature: "Multilíngue + tradução em tempo real", starter: false, growth: false, enterprise: true },
-  { feature: "SSO / SAML", starter: false, growth: false, enterprise: true },
   { feature: "SLA dedicado + CSM", starter: false, growth: false, enterprise: true },
 ];
 

@@ -76,12 +76,12 @@ const differentials = [
   {
     icon: ShieldCheck,
     title: "Compliance & Segurança",
-    text: "LGPD nativo, DNC, biometria de voz antifraude, validação geográfica e RLS em 100% das tabelas.",
+    text: "LGPD nativo, DNC, biometria de voz antifraude, validação geográfica e RLS nas tabelas de dados de cliente.",
   },
   {
     icon: Activity,
     title: "Observabilidade VoIP",
-    text: "Anomaly detection, forecasting de qualidade, cockpit executivo e auto-remediation de trunks.",
+    text: "Anomaly detection, forecasting de qualidade, cockpit executivo e detecção de degradação de trunk com remediação sugerida.",
   },
   {
     icon: Sparkles,
@@ -126,7 +126,7 @@ const faqs = [
   },
   {
     q: "Vocês são LGPD-compliant?",
-    a: "Sim. Row-Level Security em 100% das tabelas, criptografia em trânsito e repouso, DNC, retenção configurável e trilha de auditoria completa.",
+    a: "Sim. Row-Level Security nas tabelas de dados de cliente, criptografia em trânsito e repouso, DNC, retenção configurável e trilha de auditoria completa.",
   },
   {
     q: "Integra com meu CRM?",
