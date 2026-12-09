@@ -2367,8 +2367,10 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "alert"
+   ],
+   "arquivos_puxados": 11
   },
   {
    "protegida": false,

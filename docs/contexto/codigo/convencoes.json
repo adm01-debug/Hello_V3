@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (474)",
+   "co-localizado (__tests__) (475)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(teams): edge e pagina deixam de gravar registro fantasma de gravacao (#749)",
    "chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)",
    "chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)",
    "docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)",
-   "docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)",
-   "docs(mem): cria os 3 documentos que o indice do repositorio apontava sem existir (#744)"
+   "docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)"
   ]
  },
  "pr_template": null,

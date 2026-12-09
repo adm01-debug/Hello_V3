@@ -2531,21 +2531,18 @@
    "nome": "teams-fetch-recordings",
    "entrada": "supabase/functions/teams-fetch-recordings/index.ts",
    "arquivos": 1,
-   "linhas": 191,
+   "linhas": 167,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [
-    "call_recordings"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "env": [
     "MS_CLIENT_ID",
     "MS_CLIENT_SECRET",
     "MS_TENANT_ID",
     "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],

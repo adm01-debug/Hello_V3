@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d8411547c` · branch `main` · 2026-12-09 19:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d75e27c2e7` · branch `main` · 2026-12-09 20:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2760,7 +2760,7 @@ _nenhum item encontrado_
 | Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +278 linhas — lista completa em `context.json` | |
+| … +279 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2813,7 +2813,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4032 testes em 491 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4036 testes em 492 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3117,7 +3117,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAtalhosChamada.test.tsx` | 5 | useAtalhosChamada · Alt + letra dispara a ação pelo code da tecla (vale para o Option do Mac) · ação ausente não bloqueia a tecla; Ctrl/Shift e repetição são ignorados · Alt + letra funciona com o cursor no campo do número … |
 | `src/hooks/__tests__/useBlfBoard.test.tsx` | 5 | useBlfBoard · monta o mural com agentes, sessao ativa e chamada estacionada · filtra pelo termo de busca sem perder o total do resumo · propaga o erro do banco em vez de mostrar mural vazio como sucesso … |
 | `src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx` | 5 | useBlockedAccessLogs · fetches logs and processes stats · handles fetch error · filters logs by search, country, reason; clears filters … |
-| … +191 linhas — lista completa em `context.json` | | |
+| … +192 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3538,6 +3538,7 @@ _nenhum item encontrado_
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/send-survey/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/sync-crm-queue/index.ts` |
 | Token app-only nao resolve /me; usar /groups (Application permission Group.Read.All) | `supabase/functions/teams-fetch-recordings/index.ts` |
+| so sai do Graph pela permissao de aplicativo OnlineMeetingArtifact.Read.All (consentimento de | `supabase/functions/teams-fetch-recordings/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/teams-fetch-recordings/index.ts` |
 | transcricao (o texto e o dado de negocio; o match e derivado). | `supabase/functions/transcribe-recording/index.ts` |
 | tela nao mudava nada. A regra fica aqui, isolada e testavel, porque um erro | `supabase/functions/validate-geo/decide.ts` |

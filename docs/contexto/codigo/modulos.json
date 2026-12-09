@@ -6233,7 +6233,7 @@
    "modulo": "pages",
    "arquivos": 95,
    "testes": 0,
-   "linhas": 19042,
+   "linhas": 19073,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7080,7 +7080,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 31,
+   "testes": 32,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

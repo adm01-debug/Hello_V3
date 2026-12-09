@@ -3745,6 +3745,7 @@
   "src/pages/ExternalRecordingsImport.tsx": [
    "src/components/layout/NeonPageHeader.tsx",
    "src/components/layout/NeonPageLayout.tsx",
+   "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/usePageTitle.ts",
