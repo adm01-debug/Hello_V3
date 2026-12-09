@@ -86,3 +86,34 @@ D-01, D-02, D-03, D-05 e D-06 são **texto comercial** — preço, comparação 
 por conta própria. A lista acima é o que precisa da sua palavra; cada item traz a troca sugerida na seção 3
 (D-01 a D-05) e, para a D-06, a sugestão é "Export de chamadas, métricas e transcrições em arquivo NDJSON
 para o seu warehouse" — verdadeiro hoje — ou ligar de fato uma entrega ao BigQuery/Snowflake.
+---
+
+## 5. Reauditoria de 09/12 — D-02 caiu (a sugestão de remediação tem tela)
+
+O levantamento de 04/12 marcou D-02 como confirmada com a evidência "`useVoipAutoRemediation` é chamado
+apenas de dentro de `useSipCall.ts`, `grep` por `.tsx` que o use → zero; o cliente paga e nunca vê".
+A conclusão estava incompleta: **o toast é a tela**, e ele aparece na sessão do usuário.
+
+| Passo | Evidência |
+|---|---|
+| O hook é instanciado no nível do app | `src/contexts/SipContext.tsx:22` — `const sip = useSipCall()` |
+| A sugestão é ligada à degradação da chamada | `src/hooks/useSipCall.ts:103` — `onSevereDegradation: remediation.suggest` |
+| O que aparece para o usuário | `src/hooks/useVoipAutoRemediation.ts` — `toast.error('Qualidade crítica detectada', { description: 'MOS x.xx …', duration: 12_000, action: 'Reconectar SIP', cancel: 'Encerrar' })`, com throttle de 30s e `log.warn` |
+
+Ou seja: durante a chamada, com MOS crítico, o atendente recebe o aviso na própria tela, com duas ações e
+confirmação explícita — não é execução silenciosa. O painel de anomalias (`/`, A-329 a A-331) cobre a outra
+metade da promessa: detecção por métrica, remediação registrada em `voip_recommendation_actions` e histórico
+visível ("Remediado há N min").
+
+Resta **uma imprecisão de redação**, não uma funcionalidade ausente: o texto diz "auto-remediation", e o
+que existe é **sugestão com confirmação do usuário** (`Nunca executa ação automática — usuário sempre
+confirma via toast action`, primeira linha do comentário do hook). Se quiser alinhar o texto, a troca é
+"remediação assistida de chamada e de tronco"; se preferir manter "auto-remediation", a entrega que falta é
+pequena e está localizada: executar `reconnect` sem esperar o clique (o hook já tem o throttle e já recebe a
+ação).
+
+### Revisão da decisão pendente
+
+D-01 (SSO/SAML), D-03 (tradução em tempo real), D-05 (prazo de migração) e D-06 (BigQuery/Snowflake)
+continuam **texto comercial ou entrega de arquitetura**. D-02 sai da lista de divergências e entra na de
+ajustes de redação.
