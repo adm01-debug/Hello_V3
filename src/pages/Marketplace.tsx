@@ -87,9 +87,9 @@ const INTEGRATIONS: Integration[] = [
   },
   {
     slug: "data-lake",
-    name: "Data Lake (BigQuery / Snowflake)",
+    name: "Data Lake (export NDJSON)",
     category: "Analytics",
-    description: "Export incremental de chamadas, métricas e transcrições para o seu warehouse.",
+    description: "Export incremental de chamadas, métricas e transcrições em NDJSON, pronto para carga no seu warehouse.",
     icon: BarChart3,
     status: "disponivel",
   },

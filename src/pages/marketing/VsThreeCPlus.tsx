@@ -47,7 +47,7 @@ const rows: Row[] = [
   // Segurança
   { category: "Segurança & Compliance", feature: "LGPD nativo (DNC, retenção, auditoria)", ours: true, competitor: true },
   { category: "Segurança & Compliance", feature: "Voice biometrics anti-fraude", ours: true, competitor: false },
-  { category: "Segurança & Compliance", feature: "Row-Level Security em 100% das tabelas", ours: true, competitor: false },
+  { category: "Segurança & Compliance", feature: "Row-Level Security nas tabelas de dados de cliente", ours: true, competitor: false },
   { category: "Segurança & Compliance", feature: "Validação geográfica de chamadas", ours: true, competitor: false },
 
   // Ops
@@ -150,7 +150,7 @@ export default function VsThreeCPlus() {
       <section className="container mx-auto max-w-3xl px-4 py-12">
         <Card className="border-primary/30 p-8 text-center shadow-[0_0_40px_hsl(var(--primary)/0.15)]">
           <Sparkles className="mx-auto mb-4 h-10 w-10 text-primary" />
-          <h2 className="text-2xl font-bold">Migre em menos de 48 horas</h2>
+          <h2 className="text-2xl font-bold">Migração assistida, sem downtime</h2>
           <p className="mt-3 text-muted-foreground">
             Nosso time de onboarding importa seus contatos, filas e gravações da 3C Plus sem downtime.
           </p>
