@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 14:33 UTC
+
+- **grants** removido (1): `public.agent_status_history:anon`
+- **grants** alterado (1): `public.agent_status_history:authenticated`
+
 ## 2026-12-09 01:19 UTC
 
 - **colunas** adicionado (39): `public.agent_status_history.agent_id`, `public.agent_status_history.agent_name`, `public.agent_status_history.changed_at`, `public.agent_status_history.id`, `public.agent_status_history.source`, `public.agent_status_history.status`, `public.agents.colaborador_origem_id`, `public.ai_call_triage.created_at`, `public.ai_call_triage.created_by`, `public.ai_call_triage.follow_up_callback_id`, `public.ai_call_triage.id`, `public.ai_call_triage.key_topics`, `public.ai_call_triage.sentiment`, `public.ai_call_triage.transcript_excerpt`, `public.ai_call_triage.transcript_hash`, `public.ai_call_triage.triage`, `public.ai_call_triage.updated_at`, `public.rh_colaboradores_espelho.cargo`, `public.rh_colaboradores_espelho.cargo_cbo`, `public.rh_colaboradores_espelho.cargo_nivel`, `public.rh_colaboradores_espelho.data_admissao`, `public.rh_colaboradores_espelho.data_desligamento`, `public.rh_colaboradores_espelho.departamento`, `public.rh_colaboradores_espelho.email`, `public.rh_colaboradores_espelho.matricula`, `public.rh_colaboradores_espelho.nome`, `public.rh_colaboradores_espelho.nome_social`, `public.rh_colaboradores_espelho.origem_atualizado_em`, `public.rh_colaboradores_espelho.origem_id`, `public.rh_colaboradores_espelho.sincronizacao_erro`, `public.rh_colaboradores_espelho.sincronizado_em`, `public.rh_colaboradores_espelho.status`, `public.rh_colaboradores_espelho_estado.id`, `public.rh_colaboradores_espelho_estado.origem_max_atualizado_em`, `public.rh_colaboradores_espelho_estado.origem_total`, `public.rh_colaboradores_espelho_estado.sincronizado_em`, `public.rh_colaboradores_espelho_estado.ultimo_erro`, `public.rh_colaboradores_espelho_estado.verificado_em`, `public.user_profiles.colaborador_origem_id`
