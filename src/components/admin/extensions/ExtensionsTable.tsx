@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { ExtensionStatusBadge, TrunkHealthBadge } from './ExtensionStatusBadge';
 import { HealthScoreBadge } from './HealthScoreBadge';
 import type { ExtensionOverview } from '@/hooks/useExtensionsOverview';
+import SeletorColaborador from './SeletorColaborador';
 
 export interface ExtensionsTableProps {
   rows: ExtensionOverview[];
@@ -46,6 +47,7 @@ export function ExtensionsTable({
             </TableHead>
             <TableHead>Ramal</TableHead>
             <TableHead>Nome</TableHead>
+            <TableHead>Colaborador (DP)</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="text-center">Disp.</TableHead>
             <TableHead>Trunk Primário</TableHead>
@@ -77,6 +79,9 @@ export function ExtensionsTable({
                     <span className="font-medium">{ext.name}</span>
                     {ext.department && <span className="text-xs text-muted-foreground">{ext.department}</span>}
                   </div>
+                </TableCell>
+                <TableCell onClick={e => e.stopPropagation()}>
+                  <SeletorColaborador extension={ext} />
                 </TableCell>
                 <TableCell><ExtensionStatusBadge status={ext.status} /></TableCell>
                 <TableCell className="text-center">
