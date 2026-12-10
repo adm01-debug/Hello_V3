@@ -31189,23 +31189,6 @@
       },
       {
         "columns": [
-          "call_session_id"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (call_session_id IS NOT NULL) NOT VALID",
-        "name": "hold_events_sem_dono_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "hold_events",
-        "type": "CHECK",
-        "validated": false
-      },
-      {
-        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -38871,8 +38854,13 @@
       {
         "args": "p_dry_run boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209200000_hold_events_exige_chamada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38901,8 +38889,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209200000_hold_events_exige_chamada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40638,9 +40631,13 @@
             {
               "file": "supabase/migrations/20261209180000_agent_status_history_privilegios.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -40654,8 +40651,8 @@
         ],
         "definition": null,
         "definition_sha": "77a0ecb93db03193",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",

@@ -32,7 +32,6 @@
 | hold_events_call_session_id_fkey | FOREIGN KEY | `FOREIGN KEY (call_session_id) REFERENCES call_sessions(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | hold_events_exige_chamada | CHECK | `CHECK (call_session_id IS NOT NULL)` |  |  | sim |
 | hold_events_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| hold_events_sem_dono_check | CHECK | `CHECK (call_session_id IS NOT NULL) NOT VALID` |  |  | não |
 
 
 ## Índices

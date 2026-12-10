@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-10 05:35 UTC
+
+- **constraints** removido (1): `public.hold_events.hold_events_sem_dono_check`
+- **functions** alterado (3): `public.hold_events_marcar_orfaos(p_dry_run boolean)`, `public.hold_events_orfaos()`, `public.registrar_mudanca_status_agente()`
+
 ## 2026-12-09 14:33 UTC
 
 - **grants** removido (1): `public.agent_status_history:anon`
