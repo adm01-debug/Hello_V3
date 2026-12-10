@@ -40,9 +40,9 @@ const INTEGRATIONS: Integration[] = [
     slug: "whatsapp",
     name: "WhatsApp Business",
     category: "Omnichannel",
-    description: "Voz via Wavoip e mensagens templated. IA reescreve rascunhos e sugere respostas.",
+    description: "Recepção por webhook e reescrita de rascunhos por IA. Nenhum provedor de WhatsApp conectado ainda: falta contratar o canal e cadastrar o segredo do webhook.",
     icon: MessageSquare,
-    status: "disponivel",
+    status: "roadmap",
     featured: true,
   },
   {
@@ -65,9 +65,9 @@ const INTEGRATIONS: Integration[] = [
     slug: "wavoip",
     name: "Wavoip",
     category: "VoIP",
-    description: "Chamadas de voz nativas por WhatsApp — sem migração de número.",
+    description: "Chamadas de voz por WhatsApp sem migrar o número. Tela pronta; a função do sistema responde que o canal não está implementado.",
     icon: Radio,
-    status: "disponivel",
+    status: "roadmap",
   },
   {
     slug: "elevenlabs",
