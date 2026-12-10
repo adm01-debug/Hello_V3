@@ -80,7 +80,6 @@ export function VoipTrunkFormDrawer({ open, onOpenChange, trunk }: Props) {
                   <SelectItem value="nvoip">Nvoip</SelectItem>
                   <SelectItem value="directcall">Directcall</SelectItem>
                   <SelectItem value="totalvoice">TotalVoice</SelectItem>
-                  <SelectItem value="wavoip">Wavoip (WhatsApp)</SelectItem>
                   <SelectItem value="generic">Genérico SIP</SelectItem>
                 </SelectContent>
               </Select>

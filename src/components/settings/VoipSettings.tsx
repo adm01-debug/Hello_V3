@@ -19,7 +19,7 @@
              <div className="flex-1">
                <p className="font-medium">Painel de Linhas VoIP</p>
                <p className="text-sm text-muted-foreground">
-                 Cadastre múltiplas operadoras (Nvoip, Directcall, TotalVoice, Wavoip, SIP genérico) e atribua linhas aos agentes.
+                 Cadastre múltiplas operadoras SIP (Nvoip, Directcall, TotalVoice, SIP genérico) e atribua linhas aos agentes.
                </p>
              </div>
            </div>
