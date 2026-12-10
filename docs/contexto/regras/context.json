@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5980793902fbe6faadbeb74489c952f61895f5a8",
+  "sha": "0a51f286c8e7f39edef989bd81c818cb0090a5c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-10 15:07 UTC",
+  "generated_at": "2026-12-10 15:36 UTC",
   "files_total": 2167,
   "code_files": 1936,
-  "code_lines": 238403
+  "code_lines": 238402
  },
  "version": "1.3.2",
- "facts_hash": "efe19088a3f0a519",
+ "facts_hash": "b2fceffd7c3c311a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36730,7 +36730,7 @@
   {
    "module": "src/components",
    "files": 411,
-   "lines": 49237,
+   "lines": 49236,
    "tables": [
     "accounts",
     "agent_goals",
@@ -100002,7 +100002,7 @@
   },
   "src/components/admin/voip/VoipTrunkFormDrawer.tsx": {
    "path": "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
-   "lines": 157,
+   "lines": 156,
    "exports": [
     "function VoipTrunkFormDrawer"
    ],
@@ -137191,10 +137191,20 @@
   }
  },
  "git": {
-  "sha": "5980793902fbe6faadbeb74489c952f61895f5a8",
+  "sha": "0a51f286c8e7f39edef989bd81c818cb0090a5c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0a51f28",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)",
+    "files": [
+     "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
+     "src/components/settings/VoipSettings.tsx"
+    ]
+   },
    {
     "sha": "5980793",
     "date": "2026-12-10",
@@ -137529,28 +137539,6 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql"
     ]
-   },
-   {
-    "sha": "1dce7cb",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat: espelho de colaboradores do DP e vinculo ramal -> colaborador (#694)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
-     "src/components/admin/extensions/SeletorColaborador.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/CommandPalette.tsx",
-     "src/hooks/useColaboradores.ts",
-     "src/hooks/useExtensionsOverview.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/Colaboradores.tsx",
-     "src/routes/protectedRoutes.tsx",
-     "supabase/config.toml",
-     "supabase/functions/sync-colaboradores-dp/index.ts",
-     "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
-     "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -137564,7 +137552,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    5
+    4
    ],
    [
     "docs/agentes/edge-functions.md",
@@ -137591,12 +137579,16 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "supabase/tests/storage_objects_policies_rls_test.sql",
     2
    ],
    [
-    "supabase/tests/storage_objects_policies_rls_test.sql",
-    2
+    "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
+    1
+   ],
+   [
+    "src/components/settings/VoipSettings.tsx",
+    1
    ],
    [
     "src/lib/elevenlabs-stub.ts",
@@ -137628,10 +137620,6 @@
    ],
    [
     "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
-    1
-   ],
-   [
-    "scripts/ci/vigia-schema-producao.mjs",
     1
    ]
   ]

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)",
    "fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)",
    "docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)",
    "fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)",
-   "feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)",
-   "fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)"
+   "feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)"
   ]
  },
  "pr_template": null,

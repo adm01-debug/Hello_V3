@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5980793902fbe6faadbeb74489c952f61895f5a8` (2026-12-10T12:04:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0a51f286c8e7f39edef989bd81c818cb0090a5c9` (2026-12-10T12:24:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2117 |
 | arquivos_codigo | 1508 |
-| linhas_codigo | 202655 |
+| linhas_codigo | 202654 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -389,7 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11815 nós · 30636 arestas · 1056 comunidades · grafo do commit `59807939`
+- 11815 nós · 30636 arestas · 1056 comunidades · grafo do commit `0a51f286`
 - comunidades maiores: lucide-react (358), vitest (248), react (240), cn (232), client.ts (193), safe-date.ts (183), usePageTitle (174), supabase (157), select.tsx (143), 5. Em uso por rota (126), sonner (124), @tanstack/react-query (123)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -403,7 +403,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (14)
 - .github/workflows/ci.yml (13)
 - bun.lock (12)
-- docs/qa/03-ACHADOS.md (12)
+- docs/qa/03-ACHADOS.md (11)
 - deno.lock (8)
 - .env.example (7)
 - supabase/config.toml (7)
@@ -452,6 +452,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `0a51f28` fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)
 - 2026-12-10 `5980793` fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)
 - 2026-12-10 `465af1c` docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)
 - 2026-12-10 `d4de624` fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)
@@ -466,7 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `49856a6` docs(mem): cria os 3 documentos que o indice do repositorio apontava sem existir (#744)
 - 2026-12-09 `2280bb2` test(edges): cobre as 3 edges criticas sem teste (#743)
 - 2026-12-09 `326fd60` chore(auditoria): varredura das 3.263 branches e migration da guarda hold_events (#740)
-- 2026-12-09 `5cdf1b1` fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -354,7 +354,7 @@
     "VoipTrunkFormDrawer"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 156,
    "dominio": "components/admin",
    "hooks_locais": [
     "useSaveTrunk"

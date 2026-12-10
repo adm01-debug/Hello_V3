@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5980793902fbe6faadbeb74489c952f61895f5a8",
+  "commit": "0a51f286c8e7f39edef989bd81c818cb0090a5c9",
   "branch": "main",
-  "data_commit": "2026-12-10T12:04:18-03:00",
+  "data_commit": "2026-12-10T12:24:38-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0a51f28",
+    "data": "2026-12-10",
+    "assunto": "fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)"
+   },
    {
     "sha": "5980793",
     "data": "2026-12-10",
@@ -126,18 +131,13 @@
     "sha": "6732b80",
     "data": "2026-12-08",
     "assunto": "feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)"
-   },
-   {
-    "sha": "3f2b8e9",
-    "data": "2026-12-08",
-    "assunto": "infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)"
    }
   ],
-  "arquivos_mudados_7d": 704,
+  "arquivos_mudados_7d": 688,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 252
+    "mudancas": 251
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -172,11 +172,11 @@
     "mudancas": 36
    },
    {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 33
+    "pasta": "src/components/admin",
+    "mudancas": 34
    },
    {
-    "pasta": "src/components/admin",
+    "pasta": "docs/edge-functions/README.md",
     "mudancas": 33
    },
    {
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "deno.lock",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2117,
   "arquivos_codigo": 1508,
-  "linhas_codigo": 202655,
+  "linhas_codigo": 202654,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 411,
-   "linhas": 49237
+   "linhas": 49236
   },
   "src/contexts": {
    "arquivos": 7,
