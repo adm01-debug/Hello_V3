@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1006,
- "arestas": 4048,
+ "arestas": 4047,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validator.ts",
-   "importado_por": 73
+   "importado_por": 72
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -142,7 +142,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/numeric-body-schemas.ts",
-   "importado_por": 19
+   "importado_por": 18
   },
   {
    "arquivo": "src/hooks/useAuth.ts",

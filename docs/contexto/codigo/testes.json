@@ -2448,11 +2448,11 @@
   {
    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 284,
+   "linhas": 344,
    "testa": [
     "src/hooks/useWavoipCall.ts"
    ],
-   "casos": 15
+   "casos": 17
   },
   {
    "arquivo": "src/hooks/__tests__/useWebAuthn.coverage.test.tsx",

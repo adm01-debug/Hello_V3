@@ -3586,7 +3586,7 @@
    "nome": "wavoip-call",
    "entrada": "supabase/functions/wavoip-call/index.ts",
    "arquivos": 1,
-   "linhas": 121,
+   "linhas": 65,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3595,16 +3595,13 @@
    "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
-    "SUPABASE_URL",
-    "WAVOIP_TOKEN"
+    "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "cors.ts",
-    "numeric-body-schemas.ts",
-    "validator.ts"
+    "cors.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useWavoipCall.ts"

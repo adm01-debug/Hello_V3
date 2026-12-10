@@ -3180,6 +3180,7 @@
   "src/hooks/useWavoipCall.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/dialer/dialing-gate.ts",
+   "src/lib/edgeError.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useWebAuthn.ts": [
@@ -5669,9 +5670,7 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/wavoip-call/index.ts": [
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/numeric-body-schemas.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/webauthn-authenticate/index.ts": [
    "supabase/functions/_shared/cors.ts",

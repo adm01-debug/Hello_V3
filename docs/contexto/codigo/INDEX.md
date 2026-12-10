@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `52d4e019ceaa31ee26f6d63208989f30d76f3687` (2026-12-09T18:05:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d4de6247956d640f7c0c1d46e8b3a44776d23570` (2026-12-10T11:16:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2117 |
 | arquivos_codigo | 1508 |
-| linhas_codigo | 202635 |
+| linhas_codigo | 202653 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -389,14 +389,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11814 nós · 30634 arestas · 1033 comunidades · grafo do commit `52d4e019`
-- comunidades maiores: lucide-react (271), vitest (238), react (226), client.ts (218), traceHeaders (172), usePageTitle.ts (154), usePageTitle (147), badge.tsx (128), @tanstack/react-query (128), cors.ts (126), buildCorsHeaders (112), cn (112)
+- 11815 nós · 30635 arestas · 1063 comunidades · grafo do commit `d4de6247`
+- comunidades maiores: lucide-react (320), client.ts (270), vitest (238), cn (222), react (195), 5. Em uso por rota (175), buildCorsHeaders (174), usePageTitle.ts (157), Rotas protegidas sem `roles:` (etapa 090) (136), badge.tsx (135), Tabela de funcionalidades (134), protectedRoutes.tsx (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (178)
-- docs/edge-functions/README.md (32)
+- docs/edge-functions/README.md (33)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - src/integrations/supabase/types.ts (18)
 - docs/agentes/banco.md (15)
@@ -452,6 +452,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `d4de624` fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)
 - 2026-12-09 `52d4e01` feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)
 - 2026-12-09 `c6ba7ce` fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)
 - 2026-12-09 `96dd876` fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)
@@ -466,7 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `5cdf1b1` fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)
 - 2026-12-08 `d1749eb` test(banco): gate da etapa 068 cobre existencia e dry-run das rotinas (#738)
 - 2026-12-08 `28fa988` fix(auditoria): desempate por id na paginacao da trilha de roles (#737)
-- 2026-12-08 `d3c147f` fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

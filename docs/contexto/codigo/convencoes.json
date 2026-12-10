@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)",
    "feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)",
    "fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)",
    "fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)",
-   "fix(teams): edge e pagina deixam de gravar registro fantasma de gravacao (#749)",
-   "chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)"
+   "fix(teams): edge e pagina deixam de gravar registro fantasma de gravacao (#749)"
   ]
  },
  "pr_template": null,
