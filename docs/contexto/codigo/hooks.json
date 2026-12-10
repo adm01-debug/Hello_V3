@@ -5428,7 +5428,7 @@
    "hooks_exportados": [
     "useConversation"
    ],
-   "linhas": 29,
+   "linhas": 31,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],

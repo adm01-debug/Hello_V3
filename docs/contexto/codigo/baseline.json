@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d4de6247956d640f7c0c1d46e8b3a44776d23570",
+  "commit": "465af1c0949d74b742c72360f8278098256b5d95",
   "branch": "main",
-  "data_commit": "2026-12-10T11:16:47-03:00",
+  "data_commit": "2026-12-10T11:32:45-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "465af1c",
+    "data": "2026-12-10",
+    "assunto": "docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)"
+   },
    {
     "sha": "d4de624",
     "data": "2026-12-10",
@@ -126,22 +131,17 @@
     "sha": "39cade6",
     "data": "2026-12-08",
     "assunto": "feat(banco): resgatar funcoes que existiam apenas em producao (#731)"
-   },
-   {
-    "sha": "1d29eca",
-    "data": "2026-12-08",
-    "assunto": "fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)"
    }
   ],
-  "arquivos_mudados_7d": 703,
+  "arquivos_mudados_7d": 704,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 253
+    "mudancas": 252
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 178
+    "mudancas": 177
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 178
+    "mudancas": 177
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/qa/06-PAGINAS-PUBLICAS.md",
+    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/audit-edge-functions.ts",
+    "arquivo": "docs/qa/06-PAGINAS-PUBLICAS.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2117,
   "arquivos_codigo": 1508,
-  "linhas_codigo": 202653,
+  "linhas_codigo": 202655,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 183,
-   "linhas": 21684
+   "linhas": 21686
   },
   "src/main.tsx": {
    "arquivos": 1,

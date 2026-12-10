@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d4de6247956d640f7c0c1d46e8b3a44776d23570",
+  "sha": "465af1c0949d74b742c72360f8278098256b5d95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-10 14:19 UTC",
+  "generated_at": "2026-12-10 14:36 UTC",
   "files_total": 2167,
   "code_files": 1936,
-  "code_lines": 238401
+  "code_lines": 238403
  },
  "version": "1.3.2",
- "facts_hash": "d540e5be6ed30f06",
+ "facts_hash": "2ad174a2680cc7eb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37329,7 +37329,7 @@
   {
    "module": "src/lib",
    "files": 183,
-   "lines": 21684,
+   "lines": 21686,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -47182,6 +47182,10 @@
    {
     "file": "src/lib/edgeError.ts",
     "text": "401/403: sem sessao ou sem permissao"
+   },
+   {
+    "file": "src/lib/elevenlabs-stub.ts",
+    "text": "E100/PR #752: o canal WhatsApp-Voz (wavoip) responde 501 — a mensagem não pode"
    },
    {
     "file": "src/lib/errorReporter.ts",
@@ -118504,7 +118508,7 @@
   },
   "src/lib/elevenlabs-stub.ts": {
    "path": "src/lib/elevenlabs-stub.ts",
-   "lines": 29,
+   "lines": 31,
    "exports": [
     "function useConversation"
    ],
@@ -118514,6 +118518,9 @@
      "value": "disconnected",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "E100/PR #752: o canal WhatsApp-Voz (wavoip) responde 501 — a mensagem não pode"
    ],
    "doc": "Stub for @elevenlabs/react - provides a mock useConversation hook",
    "hooks": [
@@ -137174,10 +137181,20 @@
   }
  },
  "git": {
-  "sha": "d4de6247956d640f7c0c1d46e8b3a44776d23570",
+  "sha": "465af1c0949d74b742c72360f8278098256b5d95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "465af1c",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)",
+    "files": [
+     "docs/agentes/edge-functions.md",
+     "src/lib/elevenlabs-stub.ts"
+    ]
+   },
    {
     "sha": "d4de624",
     "date": "2026-12-10",
@@ -137525,15 +137542,6 @@
      ".github/workflows/deploy-edge.yml",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "85baca6",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "infra(ci): orcamento de 25 min no job de qualidade (#733)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -137550,12 +137558,12 @@
     5
    ],
    [
-    "docs/qa/06-PAGINAS-PUBLICAS.md",
+    "docs/agentes/edge-functions.md",
     3
    ],
    [
-    "docs/agentes/edge-functions.md",
-    2
+    "docs/qa/06-PAGINAS-PUBLICAS.md",
+    3
    ],
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
@@ -137576,6 +137584,10 @@
    [
     "supabase/tests/storage_objects_policies_rls_test.sql",
     2
+   ],
+   [
+    "src/lib/elevenlabs-stub.ts",
+    1
    ],
    [
     "docs/agentes/telefonia-voip.md",
@@ -137611,10 +137623,6 @@
    ],
    [
     "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
-    1
-   ],
-   [
-    "src/pages/Marketplace.tsx",
     1
    ]
   ]

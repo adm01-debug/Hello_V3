@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4de624795` · branch `main` · 2026-12-10 14:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `465af1c094` · branch `main` · 2026-12-10 14:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3399,6 +3399,7 @@ _nenhum item encontrado_
 | - `UNTAGGED_FILTER` → apenas itens sem etiqueta válida; | `src/lib/dialer-favorite-tags.ts` |
 | * Retorna apenas os itens cuja posição mudou em relação ao valor original — | `src/lib/dialer-favorites-order.ts` |
 | 401/403: sem sessao ou sem permissao | `src/lib/edgeError.ts` |
+| E100/PR #752: o canal WhatsApp-Voz (wavoip) responde 501 — a mensagem não pode | `src/lib/elevenlabs-stub.ts` |
 | * Só para testes: zera o estado de dedupe/limite. */ | `src/lib/errorReporter.ts` |
 | * `true` quando o relato deve ser gravado (fora da janela de dedupe e do teto). */ | `src/lib/errorReporter.ts` |
 | num `.limit(5000)` unico (etapa 238). | `src/lib/exportacao-paginada.ts` |
