@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 467,
+ "total": 470,
  "orfaos": 13,
  "nomes_duplicados": {
   "KpiCards": [
@@ -1215,6 +1215,20 @@
    "hooks_locais": [
     "useVoipQualityMonitor"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/chat-widget/ChatConversation.tsx",
+   "exports": [
+    "ChatConversation"
+   ],
+   "export_default": null,
+   "linhas": 252,
+   "dominio": "components/chat-widget",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3940,6 +3954,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/settings/ChatWidgetSettings.tsx",
+   "exports": [
+    "ChatWidgetSettings"
+   ],
+   "export_default": null,
+   "linhas": 81,
+   "dominio": "components/settings",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/settings/ProfileSettings.tsx",
    "exports": [
     "ProfileSettings"
@@ -4341,7 +4369,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 259,
+   "usado_por": 261,
    "orfao": false
   },
   {
@@ -4376,7 +4404,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 242,
+   "usado_por": 243,
    "orfao": false
   },
   {
@@ -4677,7 +4705,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 79,
+   "usado_por": 80,
    "orfao": false
   },
   {
@@ -5072,7 +5100,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -6103,6 +6131,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ChatWidget.tsx",
+   "exports": [
+    "ChatWidget"
+   ],
+   "export_default": "ChatWidget",
+   "linhas": 26,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -7275,7 +7317,7 @@
     "Settings"
    ],
    "export_default": "Settings",
-   "linhas": 490,
+   "linhas": 494,
    "dominio": "pages",
    "hooks_locais": [
     "useAudioOutputDevices",

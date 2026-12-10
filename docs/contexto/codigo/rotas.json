@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 109,
+  "urls": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 99,
-  "lazy": 114
+  "lazy": 115
  },
  "urls": [
   {
@@ -1603,6 +1603,36 @@
     "user"
    ],
    "arquivos_puxados": 87
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/chat-widget",
+   "componente": "ChatWidget",
+   "arquivo": "src/pages/ChatWidget.tsx",
+   "definida_em": "src/routes/publicRoutes.tsx",
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "chat-widget-session"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "log"
+   ],
+   "arquivos_puxados": 5
   },
   {
    "protegida": false,
@@ -4729,7 +4759,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -6520,6 +6550,7 @@
   "CallQueues": "src/pages/CallQueues.tsx",
   "Callbacks": "src/pages/Callbacks.tsx",
   "Calls": "src/pages/Calls.tsx",
+  "ChatWidget": "src/pages/ChatWidget.tsx",
   "ClientErrors": "src/pages/admin/ClientErrors.tsx",
   "Coaching": "src/pages/Coaching.tsx",
   "Colaboradores": "src/pages/Colaboradores.tsx",

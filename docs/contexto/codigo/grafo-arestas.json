@@ -637,6 +637,11 @@
   "src/components/calls/softphone/constants.tsx": [
    "src/hooks/useMultiChannelCall.ts"
   ],
+  "src/components/chat-widget/ChatConversation.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/lib/chat-widget/client.ts"
+  ],
   "src/components/coaching/CoachingAssignmentsPanel.tsx": [
    "src/components/auth/PermissionGate.tsx",
    "src/components/ui/badge.tsx",
@@ -1986,6 +1991,12 @@
    "src/integrations/supabase/types.ts",
    "src/lib/bitrix/sync-log.ts",
    "src/lib/safe-date.ts"
+  ],
+  "src/components/settings/ChatWidgetSettings.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/label.tsx",
+   "src/lib/chat-widget/embed.ts"
   ],
   "src/components/settings/ProfileSettings.tsx": [
    "src/components/ui/button.tsx",
@@ -3639,6 +3650,9 @@
    "src/contexts/SipContext.tsx",
    "src/hooks/usePageTitle.ts"
   ],
+  "src/pages/ChatWidget.tsx": [
+   "src/components/chat-widget/ChatConversation.tsx"
+  ],
   "src/pages/Coaching.tsx": [
    "src/components/coaching/CoachingAssignmentsPanel.tsx",
    "src/components/coaching/CoachingCopilotCard.tsx",
@@ -4395,6 +4409,7 @@
   "src/pages/Settings.tsx": [
    "src/components/calls/AudioOutputSelector.tsx",
    "src/components/settings/BitrixIntegration.tsx",
+   "src/components/settings/ChatWidgetSettings.tsx",
    "src/components/settings/ProfileSettings.tsx",
    "src/components/settings/SystemMaintenancePanel.tsx",
    "src/components/settings/VoipSettings.tsx",
@@ -4977,6 +4992,7 @@
    "src/routes/CallHistoryAlias.tsx"
   ],
   "src/routes/publicRoutes.tsx": [
+   "src/pages/ChatWidget.tsx",
    "src/pages/ForgotPassword.tsx",
    "src/pages/Login.tsx",
    "src/pages/Marketplace.tsx",

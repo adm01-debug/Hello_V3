@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a51f286c8` · branch `main` · 2026-12-10 15:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `746736b6b7` · branch `main` · 2026-12-10 23:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -290,6 +290,7 @@
 | `AuditAction` (TS) | create \| read \| update \| delete \| login \| logout \| export \| import \| view \| search \| transfer \| hold \| unhold |  | `src/lib/audit/index.ts` |
 | `CircuitState` (TS) | closed \| open \| half-open |  | `src/lib/bitrix/circuit-breaker.ts` |
 | `SyncAttemptStatus` (TS) | in_progress \| success \| failed \| pending |  | `src/lib/bitrix/sync-log.ts` |
+| `ChatWidgetAction` (TS) | create \| send_message \| fetch_messages |  | `src/lib/chat-widget/client.ts` |
 | `CONVERSATION_STATUSES` (TS) | 'open', 'pending', 'snoozed', 'closed', 'resolved' |  | `src/lib/conversations/transitions.ts` |
 | `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `src/lib/metrics/mos.ts` |
 | `NotificationCategory` (TS) | system \| call \| security \| coaching \| gamification |  | `src/lib/notifications/index.ts` |
@@ -306,8 +307,7 @@
 | `SeveridadeEspera` (TS) | critical \| warning |  | `supabase/functions/check-hold-alerts/severity.ts` |
 | `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed", "resolved" |  | `supabase/functions/enforce-sla/index.ts` |
 | `BudgetStatus` (TS) | healthy \| warning \| exhausted \| unknown |  | `supabase/functions/health-check/slo-budget.ts` |
-| `GeoMode` (TS) | allowlist \| blocklist |  | `supabase/functions/validate-geo/decide.ts` |
-| … +6 linhas — lista completa em `context.json` | | | |
+| … +7 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

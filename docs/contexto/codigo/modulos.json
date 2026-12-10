@@ -808,6 +808,46 @@
    ]
   },
   {
+   "modulo": "components/chat-widget",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 252,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "chat-widget-session"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "log"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "lib/chat-widget"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
    "modulo": "components/coaching",
    "arquivos": 3,
    "testes": 1,
@@ -3170,13 +3210,13 @@
   },
   {
    "modulo": "components/settings",
-   "arquivos": 6,
+   "arquivos": 7,
    "testes": 0,
-   "linhas": 812,
+   "linhas": 893,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 6,
+   "componentes": 7,
    "hooks_locais": [
     "useAuth",
     "useAuthActions",
@@ -3236,7 +3276,8 @@
     "hooks",
     "integrations/supabase",
     "lib",
-    "lib/bitrix"
+    "lib/bitrix",
+    "lib/chat-widget"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -3466,6 +3507,7 @@
     "components/call-library",
     "components/callbacks",
     "components/calls",
+    "components/chat-widget",
     "components/coaching",
     "components/compliance",
     "components/contacts",
@@ -5786,6 +5828,41 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "lib/chat-widget",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 125,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "chat-widget-session"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [
+     "chat-widget-session"
+    ],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/chat-widget",
+    "components/settings"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "lib/chunk-reload",
    "arquivos": 1,
    "testes": 0,
@@ -6231,9 +6308,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 95,
+   "arquivos": 96,
    "testes": 0,
-   "linhas": 19073,
+   "linhas": 19103,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6345,6 +6422,7 @@
     "/call-queues",
     "/callbacks",
     "/calls",
+    "/chat-widget",
     "/coaching",
     "/colaboradores",
     "/compliance",
@@ -6423,7 +6501,7 @@
     "/voicemail"
    ],
    "rotas_http": [],
-   "componentes": 95,
+   "componentes": 96,
    "hooks_locais": [
     "useAccountJourney",
     "useAccounts",
@@ -6649,6 +6727,7 @@
     "analyze-talk-ratio",
     "approve-password-reset",
     "bitrix-api",
+    "chat-widget-session",
     "chatbot-respond",
     "check-contact-alerts",
     "check-goals",
@@ -6948,6 +7027,7 @@
     "dialog",
     "group",
     "img",
+    "log",
     "region",
     "searchbox",
     "status",
@@ -7016,6 +7096,7 @@
     "components/call-library",
     "components/callbacks",
     "components/calls",
+    "components/chat-widget",
     "components/coaching",
     "components/compliance",
     "components/contacts",
@@ -7472,7 +7553,7 @@
    "modulo": "routes",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 264,
+   "linhas": 267,
    "itens_menu": [],
    "telas": [
     "/call-history"
@@ -7727,6 +7808,7 @@
     "analyze-talk-ratio",
     "approve-password-reset",
     "bitrix-api",
+    "chat-widget-session",
     "chatbot-respond",
     "check-contact-alerts",
     "check-goals",
@@ -8050,6 +8132,7 @@
     "dialog",
     "group",
     "img",
+    "log",
     "region",
     "searchbox",
     "status",

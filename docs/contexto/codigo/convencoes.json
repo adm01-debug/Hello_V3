@@ -3,12 +3,12 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (108)",
+   "src/pages (109)",
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (329)",
-   "src/pages (130)",
+   "src/components (331)",
+   "src/pages (131)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (88)",
+   "src/lib (90)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (476)",
+   "co-localizado (__tests__) (478)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -40,15 +40,15 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (88%)",
+  "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (54%)",
+  "servicos": "kebab-case (53%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (467)"
+  ".tsx (470)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(chat): widget público que consome a função chat-widget-session (#758)",
    "fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)",
    "fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)",
    "docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)",
-   "fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)",
-   "feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)"
+   "fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)"
   ]
  },
  "pr_template": null,

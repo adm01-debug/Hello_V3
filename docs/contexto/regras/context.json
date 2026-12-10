@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0a51f286c8e7f39edef989bd81c818cb0090a5c9",
+  "sha": "746736b6b7758b78f542fd14f2cab2ae7c198f36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-10 15:36 UTC",
-  "files_total": 2167,
-  "code_files": 1936,
-  "code_lines": 238402
+  "generated_at": "2026-12-10 23:44 UTC",
+  "files_total": 2174,
+  "code_files": 1943,
+  "code_lines": 238976
  },
  "version": "1.3.2",
- "facts_hash": "b2fceffd7c3c311a",
+ "facts_hash": "7b0ec6089c8fb59d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,8 +184,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 752,
-   ".ts": 713,
+   ".tsx": 755,
+   ".ts": 717,
    ".sql": 427,
    ".mjs": 37,
    ".py": 5,
@@ -31385,6 +31385,15 @@
    },
    {
     "path": "",
+    "file": "src/pages/ChatWidget.tsx",
+    "component": "ChatWidget",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 5
+   },
+   {
+    "path": "",
     "file": "src/pages/Coaching.tsx",
     "component": "Coaching",
     "tables_transitive": [
@@ -32403,7 +32412,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "",
@@ -35506,7 +35515,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 411,
+  "components_count": 413,
   "hooks": [
    {
     "name": "useContacts",
@@ -36729,8 +36738,8 @@
   },
   {
    "module": "src/components",
-   "files": 411,
-   "lines": 49236,
+   "files": 413,
+   "lines": 49569,
    "tables": [
     "accounts",
     "agent_goals",
@@ -37328,8 +37337,8 @@
   },
   {
    "module": "src/lib",
-   "files": 183,
-   "lines": 21686,
+   "files": 187,
+   "lines": 21894,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -37499,8 +37508,8 @@
   },
   {
    "module": "src/pages",
-   "files": 171,
-   "lines": 26836,
+   "files": 172,
+   "lines": 26866,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -37553,6 +37562,7 @@
     "CallQueues.tsx: CallQueues",
     "Callbacks.tsx: Callbacks",
     "Calls.tsx: Calls",
+    "ChatWidget.tsx: ChatWidget",
     "Coaching.tsx: Coaching",
     "Colaboradores.tsx: Colaboradores",
     "Compliance.tsx: CompliancePage",
@@ -37572,8 +37582,7 @@
     "HotDesking.tsx: HotDesking",
     "IPWhitelist.tsx: IPWhitelist",
     "Inbox.tsx: Inbox",
-    "Index.tsx: Index",
-    "Knowledge.tsx: Knowledge"
+    "Index.tsx: Index"
    ],
    "docs": [
     "Colaboradores.tsx: Colaboradores da Promo Brindes — leitura do espelho do Departamento Pessoal V3. Nada nesta tela e editavel: o DP e o dono. Mostrar aqui com um selo de origem evita que alguem recadastre a mesma pessoa em dois lugares.",
@@ -37625,6 +37634,7 @@
     "src/pages/CallQueues.tsx",
     "src/pages/Callbacks.tsx",
     "src/pages/Calls.tsx",
+    "src/pages/ChatWidget.tsx",
     "src/pages/Coaching.tsx",
     "src/pages/Colaboradores.tsx",
     "src/pages/Compliance.tsx",
@@ -37684,14 +37694,13 @@
     "src/pages/SecurityMonitoring.tsx",
     "src/pages/SecurityReport.tsx",
     "src/pages/SessionManagement.tsx",
-    "src/pages/Settings.tsx",
-    "src/pages/ShiftSwapSuggestions.tsx"
+    "src/pages/Settings.tsx"
    ]
   },
   {
    "module": "src/routes",
    "files": 5,
-   "lines": 378,
+   "lines": 381,
    "tables": [],
    "exports": [
     "CallHistoryAlias.tsx: CallHistoryAlias",
@@ -41755,6 +41764,7 @@
     "src/hooks/useVoipCapacityRecommendations.ts",
     "src/hooks/useVoipQualityForecast.ts",
     "src/integrations/supabase/client.ts",
+    "src/pages/ChatWidget.tsx",
     "src/test/setup.ts",
     "supabase/functions/cleanup-lock-conflicts/index.test.ts",
     "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
@@ -44155,6 +44165,11 @@
     "values": "in_progress | success | failed | pending"
    },
    {
+    "file": "src/lib/chat-widget/client.ts",
+    "name": "ChatWidgetAction",
+    "values": "create | send_message | fetch_messages"
+   },
+   {
     "file": "src/lib/conversations/transitions.ts",
     "name": "CONVERSATION_STATUSES",
     "values": "'open', 'pending', 'snoozed', 'closed', 'resolved'"
@@ -44580,6 +44595,10 @@
     "msg": "Não foi possível iniciar a gravação"
    },
    {
+    "file": "src/components/chat-widget/ChatConversation.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/coaching/CoachingCopilotCard.tsx",
     "msg": "Falha ao gerar plano"
    },
@@ -44814,6 +44833,10 @@
    {
     "file": "src/components/settings/BitrixSyncStatus.tsx",
     "msg": "Não foi possível processar a fila agora"
+   },
+   {
+    "file": "src/components/settings/ChatWidgetSettings.tsx",
+    "msg": "O navegador bloqueou a cópia; selecione o texto manualmente"
    },
    {
     "file": "src/components/settings/SystemMaintenancePanel.tsx",
@@ -47344,6 +47367,10 @@
     "text": "* Status HTTP que valem nova tentativa: concorrencia, limite e falha do provedor. */"
    },
    {
+    "file": "src/lib/chat-widget/client.ts",
+    "text": "* O endpoint tem `verify_jwt = false`: roda sem login e se protege por rate limit"
+   },
+   {
     "file": "src/lib/conversations/transitions.ts",
     "text": "`SELECT status, count(*) FROM conversations GROUP BY 1` devolveu apenas"
    },
@@ -47386,6 +47413,10 @@
    {
     "file": "src/pages/AgentRanking.tsx",
     "text": "Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor."
+   },
+   {
+    "file": "src/pages/ChatWidget.tsx",
+    "text": "* Fica fora do AppLayout de propósito: dentro de um iframe o cliente não deve ver"
    },
    {
     "file": "src/pages/Permissions.tsx",
@@ -54991,6 +55022,11 @@
     "file": "src/components/calls/MeetingSummaryCard.tsx",
     "name": "IDIOMA_VAZIO",
     "value": "'__nenhum__'"
+   },
+   {
+    "file": "src/components/chat-widget/ChatConversation.tsx",
+    "name": "POLL_MS",
+    "value": "6000"
    },
    {
     "file": "src/components/dialer/phone/VoicePreferencesPanel.tsx",
@@ -75997,6 +76033,38 @@
    {
     "file": "src/lib/bitrix/__tests__/retry.test.ts",
     "name": "espera cresce e respeita o teto, mas obedece ao Retry-After"
+   },
+   {
+    "file": "src/lib/chat-widget/__tests__/client.test.ts",
+    "name": "chat widget client"
+   },
+   {
+    "file": "src/lib/chat-widget/__tests__/client.test.ts",
+    "name": "monta o endpoint sem barra duplicada"
+   },
+   {
+    "file": "src/lib/chat-widget/__tests__/client.test.ts",
+    "name": "cria sessão anônima e devolve o visitor_token"
+   },
+   {
+    "file": "src/lib/chat-widget/__tests__/client.test.ts",
+    "name": "traduz 429 em erro com código RATE_LIMITED"
+   },
+   {
+    "file": "src/lib/chat-widget/__tests__/client.test.ts",
+    "name": "sessão desconhecida vira erro 404 identificável para o widget recriar"
+   },
+   {
+    "file": "src/lib/chat-widget/__tests__/client.test.ts",
+    "name": "lista vazia quando a resposta não traz mensagens"
+   },
+   {
+    "file": "src/lib/chat-widget/__tests__/embed.test.ts",
+    "name": "snippet do widget"
+   },
+   {
+    "file": "src/lib/chat-widget/__tests__/embed.test.ts",
+    "name": "aponta o iframe para a página pública do próprio sistema"
    },
    {
     "file": "src/lib/compliance/__tests__/discagem.test.ts",
@@ -101424,6 +101492,22 @@
     "fica inativo quando a chamada nao tem numero registrado"
    ]
   },
+  "src/components/chat-widget/ChatConversation.tsx": {
+   "path": "src/components/chat-widget/ChatConversation.tsx",
+   "lines": 252,
+   "exports": [
+    "function ChatConversation"
+   ],
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "POLL_MS",
+     "value": "6000"
+    }
+   ]
+  },
   "src/components/coaching/CoachingAssignmentsPanel.tsx": {
    "path": "src/components/coaching/CoachingAssignmentsPanel.tsx",
    "lines": 125,
@@ -104870,6 +104954,20 @@
    ],
    "pagination": [
     "30"
+   ]
+  },
+  "src/components/settings/ChatWidgetSettings.tsx": {
+   "path": "src/components/settings/ChatWidgetSettings.tsx",
+   "lines": 81,
+   "exports": [
+    "function ChatWidgetSettings"
+   ],
+   "navigates": [
+    "/chat-widget",
+    "/inbox"
+   ],
+   "errors": [
+    "O navegador bloqueou a cópia; selecione o texto manualmente"
    ]
   },
   "src/components/settings/ProfileSettings.tsx": {
@@ -122152,6 +122250,60 @@
     "espera cresce e respeita o teto, mas obedece ao Retry-After"
    ]
   },
+  "src/lib/chat-widget/client.ts": {
+   "path": "src/lib/chat-widget/client.ts",
+   "lines": 110,
+   "exports": [
+    "type ChatWidgetAction",
+    "interface ChatWidgetMessage",
+    "interface ChatWidgetSession",
+    "class ChatWidgetError",
+    "function chatWidgetEndpoint",
+    "function criarSessao",
+    "function enviarMensagem",
+    "function buscarMensagens"
+   ],
+   "enums": [
+    {
+     "name": "ChatWidgetAction",
+     "values": "create | send_message | fetch_messages"
+    }
+   ],
+   "rule_comments": [
+    "* O endpoint tem `verify_jwt = false`: roda sem login e se protege por rate limit"
+   ],
+   "doc": "Cliente do widget de chat público (edge `chat-widget-session`). O endpoint tem `verify_jwt = false`: roda sem login e se protege por rate limit de IP. Por isso aqui não há chave de API nem sessão — o único segredo é o `visitor_token`, sorteado pela própria função no `create`."
+  },
+  "src/lib/chat-widget/embed.ts": {
+   "path": "src/lib/chat-widget/embed.ts",
+   "lines": 15,
+   "exports": [
+    "function montarSnippet"
+   ],
+   "doc": "Código que o cliente cola no site para incorporar o widget. É um iframe apontando para a página pública `/chat-widget` em vez de um script embutido: o chat roda na origem do próprio sistema, então não depende de CORS do site do cliente nem expõe nada além da conversa."
+  },
+  "src/lib/chat-widget/__tests__/client.test.ts": {
+   "path": "src/lib/chat-widget/__tests__/client.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "chat widget client",
+    "monta o endpoint sem barra duplicada",
+    "cria sessão anônima e devolve o visitor_token",
+    "traduz 429 em erro com código RATE_LIMITED",
+    "sessão desconhecida vira erro 404 identificável para o widget recriar",
+    "lista vazia quando a resposta não traz mensagens"
+   ]
+  },
+  "src/lib/chat-widget/__tests__/embed.test.ts": {
+   "path": "src/lib/chat-widget/__tests__/embed.test.ts",
+   "lines": 10,
+   "is_test": true,
+   "tests": [
+    "snippet do widget",
+    "aponta o iframe para a página pública do próprio sistema"
+   ]
+  },
   "src/lib/chunk-reload/index.ts": {
    "path": "src/lib/chunk-reload/index.ts",
    "lines": 36,
@@ -123351,6 +123503,19 @@
      "value": "connecting",
      "kind": "compara"
     }
+   ]
+  },
+  "src/pages/ChatWidget.tsx": {
+   "path": "src/pages/ChatWidget.tsx",
+   "lines": 26,
+   "exports": [
+    "function ChatWidget"
+   ],
+   "env": [
+    "VITE_SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "* Fica fora do AppLayout de propósito: dentro de um iframe o cliente não deve ver"
    ]
   },
   "src/pages/Coaching.tsx": {
@@ -124607,7 +124772,7 @@
   },
   "src/pages/Settings.tsx": {
    "path": "src/pages/Settings.tsx",
-   "lines": 490,
+   "lines": 494,
    "exports": [
     "default Settings"
    ],
@@ -126253,7 +126418,7 @@
   },
   "src/routes/publicRoutes.tsx": {
    "path": "src/routes/publicRoutes.tsx",
-   "lines": 31,
+   "lines": 34,
    "exports": [
     "const publicRoutes"
    ]
@@ -137191,10 +137356,28 @@
   }
  },
  "git": {
-  "sha": "0a51f286c8e7f39edef989bd81c818cb0090a5c9",
+  "sha": "746736b6b7758b78f542fd14f2cab2ae7c198f36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "746736b",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(chat): widget público que consome a função chat-widget-session (#758)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/components/chat-widget/ChatConversation.tsx",
+     "src/components/settings/ChatWidgetSettings.tsx",
+     "src/lib/chat-widget/__tests__/client.test.ts",
+     "src/lib/chat-widget/__tests__/embed.test.ts",
+     "src/lib/chat-widget/client.ts",
+     "src/lib/chat-widget/embed.ts",
+     "src/pages/ChatWidget.tsx",
+     "src/pages/Settings.tsx",
+     "src/routes/publicRoutes.tsx"
+    ]
+   },
    {
     "sha": "0a51f28",
     "date": "2026-12-10",
@@ -137529,22 +137712,12 @@
      "supabase/migrations/20261206230000_olc_policy_owner_fallback.sql",
      "supabase/tests/etapa_225_lock_otimista_rls_test.sql"
     ]
-   },
-   {
-    "sha": "be5a201",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "infra(banco): revoga EXECUTE de anon nas ultimas 10 SECURITY DEFINER (#706)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    9
    ],
    [
     "supabase/migrations/manifest.json",
@@ -137552,7 +137725,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    4
+    5
    ],
    [
     "docs/agentes/edge-functions.md",
@@ -137583,43 +137756,43 @@
     2
    ],
    [
+    "src/components/chat-widget/ChatConversation.tsx",
+    1
+   ],
+   [
+    "src/components/settings/ChatWidgetSettings.tsx",
+    1
+   ],
+   [
+    "src/lib/chat-widget/__tests__/client.test.ts",
+    1
+   ],
+   [
+    "src/lib/chat-widget/__tests__/embed.test.ts",
+    1
+   ],
+   [
+    "src/lib/chat-widget/client.ts",
+    1
+   ],
+   [
+    "src/lib/chat-widget/embed.ts",
+    1
+   ],
+   [
+    "src/pages/ChatWidget.tsx",
+    1
+   ],
+   [
+    "src/pages/Settings.tsx",
+    1
+   ],
+   [
+    "src/routes/publicRoutes.tsx",
+    1
+   ],
+   [
     "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
-    1
-   ],
-   [
-    "src/components/settings/VoipSettings.tsx",
-    1
-   ],
-   [
-    "src/lib/elevenlabs-stub.ts",
-    1
-   ],
-   [
-    "docs/agentes/telefonia-voip.md",
-    1
-   ],
-   [
-    "src/components/calls/softphone/DialpadTab.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useWavoipCall.ts",
-    1
-   ],
-   [
-    "supabase/functions/wavoip-call/index.ts",
-    1
-   ],
-   [
-    ".github/workflows/migrations.yml",
-    1
-   ],
-   [
-    "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
     1
    ]
   ]

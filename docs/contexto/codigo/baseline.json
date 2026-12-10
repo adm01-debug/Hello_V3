@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a51f286c8e7f39edef989bd81c818cb0090a5c9",
+  "commit": "746736b6b7758b78f542fd14f2cab2ae7c198f36",
   "branch": "main",
-  "data_commit": "2026-12-10T12:24:38-03:00",
+  "data_commit": "2026-12-10T20:31:39-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "746736b",
+    "data": "2026-12-10",
+    "assunto": "feat(chat): widget público que consome a função chat-widget-session (#758)"
+   },
    {
     "sha": "0a51f28",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "a171fe6",
     "data": "2026-12-08",
     "assunto": "fix(testes): sonda do vigia das filas conta notificacoes de todas as filas (#734)"
-   },
-   {
-    "sha": "6732b80",
-    "data": "2026-12-08",
-    "assunto": "feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)"
    }
   ],
-  "arquivos_mudados_7d": 688,
+  "arquivos_mudados_7d": 683,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -169,15 +169,15 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 36
+    "mudancas": 35
+   },
+   {
+    "pasta": "docs/edge-functions/README.md",
+    "mudancas": 34
    },
    {
     "pasta": "src/components/admin",
     "mudancas": 34
-   },
-   {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 33
    },
    {
     "pasta": "src/components/compliance",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "deno.lock",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2117,
-  "arquivos_codigo": 1508,
-  "linhas_codigo": 202654,
-  "rotas": 109,
+  "arquivos_total": 2124,
+  "arquivos_codigo": 1515,
+  "linhas_codigo": 203228,
+  "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 99,
-  "modulos": 87,
-  "componentes": 467,
+  "modulos": 89,
+  "componentes": 470,
   "hooks": 211,
   "edge_functions": 101,
   "tabelas": 178,
   "migrations": 351,
   "cron_jobs": 23,
-  "testes": 576,
+  "testes": 578,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 139
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 411,
-   "linhas": 49236
+   "arquivos": 413,
+   "linhas": 49569
   },
   "src/contexts": {
    "arquivos": 7,
@@ -419,20 +419,20 @@
    "linhas": 8643
   },
   "src/lib": {
-   "arquivos": 183,
-   "linhas": 21686
+   "arquivos": 187,
+   "linhas": 21894
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 171,
-   "linhas": 26836
+   "arquivos": 172,
+   "linhas": 26866
   },
   "src/routes": {
    "arquivos": 5,
-   "linhas": 378
+   "linhas": 381
   },
   "src/test": {
    "arquivos": 2,
@@ -494,7 +494,7 @@
   },
   {
    "arquivo": "src/pages/Settings.tsx",
-   "linhas": 490
+   "linhas": 494
   },
   {
    "arquivo": "src/hooks/useSipCall.ts",

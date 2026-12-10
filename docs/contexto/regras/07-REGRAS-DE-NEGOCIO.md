@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a51f286c8` · branch `main` · 2026-12-10 15:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `746736b6b7` · branch `main` · 2026-12-10 23:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1188,6 +1188,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AuditAction | create \| read \| update \| delete \| login \| logout \| export \| import \| view \| search \| transfer \| hold \| unhold | `src/lib/audit/index.ts` |
 | CircuitState | closed \| open \| half-open | `src/lib/bitrix/circuit-breaker.ts` |
 | SyncAttemptStatus | in_progress \| success \| failed \| pending | `src/lib/bitrix/sync-log.ts` |
+| ChatWidgetAction | create \| send_message \| fetch_messages | `src/lib/chat-widget/client.ts` |
 | CONVERSATION_STATUSES | 'open', 'pending', 'snoozed', 'closed', 'resolved' | `src/lib/conversations/transitions.ts` |
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `src/lib/metrics/mos.ts` |
 | NotificationCategory | system \| call \| security \| coaching \| gamification | `src/lib/notifications/index.ts` |
@@ -1964,6 +1965,7 @@ _nenhum item encontrado_
 |---|---|---|
 | `SEM_VINCULO` | `'sem-vinculo'` | `src/components/admin/extensions/SeletorColaborador.tsx` |
 | `IDIOMA_VAZIO` | `'__nenhum__'` | `src/components/calls/MeetingSummaryCard.tsx` |
+| `POLL_MS` | `6000` | `src/components/chat-widget/ChatConversation.tsx` |
 | `PREVIEW_TEXT` | `'Assistente de voz pronto para discar.'` | `src/components/dialer/phone/VoicePreferencesPanel.tsx` |
 | `SEVEN_DAYS_MS` | `7` | `src/components/executive/AgentAssistDashboardCard.tsx` |
 | `DATE_MASK` | `"dd/MM/yyyy '` | `src/components/knowledge/ArticleHistoryCard.tsx` |
@@ -2538,6 +2540,7 @@ _nenhum item encontrado_
 | Máximo de 3 chamadas simultâneas atingido | `src/components/calls/UnifiedSoftphone.tsx` |
 | Não foi possível iniciar a chamada | `src/components/calls/UnifiedSoftphone.tsx` |
 | Não foi possível iniciar a gravação | `src/components/calls/UnifiedSoftphone.tsx` |
+|  className= | `src/components/chat-widget/ChatConversation.tsx` |
 | Falha ao gerar plano | `src/components/coaching/CoachingCopilotCard.tsx` |
 | Erro ao adicionar feriado | `src/components/compliance/HolidaysManager.tsx` |
 | Código de região já existe | `src/components/compliance/calling-hours/useCallingHoursManager.ts` |
@@ -2597,6 +2600,7 @@ _nenhum item encontrado_
 |  className= | `src/components/security-alerts/WebhookConfigDialog.tsx` |
 | Não foi possível copiar | `src/components/security-alerts/WebhookHistoryEntryRow.tsx` |
 | Não foi possível processar a fila agora | `src/components/settings/BitrixSyncStatus.tsx` |
+| O navegador bloqueou a cópia; selecione o texto manualmente | `src/components/settings/ChatWidgetSettings.tsx` |
 | ${fnName} executado, mas a auditoria não registrou a ação | `src/components/settings/SystemMaintenancePanel.tsx` |
 | Erro ao executar ${fnName} | `src/components/settings/SystemMaintenancePanel.tsx` |
 |              className= | `src/components/supervisor/SupervisorPanel.tsx` |
@@ -2759,9 +2763,7 @@ _nenhum item encontrado_
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +279 linhas — lista completa em `context.json` | |
+| … +281 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2814,7 +2816,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4044 testes em 493 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4052 testes em 495 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3092,6 +3094,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook-history.property.test.ts` | 6 | security-alerts-webhook-history (PBT) · respeita cap MAX_ENTRIES e mantém ordem do mais recente para o mais antigo · descarta entradas corrompidas no storage sem lançar · truncateResponseSnippet nunca retorna string maior que o input + marcador … |
 | `src/lib/audio/__tests__/deviceTest.test.ts` | 6 | deviceTest · explica a recusa de permissão e não vaza stream · mede o nível e libera o microfone ao parar · avisa quando não há microfone disponível … |
 | `src/lib/audit/__tests__/index.coverage.test.ts` | 6 | audit/index (coverage) · logAuditEvent returns id on success · logAuditEvent defaults details to empty object and resourceId undefined · logAuditEvent returns null on supabase error … |
+| `src/lib/chat-widget/__tests__/client.test.ts` | 6 | chat widget client · monta o endpoint sem barra duplicada · cria sessão anônima e devolve o visitor_token · traduz 429 em erro com código RATE_LIMITED … |
 | `src/lib/conversations/__tests__/transitions.test.ts` | 6 | maquina de estados de conversa (etapa 124) · so aceita os estados que existem no produto · permite as transicoes de produto a partir de open · nao deixa uma conversa resolvida virar qualquer estado … |
 | `src/pages/__tests__/SuccessPlans.test.tsx` | 6 | SuccessPlans · shows the read error instead of  · shows the genuine empty state when the read succeeded · admin ganha o caminho para criar plano: o estado vazio nao era beco sem saida … |
 | `src/pages/__tests__/VideoConference.duploClique.test.tsx` | 6 | VideoConference - duplo clique (etapa 218) · cria uma unica reuniao quando o botao e clicado duas vezes rapido · inicia uma unica vez quando o botao de iniciar e tocado duas vezes rapido · VideoConference - encerrar reuniao (fluxo completo) … |
@@ -3117,8 +3120,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/callLifecycle-integration.test.tsx` | 5 | Ciclo de vida da chamada — integracao (E064) · INSERT em call_sessions ao ficar ativa com campos corretos · UPDATE em call_sessions ao encerrar chamada · registra a chamada perdida que nunca ficou ativa (doc 08 §5, Lado B) … |
 | `src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx` | 5 | useAnimatedCounter · returns 0 initially and animates toward the end value · respects decimals option · early-returns when diff is zero … |
 | `src/hooks/__tests__/useAtalhosChamada.test.tsx` | 5 | useAtalhosChamada · Alt + letra dispara a ação pelo code da tecla (vale para o Option do Mac) · ação ausente não bloqueia a tecla; Ctrl/Shift e repetição são ignorados · Alt + letra funciona com o cursor no campo do número … |
-| `src/hooks/__tests__/useBlfBoard.test.tsx` | 5 | useBlfBoard · monta o mural com agentes, sessao ativa e chamada estacionada · filtra pelo termo de busca sem perder o total do resumo · propaga o erro do banco em vez de mostrar mural vazio como sucesso … |
-| … +193 linhas — lista completa em `context.json` | | |
+| … +195 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3440,6 +3442,7 @@ _nenhum item encontrado_
 | * Retorna true se a chamada deve ser bloqueada (circuito aberto). */ | `src/lib/bitrix/circuit-breaker.ts` |
 | * A regra e conservadora de proposito: repetir o que nao e transitorio so | `src/lib/bitrix/retry.ts` |
 | * Status HTTP que valem nova tentativa: concorrencia, limite e falha do provedor. */ | `src/lib/bitrix/retry.ts` |
+| * O endpoint tem `verify_jwt = false`: roda sem login e se protege por rate limit | `src/lib/chat-widget/client.ts` |
 | `SELECT status, count(*) FROM conversations GROUP BY 1` devolveu apenas | `src/lib/conversations/transitions.ts` |
 | * Transicoes permitidas. Regra de produto: | `src/lib/conversations/transitions.ts` |
 | `check-calling-hours` existiam e a regra de negocio ja estava no banco | `src/lib/dialer/dialing-gate.ts` |
@@ -3451,6 +3454,7 @@ _nenhum item encontrado_
 | * Zod schemas for runtime validation of API responses and form inputs. | `src/lib/validation/schemas.ts` |
 | Extraído do componente para a camada central de validação. | `src/lib/validation/voip-trunk.ts` |
 | Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor. | `src/pages/AgentRanking.tsx` |
+| * Fica fora do AppLayout de propósito: dentro de um iframe o cliente não deve ver | `src/pages/ChatWidget.tsx` |
 | (etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa. | `src/pages/Permissions.tsx` |
 | Gesto do usuário: momento válido para pedir permissão de notificação. | `src/pages/PhoneDialer.tsx` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/pages/SecurityMonitoring.tsx` |

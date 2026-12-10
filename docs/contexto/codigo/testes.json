@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 576,
+ "total": 578,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 483
+  "unit": 485
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 476
+   "arquivos": 478
   },
   {
    "padrao": "tests/",
@@ -3368,6 +3368,24 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/chat-widget/__tests__/client.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/lib/chat-widget/client.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/chat-widget/__tests__/embed.test.ts",
+   "tipo": "unit",
+   "linhas": 10,
+   "testa": [
+    "src/lib/chat-widget/embed.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/lib/compliance/__tests__/discagem.test.ts",
    "tipo": "unit",
    "linhas": 97,
@@ -4955,6 +4973,8 @@
   "src/lib/call-audio.ts": 1,
   "src/lib/call-park.ts": 1,
   "src/lib/call-queue.ts": 1,
+  "src/lib/chat-widget/client.ts": 1,
+  "src/lib/chat-widget/embed.ts": 1,
   "src/lib/chunk-reload/index.ts": 1,
   "src/lib/compliance/discagem.ts": 1,
   "src/lib/conversations/transitions.ts": 1,
@@ -5126,6 +5146,7 @@
    "src/pages/CallQueues.tsx",
    "src/pages/Callbacks.tsx",
    "src/pages/Calls.tsx",
+   "src/pages/ChatWidget.tsx",
    "src/pages/Coaching.tsx",
    "src/pages/Colaboradores.tsx",
    "src/pages/Compliance.tsx",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1465)",
+   "TypeScript (1472)",
    "SQL (427)",
    "Markdown (139)",
    "JavaScript (39)",
@@ -621,7 +621,7 @@
    },
    {
     "host": "hello-v3.vercel.app",
-    "arquivos": 20
+    "arquivos": 21
    },
    {
     "host": "cfmlmcdyjuotqobjapng.supabase.co",
@@ -652,6 +652,10 @@
     "arquivos": 3
    },
    {
+    "host": "x.supabase.co",
+    "arquivos": 3
+   },
+   {
     "host": "exemplo.com",
     "arquivos": 2
    },
@@ -661,10 +665,6 @@
    },
    {
     "host": "meet.jit.si",
-    "arquivos": 2
-   },
-   {
-    "host": "x.supabase.co",
     "arquivos": 2
    },
    {
@@ -737,6 +737,10 @@
    },
    {
     "host": "pro.ip-api.com",
+    "arquivos": 1
+   },
+   {
+    "host": "projeto.supabase.co",
     "arquivos": 1
    },
    {
@@ -874,12 +878,12 @@
     "ocorrencias": 21
    },
    {
-    "papel": "system",
+    "papel": "alert",
     "ocorrencias": 17
    },
    {
-    "papel": "alert",
-    "ocorrencias": 16
+    "papel": "system",
+    "ocorrencias": 17
    },
    {
     "papel": "button",
@@ -947,6 +951,10 @@
    },
    {
     "papel": "god",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "log",
     "ocorrencias": 1
    },
    {
@@ -1032,6 +1040,7 @@
    "/call-queues",
    "/callbacks",
    "/calls",
+   "/chat-widget",
    "/coaching",
    "/colaboradores",
    "/compliance",

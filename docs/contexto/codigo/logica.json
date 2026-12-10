@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 95,
+ "total": 97,
  "por_camada": {
   "data": 1,
   "integrations": 3,
-  "lib": 88,
+  "lib": 90,
   "python": 3
  },
  "arquivos": [
@@ -829,6 +829,61 @@
     "components/queues",
     "hooks",
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/chat-widget/client.ts",
+   "camada": "lib",
+   "exports": [
+    "ChatWidgetAction",
+    "ChatWidgetError",
+    "ChatWidgetMessage",
+    "ChatWidgetSession",
+    "buscarMensagens",
+    "chatWidgetEndpoint",
+    "criarSessao",
+    "enviarMensagem"
+   ],
+   "export_default": null,
+   "linhas": 110,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "chat-widget-session"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/chat-widget"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/chat-widget/embed.ts",
+   "camada": "lib",
+   "exports": [
+    "montarSnippet"
+   ],
+   "export_default": null,
+   "linhas": 15,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/settings"
    ],
    "coberto_por_testes": 1,
    "orfao": false
