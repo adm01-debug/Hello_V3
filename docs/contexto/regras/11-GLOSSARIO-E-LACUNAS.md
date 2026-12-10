@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `465af1c094` · branch `main` · 2026-12-10 14:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5980793902` · branch `main` · 2026-12-10 15:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -350,6 +350,7 @@
 | status | valor `afastado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx` |
 | status | valor `todos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx` |
 | status | valor `disponivel` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
+| status | valor `roadmap` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
 | status | valor `beta` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Marketplace.tsx` |
 | status | valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyEmail.tsx` |
 | status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VirtualFax.tsx` |

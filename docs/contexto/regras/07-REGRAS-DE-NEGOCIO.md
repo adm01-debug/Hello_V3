@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `465af1c094` · branch `main` · 2026-12-10 14:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5980793902` · branch `main` · 2026-12-10 15:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -958,6 +958,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `resolved` | compara, escreve | `src/pages/Inbox.tsx` |
 | `status` | `retrieved` | escreve | `src/hooks/useCallPark.ts` |
 | `status` | `ringing` | compara, escreve | `src/components/calls/ActiveCallBar.tsx`<br>`src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/components/dashboard/RecentCalls.tsx`<br>`src/data/mockData.ts`<br>… +4 |
+| `status` | `roadmap` | escreve | `src/pages/Marketplace.tsx` |
 | `status` | `scheduled` | compara, escreve | `src/pages/Scheduling.tsx`<br>`src/pages/VideoConference.tsx` |
 | `status` | `sent` | compara | `src/pages/VirtualFax.tsx` |
 | `status` | `skipped` | escreve | `src/hooks/predictive-dialer/api.ts`<br>`supabase/functions/auto-scorecard/index.ts` |

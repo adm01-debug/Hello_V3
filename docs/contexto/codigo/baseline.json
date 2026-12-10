@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "465af1c0949d74b742c72360f8278098256b5d95",
+  "commit": "5980793902fbe6faadbeb74489c952f61895f5a8",
   "branch": "main",
-  "data_commit": "2026-12-10T11:32:45-03:00",
+  "data_commit": "2026-12-10T12:04:18-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5980793",
+    "data": "2026-12-10",
+    "assunto": "fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)"
+   },
    {
     "sha": "465af1c",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "3f2b8e9",
     "data": "2026-12-08",
     "assunto": "infra(storage): so admin/supervisor apaga gravacao, export e documento de fax (etapa 145) (#708)"
-   },
-   {
-    "sha": "39cade6",
-    "data": "2026-12-08",
-    "assunto": "feat(banco): resgatar funcoes que existiam apenas em producao (#731)"
    }
   ],
   "arquivos_mudados_7d": 704,
