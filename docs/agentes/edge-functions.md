@@ -61,7 +61,7 @@ corrigida na etapa 286 e tem teste em `_shared/__tests__/validate-schema_test.ts
 | `search-calls` | Cria cliente com `SUPABASE_SERVICE_ROLE_KEY` e repassa `Authorization: authHeader \|\| ''`. **Nenhum `getUser()` e nenhum `401` nas 122 linhas** — leitura com papel de serviço sobre transcrições de chamada para qualquer chamador que a alcance. | `search-calls/index.ts:28-33`; `grep 'getUser\|401'` → vazio |
 | `global-load-test` | Cliente com service role, **sem nenhuma checagem** nas 103 linhas; insere 50 iterações de `call_sessions`/`contacts`/`deals`/`audit_logs` fictícios. **Sem chamador identificado** — está deployada sem uso legítimo. | `global-load-test/index.ts` |
 | `sip-config` | `Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "fallback-key"` — falha aberta. | `sip-config/index.ts:5` |
-| `wavoip-call` | Exige `WAVOIP_TOKEN` e **nunca o usa**; respostas constantes. | ver `telefonia-voip.md` |
+| `wavoip-call` | Respondia `connected: true` fabricado sem chamar ninguém; hoje devolve **501 `NOT_IMPLEMENTED`** e não usa secret nenhum. | ver `telefonia-voip.md` |
 | `elevenlabs-stub.ts` | `status: 'disconnected'` / `isSpeaking: false` constantes, consumido em produção. | `src/lib/elevenlabs-stub.ts:12-13` |
 | `check-hold-alerts` | `.is('ended_at', null)` gera alerta que nunca cessa porque o fio de dados de hold está quebrado. | `check-hold-alerts/index.ts:52`; ver `telefonia-voip.md` |
 | Sem chamador identificado | `fuzz-test-runner`, `global-load-test`, `rls-audit`, `sync-crm-queue`, `translate-summary` | `ESTADO_ATUAL.md` §3 R10 |
@@ -80,7 +80,7 @@ plataforma. Os demais precisam existir como secret e **não estão em `.env.exam
 `SIP_USERNAME`, `SIP_PASSWORD`, `SUPABASE_DB_URL`. (O Teams usa `MS_TENANT_ID`, `MS_CLIENT_ID` e
 `MS_CLIENT_SECRET`, que já estão em `.env.example:103-105`.)
 
-Sem eles o deploy degrada em silêncio (`wavoip-call:43` e `voice-command:46` respondem 500/503;
+Sem eles o deploy degrada em silêncio (`voice-command:46` responde 500/503 e
 `voip-trunks-manage:7` cai no `"fallback-key"`). **Ao usar um secret novo, registre o nome em `.env.example`
 sem valor.**
 

@@ -8,7 +8,7 @@ Ler quando mexer em chamada, softphone, ramal, fila, BLF, tronco, gravação ou 
 |---|---|---|
 | **SIP** | **real** — `jssip` de fato integrado: `JsSIP.UA`, `JsSIP.WebSocketInterface`, `RTCSession` | `src/hooks/useSipCall.ts:4-6,50,153` |
 | **WebRTC / ICE** | **real** — STUN Google + Cloudflare fixos; **TURN só existe se as 3 envs estiverem setadas** | `src/lib/webrtc-config.ts:5-20` |
-| **WhatsApp (Wavoip)** | **fachada** — a edge exige `WAVOIP_TOKEN` (503 sem ele, `wavoip-call/index.ts:41-48`) e **nunca o usa**: `case 'connect'` devolve objeto constante (`:63-65`). No front, `useWavoipCall.ts:125-134` marca a chamada como `active` por `setTimeout(2000)`, não por evento — a UI mostra "atendida" sem atendimento | leitura dos dois arquivos |
+| **WhatsApp (Wavoip)** | **não implementado** — `wavoip-call/index.ts` devolve **501 `NOT_IMPLEMENTED`** após autenticar; nenhum provedor foi integrado. Antes devolvia `connected: true`/`callId` fabricados sem nenhum fetch, e o softphone pintava "conectado/chamando" sem chamada existente. O hook (`useWavoipCall.ts`) agora propaga o texto do 501 na tela | leitura dos dois arquivos |
 | **ElevenLabs (voz)** | `src/lib/elevenlabs-stub.ts:12-13` devolve `status:'disconnected'` / `isSpeaking:false` constantes e é consumido em produção por `UnifiedSoftphone.tsx:3` | — |
 | **IA de conversa (Gemini via Lovable)** | **real** — requisições HTTP genuínas ao `ai.gateway.lovable.dev` com `LOVABLE_API_KEY` | ver `lovable-deploy.md` |
 

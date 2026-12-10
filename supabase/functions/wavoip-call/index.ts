@@ -1,13 +1,20 @@
-// edge-stub-ok: NÃO implementa a API Wavoip. Os 4 `case` devolvem objetos fabricados sem
-// nenhum fetch, então a UI do softphone mostra "conectado/chamando" sem nenhuma chamada real
-// existir. WAVOIP_TOKEN não está configurado em produção e o contrato da API externa não tem
-// documentação no repo — implementar sem isso exigiria inventar o protocolo. Achado do
-// audit-edge-functions R9; reconhecer o stub é melhor que fingir funcionamento.
+// edge-stub-ok: NÃO implementa a API Wavoip — e não finge que implementa.
+//
+// Até 09/12/2026 os quatro `case` devolviam objetos fabricados (`connected: true`,
+// `callId: wavoip-<timestamp>`, `status: 'ready'`) sem nenhum fetch. O softphone então
+// pintava "conectado/chamando" sem chamada nenhuma existir: todo indicador de
+// WhatsApp-Voz na tela era ficção. Achado do audit-edge-functions R9.
+//
+// O contrato da API externa não tem documentação no repositório e `WAVOIP_TOKEN` não
+// existe em produção, então implementar exigiria inventar o protocolo. O que esta edge
+// faz agora é responder a verdade: 501 NOT_IMPLEMENTED e a instrução de usar o
+// softphone SIP, que é real. Quando houver provedor integrado, é aqui que ele é chamado.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { WavoipCallBodySchema } from "../_shared/numeric-body-schemas.ts";
-import { validateBody } from "../_shared/validator.ts";
+
+const NAO_IMPLEMENTADO =
+  'Chamada por WhatsApp-Voz não está implementada neste sistema: nenhum provedor foi integrado. Use o softphone SIP.';
 
 
 serve(async (req) => {
@@ -39,76 +46,13 @@ serve(async (req) => {
       });
     }
 
-    const wavoipToken = Deno.env.get('WAVOIP_TOKEN');
-    
-    if (!wavoipToken) {
-      console.error('WAVOIP_TOKEN not configured');
-      return new Response(
-        JSON.stringify({ success: false, error: 'Serviço não configurado' }),
-        { status: 503, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const validation = await validateBody(req, WavoipCallBodySchema, buildCorsHeaders(req), { endpoint: 'wavoip-call' });
-    if (validation.errorResponse) return validation.errorResponse;
-    const body = validation.data!;
-    
-    if (!body.action || typeof body.action !== 'string') {
-      return new Response(
-        JSON.stringify({ success: false, error: 'Dados inválidos' }),
-        { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const { action, whatsappId, callId } = body;
-    let response;
-
-    switch (action) {
-      case 'connect':
-        response = { success: true, connected: true, message: 'Conexão estabelecida' };
-        break;
-
-      case 'start': {
-        if (!whatsappId || typeof whatsappId !== 'string') {
-          return new Response(
-            JSON.stringify({ success: false, error: 'Número WhatsApp é obrigatório' }),
-            { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-          );
-        }
-        const formattedPhone = whatsappId.replace(/\D/g, '').slice(0, 20);
-        response = {
-          success: true,
-          callId: `wavoip-${Date.now()}`,
-          status: 'connecting',
-          message: `Iniciando chamada para ${formattedPhone}`
-        };
-        break;
-      }
-
-      case 'end':
-        if (!callId || typeof callId !== 'string') {
-          return new Response(
-            JSON.stringify({ success: false, error: 'Call ID é obrigatório' }),
-            { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-          );
-        }
-        response = { success: true, callId, status: 'ended', message: 'Chamada encerrada' };
-        break;
-
-      case 'status':
-        response = { success: true, connected: true, status: 'ready' };
-        break;
-
-      default:
-        return new Response(
-          JSON.stringify({ success: false, error: 'Ação inválida' }),
-          { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-        );
-    }
-
-    return new Response(JSON.stringify(response), {
-      headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' }
-    });
+    // Não há provedor integrado: responder 501 é o contrato honesto, com ou sem
+    // `WAVOIP_TOKEN` configurado. Antes esta checagem devolvia 503 e, quando o token
+    // existia, caía num switch que fabricava `connected: true` — o pior dos dois mundos.
+    return new Response(
+      JSON.stringify({ success: false, code: 'NOT_IMPLEMENTED', error: NAO_IMPLEMENTADO }),
+      { status: 501, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
+    );
 
   } catch (error) {
     console.error('Wavoip error:', error);

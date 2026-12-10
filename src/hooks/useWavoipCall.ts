@@ -2,9 +2,19 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { checkDialingGate } from '@/lib/dialer/dialing-gate';
+import { parseEdgeErrorFromContext } from '@/lib/edgeError';
 import { logger } from '@/lib/logger';
 
 export type WavoipStatus = 'disconnected' | 'connecting' | 'connected' | 'calling' | 'active' | 'error';
+
+/** Mensagem que a edge escreveu no corpo do erro HTTP; vazio quando não há corpo. */
+async function mensagemDoCorpo(error: unknown): Promise<string> {
+  const contexto = (error as { context?: unknown } | null)?.context;
+  if (!(contexto instanceof Response)) return '';
+  const parsed = await parseEdgeErrorFromContext(error);
+  return parsed.message ?? '';
+}
+
 
 export interface WavoipCallState {
   status: WavoipStatus;
@@ -42,12 +52,14 @@ export function useWavoipCall() {
         body: { action: 'connect' }
       });
 
-      if (error) {
-        logger.error('Wavoip config check error:', error);
+      if (error || !data?.success) {
+        if (error) logger.error('Wavoip config check error:', error);
+        const detalhe = error ? await mensagemDoCorpo(error) : '';
         setState(prev => ({ 
           ...prev, 
           isConfigured: false, 
-          error: 'Erro ao verificar configuração' 
+          status: 'disconnected',
+          error: detalhe || 'Erro ao verificar configuração' 
         }));
         return false;
       }
@@ -104,7 +116,8 @@ export function useWavoipCall() {
       });
 
       if (error || !data?.success) {
-        const errorMsg = data?.error || 'Falha ao iniciar chamada';
+        const detalhe = error ? await mensagemDoCorpo(error) : '';
+        const errorMsg = data?.error || detalhe || 'Falha ao iniciar chamada';
         setState(prev => ({ 
           ...prev, 
           status: 'error', 
@@ -120,13 +133,14 @@ export function useWavoipCall() {
         callId: data.callId 
       }));
 
-      // E100: o canal wavoip nao esta configurado (stub); nao simula chamada ativa
-      // nem inicia cronometro — a interface nao deve afirmar chamada inexistente.
-      toast.success('Chamada WhatsApp iniciada');
+      // E100: o canal wavoip nao esta implementado (a edge responde 501), portanto este
+      // caminho so roda se a edge voltar a inventar `success`. Nao anuncia "chamada
+      // iniciada" — a interface nao deve afirmar chamada inexistente.
       return true;
     } catch (error) {
       logger.error('Wavoip start call error:', error);
-      const errorMsg = error instanceof Error ? error.message : 'Erro desconhecido';
+      const detalhe = await mensagemDoCorpo(error);
+      const errorMsg = detalhe || (error instanceof Error ? error.message : 'Erro desconhecido');
       setState(prev => ({ 
         ...prev, 
         status: 'error', 
