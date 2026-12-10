@@ -13,6 +13,8 @@ const Pricing = lazy(() => import("@/pages/marketing/Pricing"));
 const VsThreeCPlus = lazy(() => import("@/pages/marketing/VsThreeCPlus"));
 const Status = lazy(() => import("@/pages/Status"));
 const Marketplace = lazy(() => import("@/pages/Marketplace"));
+// Conteúdo do widget de chat incorporado no site do cliente (iframe).
+const ChatWidget = lazy(() => import("@/pages/ChatWidget"));
 
 export const publicRoutes = [
   { path: "/login", element: Login },
@@ -26,5 +28,6 @@ export const publicRoutes = [
   { path: "/vs/3cplus", element: VsThreeCPlus },
   { path: "/status", element: Status },
   { path: "/marketplace", element: Marketplace },
+  { path: "/chat-widget", element: ChatWidget },
 ];
 
