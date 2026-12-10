@@ -4,6 +4,7 @@ import { SystemMaintenancePanel } from '@/components/settings/SystemMaintenanceP
 import { ProfileSettings } from '@/components/settings/ProfileSettings';
 import { BitrixIntegration } from '@/components/settings/BitrixIntegration';
 import { VoipSettings } from '@/components/settings/VoipSettings';
+import { ChatWidgetSettings } from '@/components/settings/ChatWidgetSettings';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Label } from '@/components/ui/label';
@@ -259,6 +260,9 @@ const Settings = () => {
 
           <TabsContent value="voip">
             <VoipSettings />
+            <div className="mt-6">
+              <ChatWidgetSettings />
+            </div>
           </TabsContent>
 
           {/* Notifications Tab */}
