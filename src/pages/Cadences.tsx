@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Plus, Phone, MessageSquare, CheckSquare, Mail, Pencil, Trash2, Power, UserPlus, Play, Pause, X } from "lucide-react";
-import { useCadences, useCadenceEnrollments, type Cadence, type CadenceStep, type CadenceEnrollment } from "@/hooks/useCadences";
+import { Plus, Phone, MessageSquare, CheckSquare, Mail, Pencil, Trash2, Power, UserPlus, Play, Pause, X, History } from "lucide-react";
+import { useCadences, useCadenceEnrollments, type Cadence, type CadenceStep, type CadenceEnrollment, type CadenceStepRun } from "@/hooks/useCadences";
 import { useContacts } from "@/hooks/useContacts";
 import { useAgentStatus } from "@/hooks/useAgentStatus";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,6 +30,43 @@ const ENROLLMENT_LABEL: Record<CadenceEnrollment["status"], string> = {
   active: "Ativa", paused: "Pausada", completed: "Concluída", cancelled: "Cancelada",
 };
 
+const RUN_LABEL: Record<CadenceStepRun["status"], string> = {
+  done: "Executada", skipped: "Pulada", failed: "Falhou",
+};
+
+const RUN_BADGE: Record<CadenceStepRun["status"], "success" | "secondary" | "destructive"> = {
+  done: "success", skipped: "secondary", failed: "destructive",
+};
+
+// Historico escrito pelo motor (cadence_tick). Sem esta lista o time de vendas
+// nao ve por que a cadencia parou: o motivo fica so em paused_reason/detail.
+function RunsList({ runs }: { runs: CadenceStepRun[] }) {
+  if (!runs.length) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        Nenhuma etapa executada ainda. O motor roda a cada 15 minutos e registra aqui o
+        resultado de cada passo.
+      </p>
+    );
+  }
+  return (
+    <ul className="max-h-80 space-y-2 overflow-auto">
+      {runs.map((r) => (
+        <li key={r.id} className="rounded border p-2 text-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-medium">Passo {r.step_order} — {r.step_type}</span>
+            <Badge variant={RUN_BADGE[r.status] ?? "secondary"}>{RUN_LABEL[r.status] ?? r.status}</Badge>
+          </div>
+          {r.detail && <p className="mt-1 break-words text-xs text-muted-foreground">{r.detail}</p>}
+          <p className="mt-1 text-xs text-muted-foreground">
+            {new Date(r.created_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Cadences() {
   usePageTitle("Cadências");
   const {
@@ -38,7 +75,7 @@ export default function Cadences() {
   } = useCadences();
   const { currentAgent } = useAgentStatus();
   const { contacts } = useContacts();
-  const { enrollments, refresh: refreshEnrollments, updateEnrollmentStatus } = useCadenceEnrollments();
+  const { enrollments, runs, refresh: refreshEnrollments, updateEnrollmentStatus } = useCadenceEnrollments();
   const [enrollFor, setEnrollFor] = useState<Cadence | null>(null);
   const [contactSearch, setContactSearch] = useState("");
   const [open, setOpen] = useState(false);
@@ -56,6 +93,7 @@ export default function Cadences() {
   const [pendingDelete, setPendingDelete] = useState<
     { kind: "cadence" | "step"; id: string; label: string } | null
   >(null);
+  const [runsFor, setRunsFor] = useState<CadenceEnrollment | null>(null);
 
   const handleCreate = async () => {
       if (submitting) return;
@@ -319,6 +357,14 @@ export default function Cadences() {
                             )}
                           </span>
                           <div className="flex items-center gap-1 shrink-0">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Histórico da inscrição"
+                              onClick={() => setRunsFor(e)}
+                            >
+                              <History className="h-3.5 w-3.5" />
+                            </Button>
                             <Badge variant={e.status === "active" ? "default" : "secondary"}>
                               {ENROLLMENT_LABEL[e.status]}
                             </Badge>
@@ -430,6 +476,19 @@ export default function Cadences() {
             <div><Label>Conteúdo</Label><Textarea value={stepForm.body ?? ""} onChange={(e) => setStepForm({ ...stepForm, body: e.target.value })} /></div>
             <Button onClick={handleSaveStep} disabled={submitting}>Salvar</Button>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!runsFor} onOpenChange={(o) => { if (!o) setRunsFor(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Histórico da inscrição</DialogTitle>
+            <DialogDescription>
+              {runsFor?.contact_id ? contactNameById.get(runsFor.contact_id) ?? "Contato" : "Sem contato"} — cada
+              etapa executada pelo motor, com o motivo quando ela falhou ou foi pulada.
+            </DialogDescription>
+          </DialogHeader>
+          <RunsList runs={runs.filter((r) => r.enrollment_id === runsFor?.id)} />
         </DialogContent>
       </Dialog>
 

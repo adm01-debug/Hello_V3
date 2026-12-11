@@ -7,6 +7,7 @@ const responses: Record<string, QueryResult> = {
   cadences: { data: [{ id: 'c1', name: 'C', is_active: true }], error: null },
   cadence_steps: { data: [{ id: 's1', cadence_id: 'c1', step_order: 1, step_type: 'call', delay_days: 0, delay_hours: 0 }], error: null },
   cadence_enrollments: { data: [{ id: 'e1', cadence_id: 'c1', status: 'active' }], error: null },
+  cadence_step_runs: { data: [{ id: 'r1', enrollment_id: 'e1', step_order: 1, step_type: 'call', status: 'done', detail: null, created_at: '2026-12-10T12:00:00Z' }], error: null },
 };
 let insertResult: QueryResult = { data: { id: 'new' }, error: null };
 
