@@ -5,7 +5,7 @@
   "urls": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
-  "itens_menu": 99,
+  "itens_menu": 105,
   "lazy": 115
  },
  "urls": [
@@ -2982,7 +2982,8 @@
    "arquivo": "src/pages/marketing/Landing.tsx",
    "definida_em": "src/routes/publicRoutes.tsx",
    "hooks": [
-    "useEffect"
+    "useEffect",
+    "useState"
    ],
    "hooks_locais": [],
    "tabelas": [],
@@ -2991,7 +2992,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 5
+   "arquivos_puxados": 6
   },
   {
    "protegida": false,
@@ -3154,7 +3155,8 @@
    "arquivo": "src/pages/Marketplace.tsx",
    "definida_em": "src/routes/publicRoutes.tsx",
    "hooks": [
-    "useEffect"
+    "useEffect",
+    "useState"
    ],
    "hooks_locais": [],
    "tabelas": [],
@@ -3163,7 +3165,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 5
+   "arquivos_puxados": 6
   },
   {
    "protegida": false,
@@ -3753,7 +3755,8 @@
    "arquivo": "src/pages/marketing/Pricing.tsx",
    "definida_em": "src/routes/publicRoutes.tsx",
    "hooks": [
-    "useEffect"
+    "useEffect",
+    "useState"
    ],
    "hooks_locais": [],
    "tabelas": [],
@@ -3762,7 +3765,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 5
+   "arquivos_puxados": 6
   },
   {
    "protegida": false,
@@ -4964,7 +4967,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -5451,7 +5454,8 @@
    "arquivo": "src/pages/marketing/VsThreeCPlus.tsx",
    "definida_em": "src/routes/publicRoutes.tsx",
    "hooks": [
-    "useEffect"
+    "useEffect",
+    "useState"
    ],
    "hooks_locais": [],
    "tabelas": [],
@@ -5460,7 +5464,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 5
+   "arquivos_puxados": 6
   }
  ],
  "rotas_http_backend": [
@@ -5864,6 +5868,15 @@
    "resolve_para": "src/pages/Colaboradores.tsx"
   },
   {
+   "rotulo": "Comparativo",
+   "destino": "/vs/3cplus",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/pages/marketing/MarketingLayout.tsx",
+   "resolve_para": "src/pages/marketing/VsThreeCPlus.tsx"
+  },
+  {
    "rotulo": "Compliance",
    "destino": "/compliance",
    "grupo": null,
@@ -6035,6 +6048,15 @@
    "resolve_para": "src/pages/admin/DataExport.tsx"
   },
   {
+   "rotulo": "FAQ",
+   "destino": "/landing#faq",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/pages/marketing/MarketingLayout.tsx",
+   "resolve_para": null
+  },
+  {
    "rotulo": "Fax Virtual",
    "destino": "/virtual-fax",
    "grupo": null,
@@ -6159,6 +6181,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/ContactInsights.tsx"
+  },
+  {
+   "rotulo": "Integrações",
+   "destino": "/marketplace",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/pages/marketing/MarketingLayout.tsx",
+   "resolve_para": "src/pages/Marketplace.tsx"
   },
   {
    "rotulo": "LDAP Sync",
@@ -6303,6 +6334,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/Permissions.tsx"
+  },
+  {
+   "rotulo": "Planos",
+   "destino": "/pricing",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/pages/marketing/MarketingLayout.tsx",
+   "resolve_para": "src/pages/marketing/Pricing.tsx"
   },
   {
    "rotulo": "Planos de Sucesso",
@@ -6465,6 +6505,24 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/admin/SloDashboard.tsx"
+  },
+  {
+   "rotulo": "Soluções",
+   "destino": "/landing#solucoes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/pages/marketing/MarketingLayout.tsx",
+   "resolve_para": null
+  },
+  {
+   "rotulo": "Status",
+   "destino": "/status",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/pages/marketing/MarketingLayout.tsx",
+   "resolve_para": "src/pages/Status.tsx"
   },
   {
    "rotulo": "Sugestões de Escala IA",

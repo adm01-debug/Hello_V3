@@ -6366,6 +6366,7 @@
     "Impacto Financeiro",
     "Importar Gravações",
     "Insights",
+    "Integrações",
     "LDAP Sync",
     "Logs de Auditoria",
     "Métricas de Espera",
@@ -6394,6 +6395,7 @@
     "Resumos IA",
     "Roles & Permissões",
     "Sessões Ativas",
+    "Status",
     "Sugestões de Escala IA",
     "Trackers",
     "Tradução Multilíngue",
@@ -7417,9 +7419,12 @@
   {
    "modulo": "pages/marketing",
    "arquivos": 4,
-   "testes": 0,
-   "linhas": 841,
-   "itens_menu": [],
+   "testes": 1,
+   "linhas": 872,
+   "itens_menu": [
+    "Comparativo",
+    "Planos"
+   ],
    "telas": [
     "/landing",
     "/pricing",

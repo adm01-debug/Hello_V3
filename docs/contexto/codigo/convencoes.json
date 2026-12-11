@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (478)",
+   "co-localizado (__tests__) (479)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ui): menu mobile da landing abre a navegacao em vez de ficar inerte (#759)",
    "feat(chat): widget público que consome a função chat-widget-session (#758)",
    "fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)",
    "fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)",
-   "docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)",
-   "fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)"
+   "docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)"
   ]
  },
  "pr_template": null,

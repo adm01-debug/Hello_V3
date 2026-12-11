@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "746736b6b7758b78f542fd14f2cab2ae7c198f36",
+  "commit": "0f01dde5b993f244407a54689a7bf66aa7c34dd3",
   "branch": "main",
-  "data_commit": "2026-12-10T20:31:39-03:00",
+  "data_commit": "2026-12-10T22:08:04-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0f01dde",
+    "data": "2026-12-10",
+    "assunto": "fix(ui): menu mobile da landing abre a navegacao em vez de ficar inerte (#759)"
+   },
    {
     "sha": "746736b",
     "data": "2026-12-10",
@@ -126,18 +131,13 @@
     "sha": "abb035f",
     "data": "2026-12-08",
     "assunto": "fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)"
-   },
-   {
-    "sha": "a171fe6",
-    "data": "2026-12-08",
-    "assunto": "fix(testes): sonda do vigia das filas conta notificacoes de todas as filas (#734)"
    }
   ],
-  "arquivos_mudados_7d": 683,
+  "arquivos_mudados_7d": 672,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 251
+    "mudancas": 250
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "deno.lock",
@@ -314,13 +314,13 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2124,
-  "arquivos_codigo": 1515,
-  "linhas_codigo": 203228,
+  "arquivos_total": 2125,
+  "arquivos_codigo": 1516,
+  "linhas_codigo": 203282,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
-  "itens_menu": 99,
+  "itens_menu": 105,
   "modulos": 89,
   "componentes": 470,
   "hooks": 211,
@@ -328,7 +328,7 @@
   "tabelas": 178,
   "migrations": 351,
   "cron_jobs": 23,
-  "testes": 578,
+  "testes": 579,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 139
@@ -427,8 +427,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 172,
-   "linhas": 26866
+   "arquivos": 173,
+   "linhas": 26920
   },
   "src/routes": {
    "arquivos": 5,
@@ -610,7 +610,10 @@
  "alertas": {
   "rotas_sem_arquivo": [],
   "componentes_ambiguos": [],
-  "menu_sem_destino": [],
+  "menu_sem_destino": [
+   "FAQ -> /landing#faq",
+   "Soluções -> /landing#solucoes"
+  ],
   "edges_orfas": [
    "check-alerts",
    "check-calling-hours",

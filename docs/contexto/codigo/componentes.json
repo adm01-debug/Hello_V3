@@ -4926,7 +4926,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -6616,7 +6616,7 @@
     "MarketingLayout"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 152,
    "dominio": "pages/marketing",
    "hooks_locais": [],
    "tabelas": [],
