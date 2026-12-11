@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): revoga os ultimos EXECUTE de anon em funcoes e fecha o default privilege (#757)",
+   "docs(telefonia/deploy): corrige achados ja resolvidos e confirma producao no ar (#761)",
    "feat(cadencias): mostra o historico de execucao de cada inscricao (#760)",
    "fix(ui): menu mobile da landing abre a navegacao em vez de ficar inerte (#759)",
-   "feat(chat): widget público que consome a função chat-widget-session (#758)",
-   "fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)",
-   "fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)"
+   "feat(chat): widget público que consome a função chat-widget-session (#758)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5c954ce8c73d03d7d0a9fc71141160284dc2a6f1",
+  "commit": "c762e09d5c13162e27ae7a817479d7a8025e57b7",
   "branch": "main",
-  "data_commit": "2026-12-10T22:08:53-03:00",
+  "data_commit": "2026-12-11T08:04:15-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c762e09",
+    "data": "2026-12-11",
+    "assunto": "fix(banco): revoga os ultimos EXECUTE de anon em funcoes e fecha o default privilege (#757)"
+   },
+   {
+    "sha": "074d7c0",
+    "data": "2026-12-11",
+    "assunto": "docs(telefonia/deploy): corrige achados ja resolvidos e confirma producao no ar (#761)"
+   },
    {
     "sha": "5c954ce",
     "data": "2026-12-10",
@@ -121,27 +131,17 @@
     "sha": "5150a90",
     "data": "2026-12-08",
     "assunto": "docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)"
-   },
-   {
-    "sha": "41a3e3b",
-    "data": "2026-12-08",
-    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)"
-   },
-   {
-    "sha": "97277da",
-    "data": "2026-12-08",
-    "assunto": "fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)"
    }
   ],
-  "arquivos_mudados_7d": 676,
+  "arquivos_mudados_7d": 644,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 250
+    "mudancas": 249
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 177
+    "mudancas": 176
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 31
+    "mudancas": 29
    },
    {
     "pasta": "src/components/executive",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 177
+    "mudancas": 176
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 19
+    "mudancas": 17
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -234,7 +234,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/qa/03-ACHADOS.md",
+    "arquivo": "supabase/migrations/manifest.json",
     "mudancas": 8
    },
    {
@@ -250,8 +250,8 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 7
+    "arquivo": "docs/qa/03-ACHADOS.md",
+    "mudancas": 6
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2125,
+  "arquivos_total": 2126,
   "arquivos_codigo": 1516,
   "linhas_codigo": 203443,
   "rotas": 110,
@@ -326,7 +326,7 @@
   "hooks": 211,
   "edge_functions": 101,
   "tabelas": 178,
-  "migrations": 351,
+  "migrations": 352,
   "cron_jobs": 23,
   "testes": 579,
   "workflows": 7,
