@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e4dc3869b09861d84f7e7508ba93574e4e9496ab` (2026-12-11T10:06:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dbb12fec929e03bc8482039c76996eba2c298ea7` (2026-12-11T12:03:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2127 |
 | arquivos_codigo | 1516 |
-| linhas_codigo | 203631 |
+| linhas_codigo | 203670 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -390,14 +390,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11853 nós · 30740 arestas · 1046 comunidades · grafo do commit `e4dc3869`
+- 11853 nós · 30740 arestas · 1046 comunidades · grafo do commit `dbb12fec`
 - comunidades maiores: lucide-react (327), vitest (287), supabase/client.ts (268), protectedRoutes.tsx (171), @tanstack/react-query (163), react (161), select.tsx (151), usePageTitle (138), react-router-dom (124), cn (116), buildCorsHeaders (115), Rotas protegidas sem `roles:` (etapa 090) (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (172)
-- docs/edge-functions/README.md (34)
+- docs/qa/05-PROGRESSO.md (170)
+- docs/edge-functions/README.md (35)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - src/integrations/supabase/types.ts (16)
 - docs/agentes/banco.md (14)
@@ -453,6 +453,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `dbb12fe` fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)
+- 2026-12-11 `c5ea401` fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)
 - 2026-12-11 `e4dc386` fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)
 - 2026-12-11 `7f8d24a` feat(dashboard): persiste o layout de widgets em user_preferences (#764)
 - 2026-12-11 `28fea1c` docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)
@@ -466,8 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `0a51f28` fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)
 - 2026-12-10 `5980793` fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)
 - 2026-12-10 `465af1c` docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)
-- 2026-12-10 `d4de624` fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)
-- 2026-12-09 `52d4e01` feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

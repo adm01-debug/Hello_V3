@@ -4185,11 +4185,11 @@
   {
    "arquivo": "supabase/functions/email-inbound/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 188,
+   "linhas": 205,
    "testa": [
     "supabase/functions/email-inbound/index.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/embed-kb-article/__tests__/index.test.ts",

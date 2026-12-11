@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e4dc3869b09861d84f7e7508ba93574e4e9496ab",
+  "commit": "dbb12fec929e03bc8482039c76996eba2c298ea7",
   "branch": "main",
-  "data_commit": "2026-12-11T10:06:33-03:00",
+  "data_commit": "2026-12-11T12:03:21-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "dbb12fe",
+    "data": "2026-12-11",
+    "assunto": "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)"
+   },
+   {
+    "sha": "c5ea401",
+    "data": "2026-12-11",
+    "assunto": "fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)"
+   },
    {
     "sha": "e4dc386",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "49856a6",
     "data": "2026-12-09",
     "assunto": "docs(mem): cria os 3 documentos que o indice do repositorio apontava sem existir (#744)"
-   },
-   {
-    "sha": "2280bb2",
-    "data": "2026-12-09",
-    "assunto": "test(edges): cobre as 3 edges criticas sem teste (#743)"
-   },
-   {
-    "sha": "326fd60",
-    "data": "2026-12-09",
-    "assunto": "chore(auditoria): varredura das 3.263 branches e migration da guarda hold_events (#740)"
    }
   ],
-  "arquivos_mudados_7d": 530,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 172
+    "mudancas": 170
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "src/components/admin",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 172
+    "mudancas": 170
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -270,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/email-inbound/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/enforce-sla/index.ts",
     "mudancas": 6
    },
@@ -282,19 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/whatsapp-inbound/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 5
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/agentes/edge-functions.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2127,
   "arquivos_codigo": 1516,
-  "linhas_codigo": 203631,
+  "linhas_codigo": 203670,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -380,7 +380,7 @@
   },
   "scripts/inventario": {
    "arquivos": 7,
-   "linhas": 1419
+   "linhas": 1425
   },
   "scripts/migracao-vault-trunks": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 256,
-   "linhas": 28560
+   "linhas": 28593
   },
   "tailwind.config.ts": {
    "arquivos": 1,

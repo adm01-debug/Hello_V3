@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)",
+   "fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)",
    "fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)",
    "feat(dashboard): persiste o layout de widgets em user_preferences (#764)",
-   "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)",
-   "fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)",
-   "docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)"
+   "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)"
   ]
  },
  "pr_template": null,

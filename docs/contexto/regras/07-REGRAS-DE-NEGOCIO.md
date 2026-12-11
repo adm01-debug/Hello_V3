@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e4dc3869b0` · branch `main` · 2026-12-11 13:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbb12fec92` · branch `main` · 2026-12-11 15:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2818,7 +2818,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4061 testes em 496 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4062 testes em 496 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2984,6 +2984,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/resilience.test.ts` | 9 | retry: sucesso na primeira tentativa não dorme · retry: exponencial sem jitter é determinístico · retry: respeita shouldRetry (não repete em 4xx) · retry: repete em 429 e 5xx … |
 | `supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts` | 9 | auto-scorecard: caminho feliz grava scorecard e respostas · auto-scorecard: IA sem prazo devolve 503 sem gravar nada · auto-scorecard: 429 do provedor devolve 503 sem gravar nada · auto-scorecard: 500 do provedor devolve 503 sem gravar nada … |
 | `supabase/functions/compute-deal-health/__tests__/index.test.ts` | 9 | compute-deal-health: recencyScore decresce 5 pts/dia, mín 0 · compute-deal-health: recencyScore = 100 quando hoje · compute-deal-health: sentimentScore neutro = 50 · compute-deal-health: sentimentScore 100% positivo = 100 … |
+| `supabase/functions/email-inbound/__tests__/index.test.ts` | 9 | email-inbound: sem message_id devolve 422 (sem chave nao ha idempotencia) · email-inbound: from/subject ausentes continuam devolvendo 400 · email-inbound: subject acima do teto devolve 422 com o campo apontado · email-inbound: ticket ja existente responde 200 idempotent_replay sem escrever … |
 | `supabase/functions/webauthn-authenticate/__tests__/verify.test.ts` | 9 | verify: assercao legitima e aceita e devolve signCount · verify: assinatura de OUTRA chave e rejeitada · verify: desafio diferente e rejeitado (replay) · verify: origem estranha e rejeitada (phishing) … |
 | `scripts/ci/__tests__/verificar-schema.test.mjs` | 8 | objeto existe -> presente · constraint so vale se a definicao contem os valores exigidos · migration com objeto ausente vira veredito ausente e lista o objeto · migration sem objeto conferivel nao conta como falha … |
 | `src/components/calls/__tests__/CrmSuggestionsCard.test.tsx` | 8 | CrmSuggestionsCard · explica o vazio em vez de sumir da tela · mostra carregando enquanto a consulta roda · mostra o erro da consulta … |
@@ -3017,7 +3018,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 8 | cors: origem de producao (Vercel) e ecoada · cors: origem desconhecida nao recebe Access-Control-Allow-Origin · cors: subdominio arbitrario de lovable.app nao e aceito por padrao · cors: preview da Lovable em uso continua liberado pela lista … |
 | `supabase/functions/check-hold-alerts/__tests__/index.test.ts` | 8 | check-hold-alerts: abaixo do limiar de aviso nao gera alerta · check-hold-alerts: limiar de aviso gera warning · check-hold-alerts: limiar critico gera critical · check-hold-alerts: warning existente e promovido a critical … |
 | `supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts` | 8 | cron: aceita o bearer exato do Vault · cron: rejeita quando o secret nao esta configurado · cron: rejeita token errado de mesmo tamanho · cron: rejeita token com tamanho diferente … |
-| `supabase/functions/email-inbound/__tests__/index.test.ts` | 8 | email-inbound: sem message_id devolve 422 (sem chave nao ha idempotencia) · email-inbound: from/subject ausentes continuam devolvendo 400 · email-inbound: subject acima do teto devolve 422 com o campo apontado · email-inbound: ticket ja existente responde 200 idempotent_replay sem escrever … |
 | `supabase/functions/voip-recommendations/__tests__/index.test.ts` | 8 | buildRecommendations - sistema saudável retorna lista vazia · buildRecommendations - capacidade saturada gera crítico de prioridade máxima · buildRecommendations - múltiplos sinais ordenados por prioridade descendente · buildRecommendations - jitter alto gera ação de função (testar conexão) … |
 | `src/components/accounts/__tests__/AccountJourneyControl.test.tsx` | 7 | AccountJourneyControl · mostra o nome da etapa, nao a chave crua · mantem a chave visivel quando a etapa nao esta cadastrada · confirma a troca com motivo e recarrega a lista … |
 | `src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx` | 7 | HealthScoreBadge — 100+ cenários · exibe ícone good (ShieldCheck) quando score >= 80 · exibe ícone warn (AlertTriangle) quando 50-79 · exibe ícone bad (Heart) quando < 50 … |
@@ -3522,6 +3522,7 @@ _nenhum item encontrado_
 | 3. Clean resolved rate limit alerts (older than 30 days) | `supabase/functions/database-cleanup/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-churn-risk/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-key-moments/index.ts` |
+| Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE=true, | `supabase/functions/email-inbound/index.ts` |
 | 2. Se for trigger, atualizar o banco. Se for busca, apenas retornar. | `supabase/functions/embed-kb-article/index.ts` |
 | fechada nao desfaz o prazo que ja passou. | `supabase/functions/enforce-sla/index.ts` |
 | Sem configuração ativa, `business_hours_only` cai no prazo por tempo | `supabase/functions/enforce-sla/index.ts` |
@@ -3574,6 +3575,7 @@ _nenhum item encontrado_
 | rpIdHash (32 bytes) deve bater com o RP configurado (o host). | `supabase/functions/webauthn-authenticate/verify.ts` |
 | Segue para validacao de schema/banco: nao e 401 de assinatura. | `supabase/functions/whatsapp-inbound/hmac_test.ts` |
 | * Normaliza telefone para comparação (apenas dígitos). */ | `supabase/functions/whatsapp-inbound/idempotency.ts` |
+| Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true, | `supabase/functions/whatsapp-inbound/index.ts` |
 | Erro de dedup não pode derrubar a entrega: registra e segue. | `supabase/functions/whatsapp-inbound/index.ts` |
 | carregado é só o fallback quando nenhuma regra casa. | `supabase/functions/whatsapp-inbound/index.ts` |
 | Required but empty | `supabase/functions/whatsapp-inbound/schema_test.ts` |

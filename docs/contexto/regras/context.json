@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e4dc3869b09861d84f7e7508ba93574e4e9496ab",
+  "sha": "dbb12fec929e03bc8482039c76996eba2c298ea7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-11 13:34 UTC",
+  "generated_at": "2026-12-11 15:12 UTC",
   "files_total": 2177,
   "code_files": 1946,
-  "code_lines": 239426
+  "code_lines": 239465
  },
  "version": "1.3.2",
- "facts_hash": "b389bd9ea5b9dfec",
+ "facts_hash": "dabedc6686c18de7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36625,7 +36625,7 @@
   {
    "module": "scripts",
    "files": 45,
-   "lines": 11399,
+   "lines": 11405,
    "tables": [
     "a",
     "contacts",
@@ -37792,7 +37792,7 @@
   {
    "module": "supabase/functions",
    "files": 256,
-   "lines": 28560,
+   "lines": 28593,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -47740,6 +47740,10 @@
     "text": "entao a anon key publica nao pode ser suficiente para invoca-las."
    },
    {
+    "file": "supabase/functions/email-inbound/index.ts",
+    "text": "Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE=true,"
+   },
+   {
     "file": "supabase/functions/embed-kb-article/index.ts",
     "text": "2. Se for trigger, atualizar o banco. Se for busca, apenas retornar."
    },
@@ -47946,6 +47950,10 @@
    {
     "file": "supabase/functions/whatsapp-inbound/idempotency.ts",
     "text": "* Normaliza telefone para comparação (apenas dígitos). */"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/index.ts",
+    "text": "Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true,"
    },
    {
     "file": "supabase/functions/whatsapp-inbound/index.ts",
@@ -78036,6 +78044,10 @@
    },
    {
     "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
+    "name": "email-inbound: enforce ligado sem segredo configurado devolve 401 (nao vira no-op)"
+   },
+   {
+    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
     "name": "email-inbound: sem o segredo configurado a entrega segue aceita (modo observacao)"
    },
    {
@@ -99313,7 +99325,7 @@
   },
   "scripts/inventario/gerar-banco.mjs": {
    "path": "scripts/inventario/gerar-banco.mjs",
-   "lines": 352,
+   "lines": 358,
    "exports": [
     "const PROJETO_OFICIAL",
     "const LIMIARES",
@@ -130516,7 +130528,7 @@
   },
   "supabase/functions/email-inbound/index.ts": {
    "path": "supabase/functions/email-inbound/index.ts",
-   "lines": 284,
+   "lines": 286,
    "exports": [
     "function handler"
    ],
@@ -130631,6 +130643,9 @@
      "kind": "filtra"
     }
    ],
+   "rule_comments": [
+    "Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE=true,"
+   ],
    "pagination": [
     "1",
     "10"
@@ -130660,7 +130675,7 @@
   },
   "supabase/functions/email-inbound/__tests__/index.test.ts": {
    "path": "supabase/functions/email-inbound/__tests__/index.test.ts",
-   "lines": 188,
+   "lines": 205,
    "is_test": true,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -130674,6 +130689,7 @@
     "email-inbound: primeira entrega cria conversa, ticket e mensagem",
     "email-inbound: preflight OPTIONS responde com CORS da origem permitida",
     "email-inbound: assinatura errada devolve 401 invalid_signature quando exigida",
+    "email-inbound: enforce ligado sem segredo configurado devolve 401 (nao vira no-op)",
     "email-inbound: sem o segredo configurado a entrega segue aceita (modo observacao)"
    ],
    "uses_service_role": true
@@ -134961,7 +134977,7 @@
   },
   "supabase/functions/whatsapp-inbound/hmac_test.ts": {
    "path": "supabase/functions/whatsapp-inbound/hmac_test.ts",
-   "lines": 75,
+   "lines": 87,
    "rule_comments": [
     "Segue para validacao de schema/banco: nao e 401 de assinatura."
    ]
@@ -134987,7 +135003,7 @@
   },
   "supabase/functions/whatsapp-inbound/index.ts": {
    "path": "supabase/functions/whatsapp-inbound/index.ts",
-   "lines": 258,
+   "lines": 260,
    "exports": [
     "function handler"
    ],
@@ -135099,6 +135115,7 @@
     }
    ],
    "rule_comments": [
+    "Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true,",
     "Erro de dedup não pode derrubar a entrega: registra e segue.",
     "carregado é só o fallback quando nenhuma regra casa."
    ],
@@ -137564,10 +137581,32 @@
   }
  },
  "git": {
-  "sha": "e4dc3869b09861d84f7e7508ba93574e4e9496ab",
+  "sha": "dbb12fec929e03bc8482039c76996eba2c298ea7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "dbb12fe",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "supabase/functions/email-inbound/__tests__/index.test.ts",
+     "supabase/functions/email-inbound/index.ts",
+     "supabase/functions/whatsapp-inbound/hmac_test.ts",
+     "supabase/functions/whatsapp-inbound/index.ts"
+    ]
+   },
+   {
+    "sha": "c5ea401",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)",
+    "files": [
+     "scripts/inventario/gerar-banco.mjs"
+    ]
+   },
    {
     "sha": "e4dc386",
     "date": "2026-12-11",
@@ -137893,39 +137932,20 @@
     "files": [
      "src/pages/roles/RoleAuditTrail.tsx"
     ]
-   },
-   {
-    "sha": "d3c147f",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)",
-    "files": [
-     "supabase/migrations/20261209180000_agent_status_history_privilegios.sql",
-     "supabase/migrations/manifest.json"
-    ]
-   },
-   {
-    "sha": "5150a90",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/migrations/manifest.json",
-    6
-   ],
    [
     "docs/qa/05-PROGRESSO.md",
     6
    ],
    [
     "docs/edge-functions/README.md",
-    4
+    5
+   ],
+   [
+    "supabase/migrations/manifest.json",
+    5
    ],
    [
     "docs/agentes/telefonia-voip.md",
@@ -137956,6 +137976,26 @@
     2
    ],
    [
+    "supabase/functions/email-inbound/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/email-inbound/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/hmac_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/index.ts",
+    1
+   ],
+   [
+    "scripts/inventario/gerar-banco.mjs",
+    1
+   ],
+   [
     ".github/workflows/inventario-estado-semanal.yml",
     1
    ],
@@ -137973,26 +138013,6 @@
    ],
    [
     "supabase/migrations/20261211120000_dashboard_layout_user_preferences.sql",
-    1
-   ],
-   [
-    "docs/agentes/trilha-de-producao.md",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useCallTransfer.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCallTransfer.ts",
-    1
-   ],
-   [
-    "src/hooks/useMultiChannelCall.ts",
     1
    ]
   ]

@@ -1191,7 +1191,7 @@
    "nome": "email-inbound",
    "entrada": "supabase/functions/email-inbound/index.ts",
    "arquivos": 3,
-   "linhas": 340,
+   "linhas": 342,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3727,7 +3727,7 @@
    "nome": "whatsapp-inbound",
    "entrada": "supabase/functions/whatsapp-inbound/index.ts",
    "arquivos": 6,
-   "linhas": 599,
+   "linhas": 613,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
