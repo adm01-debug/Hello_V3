@@ -61,6 +61,9 @@ jobs:
       - name: Guard • .env.example reflete o código
         run: node scripts/ci/check-env-example.mjs
 
+      - name: Guard • formatação numérica/hora declara o idioma
+        run: node scripts/ci/check-locale-format.mjs
+
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
 
