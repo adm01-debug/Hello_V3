@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2a710e9c1a1cd6b3ecee93ea2ed4efab5f3b830f` (2026-12-11T08:31:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `100b3759983fee29484a38a6240b8a0a68210a09` (2026-12-11T08:57:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2126 |
 | arquivos_codigo | 1516 |
-| linhas_codigo | 203443 |
+| linhas_codigo | 203531 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -390,13 +390,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11850 nós · 30729 arestas · 1029 comunidades · grafo do commit `2a710e9c`
+- 11850 nós · 30729 arestas · 1029 comunidades · grafo do commit `100b3759`
 - comunidades maiores: lucide-react (335), vitest (267), supabase/client.ts (216), react (192), buildCorsHeaders (156), usePageTitle (147), @tanstack/react-query (147), select.tsx (140), cn (135), utils.ts (123), protectedRoutes.tsx (116), 5. Em uso por rota (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (176)
+- docs/qa/05-PROGRESSO.md (175)
 - docs/edge-functions/README.md (34)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - src/integrations/supabase/types.ts (16)
@@ -410,7 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/config.toml (7)
 - supabase/functions/analyze-live-utterance/index.ts (7)
 - src/components/calls/UnifiedSoftphone.tsx (6)
-- src/hooks/useSipCall.ts (6)
+- src/hooks/useMultiChannelCall.ts (6)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `100b375` fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)
 - 2026-12-11 `2a710e9` docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)
 - 2026-12-11 `c762e09` fix(banco): revoga os ultimos EXECUTE de anon em funcoes e fecha o default privilege (#757)
 - 2026-12-11 `074d7c0` docs(telefonia/deploy): corrige achados ja resolvidos e confirma producao no ar (#761)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `c6ba7ce` fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)
 - 2026-12-09 `96dd876` fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)
 - 2026-12-09 `d75e27c` fix(teams): edge e pagina deixam de gravar registro fantasma de gravacao (#749)
-- 2026-12-09 `6d84115` chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

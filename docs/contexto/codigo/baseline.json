@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2a710e9c1a1cd6b3ecee93ea2ed4efab5f3b830f",
+  "commit": "100b3759983fee29484a38a6240b8a0a68210a09",
   "branch": "main",
-  "data_commit": "2026-12-11T08:31:58-03:00",
+  "data_commit": "2026-12-11T08:57:32-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "100b375",
+    "data": "2026-12-11",
+    "assunto": "fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)"
+   },
    {
     "sha": "2a710e9",
     "data": "2026-12-11",
@@ -126,22 +131,17 @@
     "sha": "28fa988",
     "data": "2026-12-08",
     "assunto": "fix(auditoria): desempate por id na paginacao da trilha de roles (#737)"
-   },
-   {
-    "sha": "d3c147f",
-    "data": "2026-12-08",
-    "assunto": "fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)"
    }
   ],
-  "arquivos_mudados_7d": 644,
+  "arquivos_mudados_7d": 647,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 249
+    "mudancas": 251
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 176
+    "mudancas": 175
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 176
+    "mudancas": 175
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -254,6 +254,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "docs/qa/06-PAGINAS-PUBLICAS.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2126,
   "arquivos_codigo": 1516,
-  "linhas_codigo": 203443,
+  "linhas_codigo": 203531,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 401,
-   "linhas": 52871
+   "linhas": 52959
   },
   "src/integrations": {
    "arquivos": 4,
@@ -497,16 +497,16 @@
    "linhas": 503
   },
   {
+   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "linhas": 494
+  },
+  {
    "arquivo": "src/pages/Settings.tsx",
    "linhas": 494
   },
   {
    "arquivo": "src/hooks/useSipCall.ts",
    "linhas": 480
-  },
-  {
-   "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "linhas": 474
   },
   {
    "arquivo": "src/hooks/useDNCCompliance.ts",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)",
    "docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)",
    "fix(banco): revoga os ultimos EXECUTE de anon em funcoes e fecha o default privilege (#757)",
    "docs(telefonia/deploy): corrige achados ja resolvidos e confirma producao no ar (#761)",
-   "feat(cadencias): mostra o historico de execucao de cada inscricao (#760)",
-   "fix(ui): menu mobile da landing abre a navegacao em vez de ficar inerte (#759)"
+   "feat(cadencias): mostra o historico de execucao de cada inscricao (#760)"
   ]
  },
  "pr_template": null,

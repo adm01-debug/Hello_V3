@@ -1644,7 +1644,7 @@
    "hooks_exportados": [
     "useCallTransfer"
    ],
-   "linhas": 84,
+   "linhas": 96,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3211,7 +3211,7 @@
    "hooks_exportados": [
     "useMultiChannelCall"
    ],
-   "linhas": 474,
+   "linhas": 494,
    "dominio": "hooks",
    "tabelas": [
     "agents",

@@ -1072,12 +1072,12 @@
   {
    "arquivo": "src/hooks/__tests__/useCallTransfer.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 167,
    "testa": [
     "src/hooks/useCallTransfer.ts",
     "src/hooks/useMultiChannelCall.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useChatbot.coverage.test.tsx",
@@ -1661,11 +1661,11 @@
   {
    "arquivo": "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
    "tipo": "unit",
-   "linhas": 146,
+   "linhas": 178,
    "testa": [
     "src/hooks/useMultiChannelCall.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx",
