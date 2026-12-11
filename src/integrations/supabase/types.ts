@@ -7143,6 +7143,7 @@ export type Database = {
           audio_noise_suppression: boolean
           beta_program: boolean
           created_at: string | null
+          dashboard_layout: Json | null
           id: string
           notify_incoming_calls: boolean
           notify_missed_calls: boolean
@@ -7157,6 +7158,7 @@ export type Database = {
           audio_noise_suppression?: boolean
           beta_program?: boolean
           created_at?: string | null
+          dashboard_layout?: Json | null
           id?: string
           notify_incoming_calls?: boolean
           notify_missed_calls?: boolean
@@ -7171,6 +7173,7 @@ export type Database = {
           audio_noise_suppression?: boolean
           beta_program?: boolean
           created_at?: string | null
+          dashboard_layout?: Json | null
           id?: string
           notify_incoming_calls?: boolean
           notify_missed_calls?: boolean
