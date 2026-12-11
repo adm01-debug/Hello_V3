@@ -23,89 +23,83 @@ que a camada é stub antes de propor fix em cima.
 `/hold-settings`, `/ranking`, `/observability`, `/analytics`, e as admin `/admin/extensions` e
 `/admin/voip-trunks`.
 
-Guarda de rota em `src/routes/protectedRoutes.tsx` (94 rotas) e `publicRoutes.tsx` (11). **O menu não tem o
-mesmo filtro:** `AppSidebar.tsx` expõe 76 links sem filtro por papel contra 47 rotas que declaram `roles:` —
-um agente comum vê itens que levam a `/unauthorized`. Ao adicionar rota com `roles:`, adicione o filtro
-correspondente no menu, senão você aumenta essa divergência.
+Guarda de rota em `src/routes/protectedRoutes.tsx` (94 rotas) e `publicRoutes.tsx` (11). O menu usa o
+mesmo filtro: `AppSidebar.tsx` importa `routeRoles` de `protectedRoutes.tsx` e aplica `filterItemsByRole`
+(`:283-288`) a cada grupo de navegação antes de renderizar — item com `roles:` só aparece para quem tem o
+papel. **(Corrigido por outro agente em algum ponto após a redação original desta nota; verificado em
+2026-12-11 — não reabra isso sem reconferir o código.)**
 
-## 🔴 Dois fios de dados quebrados — leia antes de "consertar métrica"
+## ✅ Fios de dados que estavam quebrados — já religados, não reabrir sem reconferir
 
-### 1. A barra de chamada ativa nunca renderiza
+As duas seções abaixo descreviam bugs reais quando esta nota foi escrita. Ambos **já foram corrigidos** por
+outro agente antes de 2026-12-11 (confirmado lendo o código atual, não apenas o changelog). Mantidas aqui só
+para quem for procurar o histórico — não trate como pendência.
 
-`src/components/calls/ActiveCallBar.tsx:63` inicializa `call` como `null` e a **única** chamada a `setCall`
-em todo o arquivo é `:213 setCall(null)`. Logo `call` é sempre nulo e o componente cai no `return null`.
-Ele está montado em **todas** as páginas (`src/components/layout/AppLayout.tsx:85`).
+### 1. Barra de chamada ativa — já consome estado compartilhado
 
-Com ele morrem, sem erro visível: transcrição ao vivo (`useLiveTranscription` → edge `voice-transcribe`),
-`NextBestActionPanel`, `CrmSuggestionsCard` e as edges `generate-summary` / `extract-crm-fields` — todas
-implementadas de verdade e inalcançáveis por esse fio. **É um fio solto, não uma reescrita:** quem for ligar
-precisa definir quem chama `setCall` (evento do `useSipCall`/`useMultiChannelCall`) e testar o ciclo inteiro.
+`ActiveCallBar.tsx` não tem mais `useState` local para `call`: a chamada vem de
+`useCallContext().activeCalls` (`rawCall = activeCalls.find(c => c.id === activeCallId) ?? null`), com o
+comentário `// call é derivado do contexto compartilhado — sem estado local`. `startSession` é acionado por
+`useMultiChannelCall.updateCallStatus` (etapa E058, ver comentário no arquivo). Transcrição ao vivo,
+`NextBestActionPanel` e `CrmSuggestionsCard` estão alcançáveis.
 
-### 2. Métrica de espera (hold) grava sempre nula
+### 2. Métrica de espera (hold) — já grava `call_session_id`/`agent_name` reais
 
-`src/hooks/useMultiChannelCall.ts:143` é o **único** gravador de `hold_events` no repositório e insere
-`call_session_id` e `agent_name` **nulos**. A função que preencheria os dois — `setCallDbSession` (`:169`) —
-**nunca é chamada em código de produção**: só a definição (`:169`), o export (`:241`) e um teste
-(`useMultiChannelCall.coverage.test.tsx:110`).
+`useMultiChannelCall.ts:358` insere `hold_events` com `call_session_id: callSessionId` e
+`agent_name: agentName || null` (não mais hardcoded nulo), e `setCallDbSession` (`:397`) está em uso real.
+Em produção (2026-12-11), `select count(*) from hold_events` = **0 linhas no total** (nenhuma nula, nenhuma
+em aberto) — consistente com 0 chamadas desde 22/11 (tronco placeholder), não com a cadeia quebrada descrita
+antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
 
-Cadeia de consequências, nesta ordem:
-`call_session_id` nulo → o encerramento (`:145`) compara `call_session_id` com `''` e nunca casa →
-`ended_at` nunca é preenchido → `useHoldMetrics.ts:60` zera a métrica por agente e
-`supabase/functions/check-hold-alerts/index.ts:52` (`.is('ended_at', null)`) gera alerta que **nunca cessa**.
+## Botões de dados de teste — estado atual (um já corrigido, um ainda exposto)
 
-Ligar `setCallDbSession` conserta a cadeia, mas **exige decisão do dono** sobre os registros históricos já
-gravados nulos (contar, ignorar ou expurgar). Não decida isso sozinho.
-
-## 🔴 Dois botões que gravam dados fictícios em produção
-
-| Botão | Onde | O que faz |
+| Botão | Onde | Estado em 2026-12-11 |
 |---|---|---|
-| **"Criar Dados"** | `src/pages/AgentRanking.tsx:47`, rota `/ranking`, **sem `roles:`** | `src/hooks/useAgentRanking.ts:262-307` gera com `Math.random()` chamadas, durações, sentimentos e notas, e faz `INSERT` real em `call_sessions` (:274), `call_summaries` (:286) e `call_analyses` (:292), com nomes fixos ("Lucas Ferreira", "Ana Carolina Silva"…) |
-| **"Criar Testes"** | `CallAlertsList.tsx:63` → `useAlerts.ts:239` | insere `call_sessions` e `call_alerts` fictícios, também sem guarda de papel |
+| **"Criar Dados"** | `src/pages/AgentRanking.tsx:47`, rota `/ranking` | **Já corrigido**: envolvido em `{import.meta.env.DEV && (...)}` — não renderiza em produção. Só existe em build de desenvolvimento. |
+| **"Criar Testes"** | `components/alerts/CallAlertsList.tsx:63` → `useAlerts.ts:234-262`, rota `/alerts` | **Ainda visível em produção**, mas a rota já exige `roles: ["supervisor", "admin"]` (`protectedRoutes.tsx:122`) — não é mais acessível a agente comum. `createTestAlerts` já trata erro com `toast.error` em vez de fingir sucesso (`useAlerts.ts:251,261`). Só falta, se o dono quiser, um gate `import.meta.env.DEV` igual ao do ranking — não fiz essa mudança sozinho porque altera comportamento visível ao supervisor/admin em produção sem pedido explícito. |
 
-**Atenuante medido:** a RLS contém o dano para agente comum — a policy de INSERT de `call_sessions` é
-`WITH CHECK (is_admin_or_supervisor() OR is_active_agent(agent_name))`
-(`20260404153900_c14f803b….sql:16-18`), e `is_active_agent` exige o nome vinculado ao `auth.uid()`. Como os
-nomes são fixos, o INSERT do agente comum é **rejeitado**.
-**O que sobra, e é real:** `useAgentRanking.ts:282` engole o erro com `continue` e `:301` exibe
-`toast.success('Dados de teste criados com sucesso!')` de qualquer jeito — confirmação de sucesso sobre
-operação que a RLS recusou. E admin/supervisor **gravam de fato**, sem coluna que separe fabricado de real
-depois.
+## Painéis que eram número inventado — maioria já religada ou removida
 
-Remover ou restringir esses botões toca produção → **chame o dono**. Mas nunca adicione um terceiro.
+Verificação em 2026-12-11, arquivo por arquivo (não confie na lista antiga sem reconferir):
 
-## Painéis com número inventado — não alimente
+| Componente citado antes | Estado atual |
+|---|---|
+| `dashboard/PerformanceNarrative.tsx` | **Não existe mais no repo** (removido). |
+| `executive/SecurityAuditCard.tsx` | **Não existe mais no repo** (removido). |
+| `dashboard/SystemIntegrityDashboard.tsx` | **Já real**: busca health check de verdade (`HealthCheckResponse` com `trunks`/`webhooks`/`database`, `uptime_pct`/`latency_ms`) e lê `rls_enabled` por tabela via Supabase — não é mais array literal. |
+| `supervisor/QueueTrendChart.tsx` | **Já real**: usa `useQueueMetrics().realtimeData`, sem `Math.random()`; mostra "Aguardando dados de chamadas em tempo real…" quando vazio em vez de inventar número. |
+| `pages/SecurityReport.tsx` + `security-report-data.ts` | O arquivo `security-report-data.ts` **não existe mais**; não confirmei byte a byte o `.txt` exportado por `SecurityReport.tsx` nesta rodada — se for mexer nessa página, releia antes de assumir que ainda tem número fixo. |
+| `pages/Status.tsx` | **Já real**: "Todos os sistemas operacionais" só aparece quando `overallOk` (todos os serviços com uptime medido ≥99%); há estados separados para `loading`, `error`, degradado e "sem medição no período". |
 
-| Componente | Rota | O que exibe sem fonte de dados |
+## KPI de recomendação VoIP — já corrigido (etapa 030)
+
+`components/network/VoipRecommendationsPanel.tsx` (moveu de `components/voip/`): o comentário no código
+(`:108-110`) confirma a correção — ação `acknowledge` agora grava `acknowledged_at` de verdade em
+`voip_quality_alerts` em vez de só registrar `outcome:'applied'` no histórico sem o alerta fechar.
+`handleApply` só chama `recordAction(rec, 'applied')` **depois** de `executeAction` ter sucesso; erro cai em
+`recordAction(rec, 'dismissed', ...)`. Não verifiquei nesta rodada se `voip-anomaly-remediation` (edge,
+ações `force_codec_opus_low` etc.) ainda marca `outcome:'auto_applied'` sem executar — confira o `index.ts`
+antes de usar esse KPI específico como evidência.
+
+## Hooks que pareciam dormentes — todos têm consumidor hoje
+
+A lista antiga de "zero consumidores" estava desatualizada. Verificação em 2026-12-11:
+
+| Hook | Consumidor | Rota |
 |---|---|---|
-| `dashboard/PerformanceNarrative.tsx:24-45` | `/dashboard` | "crescimento de 12%", "meta 94%", "Health Score 9.8" sob rótulo "Análise IA de Performance" — **zero imports de dados** |
-| `dashboard/SystemIntegrityDashboard.tsx:6-11` | `/observability` | "SIP Gateway Online 45ms", "RLS Policies Seguro 10/10" — array literal |
-| `executive/SecurityAuditCard.tsx` | `RealtimeQualityDashboard.tsx:124` | "Auditoria de Segurança (10/10)", "última validação" = hora do render |
-| `supervisor/QueueTrendChart.tsx:23-24` | `/dashboard` (colapsável que inicia fechado) | `waiting`/`active` por `Math.random()`; importa `supabase` em `:3` e nunca usa |
-| `pages/SecurityReport.tsx:97-101` | `/security-report` | exporta `.txt` com "teste de carga < 50ms" e "Meta 10/10" fixos |
-| `pages/Status.tsx:52` | `/status` — **rota pública** | "Todos os sistemas operacionais" mesmo com zero amostras |
+| `useAdherence` | `scheduling/AdherencePanel.tsx` | `/scheduling` |
+| `useChatbot` | `pages/Inbox.tsx:74` | `/inbox` |
+| `useChurnRisk` | `accounts/ChurnSignalsPanel.tsx` | `/accounts` |
+| `useCallPlaylists` | `call-library/CallPlaylistsPanel.tsx` | `/call-library` |
+| `useCoachingAssignments` | `coaching/CoachingAssignmentsPanel.tsx` | `/coaching` |
+| `useComplianceRules` | `compliance/ComplianceRulesPanel.tsx` | `/compliance` |
+| `useScorecards` | `pages/Scorecards.tsx` | `/scorecards` |
+| `useSurveys` | `call-library/SurveysPanel.tsx` | `/call-library` |
+| `useNotifications` | `notifications/UnifiedNotificationDropdown.tsx` | `AppLayout` (todas as páginas) |
+| conferência de chamada | não existe hook separado `useMultiChannelCallConference`; a lógica está dentro de `useMultiChannelCall.ts` e a gravação de conferência em `useConferenceRecording.ts`, consumido por `UnifiedSoftphone.tsx:67` | softphone |
 
-`src/lib/security-report-data.ts:20` declara "22 tabelas com RLS habilitado"; a contagem real nas migrations
-é **160**. Um monitor que nunca fica vermelho é pior que a ausência de monitor: ao tocar qualquer um destes,
-ligue a dado real ou troque por estado vazio honesto — não ajuste o número fixo.
-
-## KPI que mede não-ação
-
-`VoipRecommendationsPanel.tsx:104-125` — "Aplicar recomendação" só executa `navigate()` (5 das 6
-recomendações são do tipo `link`, `supabase/functions/voip-recommendations/index.ts:108-187`), mas emite
-`toast.success('Aplicado')` e grava `outcome:'applied'`. Esses registros alimentam o KPI **"Efetividade %"**
-em `RecommendationInsightsCard.tsx:124-131`. Mesmo padrão em `voip-anomaly-remediation`: as ações da
-whitelist (`force_codec_opus_low`, `pause_outbound_campaigns`, `throttle_concurrent_calls`) **nunca são
-executadas** e viram linha com `outcome:'auto_applied'` (`index.ts:216`). Não use esse KPI como evidência de
-nada.
-
-## Funcionalidades provisionadas e dormentes
-
-Backend pronto (tabela + edge), **zero consumidores** em `src/`: `useAdherence`, `useChatbot`,
-`useChurnRisk`, `useCallPlaylists`, `useCoachingAssignments`, `useComplianceRules`, `useScorecards` (deixa 4
-tabelas sem leitor), `useSurveys` (edge `send-survey` sem gatilho), `useNotifications`,
-`useMultiChannelCallConference`. Antes de "implementar" algo dessa lista, confira se já existe — a maior
-parte do trabalho está feita e falta só o consumidor.
+Não há mais hook órfão conhecido nesta lista. Se encontrar um novo candidato, confirme com `grep -rn
+"\bNOME_DO_HOOK\b" src` antes de declarar órfão — import dinâmico/lazy não aparece em busca ingênua.
 
 ## TURN — degradação silenciosa
 
