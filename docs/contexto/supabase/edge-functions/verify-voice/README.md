@@ -4,9 +4,9 @@
 |---|---|
 | nome | verify-voice |
 | status | ACTIVE |
-| versão | 19 |
+| versão | 20 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/verify-voice/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_64379061-852e-4afb-876f-5a783af7293c_20/source/supabase/functions/verify-voice/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/verify-voice |
 | fonte no repo | `supabase/functions/verify-voice/` |

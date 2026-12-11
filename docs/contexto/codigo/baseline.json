@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c762e09d5c13162e27ae7a817479d7a8025e57b7",
+  "commit": "2a710e9c1a1cd6b3ecee93ea2ed4efab5f3b830f",
   "branch": "main",
-  "data_commit": "2026-12-11T08:04:15-03:00",
+  "data_commit": "2026-12-11T08:31:58-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2a710e9",
+    "data": "2026-12-11",
+    "assunto": "docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)"
+   },
    {
     "sha": "c762e09",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "d3c147f",
     "data": "2026-12-08",
     "assunto": "fix(banco): fecha privilegios de anon em agent_status_history e limpa o ledger 2099 (#736)"
-   },
-   {
-    "sha": "5150a90",
-    "data": "2026-12-08",
-    "assunto": "docs(auditoria): marca a aderencia de escala como entregue (A-296) (#735)"
    }
   ],
   "arquivos_mudados_7d": 644,
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -248,10 +248,6 @@
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/qa/03-ACHADOS.md",
-    "mudancas": 6
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -291,6 +287,10 @@
    },
    {
     "arquivo": "docs/agentes/edge-functions.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 5
    },
    {

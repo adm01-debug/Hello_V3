@@ -4,9 +4,9 @@
 |---|---|
 | nome | realtime-analysis |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 22 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/realtime-analysis/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_b506d2fd-b2b8-4a42-b907-d3103a55a15c_22/source/supabase/functions/realtime-analysis/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/realtime-analysis |
 | fonte no repo | `supabase/functions/realtime-analysis/` |

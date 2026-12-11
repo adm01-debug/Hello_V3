@@ -4,9 +4,9 @@
 |---|---|
 | nome | extract-crm-fields |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 22 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/extract-crm-fields/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_0fbf1631-c511-4936-a0b1-87d61ecfc4b4_22/source/supabase/functions/extract-crm-fields/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/extract-crm-fields |
 | fonte no repo | `supabase/functions/extract-crm-fields/` |

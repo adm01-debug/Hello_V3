@@ -4,9 +4,9 @@
 |---|---|
 | nome | search-calls |
 | status | ACTIVE |
-| versão | 20 |
+| versão | 21 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/search-calls/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_049fb735-6bc7-4ceb-9e53-00abc8e70b49_21/source/supabase/functions/search-calls/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/search-calls |
 | fonte no repo | `supabase/functions/search-calls/` |

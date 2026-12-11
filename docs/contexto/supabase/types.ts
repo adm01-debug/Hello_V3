@@ -1145,6 +1145,64 @@ export type Database = {
           },
         ]
       }
+      cadence_step_runs: {
+        Row: {
+          cadence_id: string
+          created_at: string
+          detail: string | null
+          enrollment_id: string
+          id: string
+          status: string
+          step_id: string | null
+          step_order: number
+          step_type: string
+        }
+        Insert: {
+          cadence_id: string
+          created_at?: string
+          detail?: string | null
+          enrollment_id: string
+          id?: string
+          status: string
+          step_id?: string | null
+          step_order: number
+          step_type: string
+        }
+        Update: {
+          cadence_id?: string
+          created_at?: string
+          detail?: string | null
+          enrollment_id?: string
+          id?: string
+          status?: string
+          step_id?: string | null
+          step_order?: number
+          step_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cadence_step_runs_cadence_id_fkey"
+            columns: ["cadence_id"]
+            isOneToOne: false
+            referencedRelation: "cadences"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cadence_step_runs_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "cadence_enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cadence_step_runs_step_id_fkey"
+            columns: ["step_id"]
+            isOneToOne: false
+            referencedRelation: "cadence_steps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cadence_steps: {
         Row: {
           body: string | null

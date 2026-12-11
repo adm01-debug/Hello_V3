@@ -4,9 +4,9 @@
 |---|---|
 | nome | record-consent |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 22 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/record-consent/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_0506206c-8444-457b-b83a-04f7780f8bbc_22/source/supabase/functions/record-consent/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/record-consent |
 | fonte no repo | `supabase/functions/record-consent/` |

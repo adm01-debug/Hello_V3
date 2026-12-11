@@ -4,9 +4,9 @@
 |---|---|
 | nome | detect-churn-risk |
 | status | ACTIVE |
-| versão | 20 |
+| versão | 21 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/detect-churn-risk/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_60ed82ef-ffcc-4361-b018-1a3691dce8a5_21/source/supabase/functions/detect-churn-risk/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/detect-churn-risk |
 | fonte no repo | `supabase/functions/detect-churn-risk/` |

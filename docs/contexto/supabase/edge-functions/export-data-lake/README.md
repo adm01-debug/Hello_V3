@@ -4,9 +4,9 @@
 |---|---|
 | nome | export-data-lake |
 | status | ACTIVE |
-| versão | 20 |
+| versão | 21 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/export-data-lake/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_e6cb7700-752e-4207-b42d-a98ec5e3b53c_21/source/supabase/functions/export-data-lake/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/export-data-lake |
 | fonte no repo | `supabase/functions/export-data-lake/` |

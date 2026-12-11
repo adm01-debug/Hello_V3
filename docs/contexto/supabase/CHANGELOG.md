@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 12:01 UTC
+
+- **edge functions** alterado (51): `analyze-call`, `analyze-contact-profile`, `analyze-live-utterance`, `analyze-sentiment`, `approve-password-reset`, `auto-scorecard`, `chat-widget-session`, `chatbot-respond`, `check-hold-alerts`, `check-queue-metrics`, `cleanup-lock-conflicts`, `compute-account-health`, `compute-adherence`, `detect-churn-risk`, `enforce-sla`, `enroll-voice`, `export-data-lake`, `extract-crm-fields`, `forecast-call-volume`, `generate-coaching-track`, `generate-meeting-summary`, `generate-summary`, `ldap-sync`, `ocr-virtual-fax`, `realtime-analysis`, `record-consent`, `redact-sensitive-audio`, `request-password-reset`, `search-calls`, `send-survey`, `sip-config`, `teams-fetch-recordings`, `translate-summary`, `translate-utterance`, `verify-voice`, `voip-anomaly-detector`, `voip-anomaly-remediation`, `voip-capacity-forecast`, `voip-capacity-recommendations`, `voip-executive-summary` … (+11)
+- **functions** alterado (3): `public.recalc_hold_time_from_events()`, `public.reorder_dialer_favorites(p_changes jsonb)`, `public.webhook_inbox_touch()`
+- **vault secrets (nomes)** adicionado (1): `sip_trunk_1efcfe51-bf9b-49b7-95a7-d36e63f3b084`
+
 ## 2026-12-10 05:35 UTC
 
 - **constraints** removido (1): `public.hold_events.hold_events_sem_dono_check`

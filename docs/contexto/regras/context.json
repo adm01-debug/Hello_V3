@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c762e09d5c13162e27ae7a817479d7a8025e57b7",
+  "sha": "2a710e9c1a1cd6b3ecee93ea2ed4efab5f3b830f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-11 11:14 UTC",
+  "generated_at": "2026-12-11 12:01 UTC",
   "files_total": 2176,
   "code_files": 1945,
   "code_lines": 239227
@@ -137501,10 +137501,21 @@
   }
  },
  "git": {
-  "sha": "c762e09d5c13162e27ae7a817479d7a8025e57b7",
+  "sha": "2a710e9c1a1cd6b3ecee93ea2ed4efab5f3b830f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2a710e9",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)",
+    "files": [
+     "docs/agentes/telefonia-voip.md",
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/08-FIO-ENTRADA-TELEFONIA.md"
+    ]
+   },
    {
     "sha": "c762e09",
     "date": "2026-12-11",
@@ -137840,21 +137851,6 @@
     "files": [
      "supabase/tests/etapa_232_vigia_filas_rls_test.sql"
     ]
-   },
-   {
-    "sha": "6732b80",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(ia): triagem da analise de IA passa a ser gravada (etapa 164) (#717)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/ai/AICallAnalysis.tsx",
-     "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
-     "src/hooks/useCallTriage.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261208080000_ai_call_triage.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -137871,6 +137867,10 @@
     5
    ],
    [
+    "docs/agentes/telefonia-voip.md",
+    3
+   ],
+   [
     "docs/agentes/edge-functions.md",
     3
    ],
@@ -137883,14 +137883,6 @@
     2
    ],
    [
-    "docs/agentes/telefonia-voip.md",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
     "src/pages/Marketplace.tsx",
     2
    ],
@@ -137899,12 +137891,12 @@
     2
    ],
    [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
     2
    ],
    [
-    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
-    2
+    "docs/qa/08-FIO-ENTRADA-TELEFONIA.md",
+    1
    ],
    [
     "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
@@ -137916,6 +137908,10 @@
    ],
    [
     "src/hooks/useCadences.ts",
+    1
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     1
    ],
    [

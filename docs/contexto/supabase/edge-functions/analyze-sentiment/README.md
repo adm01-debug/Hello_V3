@@ -4,9 +4,9 @@
 |---|---|
 | nome | analyze-sentiment |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 22 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/analyze-sentiment/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_411ff927-228c-49c4-aa24-0a0daac30eb4_22/source/supabase/functions/analyze-sentiment/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/analyze-sentiment |
 | fonte no repo | `supabase/functions/analyze-sentiment/` |

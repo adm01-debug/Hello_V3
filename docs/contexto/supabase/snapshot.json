@@ -293,51 +293,51 @@
     "edge_functions": [
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/analyze-call/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_427cc99f-c356-485e-9f76-5b6b974e28e8_23/source/supabase/functions/analyze-call/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "analyze-call",
         "slug": "analyze-call",
         "status": "ACTIVE",
-        "updated_at": 1796680085995,
+        "updated_at": 1796946897292,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/analyze-contact-profile/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_76dca568-5482-4b2f-bb0e-0668f5e509db_21/source/supabase/functions/analyze-contact-profile/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "analyze-contact-profile",
         "slug": "analyze-contact-profile",
         "status": "ACTIVE",
-        "updated_at": 1796679897800,
+        "updated_at": 1796946890530,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/analyze-live-utterance/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_4ba83365-7619-4a20-9918-7122f22ef5b0_23/source/supabase/functions/analyze-live-utterance/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "analyze-live-utterance",
         "slug": "analyze-live-utterance",
         "status": "ACTIVE",
-        "updated_at": 1796679892586,
+        "updated_at": 1796946804319,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/analyze-sentiment/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_411ff927-228c-49c4-aa24-0a0daac30eb4_22/source/supabase/functions/analyze-sentiment/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "analyze-sentiment",
         "slug": "analyze-sentiment",
         "status": "ACTIVE",
-        "updated_at": 1796679887501,
+        "updated_at": 1796946887569,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -353,27 +353,27 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/approve-password-reset/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_29fa0a8a-5f38-49a0-b978-61b085632d5b_21/source/supabase/functions/approve-password-reset/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "approve-password-reset",
         "slug": "approve-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1796680076036,
+        "updated_at": 1796946768063,
         "verify_jwt": false,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/auto-scorecard/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_7d2a5da6-895c-471c-b5e0-5a2397e093b2_21/source/supabase/functions/auto-scorecard/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "auto-scorecard",
         "slug": "auto-scorecard",
         "status": "ACTIVE",
-        "updated_at": 1796679723821,
+        "updated_at": 1796946875683,
         "verify_jwt": false,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -389,27 +389,27 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/chat-widget-session/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/chat-widget-session/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "chat-widget-session",
         "slug": "chat-widget-session",
         "status": "ACTIVE",
-        "updated_at": 1796679651019,
+        "updated_at": 1796945722116,
         "verify_jwt": false,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/chatbot-respond/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_ffe23472-338f-462d-8889-114fefb1ef1d_22/source/supabase/functions/chatbot-respond/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "chatbot-respond",
         "slug": "chatbot-respond",
         "status": "ACTIVE",
-        "updated_at": 1796679672748,
+        "updated_at": 1796946878687,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -473,39 +473,39 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/check-hold-alerts/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_cc78c99b-51f1-4026-835f-58a3d3ee7838_20/source/supabase/functions/check-hold-alerts/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "check-hold-alerts",
         "slug": "check-hold-alerts",
         "status": "ACTIVE",
-        "updated_at": 1796680055143,
+        "updated_at": 1796946764858,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/check-queue-metrics/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_ac3f83b5-87ab-471c-8a80-0c6f6355ff0a_20/source/supabase/functions/check-queue-metrics/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "check-queue-metrics",
         "slug": "check-queue-metrics",
         "status": "ACTIVE",
-        "updated_at": 1796499718784,
+        "updated_at": 1796946899773,
         "verify_jwt": false,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/cleanup-lock-conflicts/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_1c9eb5b3-05ad-4290-bd2d-b2b65ff6918f_70/source/supabase/functions/cleanup-lock-conflicts/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "cleanup-lock-conflicts",
         "slug": "cleanup-lock-conflicts",
         "status": "ACTIVE",
-        "updated_at": 1796679703458,
+        "updated_at": 1796946783342,
         "verify_jwt": false,
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1795363063644,
@@ -521,27 +521,27 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/compute-account-health/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_6d837e4c-b53a-4fcb-98dd-f4897d760325_21/source/supabase/functions/compute-account-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "compute-account-health",
         "slug": "compute-account-health",
         "status": "ACTIVE",
-        "updated_at": 1796680051033,
+        "updated_at": 1796946827773,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/compute-adherence/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_fd0df46d-b3bd-44b7-87f4-57eb14144152_20/source/supabase/functions/compute-adherence/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "compute-adherence",
         "slug": "compute-adherence",
         "status": "ACTIVE",
-        "updated_at": 1796680045518,
+        "updated_at": 1796946771194,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
@@ -605,15 +605,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/detect-churn-risk/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_60ed82ef-ffcc-4361-b018-1a3691dce8a5_21/source/supabase/functions/detect-churn-risk/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "detect-churn-risk",
         "slug": "detect-churn-risk",
         "status": "ACTIVE",
-        "updated_at": 1796680033629,
+        "updated_at": 1796946824613,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -677,63 +677,63 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a304/supabase/functions/enforce-sla/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_d2055833-4cda-4a66-a530-6851731a9fd8_22/source/supabase/functions/enforce-sla/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "enforce-sla",
         "slug": "enforce-sla",
         "status": "ACTIVE",
-        "updated_at": 1796680841196,
+        "updated_at": 1796946872147,
         "verify_jwt": false,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/enroll-voice/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_fff69f03-cc66-417f-9d58-449f1426f87d_20/source/supabase/functions/enroll-voice/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "enroll-voice",
         "slug": "enroll-voice",
         "status": "ACTIVE",
-        "updated_at": 1796679864692,
+        "updated_at": 1796946801392,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/export-data-lake/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_e6cb7700-752e-4207-b42d-a98ec5e3b53c_21/source/supabase/functions/export-data-lake/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "export-data-lake",
         "slug": "export-data-lake",
         "status": "ACTIVE",
-        "updated_at": 1796680022027,
-        "verify_jwt": true,
-        "version": 20
-      },
-      {
-        "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/extract-crm-fields/index.ts",
-        "import_map": false,
-        "import_map_path": null,
-        "name": "extract-crm-fields",
-        "slug": "extract-crm-fields",
-        "status": "ACTIVE",
-        "updated_at": 1796679667367,
+        "updated_at": 1796946821592,
         "verify_jwt": true,
         "version": 21
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/forecast-call-volume/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_0fbf1631-c511-4936-a0b1-87d61ecfc4b4_22/source/supabase/functions/extract-crm-fields/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "extract-crm-fields",
+        "slug": "extract-crm-fields",
+        "status": "ACTIVE",
+        "updated_at": 1796946777353,
+        "verify_jwt": true,
+        "version": 22
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_6792b51c-824b-43a9-931f-f9bd6b8328fa_21/source/supabase/functions/forecast-call-volume/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "forecast-call-volume",
         "slug": "forecast-call-volume",
         "status": "ACTIVE",
-        "updated_at": 1796680016530,
+        "updated_at": 1796946818760,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -785,39 +785,39 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/generate-coaching-track/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_da3ac022-e8fb-4038-ace8-0b95723c9235_24/source/supabase/functions/generate-coaching-track/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "generate-coaching-track",
         "slug": "generate-coaching-track",
         "status": "ACTIVE",
-        "updated_at": 1796506869121,
+        "updated_at": 1796946902580,
         "verify_jwt": false,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/generate-meeting-summary/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_5a4861ff-bb2f-4a5a-8709-1a2c2480f7dc_22/source/supabase/functions/generate-meeting-summary/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "generate-meeting-summary",
         "slug": "generate-meeting-summary",
         "status": "ACTIVE",
-        "updated_at": 1796680002727,
+        "updated_at": 1796946840177,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/generate-summary/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_dfe32647-1950-4c1e-a9d2-472f27145852_22/source/supabase/functions/generate-summary/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "generate-summary",
         "slug": "generate-summary",
         "status": "ACTIVE",
-        "updated_at": 1796679997095,
+        "updated_at": 1796946893579,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -845,15 +845,15 @@
       },
       {
         "created_at": 1795295547558,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/ldap-sync/index.ts",
-        "import_map": null,
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_2882e22b-df2c-47c4-94de-13a739b89c47_14/source/supabase/functions/ldap-sync/index.ts",
+        "import_map": false,
         "import_map_path": null,
         "name": "ldap-sync",
         "slug": "ldap-sync",
         "status": "ACTIVE",
-        "updated_at": 1796679734157,
+        "updated_at": 1796946830811,
         "verify_jwt": false,
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1795651991637,
@@ -893,15 +893,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/ocr-virtual-fax/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_8273bceb-83f3-4f93-9363-8dd0ce92f183_22/source/supabase/functions/ocr-virtual-fax/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "ocr-virtual-fax",
         "slug": "ocr-virtual-fax",
         "status": "ACTIVE",
-        "updated_at": 1796679986716,
+        "updated_at": 1796946816379,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -917,51 +917,51 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/realtime-analysis/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_b506d2fd-b2b8-4a42-b907-d3103a55a15c_22/source/supabase/functions/realtime-analysis/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "realtime-analysis",
         "slug": "realtime-analysis",
         "status": "ACTIVE",
-        "updated_at": 1796679849005,
+        "updated_at": 1796946884365,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/record-consent/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_0506206c-8444-457b-b83a-04f7780f8bbc_22/source/supabase/functions/record-consent/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "record-consent",
         "slug": "record-consent",
         "status": "ACTIVE",
-        "updated_at": 1796679843757,
+        "updated_at": 1796946869507,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/redact-sensitive-audio/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_664a3bca-dcc8-490e-b903-790f05cfb02a_20/source/supabase/functions/redact-sensitive-audio/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "redact-sensitive-audio",
         "slug": "redact-sensitive-audio",
         "status": "ACTIVE",
-        "updated_at": 1796679837999,
+        "updated_at": 1796946798360,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/request-password-reset/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_2e965a9d-f682-496b-adf6-8980af3ffaed_22/source/supabase/functions/request-password-reset/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "request-password-reset",
         "slug": "request-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1796679978264,
+        "updated_at": 1796946762303,
         "verify_jwt": false,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1001,15 +1001,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/search-calls/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_049fb735-6bc7-4ceb-9e53-00abc8e70b49_21/source/supabase/functions/search-calls/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "search-calls",
         "slug": "search-calls",
         "status": "ACTIVE",
-        "updated_at": 1796679827603,
+        "updated_at": 1796946795530,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -1025,27 +1025,27 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/send-survey/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_8660e814-2924-4140-859e-c7e4efa79a4a_21/source/supabase/functions/send-survey/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-survey",
         "slug": "send-survey",
         "status": "ACTIVE",
-        "updated_at": 1796679975009,
+        "updated_at": 1796946813555,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/recup-261205/supabase/functions/sip-config/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_09f60346-ec74-4c57-8640-f1cdbf4deab4_22/source/supabase/functions/sip-config/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sip-config",
         "slug": "sip-config",
         "status": "ACTIVE",
-        "updated_at": 1796507297120,
-        "verify_jwt": false,
-        "version": 21
+        "updated_at": 1796946757197,
+        "verify_jwt": true,
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1073,15 +1073,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/teams-fetch-recordings/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_bbd217d5-d5f5-471f-915b-a8755237fd4f_23/source/supabase/functions/teams-fetch-recordings/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "teams-fetch-recordings",
         "slug": "teams-fetch-recordings",
         "status": "ACTIVE",
-        "updated_at": 1796679956498,
+        "updated_at": 1796946759764,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1097,27 +1097,27 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/translate-summary/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_f5b402d3-e8d2-4537-901d-f450267352cd_24/source/supabase/functions/translate-summary/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "translate-summary",
         "slug": "translate-summary",
         "status": "ACTIVE",
-        "updated_at": 1796679950414,
+        "updated_at": 1796946837314,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/translate-utterance/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_b41d3906-9abf-49ae-bde8-cd3457bb8cc5_22/source/supabase/functions/translate-utterance/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "translate-utterance",
         "slug": "translate-utterance",
         "status": "ACTIVE",
-        "updated_at": 1796679942423,
+        "updated_at": 1796946834187,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1796507475346,
@@ -1157,15 +1157,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/verify-voice/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_64379061-852e-4afb-876f-5a783af7293c_20/source/supabase/functions/verify-voice/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "verify-voice",
         "slug": "verify-voice",
         "status": "ACTIVE",
-        "updated_at": 1796679929159,
+        "updated_at": 1796946809937,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
@@ -1193,51 +1193,51 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-anomaly-detector/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_12f76bc8-9a27-47c5-9da0-abafc1826370_20/source/supabase/functions/voip-anomaly-detector/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-anomaly-detector",
         "slug": "voip-anomaly-detector",
         "status": "ACTIVE",
-        "updated_at": 1796679816593,
+        "updated_at": 1796946792730,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-anomaly-remediation/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_133e33a6-1fc4-4997-9021-78952c818b71_20/source/supabase/functions/voip-anomaly-remediation/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-anomaly-remediation",
         "slug": "voip-anomaly-remediation",
         "status": "ACTIVE",
-        "updated_at": 1796679765577,
+        "updated_at": 1796946786509,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-capacity-forecast/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_62cb8f85-7092-4e2e-855a-fdd637c877ad_20/source/supabase/functions/voip-capacity-forecast/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-capacity-forecast",
         "slug": "voip-capacity-forecast",
         "status": "ACTIVE",
-        "updated_at": 1796679661848,
+        "updated_at": 1796946774440,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-capacity-recommendations/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_53b96aa7-3a65-4950-b9c4-3c998c6cc1ac_21/source/supabase/functions/voip-capacity-recommendations/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-capacity-recommendations",
         "slug": "voip-capacity-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1796679910085,
+        "updated_at": 1796946806928,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -1265,15 +1265,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-executive-summary/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_33f92362-4068-49f8-b6b9-dd863f38d6f4_20/source/supabase/functions/voip-executive-summary/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-executive-summary",
         "slug": "voip-executive-summary",
         "status": "ACTIVE",
-        "updated_at": 1796679656616,
+        "updated_at": 1796946846352,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
@@ -1301,111 +1301,111 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-quality-alerts-summary/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_3c9410bd-43e4-47cf-a88c-5850da6a80c8_23/source/supabase/functions/voip-quality-alerts-summary/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-quality-alerts-summary",
         "slug": "voip-quality-alerts-summary",
         "status": "ACTIVE",
-        "updated_at": 1796679810564,
+        "updated_at": 1796946866191,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-quality-forecast/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_4be169b8-7d0f-4707-945b-1257bf8acb9c_20/source/supabase/functions/voip-quality-forecast/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-quality-forecast",
         "slug": "voip-quality-forecast",
         "status": "ACTIVE",
-        "updated_at": 1796679804542,
+        "updated_at": 1796946789657,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-quality-heatmap/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_b1b899ec-e7ef-4580-a0fb-42b510ec4a4f_21/source/supabase/functions/voip-quality-heatmap/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-quality-heatmap",
         "slug": "voip-quality-heatmap",
         "status": "ACTIVE",
-        "updated_at": 1796679798936,
+        "updated_at": 1796946861453,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-recommendation-history/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_5d17f6f0-5a70-4dea-a9c7-4588aa6e241c_20/source/supabase/functions/voip-recommendation-history/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-recommendation-history",
         "slug": "voip-recommendation-history",
         "status": "ACTIVE",
-        "updated_at": 1796679792996,
-        "verify_jwt": true,
-        "version": 19
-      },
-      {
-        "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-recommendation-insights/index.ts",
-        "import_map": false,
-        "import_map_path": null,
-        "name": "voip-recommendation-insights",
-        "slug": "voip-recommendation-insights",
-        "status": "ACTIVE",
-        "updated_at": 1796679748926,
-        "verify_jwt": true,
-        "version": 19
-      },
-      {
-        "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-recommendation-simulate/index.ts",
-        "import_map": false,
-        "import_map_path": null,
-        "name": "voip-recommendation-simulate",
-        "slug": "voip-recommendation-simulate",
-        "status": "ACTIVE",
-        "updated_at": 1796679787416,
-        "verify_jwt": true,
-        "version": 19
-      },
-      {
-        "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-recommendations/index.ts",
-        "import_map": false,
-        "import_map_path": null,
-        "name": "voip-recommendations",
-        "slug": "voip-recommendations",
-        "status": "ACTIVE",
-        "updated_at": 1796679274045,
-        "verify_jwt": true,
-        "version": 19
-      },
-      {
-        "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-sla-report/index.ts",
-        "import_map": false,
-        "import_map_path": null,
-        "name": "voip-sla-report",
-        "slug": "voip-sla-report",
-        "status": "ACTIVE",
-        "updated_at": 1796679781792,
+        "updated_at": 1796946858080,
         "verify_jwt": true,
         "version": 20
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-trunks-healthcheck/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_94f49af7-6ff7-49d2-843b-b6a10040d91d_20/source/supabase/functions/voip-recommendation-insights/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-recommendation-insights",
+        "slug": "voip-recommendation-insights",
+        "status": "ACTIVE",
+        "updated_at": 1796946849428,
+        "verify_jwt": true,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_2fcdeeea-6f41-4ad2-8d8e-97a1cbf8ded6_20/source/supabase/functions/voip-recommendation-simulate/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-recommendation-simulate",
+        "slug": "voip-recommendation-simulate",
+        "status": "ACTIVE",
+        "updated_at": 1796946855259,
+        "verify_jwt": true,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_f945854f-212a-4bdd-b5bd-4b78f019e6c5_20/source/supabase/functions/voip-recommendations/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-recommendations",
+        "slug": "voip-recommendations",
+        "status": "ACTIVE",
+        "updated_at": 1796946843247,
+        "verify_jwt": true,
+        "version": 20
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_85d4c80a-450c-45e6-802c-a78fa07a2814_21/source/supabase/functions/voip-sla-report/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "voip-sla-report",
+        "slug": "voip-sla-report",
+        "status": "ACTIVE",
+        "updated_at": 1796946852280,
+        "verify_jwt": true,
+        "version": 21
+      },
+      {
+        "created_at": 1785928545315,
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_1da10e51-1f26-4612-98d2-37ee3b3bd870_22/source/supabase/functions/voip-trunks-healthcheck/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "voip-trunks-healthcheck",
         "slug": "voip-trunks-healthcheck",
         "status": "ACTIVE",
-        "updated_at": 1796679682307,
+        "updated_at": 1796946780189,
         "verify_jwt": false,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1421,15 +1421,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/wavoip-call/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_c835ce95-06db-4605-ba13-74071413a353_20/source/supabase/functions/wavoip-call/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "wavoip-call",
         "slug": "wavoip-call",
         "status": "ACTIVE",
-        "updated_at": 1796679902833,
+        "updated_at": 1796946567114,
         "verify_jwt": true,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785928545315,
@@ -1481,15 +1481,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/whatsapp-rewrite/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_cfmlmcdyjuotqobjapng_175d9fc2-18b5-48e8-80d9-0fc71332eb2a_22/source/supabase/functions/whatsapp-rewrite/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "whatsapp-rewrite",
         "slug": "whatsapp-rewrite",
         "status": "ACTIVE",
-        "updated_at": 1796679770584,
+        "updated_at": 1796946881602,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       }
     ],
     "enabled": true,
@@ -40426,9 +40426,13 @@
             {
               "file": "supabase/migrations/20261128170000_hold_time_from_events.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -40444,8 +40448,8 @@
         ],
         "definition": null,
         "definition_sha": "4439c26a476f92d6",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -40672,9 +40676,13 @@
             {
               "file": "src/hooks/useDialerFavorites.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40686,7 +40694,7 @@
         ],
         "definition": null,
         "definition_sha": "f505c53024e29c31",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -42094,9 +42102,13 @@
             {
               "file": "supabase/migrations/20261129240000_webhook_inbox.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42110,8 +42122,8 @@
         ],
         "definition": null,
         "definition_sha": "4f1ef9ef88ccb664",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -42272,7 +42284,6 @@
         {
           "acl": [
             "postgres=X/postgres",
-            "anon=X/postgres",
             "authenticated=X/postgres",
             "service_role=X/postgres"
           ],
@@ -65648,6 +65659,11 @@
         "created_at": "2026-12-04T19:12:41.140408+00:00",
         "description": "Token do cron queue-metrics-check (etapa 150)",
         "name": "queue_metrics_cron_token"
+      },
+      {
+        "created_at": "2026-12-11T11:08:44.808659+00:00",
+        "description": "Senha do tronco SIP (cadastrado 2026-12-11)",
+        "name": "sip_trunk_1efcfe51-bf9b-49b7-95a7-d36e63f3b084"
       },
       {
         "created_at": "2026-12-04T12:19:12.596799+00:00",

@@ -4,9 +4,9 @@
 |---|---|
 | nome | voip-trunks-healthcheck |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 22 |
 | verify_jwt | não |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/voip-trunks-healthcheck/index.ts |
+| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_1da10e51-1f26-4612-98d2-37ee3b3bd870_22/source/supabase/functions/voip-trunks-healthcheck/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/voip-trunks-healthcheck |
 | fonte no repo | `supabase/functions/voip-trunks-healthcheck/` |

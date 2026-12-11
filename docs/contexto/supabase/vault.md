@@ -15,5 +15,6 @@
 | enforce_sla_cron_token | Token do job de 10 min que dispara a edge enforce-sla | 2026-12-06 20:13:34.769793+00:00 |
 | optimistic_lock_dblink_dsn | Role de privilegio minimo usado pelo trigger enforce_optimistic_lock via dblink | 2026-11-22 02:36:16.535732+00:00 |
 | queue_metrics_cron_token | Token do cron queue-metrics-check (etapa 150) | 2026-12-04 19:12:41.140408+00:00 |
+| sip_trunk_1efcfe51-bf9b-49b7-95a7-d36e63f3b084 | Senha do tronco SIP (cadastrado 2026-12-11) | 2026-12-11 11:08:44.808659+00:00 |
 | sip_trunk_a141b4f8-3f38-4698-90c7-8e0d898ca10f | Tronco Principal Teste - senha SIP (etapa 018/019) | 2026-12-04 12:19:12.596799+00:00 |
 | trunk_health_cron_token | Token do job de 5 min que dispara a edge voip-trunks-healthcheck | 2026-12-06 20:13:35.822389+00:00 |
