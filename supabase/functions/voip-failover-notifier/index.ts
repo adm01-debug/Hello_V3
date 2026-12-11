@@ -5,6 +5,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { VoipFailoverNotifierBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { requireCronToken } from "../_shared/auth.ts";
+import { mesmaString } from "../_shared/constant-time.ts";
 
 export const handler = async (req: Request): Promise<Response> => {
   const cors = buildCorsHeaders(req);
@@ -22,7 +23,7 @@ export const handler = async (req: Request): Promise<Response> => {
     const porToken = await requireCronToken(req, "FAILOVER_NOTIFY_TOKEN");
     if (porToken !== true) {
       const expected = `Bearer ${supabaseKey}`;
-      if (authHeader !== expected) {
+      if (!mesmaString(authHeader, expected)) {
         return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
           status: 401, headers: { ...cors, "Content-Type": "application/json" }
         });
