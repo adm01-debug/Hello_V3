@@ -287,7 +287,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] validate-geo: auth opcional em função de segurança (E1-39)
 - [méd] voip-anomaly-detector: detecção de volume nunca dispara (E2-04)
 - [méd] voip-trunks-healthcheck: health SIP simulado por HTTP HEAD (E2-22)
-- [méd] logger promete mascarar PII e só mascara chaves (L2-01)
+- ~~[méd] logger promete mascarar PII e só mascara chaves (L2-01)~~ - resolvido 2026-12-11: `mascararTexto` mascara e-mail/CPF/CNPJ/telefone na mensagem e em valores string; `PII_KEYS` fecha as chaves de PII
 - [méd] security-alerts-webhook envia sem assinatura em silêncio quando o HMAC falha (L2-31)
 - [méd] Trilha de auditoria do webhook de exportação só em localStorage (L2-32)
 - [baixa] Testes Deno ignorados/legados lendo VITE_* (SC-deno-ignorados, agentes-edge-07)

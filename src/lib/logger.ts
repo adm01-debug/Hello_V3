@@ -1,7 +1,8 @@
 /**
  * Centralized structured logger.
  * - Dev: console com prefixo estruturado. Prod: apenas warn/error.
- * - Mascara PII automaticamente. Suporta correlação por requestId.
+ * - Mascara segredos e PII (e-mail, telefone, CPF/CNPJ) em chaves, valores e
+ *   na mensagem. Suporta correlacao por requestId.
  */
 
 type LogLevel = 'debug' | 'info' | 'warn' | 'error';
@@ -15,15 +16,37 @@ interface LogEntry {
   data?: unknown;
 }
 
-const SENSITIVE_KEYS = /password|token|secret|authorization|cookie|session|key|credential/i;
+const SENSITIVE_KEYS = /password|passwd|token|secret|authorization|cookie|session|key|credential/i;
+// Dados pessoais: o cabecalho deste modulo promete mascarar PII, mas so as
+// chaves de segredo eram tratadas. Nome de chave, valor em texto livre e a
+// propria mensagem passam a ser mascarados aqui.
+const PII_KEYS = /email|e[-_]?mail|phone|telefone|celular|whatsapp|cpf|cnpj|documento|\brg\b|address|endereco|\bcep\b|nascimento|birth/i;
+
+const PADROES_PII: Array<[RegExp, string]> = [
+  [/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '[email]'],
+  [/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, '[cpf]'],
+  [/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g, '[cnpj]'],
+  // Telefone so com formatacao explicita (parenteses ou DDI com '+') para nao
+  // engolir ids, timestamps e numeros de pedido.
+  [/(?:\+\d{1,3}[\s-]?)?\(\d{2,3}\)[\s-]?\d{4,5}[-.\s]?\d{4}\b/g, '[telefone]'],
+  [/\+\d{1,3}[\s-]?\d{2}[\s-]?\d{4,5}[\s-]?\d{4}\b/g, '[telefone]'],
+];
+
+/** Mascara e-mail, CPF, CNPJ e telefone formatado dentro de um texto livre. */
+export function mascararTexto(texto: string): string {
+  let resultado = texto;
+  for (const [padrao, rotulo] of PADROES_PII) resultado = resultado.replace(padrao, rotulo);
+  return resultado;
+}
 
 function maskSensitive(obj: unknown, depth = 0): unknown {
   if (depth > 5) return '[deep object]';
+  if (typeof obj === 'string') return mascararTexto(obj);
   if (obj === null || obj === undefined || typeof obj !== 'object') return obj;
   if (Array.isArray(obj)) return obj.map((item) => maskSensitive(item, depth + 1));
   const masked: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(obj as Record<string, unknown>)) {
-    masked[key] = SENSITIVE_KEYS.test(key) ? '[REDACTED]' : maskSensitive(value, depth + 1);
+    masked[key] = SENSITIVE_KEYS.test(key) || PII_KEYS.test(key) ? '[REDACTED]' : maskSensitive(value, depth + 1);
   }
   return masked;
 }
@@ -58,7 +81,7 @@ export function withRequestId<T>(fn: () => T, id?: string): T {
 function log(level: LogLevel, message: string, context?: string, data?: unknown): void {
   if (!shouldLog(level)) return;
   const entry: LogEntry = {
-    level, message, context,
+    level, message: mascararTexto(message), context,
     timestamp: new Date().toISOString(),
     requestId: _currentRequestId,
     data: data !== undefined ? maskSensitive(data) : undefined,

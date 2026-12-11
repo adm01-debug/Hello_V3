@@ -133,6 +133,54 @@ describe('Logger Module', () => {
       expect(spy.mock.calls[0][1]).toBeNull();
     });
 
+    it('masks PII keys (email, phone, document) instead of logging raw values', () => {
+      const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      logger.warn('cadastro', {
+        email: 'cliente@empresa.com.br',
+        phone: '+55 11 98765-4321',
+        cpf: '123.456.789-09',
+        nome: 'Maria',
+      });
+      const loggedData = spy.mock.calls[0][1] as Record<string, unknown>;
+      expect(loggedData.email).toBe('[REDACTED]');
+      expect(loggedData.phone).toBe('[REDACTED]');
+      expect(loggedData.cpf).toBe('[REDACTED]');
+      expect(loggedData.nome).toBe('Maria');
+    });
+
+    it('masks PII that shows up inside free text values', () => {
+      const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      logger.warn('contato', {
+        detail: 'cliente maria@teste.com pediu retorno em +55 11 98765-4321',
+      });
+      const loggedData = spy.mock.calls[0][1] as Record<string, unknown>;
+      expect(loggedData.detail).toBe('cliente [email] pediu retorno em [telefone]');
+    });
+
+    it('masks PII written directly in the log message', () => {
+      const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      logger.warn('falha ao enviar para joao@teste.com sobre o CPF 123.456.789-09');
+      const msg = spy.mock.calls[0][0] as string;
+      expect(msg).toContain('[email]');
+      expect(msg).toContain('[cpf]');
+      expect(msg).not.toContain('joao@teste.com');
+      expect(msg).not.toContain('123.456.789-09');
+    });
+
+    it('keeps ids, timestamps and plain numbers readable', () => {
+      const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      logger.warn('pedido 2026-12-11 falhou apos 123456789012 tentativas', {
+        id: '11111111-1111-4111-8111-111111111111',
+        segundos: 45,
+      });
+      const msg = spy.mock.calls[0][0] as string;
+      const loggedData = spy.mock.calls[0][1] as Record<string, unknown>;
+      expect(msg).toContain('2026-12-11');
+      expect(msg).toContain('123456789012');
+      expect(loggedData.id).toBe('11111111-1111-4111-8111-111111111111');
+      expect(loggedData.segundos).toBe(45);
+    });
+
     it('handles primitive data types', () => {
       const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
       logger.warn('number', 42);
