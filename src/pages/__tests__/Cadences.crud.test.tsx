@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Cadences from "../Cadences";
 
@@ -39,6 +39,9 @@ vi.mock("@/hooks/useCadences", () => ({
   useCadenceEnrollments: () => ({
     enrollments: [
       { id: "e1", cadence_id: "c1", contact_id: "ct1", deal_id: null, agent_name: "Ana", current_step: 0, status: "active", next_action_at: "2026-11-25T10:00:00Z" },
+    ],
+    runs: [
+      { id: "r1", enrollment_id: "e1", step_order: 1, step_type: "call", status: "failed", detail: "agente sem usuario vinculado nao recebe notificacao", created_at: "2026-12-10T12:00:00Z" },
     ],
     loading: false,
     refresh: state.refreshEnrollments,
@@ -144,5 +147,14 @@ describe("Cadences: acoes de edicao e exclusao na tela", () => {
     renderPage();
     fireEvent.click(screen.getByRole("button", { name: "Cancelar inscrição" }));
     await waitFor(() => expect(state.updateEnrollmentStatus).toHaveBeenCalledWith("e1", "cancelled"));
+  });
+
+  it("abre o historico da inscricao com o motivo da falha gravado pelo motor", async () => {
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: "Histórico da inscrição" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("Passo 1 — call")).toBeTruthy();
+    expect(within(dialog).getByText("Falhou")).toBeTruthy();
+    expect(within(dialog).getByText("agente sem usuario vinculado nao recebe notificacao")).toBeTruthy();
   });
 });

@@ -36,8 +36,19 @@ export interface CadenceEnrollment {
   paused_reason: string | null;
 }
 
+export interface CadenceStepRun {
+  id: string;
+  enrollment_id: string;
+  step_order: number;
+  step_type: string;
+  status: "done" | "skipped" | "failed";
+  detail: string | null;
+  created_at: string;
+}
+
 const CADENCES_PAGE_SIZE = 50;
 const ENROLLMENTS_PAGE_SIZE = 200;
+const RUNS_PAGE_SIZE = 300;
 
 export function useCadences() {
   const [cadences, setCadences] = useState<Cadence[]>([]);
@@ -223,18 +234,38 @@ export function useCadences() {
 
 export function useCadenceEnrollments(agentName?: string) {
   const [enrollments, setEnrollments] = useState<CadenceEnrollment[]>([]);
+  const [runs, setRuns] = useState<CadenceStepRun[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchEnrollments = useCallback(() => {
-    // A-102 / etapa 156: sem limite a lista de inscricoes cresce indefinidamente na tela.
+  // A-102 / etapa 156: sem limite a lista de inscricoes cresce indefinidamente na tela.
+  // O historico do motor (cadence_step_runs) vem junto: e o unico lugar onde ficam
+  // escritos o resultado de cada etapa e o motivo de uma pausa.
+  const fetchEnrollments = useCallback(async () => {
     let q = supabase.from("cadence_enrollments").select("*").order("next_action_at", { ascending: true })
       .range(0, ENROLLMENTS_PAGE_SIZE - 1);
     if (agentName) q = q.eq("agent_name", agentName);
-    return q.then(({ data, error }) => {
-      if (error) logger.error("useCadenceEnrollments", error);
-      else setEnrollments((data ?? []) as CadenceEnrollment[]);
+    const { data, error } = await q;
+    if (error) {
+      logger.error("useCadenceEnrollments", error);
       setLoading(false);
-    });
+      return;
+    }
+    const rows = (data ?? []) as CadenceEnrollment[];
+    setEnrollments(rows);
+    if (!rows.length) {
+      setRuns([]);
+      setLoading(false);
+      return;
+    }
+    const { data: runsData, error: runsError } = await supabase
+      .from("cadence_step_runs")
+      .select("id, enrollment_id, step_order, step_type, status, detail, created_at")
+      .in("enrollment_id", rows.map((e) => e.id))
+      .order("created_at", { ascending: false })
+      .range(0, RUNS_PAGE_SIZE - 1);
+    if (runsError) logger.error("useCadenceEnrollments runs", runsError);
+    else setRuns((runsData ?? []) as CadenceStepRun[]);
+    setLoading(false);
   }, [agentName]);
 
   useEffect(() => { fetchEnrollments(); }, [fetchEnrollments]);
@@ -252,5 +283,5 @@ export function useCadenceEnrollments(agentName?: string) {
     return true;
   }, [fetchEnrollments]);
 
-  return { enrollments, loading, refresh: fetchEnrollments, updateEnrollmentStatus };
+  return { enrollments, runs, loading, refresh: fetchEnrollments, updateEnrollmentStatus };
 }
