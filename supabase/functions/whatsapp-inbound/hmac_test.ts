@@ -62,6 +62,18 @@ Deno.test('whatsapp-inbound: sem segredo configurado o modo observacao nao bloqu
   }
 });
 
+Deno.test('whatsapp-inbound: enforce ligado sem segredo configurado devolve 401 (nao vira no-op)', async () => {
+  const restaurar = comAmbiente({ WAVOIP_WEBHOOK_SECRET: undefined, WEBHOOK_ENFORCE_WAVOIP_SIGNATURE: 'true' });
+  try {
+    const { handler } = await import('./index.ts');
+    const res = await handler(post({ 'x-signature': 'qualquer' }));
+    assertEquals(res.status, 401);
+    assertEquals((await res.json()).code, 'invalid_signature');
+  } finally {
+    restaurar();
+  }
+});
+
 Deno.test('whatsapp-inbound: assinatura correta passa pela verificacao', async () => {
   const restaurar = comAmbiente({ WAVOIP_WEBHOOK_SECRET: 'segredo', WEBHOOK_ENFORCE_WAVOIP_SIGNATURE: 'true' });
   try {

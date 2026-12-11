@@ -163,6 +163,23 @@ Deno.test('email-inbound: assinatura errada devolve 401 invalid_signature quando
   }
 });
 
+Deno.test('email-inbound: enforce ligado sem segredo configurado devolve 401 (nao vira no-op)', async () => {
+  Deno.env.delete('EMAIL_WEBHOOK_SECRET');
+  Deno.env.set('WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE', 'true');
+  try {
+    const res = await handler(new Request(URL_, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-signature': 'qualquer' },
+      body: JSON.stringify(payload),
+    }));
+
+    assertEquals(res.status, 401);
+    assertEquals((await res.json()).code, 'invalid_signature');
+  } finally {
+    Deno.env.delete('WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE');
+  }
+});
+
 Deno.test('email-inbound: sem o segredo configurado a entrega segue aceita (modo observacao)', async () => {
   const server = Deno.serve({ port: 0, hostname: '127.0.0.1', onListen: () => {} }, () =>
     new Response('[]', { headers: { 'Content-Type': 'application/json', 'Content-Range': '0-0/0' } }));

@@ -35,7 +35,9 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const assinatura = await verifyHmac(req, texto, 'EMAIL_WEBHOOK_SECRET');
-    if (assinaturaObrigatoria() && assinatura !== 'valid' && assinatura !== 'not_configured') {
+    // Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE=true,
+    // senao bastava o segredo nunca ser configurado para o enforcement virar um no-op (etapa 013).
+    if (assinaturaObrigatoria() && assinatura !== 'valid') {
       return new Response(
         JSON.stringify({ code: 'invalid_signature', error: 'Assinatura do webhook invalida' }),
         { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } }

@@ -26,7 +26,9 @@ export async function handler(req: Request): Promise<Response> {
     // Corpo cru lido uma vez: HMAC do provedor so bate sobre os bytes originais.
     const rawBody = await req.text();
     const assinatura = await verifyHmac(req, rawBody, 'WAVOIP_WEBHOOK_SECRET');
-    if (assinaturaObrigatoria() && assinatura !== 'valid' && assinatura !== 'not_configured') {
+    // Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true,
+    // senao bastava o segredo nunca ser configurado para o enforcement virar um no-op (etapa 013).
+    if (assinaturaObrigatoria() && assinatura !== 'valid') {
       return createErrorResponse('Assinatura do webhook inválida', 'invalid_signature', undefined, 401, cors);
     }
 
