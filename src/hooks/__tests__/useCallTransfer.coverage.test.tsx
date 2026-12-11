@@ -123,6 +123,30 @@ describe('useCallTransfer', () => {
     expect(setActiveCallId).not.toHaveBeenCalled();
   });
 
+  it('completeTransfer fecha a sessao no banco com o status pre-transferencia, nao com "ended"', () => {
+    // Regressao: antes, completar uma transferencia so mexia em estado local do
+    // React e o call_sessions dessa chamada nunca ganhava ended_at/status final.
+    const calls = [makeCall('c1', { status: 'transferring', isTransferring: true, dbSessionId: 'db-1' })];
+    const closeCallSessionInDb = vi.fn();
+    const { result } = renderHook(() =>
+      useCallTransfer(calls, 'c1', vi.fn(), vi.fn(), vi.fn(), vi.fn(), vi.fn(), closeCallSessionInDb),
+    );
+    act(() => result.current.completeTransfer('c1'));
+    expect(closeCallSessionInDb).toHaveBeenCalledTimes(1);
+    const closed = closeCallSessionInDb.mock.calls[0][0] as CallSession;
+    expect(closed.id).toBe('c1');
+    // status pre-mutacao, para endSession/finishCall classificarem como atendida
+    expect(closed.status).toBe('transferring');
+  });
+
+  it('completeTransfer nao quebra quando closeCallSessionInDb nao e passado', () => {
+    const calls = [makeCall('c1')];
+    const { result } = renderHook(() =>
+      useCallTransfer(calls, 'c1', vi.fn(), vi.fn(), vi.fn(), vi.fn(), vi.fn()),
+    );
+    expect(() => act(() => result.current.completeTransfer('c1'))).not.toThrow();
+  });
+
   it('cancelTransfer restores active state', () => {
     const calls = [makeCall('c1', { status: 'on-hold', isOnHold: true, isTransferring: true })];
     const setActiveCalls = vi.fn();

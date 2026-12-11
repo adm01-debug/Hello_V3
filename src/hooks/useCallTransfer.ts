@@ -17,7 +17,15 @@ export function useCallTransfer(
   setActiveCallId: React.Dispatch<React.SetStateAction<string | null>>,
   setActiveChannel: React.Dispatch<React.SetStateAction<import('./useMultiChannelCall').CallChannel>>,
   stopDurationTimer: (callId: string) => void,
-  setCallHistory: React.Dispatch<React.SetStateAction<CallSession[]>>
+  setCallHistory: React.Dispatch<React.SetStateAction<CallSession[]>>,
+  /**
+   * Fecha a sessão da chamada no banco (call_sessions/call_summaries) e no CRM
+   * (Bitrix), igual ao que endCall já faz. Antes, completeTransfer só mexia em
+   * estado local do React: o call_sessions de uma chamada transferida nunca
+   * ganhava ended_at/status final, e o CALL_ID do Bitrix nunca era fechado —
+   * a chamada ficava "aberta" para sempre nos relatórios (103/104).
+   */
+  closeCallSessionInDb?: (ended: CallSession) => void,
 ) {
   const completeTransfer = useCallback((callId: string) => {
     const call = activeCalls.find(c => c.id === callId);
@@ -27,6 +35,10 @@ export function useCallTransfer(
 
     const transferredCall: CallSession = { ...call, status: 'ended' };
     setCallHistory(prev => [transferredCall, ...prev].slice(0, 50));
+    // Passa `call` (status pré-mutação, ex.: 'active'/'transferring'), não
+    // `transferredCall` (já 'ended') — closeCallSessionInDb usa o status
+    // original para decidir completed/missed/abandoned, igual a endCall.
+    closeCallSessionInDb?.(call);
 
     setActiveCalls(prev => prev.filter(c => c.id !== callId));
 
@@ -37,7 +49,7 @@ export function useCallTransfer(
     } else if (remaining.length === 0) {
       setActiveCallId(null);
     }
-  }, [activeCalls, activeCallId, stopDurationTimer, setActiveCalls, setActiveCallId, setActiveChannel, setCallHistory]);
+  }, [activeCalls, activeCallId, stopDurationTimer, setActiveCalls, setActiveCallId, setActiveChannel, setCallHistory, closeCallSessionInDb]);
 
   const transferCall = useCallback((
     callId: string,

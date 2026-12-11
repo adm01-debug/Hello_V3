@@ -143,4 +143,36 @@ describe('etapa 081 - ponte de chamada com o Bitrix', () => {
       expect(escritasCallSessions.some(w => w.status === 'completed')).toBe(true),
     );
   });
+
+  it('completeTransfer fecha a sessao no banco e no CRM (antes ficava aberta para sempre)', async () => {
+    const { result } = renderHook(() => useMultiChannelCall());
+
+    let id = '';
+    await act(async () => {
+      id = (await result.current.initiateCall('sip', '11977776666', 'Carol'))!.id;
+    });
+    await act(async () => {
+      result.current.updateCallStatus('active', id);
+    });
+    await vi.waitFor(() => expect(registerCallMock).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() =>
+      expect(result.current.activeCalls.find(c => c.id === id)?.bitrixCallId).toBe('987'),
+    );
+
+    act(() => {
+      result.current.transferCall(id, { type: 'agent', name: 'Ana', phoneNumber: '100' }, 'blind');
+    });
+    await act(async () => {
+      result.current.completeTransfer(id);
+    });
+
+    // Regressao: completeTransfer chamava so setState local — call_sessions e
+    // o CALL_ID do Bitrix nunca eram fechados para uma chamada transferida.
+    await vi.waitFor(() => expect(finishCallMock).toHaveBeenCalledTimes(1));
+    expect(finishCallMock).toHaveBeenCalledWith('987', expect.any(Number), '200');
+    await vi.waitFor(() =>
+      expect(escritasCallSessions.some(w => w.status === 'completed')).toBe(true),
+    );
+    expect(result.current.activeCalls.find(c => c.id === id)).toBeUndefined();
+  });
 });

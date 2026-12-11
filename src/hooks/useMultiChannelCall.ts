@@ -135,7 +135,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
   const [conference, setConference] = useState<ConferenceCall | null>(null);
   const conferenceDurationRef = useRef<number | null>(null);
 
-  const { startSession, endSession, currentSession, addAnalysis: addCallAnalysis, addTranscript: addDbTranscript } = useCallSession();
+  const { currentSession, endSession, startSession, addAnalysis: addCallAnalysis, addTranscript: addDbTranscript } = useCallSession();
   const { profile } = useAuthContext();
   const { registerCall, finishCall } = useBitrix();
 
@@ -151,8 +151,18 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
   }, [agentId]);
 
   const { startDurationTimer, stopDurationTimer, startHoldTimer, stopHoldTimer, stopAllTimers } = useCallTimers(setActiveCalls);
+
+  // E059/E-transfer: fecha a sessão de uma chamada encerrada no banco e no CRM,
+  // qualquer que seja o motivo do fim (desligou, abandonou ou foi transferida).
+  // Definido antes de useCallTransfer para que completeTransfer use o mesmo
+  // caminho de fechamento que endCall — antes, uma transferência completada
+  // removia a chamada de activeCalls sem nunca chamar endSession/finishCall,
+  // deixando o call_sessions e o CALL_ID do Bitrix abertos para sempre.
+  const closeCallSessionInDbRef = useRef<(ended: CallSession) => void>(() => {});
+
   const { transferCall, completeTransfer, cancelTransfer } = useCallTransfer(
-    activeCalls, activeCallId, setActiveCalls, setActiveCallId, setActiveChannel, stopDurationTimer, setCallHistory
+    activeCalls, activeCallId, setActiveCalls, setActiveCallId, setActiveChannel, stopDurationTimer, setCallHistory,
+    (ended) => closeCallSessionInDbRef.current(ended)
   );
 
   const currentCall = activeCalls.find(c => c.id === activeCallId) || null;
@@ -274,6 +284,60 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
     }));
   }, [activeCallId, startDurationTimer, startSession, profile, registrarChamadaNoBitrix]);
 
+  // E059/E-transfer: fecha a sessão de uma chamada encerrada no banco e no CRM,
+  // qualquer que seja o motivo do fim (desligou, abandonou ou foi transferida).
+  // Extraído de endCall para que completeTransfer use o mesmo caminho — antes,
+  // uma transferência completada removia a chamada de activeCalls sem nunca
+  // chamar endSession/finishCall, deixando o call_sessions e o CALL_ID do
+  // Bitrix abertos para sempre.
+  const closeCallSessionInDb = useCallback((ended: CallSession) => {
+    // E059: fecha a chamada no banco — só se a sessão ainda não foi encerrada
+    // (currentSession === null indica que ActiveCallBar já chamou endSession com resumo)
+    if (ended.dbSessionId && currentSession) {
+      const wasAnswered = ended.status === 'active' || ended.status === 'on-hold' ||
+        ended.status === 'conference' || ended.status === 'transferring';
+      const wasRinging = ended.status === 'ringing';
+      const finalStatus = wasAnswered ? 'completed' : wasRinging ? 'missed' : 'abandoned';
+      // E059: o desfecho vai para o banco, nao so para o log — a taxa de
+      // abandono e o nivel de servico (etapas 103/104) dependem dele.
+      void endSession(ended.duration, undefined, finalStatus).catch(err => {
+        log.error(`endSession falhou (${finalStatus}):`, err);
+      });
+      // Etapa 081: fecha a chamada no CRM com duracao e desfecho (200 atendida,
+      // 304 nao atendida). Sem CALL_ID nao existe o que fechar -- o registro
+      // segue pendente na fila e o log diz por que.
+      if (ended.bitrixCallId) {
+        void finishCall(ended.bitrixCallId, Math.max(0, Math.round(ended.duration)), finalStatus === 'completed' ? '200' : '304')
+          .catch(err => log.error('finishCall falhou', err));
+      } else {
+        log.warn('Chamada sem bitrixCallId: telephony.externalcall.finish nao enviado', { callId: ended.id });
+      }
+    } else if (!ended.dbSessionId) {
+      // Sem sessão no banco (nunca chegou a "active") a chamada perdida não
+      // deixava rastro: a taxa de abandono e o nível de serviço (etapas 103/104)
+      // ignoravam justamente as chamadas que ninguém atendeu. Grava agora, já
+      // no desfecho final, como o doc 08 §5 (Lado B) recomenda.
+      const wasAnswered = ended.status === 'active' || ended.status === 'on-hold' ||
+        ended.status === 'conference' || ended.status === 'transferring';
+      const finalStatus: EndedCallStatus = wasAnswered
+        ? 'completed'
+        : ended.status === 'ringing' ? 'missed' : 'abandoned';
+      void (async () => {
+        const { error } = await supabase.from('call_sessions').insert({
+          caller_name: ended.contactName ?? 'Cliente',
+          caller_phone: ended.phoneNumber ?? '',
+          agent_name: profile?.full_name ?? undefined,
+          direction: ended.direction ?? 'inbound',
+          status: finalStatus,
+          ended_at: new Date().toISOString(),
+          duration_seconds: Math.max(0, Math.round(ended.duration)),
+        });
+        if (error) log.error(`call_sessions não gravado (${finalStatus}):`, error);
+      })();
+    }
+  }, [currentSession, endSession, finishCall, profile]);
+  closeCallSessionInDbRef.current = closeCallSessionInDb;
+
   const endCall = useCallback((callId?: string) => {
     const targetId = callId || activeCallId;
     if (!targetId) return;
@@ -281,51 +345,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
     const ended = activeCalls.find(c => c.id === targetId);
     if (ended) {
       setCallHistory(prev => [{ ...ended, status: 'ended' as CallStatus }, ...prev].slice(0, 50));
-
-      // E059: fecha a chamada no banco — só se a sessão ainda não foi encerrada
-      // (currentSession === null indica que ActiveCallBar já chamou endSession com resumo)
-      if (ended.dbSessionId && currentSession) {
-        const wasAnswered = ended.status === 'active' || ended.status === 'on-hold' ||
-          ended.status === 'conference' || ended.status === 'transferring';
-        const wasRinging = ended.status === 'ringing';
-        const finalStatus = wasAnswered ? 'completed' : wasRinging ? 'missed' : 'abandoned';
-        // E059: o desfecho vai para o banco, nao so para o log — a taxa de
-        // abandono e o nivel de servico (etapas 103/104) dependem dele.
-        void endSession(ended.duration, undefined, finalStatus).catch(err => {
-          log.error(`endSession falhou (${finalStatus}):`, err);
-        });
-        // Etapa 081: fecha a chamada no CRM com duracao e desfecho (200 atendida,
-        // 304 nao atendida). Sem CALL_ID nao existe o que fechar -- o registro
-        // segue pendente na fila e o log diz por que.
-        if (ended.bitrixCallId) {
-          void finishCall(ended.bitrixCallId, Math.max(0, Math.round(ended.duration)), finalStatus === 'completed' ? '200' : '304')
-            .catch(err => log.error('finishCall falhou', err));
-        } else {
-          log.warn('Chamada sem bitrixCallId: telephony.externalcall.finish nao enviado', { callId: targetId });
-        }
-      } else if (!ended.dbSessionId) {
-        // Sem sessão no banco (nunca chegou a "active") a chamada perdida não
-        // deixava rastro: a taxa de abandono e o nível de serviço (etapas 103/104)
-        // ignoravam justamente as chamadas que ninguém atendeu. Grava agora, já
-        // no desfecho final, como o doc 08 §5 (Lado B) recomenda.
-        const wasAnswered = ended.status === 'active' || ended.status === 'on-hold' ||
-          ended.status === 'conference' || ended.status === 'transferring';
-        const finalStatus: EndedCallStatus = wasAnswered
-          ? 'completed'
-          : ended.status === 'ringing' ? 'missed' : 'abandoned';
-        void (async () => {
-          const { error } = await supabase.from('call_sessions').insert({
-            caller_name: ended.contactName ?? 'Cliente',
-            caller_phone: ended.phoneNumber ?? '',
-            agent_name: profile?.full_name ?? undefined,
-            direction: ended.direction ?? 'inbound',
-            status: finalStatus,
-            ended_at: new Date().toISOString(),
-            duration_seconds: Math.max(0, Math.round(ended.duration)),
-          });
-          if (error) log.error(`call_sessions não gravado (${finalStatus}):`, error);
-        })();
-      }
+      closeCallSessionInDb(ended);
     }
     setActiveCalls(prev => {
       const remaining = prev.filter(c => c.id !== targetId);
@@ -333,7 +353,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
       else if (remaining.length === 0) setActiveCallId(null);
       return remaining;
     });
-  }, [activeCallId, activeCalls, stopDurationTimer, endSession, currentSession, finishCall, profile]);
+  }, [activeCallId, activeCalls, stopDurationTimer, closeCallSessionInDb]);
 
   const endAllCalls = useCallback(() => {
     stopAllTimers();
