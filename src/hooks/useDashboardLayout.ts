@@ -1,4 +1,8 @@
- import { useState, useCallback } from 'react';
+ import { useState, useCallback, useEffect, useRef } from 'react';
+ import { supabase } from '@/integrations/supabase/client';
+ import type { Json } from '@/integrations/supabase/types';
+ import { useAuthContext } from '@/contexts/AuthContext';
+ import { logger } from '@/lib/logger';
  
  export type WidgetId = 
    | 'stats' 
@@ -29,6 +33,7 @@
  const STORAGE_KEY = 'voip-dashboard-layout';
  
  export function useDashboardLayout() {
+   const { user } = useAuthContext();
    const [layout, setLayout] = useState<WidgetLayout[]>(() => {
      try {
        const saved = localStorage.getItem(STORAGE_KEY);
@@ -40,11 +45,43 @@
      }
    });
    const [isEditing, setIsEditing] = useState(false);
+   // localStorage pinta a tela na hora; o banco e a fonte entre dispositivos
+   // e so sobrescreve o estado local depois que a resposta chega.
+   const hasSyncedFromRemote = useRef(false);
  
    const saveLayout = useCallback((newLayout: WidgetLayout[]) => {
      setLayout(newLayout);
      localStorage.setItem(STORAGE_KEY, JSON.stringify(newLayout));
-   }, []);
+     if (user) {
+       supabase
+         .from('user_preferences')
+         .upsert({ user_id: user.id, dashboard_layout: newLayout as unknown as Json }, { onConflict: 'user_id' })
+         .then(({ error }) => {
+           if (error) logger.error('Erro ao salvar layout do dashboard:', error);
+         });
+     }
+   }, [user]);
+ 
+   useEffect(() => {
+     if (!user || hasSyncedFromRemote.current) return;
+     hasSyncedFromRemote.current = true;
+     supabase
+       .from('user_preferences')
+       .select('dashboard_layout')
+       .eq('user_id', user.id)
+       .maybeSingle()
+       .then(({ data, error }) => {
+         if (error) {
+           logger.error('Erro ao carregar layout do dashboard:', error);
+           return;
+         }
+         const remoteLayout = (data as { dashboard_layout: WidgetLayout[] | null } | null)?.dashboard_layout;
+         if (Array.isArray(remoteLayout) && remoteLayout.length > 0) {
+           setLayout(remoteLayout);
+           localStorage.setItem(STORAGE_KEY, JSON.stringify(remoteLayout));
+         }
+       });
+   }, [user]);
  
    const resetLayout = useCallback(() => {
      saveLayout(DEFAULT_LAYOUT);

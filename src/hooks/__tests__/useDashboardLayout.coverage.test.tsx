@@ -1,5 +1,21 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { renderHook, act, waitFor } from '@testing-library/react';
+
+const fromMock = vi.fn();
+let mockUser: { id: string } | null = null;
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { from: (...args: unknown[]) => fromMock(...args) },
+}));
+
+vi.mock('@/contexts/AuthContext', () => ({
+  useAuthContext: () => ({ user: mockUser }),
+}));
+
+vi.mock('@/lib/logger', () => ({
+  logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn() },
+}));
+
 import { useDashboardLayout } from '@/hooks/useDashboardLayout';
 
 const STORAGE_KEY = 'voip-dashboard-layout';
@@ -7,6 +23,8 @@ const STORAGE_KEY = 'voip-dashboard-layout';
 describe('useDashboardLayout', () => {
   beforeEach(() => {
     localStorage.clear();
+    fromMock.mockReset();
+    mockUser = null;
   });
 
   it('initializes with default layout when nothing stored', () => {
@@ -66,5 +84,47 @@ describe('useDashboardLayout', () => {
       result.current.setIsEditing(true);
     });
     expect(result.current.isEditing).toBe(true);
+  });
+
+  it('sem usuario logado nao chama o Supabase', () => {
+    renderHook(() => useDashboardLayout());
+    expect(fromMock).not.toHaveBeenCalled();
+  });
+
+  it('com usuario logado, sincroniza o layout salvo no banco por cima do localStorage', async () => {
+    mockUser = { id: 'user-1' };
+    const remoteLayout = [{ id: 'stats' as const, visible: false }];
+    fromMock.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          maybeSingle: vi.fn().mockResolvedValue({ data: { dashboard_layout: remoteLayout }, error: null }),
+        }),
+      }),
+    });
+    const { result } = renderHook(() => useDashboardLayout());
+    await waitFor(() => expect(result.current.layout).toEqual(remoteLayout));
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual(remoteLayout);
+  });
+
+  it('com usuario logado, saveLayout grava no banco (upsert por user_id)', async () => {
+    mockUser = { id: 'user-1' };
+    const upsertMock = vi.fn().mockResolvedValue({ error: null });
+    fromMock.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({ maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }) }),
+      }),
+      upsert: upsertMock,
+    });
+    const { result } = renderHook(() => useDashboardLayout());
+    const newLayout = [{ id: 'stats' as const, visible: false }];
+    act(() => {
+      result.current.saveLayout(newLayout);
+    });
+    await waitFor(() =>
+      expect(upsertMock).toHaveBeenCalledWith(
+        { user_id: 'user-1', dashboard_layout: newLayout },
+        { onConflict: 'user_id' },
+      ),
+    );
   });
 });

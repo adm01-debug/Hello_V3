@@ -99,7 +99,7 @@ Legenda da coluna *Consumidor*: arquivo de produção (fora de `__tests__`) que 
 | useDNCCompliance | ✅ IMPLEMENTADO_TOTAL | `src/hooks/useDNCCompliance.ts:1`; teste `useDNCCompliance.coverage.test.tsx:5` | `ComplianceSettings.tsx`, `DNCListManager.tsx` | `dnc_list`, `compliance_settings`, `calling_hours_config`; rpc `add_to_dnc`, `check_calling_hours`, `check_dnc` | — |
 | useDashboardData (5 hooks) | ✅ IMPLEMENTADO_TOTAL | `src/hooks/useDashboardData.ts:1`; teste `useDashboardData.coverage.test.tsx:4` importa os 5 exports | `pages/Index.tsx`, `pages/Reports.tsx`, 4 componentes de dashboard | `call_sessions`; rpc `get_dashboard_stats`, `get_agents_with_active_calls`, `get_call_volume_stats`, `get_queue_stats` | — |
 | useDashboardGoals | ✅ IMPLEMENTADO_TOTAL | `src/hooks/useDashboardGoals.ts:1`; teste `useDashboardGoals.coverage.test.tsx:4` | `src/components/dashboard/DashboardGoalsSettings.tsx` | `dashboard_goals` | — |
-| useDashboardLayout | ✅ IMPLEMENTADO_TOTAL | `src/hooks/useDashboardLayout.ts:34` (localStorage); teste `useDashboardLayout.coverage.test.tsx:3` | `WidgetLibrary.tsx`, `pages/Index.tsx` | — (localStorage; **sem persistência no Supabase**) | Layout do dashboard não é sincronizado entre dispositivos |
+| useDashboardLayout | ✅ IMPLEMENTADO_TOTAL | `src/hooks/useDashboardLayout.ts:34` (localStorage + `user_preferences.dashboard_layout`); teste `useDashboardLayout.coverage.test.tsx:3` | `WidgetLibrary.tsx`, `pages/Index.tsx` | `user_preferences` (coluna `dashboard_layout`, migration `20261211120000`) | — |
 | useDealForecast | ✅ IMPLEMENTADO_TOTAL | `src/hooks/useDealForecast.ts:25` invoca `forecast-deals`; teste `useDealForecast.test.ts:4` | `src/components/executive/ForecastCard.tsx` | edge `forecast-deals` | — |
 | useDeals | ✅ IMPLEMENTADO_TOTAL | `src/hooks/useDeals.ts:48` (`from("deals")`), `:93` (`compute-deal-health`); testes `useDeals.test.ts:4`, `useDeals.conflict.test.ts:4` | `src/pages/Deals.tsx` | `deals`; edge `compute-deal-health` | — |
 | useDebouncedSearchParam | ✅ IMPLEMENTADO_TOTAL | `src/hooks/useDebouncedSearchParam.ts:1`; teste property-based `useDebouncedSearchParam.test.tsx:6` (fast-check) | 6 páginas (`Voicemail`, `SecurityAlerts`, `Recordings`, `Contacts`, `CallHistory`, `MeetingSummaries`) | — (URL search params) | — |
@@ -249,11 +249,15 @@ chamada de `activeCalls` para `callHistory` em memória. O teste
 que se esperava persistência — mas o hook não faz nenhuma. Transferência de chamada é operação
 de PBX; nada aqui alcança o backend.
 
-### 5. 🟡 `useDashboardLayout` persiste só em `localStorage`
+### 5. ✅ `useDashboardLayout` agora persiste em `user_preferences.dashboard_layout`
 
-`src/hooks/useDashboardLayout.ts:34` usa `localStorage`; nenhuma tabela. Consumido por
-`pages/Index.tsx` e `WidgetLibrary.tsx`. Layout do dashboard não sobrevive a troca de navegador ou
-dispositivo, enquanto `dashboard_goals` (hook irmão) persiste no banco — inconsistência de camada.
+Resolvido em 2026-12-11 (migration `20261211120000_dashboard_layout_user_preferences.sql`).
+`src/hooks/useDashboardLayout.ts` continua escrevendo em `localStorage` para pintar a tela na
+hora, mas agora também sincroniza com `user_preferences.dashboard_layout` (JSONB) quando há
+usuário autenticado: lê o layout remoto uma vez por sessão (sobrescrevendo o local se existir) e
+grava no banco a cada `saveLayout`/`toggleWidget`/`resetLayout`, no mesmo padrão de
+`dashboard_goals` e `useNotificationPreferences`. Testes em
+`useDashboardLayout.coverage.test.tsx` cobrem leitura remota e upsert.
 
 ---
 

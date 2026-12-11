@@ -798,6 +798,17 @@
       "arquivo": "20261210180000_revoke_anon_execute_funcoes.sql",
       "objetos": [],
       "observacao": "Hardening: medido 2026-12-10 que recalc_hold_time_from_events e webhook_inbox_touch (gatilho, PUBLIC) e reorder_dialer_favorites (grant direto para anon) ainda tinham EXECUTE para anon; a migration revoga das tres e fecha o DEFAULT PRIVILEGES de funcao no schema public. Nao cria objeto proprio."
+    },
+    {
+      "arquivo": "20261211120000_dashboard_layout_user_preferences.sql",
+      "objetos": [
+        {
+          "tipo": "coluna",
+          "tabela": "user_preferences",
+          "nome": "dashboard_layout"
+        }
+      ],
+      "observacao": "useDashboardLayout.ts so persistia em localStorage (docs/estado/hooks-parte1.md achado 5); adiciona coluna JSONB para sincronizar o layout de widgets entre dispositivos, no mesmo padrao das demais colunas de user_preferences."
     }
   ],
   "medicao20261209": {
