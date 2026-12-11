@@ -1,11 +1,11 @@
--- Etapa 171: documenta com medicao real em producao o estado das duas estruturas paralelas
--- de recuperacao de senha / verificacao de e-mail. Somente leitura.
+-- Etapa 171: documenta com medicao real em producao o estado do fluxo de recuperacao de senha
+-- e verificacao de e-mail. Somente leitura.
+-- Nota: password_reset_tokens e email_verification_tokens foram removidas na etapa 149 (2026-12-11)
+-- pois eram estruturas paralelas mortas (0 linhas, sem consumidor em codigo/UI).
 DO $$
 DECLARE
-  v_prt bigint; v_evt bigint; v_prr bigint; v_nao_conf bigint; v_conf bigint; v_idade numeric;
+  v_prr bigint; v_nao_conf bigint; v_conf bigint; v_idade numeric;
 BEGIN
-  EXECUTE 'SELECT count(*) FROM public.password_reset_tokens' INTO v_prt;
-  EXECUTE 'SELECT count(*) FROM public.email_verification_tokens' INTO v_evt;
   EXECUTE 'SELECT count(*) FROM public.password_reset_requests' INTO v_prr;
 
   -- Etapa 053: a coluna de confirmacao muda de forma conforme a versao do
@@ -28,8 +28,7 @@ BEGIN
       FROM auth.users;
   END IF;
 
-  RAISE NOTICE '171: password_reset_tokens=% | email_verification_tokens=% | password_reset_requests=%',
-    v_prt, v_evt, v_prr;
+  RAISE NOTICE '171: password_reset_requests=%', v_prr;
   RAISE NOTICE '171: auth.users total confirmados=% nao confirmados=% | conta nao confirmada mais antiga em dias=%',
     v_conf, v_nao_conf, v_idade;
 END $$;
