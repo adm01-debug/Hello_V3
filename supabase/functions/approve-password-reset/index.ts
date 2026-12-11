@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ApprovePasswordResetBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
-import { decidirPedido, marcarExpirado } from "./regra.ts";
+import { decidirPedido, marcarExpirado, resolverSiteUrl, urlResetSenha } from "./regra.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -14,6 +14,10 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabaseAnon = Deno.env.get('SUPABASE_ANON_KEY')!;
+    // Destino do link de recuperacao. Derivar de SUPABASE_URL produzia
+    // `*.lovable.app` (dominio da plataforma de origem), que nao e a producao:
+    // o usuario caia em pagina inexistente e nao trocava a senha.
+    const siteUrl = resolverSiteUrl(() => Deno.env.get('APP_SITE_URL'));
     
     // Get the authorization header to identify the admin
     const authHeader = req.headers.get('Authorization');
@@ -104,7 +108,7 @@ Deno.serve(async (req) => {
       type: 'recovery',
       email: resetRequest.user_email,
       options: {
-        redirectTo: `${supabaseUrl.replace('.supabase.co', '.lovable.app')}/reset-password`
+        redirectTo: urlResetSenha(siteUrl)
       }
     });
 

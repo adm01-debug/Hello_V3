@@ -93,12 +93,12 @@ Estão listados na seção 6. Os mais graves:
 ## 3. PARALISADO_PR — pronto ou meio pronto em PR que não entra na main
 
 ### Etapas do plano (29)
-- **013** (crít) HMAC whatsapp-inbound: passa quando o segredo não está configurado (fail-open). Nº de PR não registrado.
+- **013** (crít) HMAC whatsapp-inbound: passa quando o segredo não está configurado (fail-open). Nº de PR não registrado. `[resolvido]` `whatsapp-inbound/index.ts:8,28` usa `verifyHmac` de `_shared/webhook-signature.ts` e `WEBHOOK_ENFORCE_WAVOIP_SIGNATURE` trata `not_configured` como recusa, nao como passe.
 - **014** Assinatura email-inbound — PR #421.
 - **018** (crít) XOR → Vault: DROP/NOT NULL — PRs #567 e #578.
 - **022** Remover a coluna XOR — PR #578.
-- **023** voip-failover-notifier ainda aceita service_role por comparação não constante. Nº de PR não registrado.
-- **053** Teste de RLS contra Postgres real no CI — PR #565.
+- **023** voip-failover-notifier ainda aceita service_role por comparação não constante. Nº de PR não registrado. `[resolvido]` `voip-failover-notifier/index.ts:8,26` compara com `mesmaString` de `_shared/constant-time.ts`.
+- **053** Teste de RLS contra Postgres real no CI — PR #565. `[resolvido]` o job `Banco descartavel • apply + RLS` existe em `.github/workflows/ci.yml:234` e roda em toda PR.
 - **083** Gatilho da fila do CRM — PR #371 mergeada, mas a edge falha com 401 (deploy quebrado).
 - **103** Nível de serviço unificado: o front lê uma coluna que nenhuma migration cria. Nº de PR não registrado.
 - **104** e **114** Taxa de abandono e clamp no pacing — PR #594.
@@ -110,9 +110,9 @@ Estão listados na seção 6. Os mais graves:
 - **147** CHECK no status de call_sessions — PR #579.
 - **149** Tabelas sem uso — PR #601, só doc, sem a migration.
 - **151** Cron de enforce-sla. Nº de PR não registrado.
-- **238** Paginação nas telas de admin/auditoria (`.limit(10000)`). Nº de PR não registrado.
-- **239** (alta) O front já chama `rpc('contact_insights_metrics')` (PR #593), mas a função não existe na main; as PRs #589 e #592 seguem abertas. **A tela quebra.**
-- **241** Índice em `call_sessions.created_at`. Nº de PR não registrado.
+- **238** Paginação nas telas de admin/auditoria (`.limit(10000)`). Nº de PR não registrado. `[resolvido]` `src/hooks/useWebhookHealthData.ts:26` documenta que o teto foi removido (o PostgREST corta em silencio); nao restou `limit(10000)` em `src/`.
+- **239** (alta) O front já chama `rpc('contact_insights_metrics')`, mas a função não existe na main. **A tela quebra.** `[resolvido]` a funcao existe em `supabase/migrations/20261204030000_contact_insights_metrics.sql` e tem gate em `supabase/tests/etapa_239_contact_insights_test.sql` (EXECUTE so para authenticated, sem PUBLIC/anon).
+- **241** Índice em `call_sessions.created_at`. Nº de PR não registrado. `[resolvido]` duas migrations criam o indice (`20261203210000_call_sessions_created_at_idx.sql`, `20261205130000_call_sessions_created_at_idx.sql`); a segunda e o `IF NOT EXISTS` idempotente.
 - **242** e **243** Índices de uso real e trigram — PRs #574 e #589 (#516, #517, #537 e #538 foram fechadas).
 - **248** N+1 do melhor horário — PR #590.
 - **255** Retenção de logs em lotes — PR #579 (#556 foi fechada).
@@ -161,8 +161,8 @@ Estão listados na seção 6. Os altos são as edges dormentes expostas, as 46 r
 Formato: [gravidade] assunto (ids de origem agrupados).
 
 **ERRADO (42)**
-- [crít] Deploy de edge functions pelo CI quebrado (SUPABASE_ACCESS_TOKEN inválido, 401) — edges mergeadas não chegam à produção (PR-token, NOVO-11, agentes-lov-04)
-- [alta] Botão 'Criar Testes' grava sessões/alertas fictícios em produção (CallAlertsList; createTestData sem RBAC) (R3g, 002, agentes-tel-11, paginas-C1-09, H3-02)
+- [crít] Deploy de edge functions pelo CI quebrado (SUPABASE_ACCESS_TOKEN inválido, 401) — edges mergeadas não chegam à produção (PR-token, NOVO-11, agentes-lov-04). `[resolvido 2026-12-11]` o workflow `Deploy edge functions` publicou com sucesso nas runs `48885837687`, `48888042317` e `48888069396`; 100 funcoes respondem na API de management e 74 foram atualizadas em producao em 11/12. **Sobra um bloqueio novo:** o plano do projeto tem teto de 100 funcoes e `sync-colaboradores-dp` nunca pode ser criada (HTTP 402 `function.max_count`).
+- [alta] Botão 'Criar Testes' grava sessões/alertas fictícios em produção (CallAlertsList; createTestData sem RBAC) (R3g, 002, agentes-tel-11, paginas-C1-09, H3-02) — **[resolvido]** 2026-12-11: o insert já era barrado pela RLS (`Admin supervisor insert call_alerts`, `supabase/migrations/20260522151925_*.sql:40-45`); o botão agora só aparece para `admin`/`supervisor` (`src/components/alerts/CallAlertsList.tsx:57-70`) e o "Criar Dados" do ranking já estava sob `import.meta.env.DEV` (`src/pages/AgentRanking.tsx:49`). Teste: `src/components/alerts/__tests__/CallAlertsList.test.tsx`. A edge `global-load-test` já exige admin. Resta a limpeza dos dados já gravados (item de expurgo abaixo).
 - [alta] Tradução ao vivo órfã + callId sintético 'sip-<ts>' em call_quality_metrics/call_translations (R13b, WIRING-02, ACHADO-callid-sintetico-qualidade, A6)
 - [alta] PermissionGate anunciado no README sem uso real (gate de permissão na UI) (S8-permgate, R14)
 - [alta] ~69 funções SECURITY DEFINER executáveis por anon + falta ALTER DEFAULT PRIVILEGES (causa raiz) (A2, BA-default-privileges)
@@ -258,9 +258,9 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016) - **porta unica de conformidade entregue em A-297** (`src/lib/dialer/dialing-gate.ts`): DNC e horario conferidos antes de discar nos dois canais, emergencia liberada sem consulta.
 - [alta] Trackers de conversa sem detector: nada grava tracker_matches (worker previsto nunca feito) (005) - **detector entregue em A-298** (`_shared/tracker-detection.ts` + gancho em `transcribe-recording`).
 - [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016)
-- [alta] AgentGoalsProgress: current_calls sempre 0 (barra 0%) (paginas-C2-05)
-- [alta] useTrunkRealtimeMetrics: ocupação de tronco por rateio fictício (H4-02)
-- [alta] Prioridade de tronco contraditória entre manage (asc) e failover (desc) (E2-23)
+- [alta] AgentGoalsProgress: current_calls sempre 0 (barra 0%) (paginas-C2-05). `[resolvido]` `src/components/gamification/AgentGoalsProgress.tsx:92` calcula `current_calls: own.length` a partir das chamadas do agente.
+- [alta] useTrunkRealtimeMetrics: ocupação de tronco por rateio fictício (H4-02). `[resolvido]` `src/hooks/useTrunkRealtimeMetrics.ts:33` conta linhas abertas de `voip_trunk_usage_metrics` (sem `ended_at`) por tronco e divide por `max_channels` — nada de rateio.
+- [alta] Prioridade de tronco contraditória entre manage (asc) e failover (desc) (E2-23). `[verificado 2026-12-11: nao existe mais]` o unico ponto que ordena `voip_trunks.priority` e `voip-trunks-manage/index.ts:59` (`ascending: true`); nenhuma edge consome a ordem inversa.
 - [méd] Canal SMS bidirecional ausente (I23, 013)
 - [méd] Softphone exibe 'Latência: 45ms' e 'Codec: OPUS' fixos durante a chamada (NOVO-01)
 - [méd] Guard de integridade do AGENTS.md inócuo no push para main (A-044)

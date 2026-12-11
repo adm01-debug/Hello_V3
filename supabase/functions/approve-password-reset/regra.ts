@@ -23,3 +23,21 @@ export function decidirPedido(pedido: PedidoReset | null | undefined, agora: Dat
 export function marcarExpirado(acao: AcaoPedido): boolean {
   return acao === 'expirado';
 }
+
+/**
+ * Dominio de destino do link de recuperacao.
+ * Derivar de SUPABASE_URL colocava o usuario em `*.lovable.app` — o dominio da
+ * plataforma de origem, nao o da producao — e o link morria em pagina
+ * inexistente. A variavel `APP_SITE_URL` permite apontar outro dominio sem
+ * deploy; sem ela, usa a producao conhecida.
+ */
+export function resolverSiteUrl(env: () => string | undefined): string {
+  const declarado = env()?.trim();
+  const base = declarado && declarado.length > 0 ? declarado : 'https://hello-v3.vercel.app';
+  return base.replace(/\/+$/, '');
+}
+
+/** URL completa para onde a recuperacao de senha devolve o usuario. */
+export function urlResetSenha(siteUrl: string): string {
+  return `${siteUrl.replace(/\/+$/, '')}/reset-password`;
+}
