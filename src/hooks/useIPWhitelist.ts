@@ -91,7 +91,9 @@ export function useIPWhitelist(isAdmin: boolean) {
     if (!ip.trim()) { toast.error('IP é obrigatório'); return false; }
     if (!validateIP(ip, isCIDR)) { toast.error(isCIDR ? 'Formato CIDR inválido (ex: 192.168.1.0/24)' : 'Formato de IP inválido (ex: 192.168.1.100)'); return false; }
     try {
-      const { error } = await supabase.from('ip_whitelist').insert({ ip_address: ip.trim(), description: description.trim() || null, is_cidr: isCIDR, created_by: 'admin' });
+      // created_by vinha literal 'admin' e nao identificava ninguem na auditoria.
+      const { data: { user } } = await supabase.auth.getUser();
+      const { error } = await supabase.from('ip_whitelist').insert({ ip_address: ip.trim(), description: description.trim() || null, is_cidr: isCIDR, created_by: user?.email ?? user?.id ?? null });
       if (error) throw error;
       toast.success('IP adicionado à whitelist global');
       fetchData();

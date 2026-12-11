@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validate, string, array, number, optional, oneOf } from "../_shared/validator.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-
+import { requireUser } from '../_shared/auth.ts';
 interface Segment {
   speaker: string;
   start: number;
@@ -36,6 +36,11 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   try {
+    // E1-02: a edge nao verificava chamador nenhum — anonimo consumia CPU
+    // livremente e recebia a analise de qualquer callSessionId informado.
+    const acesso = await requireUser(req);
+    if (acesso instanceof Response) return acesso;
+
     const body = await req.json();
     const parsed = validate(body, {
       callSessionId: string({ min: 1 }),

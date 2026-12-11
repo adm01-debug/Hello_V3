@@ -24,13 +24,13 @@ describe('useIPValidation', () => {
     invoke.mockResolvedValueOnce({ data: null, error: { message: 'blocked' } });
     const { result } = renderHook(() => useIPValidation());
     const res = await result.current.validateIP();
-    expect(res).toEqual({ allowed: true, error: 'blocked' });
+    expect(res).toEqual({ allowed: false, indeterminate: true, error: 'blocked' });
   });
 
   it('handles thrown exception branch', async () => {
     invoke.mockRejectedValueOnce(new Error('network'));
     const { result } = renderHook(() => useIPValidation());
     const res = await result.current.validateIP();
-    expect(res).toEqual({ allowed: true, error: 'Validation service unavailable' });
+    expect(res).toEqual({ allowed: false, indeterminate: true, error: 'Validation service unavailable' });
   });
 });
