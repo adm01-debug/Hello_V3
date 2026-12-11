@@ -943,7 +943,7 @@
   {
    "arquivo": "src/hooks/__tests__/useCadences.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 71,
    "testa": [
     "src/hooks/useCadences.ts"
    ],
@@ -3479,11 +3479,11 @@
   {
    "arquivo": "src/pages/__tests__/Cadences.crud.test.tsx",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 160,
    "testa": [
     "src/pages/Cadences.tsx"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/pages/__tests__/CallHistory.deeplink.test.tsx",

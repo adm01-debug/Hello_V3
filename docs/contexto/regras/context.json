@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0f01dde5b993f244407a54689a7bf66aa7c34dd3",
+  "sha": "5c954ce8c73d03d7d0a9fc71141160284dc2a6f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-11 01:14 UTC",
+  "generated_at": "2026-12-11 01:38 UTC",
   "files_total": 2175,
   "code_files": 1944,
-  "code_lines": 239030
+  "code_lines": 239191
  },
  "version": "1.3.2",
- "facts_hash": "be2872aab1b7e53c",
+ "facts_hash": "029e1df53bff1ee0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -31169,6 +31169,7 @@
     "tables_transitive": [
      "agents",
      "cadence_enrollments",
+     "cadence_step_runs",
      "cadence_steps",
      "cadences",
      "contact_interactions",
@@ -37008,7 +37009,7 @@
   {
    "module": "src/hooks",
    "files": 401,
-   "lines": 52839,
+   "lines": 52871,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37032,6 +37033,7 @@
     "bitrix_users",
     "blocked_access_logs",
     "cadence_enrollments",
+    "cadence_step_runs",
     "cadence_steps",
     "cadences",
     "call_alerts",
@@ -37179,7 +37181,7 @@
     "useBitrix.ts: BitrixContact, BitrixLead, BitrixDeal, BitrixCallData, useBitrix",
     "useBlfBoard.ts: useBlfBoard",
     "useBlockedAccessLogs.ts: BlockedLog, DailyStats, ReasonStats, CountryStats, useBlockedAccessLogs",
-    "useCadences.ts: Cadence, CadenceStep, CadenceEnrollment, useCadences, useCadenceEnrollments",
+    "useCadences.ts: Cadence, CadenceStep, CadenceEnrollment, CadenceStepRun, useCadences, useCadenceEnrollments",
     "useCallAnalytics.ts: DateRange, useCallAnalytics",
     "useCallHistory.ts: CallSession, SessionWithSummary, Transcription, Analysis, CallSummary, DateRangePreset",
     "useCallMediaInjection.ts: InjectedAudioHandle, InjectAudio, UseCallMediaInjectionResult, useCallMediaInjection",
@@ -37309,7 +37311,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8643,
+   "lines": 8701,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -37509,7 +37511,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 26920,
+   "lines": 26991,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -38485,6 +38487,11 @@
      "src/hooks/useCadences.ts"
     ],
     "update": [
+     "src/hooks/useCadences.ts"
+    ]
+   },
+   "cadence_step_runs": {
+    "select": [
      "src/hooks/useCadences.ts"
     ]
    },
@@ -40375,6 +40382,15 @@
    ],
    "cadence_enrollments": [
     "id"
+   ],
+   "cadence_step_runs": [
+    "created_at",
+    "detail",
+    "enrollment_id",
+    "id",
+    "status",
+    "step_order",
+    "step_type"
    ],
    "cadence_steps": [
     "cadence_id",
@@ -42655,7 +42671,6 @@
    "_c",
    "_r",
    "_s",
-   "cadence_step_runs",
    "call_records",
    "deal_revenue_snapshots",
    "email_verification_tokens",
@@ -55194,6 +55209,11 @@
     "value": "200"
    },
    {
+    "file": "src/hooks/useCadences.ts",
+    "name": "RUNS_PAGE_SIZE",
+    "value": "300"
+   },
+   {
     "file": "src/hooks/useCallHistory.ts",
     "name": "PAGE_SIZE",
     "value": "50"
@@ -57522,6 +57542,12 @@
     "file": "src/hooks/useCadences.ts",
     "field": "status",
     "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useCadences.ts",
+    "field": "status",
+    "value": "done",
     "kind": "escreve"
    },
    {
@@ -76471,6 +76497,10 @@
     "name": "cancelar um inscrito chama updateEnrollmentStatus com cancelled"
    },
    {
+    "file": "src/pages/__tests__/Cadences.crud.test.tsx",
+    "name": "abre o historico da inscricao com o motivo da falha gravado pelo motor"
+   },
+   {
     "file": "src/pages/__tests__/CallHistory.deeplink.test.tsx",
     "name": "CallHistory - deep link dos acertos (etapa 157)"
    },
@@ -90174,6 +90204,9 @@
      "connected": [
       "escreve:src/data/mockData.ts",
       "escreve:src/hooks/useWavoipCall.ts"
+     ],
+     "done": [
+      "escreve:src/hooks/useCadences.ts"
      ],
      "retrieved": [
       "escreve:src/hooks/useCallPark.ts"
@@ -107164,11 +107197,12 @@
   },
   "src/hooks/useCadences.ts": {
    "path": "src/hooks/useCadences.ts",
-   "lines": 257,
+   "lines": 288,
    "exports": [
     "interface Cadence",
     "interface CadenceStep",
     "interface CadenceEnrollment",
+    "interface CadenceStepRun",
     "function useCadences",
     "function useCadenceEnrollments"
    ],
@@ -107218,6 +107252,10 @@
      "op": "select"
     },
     {
+     "table": "cadence_step_runs",
+     "op": "select"
+    },
+    {
      "table": "cadence_enrollments",
      "op": "update"
     }
@@ -107229,6 +107267,15 @@
     ],
     "cadences": [
      "id"
+    ],
+    "cadence_step_runs": [
+     "created_at",
+     "detail",
+     "enrollment_id",
+     "id",
+     "status",
+     "step_order",
+     "step_type"
     ],
     "cadence_enrollments": [
      "id"
@@ -107253,12 +107300,21 @@
     {
      "name": "ENROLLMENTS_PAGE_SIZE",
      "value": "200"
+    },
+    {
+     "name": "RUNS_PAGE_SIZE",
+     "value": "300"
     }
    ],
    "status_values": [
     {
      "field": "status",
      "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "done",
      "kind": "escreve"
     },
     {
@@ -115092,7 +115148,7 @@
   },
   "src/hooks/__tests__/useCadences.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useCadences.coverage.test.tsx",
-   "lines": 70,
+   "lines": 71,
    "is_test": true,
    "tests": [
     "useCadences",
@@ -118188,7 +118244,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8509,
+   "lines": 8567,
    "exports": [
     "type Json",
     "type Database",
@@ -123271,7 +123327,7 @@
   },
   "src/pages/Cadences.tsx": {
    "path": "src/pages/Cadences.tsx",
-   "lines": 457,
+   "lines": 516,
    "exports": [
     "function Cadences"
    ],
@@ -125336,7 +125392,7 @@
   },
   "src/pages/__tests__/Cadences.crud.test.tsx": {
    "path": "src/pages/__tests__/Cadences.crud.test.tsx",
-   "lines": 148,
+   "lines": 160,
    "is_test": true,
    "tests": [
     "Cadences: acoes de edicao e exclusao na tela",
@@ -125349,7 +125405,8 @@
     "inscrever um contato envia cadencia, contato e agente logado",
     "nao deixa inscrever de novo um contato que ja esta na cadencia",
     "pausar um inscrito chama updateEnrollmentStatus com paused",
-    "cancelar um inscrito chama updateEnrollmentStatus com cancelled"
+    "cancelar um inscrito chama updateEnrollmentStatus com cancelled",
+    "abre o historico da inscricao com o motivo da falha gravado pelo motor"
    ]
   },
   "src/pages/__tests__/CallHistory.deeplink.test.tsx": {
@@ -137373,10 +137430,23 @@
   }
  },
  "git": {
-  "sha": "0f01dde5b993f244407a54689a7bf66aa7c34dd3",
+  "sha": "5c954ce8c73d03d7d0a9fc71141160284dc2a6f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5c954ce",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(cadencias): mostra o historico de execucao de cada inscricao (#760)",
+    "files": [
+     "src/hooks/__tests__/useCadences.coverage.test.tsx",
+     "src/hooks/useCadences.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/Cadences.tsx",
+     "src/pages/__tests__/Cadences.crud.test.tsx"
+    ]
+   },
    {
     "sha": "0f01dde",
     "date": "2026-12-10",
@@ -137715,17 +137785,6 @@
      "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql",
      "supabase/migrations/manifest.json"
     ]
-   },
-   {
-    "sha": "1d29eca",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix: indicador de SLA para de inflar quando conversas atrasadas sao fechadas (#655)",
-    "files": [
-     "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql",
-     "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
-     "supabase/tests/storage_objects_policies_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -137750,6 +137809,10 @@
     3
    ],
    [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
     "src/pages/Marketplace.tsx",
     2
    ],
@@ -137766,8 +137829,20 @@
     2
    ],
    [
-    "supabase/tests/storage_objects_policies_rls_test.sql",
-    2
+    "src/hooks/__tests__/useCadences.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCadences.ts",
+    1
+   ],
+   [
+    "src/pages/Cadences.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/Cadences.crud.test.tsx",
+    1
    ],
    [
     "src/pages/marketing/MarketingLayout.tsx",
@@ -137791,22 +137866,6 @@
    ],
    [
     "src/lib/chat-widget/__tests__/embed.test.ts",
-    1
-   ],
-   [
-    "src/lib/chat-widget/client.ts",
-    1
-   ],
-   [
-    "src/lib/chat-widget/embed.ts",
-    1
-   ],
-   [
-    "src/pages/ChatWidget.tsx",
-    1
-   ],
-   [
-    "src/pages/Settings.tsx",
     1
    ]
   ]

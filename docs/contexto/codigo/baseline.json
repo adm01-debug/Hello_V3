@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0f01dde5b993f244407a54689a7bf66aa7c34dd3",
+  "commit": "5c954ce8c73d03d7d0a9fc71141160284dc2a6f1",
   "branch": "main",
-  "data_commit": "2026-12-10T22:08:04-03:00",
+  "data_commit": "2026-12-10T22:08:53-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5c954ce",
+    "data": "2026-12-10",
+    "assunto": "feat(cadencias): mostra o historico de execucao de cada inscricao (#760)"
+   },
    {
     "sha": "0f01dde",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "97277da",
     "data": "2026-12-08",
     "assunto": "fix(vigia-filas): fila de entrada de webhook entra no vigia (etapa 232) (#704)"
-   },
-   {
-    "sha": "abb035f",
-    "data": "2026-12-08",
-    "assunto": "fix(escala): aderencia passa a medir historico real de status (etapa 296) (#707)"
    }
   ],
-  "arquivos_mudados_7d": 672,
+  "arquivos_mudados_7d": 676,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "src/pages/admin",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -230,11 +230,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/qa/03-ACHADOS.md",
-    "mudancas": 9
+    "arquivo": "deno.lock",
+    "mudancas": 8
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2125,
   "arquivos_codigo": 1516,
-  "linhas_codigo": 203282,
+  "linhas_codigo": 203443,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,11 +412,11 @@
   },
   "src/hooks": {
    "arquivos": 401,
-   "linhas": 52839
+   "linhas": 52871
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8643
+   "linhas": 8701
   },
   "src/lib": {
    "arquivos": 187,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 26920
+   "linhas": 26991
   },
   "src/routes": {
    "arquivos": 5,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8509
+   "linhas": 8567
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -489,6 +489,10 @@
    "linhas": 534
   },
   {
+   "arquivo": "src/pages/Cadences.tsx",
+   "linhas": 516
+  },
+  {
    "arquivo": "src/hooks/usePredictiveDialer.ts",
    "linhas": 503
   },
@@ -503,10 +507,6 @@
   {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
    "linhas": 474
-  },
-  {
-   "arquivo": "src/pages/Cadences.tsx",
-   "linhas": 457
   },
   {
    "arquivo": "src/hooks/useDNCCompliance.ts",
@@ -567,7 +567,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 8
+  "arquivos_acima_500_linhas": 9
  },
  "todos": [
   {

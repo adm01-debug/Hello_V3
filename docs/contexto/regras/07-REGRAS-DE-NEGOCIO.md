@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f01dde5b9` · branch `main` · 2026-12-11 01:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5c954ce8c7` · branch `main` · 2026-12-11 01:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -914,6 +914,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `dialing` | compara | `src/components/dialer/PredictiveDialerPanel.tsx` |
 | `status` | `disconnected` | compara, escreve | `src/components/calls/UnifiedSoftphone.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>`src/lib/elevenlabs-stub.ts` |
 | `status` | `disponivel` | escreve | `src/pages/Marketplace.tsx` |
+| `status` | `done` | escreve | `src/hooks/useCadences.ts` |
 | `status` | `down` | compara, escreve | `src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts` |
 | `status` | `draft` | compara, escreve | `src/hooks/useKnowledgeBase.ts`<br>`src/hooks/useScorecards.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/Scorecards.tsx`<br>`supabase/functions/auto-scorecard/index.ts`<br>… +1 |
 | `status` | `ended` | compara, escreve | `src/hooks/useCallTransfer.ts`<br>`src/hooks/useMultiChannelCall.ts`<br>`src/hooks/useSupervisorPanel.ts`<br>`src/pages/VideoConference.tsx` |
@@ -1999,6 +2000,7 @@ _nenhum item encontrado_
 | `MAX_BYTES` | `2` | `src/hooks/useAvatar.ts` |
 | `CADENCES_PAGE_SIZE` | `50` | `src/hooks/useCadences.ts` |
 | `ENROLLMENTS_PAGE_SIZE` | `200` | `src/hooks/useCadences.ts` |
+| `RUNS_PAGE_SIZE` | `300` | `src/hooks/useCadences.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useCallHistory.ts` |
 | `RECORDINGS_LIMIT` | `200` | `src/hooks/useCallRecording.ts` |
 | `CLIENT_ERRORS_PAGE_SIZE` | `25` | `src/hooks/useClientErrors.ts` |
@@ -2816,7 +2818,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4054 testes em 496 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4055 testes em 496 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2902,6 +2904,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/meeting-summary-utils.test.ts` | 12 | isValidActionItem · aceita item válido · rejeita prioridade inválida · rejeita sem descrição … |
 | `src/lib/__tests__/security-alerts-webhook-validation.test.ts` | 12 | validateWebhookConfig · aceita config mínima válida sem erros nem avisos · aceita URL vazia (= remover config) · rejeita URL inválida: %s … |
 | `src/lib/validation/__tests__/zod-schemas.property.test.ts` | 12 | Zod schemas — property-based (1000 runs cada) · uuidSchema aceita UUIDs válidos · uuidSchema rejeita strings arbitrárias não-UUID · emailSchema aceita emails válidos … |
+| `src/pages/__tests__/Cadences.crud.test.tsx` | 12 | Cadences: acoes de edicao e exclusao na tela · mostra os controles de editar, ativar/desativar e excluir na cadencia · desativar a cadencia grava is_active=false pelo id · salvar o dialogo de edicao envia nome e descricao … |
 | `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 11 | useAccounts coverage · handles load error · create success · create error returns null … |
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 11 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
@@ -2919,7 +2922,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/voice-biometrics.coverage.test.ts` | 11 | voice-biometrics: isValidEmbedding · accepts an array of correct dimension with finite numbers · rejects non-arrays · rejects wrong-length arrays … |
 | `src/lib/__tests__/voipProactiveSnapshot.coverage.test.ts` | 11 | voipProactiveSnapshot · isProactiveEnabled reflects localStorage pref · setProactiveEnabled writes the pref · shouldRunProactiveCheck false when disabled … |
 | `src/lib/audio/__tests__/preferredDevices.test.ts` | 11 | preferredDevices · guarda e le a preferencia por aparelho e limpa no padrao · sem preferencia usa o padrao do sistema · aplica o aparelho escolhido preservando as opcoes da chamada … |
-| `src/pages/__tests__/Cadences.crud.test.tsx` | 11 | Cadences: acoes de edicao e exclusao na tela · mostra os controles de editar, ativar/desativar e excluir na cadencia · desativar a cadencia grava is_active=false pelo id · salvar o dialogo de edicao envia nome e descricao … |
 | `supabase/functions/_shared/__tests__/resilient-fetch.test.ts` | 11 | resilientFetch: sucesso em 2xx passa direto · resilientFetch: 500 é reciclado e sucede na 3ª tentativa · resilientFetch: 404 NÃO é reciclado · resilientFetch: 500 esgota retries e propaga … |
 | `supabase/functions/health-check/__tests__/slo-budget_test.ts` | 11 | budget - sem falhas mantem o budget intacto · budget - falha igual a tolerancia zera o budget · budget - falha acima da tolerancia escala o burn rate · budget - metade da tolerancia entra em warning … |
 | `src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx` | 10 | WebhookSecretsCard · mostra estado vazio com chamada para cadastrar quando nao ha segredo · nunca renderiza o segredo completo antes de revelar · revela e copia o valor completo quando o admin pede … |

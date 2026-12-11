@@ -1085,6 +1085,7 @@
    "tabelas": [
     "agents",
     "cadence_enrollments",
+    "cadence_step_runs",
     "cadence_steps",
     "cadences",
     "contact_interactions",
