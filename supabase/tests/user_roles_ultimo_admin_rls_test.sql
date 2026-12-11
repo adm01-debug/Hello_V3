@@ -9,6 +9,20 @@
 -- Rodar com: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f <este arquivo>
 
 \set ON_ERROR_STOP on
+
+-- O job "aplicar" roda estes testes contra producao, onde a migration desta PR
+-- ainda pode nao estar aplicada (ela so entra pelo workflow manual, com o dono).
+-- Sem o trigger nao ha o que validar: avisa e sai sem falhar, em vez de acusar
+-- uma migration ausente como regressao de teste. No banco descartavel do CI o
+-- trigger existe e o teste roda inteiro.
+select exists (
+  select 1 from pg_trigger
+   where tgname = 'trg_user_roles_guard_ultimo_admin'
+     and tgrelid = 'public.user_roles'::regclass
+     and not tgisinternal
+) as tem_guard \gset
+
+\if :tem_guard
 begin;
 
 -- Estado limpo: o seed pode ja ter admins, e o proprio guard impede zerar a
@@ -93,3 +107,6 @@ begin
 end $$;
 
 rollback;
+\else
+\echo 'PULADO: trigger trg_user_roles_guard_ultimo_admin ausente (migration 20261212120000 ainda nao aplicada neste banco)'
+\endif
