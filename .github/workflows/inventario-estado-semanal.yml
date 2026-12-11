@@ -101,21 +101,13 @@ jobs:
             echo "Inventário sem mudança de conteúdo — nenhum PR a abrir."
           fi
 
-      - name: Abrir ou atualizar PR do inventário
+      - name: Abrir ou atualizar PR do inventario
         id: pull-request
         if: steps.mudou.outputs.valor == 'true'
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
-        env:
-          HUSKY: '0'  # Evita que o hook pre-push do Husky bloqueie o push interno da action
         with:
           token: ${{ github.token }}
-          base: main
           branch: automation/inventario-estado
-          delete-branch: true
-          commit-message: 'chore: inventario do estado real [auto]'
-          title: 'chore: inventário do estado real (semanal)'
-          body: 'Inventário refeito automaticamente.'
-          add-paths: inventario/estado/
 
       # PR aberto com GITHUB_TOKEN não dispara workflows: os checks nascem em action_required.
       # Mesmo destravamento do types-sync.yml (provado no run 36134562996), restrito à branch deste PR.
