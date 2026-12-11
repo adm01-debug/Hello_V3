@@ -413,8 +413,9 @@ inteiro do **Supabase Auth**; as duas tabelas paralelas do banco são código mo
 
 As duas tabelas (`password_reset_tokens`, `email_verification_tokens`) podem ser **removidas**:
 0 linhas, 0 referências em `src/` e `supabase/functions/` (fora de `types.ts` e de um teste de RLS que só
-verifica o `GRANT`), e o produto faz o mesmo trabalho pelo GoTrue. A remoção continua sendo DDL da
-etapa 149 — **não foi feita aqui**, conforme o plano.
+verifica o `GRANT`), e o produto faz o mesmo trabalho pelo GoTrue. A remoção foi executada na
+etapa 149 — `supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql`, autorizado
+pelo dono em 2026-12-11.
 
 ## Índices que o plano citava e que não existem no repositório (A-109, etapa 137)
 
@@ -529,11 +530,11 @@ por REST com a chave de serviço (`Prefer: count=exact`) e busca de referência 
 
 | tabela | linhas | referência no código | decisão |
 | --- | --- | --- | --- |
-| `password_reset_tokens` | 0 | **nenhuma** | estrutura paralela morta: o fluxo vivo é `password_reset_requests` (`request-password-reset`, `approve-password-reset`, `PasswordResetApproval.tsx`). Candidata a remoção |
-| `email_verification_tokens` | 0 | **nenhuma** | a verificação de e-mail é toda do Supabase Auth (GoTrue); a tabela nunca é lida nem escrita. Candidata a remoção |
+| `password_reset_tokens` | 0 | **nenhuma** | estrutura paralela morta: o fluxo vivo é `password_reset_requests` (`request-password-reset`, `approve-password-reset`, `PasswordResetApproval.tsx`). **Removida em 2026-12-11 (migration etapa 149)** |
+| `email_verification_tokens` | 0 | **nenhuma** | a verificação de e-mail é toda do Supabase Auth (GoTrue); a tabela nunca é lida nem escrita. **Removida em 2026-12-11 (migration etapa 149)** |
 | `account_journey_history` | 0 | `src/hooks/useAccountJourney.ts:73` (select) e `:120` (insert) | **não é órfã** — tem consumidor, só está vazia. Mantém |
 | `customer_journey_stages` | 0 | `useAccountJourney.ts:54` + seed da migration | mantém |
-| `queue_skill_requirements` | 0 | só `types.ts:5444` | sem consumidor hoje; a tela `/skills` usa `skills`/`agent_skills`. Candidata a remoção |
+| `queue_skill_requirements` | 0 | só `types.ts:5444` | sem consumidor hoje; a tela `/skills` usa `skills`/`agent_skills`. **Removida em 2026-12-11 (migration etapa 149)** |
 | `entity_versions` | 0 | só `types.ts:3775` | **fora do escopo**: está no meio da contradição da etapa 132. Não mexer |
 
 O que o produto perderia se as três candidatas saíssem: nada em comportamento —
