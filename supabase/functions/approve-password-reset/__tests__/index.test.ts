@@ -4,7 +4,7 @@
 
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
-import { decidirPedido, marcarExpirado } from "../regra.ts";
+import { decidirPedido, marcarExpirado, resolverSiteUrl, urlResetSenha } from "../regra.ts";
 import { edgeLocalDisponivel } from "../../_shared/__tests__/local-supabase.ts";
 
 /** O Kong do stack local responde 503/502 para edge que ele nao tem: nao e "disponivel". */
@@ -91,4 +91,23 @@ Deno.test("approve-password-reset: pedido vencido e recusado e marcado como expi
 Deno.test("approve-password-reset: vencimento ilegivel segue para aprovacao", () => {
   assertEquals(decidirPedido({ status: "pending", expires_at: null }, AGORA), "aprovar");
   assertEquals(decidirPedido({ status: "pending" }, AGORA), "aprovar");
+});
+
+// O link de recuperacao apontava para `*.lovable.app` (dominio da plataforma de
+// origem) porque era derivado de SUPABASE_URL. A producao e o dominio da Vercel.
+Deno.test("approve-password-reset: sem APP_SITE_URL o link vai para a producao", () => {
+  assertEquals(resolverSiteUrl(() => undefined), "https://hello-v3.vercel.app");
+  assertEquals(resolverSiteUrl(() => ""), "https://hello-v3.vercel.app");
+  assertEquals(resolverSiteUrl(() => "   "), "https://hello-v3.vercel.app");
+});
+
+Deno.test("approve-password-reset: APP_SITE_URL declarado vence e perde a barra final", () => {
+  assertEquals(resolverSiteUrl(() => "https://app.exemplo.com.br"), "https://app.exemplo.com.br");
+  assertEquals(resolverSiteUrl(() => "https://app.exemplo.com.br/"), "https://app.exemplo.com.br");
+});
+
+Deno.test("approve-password-reset: o link nunca cai em dominio lovable.app", () => {
+  const url = urlResetSenha(resolverSiteUrl(() => undefined));
+  assert(!url.includes("lovable.app"));
+  assertEquals(url, "https://hello-v3.vercel.app/reset-password");
 });
