@@ -2655,6 +2655,12 @@
    "src/lib/logger.ts",
    "src/lib/safe-number.ts"
   ],
+  "src/hooks/useDashboardLayout.ts": [
+   "src/contexts/AuthContext.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/useDataLakeExports.ts": [
    "src/integrations/supabase/client.ts"
   ],

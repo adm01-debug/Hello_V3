@@ -332,7 +332,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -344,6 +344,7 @@
     "src/contexts/SessionExpiryContext.tsx",
     "src/hooks/telemetry/useTelemetry.ts",
     "src/hooks/useAvatar.ts",
+    "src/hooks/useDashboardLayout.ts",
     "src/hooks/useMFA.ts",
     "src/hooks/useMultiChannelCall.ts",
     "src/hooks/useMultiDeviceRing.ts",
@@ -362,8 +363,7 @@
     "src/pages/Learning.tsx",
     "src/pages/Login.tsx",
     "src/pages/Onboarding.tsx",
-    "src/pages/Passkeys.tsx",
-    "src/pages/PasswordResetApproval.tsx"
+    "src/pages/Passkeys.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -2200,13 +2200,18 @@
    "hooks_exportados": [
     "useDashboardLayout"
    ],
-   "linhas": 68,
+   "linhas": 105,
    "dominio": "hooks",
-   "tabelas": [],
+   "tabelas": [
+    "user_preferences"
+   ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useAuthContext",
     "useCallback",
+    "useEffect",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [],

@@ -2031,6 +2031,7 @@
     "hold_events",
     "queue_metrics_settings",
     "scheduled_callbacks",
+    "user_preferences",
     "user_profiles",
     "user_roles",
     "whisper_messages"

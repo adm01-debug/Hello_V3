@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "100b3759983fee29484a38a6240b8a0a68210a09",
+  "commit": "7f8d24a79853cac54dd18b4e1834a61884cd1ebe",
   "branch": "main",
-  "data_commit": "2026-12-11T08:57:32-03:00",
+  "data_commit": "2026-12-11T10:06:21-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7f8d24a",
+    "data": "2026-12-11",
+    "assunto": "feat(dashboard): persiste o layout de widgets em user_preferences (#764)"
+   },
+   {
+    "sha": "28fea1c",
+    "data": "2026-12-11",
+    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)"
+   },
    {
     "sha": "100b375",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "5cdf1b1",
     "data": "2026-12-09",
     "assunto": "fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)"
-   },
-   {
-    "sha": "d1749eb",
-    "data": "2026-12-08",
-    "assunto": "test(banco): gate da etapa 068 cobre existencia e dry-run das rotinas (#738)"
-   },
-   {
-    "sha": "28fa988",
-    "data": "2026-12-08",
-    "assunto": "fix(auditoria): desempate por id na paginacao da trilha de roles (#737)"
    }
   ],
-  "arquivos_mudados_7d": 647,
+  "arquivos_mudados_7d": 530,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 175
+    "mudancas": 173
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 175
+    "mudancas": 173
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "package.json",
@@ -230,11 +230,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "deno.lock",
-    "mudancas": 8
+    "arquivo": "supabase/migrations/manifest.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "supabase/migrations/manifest.json",
+    "arquivo": "deno.lock",
     "mudancas": 8
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/qa/03-ACHADOS.md",
+    "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2126,
+  "arquivos_total": 2127,
   "arquivos_codigo": 1516,
-  "linhas_codigo": 203531,
+  "linhas_codigo": 203631,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 211,
   "edge_functions": 101,
   "tabelas": 178,
-  "migrations": 352,
+  "migrations": 353,
   "cron_jobs": 23,
   "testes": 579,
   "workflows": 7,
@@ -412,11 +412,11 @@
   },
   "src/hooks": {
    "arquivos": 401,
-   "linhas": 52959
+   "linhas": 53056
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8701
+   "linhas": 8704
   },
   "src/lib": {
    "arquivos": 187,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8567
+   "linhas": 8570
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

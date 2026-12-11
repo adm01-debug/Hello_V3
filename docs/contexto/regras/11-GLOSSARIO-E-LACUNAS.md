@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `100b375998` · branch `main` · 2026-12-11 12:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f8d24a798` · branch `main` · 2026-12-11 13:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -176,7 +176,7 @@
 | `user_ip_restrictions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `user_mfa_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `user_passkeys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `user_preferences` | Preferências de notificação e áudio por usuário (E076/E077) | 12 colunas | migration |
+| `user_preferences` | Preferências de notificação e áudio por usuário (E076/E077) | 13 colunas | migration |
 | `user_profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `video_conferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |

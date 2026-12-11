@@ -1270,11 +1270,11 @@
   {
    "arquivo": "src/hooks/__tests__/useDashboardLayout.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 131,
    "testa": [
     "src/hooks/useDashboardLayout.ts"
    ],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/__tests__/useDataLakeExports.test.tsx",

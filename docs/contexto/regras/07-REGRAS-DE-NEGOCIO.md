@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `100b375998` · branch `main` · 2026-12-11 12:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f8d24a798` · branch `main` · 2026-12-11 13:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2818,7 +2818,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4058 testes em 496 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4061 testes em 496 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2933,6 +2933,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCallPark.test.tsx` | 10 | useCallPark · carrega orbitas e chamadas estacionadas · agrupa as estacionadas por orbita · nextFreeSlot pula a vaga ocupada e devolve null para orbita inexistente … |
 | `src/hooks/__tests__/useCallQueues.test.tsx` | 10 | useCallQueues · carrega filas e participantes · conta so participantes ativos por fila · erro na leitura de filas reprova o hook … |
 | `src/hooks/__tests__/useDashboardGoals.coverage.test.tsx` | 10 | useDashboardGoals · fetches goals on mount · handles fetch error · opens dialog for new and for editing … |
+| `src/hooks/__tests__/useDashboardLayout.coverage.test.tsx` | 10 | useDashboardLayout · initializes with default layout when nothing stored · initializes from stored layout · saves a new layout and persists to localStorage … |
 | `src/hooks/__tests__/useGeoBlocking.coverage.test.tsx` | 10 | useGeoBlocking · carrega settings, restrictions e logs · inicializa settings quando ausentes · atualiza settings com sucesso … |
 | `src/hooks/__tests__/useIPWhitelist.coverage.test.tsx` | 10 | useIPWhitelist · does not fetch when not admin · fetches data when admin · publishes the read error instead of an empty list … |
 | `src/hooks/__tests__/useLiveTranslation.coverage.test.tsx` | 10 | useLiveTranslation · returns initial state · does nothing without callSessionId or empty text · queues short utterances below minWords without invoking … |
@@ -3032,7 +3033,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAuditLog.coverage.test.tsx` | 7 | useAuditLog · logEvent chama rpc com os parâmetros corretos · logEvent registra erro quando rpc retorna error · logEvent captura exceção lançada … |
 | `src/hooks/__tests__/useBestTimeToContact.coverage.test.tsx` | 7 | useBestTimeToContact (coverage) · loads pattern and top patterns when contactId provided · does not query single pattern when no contactId (disabled) · recompute success path … |
 | `src/hooks/__tests__/useCallMediaInjection.test.ts` | 7 | useCallMediaInjection · marca o audio como tocando quando a injecao funciona · tocar o mesmo audio de novo para a reproducao · troca de audio encerrando o anterior … |
-| `src/hooks/__tests__/useDashboardLayout.coverage.test.tsx` | 7 | useDashboardLayout · initializes with default layout when nothing stored · initializes from stored layout · saves a new layout and persists to localStorage … |
 | `src/hooks/__tests__/useDeviceDetection.coverage.test.tsx` | 7 | useDeviceDetection · returns device info helpers · detects new device when existing sessions and new IP · no notification when no existing sessions … |
 | `src/hooks/__tests__/useDeviceLabel.test.ts` | 7 | useDeviceLabel · hidrata com o valor local antes de qualquer rede · adota o apelido do perfil quando este dispositivo ainda usa o rotulo padrao · apelido local manual vence o perfil e e promovido para o perfil quando este esta vazio … |
 | `src/hooks/__tests__/useExtensionAudit.scenarios.test.ts` | 7 | useExtensionAudit — cenários (fire-and-forget) · envia RPC log_audit_event com payload correto · lida com erro do RPC sem lançar (fire-and-forget) · lida com exception do RPC sem propagar … |

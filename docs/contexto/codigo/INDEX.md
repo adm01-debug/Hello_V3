@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `100b3759983fee29484a38a6240b8a0a68210a09` (2026-12-11T08:57:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7f8d24a79853cac54dd18b4e1834a61884cd1ebe` (2026-12-11T10:06:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1473), SQL (428), Markdown (139), JavaScript (39), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1473), SQL (429), Markdown (139), JavaScript (39), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2126 |
+| arquivos_total | 2127 |
 | arquivos_codigo | 1516 |
-| linhas_codigo | 203531 |
+| linhas_codigo | 203631 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 211 |
 | edge_functions | 101 |
 | tabelas | 178 |
-| migrations | 352 |
+| migrations | 353 |
 | cron_jobs | 23 |
 | testes | 579 |
 | workflows | 7 |
@@ -76,7 +76,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/compliance | 0 | 0 | 19 | 3 | 0 | 8 |
 | components/contacts | 0 | 0 | 14 | 6 | 3 | 7 |
 | components/conversation-intelligence | 0 | 0 | 7 | 5 | 2 | 5 |
-| components/dashboard | 0 | 0 | 12 | 13 | 1 | 5 |
+| components/dashboard | 0 | 0 | 12 | 19 | 1 | 8 |
 | components/dialer | 0 | 0 | 16 | 26 | 6 | 22 |
 | components/executive | 0 | 0 | 18 | 29 | 6 | 22 |
 | components/gamification | 0 | 0 | 7 | 3 | 0 | 7 |
@@ -390,22 +390,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11850 nós · 30729 arestas · 1029 comunidades · grafo do commit `100b3759`
-- comunidades maiores: lucide-react (335), vitest (267), supabase/client.ts (216), react (192), buildCorsHeaders (156), usePageTitle (147), @tanstack/react-query (147), select.tsx (140), cn (135), utils.ts (123), protectedRoutes.tsx (116), 5. Em uso por rota (114)
+- 11853 nós · 30740 arestas · 1046 comunidades · grafo do commit `7f8d24a7`
+- comunidades maiores: lucide-react (327), vitest (287), supabase/client.ts (268), protectedRoutes.tsx (171), @tanstack/react-query (163), react (161), select.tsx (151), usePageTitle (138), react-router-dom (124), cn (116), buildCorsHeaders (115), Rotas protegidas sem `roles:` (etapa 090) (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (175)
+- docs/qa/05-PROGRESSO.md (173)
 - docs/edge-functions/README.md (34)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
-- src/integrations/supabase/types.ts (16)
-- docs/agentes/banco.md (15)
+- src/integrations/supabase/types.ts (17)
+- docs/agentes/banco.md (14)
 - package.json (14)
 - .github/workflows/ci.yml (13)
 - bun.lock (12)
+- supabase/migrations/manifest.json (9)
 - deno.lock (8)
-- supabase/migrations/manifest.json (8)
 - .env.example (7)
 - supabase/config.toml (7)
 - supabase/functions/analyze-live-utterance/index.ts (7)
@@ -453,6 +453,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `7f8d24a` feat(dashboard): persiste o layout de widgets em user_preferences (#764)
+- 2026-12-11 `28fea1c` docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)
 - 2026-12-11 `100b375` fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)
 - 2026-12-11 `2a710e9` docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)
 - 2026-12-11 `c762e09` fix(banco): revoga os ultimos EXECUTE de anon em funcoes e fecha o default privilege (#757)
@@ -466,8 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `d4de624` fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)
 - 2026-12-09 `52d4e01` feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)
 - 2026-12-09 `c6ba7ce` fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)
-- 2026-12-09 `96dd876` fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)
-- 2026-12-09 `d75e27c` fix(teams): edge e pagina deixam de gravar registro fantasma de gravacao (#749)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
