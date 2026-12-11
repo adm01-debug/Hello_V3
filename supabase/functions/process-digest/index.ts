@@ -1,6 +1,7 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { lerNotificacoesEmLote, montarMensagem, type LeitorNotificacoes } from "../_shared/digest.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireRole } from "../_shared/auth.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -8,28 +9,13 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const authHeader = req.headers.get("Authorization");
-    if (!authHeader) {
-      return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: "Missing authorization header" }),
-        { status: 401, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
-      );
-    }
+    // E1-08: qualquer usuario logado disparava digest para todos os usuarios
+    // (e-mail em massa). So admin/supervisor, pelo painel de manutencao.
+    const acesso = await requireRole(req, ['admin', 'supervisor']);
+    if (acesso instanceof Response) return acesso;
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const supabaseAnon = Deno.env.get("SUPABASE_ANON_KEY")!;
-
-    const userClient = createClient(supabaseUrl, supabaseAnon, {
-      global: { headers: { Authorization: authHeader } },
-    });
-    const { data: { user }, error: authError } = await userClient.auth.getUser();
-    if (authError || !user) {
-      return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }),
-        { status: 401, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
-      );
-    }
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 

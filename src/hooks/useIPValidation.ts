@@ -11,16 +11,19 @@ export function useIPValidation() {
           headers: traceHeaders(),
         });
 
+        // Falha fechada: sem resposta da edge nao da para saber se o IP do
+        // usuario esta na whitelist. Deixar passar (`allowed: true`) desligava
+        // a restricao de IP justamente quando a checagem nao aconteceu.
         if (error) {
           logger.error('IP validation error:', error);
-          return { allowed: true, error: error.message };
+          return { allowed: false, indeterminate: true, error: error.message };
         }
 
         return data;
       });
     } catch (error) {
       logger.error('IP validation exception:', error);
-      return { allowed: true, error: 'Validation service unavailable' };
+      return { allowed: false, indeterminate: true, error: 'Validation service unavailable' };
     }
   }, []);
 
