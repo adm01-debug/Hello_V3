@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c84bdaefc13c9e596928c1b0838536946f46d94d",
+  "commit": "943449b2048de1d1e1426d5379403efba4266371",
   "branch": "main",
-  "data_commit": "2026-12-11T12:03:33-03:00",
+  "data_commit": "2026-12-11T13:08:58-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "943449b",
+    "data": "2026-12-11",
+    "assunto": "chore(banco): remover tabelas órfãs etapa 149 (password_reset_tokens, email_verification_tokens, queue_skill_requirement"
+   },
    {
     "sha": "c84bdae",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "c29acbe",
     "data": "2026-12-09",
     "assunto": "docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)"
-   },
-   {
-    "sha": "3a89239",
-    "data": "2026-12-09",
-    "assunto": "docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)"
    }
   ],
-  "arquivos_mudados_7d": 535,
+  "arquivos_mudados_7d": 536,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2128,
+  "arquivos_total": 2129,
   "arquivos_codigo": 1517,
   "linhas_codigo": 203706,
   "rotas": 110,
@@ -325,8 +325,8 @@
   "componentes": 470,
   "hooks": 211,
   "edge_functions": 101,
-  "tabelas": 178,
-  "migrations": 353,
+  "tabelas": 175,
+  "migrations": 354,
   "cron_jobs": 23,
   "testes": 580,
   "workflows": 7,
@@ -633,7 +633,9 @@
    "migration_rollbacks",
    "schema_migrations"
   ],
-  "tabelas_usadas_sem_definicao": [],
+  "tabelas_usadas_sem_definicao": [
+   "queue_skill_requirements"
+  ],
   "tabelas_com_drift_migration_vs_types": [],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [

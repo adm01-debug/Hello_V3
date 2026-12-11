@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c84bdaefc13c9e596928c1b0838536946f46d94d",
+  "sha": "943449b2048de1d1e1426d5379403efba4266371",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-11 15:18 UTC",
-  "files_total": 2178,
-  "code_files": 1947,
-  "code_lines": 239501
+  "generated_at": "2026-12-11 16:11 UTC",
+  "files_total": 2179,
+  "code_files": 1948,
+  "code_lines": 239513
  },
  "version": "1.3.2",
- "facts_hash": "78b491a21caf2303",
+ "facts_hash": "720e2ab2299f7e8e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,7 @@
   "languages": {
    ".tsx": 756,
    ".ts": 718,
-   ".sql": 429,
+   ".sql": 430,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -3781,120 +3781,6 @@
      },
      {
       "name": "expires_at",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "password_reset_tokens": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "user_id",
-      "type": "UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
-      "fk": "users.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "token",
-      "type": "TEXT NOT NULL UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "expires_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "used_at",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "ip_address",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "email_verification_tokens": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "user_id",
-      "type": "UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
-      "fk": "users.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "email",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "token",
-      "type": "TEXT NOT NULL UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "expires_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql"
-     },
-     {
-      "name": "verified_at",
       "type": "TIMESTAMP WITH TIME ZONE",
       "fk": "",
       "generated": "",
@@ -9054,58 +8940,6 @@
     ],
     "constraints": [
      "UNIQUE (agent_name, skill_id)"
-    ],
-    "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "queue_skill_requirements": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
-     },
-     {
-      "name": "queue_name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
-     },
-     {
-      "name": "skill_id",
-      "type": "UUID NOT NULL REFERENCES public.skills(id) ON DELETE CASCADE",
-      "fk": "skills.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
-     },
-     {
-      "name": "min_proficiency",
-      "type": "INTEGER NOT NULL DEFAULT 3 CHECK (min_proficiency BETWEEN 1 AND 5)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
-     },
-     {
-      "name": "weight",
-      "type": "NUMERIC NOT NULL DEFAULT 1.0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
-     }
-    ],
-    "constraints": [
-     "UNIQUE (queue_name, skill_id)"
     ],
     "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql",
     "comment": "",
@@ -15250,6 +15084,170 @@
     "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "comment": "",
     "origin": "migration"
+   },
+   "email_verification_tokens": {
+    "columns": [
+     {
+      "name": "created_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "email",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "expires_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "token",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "verified_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "password_reset_tokens": {
+    "columns": [
+     {
+      "name": "created_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "expires_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ip_address",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "token",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "used_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "queue_skill_requirements": {
+    "columns": [
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "min_proficiency",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "queue_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "skill_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "weight",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
    },
    "financial_impact_daily": {
     "columns": [
@@ -28063,6 +28061,7 @@
    "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
    "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
    "supabase/migrations/20261211120000_dashboard_layout_user_preferences.sql",
+   "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -38031,8 +38030,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 353,
-   "lines": 26031,
+   "files": 354,
+   "lines": 26044,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38124,7 +38123,7 @@
   {
    "module": "supabase/tests",
    "files": 74,
-   "lines": 9553,
+   "lines": 9552,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42561,8 +42560,6 @@
     "user_roles",
     "user_mfa_settings",
     "active_sessions",
-    "password_reset_tokens",
-    "email_verification_tokens",
     "user_passkeys",
     "webauthn_challenges",
     "voice_prints",
@@ -42661,8 +42658,7 @@
     "success_plan_milestones"
    ],
    "skills": [
-    "agent_skills",
-    "queue_skill_requirements"
+    "agent_skills"
    ],
    "learning_modules": [
     "learning_completions"
@@ -49666,61 +49662,6 @@
     "rule": "default now()"
    },
    {
-    "table": "password_reset_tokens",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "password_reset_tokens",
-    "column": "user_id",
-    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
-   },
-   {
-    "table": "password_reset_tokens",
-    "column": "token",
-    "rule": "obrigatório; único"
-   },
-   {
-    "table": "password_reset_tokens",
-    "column": "expires_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "password_reset_tokens",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "user_id",
-    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "email",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "token",
-    "rule": "obrigatório; único"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "expires_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
     "table": "rate_limit_alerts",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -52169,41 +52110,6 @@
     "table": "agent_skills",
     "column": "(tabela)",
     "rule": "UNIQUE (agent_name, skill_id)"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "queue_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "skill_id",
-    "rule": "obrigatório; FK → skills.id ON DELETE CASCADE"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "min_proficiency",
-    "rule": "default 3; CHECK min_proficiency BETWEEN 1 AND 5"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "weight",
-    "rule": "default 1.0"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "(tabela)",
-    "rule": "UNIQUE (queue_name, skill_id)"
    },
    {
     "table": "coaching_assignments",
@@ -55048,6 +54954,81 @@
    {
     "table": "supabase_migrations.schema_migrations",
     "column": "version",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "email_verification_tokens",
+    "column": "email",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "email_verification_tokens",
+    "column": "expires_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "email_verification_tokens",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "email_verification_tokens",
+    "column": "token",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "email_verification_tokens",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "password_reset_tokens",
+    "column": "expires_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "password_reset_tokens",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "password_reset_tokens",
+    "column": "token",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "password_reset_tokens",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "min_proficiency",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "queue_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "skill_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "weight",
     "rule": "obrigatório"
    },
    {
@@ -96895,12 +96876,6 @@
    "active_sessions": [
     "created_at"
    ],
-   "password_reset_tokens": [
-    "created_at"
-   ],
-   "email_verification_tokens": [
-    "created_at"
-   ],
    "rate_limit_alerts": [
     "created_at"
    ],
@@ -97133,9 +97108,6 @@
     "created_at",
     "updated_at"
    ],
-   "queue_skill_requirements": [
-    "created_at"
-   ],
    "coaching_assignments": [
     "created_at",
     "updated_at"
@@ -97367,6 +97339,15 @@
    "esperado_pol": [],
    "gate_ctx": [],
    "supabase_migrations.schema_migrations": [],
+   "email_verification_tokens": [
+    "created_at"
+   ],
+   "password_reset_tokens": [
+    "created_at"
+   ],
+   "queue_skill_requirements": [
+    "created_at"
+   ],
    "financial_impact_daily": [],
    "index_usage": [],
    "migration_status": [],
@@ -97416,14 +97397,6 @@
    [
     "active_sessions",
     "ip_address"
-   ],
-   [
-    "password_reset_tokens",
-    "ip_address"
-   ],
-   [
-    "email_verification_tokens",
-    "email"
    ],
    [
     "rate_limit_alerts",
@@ -97484,6 +97457,14 @@
    [
     "rh_colaboradores_espelho",
     "email"
+   ],
+   [
+    "email_verification_tokens",
+    "email"
+   ],
+   [
+    "password_reset_tokens",
+    "ip_address"
    ]
   ],
   "money_float": [],
@@ -136870,6 +136851,10 @@
    "path": "supabase/migrations/20261211120000_dashboard_layout_user_preferences.sql",
    "lines": 11
   },
+  "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql": {
+   "path": "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
+   "lines": 13
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -137027,7 +137012,7 @@
   },
   "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql": {
    "path": "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
-   "lines": 36,
+   "lines": 35,
    "is_test": true
   },
   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql": {
@@ -137616,10 +137601,22 @@
   }
  },
  "git": {
-  "sha": "c84bdaefc13c9e596928c1b0838536946f46d94d",
+  "sha": "943449b2048de1d1e1426d5379403efba4266371",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "943449b",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(banco): remover tabelas órfãs etapa 149 (password_reset_tokens, email_verification_tokens, queue_skill_requirements) (#769)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
+     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql"
+    ]
+   },
    {
     "sha": "c84bdae",
     "date": "2026-12-11",
@@ -137960,24 +137957,15 @@
      "supabase/functions/_shared/queue-metrics.ts",
      "supabase/functions/_shared/queue-metrics_test.ts"
     ]
-   },
-   {
-    "sha": "d1749eb",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "test(banco): gate da etapa 068 cobre existencia e dry-run das rotinas (#738)",
-    "files": [
-     "supabase/tests/hold_events_orfaos_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/edge-functions/README.md",
-    6
+    "docs/qa/05-PROGRESSO.md",
+    7
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
+    "docs/edge-functions/README.md",
     6
    ],
    [
@@ -138013,6 +138001,18 @@
     2
    ],
    [
+    "docs/agentes/banco.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
+    1
+   ],
+   [
+    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+    1
+   ],
+   [
     "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
     1
    ],
@@ -138038,18 +138038,6 @@
    ],
    [
     "scripts/inventario/gerar-banco.mjs",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
-    1
-   ],
-   [
-    "docs/estado/hooks-parte1.md",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDashboardLayout.coverage.test.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c84bdaefc1` · branch `main` · 2026-12-11 15:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `943449b204` · branch `main` · 2026-12-11 16:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -88,7 +88,7 @@
 | `dnc_import_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `dnc_list` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `email_tickets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `email_verification_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `email_verification_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `entity_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `esperado_col` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `esperado_idx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -127,14 +127,14 @@
 | `optimistic_lock_conflicts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `parked_calls` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `password_reset_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `password_reset_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `performance_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `playlist_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `queue_audio_prompts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `queue_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `queue_metrics_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `queue_skill_requirements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `queue_skill_requirements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
 | `rate_limit_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `rate_limit_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |

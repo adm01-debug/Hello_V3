@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 353,
+ "migrations": 354,
  "seeds": [],
  "avisos": [
   "43 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -11146,102 +11146,6 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "email_verification_tokens": {
-   "colunas": {
-    "created_at": {
-     "tipo": "timestamp with time zone",
-     "nn": false,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "email": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "expires_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "token": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "user_id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": "auth"
-    },
-    "verified_at": {
-     "tipo": "timestamp with time zone",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Authenticated users can insert own verification tokens",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Deny update email_verification_tokens",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can delete own verification tokens",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view own verification tokens",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_email_verification_tokens_user_id",
-     "colunas": "user_id",
-     "unico": false
-    }
-   ],
-   "fks": [
-    "user_id->auth"
-   ],
-   "criada_em": "20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql",
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
-  },
   "entity_versions": {
    "colunas": {
     "change_summary": {
@@ -15023,102 +14927,6 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "password_reset_tokens": {
-   "colunas": {
-    "created_at": {
-     "tipo": "timestamp with time zone",
-     "nn": false,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "expires_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "ip_address": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "token": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "used_at": {
-     "tipo": "timestamp with time zone",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "user_id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": "auth"
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Authenticated users can insert own reset tokens",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Deny update password_reset_tokens",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can delete own reset tokens",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view own reset tokens",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_password_reset_tokens_user_id",
-     "colunas": "user_id",
-     "unico": false
-    }
-   ],
-   "fks": [
-    "user_id->auth"
-   ],
-   "criada_em": "20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql",
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
-  },
   "performance_metrics": {
    "colunas": {
     "created_at": {
@@ -15749,83 +15557,6 @@
    "triggers": [
     "update_queue_metrics_settings_updated_at"
    ],
-   "sem_rls": false,
-   "nao_usada": false
-  },
-  "queue_skill_requirements": {
-   "colunas": {
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "min_proficiency": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": "3",
-     "ref": null
-    },
-    "queue_name": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "skill_id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": "skills"
-    },
-    "weight": {
-     "tipo": "numeric",
-     "nn": true,
-     "pk": false,
-     "default": "1.0",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Admin/supervisor manage queue requirements",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authenticated view queue requirements",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_queue_skill_requirements_skill_id",
-     "colunas": "skill_id",
-     "unico": false
-    }
-   ],
-   "fks": [
-    "skill_id->skills"
-   ],
-   "criada_em": "20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql",
-   "usada_no_front": 1,
-   "usada_em_edges": [],
-   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -22563,7 +22294,9 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [],
+ "tabelas_usadas_no_codigo_sem_definicao": [
+  "queue_skill_requirements"
+ ],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "add_to_dnc",

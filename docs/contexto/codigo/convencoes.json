@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(banco): remover tabelas órfãs etapa 149 (password_reset_tokens, email_verification_tokens, queue_skill_requirements) (#769)",
    "fix(voip-failover-notifier): comparacao do fallback service_role vira constant-time (etapa 023) (#768)",
    "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)",
    "fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)",
-   "fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)",
-   "feat(dashboard): persiste o layout de widgets em user_preferences (#764)"
+   "fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)"
   ]
  },
  "pr_template": null,

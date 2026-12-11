@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c84bdaefc1` · branch `main` · 2026-12-11 15:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `943449b204` · branch `main` · 2026-12-11 16:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -669,8 +669,6 @@ Middleware matcher (Next.js): nenhum
 | `rate_limit_settings` | `created_at`, `updated_at` |
 | `user_mfa_settings` | `created_at`, `updated_at` |
 | `active_sessions` | `created_at` |
-| `password_reset_tokens` | `created_at` |
-| `email_verification_tokens` | `created_at` |
 | `rate_limit_alerts` | `created_at` |
 | `user_passkeys` | `created_at` |
 | `webauthn_challenges` | `created_at` |
@@ -732,7 +730,6 @@ Middleware matcher (Next.js): nenhum
 | `time_off_requests` | `created_at`, `updated_at` |
 | `skills` | `created_at`, `updated_at` |
 | `agent_skills` | `created_at`, `updated_at` |
-| `queue_skill_requirements` | `created_at` |
 | `coaching_assignments` | `created_at`, `updated_at` |
 | `learning_modules` | `created_at`, `created_by`, `updated_at` |
 | `conversations` | `created_at`, `updated_at` |
@@ -789,6 +786,9 @@ Middleware matcher (Next.js): nenhum
 | `cadence_step_runs` | `created_at` |
 | `webhook_inbox` | `created_at`, `updated_at` |
 | `ai_call_triage` | `created_at`, `created_by`, `updated_at` |
+| `email_verification_tokens` | `created_at` |
+| `password_reset_tokens` | `created_at` |
+| `queue_skill_requirements` | `created_at` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 
@@ -805,8 +805,6 @@ Middleware matcher (Next.js): nenhum
 | `blocked_access_logs` | `ip_address` |
 | `rate_limit_logs` | `ip_address` |
 | `active_sessions` | `ip_address` |
-| `password_reset_tokens` | `ip_address` |
-| `email_verification_tokens` | `email` |
 | `rate_limit_alerts` | `ip_address` |
 | `password_reset_requests` | `ip_address` |
 | `login_attempts` | `email` |
@@ -822,6 +820,8 @@ Middleware matcher (Next.js): nenhum
 | `bitrix_users` | `email` |
 | `dialer_favorites` | `phone` |
 | `rh_colaboradores_espelho` | `email` |
+| `email_verification_tokens` | `email` |
+| `password_reset_tokens` | `ip_address` |
 
 ## Colunas de dinheiro (tipo importa: numeric ✅ / float ❌)
 

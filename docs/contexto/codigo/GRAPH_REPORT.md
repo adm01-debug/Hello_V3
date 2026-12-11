@@ -1,17 +1,17 @@
 # Graph Report - Hello_V3  (2026-12-11)
 
 ## Corpus Check
-- 2160 files · ~1,329,098 words
+- 2161 files · ~1,329,212 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 4, .lock 3, .example 1)
 
 ## Summary
-- 11855 nodes · 30748 edges · 1064 communities (554 shown, 510 thin omitted)
+- 11856 nodes · 30748 edges · 1065 communities (554 shown, 511 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2165 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c84bdaef`
+- Built from commit: `943449b2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -843,7 +843,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1064 total, 510 thin omitted)
+## Communities (1065 total, 511 thin omitted)
 
 ### Community 0 - "lucide-react"
 Cohesion: 0.02
@@ -3063,8 +3063,8 @@ Nodes (3): 6.1 Supervisão, 6.2 Coaching, 6. 👨‍💼 Supervisão & Coaching
 
 ## Knowledge Gaps
 - **3607 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+3602 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5136 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **510 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5137 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **511 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -3072,9 +3072,9 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `vitest` connect `vitest` to `QueueAudioLibrary.test.tsx`, `montarSnippet`, `cn`, `react`, `lucide-react`, `supabase/client.ts`, `traceHeaders`, `usePageTitle`, `useQueueAudioPrompts.storage.test.tsx`, `5. Em uso por rota`, `sonner`, `A-283 — Extração de campos CRM sem gatilho manual`, `react-router-dom`, `Onda 6 — Performance (236–258, 23 etapas)`, `a11y-clickable.test.ts`, `useCoachingAssignments.coverage.test.tsx`, `useAuthContext`, `App.tsx`, `blf.ts`, `empty-state.tsx`, `RecommendationHistoryDrawer.tsx`, `package.json`, `VoiceAssistantDialog.tsx`, `useRingtoneSettings.ts`, `PhoneQuickAccess.tsx`, `useSipCall.coverage.test.tsx`, `useHoldSoundAlert.ts`, `safe-number.ts`, `WebhookConfigDialog.tsx`, `useConversations.ts`, `useKnowledgeBase.coverage.test.tsx`, `useBitrix.ts`, `PhoneDialer.tsx`, `queue-audio.ts`, `security-alerts-webhook-queue.ts`, `sync-history.ts`, `useAuthProfile.coverage.test.tsx`, `call-park.ts`, `schemas.ts`, `Settings.duploClique.test.tsx`, `ring-group.ts`, `webhook-health-utils.ts`, `useAuth`, `skeleton-loader.tsx`, `useExecutiveDashboard.ts`, `call-audio.ts`, `security-alerts-webhook-history.ts`, `AICallAnalysis`, `gerar.unit.mjs`, `safeParseInt`, `useWebhookSecrets.test.tsx`, `AnomalyDetectionCard.tsx`, `ArticleHistoryCard.tsx`, `utilities-comprehensive.test.ts`, `security-alerts-webhook.ts`, `RedactionLogCard.tsx`, `useSLA.ts`, `useClientErrors.ts`, `useTimeOff.coverage.test.tsx`, `errorReporter.ts`, `BitrixSyncStatus.tsx`, `ChatConversation.tsx`, `useDealPipelineTrend.test.tsx`, `SecurityAlerts.tsx`, `useAlertsExport.ts`, `useDNCCompliance.ts`, `call-queue.ts`, `web-vitals.ts`, `Telefonia (SIP / WebRTC / WhatsApp) — referência para agentes`, `CR-6 — A mesma regra de negócio com duas fórmulas`, `ExecutiveReportExport.tsx`, `useCallSession.ts`, `useDialerFavorites.ts`, `useReauth`, `useWebAuthn.ts`, `useOptimisticLockConflicts.ts`, `useLDAPSync.ts`, `device-identity.ts`, `usePredictiveDialer.coverage.test.tsx`, `useContacts.ts`, `CallPark.tsx`, `mock-data-integrity.test.ts`, `useCrmFieldSuggestions.coverage.test.tsx`, `preferredDevices.ts`, `voipRecommendationCoaching.ts`, `language-detection.ts`, `fixes-exhaustive.test.ts`, `useVoipTrunks.ts`, `useCallHistory.ts`, `SipContext.tsx`, `useCallPark.ts`, `useQueueSkillRequirements.ts`, `useSupervisorPanel.coverage.test.tsx`, `edgeError.ts`, `error-boundaries.test.tsx`, `useLiveSentiment.coverage.test.tsx`, `ErrorBoundary`, `navigation-progress-store.ts`, `useAccountJourney.coverage.test.tsx`, `usePredictivePacing.test.tsx`, `deviceTest.ts`, `callHistoryAlias.test.tsx`, `MeetingSummaryCard`, `error-tracking.ts`, `Contact`, `AppSidebar.test.tsx`, `useGamification.coverage.test.tsx`, `useVoipQualityMonitor.ts`, `ReconcileDNCDialog.test.tsx`, `useRecordings.ts`, `useAgentRanking.coverage.test.tsx`, `useContactInsights.ts`, `useTrunkHealth.ts`, `meeting-summary-utils.ts`, `Onda 2 — Fluxos principais quebrados (056–100, 45 etapas)`, `HoldTrendChart.test.tsx`, `computeHealth`, `useFinancialImpact.ts`, `useVoipRecommendationHistory.ts`, `voice-biometrics.coverage.test.ts`, `zod-schemas.property.test.ts`, `callHistoryCsv.ts`, `AgentGoalsProgress.tsx`, `useWebAuthn.coverage.test.tsx`, `session/index.ts`, `voipProactiveSnapshot.ts`, `RoleStatsCards.tsx`, `useAtalhosChamada.ts`, `useLiveTranscription.test.ts`, `useAuth.coverage.test.tsx`, `useDataLakeExports.test.tsx`, `transitions.ts`, `reportCsv.ts`, `ObservabilityDashboard`, `reconcile.ts`, `useNetworkMonitor.ts`, `scorecardTransitions.ts`, `SecurityReport.test.tsx`, `setup.ts`, `useReauth.coverage.test.tsx`, `Login.lockout.test.tsx`, `ScheduledCallbacksList.ligarAgora.test.tsx`, `useOnboardingProgress`, `PhoneDialer.discagemExterna.test.tsx`, `notifications/__tests__/index.coverage.test.ts`, `talkRatio.ts`, `PhoneDialer.compliance.test.tsx`, `supabase.ts`, `usePermissions.coverage.test.tsx`, `useSecurityHooks.test.ts`, `useVoipQualityMonitor.coverage.test.tsx`, `exportacao-paginada.ts`, `favorite-sync-labels.ts`, `WebhookSecretsCard.test.tsx`?**
   _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Why does `react` connect `react` to `lucide-react`, `vitest`, `cn`, `protectedRoutes.tsx`, `supabase/client.ts`, `traceHeaders`, `usePageTitle`, `useQueueAudioPrompts.storage.test.tsx`, `5. Em uso por rota`, `sonner`, `A-283 — Extração de campos CRM sem gatilho manual`, `react-router-dom`, `Onda 6 — Performance (236–258, 23 etapas)`, `useCoachingAssignments.coverage.test.tsx`, `useAuthContext`, `App.tsx`, `blf.ts`, `empty-state.tsx`, `RecommendationHistoryDrawer.tsx`, `package.json`, `VoiceAssistantDialog.tsx`, `useRingtoneSettings.ts`, `PhoneQuickAccess.tsx`, `useHoldSoundAlert.ts`, `WebhookConfigDialog.tsx`, `sidebar.tsx`, `useConversations.ts`, `useKnowledgeBase.coverage.test.tsx`, `useBitrix.ts`, `safeParseFloat`, `PhoneDialer.tsx`, `queue-audio.ts`, `AgentRanking.tsx`, `security-alerts-webhook-queue.ts`, `sync-history.ts`, `hooks/use-toast.ts`, `ring-group.ts`, `webhook-health-utils.ts`, `useAuth`, `skeleton-loader.tsx`, `usePredictiveDialer.ts`, `useExecutiveDashboard.ts`, `call-audio.ts`, `security-alerts-webhook-history.ts`, `safeParseInt`, `useWebhookSecrets.test.tsx`, `AnomalyDetectionCard.tsx`, `ArticleHistoryCard.tsx`, `AppLayout.tsx`, `RedactionLogCard.tsx`, `useClientErrors.ts`, `useTimeOff.coverage.test.tsx`, `BitrixSyncStatus.tsx`, `ChatConversation.tsx`, `useDealPipelineTrend.test.tsx`, `SecurityAlerts.tsx`, `useAlertsExport.ts`, `useDNCCompliance.ts`, `web-vitals.ts`, `CommandPalette.tsx`, `ExecutiveReportExport.tsx`, `useCallSession.ts`, `useDialerFavorites.ts`, `VoipRecommendationsPanel.tsx`, `useReauth`, `useWebAuthn.ts`, `useOptimisticLockConflicts.ts`, `useLDAPSync.ts`, `device-identity.ts`, `useLiveTranscription.ts`, `useContacts.ts`, `CallPark.tsx`, `useCrmFieldSuggestions.coverage.test.tsx`, `SystemIntegrityDashboard.tsx`, `carousel.tsx`, `useCallHistory.ts`, `SipContext.tsx`, `useCallPark.ts`, `useQueueSkillRequirements.ts`, `error-boundaries.test.tsx`, `form.tsx`, `navigation-progress-store.ts`, `ReauthContext.tsx`, `usePredictivePacing.test.tsx`, `SloDashboard.tsx`, `callHistoryAlias.test.tsx`, `AppSidebar.test.tsx`, `useVoipQualityMonitor.ts`, `useRecordings.ts`, `useContactInsights.ts`, `InsightPanels.tsx`, `chart.tsx`, `PermissionGate.tsx`, `AgentGoalsProgress.tsx`, `NotificationList.tsx`, `navigation-menu.tsx`, `drawer.tsx`, `useAtalhosChamada.ts`, `useDataLakeExports.test.tsx`, `useNetworkMonitor.ts`, `CallingHoursConfig.tsx`, `animations.tsx`, `useReauth.coverage.test.tsx`, `useOnboardingProgress`, `PhoneDialer.discagemExterna.test.tsx`, `PhoneDialer.compliance.test.tsx`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **Why does `cn()` connect `cn` to `lucide-react`, `react`, `protectedRoutes.tsx`, `traceHeaders`, `usePageTitle`, `CommandPalette.tsx`, `5. Em uso por rota`, `InsightPanels.tsx`, `A-283 — Extração de campos CRM sem gatilho manual`, `react-router-dom`, `chart.tsx`, `VoipRecommendationsPanel.tsx`, `useAuthContext`, `blf.ts`, `empty-state.tsx`, `RecommendationHistoryDrawer.tsx`, `PhoneQuickAccess.tsx`, `CallPark.tsx`, `WebhookConfigDialog.tsx`, `sidebar.tsx`, `useConversations.ts`, `language-detection.ts`, `fixes-exhaustive.test.ts`, `PhoneDialer.tsx`, `queue-audio.ts`, `carousel.tsx`, `navigation-menu.tsx`, `AgentRanking.tsx`, `drawer.tsx`, `sync-history.ts`, `RecommendationHistoryDrawer`, `call-park.ts`, `hooks/use-toast.ts`, `form.tsx`, `AppSidebar`, `skeleton-loader.tsx`, `AICallAnalysis`, `MeetingSummaryCard`, `AnomalyDetectionCard.tsx`, `AppSidebar.test.tsx`, `VoipHealthScoreCard`, `AppLayout.tsx`, `AgentQualityRanking`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Auditoria de testes` and `Núcleo de utilidades e observabilidade`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
