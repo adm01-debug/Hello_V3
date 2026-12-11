@@ -101,12 +101,115 @@ jobs:
             echo "Inventário sem mudança de conteúdo — nenhum PR a abrir."
           fi
 
+      # peter-evans/create-pull-request foi substituido por git+gh nativos (etapa 236): a
+      # politica de Actions do repositorio so libera acoes github-owned ou verified (allowed_actions:
+      # selected, verified_allowed: true, patterns_allowed: []), e essa acao de terceiro nao se
+      # qualifica -- o workflow inteiro era rejeitado antes de qualquer job rodar (startup_failure,
+      # zero jobs), silenciosamente, desde 23/11.
       - name: Abrir ou atualizar PR do inventario
         id: pull-request
-        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
-        with:
-          token: ${{ github.token }}
-          branch: automation/inventario-estado
+        if: steps.mudou.outputs.valor == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_MAIN: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HUSKY: '0'  # Evita que o hook pre-push do Husky bloqueie o push interno
+        run: |
+          branch=automation/inventario-estado
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$branch"
+          git add inventario/estado/
+          if git diff --cached --quiet; then
+            echo "Inventario sem mudanca de conteudo -- nenhum PR a abrir."
+            exit 0
+          fi
+          git commit --quiet -m 'chore: inventario do estado real [auto]'
+          git push --quiet --force origin "HEAD:refs/heads/$branch"
+          head_sha="$(git rev-parse HEAD)"
+          corpo="$(cat <<BODYEOF
+          Inventario refeito automaticamente por \`.github/workflows/inventario-estado-semanal.yml\`:
+          banco oficial (somente leitura, Management API) + codigo. So arquivos em \`inventario/estado/\`.
+
+          - main de origem: \`$HEAD_MAIN\`
+          - run: $RUN_URL
+          BODYEOF
+          )"
+          numero="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json number --jq '.[0].number')"
+          if [ -n "$numero" ]; then
+            gh pr edit "$numero" --repo "$GITHUB_REPOSITORY" --title 'chore: inventario do estado real (semanal)' --body "$corpo"
+          else
+            url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title 'chore: inventario do estado real (semanal)' --body "$corpo")"
+            numero="${url##*/}"
+          fi
+          {
+            echo "pull-request-number=$numero"
+            echo "pull-request-head-sha=$head_sha"
+          } >> "$GITHUB_OUTPUT"
 
       # PR aberto com GITHUB_TOKEN não dispara workflows: os checks nascem em action_required.
       # Mesmo destravamento do types-sync.yml (provado no run 36134562996), restrito à branch deste PR.
+      - name: Destravar os checks do PR do inventário
+        if: steps.pull-request.outputs.pull-request-number != ''
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PR_HEAD_SHA: ${{ steps.pull-request.outputs.pull-request-head-sha }}
+        with:
+          script: |
+            const headSha = process.env.PR_HEAD_SHA;
+            if (!headSha) {
+              core.warning('create-pull-request nao devolveu o head sha; nada a destravar.');
+              return;
+            }
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            let pendentes = [];
+            for (let tentativa = 1; tentativa <= 6; tentativa += 1) {
+              const { data } = await github.rest.actions.listWorkflowRunsForRepo({
+                owner,
+                repo,
+                head_sha: headSha,
+                head_branch: 'automation/inventario-estado',
+                status: 'action_required',
+                per_page: 20,
+              });
+              pendentes = data.workflow_runs || [];
+              if (pendentes.length > 0) break;
+              await new Promise((resolve) => setTimeout(resolve, 10000));
+            }
+            const liberados = [];
+            const recusados = [];
+            for (const run of pendentes) {
+              try {
+                await github.rest.actions.approveWorkflowRun({ owner, repo, run_id: run.id });
+                liberados.push(run.name);
+              } catch (error) {
+                recusados.push(`${run.name} (${error.status})`);
+              }
+            }
+            await core.summary.addRaw([
+              '### Checks do PR do inventário',
+              `- head sha: \`${headSha}\``,
+              `- liberados: ${liberados.length > 0 ? liberados.join(', ') : 'nenhum'}`,
+              ...(recusados.length > 0 ? [`- recusados: ${recusados.join(', ')} — aprovar na aba Actions`] : []),
+            ].join('\n')).write();
+
+      # Sem o `continue-on-error` que havia aqui: o repositório tinha `allow_auto_merge: false`,
+      # o `gh` falhava em todo run, o erro era engolido e o PR semanal abria e nunca mesclava —
+      # a documentação de estado automática parava de atualizar em silêncio (A-051). O auto-merge
+      # foi ligado no repositório em 29/11; agora, se este passo falhar, o run fica vermelho.
+      - name: Habilitar auto-merge no PR do inventário
+        if: steps.pull-request.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pull-request.outputs.pull-request-number }}
+        run: gh pr merge --auto --squash "$PR_NUMBER" --repo "$GITHUB_REPOSITORY"
+
+      - name: Upload do inventário
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inventario-estado-${{ github.run_id }}
+          path: inventario/estado/
+          retention-days: 14
