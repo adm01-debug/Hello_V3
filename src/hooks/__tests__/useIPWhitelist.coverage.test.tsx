@@ -20,7 +20,10 @@ function makeBuilder() {
 }
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: vi.fn(() => makeBuilder()) },
+  supabase: {
+    from: vi.fn(() => makeBuilder()),
+    auth: { getUser: vi.fn(async () => ({ data: { user: { id: 'u1', email: 'admin@hello.test' } } })) },
+  },
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 

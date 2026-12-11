@@ -91,6 +91,14 @@ export default function Login() {
       if (data?.user) {
         const ipResult = await validateIP();
         if (!ipResult.allowed) {
+          // `indeterminate` = a checagem nao aconteceu (edge fora): nao e IP
+          // bloqueado, e sim falta de confirmacao. Nao notifica intrusao; so
+          // desfaz a sessao e pede para tentar de novo.
+          if ((ipResult as { indeterminate?: boolean }).indeterminate) {
+            await signOut();
+            toast.error('Acesso não confirmado', { description: 'Não foi possível validar seu IP agora. Tente novamente em instantes.', duration: 10000 });
+            return;
+          }
           // A edge exige sessão autenticada: avisar antes do signOut (E010)
           try { await supabase.functions.invoke('notify-blocked-ip', { body: { user_id: data.user.id, ip: ipInfo?.ip || 'Não detectado', email, country: ipInfo?.country, city: ipInfo?.city, userAgent: navigator.userAgent, timestamp: new Date().toISOString() } }); } catch {
             // best-effort notification; ignore failures so blocking still proceeds

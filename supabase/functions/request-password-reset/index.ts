@@ -38,19 +38,27 @@ Deno.serve(async (req) => {
     // Get IP address (validado como literal antes de gravar em auditoria)
     const clientIp = clientIpFromHeaders(req.headers);
 
-    // Find user by email
-    const { data: users, error: userError } = await supabase.auth.admin.listUsers();
-    
-    if (userError) {
-      console.error('Error listing users:', userError);
-      return new Response(
-        JSON.stringify(RESPOSTA_GENERICA),
-        { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
+    // Find user by email — `listUsers()` sem paginacao devolve 50 por pagina:
+    // numa base maior o usuario existente nao era achado e o reset silenciava.
+    let user: { id: string; email?: string } | undefined;
+    const PER_PAGE = 1000;
+    for (let page = 1; page <= 20 && !user; page++) {
+      const { data: pageUsers, error: userError } = await supabase.auth.admin.listUsers({ page, perPage: PER_PAGE });
+
+      if (userError) {
+        console.error('Error listing users:', userError);
+        return new Response(
+          JSON.stringify(RESPOSTA_GENERICA),
+          { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
+        );
+      }
+
+      const lista = pageUsers?.users ?? [];
+      const achado = lista.find(u => u.email?.toLowerCase() === sanitizedEmail);
+      if (achado) user = achado;
+      if (lista.length < PER_PAGE) break;
     }
 
-    const user = users.users.find(u => u.email?.toLowerCase() === sanitizedEmail);
-    
     if (!user) {
       return new Response(
         JSON.stringify(RESPOSTA_GENERICA),
