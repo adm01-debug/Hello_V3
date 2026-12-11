@@ -101,26 +101,51 @@ jobs:
             echo "Inventário sem mudança de conteúdo — nenhum PR a abrir."
           fi
 
-      - name: Abrir ou atualizar PR do inventário
+      # peter-evans/create-pull-request foi substituido por git+gh nativos (etapa 236): a
+      # politica de Actions do repositorio so libera acoes github-owned ou verified (allowed_actions:
+      # selected, verified_allowed: true, patterns_allowed: []), e essa acao de terceiro nao se
+      # qualifica -- o workflow inteiro era rejeitado antes de qualquer job rodar (startup_failure,
+      # zero jobs), silenciosamente, desde 23/11.
+      - name: Abrir ou atualizar PR do inventario
         id: pull-request
         if: steps.mudou.outputs.valor == 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         env:
-          HUSKY: '0'  # Evita que o hook pre-push do Husky bloqueie o push interno da action
-        with:
-          token: ${{ github.token }}
-          base: main
-          branch: automation/inventario-estado
-          delete-branch: true
-          commit-message: 'chore: inventario do estado real [auto]'
-          title: 'chore: inventário do estado real (semanal)'
-          body: |
-            Inventário refeito automaticamente por `.github/workflows/inventario-estado-semanal.yml`:
-            banco oficial (somente leitura, Management API) + código. Só arquivos em `inventario/estado/`.
+          GH_TOKEN: ${{ github.token }}
+          HEAD_MAIN: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HUSKY: '0'  # Evita que o hook pre-push do Husky bloqueie o push interno
+        run: |
+          branch=automation/inventario-estado
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$branch"
+          git add inventario/estado/
+          if git diff --cached --quiet; then
+            echo "Inventario sem mudanca de conteudo -- nenhum PR a abrir."
+            exit 0
+          fi
+          git commit --quiet -m 'chore: inventario do estado real [auto]'
+          git push --quiet --force origin "HEAD:refs/heads/$branch"
+          head_sha="$(git rev-parse HEAD)"
+          corpo="$(cat <<BODYEOF
+          Inventario refeito automaticamente por \`.github/workflows/inventario-estado-semanal.yml\`:
+          banco oficial (somente leitura, Management API) + codigo. So arquivos em \`inventario/estado/\`.
 
-            - main de origem: `${{ github.sha }}`
-            - run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          add-paths: inventario/estado/
+          - main de origem: \`$HEAD_MAIN\`
+          - run: $RUN_URL
+          BODYEOF
+          )"
+          numero="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json number --jq '.[0].number')"
+          if [ -n "$numero" ]; then
+            gh pr edit "$numero" --repo "$GITHUB_REPOSITORY" --title 'chore: inventario do estado real (semanal)' --body "$corpo"
+          else
+            url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title 'chore: inventario do estado real (semanal)' --body "$corpo")"
+            numero="${url##*/}"
+          fi
+          {
+            echo "pull-request-number=$numero"
+            echo "pull-request-head-sha=$head_sha"
+          } >> "$GITHUB_OUTPUT"
 
       # PR aberto com GITHUB_TOKEN não dispara workflows: os checks nascem em action_required.
       # Mesmo destravamento do types-sync.yml (provado no run 36134562996), restrito à branch deste PR.
