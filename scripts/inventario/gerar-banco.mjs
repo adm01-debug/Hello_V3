@@ -146,7 +146,13 @@ export const versoesDoRepo = (raiz) => fs.readdirSync(path.join(raiz, 'supabase/
  */
 export const TYPES_TS = 'src/integrations/supabase/types.ts';
 export function tabelasDeTypesTs(texto) {
-  const i = texto.indexOf('Tables: {');
+  // O gerador do Supabase passou a emitir o schema `graphql_public` antes de `public` (ambos
+  // com seu proprio `Tables: {`, o de graphql_public sempre vazio). Pegar o primeiro
+  // `Tables: {` do arquivo inteiro lia o bloco errado e zerava a lista de tabelas. Ancora no
+  // schema `public:` (2 espaços) e só então procura o `Tables: {` dentro dele.
+  const inicioPublic = texto.indexOf('\n  public: {');
+  if (inicioPublic < 0) return [];
+  const i = texto.indexOf('Tables: {', inicioPublic);
   if (i < 0) return [];
   // O bloco Tables termina na chave de fechamento do schema `public` (4 espaços), antes de
   // `Views:` (ou `Functions:`, se o arquivo não tiver Views). A âncora com 6 espaços
