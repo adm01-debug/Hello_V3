@@ -166,9 +166,13 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [crít] Deploy de edge functions pelo CI quebrado (SUPABASE_ACCESS_TOKEN inválido, 401) — edges mergeadas não chegam à produção (PR-token, NOVO-11, agentes-lov-04). `[resolvido 2026-12-11]` o workflow `Deploy edge functions` publicou com sucesso nas runs `48885837687`, `48888042317` e `48888069396`; 100 funcoes respondem na API de management e 74 foram atualizadas em producao em 11/12. **Sobra um bloqueio novo:** o plano do projeto tem teto de 100 funcoes e `sync-colaboradores-dp` nunca pode ser criada (HTTP 402 `function.max_count`).
 - [alta] Botão 'Criar Testes' grava sessões/alertas fictícios em produção (CallAlertsList; createTestData sem RBAC) (R3g, 002, agentes-tel-11, paginas-C1-09, H3-02) — **[resolvido]** 2026-12-11: o insert já era barrado pela RLS (`Admin supervisor insert call_alerts`, `supabase/migrations/20260522151925_*.sql:40-45`); o botão agora só aparece para `admin`/`supervisor` (`src/components/alerts/CallAlertsList.tsx:57-70`) e o "Criar Dados" do ranking já estava sob `import.meta.env.DEV` (`src/pages/AgentRanking.tsx:49`). Teste: `src/components/alerts/__tests__/CallAlertsList.test.tsx`. A edge `global-load-test` já exige admin. Resta a limpeza dos dados já gravados (item de expurgo abaixo).
 - [alta] Tradução ao vivo órfã + callId sintético 'sip-<ts>' em call_quality_metrics/call_translations (R13b, WIRING-02, ACHADO-callid-sintetico-qualidade, A6)
+<<<<<<< HEAD
 - [alta] PermissionGate anunciado no README sem uso real (gate de permissão na UI) (S8-permgate, R14) [parcial 2026-12-12: componente existe, tem teste (components/auth/__tests__/PermissionGate.test.tsx) e as telas admin sao protegidas por ProtectedRoute requiredRoles + RLS; uso granular dentro de telas ainda ausente]
 - [alta] Tradução ao vivo órfã + callId sintético 'sip-<ts>' em call_quality_metrics/call_translations (R13b, WIRING-02, ACHADO-callid-sintetico-qualidade, A6) ? **[resolvido]** 2026-12-12 (A-346): `src/lib/uuid.ts` (`cleanUuid`) + `src/hooks/useSipCall.ts` passou a carregar o UUID real de `call_sessions` (`setDbSessionId` sincroniza `callId`, inclusive depois do `accepted`) e `src/components/calls/UnifiedSoftphone.tsx` injeta `call.id` antes de discar. As tres colunas (`call_quality_metrics`, `voip_quality_alerts`, `call_translations`) sao `UUID REFERENCES call_sessions(id)` e estavam com **0 linhas** em producao em 2026-12-12 porque `sip-<epoch>` era recusado pelo Postgres; agora id sintetico vira `null` (metrica preservada, vinculo ausente) em vez de perder o registro.
 - [alta] PermissionGate anunciado no README sem uso real (gate de permissão na UI) (S8-permgate, R14)
+=======
+- [alta] PermissionGate anunciado no README sem uso real (gate de permissão na UI) (S8-permgate, R14). `[verificado 2026-12-11]` tem uso real na main: `src/components/coaching/CoachingAssignmentsPanel.tsx:38` (module `coaching`/`manage`) e `src/pages/admin/ExtensionsAdmin.tsx:103` (module `extensions`/`bulk-offline`), alem dos testes do componente.
+>>>>>>> 372d0a2c (feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo)
 - [alta] ~69 funções SECURITY DEFINER executáveis por anon + falta ALTER DEFAULT PRIVILEGES (causa raiz) (A2, BA-default-privileges)
 - [alta] Unified Inbox: resposta nunca sai para o WhatsApp; sem voz/SMS (D1, ACHADO-inbox-sem-envio-whatsapp, F01, 012)
 - [alta] Escuta/sussurro/barge-in do supervisor sem áudio real (LB-7-escuta-silenciosa, F59, 042)
@@ -257,8 +261,13 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 
 **NAO_INICIADO (79)**
 - [alta] Mesmo lint ALTA view_security_definer em 3 outras views (index_usage, migration_status, unused_indexes) (PR-B2b)
+<<<<<<< HEAD
 - [alta] Guard contra remoção do último admin (user_roles) (R6)
 - [alta] Trackers de conversa sem detector: nada grava tracker_matches (worker previsto nunca feito) (005) **[repeticao — ver a linha com a nota do A-298]**
+=======
+- [alta] Guard contra remoção do último admin (user_roles) (R6). `[resolvido 2026-12-11]` trigger `trg_user_roles_guard_ultimo_admin` em `supabase/migrations/20261212120000_guard_ultimo_admin.sql` recusa DELETE/UPDATE que deixaria zero admins ativos (`role='admin'`, `is_active` nao falso, `expires_at` nulo ou futuro); gate `supabase/tests/user_roles_ultimo_admin_rls_test.sql` roda no job `Banco descartavel` (68/68 verdes em banco novo).
+- [alta] Trackers de conversa sem detector: nada grava tracker_matches (worker previsto nunca feito) (005)
+>>>>>>> 372d0a2c (feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo)
 - [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016) - **porta unica de conformidade entregue em A-297** (`src/lib/dialer/dialing-gate.ts`): DNC e horario conferidos antes de discar nos dois canais, emergencia liberada sem consulta.
 - [alta] Trackers de conversa sem detector: nada grava tracker_matches (worker previsto nunca feito) (005) - **detector entregue em A-298** (`_shared/tracker-detection.ts` + gancho em `transcribe-recording`).
 - [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016) **[repeticao — ver a linha com a nota do A-297]**
