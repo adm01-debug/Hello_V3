@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f8d24a79853cac54dd18b4e1834a61884cd1ebe",
+  "commit": "e4dc3869b09861d84f7e7508ba93574e4e9496ab",
   "branch": "main",
-  "data_commit": "2026-12-11T10:06:21-03:00",
+  "data_commit": "2026-12-11T10:06:33-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "e4dc386",
+    "data": "2026-12-11",
+    "assunto": "fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)"
+   },
    {
     "sha": "7f8d24a",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "326fd60",
     "data": "2026-12-09",
     "assunto": "chore(auditoria): varredura das 3.263 branches e migration da guarda hold_events (#740)"
-   },
-   {
-    "sha": "5cdf1b1",
-    "data": "2026-12-09",
-    "assunto": "fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)"
    }
   ],
   "arquivos_mudados_7d": 530,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "pasta": "src/lib/__tests__",
@@ -168,16 +168,16 @@
     "mudancas": 40
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 35
-   },
-   {
     "pasta": "docs/edge-functions/README.md",
     "mudancas": 34
    },
    {
     "pasta": "src/components/admin",
     "mudancas": 34
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 33
    },
    {
     "pasta": "src/components/compliance",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -250,6 +250,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 6
    },
@@ -276,10 +280,6 @@
    {
     "arquivo": "supabase/functions/voip-recommendations/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 5
    },
    {
     "arquivo": ".github/workflows/migrations.yml",

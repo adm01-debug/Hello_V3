@@ -314,8 +314,7 @@
     "actions/checkout",
     "actions/github-script",
     "actions/setup-node",
-    "actions/upload-artifact",
-    "peter-evans/create-pull-request"
+    "actions/upload-artifact"
    ]
   },
   {

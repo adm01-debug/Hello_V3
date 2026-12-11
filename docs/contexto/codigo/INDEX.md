@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7f8d24a79853cac54dd18b4e1834a61884cd1ebe` (2026-12-11T10:06:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e4dc3869b09861d84f7e7508ba93574e4e9496ab` (2026-12-11T10:06:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -390,16 +390,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11853 nós · 30740 arestas · 1046 comunidades · grafo do commit `7f8d24a7`
+- 11853 nós · 30740 arestas · 1046 comunidades · grafo do commit `e4dc3869`
 - comunidades maiores: lucide-react (327), vitest (287), supabase/client.ts (268), protectedRoutes.tsx (171), @tanstack/react-query (163), react (161), select.tsx (151), usePageTitle (138), react-router-dom (124), cn (116), buildCorsHeaders (115), Rotas protegidas sem `roles:` (etapa 090) (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (173)
+- docs/qa/05-PROGRESSO.md (172)
 - docs/edge-functions/README.md (34)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
-- src/integrations/supabase/types.ts (17)
+- src/integrations/supabase/types.ts (16)
 - docs/agentes/banco.md (14)
 - package.json (14)
 - .github/workflows/ci.yml (13)
@@ -409,8 +409,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .env.example (7)
 - supabase/config.toml (7)
 - supabase/functions/analyze-live-utterance/index.ts (7)
+- .github/workflows/inventario-estado-semanal.yml (6)
 - src/components/calls/UnifiedSoftphone.tsx (6)
-- src/hooks/useMultiChannelCall.ts (6)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `e4dc386` fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)
 - 2026-12-11 `7f8d24a` feat(dashboard): persiste o layout de widgets em user_preferences (#764)
 - 2026-12-11 `28fea1c` docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)
 - 2026-12-11 `100b375` fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `465af1c` docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)
 - 2026-12-10 `d4de624` fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)
 - 2026-12-09 `52d4e01` feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)
-- 2026-12-09 `c6ba7ce` fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

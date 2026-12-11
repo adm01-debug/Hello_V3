@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7f8d24a79853cac54dd18b4e1834a61884cd1ebe",
+  "sha": "e4dc3869b09861d84f7e7508ba93574e4e9496ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-11 13:20 UTC",
+  "generated_at": "2026-12-11 13:34 UTC",
   "files_total": 2177,
   "code_files": 1946,
   "code_lines": 239426
@@ -137564,10 +137564,19 @@
   }
  },
  "git": {
-  "sha": "7f8d24a79853cac54dd18b4e1834a61884cd1ebe",
+  "sha": "e4dc3869b09861d84f7e7508ba93574e4e9496ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "e4dc386",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)",
+    "files": [
+     ".github/workflows/inventario-estado-semanal.yml"
+    ]
+   },
    {
     "sha": "7f8d24a",
     "date": "2026-12-11",
@@ -137903,16 +137912,6 @@
     "files": [
      "docs/audits/auditoria-pendencias-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "41a3e3b",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#732)",
-    "files": [
-     "docs/agentes/lovable-deploy.md",
-     "docs/agentes/trilha-de-producao.md"
-    ]
    }
   ],
   "hot_files": [
@@ -137927,10 +137926,6 @@
    [
     "docs/edge-functions/README.md",
     4
-   ],
-   [
-    "docs/agentes/lovable-deploy.md",
-    3
    ],
    [
     "docs/agentes/telefonia-voip.md",
@@ -137949,7 +137944,7 @@
     2
    ],
    [
-    "docs/agentes/trilha-de-producao.md",
+    "docs/agentes/lovable-deploy.md",
     2
    ],
    [
@@ -137959,6 +137954,10 @@
    [
     "docs/qa/07-AUDITORIA-BRANCHES.md",
     2
+   ],
+   [
+    ".github/workflows/inventario-estado-semanal.yml",
+    1
    ],
    [
     "docs/estado/hooks-parte1.md",
@@ -137977,6 +137976,10 @@
     1
    ],
    [
+    "docs/agentes/trilha-de-producao.md",
+    1
+   ],
+   [
     "src/hooks/__tests__/useCallTransfer.coverage.test.tsx",
     1
    ],
@@ -137990,10 +137993,6 @@
    ],
    [
     "src/hooks/useMultiChannelCall.ts",
-    1
-   ],
-   [
-    "docs/qa/08-FIO-ENTRADA-TELEFONIA.md",
     1
    ]
   ]
