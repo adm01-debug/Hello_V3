@@ -1,7 +1,17 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Phone, Menu } from "lucide-react";
+
+const NAV_LINKS = [
+  { to: "/landing#solucoes", label: "Soluções" },
+  { to: "/pricing", label: "Planos" },
+  { to: "/vs/3cplus", label: "Comparativo" },
+  { to: "/marketplace", label: "Integrações" },
+  { to: "/status", label: "Status" },
+  { to: "/landing#faq", label: "FAQ" },
+] as const;
 
 interface MarketingLayoutProps {
   children: ReactNode;
@@ -14,6 +24,8 @@ interface MarketingLayoutProps {
  * Header/footer próprios — não usa AppLayout autenticado.
  */
 export function MarketingLayout({ children, title, description }: MarketingLayoutProps) {
+  const [menuAberto, setMenuAberto] = useState(false);
+
   useEffect(() => {
     document.title = title;
     const desc = document.querySelector('meta[name="description"]');
@@ -33,24 +45,15 @@ export function MarketingLayout({ children, title, description }: MarketingLayou
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex">
-            <Link to="/landing#solucoes" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Soluções
-            </Link>
-            <Link to="/pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Planos
-            </Link>
-            <Link to="/vs/3cplus" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Comparativo
-            </Link>
-            <Link to="/marketplace" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Integrações
-            </Link>
-            <Link to="/status" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Status
-            </Link>
-            <Link to="/landing#faq" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              FAQ
-            </Link>
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -60,9 +63,37 @@ export function MarketingLayout({ children, title, description }: MarketingLayou
             <Button asChild size="sm" className="shadow-[0_0_20px_hsl(var(--primary)/0.3)]">
               <Link to="/landing#demo">Agendar demo</Link>
             </Button>
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Menu">
-              <Menu className="h-5 w-5" />
-            </Button>
+            <Sheet open={menuAberto} onOpenChange={setMenuAberto}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-72">
+                <SheetHeader>
+                  <SheetTitle>CallCenter Pro</SheetTitle>
+                </SheetHeader>
+                <nav className="mt-4 flex flex-col gap-1">
+                  {NAV_LINKS.map((link) => (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setMenuAberto(false)}
+                      className="rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                  <Link
+                    to="/login"
+                    onClick={() => setMenuAberto(false)}
+                    className="mt-2 rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors sm:hidden"
+                  >
+                    Entrar
+                  </Link>
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </header>
