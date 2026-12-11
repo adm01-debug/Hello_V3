@@ -104,6 +104,16 @@ O único tronco em `voip_trunks` é `Tronco Principal Teste` (`sip.exemplo.com`,
 placeholder) com `last_health_status = 'offline'` desde 22/11 06:13. Nenhum dado de
 qualidade VoIP entra enquanto o tronco real não for cadastrado.
 
+**Atualizado 2026-12-11**: o tronco real foi cadastrado (FaleFacilVoip,
+`sip.falefacilvoip.com.br`, transporte `tcp`, senha só no Vault) e o placeholder foi
+desativado (`is_active = false`, linha preservada para histórico). O health check de
+alcançabilidade HTTP já responde `healthy`; falta a confirmação de um `REGISTER` SIP
+real, que só acontece quando um agente abrir o softphone na aplicação — a partir daí
+`call_sessions`/`call_summaries`/`hold_events` voltam a receber dado de uma chamada de
+operação normal. `max_channels` do tronco foi cadastrado como `1` por falta de
+confirmação do contrato; ajustar se o plano contratado permitir mais canais
+simultâneos.
+
 ## 6. Como isto é conferido depois
 
 - No banco: `select max(started_at) from call_sessions` deve ficar a menos de 24h de hoje

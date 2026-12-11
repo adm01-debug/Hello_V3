@@ -208,3 +208,26 @@ cache ou um erro de deploy contornam a barreira. As duas opções, com custo:
 
 Recomendação registrada: **(a) + (b)**. Nada foi implementado; até a decisão, 034–036 são a
 mitigação e é isso que está em produção.
+
+**Atualização 2026-12-11 — o tronco real existe, a decisão continua bloqueada, mas por outro motivo.**
+`voip_trunks` deixou de ter só o placeholder `sip.exemplo.com`: um tronco real (FaleFacilVoip,
+`sip.falefacilvoip.com.br`, transporte `tcp`) foi cadastrado, com a senha só no Vault
+(`vault_secret_name`), e respondeu `healthy` no health check de alcançabilidade HTTP. Isso **não**
+muda a conclusão da opção (a): ela continua fechando só o lado do cliente da nossa aplicação, não
+quem tiver a credencial SIP direta — então implementá-la sozinha, sem (b), continuaria dando uma
+falsa sensação de barreira "no servidor" sem fechar o risco real descrito acima. Por isso ela
+**não foi implementada nesta rodada**.
+
+O que mudou de fato é o motivo do bloqueio da opção (b): antes era "não existe tronco real", agora
+é **"não há acesso ao painel/API do provedor FaleFacilVoip"** — a credencial fornecida é só de
+registro SIP (usuário/senha do ramal), não um login administrativo da operadora para configurar
+bloqueio de prefixo/horário. Sem esse acesso, (b) continua fora do alcance de um agente de código.
+A etapa 037/162 segue aberta; agora a decisão do dono é entre (1) conseguir acesso ao painel da
+FaleFacilVoip para configurar a política no tronco, ou (2) aceitar o risco residual documentado
+acima e registrar essa aceitação, em vez de implementar uma mitigação parcial que pareça mais forte
+do que é.
+
+Também não foi possível validar um `REGISTER` SIP real (apenas alcançabilidade HTTP) a partir deste
+ambiente: a porta 5060/5061 (SIP) está bloqueada para saída neste sandbox, só HTTP(S) (80/443)
+chega ao host. A confirmação de registro SIP de verdade só acontece quando um agente abrir o
+softphone na aplicação e o `jssip` completar o `REGISTER` contra o tronco.
