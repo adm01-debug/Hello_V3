@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbb12fec92` · branch `main` · 2026-12-11 15:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c84bdaefc1` · branch `main` · 2026-12-11 15:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2818,7 +2818,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4062 testes em 496 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4067 testes em 497 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3122,7 +3122,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/callLifecycle-integration.test.tsx` | 5 | Ciclo de vida da chamada — integracao (E064) · INSERT em call_sessions ao ficar ativa com campos corretos · UPDATE em call_sessions ao encerrar chamada · registra a chamada perdida que nunca ficou ativa (doc 08 §5, Lado B) … |
 | `src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx` | 5 | useAnimatedCounter · returns 0 initially and animates toward the end value · respects decimals option · early-returns when diff is zero … |
 | `src/hooks/__tests__/useAtalhosChamada.test.tsx` | 5 | useAtalhosChamada · Alt + letra dispara a ação pelo code da tecla (vale para o Option do Mac) · ação ausente não bloqueia a tecla; Ctrl/Shift e repetição são ignorados · Alt + letra funciona com o cursor no campo do número … |
-| … +196 linhas — lista completa em `context.json` | | |
+| … +197 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

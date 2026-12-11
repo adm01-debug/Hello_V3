@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbb12fec92` · branch `main` · 2026-12-11 15:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c84bdaefc1` · branch `main` · 2026-12-11 15:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -206,7 +206,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 185 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 186 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -306,6 +306,7 @@
 - `supabase/functions/voice-command/index.ts`
 - `supabase/functions/voip-capacity-forecast/index.ts`
 - `supabase/functions/voip-executive-summary/index.ts`
+- `supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts`
 - `supabase/functions/voip-failover-notifier/index.ts`
 - `supabase/functions/voip-load-test/index.ts`
 - `supabase/functions/voip-recommendations/index.ts`
@@ -357,8 +358,7 @@
 - `supabase/migrations/20261127200000_revoke_anon_role_helpers.sql`
 - `supabase/migrations/20261127250000_increment_weekly_stats_rpc.sql`
 - `supabase/migrations/20261127280000_is_own_call_session_grants.sql`
-- `supabase/migrations/20261128100000_cadence_tick_motor.sql`
-- … +35 (lista completa em `context.json`)
+- … +36 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

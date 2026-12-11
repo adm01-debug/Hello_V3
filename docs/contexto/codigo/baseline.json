@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbb12fec929e03bc8482039c76996eba2c298ea7",
+  "commit": "c84bdaefc13c9e596928c1b0838536946f46d94d",
   "branch": "main",
-  "data_commit": "2026-12-11T12:03:21-03:00",
+  "data_commit": "2026-12-11T12:03:33-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c84bdae",
+    "data": "2026-12-11",
+    "assunto": "fix(voip-failover-notifier): comparacao do fallback service_role vira constant-time (etapa 023) (#768)"
+   },
    {
     "sha": "dbb12fe",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "3a89239",
     "data": "2026-12-09",
     "assunto": "docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)"
-   },
-   {
-    "sha": "49856a6",
-    "data": "2026-12-09",
-    "assunto": "docs(mem): cria os 3 documentos que o indice do repositorio apontava sem existir (#744)"
    }
   ],
-  "arquivos_mudados_7d": 533,
+  "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/components/admin",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2127,
-  "arquivos_codigo": 1516,
-  "linhas_codigo": 203670,
+  "arquivos_total": 2128,
+  "arquivos_codigo": 1517,
+  "linhas_codigo": 203706,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 178,
   "migrations": 353,
   "cron_jobs": 23,
-  "testes": 579,
+  "testes": 580,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 139
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 256,
-   "linhas": 28593
+   "arquivos": 257,
+   "linhas": 28629
   },
   "tailwind.config.ts": {
    "arquivos": 1,

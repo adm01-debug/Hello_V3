@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dbb12fec929e03bc8482039c76996eba2c298ea7",
+  "sha": "c84bdaefc13c9e596928c1b0838536946f46d94d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-11 15:12 UTC",
-  "files_total": 2177,
-  "code_files": 1946,
-  "code_lines": 239465
+  "generated_at": "2026-12-11 15:18 UTC",
+  "files_total": 2178,
+  "code_files": 1947,
+  "code_lines": 239501
  },
  "version": "1.3.2",
- "facts_hash": "dabedc6686c18de7",
+ "facts_hash": "78b491a21caf2303",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 756,
-   ".ts": 717,
+   ".ts": 718,
    ".sql": 429,
    ".mjs": 37,
    ".py": 5,
@@ -37791,8 +37791,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 256,
-   "lines": 28593,
+   "files": 257,
+   "lines": 28629,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -78567,6 +78567,26 @@
     "name": "normalizeCapacity — sem sessao ou cap invalido nao inventa nota"
    },
    {
+    "file": "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+    "name": "voip-failover-notifier: aceita o bearer exato do service_role"
+   },
+   {
+    "file": "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+    "name": "voip-failover-notifier: rejeita chave errada de mesmo tamanho"
+   },
+   {
+    "file": "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+    "name": "voip-failover-notifier: rejeita chave com tamanho diferente"
+   },
+   {
+    "file": "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+    "name": "voip-failover-notifier: rejeita header sem o prefixo Bearer"
+   },
+   {
+    "file": "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+    "name": "voip-failover-notifier: rejeita header vazio"
+   },
+   {
     "file": "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
     "name": "voip-quality-alerts-summary: exige Authorization"
    },
@@ -93975,6 +93995,7 @@
    "supabase/functions/voice-command/index.ts",
    "supabase/functions/voip-capacity-forecast/index.ts",
    "supabase/functions/voip-executive-summary/index.ts",
+   "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
    "supabase/functions/voip-failover-notifier/index.ts",
    "supabase/functions/voip-load-test/index.ts",
    "supabase/functions/voip-recommendations/index.ts",
@@ -133866,7 +133887,7 @@
   },
   "supabase/functions/voip-failover-notifier/index.ts": {
    "path": "supabase/functions/voip-failover-notifier/index.ts",
-   "lines": 74,
+   "lines": 75,
    "exports": [
     "const handler"
    ],
@@ -133914,6 +133935,20 @@
    ],
    "side_effects": [
     "notifyInsertErr"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts": {
+   "path": "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+   "lines": 35,
+   "is_test": true,
+   "doc": "Regressao (item 023 do catalogo de pendencias, auditoria-pendencias-2026-12-05.md): o fallback legado por `service_role` bearer em voip-failover-notifier/index.ts comparava `authHeader !== expected` com `!==`, uma comparacao de string comum que sai no primeiro byte diferente e vaza o prefixo do segr …",
+   "tests": [
+    "voip-failover-notifier: aceita o bearer exato do service_role",
+    "voip-failover-notifier: rejeita chave errada de mesmo tamanho",
+    "voip-failover-notifier: rejeita chave com tamanho diferente",
+    "voip-failover-notifier: rejeita header sem o prefixo Bearer",
+    "voip-failover-notifier: rejeita header vazio"
    ],
    "uses_service_role": true
   },
@@ -137581,10 +137616,21 @@
   }
  },
  "git": {
-  "sha": "dbb12fec929e03bc8482039c76996eba2c298ea7",
+  "sha": "c84bdaefc13c9e596928c1b0838536946f46d94d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c84bdae",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(voip-failover-notifier): comparacao do fallback service_role vira constant-time (etapa 023) (#768)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+     "supabase/functions/voip-failover-notifier/index.ts"
+    ]
+   },
    {
     "sha": "dbb12fe",
     "date": "2026-12-11",
@@ -137923,25 +137969,16 @@
     "files": [
      "supabase/tests/hold_events_orfaos_rls_test.sql"
     ]
-   },
-   {
-    "sha": "28fa988",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(auditoria): desempate por id na paginacao da trilha de roles (#737)",
-    "files": [
-     "src/pages/roles/RoleAuditTrail.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/qa/05-PROGRESSO.md",
+    "docs/edge-functions/README.md",
     6
    ],
    [
-    "docs/edge-functions/README.md",
-    5
+    "docs/qa/05-PROGRESSO.md",
+    6
    ],
    [
     "supabase/migrations/manifest.json",
@@ -137976,6 +138013,14 @@
     2
    ],
    [
+    "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/voip-failover-notifier/index.ts",
+    1
+   ],
+   [
     "supabase/functions/email-inbound/__tests__/index.test.ts",
     1
    ],
@@ -138005,14 +138050,6 @@
    ],
    [
     "src/hooks/__tests__/useDashboardLayout.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useDashboardLayout.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261211120000_dashboard_layout_user_preferences.sql",
     1
    ]
   ]

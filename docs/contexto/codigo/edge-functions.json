@@ -3162,7 +3162,7 @@
    "nome": "voip-failover-notifier",
    "entrada": "supabase/functions/voip-failover-notifier/index.ts",
    "arquivos": 1,
-   "linhas": 74,
+   "linhas": 75,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3182,6 +3182,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "constant-time.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -3193,7 +3194,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "voip-load-test",

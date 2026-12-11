@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (479)",
+   "co-localizado (__tests__) (480)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(voip-failover-notifier): comparacao do fallback service_role vira constant-time (etapa 023) (#768)",
    "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)",
    "fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)",
    "fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)",
-   "feat(dashboard): persiste o layout de widgets em user_preferences (#764)",
-   "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)"
+   "feat(dashboard): persiste o layout de widgets em user_preferences (#764)"
   ]
  },
  "pr_template": null,

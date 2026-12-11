@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 579,
+ "total": 580,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 486
+  "unit": 487
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 479
+   "arquivos": 480
   },
   {
    "padrao": "tests/",
@@ -4402,6 +4402,15 @@
    "casos": 13
   },
   {
+   "arquivo": "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "supabase/functions/_shared/constant-time.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 46,
@@ -5093,7 +5102,7 @@
   "supabase/functions/_shared/allowed-hosts.ts": 1,
   "supabase/functions/_shared/auth.ts": 2,
   "supabase/functions/_shared/client-ip.ts": 1,
-  "supabase/functions/_shared/constant-time.ts": 2,
+  "supabase/functions/_shared/constant-time.ts": 3,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
@@ -5285,7 +5294,6 @@
    "verify-voice",
    "voice-command",
    "voice-transcribe",
-   "voip-failover-notifier",
    "voip-load-test",
    "voip-trunks-manage",
    "wavoip-call",
