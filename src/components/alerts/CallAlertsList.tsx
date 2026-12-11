@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Checkbox } from '@/components/ui/checkbox';
+import { useAuth } from '@/hooks/useAuth';
 
 import { ptBR } from 'date-fns/locale';
 import { safeFormatDatePtBR, safeFormatDistanceToNow } from "@/lib/safe-date";
@@ -53,6 +54,8 @@ const getTypeBadge = (type: string) => {
 
 export function CallAlertsList({ alerts }: Props) {
   const { filteredCallAlerts, selectedCallAlerts, isLoading } = alerts;
+  const { hasRole } = useAuth();
+  const podeCriarTestes = hasRole(['admin', 'supervisor']);
 
   return (
     <Card>
@@ -60,9 +63,11 @@ export function CallAlertsList({ alerts }: Props) {
         <div className="flex items-center justify-between">
           <CardTitle>Alertas de Chamadas ({filteredCallAlerts.length})</CardTitle>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={alerts.createTestAlerts}>
-              <FlaskConical className="h-4 w-4 mr-1" />Criar Testes
-            </Button>
+            {podeCriarTestes && (
+              <Button variant="outline" size="sm" onClick={alerts.createTestAlerts}>
+                <FlaskConical className="h-4 w-4 mr-1" />Criar Testes
+              </Button>
+            )}
             {selectedCallAlerts.size > 0 && (
               <Button variant="outline" size="sm" onClick={alerts.batchMarkCallAlertsAsRead}>
                 <Check className="h-4 w-4 mr-1" />Marcar como Lido ({selectedCallAlerts.size})
@@ -85,7 +90,7 @@ export function CallAlertsList({ alerts }: Props) {
           <div className="text-center py-12 text-muted-foreground">
             <Phone className="h-12 w-12 mx-auto mb-4 opacity-50" />
             <p>Nenhum alerta de chamada encontrado</p>
-            <p className="text-sm">Use o botão "Criar Testes" para simular alertas</p>
+            {podeCriarTestes && <p className="text-sm">Use o botão "Criar Testes" para simular alertas</p>}
           </div>
         ) : (
           <>
