@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)",
+   "chore(docs): anotar na auditoria os achados que a varredura provou resolvidos (#774)",
    "docs(progresso): corrigir nota A-296 - migration agent_status_history ja aplicada (#771)",
    "docs(progresso): corrigir notas desatualizadas de PR/migration pendente (etapas 082, 117, 130, 131, 207) (#770)",
-   "chore(banco): remover tabelas órfãs etapa 149 (password_reset_tokens, email_verification_tokens, queue_skill_requirements) (#769)",
-   "fix(voip-failover-notifier): comparacao do fallback service_role vira constant-time (etapa 023) (#768)",
-   "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)"
+   "chore(banco): remover tabelas órfãs etapa 149 (password_reset_tokens, email_verification_tokens, queue_skill_requirements) (#769)"
   ]
  },
  "pr_template": null,

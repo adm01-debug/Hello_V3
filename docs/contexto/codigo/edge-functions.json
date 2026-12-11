@@ -289,7 +289,7 @@
    "nome": "approve-password-reset",
    "entrada": "supabase/functions/approve-password-reset/index.ts",
    "arquivos": 2,
-   "linhas": 183,
+   "linhas": 205,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -302,13 +302,16 @@
     "is_admin_user"
    ],
    "env": [
+    "APP_SITE_URL",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "hello-v3.vercel.app"
+   ],
    "usa_shared": [
     "cors.ts",
     "errors.ts",

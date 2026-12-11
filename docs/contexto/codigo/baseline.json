@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8596ad3dd6ef52a41b05a533b07e3e56250f2059",
+  "commit": "e9c767d7be62e33166153fd8961ffa4d92ff0e05",
   "branch": "main",
-  "data_commit": "2026-12-11T19:02:42-03:00",
+  "data_commit": "2026-12-11T20:33:57-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "e9c767d",
+    "data": "2026-12-11",
+    "assunto": "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)"
+   },
+   {
+    "sha": "8aaa4d3",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): anotar na auditoria os achados que a varredura provou resolvidos (#774)"
+   },
    {
     "sha": "8596ad3",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "96dd876",
     "data": "2026-12-09",
     "assunto": "fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)"
-   },
-   {
-    "sha": "d75e27c",
-    "data": "2026-12-09",
-    "assunto": "fix(teams): edge e pagina deixam de gravar registro fantasma de gravacao (#749)"
-   },
-   {
-    "sha": "6d84115",
-    "data": "2026-12-09",
-    "assunto": "chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)"
    }
   ],
-  "arquivos_mudados_7d": 525,
+  "arquivos_mudados_7d": 520,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 169
+    "mudancas": 168
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "src/components/admin",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 169
+    "mudancas": 168
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -234,12 +234,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": ".env.example",
     "mudancas": 8
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 7
+    "arquivo": "deno.lock",
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/config.toml",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2129,
   "arquivos_codigo": 1517,
-  "linhas_codigo": 203706,
+  "linhas_codigo": 203747,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 257,
-   "linhas": 28629
+   "linhas": 28670
   },
   "tailwind.config.ts": {
    "arquivos": 1,

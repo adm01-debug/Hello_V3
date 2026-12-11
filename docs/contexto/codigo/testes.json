@@ -4045,11 +4045,11 @@
   {
    "arquivo": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 113,
    "testa": [
     "supabase/functions/approve-password-reset/regra.ts"
    ],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",

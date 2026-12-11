@@ -456,6 +456,7 @@
    "AI_CONTEXT_DIR",
    "AI_CONTEXT_PUBLICACAO",
    "AI_CONTEXT_ROOT",
+   "APP_SITE_URL",
    "BITRIX_WEBHOOK_URL",
    "CLAUDE_MD_BASE",
    "CLEANUP_CRON_TOKEN",
@@ -514,6 +515,7 @@
   ],
   "usadas_nas_edges": [
    "ADMIN_EMAIL",
+   "APP_SITE_URL",
    "BITRIX_WEBHOOK_URL",
    "CORS_EXTRA_ORIGINS",
    "ELEVENLABS_AGENT_ID",
@@ -616,12 +618,12 @@
   ],
   "hosts_externos": [
    {
-    "host": "openrouter.ai",
-    "arquivos": 22
+    "host": "hello-v3.vercel.app",
+    "arquivos": 23
    },
    {
-    "host": "hello-v3.vercel.app",
-    "arquivos": 21
+    "host": "openrouter.ai",
+    "arquivos": 22
    },
    {
     "host": "cfmlmcdyjuotqobjapng.supabase.co",
@@ -685,6 +687,10 @@
    },
    {
     "host": "api.supabase.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.com.br",
     "arquivos": 1
    },
    {
