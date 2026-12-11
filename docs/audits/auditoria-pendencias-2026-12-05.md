@@ -286,7 +286,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] teams-fetch-recordings grava registros placeholder em call_recordings (E1-37)
 - [méd] validate-geo: auth opcional em função de segurança (E1-39) — **[verificado 2026-12-11: público por design]** é chamado pelo `Login.tsx` e `useGeoBlocking` **antes** de existir sessão; exigir JWT quebraria o login. A proteção real é rate-limit por IP (`checkRateLimitDB`) + validação de `client-ip`. Não há `userId` usado para autorização depois; o papel fica só no log de acesso.
 - [méd] voip-anomaly-detector: detecção de volume nunca dispara (E2-04)
-- [méd] voip-trunks-healthcheck: health SIP simulado por HTTP HEAD (E2-22)
+- ~~[méd] voip-trunks-healthcheck: health SIP simulado por HTTP HEAD (E2-22)~~ - resolvido 2026-12-12: mede `OPTIONS` SIP por socket (TCP/TLS) com prazo e le a linha de status; o caminho HTTP nao declara mais tronco saudavel
 - [méd] logger promete mascarar PII e só mascara chaves (L2-01)
 - [méd] security-alerts-webhook envia sem assinatura em silêncio quando o HMAC falha (L2-31)
 - [méd] Trilha de auditoria do webhook de exportação só em localStorage (L2-32)
