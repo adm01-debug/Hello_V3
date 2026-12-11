@@ -185,7 +185,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] Conector Data Lake BigQuery/Snowflake inexistente (só NDJSON) (D5, F05, I24, 046)
 - [méd] Docs dizem IA via LOVABLE_API_KEY; código usa outro provedor (R7, agentes-lov-08)
 - [méd] Seed de dados demo aplicado direto em produção sem migration/script (VB-seed-producao)
-- [méd] 'Estatísticas de Hoje' da Central de Chamadas são números fixos (ACHADO-calls-stats-fixos)
+- [méd] 'Estatísticas de Hoje' da Central de Chamadas são números fixos (ACHADO-calls-stats-fixos) — **[resolvido 2026-12-11]** `useState({ today: 12, answered: 10, missed: 2 })` trocado por `src/hooks/useTodayCallStats.ts`, que soma `call_sessions` do dia do agente logado (`completed` = atendidas, `missed`/`abandoned` = perdidas); a pagina mostra `--` enquanto carrega e explica quando o usuario nao esta vinculado a agente
 - [méd] Gravação de conferência é só um booleano na UI, sem mixagem de áudio (004)
 - [méd] Roteamento por skill (agent_skills / queue_skill_requirements) não participa de nenhuma distribuição (007) — **agent_skills entregue em A-295**; `queue_skill_requirements`/`call_queues.strategy` seguem sem consumidor porque nenhuma conversa pertence a uma fila
 - [méd] CONCURRENT_CAP=3 fixo em 3 edges, ignora voip_trunks.max_channels (029, E2-07, E2-11) — **entregue em A-293**
@@ -374,7 +374,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - **`03-ACHADOS.md`:** a onda 7 ainda marca "aberto" em A-139..A-144, já entregues (NOVO-10). O `verificado-banco` troca WIRING-04 com WIRING-06.
 - **`mem/index.md`** aponta memórias que não existem. O catálogo de edges classifica auth errado. O runbook manda acionar "Lovable Cloud". A regra "getClaims não existe" está errada.
 - **Telas que prometem o que não existe:**
-  - "Estatísticas de Hoje" com números fixos;
+  - ~~"Estatísticas de Hoje" com números fixos~~ (resolvido 2026-12-11, ver ACHADO-calls-stats-fixos);
   - selos "10/10" sem fonte;
   - "Latência 45ms/Codec OPUS" fixos no softphone;
   - Marketplace prometendo integrações;
