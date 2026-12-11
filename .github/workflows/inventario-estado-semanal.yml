@@ -114,12 +114,7 @@ jobs:
           delete-branch: true
           commit-message: 'chore: inventario do estado real [auto]'
           title: 'chore: inventário do estado real (semanal)'
-          body: |
-            Inventário refeito automaticamente por `.github/workflows/inventario-estado-semanal.yml`:
-            banco oficial (somente leitura, Management API) + código. Só arquivos em `inventario/estado/`.
-
-            - main de origem: `${{ github.sha }}`
-            - run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          body: 'Inventário refeito automaticamente.'
           add-paths: inventario/estado/
 
       # PR aberto com GITHUB_TOKEN não dispara workflows: os checks nascem em action_required.
