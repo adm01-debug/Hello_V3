@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { classificarSeveridade, limiarDeSettings, type SeveridadeEspera } from "./severity.ts";
+import { requireRole } from "../_shared/auth.ts";
 
 
 serve(async (req) => {
@@ -18,18 +19,12 @@ serve(async (req) => {
       });
     }
 
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
-    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-      global: { headers: { Authorization: authHeader } }
-    });
+    // E1-07: a varredura grava alertas de espera com service_role para toda a
+    // operacao. So admin/supervisor dispara (painel de manutencao, sem cron).
+    const acesso = await requireRole(req, ['admin', 'supervisor']);
+    if (acesso instanceof Response) return acesso;
 
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
-        status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
-    }
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
 
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);

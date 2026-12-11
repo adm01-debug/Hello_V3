@@ -238,7 +238,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] PredictiveDialer: sem menu e document.title direto (paginas-P1-11)
 - [baixa] Trackers: sem excluir tracker, matches não exibidos, sem menu (paginas-P2-11)
 - [baixa] admin/VoiceQuality: trunk_name sempre null, document.title, sem menu (paginas-P2-16)
-- [baixa] analyze-talk-ratio sem auth e com corsHeaders depreciado (E1-02)
+- [baixa] analyze-talk-ratio sem auth e com corsHeaders depreciado (E1-02) — **[resolvido 2026-12-11]** `requireUser` + `buildCorsHeaders` (corsHeaders do std não é mais importado); ver `A-335`.
 - [baixa] validation/schemas.ts nunca ligado à UI (duas 'fontes únicas' de schema de contato) (L2-05)
 - [baixa] schema_migrations/migration_rollbacks sem RLS (D-07)
 
@@ -276,15 +276,15 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] Videoconferência com URL jit.si pública adivinhável montada no cliente (paginas-P2-12, I-20)
 - [méd] MarketingLayout: botão de menu mobile sem onClick (navegação quebrada <md) (paginas-P2-20)
 - [méd] 8 testes "espelho"/teste-grep que não testam o código real (H1-09, H2-08, H4-08, L1-06, L1-09, L1-10, L1-12, L1-13)
-- [méd] useIPValidation é fail-open no login (H2-13)
+- [méd] useIPValidation é fail-open no login (H2-13) — **[resolvido 2026-12-11]** falha da edge devolve `allowed:false, indeterminate:true`; o Login desfaz a sessão sem tratar como IP bloqueado (não notifica intrusão). Ver `A-335`.
 - [méd] 22 hooks/módulos sem nenhum teste (useCallPark, useCallQueues, useRingGroups, webhooks...) (H3-06, H3-07, H3-08, H3-09, H3-10, H3-11, H3-12, H3-14, H3-15, H4-10, H4-11, H4-13, H4-14, H4-15, H4-16, H4-18, H4-19, H4-20, H4-21, H4-22, H4-23, H4-24)
-- [méd] useIPWhitelist grava created_by: 'admin' literal (H4-04)
-- [méd] check-alerts, check-hold-alerts e process-digest não validam papel admin (E1-06, E1-07, E1-08)
+- [méd] useIPWhitelist grava created_by: 'admin' literal (H4-04) — **[resolvido 2026-12-11]** grava o e-mail (ou id) do usuário autenticado. Ver `A-335`.
+- [méd] check-alerts, check-hold-alerts e process-digest não validam papel admin (E1-06, E1-07, E1-08) — **[resolvido 2026-12-11]** as três passam por `requireRole(['admin','supervisor'])`; o único chamador é o painel de manutenção. Ver `A-335`.
 - [méd] check-goals/check-queue-metrics penduram alerta em 'dummy call session' ou sessão aleatória (E1-09, E1-10)
 - [méd] redact-sensitive-audio não redige áudio (só texto) (E1-30)
-- [méd] request-password-reset: listUsers sem paginação (E1-31)
+- [méd] request-password-reset: listUsers sem paginação (E1-31) — **[resolvido 2026-12-11]** varre páginas de 1.000 (teto de 20) e para ao achar o e-mail. Ver `A-335`.
 - [méd] teams-fetch-recordings grava registros placeholder em call_recordings (E1-37)
-- [méd] validate-geo: auth opcional em função de segurança (E1-39)
+- [méd] validate-geo: auth opcional em função de segurança (E1-39) — **[verificado 2026-12-11: público por design]** é chamado pelo `Login.tsx` e `useGeoBlocking` **antes** de existir sessão; exigir JWT quebraria o login. A proteção real é rate-limit por IP (`checkRateLimitDB`) + validação de `client-ip`. Não há `userId` usado para autorização depois; o papel fica só no log de acesso.
 - [méd] voip-anomaly-detector: detecção de volume nunca dispara (E2-04)
 - [méd] voip-trunks-healthcheck: health SIP simulado por HTTP HEAD (E2-22)
 - [méd] logger promete mascarar PII e só mascara chaves (L2-01)
