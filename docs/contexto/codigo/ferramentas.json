@@ -163,6 +163,7 @@
     "scripts/ci/check-csp.mjs",
     "scripts/ci/check-dark-theme.mjs",
     "scripts/ci/check-env-example.mjs",
+    "scripts/ci/check-locale-format.mjs",
     "scripts/ci/check-migrations.mjs",
     "scripts/ci/run-rls-tests.sh",
     "scripts/codemod-safe-number.mjs",

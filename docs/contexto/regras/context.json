@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "943449b2048de1d1e1426d5379403efba4266371",
+  "sha": "8596ad3dd6ef52a41b05a533b07e3e56250f2059",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-11 16:11 UTC",
+  "generated_at": "2026-12-11 22:03 UTC",
   "files_total": 2179,
   "code_files": 1948,
   "code_lines": 239513
@@ -137601,10 +137601,29 @@
   }
  },
  "git": {
-  "sha": "943449b2048de1d1e1426d5379403efba4266371",
+  "sha": "8596ad3dd6ef52a41b05a533b07e3e56250f2059",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8596ad3",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): corrigir nota A-296 - migration agent_status_history ja aplicada (#771)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "e488631",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): corrigir notas desatualizadas de PR/migration pendente (etapas 082, 117, 130, 131, 207) (#770)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "943449b",
     "date": "2026-12-11",
@@ -137933,36 +137952,12 @@
      "supabase/functions/request-password-reset/email.ts",
      "supabase/functions/request-password-reset/index.ts"
     ]
-   },
-   {
-    "sha": "326fd60",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): varredura das 3.263 branches e migration da guarda hold_events (#740)",
-    "files": [
-     "docs/qa/07-AUDITORIA-BRANCHES.md",
-     "supabase/migrations/20261209200000_hold_events_exige_chamada.sql",
-     "supabase/migrations/manifest.json"
-    ]
-   },
-   {
-    "sha": "5cdf1b1",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(metricas): taxa de abandono conta missed nas duas copias puras (#739)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/lib/__tests__/queue-metrics.test.ts",
-     "src/lib/metrics/queue.ts",
-     "supabase/functions/_shared/queue-metrics.ts",
-     "supabase/functions/_shared/queue-metrics_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    8
    ],
    [
     "docs/edge-functions/README.md",
@@ -137970,7 +137965,7 @@
    ],
    [
     "supabase/migrations/manifest.json",
-    5
+    4
    ],
    [
     "docs/agentes/telefonia-voip.md",
@@ -137997,8 +137992,8 @@
     2
    ],
    [
-    "docs/qa/07-AUDITORIA-BRANCHES.md",
-    2
+    ".github/workflows/ci.yml",
+    1
    ],
    [
     "docs/agentes/banco.md",

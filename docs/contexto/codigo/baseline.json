@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "943449b2048de1d1e1426d5379403efba4266371",
+  "commit": "8596ad3dd6ef52a41b05a533b07e3e56250f2059",
   "branch": "main",
-  "data_commit": "2026-12-11T13:08:58-03:00",
+  "data_commit": "2026-12-11T19:02:42-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "8596ad3",
+    "data": "2026-12-11",
+    "assunto": "docs(progresso): corrigir nota A-296 - migration agent_status_history ja aplicada (#771)"
+   },
+   {
+    "sha": "e488631",
+    "data": "2026-12-11",
+    "assunto": "docs(progresso): corrigir notas desatualizadas de PR/migration pendente (etapas 082, 117, 130, 131, 207) (#770)"
+   },
    {
     "sha": "943449b",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "6d84115",
     "data": "2026-12-09",
     "assunto": "chore(migrations): manifesto cobre as 55 migrations que estavam fora e passa a conferir indice e policy (#748)"
-   },
-   {
-    "sha": "f7fc11c",
-    "data": "2026-12-09",
-    "assunto": "chore(docs): registra o arquivamento das 80 branches provadas obsoletas (#747)"
-   },
-   {
-    "sha": "c29acbe",
-    "data": "2026-12-09",
-    "assunto": "docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)"
    }
   ],
-  "arquivos_mudados_7d": 536,
+  "arquivos_mudados_7d": 525,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -218,12 +218,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "package.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "arquivo": "package.json",
+    "mudancas": 14
    },
    {
     "arquivo": "bun.lock",
