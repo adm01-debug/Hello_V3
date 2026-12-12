@@ -28,6 +28,7 @@ vi.mock('@/hooks/useKnowledgeBase', () => ({
   },
   useKbArticle: () => ({ data: null, isLoading: false, isError: false, refetch: vi.fn() }),
   useUpsertArticle: () => ({ mutate: vi.fn(), isPending: false }),
+  useReindexKbEmbeddings: () => ({ mutate: vi.fn(), isPending: false }),
   useRecordKbView: () => ({ mutate: vi.fn() }),
 }));
 vi.mock('@/hooks/useKbArticleHistory', () => ({

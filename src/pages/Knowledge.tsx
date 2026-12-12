@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Plus, Search, FileText, Eye, ThumbsUp, ThumbsDown } from 'lucide-react';
+import { BookOpen, Plus, Search, FileText, Eye, ThumbsUp, ThumbsDown, RefreshCw } from 'lucide-react';
 import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card } from '@/components/ui/card';
@@ -14,7 +14,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArticleHistoryCard } from '@/components/knowledge/ArticleHistoryCard';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { useKbCategories, useKbArticles, useKbArticle, useUpsertArticle, useRecordKbView, type KbArticle } from '@/hooks/useKnowledgeBase';
+import { useKbCategories, useKbArticles, useKbArticle, useUpsertArticle, useRecordKbView, useReindexKbEmbeddings, type KbArticle } from '@/hooks/useKnowledgeBase';
 import { useAuthContext } from '@/contexts/AuthContext';
 
 import { ptBR } from 'date-fns/locale';
@@ -44,6 +44,7 @@ export default function Knowledge() {
   });
 
   const upsert = useUpsertArticle();
+  const reindexEmbeddings = useReindexKbEmbeddings();
   // Detalhe do artigo: a lista só trazia o excerpt, então nem agente nem editor liam o conteúdo.
   const articleQuery = useKbArticle(viewingId);
   const recordView = useRecordKbView();
@@ -92,9 +93,21 @@ export default function Knowledge() {
         icon={<BookOpen />}
         actions={
           isEditor && (
-            <Button onClick={() => setEditing({ status: 'draft' })} className="gap-2">
-              <Plus className="h-4 w-4" /> Novo artigo
-            </Button>
+            <>
+              <Button
+                variant="outline"
+                onClick={() => reindexEmbeddings.mutate()}
+                disabled={reindexEmbeddings.isPending}
+                className="gap-2"
+                title="Gera o embedding dos artigos publicados que ainda não têm vetor, habilitando a busca semântica"
+              >
+                <RefreshCw className={`h-4 w-4 ${reindexEmbeddings.isPending ? 'animate-spin' : ''}`} />
+                {reindexEmbeddings.isPending ? 'Indexando...' : 'Reindexar busca'}
+              </Button>
+              <Button onClick={() => setEditing({ status: 'draft' })} className="gap-2">
+                <Plus className="h-4 w-4" /> Novo artigo
+              </Button>
+            </>
           )
         }
       />
