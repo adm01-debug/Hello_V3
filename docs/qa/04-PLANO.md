@@ -6158,6 +6158,50 @@ define `FROM_EMAIL` e não deve ser alterado.
 - [x] Log do run `48943310651` contém os três `Deployed Functions on project cfmlmcdyjuotqobjapng`.
 - [x] `GET /v1/projects/cfmlmcdyjuotqobjapng/secrets` (15 secrets) não lista `FROM_EMAIL` nem `RESEND_API_KEY`.
 
+## Etapa 309 — A suíte de RLS contra produção voltou a medir policy, não dado ambiente
+
+**Problema hoje:** a migration `20261212170000_expurgar_dados_de_teste.sql` (etapa de limpeza, aplicada no run
+`48951524503`) apagou as 100 linhas de carga e a única linha `caller_name = 'Cliente Teste'` / `agent_name =
+'Agente Teste'` de `public.call_sessions`. Dois gates de RLS usavam o ambiente de produção como fixture:
+
+- `role_helpers_stable_rls_test.sql:125` contava linhas `> 0` em `call_sessions` para distinguir "policy
+  quebrada" de "tabela vazia" e passou a reprovar com `FALHA 3: o admin autenticado leu 0 call_sessions`
+  (run `48952537697`, job `150562928011`). A mensagem acusa a volatilidade dos helpers, o que não tem relação
+  com a causa.
+- `user_profiles_agent_id_guard_rls_test.sql:103` montava os agentes do cenário com `(id, name, email)` e
+  deixava `extension` nula — coluna NOT NULL em produção. O erro
+  `null value in column "extension" of relation "agents"` abortava o job antes de exercitar a guarda
+  (run `48953214946`, job `150565083007`). Os outros 12 gates da suíte montam agentes com `(name, extension)`.
+
+O segundo defeito ficou invisível por semanas porque o job para no primeiro arquivo que falha: enquanto
+`role_helpers` reprovava, `user_profiles_agent_id_guard` nunca chegou a rodar.
+
+**O que muda:** os dois gates deixam de depender de dado ambiente. `role_helpers` cria a sessão que vai ler
+dentro da própria transação (o arquivo termina em `rollback;`), antes de trocar para o papel `authenticated`;
+`user_profiles_agent_id_guard` declara `extension` no insert dos agentes. Nenhum assert é removido, relaxado
+ou transformado em aviso: a asserção continua exigindo leitura real e a guarda continua exigindo a reversão.
+
+**Evidência desta execução:**
+- pré-estado: `aplicar` FAILURE nas duas PRs abertas (#801 run `48952537697`, #805) com os dois erros acima.
+- pós-estado: `aplicar` **success** na #813 — run `48954450442`, job `150569610826` — com a suíte inteira
+  contra produção e `Banco descartavel` verde no mesmo run.
+- merge: `6f182265` (squash da #813).
+- `public.call_sessions` em produção: 0 linhas (eram 101, todas de ferramenta de teste de carga).
+
+**Não verificado / limite:** o `aplicar` não expõe a contagem de gates executados — a prova é o job terminar
+verde com `\set ON_ERROR_STOP on` e `-v ON_ERROR_STOP=1`, ou seja, o primeiro `raise exception` derrubaria o
+run. Os dois gates posteriores na ordem alfabética (`user_roles_ultimo_admin`, `webhook_secrets`) rodaram no
+mesmo run.
+
+**Precisa de aprovação humana:** não (dois arquivos de teste; nenhum DDL, nenhum dado).
+
+**Como verificar:**
+- [x] `gh pr view 813 --json statusCheckRollup` mostra `aplicar SUCCESS` e `Banco descartavel SUCCESS`.
+- [x] `sed -n '100,115p' supabase/tests/role_helpers_stable_rls_test.sql` mostra o insert antes do `set local role authenticated`.
+- [x] `grep -n "insert into public.agents" supabase/tests/user_profiles_agent_id_guard_rls_test.sql` mostra `(id, name, extension, email)`.
+
+---
+
 ---
 
 ## Backlog — achados cobertos, mas com trabalho remanescente além das 300 etapas
