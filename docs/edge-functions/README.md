@@ -79,8 +79,8 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `health-check` | Health check consolidado — endpoint publico de status dos componentes (so leitura agregada) | publico | sim | — | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 194 |
 | `ldap-sync` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `LDAP_ALLOW_SELF_SIGNED` | 384 |
 | `login-attempt` | — | publico | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 69 |
-| `notify-blocked-ip` | — | publico | — | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | `ADMIN_EMAIL`, `FROM_EMAIL`, `RESEND_API_KEY` | 152 |
-| `notify-new-device` | — | publico | — | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `FROM_EMAIL`, `RESEND_API_KEY` | 175 |
+| `notify-blocked-ip` | — | publico | — | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | `ADMIN_EMAIL`, `FROM_EMAIL`, `RESEND_API_KEY` | 163 |
+| `notify-new-device` | — | publico | — | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `FROM_EMAIL`, `RESEND_API_KEY` | 186 |
 | `ocr-virtual-fax` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 1 / e2e 0 | `OPENROUTER_API_KEY` | 111 |
 | `process-digest` | — | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 93 |
 | `realtime-analysis` | — | autenticado | — | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 103 |

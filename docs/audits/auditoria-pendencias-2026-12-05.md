@@ -335,7 +335,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] pg_cron declarado em schemas divergentes (D-15)
 - [baixa] 21 subcomponentes residindo em src/pages (I-02)
 - [baixa] guard-edge-numeric só varre index.ts e pula _shared/ (I-05)
-- [baixa] Remetente fallback security@resend.dev (sandbox) (I-19)
+- [baixa] Remetente fallback security@resend.dev (sandbox) (I-19) **[resolvido 2026-12-13 - PR pendente, etapa 306]** as duas edges agora recusam o envio sem `FROM_EMAIL` verificado, com teste que prova que o Resend nao e chamado.
 - [baixa] fix-get-call-volume-stats.sql órfão (consumidor quebrado removido) (I-29)
 
 **NAO_VERIFICAVEL (21)**

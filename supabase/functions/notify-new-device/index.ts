@@ -126,6 +126,17 @@ export async function handler(req: Request): Promise<Response> {
 
     const userName = typeof user.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "";
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+    // `security@resend.dev` e dominio de sandbox do Resend: nao entrega alerta de seguranca
+    // para terceiros em producao. Sem remetente verificado, o envio nao acontece.
+    const FROM_EMAIL = Deno.env.get("FROM_EMAIL");
+
+    if (!FROM_EMAIL) {
+      console.error("[NEW-DEVICE] FROM_EMAIL nao configurada: alerta nao enviado");
+      return new Response(
+        JSON.stringify({ success: true, message: "FROM_EMAIL not configured", logged: true, emailSent: false }),
+        { status: 200, headers: { "Content-Type": "application/json", ...cors } }
+      );
+    }
 
     if (!RESEND_API_KEY) {
       return new Response(
@@ -141,7 +152,7 @@ export async function handler(req: Request): Promise<Response> {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: `Sistema de Segurança <${Deno.env.get("FROM_EMAIL") || "security@resend.dev"}>`,
+        from: `Sistema de Segurança <${FROM_EMAIL}>`,
         to: [emailTo],
         subject: "🔔 Novo login detectado na sua conta",
         html: buildNewDeviceEmail(data, userName),

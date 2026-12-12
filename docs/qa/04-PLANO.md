@@ -6061,6 +6061,46 @@ Cada evento dispara `fetchMetrics`, que faz **3 consultas**. Em call center as l
 
 ---
 
+## Etapa 306 — Alerta de segurança deixa de sair por domínio de sandbox
+
+**Onda / Severidade / Camada:** 6 / média / edge functions (e-mail transacional)
+
+**Achados resolvidos:** I-19
+
+**Problema hoje:** `notify-blocked-ip` e `notify-new-device` montavam o remetente como
+`Deno.env.get("FROM_EMAIL") || "security@resend.dev"`. `resend.dev` é o domínio de sandbox do Resend: ele
+só entrega para o endereço dono da conta, então em qualquer deploy sem `FROM_EMAIL` o alerta de segurança
+simplesmente não chegava — e a função respondia `emailSent: true`, escondendo a falha.
+
+**Causa raiz:** fallback silencioso para um remetente que não é verificável em produção, dentro do mesmo
+bloco que já trata `ADMIN_EMAIL` e `RESEND_API_KEY` ausentes (mas não `FROM_EMAIL`).
+
+**Caminho recomendado:** tratar `FROM_EMAIL` como pré-requisito explícito, igual a `RESEND_API_KEY`:
+sem ele, registra `console.error` com o prefixo da função e devolve 200 com
+`{ success: true, logged: true, emailSent: false, message: "FROM_EMAIL not configured" }`, sem chamar o
+Resend. O remetente no corpo do e-mail passa a usar a variável já validada.
+
+**Arquivos e objetos a tocar:** `supabase/functions/notify-blocked-ip/index.ts`,
+`supabase/functions/notify-new-device/index.ts`, `.env.example` e os testes novos
+`__tests__/sem-remetente.test.ts` em cada função.
+
+**Não tocar / armadilhas:** o contrato de resposta das duas edges é 200 com `emailSent` booleano (o front
+não deve quebrar por e-mail não configurado); `notify-new-device/__tests__/upstream-falha.test.ts` já
+define `FROM_EMAIL` e não deve ser alterado.
+
+**Depende de / Libera:** libera o fechamento do I-19 no ledger.
+
+**Risco e como reverter:** sem `FROM_EMAIL` configurado no projeto, os alertas param de ser tentados — que
+é exatamente o comportamento correto, já que antes eles falhavam em silêncio. Reverter = voltar o fallback.
+
+**Precisa de aprovação humana:** não (sem DDL, sem workflow).
+
+**Como verificar:**
+- [x] `deno test` das duas funções: 16/16 verdes (2 casos novos provam que o Resend não é chamado)
+- [x] `deno check` nos dois `index.ts`: rc=0
+- [ ] Deploy da `deploy-edge` e conferência de `FROM_EMAIL` nos secrets do projeto
+
+---
 ## Backlog — achados cobertos, mas com trabalho remanescente além das 300 etapas
 
 As 300 etapas cobrem **todos** os 9 achados Críticos e os 55 Altos. O que segue é trabalho real que não caberia como etapa atômica verificável e que o dono deve decidir se vira um plano próprio:
