@@ -54,6 +54,44 @@ describe('useCallRecording', () => {
     expect(result.current.isRecording).toBe(false);
   });
 
+  it('mixa microfone e audio remoto quando o navegador permite', async () => {
+    const destStream = { getTracks: () => [{ stop: vi.fn() }] };
+    const connect = vi.fn();
+    class FakeAudioContext {
+      createMediaStreamDestination() { return { stream: destStream }; }
+      createMediaStreamSource() { return { connect }; }
+      close() { return Promise.resolve(); }
+    }
+    // O setup de testes define AudioContext como writable (nao-configuravel),
+    // entao a troca e por atribuicao e o original volta no fim do teste.
+    const originalCtx = (window as unknown as { AudioContext: unknown }).AudioContext;
+    (window as unknown as { AudioContext: unknown }).AudioContext = FakeAudioContext;
+    const remoteStream = { getAudioTracks: () => [{ stop: vi.fn() }] } as unknown as MediaStream;
+
+    const { result } = renderHook(() => useCallRecording());
+    let started: boolean | undefined;
+    await act(async () => {
+      started = await result.current.startRecording({ callSessionId: 'sess-1', remoteStream });
+    });
+
+    expect(started).toBe(true);
+    expect(connect).toHaveBeenCalledTimes(2);
+    // Gravar so o microfone perderia a fala do cliente: o recorder precisa
+    // receber o stream mixado.
+    expect(FakeMediaRecorder.instances.at(-1)?.streamArg).toBe(destStream);
+    (window as unknown as { AudioContext: unknown }).AudioContext = originalCtx;
+  });
+
+  it('grava apenas o microfone quando nao existe audio remoto', async () => {
+    const originalCtx = (window as unknown as { AudioContext: unknown }).AudioContext;
+    const { result } = renderHook(() => useCallRecording());
+    let started: boolean | undefined;
+    await act(async () => { started = await result.current.startRecording({ callSessionId: 'sess-1' }); });
+    expect(started).toBe(true);
+    expect(FakeMediaRecorder.instances.at(-1)?.streamArg).not.toBeUndefined();
+    (window as unknown as { AudioContext: unknown }).AudioContext = originalCtx;
+  });
+
   it('devolve null e nao grava quando o microfone e negado', async () => {
     Object.defineProperty(globalThis.navigator, 'mediaDevices', {
       configurable: true,

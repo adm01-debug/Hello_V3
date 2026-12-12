@@ -22,15 +22,51 @@ interface Recording {
   participant_count: number | null;
 }
 
+interface StartRecordingOptions {
+  /** Sessao da chamada: entra no caminho do arquivo e no registro da gravacao. */
+  callSessionId?: string;
+  /** Audio do outro lado (WebRTC/WhatsApp). Sem ele so o microfone local e gravado. */
+  remoteStream?: MediaStream | null;
+}
+
 export function useCallRecording() {
   const [isRecording, setIsRecording] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+  const micStreamRef = useRef<MediaStream | null>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const sessionIdRef = useRef<string | null>(null);
 
-  const startRecording = useCallback(async (): Promise<boolean> => {
+  const startRecording = useCallback(async (options?: StartRecordingOptions): Promise<boolean> => {
     try {
-      const stream = await getUserMediaWithPreferredMicrophone({ audio: true });
+      const micStream = await getUserMediaWithPreferredMicrophone({ audio: true });
+      micStreamRef.current = micStream;
+      sessionIdRef.current = options?.callSessionId ?? null;
+      let stream: MediaStream = micStream;
+
+      // Sem o audio remoto a gravacao guardava so o lado do agente, o que nao
+      // serve como registro do atendimento. Mixa os dois lados quando existir
+      // um stream do outro lado; se o navegador nao tiver AudioContext, cai
+      // para o microfone em vez de perder a gravacao.
+      const remote = options?.remoteStream;
+      if (remote && remote.getAudioTracks().length > 0) {
+        try {
+          const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+          if (Ctx) {
+            const ctx = new Ctx();
+            const dest = ctx.createMediaStreamDestination();
+            ctx.createMediaStreamSource(micStream).connect(dest);
+            ctx.createMediaStreamSource(remote).connect(dest);
+            audioContextRef.current = ctx;
+            stream = dest.stream;
+          }
+        } catch (err) {
+          log.warn('Mix de audio falhou; gravando apenas o microfone', err);
+          stream = micStream;
+        }
+      }
+
       const recorder = new MediaRecorder(stream);
       chunksRef.current = [];
       recorder.ondataavailable = (e) => { if (e.data.size > 0) chunksRef.current.push(e.data); };
@@ -53,12 +89,15 @@ export function useCallRecording() {
       recorder.onstop = async () => {
         try {
           const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
+          const sessionId = options?.callSessionId ?? sessionIdRef.current ?? null;
           const fileName = `recording_${Date.now()}.webm`;
-          const filePath = `recordings/${fileName}`;
+          // O id da sessao no caminho permite achar o arquivo de uma chamada sem
+          // depender da linha em `call_recordings`.
+          const filePath = sessionId ? `recordings/${sessionId}/${fileName}` : `recordings/${fileName}`;
           const { error: uploadError } = await supabase.storage.from('call-recordings').upload(filePath, blob);
           if (uploadError) throw uploadError;
           const { error: recordError } = await supabase.from('call_recordings').insert({
-            file_path: filePath, call_session_id: options?.callSessionId || null,
+            file_path: filePath, call_session_id: sessionId,
             conference_id: options?.conferenceId || null, participant_count: options?.participantCount || null,
             duration_seconds: null, file_size_bytes: blob.size,
           });
@@ -77,6 +116,11 @@ export function useCallRecording() {
         } finally {
           setIsRecording(false); setIsSaving(false);
           recorder.stream.getTracks().forEach((t) => t.stop());
+          micStreamRef.current?.getTracks().forEach((t) => t.stop());
+          micStreamRef.current = null;
+          void audioContextRef.current?.close();
+          audioContextRef.current = null;
+          sessionIdRef.current = null;
         }
       };
       recorder.stop();

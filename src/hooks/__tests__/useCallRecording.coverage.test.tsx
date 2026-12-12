@@ -112,7 +112,9 @@ describe('useCallRecording', () => {
         callSessionId: 'cs1', conferenceId: 'cf1', participantCount: 3,
       });
     });
-    expect(path).toMatch(/^recordings\/recording_/);
+    // O id da sessao no caminho e o que garante achar o audio de uma chamada
+    // mesmo sem a linha em `call_recordings`.
+    expect(path).toMatch(/^recordings\/cs1\/recording_/);
     expect(h.insertMock).toHaveBeenCalled();
     await waitFor(() => expect(result.current.isSaving).toBe(false));
   });
