@@ -6042,6 +6042,22 @@ Cada evento dispara `fetchMetrics`, que faz **3 consultas**. Em call center as l
 - [x] `git diff` = 12 linhas trocadas, nenhuma outra mudança.
 - [x] Job `ubuntu_latest` do workflow de diagnóstico concluiu `success` (prova de que a label é atendida).
 - [ ] O CI da própria PR #807 sair de `queued` — verificação em andamento no momento em que esta etapa foi escrita.
+## Etapa 305 — Atribuir a melhoria de MOS à sessão certa nos insights de VoIP
+
+**Onda / Severidade / Camada:** 9 / Média / Edge function
+**Achados resolvidos:** E2-17
+**Problema hoje:** `voip-recommendation-insights` publica `effectivenessPct` ("% de ações de remediação seguidas de melhoria do MOS"). O número é lido por `voip-recommendation-insights` → painel `VoipRecommendations` como prova de que a remediação funciona, mas a correlação é feita contra o **MOS global** de `call_quality_metrics` no período: a ação do atendente A é considerada "eficaz" quando a chamada de qualquer outro atendente melhora na mesma janela de 2h. Em um time com várias chamadas simultâneas, o painel pode mostrar efetividade alta sem nenhuma remediação funcionar — e baixa quando a remediação funcionou.
+**Causa raiz:** `calcEffectiveness(actions, quality)` filtrava `mos_avg` só por intervalo de tempo (`t0 ± 2h`), sem nenhum vínculo com a chamada que gerou a ação. O `recommendation_id` já carrega o id da sessão (`sip-qualidade-<uuid>`, gravado pelo hook de remediação), mas o campo era tratado como texto opaco.
+**Caminho recomendado:** derivar a sessão do `recommendation_id` e escopar a série de qualidade a ela; quando a ação não traz sessão identificável, não atribuir melhoria em vez de cair no MOS global.
+**Arquivos e objetos a tocar:** `supabase/functions/voip-recommendation-insights/index.ts` (helper `sessionIdFromRecommendation`, `scopeQualityToActions`, `calcEffectiveness`, `QualityRow.call_session_id`, select de `call_quality_metrics`), `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts`.
+**Não tocar / armadilhas:** `call_quality_metrics` tem RLS por agente (`agent_name = get_user_agent_name()`, admin/supervisor veem tudo). Um supervisor continuaria recebendo linhas de terceiros mesmo com o filtro de sessão; o filtro por sessão resolve a atribuição independentemente disso. Não mudar `computeRecurring`/`computeProblematic`: eles operam só sobre `voip_recommendation_actions`, sem correlação externa.
+**Depende de / Libera:** libera a confiança no número do painel de recomendações; combina com a #805, que passou a gravar as sugestões de reconexão com o mesmo padrão de `recommendation_id`.
+**Risco e como reverter:** baixo — o novo comportamento só restringe a amostra; `effectivenessPct` passa a ser `null` mais vezes, o que é honesto. Reverter = `git revert`.
+**Precisa de aprovação humana:** não (sem DDL, sem workflow).
+**Como verificar:**
+- [x] `deno test` do diretório: 13/13 (3 casos novos: sessão derivada, melhoria de outra sessão não conta, ação sem sessão não conta).
+- [x] `deno check index.ts` rc=0.
+- [ ] Comportamento em produção: **NÃO VERIFICADO** — exige chamada real com ações `applied` gravadas e `call_quality_metrics` populado (hoje 0 linhas em produção, medido em 2026-12-13).
 
 ---
 

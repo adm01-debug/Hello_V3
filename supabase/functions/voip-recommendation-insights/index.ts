@@ -27,6 +27,7 @@ export interface ActionRow {
 export interface QualityRow {
   created_at: string;
   mos_avg: number | null;
+  call_session_id?: string | null;
 }
 
 export interface InsightsResponse {
@@ -64,6 +65,30 @@ export function buildHeatmap(items: ActionRow[]): Array<{ dow: number; hour: num
   });
 }
 
+// E2-17: a melhoria de MOS so pode ser atribuida a acao da MESMA sessao de chamada.
+// O `recommendation_id` carrega o id da sessao quando a acao nasceu de alerta de qualidade.
+const SESSION_RECOMMENDATION_PREFIX = 'sip-qualidade-';
+
+export function sessionIdFromRecommendation(recommendationId: string): string | null {
+  if (!recommendationId.startsWith(SESSION_RECOMMENDATION_PREFIX)) return null;
+  const rest = recommendationId.slice(SESSION_RECOMMENDATION_PREFIX.length);
+  return /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(rest)
+    ? rest
+    : null;
+}
+
+// Sem sessao identificavel no lado da acao nao ha escopo seguro: devolve vazio em vez de
+// correlacionar com o MOS global, que atribuia melhoria de terceiros a acao do usuario.
+export function scopeQualityToActions(actions: ActionRow[], quality: QualityRow[]): QualityRow[] {
+  const sessions = new Set<string>();
+  for (const a of actions) {
+    const sid = sessionIdFromRecommendation(a.recommendation_id);
+    if (sid) sessions.add(sid);
+  }
+  if (sessions.size === 0) return [];
+  return quality.filter(q => !!q.call_session_id && sessions.has(q.call_session_id));
+}
+
 export function calcEffectiveness(
   actions: ActionRow[],
   quality: QualityRow[],
@@ -71,15 +96,19 @@ export function calcEffectiveness(
   const positive = actions.filter(a => a.outcome === 'applied' || a.outcome === 'auto_applied');
   if (positive.length === 0) return { pct: null, sample: 0 };
 
+  const scopedQuality = scopeQualityToActions(positive, quality);
   let improved = 0;
   let evaluated = 0;
   for (const act of positive) {
+    const sid = sessionIdFromRecommendation(act.recommendation_id);
+    if (!sid) continue;
     const t0 = new Date(act.applied_at).getTime();
-    const before = quality.filter(q => {
+    const own = scopedQuality.filter(q => q.call_session_id === sid);
+    const before = own.filter(q => {
       const t = new Date(q.created_at).getTime();
       return t < t0 && t >= t0 - EFFECTIVENESS_WINDOW_MS && q.mos_avg !== null;
     });
-    const after = quality.filter(q => {
+    const after = own.filter(q => {
       const t = new Date(q.created_at).getTime();
       return t > t0 && t <= t0 + EFFECTIVENESS_WINDOW_MS && q.mos_avg !== null;
     });
@@ -182,7 +211,7 @@ Deno.serve(async (req) => {
         .limit(500),
       supabase
         .from('call_quality_metrics')
-        .select('created_at, mos_avg')
+        .select('created_at, mos_avg, call_session_id')
         .gte('created_at', since)
         .order('created_at', { ascending: false })
         .limit(2000),
