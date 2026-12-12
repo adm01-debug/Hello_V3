@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "71f247a0748cad49223ef59aa7de86e3d4a1fba6",
+  "commit": "9a0677ff41180954e07e962e5a4ae3b40ac33b73",
   "branch": "main",
-  "data_commit": "2026-12-12T09:19:01-03:00",
+  "data_commit": "2026-12-12T09:59:35-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "9a0677f",
+    "data": "2026-12-12",
+    "assunto": "fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)"
+   },
+   {
+    "sha": "1df496d",
+    "data": "2026-12-12",
+    "assunto": "fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)"
+   },
    {
     "sha": "71f247a",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "d9bca85",
     "data": "2026-12-12",
     "assunto": "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)"
-   },
-   {
-    "sha": "6ddc0ea",
-    "data": "2026-12-12",
-    "assunto": "chore(dados): expurgar registros de teste de carga e impedir nova contaminacao (#796)"
-   },
-   {
-    "sha": "94dfcbd",
-    "data": "2026-12-12",
-    "assunto": "feat(chamadas): abrir a central de chamadas com o telefone que veio de outro sistema (#804)"
    }
   ],
-  "arquivos_mudados_7d": 600,
+  "arquivos_mudados_7d": 603,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 173
+    "mudancas": 174
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 173
+    "mudancas": 174
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -210,11 +210,11 @@
     "mudancas": 36
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
+    "arquivo": "supabase/migrations/manifest.json",
+    "mudancas": 16
    },
    {
-    "arquivo": "supabase/migrations/manifest.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 15
    },
    {
@@ -234,11 +234,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": "package.json",
     "mudancas": 9
    },
    {
@@ -248,10 +248,6 @@
    {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 7
    },
    {
     "arquivo": "deno.lock",
@@ -264,6 +260,10 @@
    {
     "arquivo": "supabase/functions/voip-trunks-healthcheck/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 8
    },
    {
     "autor": "Joaquim Ataides",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2166,
+  "arquivos_total": 2167,
   "arquivos_codigo": 1539,
-  "linhas_codigo": 206883,
+  "linhas_codigo": 206896,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 175,
-  "migrations": 362,
+  "migrations": 363,
   "cron_jobs": 34,
   "testes": 600,
   "workflows": 7,
@@ -380,7 +380,7 @@
   },
   "scripts/inventario": {
    "arquivos": 7,
-   "linhas": 1425
+   "linhas": 1438
   },
   "scripts/migracao-vault-trunks": {
    "arquivos": 1,

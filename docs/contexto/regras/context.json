@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "71f247a0748cad49223ef59aa7de86e3d4a1fba6",
+  "sha": "9a0677ff41180954e07e962e5a4ae3b40ac33b73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 12:22 UTC",
-  "files_total": 2216,
-  "code_files": 1984,
-  "code_lines": 243931
+  "generated_at": "2026-12-12 13:08 UTC",
+  "files_total": 2217,
+  "code_files": 1985,
+  "code_lines": 244026
  },
  "version": "1.3.2",
- "facts_hash": "0d90200be8a6ea29",
+ "facts_hash": "5882ce75c1f7202c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,7 @@
   "languages": {
    ".tsx": 763,
    ".ts": 733,
-   ".sql": 444,
+   ".sql": 445,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -24123,12 +24123,12 @@
    },
    "dp_ler_colaboradores": {
     "args": "",
-    "returns": "TABLE (\n  origem_id uuid,\n  nome text,\n  nome_social text,\n  cargo text,\n  departamento text,\n  matricula text,\n  email text,\n  status text,\n  data_admissao date,\n  data_desligamento date,\n  cargo_nivel text,\n  cargo_cbo text,\n  origem_atualizado_em timestamptz\n)",
+    "returns": "TABLE(origem_id uuid, nome text, nome_social text, cargo text, departamento text, matricula text, email text, status text, data_admissao date, data_desligamento date, cargo_nivel text, cargo_cbo text, origem_atualizado_em timestamp with time zone)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_dsn text; v_sql text; BEGIN SELECT decrypted_secret INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'dp_hellov3_dsn'; IF v_dsn IS NULL OR position('PENDENTE' in v_dsn) > 0 THEN RAISE EXCEPTION 'dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)'; END IF; v_sql := $rem$ SELECT c.id, COALESCE(NULLIF(btrim(c.nome_social), ''), c.nome_completo), NULLIF(btrim(c.nome_social), ''), c.cargo, c.departamento, c.matricula, COALESCE(NULLIF(btrim(c.email), ''), NULLIF(btrim(c.email_corporativo), '')), c.status, c.data_admissao, c.data_desligamento, k.nivel, k.cbo, c.updated_at FROM public.colaboradores c LEFT JOIN public.cargos k ON k.id = c.cargo_id $rem$; R …",
+    "body": "DECLARE v_dsn text; v_sql text; BEGIN SELECT decrypted_secret INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'dp_hellov3_dsn'; IF v_dsn IS NULL OR position('PENDENTE' in v_dsn) > 0 THEN RAISE EXCEPTION 'dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)'; END IF; v_sql := $rem$ SELECT c.id, COALESCE(NULLIF(btrim(c.nome_social), ''), c.nome_completo), NULLIF(btrim(c.nome_social), ''), c.cargo, c.departamento, c.matricula, COALESCE(NULLIF(btrim(c.email), ''), NULLIF(btrim(c.email_corporativo), '')), c.status, c.data_admissao, c.data_desligamento, k.nivel_hierarquico::text, k.cbo, c.updated_at FROM public.colaboradores c LEFT JOIN public.cargos k ON k.id = c …",
     "raises": [
      "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)"
     ],
@@ -28206,6 +28206,7 @@
    "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
    "supabase/migrations/20261212233000_semear_matriz_permissoes.sql",
    "supabase/migrations/20261213001000_reconnect_sip_na_trilha.sql",
+   "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -30784,6 +30785,22 @@
     "objkind": "function",
     "roles": "postgres, service_role",
     "src": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_ler_colaboradores",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dp_ler_colaboradores",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
    }
   ],
   "raises": [
@@ -31103,11 +31120,6 @@
     "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
    },
    {
-    "function": "dp_ler_colaboradores",
-    "msg": "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)",
-    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
-   },
-   {
     "function": "get_sla_compliance",
     "msg": "apenas administradores e supervisores veem a conformidade de SLA",
     "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
@@ -31121,6 +31133,11 @@
     "function": "user_roles_guard_ultimo_admin",
     "msg": "Nao e possivel remover o ultimo administrador ativo",
     "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql"
+   },
+   {
+    "function": "dp_ler_colaboradores",
+    "msg": "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)",
+    "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
    }
   ],
   "seed": [
@@ -36829,7 +36846,7 @@
   {
    "module": "scripts",
    "files": 45,
-   "lines": 11405,
+   "lines": 11423,
    "tables": [
     "a",
     "contacts",
@@ -38235,8 +38252,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 362,
-   "lines": 26583,
+   "files": 363,
+   "lines": 26660,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -89340,12 +89357,12 @@
    },
    "dp_ler_colaboradores": {
     "args": "",
-    "returns": "TABLE (\n  origem_id uuid,\n  nome text,\n  nome_social text,\n  cargo text,\n  departamento text,\n  matricula text,\n  email text,\n  status text,\n  data_admissao date,\n  data_desligamento date,\n  cargo_nivel text,\n  cargo_cbo text,\n  origem_atualizado_em timestamptz\n)",
+    "returns": "TABLE(origem_id uuid, nome text, nome_social text, cargo text, departamento text, matricula text, email text, status text, data_admissao date, data_desligamento date, cargo_nivel text, cargo_cbo text, origem_atualizado_em timestamp with time zone)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
+    "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_dsn text; v_sql text; BEGIN SELECT decrypted_secret INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'dp_hellov3_dsn'; IF v_dsn IS NULL OR position('PENDENTE' in v_dsn) > 0 THEN RAISE EXCEPTION 'dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)'; END IF; v_sql := $rem$ SELECT c.id, COALESCE(NULLIF(btrim(c.nome_social), ''), c.nome_completo), NULLIF(btrim(c.nome_social), ''), c.cargo, c.departamento, c.matricula, COALESCE(NULLIF(btrim(c.email), ''), NULLIF(btrim(c.email_corporativo), '')), c.status, c.data_admissao, c.data_desligamento, k.nivel, k.cbo, c.updated_at FROM public.colaboradores c LEFT JOIN public.cargos k ON k.id = c.cargo_id $rem$; R …",
+    "body": "DECLARE v_dsn text; v_sql text; BEGIN SELECT decrypted_secret INTO v_dsn FROM vault.decrypted_secrets WHERE name = 'dp_hellov3_dsn'; IF v_dsn IS NULL OR position('PENDENTE' in v_dsn) > 0 THEN RAISE EXCEPTION 'dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)'; END IF; v_sql := $rem$ SELECT c.id, COALESCE(NULLIF(btrim(c.nome_social), ''), c.nome_completo), NULLIF(btrim(c.nome_social), ''), c.cargo, c.departamento, c.matricula, COALESCE(NULLIF(btrim(c.email), ''), NULLIF(btrim(c.email_corporativo), '')), c.status, c.data_admissao, c.data_desligamento, k.nivel_hierarquico::text, k.cbo, c.updated_at FROM public.colaboradores c LEFT JOIN public.cargos k ON k.id = c …",
     "raises": [
      "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)"
     ],
@@ -89829,11 +89846,6 @@
     "src": "supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql"
    },
    {
-    "function": "dp_ler_colaboradores",
-    "msg": "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)",
-    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
-   },
-   {
     "function": "get_sla_compliance",
     "msg": "apenas administradores e supervisores veem a conformidade de SLA",
     "src": "supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql"
@@ -89847,6 +89859,11 @@
     "function": "user_roles_guard_ultimo_admin",
     "msg": "Nao e possivel remover o ultimo administrador ativo",
     "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql"
+   },
+   {
+    "function": "dp_ler_colaboradores",
+    "msg": "dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn)",
+    "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
    }
   ],
   "db_generated": [],
@@ -95077,6 +95094,7 @@
    "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
    "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
    "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
+   "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
@@ -97569,6 +97587,22 @@
     "objkind": "function",
     "roles": "postgres, service_role",
     "src": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_ler_colaboradores",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dp_ler_colaboradores",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
    }
   ],
   "guards": [
@@ -100365,7 +100399,7 @@
   },
   "scripts/inventario/banco.sql": {
    "path": "scripts/inventario/banco.sql",
-   "lines": 166,
+   "lines": 171,
    "temporal": [
     "'chamadas_7d', (SELECT count(*) FROM public.call_sessions WHERE started_at > now() - interval '7 days'),",
     "'gravacoes_7d', (SELECT count(*) FROM public.call_recordings WHERE created_at > now() - interval '7 days')",
@@ -100377,7 +100411,7 @@
   },
   "scripts/inventario/gerar-banco.mjs": {
    "path": "scripts/inventario/gerar-banco.mjs",
-   "lines": 358,
+   "lines": 361,
    "exports": [
     "const PROJETO_OFICIAL",
     "const LIMIARES",
@@ -100471,7 +100505,7 @@
   },
   "scripts/inventario/gerar-repo.mjs": {
    "path": "scripts/inventario/gerar-repo.mjs",
-   "lines": 82,
+   "lines": 92,
    "tables": [
     {
      "table": "tabela",
@@ -138595,6 +138629,11 @@
     "notify_supervisor_quality_drift"
    ]
   },
+  "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql": {
+   "path": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
+   "lines": 77,
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -139375,10 +139414,32 @@
   }
  },
  "git": {
-  "sha": "71f247a0748cad49223ef59aa7de86e3d4a1fba6",
+  "sha": "9a0677ff41180954e07e962e5a4ae3b40ac33b73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "9a0677f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
+     "supabase/migrations/manifest.json"
+    ]
+   },
+   {
+    "sha": "1df496d",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)",
+    "files": [
+     "scripts/inventario/banco.sql",
+     "scripts/inventario/gerar-banco.mjs",
+     "scripts/inventario/gerar-repo.mjs"
+    ]
+   },
    {
     "sha": "71f247a",
     "date": "2026-12-12",
@@ -139724,51 +139785,28 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "6442195",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(conhecimento): ligar a busca semantica na tela de artigos (#794)",
-    "files": [
-     "src/pages/Knowledge.tsx",
-     "src/pages/__tests__/Knowledge.semantic.test.tsx"
-    ]
-   },
-   {
-    "sha": "31c9d37",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): registrar provas de 6 pendencias verificadas em 2026-12-12 (#791)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    14
    ],
    [
     "docs/qa/04-PLANO.md",
     10
    ],
    [
+    "supabase/migrations/manifest.json",
+    7
+   ],
+   [
     "docs/edge-functions/README.md",
     7
    ],
    [
-    "supabase/migrations/manifest.json",
-    6
-   ],
-   [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    5
-   ],
-   [
-    "src/pages/Knowledge.tsx",
-    3
+    4
    ],
    [
     "bun.lock",
@@ -139799,8 +139837,24 @@
     2
    ],
    [
-    "src/pages/__tests__/Knowledge.semantic.test.tsx",
+    "src/pages/Knowledge.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
+    1
+   ],
+   [
+    "scripts/inventario/banco.sql",
+    1
+   ],
+   [
+    "scripts/inventario/gerar-banco.mjs",
+    1
+   ],
+   [
+    "scripts/inventario/gerar-repo.mjs",
+    1
    ],
    [
     "package.json",
@@ -139812,18 +139866,6 @@
    ],
    [
     "docs/pendencias/WIRING-01-permissiongate.md",
-    1
-   ],
-   [
-    "docs/pendencias/WIRING-02-livetranslationpanel.md",
-    1
-   ],
-   [
-    "docs/pendencias/WIRING-03-whatsappcomposer.md",
-    1
-   ],
-   [
-    "docs/pendencias/WIRING-04-gamificationdashboard.md",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71f247a074` · branch `main` · 2026-12-12 12:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a0677ff41` · branch `main` · 2026-12-12 13:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -810,10 +810,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `voip_trunks_sem_senha_legada` | etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault) | `supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql` |
 | `descartar_indice` | indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
 | `descartar_indice` | indice % nao existe | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
-| `dp_ler_colaboradores` | dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn) | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
 | `get_sla_compliance` | apenas administradores e supervisores veem a conformidade de SLA | `supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql` |
 | `hold_events_marcar_orfaos` | hold_events_marcar_orfaos: exige admin ou supervisor | `supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql` |
 | `user_roles_guard_ultimo_admin` | Nao e possivel remover o ultimo administrador ativo | `supabase/migrations/20261212120000_guard_ultimo_admin.sql` |
+| `dp_ler_colaboradores` | dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn) | `supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql` |
 
 ## E. Estados, máquinas de estado e transições
 

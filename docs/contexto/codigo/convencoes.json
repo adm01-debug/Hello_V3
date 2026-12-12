@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)",
+   "fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)",
    "docs(manifest): cobrir as 4 migrations recentes sem entrada (#827)",
    "chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)",
-   "docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)",
-   "docs: estado real do ADR 009 (cadencias e trackers ja implementados) e da decisao 149 (#817)",
-   "fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)"
+   "docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)"
   ]
  },
  "pr_template": null,
