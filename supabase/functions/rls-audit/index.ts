@@ -6,13 +6,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { requireRole } from "../_shared/auth.ts";
+import { TABELAS_CRITICAS } from "./tabelas-criticas.ts";
 
-const TABELAS_CRITICAS = [
-  "call_control_audit_logs",
-  "call_sessions",
-  "call_recordings",
-  "voip_trunks",
-];
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
