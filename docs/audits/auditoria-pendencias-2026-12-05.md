@@ -327,7 +327,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] voip-executive-narrative: 'format' validado e nunca usado (E2-10)
 - [baixa] voip-quality-forecast: volume_predicted total de 30d comparado com p95 (E2-15)
 - [baixa] voip-recommendation-history: janela fixa de 14 dias (E2-16)
-- [baixa] voip-recommendations emite ação run_connectivity_test sem executor (E2-19)
+- [baixa] voip-recommendations emite ação run_connectivity_test sem executor (E2-19) **[falso positivo - provado 2026-12-13]** a acao tem executor: `VoipRecommendationsPanel.tsx:106` dispara `voip:run-connectivity-test` e `NetworkDiagnostics.tsx:96-97` registra o listener (com cleanup) que chama o teste de conectividade ja existente. O desacoplamento por evento e o desenho do ADR-031, nao um orfao.
 - [baixa] voip-sla-report: import morto vstring (E2-20)
 - [baixa] whatsapp-inbound: roteamento com N+1 de counts (E2-30)
 - [baixa] src/lib/meeting-summary-utils.ts sem consumidor (L1-01) **[provado 2026-12-12: consumido por MeetingSummaryCard.tsx:25]**
@@ -354,10 +354,10 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] password_required_characters nulo (SC-password-chars)
 - [baixa] conversations=0: 'Melhorar com IA' só testável com conversa real (A5)
 - [baixa] Dados de negócio (produção só com carga de teste) (F66)
-- [baixa] Resolver 11 falhas pré-existentes (useDeals, useRenewals, useChurnRisk) (ONDA37-1)
+- [baixa] Resolver 11 falhas pré-existentes (useDeals, useRenewals, useChurnRisk) (ONDA37-1) **[provado 2026-12-13]** as 11 falhas nao existem mais na `main`: `bunx vitest run src/hooks/__tests__/useDeals.test.ts src/hooks/__tests__/useDeals.conflict.test.ts src/hooks/__tests__/useRenewals.test.ts src/hooks/__tests__/useChurnRisk.test.ts` deu **11/11 passando em 4 arquivos** (773ms) na worktree criada a partir de `origin/main`.
 - [baixa] Vercel Agent Review desligado por billing do team (agentes-lov-03)
 - [baixa] Agente operar o painel Vercel (env, domínio, rollback) (agentes-lov-13)
-- [baixa] voip-recommendation-insights: correlação MOS global, sem filtro (E2-17)
+- [baixa] voip-recommendation-insights: correlação MOS global, sem filtro (E2-17) **[resolvido 2026-12-13 - PR #808]** `calcEffectiveness` deixou de usar o MOS global: `sessionIdFromRecommendation` extrai a sessao de `sip-qualidade-<uuid>`, `scopeQualityToActions` restringe a serie a essas sessoes e acao sem sessao nao entra na amostra. `deno test` do diretorio 13/13 (3 casos novos provam que melhoria de outra sessao devolve `sample: 0`).
 - [baixa] Asserções de tempo de parede (edge-cases-stress, voice-biometrics.coverage, webhook-health-and-export.simulation) (L1-14)
 - [baixa] Função que reescreve policies de RLS em runtime via format() (D-14)
 
