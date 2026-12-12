@@ -6101,6 +6101,28 @@ define `FROM_EMAIL` e não deve ser alterado.
 - [ ] Deploy da `deploy-edge` e conferência de `FROM_EMAIL` nos secrets do projeto
 
 ---
+## Etapa 307 — Três campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20)
+
+**Onda / Severidade / Camada:** 9 / Média / Edge functions + UI
+**Achados resolvidos:** E2-08 (`voip-capacity-recommendations` inventava 5 agentes), E2-10 (`format` aceito e ignorado em `voip-executive-narrative`), E2-20 (import morto em `voip-sla-report`)
+**Problema hoje:** três contratos prometiam algo que o código não entregava. (a) `voip-capacity-recommendations` fazia `agentsCount ?? 5`: quando a contagem de agentes falhava, calculava recomendação de capacidade em cima de um número inventado e devolvia `confidence` alta. (b) `voip-executive-narrative` validava `format: oneOf('markdown','plain')` e nunca usava o campo — a tela sempre recebia markdown e o texto exibido vinha com `**` e `#`. (c) `voip-sla-report` importava `string as vstring` e não usava.
+**Causa raiz:** campos e guards escritos no contrato (schema/validator) mas não ligados na implementação — dívida de "schema completo, corpo incompleto".
+**Caminho recomendado:** (a) quando a contagem falha, devolver `{ recommendations: [], confidence: 0, insufficient_data: true }` com log, em vez de assumir 5. (b) implementar `toPlainText()` no servidor, devolver `format` na resposta e aplicar conforme o pedido; no cliente, `useVoipExecutiveNarrative(period, format, enabled)` e seletor "Formatado / Texto puro" no `ExecutiveSummaryDialog` (com o PDF achatando markdown quando o formato é texto puro). (c) remover o import.
+**Arquivos e objetos a tocar:** `supabase/functions/voip-capacity-recommendations/index.ts` (~182), `supabase/functions/voip-executive-narrative/index.ts`, `supabase/functions/voip-sla-report/index.ts:7`, `src/hooks/useVoipExecutiveNarrative.ts`, `src/components/network/ExecutiveSummaryDialog.tsx`, testes dos três módulos.
+**Não tocar / armadilhas:** não mudar o cálculo de capacidade quando a contagem existe; não alterar o texto da narrativa — `toPlainText` só remove marcação (`#`, `**`, crase, bullets), não reescreve conteúdo. O PDF deve continuar idêntico quando `format=markdown`.
+**Depende de / Libera:** nada. Libera E2-08/E2-10/E2-20 do ledger.
+**Risco e como reverter:** baixo — `insufficient_data` é aditivo (o cliente já trata resposta vazia); `format` tem default `'markdown'`, então chamada antiga continua igual. Reverter = `git revert`.
+**Precisa de aprovação humana:** não.
+**Como verificar:**
+- [x] `deno check` rc=0 em `voip-executive-narrative`, `voip-capacity-recommendations` e `voip-sla-report`.
+- [x] `deno test` de `voip-sla-report` + `voip-capacity-recommendations` = 9 passed | 0 failed.
+- [x] `deno test` de `voip-executive-narrative` = 6 passed | 0 failed (inclui `toPlainText` e a validação do `format`).
+- [x] `npx tsc --noEmit` rc=0 nas telas e no hook.
+- [x] `npx vitest run src/hooks/__tests__/useVoipExecutiveNarrative.coverage.test.tsx` = 4 passed.
+- [ ] Render visual do seletor e do PDF em texto puro — NÃO VERIFICADO (sem browser nesta sessão).
+
+---
+
 ## Backlog — achados cobertos, mas com trabalho remanescente além das 300 etapas
 
 As 300 etapas cobrem **todos** os 9 achados Críticos e os 55 Altos. O que segue é trabalho real que não caberia como etapa atômica verificável e que o dono deve decidir se vira um plano próprio:

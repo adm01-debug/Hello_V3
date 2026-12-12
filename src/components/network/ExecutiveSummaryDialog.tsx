@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
-import { useVoipExecutiveNarrative, type NarrativePeriod } from '@/hooks/useVoipExecutiveNarrative';
+import { useVoipExecutiveNarrative, type NarrativePeriod, type NarrativeFormat } from '@/hooks/useVoipExecutiveNarrative';
 import { logger } from '@/lib/logger';
 
 import { safeToLocaleString } from "@/lib/safe-date";
@@ -17,7 +17,8 @@ const log = logger.create('ExecutiveSummaryDialog');
 export const ExecutiveSummaryDialog = () => {
   const [open, setOpen] = useState(false);
   const [period, setPeriod] = useState<NarrativePeriod>('week');
-  const { data, isLoading, refetch, isFetching } = useVoipExecutiveNarrative(period, open);
+  const [format, setFormat] = useState<NarrativeFormat>('markdown');
+  const { data, isLoading, refetch, isFetching } = useVoipExecutiveNarrative(period, format, open);
 
   const onCopy = async () => {
     if (!data) return;
@@ -49,7 +50,8 @@ export const ExecutiveSummaryDialog = () => {
       doc.text(kpisLine, margin, y, { maxWidth: 515 });
       y += 28;
       doc.setFontSize(11);
-      const lines = doc.splitTextToSize(data.summary, 515);
+      const texto = data.format === 'plain' ? data.summary : data.summary.replace(/^#{1,6}\s*/gm, '').replace(/\*\*(.+?)\*\*/g, '$1');
+      const lines = doc.splitTextToSize(texto, 515);
       doc.text(lines, margin, y);
       doc.save(`resumo-executivo-voip-${period}-${Date.now()}.pdf`);
       toast.success('PDF exportado');
@@ -78,12 +80,20 @@ export const ExecutiveSummaryDialog = () => {
         </DialogHeader>
 
         <div className="flex items-center justify-between gap-4 flex-wrap">
-          <Tabs value={period} onValueChange={(v) => setPeriod(v as NarrativePeriod)}>
-            <TabsList>
-              <TabsTrigger value="week">Última semana</TabsTrigger>
-              <TabsTrigger value="month">Último mês</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Tabs value={period} onValueChange={(v) => setPeriod(v as NarrativePeriod)}>
+              <TabsList>
+                <TabsTrigger value="week">Última semana</TabsTrigger>
+                <TabsTrigger value="month">Último mês</TabsTrigger>
+              </TabsList>
+            </Tabs>
+            <Tabs value={format} onValueChange={(v) => setFormat(v as NarrativeFormat)}>
+              <TabsList>
+                <TabsTrigger value="markdown" title="Resumo com formatação, para leitura na tela">Formatado</TabsTrigger>
+                <TabsTrigger value="plain" title="Resumo em texto puro, para colar em e-mail ou WhatsApp sem simbolos">Texto puro</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </div>
           <div className="flex gap-2">
             <Button size="sm" variant="ghost" onClick={() => refetch()} disabled={isFetching}>
               {isFetching ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Regenerar'}
@@ -125,7 +135,11 @@ export const ExecutiveSummaryDialog = () => {
             )}
 
             <div className="rounded-lg border border-border/60 bg-muted/20 p-4 prose prose-sm prose-invert max-w-none">
-              <ReactMarkdown>{data.summary}</ReactMarkdown>
+              {format === 'plain' ? (
+                <p className="whitespace-pre-wrap">{data.summary}</p>
+              ) : (
+                <ReactMarkdown>{data.summary}</ReactMarkdown>
+              )}
             </div>
 
             {data.pendingHints.length > 0 && (

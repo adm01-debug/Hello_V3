@@ -110,9 +110,9 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voip-anomaly-detector` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 191 |
 | `voip-anomaly-remediation` | Edge Function: voip-anomaly-remediation | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 248 |
 | `voip-capacity-forecast` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 179 |
-| `voip-capacity-recommendations` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 200 |
+| `voip-capacity-recommendations` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 213 |
 | `voip-diagnostic-voice-qa` | Edge Function: voip-diagnostic-voice-qa (Onda 20) | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 198 |
-| `voip-executive-narrative` | Edge Function: voip-executive-narrative (Onda 20) | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 167 |
+| `voip-executive-narrative` | Edge Function: voip-executive-narrative (Onda 20) | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 184 |
 | `voip-executive-summary` | Edge Function: voip-executive-summary | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 250 |
 | `voip-failover-notifier` | — | header-only | sim | sim | — | src 0 / mig 0 / edge 1 / e2e 0 | — | 75 |
 | `voip-load-test` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 129 |

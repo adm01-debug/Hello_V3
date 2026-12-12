@@ -6,6 +6,7 @@ import { logger } from '@/lib/logger';
 const log = logger.create('useVoipExecutiveNarrative');
 
 export type NarrativePeriod = 'week' | 'month';
+export type NarrativeFormat = 'markdown' | 'plain';
 
 export interface ExecKpis {
   mosAvg: number | null;
@@ -23,18 +24,19 @@ export interface ExecutiveNarrativeResult {
   pendingHints: string[];
   generatedAt: string;
   period: NarrativePeriod;
+  format: NarrativeFormat;
   requestId: string;
 }
 
-export function useVoipExecutiveNarrative(period: NarrativePeriod, enabled = false) {
+export function useVoipExecutiveNarrative(period: NarrativePeriod, format: NarrativeFormat = 'markdown', enabled = false) {
   return useQuery<ExecutiveNarrativeResult>({
-    queryKey: ['voip-executive-narrative', period],
+    queryKey: ['voip-executive-narrative', period, format],
     enabled,
     queryFn: async () => {
       return await withTrace('voip.executive-narrative', async () => {
         const { data, error } = await supabase.functions.invoke('voip-executive-narrative', {
           headers: traceHeaders(),
-          body: { period },
+          body: { period, format },
         });
         if (error) {
           log.error('Falha no resumo executivo IA', error);
