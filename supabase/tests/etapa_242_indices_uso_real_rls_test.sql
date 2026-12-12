@@ -4,7 +4,8 @@ begin;
 create index if not exists idx_cqm_created on public.call_quality_metrics(created_at desc);
 create index if not exists idx_cqm_agent on public.call_quality_metrics(agent_name);
 
-\i /tmp/mig.sql
+-- A migration testada nao pode ser replicada aqui: roda a versao real do repositorio.
+\ir ../migrations/20261205170000_indices_uso_real_etapa242.sql
 
 do $$ begin
   if to_regclass('public.idx_cqm_agent') is not null then raise exception 'idx_cqm_agent deveria ter sido removido'; end if;
@@ -57,7 +58,8 @@ do $$ begin
 end $$;
 
 -- reaplicar é idempotente
-\i /tmp/mig.sql
+-- A migration testada nao pode ser replicada aqui: roda a versao real do repositorio.
+\ir ../migrations/20261205170000_indices_uso_real_etapa242.sql
 do $$ begin
   raise notice 'ok 6 - migration idempotente (não falha ao reaplicar)';
 end $$;

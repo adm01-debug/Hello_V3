@@ -1,8 +1,8 @@
 -- Gate da etapa 240: as duas RPCs que agregam por dia a pagina publica /status.
---   1) SECURITY DEFINER, search_path fixo, EXECUTE so para anon/authenticated
+--   1) SECURITY DEFINER, search_path fixo, EXECUTE so para authenticated
 --   2) trunk: soma ok/total por dia UTC e respeita a janela p_days
 --   3) webhook: ok = soma(sent), total = soma(sent + failed)
---   4) anon consegue chamar (pagina publica) mesmo sem SELECT nas tabelas
+--   4) authenticated chama as RPCs sem SELECT nas tabelas de origem
 --   5) p_days e normalizado (nulo -> 90, fora da faixa -> 1..365)
 -- psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f <este arquivo>
 
@@ -32,11 +32,14 @@ begin
     if has_function_privilege('public', format('public.%I(integer)', v_fn), 'execute') then
       raise exception 'PUBLIC ainda pode executar %', v_fn;
     end if;
-    if not has_function_privilege('anon', format('public.%I(integer)', v_fn), 'execute') then
-      raise exception 'anon sem EXECUTE em %', v_fn;
+    if has_function_privilege('anon', format('public.%I(integer)', v_fn), 'execute') then
+      raise exception 'anon ainda pode executar % (revogado pela 20261207233000)', v_fn;
+    end if;
+    if not has_function_privilege('authenticated', format('public.%I(integer)', v_fn), 'execute') then
+      raise exception 'authenticated sem EXECUTE em %', v_fn;
     end if;
   end loop;
-  raise notice 'ok 1 - SECURITY DEFINER, search_path fixo, PUBLIC revogado, anon liberado';
+  raise notice 'ok 1 - SECURITY DEFINER, search_path fixo, PUBLIC e anon revogados, authenticated liberado';
 end $$;
 
 -- dados de teste
@@ -91,17 +94,17 @@ do $$
 declare
   v_n integer;
 begin
-  set local role anon;
+  set local role authenticated;
   select count(*) into v_n from public.status_trunk_daily(90);
   if v_n < 2 then
-    raise exception 'anon nao le a agregacao do trunk (%)', v_n;
+    raise exception 'authenticated nao le a agregacao do trunk (%)', v_n;
   end if;
   select count(*) into v_n from public.status_webhook_daily(90);
   if v_n < 2 then
-    raise exception 'anon nao le a agregacao de webhook (%)', v_n;
+    raise exception 'authenticated nao le a agregacao de webhook (%)', v_n;
   end if;
   reset role;
-  raise notice 'ok 4 - anon chama as duas RPCs sem SELECT nas tabelas de origem';
+  raise notice 'ok 4 - authenticated chama as duas RPCs sem SELECT nas tabelas de origem';
 end $$;
 
 do $$

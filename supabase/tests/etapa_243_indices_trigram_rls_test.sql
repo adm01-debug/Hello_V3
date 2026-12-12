@@ -8,6 +8,12 @@ do $$ begin
   raise notice 'ok 0 - pg_trgm disponível no servidor';
 end $$;
 
+-- O banco do harness já vem com as migrations aplicadas: remove as tabelas reais
+-- (a transação é revertida no fim) para medir só as colunas que as buscas usam.
+drop table if exists public.audit_logs cascade;
+drop table if exists public.client_errors cascade;
+drop table if exists public.conversations cascade;
+
 -- tabelas mínimas, com as colunas reais usadas nas buscas
 create table public.audit_logs (
   id uuid primary key default gen_random_uuid(),
@@ -28,7 +34,8 @@ create table public.conversations (
   last_message_at timestamptz not null default now()
 );
 
-\i /tmp/mig.sql
+-- A migration testada nao pode ser replicada aqui: roda a versao real do repositorio.
+\ir ../migrations/20261205180000_indices_trigram_buscas_etapa243.sql
 
 do $$
 declare esperado text[] := array['idx_audit_logs_user_email_trgm','idx_client_errors_route_trgm','idx_conversations_subject_trgm'];
@@ -113,7 +120,8 @@ begin
   raise notice 'ok 5 - buscas devolvem as mesmas linhas esperadas';
 end $$;
 
-\i /tmp/mig.sql
+-- A migration testada nao pode ser replicada aqui: roda a versao real do repositorio.
+\ir ../migrations/20261205180000_indices_trigram_buscas_etapa243.sql
 do $$ begin
   raise notice 'ok 6 - migration idempotente';
 end $$;
