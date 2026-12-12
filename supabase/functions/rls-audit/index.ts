@@ -11,6 +11,9 @@ const TABELAS_CRITICAS = [
   "call_control_audit_logs",
   "call_sessions",
   "call_recordings",
+  // Base de conhecimento: e a unica tabela com coluna vector, entao uma policy
+  // errada exporia embeddings e o texto integral dos artigos a qualquer visitante.
+  "kb_articles",
   "voip_trunks",
 ];
 
