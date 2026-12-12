@@ -1,0 +1,17 @@
+name: diag-runner-261213
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ubuntu_latest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "latest ok"
+  ubuntu_2404:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "2404 ok"
