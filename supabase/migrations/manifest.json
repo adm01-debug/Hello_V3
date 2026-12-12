@@ -884,6 +884,16 @@
         }
       ],
       "observacao": "Jobs de manutencao versionados em 2026-07 estavam registrados como aplicados mas ausentes de cron.job; a migration os reagenda (um VACUUM por job, porque pg_cron aceita um statement) e cria daily-indices-sem-uso, o retrato diario que registrar_indices_sem_uso() prometia desde a etapa 294 e nenhum job chamava."
+    },
+    {
+      "arquivo": "20261212180000_sync_colaboradores_dp_no_banco.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "rh_espelho_sincronizar"
+        }
+      ],
+      "observacao": "A edge sync-colaboradores-dp nunca pode ser publicada: o projeto esta no teto de 100 funcoes do plano (HTTP 402 function.max_count) e nenhuma das deployadas esta sem consumidor. Medido em 2026-12-12: o cron sync-colaboradores-dp-hourly batia em 404 (net._http_response id 33413) e rh_colaboradores_espelho tinha 0 linhas. A migration cria rh_espelho_sincronizar() (SECURITY DEFINER, search_path fixo, sem execute para anon/authenticated) com o mesmo contrato da edge e reagenda o cron para chama-la. A edge continua no repositorio."
     }
   ],
   "medicao20261209": {
