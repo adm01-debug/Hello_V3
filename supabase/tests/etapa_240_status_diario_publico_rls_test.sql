@@ -44,6 +44,15 @@ end $$;
 
 -- dados de teste
 -- senha vive no Vault desde a etapa 021: a coluna sip_password_encrypted nao existe
+-- o mesmo arquivo roda em banco virgem e em producao (job `aplicar`). Em producao ja
+-- existe trafego real, entao as provas de agregacao sao por DIFERENCA contra o estado
+-- anterior ao fixture, nunca por numero absoluto.
+create temp table gate240_antes on commit drop as
+select coalesce((select ok from public.status_trunk_daily(90) where dia = (now() at time zone 'utc')::date), 0) as tk_ok,
+       coalesce((select total from public.status_trunk_daily(90) where dia = (now() at time zone 'utc')::date), 0) as tk_total,
+       coalesce((select ok from public.status_webhook_daily(90) where dia = (now() at time zone 'utc')::date), 0) as wh_ok,
+       coalesce((select total from public.status_webhook_daily(90) where dia = (now() at time zone 'utc')::date), 0) as wh_total;
+
 -- mais no schema final, entao o fixture insere apenas as colunas que restaram.
 insert into public.voip_trunks (id, name, sip_server, sip_username, sip_realm, is_active)
 values ('11111111-1111-1111-1111-111111111111', 'gate-240', 'gate.test', 'gate', 'gate.test', true)
@@ -64,30 +73,36 @@ insert into public.webhook_flush_metrics (sent, failed, created_at) values
 do $$
 declare
   v_today date := (now() at time zone 'UTC')::date;
+  v_velho date := ((now() at time zone 'UTC') - interval '400 days')::date;
+  v_antes record;
   v_rec record;
-  v_n integer;
 begin
-  select ok, total into v_rec from public.status_trunk_daily(90) where dia = v_today;
-  if v_rec is null or v_rec.ok <> 2 or v_rec.total <> 3 then
-    raise exception 'trunk hoje: esperado 2/3, veio %/%', v_rec.ok, v_rec.total;
+  select * into v_antes from gate240_antes;
+  select coalesce(ok, 0), coalesce(total, 0) into v_rec
+    from public.status_trunk_daily(90) where dia = v_today;
+  if v_rec.ok <> v_antes.tk_ok + 2 or v_rec.total <> v_antes.tk_total + 3 then
+    raise exception 'trunk hoje: esperado %/%, veio %/%',
+      v_antes.tk_ok + 2, v_antes.tk_total + 3, v_rec.ok, v_rec.total;
   end if;
-  select count(*) into v_n from public.status_trunk_daily(90);
-  if v_n <> 2 then
-    raise exception 'trunk(90): esperado 2 dias, veio %', v_n;
+  if exists (select 1 from public.status_trunk_daily(90) where dia < v_today - 90) then
+    raise exception 'janela de 90 dias devolveu dia mais antigo que o limite';
   end if;
-  select count(*) into v_n from public.status_trunk_daily(1);
-  if v_n <> 1 then
-    raise exception 'trunk(1): esperado 1 dia, veio %', v_n;
+  if not exists (select 1 from public.status_trunk_daily(4000) where dia = v_velho) then
+    raise exception 'janela larga nao incluiu o dia de 400 dias atras';
   end if;
   raise notice 'ok 2 - trunk agrega por dia UTC e respeita a janela';
 
-  select ok, total into v_rec from public.status_webhook_daily(90) where dia = v_today;
-  if v_rec is null or v_rec.ok <> 10 or v_rec.total <> 11 then
-    raise exception 'webhook hoje: esperado 10/11, veio %/%', v_rec.ok, v_rec.total;
+  select coalesce(ok, 0), coalesce(total, 0) into v_rec
+    from public.status_webhook_daily(90) where dia = v_today;
+  if v_rec.ok <> v_antes.wh_ok + 10 or v_rec.total <> v_antes.wh_total + 11 then
+    raise exception 'webhook hoje: esperado %/%, veio %/%',
+      v_antes.wh_ok + 10, v_antes.wh_total + 11, v_rec.ok, v_rec.total;
   end if;
-  select count(*) into v_n from public.status_webhook_daily(90);
-  if v_n <> 2 then
-    raise exception 'webhook(90): esperado 2 dias, veio %', v_n;
+  if exists (select 1 from public.status_webhook_daily(90) where dia < v_today - 90) then
+    raise exception 'janela de 90 dias do webhook devolveu dia mais antigo que o limite';
+  end if;
+  if not exists (select 1 from public.status_webhook_daily(4000) where dia = v_velho) then
+    raise exception 'janela larga do webhook nao incluiu o dia de 400 dias atras';
   end if;
   raise notice 'ok 3 - webhook soma sent como ok e sent+failed como total';
 end $$;
@@ -98,11 +113,11 @@ declare
 begin
   set local role authenticated;
   select count(*) into v_n from public.status_trunk_daily(90);
-  if v_n < 2 then
+  if v_n < 1 then
     raise exception 'authenticated nao le a agregacao do trunk (%)', v_n;
   end if;
   select count(*) into v_n from public.status_webhook_daily(90);
-  if v_n < 2 then
+  if v_n < 1 then
     raise exception 'authenticated nao le a agregacao de webhook (%)', v_n;
   end if;
   reset role;
