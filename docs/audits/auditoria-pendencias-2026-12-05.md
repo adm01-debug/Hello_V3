@@ -317,8 +317,8 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] Exports mortos em ui/empty-state, skeleton-loader, keyboard-navigation, animations (paginas-C4-03 a C4-06)
 - [baixa] src/data/mockData.ts (311 l.) morto (paginas-P1-13, L1-03) **[medido 2026-12-12]** somente o teste de integridade importa; nao entra no bundle.
 - [baixa] TollFreeNumbers: só leitura, sem provisionamento (paginas-P2-09)
-- [baixa] useDashboardLayout persiste só em localStorage (H1-21)
-- [baixa] useVoipAutoRemediation não registra trilha das sugestões (H2-12)
+- [baixa] useDashboardLayout persiste só em localStorage (H1-21) **[provado 2026-12-13: a coluna user_preferences.dashboard_layout existe em producao e a migration 20261211120000 esta registrada em public.schema_migrations -- falso negativo da auditoria; useDashboardLayout.ts:57-78 le e grava a coluna em Index.tsx:35]**
+- [baixa] useVoipAutoRemediation não registra trilha das sugestões (H2-12) **[corrigido 2026-12-13: useVoipAutoRemediation grava a trilha em voip_recommendation_actions (suggested/applied/dismissed) na PR #805]**
 - [baixa] 7 barris/libs órfãos que duplicam hooks (audit, mfa, session, notifications, password, validation, hooks/auth) (H3-01, L2-06, L2-24 a L2-28)
 - [baixa] analyze-call não grava o resultado (E1-01) **[provado 2026-12-12: edge stateless por design; AICallAnalysis grava triagem em ai_call_triage e call_analyses tem consumidor]**
 - [baixa] realtime-analysis não persiste (E1-29) **[provado 2026-12-12: useLiveInsights grava live_sentiment_snapshots a cada 5s]**
