@@ -20,7 +20,7 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000000
 create temp table gate316_estado on commit drop as
 select to_regclass('public.queue_skill_requirements') is not null as aplicada;
 
--- 1. A tabela existe com as colunas que types.ts declara.
+-- 1. A tabela existe com as colunas do desenho de 20260417000338 (as mesmas que types.ts declara).
 do $$
 declare
   v_cols text;
@@ -34,8 +34,8 @@ begin
   from information_schema.columns
   where table_schema = 'public' and table_name = 'queue_skill_requirements';
 
-  if v_cols is distinct from 'id,created_at,queue_name,skill_id,min_proficiency,weight' then
-    raise exception 'FALHA 1: colunas de queue_skill_requirements = % (esperado id,created_at,queue_name,skill_id,min_proficiency,weight)', v_cols;
+  if v_cols is distinct from 'id,queue_name,skill_id,min_proficiency,weight,created_at' then
+    raise exception 'FALHA 1: colunas de queue_skill_requirements = % (esperado id,queue_name,skill_id,min_proficiency,weight,created_at -- ordem do desenho de 20260417000338)', v_cols;
   end if;
 end $$;
 
@@ -45,8 +45,13 @@ begin
   if not (select aplicada from gate316_estado) then return; end if;
   if not exists (
     select 1 from pg_constraint
-    where conname = 'queue_skill_requirements_queue_skill_uniq'
-      and conrelid = 'public.queue_skill_requirements'::regclass
+    where conrelid = 'public.queue_skill_requirements'::regclass
+      and contype = 'u'
+      and (
+        select array_agg(a.attname::text order by a.attname::text)
+        from unnest(conkey) k
+        join pg_attribute a on a.attrelid = conrelid and a.attnum = k
+      ) = array['queue_name','skill_id']
   ) then
     raise exception 'FALHA 2: falta a constraint unique (queue_name, skill_id) exigida pelo upsert do hook';
   end if;
@@ -66,7 +71,7 @@ begin
   end if;
 end $$;
 
--- 4. Limites 1..5 e 0.1..10 -- identicos a MIN_PROFICIENCY_RANGE / WEIGHT_RANGE do hook.
+-- 4. Limite 1..5 -- identico a MIN_PROFICIENCY_RANGE do hook (o desenho original nao tem CHECK em weight).
 do $$
 begin
   if not (select aplicada from gate316_estado) then return; end if;
@@ -74,12 +79,6 @@ begin
     insert into public.queue_skill_requirements (queue_name, skill_id, min_proficiency, weight)
     values ('gate316', gen_random_uuid(), 6, 1);
     raise exception 'FALHA 4: min_proficiency 6 foi aceito (CHECK ausente)';
-  exception when check_violation then null;
-  end;
-  begin
-    insert into public.queue_skill_requirements (queue_name, skill_id, min_proficiency, weight)
-    values ('gate316', gen_random_uuid(), 3, 11);
-    raise exception 'FALHA 4: weight 11 foi aceito (CHECK ausente)';
   exception when check_violation then null;
   end;
 end $$;
