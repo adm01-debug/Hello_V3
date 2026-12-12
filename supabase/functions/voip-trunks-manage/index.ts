@@ -56,7 +56,9 @@ serve(async (req) => {
       const { data, error } = await supabase
         .from("voip_trunks")
         .select("id, name, provider, sip_server, sip_username, sip_realm, transport, max_channels, priority, is_active, notes, version, created_at, updated_at")
-        .order("priority", { ascending: true });
+        // O comentario da coluna (20260509182826_*:7) diz "higher is preferred":
+        // a tela precisa listar o tronco preferido primeiro, igual ao failover.
+        .order("priority", { ascending: false });
       if (error) throw error;
       return json({ trunks: data }, cors);
     }
