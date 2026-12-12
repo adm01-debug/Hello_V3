@@ -6123,6 +6123,28 @@ define `FROM_EMAIL` e não deve ser alterado.
 
 ---
 
+## Etapa 308 — O deploy das edges deixou de ser um passo cego
+
+**Problema hoje:** `.github/workflows/deploy-edge.yml` só existe como `workflow_dispatch` — nenhum `push`, nenhum `schedule` — e, quando ninguém passa `funcao`, o passo "Descobrir o alvo" resolve o alvo com `git diff HEAD~1 --name-only`. Em `main` isso enxerga **apenas o último commit**, então um merge cujo commit mais recente não toca `supabase/functions` devolve `alvos: <nenhum>` e o job termina **verde**. Medido: as três edges de VoIP corrigidas na #810 continuavam em `v22` com `updated_at 2026-12-11T22:2xZ` — correção no repositório, não no ar.
+
+**O que muda:** o caminho de publicação e a prova dela ficam explícitos. (1) Depois de merge que toca `supabase/functions`, o dispatch é feito **com `funcao=` explícito**. (2) A prova de publicação passa a ser a Management API (`GET /v1/projects/{ref}/functions` → `version` + `updated_at`), que é o único jeito de saber que o código chegou ao ar sem depender de log de runner. (3) A ausência de `FROM_EMAIL` e `RESEND_API_KEY` em produção entra na lista de dependências que impedem o e-mail de A-353 de sair.
+
+**Evidência desta execução:**
+- dispatch `48943310651` (`completed/success`) com `funcao=voip-executive-narrative,voip-capacity-recommendations,voip-sla-report` → log `alvos: ...` e três `Deployed Functions on project cfmlmcdyjuotqobjapng`.
+- Management API depois do deploy: `v22 → v23` em `voip-executive-narrative` (`2026-12-12T06:52:26.309Z`), `voip-capacity-recommendations` (`06:52:28.723Z`) e `voip-sla-report` (`06:52:30.898Z`).
+- Management API `/secrets`: 15 secrets e **nenhum** `FROM_EMAIL`, **nenhum** `RESEND_API_KEY` — os alertas de segurança seguem sem conseguir sair por e-mail (o código degrada com `emailSent: false`, não mente mais).
+
+**Não verificado / limite:** chamada HTTP real às três edges publicadas — as chaves disponíveis devolvem `401` em `/functions/v1/*` e a anon key não está no arquivo de credenciais; entrega de e-mail, bloqueada pelos dois secrets ausentes.
+
+**Precisa de aprovação humana:** não (documentação e verificação; o dispatch de deploy não altera schema nem dado).
+
+**Como verificar:**
+- [x] `GET /v1/projects/cfmlmcdyjuotqobjapng/functions` devolve `version` 23 e `updated_at` de 2026-12-12T06:52Z nas três edges.
+- [x] Log do run `48943310651` contém os três `Deployed Functions on project cfmlmcdyjuotqobjapng`.
+- [x] `GET /v1/projects/cfmlmcdyjuotqobjapng/secrets` (15 secrets) não lista `FROM_EMAIL` nem `RESEND_API_KEY`.
+
+---
+
 ## Backlog — achados cobertos, mas com trabalho remanescente além das 300 etapas
 
 As 300 etapas cobrem **todos** os 9 achados Críticos e os 55 Altos. O que segue é trabalho real que não caberia como etapa atômica verificável e que o dono deve decidir se vira um plano próprio:
