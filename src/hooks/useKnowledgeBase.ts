@@ -54,7 +54,9 @@ export function useKbCategories() {
  export function useKbArticles(params: {
    categoryId?: string;
    search?: string;
-   status?: KbArticle['status'];
+   // 'all' desliga o filtro de status: a RLS de kb_articles ja separa quem pode
+   // ler rascunho (so admin/supervisor). Ausente = so publicados.
+   status?: KbArticle['status'] | 'all';
    useSemantic?: boolean;
  } = {}) {
    return useQuery({
@@ -79,7 +81,30 @@ export function useKbCategories() {
            });
  
            if (error) throw error;
-           return (data ?? []) as unknown as KbArticle[];
+           const semantic = (data ?? []) as unknown as KbArticle[];
+
+           // match_kb_articles fixa status='published' por dentro. Quando a tela
+           // pede todos os status (editor procurando o proprio rascunho), completa
+           // com o que a busca por palavra-chave encontra, senao rascunho nunca
+           // aparece na busca semantica.
+           if (params.status === 'all') {
+             let extra = supabase
+               .from('kb_articles')
+               .select('*')
+               .order('updated_at', { ascending: false })
+               .limit(200);
+             if (params.categoryId && params.categoryId !== 'all') {
+               extra = extra.eq('category_id', params.categoryId);
+             }
+             const { data: resto } = await extra.textSearch('search_vector', params.search, {
+               type: 'websearch',
+               config: 'portuguese',
+             });
+             const vistos = new Set(semantic.map((a) => a.id));
+             return [...semantic, ...((resto ?? []) as KbArticle[]).filter((a) => !vistos.has(a.id))];
+           }
+
+           return semantic;
          } catch (err) {
            // Fallback intencional: a busca por palavra-chave logo abaixo cobre
            // o caso (embedding indisponivel, edge fora, RPC recusada).
@@ -94,8 +119,10 @@ export function useKbCategories() {
          .order('updated_at', { ascending: false })
          .limit(200);
  
-       if (params.status) q = q.eq('status', params.status);
-       else q = q.eq('status', 'published');
+       // 'all' = sem filtro de status; qualquer outro valor filtra; ausente mantem
+       // o comportamento historico (somente publicados).
+       if (params.status && params.status !== 'all') q = q.eq('status', params.status);
+       else if (!params.status) q = q.eq('status', 'published');
  
        if (params.categoryId && params.categoryId !== 'all') q = q.eq('category_id', params.categoryId);
        

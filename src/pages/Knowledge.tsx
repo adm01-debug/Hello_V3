@@ -34,7 +34,9 @@ export default function Knowledge() {
   const { data: articles = [], isLoading } = useKbArticles({
     search: search || undefined,
     categoryId: categoryId === 'all' ? undefined : categoryId,
-    status: isEditor ? undefined : 'published',
+    // Editor (admin/supervisor) precisa achar o proprio rascunho; 'all' remove o
+    // filtro de status e a RLS continua barrando rascunho para quem nao edita.
+    status: isEditor ? 'all' : 'published',
     // A busca vetorial existia no hook e em `match_kb_articles`, mas nenhuma
     // tela ligava: a lista sempre caiu no ILIKE. Acima de 2 caracteres a tela
     // usa similaridade e o hook cai para palavra-chave se o embedding falhar.

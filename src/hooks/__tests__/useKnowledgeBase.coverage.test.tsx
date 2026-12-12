@@ -140,6 +140,56 @@ describe('useKbArticles', () => {
     const { result } = renderHook(() => useKbArticles(), { wrapper });
     await waitFor(() => expect(result.current.isError).toBe(true));
   });
+
+  it('status "all" nao filtra status: o editor acha o proprio rascunho', async () => {
+    tableResults['kb_articles'] = { data: [{ id: 'd1', status: 'draft' }], error: null };
+    const fromMock = supabase.from as unknown as {
+      mock: { results: { value?: { eq: { mock: { calls: unknown[][] } } } }[] };
+    };
+    const { result } = renderHook(() => useKbArticles({ status: 'all', search: 'politica' }), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const filtrouStatus = fromMock.mock.results
+      .map((r) => r.value)
+      .filter((chain): chain is { eq: { mock: { calls: unknown[][] } } } => !!chain)
+      .some((chain) => chain.eq.mock.calls.some((call) => call[0] === 'status'));
+
+    expect(filtrouStatus).toBe(false);
+    expect(result.current.data).toEqual([{ id: 'd1', status: 'draft' }]);
+  });
+
+  it('sem status mantem o filtro historico de publicados', async () => {
+    tableResults['kb_articles'] = { data: [], error: null };
+    const fromMock = supabase.from as unknown as {
+      mock: { results: { value?: { eq: { mock: { calls: unknown[][] } } } }[] };
+    };
+    const { result } = renderHook(() => useKbArticles({ search: 'politica' }), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const filtrouPublicados = fromMock.mock.results
+      .map((r) => r.value)
+      .filter((chain): chain is { eq: { mock: { calls: unknown[][] } } } => !!chain)
+      .some((chain) => chain.eq.mock.calls.some((call) => call[0] === 'status' && call[1] === 'published'));
+
+    expect(filtrouPublicados).toBe(true);
+  });
+
+  it('status "all" completa a busca semantica com rascunhos por palavra-chave', async () => {
+    rpcResult.current = { data: [{ id: 'pub1', status: 'published' }], error: null };
+    tableResults['kb_articles'] = {
+      data: [{ id: 'pub1', status: 'published' }, { id: 'd1', status: 'draft' }],
+      error: null,
+    };
+    const { result } = renderHook(
+      () => useKbArticles({ useSemantic: true, status: 'all', search: 'como faturar' }),
+      { wrapper },
+    );
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toEqual([
+      { id: 'pub1', status: 'published' },
+      { id: 'd1', status: 'draft' },
+    ]);
+  });
 });
 
 describe('useKbArticle', () => {
