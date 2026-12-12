@@ -234,6 +234,13 @@ Vault (`vault_secret_name`). Medições desta data, feitas fora da aplicação:
   continua sendo limitação de método, não defeito do tronco — e não existe hoje, de dentro do
   Supabase, como medir SIP/UDP. Quem prova saúde real do tronco é o `REGISTER` do softphone; enquanto o
   provedor não liberar WSS/TCP, não há o que medir de nenhum dos dois lados.
+- **O registro do health check passou a dizer "não medido" em vez de "porta bloqueada".** A primeira
+  versão da correção gravava `reachable: true` e `error_message: "porta SIP inalcancavel: Deno.listenDatagram
+  is not a function"` — afirmava bloqueio sem nenhum pacote ter saído e marcava o host como alcançável
+  pelo consolo HTTP. Desde 10:15 de 2026-12-12 as linhas de `voip_trunk_health_checks` saem com
+  `reachable: false`, latência 0 e `error_message: "runtime sem UDP (Deno.listenDatagram indisponivel)"`,
+  com motivo "medicao SIP indisponivel neste runtime; tronco nao verificado". Medicao de verdade
+  (TCP/TLS, ou UDP num runtime que exponha `listenDatagram`) segue com o comportamento antigo.
 
 **O que continua valendo da análise de compliance:** a opção (a) fecha só o lado do cliente da nossa
 aplicação — quem tiver a credencial SIP direta continua fora dela. Implementá-la sozinha, sem (b),
