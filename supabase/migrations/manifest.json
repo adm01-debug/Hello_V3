@@ -921,6 +921,39 @@
         }
       ],
       "observacao": "useVoipAutoRemediation.ts so emitia toast e a sugestao de reconectar o SIP morria com a sessao do navegador (docs/audits/auditoria-pendencias-2026-12-05.md item H2-12); o hook agora grava a trilha em voip_recommendation_actions com outcome suggested/applied/dismissed e a acao reconnect_sip entra no CHECK de action_type."
+    },
+    {
+      "arquivo": "20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
+      "objetos": [],
+      "observacao": "Remocao de tres tabelas (password_reset_tokens, email_verification_tokens, queue_skill_requirements). Aqui a conferencia e a ausencia: medido em producao em 2026-12-12, nenhuma das tres existe em information_schema.tables de public."
+    },
+    {
+      "arquivo": "20261212120000_guard_ultimo_admin.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "user_roles_guard_ultimo_admin"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_user_roles_guard_ultimo_admin"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261212130000_guard_agent_id_em_user_profiles.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "prevent_role_escalation"
+        }
+      ],
+      "observacao": "CREATE OR REPLACE de funcao que ja existia (prevent_role_escalation): o objeto nao e exclusivo desta migration, a evidencia da mudanca e o ramo de agent_id no corpo."
+    },
+    {
+      "arquivo": "20261212160000_seed_base_conhecimento.sql",
+      "objetos": [],
+      "observacao": "Seed idempotente por slug, sem objeto de schema a conferir. Medido em producao em 2026-12-12: 5 categorias (uma por slug do seed) e 16 artigos publicados."
     }
   ],
   "medicao20261209": {
