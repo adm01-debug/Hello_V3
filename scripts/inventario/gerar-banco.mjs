@@ -240,10 +240,13 @@ export function montarInventario(dado, uso, edges = compararEdges(null, [])) {
   // cima, rolbypassrls). Pode ser de proposito (tabela so-interna), mas hoje fica invisivel: nem
   // tabela_sem_rls (tem RLS) nem nenhum outro alerta aponta — inclusive tabela vazia hoje (ex. um
   // cofre de credencial ainda sem linha) merece o aviso do mesmo jeito.
-  // Tabelas internas do migrador custom (versioning.sql) tem RLS on sem policy de proposito:
-    // acessadas so via service_role (bypass RLS), nunca por authenticated/anon. Incluir na
-    // allowlist evita alarme falso a cada geracao de inventario.
-    const RLS_SEM_POLICY_ESPERADO = new Set(['schema_migrations', 'migration_rollbacks']);
+  // Tabelas internas tem RLS on sem policy de proposito: acessadas so via service_role (bypass
+  // RLS), nunca por authenticated/anon. Incluir na allowlist evita alarme falso a cada geracao.
+  // - schema_migrations, migration_rollbacks: migrador custom (versioning.sql).
+  // - webhook_inbox: payload de cliente; nasce com RLS ligada e sem policy (20261129240000),
+  //   sem grant para anon/authenticated, escrita so pela RPC SECURITY DEFINER
+  //   webhook_inbox_receive() com EXECUTE revogado de PUBLIC/anon/authenticated.
+    const RLS_SEM_POLICY_ESPERADO = new Set(['schema_migrations', 'migration_rollbacks', 'webhook_inbox']);
     const rlsSemPolicy = tabelas
       .filter((t) => t.rls && t.policies === 0 && !RLS_SEM_POLICY_ESPERADO.has(t.nome))
       .map((t) => t.nome);

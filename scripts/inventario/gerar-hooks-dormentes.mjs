@@ -82,16 +82,21 @@ function alcancePorArquivo(rotasJson) {
   return mapa;
 }
 
+/** Remove comentários: exemplos em JSDoc citavam `invoke('charge')` e viravam falsa edge. */
+const semComentarios = (t) =>
+  t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+
 /** Tabelas (.from, /rest/v1), RPCs e edges alcancados pelo hook, seguindo imports locais. */
 function coletarAcesso(arquivoAbs, vistos = new Set()) {
   const tabelas = new Set(), rpcs = new Set(), edges = new Set();
   if (vistos.has(arquivoAbs) || !existe(arquivoAbs)) return { tabelas, rpcs, edges };
   vistos.add(arquivoAbs);
   const texto = fs.readFileSync(arquivoAbs, 'utf8');
-  for (const m of texto.matchAll(/\.from\(\s*['"`]([^'"`$]+)['"`]/g)) tabelas.add(m[1]);
-  for (const m of texto.matchAll(/\/rest\/v1\/([a-zA-Z0-9_]+)/g)) tabelas.add(m[1]);
-  for (const m of texto.matchAll(/\.rpc\(\s*['"`]([^'"`$]+)['"`]/g)) rpcs.add(m[1]);
-  for (const m of texto.matchAll(/(?:functions\.)?invoke\(\s*['"`]([^'"`$]+)['"`]/g)) edges.add(m[1]);
+  const codigo = semComentarios(texto);
+  for (const m of codigo.matchAll(/\.from\(\s*['"`]([^'"`$]+)['"`]/g)) tabelas.add(m[1]);
+  for (const m of codigo.matchAll(/\/rest\/v1\/([a-zA-Z0-9_]+)/g)) tabelas.add(m[1]);
+  for (const m of codigo.matchAll(/\.rpc\(\s*['"`]([^'"`$]+)['"`]/g)) rpcs.add(m[1]);
+  for (const m of codigo.matchAll(/(?:functions\.)?invoke\(\s*['"`]([^'"`$]+)['"`]/g)) edges.add(m[1]);
   for (const imp of extrairImports(texto)) {
     const alvo = resolverImport(RAIZ, arquivoAbs, imp.especificador);
     if (typeof alvo === 'string') {
