@@ -179,14 +179,27 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { count: agentsCount } = await supabase
+    const { count: agentsCount, error: agentsError } = await supabase
       .from('agents')
       .select('id', { count: 'exact', head: true })
       .neq('status', 'inactive');
 
+    // Sem contagem confiavel nao existe recomendacao de capacidade honesta: `null`/erro nao viram 5.
+    if (agentsError || agentsCount === null) {
+      console.error('[voip-capacity-recommendations] contagem de agentes indisponivel:', agentsError);
+      return new Response(JSON.stringify({
+        recommendations: [], confidence: 0,
+        generated_at: new Date().toISOString(),
+        insufficient_data: true,
+        request_id: requestId,
+      }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
+      });
+    }
+
     const result = buildRecommendations(
       fcData.forecast as ForecastPoint[],
-      agentsCount ?? 5,
+      agentsCount,
       fcData.summary?.p95_volume_historical ?? 0,
     );
 

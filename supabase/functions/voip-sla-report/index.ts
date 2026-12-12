@@ -4,7 +4,7 @@
 // validação Zod-like via _shared/validate, tracing via x-request-id.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string as vstring, oneOf } from '../_shared/validator.ts';
+import { validate, oneOf } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 interface QualityRow {

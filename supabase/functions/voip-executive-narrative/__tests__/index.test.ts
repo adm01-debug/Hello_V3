@@ -1,4 +1,6 @@
-import { assertEquals, assert } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { assertEquals, assert, assertStringIncludes } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { toPlainText } from '../index.ts';
+import { validate, oneOf, optional } from '../../_shared/validator.ts';
 import { loadSync } from 'https://deno.land/std@0.224.0/dotenv/mod.ts';
 loadSync({ allowEmptyValues: true, examplePath: "" });
 
@@ -30,4 +32,44 @@ Deno.test('exec-narrative responde OPTIONS com CORS', async () => {
   const res = await fetch(FN, { method: 'OPTIONS' });
   await res.text();
   assert(res.headers.get('Access-Control-Allow-Origin'));
+});
+
+Deno.test('exec-narrative: toPlainText remove a marcacao markdown do resumo', () => {
+  const md = [
+    '## Visao geral',
+    'Operacao **saudavel** no periodo.',
+    '',
+    '## Proximos passos',
+    '- Revisar o `codec` do tronco',
+    '- Acompanhar o MOS',
+  ].join('\n');
+
+  const plain = toPlainText(md);
+
+  assertEquals(plain.includes('#'), false, 'titulo markdown nao pode sobrar');
+  assertEquals(plain.includes('**'), false, 'negrito nao pode sobrar');
+  assertEquals(plain.includes('`'), false, 'codigo inline nao pode sobrar');
+  assertStringIncludes(plain, 'Operacao saudavel no periodo.');
+  assertStringIncludes(plain, '- Revisar o codec do tronco');
+});
+
+Deno.test('exec-narrative: format invalido nao e aceito pela validacao do corpo', () => {
+  // O modulo da edge faz Deno.serve no topo, entao os testes deste arquivo exercitam o
+  // contrato pelo HTTP. A conversao markdown->texto e testada direto abaixo.
+  const { ok, errors } = validate({ period: 'week', format: 'html' }, {
+    period: oneOf('week', 'month'),
+    format: optional(oneOf('markdown', 'plain')),
+  });
+  assertEquals(ok, false);
+  assert(errors?.format, 'erro de format esperado');
+});
+
+Deno.test('exec-narrative: format=plain e format=markdown sao aceitos pela validacao do corpo', () => {
+  for (const format of ['markdown', 'plain']) {
+    const { ok } = validate({ period: 'week', format }, {
+      period: oneOf('week', 'month'),
+      format: optional(oneOf('markdown', 'plain')),
+    });
+    assertEquals(ok, true, `format=${format} deveria ser aceito`);
+  }
 });

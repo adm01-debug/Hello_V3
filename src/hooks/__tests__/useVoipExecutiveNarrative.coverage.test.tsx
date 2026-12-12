@@ -31,20 +31,20 @@ describe('useVoipExecutiveNarrative (coverage)', () => {
 
   it('fetches when enabled (week)', async () => {
     invokeMock.mockResolvedValue({ data: { summary: 'ok', period: 'week' }, error: null });
-    const { result } = renderHook(() => useVoipExecutiveNarrative('week', true), { wrapper });
+    const { result } = renderHook(() => useVoipExecutiveNarrative('week', 'markdown', true), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(invokeMock).toHaveBeenCalledWith('voip-executive-narrative', { headers: { 'x-trace': '1' }, body: { period: 'week' } });
+    expect(invokeMock).toHaveBeenCalledWith('voip-executive-narrative', { headers: { 'x-trace': '1' }, body: { period: 'week', format: 'markdown' } });
   });
 
   it('fetches with month period', async () => {
     invokeMock.mockResolvedValue({ data: { summary: 'ok', period: 'month' }, error: null });
-    const { result } = renderHook(() => useVoipExecutiveNarrative('month', true), { wrapper });
+    const { result } = renderHook(() => useVoipExecutiveNarrative('month', 'markdown', true), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
   });
 
   it('throws on invoke error', async () => {
     invokeMock.mockResolvedValue({ data: null, error: Object.assign(new Error('narr-fail'), { status: 404 }) });
-    const { result } = renderHook(() => useVoipExecutiveNarrative('week', true), { wrapper });
+    const { result } = renderHook(() => useVoipExecutiveNarrative('week', 'markdown', true), { wrapper });
     await waitFor(() => expect(result.current.isError).toBe(true));
   });
 });

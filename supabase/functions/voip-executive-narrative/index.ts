@@ -27,7 +27,22 @@ export interface ExecutiveNarrativeResponse {
   pendingHints: string[];
   generatedAt: string;
   period: 'week' | 'month';
+  format: NarrativeFormat;
   requestId: string;
+}
+
+export type NarrativeFormat = 'markdown' | 'plain';
+
+/** Converte markdown em texto simples para quem vai colar o resumo em e-mail/WhatsApp. */
+export function toPlainText(markdown: string): string {
+  return markdown
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/(^|[^*])\*(?!\s)([^*]+?)\*/g, '$1$2')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^\s*[-*+]\s+/gm, '- ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 const SYSTEM_PROMPT = `Você é diretor de operações VoIP e produz resumos executivos para liderança não-técnica. Escreva SEMPRE em português brasileiro, em no máximo 400 palavras. Estrutura obrigatória: 1) Visão geral (2-3 frases sobre saúde da operação), 2) Principais sinais positivos, 3) Riscos e pontos de atenção, 4) Próximos passos recomendados (lista 2-4 itens). Use os números fornecidos entre <kpis>...</kpis> exatamente como estão; nunca invente. Tom profissional, claro, acionável.`;
@@ -68,6 +83,7 @@ Deno.serve(async (req) => {
     }
 
     const period = validation.data.period as 'week' | 'month';
+    const format = (validation.data.format as NarrativeFormat | undefined) ?? 'markdown';
     const days = PERIOD_DAYS[period];
     const since = new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -154,9 +170,10 @@ Deno.serve(async (req) => {
     const summary: string = aiJson?.choices?.[0]?.message?.content ?? 'Não foi possível gerar o resumo.';
 
     const response: ExecutiveNarrativeResponse = {
-      summary, kpis, topApplied, pendingHints,
+      summary: format === 'plain' ? toPlainText(summary) : summary,
+      kpis, topApplied, pendingHints,
       generatedAt: new Date().toISOString(),
-      period, requestId,
+      period, format, requestId,
     };
 
     return new Response(JSON.stringify(response), { status: 200, headers });
