@@ -40,10 +40,20 @@ export interface ConversationMessage {
   content: string;
   content_type: string;
   attachments: unknown;
+  metadata?: { delivery?: string; motivo?: string; canal?: string } | null;
   is_private_note: boolean | null;
   read_at: string | null;
   created_at: string;
 }
+
+/**
+ * Canais em que a resposta do Inbox hoje NÃO sai do banco: o repositório não tem
+ * nenhum provedor de envio integrado (auditoria de 2026-12-05,
+ * ACHADO-inbox-sem-envio-whatsapp). A mensagem é gravada para o histórico/SLA, mas
+ * o cliente não recebe nada — e a tela precisa dizer isso em vez de fingir sucesso.
+ */
+const CANAIS_SEM_PROVEDOR_DE_ENVIO: ConversationChannel[] = ['whatsapp', 'sms', 'voice'];
+const MOTIVO_SEM_ENVIO = 'inbox_sem_provedor_de_envio';
 
 export interface ConversationFilters {
   channel?: ConversationChannel;
@@ -154,7 +164,31 @@ export function useSendMessage() {
       isPrivateNote?: boolean;
       senderName?: string;
     }) => {
-      const { error } = await supabase.from('conversation_messages').insert({
+      // A conversa é lida ANTES do insert: `channel` decide se a mensagem chega ao
+      // cliente (nenhum canal do Inbox tem provedor de envio hoje) e
+      // `first_response_at` decide o SLA. Falha de leitura não bloqueia o registro.
+      const { data: conv, error: convError } = await supabase
+        .from('conversations')
+        .select('first_response_at, channel')
+        .eq('id', params.conversationId)
+        .single();
+
+      if (convError) {
+        // Sem leitura confiável não há como saber se já houve resposta: gravar
+        // first_response_at aqui apagaria o histórico real do SLA.
+        logger.error('useSendMessage.firstResponseCheck', {
+          err: convError,
+          conversationId: params.conversationId,
+        });
+      }
+
+      const canal = (conv as { channel?: ConversationChannel } | null)?.channel;
+      const entregue =
+        (params.isPrivateNote ?? false) ||
+        !canal ||
+        !CANAIS_SEM_PROVEDOR_DE_ENVIO.includes(canal);
+
+      const novaMensagem: Record<string, unknown> = {
         conversation_id: params.conversationId,
         direction: 'outbound',
         sender_type: 'agent',
@@ -162,15 +196,15 @@ export function useSendMessage() {
         content: params.content,
         content_type: 'text',
         is_private_note: params.isPrivateNote ?? false,
-      });
-      if (error) throw error;
+      };
+      if (!entregue) {
+        novaMensagem.metadata = { delivery: 'nao_entregue', motivo: MOTIVO_SEM_ENVIO, canal };
+      }
 
-      // Atualizar last_message_at e first_response_at se ainda não houver
-      const { data: conv, error: convError } = await supabase
-        .from('conversations')
-        .select('first_response_at')
-        .eq('id', params.conversationId)
-        .single();
+      const { error } = await supabase
+        .from('conversation_messages')
+        .insert(novaMensagem as never);
+      if (error) throw error;
 
       const updates: Record<string, unknown> = {
         last_message_at: new Date().toISOString(),
@@ -198,15 +232,24 @@ export function useSendMessage() {
           conversationId: params.conversationId,
         });
       }
-      return { conversationUpdated: !updateError && (updatedConversation?.length ?? 0) > 0 };
+      return {
+        conversationUpdated: !updateError && (updatedConversation?.length ?? 0) > 0,
+        entregue,
+      };
     },
-    onSuccess: ({ conversationUpdated }, params) => {
+    onSuccess: ({ conversationUpdated, entregue }, params) => {
       queryClient.invalidateQueries({ queryKey: ['conversation-messages', params.conversationId] });
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
-      if (conversationUpdated) {
-        toast.success('Mensagem enviada');
-      } else {
+      if (!conversationUpdated) {
         toast.warning('Mensagem enviada, mas a conversa não foi atualizada na lista. Recarregue antes de continuar.');
+      }
+      if (!entregue) {
+        toast.warning(
+          'Mensagem registrada na conversa, mas NÃO entregue ao cliente: este canal não tem provedor de envio integrado.',
+          { description: 'O histórico e o SLA ficam corretos; o cliente só recebe quando a integração de envio for ligada.' },
+        );
+      } else if (conversationUpdated) {
+        toast.success('Mensagem enviada');
       }
     },
     onError: (err) => {

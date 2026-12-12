@@ -144,6 +144,34 @@ describe('useSendMessage', () => {
     expect(h.updates.at(-1)).toHaveProperty('first_response_at');
   });
 
+  it('marca como nao entregue a resposta em canal sem provedor de envio (Unified Inbox)', async () => {
+    h.singleMock.mockResolvedValueOnce({ data: { first_response_at: null, channel: 'whatsapp' }, error: null });
+    const { result } = renderHook(() => useSendMessage(), { wrapper });
+    let retorno: { conversationUpdated: boolean; entregue: boolean } | undefined;
+    await act(async () => {
+      retorno = await result.current.mutateAsync({ conversationId: 'c1', content: 'oi', senderName: 'Ana' });
+    });
+    expect(retorno?.entregue).toBe(false);
+    expect(h.insertMock.mock.calls[0][0]).toMatchObject({
+      metadata: { delivery: 'nao_entregue', motivo: 'inbox_sem_provedor_de_envio', canal: 'whatsapp' },
+    });
+    expect(toast.warning).toHaveBeenCalledWith(
+      'Mensagem registrada na conversa, mas NÃO entregue ao cliente: este canal não tem provedor de envio integrado.',
+      expect.objectContaining({ description: expect.any(String) }),
+    );
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it('nota interna em canal sem provedor nao e marcada como nao entregue', async () => {
+    h.singleMock.mockResolvedValueOnce({ data: { first_response_at: null, channel: 'whatsapp' }, error: null });
+    const { result } = renderHook(() => useSendMessage(), { wrapper });
+    await act(async () => {
+      await result.current.mutateAsync({ conversationId: 'c1', content: 'nota', isPrivateNote: true });
+    });
+    expect(h.insertMock.mock.calls[0][0]).not.toHaveProperty('metadata');
+    expect(toast.success).toHaveBeenCalledWith('Mensagem enviada');
+  });
+
   it('skips first_response when private note or already responded', async () => {
     h.singleMock.mockResolvedValueOnce({ data: { first_response_at: '2024-01-01' }, error: null });
     const { result } = renderHook(() => useSendMessage(), { wrapper });
