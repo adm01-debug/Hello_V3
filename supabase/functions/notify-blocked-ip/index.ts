@@ -95,6 +95,17 @@ export async function handler(req: Request): Promise<Response> {
 
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
     const ADMIN_EMAIL = Deno.env.get("ADMIN_EMAIL");
+    // `security@resend.dev` e dominio de sandbox do Resend: nao entrega alerta de seguranca
+    // para terceiros em producao. Sem remetente verificado, o envio nao acontece.
+    const FROM_EMAIL = Deno.env.get("FROM_EMAIL");
+
+    if (!FROM_EMAIL) {
+      console.error("[BLOCKED-IP] FROM_EMAIL nao configurada: alerta nao enviado");
+      return new Response(
+        JSON.stringify({ success: true, message: "FROM_EMAIL not configured", logged: true, emailSent: false }),
+        { status: 200, headers: { "Content-Type": "application/json", ...cors } }
+      );
+    }
 
     if (!ADMIN_EMAIL) {
       console.error("[BLOCKED-IP] ADMIN_EMAIL não configurada: alerta não enviado");
@@ -118,7 +129,7 @@ export async function handler(req: Request): Promise<Response> {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: `Sistema de Segurança <${Deno.env.get("FROM_EMAIL") || "security@resend.dev"}>`,
+        from: `Sistema de Segurança <${FROM_EMAIL}>`,
         to: [ADMIN_EMAIL],
         subject: "🚨 Alerta: Tentativa de Acesso Bloqueado por IP",
         html: buildBlockedIpEmail(data),
