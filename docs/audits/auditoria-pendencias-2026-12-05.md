@@ -342,14 +342,14 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [alta] Retrato diário do pipeline nunca gravado (A-143) **[provado 2026-12-12: job deal-pipeline-snapshot-daily ativo as 03:05 UTC e 17 retratos gravados, de 2026-11-26 a 2026-12-12]**
 - [alta] Migrations aplicadas em produção e RLS efetiva (094) **[provado 2026-12-12: dois ledgers, uniao 358 versoes, 0 das 354 migrations do repo ausentes]**
 - [alta] fix_user_profiles_recursion: perda líquida de defesa em user_profiles (D-11) **[provado 2026-12-12]**
-- [méd] Identificar e expurgar dados fabricados já inseridos por 'Criar Dados'/'Criar Testes' (R4b-dados)
+- [méd] Identificar e expurgar dados fabricados já inseridos por 'Criar Dados'/'Criar Testes' (R4b-dados) **[medido 2026-12-12: os residuos sao 100 deals, 100 contacts, 101 call_sessions e 50 audit_logs, exatamente o que a migration da PR #796 apaga; aguarda aprovacao da delecao]**
 - [méd] RBAC permissions/role_permissions vazio — PermissionGate pode esconder ação de coaching (WIRING-01b, A4) **[provado 2026-12-12: correcao na PR #801]**
 - [méd] user_roles com 2 admins reais e RLS fechada a anon (R3) **[medido 2026-12-12: 5 vinculos, 4 admin e 1 supervisor; as 2 policies de user_roles sao para authenticated, nenhuma para anon]**
 - [méd] Biometria de voz/fraude: consequências do ADR-014 (modelo real de voz) não verificadas em runtime (062)
 - [méd] Crons existentes (cadence, cleanup, crm-sync, watchdog, data-lake, coaching, pacing, queue-metrics) aplicados em produção (086) **[medido 2026-12-12: faltava o job daily-indices-sem-uso em producao, reagendado na PR #793]**
 - [méd] verify_jwt de 86 edges fora do repo (só 8 versionadas) (095) **[medido 2026-12-12: 100 edges publicadas, 23 com verify_jwt=false; 22 batem com supabase/config.toml e generate-coaching-plan (config=true) faz auth propria por getClaims]**
 - [méd] Credenciais E2E (E2E_ADMIN_*, sessão) não injetadas no CI (I-11) **[medido 2026-12-12: os 3 secrets existem no repo e ci.yml:102-104 os injeta no job]**
-- [méd] SMS (2FA) sem backend apesar de SmsCard na UI (I-23)
+- [méd] SMS (2FA) sem backend apesar de SmsCard na UI (I-23) **[provado 2026-12-12: enrollPhone usa supabase.auth.mfa.enroll({factorType:'phone'}), backend nativo do GoTrue; o card nao depende de edge]**
 - [baixa] Manifest: HTTP 400 em /custom-hostname (PR-B3)
 - [baixa] password_required_characters nulo (SC-password-chars)
 - [baixa] conversations=0: 'Melhorar com IA' só testável com conversa real (A5)
