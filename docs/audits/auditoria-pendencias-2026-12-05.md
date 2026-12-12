@@ -180,7 +180,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] Recomendação VoIP 'Aplicar' grava outcome 'applied' sem aplicar nada (R7b-front, 030)
 - [méd] Arquivos >400 linhas (11) não refatorados (A4, 040)
 - [méd] Script de CI audit-edge-functions.ts cobrando validateBody, hmac, rateLimit e corsHeaders (B2)
-- [méd] SLO/error budget: violação só vira log, ninguém é avisado (C1, agentes-slo-02)
+- [méd] ~~SLO/error budget: violação só vira log, ninguém é avisado~~ (C1, agentes-slo-02) — **resolvido 2026-12-12 (#783)**: a violacao agora vira notificacao na caixa de admins/supervisores ativos (`health-check/slo-alerta-entrega.ts`), deduplicada por janela (`source_id` = bucket de 15 min) e respeitando `notification_preferences` (`categories.slo`, horario de silencio com `critical` furando).
 - [méd] Virtual Fax: 'Fax enviado' sem provedor nem upload (D2, paginas-P2-13)
 - [méd] Conector Data Lake BigQuery/Snowflake inexistente (só NDJSON) (D5, F05, I24, 046)
 - [méd] Docs dizem IA via LOVABLE_API_KEY; código usa outro provedor (R7, agentes-lov-08)
