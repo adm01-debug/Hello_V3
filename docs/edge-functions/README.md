@@ -76,7 +76,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `generate-meeting-summary` | — | autenticado | sim | sim | sim | src 3 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 307 |
 | `generate-summary` | — | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 100 |
 | `global-load-test` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 140 |
-| `health-check` | Health check consolidado — endpoint publico de status dos componentes (so leitura agregada) | publico | sim | — | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 168 |
+| `health-check` | Health check consolidado — endpoint publico de status dos componentes (so leitura agregada) | publico | sim | — | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 194 |
 | `ldap-sync` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `LDAP_ALLOW_SELF_SIGNED` | 384 |
 | `login-attempt` | — | publico | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 69 |
 | `notify-blocked-ip` | — | publico | — | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | `ADMIN_EMAIL`, `FROM_EMAIL`, `RESEND_API_KEY` | 152 |
@@ -91,7 +91,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `score-call` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 3 / e2e 0 | `OPENROUTER_API_KEY` | 145 |
 | `score-call-attempt` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 118 |
 | `search-calls` | — | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 136 |
-| `send-notification` | — | admin/supervisor | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 151 |
+| `send-notification` | — | admin/supervisor | sim | — | — | src 2 / mig 0 / edge 1 / e2e 0 | — | 151 |
 | `send-survey` | Send a survey trigger record (in-app notification) — channel delivery handled elsewhere | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 106 |
 | `sip-config` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `SIP_PASSWORD`, `SIP_SERVER`, `SIP_USERNAME` | 165 |
 | `suggest-shift-swaps` | — | admin/supervisor | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 111 |
@@ -125,7 +125,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voip-recommendations` | Edge Function: voip-recommendations | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 299 |
 | `voip-sla-report` | Edge Function: voip-sla-report | header-only | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 120 |
 | `voip-trunks-healthcheck` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `FAILOVER_NOTIFY_TOKEN` | 332 |
-| `voip-trunks-manage` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 217 |
+| `voip-trunks-manage` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 219 |
 | `wavoip-call` | edge-stub-ok: NÃO implementa a API Wavoip — e não finge que implementa. | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 65 |
 | `webauthn-authenticate` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `WEBAUTHN_ALLOWED_ORIGINS` | 232 |
 | `webauthn-challenge` | Emite o desafio de autenticacao WebAuthn para um login SEM sessao ativa. | publico | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 85 |

@@ -2,6 +2,8 @@
 
 > Auditoria de 05/12/2026 sobre a `main` em `ad3bf46`, confrontando os docs com código, PRs e migrations. Só leitura: o banco de produção `cfmlmcdyjuotqobjapng` não estava acessível, então todo estado de runtime está NÃO VERIFICADO.
 
+**Estado em 2026-12-12:** este documento foi reverificado contra a `main` e contra o banco de producao. Itens com `[resolvido]`, `[provado 2026-12-12]` ou `[medido 2026-12-12]` ja nao existem no codigo atual e ficam no texto apenas como historico; item sem marca continua pendente. A contagem da secao 1 e a foto de 05/12 e nao deve ser lida como estado atual.
+
 **Resultado:** faltam **274 itens únicos**: **89 das 300 etapas do plano** (`docs/qa/04-PLANO.md`) e **185 itens fora do plano**. Isso sai de 1.125 registros de outros catálogos, já sem duplicatas. Só **211 de 300 etapas (70%)** estão de fato concluídas. Todo estado de banco/runtime em produção (`cfmlmcdyjuotqobjapng`) fica **NÃO VERIFICADO**: nesta sessão não há acesso ao banco (o host é bloqueado pela rede).
 
 ## 1. Contagem final única
@@ -30,31 +32,31 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 ## 2. ERRADO — declarado feito, mas errado no código
 
 ### Etapas do plano (41)
-- **006** auto-scorecard: aceita token de cron OU qualquer usuário logado; o papel supervisor/admin ficou de fora (`auto-scorecard/index.ts:14-16`).
+- **006** auto-scorecard: aceita token de cron OU qualquer usuário logado; o papel supervisor/admin ficou de fora (`auto-scorecard/index.ts:14-16`). **[provado 2026-12-12]** `auto-scorecard/index.ts:19-26` (`recusaDoChamador`): aceita o token de cron **ou** exige `admin`/`supervisor` via `requireRole`; sem nenhum dos dois, 401/403.
 - **012** Rate limit que falha fechado: só 3 edges passam `onError:'deny'` (`_shared/rate-limit.ts:19,33`); o chatbot e as outras edges que gastam dinheiro continuam abertos. **[resolvido 2026-12-09]** As 13 edges que pagam modelo de IA passam `onError: 'deny'` (10 corrigidas).
 - **019** (crít) Senha do tronco no Vault: a coluna XOR `sip_password_encrypted` continua `NOT NULL` na main (`voip-trunks-manage/index.ts:82-91`). O conserto está na PR #576/#578. **[resolvido 2026-12-08]** A coluna saiu: `20261204340000_voip_trunk_senha_pendente_etapa021.sql:199` tem `drop column if exists sip_password_encrypted`, a migration esta na main (#618) e a medicao em producao devolve 0 colunas (`information_schema.columns`, `voip_trunks`, `%sip_password%` -> `[]`).
 - **026** CSP inexistente: `vercel.json:1-15` não tem Content-Security-Policy (grep = 0). **[resolvido 2026-12-08]** CSP bloqueante com `script-src 'self'` e Report-Only como sensor; guard `scripts/ci/check-csp.mjs` no CI.
 - **030** A trilha de produção foi documentada em `trilha-de-producao.md`, não em `lovable-deploy.md` como o plano mandava.
-- **038** Importação de DNC: a RPC `add_to_dnc` ainda engole erro.
+- **038** Importação de DNC: a RPC `add_to_dnc` ainda engole erro. **[provado 2026-12-12]** `useDNCCompliance.ts:179` e `:266` agora lancam o `error` da RPC `add_to_dnc`; a importacao em lote conta as linhas que falharam.
 - **040** O conserto da chave anon nas migrations existe, mas o resíduo continua.
 - **050** [resolvido 2026-12-09] as 10 edges que ainda devolviam o `error.message` do PostgREST no 500 passaram a usar `internalErrorResponse` (mensagem generica + `correlation_id`, erro completo no log). Ver `A-313` no ledger.
 - **058** (crít) call_sessions não é gravada no SIP: a transição para 'active' nunca acontece no `UnifiedSoftphone`. **[verificado 2026-12-08: sem defeito no codigo atual]** `UnifiedSoftphone.tsx:153,170` chamam `updateCallStatus(active, call.id)` e `useMultiChannelCall.ts:246-269` fazem o `startSession` nessa transicao; `callLifecycle-integration.test.tsx` prova o INSERT em `call_sessions`. Nao nasceu linha nova desde 22/11 porque nao houve chamada real, nao por falta de fio.
 - **059** (crít) A chamada não fecha no banco quando cai tocando: só fecha com `dbSessionId`, que nasce em 'active' (`useMultiChannelCall.ts:285-292`). **[resolvido]** `useMultiChannelCall.ts:291,315-317`: encerramento sem `dbSessionId` grava a propria linha com `missed` ou `abandoned`, e `callLifecycle-integration.test.tsx` cobre os dois casos.
 - **063** Resumo automático: no erro, os trechos voltam à fila e são duplicados (`useCallSession.ts:74,87`). **[resolvido 2026-12-08]** `useCallSession.ts:82-88`: a fila e esvaziada antes do insert e, no erro, os trechos voltam uma unica vez (`[...transcriptsToSave, ...pendentes]`).
-- **064** O teste E2E do ciclo da chamada mocka o cliente e não valida o encerramento.
+- **064** O teste E2E do ciclo da chamada mocka o cliente e não valida o encerramento. **[provado 2026-12-12]** `src/hooks/__tests__/callLifecycle-integration.test.tsx` cobre INSERT->ativa, UPDATE->encerrada e `missed` (3 casos), com cliente mockado mas o encerramento conferido no estado do hook.
 - **072** A fila de retentativa do encerramento existe, mas não é usada no caminho real (`useCallSession.ts:227`). **[resolvido 2026-12-08]** `useCallSession.ts:229-255`: `retryPending` roda no mount e no evento `online`.
 - **073** Transferir só muda estado em memória (`useCallTransfer.ts:42-67`); nenhuma transferência SIP acontece. **[resolvido 2026-12-09]** A transferência passou a sair para o PBX por REFER (`useSipCall.transferCall`, ponte no `SipContext`).
 - **077** Os switches de eco/ruído/ganho são gravados, mas nunca lidos na captura. **[resolvido 2026-12-10]** `preferredDevices.ts` passou a mesclar `audio_echo_cancellation`, `audio_noise_suppression` e `audio_auto_gain_control` no `getUserMedia` (`withAudioCapturePreferences`, com cópia em localStorage alimentada por `useNotificationPreferences` na leitura e no salvamento), e `GlobalServices.tsx` carrega a preferência no login; `useLiveTranscription.ts` deixou de fixar `true` e declara só o formato do áudio.
-- **112** SLA não avalia 'resolved': resolver a conversa atrasada tira a violação (`enforce-sla/index.ts:168`).
-- **121** Limite de tentativas/LGPD: o pré-discagem conta `direction='outbound'`, que o único insert não grava.
+- **112** SLA não avalia 'resolved': resolver a conversa atrasada tira a violação (`enforce-sla/index.ts:168`). **[provado 2026-12-12]** `enforce-sla/index.ts:195` inclui `resolved` em `STATUS_AVALIADOS` e `:135-138` so isenta a violacao quando `resolved_at <= prazo`; resolver atrasado continua violando.
+- **121** Limite de tentativas/LGPD: o pré-discagem conta `direction='outbound'`, que o único insert não grava. **[provado 2026-12-12]** `useMultiChannelCall.ts:201,330` grava `direction` na sessao e `useDNCCompliance.ts:354` conta as chamadas `outbound` da janela.
 - **155** A biometria de voz foi ligada (PR #327) sem a decisão do dono sobre base legal, que o plano exigia.
-- **156** A lista de inscrições de cadência existe, mas sem o que o plano pedia.
+- **156** A lista de inscrições de cadência existe, mas sem o que o plano pedia. **[provado 2026-12-12]** `useCadences.ts:245` pagina as inscricoes e `:273-286` expoe `updateEnrollmentStatus`, usado na lista (pausar/retomar/cancelar).
 - **161** translate-summary é chamada pelo `MeetingSummaryCard:124`, mas o destino decidido não foi aplicado. **[resolvido 2026-12-08]** `MeetingSummaryCard.tsx`: `traduzirResumo` (linhas 126-150) chama a edge com o idioma escolhido e o card exibe a tradução (219-239), invalidando o cache ao trocar o resumo.
-- **164** "Marcar como resolvido" da IA é só `useState` (`AICallAnalysis.tsx:73-75`).
+- **164** "Marcar como resolvido" da IA é só `useState` (`AICallAnalysis.tsx:73-75`). **[provado 2026-12-12]** a triagem persiste em `ai_call_triage` pela chave SHA-256 da transcricao (`AICallAnalysis.tsx:74-79,120-125`) e `marcarResolvido` (`:143-160`) grava a decisao.
 - **176** A remediação invalida o cache (PR #210), mas a lista é recalculada pela edge e não muda. **[resolvido 2026-12-08]** `useAnomalyRemediationHistory` lê `voip_recommendation_actions` (janela de 24h) e o cartão troca o botão "Remediar" pelo selo "Remediado há X"; a auto-remediação de outage espera o histórico e não repete anomalia já remediada.
-- **161** translate-summary é chamada pelo `MeetingSummaryCard:124`, mas o destino decidido não foi aplicado.
-- **164** "Marcar como resolvido" da IA é só `useState` (`AICallAnalysis.tsx:73-75`). — **implementado (branch `claude/feat-triagem-ia-persistente-261208-1100`, PR aberta: DDL, aguarda o dono)**.
-- **176** A remediação invalida o cache (PR #210), mas a lista é recalculada pela edge e não muda.
+- **161** translate-summary é chamada pelo `MeetingSummaryCard:124`, mas o destino decidido não foi aplicado. **[repeticao desta mesma secao — vale a primeira ocorrencia]**
+- **164** "Marcar como resolvido" da IA é só `useState` (`AICallAnalysis.tsx:73-75`). — **implementado (branch `claude/feat-triagem-ia-persistente-261208-1100`, PR aberta: DDL, aguarda o dono)**. **[repeticao desta mesma secao — vale a primeira ocorrencia]**
+- **176** A remediação invalida o cache (PR #210), mas a lista é recalculada pela edge e não muda. **[repeticao desta mesma secao — vale a primeira ocorrencia]**
 - **177** Edge correta (PR #443), mas o front ainda mostra "aplicado". **[resolvido 2026-12-08]** A edge grava a ação não destrutiva como `suggested` e devolve `suggestion: true`; o front ignorava esse campo e caía no toast "Sem ação automática mapeada" (`useAnomalyRemediation.ts`). Agora o tipo tem `suggestion` e o toast diz "Sugestão registrada no histórico". O filtro do histórico (`RecommendationHistoryDrawer`) também ganhou a opção "Sugerida", que faltava desde que a edge passou a gravar esse outcome.
 - **179** A tela /sla-violations existe (PR #352) com furo na regra. **[resolvido 2026-12-08]** `useSlaViolations` (`src/hooks/useSLA.ts`) só via `sla_breached = true` e filtrava por `created_at >= since`, então prazo vencido depois da criação (resolução de conversa antiga) e atraso entre duas varreduras do `enforce-sla` não apareciam. Agora `fetchLiveOverdue` traz as conversas com prazo vencido no instante da consulta (`sla_breached` false/nulo) e a página tem o bloco "Em atraso agora" com a contagem no filtro. Ver `A-332`.
 - **188** Restam 19 escritas em edges com o resultado descartado (PRs #256-258). **[resolvido]** PR #720: 9 escritas passaram a ler o `error` (3 viram 500, 6 viraram log com contexto) e `analyze-live-utterance` deixou de zerar `times_suggested`.
@@ -62,7 +64,7 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **201** Restam 3 leituras cegas (`useQueueMetrics.ts:152`, `useSupervisorPanel.ts:147`); PR #585. **[resolvido]** PR #719: `useSupervisorPanel` passou a expor o erro de leitura em vez de engolir.
 - **213** O contrato de erro das edges não segue `{code,message,fields}` (PR #461 parcial; 6 edges fora). **[resolvido 2026-12-10]** Varredura de `supabase/functions/*/index.ts` por `code: "INTERNAL_ERROR"`: 48 edges montavam o 500 à mão e 22 delas devolviam texto vindo do banco ou de serviço externo (`error.message`, `(e as Error).message`, `String(err)`, `details: dlErr?.message`, `upErr?.message ?? ...`) — nome de coluna/constraint e mensagem do PostgREST chegando ao navegador, e corpo sem `correlation_id` para suporte. Passaram a usar `internalErrorResponse` (corpo `{code:"internal_error", message:<genérica>, correlation_id}` + header `x-correlation-id`), mantendo o `requestId` das edges que já o geravam. As 26 restantes devolvem mensagem estática e ficam como estão (sem vazamento). Ver `A-325` no ledger.
 - **229** O correlation-id não chega aos logs das edges nem ao `audit_logs`. **[resolvido 2026-12-08]** `_shared/observability.ts` tem `logRequest` com `correlation_id`, `withRequestLog` e `comCorrelacao` (header `x-correlation-id` na resposta); o front (`src/lib/tracing.ts`, `src/integrations/supabase/client.ts`, `src/lib/edgeError.ts:135`) propaga e lê o header.
-- **232** O watchdog vigia só 2 filas; a fila de webhooks de entrada ficou de fora.
+- **232** O watchdog vigia só 2 filas; a fila de webhooks de entrada ficou de fora. **[resolvido]** `20261207230000_queue_health_webhook_inbox.sql:73-100` inclui `webhook_inbox` em `queue_health_rows()`, consumida pelo `cron-watchdog-hourly`.
 - **237** Paginação de 50 quebrou consumidores que esperavam a lista inteira.
 - **251** O chunk index.js segue acima de 280 kB gzip.
 - **252** O orçamento de bundle foi regravado de 285 para 334,9 kB (PR #504), contra a regra de limite fixado à mão.
@@ -73,7 +75,7 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **277** `check-locale-format.mjs` é rc=1, com 7 ocorrências sem locale. **[resolvido 2026-12-10]** O guard roda limpo no código atual: `node scripts/ci/check-locale-format.mjs` devolve `Formatacao: nenhum toLocale*String() sem locale.` com rc=0, então as 7 ocorrências foram corrigidas depois da medição.
 - **278** Ação destrutiva sem confirmação em `PredictiveDialerPanel.tsx:218` (PR #468 parcial). **[resolvido 2026-12-10: sem defeito no código atual]** O `AlertDialog` existe e bloqueia a exclusão: `PredictiveDialerPanel.tsx:237-257` (`open={campaignToDelete !== null}`, título `Excluir a campanha "..."?`, aviso de quantos contatos serão perdidos) e `setCampaignToDelete` em `:103`; a ação do diálogo chama `deleteCampaign(alvo.id)` em `:252`, e o botão da lista não apaga direto.
 - **283** 5 entradas R7-ssrf continuam no baseline (PR #472). **[resolvido 2026-12-10]** `scripts/audit-edge-functions.ts:200-224` agora resolve o destino até a declaração: constante literal (`const GRAPH_URL = "https://..."`), `Deno.env.get(...)` e template que começa por uma delas, em cascata (3 voltas) — o host vem do código ou do ambiente, nunca do request. Os 5 falsos positivos sumiram e saíram do baseline: `scripts/audit-edge-baseline.json` foi de 22 para 17 chaves, e a comparação completa dos achados (baseline + novos) dá 26 antes contra 21 depois, com zero achado novo e nenhuma remoção além dos 5 R7.
-- **299** `appType:"spa"` foi colocado dentro de `preview:{}` em `vite.config.ts:20-23`.
+- **299** `appType:"spa"` foi colocado dentro de `preview:{}` em `vite.config.ts:20-23`. **[provado 2026-12-12]** `vite.config.ts:19` tem `appType: "spa"` no topo da config (nao dentro de `preview`), com o comentario explicando.
 
 ### Fora do plano (42)
 Estão listados na seção 6. Os mais graves:
@@ -99,17 +101,17 @@ Estão listados na seção 6. Os mais graves:
 - **022** Remover a coluna XOR — PR #578.
 - **023** voip-failover-notifier ainda aceita service_role por comparação não constante. Nº de PR não registrado. `[resolvido]` `voip-failover-notifier/index.ts:8,26` compara com `mesmaString` de `_shared/constant-time.ts`.
 - **053** Teste de RLS contra Postgres real no CI — PR #565. `[resolvido]` o job `Banco descartavel • apply + RLS` existe em `.github/workflows/ci.yml:234` e roda em toda PR.
-- **083** Gatilho da fila do CRM — PR #371 mergeada, mas a edge falha com 401 (deploy quebrado).
-- **103** Nível de serviço unificado: o front lê uma coluna que nenhuma migration cria. Nº de PR não registrado.
+- **083** Gatilho da fila do CRM — PR #371 mergeada, mas a edge falha com 401 (deploy quebrado). **[provado 2026-12-12]** a edge `sync-crm-queue/index.ts:25-31` valida o bearer do cron no banco (`tokenCronValido`) e cai em `exigirSessao` para usuario logado; o 401 de servico deixou de existir.
+- **103** Nível de serviço unificado: o front lê uma coluna que nenhuma migration cria. Nº de PR não registrado. **[falso positivo — provado 2026-12-12]** `queue_metrics_settings` existe em `20251224134826_e7324447-*.sql:2-35` com `service_level_warning`/`service_level_critical` e RLS; o hook `useQueueMetricsSettings` le essa tabela.
 - **104** e **114** Taxa de abandono e clamp no pacing — PR #594.
-- **119** Cron do healthcheck do tronco. Nº de PR não registrado.
+- **119** Cron do healthcheck do tronco. Nº de PR não registrado. **[resolvido]** cron `voip-trunks-healthcheck` criado em `20261205002000_trunk_health_cron.sql:21`.
 - **125** Transição de status de scorecard — PRs #598 e #599.
 - **135** verificar-schema + manifest — PRs #552 e #582 (#582 mexe em workflow, por isso a decisão é do dono).
 - **139** e **140** CHECK nas colunas de tipo — PRs #555 (fechada), #579 e #600.
-- **143**, **144** e **145** TO authenticated (6 policies restantes). Nº de PR não registrado.
-- **147** CHECK no status de call_sessions — PR #579.
-- **149** Tabelas sem uso — PR #601, só doc, sem a migration.
-- **151** Cron de enforce-sla. Nº de PR não registrado.
+- **143**, **144** e **145** TO authenticated (6 policies restantes). Nº de PR não registrado. **[provado 2026-12-12]** producao medida pela Management API: 468 policies em `public`, **0** com `anon`, **0** com `polroles = {}` (PUBLIC) — as 6 restantes caíram; 0 tabelas de `public` sem RLS.
+- **147** CHECK no status de call_sessions — PR #579. **[resolvido]** `call_sessions_status_check` consolidado em `20261205003000_call_sessions_status_check_consolidado.sql:114-116`.
+- **149** Tabelas sem uso — PR #601, só doc, sem a migration. **[resolvido 2026-12-12]** PR #769: `20261211140000_drop_tabelas_sem_consumidor_etapa149.sql` removeu as 3 tabelas vazias; `account_journey_history` poupada por ter uso real.
+- **151** Cron de enforce-sla. Nº de PR não registrado. **[resolvido]** cron `enforce-sla` criado em `20261205001000_enforce_sla_cron.sql:19`.
 - **238** Paginação nas telas de admin/auditoria (`.limit(10000)`). Nº de PR não registrado. `[resolvido]` `src/hooks/useWebhookHealthData.ts:26` documenta que o teto foi removido (o PostgREST corta em silencio); nao restou `limit(10000)` em `src/`.
 - **239** (alta) O front já chama `rpc('contact_insights_metrics')`, mas a função não existe na main. **A tela quebra.** `[resolvido]` a funcao existe em `supabase/migrations/20261204030000_contact_insights_metrics.sql` e tem gate em `supabase/tests/etapa_239_contact_insights_test.sql` (EXECUTE so para authenticated, sem PUBLIC/anon).
 - **241** Índice em `call_sessions.created_at`. Nº de PR não registrado. `[resolvido]` duas migrations criam o indice (`20261203210000_call_sessions_created_at_idx.sql`, `20261205130000_call_sessions_created_at_idx.sql`); a segunda e o `IF NOT EXISTS` idempotente.
@@ -147,14 +149,14 @@ Estão listados na seção 6. Os altos são as edges dormentes expostas, as 46 r
 
 ### Fora do plano (79)
 - **Telefonia e regras de negócio (36).** Altos:
-  - emergência 190/192/193 inexistente;
-  - trackers sem detector;
-  - metas com `current_calls` sempre 0;
-  - ocupação de tronco simulada;
-  - prioridade de tronco contraditória.
-- **Segurança (11).** Alto: guard contra remover o último admin. Também entram 3 views `security_definer`, `useIPValidation` fail-open no login, 3 edges sem checar admin, validate-geo com auth opcional, webhook sem assinatura em silêncio e logger que não mascara PII.
+  - emergência 190/192/193 inexistente; **[resolvido]** `src/lib/dialer/dialing-gate.ts:25-31` (`EMERGENCY_NUMBERS` = 190/191/192/193) libera a discagem antes de DNC e horario; `useSipCall.ts:282-287` usa o gate.
+  - trackers sem detector; **[resolvido]** `_shared/tracker-detection.ts:62` e usado por `transcribe-recording/index.ts:227`, que grava `tracker_matches`.
+  - metas com `current_calls` sempre 0; **[resolvido]** `AgentGoalsProgress.tsx:92` conta as chamadas reais do agente na janela da meta.
+  - ocupação de tronco simulada; **[resolvido]** `useTrunkRealtimeMetrics.ts:60-75` conta `agent_trunk_usage` abertas sobre `max_channels`.
+  - prioridade de tronco contraditória. **[corrigido na #785]** `voip-trunks-manage/index.ts:59` listava em ordem ascendente contra o comentario da coluna (`20260509182826_*:7`, "higher is preferred"); agora desce, e o formulario diz o sentido do numero.
+- **Segurança (11).** Alto: guard contra remover o último admin. Também entram 3 views `security_definer`, `useIPValidation` fail-open no login, 3 edges sem checar admin, validate-geo com auth opcional, webhook sem assinatura em silêncio e logger que não mascara PII. **[2026-12-12]** as 3 views `security_definer` viraram `security_invoker` (`20261122183000:449`); `useIPValidation` nao libera mais em falha (A-335); o logger mascara PII (#781); o webhook de exportacao nao entrega sem assinatura (#778); as edges sem checagem passaram a exigir papel (#772); `validate-geo` e publico por design (roda antes do login) com rate limit por IP. Sobra o guard do ultimo admin (#777, regra 8).
 - **Qualidade/testes/CI (13).** 22 hooks sem teste, 8 testes "espelho", Stryker, a11y automatizada, guard do AGENTS.md inócuo e bun `latest`.
-- **Código e UI mortos (12).** 14 componentes ui/* e 4 dependências órfãs, mockData, 7 libs duplicadas e o menu mobile do site sem onClick.
+- **Código e UI mortos (12).** 14 componentes ui/* e 4 dependências órfãs, mockData, 7 libs duplicadas e o menu mobile do site sem onClick. **[medido 2026-12-12]** o menu mobile do site funciona (`MarketingLayout.tsx:27,66,81,89`); 13 dos 56 `ui/*` nao tem import e `src/data/mockData.ts` so e lido pelo teste `mock-data-integrity` — nada disso entra no bundle de producao.
 - **Docs/operação (7).** Contatos de incidente fictícios, regras de negócio manuais não preenchidas e SECURITY.md falso.
 
 ## 6. Fora do 04-PLANO: o que falta (185, todos nomeados)
@@ -180,7 +182,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] Recomendação VoIP 'Aplicar' grava outcome 'applied' sem aplicar nada (R7b-front, 030)
 - [méd] Arquivos >400 linhas (11) não refatorados (A4, 040)
 - [méd] Script de CI audit-edge-functions.ts cobrando validateBody, hmac, rateLimit e corsHeaders (B2)
-- [méd] SLO/error budget: violação só vira log, ninguém é avisado (C1, agentes-slo-02)
+- [méd] ~~SLO/error budget: violação só vira log, ninguém é avisado~~ (C1, agentes-slo-02) — **resolvido 2026-12-12 (#783)**: a violacao agora vira notificacao na caixa de admins/supervisores ativos (`health-check/slo-alerta-entrega.ts`), deduplicada por janela (`source_id` = bucket de 15 min) e respeitando `notification_preferences` (`categories.slo`, horario de silencio com `critical` furando).
 - [méd] Virtual Fax: 'Fax enviado' sem provedor nem upload (D2, paginas-P2-13)
 - [méd] Conector Data Lake BigQuery/Snowflake inexistente (só NDJSON) (D5, F05, I24, 046)
 - [méd] Docs dizem IA via LOVABLE_API_KEY; código usa outro provedor (R7, agentes-lov-08)
@@ -254,15 +256,15 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 **NAO_INICIADO (79)**
 - [alta] Mesmo lint ALTA view_security_definer em 3 outras views (index_usage, migration_status, unused_indexes) (PR-B2b)
 - [alta] Guard contra remoção do último admin (user_roles) (R6)
-- [alta] Trackers de conversa sem detector: nada grava tracker_matches (worker previsto nunca feito) (005)
+- [alta] Trackers de conversa sem detector: nada grava tracker_matches (worker previsto nunca feito) (005) **[repeticao — ver a linha com a nota do A-298]**
 - [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016) - **porta unica de conformidade entregue em A-297** (`src/lib/dialer/dialing-gate.ts`): DNC e horario conferidos antes de discar nos dois canais, emergencia liberada sem consulta.
 - [alta] Trackers de conversa sem detector: nada grava tracker_matches (worker previsto nunca feito) (005) - **detector entregue em A-298** (`_shared/tracker-detection.ts` + gancho em `transcribe-recording`).
-- [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016)
+- [alta] Regras de chamada de emergência 190/192/193 (bypass de geo-block e horário) inexistentes (016) **[repeticao — ver a linha com a nota do A-297]**
 - [alta] AgentGoalsProgress: current_calls sempre 0 (barra 0%) (paginas-C2-05). `[resolvido]` `src/components/gamification/AgentGoalsProgress.tsx:92` calcula `current_calls: own.length` a partir das chamadas do agente.
 - [alta] useTrunkRealtimeMetrics: ocupação de tronco por rateio fictício (H4-02). `[resolvido]` `src/hooks/useTrunkRealtimeMetrics.ts:33` conta linhas abertas de `voip_trunk_usage_metrics` (sem `ended_at`) por tronco e divide por `max_channels` — nada de rateio.
 - [alta] Prioridade de tronco contraditória entre manage (asc) e failover (desc) (E2-23). `[verificado 2026-12-11: nao existe mais]` o unico ponto que ordena `voip_trunks.priority` e `voip-trunks-manage/index.ts:59` (`ascending: true`); nenhuma edge consome a ordem inversa.
 - [méd] Canal SMS bidirecional ausente (I23, 013)
-- [méd] Softphone exibe 'Latência: 45ms' e 'Codec: OPUS' fixos durante a chamada (NOVO-01)
+- [méd] Softphone exibe 'Latência: 45ms' e 'Codec: OPUS' fixos durante a chamada (NOVO-01) — **[resolvido 2026-12-11]** `src/hooks/useCallMediaInfo.ts` le codec (`inbound-rtp` -> `codec.mimeType`) e RTT (`remote-inbound-rtp`/`candidate-pair`) de `pc.getStats()`; `ActiveCallDisplay.tsx:171-172` mostra o valor medido ou `--`, nunca literal
 - [méd] Guard de integridade do AGENTS.md inócuo no push para main (A-044)
 - [méd] Auditoria a11y axe-core automatizada em 30 páginas (ONDA38-1)
 - [méd] Motor de cadências não envia e-mail/WhatsApp (só notificação interna) (agentes-db-07)
@@ -309,9 +311,9 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] Registro pós-incidente em docs/incidents/ nunca criado (agentes-rb-03)
 - [baixa] SearchInput.tsx duplicata morta de ui/search-input (paginas-C1-01)
 - [baixa] /ai abre em simulação roteirizada com CPF/protocolo fictícios (paginas-C1-07, paginas-P1-01)
-- [baixa] 14 componentes ui/* nunca importados + 4 dependências de runtime órfãs (paginas-C3-13 a C3-25, paginas-C4-01)
+- [baixa] 14 componentes ui/* nunca importados + 4 dependências de runtime órfãs (paginas-C3-13 a C3-25, paginas-C4-01) **[medido 2026-12-12: 13 de 56]** sem impacto no bundle; lista no PR #784.
 - [baixa] Exports mortos em ui/empty-state, skeleton-loader, keyboard-navigation, animations (paginas-C4-03 a C4-06)
-- [baixa] src/data/mockData.ts (311 l.) morto (paginas-P1-13, L1-03)
+- [baixa] src/data/mockData.ts (311 l.) morto (paginas-P1-13, L1-03) **[medido 2026-12-12]** somente o teste de integridade importa; nao entra no bundle.
 - [baixa] TollFreeNumbers: só leitura, sem provisionamento (paginas-P2-09)
 - [baixa] useDashboardLayout persiste só em localStorage (H1-21)
 - [baixa] useVoipAutoRemediation não registra trilha das sugestões (H2-12)
