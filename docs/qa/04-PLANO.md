@@ -6114,26 +6114,26 @@ define `FROM_EMAIL` e não deve ser alterado.
 - [x] `deno test` das duas funções: 16/16 verdes (2 casos novos provam que o Resend não é chamado)
 - [x] `deno check` nos dois `index.ts`: rc=0
 - [ ] Deploy da `deploy-edge` e conferência de `FROM_EMAIL` nos secrets do projeto
-## Etapa 301 ? Gravar a sugest?o de reconectar o SIP na trilha de remedia??o
+## Etapa 301 — Gravar a sugestão de reconectar o SIP na trilha de remediação
 
 **Onda / Severidade / Camada:** Onda 3 / Media / Front + Banco
 **Achados resolvidos:** H2-12 (`docs/audits/auditoria-pendencias-2026-12-05.md`)
 
-**Problema hoje:** quando o MOS despenca durante a chamada, `useVoipAutoRemediation` mostra um toast com a a??o "Reconectar SIP" e nada mais. A sugest?o morre junto com a sess?o do navegador: n?o fica registro de quem foi avisado, com qual MOS, nem se o agente aceitou ou encerrou a chamada.
+**Problema hoje:** quando o MOS despenca durante a chamada, `useVoipAutoRemediation` mostra um toast com a ação "Reconectar SIP" e nada mais. A sugestão morre junto com a sessão do navegador: não fica registro de quem foi avisado, com qual MOS, nem se o agente aceitou ou encerrou a chamada.
 
-**Causa raiz:** `src/hooks/useVoipAutoRemediation.ts` s? conhece `toast` e `logger`; nunca escreve em `voip_recommendation_actions`. O hook g?meo `useVoipRecommendationActions.ts` j? grava nessa tabela, mas o `CHECK` de `action_type` n?o tem `reconnect_sip`, ent?o a a??o da tela de chamada n?o caberia nele sem migration.
+**Causa raiz:** `src/hooks/useVoipAutoRemediation.ts` só conhece `toast` e `logger`; nunca escreve em `voip_recommendation_actions`. O hook gêmeo `useVoipRecommendationActions.ts` já grava nessa tabela, mas o `CHECK` de `action_type` não tem `reconnect_sip`, então a ação da tela de chamada não caberia nele sem migration.
 
-**Caminho recomendado:** migration idempotente que recria o `CHECK` de `action_type` com as 11 a??es existentes + `reconnect_sip`; o hook registra `outcome='suggested'` ao exibir o toast, `'applied'` quando o agente clica em reconectar e `'dismissed'` quando encerra, usando `recommendation_id = sip-qualidade-<call_session>`; `useSipCall` passa `callSessionId` para o hook.
+**Caminho recomendado:** migration idempotente que recria o `CHECK` de `action_type` com as 11 ações existentes + `reconnect_sip`; o hook registra `outcome='suggested'` ao exibir o toast, `'applied'` quando o agente clica em reconectar e `'dismissed'` quando encerra, usando `recommendation_id = sip-qualidade-<call_session>`; `useSipCall` passa `callSessionId` para o hook.
 
 **Arquivos e objetos a tocar:** `supabase/migrations/20261213001000_reconnect_sip_na_trilha.sql`, `supabase/tests/voip_remediacao_trilha_rls_test.sql`, `src/hooks/useVoipAutoRemediation.ts`, `src/hooks/useSipCall.ts`, `src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx`, `supabase/migrations/manifest.json`
 
-**Nao tocar / armadilhas:** `voip_recommendation_actions.user_id` tem policy de INSERT restrita a `auth.uid()` ? gravar em nome de outro usu?rio falha por RLS e isso ? o comportamento correto. N?o usar `action_type` fora do dom?nio para "reaproveitar" a trilha. `applied_at` tem default `now()` e marca o momento do registro.
+**Nao tocar / armadilhas:** `voip_recommendation_actions.user_id` tem policy de INSERT restrita a `auth.uid()` — gravar em nome de outro usuário falha por RLS e isso é o comportamento correto. Não usar `action_type` fora do domínio para "reaproveitar" a trilha. `applied_at` tem default `now()` e marca o momento do registro.
 
-**Depende de:** nada ? **Libera:** nada
+**Depende de:** nada — **Libera:** nada
 
-**Risco e como reverter:** DDL de constraint em tabela com 0 linhas; reverter = `DROP CONSTRAINT` + recriar sem `reconnect_sip`. O hook degrada em sil?ncio (log) se a tabela recusar o insert, sem quebrar a chamada.
+**Risco e como reverter:** DDL de constraint em tabela com 0 linhas; reverter = `DROP CONSTRAINT` + recriar sem `reconnect_sip`. O hook degrada em silêncio (log) se a tabela recusar o insert, sem quebrar a chamada.
 
-**Precisa de aprovacao humana antes do merge:** sim (DDL em produ??o)
+**Precisa de aprovacao humana antes do merge:** sim (DDL em produção)
 
 **Como verificar:**
 - [ ] `bunx vitest run src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` verde
