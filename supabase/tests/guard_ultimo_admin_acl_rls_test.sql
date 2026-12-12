@@ -6,21 +6,43 @@
 -- Depois da 20261213150000: so service_role tem EXECUTE, o search_path das funcoes
 -- internas ficou fixo e o guard continua instalado como trigger da tabela.
 --
+-- Este arquivo roda nos dois lugares: no banco descartavel construido do zero (a fila
+-- inteira ja rodou, entao cobra o estado final) e no banco de producao, onde a
+-- migration so entra por `Aplicar migration (manual)`. Para nao ficar vermelho antes
+-- do apply, ele se limita a pular quando o ledger de producao existe, tem historico e
+-- ainda nao registra a 20261213150000.
+--
 -- Transacao revertida no fim: nada fica gravado. Qualquer passo fora do esperado
 -- levanta excecao; com ON_ERROR_STOP o job fica vermelho.
--- Rodar com: psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f <este arquivo>
 
 \set ON_ERROR_STOP on
 begin;
 
--- Passo 1: a funcao existe, e SECURITY DEFINER e tem o search_path fixo.
 do $$
-declare v_prosecdef boolean; v_config text;
+declare
+  v_ledger boolean := false;
+  v_linhas bigint := 0;
+  v_registrada boolean := false;
+  v_assinatura text;
+  v_prosecdef boolean;
+  v_config text;
+  v_recusou boolean := false;
+  v_triggers int;
 begin
+  if to_regclass('supabase_migrations.schema_migrations') is not null then
+    v_ledger := true;
+    execute 'select count(*) from supabase_migrations.schema_migrations' into v_linhas;
+    execute 'select exists (select 1 from supabase_migrations.schema_migrations where version = ''20261213150000'')' into v_registrada;
+  end if;
+  if v_ledger and v_linhas > 0 and not v_registrada then
+    raise notice 'pulado: a 20261213150000 ainda nao foi aplicada neste banco (ledger com % linha(s))', v_linhas;
+    return;
+  end if;
+
+  -- Passo 1: a funcao existe, e SECURITY DEFINER e tem o search_path fixo.
   select p.prosecdef, coalesce(array_to_string(p.proconfig, ','), '')
     into v_prosecdef, v_config
-    from pg_proc p
-    join pg_namespace n on n.oid = p.pronamespace
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and p.proname = 'user_roles_guard_ultimo_admin';
   if v_prosecdef is null then
     raise exception 'FALHA 1: public.user_roles_guard_ultimo_admin() nao existe';
@@ -32,11 +54,8 @@ begin
     raise exception 'FALHA 1: o guard ficou sem search_path fixo (config: %)', v_config;
   end if;
   raise notice 'OK 1: SECURITY DEFINER com search_path fixo (%)', v_config;
-end $$;
 
--- Passo 2: anon e authenticated nao executam; service_role executa.
-do $$
-begin
+  -- Passo 2: anon e authenticated nao executam; service_role executa.
   if has_function_privilege('anon', 'public.user_roles_guard_ultimo_admin()', 'EXECUTE') then
     raise exception 'FALHA 2: anon ainda executa o guard (a funcao volta a aparecer no /rpc publico)';
   end if;
@@ -47,12 +66,8 @@ begin
     raise exception 'FALHA 2: service_role perdeu EXECUTE no guard';
   end if;
   raise notice 'OK 2: EXECUTE restrito a service_role';
-end $$;
 
--- Passo 3 (efeito real): como anon, o banco recusa a chamada.
-do $$
-declare v_recusou boolean := false;
-begin
+  -- Passo 3 (efeito real): como anon, o banco recusa a chamada.
   begin
     set local role anon;
     perform public.user_roles_guard_ultimo_admin();
@@ -68,12 +83,8 @@ begin
     raise exception 'FALHA 3: anon executou o guard -- o banco nao esta protegido';
   end if;
   raise notice 'OK 3: anon recebe permission denied';
-end $$;
 
--- Passo 4: o guard continua instalado como trigger de public.user_roles.
-do $$
-declare v_triggers int;
-begin
+  -- Passo 4: o guard continua instalado como trigger de public.user_roles.
   select count(*) into v_triggers
     from pg_trigger t
     join pg_class c on c.oid = t.tgrelid
@@ -85,14 +96,8 @@ begin
     raise exception 'FALHA 4: o trigger do guard sumiu de public.user_roles -- a regra de ultimo admin deixou de valer';
   end if;
   raise notice 'OK 4: guard ativo como trigger (% ocorrencia(s))', v_triggers;
-end $$;
 
--- Passo 5: as funcoes internas que existirem no banco ficaram com search_path fixo.
-do $$
-declare
-  v_assinatura text;
-  v_config text;
-begin
+  -- Passo 5: as funcoes internas que existirem no banco ficaram com search_path fixo.
   foreach v_assinatura in array array[
     'public.apply_migration(character varying, character varying, character varying)',
     'public.rollback_migration(character varying, text)',
