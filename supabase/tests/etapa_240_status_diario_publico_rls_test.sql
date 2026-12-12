@@ -75,14 +75,15 @@ declare
   v_today date := (now() at time zone 'UTC')::date;
   v_velho date := ((now() at time zone 'UTC') - interval '400 days')::date;
   v_antes record;
-  v_rec record;
+  v_ok integer;
+  v_total integer;
 begin
   select * into v_antes from gate240_antes;
-  select coalesce(ok, 0), coalesce(total, 0) into v_rec
-    from public.status_trunk_daily(90) where dia = v_today;
-  if v_rec.ok <> v_antes.tk_ok + 2 or v_rec.total <> v_antes.tk_total + 3 then
+  select coalesce((select ok from public.status_trunk_daily(90) where dia = v_today), 0) into v_ok;
+  select coalesce((select total from public.status_trunk_daily(90) where dia = v_today), 0) into v_total;
+  if v_ok <> v_antes.tk_ok + 2 or v_total <> v_antes.tk_total + 3 then
     raise exception 'trunk hoje: esperado %/%, veio %/%',
-      v_antes.tk_ok + 2, v_antes.tk_total + 3, v_rec.ok, v_rec.total;
+      v_antes.tk_ok + 2, v_antes.tk_total + 3, v_ok, v_total;
   end if;
   if exists (select 1 from public.status_trunk_daily(90) where dia < v_today - 90) then
     raise exception 'janela de 90 dias devolveu dia mais antigo que o limite';
@@ -92,11 +93,11 @@ begin
   end if;
   raise notice 'ok 2 - trunk agrega por dia UTC e respeita a janela';
 
-  select coalesce(ok, 0), coalesce(total, 0) into v_rec
-    from public.status_webhook_daily(90) where dia = v_today;
-  if v_rec.ok <> v_antes.wh_ok + 10 or v_rec.total <> v_antes.wh_total + 11 then
+  select coalesce((select ok from public.status_webhook_daily(90) where dia = v_today), 0) into v_ok;
+  select coalesce((select total from public.status_webhook_daily(90) where dia = v_today), 0) into v_total;
+  if v_ok <> v_antes.wh_ok + 10 or v_total <> v_antes.wh_total + 11 then
     raise exception 'webhook hoje: esperado %/%, veio %/%',
-      v_antes.wh_ok + 10, v_antes.wh_total + 11, v_rec.ok, v_rec.total;
+      v_antes.wh_ok + 10, v_antes.wh_total + 11, v_ok, v_total;
   end if;
   if exists (select 1 from public.status_webhook_daily(90) where dia < v_today - 90) then
     raise exception 'janela de 90 dias do webhook devolveu dia mais antigo que o limite';
