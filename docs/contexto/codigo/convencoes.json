@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(queues): criar a tabela dos requisitos de habilidade por fila (#830)",
    "fix(inbox): avisar que a resposta nao foi entregue quando nao ha provedor de envio (#841)",
    "docs(auditoria): remove os marcadores de conflito deixados em auditoria-pendencias (#840)",
    "infra: deploy de edge no push da main + fim do logged:true falso nos alertas (#825)",
-   "fix(ci): autentica o push do inventario com o token do job (#829)",
-   "infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)"
+   "fix(ci): autentica o push do inventario com o token do job (#829)"
   ]
  },
  "pr_template": null,

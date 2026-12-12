@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `99319b0446` · branch `main` · 2026-12-12 20:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0bc0e248aa` · branch `main` · 2026-12-12 21:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -132,7 +132,7 @@
 | `queue_audio_prompts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `queue_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `queue_metrics_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `queue_skill_requirements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
+| `queue_skill_requirements` | Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id). | 6 colunas | migration |
 | `rate_limit_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `rate_limit_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -491,7 +491,7 @@
 - `conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 174/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 173/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "99319b0446b5dc6a6c1470983c8a9cbc3d360a40",
+  "commit": "0bc0e248aabef105e6ae5275099d9f7c61fe028b",
   "branch": "main",
-  "data_commit": "2026-12-12T20:01:47Z",
+  "data_commit": "2026-12-12T17:45:53-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0bc0e24",
+    "data": "2026-12-12",
+    "assunto": "feat(queues): criar a tabela dos requisitos de habilidade por fila (#830)"
+   },
    {
     "sha": "99319b0",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "9adf178",
     "data": "2026-12-12",
     "assunto": "fix(colaboradores): sincronizar o espelho do DP dentro do banco (#797)"
-   },
-   {
-    "sha": "d818047",
-    "data": "2026-12-12",
-    "assunto": "feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)"
    }
   ],
-  "arquivos_mudados_7d": 611,
+  "arquivos_mudados_7d": 613,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2169,
+  "arquivos_total": 2171,
   "arquivos_codigo": 1539,
   "linhas_codigo": 207033,
   "rotas": 110,
@@ -325,10 +325,10 @@
   "componentes": 469,
   "hooks": 214,
   "edge_functions": 101,
-  "tabelas": 175,
-  "migrations": 364,
+  "tabelas": 176,
+  "migrations": 365,
   "cron_jobs": 34,
-  "testes": 600,
+  "testes": 601,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140
@@ -633,9 +633,7 @@
    "migration_rollbacks",
    "schema_migrations"
   ],
-  "tabelas_usadas_sem_definicao": [
-   "queue_skill_requirements"
-  ],
+  "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [

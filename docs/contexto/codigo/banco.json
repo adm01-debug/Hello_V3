@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 364,
+ "migrations": 365,
  "seeds": [],
  "avisos": [
   "43 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -15619,6 +15619,88 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "queue_skill_requirements": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "min_proficiency": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "3",
+     "ref": null
+    },
+    "queue_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "skill_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "skills"
+    },
+    "weight": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "1.0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admin/supervisor manage queue requirements",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Authenticated view queue requirements",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_queue_skill_requirements_queue_name",
+     "colunas": "queue_name",
+     "unico": false
+    },
+    {
+     "nome": "idx_queue_skill_requirements_skill_id",
+     "colunas": "skill_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "skill_id->skills"
+   ],
+   "criada_em": "20261213130000_queue_skill_requirements.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "rate_limit_alerts": {
    "colunas": {
     "created_at": {
@@ -22354,9 +22436,7 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [
-  "queue_skill_requirements"
- ],
+ "tabelas_usadas_no_codigo_sem_definicao": [],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "add_to_dnc",

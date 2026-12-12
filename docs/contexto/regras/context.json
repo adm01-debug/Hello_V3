@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "99319b0446b5dc6a6c1470983c8a9cbc3d360a40",
+  "sha": "0bc0e248aabef105e6ae5275099d9f7c61fe028b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 20:34 UTC",
-  "files_total": 2219,
-  "code_files": 1986,
-  "code_lines": 244246
+  "generated_at": "2026-12-12 21:01 UTC",
+  "files_total": 2221,
+  "code_files": 1988,
+  "code_lines": 244433
  },
  "version": "1.3.2",
- "facts_hash": "d74b469abfd73a87",
+ "facts_hash": "084cebd99661e48e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".tsx": 763,
    ".ts": 733,
-   ".sql": 446,
+   ".sql": 448,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -14521,6 +14521,58 @@
     "comment": "Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista.",
     "origin": "migration"
    },
+   "queue_skill_requirements": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+     },
+     {
+      "name": "queue_name",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+     },
+     {
+      "name": "skill_id",
+      "type": "UUID NOT NULL REFERENCES public.skills(id) ON DELETE CASCADE",
+      "fk": "skills.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+     },
+     {
+      "name": "min_proficiency",
+      "type": "INTEGER NOT NULL DEFAULT 3 CHECK (min_proficiency BETWEEN 1 AND 5)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+     },
+     {
+      "name": "weight",
+      "type": "NUMERIC NOT NULL DEFAULT 1.0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (queue_name, skill_id)"
+    ],
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql",
+    "comment": "Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id).",
+    "origin": "migration"
+   },
    "audit_logs": {
     "columns": [
      {
@@ -15091,56 +15143,6 @@
     "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "comment": "",
     "origin": "migration"
-   },
-   "queue_skill_requirements": {
-    "columns": [
-     {
-      "name": "created_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "min_proficiency",
-      "type": "number not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "queue_name",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "skill_id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "weight",
-      "type": "number not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "src/integrations/supabase/types.ts",
-    "comment": "",
-    "origin": "types.ts"
    },
    "financial_impact_daily": {
     "columns": [
@@ -18669,16 +18671,6 @@
     "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
    },
    {
-    "name": "Admin/supervisor manage queue requirements",
-    "table": "queue_skill_requirements",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_admin_or_supervisor()",
-    "check": "is_admin_or_supervisor()",
-    "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
-   },
-   {
     "name": "Agents view own assignments",
     "table": "coaching_assignments",
     "cmd": "SELECT",
@@ -19371,16 +19363,6 @@
    {
     "name": "Authenticated users can read geo restrictions",
     "table": "geo_restrictions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() IS NOT NULL",
-    "check": "",
-    "src": "supabase/migrations/20260417124027_d4a7b08a-d968-4234-b8c2-3f30e9e7bcad.sql"
-   },
-   {
-    "name": "Authenticated view queue requirements",
-    "table": "queue_skill_requirements",
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
@@ -20887,6 +20869,26 @@
     "using": "created_by = auth.uid()",
     "check": "created_by = auth.uid()",
     "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "name": "Authenticated view queue requirements",
+    "table": "queue_skill_requirements",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "name": "Admin/supervisor manage queue requirements",
+    "table": "queue_skill_requirements",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor()",
+    "check": "public.is_admin_or_supervisor()",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
    }
   ],
   "triggers": [
@@ -27517,6 +27519,22 @@
     "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
    },
    {
+    "name": "idx_queue_skill_requirements_skill_id",
+    "table": "queue_skill_requirements",
+    "columns": "skill_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "name": "idx_queue_skill_requirements_queue_name",
+    "table": "queue_skill_requirements",
+    "columns": "queue_name",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
     "name": "idx_cqm_created",
     "table": "call_quality_metrics",
     "columns": "created_at desc",
@@ -28099,6 +28117,7 @@
    "supabase/migrations/20261212233000_semear_matriz_permissoes.sql",
    "supabase/migrations/20261213001000_reconnect_sip_na_trilha.sql",
    "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
+   "supabase/migrations/20261213130000_queue_skill_requirements.sql",
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
@@ -28165,6 +28184,7 @@
    "supabase/tests/probe_129_polymorphic_rls_test.sql",
    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
    "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql",
+   "supabase/tests/queue_skill_requirements_rls_test.sql",
    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
    "supabase/tests/recurring_holidays_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
@@ -30694,6 +30714,30 @@
     "objkind": "function",
     "roles": "postgres, service_role",
     "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "queue_skill_requirements",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "queue_skill_requirements",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "queue_skill_requirements",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
    }
   ],
   "raises": [
@@ -31131,7 +31175,8 @@
    "table:ai_call_triage": "Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista.",
    "column:ai_call_triage.transcript_hash": "SHA-256 (hex) da transcricao analisada. Ancora da triagem: AICallAnalysis nao tem call_session_id.",
    "column:ai_call_triage.follow_up_callback_id": "Retorno criado em scheduled_callbacks quando a triagem foi follow_up.",
-   "column:user_preferences.dashboard_layout": "Layout de widgets do dashboard (array de {id, visible}); null = usa o padrao do cliente"
+   "column:user_preferences.dashboard_layout": "Layout de widgets do dashboard (array de {id, visible}); null = usa o padrao do cliente",
+   "table:queue_skill_requirements": "Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -38145,8 +38190,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 364,
-   "lines": 26743,
+   "files": 365,
+   "lines": 26802,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38237,8 +38282,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 80,
-   "lines": 10254,
+   "files": 81,
+   "lines": 10382,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38310,6 +38355,7 @@
     "supabase/tests/probe_129_polymorphic_rls_test.sql",
     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql",
+    "supabase/tests/queue_skill_requirements_rls_test.sql",
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     "supabase/tests/recurring_holidays_rls_test.sql",
     "supabase/tests/redaction_log_rls_test.sql",
@@ -38323,8 +38369,7 @@
     "supabase/tests/user_preferences_rls_test.sql",
     "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
     "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
-    "supabase/tests/voip_remediacao_trilha_rls_test.sql",
-    "supabase/tests/webhook_secrets_rls_test.sql"
+    "supabase/tests/voip_remediacao_trilha_rls_test.sql"
    ]
   },
   {
@@ -42800,7 +42845,8 @@
     "success_plan_milestones"
    ],
    "skills": [
-    "agent_skills"
+    "agent_skills",
+    "queue_skill_requirements"
    ],
    "learning_modules": [
     "learning_completions"
@@ -55108,6 +55154,41 @@
     "rule": "CONSTRAINT ai_call_triage_transcript_hash_check CHECK (transcript_hash ~ '^[0-9a-f]{64}$')"
    },
    {
+    "table": "queue_skill_requirements",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "queue_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "skill_id",
+    "rule": "obrigatório; FK → skills.id ON DELETE CASCADE"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "min_proficiency",
+    "rule": "default 3; CHECK min_proficiency BETWEEN 1 AND 5"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "weight",
+    "rule": "default 1.0"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "queue_skill_requirements",
+    "column": "(tabela)",
+    "rule": "UNIQUE (queue_name, skill_id)"
+   },
+   {
     "table": "audit_logs",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -55195,36 +55276,6 @@
    {
     "table": "supabase_migrations.schema_migrations",
     "column": "version",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "created_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "min_proficiency",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "queue_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "skill_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "queue_skill_requirements",
-    "column": "weight",
     "rule": "obrigatório"
    },
    {
@@ -83882,16 +83933,6 @@
     "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
    },
    {
-    "name": "Admin/supervisor manage queue requirements",
-    "table": "queue_skill_requirements",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_admin_or_supervisor()",
-    "check": "is_admin_or_supervisor()",
-    "src": "supabase/migrations/20260417000338_f03874c1-f8d9-4f2d-bf5c-20ad794cce6f.sql"
-   },
-   {
     "name": "Agents view own assignments",
     "table": "coaching_assignments",
     "cmd": "SELECT",
@@ -84584,16 +84625,6 @@
    {
     "name": "Authenticated users can read geo restrictions",
     "table": "geo_restrictions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() IS NOT NULL",
-    "check": "",
-    "src": "supabase/migrations/20260417124027_d4a7b08a-d968-4234-b8c2-3f30e9e7bcad.sql"
-   },
-   {
-    "name": "Authenticated view queue requirements",
-    "table": "queue_skill_requirements",
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
@@ -86100,6 +86131,26 @@
     "using": "created_by = auth.uid()",
     "check": "created_by = auth.uid()",
     "src": "supabase/migrations/20261208080000_ai_call_triage.sql"
+   },
+   {
+    "name": "Authenticated view queue requirements",
+    "table": "queue_skill_requirements",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "name": "Admin/supervisor manage queue requirements",
+    "table": "queue_skill_requirements",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor()",
+    "check": "public.is_admin_or_supervisor()",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
    }
   ],
   "db_triggers": [
@@ -93770,17 +93821,17 @@
    "queue_skill_requirements": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: is_admin_or_supervisor()",
-     "authenticated: auth.uid() IS NOT NULL"
+     "authenticated: auth.uid() IS NOT NULL",
+     "authenticated: public.is_admin_or_supervisor()"
     ],
     "INSERT": [
-     "authenticated: is_admin_or_supervisor()"
+     "authenticated: public.is_admin_or_supervisor()"
     ],
     "UPDATE": [
-     "authenticated: is_admin_or_supervisor()"
+     "authenticated: public.is_admin_or_supervisor()"
     ],
     "DELETE": [
-     "authenticated: is_admin_or_supervisor()"
+     "authenticated: public.is_admin_or_supervisor()"
     ]
    },
    "rate_limit_alerts": {
@@ -94936,6 +94987,7 @@
    "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
    "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
    "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
+   "supabase/migrations/20261213130000_queue_skill_requirements.sql",
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
@@ -97445,6 +97497,30 @@
     "objkind": "function",
     "roles": "postgres, service_role",
     "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "queue_skill_requirements",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "queue_skill_requirements",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "queue_skill_requirements",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
    }
   ],
   "guards": [
@@ -98242,6 +98318,9 @@
     "created_by",
     "updated_at"
    ],
+   "queue_skill_requirements": [
+    "created_at"
+   ],
    "audit_logs": [
     "created_at"
    ],
@@ -98258,9 +98337,6 @@
    "esperado_pol": [],
    "gate_ctx": [],
    "supabase_migrations.schema_migrations": [],
-   "queue_skill_requirements": [
-    "created_at"
-   ],
    "financial_impact_daily": [],
    "index_usage": [],
    "migration_status": [],
@@ -99303,7 +99379,7 @@
    "`conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "174/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "173/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -138481,6 +138557,11 @@
    "lines": 77,
    "uses_service_role": true
   },
+  "supabase/migrations/20261213130000_queue_skill_requirements.sql": {
+   "path": "supabase/migrations/20261213130000_queue_skill_requirements.sql",
+   "lines": 59,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql": {
    "path": "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "lines": 83,
@@ -138916,6 +138997,11 @@
     "1"
    ]
   },
+  "supabase/tests/queue_skill_requirements_rls_test.sql": {
+   "path": "supabase/tests/queue_skill_requirements_rls_test.sql",
+   "lines": 128,
+   "is_test": true
+  },
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql": {
    "path": "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
    "lines": 133,
@@ -139266,10 +139352,22 @@
   }
  },
  "git": {
-  "sha": "99319b0446b5dc6a6c1470983c8a9cbc3d360a40",
+  "sha": "0bc0e248aabef105e6ae5275099d9f7c61fe028b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0bc0e24",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(queues): criar a tabela dos requisitos de habilidade por fila (#830)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261213130000_queue_skill_requirements.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/queue_skill_requirements_rls_test.sql"
+    ]
+   },
    {
     "sha": "99319b0",
     "date": "2026-12-12",
@@ -139588,28 +139686,19 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "61fbc64",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): onda 7 fecha A-139 a A-144 com evidencia no codigo (#811)",
-    "files": [
-     "docs/qa/03-ACHADOS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    16
-   ],
-   [
-    "docs/qa/04-PLANO.md",
-    6
+    17
    ],
    [
     "supabase/migrations/manifest.json",
+    7
+   ],
+   [
+    "docs/qa/04-PLANO.md",
     6
    ],
    [
@@ -139635,6 +139724,14 @@
    [
     "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
     2
+   ],
+   [
+    "supabase/migrations/20261213130000_queue_skill_requirements.sql",
+    1
+   ],
+   [
+    "supabase/tests/queue_skill_requirements_rls_test.sql",
+    1
    ],
    [
     "src/hooks/__tests__/useConversations.coverage.test.tsx",
@@ -139670,14 +139767,6 @@
    ],
    [
     ".github/workflows/inventario-estado-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/cancel-runs-obsoletos.yml",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
     1
    ]
   ]
