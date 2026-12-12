@@ -80,8 +80,13 @@ SELECT jsonb_build_object(
     'triggers_public', (SELECT coalesce(sum(g.n), 0) FROM gatilhos g JOIN tabelas t ON t.oid = g.oid),
     'cron_jobs', (SELECT count(*) FROM cron.job),
     'cron_ativos', (SELECT count(*) FROM cron.job WHERE active),
-    'ledger_registros', (SELECT count(*) FROM auth.schema_migrations),
-    'ledger_versao_max', (SELECT max(version) FROM auth.schema_migrations),
+    -- O ledger certo deste projeto e o publico, escrito por public.apply_migration() (o que
+    -- migrations.yml usa em todo 'aplicar'): ele registra toda DDL, inclusive a aplicada pelo
+    -- painel/Management API. auth.schema_migrations so registra o que passou pelo CLI do
+    -- Supabase e parou em 20261116120000 em 2026-11-16 — ler dali fazia conferirOrigem()
+    -- reprovar o banco oficial e o inventario semanal nunca abria o PR (run 48801750587).
+    'ledger_registros', (SELECT count(*) FROM public.schema_migrations WHERE success IS NOT FALSE),
+    'ledger_versao_max', (SELECT max(version) FROM public.schema_migrations WHERE success IS NOT FALSE),
     'max_connections', current_setting('max_connections')::int,
     'tamanho_bytes', pg_database_size(current_database())
   ),
