@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `91b2d334fa` · branch `main` · 2026-12-12 04:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94dfcbdb46` · branch `main` · 2026-12-12 05:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -894,6 +894,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `afastado` | compara | `src/pages/Colaboradores.tsx` |
 | `status` | `agent_high` | compara | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `status` | `agent_low` | escreve | `src/hooks/useTalkRatio.ts`<br>`src/lib/talkRatio.ts` |
+| `status` | `all` | compara | `src/hooks/useKnowledgeBase.ts` |
 | `status` | `approved` | compara, escreve | `src/hooks/useScorecards.ts`<br>`src/hooks/useShiftSwapSuggestions.ts`<br>`src/hooks/useTimeOff.ts`<br>`src/pages/PasswordResetApproval.tsx`<br>`src/pages/Scheduling.tsx`<br>… +2 |
 | `status` | `ativo` | compara, escreve | `src/hooks/useColaboradores.ts`<br>`src/pages/Colaboradores.tsx` |
 | `status` | `available` | compara, escreve, filtra | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +4 |
@@ -2012,6 +2013,8 @@ _nenhum item encontrado_
 | `CONTACTS_PAGE_SIZE` | `50` | `src/hooks/useContacts.ts` |
 | `CONTACTS_MAX_AUTO` | `2000` | `src/hooks/useContacts.ts` |
 | `DEALS_PAGE_SIZE` | `50` | `src/hooks/useDeals.ts` |
+| `NOME_MAX` | `120` | `src/hooks/useDeepLinkTelefone.ts` |
+| `REF_MAX` | `120` | `src/hooks/useDeepLinkTelefone.ts` |
 | `MAX_FAVORITES` | `12` | `src/hooks/useDialerFavorites.ts` |
 | `KB_ARTICLE_HISTORY_LIMIT` | `20` | `src/hooks/useKbArticleHistory.ts` |
 | `ANALYSIS_THROTTLE_MS` | `5000` | `src/hooks/useLiveAssist.ts` |
@@ -2366,6 +2369,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useDNCCompliance.ts` |
 | 10 | `src/hooks/useDashboardData.ts` |
 | 30 | `src/hooks/useDataLakeExports.ts` |
+| 1 | `src/hooks/useDeepLinkTelefone.ts` |
 | 20 | `src/hooks/useExtensionAuditHistory.ts` |
 | 1 | `src/hooks/useGeoBlocking.ts` |
 | 50 | `src/hooks/useGeoBlocking.ts` |
@@ -2721,6 +2725,8 @@ _nenhum item encontrado_
 | Erro ao carregar oportunidades | `src/hooks/useDeals.ts` |
 | Erro ao criar oportunidade | `src/hooks/useDeals.ts` |
 | Esta oportunidade foi alterada por outro usuário. Recarregando... | `src/hooks/useDeals.ts` |
+| Numero pronto para discar, mas o contato nao foi registrado. | `src/hooks/useDeepLinkTelefone.ts` |
+| Telefone invalido no link | `src/hooks/useDeepLinkTelefone.ts` |
 | Limite de ${MAX_FAVORITES} favoritos atingido | `src/hooks/useDialerFavorites.ts` |
 | Não foi possível remover o favorito | `src/hooks/useDialerFavorites.ts` |
 | Não foi possível salvar a etiqueta | `src/hooks/useDialerFavorites.ts` |
@@ -2769,9 +2775,7 @@ _nenhum item encontrado_
 | Contato ${queueItem.name \|\| queueItem.phone} pulado | `src/hooks/usePredictiveDialer.ts` |
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +284 linhas — lista completa em `context.json` | |
+| … +286 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2825,7 +2829,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4134 testes em 507 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4161 testes em 508 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2841,12 +2845,13 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useWebAuthn.coverage.test.tsx` | 26 | useWebAuthn · loads passkeys and reports support on mount · handles loadPasskeys error path · does not load when no user … |
 | `src/lib/__tests__/agent-assist-utils.test.ts` | 26 | agent-assist-utils · rankSignals · ordena por prioridade × confiança · lida com array vazio … |
 | `src/lib/__tests__/webhook-health-and-export.simulation.test.ts` | 26 | webhook-health-utils · simulação massiva · ratioColor sempre retorna classe válida para qualquer entrada · aggregateEndpoints preserva invariante attempts = sent+failed acumulados · aggregateEndpoints: sortMode  … |
+| `src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx` | 25 | useKbCategories · returns published categories · surfaces a query error · useKbArticles … |
 | `src/lib/__tests__/call-park.test.ts` | 25 | call-park :: clampInt · nunca lança e respeita a faixa · tolera símbolos, objetos sem primitivo e NaN · call-park :: normalizeOrbitDraft … |
 | `src/lib/__tests__/logger.test.ts` | 25 | Logger Module · Basic logging methods · logger.debug calls console.debug · logger.info calls console.info … |
+| `src/hooks/__tests__/useDeepLinkTelefone.test.tsx` | 24 | normalizarTelefoneDeepLink · mantem E.164 que já chega pronto · normaliza celular com máscara · normaliza fixo de 10 dígitos … |
 | `src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx` | 24 | usePredictiveDialer · fetches campaigns on mount and exposes API · handles fetchCampaigns error branch · fetchQueue success and error branches … |
 | `src/lib/__tests__/dialer-tags-and-ringtone.test.ts` | 23 | normalizeTag · sempre devolve null ou string válida para o CHECK do banco · é idempotente · rejeita entradas não textuais e vazias … |
 | `src/lib/__tests__/queue-audio.test.ts` | 23 | queue-audio :: clampNumber · nunca lança e respeita a faixa para qualquer entrada · tolera símbolos e objetos sem conversão primitiva · queue-audio :: sanitizeFileName … |
-| `src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx` | 22 | useKbCategories · returns published categories · surfaces a query error · useKbArticles … |
 | `src/hooks/__tests__/useRingtoneSettings.test.tsx` | 22 | useRingtoneSettings · aplica o valor local na montagem · perfil remoto vence o local e devolve ao storage · volume acima da faixa vindo do banco e limitado a 1 … |
 | `src/lib/__tests__/performance-optimizations.test.ts` | 22 | Performance: React.memo wrapping · ${name} is wrapped with React.memo · ${name} imports memo from react · ${name} exports as named export with memo … |
 | `src/lib/__tests__/queue-metrics.test.ts` | 22 | serviceLevel · devolve null para lista vazia · conta atendida dentro do limiar como 100% · limiar e inclusivo … |
@@ -3128,8 +3133,7 @@ _nenhum item encontrado_
 | `tests/e2e/legado/login.spec.ts` | 6 | Login — estrutura da tela · exibe o formulario de login · nao envia com campos vazios (email required) · credencial invalida nao entra … |
 | `src/components/calls/__tests__/AudioOutputSelector.test.tsx` | 5 | AudioOutputSelector · mostra mensagem quando não suportado · renderiza o combobox quando suportado · desabilita quando não há dispositivos disponíveis (usa fallback padrão) … |
 | `src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx` | 5 | MeetingSummaryCard — tradução do resumo (etapa 161) · oferece o seletor de tradução quando há resumo · chama a edge translate-summary e exibe a tradução · mostra erro sem quebrar a tela quando a edge falha … |
-| `src/components/calls/__tests__/NextBestActionPanel.test.tsx` | 5 | NextBestActionPanel · mostra o erro da consulta em vez de um painel vazio · distingue carregando de sem sugestao · lista o sinal e marca como usado … |
-| … +207 linhas — lista completa em `context.json` | | |
+| … +208 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3342,12 +3346,14 @@ _nenhum item encontrado_
 | discagem quando o RPC estava fora do ar ou sem permissao. | `src/hooks/useDNCCompliance.ts` |
 | Paginas de 50 + desempate por id: o kanban nao pode receber o corte de 1000 | `src/hooks/useDeals.ts` |
 | * - Digitar rapidamente atualiza `inputValue` imediatamente e enfileira apenas | `src/hooks/useDebouncedSearchParam.ts` |
+| * Aceita apenas os sistemas conhecidos; qualquer outro valor vira null. */ | `src/hooks/useDeepLinkTelefone.ts` |
 | salva, ele não pode afirmar que foi (etapa 207). | `src/hooks/useDialerFavorites.ts` |
 | ').limit(1).maybeSingle(); | `src/hooks/useGeoBlocking.ts` |
 | ').order('created_at', { ascending: false }).limit(50); | `src/hooks/useGeoBlocking.ts` |
 | de existir: nao se liga sem lista. A constraint do banco repete a regra. | `src/hooks/useGeoBlocking.ts` |
 | mesmo país não pode estar nas duas listas ao mesmo tempo. | `src/hooks/useGeoBlocking.ts` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/hooks/useIPWhitelist.ts` |
+| o comportamento historico (somente publicados). | `src/hooks/useKnowledgeBase.ts` |
 | * mínimo de palavras para disparar tradução */ | `src/hooks/useLiveTranslation.ts` |
 | * A RPC falhou: não sabemos se a conta está bloqueada. Quem consome deve recusar a tentativa. */ | `src/hooks/useLoginLockout.ts` |
 | rate limit por IP (lido do request, não do corpo) e chama as RPCs com | `src/hooks/useLoginLockout.ts` |

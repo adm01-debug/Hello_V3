@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "91b2d334fa995959ce0888f81cf05abb44fe910e",
+  "commit": "94dfcbdb463dff5ae9ce496dc0ab950f10d20f7d",
   "branch": "main",
-  "data_commit": "2026-12-12T01:05:18-03:00",
+  "data_commit": "2026-12-12T01:59:44-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "94dfcbd",
+    "data": "2026-12-12",
+    "assunto": "feat(chamadas): abrir a central de chamadas com o telefone que veio de outro sistema (#804)"
+   },
+   {
+    "sha": "990c84f",
+    "data": "2026-12-12",
+    "assunto": "fix(conhecimento): editor volta a achar o proprio rascunho na busca (#802)"
+   },
+   {
+    "sha": "8315c0d",
+    "data": "2026-12-12",
+    "assunto": "chore(docs): marcar no ledger o que foi provado contra producao (#803)"
+   },
    {
     "sha": "91b2d33",
     "data": "2026-12-12",
@@ -116,32 +131,17 @@
     "sha": "e488631",
     "data": "2026-12-11",
     "assunto": "docs(progresso): corrigir notas desatualizadas de PR/migration pendente (etapas 082, 117, 130, 131, 207) (#770)"
-   },
-   {
-    "sha": "943449b",
-    "data": "2026-12-11",
-    "assunto": "chore(banco): remover tabelas órfãs etapa 149 (password_reset_tokens, email_verification_tokens, queue_skill_requirement"
-   },
-   {
-    "sha": "c84bdae",
-    "data": "2026-12-11",
-    "assunto": "fix(voip-failover-notifier): comparacao do fallback service_role vira constant-time (etapa 023) (#768)"
-   },
-   {
-    "sha": "dbb12fe",
-    "data": "2026-12-11",
-    "assunto": "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)"
    }
   ],
-  "arquivos_mudados_7d": 550,
+  "arquivos_mudados_7d": 554,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 256
+    "mudancas": 257
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 165
+    "mudancas": 163
    },
    {
     "pasta": "src/lib/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "src/lib/security",
@@ -176,12 +176,12 @@
     "mudancas": 35
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
     "mudancas": 33
    },
    {
-    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 32
+    "pasta": "src/pages/admin",
+    "mudancas": 33
    },
    {
     "pasta": "src/components/compliance",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 165
+    "mudancas": 163
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -227,7 +227,11 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 11
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 8
    },
    {
@@ -254,15 +254,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 7
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2145,
-  "arquivos_codigo": 1533,
-  "linhas_codigo": 205714,
+  "arquivos_total": 2147,
+  "arquivos_codigo": 1535,
+  "linhas_codigo": 206197,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 88,
   "componentes": 469,
-  "hooks": 213,
+  "hooks": 214,
   "edge_functions": 101,
   "tabelas": 175,
   "migrations": 354,
   "cron_jobs": 23,
-  "testes": 590,
+  "testes": 591,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 139
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 416,
-   "linhas": 49791
+   "linhas": 49813
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 405,
-   "linhas": 53664
+   "arquivos": 407,
+   "linhas": 54118
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 27073
+   "linhas": 27080
   },
   "src/routes": {
    "arquivos": 5,
@@ -517,16 +517,16 @@
    "linhas": 441
   },
   {
+   "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+   "linhas": 427
+  },
+  {
    "arquivo": "src/pages/Inbox.tsx",
    "linhas": 419
   },
   {
    "arquivo": "src/pages/Contacts.tsx",
    "linhas": 406
-  },
-  {
-   "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-   "linhas": 405
   },
   {
    "arquivo": "src/pages/PhoneDialer.tsx",

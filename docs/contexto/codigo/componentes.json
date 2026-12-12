@@ -1185,7 +1185,7 @@
     "UnifiedSoftphone"
    ],
    "export_default": null,
-   "linhas": 405,
+   "linhas": 427,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAgentStatus",
@@ -6109,9 +6109,10 @@
     "Calls"
    ],
    "export_default": "Calls",
-   "linhas": 227,
+   "linhas": 232,
    "dominio": "pages",
    "hooks_locais": [
+    "useDeepLinkTelefone",
     "usePageTitle",
     "useSipContext",
     "useTodayCallStats"
@@ -6512,7 +6513,7 @@
     "Knowledge"
    ],
    "export_default": "Knowledge",
-   "linhas": 356,
+   "linhas": 358,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",

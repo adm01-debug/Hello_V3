@@ -8792,7 +8792,7 @@
     "account_id->accounts"
    ],
    "criada_em": "20250102000000_hello_production.sql",
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "analyze-contact-profile",
     "check-contact-alerts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 213,
+ "total": 214,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2371,6 +2371,31 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useDeepLinkTelefone.ts",
+   "hooks_exportados": [
+    "useDeepLinkTelefone"
+   ],
+   "linhas": 177,
+   "dominio": "hooks",
+   "tabelas": [
+    "contacts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useNavigate",
+    "useRef",
+    "useSearchParams"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Calls.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useDeviceDetection.ts",
    "hooks_exportados": [
     "useDeviceDetection"
@@ -2966,7 +2991,7 @@
     "useRecordKbView",
     "useUpsertArticle"
    ],
-   "linhas": 194,
+   "linhas": 221,
    "dominio": "hooks",
    "tabelas": [
     "kb_article_views",

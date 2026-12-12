@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "91b2d334fa995959ce0888f81cf05abb44fe910e",
+  "sha": "94dfcbdb463dff5ae9ce496dc0ab950f10d20f7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 04:46 UTC",
-  "files_total": 2195,
-  "code_files": 1964,
-  "code_lines": 241521
+  "generated_at": "2026-12-12 05:19 UTC",
+  "files_total": 2197,
+  "code_files": 1966,
+  "code_lines": 242004
  },
  "version": "1.3.2",
- "facts_hash": "b1e5c9e6a92cc781",
+ "facts_hash": "bc44bca0d7128023",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,8 +184,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 762,
-   ".ts": 728,
+   ".tsx": 763,
+   ".ts": 729,
    ".sql": 430,
    ".mjs": 37,
    ".py": 5,
@@ -31400,6 +31400,7 @@
      "calling_hours_config",
      "compliance_settings",
      "consent_history",
+     "contacts",
      "crm_sync_queue",
      "dnc_list",
      "hold_events",
@@ -31427,7 +31428,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 84
+    "deps_count": 86
    },
    {
     "path": "",
@@ -35972,6 +35973,10 @@
     "file": "src/hooks/useDebouncedSearchParam.ts"
    },
    {
+    "name": "useDeepLinkTelefone",
+    "file": "src/hooks/useDeepLinkTelefone.ts"
+   },
+   {
     "name": "useDeviceDetection",
     "file": "src/hooks/useDeviceDetection.ts"
    },
@@ -36797,7 +36802,7 @@
   {
    "module": "src/components",
    "files": 416,
-   "lines": 49791,
+   "lines": 49813,
    "tables": [
     "accounts",
     "agent_goals",
@@ -37065,8 +37070,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 405,
-   "lines": 53664,
+   "files": 407,
+   "lines": 54118,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37351,6 +37356,7 @@
     "src/hooks/useDealPipelineTrend.ts",
     "src/hooks/useDeals.ts",
     "src/hooks/useDebouncedSearchParam.ts",
+    "src/hooks/useDeepLinkTelefone.ts",
     "src/hooks/useDeviceDetection.ts",
     "src/hooks/useDeviceLabel.ts",
     "src/hooks/useDialerFavorites.ts",
@@ -37361,8 +37367,7 @@
     "src/hooks/useExtensionsOverview.ts",
     "src/hooks/useFinancialImpact.ts",
     "src/hooks/useForecastVolume.ts",
-    "src/hooks/useGamification.ts",
-    "src/hooks/useGeoBlocking.ts"
+    "src/hooks/useGamification.ts"
    ]
   },
   {
@@ -37568,7 +37573,7 @@
   {
    "module": "src/pages",
    "files": 174,
-   "lines": 27073,
+   "lines": 27080,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -39039,6 +39044,7 @@
     "select": [
      "scripts/ai-context/gerar.unit.mjs",
      "src/hooks/useContacts.ts",
+     "src/hooks/useDeepLinkTelefone.ts",
      "supabase/functions/analyze-contact-profile/index.ts",
      "supabase/functions/check-contact-alerts/index.ts",
      "supabase/functions/compute-best-time/index.ts",
@@ -39049,6 +39055,7 @@
     ],
     "insert": [
      "src/hooks/useContacts.ts",
+     "src/hooks/useDeepLinkTelefone.ts",
      "supabase/functions/ldap-sync/index.ts"
     ],
     "update": [
@@ -45380,6 +45387,14 @@
     "msg": "Esta oportunidade foi alterada por outro usuário. Recarregando..."
    },
    {
+    "file": "src/hooks/useDeepLinkTelefone.ts",
+    "msg": "Numero pronto para discar, mas o contato nao foi registrado."
+   },
+   {
+    "file": "src/hooks/useDeepLinkTelefone.ts",
+    "msg": "Telefone invalido no link"
+   },
+   {
     "file": "src/hooks/useDialerFavorites.ts",
     "msg": "Limite de ${MAX_FAVORITES} favoritos atingido"
    },
@@ -47040,6 +47055,10 @@
     "text": "* - Digitar rapidamente atualiza `inputValue` imediatamente e enfileira apenas"
    },
    {
+    "file": "src/hooks/useDeepLinkTelefone.ts",
+    "text": "* Aceita apenas os sistemas conhecidos; qualquer outro valor vira null. */"
+   },
+   {
     "file": "src/hooks/useDialerFavorites.ts",
     "text": "salva, ele não pode afirmar que foi (etapa 207)."
    },
@@ -47062,6 +47081,10 @@
    {
     "file": "src/hooks/useIPWhitelist.ts",
     "text": "').order('created_at', { ascending: false }).limit(100);"
+   },
+   {
+    "file": "src/hooks/useKnowledgeBase.ts",
+    "text": "o comportamento historico (somente publicados)."
    },
    {
     "file": "src/hooks/useLiveTranslation.ts",
@@ -55356,6 +55379,16 @@
     "value": "50"
    },
    {
+    "file": "src/hooks/useDeepLinkTelefone.ts",
+    "name": "NOME_MAX",
+    "value": "120"
+   },
+   {
+    "file": "src/hooks/useDeepLinkTelefone.ts",
+    "name": "REF_MAX",
+    "value": "120"
+   },
+   {
     "file": "src/hooks/useDialerFavorites.ts",
     "name": "MAX_FAVORITES",
     "value": "12"
@@ -58087,6 +58120,24 @@
     "field": "type",
     "value": "websearch",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useKnowledgeBase.ts",
+    "field": "type",
+    "value": "websearch",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useKnowledgeBase.ts",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useKnowledgeBase.ts",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/useKnowledgeBase.ts",
@@ -66917,6 +66968,102 @@
     "name": "PBT: sequência aleatória converge para o último valor"
    },
    {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "normalizarTelefoneDeepLink"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "mantem E.164 que já chega pronto"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "normaliza celular com máscara"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "normaliza fixo de 10 dígitos"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "aceita 13 dígitos com 55 na frente"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "recusa número curto, vazio e nulo"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "origemDeepLink"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "aceita sistema conhecido, em qualquer caixa"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "recusa sistema desconhecido e vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "resolverContatoDoDeepLink"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "devolve o contato existente sem inserir"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "busca pelo E.164 e pelos dígitos puros"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "cria com origem em source e ref em external_id"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "usa o telefone como nome quando nenhum nome veio"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "corta nome acima de 120 caracteres"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "devolve erro quando a busca falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "devolve erro quando o insert falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "useDeepLinkTelefone"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "sem ?tel= não faz nada"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "entrega o telefone normalizado e limpa a query"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "avisa e não devolve chamada quando o número é inválido"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "avisa quando cria o contato"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "usa o nome do contato achado no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "name": "mantém o número discável quando o registro do contato falha"
+   },
+   {
     "file": "src/hooks/__tests__/useDeviceDetection.coverage.test.tsx",
     "name": "useDeviceDetection"
    },
@@ -67603,6 +67750,18 @@
    {
     "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
     "name": "surfaces a keyword query error"
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "status "
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "sem status mantem o filtro historico de publicados"
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "status "
    },
    {
     "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
@@ -89434,6 +89593,10 @@
     "limit": "30"
    },
    {
+    "file": "src/hooks/useDeepLinkTelefone.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useExtensionAuditHistory.ts",
     "limit": "20"
    },
@@ -90811,6 +90974,9 @@
       "escreve:src/pages/Knowledge.tsx",
       "escreve:supabase/functions/auto-scorecard/index.ts",
       "escreve:supabase/functions/score-call/index.ts"
+     ],
+     "all": [
+      "compara:src/hooks/useKnowledgeBase.ts"
      ],
      "published": [
       "compara:src/hooks/useKnowledgeBase.ts",
@@ -101736,7 +101902,7 @@
   },
   "src/components/calls/UnifiedSoftphone.tsx": {
    "path": "src/components/calls/UnifiedSoftphone.tsx",
-   "lines": 405,
+   "lines": 427,
    "exports": [
     "function UnifiedSoftphone"
    ],
@@ -109828,6 +109994,60 @@
     "useDebouncedSearchParam"
    ]
   },
+  "src/hooks/useDeepLinkTelefone.ts": {
+   "path": "src/hooks/useDeepLinkTelefone.ts",
+   "lines": 177,
+   "exports": [
+    "type OrigemExterna",
+    "interface ChamadaExterna",
+    "function normalizarTelefoneDeepLink",
+    "function origemDeepLink",
+    "function resolverContatoDoDeepLink",
+    "function useDeepLinkTelefone"
+   ],
+   "tables": [
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "insert,select"
+    }
+   ],
+   "table_cols": {
+    "contacts": [
+     "id",
+     "name"
+    ]
+   },
+   "navigates": [
+    "/calls"
+   ],
+   "errors": [
+    "Numero pronto para discar, mas o contato nao foi registrado.",
+    "Telefone invalido no link"
+   ],
+   "params": [
+    {
+     "name": "NOME_MAX",
+     "value": "120"
+    },
+    {
+     "name": "REF_MAX",
+     "value": "120"
+    }
+   ],
+   "rule_comments": [
+    "* Aceita apenas os sistemas conhecidos; qualquer outro valor vira null. */"
+   ],
+   "hooks": [
+    "useDeepLinkTelefone"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/hooks/useDeviceDetection.ts": {
    "path": "src/hooks/useDeviceDetection.ts",
    "lines": 149,
@@ -110862,7 +111082,7 @@
   },
   "src/hooks/useKnowledgeBase.ts": {
    "path": "src/hooks/useKnowledgeBase.ts",
-   "lines": 194,
+   "lines": 221,
    "exports": [
     "interface KbCategory",
     "interface KbArticle",
@@ -110874,6 +111094,10 @@
    "tables": [
     {
      "table": "kb_categories",
+     "op": "select"
+    },
+    {
+     "table": "kb_articles",
      "op": "select"
     },
     {
@@ -110922,6 +111146,21 @@
      "kind": "escreve"
     },
     {
+     "field": "type",
+     "value": "websearch",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    },
+    {
      "field": "status",
      "value": "published",
      "kind": "compara"
@@ -110931,6 +111170,9 @@
      "value": "published",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "o comportamento historico (somente publicados)."
    ],
    "hooks": [
     "useKbCategories",
@@ -116572,6 +116814,37 @@
     "PBT: sequência aleatória converge para o último valor"
    ]
   },
+  "src/hooks/__tests__/useDeepLinkTelefone.test.tsx": {
+   "path": "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+   "lines": 200,
+   "is_test": true,
+   "tests": [
+    "normalizarTelefoneDeepLink",
+    "mantem E.164 que já chega pronto",
+    "normaliza celular com máscara",
+    "normaliza fixo de 10 dígitos",
+    "aceita 13 dígitos com 55 na frente",
+    "recusa número curto, vazio e nulo",
+    "origemDeepLink",
+    "aceita sistema conhecido, em qualquer caixa",
+    "recusa sistema desconhecido e vazio",
+    "resolverContatoDoDeepLink",
+    "devolve o contato existente sem inserir",
+    "busca pelo E.164 e pelos dígitos puros",
+    "cria com origem em source e ref em external_id",
+    "usa o telefone como nome quando nenhum nome veio",
+    "corta nome acima de 120 caracteres",
+    "devolve erro quando a busca falha",
+    "devolve erro quando o insert falha",
+    "useDeepLinkTelefone",
+    "sem ?tel= não faz nada",
+    "entrega o telefone normalizado e limpa a query",
+    "avisa e não devolve chamada quando o número é inválido",
+    "avisa quando cria o contato",
+    "usa o nome do contato achado no banco",
+    "mantém o número discável quando o registro do contato falha"
+   ]
+  },
   "src/hooks/__tests__/useDeviceDetection.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useDeviceDetection.coverage.test.tsx",
    "lines": 75,
@@ -116918,7 +117191,7 @@
   },
   "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
-   "lines": 225,
+   "lines": 275,
    "is_test": true,
    "tests": [
     "useKbCategories",
@@ -116931,6 +117204,9 @@
     "performs semantic search via embedding + rpc",
     "falls back to keyword search when semantic embedding fails",
     "surfaces a keyword query error",
+    "status ",
+    "sem status mantem o filtro historico de publicados",
+    "status ",
     "useKbArticle",
     "is disabled when id is null",
     "fetches a single article by id",
@@ -124357,7 +124633,7 @@
   },
   "src/pages/Calls.tsx": {
    "path": "src/pages/Calls.tsx",
-   "lines": 227,
+   "lines": 232,
    "exports": [
     "default Calls"
    ],
@@ -124730,7 +125006,7 @@
   },
   "src/pages/Knowledge.tsx": {
    "path": "src/pages/Knowledge.tsx",
-   "lines": 356,
+   "lines": 358,
    "exports": [
     "function Knowledge"
    ],
@@ -138490,10 +138766,45 @@
   }
  },
  "git": {
-  "sha": "91b2d334fa995959ce0888f81cf05abb44fe910e",
+  "sha": "94dfcbdb463dff5ae9ce496dc0ab950f10d20f7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "94dfcbd",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(chamadas): abrir a central de chamadas com o telefone que veio de outro sistema (#804)",
+    "files": [
+     "scripts/bundle-budget.json",
+     "src/components/calls/UnifiedSoftphone.tsx",
+     "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+     "src/hooks/useDeepLinkTelefone.ts",
+     "src/pages/Calls.tsx"
+    ]
+   },
+   {
+    "sha": "990c84f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(conhecimento): editor volta a achar o proprio rascunho na busca (#802)",
+    "files": [
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+     "src/hooks/useKnowledgeBase.ts",
+     "src/pages/Knowledge.tsx"
+    ]
+   },
+   {
+    "sha": "8315c0d",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(docs): marcar no ledger o que foi provado contra producao (#803)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md"
+    ]
+   },
    {
     "sha": "91b2d33",
     "date": "2026-12-12",
@@ -138825,56 +139136,36 @@
     "files": [
      ".github/workflows/inventario-estado-semanal.yml"
     ]
-   },
-   {
-    "sha": "7f8d24a",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): persiste o layout de widgets em user_preferences (#764)",
-    "files": [
-     "docs/estado/hooks-parte1.md",
-     "src/hooks/__tests__/useDashboardLayout.coverage.test.tsx",
-     "src/hooks/useDashboardLayout.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261211120000_dashboard_layout_user_preferences.sql",
-     "supabase/migrations/manifest.json"
-    ]
-   },
-   {
-    "sha": "28fea1c",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)",
-    "files": [
-     "docs/agentes/lovable-deploy.md",
-     "docs/agentes/trilha-de-producao.md"
-    ]
-   },
-   {
-    "sha": "100b375",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)",
-    "files": [
-     "src/hooks/__tests__/useCallTransfer.coverage.test.tsx",
-     "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-     "src/hooks/useCallTransfer.ts",
-     "src/hooks/useMultiChannelCall.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
+    15
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    12
+    13
    ],
    [
     "docs/edge-functions/README.md",
     7
+   ],
+   [
+    "src/components/calls/UnifiedSoftphone.tsx",
+    3
+   ],
+   [
+    "src/pages/Calls.tsx",
+    2
+   ],
+   [
+    "docs/qa/04-PLANO.md",
+    2
+   ],
+   [
+    "src/pages/Knowledge.tsx",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -138889,8 +139180,24 @@
     2
    ],
    [
-    "src/components/calls/UnifiedSoftphone.tsx",
-    2
+    "scripts/bundle-budget.json",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useDeepLinkTelefone.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useKnowledgeBase.ts",
+    1
    ],
    [
     ".github/workflows/banco-virgem.yml",
@@ -138909,39 +139216,7 @@
     1
    ],
    [
-    "docs/qa/04-PLANO.md",
-    1
-   ],
-   [
-    "src/pages/Knowledge.tsx",
-    1
-   ],
-   [
     "src/pages/__tests__/Knowledge.semantic.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useTodayCallStats.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useTodayCallStats.ts",
-    1
-   ],
-   [
-    "src/pages/Calls.tsx",
-    1
-   ],
-   [
-    "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useCallRecording.test.ts",
     1
    ]
   ]

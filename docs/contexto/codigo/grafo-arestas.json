@@ -2677,6 +2677,11 @@
    "src/lib/logger.ts",
    "src/lib/tracing.ts"
   ],
+  "src/hooks/useDeepLinkTelefone.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/phone-normalization.ts"
+  ],
   "src/hooks/useDeviceDetection.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/geo.ts",
@@ -3660,6 +3665,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/contexts/SipContext.tsx",
+   "src/hooks/useDeepLinkTelefone.ts",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useTodayCallStats.ts"
   ],
