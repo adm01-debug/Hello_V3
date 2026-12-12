@@ -894,6 +894,22 @@
         }
       ],
       "observacao": "A edge sync-colaboradores-dp nunca pode ser publicada: o projeto esta no teto de 100 funcoes do plano (HTTP 402 function.max_count) e nenhuma das deployadas esta sem consumidor. Medido em 2026-12-12: o cron sync-colaboradores-dp-hourly batia em 404 (net._http_response id 33413) e rh_colaboradores_espelho tinha 0 linhas. A migration cria rh_espelho_sincronizar() (SECURITY DEFINER, search_path fixo, sem execute para anon/authenticated) com o mesmo contrato da edge e reagenda o cron para chama-la. A edge continua no repositorio."
+    },
+    {
+      "arquivo": "20261212233000_semear_matriz_permissoes.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "permissions",
+          "observacao": "seed das 22 permissoes; 21 do seed original + extensions.bulk-offline consumida por PermissionGate"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "role_permissions",
+          "observacao": "vinculos admin=22, supervisor=12, agent=4; ON CONFLICT DO NOTHING"
+        }
+      ],
+      "observacao": "Etapa 302. Corrige WIRING-01b: permissions e role_permissions estavam com 0 linhas em producao, deixando usePermissions() vazio e todo PermissionGate fechado (coaching.manage e extensions.bulk-offline invisiveis). Idempotente; nenhum DELETE."
     }
   ],
   "medicao20261209": {

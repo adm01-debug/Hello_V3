@@ -6019,6 +6019,21 @@ Cada evento dispara `fetchMetrics`, que faz **3 consultas**. Em call center as l
 **Checklist de conclusao:**
 [ ] mudanca aplicada so nos arquivos listados
 [x] typecheck, lint e testes dos arquivos tocados passam
+## Etapa 302 - Semear a matriz de permissoes que nunca chegou a producao
+**Onda / Severidade / Camada:** 8 / Alta / Banco de dados + UI
+**Achados resolvidos:** WIRING-01b (`docs/audits/auditoria-pendencias-2026-12-05.md` linha 346)
+**Problema hoje:** a migration `20251231115936_0cbef64e-*.sql:441-470` criou `permissions` (21 linhas) e `role_permissions` (admin, supervisor, agent), mas em producao as duas tabelas estao com **0 linhas** (`user_roles` tem 5 vinculos ativos). `usePermissions()` (`src/hooks/usePermissions.ts:43-58`) le `role_permissions` e devolve lista vazia, entao todo `<PermissionGate>` fecha o conteudo: o painel de gerenciar coaching (`src/components/coaching/CoachingAssignmentsPanel.tsx:38`, `coaching.manage`) e o botao de marcar extensoes offline em massa (`src/pages/admin/ExtensionsAdmin.tsx:103`, `extensions.bulk-offline`) ficam invisiveis **ate para admin**, e a tela Permissoes abre sem nenhuma permissao para listar.
+**Causa raiz:** o seed original nunca persistiu em producao (0 linhas nas duas tabelas, nenhum `DELETE` em migration que explique o sumico), e a permissao `extensions.bulk-offline` consumida pelo codigo nunca existiu em nenhum seed.
+**Caminho recomendado:** migration idempotente `20261212233000_semear_matriz_permissoes.sql` que reaplica as 21 permissoes, acrescenta `extensions.bulk-offline` e reconstroi os vinculos (admin = matriz inteira, supervisor = 12, agent = 4) com `ON CONFLICT DO NOTHING`, sem nenhum `DELETE`. Gate `supabase/tests/permissoes_matriz_rls_test.sql` com 6 provas: matriz presente, admin cobrindo 100%, supervisor com coaching e sem extensoes, agent so com as 4 operacionais, sem duplicatas e RLS com leitura para `authenticated`.
+**Arquivos e objetos a tocar:** `supabase/migrations/20261212233000_semear_matriz_permissoes.sql`; `supabase/tests/permissoes_matriz_rls_test.sql`; `supabase/migrations/manifest.json`.
+**Nao tocar / armadilhas:** nao trocar `ON CONFLICT DO NOTHING` por `DELETE`+`INSERT` - a tela Permissoes permite edicao manual do admin e a migration nao pode apagar escolha feita na UI. Nao conceder `extensions.bulk-offline` a supervisor.
+**Depende de:** nenhuma etapa - **Libera:** nada
+**Risco e como reverter:** baixo - insercao de dado de referencia; reverter = apagar as 22 linhas inseridas.
+**Precisa de aprovacao humana antes do merge:** **sim** (DML em producao, regra 8).
+**Como verificar:** dry-run `begin; <migration>; <checks>; rollback;` devolve `permissoes=22, vinculos=38, admin=22, supervisor=12, agent=4` e reexecutar a migration no mesmo dry-run nao altera nenhum numero; o gate passa com a migration e falha sem ela (`FALHA 1: permissions tem 0 linhas`).
+**Checklist de conclusao:**
+[ ] mudanca aplicada so nos arquivos listados
+[ ] typecheck, lint e testes dos arquivos tocados passam
 [x] verificacao acima executada, com a evidencia registrada
 [ ] deploy confirmado, quando se aplica
 [ ] etapa marcada no arquivo de progresso
