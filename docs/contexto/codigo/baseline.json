@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f1822656841dff4e366600537826595630a5945",
+  "commit": "a0c07170c03f554bb02b1569789971fe3b873d3d",
   "branch": "main",
-  "data_commit": "2026-12-12T06:08:16-03:00",
+  "data_commit": "2026-12-12T06:08:44-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a0c0717",
+    "data": "2026-12-12",
+    "assunto": "feat(seguranca): semear a matriz de permissoes que nunca chegou a producao (#801)"
+   },
    {
     "sha": "6f18226",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "17bf577",
     "data": "2026-12-11",
     "assunto": "fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)"
-   },
-   {
-    "sha": "02faafe",
-    "data": "2026-12-11",
-    "assunto": "fix(calls): gravar metricas e traducoes com o UUID real da sessao (#790)"
    }
   ],
-  "arquivos_mudados_7d": 588,
+  "arquivos_mudados_7d": 590,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "bun.lock",
@@ -238,12 +238,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "arquivo": "docs/qa/04-PLANO.md",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/qa/04-PLANO.md",
-    "mudancas": 8
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2162,
+  "arquivos_total": 2164,
   "arquivos_codigo": 1539,
   "linhas_codigo": 206667,
   "rotas": 110,
@@ -326,9 +326,9 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 175,
-  "migrations": 360,
+  "migrations": 361,
   "cron_jobs": 34,
-  "testes": 598,
+  "testes": 599,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 140

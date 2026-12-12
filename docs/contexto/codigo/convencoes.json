@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): semear a matriz de permissoes que nunca chegou a producao (#801)",
    "fix(testes): suite de RLS contra producao volta a passar (#813)",
    "fix(colaboradores): sincronizar o espelho do DP dentro do banco (#797)",
    "feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)",
-   "feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)",
-   "fix(seguranca): impedir troca de agent_id no proprio perfil (#787)"
+   "feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)"
   ]
  },
  "pr_template": null,
