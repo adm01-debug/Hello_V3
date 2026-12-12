@@ -10,6 +10,20 @@ serve(async (req) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
+  // Esta ferramenta insere 50 linhas por tabela em call_sessions, contacts,
+  // deals e audit_logs. Em producao isso contamina metricas e relatorios
+  // (100 linhas de cada uma foram medidas em 2026-12-12). Só roda onde o
+  // ambiente autoriza explicitamente.
+  if ((Deno.env.get("ALLOW_LOAD_TEST") ?? "").toLowerCase() !== "true") {
+    return new Response(
+      JSON.stringify({
+        error: "Teste de carga desativado neste ambiente",
+        code: "LOAD_TEST_DISABLED",
+      }),
+      { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    );
+  }
+
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";

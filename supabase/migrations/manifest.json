@@ -809,7 +809,12 @@
         }
       ],
       "observacao": "useDashboardLayout.ts so persistia em localStorage (docs/estado/hooks-parte1.md achado 5); adiciona coluna JSONB para sincronizar o layout de widgets entre dispositivos, no mesmo padrao das demais colunas de user_preferences."
-    }
+    },
+    {
+      "arquivo": "20261212170000_expurgar_dados_de_teste.sql",
+      "objetos": [],
+      "observacao": "DML puro, sem DDL. Apaga o que a ferramenta de teste de carga e o botao 'Criar Testes' da Central de Alertas gravaram em producao, medido em 2026-12-12: 100 call_sessions com agent_name 'Load Test Bot', 100 contacts com source 'load_test', 100 deals 'Load Test Deal', 100 audit_logs com details msg 'Global load test automated run' e 1 call_session 'Cliente Teste'/'Agente Teste'. Seleciona por assinatura literal (nenhum registro real usa esses nomes); idempotente, DELETE afeta 0 linhas se os dados ja estiverem limpos."
+  }
   ],
   "medicao20261209": {
     "migrationsNoRepo": 350,
