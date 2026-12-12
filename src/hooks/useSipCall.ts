@@ -100,7 +100,7 @@ export interface SipCallState {
       callSessionId: state.callId,
       jitterMs: quality.current?.jitterMs ?? null,
       rttMs: quality.current?.rttMs ?? null,
-      onSevereDegradation: remediation.suggest,
+      onSevereDegradation: (info) => remediation.suggest({ ...info, callSessionId: state.callId }),
     },
   );
 

@@ -910,6 +910,17 @@
         }
       ],
       "observacao": "Etapa 302. Corrige WIRING-01b: permissions e role_permissions estavam com 0 linhas em producao, deixando usePermissions() vazio e todo PermissionGate fechado (coaching.manage e extensions.bulk-offline invisiveis). Idempotente; nenhum DELETE."
+    },
+    {
+      "arquivo": "20261213001000_reconnect_sip_na_trilha.sql",
+      "objetos": [
+        {
+          "tipo": "constraint",
+          "tabela": "voip_recommendation_actions",
+          "nome": "voip_recommendation_actions_action_type_check"
+        }
+      ],
+      "observacao": "useVoipAutoRemediation.ts so emitia toast e a sugestao de reconectar o SIP morria com a sessao do navegador (docs/audits/auditoria-pendencias-2026-12-05.md item H2-12); o hook agora grava a trilha em voip_recommendation_actions com outcome suggested/applied/dismissed e a acao reconnect_sip entra no CHECK de action_type."
     }
   ],
   "medicao20261209": {
