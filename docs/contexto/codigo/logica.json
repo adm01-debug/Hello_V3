@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 97,
+ "total": 98,
  "por_camada": {
   "data": 1,
   "integrations": 3,
-  "lib": 90,
+  "lib": 91,
   "python": 3
  },
  "arquivos": [
@@ -317,7 +317,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 255,
+   "usado_por": 256,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -1683,11 +1683,12 @@
     "generateRequestId",
     "getRequestId",
     "logger",
+    "mascararTexto",
     "setRequestId",
     "withRequestId"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 115,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1696,7 +1697,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 208,
+   "usado_por": 209,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -2711,9 +2712,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 146,
+   "usado_por": 145,
    "usado_por_modulos": [
-    "components",
     "components/admin",
     "components/ai",
     "components/auth",
@@ -2746,6 +2746,30 @@
     "pages/roles"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/uuid.ts",
+   "camada": "lib",
+   "exports": [
+    "UUID_RE",
+    "cleanUuid"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

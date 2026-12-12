@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ebe41fd81f` · branch `main` · 2026-12-12 02:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6442195511` · branch `main` · 2026-12-12 04:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -903,7 +903,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `calling` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useScheduledCallbacks.ts` |
 | `status` | `checking` | compara, escreve | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts`<br>`src/hooks/useNetworkMonitor.ts` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/call-history/CallSessionsList.tsx`<br>`src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingAssignmentsPanel.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dashboard/RecentCalls.tsx`<br>… +33 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/call-history/CallSessionsList.tsx`<br>`src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingAssignmentsPanel.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dashboard/RecentCalls.tsx`<br>… +34 |
 | `status` | `conference` | compara, escreve | `src/hooks/useMultiChannelCall.ts` |
 | `status` | `connected` | escreve | `src/data/mockData.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `connecting` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>… +1 |
@@ -2825,7 +2825,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4102 testes em 503 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4134 testes em 507 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2842,6 +2842,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/agent-assist-utils.test.ts` | 26 | agent-assist-utils · rankSignals · ordena por prioridade × confiança · lida com array vazio … |
 | `src/lib/__tests__/webhook-health-and-export.simulation.test.ts` | 26 | webhook-health-utils · simulação massiva · ratioColor sempre retorna classe válida para qualquer entrada · aggregateEndpoints preserva invariante attempts = sent+failed acumulados · aggregateEndpoints: sortMode  … |
 | `src/lib/__tests__/call-park.test.ts` | 25 | call-park :: clampInt · nunca lança e respeita a faixa · tolera símbolos, objetos sem primitivo e NaN · call-park :: normalizeOrbitDraft … |
+| `src/lib/__tests__/logger.test.ts` | 25 | Logger Module · Basic logging methods · logger.debug calls console.debug · logger.info calls console.info … |
 | `src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx` | 24 | usePredictiveDialer · fetches campaigns on mount and exposes API · handles fetchCampaigns error branch · fetchQueue success and error branches … |
 | `src/lib/__tests__/dialer-tags-and-ringtone.test.ts` | 23 | normalizeTag · sempre devolve null ou string válida para o CHECK do banco · é idempotente · rejeita entradas não textuais e vazias … |
 | `src/lib/__tests__/queue-audio.test.ts` | 23 | queue-audio :: clampNumber · nunca lança e respeita a faixa para qualquer entrada · tolera símbolos e objetos sem conversão primitiva · queue-audio :: sanitizeFileName … |
@@ -2853,7 +2854,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useBitrix.coverage.test.tsx` | 21 | useBitrix · checkConfiguration returns true when configured · callBitrixApi returns null when configured === false · getContacts / getLeads / getDeals populate state … |
 | `src/lib/__tests__/blf.test.ts` | 21 | blf: helpers puros · safeText normaliza tipos inesperados · agentKey ignora acentos, caixa e espaços múltiplos · maskPhone preserva no máximo os 4 últimos dígitos … |
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
-| `src/lib/__tests__/logger.test.ts` | 21 | Logger Module · Basic logging methods · logger.debug calls console.debug · logger.info calls console.info … |
 | `src/hooks/__tests__/useConversations.coverage.test.tsx` | 20 | useConversations · fetches with filters applied · handles fetch error · useConversationMessages … |
 | `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 20 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `src/hooks/__tests__/useExtensionsAdmin.test.tsx` | 19 | useExtensionsAdmin · sem filtro devolve todos os ramais · repassa o estado de carregamento · estatisticas separam online, sem trunk e media de saude … |
@@ -2864,6 +2864,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useQueueMetrics.coverage.test.tsx` | 18 | useQueueMetrics · fetches metrics and computes values · conta em espera apenas chamadas on_hold, nunca um status inventado · checkGoalStatus handles gte and lte operators … |
 | `src/hooks/__tests__/useSecurityAlertNotifications.test.tsx` | 18 | useSecurityAlertNotifications · carrega a primeira pagina e expoe os alertas · sempre filtra categoria security e janela de 30 dias · filtro de origem vira eq em source_type … |
 | `src/hooks/__tests__/useSecurityHooks.test.ts` | 18 | usePermissions · Permission checking logic · hasPermission returns true for existing permission · hasPermission returns false for missing permission … |
+| `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 18 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
 | `src/hooks/__tests__/useWavoipCall.coverage.test.tsx` | 18 | useWavoipCall · checks configuration on mount (connected) · checkConfiguration when not connected sets disconnected · checkConfiguration with supabase error sets error state … |
 | `src/lib/__tests__/security-alerts-presets.test.ts` | 18 | security-alerts-presets · loadPresets · retorna [] quando storage vazio · retorna [] quando JSON inválido … |
 | `src/hooks/__tests__/useClientErrors.test.tsx` | 17 | clientErrorTypeLabel · traduz os tipos conhecidos · tipo desconhecido aparece cru · useClientErrors … |
@@ -2871,7 +2872,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 16 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
 | `src/hooks/__tests__/useLDAPSync.test.tsx` | 16 | useLDAPSync · comeca carregando e monta com a configuracao padrao · hidrata a configuracao e o historico da edge · nunca expoe a senha guardada no Vault … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 16 | useLoginLockout · check_login_lockout RPC · returns unlocked for unknown email · returns locked after 5 failed attempts … |
-| `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 16 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
 | `src/hooks/__tests__/useTimeOff.coverage.test.tsx` | 16 | useTimeOff · lists requests on success · list error leaves requests empty · create success shows toast … |
 | `src/hooks/__tests__/useVoipTrunks.coverage.test.tsx` | 16 | useVoipTrunks (coverage) · lists trunks · lists assignments · throws when invoke returns error … |
 | `src/lib/__tests__/security-alerts-webhook.test.ts` | 16 | security-alerts-webhook · isValidHttpUrl · aceita http/https e rejeita esquemas inválidos · persistência (URL / retries) … |
@@ -2912,6 +2912,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook-validation.test.ts` | 12 | validateWebhookConfig · aceita config mínima válida sem erros nem avisos · aceita URL vazia (= remover config) · rejeita URL inválida: %s … |
 | `src/lib/validation/__tests__/zod-schemas.property.test.ts` | 12 | Zod schemas — property-based (1000 runs cada) · uuidSchema aceita UUIDs válidos · uuidSchema rejeita strings arbitrárias não-UUID · emailSchema aceita emails válidos … |
 | `src/pages/__tests__/Cadences.crud.test.tsx` | 12 | Cadences: acoes de edicao e exclusao na tela · mostra os controles de editar, ativar/desativar e excluir na cadencia · desativar a cadencia grava is_active=false pelo id · salvar o dialogo de edicao envia nome e descricao … |
+| `src/components/ui/__tests__/search-input.test.tsx` | 11 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 11 | useAccounts coverage · handles load error · create success · create error returns null … |
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 11 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
@@ -2950,6 +2951,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRecordings.coverage.test.tsx` | 10 | useRecordings · fetches recordings and filters · handles fetch error · pagina as gravacoes em blocos de 50 e carrega a proxima pagina … |
 | `src/hooks/__tests__/useScorecards.coverage.test.tsx` | 10 | useScorecards · loads templates and criteria without callSessionId · exposes the template read error instead of an empty model list · clears the template error on the next successful read … |
 | `src/hooks/__tests__/useSessionManager.coverage.test.tsx` | 10 | useSessionManager · loads sessions and creates current session · revokes a non-current session · revokes the current session and signs out … |
+| `src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx` | 10 | useVoipQualityMonitor · returns unknown state when no peer connection · collects stats and computes MOS for a good connection · uses candidate-pair RTT fallback and tolerates packet loss … |
 | `src/hooks/auth/__tests__/useAuthActions.coverage.test.tsx` | 10 | useAuthActions · signIn success returns data and loads profile · signIn returns supabase error branch · signIn catch branch when request throws … |
 | `src/lib/__tests__/dialing-gate.test.ts` | 10 | dialing-gate (etapa 297) · normaliza o numero para digitos · reconhece os numeros de emergencia · emergencia disca sem consultar nada … |
 | `src/lib/__tests__/hash-endpoint.test.ts` | 10 | hashEndpoint · gera hash de exatamente 12 caracteres hexadecimais · é determinístico (mesma URL → mesmo hash) · diferencia URLs quase idênticas (path) … |
@@ -2960,7 +2962,6 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Status.test.tsx` | 10 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 10 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
-| `src/components/ui/__tests__/search-input.test.tsx` | 9 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/contexts/__tests__/SipContext.test.tsx` | 9 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |
 | `src/hooks/__tests__/useAlertPresets.test.tsx` | 9 | useAlertPresets · carrega os presets ja salvos na montagem · applyPreset entrega o preset ao chamador e avisa o usuario · savePreset sem nome nao grava nada … |
@@ -3011,7 +3012,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSecurityMonitoringData.coverage.test.tsx` | 8 | useSecurityMonitoringData · fetches logs, alerts and computes stats · erro de leitura vira alarme, nao tranquilidade · limpa o erro na leitura seguinte bem-sucedida … |
 | `src/hooks/__tests__/useSecurityNotifications.coverage.test.tsx` | 8 | useSecurityNotifications · detects support and initial permission · requestPermission granted path · requestPermission denied path … |
 | `src/hooks/__tests__/useSyncHistory.test.tsx` | 8 | useSyncHistory · carrega o historico do usuario na montagem · recarrega quando o usuario muda · accepts usuario nulo (escopo anonimo) … |
-| `src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx` | 8 | useVoipQualityMonitor · returns unknown state when no peer connection · collects stats and computes MOS for a good connection · uses candidate-pair RTT fallback and tolerates packet loss … |
 | `src/hooks/__tests__/useWebhookHealthData.test.tsx` | 8 | useWebhookHealthData · carrega a janela de 72h com paginas de 1000 · pede a proxima pagina somente quando o lote veio cheio · lote incompleto encerra a paginacao … |
 | `src/hooks/__tests__/useWhatsappRewrite.test.tsx` | 8 | useWhatsappRewrite · invokes whatsapp-rewrite e retorna o texto reescrito · usa tone e context informados · retorna null sem invocar quando a mensagem é vazia … |
 | `src/hooks/auth/__tests__/useAuthProfile.coverage.test.tsx` | 8 | useAuthProfile · returns profile data on success · returns null and logs on error · returns null when query throws … |
@@ -3054,6 +3054,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
 | `src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx` | 7 | useRealtimeHoldAlerts · initializes and fetches unread count · toggles notifications on and off · requests browser notification permission … |
 | `src/hooks/__tests__/useRoutingRules.coverage.test.tsx` | 7 | useRoutingRules (coverage) · loads rules · rules fetch error · upsert success … |
+| `src/hooks/__tests__/useTodayCallStats.test.tsx` | 7 | useTodayCallStats · conta total, atendidas e perdidas do dia e calcula a media das atendidas · nao inventa numeros quando o usuario nao tem agente vinculado · expoe erro e zera as metricas quando a leitura de call_sessions falha … |
 | `src/hooks/__tests__/useVoipQualityForecast.coverage.test.tsx` | 7 | useVoipQualityForecast · returns forecast payload via functions.invoke · throws on invoke error · useVoipQualityForecastFetch … |
 | `src/hooks/__tests__/useWebhookConfig.test.tsx` | 7 | useWebhookConfig · hidrata o estado com o que esta persistido · modal fecha por padrao e abre copiando o estado salvo para o rascunho · salvar com erro bloqueia, avisa e nao persiste … |
 | `src/lib/__tests__/a11y-clickable.test.ts` | 7 | clickableRowProps · entrega semantica de controle focavel · ativa com Enter e com Espaco, consumindo o evento · ignora teclas que nao ativam … |
@@ -3079,6 +3080,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useBitrixAndWebAuthn.test.ts` | 6 | useBitrix · gets contacts from Bitrix · handles unconfigured service · useWebAuthn … |
 | `src/hooks/__tests__/useCadences.coverage.test.tsx` | 6 | useCadences · loads cadences and steps, creates and enrolls · handles create/add/enroll errors · useCadenceEnrollments … |
 | `src/hooks/__tests__/useCallAnalytics.coverage.test.tsx` | 6 | useCallAnalytics · loads data and computes empty stats with no sessions · computes stats across sessions and summaries · filters sessions by date range … |
+| `src/hooks/__tests__/useCallRecording.test.ts` | 6 | useCallRecording · inicia a captura e persiste o audio ao parar · mixa microfone e audio remoto quando o navegador permite · grava apenas o microfone quando nao existe audio remoto … |
 | `src/hooks/__tests__/useCallSearch.test.ts` | 6 | useCallSearch · inicia vazio · não chama backend quando query vazia · preenche resultados em sucesso … |
 | `src/hooks/__tests__/useCoachingAssignments.coverage.test.tsx` | 6 | useCoachingAssignments · carrega assignments · cria assignment com sucesso · completa assignment com sucesso … |
 | `src/hooks/__tests__/useCulturalHints.coverage.test.tsx` | 6 | useCulturalHints (coverage) · returns empty hints when no langCode provided · loads hints for a language code · handles null data gracefully … |
@@ -3104,6 +3106,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/dialer-tag-filter.test.ts` | 6 | filtro rápido por etiqueta (PBT) · resultado é sempre subconjunto ordenado da lista original · filtro  · filtrar por uma etiqueta existente retorna apenas itens equivalentes … |
 | `src/lib/__tests__/labels.test.ts` | 6 | labels (etapa 279) · traduz os quatro papeis do sistema · papel desconhecido ou ausente nao deixa a tela muda · lista de papeis vira frase natural … |
 | `src/lib/__tests__/security-alerts-webhook-history.property.test.ts` | 6 | security-alerts-webhook-history (PBT) · respeita cap MAX_ENTRIES e mantém ordem do mais recente para o mais antigo · descarta entradas corrompidas no storage sem lançar · truncateResponseSnippet nunca retorna string maior que o input + marcador … |
+| `src/lib/__tests__/uuid.test.ts` | 6 | cleanUuid · aceita UUID e normaliza para minusculo · rejeita ids sinteticos do softphone · rejeita vazio, nulo e tipos errados … |
 | `src/lib/audio/__tests__/deviceTest.test.ts` | 6 | deviceTest · explica a recusa de permissão e não vaza stream · mede o nível e libera o microfone ao parar · avisa quando não há microfone disponível … |
 | `src/lib/audit/__tests__/index.coverage.test.ts` | 6 | audit/index (coverage) · logAuditEvent returns id on success · logAuditEvent defaults details to empty object and resourceId undefined · logAuditEvent returns null on supabase error … |
 | `src/lib/chat-widget/__tests__/client.test.ts` | 6 | chat widget client · monta o endpoint sem barra duplicada · cria sessão anônima e devolve o visitor_token · traduz 429 em erro com código RATE_LIMITED … |
@@ -3126,10 +3129,7 @@ _nenhum item encontrado_
 | `src/components/calls/__tests__/AudioOutputSelector.test.tsx` | 5 | AudioOutputSelector · mostra mensagem quando não suportado · renderiza o combobox quando suportado · desabilita quando não há dispositivos disponíveis (usa fallback padrão) … |
 | `src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx` | 5 | MeetingSummaryCard — tradução do resumo (etapa 161) · oferece o seletor de tradução quando há resumo · chama a edge translate-summary e exibe a tradução · mostra erro sem quebrar a tela quando a edge falha … |
 | `src/components/calls/__tests__/NextBestActionPanel.test.tsx` | 5 | NextBestActionPanel · mostra o erro da consulta em vez de um painel vazio · distingue carregando de sem sugestao · lista o sinal e marca como usado … |
-| `src/components/gamification/__tests__/AgentGoalsProgress.test.tsx` | 5 | AgentGoalsProgress · conta as chamadas do agente no periodo em vez de mostrar zero fixo · casa a meta pelo apelido do agente quando a sessao vem por apelido · mostra as notas medias quando existe resumo da chamada … |
-| `src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx` | 5 | RouteSuspenseFallback · renderiza a rota quando o chunk carrega · sinaliza navegação em andamento enquanto o chunk está pendente · chunk que falha não fica em skeleton eterno: mostra erro explícito, com no máximo 1 recarga automática … |
-| `src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx` | 5 | TrendChartToggle · não monta o gráfico antes do primeiro clique · conserva o gráfico montado ao fechar, para o histórico não zerar · não reinicia o gráfico quando o pai reflete o fechamento … |
-| … +203 linhas — lista completa em `context.json` | | |
+| … +207 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3443,6 +3443,7 @@ _nenhum item encontrado_
 | Retry: apenas para falhas transitórias (network/timeout, 408, 429, 5xx). | `src/lib/security-alerts-webhook.ts` |
 | Timeout curto: webhook não deve travar a UX de exportação. | `src/lib/security-alerts-webhook.ts` |
 | * Insere no topo e mantém no máximo `MAX_SYNC_HISTORY_ENTRIES` itens. */ | `src/lib/sync-history.ts` |
+| * Etapa 166: validacao de UUID para colunas com FK. | `src/lib/uuid.ts` |
 | * Validação rápida do vetor (consistência entre captura e backend). */ | `src/lib/voice-biometrics.ts` |
 | truncado no limite aceito pelo banco. | `src/lib/voice-preferences.ts` |
 | * Limite espelhado do CHECK `user_profiles_voice_tts_voice_len`. */ | `src/lib/voice-preferences.ts` |

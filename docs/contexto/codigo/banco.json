@@ -2661,7 +2661,7 @@
    "indices": [],
    "fks": [],
    "criada_em": "20250102000000_hello_production.sql",
-   "usada_no_front": 14,
+   "usada_no_front": 15,
    "usada_em_edges": [
     "chat-widget-session",
     "email-inbound",
@@ -6146,7 +6146,7 @@
     "trunk_id->voip_trunks"
    ],
    "criada_em": "20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql",
-   "usada_no_front": 18,
+   "usada_no_front": 19,
    "usada_em_edges": [
     "auto-scorecard",
     "check-goals",

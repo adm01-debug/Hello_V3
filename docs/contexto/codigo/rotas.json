@@ -152,7 +152,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 87
   },
   {
    "protegida": false,
@@ -1434,7 +1434,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -1544,6 +1544,7 @@
     "useSipCall",
     "useSipContext",
     "useState",
+    "useTodayCallStats",
     "useTrunkUsageReporter",
     "useVoiceCommand",
     "useVoipAutoRemediation",
@@ -1580,6 +1581,7 @@
     "useQualityTrendAnalyzer",
     "useSipCall",
     "useSipContext",
+    "useTodayCallStats",
     "useTrunkUsageReporter",
     "useVoiceCommand",
     "useVoipAutoRemediation",
@@ -1638,7 +1640,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 90
   },
   {
    "protegida": false,
@@ -2258,7 +2260,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 63
   },
   {
    "protegida": false,
@@ -5461,7 +5463,8 @@
     "usePageTitle",
     "useQuery",
     "useQueryClient",
-    "useSearchParams"
+    "useSearchParams",
+    "useState"
    ],
    "hooks_locais": [
     "useDebouncedSearchParam",

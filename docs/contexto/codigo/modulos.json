@@ -4,39 +4,6 @@
  "descricao": "menu → módulo (pasta de domínio) → telas/rotas → hooks → edge functions → tabelas → dependências entre módulos. edges/tabelas/rpcs são TRANSITIVOS (tudo que os arquivos do módulo puxam); `diretos` tem só o que está escrito nos arquivos do próprio módulo.",
  "modulos": [
   {
-   "modulo": "components",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 89,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 1,
-   "hooks_locais": [],
-   "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [],
-   "depende_de_modulos": [
-    "components/ui",
-    "lib"
-   ],
-   "pacotes_externos": [
-    "lucide-react"
-   ]
-  },
-  {
    "modulo": "components/accounts",
    "arquivos": 2,
    "testes": 1,
@@ -656,8 +623,8 @@
   {
    "modulo": "components/calls",
    "arquivos": 24,
-   "testes": 11,
-   "linhas": 3454,
+   "testes": 12,
+   "linhas": 3468,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1953,6 +1920,7 @@
     "useTestWebhook",
     "useTheme",
     "useTimeOff",
+    "useTodayCallStats",
     "useTrackerMatches",
     "useTrackers",
     "useTrunkAssignments",
@@ -3481,7 +3449,7 @@
    "modulo": "components/ui",
    "arquivos": 56,
    "testes": 2,
-   "linhas": 5507,
+   "linhas": 5547,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3527,7 +3495,6 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "components",
     "components/accounts",
     "components/admin",
     "components/agent",
@@ -3940,9 +3907,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 185,
+   "arquivos": 186,
    "testes": 0,
-   "linhas": 24873,
+   "linhas": 25057,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4138,6 +4105,7 @@
     "useTestWebhook",
     "useTimeOff",
     "useToast",
+    "useTodayCallStats",
     "useTrackerMatches",
     "useTrackers",
     "useTrunkAssignments",
@@ -4369,6 +4337,7 @@
     "useTalkRatio",
     "useTestWebhook",
     "useTimeOff",
+    "useTodayCallStats",
     "useTrackerMatches",
     "useTrackers",
     "useTrunkFailoverMonitor",
@@ -5006,7 +4975,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 206,
+   "testes": 207,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5299,9 +5268,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 61,
+   "arquivos": 62,
    "testes": 0,
-   "linhas": 7321,
+   "linhas": 7362,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5427,6 +5396,7 @@
     "useSyncHistory",
     "useTalkRatio",
     "useTestTrunk",
+    "useTodayCallStats",
     "useTrunkAssignments",
     "useTrunkUsageReporter",
     "useUpdateConversation",
@@ -5652,7 +5622,6 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "components",
     "components/accounts",
     "components/admin",
     "components/agent",
@@ -5729,7 +5698,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 82,
+   "testes": 83,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -6349,7 +6318,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19170,
+   "linhas": 19187,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6725,6 +6694,7 @@
     "useTalkRatio",
     "useTestTrunk",
     "useTimeOff",
+    "useTodayCallStats",
     "useTrackerMatches",
     "useTrackers",
     "useTrunkAssignments",
@@ -7204,7 +7174,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 32,
+   "testes": 33,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -7802,6 +7772,7 @@
     "useTestTrunk",
     "useTestWebhook",
     "useTimeOff",
+    "useTodayCallStats",
     "useTrackerMatches",
     "useTrackers",
     "useTrunkAssignments",

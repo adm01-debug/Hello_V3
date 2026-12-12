@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ebe41fd81f5515b852f5e37ff03edc2302f37853",
+  "sha": "6442195511d78892c2210105c7a35f67ebbc4482",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 02:06 UTC",
-  "files_total": 2190,
-  "code_files": 1959,
-  "code_lines": 240837
+  "generated_at": "2026-12-12 04:23 UTC",
+  "files_total": 2195,
+  "code_files": 1964,
+  "code_lines": 241521
  },
  "version": "1.3.2",
- "facts_hash": "0fd526cd04646a9d",
+ "facts_hash": "b1e5c9e6a92cc781",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,8 +184,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 760,
-   ".ts": 725,
+   ".tsx": 762,
+   ".ts": 728,
    ".sql": 430,
    ".mjs": 37,
    ".py": 5,
@@ -31404,6 +31404,8 @@
      "dnc_list",
      "hold_events",
      "live_sentiment_snapshots",
+     "user_profiles",
+     "user_roles",
      "voip_quality_alerts"
     ],
     "invokes_transitive": [
@@ -31425,7 +31427,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 78
+    "deps_count": 84
    },
    {
     "path": "",
@@ -32121,7 +32123,7 @@
      "record_trunk_usage",
      "reorder_dialer_favorites"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -36358,6 +36360,10 @@
     "file": "src/hooks/useTimeOff.ts"
    },
    {
+    "name": "useTodayCallStats",
+    "file": "src/hooks/useTodayCallStats.ts"
+   },
+   {
     "name": "useTrackers",
     "file": "src/hooks/useTrackers.ts"
    },
@@ -36791,7 +36797,7 @@
   {
    "module": "src/components",
    "files": 416,
-   "lines": 49718,
+   "lines": 49791,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36833,7 +36839,6 @@
     "whisper_messages"
    ],
    "exports": [
-    "SearchInput.tsx: SearchInput",
     "AccountJourneyControl.tsx: JourneyAccount, AccountJourneyControl",
     "ChurnSignalsPanel.tsx: ChurnSignalsPanel",
     "EndpointSparkline.tsx: EndpointSparkline",
@@ -36872,15 +36877,16 @@
     "useLiveInsights.ts: useLiveInsights",
     "AlertStatsCards.tsx: AlertStatsCards",
     "AlertsTrendChart.tsx: AlertsTrendChart",
-    "CallAlertsList.tsx: CallAlertsList"
+    "CallAlertsList.tsx: CallAlertsList",
+    "ContactAlertsList.tsx: ContactAlertsList"
    ],
    "docs": [
-    "SearchInput.tsx: Componente de Input de Busca @module components/SearchInput",
     "PasswordStrength.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
     "VoicePreferencesPanel.tsx: Painel de preferências do assistente de voz exposto nas configurações rápidas do discador (fora do overlay do assistente). Reutiliza `useVoicePreferences`, garantindo que qualquer alteração feita aqui siga o mesmo caminho de persistência no perfil e de registro no histórico de sincronização usado pe …",
     "phone-utils.ts: Utilidades puras do discador estilo telefone. Mantidas fora dos componentes para permitir testes unitários diretos.",
     "LoadTestTab.contrato.test.tsx: A aba \"Teste de Carga\" chamava `voip-load-test` (nao existe no projeto) e lia `data.stats.insert_latency_avg_ms`, campos que `global-load-test` nunca devolveu: o painel recebia undefined e quebrava em toFixed. Estes testes travam o contrato real da edge e a ligacao das duas ferramentas de carga.",
-    "animations.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
+    "animations.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
+    "badge.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
    ],
    "deps": [
     "@dnd-kit/sortable",
@@ -36918,7 +36924,6 @@
     "src/routes"
    ],
    "file_list": [
-    "src/components/SearchInput.tsx",
     "src/components/accounts/AccountJourneyControl.tsx",
     "src/components/accounts/ChurnSignalsPanel.tsx",
     "src/components/accounts/__tests__/AccountJourneyControl.test.tsx",
@@ -36997,7 +37002,8 @@
     "src/components/calls/HoldReminderSettings.tsx",
     "src/components/calls/LiveTranscription.tsx",
     "src/components/calls/MeetingSummaryCard.tsx",
-    "src/components/calls/NetworkStatusBadge.tsx"
+    "src/components/calls/NetworkStatusBadge.tsx",
+    "src/components/calls/NextBestActionPanel.tsx"
    ]
   },
   {
@@ -37059,8 +37065,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 403,
-   "lines": 53243,
+   "files": 405,
+   "lines": 53664,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37390,8 +37396,8 @@
   },
   {
    "module": "src/lib",
-   "files": 187,
-   "lines": 21922,
+   "files": 189,
+   "lines": 22038,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -37426,7 +37432,7 @@
     "incoming-call-alert.ts: RING_ON_MS, RING_CYCLE_MS, RingtoneOptions, startRingtone, previewRingtone, showIncomingNotification",
     "labels.ts: rotuloPapel, rotuloPapeis, rotuloRota",
     "language-detection.ts: SupportedLang, SUPPORTED_LANGS, detectLanguage, langLabel, langFlag, toLocale",
-    "logger.ts: generateRequestId, setRequestId, getRequestId, clearRequestId, withRequestId, logger",
+    "logger.ts: mascararTexto, generateRequestId, setRequestId, getRequestId, clearRequestId, withRequestId",
     "meeting-summary-utils.ts: isValidActionItem, isValidParticipantSentiment, serializeSummaryAsText",
     "navigation-progress-store.ts: startNavigation, finishNavigation, isNavigating, subscribeNavigation, getServerSnapshot",
     "outbound-scoring.ts: Recommendation, EngagementPattern, ScoreInput, ScoreResult, computeAttemptScore, formatBestWindow",
@@ -37529,6 +37535,7 @@
     "src/lib/talkRatio.ts",
     "src/lib/tracing.ts",
     "src/lib/utils.ts",
+    "src/lib/uuid.ts",
     "src/lib/voice-biometrics.ts",
     "src/lib/voice-command-history.ts",
     "src/lib/voice-preferences.ts",
@@ -37555,14 +37562,13 @@
     "src/lib/__tests__/device-identity.test.ts",
     "src/lib/__tests__/dialer-favorites-and-alert.test.ts",
     "src/lib/__tests__/dialer-filter-storage.test.ts",
-    "src/lib/__tests__/dialer-tag-filter.test.ts",
-    "src/lib/__tests__/dialer-tags-and-ringtone.test.ts"
+    "src/lib/__tests__/dialer-tag-filter.test.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 173,
-   "lines": 26999,
+   "files": 174,
+   "lines": 27073,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -38417,6 +38423,7 @@
      "src/hooks/useQueueMetrics.ts",
      "src/hooks/useRingGroups.ts",
      "src/hooks/useSkills.ts",
+     "src/hooks/useTodayCallStats.ts",
      "supabase/functions/chat-widget-session/index.ts",
      "supabase/functions/email-inbound/index.ts",
      "supabase/functions/generate-coaching-track/index.ts",
@@ -38766,6 +38773,7 @@
      "src/hooks/useHoldMetrics.ts",
      "src/hooks/useQueueMetrics.ts",
      "src/hooks/useSupervisorPanel.ts",
+     "src/hooks/useTodayCallStats.ts",
      "src/pages/Scorecards.tsx",
      "supabase/functions/auto-scorecard/index.ts",
      "supabase/functions/check-goals/index.ts",
@@ -47434,6 +47442,10 @@
    {
     "file": "src/lib/sync-history.ts",
     "text": "* Insere no topo e mantém no máximo `MAX_SYNC_HISTORY_ENTRIES` itens. */"
+   },
+   {
+    "file": "src/lib/uuid.ts",
+    "text": "* Etapa 166: validacao de UUID para colunas com FK."
    },
    {
     "file": "src/lib/voice-biometrics.ts",
@@ -58749,6 +58761,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useTodayCallStats.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useUnreadConflicts.ts",
     "field": "role",
     "value": "admin",
@@ -63475,6 +63493,22 @@
     "name": "stopRecording é idempotente quando nada foi iniciado"
    },
    {
+    "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx",
+    "name": "ActiveCallDisplay - dados de rede"
+   },
+   {
+    "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx",
+    "name": "nao afirma latencia nem codec fixos"
+   },
+   {
+    "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx",
+    "name": "mostra o canal real e o estado do audio na chamada SIP"
+   },
+   {
+    "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx",
+    "name": "identifica o audio do canal WhatsApp"
+   },
+   {
     "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.saidaAudio.test.tsx",
     "name": "ActiveCallDisplay — saída de áudio da chamada"
    },
@@ -64185,6 +64219,14 @@
    {
     "file": "src/components/ui/__tests__/search-input.test.tsx",
     "name": "disabled esconde botão limpar"
+   },
+   {
+    "file": "src/components/ui/__tests__/search-input.test.tsx",
+    "name": "isLoading mostra spinner e esconde bot?o limpar"
+   },
+   {
+    "file": "src/components/ui/__tests__/search-input.test.tsx",
+    "name": "debounceMs agrupa a rajada antes de entregar ao pai"
    },
    {
     "file": "src/components/voice-security/__tests__/RedactionLogCard.test.tsx",
@@ -65737,6 +65779,14 @@
    {
     "file": "src/hooks/__tests__/useCallRecording.test.ts",
     "name": "inicia a captura e persiste o audio ao parar"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallRecording.test.ts",
+    "name": "mixa microfone e audio remoto quando o navegador permite"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallRecording.test.ts",
+    "name": "grava apenas o microfone quando nao existe audio remoto"
    },
    {
     "file": "src/hooks/__tests__/useCallRecording.test.ts",
@@ -69760,6 +69810,14 @@
    },
    {
     "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    "name": "callId usa o UUID de call_sessions informado pelo pai (etapa 166)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    "name": "setDbSessionId depois do accepted troca o id sintetico pelo UUID real"
+   },
+   {
+    "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
     "name": "startCall failed branch"
    },
    {
@@ -70153,6 +70211,34 @@
    {
     "file": "src/hooks/__tests__/useTimeOff.coverage.test.tsx",
     "name": "devolve o valor cru quando desconhecido"
+   },
+   {
+    "file": "src/hooks/__tests__/useTodayCallStats.test.tsx",
+    "name": "useTodayCallStats"
+   },
+   {
+    "file": "src/hooks/__tests__/useTodayCallStats.test.tsx",
+    "name": "conta total, atendidas e perdidas do dia e calcula a media das atendidas"
+   },
+   {
+    "file": "src/hooks/__tests__/useTodayCallStats.test.tsx",
+    "name": "nao inventa numeros quando o usuario nao tem agente vinculado"
+   },
+   {
+    "file": "src/hooks/__tests__/useTodayCallStats.test.tsx",
+    "name": "expoe erro e zera as metricas quando a leitura de call_sessions falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useTodayCallStats.test.tsx",
+    "name": "fica sem media quando nenhuma chamada atendida tem duracao medida"
+   },
+   {
+    "file": "src/hooks/__tests__/useTodayCallStats.test.tsx",
+    "name": "formatarDuracao"
+   },
+   {
+    "file": "src/hooks/__tests__/useTodayCallStats.test.tsx",
+    "name": "formata segundos, minutos e horas"
    },
    {
     "file": "src/hooks/__tests__/useTrackers.coverage.test.tsx",
@@ -70689,6 +70775,14 @@
    {
     "file": "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
     "name": "persists metrics on unmount when persistOnEnd is true"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
+    "name": "nunca grava id sintetico em call_session_id (coluna UUID com FK)"
+   },
+   {
+    "file": "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
+    "name": "preserva o UUID de call_session_id quando o id e real"
    },
    {
     "file": "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
@@ -73676,6 +73770,22 @@
    },
    {
     "file": "src/lib/__tests__/logger.test.ts",
+    "name": "masks PII keys (email, phone, document) instead of logging raw values"
+   },
+   {
+    "file": "src/lib/__tests__/logger.test.ts",
+    "name": "masks PII that shows up inside free text values"
+   },
+   {
+    "file": "src/lib/__tests__/logger.test.ts",
+    "name": "masks PII written directly in the log message"
+   },
+   {
+    "file": "src/lib/__tests__/logger.test.ts",
+    "name": "keeps ids, timestamps and plain numbers readable"
+   },
+   {
+    "file": "src/lib/__tests__/logger.test.ts",
     "name": "handles primitive data types"
    },
    {
@@ -75519,6 +75629,30 @@
     "name": "keeps non-conflicting tailwind classes"
    },
    {
+    "file": "src/lib/__tests__/uuid.test.ts",
+    "name": "cleanUuid"
+   },
+   {
+    "file": "src/lib/__tests__/uuid.test.ts",
+    "name": "aceita UUID e normaliza para minusculo"
+   },
+   {
+    "file": "src/lib/__tests__/uuid.test.ts",
+    "name": "rejeita ids sinteticos do softphone"
+   },
+   {
+    "file": "src/lib/__tests__/uuid.test.ts",
+    "name": "rejeita vazio, nulo e tipos errados"
+   },
+   {
+    "file": "src/lib/__tests__/uuid.test.ts",
+    "name": "UUID_RE nao aceita uuid truncado"
+   },
+   {
+    "file": "src/lib/__tests__/uuid.test.ts",
+    "name": "3f0e1c1a-9d2b-4b7e-8f6a"
+   },
+   {
     "file": "src/lib/__tests__/validation-schemas.test.ts",
     "name": "Primitive Schemas"
    },
@@ -76901,6 +77035,18 @@
    {
     "file": "src/pages/__tests__/Knowledge.reader.test.tsx",
     "name": "editor le o artigo e consegue ir para a edicao a partir dele"
+   },
+   {
+    "file": "src/pages/__tests__/Knowledge.semantic.test.tsx",
+    "name": "Knowledge - busca semantica ligada na tela"
+   },
+   {
+    "file": "src/pages/__tests__/Knowledge.semantic.test.tsx",
+    "name": "nao pede busca semantica para termo curto"
+   },
+   {
+    "file": "src/pages/__tests__/Knowledge.semantic.test.tsx",
+    "name": "liga a busca semantica acima de 2 caracteres"
    },
    {
     "file": "src/pages/__tests__/Knowledge.viewTracking.test.tsx",
@@ -90331,6 +90477,7 @@
       "compara:src/hooks/useQueueMetrics.ts",
       "compara:src/hooks/useRedactionLog.ts",
       "compara:src/hooks/useSuccessPlans.ts",
+      "compara:src/hooks/useTodayCallStats.ts",
       "compara:src/lib/bitrix/sync-log.ts",
       "compara:src/pages/CallHistory.tsx",
       "compara:src/pages/NumberPorting.tsx",
@@ -100221,14 +100368,6 @@
    "lines": 2,
    "doc": "/ <reference types=\"vite/client\" />"
   },
-  "src/components/SearchInput.tsx": {
-   "path": "src/components/SearchInput.tsx",
-   "lines": 89,
-   "exports": [
-    "function SearchInput"
-   ],
-   "doc": "Componente de Input de Busca @module components/SearchInput"
-  },
   "src/components/accounts/AccountJourneyControl.tsx": {
    "path": "src/components/accounts/AccountJourneyControl.tsx",
    "lines": 140,
@@ -101597,7 +101736,7 @@
   },
   "src/components/calls/UnifiedSoftphone.tsx": {
    "path": "src/components/calls/UnifiedSoftphone.tsx",
-   "lines": 398,
+   "lines": 405,
    "exports": [
     "function UnifiedSoftphone"
    ],
@@ -101855,7 +101994,7 @@
   },
   "src/components/calls/softphone/ActiveCallDisplay.tsx": {
    "path": "src/components/calls/softphone/ActiveCallDisplay.tsx",
-   "lines": 313,
+   "lines": 320,
    "exports": [
     "function ActiveCallDisplay"
    ],
@@ -101974,6 +102113,17 @@
     "const channelColors",
     "function formatCallDuration",
     "function getInitials"
+   ]
+  },
+  "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx": {
+   "path": "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "ActiveCallDisplay - dados de rede",
+    "nao afirma latencia nem codec fixos",
+    "mostra o canal real e o estado do audio na chamada SIP",
+    "identifica o audio do canal WhatsApp"
    ]
   },
   "src/components/calls/softphone/__tests__/ActiveCallDisplay.saidaAudio.test.tsx": {
@@ -105901,7 +106051,7 @@
   },
   "src/components/ui/search-input.tsx": {
    "path": "src/components/ui/search-input.tsx",
-   "lines": 92,
+   "lines": 132,
    "exports": [
     "interface SearchInputProps",
     "const SearchInput"
@@ -106048,7 +106198,7 @@
   },
   "src/components/ui/__tests__/search-input.test.tsx": {
    "path": "src/components/ui/__tests__/search-input.test.tsx",
-   "lines": 60,
+   "lines": 85,
    "is_test": true,
    "tests": [
     "SearchInput",
@@ -106059,7 +106209,9 @@
     "Esc limpa quando há valor",
     "Esc não faz nada quando valor está vazio",
     "onClear customizado sobrescreve default",
-    "disabled esconde botão limpar"
+    "disabled esconde botão limpar",
+    "isLoading mostra spinner e esconde bot?o limpar",
+    "debounceMs agrupa a rajada antes de entregar ao pai"
    ]
   },
   "src/components/voice/VoiceAssistantDialog.tsx": {
@@ -108209,7 +108361,7 @@
   },
   "src/hooks/useCallRecording.ts": {
    "path": "src/hooks/useCallRecording.ts",
-   "lines": 100,
+   "lines": 144,
    "exports": [
     "function useCallRecording"
    ],
@@ -111901,7 +112053,7 @@
   },
   "src/hooks/useQualityTrendAnalyzer.ts": {
    "path": "src/hooks/useQualityTrendAnalyzer.ts",
-   "lines": 118,
+   "lines": 119,
    "exports": [
     "function useQualityTrendAnalyzer"
    ],
@@ -113342,7 +113494,7 @@
   },
   "src/hooks/useSipCall.ts": {
    "path": "src/hooks/useSipCall.ts",
-   "lines": 480,
+   "lines": 487,
    "exports": [
     "type SipStatus",
     "interface IncomingCallInfo",
@@ -113919,6 +114071,47 @@
      "params": "req: { agent_name: string; start_date: string; end_date: string }",
      "body": "if (!req.agent_name.trim()) return 'Informe o agente'; if (!req.start_date || !req.end_date) return 'Informe o período'; if (req.end_date < req.start_date) return 'A data final não pode ser anterior à inicial'; return null;"
     }
+   ]
+  },
+  "src/hooks/useTodayCallStats.ts": {
+   "path": "src/hooks/useTodayCallStats.ts",
+   "lines": 131,
+   "exports": [
+    "interface TodayCallStats",
+    "function formatarDuracao",
+    "function useTodayCallStats"
+   ],
+   "tables": [
+    {
+     "table": "agents",
+     "op": "select"
+    },
+    {
+     "table": "call_sessions",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "agents": [
+     "id",
+     "name"
+    ],
+    "call_sessions": [
+     "agent_name",
+     "created_at",
+     "duration_seconds",
+     "status"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useTodayCallStats"
    ]
   },
   "src/hooks/useTrackers.ts": {
@@ -114518,7 +114711,7 @@
   },
   "src/hooks/useVoipQualityMonitor.ts": {
    "path": "src/hooks/useVoipQualityMonitor.ts",
-   "lines": 207,
+   "lines": 208,
    "exports": [
     "type QualityLabel",
     "interface VoipQualitySample",
@@ -115829,7 +116022,7 @@
   },
   "src/hooks/__tests__/useCallRecording.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
-   "lines": 152,
+   "lines": 154,
    "is_test": true,
    "tests": [
     "useCallRecording",
@@ -115844,11 +116037,13 @@
   },
   "src/hooks/__tests__/useCallRecording.test.ts": {
    "path": "src/hooks/__tests__/useCallRecording.test.ts",
-   "lines": 85,
+   "lines": 123,
    "is_test": true,
    "tests": [
     "useCallRecording",
     "inicia a captura e persiste o audio ao parar",
+    "mixa microfone e audio remoto quando o navegador permite",
+    "grava apenas o microfone quando nao existe audio remoto",
     "devolve null e nao grava quando o microfone e negado",
     "devolve null quando o audio sobe mas a gravacao nao e registrada no banco"
    ]
@@ -117780,7 +117975,7 @@
   },
   "src/hooks/__tests__/useSipCall.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
-   "lines": 264,
+   "lines": 290,
    "is_test": true,
    "errors": [
     "REFER rejected"
@@ -117796,6 +117991,8 @@
     "handles UA lifecycle events (connected/disconnected/unregistered)",
     "startCall is blocked outside the legal calling hours",
     "startCall dials and progresses through session events",
+    "callId usa o UUID de call_sessions informado pelo pai (etapa 166)",
+    "setDbSessionId depois do accepted troca o id sintetico pelo UUID real",
     "startCall failed branch",
     "toggleMute, toggleHold, sendDTMF, endCall, disconnect operate on session",
     "transferCall envia REFER com o destino limpo",
@@ -117958,6 +118155,20 @@
     "timeOffTypeLabel",
     "traduz os tipos conhecidos",
     "devolve o valor cru quando desconhecido"
+   ]
+  },
+  "src/hooks/__tests__/useTodayCallStats.test.tsx": {
+   "path": "src/hooks/__tests__/useTodayCallStats.test.tsx",
+   "lines": 140,
+   "is_test": true,
+   "tests": [
+    "useTodayCallStats",
+    "conta total, atendidas e perdidas do dia e calcula a media das atendidas",
+    "nao inventa numeros quando o usuario nao tem agente vinculado",
+    "expoe erro e zera as metricas quando a leitura de call_sessions falha",
+    "fica sem media quando nenhuma chamada atendida tem duracao medida",
+    "formatarDuracao",
+    "formata segundos, minutos e horas"
    ]
   },
   "src/hooks/__tests__/useTrackers.coverage.test.tsx": {
@@ -118235,7 +118446,7 @@
   },
   "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
-   "lines": 108,
+   "lines": 139,
    "is_test": true,
    "tests": [
     "useVoipQualityMonitor",
@@ -118245,6 +118456,8 @@
     "does not collect when connection is closed",
     "handles getStats failures gracefully",
     "persists metrics on unmount when persistOnEnd is true",
+    "nunca grava id sintetico em call_session_id (coluna UUID com FK)",
+    "preserva o UUID de call_session_id quando o id e real",
     "collects repeatedly on interval"
    ]
   },
@@ -119542,8 +119755,9 @@
   },
   "src/lib/logger.ts": {
    "path": "src/lib/logger.ts",
-   "lines": 92,
+   "lines": 115,
    "exports": [
+    "function mascararTexto",
     "function generateRequestId",
     "const setRequestId",
     "const getRequestId",
@@ -119555,7 +119769,7 @@
    "rule_comments": [
     "- Dev: console com prefixo estruturado. Prod: apenas warn/error."
    ],
-   "doc": "Centralized structured logger. - Dev: console com prefixo estruturado. Prod: apenas warn/error. - Mascara PII automaticamente. Suporta correlação por requestId.",
+   "doc": "Centralized structured logger. - Dev: console com prefixo estruturado. Prod: apenas warn/error. - Mascara segredos e PII (e-mail, telefone, CPF/CNPJ) em chaves, valores e na mensagem. Suporta correlacao por requestId.",
    "calc_fns": [
     {
      "name": "shouldLog",
@@ -120334,6 +120548,18 @@
      "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', }).format(value);"
     }
    ]
+  },
+  "src/lib/uuid.ts": {
+   "path": "src/lib/uuid.ts",
+   "lines": 18,
+   "exports": [
+    "const UUID_RE",
+    "function cleanUuid"
+   ],
+   "rule_comments": [
+    "* Etapa 166: validacao de UUID para colunas com FK."
+   ],
+   "doc": "Etapa 166: validacao de UUID para colunas com FK. `call_quality_metrics.call_session_id`, `voip_quality_alerts.call_session_id` e `call_translations.call_session_id` sao `UUID REFERENCES call_sessions(id)`. O softphone carimbava `sip-<epoch>` nesses campos, o Postgres recusava o valor e a metrica/tr …"
   },
   "src/lib/voice-biometrics.ts": {
    "path": "src/lib/voice-biometrics.ts",
@@ -121513,7 +121739,7 @@
   },
   "src/lib/__tests__/logger.test.ts": {
    "path": "src/lib/__tests__/logger.test.ts",
-   "lines": 158,
+   "lines": 206,
    "is_test": true,
    "rule_comments": [
     "but we must control the `isDev` detection"
@@ -121536,6 +121762,10 @@
     "handles arrays in data",
     "handles deeply nested objects (depth > 5)",
     "handles null data - preserves null through masking",
+    "masks PII keys (email, phone, document) instead of logging raw values",
+    "masks PII that shows up inside free text values",
+    "masks PII written directly in the log message",
+    "keeps ids, timestamps and plain numbers readable",
     "handles primitive data types",
     "Log format",
     "includes ISO timestamp",
@@ -122310,6 +122540,19 @@
     "handles objects",
     "merges tailwind bg colors correctly",
     "keeps non-conflicting tailwind classes"
+   ]
+  },
+  "src/lib/__tests__/uuid.test.ts": {
+   "path": "src/lib/__tests__/uuid.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "cleanUuid",
+    "aceita UUID e normaliza para minusculo",
+    "rejeita ids sinteticos do softphone",
+    "rejeita vazio, nulo e tipos errados",
+    "UUID_RE nao aceita uuid truncado",
+    "3f0e1c1a-9d2b-4b7e-8f6a"
    ]
   },
   "src/lib/__tests__/validation-schemas.test.ts": {
@@ -124114,7 +124357,7 @@
   },
   "src/pages/Calls.tsx": {
    "path": "src/pages/Calls.tsx",
-   "lines": 214,
+   "lines": 227,
    "exports": [
     "default Calls"
    ],
@@ -124487,7 +124730,7 @@
   },
   "src/pages/Knowledge.tsx": {
    "path": "src/pages/Knowledge.tsx",
-   "lines": 352,
+   "lines": 356,
    "exports": [
     "function Knowledge"
    ],
@@ -126053,6 +126296,16 @@
     "agente abre o conteudo completo do artigo, nao so o resumo",
     "mostra o erro de carregamento com opcao de tentar de novo",
     "editor le o artigo e consegue ir para a edicao a partir dele"
+   ]
+  },
+  "src/pages/__tests__/Knowledge.semantic.test.tsx": {
+   "path": "src/pages/__tests__/Knowledge.semantic.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "Knowledge - busca semantica ligada na tela",
+    "nao pede busca semantica para termo curto",
+    "liga a busca semantica acima de 2 caracteres"
    ]
   },
   "src/pages/__tests__/Knowledge.viewTracking.test.tsx": {
@@ -138237,10 +138490,105 @@
   }
  },
  "git": {
-  "sha": "ebe41fd81f5515b852f5e37ff03edc2302f37853",
+  "sha": "6442195511d78892c2210105c7a35f67ebbc4482",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6442195",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(conhecimento): ligar a busca semantica na tela de artigos (#794)",
+    "files": [
+     "src/pages/Knowledge.tsx",
+     "src/pages/__tests__/Knowledge.semantic.test.tsx"
+    ]
+   },
+   {
+    "sha": "31c9d37",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): registrar provas de 6 pendencias verificadas em 2026-12-12 (#791)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md"
+    ]
+   },
+   {
+    "sha": "41b4e75",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useTodayCallStats.test.tsx",
+     "src/hooks/useTodayCallStats.ts",
+     "src/pages/Calls.tsx"
+    ]
+   },
+   {
+    "sha": "9e059da",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)",
+    "files": [
+     "src/components/calls/softphone/ActiveCallDisplay.tsx",
+     "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx"
+    ]
+   },
+   {
+    "sha": "17bf577",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)",
+    "files": [
+     "src/components/calls/UnifiedSoftphone.tsx",
+     "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
+     "src/hooks/__tests__/useCallRecording.test.ts",
+     "src/hooks/useCallRecording.ts"
+    ]
+   },
+   {
+    "sha": "02faafe",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(calls): gravar metricas e traducoes com o UUID real da sessao (#790)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/calls/UnifiedSoftphone.tsx",
+     "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+     "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
+     "src/hooks/useQualityTrendAnalyzer.ts",
+     "src/hooks/useSipCall.ts",
+     "src/hooks/useVoipQualityMonitor.ts",
+     "src/lib/__tests__/uuid.test.ts",
+     "src/lib/uuid.ts"
+    ]
+   },
+   {
+    "sha": "5c05c5a",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(ui): unificar o campo de busca e ligar spinner/debounce na versao usada (#788)",
+    "files": [
+     "src/components/SearchInput.tsx",
+     "src/components/ui/__tests__/search-input.test.tsx",
+     "src/components/ui/search-input.tsx"
+    ]
+   },
+   {
+    "sha": "27a12df",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): mascarar PII (e-mail, telefone, CPF/CNPJ) no logger (#781)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/lib/__tests__/logger.test.ts",
+     "src/lib/logger.ts"
+    ]
+   },
    {
     "sha": "ebe41fd",
     "date": "2026-12-11",
@@ -138508,177 +138856,87 @@
      "docs/qa/05-PROGRESSO.md",
      "docs/qa/08-FIO-ENTRADA-TELEFONIA.md"
     ]
-   },
-   {
-    "sha": "c762e09",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(banco): revoga os ultimos EXECUTE de anon em funcoes e fecha o default privilege (#757)",
-    "files": [
-     "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
-     "supabase/migrations/manifest.json"
-    ]
-   },
-   {
-    "sha": "074d7c0",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(telefonia/deploy): corrige achados ja resolvidos e confirma producao no ar (#761)",
-    "files": [
-     "docs/agentes/lovable-deploy.md",
-     "docs/agentes/telefonia-voip.md"
-    ]
-   },
-   {
-    "sha": "5c954ce",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(cadencias): mostra o historico de execucao de cada inscricao (#760)",
-    "files": [
-     "src/hooks/__tests__/useCadences.coverage.test.tsx",
-     "src/hooks/useCadences.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/Cadences.tsx",
-     "src/pages/__tests__/Cadences.crud.test.tsx"
-    ]
-   },
-   {
-    "sha": "0f01dde",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(ui): menu mobile da landing abre a navegacao em vez de ficar inerte (#759)",
-    "files": [
-     "src/pages/marketing/MarketingLayout.tsx",
-     "src/pages/marketing/__tests__/MarketingLayout.menu.test.tsx"
-    ]
-   },
-   {
-    "sha": "746736b",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(chat): widget público que consome a função chat-widget-session (#758)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "src/components/chat-widget/ChatConversation.tsx",
-     "src/components/settings/ChatWidgetSettings.tsx",
-     "src/lib/chat-widget/__tests__/client.test.ts",
-     "src/lib/chat-widget/__tests__/embed.test.ts",
-     "src/lib/chat-widget/client.ts",
-     "src/lib/chat-widget/embed.ts",
-     "src/pages/ChatWidget.tsx",
-     "src/pages/Settings.tsx",
-     "src/routes/publicRoutes.tsx"
-    ]
-   },
-   {
-    "sha": "0a51f28",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)",
-    "files": [
-     "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
-     "src/components/settings/VoipSettings.tsx"
-    ]
-   },
-   {
-    "sha": "5980793",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)",
-    "files": [
-     "src/pages/Marketplace.tsx"
-    ]
-   },
-   {
-    "sha": "465af1c",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)",
-    "files": [
-     "docs/agentes/edge-functions.md",
-     "src/lib/elevenlabs-stub.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
-   ],
-   [
-    "docs/edge-functions/README.md",
-    8
+    14
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    8
+    12
    ],
    [
-    "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "supabase/migrations/manifest.json",
-    2
-   ],
-   [
-    "docs/agentes/lovable-deploy.md",
-    2
-   ],
-   [
-    "docs/agentes/telefonia-voip.md",
-    2
-   ],
-   [
-    "src/components/callbacks/ScheduleCallbackDialog.tsx",
-    1
-   ],
-   [
-    "src/components/callbacks/__tests__/ScheduleCallbackDialog.autor.test.tsx",
-    1
-   ],
-   [
-    "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx",
-    1
-   ],
-   [
-    "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
-    1
-   ],
-   [
-    "src/components/calls/ActiveCallBar.tsx",
-    1
-   ],
-   [
-    "src/components/dialer/CreateCampaignDialog.tsx",
-    1
-   ],
-   [
-    "src/components/dialer/__tests__/CreateCampaignDialog.autor.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/voip-trunks-manage/index.ts",
-    1
-   ],
-   [
-    "docs/estado/componentes-parte1.md",
-    1
+    "docs/edge-functions/README.md",
+    7
    ],
    [
     "src/components/calls/softphone/ActiveCallDisplay.tsx",
+    2
+   ],
+   [
+    "src/components/calls/UnifiedSoftphone.tsx",
+    2
+   ],
+   [
+    "src/pages/Knowledge.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useCallMediaInfo.test.tsx",
+    "src/pages/__tests__/Knowledge.semantic.test.tsx",
     1
    ],
    [
-    "src/hooks/useCallMediaInfo.ts",
+    "src/hooks/__tests__/useTodayCallStats.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useTodayCallStats.ts",
+    1
+   ],
+   [
+    "src/pages/Calls.tsx",
+    1
+   ],
+   [
+    "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useCallRecording.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useCallRecording.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useQualityTrendAnalyzer.ts",
+    1
+   ],
+   [
+    "src/hooks/useSipCall.ts",
+    1
+   ],
+   [
+    "src/hooks/useVoipQualityMonitor.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/uuid.test.ts",
     1
    ]
   ]

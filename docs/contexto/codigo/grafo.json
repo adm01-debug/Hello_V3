@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1016,
- "arestas": 4076,
+ "nos": 1017,
+ "arestas": 4079,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 291
+   "importado_por": 292
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 262
+   "importado_por": 261
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 216
+   "importado_por": 217
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 149
+   "importado_por": 148
   },
   {
    "arquivo": "src/lib/safe-date.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 105
+   "importado_por": 104
   },
   {
    "arquivo": "src/hooks/usePageTitle.ts",
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "importado_por": 28
+   "importado_por": 29
   },
   {
    "arquivo": "src/lib/tracing.ts",
@@ -117,11 +117,11 @@
    "importado_por": 25
   },
   {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 24
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 25
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/ui/alert.tsx",
    "importado_por": 24
   },
   {
@@ -137,12 +137,12 @@
    "importado_por": 19
   },
   {
-   "arquivo": "src/lib/safe-number.ts",
+   "arquivo": "src/hooks/useAuth.ts",
    "importado_por": 19
   },
   {
-   "arquivo": "src/hooks/useAuth.ts",
-   "importado_por": 18
+   "arquivo": "src/lib/safe-number.ts",
+   "importado_por": 19
   },
   {
    "arquivo": "supabase/functions/_shared/numeric-body-schemas.ts",
@@ -186,7 +186,6 @@
   ]
  },
  "orfaos": [
-  "src/components/SearchInput.tsx",
   "src/components/ui/animations.tsx",
   "src/components/ui/aspect-ratio.tsx",
   "src/components/ui/breadcrumb.tsx",
@@ -228,19 +227,19 @@
    "importado_por": 46
   },
   {
-   "modulo": "lib",
-   "depende_de": 5,
-   "importado_por": 55
-  },
-  {
    "modulo": "pages",
    "depende_de": 58,
    "importado_por": 2
   },
   {
+   "modulo": "lib",
+   "depende_de": 5,
+   "importado_por": 54
+  },
+  {
    "modulo": "components/ui",
    "depende_de": 2,
-   "importado_por": 55
+   "importado_por": 54
   },
   {
    "modulo": "integrations/supabase",

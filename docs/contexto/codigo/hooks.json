@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 212,
+ "total": 213,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1147,13 +1147,14 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_arquivos": [
     "src/components/alerts/CallAlertsList.tsx",
     "src/components/dialer/phone/SyncHistoryPanel.tsx",
     "src/contexts/AuthContext.tsx",
     "src/hooks/auth/index.ts",
     "src/hooks/useNotifications.ts",
+    "src/hooks/useTodayCallStats.ts",
     "src/lib/labels.ts",
     "src/pages/CallPark.tsx",
     "src/pages/CallQueues.tsx",
@@ -1544,7 +1545,7 @@
    "hooks_exportados": [
     "useCallRecording"
    ],
-   "linhas": 100,
+   "linhas": 144,
    "dominio": "hooks",
    "tabelas": [
     "call_recordings"
@@ -3277,7 +3278,7 @@
     "src/hooks/usePredictiveDialer.ts",
     "src/pages/PhoneDialer.tsx"
    ],
-   "coberto_por_testes": 11
+   "coberto_por_testes": 12
   },
   {
    "arquivo": "src/hooks/useMultiDeviceRing.ts",
@@ -3712,7 +3713,7 @@
    "hooks_exportados": [
     "useQualityTrendAnalyzer"
    ],
-   "linhas": 118,
+   "linhas": 119,
    "dominio": "hooks",
    "tabelas": [
     "voip_quality_alerts"
@@ -4336,7 +4337,7 @@
    "hooks_exportados": [
     "useSipCall"
    ],
-   "linhas": 480,
+   "linhas": 487,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4606,6 +4607,32 @@
     "src/pages/Scheduling.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useTodayCallStats.ts",
+   "hooks_exportados": [
+    "useTodayCallStats"
+   ],
+   "linhas": 131,
+   "dominio": "hooks",
+   "tabelas": [
+    "agents",
+    "call_sessions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Calls.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTrackers.ts",
@@ -5081,7 +5108,7 @@
    "hooks_exportados": [
     "useVoipQualityMonitor"
    ],
-   "linhas": 207,
+   "linhas": 208,
    "dominio": "hooks",
    "tabelas": [
     "call_quality_metrics"

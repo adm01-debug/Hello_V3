@@ -7,22 +7,22 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (331)",
+   "src/components (330)",
    "src/pages (131)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (191)",
+   "src/hooks (192)",
    "src/components (12)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (90)",
+   "src/lib (91)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (486)",
+   "co-localizado (__tests__) (490)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -40,15 +40,15 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (89%)",
+  "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (53%)",
+  "servicos": "kebab-case (52%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (470)"
+  ".tsx (469)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(chamadas): gravar quem realmente agendou, criou a campanha e atendeu a chamada (#786)",
-   "fix(voip): listar o tronco preferido primeiro e explicar a prioridade no formulario (#785)",
-   "fix(softphone): latencia e codec vem do WebRTC, nao de literais (#780)",
-   "chore(auditoria): provar 13 pendencias ja resolvidas no ledger (#784)",
-   "fix(slo): avisar quem opera quando o SLO e violado (item C1) (#783)"
+   "feat(conhecimento): ligar a busca semantica na tela de artigos (#794)",
+   "chore(auditoria): registrar provas de 6 pendencias verificadas em 2026-12-12 (#791)",
+   "fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)",
+   "fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)",
+   "fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)"
   ]
  },
  "pr_template": null,

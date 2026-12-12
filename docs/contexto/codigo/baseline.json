@@ -2,11 +2,51 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ebe41fd81f5515b852f5e37ff03edc2302f37853",
+  "commit": "6442195511d78892c2210105c7a35f67ebbc4482",
   "branch": "main",
-  "data_commit": "2026-12-11T22:11:49-03:00",
+  "data_commit": "2026-12-11T23:31:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6442195",
+    "data": "2026-12-11",
+    "assunto": "feat(conhecimento): ligar a busca semantica na tela de artigos (#794)"
+   },
+   {
+    "sha": "31c9d37",
+    "data": "2026-12-11",
+    "assunto": "chore(auditoria): registrar provas de 6 pendencias verificadas em 2026-12-12 (#791)"
+   },
+   {
+    "sha": "41b4e75",
+    "data": "2026-12-11",
+    "assunto": "fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)"
+   },
+   {
+    "sha": "9e059da",
+    "data": "2026-12-11",
+    "assunto": "fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)"
+   },
+   {
+    "sha": "17bf577",
+    "data": "2026-12-11",
+    "assunto": "fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)"
+   },
+   {
+    "sha": "02faafe",
+    "data": "2026-12-11",
+    "assunto": "fix(calls): gravar metricas e traducoes com o UUID real da sessao (#790)"
+   },
+   {
+    "sha": "5c05c5a",
+    "data": "2026-12-11",
+    "assunto": "chore(ui): unificar o campo de busca e ligar spinner/debounce na versao usada (#788)"
+   },
+   {
+    "sha": "27a12df",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): mascarar PII (e-mail, telefone, CPF/CNPJ) no logger (#781)"
+   },
    {
     "sha": "ebe41fd",
     "data": "2026-12-11",
@@ -91,57 +131,17 @@
     "sha": "c5ea401",
     "data": "2026-12-11",
     "assunto": "fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)"
-   },
-   {
-    "sha": "e4dc386",
-    "data": "2026-12-11",
-    "assunto": "fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)"
-   },
-   {
-    "sha": "7f8d24a",
-    "data": "2026-12-11",
-    "assunto": "feat(dashboard): persiste o layout de widgets em user_preferences (#764)"
-   },
-   {
-    "sha": "28fea1c",
-    "data": "2026-12-11",
-    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)"
-   },
-   {
-    "sha": "100b375",
-    "data": "2026-12-11",
-    "assunto": "fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)"
-   },
-   {
-    "sha": "2a710e9",
-    "data": "2026-12-11",
-    "assunto": "docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)"
-   },
-   {
-    "sha": "c762e09",
-    "data": "2026-12-11",
-    "assunto": "fix(banco): revoga os ultimos EXECUTE de anon em funcoes e fecha o default privilege (#757)"
-   },
-   {
-    "sha": "074d7c0",
-    "data": "2026-12-11",
-    "assunto": "docs(telefonia/deploy): corrige achados ja resolvidos e confirma producao no ar (#761)"
-   },
-   {
-    "sha": "5c954ce",
-    "data": "2026-12-10",
-    "assunto": "feat(cadencias): mostra o historico de execucao de cada inscricao (#760)"
    }
   ],
-  "arquivos_mudados_7d": 534,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 253
+    "mudancas": 256
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 168
+    "mudancas": 165
    },
    {
     "pasta": "src/lib/__tests__",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 65
+    "mudancas": 67
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 51
+    "mudancas": 55
    },
    {
     "pasta": "src/lib/security",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/components/admin",
@@ -180,12 +180,12 @@
     "mudancas": 33
    },
    {
-    "pasta": "src/components/compliance",
-    "mudancas": 29
+    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 32
    },
    {
-    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 28
+    "pasta": "src/components/compliance",
+    "mudancas": 29
    },
    {
     "pasta": "src/components/executive",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 168
+    "mudancas": 165
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -207,11 +207,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 28
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 32
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -219,6 +215,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
@@ -238,7 +238,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "deno.lock",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 7
    },
    {
@@ -254,15 +262,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2140,
-  "arquivos_codigo": 1528,
-  "linhas_codigo": 205030,
+  "arquivos_total": 2145,
+  "arquivos_codigo": 1533,
+  "linhas_codigo": 205714,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 89,
-  "componentes": 470,
-  "hooks": 212,
+  "modulos": 88,
+  "componentes": 469,
+  "hooks": 213,
   "edge_functions": 101,
   "tabelas": 175,
   "migrations": 354,
   "cron_jobs": 23,
-  "testes": 586,
+  "testes": 590,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 139
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 416,
-   "linhas": 49718
+   "linhas": 49791
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,24 +411,24 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 403,
-   "linhas": 53243
+   "arquivos": 405,
+   "linhas": 53664
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8704
   },
   "src/lib": {
-   "arquivos": 187,
-   "linhas": 21922
+   "arquivos": 189,
+   "linhas": 22038
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 173,
-   "linhas": 26999
+   "arquivos": 174,
+   "linhas": 27073
   },
   "src/routes": {
    "arquivos": 5,
@@ -506,7 +506,7 @@
   },
   {
    "arquivo": "src/hooks/useSipCall.ts",
-   "linhas": 480
+   "linhas": 487
   },
   {
    "arquivo": "src/hooks/useDNCCompliance.ts",
@@ -525,6 +525,10 @@
    "linhas": 406
   },
   {
+   "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+   "linhas": 405
+  },
+  {
    "arquivo": "src/pages/PhoneDialer.tsx",
    "linhas": 403
   },
@@ -538,10 +542,6 @@
   },
   {
    "arquivo": "src/components/calls/ActiveCallBar.tsx",
-   "linhas": 398
-  },
-  {
-   "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
    "linhas": 398
   },
   {
@@ -639,7 +639,6 @@
   "tabelas_com_drift_migration_vs_types": [],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
-   "src/components/SearchInput.tsx",
    "src/components/ui/animations.tsx",
    "src/components/ui/breadcrumb.tsx",
    "src/components/ui/carousel.tsx",
@@ -655,7 +654,6 @@
   ],
   "componentes_com_nome_duplicado": [
    "KpiCards",
-   "SearchInput",
    "Skeleton",
    "Toaster"
   ],

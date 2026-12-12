@@ -30,11 +30,6 @@
    "src/routes/protectedRoutes.tsx",
    "src/routes/publicRoutes.tsx"
   ],
-  "src/components/SearchInput.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/accounts/AccountJourneyControl.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2905,7 +2900,8 @@
   "src/hooks/useQualityTrendAnalyzer.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
-   "src/lib/metrics/mos.ts"
+   "src/lib/metrics/mos.ts",
+   "src/lib/uuid.ts"
   ],
   "src/hooks/useQueueAudioPrompts.ts": [
    "src/integrations/supabase/client.ts",
@@ -3073,6 +3069,11 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useTodayCallStats.ts": [
+   "src/hooks/useAuth.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/useTrackers.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
@@ -3168,7 +3169,8 @@
   "src/hooks/useVoipQualityMonitor.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
-   "src/lib/metrics/mos.ts"
+   "src/lib/metrics/mos.ts",
+   "src/lib/uuid.ts"
   ],
   "src/hooks/useVoipRecommendationActions.ts": [
    "src/integrations/supabase/client.ts",
@@ -3658,7 +3660,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/contexts/SipContext.tsx",
-   "src/hooks/usePageTitle.ts"
+   "src/hooks/usePageTitle.ts",
+   "src/hooks/useTodayCallStats.ts"
   ],
   "src/pages/ChatWidget.tsx": [
    "src/components/chat-widget/ChatConversation.tsx"

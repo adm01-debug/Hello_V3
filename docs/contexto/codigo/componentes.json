@@ -1,16 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 470,
- "orfaos": 13,
+ "total": 469,
+ "orfaos": 12,
  "nomes_duplicados": {
   "KpiCards": [
    "src/components/admin/webhook-health/KpiCards.tsx",
    "src/pages/call-analytics/KpiCards.tsx"
-  ],
-  "SearchInput": [
-   "src/components/SearchInput.tsx",
-   "src/components/ui/search-input.tsx"
   ],
   "Skeleton": [
    "src/components/ui/skeleton-loader.tsx",
@@ -1112,7 +1108,7 @@
     "ActiveCallDisplay"
    ],
    "export_default": null,
-   "linhas": 313,
+   "linhas": 320,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAudioOutputDevices",
@@ -1189,7 +1185,7 @@
     "UnifiedSoftphone"
    ],
    "export_default": null,
-   "linhas": 398,
+   "linhas": 405,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAgentStatus",
@@ -3749,20 +3745,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/SearchInput.tsx",
-   "exports": [
-    "SearchInput"
-   ],
-   "export_default": "SearchInput",
-   "linhas": 89,
-   "dominio": "components",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/security-alerts/AlertDetailsDialog.tsx",
    "exports": [
     "AlertDetailsDialog"
@@ -4374,7 +4356,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 261,
+   "usado_por": 260,
    "orfao": false
   },
   {
@@ -4677,7 +4659,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 105,
+   "usado_por": 104,
    "orfao": false
   },
   {
@@ -4866,7 +4848,7 @@
     "SearchInputProps"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 132,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -6127,11 +6109,12 @@
     "Calls"
    ],
    "export_default": "Calls",
-   "linhas": 214,
+   "linhas": 227,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
-    "useSipContext"
+    "useSipContext",
+    "useTodayCallStats"
    ],
    "tabelas": [],
    "edges": [],
@@ -6529,7 +6512,7 @@
     "Knowledge"
    ],
    "export_default": "Knowledge",
-   "linhas": 352,
+   "linhas": 356,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
