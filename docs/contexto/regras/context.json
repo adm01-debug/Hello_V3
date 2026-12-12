@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e9067c474df1524a82f4d9f33635f2489f69e49e",
+  "sha": "2a5331bd1d2721e9a414a4a0264a4d1c51b272d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 15:50 UTC",
+  "generated_at": "2026-12-12 18:17 UTC",
   "files_total": 2218,
   "code_files": 1986,
-  "code_lines": 244158
+  "code_lines": 244160
  },
  "version": "1.3.2",
- "facts_hash": "809bab4604078ed2",
+ "facts_hash": "ddea2d811ae41026",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37160,7 +37160,7 @@
   {
    "module": "src/hooks",
    "files": 407,
-   "lines": 54341,
+   "lines": 54343,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -119101,7 +119101,7 @@
   },
   "src/hooks/__tests__/useWavoipCall.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
-   "lines": 344,
+   "lines": 346,
    "is_test": true,
    "tests": [
     "useWavoipCall",
@@ -139219,10 +139219,28 @@
   }
  },
  "git": {
-  "sha": "e9067c474df1524a82f4d9f33635f2489f69e49e",
+  "sha": "2a5331bd1d2721e9a414a4a0264a4d1c51b272d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2a5331b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)",
+    "files": [
+     "src/hooks/__tests__/useWavoipCall.coverage.test.tsx"
+    ]
+   },
+   {
+    "sha": "9bf18b1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): comprova que os jobs de cron da etapa de bloat/indices existem em producao (#836)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md"
+    ]
+   },
    {
     "sha": "e9067c4",
     "date": "2026-12-12",
@@ -139559,32 +139577,6 @@
      "supabase/functions/rls-audit/index.ts",
      "supabase/functions/rls-audit/tabelas-criticas.ts"
     ]
-   },
-   {
-    "sha": "6ddc0ea",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(dados): expurgar registros de teste de carga e impedir nova contaminacao (#796)",
-    "files": [
-     ".env.example",
-     "docs/edge-functions/README.md",
-     "supabase/functions/global-load-test/index.ts",
-     "supabase/migrations/20261212170000_expurgar_dados_de_teste.sql",
-     "supabase/migrations/manifest.json"
-    ]
-   },
-   {
-    "sha": "94dfcbd",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(chamadas): abrir a central de chamadas com o telefone que veio de outro sistema (#804)",
-    "files": [
-     "scripts/bundle-budget.json",
-     "src/components/calls/UnifiedSoftphone.tsx",
-     "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
-     "src/hooks/useDeepLinkTelefone.ts",
-     "src/pages/Calls.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -139598,15 +139590,15 @@
    ],
    [
     "supabase/migrations/manifest.json",
-    7
+    6
    ],
    [
     "docs/edge-functions/README.md",
-    7
+    6
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    3
+    4
    ],
    [
     "scripts/inventario/gerar-banco.mjs",
@@ -139625,8 +139617,8 @@
     2
    ],
    [
-    ".env.example",
-    2
+    "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
+    1
    ],
    [
     "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",

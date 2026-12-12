@@ -2513,7 +2513,7 @@
   {
    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 344,
+   "linhas": 346,
    "testa": [
     "src/hooks/useWavoipCall.ts"
    ],

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)",
+   "docs(auditoria): comprova que os jobs de cron da etapa de bloat/indices existem em producao (#836)",
    "fix(banco): fixa security_invoker nas 3 views de diagnostico e fecha o drift (etapa 320) (#834)",
    "fix(inventario): remove dois falsos positivos do gerador (RLS allowlist e invoke em comentario) (#832)",
-   "chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)",
-   "fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)",
-   "fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)"
+   "chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)"
   ]
  },
  "pr_template": null,
