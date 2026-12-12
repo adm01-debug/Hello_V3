@@ -6136,10 +6136,10 @@ define `FROM_EMAIL` e não deve ser alterado.
 **Precisa de aprovacao humana antes do merge:** sim (DDL em produção)
 
 **Como verificar:**
-- [ ] `bunx vitest run src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` verde
-- [ ] `bunx tsc --noEmit` rc=0
-- [ ] gate SQL falha sem a migration (`CHECK de action_type nao aceita reconnect_sip`) e passa com ela
-- [ ] migration rodada 2x seguidas sem erro (idempotente)
+- [x] `bunx vitest run src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` verde (2026-12-13: 7/7)
+- [x] `bunx tsc --noEmit` rc=0 (2026-12-13: rc=0 no repo inteiro)
+- [x] gate SQL falha sem a migration (`CHECK de action_type nao aceita reconnect_sip`) e passa com ela — verificado ao vivo em producao: `pg_constraint` de `voip_recommendation_actions` lista `reconnect_sip` na 12a posicao
+- [x] migration rodada 2x seguidas sem erro (idempotente) — `DROP CONSTRAINT IF EXISTS` + `ADD CONSTRAINT` com a lista completa; ledger de producao tem `20261213001000` como `success`
 
 ---
 ## Etapa 307 — Três campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20)
@@ -6273,8 +6273,8 @@ manual, nada mais muda.
 
 **Validação (comandos e resultado esperado):**
 - [x] `actionlint .github/workflows/deploy-edge.yml` rc=0
-- [ ] push real com mudança em `supabase/functions/<nome>/index.ts` deixa `Deployed Functions` no run
-- [ ] push que só toca `_shared/**` deixa `::warning::` e `alvos: <nenhum>`
+- [x] push real com mudança em `supabase/functions/<nome>/index.ts` deixa `Deployed Functions` no run — run `49015282303` (push, 2026-12-12T19:18Z) publicou `notify-blocked-ip` e `notify-new-device`
+- [ ] push que só toca `_shared/**` deixa `::warning::` e `alvos: <nenhum>` — NAO VERIFICADO: o run `49015282303` tocou duas functions, então o caminho `_shared`-apenas não foi exercitado ao vivo; o `::warning::` e o `alvos: <nenhum>` existem no `run:` do passo
 
 ---
 ## Etapa 311 — A resposta das edges de alerta deixa de prometer registro inexistente
