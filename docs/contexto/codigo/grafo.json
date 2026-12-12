@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1013,
- "arestas": 4070,
+ "nos": 1016,
+ "arestas": 4076,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 37
+   "importado_por": 39
   },
   {
    "arquivo": "supabase/functions/_shared/resilience.ts",
@@ -255,7 +255,7 @@
   {
    "modulo": "contexts",
    "depende_de": 3,
-   "importado_por": 9
+   "importado_por": 10
   },
   {
    "modulo": "components/calls",

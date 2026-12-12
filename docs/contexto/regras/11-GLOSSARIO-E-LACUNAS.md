@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36bcc64aa9` · branch `main` · 2026-12-12 00:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ebe41fd81f` · branch `main` · 2026-12-12 02:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -306,8 +306,8 @@
 | `AcaoPedido` (TS) | aprovar \| nao_encontrado \| ja_processado \| expirado |  | `supabase/functions/approve-password-reset/regra.ts` |
 | `SeveridadeEspera` (TS) | critical \| warning |  | `supabase/functions/check-hold-alerts/severity.ts` |
 | `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed", "resolved" |  | `supabase/functions/enforce-sla/index.ts` |
-| `BudgetStatus` (TS) | healthy \| warning \| exhausted \| unknown |  | `supabase/functions/health-check/slo-budget.ts` |
-| … +8 linhas — lista completa em `context.json` | | | |
+| `SeveridadeAlerta` (TS) | warning \| critical |  | `supabase/functions/health-check/slo-alerta.ts` |
+| … +9 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -359,6 +359,7 @@
 | status | valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/wavoip-call/index.ts` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/layout/AppSidebar.tsx`<br>`compara:src/components/ui/sidebar.tsx` |
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
+| status | valor `succeeded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCallMediaInfo.ts` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCriticalAlertNotifications.ts`<br>`compara:src/hooks/useHoldSoundAlert.ts`<br>`compara:src/lib/call-audio.ts`<br>`compara:src/lib/incoming-call-alert.ts` |
 | status | valor `ok` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/admin/database-health/types.ts` |
 | status | valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactInsights.ts` |

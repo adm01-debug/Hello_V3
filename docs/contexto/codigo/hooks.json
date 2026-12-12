@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 211,
+ "total": 212,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -332,12 +332,14 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 36,
+   "usado_por": 38,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
     "src/components/auth/ReauthDialog.tsx",
     "src/components/auth/SessionExpiredDialog.tsx",
+    "src/components/callbacks/ScheduleCallbackDialog.tsx",
+    "src/components/dialer/CreateCampaignDialog.tsx",
     "src/components/layout/AppLayout.tsx",
     "src/components/layout/AppSidebar.tsx",
     "src/contexts/ReauthContext.tsx",
@@ -361,9 +363,7 @@
     "src/pages/Index.tsx",
     "src/pages/Knowledge.tsx",
     "src/pages/Learning.tsx",
-    "src/pages/Login.tsx",
-    "src/pages/Onboarding.tsx",
-    "src/pages/Passkeys.tsx"
+    "src/pages/Login.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -1413,6 +1413,26 @@
     "src/components/call-history/CallSessionsList.tsx",
     "src/pages/CallHistory.tsx",
     "src/pages/PhoneDialer.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useCallMediaInfo.ts",
+   "hooks_exportados": [
+    "useCallMediaInfo"
+   ],
+   "linhas": 110,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/calls/softphone/ActiveCallDisplay.tsx"
    ],
    "coberto_por_testes": 1
   },

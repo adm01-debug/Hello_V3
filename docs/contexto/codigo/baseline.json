@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36bcc64aa9144ad8cd1372d80bd9cf1e9b2c3c78",
+  "commit": "ebe41fd81f5515b852f5e37ff03edc2302f37853",
   "branch": "main",
-  "data_commit": "2026-12-11T21:15:07-03:00",
+  "data_commit": "2026-12-11T22:11:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ebe41fd",
+    "data": "2026-12-11",
+    "assunto": "fix(chamadas): gravar quem realmente agendou, criou a campanha e atendeu a chamada (#786)"
+   },
+   {
+    "sha": "7b458ab",
+    "data": "2026-12-11",
+    "assunto": "fix(voip): listar o tronco preferido primeiro e explicar a prioridade no formulario (#785)"
+   },
+   {
+    "sha": "a58f532",
+    "data": "2026-12-11",
+    "assunto": "fix(softphone): latencia e codec vem do WebRTC, nao de literais (#780)"
+   },
+   {
+    "sha": "7285e64",
+    "data": "2026-12-11",
+    "assunto": "chore(auditoria): provar 13 pendencias ja resolvidas no ledger (#784)"
+   },
+   {
+    "sha": "1e61621",
+    "data": "2026-12-11",
+    "assunto": "fix(slo): avisar quem opera quando o SLO e violado (item C1) (#783)"
+   },
    {
     "sha": "36bcc64",
     "data": "2026-12-11",
@@ -106,38 +131,13 @@
     "sha": "5c954ce",
     "data": "2026-12-10",
     "assunto": "feat(cadencias): mostra o historico de execucao de cada inscricao (#760)"
-   },
-   {
-    "sha": "0f01dde",
-    "data": "2026-12-10",
-    "assunto": "fix(ui): menu mobile da landing abre a navegacao em vez de ficar inerte (#759)"
-   },
-   {
-    "sha": "746736b",
-    "data": "2026-12-10",
-    "assunto": "feat(chat): widget público que consome a função chat-widget-session (#758)"
-   },
-   {
-    "sha": "0a51f28",
-    "data": "2026-12-10",
-    "assunto": "fix(voip): tronco SIP para de oferecer Wavoip como operadora (#755)"
-   },
-   {
-    "sha": "5980793",
-    "data": "2026-12-10",
-    "assunto": "fix(marketplace): WhatsApp e Wavoip deixam de ser anunciados como disponiveis (#754)"
-   },
-   {
-    "sha": "465af1c",
-    "data": "2026-12-10",
-    "assunto": "docs(edges): tabela de desvios para de descrever 3 falhas que nao existem mais (#753)"
    }
   ],
-  "arquivos_mudados_7d": 524,
+  "arquivos_mudados_7d": 534,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 252
+    "mudancas": 253
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -157,23 +157,23 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 49
+    "mudancas": 51
    },
    {
     "pasta": "src/lib/security",
     "mudancas": 44
    },
    {
+    "pasta": "docs/edge-functions/README.md",
+    "mudancas": 41
+   },
+   {
     "pasta": "src/pages/__tests__",
     "mudancas": 40
    },
    {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 39
-   },
-   {
     "pasta": "src/components/admin",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "src/pages/admin",
@@ -184,12 +184,12 @@
     "mudancas": 29
    },
    {
-    "pasta": "src/components/executive",
-    "mudancas": 26
+    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 28
    },
    {
-    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 25
+    "pasta": "src/components/executive",
+    "mudancas": 26
    },
    {
     "pasta": "src/components/network",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 39
+    "mudancas": 41
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 25
+    "mudancas": 28
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2132,
-  "arquivos_codigo": 1520,
-  "linhas_codigo": 204265,
+  "arquivos_total": 2140,
+  "arquivos_codigo": 1528,
+  "linhas_codigo": 205030,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 89,
   "componentes": 470,
-  "hooks": 211,
+  "hooks": 212,
   "edge_functions": 101,
   "tabelas": 175,
   "migrations": 354,
   "cron_jobs": 23,
-  "testes": 581,
+  "testes": 586,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 139
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 414,
-   "linhas": 49616
+   "arquivos": 416,
+   "linhas": 49718
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 401,
-   "linhas": 53064
+   "arquivos": 403,
+   "linhas": 53243
   },
   "src/integrations": {
    "arquivos": 4,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 259,
-   "linhas": 29097
+   "arquivos": 263,
+   "linhas": 29581
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -563,7 +563,7 @@
  ],
  "qualidade": {
   "any": 74,
-  "console_log": 186,
+  "console_log": 187,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

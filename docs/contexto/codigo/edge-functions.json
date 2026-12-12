@@ -1764,13 +1764,16 @@
   {
    "nome": "health-check",
    "entrada": "supabase/functions/health-check/index.ts",
-   "arquivos": 2,
-   "linhas": 251,
+   "arquivos": 4,
+   "linhas": 497,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "notification_preferences",
+    "notifications",
+    "user_roles",
     "voip_trunk_health_checks",
     "webhook_flush_metrics"
    ],
@@ -1795,7 +1798,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 5
   },
   {
    "nome": "ldap-sync",
@@ -3552,7 +3555,7 @@
    "nome": "voip-trunks-manage",
    "entrada": "supabase/functions/voip-trunks-manage/index.ts",
    "arquivos": 1,
-   "linhas": 217,
+   "linhas": 219,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

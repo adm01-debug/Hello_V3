@@ -354,7 +354,7 @@
     "VoipTrunkFormDrawer"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 157,
    "dominio": "components/admin",
    "hooks_locais": [
     "useSaveTrunk"
@@ -857,9 +857,10 @@
     "ScheduleCallbackDialog"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 323,
    "dominio": "components/callbacks",
    "hooks_locais": [
+    "useAuthContext",
     "useScheduledCallbacks"
    ],
    "tabelas": [],
@@ -1111,10 +1112,11 @@
     "ActiveCallDisplay"
    ],
    "export_default": null,
-   "linhas": 310,
+   "linhas": 313,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAudioOutputDevices",
+    "useCallMediaInfo",
     "useLiveSentiment",
     "useVoiceCommand"
    ],
@@ -2009,9 +2011,10 @@
     "CreateCampaignDialog"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 239,
    "dominio": "components/dialer",
    "hooks_locais": [
+    "useAuthContext",
     "usePredictiveDialer"
    ],
    "tabelas": [],
@@ -5329,7 +5332,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 38,
    "orfao": false
   },
   {

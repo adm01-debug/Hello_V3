@@ -14023,6 +14023,7 @@
    "criada_em": "20260315144312_5b41e5e7-ff57-40a1-ad7e-68133720c86c.sql",
    "usada_no_front": 2,
    "usada_em_edges": [
+    "health-check",
     "process-digest",
     "send-notification"
    ],
@@ -14226,6 +14227,7 @@
    "usada_em_edges": [
     "enforce-sla",
     "generate-coaching-track",
+    "health-check",
     "process-digest",
     "send-notification",
     "voip-failover-notifier"
@@ -20378,6 +20380,7 @@
     "database-cleanup",
     "export-data-lake",
     "fuzz-test-runner",
+    "health-check",
     "ldap-sync",
     "suggest-shift-swaps",
     "voip-trunks-manage"

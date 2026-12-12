@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (190)",
+   "src/hooks (191)",
    "src/components (12)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (481)",
+   "co-localizado (__tests__) (486)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(voip): health check mede OPTIONS SIP em vez de HEAD HTTP (#782)",
-   "fix(seguranca): nao entregar webhook sem assinatura quando o HMAC falha (#778)",
-   "fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)",
-   "fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)",
-   "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)"
+   "fix(chamadas): gravar quem realmente agendou, criou a campanha e atendeu a chamada (#786)",
+   "fix(voip): listar o tronco preferido primeiro e explicar a prioridade no formulario (#785)",
+   "fix(softphone): latencia e codec vem do WebRTC, nao de literais (#780)",
+   "chore(auditoria): provar 13 pendencias ja resolvidas no ledger (#784)",
+   "fix(slo): avisar quem opera quando o SLO e violado (item C1) (#783)"
   ]
  },
  "pr_template": null,

@@ -1448,21 +1448,38 @@
    "arquivo": "src/pages/Callbacks.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
     "useCallback",
+    "useContext",
     "useEffect",
     "useLockedWrite",
+    "useMemo",
     "useNavigate",
     "usePageTitle",
+    "useRef",
     "useScheduledCallbacks",
     "useState"
    ],
    "hooks_locais": [
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
     "useLockedWrite",
     "usePageTitle",
     "useScheduledCallbacks"
    ],
    "tabelas": [
-    "scheduled_callbacks"
+    "scheduled_callbacks",
+    "user_profiles",
+    "user_roles"
    ],
    "rpcs": [],
    "edges": [],
@@ -1473,7 +1490,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -1498,6 +1515,7 @@
     "useAuthState",
     "useBitrix",
     "useCallContext",
+    "useCallMediaInfo",
     "useCallRecording",
     "useCallSession",
     "useCallTimers",
@@ -1544,6 +1562,7 @@
     "useAuthState",
     "useBitrix",
     "useCallContext",
+    "useCallMediaInfo",
     "useCallRecording",
     "useCallSession",
     "useCallTimers",
@@ -1619,7 +1638,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": false,
