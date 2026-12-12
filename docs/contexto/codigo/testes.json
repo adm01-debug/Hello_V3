@@ -3155,11 +3155,11 @@
   {
    "arquivo": "src/lib/__tests__/security-alerts-webhook.test.ts",
    "tipo": "unit",
-   "linhas": 198,
+   "linhas": 214,
    "testa": [
     "src/lib/security-alerts-webhook.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/lib/__tests__/session-expiry.test.ts",

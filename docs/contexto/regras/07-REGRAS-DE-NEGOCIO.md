@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5d7e6e6b4` · branch `main` · 2026-12-12 00:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `24c199d1ea` · branch `main` · 2026-12-12 00:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2820,7 +2820,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4073 testes em 498 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4074 testes em 498 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2869,6 +2869,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 16 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
 | `src/hooks/__tests__/useTimeOff.coverage.test.tsx` | 16 | useTimeOff · lists requests on success · list error leaves requests empty · create success shows toast … |
 | `src/hooks/__tests__/useVoipTrunks.coverage.test.tsx` | 16 | useVoipTrunks (coverage) · lists trunks · lists assignments · throws when invoke returns error … |
+| `src/lib/__tests__/security-alerts-webhook.test.ts` | 16 | security-alerts-webhook · isValidHttpUrl · aceita http/https e rejeita esquemas inválidos · persistência (URL / retries) … |
 | `src/lib/__tests__/tracing.coverage.test.ts` | 16 | tracing (coverage) · exports header name constants · returns undefined trace id/operation when no scope is active · withTrace generates id, sets operation, and clears on success … |
 | `src/lib/__tests__/utils.coverage.test.ts` | 16 | utils (coverage) · merges class names · dedups tailwind conflicts · handles conditional / falsy values … |
 | `src/hooks/__tests__/useAvatar.test.ts` | 15 | useAvatar · does not request a signed url when there is no path · resolves a signed url for an existing avatar · clears the url when signing fails … |
@@ -2876,7 +2877,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSuccessPlans.coverage.test.tsx` | 15 | useSuccessPlans · loads plans and milestones with accountId · loads plans without accountId · handles empty plans (no milestone fetch) … |
 | `src/lib/__tests__/call-queue.test.ts` | 15 | call-queue :: clampInt · sempre devolve inteiro dentro da faixa · usa o fallback para valores não finitos · call-queue :: normalizeQueueDraft … |
 | `src/lib/__tests__/safe-number.test.ts` | 15 | safe-number · safeParseInt · PBT: nunca retorna NaN, mesmo com entrada hostil · PBT: números válidos são truncados · PBT: respeita min/max clamp … |
-| `src/lib/__tests__/security-alerts-webhook.test.ts` | 15 | security-alerts-webhook · isValidHttpUrl · aceita http/https e rejeita esquemas inválidos · persistência (URL / retries) … |
 | `src/lib/__tests__/voipRecommendationCoaching.coverage.test.ts` | 15 | voipRecommendationCoaching · schedules a coaching check with mosBefore captured · does not schedule duplicates for the same recommendation · captures null mosBefore when supabase returns empty data … |
 | `src/hooks/__tests__/useCallSession.coverage.test.tsx` | 14 | useCallSession · starts a session successfully · returns null on start error · addTranscript/addAnalysis no-op without session … |
 | `src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx` | 14 | limite de chamadas simultaneas do agente (etapa 118) · respeita max_concurrent_calls = 1 do agente em vez do 3 do navegador · cai no teto de 3 quando o agente nao informa o limite · nao aceita limite acima do teto absoluto … |

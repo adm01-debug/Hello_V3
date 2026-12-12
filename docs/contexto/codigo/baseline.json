@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5d7e6e6b4851e35590bfe3db9431bfcf644cf8e",
+  "commit": "24c199d1ea3cf7b3392bae596b4878aacc38205e",
   "branch": "main",
-  "data_commit": "2026-12-11T20:42:31-03:00",
+  "data_commit": "2026-12-11T21:06:27-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "24c199d",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): nao entregar webhook sem assinatura quando o HMAC falha (#778)"
+   },
    {
     "sha": "f5d7e6e",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "d4de624",
     "data": "2026-12-10",
     "assunto": "fix(telefonia): wavoip-call deixa de fingir chamada e responde 501 (#752)"
-   },
-   {
-    "sha": "52d4e01",
-    "data": "2026-12-09",
-    "assunto": "feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)"
    }
   ],
-  "arquivos_mudados_7d": 530,
+  "arquivos_mudados_7d": 523,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 99
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 23
+    "mudancas": 24
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -218,12 +218,12 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": "package.json",
     "mudancas": 14
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 14
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 13
    },
    {
     "arquivo": "bun.lock",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2130,
   "arquivos_codigo": 1518,
-  "linhas_codigo": 203790,
+  "linhas_codigo": 203818,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 187,
-   "linhas": 21894
+   "linhas": 21922
   },
   "src/main.tsx": {
    "arquivos": 1,

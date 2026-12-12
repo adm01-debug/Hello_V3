@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seguranca): nao entregar webhook sem assinatura quando o HMAC falha (#778)",
    "fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)",
    "fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)",
    "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)",
-   "chore(docs): anotar na auditoria os achados que a varredura provou resolvidos (#774)",
-   "docs(progresso): corrigir nota A-296 - migration agent_status_history ja aplicada (#771)"
+   "chore(docs): anotar na auditoria os achados que a varredura provou resolvidos (#774)"
   ]
  },
  "pr_template": null,

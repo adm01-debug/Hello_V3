@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5d7e6e6b4851e35590bfe3db9431bfcf644cf8e` (2026-12-11T20:42:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `24c199d1ea3cf7b3392bae596b4878aacc38205e` (2026-12-11T21:06:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2130 |
 | arquivos_codigo | 1518 |
-| linhas_codigo | 203790 |
+| linhas_codigo | 203818 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -390,19 +390,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11861 nós · 30783 arestas · 1054 comunidades · grafo do commit `f5d7e6e6`
-- comunidades maiores: lucide-react (379), cn (250), vitest (243), supabase/client.ts (226), react (205), usePageTitle (203), traceHeaders (173), @tanstack/react-query (121), buildCorsHeaders (113), PredictiveDialerPanel.tsx (108), validator.ts (103), snapshot.py (100)
+- 11861 nós · 30788 arestas · 1040 comunidades · grafo do commit `24c199d1`
+- comunidades maiores: lucide-react (340), cn (238), react (221), vitest (186), traceHeaders (181), supabase/client.ts (180), safe-date.ts (176), buildCorsHeaders (168), @tanstack/react-query (143), 5. Em uso por rota (108), snapshot.py (100), sonner (99)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (168)
 - docs/edge-functions/README.md (38)
-- docs/audits/auditoria-pendencias-2026-12-05.md (23)
+- docs/audits/auditoria-pendencias-2026-12-05.md (24)
 - src/integrations/supabase/types.ts (15)
 - .github/workflows/ci.yml (14)
-- docs/agentes/banco.md (14)
 - package.json (14)
+- docs/agentes/banco.md (13)
 - bun.lock (12)
 - supabase/migrations/manifest.json (9)
 - .env.example (8)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `24c199d` fix(seguranca): nao entregar webhook sem assinatura quando o HMAC falha (#778)
 - 2026-12-11 `f5d7e6e` fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)
 - 2026-12-11 `5d19ec6` fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)
 - 2026-12-11 `e9c767d` fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `7f8d24a` feat(dashboard): persiste o layout de widgets em user_preferences (#764)
 - 2026-12-11 `28fea1c` docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#741)
 - 2026-12-11 `100b375` fix(telefonia): completeTransfer fecha a sessao no banco e no CRM (#763)
-- 2026-12-11 `2a710e9` docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
