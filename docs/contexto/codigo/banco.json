@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 359,
+ "migrations": 360,
  "seeds": [],
  "avisos": [
   "43 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -162,6 +162,7 @@
   "retencao_apagar_lote",
   "retencao_limpar_cron_detalhes",
   "rh_espelho_registrar_sync",
+  "rh_espelho_sincronizar",
   "rollback_migration",
   "security_alert_sources",
   "snapshot_deals_daily",
@@ -1052,7 +1053,7 @@
   {
    "nome": "sync-colaboradores-dp-hourly",
    "agenda": "20 * * * *",
-   "migration": "20261206210000_espelho_colaboradores_dp.sql"
+   "migration": "20261212180000_sync_colaboradores_dp_no_banco.sql"
   },
   {
    "nome": "sync-colaboradores-dp-limpar-respostas",

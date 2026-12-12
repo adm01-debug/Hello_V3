@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(colaboradores): sincronizar o espelho do DP dentro do banco (#797)",
    "feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)",
    "feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)",
    "fix(seguranca): impedir troca de agent_id no proprio perfil (#787)",
-   "fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)",
-   "docs(qa): registrar que o deploy de edge era cego e como verificar (etapa 308) (#812)"
+   "fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)"
   ]
  },
  "pr_template": null,

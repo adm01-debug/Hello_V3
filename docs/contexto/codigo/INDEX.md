@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d8180475cdf26c20df5a16f141874382ab59261c` (2026-12-12T05:02:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9adf1787d5bcb0c913691ea7b41e9537bb99eade` (2026-12-12T05:29:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1496), SQL (438), Markdown (140), JavaScript (39), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1496), SQL (440), Markdown (140), JavaScript (39), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2160 |
+| arquivos_total | 2162 |
 | arquivos_codigo | 1539 |
 | linhas_codigo | 206667 |
 | rotas | 110 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 214 |
 | edge_functions | 101 |
 | tabelas | 175 |
-| migrations | 359 |
+| migrations | 360 |
 | cron_jobs | 34 |
-| testes | 597 |
+| testes | 598 |
 | workflows | 7 |
 | scripts | 44 |
 | docs_md | 140 |
@@ -353,7 +353,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `queue-metrics-check` */5 * * * * (20261205140000_queue_metrics_cron_sem_host_literal.sql)
 - `retencao_logs_diaria` 20 4 * * * (20261205005000_retencao_logs_por_classe.sql)
 - `retencao-logs-diaria` 5 4 * * * (20261204240000_retencao_logs_em_lotes.sql)
-- `sync-colaboradores-dp-hourly` 20 * * * * (20261206210000_espelho_colaboradores_dp.sql)
+- `sync-colaboradores-dp-hourly` 20 * * * * (20261212180000_sync_colaboradores_dp_no_banco.sql)
 - `sync-colaboradores-dp-limpar-respostas` 25 * * * * (20261206210000_espelho_colaboradores_dp.sql)
 - `vacuum-hot-audit-logs` 30 4 * * 0 (20261212150000_reagendar_jobs_manutencao.sql)
 - `vacuum-hot-call-control-audit-logs` 48 4 * * 0 (20261212150000_reagendar_jobs_manutencao.sql)
@@ -401,20 +401,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11992 nós · 31105 arestas · 1098 comunidades · grafo do commit `d8180475`
-- comunidades maiores: vitest (251), card.tsx (239), cn (230), supabase/client.ts (189), react (185), protectedRoutes.tsx (143), badge.tsx (134), validator.ts (123), dialog.tsx (112), ONDA 2 — Fluxos principais quebrados (056–100) (108), snapshot.py (100), ref_https (100)
+- 11996 nós · 31109 arestas · 1062 comunidades · grafo do commit `9adf1787`
+- comunidades maiores: lucide-react (311), button.tsx (253), vitest (195), protectedRoutes.tsx (193), supabase/client.ts (189), buildCorsHeaders (178), usePageTitle (167), @tanstack/react-query (154), safe-date.ts (148), cn (121), useQueueMetrics.ts (111), sonner (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (168)
+- docs/qa/05-PROGRESSO.md (169)
 - docs/edge-functions/README.md (47)
-- docs/audits/auditoria-pendencias-2026-12-05.md (35)
-- .github/workflows/ci.yml (16)
+- docs/audits/auditoria-pendencias-2026-12-05.md (36)
+- .github/workflows/ci.yml (15)
 - src/integrations/supabase/types.ts (13)
 - bun.lock (12)
 - package.json (12)
-- supabase/migrations/manifest.json (11)
+- supabase/migrations/manifest.json (12)
 - .env.example (10)
 - docs/agentes/banco.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
@@ -464,6 +464,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `9adf178` fix(colaboradores): sincronizar o espelho do DP dentro do banco (#797)
 - 2026-12-12 `d818047` feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)
 - 2026-12-12 `9238aa6` feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)
 - 2026-12-12 `d0a8e49` fix(seguranca): impedir troca de agent_id no proprio perfil (#787)
@@ -478,7 +479,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `d9bca85` fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)
 - 2026-12-12 `6ddc0ea` chore(dados): expurgar registros de teste de carga e impedir nova contaminacao (#796)
 - 2026-12-12 `94dfcbd` feat(chamadas): abrir a central de chamadas com o telefone que veio de outro sistema (#804)
-- 2026-12-12 `990c84f` fix(conhecimento): editor volta a achar o proprio rascunho na busca (#802)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
