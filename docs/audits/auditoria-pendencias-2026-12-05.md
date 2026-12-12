@@ -264,7 +264,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [alta] useTrunkRealtimeMetrics: ocupação de tronco por rateio fictício (H4-02). `[resolvido]` `src/hooks/useTrunkRealtimeMetrics.ts:33` conta linhas abertas de `voip_trunk_usage_metrics` (sem `ended_at`) por tronco e divide por `max_channels` — nada de rateio.
 - [alta] Prioridade de tronco contraditória entre manage (asc) e failover (desc) (E2-23). `[verificado 2026-12-11: nao existe mais]` o unico ponto que ordena `voip_trunks.priority` e `voip-trunks-manage/index.ts:59` (`ascending: true`); nenhuma edge consome a ordem inversa.
 - [méd] Canal SMS bidirecional ausente (I23, 013)
-- [méd] Softphone exibe 'Latência: 45ms' e 'Codec: OPUS' fixos durante a chamada (NOVO-01)
+- [méd] Softphone exibe 'Latência: 45ms' e 'Codec: OPUS' fixos durante a chamada (NOVO-01) — **[resolvido 2026-12-11]** `src/hooks/useCallMediaInfo.ts` le codec (`inbound-rtp` -> `codec.mimeType`) e RTT (`remote-inbound-rtp`/`candidate-pair`) de `pc.getStats()`; `ActiveCallDisplay.tsx:171-172` mostra o valor medido ou `--`, nunca literal
 - [méd] Guard de integridade do AGENTS.md inócuo no push para main (A-044)
 - [méd] Auditoria a11y axe-core automatizada em 30 páginas (ONDA38-1)
 - [méd] Motor de cadências não envia e-mail/WhatsApp (só notificação interna) (agentes-db-07)
