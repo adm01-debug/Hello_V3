@@ -22,6 +22,7 @@ import {
   type ConversationChannel,
   type ConversationStatus,
   type Conversation,
+  type ConversationMessage,
 } from '@/hooks/useConversations';
 import { cn } from '@/lib/utils';
 
@@ -271,7 +272,7 @@ export default function Inbox() {
 
 interface ThreadProps {
   conversation: Conversation;
-  messages: Array<{ id: string; direction: string; sender_type: string; sender_name: string | null; content: string; is_private_note: boolean | null; created_at: string }>;
+  messages: ConversationMessage[];
   draft: string;
   setDraft: (v: string) => void;
   isPrivateNote: boolean;
@@ -367,6 +368,12 @@ function ConversationThread({ conversation, messages, draft, setDraft, isPrivate
                     {isNote ? 'Nota interna · ' : ''}{m.sender_name || m.sender_type}
                   </div>
                   <div className="whitespace-pre-wrap break-words">{m.content}</div>
+                  {!inbound && !isNote && m.metadata?.delivery === 'nao_entregue' && (
+                    <div className="mt-1 flex items-center gap-1 text-[10px] font-medium text-warning">
+                      <AlertTriangle className="h-3 w-3" />
+                      não entregue ao cliente · sem provedor de envio
+                    </div>
+                  )}
                   <div className="text-[10px] opacity-50 mt-1 text-right">
                     {safeFormatDistanceToNow(m.created_at, { locale: ptBR, addSuffix: true })}
                   </div>
