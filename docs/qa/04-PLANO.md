@@ -6004,6 +6004,25 @@ Cada evento dispara `fetchMetrics`, que faz **3 consultas**. Em call center as l
 [ ] deploy confirmado, quando se aplica
 [ ] etapa marcada no arquivo de progresso
 
+## Etapa 303 - O editor voltou a achar o proprio rascunho na Base de Conhecimento
+**Onda / Severidade / Camada:** 8 / Alta / UI
+**Achados resolvidos:** A-348
+**Problema hoje:** `src/pages/Knowledge.tsx:34-38` passava `status: isEditor ? undefined : 'published'` para `useKbArticles`, mas o hook tratava ausencia como default: `if (params.status) q = q.eq('status', params.status); else q = q.eq('status', 'published')` (`src/hooks/useKnowledgeBase.ts`). Ou seja `undefined` virava **published**, e admin/supervisor - os unicos que podem ver rascunho pela RLS `Admin/Supervisor view all articles` - nunca encontravam o artigo em rascunho que estavam escrevendo, nem na busca por palavra-chave. A busca semantica tinha o mesmo furo por outro caminho: `match_kb_articles` fixa `WHERE kb.status = 'published'` por dentro.
+**Causa raiz:** o parametro `status` nao distinguia "sem filtro" de "nao informado"; o valor `undefined` foi escolhido como sentinela de "todos" mas o hook o interpretava como default.
+**Caminho recomendado:** aceitar o sentinela explicito `status: 'all'` (sem filtro, RLS continua separando quem le rascunho), manter `undefined` como comportamento historico (publicados) para nao abrir rascunho para agente, e na busca semantica com `'all'` completar o resultado do RPC com a busca por palavra-chave sem filtro de status, deduplicando por id.
+**Arquivos e objetos a tocar:** `src/hooks/useKnowledgeBase.ts`; `src/pages/Knowledge.tsx`; `src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx`.
+**Nao tocar / armadilhas:** nao remover o default `published` - o filtro no cliente e defesa em profundidade sobre a policy de RLS, e agente nao deve ver rascunho nem por engano de chamada.
+**Depende de:** nenhuma etapa - **Libera:** nada
+**Risco e como reverter:** baixo - reverter = voltar `status: isEditor ? undefined : 'published'`.
+**Precisa de aprovacao humana antes do merge:** nao.
+**Como verificar:** `bunx vitest run src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx` - 20 testes passam, incluindo "status all nao filtra status" (prova que nenhum `eq('status', ...)` e aplicado), "sem status mantem o filtro historico de publicados" e o merge semantico com rascunho; `bunx tsc --noEmit` sem erros.
+**Checklist de conclusao:**
+[ ] mudanca aplicada so nos arquivos listados
+[x] typecheck, lint e testes dos arquivos tocados passam
+[x] verificacao acima executada, com a evidencia registrada
+[ ] deploy confirmado, quando se aplica
+[ ] etapa marcada no arquivo de progresso
+
 ---
 
 ## Etapa 304 — Destravar o CI: a label `ubuntu-24.04` deixou de receber runner
