@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Radio, MessageCircle, Headphones, Info, ExternalLink } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -10,6 +10,7 @@ import { SipConnectionStatus } from '@/components/calls/SipConnectionStatus';
 import { useSipContext } from '@/contexts/SipContext';
 import { toast } from 'sonner';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { useTodayCallStats, formatarDuracao } from '@/hooks/useTodayCallStats';
 
 // O painel so aparece durante a chamada e concentra o maior peso da rota (hooks de
 // traducao/hints + scroll-area): carrega sob demanda para o chunk da pagina caber no
@@ -23,12 +24,7 @@ const Calls = () => {
   const sip = useSipContext();
   const navigate = useNavigate();
 
-  const [callStats] = useState({
-    today: 12,
-    answered: 10,
-    missed: 2,
-    avgDuration: '3:45'
-  });
+  const callStats = useTodayCallStats();
 
   return (
     <div className="space-y-6 relative">
@@ -71,23 +67,40 @@ const Calls = () => {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Estatísticas de Hoje</CardTitle>
+              <CardDescription>
+                {callStats.loading
+                  ? 'Carregando chamadas do dia...'
+                  : callStats.error
+                    ? callStats.error
+                    : callStats.hasAgent
+                      ? 'Chamadas registradas para você hoje'
+                      : 'Seu usuário não está vinculado a um agente'}
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
                 <div>
-                  <p className="text-2xl font-bold text-primary">{callStats.today}</p>
+                  <p className="text-2xl font-bold text-primary">
+                    {callStats.loading ? '--' : callStats.today}
+                  </p>
                   <p className="text-xs text-muted-foreground">Total</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-success">{callStats.answered}</p>
+                  <p className="text-2xl font-bold text-success">
+                    {callStats.loading ? '--' : callStats.answered}
+                  </p>
                   <p className="text-xs text-muted-foreground">Atendidas</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-destructive">{callStats.missed}</p>
+                  <p className="text-2xl font-bold text-destructive">
+                    {callStats.loading ? '--' : callStats.missed}
+                  </p>
                   <p className="text-xs text-muted-foreground">Perdidas</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">{callStats.avgDuration}</p>
+                  <p className="text-2xl font-bold">
+                    {callStats.loading ? '--' : formatarDuracao(callStats.avgDurationSeconds)}
+                  </p>
                   <p className="text-xs text-muted-foreground">Duração Média</p>
                 </div>
               </div>
