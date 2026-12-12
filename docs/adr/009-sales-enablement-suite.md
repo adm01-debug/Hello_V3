@@ -45,9 +45,16 @@ Após a entrega da suíte Conversation Intelligence (ADR 008), o próximo gap co
 - RLS coerente com hierarquia já estabelecida (`get_user_agent_name`, `is_admin_or_supervisor`)
 
 ### Negativas / pendências
-- Engine de cadências (cron job que processa `next_action_at`) ainda não implementado — apenas modelo + UI
+- ~~Engine de cadências (cron job que processa `next_action_at`) ainda não implementado~~ —
+  **implementado depois deste ADR** (etapa 085): `supabase/migrations/20261128100000_cadence_tick_motor.sql`
+  cria `public.cadence_tick(p_limit)` (`SECURITY DEFINER`, `FOR UPDATE SKIP LOCKED`) e o job pg_cron
+  `cadence-tick` (`*/15 * * * *`, `select public.cadence_tick(200)`), com histórico em
+  `public.cadence_step_runs` e gate `supabase/tests/cadence_tick_rls_test.sql`
 - Sync bidirecional Bitrix de deals fica como follow-up (depende de validação de fluxo CRM com o cliente)
-- Detecção automática de tracker matches em transcrições requer worker dedicado (próxima iteração)
+- ~~Detecção automática de tracker matches em transcrições requer worker dedicado~~ —
+  **implementada depois deste ADR** (etapa 005): regra pura em
+  `supabase/functions/_shared/tracker-detection.ts`, chamada por `transcribe-recording/index.ts:231-244`,
+  que grava em `tracker_matches` quando a transcrição fica pronta
 
 ## Referências
 - `supabase/functions/compute-deal-health/index.ts`

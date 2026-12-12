@@ -668,7 +668,7 @@ Várias etapas dependem de uma escolha de negócio. Registre cada resposta aqui,
 | 100 | Qual canal o softphone deve abrir por padrão? | | |
 | 103 | A taxa de abandono deve entrar no denominador do nível de serviço? | | |
 | 142 | Com o bloqueio geográfico ligado e nenhum país cadastrado: libera ou bloqueia? | | |
-| 149 | As 4 tabelas sem uso podem ser removidas? | | |
+| 149 | As 4 tabelas sem uso podem ser removidas? | Sim — remover as 3 sem consumidor; `account_journey_history` preservada (tem uso em `useAccountJourney.ts`) | 2026-12-11 |
 | 154 | Resumo automático em toda chamada (custo de IA) ou sob demanda? | | |
 | 155 | Há base legal e aviso ao cliente para biometria de voz? | | |
 | 170 | A meta de disponibilidade é 99% ou 99,9%? | 99,9% — é o SLA contratual publicado na página de status; 99% era divergência da edge | 2026-11-24 |
