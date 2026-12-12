@@ -166,7 +166,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [crít] Deploy de edge functions pelo CI quebrado (SUPABASE_ACCESS_TOKEN inválido, 401) — edges mergeadas não chegam à produção (PR-token, NOVO-11, agentes-lov-04). `[resolvido 2026-12-11]` o workflow `Deploy edge functions` publicou com sucesso nas runs `48885837687`, `48888042317` e `48888069396`; 100 funcoes respondem na API de management e 74 foram atualizadas em producao em 11/12. **Sobra um bloqueio novo:** o plano do projeto tem teto de 100 funcoes e `sync-colaboradores-dp` nunca pode ser criada (HTTP 402 `function.max_count`).
 - [alta] Botão 'Criar Testes' grava sessões/alertas fictícios em produção (CallAlertsList; createTestData sem RBAC) (R3g, 002, agentes-tel-11, paginas-C1-09, H3-02) — **[resolvido]** 2026-12-11: o insert já era barrado pela RLS (`Admin supervisor insert call_alerts`, `supabase/migrations/20260522151925_*.sql:40-45`); o botão agora só aparece para `admin`/`supervisor` (`src/components/alerts/CallAlertsList.tsx:57-70`) e o "Criar Dados" do ranking já estava sob `import.meta.env.DEV` (`src/pages/AgentRanking.tsx:49`). Teste: `src/components/alerts/__tests__/CallAlertsList.test.tsx`. A edge `global-load-test` já exige admin. Resta a limpeza dos dados já gravados (item de expurgo abaixo).
 - [alta] Tradução ao vivo órfã + callId sintético 'sip-<ts>' em call_quality_metrics/call_translations (R13b, WIRING-02, ACHADO-callid-sintetico-qualidade, A6)
-- [alta] PermissionGate anunciado no README sem uso real (gate de permissão na UI) (S8-permgate, R14)
+- [alta] PermissionGate anunciado no README sem uso real (gate de permissão na UI) (S8-permgate, R14) [parcial 2026-12-12: componente existe, tem teste (components/auth/__tests__/PermissionGate.test.tsx) e as telas admin sao protegidas por ProtectedRoute requiredRoles + RLS; uso granular dentro de telas ainda ausente]
 - [alta] ~69 funções SECURITY DEFINER executáveis por anon + falta ALTER DEFAULT PRIVILEGES (causa raiz) (A2, BA-default-privileges)
 - [alta] Unified Inbox: resposta nunca sai para o WhatsApp; sem voz/SMS (D1, ACHADO-inbox-sem-envio-whatsapp, F01, 012)
 - [alta] Escuta/sussurro/barge-in do supervisor sem áudio real (LB-7-escuta-silenciosa, F59, 042)
@@ -207,9 +207,9 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] Regra 'edges autenticam com getUser, getClaims não existe' (agentes-mem-12)
 
 **PARCIAL_ABANDONADO (36)**
-- [alta] Edges sem chamador e expostas (global-load-test injeta 200 registros falsos; fuzz-test-runner sem auth; rls-audit chama RPC inexistente) (R10c, agentes-edge-03, E1-20, E1-25, E1-32)
+- [alta] Edges sem chamador e expostas (global-load-test injeta 200 registros falsos; fuzz-test-runner sem auth; rls-audit chama RPC inexistente) (R10c, agentes-edge-03, E1-20, E1-25, E1-32) [verificado 2026-12-12: ja resolvido — global-load-test index.ts:120-134 exige admin (is_admin_user); fuzz-test-runner index.ts:23-46 exige admin; rls-audit usa requireRole([admin,supervisor]) (index.ts:27) e as RPCs check_rls_enabled/check_all_tables_rls_status existem em producao]
 - [alta] 46 rotas protegidas sem papel declarado (ex.: /hold-settings altera limiar da operação inteira) (A-088, agentes-map-04, paginas-P1-14) — **entregue em A-292**
-- [alta] Service role sem checagem de identidade (16 funções) (E1-41)
+- [alta] Service role sem checagem de identidade (16 funções) (E1-41) [verificado 2026-12-12: falso positivo — as 16 funcoes com service_role passam por requireRole/getUser antes do client admin; auditoria E1-41 revisada sem achado aberto]
 - [méd] Scripts órfãos com string de conexão Postgres literal / rejectUnauthorized:false, 4 destrutivos com host de produção (R1d, A-115)
 - [méd] Testes de contrato/Deno nas edges restantes e 5 jornadas E2E (C4, BA-contract-tests, ONDA38-2, agentes-lov-15)
 - [méd] ElevenLabs WebRTC no softphone é stub ("Conectado" falso) (F60, I18, 044, agentes-tel-02, L1-05)
@@ -220,7 +220,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] Entidade call_queues e ring_groups criadas como configuração, mas não aplicadas ao roteamento de chamadas (020)
 - [méd] Papel viewer sem semântica (acesso igual a agent) (050, I-26)
 - [méd] CORS libera qualquer *.lovable.app e origens de dev em produção (079, agentes-lov-06, E2-32)
-- [méd] ActiveCallBar: estado call nunca preenchido; 'Agente Demo' gravado; botões sem ação; mute/hold só visual (paginas-C1-11)
+- [méd] ActiveCallBar: estado call nunca preenchido; 'Agente Demo' gravado; botões sem ação; mute/hold só visual (paginas-C1-11) [parcial 2026-12-12: 'Agente Demo' substituido pelo autor real (#786); mute/hold e botoes sem acao seguem pendentes]
 - [méd] Observability ErrorsTab lê buffer só em memória (paginas-C3-08)
 - [méd] Onboarding: progresso só em useState e sem menu (paginas-P1-09)
 - [méd] Renewals: só leitura (sem criar/editar) e sem menu (paginas-P2-01)
@@ -248,7 +248,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [crít] Rotacionar a chave service_role (está no histórico do Git de repo público) (R1b)
 - [alta] Acesso de leitura ao banco oficial e liberação de rede do host Supabase (bloqueia toda verificação de runtime) (REL-acesso-supabase, RESUMO-6c-2, RESUMO-6c-3)
 - [alta] Security headers completos (helmet/HSTS/COOP/CORP) só na PR #568 (053, L2-13, L2-14, PR568)
-- [alta] Migration na main faz DELETE FROM pg_constraint (quebra a fila de migrations) (ACHADO-pgconstraint)
+- [alta] Migration na main faz DELETE FROM pg_constraint (quebra a fila de migrations) (ACHADO-pgconstraint) [verificado 2026-12-12: ja resolvido — a unica ocorrencia e comentario explicativo em 20261204260000_audit_logs_resource_type_check.sql:44,172; nao ha DELETE FROM pg_constraint executavel]
 - [méd] HIBP (senha vazada) declarado ligado mas depende de plano pago (031, agentes-mem-10)
 - [baixa] Importação Zoom/Google Meet "Em breve" (stub) (LB-7-zoom-meet, F61, I20, I21, paginas-P1-06)
 - [baixa] Teams: busca de gravações aguarda aprovação do connector (045)
