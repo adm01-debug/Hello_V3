@@ -27,6 +27,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { usePredictiveDialer, CreateCampaignInput } from '@/hooks/usePredictiveDialer';
+import { useAuthContext } from '@/contexts/AuthContext';
 import { safeParseInt } from '@/lib/safe-number';
 
 interface CreateCampaignDialogProps {
@@ -37,6 +38,7 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { createCampaign } = usePredictiveDialer();
+  const { profile } = useAuthContext();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -67,7 +69,7 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
       retry_delay_minutes: formData.retry_delay_minutes,
       working_hours_start: formData.working_hours_start + ':00',
       working_hours_end: formData.working_hours_end + ':00',
-   created_by: 'Agente Demo',
+   created_by: profile?.full_name ?? profile?.email,
    status: 'active'
     };
 

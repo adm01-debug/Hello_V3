@@ -127,6 +127,7 @@ export function VoipTrunkFormDrawer({ open, onOpenChange, trunk }: Props) {
             <div className="space-y-2">
               <Label htmlFor="priority">Prioridade</Label>
               <Input id="priority" type="number" value={form.priority} onChange={e => setForm({ ...form, priority: Number(e.target.value) })} />
+              <p className="text-xs text-muted-foreground">Maior valor = preferido no failover automático.</p>
             </div>
           </div>
 
