@@ -13,7 +13,7 @@ concurrency:
 jobs:
   quality:
     name: Lint • Type-check • Test • Build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     # 15 min nao cobre o caminho completo: vitest leva ~4 min (401 arquivos) e
     # `playwright install --with-deps` leva ~9 min; o job era cancelado no meio
     # do E2E e a PR ficava BLOCKED para sempre (#728/#730 em 2026-12-08).
@@ -215,7 +215,7 @@ jobs:
 
   security:
     name: Security audit
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -232,7 +232,7 @@ jobs:
   # quebra na hora do restore — que e a pior hora possivel.
   banco-descartavel:
     name: Banco descartavel • apply + RLS
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
       postgres:
