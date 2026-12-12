@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
  import { VoipQualityIndicator } from '../VoipQualityIndicator';
 import { AudioOutputSelector } from '../AudioOutputSelector';
 import { useAudioOutputDevices } from '@/hooks/useAudioOutputDevices';
+import { useCallMediaInfo } from '@/hooks/useCallMediaInfo';
 import { TransferCallDialog } from '../TransferCallDialog';
 import { channelIcons, formatCallDuration } from './constants';
 
@@ -54,6 +55,8 @@ export function ActiveCallDisplay({
   const audioOutput = useAudioOutputDevices(remoteAudioRef ?? fallbackAudioRef);
   const ChannelIcon = channelIcons[activeChannel];
   const { isListening, isProcessing, lastCommand, startListening, stopListening } = useVoiceCommand();
+  // Latencia e codec vem do proprio WebRTC (getStats); sem medicao a tela mostra '--'.
+  const mediaInfo = useCallMediaInfo(pc ?? null);
 
   // Humor real da chamada: usa o último snapshot gravado em `live_sentiment_snapshots`
   // pela análise de transcrição. Sem snapshot não há como afirmar sentimento — a UI
@@ -172,6 +175,8 @@ export function ActiveCallDisplay({
               ? pc ? 'Audio WebRTC ativo' : 'Audio WebRTC indisponivel'
               : 'Audio via WhatsApp'}
           </span>
+          <span>Latência: {mediaInfo.rttMs !== null ? `${mediaInfo.rttMs}ms` : '--'}</span>
+          <span className="border-l pl-2">Codec: {mediaInfo.codec ?? '--'}</span>
         </div>
       </div>
 

@@ -4,6 +4,8 @@ import { buildCorsHeaders } from '../_shared/cors.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { withRequestLog, logError } from '../_shared/observability.ts';
 import { budget } from './slo-budget.ts';
+import { decidirAlerta, type AlertaSlo } from './slo-alerta.ts';
+import { avisarOperacao } from './slo-alerta-entrega.ts';
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 
 /**
@@ -138,12 +140,36 @@ export const handler = async (req: Request): Promise<Response> => {
       });
     }
 
+    // O log acima ninguem le. A violacao vira notificacao na caixa de quem opera,
+    // uma vez por janela de SLO (deduplicacao por source_id).
+    const alertaSlo = decidirAlerta({
+      overall,
+      componentesFora: Object.entries(components)
+        .filter(([, componente]) => componente.status === 'outage' || componente.status === 'degraded')
+        .map(([nome]) => nome),
+      componentesBudgetEsgotado: exhausted.map(([nome]) => nome as string),
+      agora: new Date(),
+      janelaMinutos: SLO_TARGETS.window_minutes,
+    });
+
+    let alertaStatus: { enviado: boolean; motivo: string | null; destinatarios: number } | null = null;
+    if (alertaSlo) {
+      const envio = await avisarOperacao(supabase, alertaSlo);
+      alertaStatus = {
+        enviado: envio.enviado,
+        motivo: envio.motivo ?? null,
+        destinatarios: envio.destinatarios ?? 0,
+      };
+      if (!envio.enviado) console.log(`slo-alerta: nao enviado (${envio.motivo})`);
+    }
+
     return new Response(JSON.stringify({
       status: overall,
       components,
       checked_at: new Date().toISOString(),
       window_minutes: SLO_TARGETS.window_minutes,
       slo_targets: SLO_TARGETS,
+      alerta_slo: alertaStatus,
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 200,

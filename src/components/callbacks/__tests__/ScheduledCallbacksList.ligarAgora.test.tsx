@@ -21,6 +21,10 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
+vi.mock('@/contexts/AuthContext', () => ({
+  useAuthContext: () => ({ profile: { id: 'u-1', email: 'ana@promo.test', full_name: 'Ana Souza', role: 'agent', agent_id: null } }),
+}));
+
 vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }),
 }));
