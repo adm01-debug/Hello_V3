@@ -70,9 +70,11 @@ begin
   end if;
   insert into auth.users (id, email) values (v_user, 'guard-agent-id@teste.local')
   on conflict (id) do nothing;
-  insert into public.agents (id, name, email) values
-    (v_agente, 'Guard Agente A', 'guard-a@teste.local'),
-    (v_outro, 'Guard Agente B', 'guard-b@teste.local')
+  -- `extension` e NOT NULL em producao: sem ela o setup morria antes de testar
+  -- a guarda (o job aplicar abortava com "null value in column extension").
+  insert into public.agents (id, name, extension, email) values
+    (v_agente, 'Guard Agente A', 'guard-a-130001', 'guard-a@teste.local'),
+    (v_outro, 'Guard Agente B', 'guard-b-130002', 'guard-b@teste.local')
   on conflict (id) do nothing;
 
   -- o insert em auth.users cria o perfil por trigger; o setup do cenario usa o

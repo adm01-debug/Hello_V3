@@ -103,6 +103,14 @@ begin
   execute 'delete from public.user_roles where user_id = $1' using v_user;
   execute 'insert into public.user_roles (user_id, role, is_active) values ($1, ''admin'', true)' using v_user;
 
+  -- A prova de leitura nao pode depender do dado de negocio: a migration
+  -- 20261212170000 apagou as linhas de carga e um banco descartavel recem
+  -- seedado pode ter call_sessions vazia. Cria uma sessao dentro da transacao
+  -- (rollback no fim), ainda como dono da conexao, para medir a policy com 1
+  -- linha garantida.
+  execute 'insert into public.call_sessions (agent_name, started_at, status)
+           values (''gate-101 agente'', now(), ''completed'')';
+
   perform set_config('request.jwt.claims', json_build_object('sub', v_user, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
 
