@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5746e1409e468c6d17fa3cef119b1efa4e51865b",
+  "sha": "71f247a0748cad49223ef59aa7de86e3d4a1fba6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 11:42 UTC",
+  "generated_at": "2026-12-12 12:22 UTC",
   "files_total": 2216,
   "code_files": 1984,
   "code_lines": 243931
@@ -139375,10 +139375,19 @@
   }
  },
  "git": {
-  "sha": "5746e1409e468c6d17fa3cef119b1efa4e51865b",
+  "sha": "71f247a0748cad49223ef59aa7de86e3d4a1fba6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "71f247a",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(manifest): cobrir as 4 migrations recentes sem entrada (#827)",
+    "files": [
+     "supabase/migrations/manifest.json"
+    ]
+   },
    {
     "sha": "5746e14",
     "date": "2026-12-12",
@@ -139734,25 +139743,12 @@
     "files": [
      "docs/audits/auditoria-pendencias-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "41b4e75",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useTodayCallStats.test.tsx",
-     "src/hooks/useTodayCallStats.ts",
-     "src/pages/Calls.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
+    13
    ],
    [
     "docs/qa/04-PLANO.md",
@@ -139763,11 +139759,11 @@
     7
    ],
    [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "supabase/migrations/manifest.json",
     6
    ],
    [
-    "supabase/migrations/manifest.json",
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
     5
    ],
    [
@@ -139807,10 +139803,6 @@
     2
    ],
    [
-    "src/pages/Calls.tsx",
-    2
-   ],
-   [
     "package.json",
     1
    ],
@@ -139828,6 +139820,10 @@
    ],
    [
     "docs/pendencias/WIRING-03-whatsappcomposer.md",
+    1
+   ],
+   [
+    "docs/pendencias/WIRING-04-gamificationdashboard.md",
     1
    ]
   ]

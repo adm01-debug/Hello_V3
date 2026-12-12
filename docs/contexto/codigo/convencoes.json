@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(manifest): cobrir as 4 migrations recentes sem entrada (#827)",
    "chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)",
    "docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)",
    "docs: estado real do ADR 009 (cadencias e trackers ja implementados) e da decisao 149 (#817)",
-   "fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)",
-   "docs(qa): corrigir o encoding da etapa 301 no plano (#815)"
+   "fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5746e1409e468c6d17fa3cef119b1efa4e51865b",
+  "commit": "71f247a0748cad49223ef59aa7de86e3d4a1fba6",
   "branch": "main",
-  "data_commit": "2026-12-12T08:26:02-03:00",
+  "data_commit": "2026-12-12T09:19:01-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "71f247a",
+    "data": "2026-12-12",
+    "assunto": "docs(manifest): cobrir as 4 migrations recentes sem entrada (#827)"
+   },
    {
     "sha": "5746e14",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "94dfcbd",
     "data": "2026-12-12",
     "assunto": "feat(chamadas): abrir a central de chamadas com o telefone que veio de outro sistema (#804)"
-   },
-   {
-    "sha": "990c84f",
-    "data": "2026-12-12",
-    "assunto": "fix(conhecimento): editor volta a achar o proprio rascunho na busca (#802)"
    }
   ],
   "arquivos_mudados_7d": 600,
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "bun.lock",
@@ -230,11 +230,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": ".env.example",
+    "mudancas": 10
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 10
    },
    {
     "autor": "Joaquim Ataides",
