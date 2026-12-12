@@ -83,9 +83,11 @@ describe('useWavoipCall', () => {
   it('checkConfiguration when not connected sets disconnected', async () => {
     setInvoke({ data: { success: true, connected: false }, error: null });
     const { result } = renderHook(() => useWavoipCall());
-    await waitFor(() => expect(result.current.status).toBe('disconnected'));
+    // o estado inicial ja e 'disconnected': esperar por ele nao espera nada e a
+    // assercao do erro corre contra o setState do checkConfiguration
+    await waitFor(() => expect(result.current.error).toBe('Token Wavoip não configurado'));
+    expect(result.current.status).toBe('disconnected');
     expect(result.current.isConfigured).toBe(false);
-    expect(result.current.error).toBe('Token Wavoip não configurado');
   });
 
   it('checkConfiguration with supabase error sets error state', async () => {
