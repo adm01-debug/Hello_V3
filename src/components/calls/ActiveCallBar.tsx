@@ -171,7 +171,7 @@ export function ActiveCallBar() {
               sentiment: summary?.overallSentiment,
               topics: summary?.mainTopics,
               duration_seconds: duration,
-              agent_name: 'Agente Demo',
+              agent_name: currentSession?.agentName,
               call_session_id: sessionIdSnapshot
             });
           }
