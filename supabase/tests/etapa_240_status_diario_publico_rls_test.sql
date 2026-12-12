@@ -88,8 +88,12 @@ begin
   if exists (select 1 from public.status_trunk_daily(90) where dia < v_today - 90) then
     raise exception 'janela de 90 dias devolveu dia mais antigo que o limite';
   end if;
-  if not exists (select 1 from public.status_trunk_daily(4000) where dia = v_velho) then
-    raise exception 'janela larga nao incluiu o dia de 400 dias atras';
+  -- a funcao tem teto de 365 dias: pedir 4000 nao traz o dia de 400 dias atras
+  if exists (select 1 from public.status_trunk_daily(4000) where dia = v_velho) then
+    raise exception 'teto de 365 dias do trunk nao foi respeitado';
+  end if;
+  if not exists (select 1 from public.status_trunk_daily(4000) where dia = v_today - 2) then
+    raise exception 'janela larga do trunk nao cobriu o dia de 2 dias atras';
   end if;
   raise notice 'ok 2 - trunk agrega por dia UTC e respeita a janela';
 
@@ -102,8 +106,11 @@ begin
   if exists (select 1 from public.status_webhook_daily(90) where dia < v_today - 90) then
     raise exception 'janela de 90 dias do webhook devolveu dia mais antigo que o limite';
   end if;
-  if not exists (select 1 from public.status_webhook_daily(4000) where dia = v_velho) then
-    raise exception 'janela larga do webhook nao incluiu o dia de 400 dias atras';
+  if exists (select 1 from public.status_webhook_daily(4000) where dia = v_velho) then
+    raise exception 'teto de 365 dias do webhook nao foi respeitado';
+  end if;
+  if not exists (select 1 from public.status_webhook_daily(4000) where dia = v_today - 1) then
+    raise exception 'janela larga do webhook nao cobriu o dia de 1 dia atras';
   end if;
   raise notice 'ok 3 - webhook soma sent como ok e sent+failed como total';
 end $$;
