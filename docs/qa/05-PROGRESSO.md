@@ -760,3 +760,16 @@ contagem de views de `public` sem `security_invoker=true` = **0**.
 
 **NAO VERIFICADO:** efeito em producao - a migration e DDL e depende de merge + `Aplicar migration (manual)`
 (regra 8, aguardando o dono). Depois de aplicada, o lint `view_security_definer` deve cair para 0 nestas tres.
+
+
+### A-366 - o Inbox dizia "Mensagem enviada" mesmo sem nenhum provedor de envio - Etapa 321
+
+**Sintoma:** `[alta] Unified Inbox: resposta nunca sai para o WhatsApp; sem voz/SMS` (`docs/audits/auditoria-pendencias-2026-12-05.md:177`). O agente respondia na conversa, via o toast de sucesso, o balao aparecia na thread — e o cliente nao recebia nada.
+
+**Causa (evidencia):** `useSendMessage` (`src/hooks/useConversations.ts`) so fazia `insert` em `conversation_messages` e `update` de `last_message_at`/`first_response_at`; nenhuma chamada a edge nem a provedor. Varredura do repositorio: nenhuma edge implementa envio de WhatsApp/SMS/voz — `wavoip-call` responde `501 NOT_IMPLEMENTED` (`supabase/functions/wavoip-call/index.ts:1-19`) e exige `WAVOIP_TOKEN`, que nao existe entre os secrets de producao (medido pela Management API em 2026-12-12). O bug de produto nao era "falta o envio", era **a tela afirmar que enviou**: o toast era identico ao de um envio real e nada no historico distinguia.
+
+**Correcao:** o hook le `channel` junto de `first_response_at` (a conversa e lida antes do insert; falha de leitura continua nao bloqueando o registro) e, quando o canal esta em `CANAIS_SEM_PROVEDOR_DE_ENVIO` (`whatsapp`, `sms`, `voice`) e nao e nota interna, grava `metadata = { delivery: 'nao_entregue', motivo: 'inbox_sem_provedor_de_envio', canal }` e devolve `entregue: false`. Com isso o toast passa a ser `warning` explicito, e o balao mostra `nao entregue ao cliente · sem provedor de envio` (`src/pages/Inbox.tsx`); nota interna continua sem marcador, porque nota interna nunca sai para o cliente de proposito. Nenhuma coluna nova, nenhuma migration: `conversation_messages.metadata` ja existia (`jsonb`, default `{}`).
+
+**Verificado:** `npx vitest run src/hooks/__tests__/useConversations.coverage.test.tsx` -> **18/18 verdes**, incluindo os dois testes novos `marca como nao entregue a resposta em canal sem provedor de envio (Unified Inbox)` e `nota interna em canal sem provedor nao e marcada como nao entregue`; `npx tsc --noEmit` rc=0 e `npx eslint` nos tres arquivos tocados rc=0.
+
+**NAO VERIFICADO:** que o cliente receba a mensagem — continua impossivel por falta de provedor e de credencial. Ligar o envio real exige contrato da API do provedor e o segredo correspondente (nenhum `WAVOIP_*`/`EVOLUTION_*`/`RESEND_*` existe em producao); ate la o sistema informa a verdade em vez de mostrar sucesso falso.
