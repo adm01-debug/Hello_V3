@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `24c199d1ea` · branch `main` · 2026-12-12 00:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36bcc64aa9` · branch `main` · 2026-12-12 00:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `SeveridadeEspera` (TS) | critical \| warning |  | `supabase/functions/check-hold-alerts/severity.ts` |
 | `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed", "resolved" |  | `supabase/functions/enforce-sla/index.ts` |
 | `BudgetStatus` (TS) | healthy \| warning \| exhausted \| unknown |  | `supabase/functions/health-check/slo-budget.ts` |
-| … +7 linhas — lista completa em `context.json` | | | |
+| … +8 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

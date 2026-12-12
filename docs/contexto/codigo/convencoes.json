@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(voip): health check mede OPTIONS SIP em vez de HEAD HTTP (#782)",
    "fix(seguranca): nao entregar webhook sem assinatura quando o HMAC falha (#778)",
    "fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)",
    "fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)",
-   "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)",
-   "chore(docs): anotar na auditoria os achados que a varredura provou resolvidos (#774)"
+   "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)"
   ]
  },
  "pr_template": null,

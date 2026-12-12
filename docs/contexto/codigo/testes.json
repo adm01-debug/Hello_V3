@@ -4488,11 +4488,11 @@
   {
    "arquivo": "supabase/functions/voip-trunks-healthcheck/index.test.ts",
    "tipo": "unit",
-   "linhas": 39,
+   "linhas": 76,
    "testa": [
     "supabase/functions/voip-trunks-healthcheck/index.ts"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",

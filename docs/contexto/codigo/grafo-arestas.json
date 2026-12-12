@@ -5689,7 +5689,11 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/resilience.ts"
+   "supabase/functions/_shared/resilience.ts",
+   "supabase/functions/voip-trunks-healthcheck/sip-health.ts"
+  ],
+  "supabase/functions/voip-trunks-healthcheck/sip-health_test.ts": [
+   "supabase/functions/voip-trunks-healthcheck/sip-health.ts"
   ],
   "supabase/functions/voip-trunks-manage/index.ts": [
    "supabase/functions/_shared/cors.ts",

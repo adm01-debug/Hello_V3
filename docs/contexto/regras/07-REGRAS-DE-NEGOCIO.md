@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `24c199d1ea` · branch `main` · 2026-12-12 00:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36bcc64aa9` · branch `main` · 2026-12-12 00:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -909,7 +909,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `connecting` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>… +1 |
 | `status` | `created` | escreve | `supabase/functions/auto-scorecard/index.ts` |
 | `status` | `critical` | compara | `src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/index.ts` |
-| `status` | `degraded` | compara | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
+| `status` | `degraded` | compara, escreve | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts`<br>… +2 |
 | `status` | `desligado` | compara | `src/components/admin/extensions/SeletorColaborador.tsx`<br>`src/pages/Colaboradores.tsx` |
 | `status` | `dialing` | compara | `src/components/dialer/PredictiveDialerPanel.tsx` |
 | `status` | `disconnected` | compara, escreve | `src/components/calls/UnifiedSoftphone.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>`src/lib/elevenlabs-stub.ts` |
@@ -926,7 +926,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `fulfilled` | compara | `supabase/functions/health-check/index.ts` |
 | `status` | `future` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `generating` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/hooks/useMeetingSummary.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
-| `status` | `healthy` | compara, escreve | `src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts`<br>`src/pages/admin/SloDashboard.tsx` |
+| `status` | `healthy` | compara, escreve | `src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/voip-trunks-healthcheck/sip-health.ts` |
 | `status` | `implemented` | compara, escreve | `src/lib/security-report-data.ts`<br>`src/pages/SecurityReport.tsx` |
 | `status` | `in_negotiation` | compara | `src/hooks/useRenewals.ts` |
 | `status` | `in_progress` | compara, escreve | `src/components/coaching/CoachingPanel.tsx`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/hooks/useCoaching.ts`<br>`src/lib/bitrix/sync-log.ts` |
@@ -937,7 +937,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `missed` | compara, escreve | `src/components/dashboard/RecentCalls.tsx`<br>`src/data/mockData.ts`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/CallHistory.tsx` |
 | `status` | `no_matches` | compara | `src/hooks/useRedactionLog.ts` |
 | `status` | `number` | compara | `src/lib/bitrix/retry.ts`<br>`src/lib/security-alerts-webhook-history.ts`<br>`supabase/functions/_shared/resilience.ts` |
-| `status` | `offline` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/network/NetworkStatusIndicator.tsx`<br>`src/hooks/useAgentStatus.ts`<br>`src/hooks/useExtensionsAdmin.ts`<br>… +5 |
+| `status` | `offline` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/network/NetworkStatusIndicator.tsx`<br>`src/hooks/useAgentStatus.ts`<br>`src/hooks/useExtensionsAdmin.ts`<br>… +6 |
 | `status` | `ok` | compara, escreve | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/index.ts`<br>`supabase/functions/data-lake-flush/index.ts` |
 | `status` | `on-hold` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useCallTransfer.ts`<br>`src/hooks/useMultiChannelCall.ts` |
 | `status` | `on_hold` | compara | `src/hooks/useQueueMetrics.ts` |
@@ -1213,6 +1213,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | RecommendationCategory | capacity \| quality \| infra \| process | `supabase/functions/voip-recommendations/index.ts` |
 | RecommendationSeverity | info \| warning \| critical | `supabase/functions/voip-recommendations/index.ts` |
 | RecommendationActionType | link \| function \| acknowledge | `supabase/functions/voip-recommendations/index.ts` |
+| Transporte | tcp \| tls \| udp \| wss \| ws \| http \| https | `supabase/functions/voip-trunks-healthcheck/sip-health.ts` |
 
 ## F. Validações de entrada
 
@@ -2820,7 +2821,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4074 testes em 498 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4076 testes em 498 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3569,7 +3570,11 @@ _nenhum item encontrado_
 | JWT obrigatório, CORS centralizado, validação Zod-like via _shared/validate. | `supabase/functions/voip-recommendation-simulate/index.ts` |
 | JWT obrigatório, CORS centralizado, validação via _shared/validate. | `supabase/functions/voip-recommendations/index.ts` |
 | validação Zod-like via _shared/validate, tracing via x-request-id. | `supabase/functions/voip-sla-report/index.ts` |
+| A conexao do SO nao respeita nosso prazo (chegou a 133s no socket): o | `supabase/functions/voip-trunks-healthcheck/index.ts` |
+| Emergencia: prova apenas que o host responde HTTP. Nao prova registro SIP. | `supabase/functions/voip-trunks-healthcheck/index.ts` |
 | `await`: a função não pode encerrar antes do aviso sair (o runtime | `supabase/functions/voip-trunks-healthcheck/index.ts` |
+| * OPTIONS sem corpo: pedido de capacidade que qualquer UAS SIP deve responder. */ | `supabase/functions/voip-trunks-healthcheck/sip-health.ts` |
+| Regra central: so existe "healthy" quando o proprio SIP respondeu. O caminho | `supabase/functions/voip-trunks-healthcheck/sip-health.ts` |
 | do body: um atacante nao pode assumir a conta de outro usuario. | `supabase/functions/webauthn-authenticate/index.ts` |
 | O e-mail NAO pode vir do corpo do request: a edge e publica, e um | `supabase/functions/webauthn-authenticate/index.ts` |
 | comparamos - apenas registramos. | `supabase/functions/webauthn-authenticate/index.ts` |
