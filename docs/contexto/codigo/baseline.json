@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ebb8f03dd356a42f7fc95c24413b90361f7f82b1",
+  "commit": "5746e1409e468c6d17fa3cef119b1efa4e51865b",
   "branch": "main",
-  "data_commit": "2026-12-12T07:27:11-03:00",
+  "data_commit": "2026-12-12T08:26:02-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5746e14",
+    "data": "2026-12-12",
+    "assunto": "chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)"
+   },
+   {
+    "sha": "11e5ad1",
+    "data": "2026-12-12",
+    "assunto": "docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)"
+   },
+   {
+    "sha": "6ddea05",
+    "data": "2026-12-12",
+    "assunto": "docs: estado real do ADR 009 (cadencias e trackers ja implementados) e da decisao 149 (#817)"
+   },
    {
     "sha": "ebb8f03",
     "data": "2026-12-12",
@@ -116,24 +131,9 @@
     "sha": "990c84f",
     "data": "2026-12-12",
     "assunto": "fix(conhecimento): editor volta a achar o proprio rascunho na busca (#802)"
-   },
-   {
-    "sha": "8315c0d",
-    "data": "2026-12-12",
-    "assunto": "chore(docs): marcar no ledger o que foi provado contra producao (#803)"
-   },
-   {
-    "sha": "91b2d33",
-    "data": "2026-12-12",
-    "assunto": "fix(infra): destravar o CI trocando a label ubuntu-24.04 por ubuntu-latest (#807)"
-   },
-   {
-    "sha": "6442195",
-    "data": "2026-12-11",
-    "assunto": "feat(conhecimento): ligar a busca semantica na tela de artigos (#794)"
    }
   ],
-  "arquivos_mudados_7d": 594,
+  "arquivos_mudados_7d": 600,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 171
+    "mudancas": 173
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 171
+    "mudancas": 173
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -218,23 +218,23 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "bun.lock",
     "mudancas": 13
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 12
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
     "mudancas": 12
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 10
+    "arquivo": "package.json",
+    "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": ".env.example",
     "mudancas": 10
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/agentes/telefonia-voip.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
@@ -292,20 +296,16 @@
    {
     "arquivo": "supabase/functions/voip-recommendations/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 14
+    "commits": 11
    },
    {
     "autor": "Joaquim Ataides",

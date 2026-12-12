@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ebb8f03dd356a42f7fc95c24413b90361f7f82b1` (2026-12-12T07:27:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5746e1409e468c6d17fa3cef119b1efa4e51865b` (2026-12-12T08:26:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -401,22 +401,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12007 nós · 31127 arestas · 1063 comunidades · grafo do commit `ebb8f03d`
-- comunidades maiores: lucide-react (341), supabase/client.ts (283), vitest (242), cn (207), react (203), 5. Em uso por rota (196), buildCorsHeaders (174), usePageTitle (159), usePageTitle.ts (142), @tanstack/react-query (133), protectedRoutes.tsx (133), safeFormatDistanceToNow (115)
+- 12007 nós · 31135 arestas · 1050 comunidades · grafo do commit `5746e140`
+- comunidades maiores: lucide-react (316), cn (247), react (218), usePageTitle (211), vitest (202), safeFormatDatePtBR (173), supabase/client.ts (161), 5. Em uso por rota (150), react-router-dom (129), validator.ts (118), buildCorsHeaders (106), @tanstack/react-query (97)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (171)
+- docs/qa/05-PROGRESSO.md (173)
 - docs/edge-functions/README.md (48)
 - docs/audits/auditoria-pendencias-2026-12-05.md (36)
 - .github/workflows/ci.yml (15)
 - supabase/migrations/manifest.json (14)
+- bun.lock (13)
 - src/integrations/supabase/types.ts (13)
-- bun.lock (12)
 - docs/qa/04-PLANO.md (12)
+- package.json (11)
 - .env.example (10)
-- package.json (10)
 - docs/agentes/banco.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - src/hooks/useSipCall.ts (8)
@@ -464,6 +464,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `5746e14` chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)
+- 2026-12-12 `11e5ad1` docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)
+- 2026-12-12 `6ddea05` docs: estado real do ADR 009 (cadencias e trackers ja implementados) e da decisao 149 (#817)
 - 2026-12-12 `ebb8f03` fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)
 - 2026-12-12 `a6e05f6` docs(qa): corrigir o encoding da etapa 301 no plano (#815)
 - 2026-12-12 `c7d7efe` feat(telefonia): gravar na trilha a sugestao de reconectar o SIP (#805)
@@ -476,9 +479,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `d0a8e49` fix(seguranca): impedir troca de agent_id no proprio perfil (#787)
 - 2026-12-12 `8ae7626` fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)
 - 2026-12-12 `a9acc9a` docs(qa): registrar que o deploy de edge era cego e como verificar (etapa 308) (#812)
-- 2026-12-12 `61fbc64` docs(qa): onda 7 fecha A-139 a A-144 com evidencia no codigo (#811)
-- 2026-12-12 `040f922` fix(teste): renomear 6 gates SQL que a CI nunca executava (#800)
-- 2026-12-12 `dd77898` feat(voip): ligar os campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20) (#810)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ebb8f03dd356a42f7fc95c24413b90361f7f82b1",
+  "sha": "5746e1409e468c6d17fa3cef119b1efa4e51865b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 10:39 UTC",
+  "generated_at": "2026-12-12 11:42 UTC",
   "files_total": 2216,
   "code_files": 1984,
   "code_lines": 243931
@@ -139375,10 +139375,45 @@
   }
  },
  "git": {
-  "sha": "ebb8f03dd356a42f7fc95c24413b90361f7f82b1",
+  "sha": "5746e1409e468c6d17fa3cef119b1efa4e51865b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5746e14",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "11e5ad1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)",
+    "files": [
+     "docs/agentes/telefonia-voip.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "6ddea05",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs: estado real do ADR 009 (cadencias e trackers ja implementados) e da decisao 149 (#817)",
+    "files": [
+     "docs/adr/009-sales-enablement-suite.md",
+     "docs/pendencias/WIRING-01-permissiongate.md",
+     "docs/pendencias/WIRING-02-livetranslationpanel.md",
+     "docs/pendencias/WIRING-03-whatsappcomposer.md",
+     "docs/pendencias/WIRING-04-gamificationdashboard.md",
+     "docs/pendencias/WIRING-05-securityauditdashboard.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "ebb8f03",
     "date": "2026-12-12",
@@ -139712,52 +139747,12 @@
      "src/hooks/useTodayCallStats.ts",
      "src/pages/Calls.tsx"
     ]
-   },
-   {
-    "sha": "9e059da",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)",
-    "files": [
-     "src/components/calls/softphone/ActiveCallDisplay.tsx",
-     "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx"
-    ]
-   },
-   {
-    "sha": "17bf577",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)",
-    "files": [
-     "src/components/calls/UnifiedSoftphone.tsx",
-     "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
-     "src/hooks/__tests__/useCallRecording.test.ts",
-     "src/hooks/useCallRecording.ts"
-    ]
-   },
-   {
-    "sha": "02faafe",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(calls): gravar metricas e traducoes com o UUID real da sessao (#790)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/calls/UnifiedSoftphone.tsx",
-     "src/hooks/__tests__/useSipCall.coverage.test.tsx",
-     "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
-     "src/hooks/useQualityTrendAnalyzer.ts",
-     "src/hooks/useSipCall.ts",
-     "src/hooks/useVoipQualityMonitor.ts",
-     "src/lib/__tests__/uuid.test.ts",
-     "src/lib/uuid.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    14
    ],
    [
     "docs/qa/04-PLANO.md",
@@ -139769,7 +139764,7 @@
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    7
+    6
    ],
    [
     "supabase/migrations/manifest.json",
@@ -139780,11 +139775,11 @@
     3
    ],
    [
-    "src/components/calls/UnifiedSoftphone.tsx",
-    3
+    "bun.lock",
+    2
    ],
    [
-    "src/hooks/useSipCall.ts",
+    "docs/agentes/telefonia-voip.md",
     2
    ],
    [
@@ -139816,23 +139811,23 @@
     2
    ],
    [
-    "bun.lock",
+    "package.json",
     1
    ],
    [
-    "docs/agentes/telefonia-voip.md",
+    "docs/adr/009-sales-enablement-suite.md",
     1
    ],
    [
-    "supabase/functions/voip-trunks-healthcheck/index.test.ts",
+    "docs/pendencias/WIRING-01-permissiongate.md",
     1
    ],
    [
-    "supabase/functions/voip-trunks-healthcheck/index.ts",
+    "docs/pendencias/WIRING-02-livetranslationpanel.md",
     1
    ],
    [
-    "scripts/ci/seed-rls-fixtures.sh",
+    "docs/pendencias/WIRING-03-whatsappcomposer.md",
     1
    ]
   ]
