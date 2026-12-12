@@ -1218,12 +1218,15 @@ aqui, numerados em sequência a partir de **A-134**; o fechamento da onda, com o
 | A-136 | Os dois botões de "mostrar senha" do cadastro não têm nome acessível | Média | etapa 270 | resolvido pelas etapas 259–264 |
 | A-137 | Resultado positivo: nenhuma das 10 rotas públicas quebra em largura de celular | — (não é defeito) | etapa 270 | linha de base |
 | A-138 | Nenhum agente nesta configuração consegue verificar deploy, cabeçalhos ou logs de runtime | Baixa | etapas 270/280 (tentativa pela Vercel) | aberto — depende de credencial do dono |
-| A-139 | "Enviar pesquisa" manda um id fixo ("nps") em vez da pesquisa cadastrada | Média | recuperação de trabalho parcial em `/call-library` | aberto |
-| A-140 | O segredo HMAC do webhook de entrada só existia no banco: nenhuma tela cadastrava, e a edge recusa tudo com 401 sem ele | Alta | varredura de tabelas sem tela | aberto |
-| A-141 | O log de auditoria da redação de dados sensíveis era escrito pela edge e não tinha nenhum leitor | Média | varredura de tabelas sem tela | aberto |
-| A-142 | O histórico de versões dos artigos da base de conhecimento era gravado pelo banco e não tinha nenhuma tela | Média | varredura de tabelas sem tela | aberto |
-| A-143 | O retrato diário do pipeline aberto nunca era gravado: a função escrevia em colunas que não existem e escondia a falha | Média | varredura de tabelas sem tela | aberto |
-| A-144 | A lista de não pertinência aceitava remoção sem deixar autor, data nem motivo, e um registro errado não podia ser corrigido | Média | etapa 278 (revisão de ações destrutivas) | aberto |
+| A-139 | "Enviar pesquisa" manda um id fixo ("nps") em vez da pesquisa cadastrada | Média | recuperação de trabalho parcial em `/call-library` | resolvido ? `SurveysPanel.tsx:50` envia o id da pesquisa escolhida; `SurveysPanel.test.tsx:78` barra o id fixo |
+| A-140 | O segredo HMAC do webhook de entrada só existia no banco: nenhuma tela cadastrava, e a edge recusa tudo com 401 sem ele | Alta | varredura de tabelas sem tela | resolvido ? `useWebhookSecrets` + `WebhookSecretsCard` (tela de sa?de dos webhooks) |
+| A-141 | O log de auditoria da redação de dados sensíveis era escrito pela edge e não tinha nenhum leitor | Média | varredura de tabelas sem tela | resolvido ? `useRedactionLog` + `RedactionLogCard`, montado em `VoiceSecurity.tsx` |
+| A-142 | O histórico de versões dos artigos da base de conhecimento era gravado pelo banco e não tinha nenhuma tela | Média | varredura de tabelas sem tela | resolvido ? `useKbArticleHistory` + `ArticleHistoryCard` |
+| A-143 | O retrato diário do pipeline aberto nunca era gravado: a função escrevia em colunas que não existem e escondia a falha | Média | varredura de tabelas sem tela | resolvido ? `deal_pipeline_snapshots` + `useDealPipelineTrend`/`DealPipelineTrendCard` no painel executivo |
+| A-144 | A lista de não pertinência aceitava remoção sem deixar autor, data nem motivo, e um registro errado não podia ser corrigido | Média | etapa 278 (revisão de ações destrutivas) | resolvido ? gatilho `dnc_track_removal` (`20261126130000_dnc_removal_audit.sql`) carimba autor/data e `DNCListManager.tsx:92` permite corrigir motivo/observa??o/validade |
+
+Atualiza??o de 2026-12-12: A-139 a A-144 foram verificados no c?digo e est?o resolvidos (evid?ncia na
+coluna Situa??o); seguem abertos apenas A-134 e A-138, ambos dependentes de custo ou credencial do dono.
 
 Contagem desta seção: **11 IDs** (10 defeitos + 1 resultado positivo), de A-134 a A-144, sem lacuna. O total
 do arquivo passa a **154 IDs** (143 anteriores + 11 desta onda).
