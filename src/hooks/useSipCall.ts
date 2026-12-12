@@ -315,7 +315,9 @@ export interface SipCallState {
       session.on('progress', () => { log.debug('Call in progress (ringing)'); setState(prev => ({ ...prev, status: 'ringing' })); });
       session.on('accepted', () => {
         log.debug('Call accepted');
-        setState(prev => ({ ...prev, status: 'active', callId: `sip-${Date.now()}` }));
+        // Etapa 166: o id precisa ser o UUID de `call_sessions` quando o pai ja
+        // informou (metricas de qualidade, alertas e traducoes tem FK para ele).
+        setState(prev => ({ ...prev, status: 'active', callId: dbSessionIdRef.current ?? `sip-${Date.now()}` }));
         startDurationTimer();
         attachRemoteStream(session);
         if (session.connection) setActivePc(session.connection);
@@ -361,7 +363,7 @@ export interface SipCallState {
         incomingCall: null,
         phoneNumber: from,
         duration: 0,
-        callId: `sip-in-${Date.now()}`,
+        callId: dbSessionIdRef.current ?? `sip-in-${Date.now()}`,
         error: null,
       }));
 
@@ -462,7 +464,12 @@ export interface SipCallState {
   useEffect(() => { return () => { disconnect(); }; }, [disconnect]);
 
    // E070: exposto para que o pai injete o UUID real do banco antes do fim da chamada
-   const setDbSessionId = (id: string | null) => { dbSessionIdRef.current = id; };
+   const setDbSessionId = (id: string | null) => {
+     dbSessionIdRef.current = id;
+     // O pai pode informar o UUID depois do 'accepted' (insert em call_sessions
+     // e assincrono): troca o id sintetico pelo real sem esperar a proxima chamada.
+     if (id) setState(prev => (prev.callId && prev.callId !== id ? { ...prev, callId: id } : prev));
+   };
 
    return {
      ...state,

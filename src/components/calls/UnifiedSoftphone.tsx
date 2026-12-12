@@ -156,6 +156,9 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
       const call = await initiateCall('sip', phoneNumber);
       // Idem: o motivo da recusa ja foi comunicado.
       if (!call) return;
+      // Etapa 166: entrega o UUID de `call_sessions` ao softphone para que
+      // metricas/traducoes gravem com FK valida em vez de `sip-<epoch>`.
+      sipCall.setDbSessionId(call.id);
       onCallStart?.(call);
       if (!sipCall.isRegistered) {
         updateCallStatus('connecting', call.id);
