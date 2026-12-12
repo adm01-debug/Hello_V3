@@ -24,13 +24,60 @@ vi.mock('@/lib/logger', () => ({
   },
 }));
 
+const sbMocks = vi.hoisted(() => ({
+  getUser: vi.fn(),
+  insert: vi.fn(),
+  from: vi.fn(),
+}));
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { auth: { getUser: sbMocks.getUser }, from: sbMocks.from },
+}));
+
 describe('useVoipAutoRemediation', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    sbMocks.getUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
+    sbMocks.insert.mockResolvedValue({ error: null });
+    sbMocks.from.mockReturnValue({ insert: sbMocks.insert });
   });
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('registra a sugestão em voip_recommendation_actions com a sessão da chamada', async () => {
+    const reconnect = vi.fn().mockResolvedValue(undefined);
+    const endCall = vi.fn();
+    const { result } = renderHook(() => useVoipAutoRemediation({ reconnect, endCall }));
+    act(() => {
+      result.current.suggest({ mos: 1.23, slope: -0.5, callSessionId: 'sess-1' });
+    });
+    await waitFor(() => expect(sbMocks.insert).toHaveBeenCalled());
+    expect(sbMocks.from).toHaveBeenCalledWith('voip_recommendation_actions');
+    expect(sbMocks.insert).toHaveBeenCalledWith([expect.objectContaining({
+      user_id: 'u1',
+      recommendation_id: 'sip-qualidade-sess-1',
+      category: 'qualidade',
+      severity: 'critical',
+      action_type: 'reconnect_sip',
+      outcome: 'suggested',
+    })]);
+  });
+
+  it('marca applied quando o agente aceita a reconexão', async () => {
+    const reconnect = vi.fn().mockResolvedValue(undefined);
+    const endCall = vi.fn();
+    const { result } = renderHook(() => useVoipAutoRemediation({ reconnect, endCall }));
+    act(() => { result.current.suggest({ mos: 1.5, slope: -0.4, callSessionId: 'sess-2' }); });
+    const opts = toastError.mock.calls[0][1] as ToastOpts;
+    await act(async () => {
+      await opts.action?.onClick();
+    });
+    await waitFor(() => expect(sbMocks.insert).toHaveBeenCalledWith([expect.objectContaining({
+      recommendation_id: 'sip-qualidade-sess-2',
+      outcome: 'applied',
+    })]));
   });
 
   it('sugere remediação e dispara toast de erro', () => {
