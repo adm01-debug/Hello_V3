@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dd77898560404ea94c7bd2349e1b950e0f22e199",
+  "sha": "040f922c4404dc0741acc1e09976f66c62ad81e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 06:48 UTC",
-  "files_total": 2203,
+  "generated_at": "2026-12-12 06:58 UTC",
+  "files_total": 2204,
   "code_files": 1972,
-  "code_lines": 242634
+  "code_lines": 242685
  },
  "version": "1.3.2",
- "facts_hash": "b677d226a1f0f65b",
+ "facts_hash": "747016c6b2e49c03",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -2935,91 +2935,6 @@
      "constraint goal_violations_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time'))"
     ],
     "src": "supabase/migrations/20251224143457_dcc666f8-bf68-4077-86f4-4a0ad7dd27b3.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "audit_logs": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "user_email",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "resource_type",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "action",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "details",
-      "type": "Json | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "ip_address",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "resource_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "user_agent",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "user_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "user_role",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/etapa_243_indices_trigram_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -9216,161 +9131,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "conversations": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "channel",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "subject",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "last_message_at",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "account_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "assigned_agent_name",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "contact_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "created_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "external_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "external_metadata",
-      "type": "Json | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "first_response_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "handoff_threshold",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "priority",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "resolved_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "sla_breached",
-      "type": "boolean | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "sla_first_response_due_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "sla_resolution_due_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "status",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "tags",
-      "type": "string[] | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "unread_count",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "updated_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/etapa_243_indices_trigram_test.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "conversation_messages": {
     "columns": [
      {
@@ -14256,91 +14016,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "client_errors": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "route",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "occurred_at",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "resolved_at",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/etapa_243_indices_trigram_test.sql"
-     },
-     {
-      "name": "correlation_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "error_type",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "message",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "resolved_by",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "stack",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "user_agent",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "user_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/etapa_243_indices_trigram_test.sql",
-    "comment": "Erros nao tratados do navegador (etapa 230 / A-097). Alimentada por src/lib/errorReporter.ts, lida em /admin/client-errors.",
-    "origin": "migration"
-   },
    "cadence_step_runs": {
     "columns": [
      {
@@ -14837,6 +14512,331 @@
     ],
     "src": "supabase/migrations/20261208080000_ai_call_triage.sql",
     "comment": "Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista.",
+    "origin": "migration"
+   },
+   "audit_logs": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "user_email",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "resource_type",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "action",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "details",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ip_address",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "resource_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_agent",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_role",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "client_errors": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "route",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "occurred_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "resolved_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "correlation_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "error_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "message",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "resolved_by",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "stack",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_agent",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
+    "comment": "Erros nao tratados do navegador (etapa 230 / A-097). Alimentada por src/lib/errorReporter.ts, lida em /admin/client-errors.",
+    "origin": "migration"
+   },
+   "conversations": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "channel",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "subject",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "last_message_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql"
+     },
+     {
+      "name": "account_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "assigned_agent_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "contact_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "external_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "external_metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "first_response_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "handoff_threshold",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "priority",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "resolved_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sla_breached",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sla_first_response_due_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sla_resolution_due_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tags",
+      "type": "string[] | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unread_count",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
+    "comment": "",
     "origin": "migration"
    },
    "_r": {
@@ -27596,7 +27596,7 @@
     "columns": "created_at desc",
     "unique": false,
     "where": "",
-    "src": "supabase/tests/etapa_242_indices_uso_real_test.sql"
+    "src": "supabase/tests/etapa_242_indices_uso_real_rls_test.sql"
    },
    {
     "name": "idx_cqm_agent",
@@ -27604,7 +27604,7 @@
     "columns": "agent_name",
     "unique": false,
     "where": "",
-    "src": "supabase/tests/etapa_242_indices_uso_real_test.sql"
+    "src": "supabase/tests/etapa_242_indices_uso_real_rls_test.sql"
    }
   ],
   "cron_jobs": [
@@ -28086,7 +28086,7 @@
    "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
    "supabase/tests/dialer_queue_status_check_rls_test.sql",
    "supabase/tests/dnc_removal_audit_rls_test.sql",
-   "supabase/tests/etapa_104_abandono_unico_test.sql",
+   "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
    "supabase/tests/etapa_124_estados_rls_test.sql",
    "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
@@ -28096,10 +28096,10 @@
    "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-   "supabase/tests/etapa_239_contact_insights_test.sql",
-   "supabase/tests/etapa_240_status_diario_publico_test.sql",
-   "supabase/tests/etapa_242_indices_uso_real_test.sql",
-   "supabase/tests/etapa_243_indices_trigram_test.sql",
+   "supabase/tests/etapa_239_contact_insights_rls_test.sql",
+   "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
+   "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
+   "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
@@ -28133,7 +28133,7 @@
    "supabase/tests/retencao_logs_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
-   "supabase/tests/role_source_of_truth_test.sql",
+   "supabase/tests/role_source_of_truth_rls_test.sql",
    "supabase/tests/storage_objects_policies_rls_test.sql",
    "supabase/tests/unique_conversation_message_id_rls_test.sql",
    "supabase/tests/user_preferences_rls_test.sql",
@@ -38156,7 +38156,7 @@
   {
    "module": "supabase/tests",
    "files": 74,
-   "lines": 9552,
+   "lines": 9603,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38185,7 +38185,7 @@
     "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
     "supabase/tests/dialer_queue_status_check_rls_test.sql",
     "supabase/tests/dnc_removal_audit_rls_test.sql",
-    "supabase/tests/etapa_104_abandono_unico_test.sql",
+    "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
     "supabase/tests/etapa_124_estados_rls_test.sql",
     "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
@@ -38195,10 +38195,10 @@
     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
-    "supabase/tests/etapa_239_contact_insights_test.sql",
-    "supabase/tests/etapa_240_status_diario_publico_test.sql",
-    "supabase/tests/etapa_242_indices_uso_real_test.sql",
-    "supabase/tests/etapa_243_indices_trigram_test.sql",
+    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
+    "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
+    "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
+    "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
     "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
     "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
@@ -38232,7 +38232,7 @@
     "supabase/tests/retencao_logs_rls_test.sql",
     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
     "supabase/tests/role_helpers_stable_rls_test.sql",
-    "supabase/tests/role_source_of_truth_test.sql",
+    "supabase/tests/role_source_of_truth_rls_test.sql",
     "supabase/tests/storage_objects_policies_rls_test.sql",
     "supabase/tests/unique_conversation_message_id_rls_test.sql",
     "supabase/tests/user_preferences_rls_test.sql",
@@ -49398,26 +49398,6 @@
     "rule": "constraint goal_violations_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time'))"
    },
    {
-    "table": "audit_logs",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "audit_logs",
-    "column": "resource_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "audit_logs",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "audit_logs",
-    "column": "action",
-    "rule": "obrigatório"
-   },
-   {
     "table": "security_alerts",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -52358,36 +52338,6 @@
     "rule": "UNIQUE (agent_name, module_id)"
    },
    {
-    "table": "conversations",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "conversations",
-    "column": "last_message_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "conversations",
-    "column": "created_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "conversations",
-    "column": "priority",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "conversations",
-    "column": "status",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "conversations",
-    "column": "updated_at",
-    "rule": "obrigatório"
-   },
-   {
     "table": "conversation_messages",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -54808,31 +54758,6 @@
     "rule": "default now()"
    },
    {
-    "table": "client_errors",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "client_errors",
-    "column": "route",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "client_errors",
-    "column": "occurred_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "client_errors",
-    "column": "error_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "client_errors",
-    "column": "message",
-    "rule": "obrigatório"
-   },
-   {
     "table": "cadence_step_runs",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -55071,6 +54996,81 @@
     "table": "ai_call_triage",
     "column": "(tabela)",
     "rule": "CONSTRAINT ai_call_triage_transcript_hash_check CHECK (transcript_hash ~ '^[0-9a-f]{64}$')"
+   },
+   {
+    "table": "audit_logs",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "audit_logs",
+    "column": "resource_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "audit_logs",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "audit_logs",
+    "column": "action",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "client_errors",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "client_errors",
+    "column": "route",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "client_errors",
+    "column": "occurred_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "client_errors",
+    "column": "error_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "client_errors",
+    "column": "message",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "conversations",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "conversations",
+    "column": "last_message_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "conversations",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "conversations",
+    "column": "priority",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "conversations",
+    "column": "status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "conversations",
+    "column": "updated_at",
+    "rule": "obrigatório"
    },
    {
     "table": "_c",
@@ -90425,14 +90425,6 @@
      "type": "TEXT NOT NULL DEFAULT 'open'"
     },
     {
-     "table": "conversations",
-     "column": "status",
-     "enum": "",
-     "allowed": [],
-     "default": "",
-     "type": "string not null"
-    },
-    {
      "table": "kb_articles",
      "column": "status",
      "enum": "",
@@ -90598,6 +90590,14 @@
      ],
      "default": "",
      "type": "TEXT NOT NULL"
+    },
+    {
+     "table": "conversations",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string not null"
     },
     {
      "table": "_s",
@@ -94809,7 +94809,7 @@
    "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
-   "supabase/tests/etapa_239_contact_insights_test.sql",
+   "supabase/tests/etapa_239_contact_insights_rls_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
@@ -97587,9 +97587,6 @@
    "goal_violations": [
     "created_at"
    ],
-   "audit_logs": [
-    "created_at"
-   ],
    "security_alerts": [
     "created_at"
    ],
@@ -97873,10 +97870,6 @@
     "updated_at"
    ],
    "learning_completions": [],
-   "conversations": [
-    "created_at",
-    "updated_at"
-   ],
    "conversation_messages": [
     "created_at"
    ],
@@ -98069,7 +98062,6 @@
     "created_at",
     "updated_at"
    ],
-   "client_errors": [],
    "cadence_step_runs": [
     "created_at"
    ],
@@ -98084,6 +98076,14 @@
    "ai_call_triage": [
     "created_at",
     "created_by",
+    "updated_at"
+   ],
+   "audit_logs": [
+    "created_at"
+   ],
+   "client_errors": [],
+   "conversations": [
+    "created_at",
     "updated_at"
    ],
    "_r": [],
@@ -98128,10 +98128,6 @@
    [
     "user_profiles",
     "email"
-   ],
-   [
-    "audit_logs",
-    "ip_address"
    ],
    [
     "ip_whitelist",
@@ -98212,6 +98208,10 @@
    [
     "rh_colaboradores_espelho",
     "email"
+   ],
+   [
+    "audit_logs",
+    "ip_address"
    ],
    [
     "email_verification_tokens",
@@ -99134,7 +99134,6 @@
    "`agent_shifts.status` tem valores ['active', 'cancelled', 'completed', 'no_show', 'scheduled'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`time_off_requests.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`coaching_assignments.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`kb_articles.status` tem valores ['archived', 'draft', 'published'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`meeting_summaries.status` tem valores ['completed', 'failed', 'generating', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`crm_field_suggestions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -99151,6 +99150,7 @@
    "`webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`agent_status_history.status` tem valores ['available', 'away', 'busy', 'offline'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "176/187 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
@@ -138382,8 +138382,8 @@
     "'complaint', 'editado no gate', (now() + interval '30 days')::text, v_id);"
    ]
   },
-  "supabase/tests/etapa_104_abandono_unico_test.sql": {
-   "path": "supabase/tests/etapa_104_abandono_unico_test.sql",
+  "supabase/tests/etapa_104_abandono_unico_rls_test.sql": {
+   "path": "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
    "lines": 43,
    "is_test": true
   },
@@ -138464,8 +138464,8 @@
     "select now() - interval '2 days' as corte \\gset"
    ]
   },
-  "supabase/tests/etapa_239_contact_insights_test.sql": {
-   "path": "supabase/tests/etapa_239_contact_insights_test.sql",
+  "supabase/tests/etapa_239_contact_insights_rls_test.sql": {
+   "path": "supabase/tests/etapa_239_contact_insights_rls_test.sql",
    "lines": 103,
    "is_test": true,
    "temporal": [
@@ -138474,28 +138474,29 @@
    ],
    "uses_service_role": true
   },
-  "supabase/tests/etapa_240_status_diario_publico_test.sql": {
-   "path": "supabase/tests/etapa_240_status_diario_publico_test.sql",
-   "lines": 123,
+  "supabase/tests/etapa_240_status_diario_publico_rls_test.sql": {
+   "path": "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
+   "lines": 151,
    "is_test": true,
    "temporal": [
     "('11111111-1111-1111-1111-111111111111', now() - interval '2 days', true),",
     "('11111111-1111-1111-1111-111111111111', now() - interval '400 days', true);",
     "(3, 0, now() - interval '400 days');",
-    "(5, 5, now() - interval '1 day'),"
+    "(5, 5, now() - interval '1 day'),",
+    "v_velho date := ((now() at time zone 'UTC') - interval '400 days')::date;"
    ]
   },
-  "supabase/tests/etapa_242_indices_uso_real_test.sql": {
-   "path": "supabase/tests/etapa_242_indices_uso_real_test.sql",
-   "lines": 65,
+  "supabase/tests/etapa_242_indices_uso_real_rls_test.sql": {
+   "path": "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
+   "lines": 80,
    "is_test": true,
    "temporal": [
-    "select 'agente ' || (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'boa', now() - (g % 300) * interval '1 hour'"
+    "select 'agente ' || (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'good', now() - (g % 300) * interval '1 hour'"
    ]
   },
-  "supabase/tests/etapa_243_indices_trigram_test.sql": {
-   "path": "supabase/tests/etapa_243_indices_trigram_test.sql",
-   "lines": 121,
+  "supabase/tests/etapa_243_indices_trigram_rls_test.sql": {
+   "path": "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
+   "lines": 129,
    "is_test": true,
    "temporal": [
     "'user_roles', now() - (g % 900) * interval '1 hour'",
@@ -138719,8 +138720,8 @@
    "is_test": true,
    "uses_service_role": true
   },
-  "supabase/tests/role_source_of_truth_test.sql": {
-   "path": "supabase/tests/role_source_of_truth_test.sql",
+  "supabase/tests/role_source_of_truth_rls_test.sql": {
+   "path": "supabase/tests/role_source_of_truth_rls_test.sql",
    "lines": 72,
    "is_test": true
   },
@@ -138997,10 +138998,26 @@
   }
  },
  "git": {
-  "sha": "dd77898560404ea94c7bd2349e1b950e0f22e199",
+  "sha": "040f922c4404dc0741acc1e09976f66c62ad81e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "040f922",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(teste): renomear 6 gates SQL que a CI nunca executava (#800)",
+    "files": [
+     "supabase/tests/README.md",
+     "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
+     "supabase/tests/etapa_239_contact_insights_rls_test.sql",
+     "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
+     "supabase/tests/etapa_240_status_diario_publico_test.sql",
+     "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
+     "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
+     "supabase/tests/role_source_of_truth_rls_test.sql"
+    ]
+   },
    {
     "sha": "dd77898",
     "date": "2026-12-12",
@@ -139383,22 +139400,12 @@
      "docs/audits/auditoria-pendencias-2026-12-05.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "8596ad3",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(progresso): corrigir nota A-296 - migration agent_status_history ja aplicada (#771)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    16
+    15
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -139441,39 +139448,39 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "src/components/calls/softphone/ActiveCallDisplay.tsx",
     2
    ],
    [
-    "src/components/network/ExecutiveSummaryDialog.tsx",
+    "supabase/tests/README.md",
     1
    ],
    [
-    "src/hooks/__tests__/useVoipExecutiveNarrative.coverage.test.tsx",
+    "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
     1
    ],
    [
-    "src/hooks/useVoipExecutiveNarrative.ts",
+    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
     1
    ],
    [
-    "supabase/functions/voip-capacity-recommendations/index.ts",
+    "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
     1
    ],
    [
-    "supabase/functions/voip-executive-narrative/__tests__/index.test.ts",
+    "supabase/tests/etapa_240_status_diario_publico_test.sql",
     1
    ],
    [
-    "supabase/functions/voip-executive-narrative/index.ts",
+    "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
     1
    ],
    [
-    "supabase/functions/voip-sla-report/index.ts",
+    "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
+    1
+   ],
+   [
+    "supabase/tests/role_source_of_truth_rls_test.sql",
     1
    ]
   ]

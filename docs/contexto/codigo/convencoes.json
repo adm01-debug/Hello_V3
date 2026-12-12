@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(teste): renomear 6 gates SQL que a CI nunca executava (#800)",
    "feat(voip): ligar os campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20) (#810)",
    "fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)",
    "fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)",
-   "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)",
-   "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)"
+   "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)"
   ]
  },
  "pr_template": null,

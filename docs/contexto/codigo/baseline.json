@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dd77898560404ea94c7bd2349e1b950e0f22e199",
+  "commit": "040f922c4404dc0741acc1e09976f66c62ad81e8",
   "branch": "main",
-  "data_commit": "2026-12-12T03:11:10-03:00",
+  "data_commit": "2026-12-12T03:38:28-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "040f922",
+    "data": "2026-12-12",
+    "assunto": "fix(teste): renomear 6 gates SQL que a CI nunca executava (#800)"
+   },
    {
     "sha": "dd77898",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "36bcc64",
     "data": "2026-12-11",
     "assunto": "fix(voip): health check mede OPTIONS SIP em vez de HEAD HTTP (#782)"
-   },
-   {
-    "sha": "24c199d",
-    "data": "2026-12-11",
-    "assunto": "fix(seguranca): nao entregar webhook sem assinatura quando o HMAC falha (#778)"
    }
   ],
-  "arquivos_mudados_7d": 571,
+  "arquivos_mudados_7d": 579,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 275
+    "commits": 276
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 24
+    "commits": 23
    },
    {
     "autor": "Joaquim Ataides",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2153,
+  "arquivos_total": 2154,
   "arquivos_codigo": 1539,
   "linhas_codigo": 206667,
   "rotas": 110,
@@ -331,7 +331,7 @@
   "testes": 594,
   "workflows": 7,
   "scripts": 44,
-  "docs_md": 139
+  "docs_md": 140
  },
  "por_pasta": {
   "eslint.config.js": {

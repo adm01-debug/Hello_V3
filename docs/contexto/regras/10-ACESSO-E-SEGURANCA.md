@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd77898560` · branch `main` · 2026-12-12 06:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `040f922c44` · branch `main` · 2026-12-12 06:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -656,7 +656,6 @@ Middleware matcher (Next.js): nenhum
 | `queue_metrics_settings` | `created_at`, `updated_at` |
 | `dashboard_goals` | `created_at`, `updated_at` |
 | `goal_violations` | `created_at` |
-| `audit_logs` | `created_at` |
 | `security_alerts` | `created_at` |
 | `ip_whitelist` | `created_at`, `created_by` |
 | `user_ip_restrictions` | `created_at`, `updated_at` |
@@ -732,7 +731,6 @@ Middleware matcher (Next.js): nenhum
 | `agent_skills` | `created_at`, `updated_at` |
 | `coaching_assignments` | `created_at`, `updated_at` |
 | `learning_modules` | `created_at`, `created_by`, `updated_at` |
-| `conversations` | `created_at`, `updated_at` |
 | `conversation_messages` | `created_at` |
 | `email_tickets` | `created_at` |
 | `chat_sessions` | `created_at` |
@@ -786,6 +784,8 @@ Middleware matcher (Next.js): nenhum
 | `cadence_step_runs` | `created_at` |
 | `webhook_inbox` | `created_at`, `updated_at` |
 | `ai_call_triage` | `created_at`, `created_by`, `updated_at` |
+| `audit_logs` | `created_at` |
+| `conversations` | `created_at`, `updated_at` |
 | `email_verification_tokens` | `created_at` |
 | `password_reset_tokens` | `created_at` |
 | `queue_skill_requirements` | `created_at` |
@@ -799,7 +799,6 @@ Middleware matcher (Next.js): nenhum
 | `agents` | `email` |
 | `dialer_queue` | `phone` |
 | `user_profiles` | `email` |
-| `audit_logs` | `ip_address` |
 | `ip_whitelist` | `ip_address` |
 | `user_allowed_ips` | `ip_address` |
 | `blocked_access_logs` | `ip_address` |
@@ -820,6 +819,7 @@ Middleware matcher (Next.js): nenhum
 | `bitrix_users` | `email` |
 | `dialer_favorites` | `phone` |
 | `rh_colaboradores_espelho` | `email` |
+| `audit_logs` | `ip_address` |
 | `email_verification_tokens` | `email` |
 | `password_reset_tokens` | `ip_address` |
 

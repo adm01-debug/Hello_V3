@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd77898560` · branch `main` · 2026-12-12 06:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `040f922c44` · branch `main` · 2026-12-12 06:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -574,10 +574,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `goal_violations` | `created_at` | default now() |
 | `goal_violations` | `(tabela)` | constraint goal_violations_threshold_type_check CHECK (threshold_type IN ('warning','critical')) |
 | `goal_violations` | `(tabela)` | constraint goal_violations_metric_type_check CHECK (metric_type IN ('service_level','abandonment_rate','avg_wait_time','avg_handle_time')) |
-| `audit_logs` | `id` | PK; default gen_random_uuid() |
-| `audit_logs` | `resource_type` | obrigatório |
-| `audit_logs` | `created_at` | default now() |
-| `audit_logs` | `action` | obrigatório |
 | `security_alerts` | `id` | PK; default gen_random_uuid() |
 | `security_alerts` | `alert_type` | obrigatório |
 | `security_alerts` | `severity` | default 'warning' |
@@ -617,6 +613,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
+| `permissions` | `created_at` | default now() |
+| `role_permissions` | `id` | PK; default gen_random_uuid() |
+| `role_permissions` | `role` | obrigatório |
+| `role_permissions` | `permission_id` | obrigatório; FK → permissions.id ON DELETE CASCADE |
 | … +1116 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
@@ -854,7 +854,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `agent_shifts` | `status` | `active`, `cancelled`, `completed`, `no_show`, `scheduled` | `scheduled` |
 | `time_off_requests` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `coaching_assignments` | `status` | **livre (sem enum/CHECK)** | `open` |
-| `conversations` | `status` | **livre (sem enum/CHECK)** |  |
 | `kb_articles` | `status` | `archived`, `draft`, `published` | `draft` |
 | `meeting_summaries` | `status` | `completed`, `failed`, `generating`, `pending` | `completed` |
 | `crm_field_suggestions` | `status` | **livre (sem enum/CHECK)** | `pending` |
@@ -871,6 +870,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `webhook_inbox` | `status` | `failed`, `ignored`, `processed`, `queued`, `received` | `received` |
 | `rh_colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
 | `agent_status_history` | `status` | `available`, `away`, `busy`, `offline` |  |
+| `conversations` | `status` | **livre (sem enum/CHECK)** |  |
 | `_s` | `status` | **livre (sem enum/CHECK)** |  |
 | `migration_status` | `status` | **livre (sem enum/CHECK)** |  |
 

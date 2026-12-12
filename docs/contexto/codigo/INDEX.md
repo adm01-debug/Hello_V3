@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dd77898560404ea94c7bd2349e1b950e0f22e199` (2026-12-12T03:11:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `040f922c4404dc0741acc1e09976f66c62ad81e8` (2026-12-12T03:38:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1496), SQL (432), Markdown (139), JavaScript (39), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1496), SQL (432), Markdown (140), JavaScript (39), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2153 |
+| arquivos_total | 2154 |
 | arquivos_codigo | 1539 |
 | linhas_codigo | 206667 |
 | rotas | 110 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 594 |
 | workflows | 7 |
 | scripts | 44 |
-| docs_md | 139 |
+| docs_md | 140 |
 
 ## Onde ficam as coisas
 - telas: src/pages (109), src/routes (1)
@@ -390,8 +390,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11975 nós · 31086 arestas · 1088 comunidades · grafo do commit `dd778985`
-- comunidades maiores: lucide-react (308), vitest (220), badge.tsx (195), react (187), utils.ts (180), validator.ts (146), traceHeaders (144), A-283 — Extração de campos CRM sem gatilho manual (141), protectedRoutes.tsx (131), @tanstack/react-query (126), buildCorsHeaders (123), cn (111)
+- 11980 nós · 31090 arestas · 1089 comunidades · grafo do commit `040f922c`
+- comunidades maiores: lucide-react (318), vitest (272), react (204), usePageTitle (158), utils.ts (158), buildCorsHeaders (146), cn (118), sonner (116), 5. Em uso por rota (109), react-router-dom (103), protectedRoutes.tsx (97), Rotas protegidas sem `roles:` (etapa 090) (94)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `040f922` fix(teste): renomear 6 gates SQL que a CI nunca executava (#800)
 - 2026-12-12 `dd77898` feat(voip): ligar os campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20) (#810)
 - 2026-12-12 `6c40355` fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)
 - 2026-12-12 `1666946` fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `31c9d37` chore(auditoria): registrar provas de 6 pendencias verificadas em 2026-12-12 (#791)
 - 2026-12-11 `41b4e75` fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)
 - 2026-12-11 `9e059da` fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)
-- 2026-12-11 `17bf577` fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
