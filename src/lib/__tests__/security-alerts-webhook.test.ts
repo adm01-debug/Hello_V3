@@ -175,7 +175,7 @@ describe("security-alerts-webhook", () => {
       expect(headers["X-Lovable-Timestamp"]).toBe(basePayload.generated_at);
     });
 
-    it("envia sem assinatura se HMAC lançar exceção", async () => {
+    it("nao entrega o payload quando o HMAC falha com secret configurado", async () => {
       Object.defineProperty(globalThis.crypto, "subtle", {
         configurable: true,
         value: {
@@ -187,6 +187,22 @@ describe("security-alerts-webhook", () => {
       const res = await sendExportWebhook("https://ex.com", basePayload, {
         secret: "s3cret",
         maxAttempts: 1,
+      });
+      // Sem assinatura o receptor nao consegue distinguir um corpo legitimo de
+      // um forjado; entregar assim seria pior do que falhar.
+      expect(res.ok).toBe(false);
+      expect(res.signed).toBe(false);
+      expect(res.attempts).toBe(0);
+      expect(res.error).toMatch(/HMAC indispon/i);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("sem secret configurado continua entregando sem header de assinatura", async () => {
+      const fetchMock = mockFetchSequence([new Response(null, { status: 204 })]);
+      const res = await sendExportWebhook("https://ex.com", basePayload, {
+        maxAttempts: 1,
+        baseDelayMs: 1,
+        maxDelayMs: 1,
       });
       expect(res.ok).toBe(true);
       expect(res.signed).toBeFalsy();

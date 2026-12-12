@@ -1,5 +1,5 @@
  import { assertEquals, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
- import { handler } from "./index.ts";
+ import { checkTrunk, handler } from "./index.ts";
  
  Deno.test("voip-trunks-healthcheck: CORS handling", async () => {
    const req = new Request("http://localhost", { method: "OPTIONS", headers: { Origin: "https://hello-v3.vercel.app" } });
@@ -37,3 +37,39 @@
      assertEquals(true, true);
    }
  });
+
+Deno.test("voip-trunks-healthcheck: mede OPTIONS SIP de verdade em servidor TCP", async () => {
+  const listener = Deno.listen({ hostname: "127.0.0.1", port: 0 });
+  const porta = (listener.addr as Deno.NetAddr).port;
+  const atendimento = (async () => {
+    for await (const conn of listener) {
+      const buf = new Uint8Array(2048);
+      const lido = await conn.read(buf).catch(() => 0);
+      const pedido = lido ? new TextDecoder().decode(buf.subarray(0, lido)) : "";
+      const resposta = pedido.startsWith("OPTIONS ")
+        ? "SIP/2.0 200 OK\r\nContent-Length: 0\r\n\r\n"
+        : "SIP/2.0 400 Bad Request\r\n\r\n";
+      await conn.write(new TextEncoder().encode(resposta)).catch(() => 0);
+      try {
+        conn.close();
+      } catch {
+        // conexao ja encerrada
+      }
+    }
+  })().catch(() => {});
+
+  const resultado = await checkTrunk(`127.0.0.1:${porta}`, "tcp");
+  listener.close();
+  await atendimento;
+
+  assertEquals(resultado.metodo, "sip");
+  assertEquals(resultado.reachable, true);
+  assertEquals(resultado.status, "healthy");
+  assertEquals(resultado.motivo.includes("200"), true);
+});
+
+Deno.test("voip-trunks-healthcheck: destino invalido nunca vira saudavel", async () => {
+  const resultado = await checkTrunk("", "tcp");
+  assertEquals(resultado.status, "offline");
+  assertEquals(resultado.reachable, false);
+});

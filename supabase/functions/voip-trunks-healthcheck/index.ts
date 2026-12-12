@@ -6,30 +6,162 @@ import { assertSafeOutboundUrl, SsrfBlockedError } from "../_shared/allowed-host
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { tokenCronValido } from "../_shared/cron-db-token.ts";
 
-// Health check WSS/TCP simulado via fetch HEAD/HTTP. Para WSS, fazemos GET HTTP no host.
-async function checkTrunk(server: string, transport: string): Promise<{ reachable: boolean; latency_ms: number; error?: string }> {
-  const start = Date.now();
+import { classificarSaude, codigoRespostaSip, montarOptionsSip, parseSipServer, type DestinoSip, type SaudeTronco } from "./sip-health.ts";
+
+type MetodoMedicao = "sip" | "http";
+
+interface ResultadoTronco {
+  reachable: boolean;
+  latency_ms: number;
+  error?: string;
+  status: SaudeTronco["status"];
+  motivo: string;
+  metodo: MetodoMedicao;
+}
+
+const SOCKET_DISPONIVEL = typeof Deno !== "undefined" && typeof Deno.connect === "function";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+// Deno permite TCP/TLS de saida no runtime das edges; se o ambiente negar, o
+// caminho HTTP de emergencia assume e o tronco nunca e declarado saudavel sem
+// resposta SIP (achado E2-22: HEAD HTTP dizia "healthy" com o SIP morto).
+async function medirSip(destino: DestinoSip, prazoMs = 4000): Promise<{ conectou: boolean; codigoSip: number | null; latenciaMs: number; erro?: string }> {
+  const inicio = Date.now();
+  let conexao: Deno.Conn | null = null;
   try {
-    const proto = transport === "wss" ? "https" : "http";
-    const host = server.replace(/^(wss?|sip|tls):\/\//, "").split(/[:/]/)[0];
-    const url = `${proto}://${host}`;
+    const alvo = { hostname: destino.host, port: destino.porta };
+    // A conexao do SO nao respeita nosso prazo (chegou a 133s no socket): o
+    // timer abaixo derruba o connect pendente para a edge nao travar.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const prazo = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("timeout ao conectar na porta SIP")), prazoMs);
+    });
     try {
-      assertSafeOutboundUrl(url, { allowPrivate: true });
-    } catch (e) {
-      const reason = e instanceof SsrfBlockedError ? e.message : "destino inválido";
-      return { reachable: false, latency_ms: 0, error: reason };
+      conexao = await Promise.race([
+        destino.transporte === "tls" || destino.transporte === "wss"
+          ? Deno.connectTls(alvo)
+          : Deno.connect(alvo),
+        prazo,
+      ]);
+    } finally {
+      clearTimeout(timer);
     }
-    const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 4000);
-    const res = await fetch(url, { method: "HEAD", signal: ctrl.signal }).catch(() => null);
-    clearTimeout(timeout);
-    const latency = Date.now() - start;
-    // Qualquer resposta HTTP (mesmo 404/501) indica host alcançável
-    if (res) return { reachable: true, latency_ms: latency };
-    return { reachable: false, latency_ms: latency, error: "no response" };
+
+    await conexao.write(encoder.encode(montarOptionsSip(destino)));
+    const resposta = await lerRespostaSip(conexao, prazoMs);
+    return { conectou: true, codigoSip: codigoRespostaSip(resposta), latenciaMs: Date.now() - inicio };
   } catch (e) {
-    return { reachable: false, latency_ms: Date.now() - start, error: (e as Error).message };
+    return { conectou: false, codigoSip: null, latenciaMs: Date.now() - inicio, erro: (e as Error).message };
+  } finally {
+    try {
+      conexao?.close();
+    } catch {
+      // socket ja encerrado pelo servidor
+    }
   }
+}
+
+async function lerRespostaSip(conexao: Deno.Conn, prazoMs: number): Promise<string> {
+  const buffer = new Uint8Array(4096);
+  const limite = Date.now() + prazoMs;
+  let acumulado = "";
+  while (Date.now() < limite) {
+    const restante = Math.max(limite - Date.now(), 1);
+    const lido = await Promise.race([
+      conexao.read(buffer).catch(() => 0),
+      new Promise<number>((resolve) => setTimeout(() => resolve(0), restante)),
+    ]);
+    if (!lido) break;
+    acumulado += decoder.decode(buffer.subarray(0, lido));
+    if (codigoRespostaSip(acumulado) !== null) break;
+  }
+  return acumulado;
+}
+
+// Emergencia: prova apenas que o host responde HTTP. Nao prova registro SIP.
+async function medirHttp(destino: DestinoSip): Promise<{ conectou: boolean; latenciaMs: number; erro?: string }> {
+  const inicio = Date.now();
+  const proto = destino.transporte === "tls" || destino.transporte === "wss" ? "https" : "http";
+  const url = `${proto}://${destino.host}`;
+  try {
+    assertSafeOutboundUrl(url, { allowPrivate: true });
+  } catch (e) {
+    const reason = e instanceof SsrfBlockedError ? e.message : "destino inválido";
+    return { conectou: false, latenciaMs: 0, erro: reason };
+  }
+  const ctrl = new AbortController();
+  const timeout = setTimeout(() => ctrl.abort(), 4000);
+  const res = await fetch(url, { method: "HEAD", signal: ctrl.signal }).catch(() => null);
+  clearTimeout(timeout);
+  const latency = Date.now() - inicio;
+  if (res) return { conectou: true, latenciaMs: latency };
+  return { conectou: false, latenciaMs: latency, erro: "no response" };
+}
+
+export async function checkTrunk(server: string, transport: string): Promise<ResultadoTronco> {
+  const destino = parseSipServer(server, transport);
+  if (!destino) {
+    return { reachable: false, latency_ms: 0, error: "destino SIP inválido", status: "offline", motivo: "destino SIP inválido", metodo: "sip" };
+  }
+
+  // UDP exige datagrama, que o Deno.connect nao expoe: nesse transporte fica o
+  // caminho HTTP, que nunca declara o tronco saudavel.
+  if (SOCKET_DISPONIVEL && destino.transporte !== "udp") {
+    const medicao = await medirSip(destino);
+    const saude = classificarSaude({
+      metodo: "sip",
+      conectou: medicao.conectou,
+      codigoSip: medicao.codigoSip,
+      latenciaMs: medicao.latenciaMs,
+      erro: medicao.erro,
+    });
+
+    if (saude.status !== "offline") {
+      return {
+        reachable: medicao.conectou,
+        latency_ms: medicao.latenciaMs,
+        error: undefined,
+        status: saude.status,
+        motivo: saude.motivo,
+        metodo: "sip",
+      };
+    }
+
+    // "offline" so vale se o host tambem nao responder por HTTP: porta SIP
+    // bloqueada a partir do runner nao prova tronco fora do ar.
+    const consolo = await medirHttp(destino);
+    if (consolo.conectou) {
+      return {
+        reachable: true,
+        latency_ms: medicao.latenciaMs,
+        error: `porta SIP inalcancavel: ${medicao.erro ?? saude.motivo}`,
+        status: "degraded",
+        motivo: `host responde HTTP, porta SIP inalcancavel (${medicao.erro ?? saude.motivo})`,
+        metodo: "sip",
+      };
+    }
+
+    return {
+      reachable: false,
+      latency_ms: medicao.latenciaMs,
+      error: medicao.erro ?? saude.motivo,
+      status: "offline",
+      motivo: saude.motivo,
+      metodo: "sip",
+    };
+  }
+
+  const http = await medirHttp(destino);
+  const saude = classificarSaude({ metodo: "http", conectou: http.conectou, codigoSip: null, latenciaMs: http.latenciaMs, erro: http.erro });
+  return {
+    reachable: http.conectou,
+    latency_ms: http.latenciaMs,
+    error: http.conectou ? saude.motivo : http.erro,
+    status: saude.status,
+    motivo: saude.motivo,
+    metodo: "http",
+  };
 }
 
  export const handler = async (req: Request): Promise<Response> => {
@@ -89,11 +221,12 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
 
     if (error) throw error;
 
-    const results: Array<{ id: string; name: string; reachable: boolean; latency_ms: number }> = [];
+    const results: Array<{ id: string; name: string; reachable: boolean; latency_ms: number; status: string; motivo: string; metodo: MetodoMedicao }> = [];
 
      const checks = (trunks ?? []).map(async (trunk) => {
        const result = await checkTrunk(trunk.sip_server, trunk.transport);
-        const status = result.reachable ? (result.latency_ms < 300 ? "healthy" : "degraded") : "offline";
+        const status = result.status;
+        console.log(`Trunk ${trunk.name}: ${status} (${result.motivo}, metodo=${result.metodo}, ${result.latency_ms}ms)`);
  
         // Self-Healing Logic: Se estiver offline, tenta failover automático
         if (status === "offline") {
@@ -179,7 +312,7 @@ async function checkTrunk(server: string, transport: string): Promise<{ reachabl
        if (checkRes.error) console.error(`Error logging health check for trunk ${trunk.id}:`, checkRes.error);
        if (updateRes.error) console.error(`Error updating trunk status ${trunk.id}:`, updateRes.error);
  
-       return { id: trunk.id, name: trunk.name, reachable: result.reachable, latency_ms: result.latency_ms };
+       return { id: trunk.id, name: trunk.name, reachable: result.reachable, latency_ms: result.latency_ms, status, motivo: result.motivo, metodo: result.metodo };
      });
  
      const allResults = await Promise.all(checks);
