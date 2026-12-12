@@ -1,6 +1,6 @@
 ﻿# WIRING-01 — PermissionGate órfão
 - **Origem:** docs/estado/funcionalidades-planejadas.md §5.
-- **Estado real:** NÃO IMPLEMENTADO (wiring). `src/components/auth/PermissionGate.tsx` existe (componente pronto), **0 importadores** em todo src/ (confirmado por grep). `usePermissions` existe.
+- **Estado real:** NÃO IMPLEMENTADO (wiring). `src/components/auth/PermissionGate.tsx` existe (componente pronto), **0 importadores** em todo src/ (confirmado por grep). `usePermissions` existe. *(histórico de 2026-11-20, superado — ver `Estado` no fim do arquivo)*
 - **O que falta:** usar PermissionGate na UI para espelhar o controle de acesso por papel que o servidor impõe.
 - **Camadas:** UI, permissões.
 - **Raio de impacto:** todas as telas que renderizam conteúdo por papel; PermissionGate não toca banco.
