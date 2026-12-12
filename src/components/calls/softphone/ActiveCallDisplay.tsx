@@ -165,9 +165,16 @@ export function ActiveCallDisplay({
           )}
         </div>
         
-        {/* Signal/Network Info */}
+        {/* Rede da chamada: rotulo real do canal, sem metrica inventada.
+            Latencia, jitter e MOS reais ficam no VoipQualityIndicator (getStats). */}
         <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
           <Activity className="h-3 w-3" />
+          <span>Canal: {channelName || '-'}</span>
+          <span className="border-l pl-2">
+            {activeChannel === 'sip'
+              ? pc ? 'Audio WebRTC ativo' : 'Audio WebRTC indisponivel'
+              : 'Audio via WhatsApp'}
+          </span>
           <span>Latência: {mediaInfo.rttMs !== null ? `${mediaInfo.rttMs}ms` : '--'}</span>
           <span className="border-l pl-2">Codec: {mediaInfo.codec ?? '--'}</span>
         </div>
