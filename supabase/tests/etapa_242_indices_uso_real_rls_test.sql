@@ -30,6 +30,19 @@ end $$;
 -- created_at). Base com volume e o índice antigo de uma coluna removido, como a migration
 -- deixa a tabela em produção: o recorte tem de ser atendido sem sobrar varredura sequencial.
 drop index if exists public.idx_cqm_created;
+-- Isola o candidato: qualquer outro indice de call_quality_metrics que o harness tenha
+-- criado antes (indices de producao) atenderia o mesmo recorte e esconderia a prova.
+do $$
+declare r record;
+begin
+  for r in select c.oid::regclass as idx
+             from pg_index i join pg_class c on c.oid = i.indexrelid
+            where i.indrelid = 'public.call_quality_metrics'::regclass
+              and c.relname not in ('call_quality_metrics_pkey', 'idx_cqm_created_agent')
+  loop
+    execute format('drop index if exists public.%I', r.idx);
+  end loop;
+end $$;
 insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at)
 select 'agente ' || (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'good', now() - (g % 300) * interval '1 hour'
   from generate_series(1, 200000) g;
