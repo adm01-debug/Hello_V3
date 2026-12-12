@@ -6243,3 +6243,66 @@ As 300 etapas cobrem **todos** os 9 achados Críticos e os 55 Altos. O que segue
 | Contrato Deno para as 68 edges sem `validate()` | as etapas 047–049 cobrem as 37 sem validação nenhuma; as demais validam à mão e funcionam | item C4 das pendências |
 | `password_hibp_enabled` (proteção de senha vazada) | a API recusa com `HTTP 402 entitlement_required` — exige plano pago, é decisão de custo | item E2 das pendências |
 | Teste de regressão visual | a etapa 270 captura e olha; comparação automática de pixel gera falso positivo e precisa de infraestrutura própria | — |
+
+---
+## Etapa 310 — O deploy de edge acompanha o merge (gatilho por push)
+
+**Onda / Severidade / Camada:** 8 / Alta / CI + Deploy (🔒 workflow)
+**Achados resolvidos:** A-355 (residual) — a correção do alvo deixou o gatilho manual.
+
+**Problema hoje:** `.github/workflows/deploy-edge.yml` só existe como `workflow_dispatch` com `funcao`
+opcional. Sem `funcao`, o passo "Descobrir o alvo" usa `git diff HEAD~1 HEAD -- supabase/functions` e resolve
+antes da publicação — mas ninguém chama esse caminho no merge. Duas edges corrigidas na `main` só chegaram
+em produção porque houve alguém para disparar o workflow nomeando a function.
+
+**O que muda:** nasce `on.push: branches [main], paths ['supabase/functions/**']`. Nenhum step é reescrito: o
+mesmo "Descobrir o alvo" resolve o diff do push e o mesmo `supabase functions deploy` publica. Para o limite
+conhecido — `_shared/**` não tem `index.ts`, logo não vira alvo — o job passa a emitir `::warning::` quando a
+pasta compartilhada mudou, em vez de publicar todas as functions às cegas.
+
+**Arquivos a tocar:** `.github/workflows/deploy-edge.yml` (só o `on:` e uma linha de aviso no step de descoberta).
+
+**Não tocar / armadilhas:** `deploy-edge-functions.yml` continua sendo o dispatch de **uma** function com `ref` —
+não é duplicata do gatilho novo e serve para republicar function que depende de `_shared`. `verify_jwt` vem de
+`supabase/config.toml` versionado; não passar flag nova. Não mexer no `PATH` do checkout: em push, `inputs.ref`
+é vazio e `github.ref` já é `refs/heads/main`.
+
+**Risco e como reverter:** o gatilho publica no merge o que a `main` já contém — o risco é publicar mais cedo
+do que o humano revisaria, não conteúdo diferente. Reverter: apagar o bloco `push:`; o workflow volta a ser
+manual, nada mais muda.
+
+**Validação (comandos e resultado esperado):**
+- [x] `actionlint .github/workflows/deploy-edge.yml` rc=0
+- [ ] push real com mudança em `supabase/functions/<nome>/index.ts` deixa `Deployed Functions` no run
+- [ ] push que só toca `_shared/**` deixa `::warning::` e `alvos: <nenhum>`
+
+---
+## Etapa 311 — A resposta das edges de alerta deixa de prometer registro inexistente
+
+**Onda / Severidade / Camada:** 8 / Média / Edge functions
+**Achados resolvidos:** A-357 (`logged: true` sem escrita), residual de A-353.
+
+**Problema hoje:** `notify-new-device` e `notify-blocked-ip` devolvem `logged: true` em **todos** os branches
+de saída, inclusive nos três de "secret ausente". Nenhuma das duas funções escreve no banco no caminho do
+handler; o único registro real é `rate_limit_logs`, gravado por `_shared/rate-limit.ts`, e ele não guarda IP,
+dispositivo, motivo nem resultado.
+
+**O que muda:** os branches sem envio respondem `logged: false`, com um comentário explicando que a função não
+persiste nada. Nada de envio muda; nenhum assert existente é relaxado — os testes `sem-remetente` ganham o
+assert `body.logged === false`.
+
+**Arquivos a tocar:** `supabase/functions/notify-new-device/index.ts`,
+`supabase/functions/notify-blocked-ip/index.ts` e os dois `__tests__/sem-remetente.test.ts`.
+
+**Não tocar / armadilhas:** não trocar `success` (o contrato com `useDeviceDetection.ts:114` trata 2xx como
+"não bloqueia login"); não adicionar insert em `notifications` — a tabela é escopada por usuário e o alerta de
+IP bloqueado é pré-autenticação, então o insert não teria `auth.uid()`.
+
+**Risco e como reverter:** mudança de campo de resposta; reverter é voltar `logged: false` para `true`, sem
+efeito colateral no envio.
+
+**Validação (comandos e resultado esperado):**
+- [x] `deno test -A --no-lock` nos dois `sem-remetente.test.ts`: 2 passed / 0 failed
+- [x] `deno check` nos dois `index.ts`: rc=0
+- [ ] alerta real por e-mail — depende de `RESEND_API_KEY` + `FROM_EMAIL` + `ADMIN_EMAIL` nos secrets (medido: ausentes)
+

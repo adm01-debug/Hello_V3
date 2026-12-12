@@ -10,6 +10,14 @@
 name: Deploy edge functions
 
 on:
+  # Ate 2026-12-12 este workflow so rodava por workflow_dispatch: edge mergeada na
+  # main ficava no repositorio e nao em producao (a versao com lockout de RPCs ficou
+  # 8h fora do ar). O push em supabase/functions/** fecha esse buraco: quem mudou o
+  # codigo de uma function ja a publica no merge, sem depender de alguem lembrar.
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/functions/**'
   workflow_dispatch:
     inputs:
       funcao:
@@ -51,6 +59,12 @@ jobs:
           else
             lista="$(git diff --name-only HEAD~1 HEAD -- supabase/functions \
               | sed -n 's#^supabase/functions/\([^/]*\)/index\.ts$#\1#p' | sort -u | tr '\n' ' ')"
+          fi
+          # _shared nao e function: mudar helper compartilhado nao gera alvo no diff
+          # acima, mas as functions que o importam ficam com o codigo velho em
+          # producao. Avisa em vez de publicar tudo as cegas.
+          if git diff --name-only HEAD~1 HEAD -- supabase/functions/_shared | grep -q .; then
+            echo "::warning::supabase/functions/_shared mudou: republique as functions que o importam (workflow_dispatch com 'funcao')"
           fi
           echo "alvos: ${lista:-<nenhum>}"
           echo "lista=${lista}" >> "$GITHUB_OUTPUT"
