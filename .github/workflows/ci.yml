@@ -252,7 +252,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Instalar cliente do Postgres
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+        run: |
+          set -euo pipefail
+          # O runner hospedado traz repos de terceiros (packages.microsoft.com, azure-cli)
+          # que passaram a responder 403 e derrubam o `apt-get update` inteiro,
+          # impedindo a instalacao do cliente. O psql vem do repo oficial do Ubuntu.
+          sudo rm -rf /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client
       # A imagem `postgres:17` nao traz pgvector, e ha migrations que fazem
       # `create extension vector` (base do match de KB). Sem a extensao o apply
       # falha em banco novo -- foi medido no harness local (2026-12-06).
