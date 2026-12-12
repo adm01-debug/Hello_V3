@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `026c78ccfe` · branch `main` · 2026-12-12 19:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `99319b0446` · branch `main` · 2026-12-12 20:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2015,6 +2015,7 @@ _nenhum item encontrado_
 | `INSIGHTS_WINDOW_DAYS` | `30` | `src/hooks/useContactInsights.ts` |
 | `CONTACTS_PAGE_SIZE` | `50` | `src/hooks/useContacts.ts` |
 | `CONTACTS_MAX_AUTO` | `2000` | `src/hooks/useContacts.ts` |
+| `MOTIVO_SEM_ENVIO` | `'inbox_sem_provedor_de_envio'` | `src/hooks/useConversations.ts` |
 | `DEALS_PAGE_SIZE` | `50` | `src/hooks/useDeals.ts` |
 | `NOME_MAX` | `120` | `src/hooks/useDeepLinkTelefone.ts` |
 | `REF_MAX` | `120` | `src/hooks/useDeepLinkTelefone.ts` |
@@ -2714,6 +2715,7 @@ _nenhum item encontrado_
 | Falha ao atualizar | `src/hooks/useConversations.ts` |
 | Falha ao enviar mensagem | `src/hooks/useConversations.ts` |
 | Mensagem enviada, mas a conversa não foi atualizada na lista. Recarregue antes de continuar. | `src/hooks/useConversations.ts` |
+| Mensagem registrada na conversa, mas NÃO entregue ao cliente: este canal não tem provedor de envio integrado. | `src/hooks/useConversations.ts` |
 | callSessionId ausente | `src/hooks/useCrmFieldSuggestions.ts` |
 | Erro ao adicionar | `src/hooks/useDNCCompliance.ts` |
 | Erro ao atualizar | `src/hooks/useDNCCompliance.ts` |
@@ -2779,8 +2781,7 @@ _nenhum item encontrado_
 | Erro ao adicionar dispositivo | `src/hooks/useMultiDeviceRing.ts` |
 | Erro ao salvar preferências | `src/hooks/useNotificationPreferences.ts` |
 | Not authenticated | `src/hooks/useNotificationPreferences.ts` |
-| Contato ${queueItem.name \|\| queueItem.phone} pulado | `src/hooks/usePredictiveDialer.ts` |
-| … +288 linhas — lista completa em `context.json` | |
+| … +289 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2834,7 +2835,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4181 testes em 511 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4183 testes em 511 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2857,6 +2858,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx` | 24 | usePredictiveDialer · fetches campaigns on mount and exposes API · handles fetchCampaigns error branch · fetchQueue success and error branches … |
 | `src/lib/__tests__/dialer-tags-and-ringtone.test.ts` | 23 | normalizeTag · sempre devolve null ou string válida para o CHECK do banco · é idempotente · rejeita entradas não textuais e vazias … |
 | `src/lib/__tests__/queue-audio.test.ts` | 23 | queue-audio :: clampNumber · nunca lança e respeita a faixa para qualquer entrada · tolera símbolos e objetos sem conversão primitiva · queue-audio :: sanitizeFileName … |
+| `src/hooks/__tests__/useConversations.coverage.test.tsx` | 22 | useConversations · fetches with filters applied · handles fetch error · useConversationMessages … |
 | `src/hooks/__tests__/useRingtoneSettings.test.tsx` | 22 | useRingtoneSettings · aplica o valor local na montagem · perfil remoto vence o local e devolve ao storage · volume acima da faixa vindo do banco e limitado a 1 … |
 | `src/lib/__tests__/performance-optimizations.test.ts` | 22 | Performance: React.memo wrapping · ${name} is wrapped with React.memo · ${name} imports memo from react · ${name} exports as named export with memo … |
 | `src/lib/__tests__/queue-metrics.test.ts` | 22 | serviceLevel · devolve null para lista vazia · conta atendida dentro do limiar como 100% · limiar e inclusivo … |
@@ -2864,7 +2866,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useBitrix.coverage.test.tsx` | 21 | useBitrix · checkConfiguration returns true when configured · callBitrixApi returns null when configured === false · getContacts / getLeads / getDeals populate state … |
 | `src/lib/__tests__/blf.test.ts` | 21 | blf: helpers puros · safeText normaliza tipos inesperados · agentKey ignora acentos, caixa e espaços múltiplos · maskPhone preserva no máximo os 4 últimos dígitos … |
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
-| `src/hooks/__tests__/useConversations.coverage.test.tsx` | 20 | useConversations · fetches with filters applied · handles fetch error · useConversationMessages … |
 | `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 20 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `src/hooks/__tests__/useExtensionsAdmin.test.tsx` | 19 | useExtensionsAdmin · sem filtro devolve todos os ramais · repassa o estado de carregamento · estatisticas separam online, sem trunk e media de saude … |
 | `src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx` | 19 | useVoicePrints · loads voice prints list · enrolls successfully · enroll error path triggers toast.error … |

@@ -1251,11 +1251,11 @@
   {
    "arquivo": "src/hooks/__tests__/useConversations.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 263,
+   "linhas": 291,
    "testa": [
     "src/hooks/useConversations.ts"
    ],
-   "casos": 16
+   "casos": 18
   },
   {
    "arquivo": "src/hooks/__tests__/useCriticalAlertNotifications.coverage.test.tsx",

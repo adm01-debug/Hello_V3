@@ -2054,7 +2054,7 @@
     "useSendMessage",
     "useUpdateConversation"
    ],
-   "linhas": 260,
+   "linhas": 303,
    "dominio": "hooks",
    "tabelas": [
     "conversation_messages",

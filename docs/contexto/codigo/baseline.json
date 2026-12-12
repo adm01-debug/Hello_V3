@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "026c78ccfeefd4e689e7565ad1978c8ebb95860e",
+  "commit": "99319b0446b5dc6a6c1470983c8a9cbc3d360a40",
   "branch": "main",
-  "data_commit": "2026-12-12T16:18:22-03:00",
+  "data_commit": "2026-12-12T20:01:47Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "99319b0",
+    "data": "2026-12-12",
+    "assunto": "fix(inbox): avisar que a resposta nao foi entregue quando nao ha provedor de envio (#841)"
+   },
+   {
+    "sha": "ff5297f",
+    "data": "2026-12-12",
+    "assunto": "docs(auditoria): remove os marcadores de conflito deixados em auditoria-pendencias (#840)"
+   },
    {
     "sha": "026c78c",
     "data": "2026-12-12",
@@ -121,27 +131,17 @@
     "sha": "d818047",
     "data": "2026-12-12",
     "assunto": "feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)"
-   },
-   {
-    "sha": "9238aa6",
-    "data": "2026-12-12",
-    "assunto": "feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)"
-   },
-   {
-    "sha": "d0a8e49",
-    "data": "2026-12-12",
-    "assunto": "fix(seguranca): impedir troca de agent_id no proprio perfil (#787)"
    }
   ],
-  "arquivos_mudados_7d": 608,
+  "arquivos_mudados_7d": 611,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 257
+    "mudancas": 258
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 174
+    "mudancas": 175
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 174
+    "mudancas": 175
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2169,
   "arquivos_codigo": 1539,
-  "linhas_codigo": 206955,
+  "linhas_codigo": 207033,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 407,
-   "linhas": 54343
+   "linhas": 54414
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 27096
+   "linhas": 27103
   },
   "src/routes": {
    "arquivos": 5,
@@ -522,7 +522,7 @@
   },
   {
    "arquivo": "src/pages/Inbox.tsx",
-   "linhas": 419
+   "linhas": 426
   },
   {
    "arquivo": "src/pages/Contacts.tsx",
@@ -657,7 +657,9 @@
    "Skeleton",
    "Toaster"
   ],
-  "scripts_orfaos": [],
+  "scripts_orfaos": [
+   "scripts/ci/check-verify-jwt.mjs"
+  ],
   "env_usadas_nao_declaradas": [
    "DEV"
   ],

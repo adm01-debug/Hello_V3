@@ -6455,7 +6455,7 @@
     "Inbox"
    ],
    "export_default": "Inbox",
-   "linhas": 419,
+   "linhas": 426,
    "dominio": "pages",
    "hooks_locais": [
     "useChatbot",
