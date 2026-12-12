@@ -30,12 +30,12 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 ## 2. ERRADO — declarado feito, mas errado no código
 
 ### Etapas do plano (41)
-- **006** auto-scorecard: aceita token de cron OU qualquer usuário logado; o papel supervisor/admin ficou de fora (`auto-scorecard/index.ts:14-16`).
+- **006** auto-scorecard: aceita token de cron OU qualquer usuário logado; o papel supervisor/admin ficou de fora (`auto-scorecard/index.ts:14-16`). **[provado 2026-12-12]** `auto-scorecard/index.ts:19-26` (`recusaDoChamador`): aceita o token de cron **ou** exige `admin`/`supervisor` via `requireRole`; sem nenhum dos dois, 401/403.
 - **012** Rate limit que falha fechado: só 3 edges passam `onError:'deny'` (`_shared/rate-limit.ts:19,33`); o chatbot e as outras edges que gastam dinheiro continuam abertos. **[resolvido 2026-12-09]** As 13 edges que pagam modelo de IA passam `onError: 'deny'` (10 corrigidas).
 - **019** (crít) Senha do tronco no Vault: a coluna XOR `sip_password_encrypted` continua `NOT NULL` na main (`voip-trunks-manage/index.ts:82-91`). O conserto está na PR #576/#578. **[resolvido 2026-12-08]** A coluna saiu: `20261204340000_voip_trunk_senha_pendente_etapa021.sql:199` tem `drop column if exists sip_password_encrypted`, a migration esta na main (#618) e a medicao em producao devolve 0 colunas (`information_schema.columns`, `voip_trunks`, `%sip_password%` -> `[]`).
 - **026** CSP inexistente: `vercel.json:1-15` não tem Content-Security-Policy (grep = 0). **[resolvido 2026-12-08]** CSP bloqueante com `script-src 'self'` e Report-Only como sensor; guard `scripts/ci/check-csp.mjs` no CI.
 - **030** A trilha de produção foi documentada em `trilha-de-producao.md`, não em `lovable-deploy.md` como o plano mandava.
-- **038** Importação de DNC: a RPC `add_to_dnc` ainda engole erro.
+- **038** Importação de DNC: a RPC `add_to_dnc` ainda engole erro. **[provado 2026-12-12]** `useDNCCompliance.ts:179` e `:266` agora lancam o `error` da RPC `add_to_dnc`; a importacao em lote conta as linhas que falharam.
 - **040** O conserto da chave anon nas migrations existe, mas o resíduo continua.
 - **050** [resolvido 2026-12-09] as 10 edges que ainda devolviam o `error.message` do PostgREST no 500 passaram a usar `internalErrorResponse` (mensagem generica + `correlation_id`, erro completo no log). Ver `A-313` no ledger.
 - **058** (crít) call_sessions não é gravada no SIP: a transição para 'active' nunca acontece no `UnifiedSoftphone`. **[verificado 2026-12-08: sem defeito no codigo atual]** `UnifiedSoftphone.tsx:153,170` chamam `updateCallStatus(active, call.id)` e `useMultiChannelCall.ts:246-269` fazem o `startSession` nessa transicao; `callLifecycle-integration.test.tsx` prova o INSERT em `call_sessions`. Nao nasceu linha nova desde 22/11 porque nao houve chamada real, nao por falta de fio.
@@ -45,12 +45,12 @@ Por gravidade, o que falta fica assim. Plano: 9 críticos, 21 altos, 46 médios 
 - **072** A fila de retentativa do encerramento existe, mas não é usada no caminho real (`useCallSession.ts:227`). **[resolvido 2026-12-08]** `useCallSession.ts:229-255`: `retryPending` roda no mount e no evento `online`.
 - **073** Transferir só muda estado em memória (`useCallTransfer.ts:42-67`); nenhuma transferência SIP acontece. **[resolvido 2026-12-09]** A transferência passou a sair para o PBX por REFER (`useSipCall.transferCall`, ponte no `SipContext`).
 - **077** Os switches de eco/ruído/ganho são gravados, mas nunca lidos na captura. **[resolvido 2026-12-10]** `preferredDevices.ts` passou a mesclar `audio_echo_cancellation`, `audio_noise_suppression` e `audio_auto_gain_control` no `getUserMedia` (`withAudioCapturePreferences`, com cópia em localStorage alimentada por `useNotificationPreferences` na leitura e no salvamento), e `GlobalServices.tsx` carrega a preferência no login; `useLiveTranscription.ts` deixou de fixar `true` e declara só o formato do áudio.
-- **112** SLA não avalia 'resolved': resolver a conversa atrasada tira a violação (`enforce-sla/index.ts:168`).
-- **121** Limite de tentativas/LGPD: o pré-discagem conta `direction='outbound'`, que o único insert não grava.
+- **112** SLA não avalia 'resolved': resolver a conversa atrasada tira a violação (`enforce-sla/index.ts:168`). **[provado 2026-12-12]** `enforce-sla/index.ts:195` inclui `resolved` em `STATUS_AVALIADOS` e `:135-138` so isenta a violacao quando `resolved_at <= prazo`; resolver atrasado continua violando.
+- **121** Limite de tentativas/LGPD: o pré-discagem conta `direction='outbound'`, que o único insert não grava. **[provado 2026-12-12]** `useMultiChannelCall.ts:201,330` grava `direction` na sessao e `useDNCCompliance.ts:354` conta as chamadas `outbound` da janela.
 - **155** A biometria de voz foi ligada (PR #327) sem a decisão do dono sobre base legal, que o plano exigia.
-- **156** A lista de inscrições de cadência existe, mas sem o que o plano pedia.
+- **156** A lista de inscrições de cadência existe, mas sem o que o plano pedia. **[provado 2026-12-12]** `useCadences.ts:245` pagina as inscricoes e `:273-286` expoe `updateEnrollmentStatus`, usado na lista (pausar/retomar/cancelar).
 - **161** translate-summary é chamada pelo `MeetingSummaryCard:124`, mas o destino decidido não foi aplicado. **[resolvido 2026-12-08]** `MeetingSummaryCard.tsx`: `traduzirResumo` (linhas 126-150) chama a edge com o idioma escolhido e o card exibe a tradução (219-239), invalidando o cache ao trocar o resumo.
-- **164** "Marcar como resolvido" da IA é só `useState` (`AICallAnalysis.tsx:73-75`).
+- **164** "Marcar como resolvido" da IA é só `useState` (`AICallAnalysis.tsx:73-75`). **[provado 2026-12-12]** a triagem persiste em `ai_call_triage` pela chave SHA-256 da transcricao (`AICallAnalysis.tsx:74-79,120-125`) e `marcarResolvido` (`:143-160`) grava a decisao.
 - **176** A remediação invalida o cache (PR #210), mas a lista é recalculada pela edge e não muda. **[resolvido 2026-12-08]** `useAnomalyRemediationHistory` lê `voip_recommendation_actions` (janela de 24h) e o cartão troca o botão "Remediar" pelo selo "Remediado há X"; a auto-remediação de outage espera o histórico e não repete anomalia já remediada.
 - **161** translate-summary é chamada pelo `MeetingSummaryCard:124`, mas o destino decidido não foi aplicado.
 - **164** "Marcar como resolvido" da IA é só `useState` (`AICallAnalysis.tsx:73-75`). — **implementado (branch `claude/feat-triagem-ia-persistente-261208-1100`, PR aberta: DDL, aguarda o dono)**.
@@ -99,17 +99,17 @@ Estão listados na seção 6. Os mais graves:
 - **022** Remover a coluna XOR — PR #578.
 - **023** voip-failover-notifier ainda aceita service_role por comparação não constante. Nº de PR não registrado. `[resolvido]` `voip-failover-notifier/index.ts:8,26` compara com `mesmaString` de `_shared/constant-time.ts`.
 - **053** Teste de RLS contra Postgres real no CI — PR #565. `[resolvido]` o job `Banco descartavel • apply + RLS` existe em `.github/workflows/ci.yml:234` e roda em toda PR.
-- **083** Gatilho da fila do CRM — PR #371 mergeada, mas a edge falha com 401 (deploy quebrado).
-- **103** Nível de serviço unificado: o front lê uma coluna que nenhuma migration cria. Nº de PR não registrado.
+- **083** Gatilho da fila do CRM — PR #371 mergeada, mas a edge falha com 401 (deploy quebrado). **[provado 2026-12-12]** a edge `sync-crm-queue/index.ts:25-31` valida o bearer do cron no banco (`tokenCronValido`) e cai em `exigirSessao` para usuario logado; o 401 de servico deixou de existir.
+- **103** Nível de serviço unificado: o front lê uma coluna que nenhuma migration cria. Nº de PR não registrado. **[falso positivo — provado 2026-12-12]** `queue_metrics_settings` existe em `20251224134826_e7324447-*.sql:2-35` com `service_level_warning`/`service_level_critical` e RLS; o hook `useQueueMetricsSettings` le essa tabela.
 - **104** e **114** Taxa de abandono e clamp no pacing — PR #594.
-- **119** Cron do healthcheck do tronco. Nº de PR não registrado.
+- **119** Cron do healthcheck do tronco. Nº de PR não registrado. **[resolvido]** cron `voip-trunks-healthcheck` criado em `20261205002000_trunk_health_cron.sql:21`.
 - **125** Transição de status de scorecard — PRs #598 e #599.
 - **135** verificar-schema + manifest — PRs #552 e #582 (#582 mexe em workflow, por isso a decisão é do dono).
 - **139** e **140** CHECK nas colunas de tipo — PRs #555 (fechada), #579 e #600.
-- **143**, **144** e **145** TO authenticated (6 policies restantes). Nº de PR não registrado.
-- **147** CHECK no status de call_sessions — PR #579.
-- **149** Tabelas sem uso — PR #601, só doc, sem a migration.
-- **151** Cron de enforce-sla. Nº de PR não registrado.
+- **143**, **144** e **145** TO authenticated (6 policies restantes). Nº de PR não registrado. **[provado 2026-12-12]** producao medida pela Management API: 468 policies em `public`, **0** com `anon`, **0** com `polroles = {}` (PUBLIC) — as 6 restantes caíram; 0 tabelas de `public` sem RLS.
+- **147** CHECK no status de call_sessions — PR #579. **[resolvido]** `call_sessions_status_check` consolidado em `20261205003000_call_sessions_status_check_consolidado.sql:114-116`.
+- **149** Tabelas sem uso — PR #601, só doc, sem a migration. **[resolvido 2026-12-12]** PR #769: `20261211140000_drop_tabelas_sem_consumidor_etapa149.sql` removeu as 3 tabelas vazias; `account_journey_history` poupada por ter uso real.
+- **151** Cron de enforce-sla. Nº de PR não registrado. **[resolvido]** cron `enforce-sla` criado em `20261205001000_enforce_sla_cron.sql:19`.
 - **238** Paginação nas telas de admin/auditoria (`.limit(10000)`). Nº de PR não registrado. `[resolvido]` `src/hooks/useWebhookHealthData.ts:26` documenta que o teto foi removido (o PostgREST corta em silencio); nao restou `limit(10000)` em `src/`.
 - **239** (alta) O front já chama `rpc('contact_insights_metrics')`, mas a função não existe na main. **A tela quebra.** `[resolvido]` a funcao existe em `supabase/migrations/20261204030000_contact_insights_metrics.sql` e tem gate em `supabase/tests/etapa_239_contact_insights_test.sql` (EXECUTE so para authenticated, sem PUBLIC/anon).
 - **241** Índice em `call_sessions.created_at`. Nº de PR não registrado. `[resolvido]` duas migrations criam o indice (`20261203210000_call_sessions_created_at_idx.sql`, `20261205130000_call_sessions_created_at_idx.sql`); a segunda e o `IF NOT EXISTS` idempotente.
