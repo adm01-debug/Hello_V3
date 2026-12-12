@@ -1880,7 +1880,7 @@
    "nome": "notify-blocked-ip",
    "entrada": "supabase/functions/notify-blocked-ip/index.ts",
    "arquivos": 1,
-   "linhas": 163,
+   "linhas": 166,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1918,7 +1918,7 @@
    "nome": "notify-new-device",
    "entrada": "supabase/functions/notify-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 186,
+   "linhas": 189,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

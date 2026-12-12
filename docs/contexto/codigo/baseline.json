@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "320a11997f5b59610e801e2306e968447c2de2b8",
+  "commit": "026c78ccfeefd4e689e7565ad1978c8ebb95860e",
   "branch": "main",
-  "data_commit": "2026-12-12T15:56:31-03:00",
+  "data_commit": "2026-12-12T16:18:22-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "026c78c",
+    "data": "2026-12-12",
+    "assunto": "infra: deploy de edge no push da main + fim do logged:true falso nos alertas (#825)"
+   },
    {
     "sha": "320a119",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "d0a8e49",
     "data": "2026-12-12",
     "assunto": "fix(seguranca): impedir troca de agent_id no proprio perfil (#787)"
-   },
-   {
-    "sha": "8ae7626",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)"
    }
   ],
   "arquivos_mudados_7d": 608,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/lib/security",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".env.example",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2169,
   "arquivos_codigo": 1539,
-  "linhas_codigo": 206947,
+  "linhas_codigo": 206955,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 267,
-   "linhas": 30014
+   "linhas": 30022
   },
   "tailwind.config.ts": {
    "arquivos": 1,

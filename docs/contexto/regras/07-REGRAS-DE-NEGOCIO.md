@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `320a11997f` · branch `main` · 2026-12-12 19:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `026c78ccfe` · branch `main` · 2026-12-12 19:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3562,6 +3562,8 @@ _nenhum item encontrado_
 | Rate-limit: uma trilha aberta por agente (evita duplicar). | `supabase/functions/generate-coaching-track/index.ts` |
 | Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
 | que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
+| (esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer | `supabase/functions/notify-blocked-ip/index.ts` |
+| (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
 | A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir. | `supabase/functions/redact-sensitive-audio/index.ts` |
 | ser exercitada por teste. Mantem a regra que ja existia no handler: valor | `supabase/functions/request-password-reset/email.ts` |
 | Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o | `supabase/functions/request-password-reset/index.ts` |

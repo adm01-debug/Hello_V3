@@ -282,10 +282,13 @@
    "arquivo": ".github/workflows/deploy-edge.yml",
    "nome": "Deploy edge functions",
    "gatilhos": [
+    "push",
     "workflow_dispatch"
    ],
    "crons": [],
-   "branches": [],
+   "branches": [
+    "main"
+   ],
    "jobs": [
     "publicar"
    ],

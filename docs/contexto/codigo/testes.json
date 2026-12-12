@@ -4360,7 +4360,7 @@
   {
    "arquivo": "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
    "tipo": "unit",
-   "linhas": 39,
+   "linhas": 40,
    "testa": [
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/notify-blocked-ip/index.ts"
@@ -4379,7 +4379,7 @@
   {
    "arquivo": "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 42,
    "testa": [
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/notify-new-device/index.ts"
