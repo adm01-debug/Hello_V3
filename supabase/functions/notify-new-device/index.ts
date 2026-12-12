@@ -132,15 +132,18 @@ export async function handler(req: Request): Promise<Response> {
 
     if (!FROM_EMAIL) {
       console.error("[NEW-DEVICE] FROM_EMAIL nao configurada: alerta nao enviado");
+      // logged: false — sem remetente nada foi gravado: esta function nao escreve no banco
+      // (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o
+      // chamador acreditar em um registro que nao existe.
       return new Response(
-        JSON.stringify({ success: true, message: "FROM_EMAIL not configured", logged: true, emailSent: false }),
+        JSON.stringify({ success: true, message: "FROM_EMAIL not configured", logged: false, emailSent: false }),
         { status: 200, headers: { "Content-Type": "application/json", ...cors } }
       );
     }
 
     if (!RESEND_API_KEY) {
       return new Response(
-        JSON.stringify({ success: true, message: "RESEND_API_KEY not configured", logged: true, emailSent: false }),
+        JSON.stringify({ success: true, message: "RESEND_API_KEY not configured", logged: false, emailSent: false }),
         { status: 200, headers: { "Content-Type": "application/json", ...cors } }
       );
     }

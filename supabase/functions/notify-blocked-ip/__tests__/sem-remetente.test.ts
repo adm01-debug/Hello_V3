@@ -33,6 +33,7 @@ Deno.test("notify-blocked-ip: sem FROM_EMAIL nao envia e nao cai no dominio de s
 
     assertEquals(resp.status, 200);
     assertEquals(body.emailSent, false);
+    assertEquals(body.logged, false, "sem envio nada e gravado: logged precisa ser false");
     assertEquals(body.message, "FROM_EMAIL not configured");
     assertEquals(chamadasDe(registro, "api.resend.com").length, 0, "o Resend nao pode ser chamado");
   });

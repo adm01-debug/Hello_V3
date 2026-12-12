@@ -99,10 +99,13 @@ export async function handler(req: Request): Promise<Response> {
     // para terceiros em producao. Sem remetente verificado, o envio nao acontece.
     const FROM_EMAIL = Deno.env.get("FROM_EMAIL");
 
+    // logged: false nos tres branches abaixo — nenhum deles grava nada no banco
+    // (esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer
+    // "logged: true" fazia o chamador acreditar em um registro inexistente.
     if (!FROM_EMAIL) {
       console.error("[BLOCKED-IP] FROM_EMAIL nao configurada: alerta nao enviado");
       return new Response(
-        JSON.stringify({ success: true, message: "FROM_EMAIL not configured", logged: true, emailSent: false }),
+        JSON.stringify({ success: true, message: "FROM_EMAIL not configured", logged: false, emailSent: false }),
         { status: 200, headers: { "Content-Type": "application/json", ...cors } }
       );
     }
@@ -110,14 +113,14 @@ export async function handler(req: Request): Promise<Response> {
     if (!ADMIN_EMAIL) {
       console.error("[BLOCKED-IP] ADMIN_EMAIL não configurada: alerta não enviado");
       return new Response(
-        JSON.stringify({ success: true, message: "ADMIN_EMAIL not configured", logged: true, emailSent: false }),
+        JSON.stringify({ success: true, message: "ADMIN_EMAIL not configured", logged: false, emailSent: false }),
         { status: 200, headers: { "Content-Type": "application/json", ...cors } }
       );
     }
 
     if (!RESEND_API_KEY) {
       return new Response(
-        JSON.stringify({ success: true, message: "RESEND_API_KEY not configured", logged: true, emailSent: false }),
+        JSON.stringify({ success: true, message: "RESEND_API_KEY not configured", logged: false, emailSent: false }),
         { status: 200, headers: { "Content-Type": "application/json", ...cors } }
       );
     }
