@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 356,
+ "migrations": 359,
  "seeds": [],
  "avisos": [
   "43 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -178,6 +178,7 @@
   "update_transcript_search_vector",
   "update_updated_at_column",
   "update_virtual_fax_ocr_vector",
+  "user_roles_guard_ultimo_admin",
   "validate_audit_insert",
   "validate_call_queue",
   "validate_email",
@@ -988,7 +989,12 @@
   {
    "nome": "daily-cleanup-old-logs",
    "agenda": "15 3 * * *",
-   "migration": "20260711185006_44492a26-e136-43de-93b9-066bed1b40a8.sql"
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "daily-indices-sem-uso",
+   "agenda": "50 3 * * *",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
   },
   {
    "nome": "data-lake-flush-daily",
@@ -1026,7 +1032,7 @@
   {
    "nome": "quarterly-reset-index-stats",
    "agenda": "0 6 1 1,4,7,10 *",
-   "migration": "20260712115343_8332dd3d-29a2-4017-954c-edc625f7029b.sql"
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
   },
   {
    "nome": "queue-metrics-check",
@@ -1054,6 +1060,56 @@
    "migration": "20261206210000_espelho_colaboradores_dp.sql"
   },
   {
+   "nome": "vacuum-hot-audit-logs",
+   "agenda": "30 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-call-control-audit-logs",
+   "agenda": "48 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-call-quality-metrics",
+   "agenda": "34 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-call-sessions",
+   "agenda": "40 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-dialer-queue",
+   "agenda": "42 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-login-attempts",
+   "agenda": "46 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-notifications",
+   "agenda": "38 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-performance-metrics",
+   "agenda": "32 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-rate-limit-logs",
+   "agenda": "36 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
+   "nome": "vacuum-hot-voip-quality-alerts",
+   "agenda": "44 4 * * 0",
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
+  },
+  {
    "nome": "voip-trunks-healthcheck",
    "agenda": "*/5 * * * *",
    "migration": "20261205002000_trunk_health_cron.sql"
@@ -1061,17 +1117,17 @@
   {
    "nome": "weekly-bloat-monitor",
    "agenda": "0 5 * * 0",
-   "migration": "20260712110237_ae094d69-c026-433d-b7b1-232eb615e4cd.sql"
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
   },
   {
    "nome": "weekly-idle-index-monitor",
    "agenda": "30 5 * * 0",
-   "migration": "20260712112627_4ad8101d-5e02-4b1c-a570-f8338fc90f70.sql"
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
   },
   {
    "nome": "weekly-pgss-reset",
    "agenda": "0 4 * * 0",
-   "migration": "20260711194708_409831f1-bcdb-4529-ae31-eece4fe2a6e2.sql"
+   "migration": "20261212150000_reagendar_jobs_manutencao.sql"
   },
   {
    "nome": "weekly-vacuum-analyze-hot-tables",

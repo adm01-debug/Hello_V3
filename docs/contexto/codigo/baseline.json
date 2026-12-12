@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8ae7626eb5802b3eafd7be0e64bf81bc7b19a110",
+  "commit": "d8180475cdf26c20df5a16f141874382ab59261c",
   "branch": "main",
-  "data_commit": "2026-12-12T04:45:14-03:00",
+  "data_commit": "2026-12-12T05:02:57-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d818047",
+    "data": "2026-12-12",
+    "assunto": "feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)"
+   },
+   {
+    "sha": "9238aa6",
+    "data": "2026-12-12",
+    "assunto": "feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)"
+   },
+   {
+    "sha": "d0a8e49",
+    "data": "2026-12-12",
+    "assunto": "fix(seguranca): impedir troca de agent_id no proprio perfil (#787)"
+   },
    {
     "sha": "8ae7626",
     "data": "2026-12-12",
@@ -116,24 +131,9 @@
     "sha": "27a12df",
     "data": "2026-12-11",
     "assunto": "fix(seguranca): mascarar PII (e-mail, telefone, CPF/CNPJ) no logger (#781)"
-   },
-   {
-    "sha": "ebe41fd",
-    "data": "2026-12-11",
-    "assunto": "fix(chamadas): gravar quem realmente agendou, criou a campanha e atendeu a chamada (#786)"
-   },
-   {
-    "sha": "7b458ab",
-    "data": "2026-12-11",
-    "assunto": "fix(voip): listar o tronco preferido primeiro e explicar a prioridade no formulario (#785)"
-   },
-   {
-    "sha": "a58f532",
-    "data": "2026-12-11",
-    "assunto": "fix(softphone): latencia e codec vem do WebRTC, nao de literais (#780)"
    }
   ],
-  "arquivos_mudados_7d": 579,
+  "arquivos_mudados_7d": 585,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "pasta": "src/lib/__tests__",
@@ -172,12 +172,12 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/components/admin",
+    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
     "mudancas": 35
    },
    {
-    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 34
+    "pasta": "src/components/admin",
+    "mudancas": 35
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -226,11 +226,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 10
+    "arquivo": "supabase/migrations/manifest.json",
+    "mudancas": 11
    },
    {
-    "arquivo": "supabase/migrations/manifest.json",
+    "arquivo": ".env.example",
     "mudancas": 10
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 282
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 20
+    "commits": 17
    },
    {
     "autor": "Joaquim Ataides",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2154,
+  "arquivos_total": 2160,
   "arquivos_codigo": 1539,
   "linhas_codigo": 206667,
   "rotas": 110,
@@ -326,9 +326,9 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 175,
-  "migrations": 356,
-  "cron_jobs": 23,
-  "testes": 594,
+  "migrations": 359,
+  "cron_jobs": 34,
+  "testes": 597,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 140

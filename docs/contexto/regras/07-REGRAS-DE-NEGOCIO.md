@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ae7626eb5` · branch `main` · 2026-12-12 08:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8180475cd` · branch `main` · 2026-12-12 08:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -813,6 +813,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dp_ler_colaboradores` | dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn) | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
 | `get_sla_compliance` | apenas administradores e supervisores veem a conformidade de SLA | `supabase/migrations/20261206220000_get_sla_compliance_filtro_status.sql` |
 | `hold_events_marcar_orfaos` | hold_events_marcar_orfaos: exige admin ou supervisor | `supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql` |
+| `user_roles_guard_ultimo_admin` | Nao e possivel remover o ultimo administrador ativo | `supabase/migrations/20261212120000_guard_ultimo_admin.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3311,6 +3312,8 @@ _nenhum item encontrado_
 | `notify_voicemail` | `supabase/migrations/20261123120000_user_preferences.sql` |
 | `notify_ops_volume_drop` | `supabase/migrations/20261204220000_check_colunas_governadas.sql` |
 | `notify_supervisor_quality_drift` | `supabase/migrations/20261204220000_check_colunas_governadas.sql` |
+| `notify_bloat_hotspots` | `supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql` |
+| `notify_idle_indexes` | `supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql` |
 
 ## N. Regras citadas em comentários do código
 

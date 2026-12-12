@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 594,
+ "total": 597,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
@@ -4796,6 +4796,7 @@
   "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
   "supabase/tests/crm_sync_queue_update_rls_test.sql",
   "supabase/tests/cron_credentials_rls_test.sql",
+  "supabase/tests/cron_jobs_manutencao_test.sql",
   "supabase/tests/cron_watchdog_rls_test.sql",
   "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
   "supabase/tests/dialer_queue_status_check_rls_test.sql",
@@ -4851,6 +4852,8 @@
   "supabase/tests/storage_objects_policies_rls_test.sql",
   "supabase/tests/unique_conversation_message_id_rls_test.sql",
   "supabase/tests/user_preferences_rls_test.sql",
+  "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
+  "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
   "supabase/tests/webhook_secrets_rls_test.sql"
  ],
  "cobertura_por_arquivo": {

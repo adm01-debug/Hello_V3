@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ae7626eb5` · branch `main` · 2026-12-12 08:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8180475cd` · branch `main` · 2026-12-12 08:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -206,7 +206,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 188 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 190 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -358,7 +358,7 @@
 - `supabase/migrations/20261126170000_cron_watchdog.sql`
 - `supabase/migrations/20261126190000_cron_watchdog_privilegios.sql`
 - `supabase/migrations/20261127200000_revoke_anon_role_helpers.sql`
-- … +38 (lista completa em `context.json`)
+- … +40 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -474,6 +474,7 @@
 - `token_cron_valido`
 - `trg_recalc_deals_on_interaction`
 - `trigger_auto_scorecard`
+- `user_roles_guard_ultimo_admin`
 - `validate_audit_insert`
 - `validate_call_queue`
 - `validate_park_orbit`

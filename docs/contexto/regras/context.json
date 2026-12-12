@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8ae7626eb5802b3eafd7be0e64bf81bc7b19a110",
+  "sha": "d8180475cdf26c20df5a16f141874382ab59261c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 08:06 UTC",
-  "files_total": 2204,
-  "code_files": 1972,
-  "code_lines": 242685
+  "generated_at": "2026-12-12 08:25 UTC",
+  "files_total": 2210,
+  "code_files": 1978,
+  "code_lines": 243134
  },
  "version": "1.3.2",
- "facts_hash": "747016c6b2e49c03",
+ "facts_hash": "309fed60b43b81bf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,7 @@
   "languages": {
    ".tsx": 763,
    ".ts": 733,
-   ".sql": 432,
+   ".sql": 438,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -22603,10 +22603,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261122290000_sync_profile_role_from_user_roles.sql",
+    "src": "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF OLD.role IS DISTINCT FROM NEW.role THEN IF current_setting('app.role_sync_in_progress', true) = 'on' THEN RETURN NEW; END IF; IF NOT is_admin_user(auth.uid()) THEN NEW.role := OLD.role; END IF; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF OLD.role IS DISTINCT FROM NEW.role THEN IF current_setting('app.role_sync_in_progress', true) = 'on' THEN RETURN NEW; END IF; IF NOT is_admin_user(auth.uid()) THEN NEW.role := OLD.role; END IF; END IF; IF OLD.agent_id IS DISTINCT FROM NEW.agent_id THEN IF current_setting('app.role_sync_in_progress', true) = 'on' THEN RETURN NEW; END IF; IF current_setting('role', true) = 'authenticated' AND NOT is_admin_user(auth.uid()) THEN NEW.agent_id := OLD.agent_id; END IF; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "NEW"
@@ -24207,6 +24207,22 @@
     "raises": [],
     "tables": [
      "result"
+    ]
+   },
+   "user_roles_guard_ultimo_admin": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_era_admin boolean; v_continua_admin boolean := false; v_restantes integer; BEGIN IF TG_OP = 'DELETE' THEN v_era_admin := OLD.role = 'admin' AND OLD.is_active IS NOT FALSE AND (OLD.expires_at IS NULL OR OLD.expires_at > now()); ELSE v_era_admin := OLD.role = 'admin' AND OLD.is_active IS NOT FALSE AND (OLD.expires_at IS NULL OR OLD.expires_at > now()); v_continua_admin := NEW.role = 'admin' AND NEW.is_active IS NOT FALSE AND (NEW.expires_at IS NULL OR NEW.expires_at > now()); END IF; IF NOT v_era_admin OR v_continua_admin THEN RETURN CASE TG_OP WHEN 'DELETE' THEN OLD ELSE NEW END; END IF; SELECT count(*) INTO v_restantes FROM public.user_roles WHERE role = 'admin' AND is_active IS NO …",
+    "raises": [
+     "Nao e possivel remover o ultimo administrador ativo"
+    ],
+    "tables": [
+     "user_roles",
+     "v_restantes"
     ]
    },
    "_chk248": {
@@ -27679,6 +27695,102 @@
     "schedule": "20 4 * * *",
     "body": "SELECT public.purge_webhook_inbox(30);",
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
+   },
+   {
+    "job": "daily-cleanup-old-logs",
+    "schedule": "15 3 * * *",
+    "body": "SELECT public.cleanup_old_logs();",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "daily-indices-sem-uso",
+    "schedule": "50 3 * * *",
+    "body": "SELECT public.registrar_indices_sem_uso();",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "weekly-pgss-reset",
+    "schedule": "0 4 * * 0",
+    "body": "SELECT pg_stat_statements_reset();",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "weekly-bloat-monitor",
+    "schedule": "0 5 * * 0",
+    "body": "SELECT public.notify_bloat_hotspots();",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "weekly-idle-index-monitor",
+    "schedule": "30 5 * * 0",
+    "body": "SELECT public.notify_idle_indexes();",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "quarterly-reset-index-stats",
+    "schedule": "0 6 1 1,4,7,10 *",
+    "body": "SELECT public.reset_public_index_stats();",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-audit-logs",
+    "schedule": "30 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.audit_logs;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-performance-metrics",
+    "schedule": "32 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.performance_metrics;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-call-quality-metrics",
+    "schedule": "34 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.call_quality_metrics;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-rate-limit-logs",
+    "schedule": "36 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.rate_limit_logs;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-notifications",
+    "schedule": "38 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.notifications;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-call-sessions",
+    "schedule": "40 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.call_sessions;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-dialer-queue",
+    "schedule": "42 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.dialer_queue;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-voip-quality-alerts",
+    "schedule": "44 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.voip_quality_alerts;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-login-attempts",
+    "schedule": "46 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.login_attempts;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
+   },
+   {
+    "job": "vacuum-hot-call-control-audit-logs",
+    "schedule": "48 4 * * 0",
+    "body": "VACUUM (ANALYZE) public.call_control_audit_logs;",
+    "src": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql"
    }
   ],
   "views": {
@@ -28062,6 +28174,9 @@
    "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
    "supabase/migrations/20261211120000_dashboard_layout_user_preferences.sql",
    "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
+   "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+   "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
+   "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
    "supabase/migrations/20261212160000_seed_base_conhecimento.sql",
    "supabase/migrations/20261212170000_expurgar_dados_de_teste.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
@@ -28082,6 +28197,7 @@
    "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
    "supabase/tests/crm_sync_queue_update_rls_test.sql",
    "supabase/tests/cron_credentials_rls_test.sql",
+   "supabase/tests/cron_jobs_manutencao_test.sql",
    "supabase/tests/cron_watchdog_rls_test.sql",
    "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
    "supabase/tests/dialer_queue_status_check_rls_test.sql",
@@ -28137,6 +28253,8 @@
    "supabase/tests/storage_objects_policies_rls_test.sql",
    "supabase/tests/unique_conversation_message_id_rls_test.sql",
    "supabase/tests/user_preferences_rls_test.sql",
+   "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
+   "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
    "supabase/tests/webhook_secrets_rls_test.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -30952,6 +31070,11 @@
     "function": "hold_events_marcar_orfaos",
     "msg": "hold_events_marcar_orfaos: exige admin ou supervisor",
     "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "function": "user_roles_guard_ultimo_admin",
+    "msg": "Nao e possivel remover o ultimo administrador ativo",
+    "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql"
    }
   ],
   "seed": [
@@ -38063,8 +38186,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 356,
-   "lines": 26204,
+   "files": 359,
+   "lines": 26404,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38155,8 +38278,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 74,
-   "lines": 9603,
+   "files": 77,
+   "lines": 9852,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38181,6 +38304,7 @@
     "supabase/tests/crm_sync_queue_enqueue_rls_test.sql",
     "supabase/tests/crm_sync_queue_update_rls_test.sql",
     "supabase/tests/cron_credentials_rls_test.sql",
+    "supabase/tests/cron_jobs_manutencao_test.sql",
     "supabase/tests/cron_watchdog_rls_test.sql",
     "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
     "supabase/tests/dialer_queue_status_check_rls_test.sql",
@@ -38236,6 +38360,8 @@
     "supabase/tests/storage_objects_policies_rls_test.sql",
     "supabase/tests/unique_conversation_message_id_rls_test.sql",
     "supabase/tests/user_preferences_rls_test.sql",
+    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
+    "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
     "supabase/tests/webhook_secrets_rls_test.sql"
    ]
   },
@@ -80451,6 +80577,14 @@
    {
     "file": "supabase/migrations/20261204220000_check_colunas_governadas.sql",
     "call": "notify_supervisor_quality_drift"
+   },
+   {
+    "file": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+    "call": "notify_bloat_hotspots"
+   },
+   {
+    "file": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+    "call": "notify_idle_indexes"
    }
   ],
   "db_policies": [
@@ -87592,10 +87726,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261122290000_sync_profile_role_from_user_roles.sql",
+    "src": "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF OLD.role IS DISTINCT FROM NEW.role THEN IF current_setting('app.role_sync_in_progress', true) = 'on' THEN RETURN NEW; END IF; IF NOT is_admin_user(auth.uid()) THEN NEW.role := OLD.role; END IF; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF OLD.role IS DISTINCT FROM NEW.role THEN IF current_setting('app.role_sync_in_progress', true) = 'on' THEN RETURN NEW; END IF; IF NOT is_admin_user(auth.uid()) THEN NEW.role := OLD.role; END IF; END IF; IF OLD.agent_id IS DISTINCT FROM NEW.agent_id THEN IF current_setting('app.role_sync_in_progress', true) = 'on' THEN RETURN NEW; END IF; IF current_setting('role', true) = 'authenticated' AND NOT is_admin_user(auth.uid()) THEN NEW.agent_id := OLD.agent_id; END IF; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "NEW"
@@ -89198,6 +89332,22 @@
      "result"
     ]
    },
+   "user_roles_guard_ultimo_admin": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_era_admin boolean; v_continua_admin boolean := false; v_restantes integer; BEGIN IF TG_OP = 'DELETE' THEN v_era_admin := OLD.role = 'admin' AND OLD.is_active IS NOT FALSE AND (OLD.expires_at IS NULL OR OLD.expires_at > now()); ELSE v_era_admin := OLD.role = 'admin' AND OLD.is_active IS NOT FALSE AND (OLD.expires_at IS NULL OR OLD.expires_at > now()); v_continua_admin := NEW.role = 'admin' AND NEW.is_active IS NOT FALSE AND (NEW.expires_at IS NULL OR NEW.expires_at > now()); END IF; IF NOT v_era_admin OR v_continua_admin THEN RETURN CASE TG_OP WHEN 'DELETE' THEN OLD ELSE NEW END; END IF; SELECT count(*) INTO v_restantes FROM public.user_roles WHERE role = 'admin' AND is_active IS NO …",
+    "raises": [
+     "Nao e possivel remover o ultimo administrador ativo"
+    ],
+    "tables": [
+     "user_roles",
+     "v_restantes"
+    ]
+   },
    "_chk248": {
     "args": "cond boolean, txt text",
     "returns": "void",
@@ -89580,6 +89730,11 @@
     "function": "hold_events_marcar_orfaos",
     "msg": "hold_events_marcar_orfaos: exige admin ou supervisor",
     "src": "supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql"
+   },
+   {
+    "function": "user_roles_guard_ultimo_admin",
+    "msg": "Nao e possivel remover o ultimo administrador ativo",
+    "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql"
    }
   ],
   "db_generated": [],
@@ -94807,6 +94962,8 @@
    "supabase/migrations/20261209180000_agent_status_history_privilegios.sql",
    "supabase/migrations/20261209210000_revoke_anon_registrar_mudanca_status.sql",
    "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
+   "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+   "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
@@ -94933,6 +95090,7 @@
    "token_cron_valido",
    "trg_recalc_deals_on_interaction",
    "trigger_auto_scorecard",
+   "user_roles_guard_ultimo_admin",
    "validate_audit_insert",
    "validate_call_queue",
    "validate_park_orbit",
@@ -138243,6 +138401,24 @@
    "path": "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
    "lines": 13
   },
+  "supabase/migrations/20261212120000_guard_ultimo_admin.sql": {
+   "path": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+   "lines": 70,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql": {
+   "path": "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
+   "lines": 52,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql": {
+   "path": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+   "lines": 78,
+   "side_effects": [
+    "notify_bloat_hotspots",
+    "notify_idle_indexes"
+   ]
+  },
   "supabase/migrations/20261212160000_seed_base_conhecimento.sql": {
    "path": "supabase/migrations/20261212160000_seed_base_conhecimento.sql",
    "lines": 131
@@ -138353,6 +138529,11 @@
   "supabase/tests/cron_credentials_rls_test.sql": {
    "path": "supabase/tests/cron_credentials_rls_test.sql",
    "lines": 166,
+   "is_test": true
+  },
+  "supabase/tests/cron_jobs_manutencao_test.sql": {
+   "path": "supabase/tests/cron_jobs_manutencao_test.sql",
+   "lines": 30,
    "is_test": true
   },
   "supabase/tests/cron_watchdog_rls_test.sql": {
@@ -138743,6 +138924,16 @@
     "notify_sound"
    ]
   },
+  "supabase/tests/user_profiles_agent_id_guard_rls_test.sql": {
+   "path": "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
+   "lines": 106,
+   "is_test": true
+  },
+  "supabase/tests/user_roles_ultimo_admin_rls_test.sql": {
+   "path": "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
+   "lines": 113,
+   "is_test": true
+  },
   "supabase/tests/webhook_secrets_rls_test.sql": {
    "path": "supabase/tests/webhook_secrets_rls_test.sql",
    "lines": 184,
@@ -138998,10 +139189,43 @@
   }
  },
  "git": {
-  "sha": "8ae7626eb5802b3eafd7be0e64bf81bc7b19a110",
+  "sha": "d8180475cdf26c20df5a16f141874382ab59261c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d818047",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+     "supabase/tests/user_roles_ultimo_admin_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "9238aa6",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)",
+    "files": [
+     "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/cron_jobs_manutencao_test.sql"
+    ]
+   },
+   {
+    "sha": "d0a8e49",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): impedir troca de agent_id no proprio perfil (#787)",
+    "files": [
+     "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
+     "supabase/tests/user_profiles_agent_id_guard_rls_test.sql"
+    ]
+   },
    {
     "sha": "8ae7626",
     "date": "2026-12-12",
@@ -139345,68 +139569,20 @@
      "supabase/functions/health-check/slo-alerta-entrega.ts",
      "supabase/functions/health-check/slo-alerta.ts"
     ]
-   },
-   {
-    "sha": "36bcc64",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(voip): health check mede OPTIONS SIP em vez de HEAD HTTP (#782)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/voip-trunks-healthcheck/index.test.ts",
-     "supabase/functions/voip-trunks-healthcheck/index.ts",
-     "supabase/functions/voip-trunks-healthcheck/sip-health.ts",
-     "supabase/functions/voip-trunks-healthcheck/sip-health_test.ts"
-    ]
-   },
-   {
-    "sha": "24c199d",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): nao entregar webhook sem assinatura quando o HMAC falha (#778)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/lib/__tests__/security-alerts-webhook.test.ts",
-     "src/lib/security-alerts-webhook.ts"
-    ]
-   },
-   {
-    "sha": "f5d7e6e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/edge-functions/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useIPValidation.coverage.test.tsx",
-     "src/hooks/__tests__/useIPWhitelist.coverage.test.tsx",
-     "src/hooks/useIPValidation.ts",
-     "src/hooks/useIPWhitelist.ts",
-     "src/pages/Login.tsx",
-     "supabase/functions/analyze-talk-ratio/index.ts",
-     "supabase/functions/check-alerts/index.ts",
-     "supabase/functions/check-hold-alerts/index.ts",
-     "supabase/functions/process-digest/index.ts",
-     "supabase/functions/request-password-reset/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
-   ],
-   [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
     12
    ],
    [
-    "docs/edge-functions/README.md",
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
     10
+   ],
+   [
+    "docs/edge-functions/README.md",
+    8
    ],
    [
     "docs/qa/04-PLANO.md",
@@ -139419,6 +139595,10 @@
    [
     "src/components/calls/UnifiedSoftphone.tsx",
     3
+   ],
+   [
+    "supabase/migrations/manifest.json",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -139449,31 +139629,27 @@
     2
    ],
    [
-    "docs/qa/03-ACHADOS.md",
+    "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
     1
    ],
    [
-    "supabase/tests/README.md",
+    "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
     1
    ],
    [
-    "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
+    "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
     1
    ],
    [
-    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
+    "supabase/tests/cron_jobs_manutencao_test.sql",
     1
    ],
    [
-    "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
+    "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
     1
    ],
    [
-    "supabase/tests/etapa_240_status_diario_publico_test.sql",
-    1
-   ],
-   [
-    "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
+    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
     1
    ]
   ]
