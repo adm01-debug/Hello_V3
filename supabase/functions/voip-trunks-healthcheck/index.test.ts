@@ -113,3 +113,21 @@ Deno.test("voip-trunks-healthcheck: UDP sem resposta nao vira saudavel", async (
   const resultado = await checkTrunk("127.0.0.1:9", "udp");
   assertEquals(resultado.status === "healthy", false);
 });
+
+Deno.test({
+  name: "voip-trunks-healthcheck: runtime sem UDP nao afirma bloqueio de porta",
+  // Sem --unstable-net, Deno.listenDatagram nao existe (que e o runtime real das
+  // edges do Supabase). Nesse caso o registro precisa dizer "nao medido", e nao
+  // "porta SIP inalcancavel" com reachable: true -- as linhas de 2026-12-12 em
+  // voip_trunk_health_checks afirmaram bloqueio sem pacote nenhum ter saido.
+  ignore: UDP_DISPONIVEL,
+  fn: async () => {
+    const resultado = await checkTrunk("127.0.0.1:9", "udp");
+    assertEquals(resultado.reachable, false);
+    assertEquals(resultado.status, "degraded");
+    assertEquals(resultado.latency_ms, 0);
+    assertEquals(resultado.metodo, "sip");
+    assertEquals((resultado.error ?? "").includes("runtime sem UDP"), true);
+    assertEquals(resultado.motivo.includes("nao verificado"), true);
+  },
+});

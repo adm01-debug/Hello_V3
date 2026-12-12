@@ -20,6 +20,10 @@ interface ResultadoTronco {
 }
 
 const SOCKET_DISPONIVEL = typeof Deno !== "undefined" && typeof Deno.connect === "function";
+// Marca o caso "nao deu para medir", que nao e o mesmo que "porta bloqueada":
+// o registro em voip_trunk_health_checks nao pode afirmar bloqueio sem ter
+// enviado um pacote. Hoje o runtime das edges nao expoe Deno.listenDatagram.
+const MOTIVO_SEM_UDP = "runtime sem UDP (Deno.listenDatagram indisponivel)";
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
@@ -69,6 +73,9 @@ async function medirSip(destino: DestinoSip, prazoMs = 4000): Promise<{ conectou
 // runtime negar UDP, o throw cai no catch e o caminho HTTP assume (nunca
 // declarando o tronco saudavel).
 async function medirSipUdp(destino: DestinoSip, prazoMs = 4000): Promise<{ conectou: boolean; codigoSip: number | null; latenciaMs: number; erro?: string }> {
+  if (typeof Deno.listenDatagram !== "function") {
+    return { conectou: false, codigoSip: null, latenciaMs: 0, erro: MOTIVO_SEM_UDP };
+  }
   const inicio = Date.now();
   let socket: Deno.DatagramConn | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -154,11 +161,23 @@ export async function checkTrunk(server: string, transport: string): Promise<Res
     return { reachable: false, latency_ms: 0, error: "destino SIP inválido", status: "offline", motivo: "destino SIP inválido", metodo: "sip" };
   }
 
-  // UDP ja e medido de verdade (Deno.connect transport "udp"). Quando o socket
-  // nao esta disponivel no runtime, so o caminho HTTP responde -- e ele nunca
-  // declara o tronco saudavel.
+  // O caminho SIP mede TCP/TLS com Deno.connect e UDP com Deno.listenDatagram.
+  // Quando nenhum socket esta disponivel no runtime, so o caminho HTTP responde
+  // -- e ele nunca declara o tronco saudavel.
   if (SOCKET_DISPONIVEL) {
     const medicao = await medirSip(destino);
+    // Medicao impossivel (sem API de UDP) nao vira "porta inalcancavel" nem
+    // "reachable: true": o tronco fica degraded por falta de prova.
+    if (medicao.erro?.startsWith(MOTIVO_SEM_UDP)) {
+      return {
+        reachable: false,
+        latency_ms: 0,
+        error: medicao.erro,
+        status: "degraded",
+        motivo: "medicao SIP indisponivel neste runtime; tronco nao verificado",
+        metodo: "sip",
+      };
+    }
     const saude = classificarSaude({
       metodo: "sip",
       conectou: medicao.conectou,
