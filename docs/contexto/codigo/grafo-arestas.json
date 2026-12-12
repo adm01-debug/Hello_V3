@@ -3137,6 +3137,7 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/useVoipAutoRemediation.ts": [
+   "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useVoipCapacityRecommendations.ts": [

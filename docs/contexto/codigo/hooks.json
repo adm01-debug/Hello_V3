@@ -4964,9 +4964,11 @@
    "hooks_exportados": [
     "useVoipAutoRemediation"
    ],
-   "linhas": 58,
+   "linhas": 100,
    "dominio": "hooks",
-   "tabelas": [],
+   "tabelas": [
+    "voip_recommendation_actions"
+   ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [

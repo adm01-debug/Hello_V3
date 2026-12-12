@@ -3513,7 +3513,7 @@
    "nome": "voip-trunks-healthcheck",
    "entrada": "supabase/functions/voip-trunks-healthcheck/index.ts",
    "arquivos": 3,
-   "linhas": 609,
+   "linhas": 678,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

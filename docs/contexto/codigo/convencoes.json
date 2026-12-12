@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(seguranca): semear a matriz de permissoes que nunca chegou a producao (#801)",
-   "fix(testes): suite de RLS contra producao volta a passar (#813)",
-   "fix(colaboradores): sincronizar o espelho do DP dentro do banco (#797)",
-   "feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)",
-   "feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)"
+   "fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)",
+   "docs(qa): corrigir o encoding da etapa 301 no plano (#815)",
+   "feat(telefonia): gravar na trilha a sugestao de reconectar o SIP (#805)",
+   "chore(docs): registrar a etapa 309 (suite de RLS sem dado ambiente) (#814)",
+   "feat(seguranca): semear a matriz de permissoes que nunca chegou a producao (#801)"
   ]
  },
  "pr_template": null,

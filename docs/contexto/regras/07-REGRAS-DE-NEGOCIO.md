@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a0c07170c0` · branch `main` · 2026-12-12 09:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ebb8f03dd3` · branch `main` · 2026-12-12 10:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | `id` | PK; default gen_random_uuid() |
 | `role_permissions` | `role` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório; FK → permissions.id ON DELETE CASCADE |
-| … +1116 linhas — lista completa em `context.json` | | |
+| … +1117 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -2174,6 +2174,7 @@ _nenhum item encontrado_
 | `MOS_RISK_THRESHOLD` | `3.5` | `supabase/functions/voip-quality-forecast/index.ts` |
 | `EFFECTIVENESS_WINDOW_MS` | `2` | `supabase/functions/voip-recommendation-insights/index.ts` |
 | `BASELINE_DAYS` | `7` | `supabase/functions/voip-recommendation-simulate/index.ts` |
+| `MOTIVO_SEM_UDP` | `"runtime sem UDP (Deno.listenDatagram indisponivel)"` | `supabase/functions/voip-trunks-healthcheck/index.ts` |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2833,7 +2834,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4178 testes em 511 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4181 testes em 511 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3021,6 +3022,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSecurityMonitoringData.coverage.test.tsx` | 8 | useSecurityMonitoringData · fetches logs, alerts and computes stats · erro de leitura vira alarme, nao tranquilidade · limpa o erro na leitura seguinte bem-sucedida … |
 | `src/hooks/__tests__/useSecurityNotifications.coverage.test.tsx` | 8 | useSecurityNotifications · detects support and initial permission · requestPermission granted path · requestPermission denied path … |
 | `src/hooks/__tests__/useSyncHistory.test.tsx` | 8 | useSyncHistory · carrega o historico do usuario na montagem · recarrega quando o usuario muda · accepts usuario nulo (escopo anonimo) … |
+| `src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` | 8 | useVoipAutoRemediation · registra a sugestão em voip_recommendation_actions com a sessão da chamada · marca applied quando o agente aceita a reconexão · sugere remediação e dispara toast de erro … |
 | `src/hooks/__tests__/useWebhookHealthData.test.tsx` | 8 | useWebhookHealthData · carrega a janela de 72h com paginas de 1000 · pede a proxima pagina somente quando o lote veio cheio · lote incompleto encerra a paginacao … |
 | `src/hooks/__tests__/useWhatsappRewrite.test.tsx` | 8 | useWhatsappRewrite · invokes whatsapp-rewrite e retorna o texto reescrito · usa tone e context informados · retorna null sem invocar quando a mensagem é vazia … |
 | `src/hooks/auth/__tests__/useAuthProfile.coverage.test.tsx` | 8 | useAuthProfile · returns profile data on success · returns null and logs on error · returns null when query throws … |
@@ -3107,7 +3109,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
 | `src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx` | 6 | useTrunkUsageReporter · records usage when trunk context present · no-op when no trunk_id · no-op when start given null … |
 | `src/hooks/__tests__/useVoiceCommand.coverage.test.tsx` | 6 | useVoiceCommand (coverage) · processes audio successfully via start/stop · handles transcribe error · handles command error but keeps transcription … |
-| `src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx` | 6 | useVoipAutoRemediation · sugere remediação e dispara toast de erro · throttle impede segunda sugestão dentro de 30s · ação reconectar chama reconnect e toast de sucesso … |
 | `src/hooks/__tests__/useVoipRecommendationActions.test.tsx` | 6 | useRecordVoipRecommendationAction · grava a acao com o usuario autenticado e devolve true · sem usuario autenticado nao grava e devolve false · erro de gravacao devolve false em vez de afirmar sucesso … |
 | `src/hooks/telemetry/__tests__/useTelemetry.coverage.test.tsx` | 6 | useTelemetry · registra observadores de web-vitals quando há usuário · não registra quando não há usuário · envia métrica ao supabase (sucesso) … |
 | `src/lib/__tests__/agentStatus.test.ts` | 6 | agentStatus — vocabulario unico (etapa 117) · aceita exatamente os quatro status canonicos · normaliza os valores do vocabulario antigo · desconhecido vira offline, nunca available … |
@@ -3134,9 +3135,9 @@ _nenhum item encontrado_
 | `supabase/functions/validate-ip/__tests__/index.test.ts` | 6 | validate-ip: CORS preflight retorna headers válidos · validate-ip: rejeita requisição sem Authorization header · validate-ip: extrai IP de cf-connecting-ip prioritariamente · validate-ip: fallback para x-forwarded-for quando cf/real ausentes … |
 | `supabase/functions/voip-executive-narrative/__tests__/index.test.ts` | 6 | exec-narrative rejeita sem JWT (401) · exec-narrative rejeita period inválido (400) · exec-narrative responde OPTIONS com CORS · exec-narrative: toPlainText remove a marcacao markdown do resumo … |
 | `supabase/functions/voip-sla-report/__tests__/index.test.ts` | 6 | voip-sla-report: exige Authorization · voip-sla-report: rejeita token inválido · voip-sla-report: rejeita period inválido · voip-sla-report: aceita period=day/week/month na shape … |
+| `supabase/functions/voip-trunks-healthcheck/index.test.ts` | 6 | voip-trunks-healthcheck: CORS handling · voip-trunks-healthcheck: returns 401 for unauthorized requests · voip-trunks-healthcheck: basic execution logic · voip-trunks-healthcheck: mede OPTIONS SIP de verdade em servidor TCP … |
 | `supabase/functions/whatsapp-inbound/contract.test.ts` | 6 | WhatsApp Inbound V1 - Valid Payload · WhatsApp Inbound V1 - Missing Required Fields · WhatsApp Inbound V1 - Invalid Attachment URL · WhatsApp Inbound V2 - Valid Payload (New ID field) … |
 | `tests/e2e/legado/login.spec.ts` | 6 | Login — estrutura da tela · exibe o formulario de login · nao envia com campos vazios (email required) · credencial invalida nao entra … |
-| `src/components/calls/__tests__/AudioOutputSelector.test.tsx` | 5 | AudioOutputSelector · mostra mensagem quando não suportado · renderiza o combobox quando suportado · desabilita quando não há dispositivos disponíveis (usa fallback padrão) … |
 | … +211 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -3314,6 +3315,8 @@ _nenhum item encontrado_
 | `notify_supervisor_quality_drift` | `supabase/migrations/20261204220000_check_colunas_governadas.sql` |
 | `notify_bloat_hotspots` | `supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql` |
 | `notify_idle_indexes` | `supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql` |
+| `notify_ops_volume_drop` | `supabase/migrations/20261213001000_reconnect_sip_na_trilha.sql` |
+| `notify_supervisor_quality_drift` | `supabase/migrations/20261213001000_reconnect_sip_na_trilha.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -3587,6 +3590,7 @@ _nenhum item encontrado_
 | JWT obrigatório, CORS centralizado, validação Zod-like via _shared/validate. | `supabase/functions/voip-recommendation-simulate/index.ts` |
 | JWT obrigatório, CORS centralizado, validação via _shared/validate. | `supabase/functions/voip-recommendations/index.ts` |
 | validação Zod-like via _shared/validate, tracing via x-request-id. | `supabase/functions/voip-sla-report/index.ts` |
+| o registro em voip_trunk_health_checks nao pode afirmar bloqueio sem ter | `supabase/functions/voip-trunks-healthcheck/index.ts` |
 | A conexao do SO nao respeita nosso prazo (chegou a 133s no socket): o | `supabase/functions/voip-trunks-healthcheck/index.ts` |
 | Emergencia: prova apenas que o host responde HTTP. Nao prova registro SIP. | `supabase/functions/voip-trunks-healthcheck/index.ts` |
 | `await`: a função não pode encerrar antes do aviso sair (o runtime | `supabase/functions/voip-trunks-healthcheck/index.ts` |

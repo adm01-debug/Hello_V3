@@ -118,7 +118,8 @@
     "hold_events",
     "user_profiles",
     "user_roles",
-    "voip_quality_alerts"
+    "voip_quality_alerts",
+    "voip_recommendation_actions"
    ],
    "rpcs": [
     "add_to_dnc",
@@ -1411,7 +1412,8 @@
     "skills",
     "user_profiles",
     "user_roles",
-    "voip_quality_alerts"
+    "voip_quality_alerts",
+    "voip_recommendation_actions"
    ],
    "rpcs": [
     "add_to_dnc",
@@ -1613,7 +1615,8 @@
     "live_sentiment_snapshots",
     "user_profiles",
     "user_roles",
-    "voip_quality_alerts"
+    "voip_quality_alerts",
+    "voip_recommendation_actions"
    ],
    "rpcs": [
     "add_to_dnc",
@@ -2239,7 +2242,8 @@
     "hold_events",
     "user_profiles",
     "user_roles",
-    "voip_quality_alerts"
+    "voip_quality_alerts",
+    "voip_recommendation_actions"
    ],
    "rpcs": [
     "add_to_dnc",
