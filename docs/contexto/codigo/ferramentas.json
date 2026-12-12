@@ -8,7 +8,7 @@
    "Markdown (140)",
    "JavaScript (39)",
    "JSON (15)",
-   "YAML (8)",
+   "YAML (9)",
    "Python (5)",
    "Shell (5)"
   ],
@@ -137,6 +137,27 @@
     "actions/checkout",
     "actions/upload-artifact"
    ]
+  },
+  {
+   "arquivo": ".github/workflows/cancel-runs-obsoletos.yml",
+   "nome": "Cancelar runs obsoletos",
+   "gatilhos": [
+    "workflow_run"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "cancelar"
+   ],
+   "permissoes": [
+    "actions: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN"
+   ],
+   "actions": []
   },
   {
    "arquivo": ".github/workflows/ci.yml",

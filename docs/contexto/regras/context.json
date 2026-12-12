@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2a5331bd1d2721e9a414a4a0264a4d1c51b272d2",
+  "sha": "1283ae5e4975dedaa1899abfbf04a56c633af7a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 18:17 UTC",
-  "files_total": 2218,
+  "generated_at": "2026-12-12 18:48 UTC",
+  "files_total": 2219,
   "code_files": 1986,
   "code_lines": 244160
  },
  "version": "1.3.2",
- "facts_hash": "ddea2d811ae41026",
+ "facts_hash": "ec722ca19b4be72e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -132,6 +132,11 @@
      "pull_request",
      "workflow_dispatch"
     ]
+   },
+   {
+    "file": ".github/workflows/cancel-runs-obsoletos.yml",
+    "name": "Cancelar runs obsoletos",
+    "triggers": []
    },
    {
     "file": ".github/workflows/ci.yml",
@@ -139219,10 +139224,28 @@
   }
  },
  "git": {
-  "sha": "2a5331bd1d2721e9a414a4a0264a4d1c51b272d2",
+  "sha": "1283ae5e4975dedaa1899abfbf04a56c633af7a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "1283ae5",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)",
+    "files": [
+     ".github/workflows/cancel-runs-obsoletos.yml"
+    ]
+   },
+   {
+    "sha": "bf3fe2c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): registra A-365 (fila de runners travada) com a medicao de 0 runner disponivel (#839)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "2a5331b",
     "date": "2026-12-12",
@@ -139549,40 +139572,12 @@
      "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
      "supabase/functions/voip-recommendation-insights/index.ts"
     ]
-   },
-   {
-    "sha": "416ea25",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
-     "src/hooks/useKnowledgeBase.ts",
-     "src/pages/Knowledge.tsx",
-     "src/pages/__tests__/Knowledge.reader.test.tsx",
-     "src/pages/__tests__/Knowledge.semantic.test.tsx",
-     "src/pages/__tests__/Knowledge.viewTracking.test.tsx",
-     "supabase/migrations/20261212160000_seed_base_conhecimento.sql"
-    ]
-   },
-   {
-    "sha": "d9bca85",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "supabase/functions/rls-audit/index.test.ts",
-     "supabase/functions/rls-audit/index.ts",
-     "supabase/functions/rls-audit/tabelas-criticas.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    16
    ],
    [
     "docs/qa/04-PLANO.md",
@@ -139593,11 +139588,11 @@
     6
    ],
    [
-    "docs/edge-functions/README.md",
-    6
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    4
    ],
    [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "docs/edge-functions/README.md",
     4
    ],
    [
@@ -139615,6 +139610,10 @@
    [
     "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
     2
+   ],
+   [
+    ".github/workflows/cancel-runs-obsoletos.yml",
+    1
    ],
    [
     "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
@@ -139654,10 +139653,6 @@
    ],
    [
     "package.json",
-    1
-   ],
-   [
-    "docs/adr/009-sales-enablement-suite.md",
     1
    ]
   ]

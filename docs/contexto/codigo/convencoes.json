@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)",
+   "docs(qa): registra A-365 (fila de runners travada) com a medicao de 0 runner disponivel (#839)",
    "fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)",
    "docs(auditoria): comprova que os jobs de cron da etapa de bloat/indices existem em producao (#836)",
-   "fix(banco): fixa security_invoker nas 3 views de diagnostico e fecha o drift (etapa 320) (#834)",
-   "fix(inventario): remove dois falsos positivos do gerador (RLS allowlist e invoke em comentario) (#832)",
-   "chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)"
+   "fix(banco): fixa security_invoker nas 3 views de diagnostico e fecha o drift (etapa 320) (#834)"
   ]
  },
  "pr_template": null,

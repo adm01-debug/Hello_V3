@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2a5331bd1d2721e9a414a4a0264a4d1c51b272d2",
+  "commit": "1283ae5e4975dedaa1899abfbf04a56c633af7a4",
   "branch": "main",
-  "data_commit": "2026-12-12T14:44:17-03:00",
+  "data_commit": "2026-12-12T15:38:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "1283ae5",
+    "data": "2026-12-12",
+    "assunto": "infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)"
+   },
+   {
+    "sha": "bf3fe2c",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): registra A-365 (fila de runners travada) com a medicao de 0 runner disponivel (#839)"
+   },
    {
     "sha": "2a5331b",
     "data": "2026-12-12",
@@ -121,27 +131,17 @@
     "sha": "a9acc9a",
     "data": "2026-12-12",
     "assunto": "docs(qa): registrar que o deploy de edge era cego e como verificar (etapa 308) (#812)"
-   },
-   {
-    "sha": "61fbc64",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): onda 7 fecha A-139 a A-144 com evidencia no codigo (#811)"
-   },
-   {
-    "sha": "040f922",
-    "data": "2026-12-12",
-    "assunto": "fix(teste): renomear 6 gates SQL que a CI nunca executava (#800)"
    }
   ],
-  "arquivos_mudados_7d": 607,
+  "arquivos_mudados_7d": 608,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 258
+    "mudancas": 257
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 175
+    "mudancas": 174
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 175
+    "mudancas": 174
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/email-inbound/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/enforce-sla/index.ts",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/voip-recommendations/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2168,
+  "arquivos_total": 2169,
   "arquivos_codigo": 1539,
   "linhas_codigo": 206947,
   "rotas": 110,
@@ -329,7 +329,7 @@
   "migrations": 364,
   "cron_jobs": 34,
   "testes": 600,
-  "workflows": 7,
+  "workflows": 8,
   "scripts": 44,
   "docs_md": 140
  },
