@@ -6,6 +6,12 @@
 -- VACUUM nao roda dentro de transacao/funcao e um comando do pg_cron aceita um
 -- unico statement: por isso cada tabela quente tem o seu proprio job em vez do
 -- job unico com 10 VACUUMs que nunca executou.
+--
+-- `daily-indices-sem-uso` fecha o outro lado da etapa 294: a migration
+-- 20261205005500 deixou `registrar_indices_sem_uso()` para "gravar o retrato do
+-- dia" dos indices com idx_scan = 0, mas nenhum job a chama - `index_drop_audit`
+-- continua com os 36 registros antigos. Sem o retrato diario, `descartar_indice`
+-- (que so aceita indice ja registrado) nunca tem o que descartar.
 
 DO $$
 DECLARE r record;
@@ -15,6 +21,7 @@ BEGIN
     WHERE jobname LIKE 'vacuum-hot-%'
        OR jobname IN (
          'daily-cleanup-old-logs',
+         'daily-indices-sem-uso',
          'weekly-pgss-reset',
          'weekly-bloat-monitor',
          'weekly-idle-index-monitor',
@@ -31,6 +38,11 @@ END $$;
 SELECT cron.schedule(
   'daily-cleanup-old-logs', '15 3 * * *',
   $$SELECT public.cleanup_old_logs();$$
+);
+
+SELECT cron.schedule(
+  'daily-indices-sem-uso', '50 3 * * *',
+  $$SELECT public.registrar_indices_sem_uso();$$
 );
 
 SELECT cron.schedule(

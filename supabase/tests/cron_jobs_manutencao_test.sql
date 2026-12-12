@@ -8,6 +8,7 @@ DECLARE
 BEGIN
   FOREACH v_job IN ARRAY ARRAY[
     'daily-cleanup-old-logs',
+    'daily-indices-sem-uso',
     'weekly-pgss-reset',
     'weekly-bloat-monitor',
     'weekly-idle-index-monitor',
