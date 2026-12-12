@@ -239,7 +239,19 @@ export async function sendExportWebhook(
       headers["X-Lovable-Timestamp"] = payload.generated_at;
       signed = true;
     } catch {
-      /* se HMAC falhar, envia sem assinatura */
+      // Assinatura pedida e indisponivel: entregar o payload sem o header
+      // faria o receptor aceitar (ou rejeitar) um corpo que ele acredita vir
+      // assinado. Melhor nao entregar e dizer o motivo.
+      return {
+        ok: false,
+        status: 0,
+        error:
+          "Não foi possível assinar o payload (HMAC indisponível neste ambiente). Envio cancelado para não entregar webhook sem assinatura.",
+        signed: false,
+        attempts: 0,
+        request_id,
+        attempts_detail,
+      };
     }
   }
 
