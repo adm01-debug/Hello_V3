@@ -56,12 +56,13 @@ Deno.test('exec-narrative: toPlainText remove a marcacao markdown do resumo', ()
 Deno.test('exec-narrative: format invalido nao e aceito pela validacao do corpo', () => {
   // O modulo da edge faz Deno.serve no topo, entao os testes deste arquivo exercitam o
   // contrato pelo HTTP. A conversao markdown->texto e testada direto abaixo.
-  const { ok, errors } = validate({ period: 'week', format: 'html' }, {
+  const res = validate({ period: 'week', format: 'html' }, {
     period: oneOf('week', 'month'),
     format: optional(oneOf('markdown', 'plain')),
   });
-  assertEquals(ok, false);
-  assert(errors?.format, 'erro de format esperado');
+  assertEquals(res.ok, false);
+  if (res.ok) throw new Error('validacao deveria recusar format=html');
+  assert(res.errors.format, 'erro de format esperado');
 });
 
 Deno.test('exec-narrative: format=plain e format=markdown sao aceitos pela validacao do corpo', () => {
