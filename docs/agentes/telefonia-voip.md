@@ -220,10 +220,20 @@ Vault (`vault_secret_name`). Medições desta data, feitas fora da aplicação:
 - **UDP 5060 responde**: `OPTIONS` devolve `SIP/2.0 404 Not Found` (e `401 Unauthorized` em `sip3`), e um
   `REGISTER` com digest MD5 e a credencial real do ramal `5694504` devolve **`SIP/2.0 200 OK`** com
   `Contact: <sip:5694504@...;expires=120>`. A credencial é válida e o ramal registra.
+- **O caminho do softphone também está fechado**: `useSipCall.ts:177` monta `wss://<server>:8089/ws`, e
+  **8089/8088/7443/5063 morrem em timeout** no host do provedor. Sem WSS não existe `REGISTER` a partir do
+  navegador, ou seja **a telefonia SIP não funciona hoje em nenhum cliente, e não é bug do app**: o
+  provedor precisa liberar TCP 5060 (SIP/TCP), 5061 (SIP/TLS) ou 8089 (WSS) no firewall dele. A 5060/UDP
+  só serve para tronco trunk-to-trunk, não para WebRTC.
 - Consequência prática: o tronco estava cadastrado como `transport='tcp'` e a edge
-  `voip-trunks-healthcheck` só media TCP, caía no consolo HTTP e marcava `degraded` eterno
-  (4001 ms) num tronco saudável. Corrigido: transporte do tronco em `udp` e a edge mede datagrama
-  SIP de verdade (`medirSipUdp`), com teste de servidor UDP real no CI.
+  `voip-trunks-healthcheck` só media TCP, caía no consolo HTTP e marcava `degraded` eterno num tronco
+  que responde UDP. O transporte do tronco foi corrigido para `udp` e a edge ganhou medição de datagrama
+  SIP (`medirSipUdp`), com teste de servidor UDP real.
+- **Mas o runtime das edges não expõe UDP**: em produção a chamada devolve
+  `Deno.listenDatagram is not a function` (medido em 2026-12-12 invocando a edge). Portanto o `degraded`
+  continua sendo limitação de método, não defeito do tronco — e não existe hoje, de dentro do
+  Supabase, como medir SIP/UDP. Quem prova saúde real do tronco é o `REGISTER` do softphone; enquanto o
+  provedor não liberar WSS/TCP, não há o que medir de nenhum dos dois lados.
 
 **O que continua valendo da análise de compliance:** a opção (a) fecha só o lado do cliente da nossa
 aplicação — quem tiver a credencial SIP direta continua fora dela. Implementá-la sozinha, sem (b),
