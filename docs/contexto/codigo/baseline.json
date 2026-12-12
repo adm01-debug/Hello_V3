@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9adf1787d5bcb0c913691ea7b41e9537bb99eade",
+  "commit": "6f1822656841dff4e366600537826595630a5945",
   "branch": "main",
-  "data_commit": "2026-12-12T05:29:31-03:00",
+  "data_commit": "2026-12-12T06:08:16-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6f18226",
+    "data": "2026-12-12",
+    "assunto": "fix(testes): suite de RLS contra producao volta a passar (#813)"
+   },
    {
     "sha": "9adf178",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "02faafe",
     "data": "2026-12-11",
     "assunto": "fix(calls): gravar metricas e traducoes com o UUID real da sessao (#790)"
-   },
-   {
-    "sha": "5c05c5a",
-    "data": "2026-12-11",
-    "assunto": "chore(ui): unificar o campo de busca e ligar spinner/debounce na versao usada (#788)"
    }
   ],
-  "arquivos_mudados_7d": 587,
+  "arquivos_mudados_7d": 588,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -218,16 +218,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "supabase/migrations/manifest.json",
     "mudancas": 12
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 11
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": ".env.example",
