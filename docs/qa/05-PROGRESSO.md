@@ -760,3 +760,40 @@ contagem de views de `public` sem `security_invoker=true` = **0**.
 
 **NAO VERIFICADO:** efeito em producao - a migration e DDL e depende de merge + `Aplicar migration (manual)`
 (regra 8, aguardando o dono). Depois de aplicada, o lint `view_security_definer` deve cair para 0 nestas tres.
+### A-365 - CI nunca cancela o run anterior: a fila de runners trava todos os PRs
+
+**Sintoma:** todos os PRs abertos em `BLOCKED` por mais de 20 minutos, mesmo os que so mudam documentacao. A
+causa nao era o GitHub: 5 runs de `CI` apareciam ao mesmo tempo como `queued` (`48985715557` de #834,
+`48986039970` de #833, `48986179427` de #829, `48986184782` de #825, `48986982010` da `main`), e nenhum saia da
+fila enquanto o run `48984544633` (de #830) ocupava o runner com o job `Lint - Type-check - Test - Build`
+`in_progress` desde 2026-12-12T14:34:49Z.
+
+**Causa:** o `ci.yml` declara `concurrency: group: <workflow>-<ref>, cancel-in-progress: true`, mas a
+`concurrency` **nao cancela em run que ainda esta na fila** - o GitHub so avalia quando o run comeca. Um run
+`queued` de outra branch do mesmo workflow nao disputa o grupo, e o push seguinte no mesma branch chega depois
+do anterior ter entrado na fila, sem nada para cancelar. Resultado liquido: fila serial e FIFO, e qualquer job
+longo (o `quality` roda lint+typecheck+test+build de um app grande) empurra tudo.
+
+**Impacto de negocio:** PR de documentacao espera o mesmo tempo que PR de codigo, e o CI de uma correcao urgente
+fica atras de trabalho ja obsoleto. Nao e quebra de producao, e travamento de entrega.
+
+**Correcao proposta:** `.github/workflows/cancel-runs-obsoletos.yml` - dispara em `workflow_run` `requested` para
+`CI` e `Banco virgem (recriar do zero)` e cancela os runs `queued`/`in_progress` do mesmo workflow na mesma
+branch. `actionlint` rc=0 (depois de declarar os `workflows` no gatilho, que o actionlint exige).
+
+**NAO VERIFICADO:** efeito real na fila - workflow novo so passa a valer quando estiver no default branch, e
+qualquer mudanca em `.github/workflows/` e regra 8 (aguardando autorizacao do dono).
+
+**Medicao seguinte (2026-12-12, 15:05Z):** depois de cancelar 5 runs presos (`gh run cancel`), a fila **nao
+andou**. `GET /repos/adm01-debug/Hello_V3/actions/runners` responde `{"total_count":0,"runners":[]}` - nao existe
+runner self-hosted, e os workflows usam `runs-on: ubuntu-latest`. Com 0 runner disponivel e runs `queued` ha mais
+de 25 minutos em 7 workflows diferentes, o bloqueio e de **capacidade/conta do GitHub Actions** (runners hospedados
+nao estao sendo provisionados), nao de configuracao do repo. Enquanto isso durar, **nenhum merge e possivel**:
+todos os 7 PRs ficam em `BLOCKED` por check pendente.
+
+**O que NAO resolve:** mexer na `concurrency`, cancelar runs ou simplificar checkpoints. O PR #835 implementa o
+cancelamento automatico (util quando a fila voltar), mas nao cria capacidade.
+
+**O que resolve:** verificar em Settings > Billing and plans > Actions o uso/limite de minutos do plano, e em
+Settings > Actions > General se o acesso a runner hospedado esta permitido para o repo. Sem essa checagem, a
+entrega fica parada independentemente de codigo.
