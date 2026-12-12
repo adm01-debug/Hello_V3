@@ -68,7 +68,7 @@ BEGIN
     cargo_nivel text, cargo_cbo text, origem_atualizado_em timestamptz
   );
 END;
-$function$
+$function$;
 
 COMMENT ON FUNCTION public.dp_ler_colaboradores() IS
   'Le colaboradores do DP V3 por dblink (DSN em vault.dp_hellov3_dsn, role dp_reader). cargo_nivel vem de cargos.nivel_hierarquico.';
