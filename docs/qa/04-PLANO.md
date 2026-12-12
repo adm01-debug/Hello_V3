@@ -6006,6 +6006,26 @@ Cada evento dispara `fetchMetrics`, que faz **3 consultas**. Em call center as l
 
 ---
 
+## Etapa 304 — Destravar o CI: a label `ubuntu-24.04` deixou de receber runner
+
+**Onda / Severidade / Camada:** 9 / Crítica / Infraestrutura
+**Achados resolvidos:** bloqueio transversal (nenhuma etapa nova entregava valor porque nenhum job de CI saía de `queued`)
+**Problema hoje:** desde 2026-12-12T03:30Z todos os jobs do repositório ficam `queued` para sempre. Não é fila: é label sem runner. Com o CI parado, nenhuma PR pode ser mergeada sob a regra "só merge com CI verde", e o gate de SQL (`supabase/tests/`) — que é o que prova RLS e constraints — nunca roda.
+**Causa raiz:** os 12 jobs dos 6 workflows declaram `runs-on: ubuntu-24.04`. Medido ao vivo com um workflow de diagnóstico que roda o mesmo job em duas labels: `ubuntu-latest` concluiu `success` em segundos, `ubuntu-24.04` permaneceu `queued` com `runner_name` vazio. A label `ubuntu-24.04` não é mais atendida nesta conta; `ubuntu-latest` aponta hoje para a mesma imagem 24.04.
+**Caminho recomendado:** trocar `runs-on: ubuntu-24.04` por `ubuntu-latest` em `ci.yml`, `contexto.yml`, `migrations.yml`, `banco-virgem.yml`, `deploy-edge.yml` e `inventario-estado-semanal.yml`. Não trocar por versão pinada de outra imagem: o objetivo é voltar a ter runner, e `ubuntu-latest` = 24.04 hoje.
+**Arquivos e objetos a tocar:** `.github/workflows/ci.yml:16,218,235`, `.github/workflows/contexto.yml:76,119,176,279,310`, `.github/workflows/migrations.yml:71`, `.github/workflows/banco-virgem.yml:31`, `.github/workflows/deploy-edge.yml:35`, `.github/workflows/inventario-estado-semanal.yml:39`.
+**Não tocar / armadilhas:** o comentário `runner ubuntu-24.04 já tem python3` em `contexto.yml:193` é texto descritivo, não label; deixar como está. Não alterar `runs-on` de `deploy-edge-functions.yml` (já é `ubuntu-latest`). PR de workflow é regra 8: abre PR e aguarda o dono.
+**Depende de / Libera:** libera todas as PRs abertas com CI pendente (#793, #795, #796, #797, #799, #800, #801, #802, #803, #805).
+**Risco e como reverter:** baixo — nenhuma etapa do CI depende da versão exata do runner, e `ubuntu-latest` é hoje a mesma imagem. Reverter = um `git revert` do commit de labels.
+**Precisa de aprovação humana:** sim (workflow).
+**Como verificar:**
+- [x] `actionlint` rc=0 nos 6 arquivos alterados.
+- [x] `git diff` = 12 linhas trocadas, nenhuma outra mudança.
+- [x] Job `ubuntu_latest` do workflow de diagnóstico concluiu `success` (prova de que a label é atendida).
+- [ ] O CI da própria PR #807 sair de `queued` — verificação em andamento no momento em que esta etapa foi escrita.
+
+---
+
 ## Backlog — achados cobertos, mas com trabalho remanescente além das 300 etapas
 
 As 300 etapas cobrem **todos** os 9 achados Críticos e os 55 Altos. O que segue é trabalho real que não caberia como etapa atômica verificável e que o dono deve decidir se vira um plano próprio:
