@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6442195511d78892c2210105c7a35f67ebbc4482",
+  "sha": "91b2d334fa995959ce0888f81cf05abb44fe910e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 04:23 UTC",
+  "generated_at": "2026-12-12 04:46 UTC",
   "files_total": 2195,
   "code_files": 1964,
   "code_lines": 241521
@@ -138490,10 +138490,26 @@
   }
  },
  "git": {
-  "sha": "6442195511d78892c2210105c7a35f67ebbc4482",
+  "sha": "91b2d334fa995959ce0888f81cf05abb44fe910e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "91b2d33",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(infra): destravar o CI trocando a label ubuntu-24.04 por ubuntu-latest (#807)",
+    "files": [
+     ".github/workflows/banco-virgem.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/deploy-edge.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/migrations.yml",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "6442195",
     "date": "2026-12-11",
@@ -138845,17 +138861,6 @@
      "src/hooks/useCallTransfer.ts",
      "src/hooks/useMultiChannelCall.ts"
     ]
-   },
-   {
-    "sha": "2a710e9",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(telefonia): registra tronco SIP real e decisao da barreira de compliance (#762)",
-    "files": [
-     "docs/agentes/telefonia-voip.md",
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/08-FIO-ENTRADA-TELEFONIA.md"
-    ]
    }
   ],
   "hot_files": [
@@ -138872,12 +138877,40 @@
     7
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    ".github/workflows/inventario-estado-semanal.yml",
+    2
+   ],
+   [
     "src/components/calls/softphone/ActiveCallDisplay.tsx",
     2
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
     2
+   ],
+   [
+    ".github/workflows/banco-virgem.yml",
+    1
+   ],
+   [
+    ".github/workflows/contexto.yml",
+    1
+   ],
+   [
+    ".github/workflows/deploy-edge.yml",
+    1
+   ],
+   [
+    ".github/workflows/migrations.yml",
+    1
+   ],
+   [
+    "docs/qa/04-PLANO.md",
+    1
    ],
    [
     "src/pages/Knowledge.tsx",
@@ -138909,34 +138942,6 @@
    ],
    [
     "src/hooks/__tests__/useCallRecording.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useCallRecording.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useSipCall.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useQualityTrendAnalyzer.ts",
-    1
-   ],
-   [
-    "src/hooks/useSipCall.ts",
-    1
-   ],
-   [
-    "src/hooks/useVoipQualityMonitor.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/uuid.test.ts",
     1
    ]
   ]

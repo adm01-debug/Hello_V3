@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6442195511d78892c2210105c7a35f67ebbc4482` (2026-12-11T23:31:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `91b2d334fa995959ce0888f81cf05abb44fe910e` (2026-12-12T01:05:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -390,8 +390,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11942 nós · 30983 arestas · 1042 comunidades · grafo do commit `64421955`
-- comunidades maiores: lucide-react (303), vitest (216), cn (193), buildCorsHeaders (174), react (173), supabase/client.ts (170), 5. Em uso por rota (168), CallDetailDialog.tsx (146), sonner (135), badge.tsx (119), @tanstack/react-query (107), snapshot.py (102)
+- 11943 nós · 30984 arestas · 1053 comunidades · grafo do commit `91b2d334`
+- comunidades maiores: lucide-react (359), supabase/client.ts (265), usePageTitle (256), vitest (255), cn (253), react (229), 5. Em uso por rota (215), PredictiveDialerPanel.tsx (161), useAuthContext (130), validator.ts (129), buildCorsHeaders (118), sonner (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -399,18 +399,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (165)
 - docs/edge-functions/README.md (41)
 - docs/audits/auditoria-pendencias-2026-12-05.md (32)
-- .github/workflows/ci.yml (14)
+- .github/workflows/ci.yml (15)
 - package.json (14)
-- src/integrations/supabase/types.ts (14)
+- src/integrations/supabase/types.ts (13)
 - bun.lock (12)
 - docs/agentes/banco.md (11)
 - supabase/migrations/manifest.json (9)
 - .env.example (8)
 - src/components/calls/UnifiedSoftphone.tsx (8)
+- .github/workflows/inventario-estado-semanal.yml (7)
 - deno.lock (7)
 - src/hooks/useSipCall.ts (7)
 - supabase/config.toml (7)
-- supabase/functions/analyze-live-utterance/index.ts (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `91b2d33` fix(infra): destravar o CI trocando a label ubuntu-24.04 por ubuntu-latest (#807)
 - 2026-12-11 `6442195` feat(conhecimento): ligar a busca semantica na tela de artigos (#794)
 - 2026-12-11 `31c9d37` chore(auditoria): registrar provas de 6 pendencias verificadas em 2026-12-12 (#791)
 - 2026-12-11 `41b4e75` fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `7285e64` chore(auditoria): provar 13 pendencias ja resolvidas no ledger (#784)
 - 2026-12-11 `1e61621` fix(slo): avisar quem opera quando o SLO e violado (item C1) (#783)
 - 2026-12-11 `36bcc64` fix(voip): health check mede OPTIONS SIP em vez de HEAD HTTP (#782)
-- 2026-12-11 `24c199d` fix(seguranca): nao entregar webhook sem assinatura quando o HMAC falha (#778)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

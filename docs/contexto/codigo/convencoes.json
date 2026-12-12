@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(infra): destravar o CI trocando a label ubuntu-24.04 por ubuntu-latest (#807)",
    "feat(conhecimento): ligar a busca semantica na tela de artigos (#794)",
    "chore(auditoria): registrar provas de 6 pendencias verificadas em 2026-12-12 (#791)",
    "fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)",
-   "fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)",
-   "fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)"
+   "fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)"
   ]
  },
  "pr_template": null,

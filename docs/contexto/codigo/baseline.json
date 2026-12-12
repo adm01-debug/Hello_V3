@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6442195511d78892c2210105c7a35f67ebbc4482",
+  "commit": "91b2d334fa995959ce0888f81cf05abb44fe910e",
   "branch": "main",
-  "data_commit": "2026-12-11T23:31:54-03:00",
+  "data_commit": "2026-12-12T01:05:18-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "91b2d33",
+    "data": "2026-12-12",
+    "assunto": "fix(infra): destravar o CI trocando a label ubuntu-24.04 por ubuntu-latest (#807)"
+   },
    {
     "sha": "6442195",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "dbb12fe",
     "data": "2026-12-11",
     "assunto": "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)"
-   },
-   {
-    "sha": "c5ea401",
-    "data": "2026-12-11",
-    "assunto": "fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)"
    }
   ],
   "arquivos_mudados_7d": 550,
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "bun.lock",
@@ -242,6 +242,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "deno.lock",
     "mudancas": 7
    },
@@ -258,11 +262,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 6
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
+    "arquivo": "AGENTS.md",
     "mudancas": 5
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 5
    }
   ],
