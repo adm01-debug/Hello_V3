@@ -5210,7 +5210,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 8602,
+   "linhas": 8643,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

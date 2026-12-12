@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a0677ff41` · branch `main` · 2026-12-12 13:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `437698b31c` · branch `main` · 2026-12-12 13:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -88,7 +88,6 @@
 | `dnc_import_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `dnc_list` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `email_tickets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `email_verification_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `entity_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `esperado_col` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `esperado_idx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -127,7 +126,6 @@
 | `optimistic_lock_conflicts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `parked_calls` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `password_reset_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `performance_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `playlist_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -307,7 +305,9 @@
 | `AcaoPedido` (TS) | aprovar \| nao_encontrado \| ja_processado \| expirado |  | `supabase/functions/approve-password-reset/regra.ts` |
 | `SeveridadeEspera` (TS) | critical \| warning |  | `supabase/functions/check-hold-alerts/severity.ts` |
 | `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed", "resolved" |  | `supabase/functions/enforce-sla/index.ts` |
-| … +11 linhas — lista completa em `context.json` | | | |
+| `SeveridadeAlerta` (TS) | warning \| critical |  | `supabase/functions/health-check/slo-alerta.ts` |
+| `BudgetStatus` (TS) | healthy \| warning \| exhausted \| unknown |  | `supabase/functions/health-check/slo-budget.ts` |
+| … +9 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -491,7 +491,7 @@
 - `conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 176/187 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 174/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

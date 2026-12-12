@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9a0677ff41180954e07e962e5a4ae3b40ac33b73",
+  "commit": "437698b31caf195c87cb6a847dfde7ba6f0def24",
   "branch": "main",
-  "data_commit": "2026-12-12T09:59:35-03:00",
+  "data_commit": "2026-12-12T10:49:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "437698b",
+    "data": "2026-12-12",
+    "assunto": "chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)"
+   },
    {
     "sha": "9a0677f",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "416ea25",
     "data": "2026-12-12",
     "assunto": "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)"
-   },
-   {
-    "sha": "d9bca85",
-    "data": "2026-12-12",
-    "assunto": "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)"
    }
   ],
   "arquivos_mudados_7d": 603,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 174
+    "mudancas": 175
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 174
+    "mudancas": 175
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -218,11 +218,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 13
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "bun.lock",
     "mudancas": 13
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 7
    },
    {
     "autor": "Joaquim Ataides",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2167,
   "arquivos_codigo": 1539,
-  "linhas_codigo": 206896,
+  "linhas_codigo": 206937,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -416,7 +416,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8704
+   "linhas": 8745
   },
   "src/lib": {
    "arquivos": 189,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8570
+   "linhas": 8611
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

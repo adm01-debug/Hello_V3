@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9a0677ff41180954e07e962e5a4ae3b40ac33b73",
+  "sha": "437698b31caf195c87cb6a847dfde7ba6f0def24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 13:08 UTC",
+  "generated_at": "2026-12-12 13:55 UTC",
   "files_total": 2217,
   "code_files": 1985,
-  "code_lines": 244026
+  "code_lines": 244067
  },
  "version": "1.3.2",
- "facts_hash": "5882ce75c1f7202c",
+ "facts_hash": "dbe7fa373a20e442",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -15085,120 +15085,6 @@
     "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "comment": "",
     "origin": "migration"
-   },
-   "email_verification_tokens": {
-    "columns": [
-     {
-      "name": "created_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "email",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "expires_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "token",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "user_id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "verified_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "src/integrations/supabase/types.ts",
-    "comment": "",
-    "origin": "types.ts"
-   },
-   "password_reset_tokens": {
-    "columns": [
-     {
-      "name": "created_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "expires_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "ip_address",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "token",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "used_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "user_id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "src/integrations/supabase/types.ts",
-    "comment": "",
-    "origin": "types.ts"
    },
    "queue_skill_requirements": {
     "columns": [
@@ -37575,7 +37461,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8704,
+   "lines": 8745,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -42964,7 +42850,6 @@
    "_s",
    "call_records",
    "deal_revenue_snapshots",
-   "email_verification_tokens",
    "entity_versions",
    "esperado_col",
    "esperado_idx",
@@ -42973,7 +42858,6 @@
    "index_usage",
    "migration_rollbacks",
    "migration_status",
-   "password_reset_tokens",
    "queue_items",
    "retencao_execucoes",
    "schema_migrations",
@@ -55292,51 +55176,6 @@
    {
     "table": "supabase_migrations.schema_migrations",
     "column": "version",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "email",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "expires_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "token",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "email_verification_tokens",
-    "column": "user_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "password_reset_tokens",
-    "column": "expires_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "password_reset_tokens",
-    "column": "id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "password_reset_tokens",
-    "column": "token",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "password_reset_tokens",
-    "column": "user_id",
     "rule": "obrigatório"
    },
    {
@@ -93309,21 +93148,6 @@
      "public: is_admin_or_supervisor()"
     ]
    },
-   "email_verification_tokens": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: auth.uid() = user_id"
-    ],
-    "INSERT": [
-     "authenticated: auth.uid() = user_id"
-    ],
-    "UPDATE": [
-     "authenticated: false"
-    ],
-    "DELETE": [
-     "public: auth.uid() = user_id OR is_admin_user(auth.uid())"
-    ]
-   },
    "entity_versions": {
     "rls": "enabled",
     "SELECT": [
@@ -93818,21 +93642,6 @@
     ],
     "DELETE": [
      "public: is_admin_or_supervisor()"
-    ]
-   },
-   "password_reset_tokens": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: auth.uid() = user_id"
-    ],
-    "INSERT": [
-     "authenticated: auth.uid() = user_id"
-    ],
-    "UPDATE": [
-     "authenticated: false"
-    ],
-    "DELETE": [
-     "public: auth.uid() = user_id OR is_admin_user(auth.uid())"
     ]
    },
    "performance_metrics": {
@@ -98416,12 +98225,6 @@
    "esperado_pol": [],
    "gate_ctx": [],
    "supabase_migrations.schema_migrations": [],
-   "email_verification_tokens": [
-    "created_at"
-   ],
-   "password_reset_tokens": [
-    "created_at"
-   ],
    "queue_skill_requirements": [
     "created_at"
    ],
@@ -98533,14 +98336,6 @@
    ],
    [
     "audit_logs",
-    "ip_address"
-   ],
-   [
-    "email_verification_tokens",
-    "email"
-   ],
-   [
-    "password_reset_tokens",
     "ip_address"
    ]
   ],
@@ -99475,7 +99270,7 @@
    "`conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "176/187 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "174/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -119768,7 +119563,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8570,
+   "lines": 8611,
    "exports": [
     "type Json",
     "type Database",
@@ -139414,10 +139209,20 @@
   }
  },
  "git": {
-  "sha": "9a0677ff41180954e07e962e5a4ae3b40ac33b73",
+  "sha": "437698b31caf195c87cb6a847dfde7ba6f0def24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "437698b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "9a0677f",
     "date": "2026-12-12",
@@ -139769,22 +139574,6 @@
     "files": [
      "docs/audits/auditoria-pendencias-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "91b2d33",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(infra): destravar o CI trocando a label ubuntu-24.04 por ubuntu-latest (#807)",
-    "files": [
-     ".github/workflows/banco-virgem.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/deploy-edge.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/migrations.yml",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -139794,7 +139583,7 @@
    ],
    [
     "docs/qa/04-PLANO.md",
-    10
+    9
    ],
    [
     "supabase/migrations/manifest.json",
@@ -139821,10 +139610,6 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     ".env.example",
     2
    ],
@@ -139839,6 +139624,10 @@
    [
     "src/pages/Knowledge.tsx",
     2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
    ],
    [
     "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",

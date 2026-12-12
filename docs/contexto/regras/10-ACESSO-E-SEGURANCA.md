@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a0677ff41` · branch `main` · 2026-12-12 13:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `437698b31c` · branch `main` · 2026-12-12 13:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -97,7 +97,6 @@
 | `dnc_import_logs` | enabled | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | — | — |
 | `dnc_list` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `email_tickets` | enabled | public: is_admin_or_supervisor()<br>public: EXISTS ( SELECT 1 FROM public.conversations c WHERE c.id = email_tickets.conversation_id AND c.assigned_agent_name = get_user_agent_<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
-| `email_verification_tokens` | enabled | authenticated: auth.uid() = user_id | authenticated: auth.uid() = user_id | authenticated: false | public: auth.uid() = user_id OR is_admin_user(auth.uid()) |
 | `entity_versions` | enabled | authenticated: auth.uid() IS NOT NULL | authenticated: auth.uid() = changed_by | — | — |
 | `esperado_col` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `esperado_idx` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
@@ -136,7 +135,6 @@
 | `optimistic_lock_conflicts` | enabled | authenticated: public.is_admin_or_supervisor() | optimistic_lock_writer: table_name IS NOT NULL AND record_id IS NOT NULL AND attempted_at IS NOT NULL | — | — |
 | `parked_calls` | enabled | authenticated: true | authenticated: parked_by = auth.uid() AND status = 'parked' | authenticated: status = 'parked' OR public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `password_reset_requests` | enabled | public: is_admin_or_supervisor()<br>public: auth.uid() = user_id | public: is_admin_or_supervisor()<br>authenticated: auth.uid() = user_id | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
-| `password_reset_tokens` | enabled | authenticated: auth.uid() = user_id | authenticated: auth.uid() = user_id | authenticated: false | public: auth.uid() = user_id OR is_admin_user(auth.uid()) |
 | `performance_metrics` | enabled | public: is_admin_or_supervisor() | public: auth.uid() = user_id | — | — |
 | `permissions` | enabled | public: auth.uid() IS NOT NULL<br>public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') |
 | `playlist_items` | enabled | public: EXISTS (SELECT 1 FROM public.call_playlists p WHERE p.id = playlist_id AND (is_admin_or_supervisor() OR p.owner_agent_name = get_use<br>public: EXISTS (SELECT 1 FROM public.call_playlists p WHERE p.id = playlist_id AND (p.owner_agent_name = get_user_agent_name() OR is_admin_o | public: EXISTS (SELECT 1 FROM public.call_playlists p WHERE p.id = playlist_id AND (p.owner_agent_name = get_user_agent_name() OR is_admin_o | public: EXISTS (SELECT 1 FROM public.call_playlists p WHERE p.id = playlist_id AND (p.owner_agent_name = get_user_agent_name() OR is_admin_o | public: EXISTS (SELECT 1 FROM public.call_playlists p WHERE p.id = playlist_id AND (p.owner_agent_name = get_user_agent_name() OR is_admin_o |
@@ -788,8 +786,6 @@ Middleware matcher (Next.js): nenhum
 | `ai_call_triage` | `created_at`, `created_by`, `updated_at` |
 | `audit_logs` | `created_at` |
 | `conversations` | `created_at`, `updated_at` |
-| `email_verification_tokens` | `created_at` |
-| `password_reset_tokens` | `created_at` |
 | `queue_skill_requirements` | `created_at` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
@@ -822,8 +818,6 @@ Middleware matcher (Next.js): nenhum
 | `dialer_favorites` | `phone` |
 | `rh_colaboradores_espelho` | `email` |
 | `audit_logs` | `ip_address` |
-| `email_verification_tokens` | `email` |
-| `password_reset_tokens` | `ip_address` |
 
 ## Colunas de dinheiro (tipo importa: numeric ✅ / float ❌)
 
