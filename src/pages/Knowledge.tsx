@@ -35,6 +35,10 @@ export default function Knowledge() {
     search: search || undefined,
     categoryId: categoryId === 'all' ? undefined : categoryId,
     status: isEditor ? undefined : 'published',
+    // A busca vetorial existia no hook e em `match_kb_articles`, mas nenhuma
+    // tela ligava: a lista sempre caiu no ILIKE. Acima de 2 caracteres a tela
+    // usa similaridade e o hook cai para palavra-chave se o embedding falhar.
+    useSemantic: search.trim().length > 2,
   });
 
   const upsert = useUpsertArticle();
