@@ -28,12 +28,22 @@ function executarRg(args) {
     throw new Error(`ripgrep (rg) falhou com exit ${status}; o inventário não foi gerado.`, { cause: erro });
   }
 }
+// Caminho inexistente nao e "nenhum resultado": o ripgrep sai 2 e derrubava o inventario
+// inteiro. Uma pasta pode mudar de lugar (foi o caso de e2e/ -> tests/e2e/) sem que a busca
+// deixe de fazer sentido, entao caminho ausente e simplesmente ignorado.
+function alvosExistentes(paths) {
+  return paths.map((p) => join(RAIZ, p)).filter(existsSync);
+}
 function rgCount(pattern, paths) {
-  const out = executarRg(['-c', '--no-messages', pattern, ...paths.map((p) => join(RAIZ, p))]);
+  const alvos = alvosExistentes(paths);
+  if (alvos.length === 0) return 0;
+  const out = executarRg(['-c', '--no-messages', pattern, ...alvos]);
   return out.split('\n').filter(Boolean).reduce((n, l) => n + Number(l.slice(l.lastIndexOf(':') + 1)), 0);
 }
 function rgFiles(pattern, paths) {
-  return executarRg(['-l', '--no-messages', pattern, ...paths.map((p) => join(RAIZ, p))])
+  const alvos = alvosExistentes(paths);
+  if (alvos.length === 0) return [];
+  return executarRg(['-l', '--no-messages', pattern, ...alvos])
     .split('\n').filter(Boolean).map((f) => f.slice(RAIZ.length));
 }
 
@@ -49,7 +59,7 @@ for (const f of edges) {
   const src = rgFiles(`(functions\\.invoke\\(\\s*['"\`]${q}['"\`]|functions/v1/${q}\\b|['"\`]${q}['"\`]\\s*[,)])`, ['src']);
   const migrations = rgFiles(`functions/v1/${q}\\b`, ['supabase/migrations']);
   const outrasEdges = rgFiles(`functions/v1/${q}\\b|['"\`]${q}['"\`]`, ['supabase/functions']).filter((p) => !p.startsWith(`supabase/functions/${f}/`));
-  const e2e = rgFiles(q, ['e2e']);
+  const e2e = rgFiles(q, ['tests/e2e']);
   const ci = rgFiles(q, ['.github/workflows', 'supabase/config.toml']);
   inventario[f] = {
     linhas: code.split('\n').length,

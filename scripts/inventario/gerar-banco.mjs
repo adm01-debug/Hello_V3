@@ -119,12 +119,15 @@ export function conferirOrigem(dado, tabelasManifesto, versoesRepo = null) {
   if (!max || !Number.isFinite(registros)) {
     throw new Error('a resposta nao traz resumo.ledger_versao_max/ledger_registros; rode o banco.sql atual.');
   }
-  // O ledger de migrations (auth.schema_migrations) só registra migrations aplicadas via CLI do
-  // Supabase. Boa parte do histórico deste repo entrou por dashboard/Lovable e nunca foi
-  // registrada ali, então comparar a contagem total (registros x migrations do repo) sempre
-  // falha mesmo sendo o banco oficial. A prova forte do ledger é o topo: o banco tem que estar
-  // ao menos tão atualizado quanto a Nª migration mais recente do repo (uma cópia irmã não teria
-  // as migrations recentes).
+  // O ledger lido por banco.sql é o public.schema_migrations, escrito por
+  // public.apply_migration() — o mesmo que migrations.yml usa em todo 'aplicar'. Comparar a
+  // contagem total (registros x migrations do repo) não serve: parte do histórico entrou por
+  // dashboard/Lovable antes de apply_migration existir e nunca foi registrada. A prova forte é
+  // o topo: o banco tem que estar ao menos tão atualizado quanto a Nª migration mais recente do
+  // repo (uma cópia irmã não teria as migrations recentes). Até 2026-12-12 este bloco lia
+  // auth.schema_migrations, que só registra o que passou pelo CLI e estava parado em
+  // 20261116120000: reprovava o banco oficial e o inventário semanal falhou todo run
+  // (ex.: 48801750587).
   const recentes = [...versoesRepo].sort().reverse();
   const limite = recentes[Math.min(LEDGER_TOLERANCIA.versoesRecentes, recentes.length) - 1];
   if (String(max) < limite) {
