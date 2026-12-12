@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1283ae5e4975dedaa1899abfbf04a56c633af7a4` (2026-12-12T15:38:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `320a11997f5b59610e801e2306e968447c2de2b8` (2026-12-12T15:56:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -401,8 +401,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12019 nós · 31171 arestas · 1042 comunidades · grafo do commit `1283ae5e`
-- comunidades maiores: lucide-react (317), vitest (270), cn (248), supabase/client.ts (236), buildCorsHeaders (199), badge.tsx (191), usePageTitle (180), traceHeaders (134), @tanstack/react-query (134), react (133), 5. Em uso por rota (126), ContactDetailSheet.tsx (109)
+- 12019 nós · 31172 arestas · 1063 comunidades · grafo do commit `320a1199`
+- comunidades maiores: lucide-react (276), cn (244), vitest (236), supabase/client.ts (212), react-router-dom (194), react (194), buildCorsHeaders (183), 5. Em uso por rota (116), @tanstack/react-query (113), badge.tsx (112), protectedRoutes.tsx (111), ContactDetailSheet.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -416,12 +416,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (13)
 - docs/qa/04-PLANO.md (12)
 - .env.example (10)
-- docs/agentes/banco.md (9)
 - package.json (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
+- docs/agentes/banco.md (8)
 - src/hooks/useSipCall.ts (8)
+- .github/workflows/inventario-estado-semanal.yml (7)
 - deno.lock (7)
-- supabase/functions/analyze-live-utterance/index.ts (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -465,6 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `320a119` fix(ci): autentica o push do inventario com o token do job (#829)
 - 2026-12-12 `1283ae5` infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)
 - 2026-12-12 `bf3fe2c` docs(qa): registra A-365 (fila de runners travada) com a medicao de 0 runner disponivel (#839)
 - 2026-12-12 `2a5331b` fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)
@@ -479,7 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `11e5ad1` docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)
 - 2026-12-12 `6ddea05` docs: estado real do ADR 009 (cadencias e trackers ja implementados) e da decisao 149 (#817)
 - 2026-12-12 `ebb8f03` fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)
-- 2026-12-12 `a6e05f6` docs(qa): corrigir o encoding da etapa 301 no plano (#815)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

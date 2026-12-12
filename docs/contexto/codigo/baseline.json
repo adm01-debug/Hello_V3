@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1283ae5e4975dedaa1899abfbf04a56c633af7a4",
+  "commit": "320a11997f5b59610e801e2306e968447c2de2b8",
   "branch": "main",
-  "data_commit": "2026-12-12T15:38:49-03:00",
+  "data_commit": "2026-12-12T15:56:31-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "320a119",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): autentica o push do inventario com o token do job (#829)"
+   },
    {
     "sha": "1283ae5",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "8ae7626",
     "data": "2026-12-12",
     "assunto": "fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)"
-   },
-   {
-    "sha": "a9acc9a",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): registrar que o deploy de edge era cego e como verificar (etapa 308) (#812)"
    }
   ],
   "arquivos_mudados_7d": 608,
@@ -234,10 +234,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 9
    },
@@ -246,8 +242,16 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "deno.lock",
@@ -260,10 +264,6 @@
    {
     "arquivo": "supabase/functions/voip-trunks-healthcheck/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",

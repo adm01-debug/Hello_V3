@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): autentica o push do inventario com o token do job (#829)",
    "infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)",
    "docs(qa): registra A-365 (fila de runners travada) com a medicao de 0 runner disponivel (#839)",
    "fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)",
-   "docs(auditoria): comprova que os jobs de cron da etapa de bloat/indices existem em producao (#836)",
-   "fix(banco): fixa security_invoker nas 3 views de diagnostico e fecha o drift (etapa 320) (#834)"
+   "docs(auditoria): comprova que os jobs de cron da etapa de bloat/indices existem em producao (#836)"
   ]
  },
  "pr_template": null,

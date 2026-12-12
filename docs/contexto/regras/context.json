@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1283ae5e4975dedaa1899abfbf04a56c633af7a4",
+  "sha": "320a11997f5b59610e801e2306e968447c2de2b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 18:48 UTC",
+  "generated_at": "2026-12-12 19:08 UTC",
   "files_total": 2219,
   "code_files": 1986,
   "code_lines": 244160
@@ -139224,10 +139224,20 @@
   }
  },
  "git": {
-  "sha": "1283ae5e4975dedaa1899abfbf04a56c633af7a4",
+  "sha": "320a11997f5b59610e801e2306e968447c2de2b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "320a119",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): autentica o push do inventario com o token do job (#829)",
+    "files": [
+     ".github/workflows/inventario-estado-semanal.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "1283ae5",
     "date": "2026-12-12",
@@ -139559,19 +139569,6 @@
      "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
      "supabase/functions/notify-new-device/index.ts"
     ]
-   },
-   {
-    "sha": "1666946",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
-     "supabase/functions/voip-recommendation-insights/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -139581,7 +139578,7 @@
    ],
    [
     "docs/qa/04-PLANO.md",
-    8
+    7
    ],
    [
     "supabase/migrations/manifest.json",
@@ -139593,7 +139590,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    4
+    3
    ],
    [
     "scripts/inventario/gerar-banco.mjs",
@@ -139610,6 +139607,10 @@
    [
     "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
     2
+   ],
+   [
+    ".github/workflows/inventario-estado-semanal.yml",
+    1
    ],
    [
     ".github/workflows/cancel-runs-obsoletos.yml",
@@ -139649,10 +139650,6 @@
    ],
    [
     "scripts/inventario/gerar-repo.mjs",
-    1
-   ],
-   [
-    "package.json",
     1
    ]
   ]
