@@ -209,25 +209,52 @@ cache ou um erro de deploy contornam a barreira. As duas opções, com custo:
 Recomendação registrada: **(a) + (b)**. Nada foi implementado; até a decisão, 034–036 são a
 mitigação e é isso que está em produção.
 
-**Atualização 2026-12-11 — o tronco real existe, a decisão continua bloqueada, mas por outro motivo.**
-`voip_trunks` deixou de ter só o placeholder `sip.exemplo.com`: um tronco real (FaleFacilVoip,
-`sip.falefacilvoip.com.br`, transporte `tcp`) foi cadastrado, com a senha só no Vault
-(`vault_secret_name`), e respondeu `healthy` no health check de alcançabilidade HTTP. Isso **não**
-muda a conclusão da opção (a): ela continua fechando só o lado do cliente da nossa aplicação, não
-quem tiver a credencial SIP direta — então implementá-la sozinha, sem (b), continuaria dando uma
-falsa sensação de barreira "no servidor" sem fechar o risco real descrito acima. Por isso ela
-**não foi implementada nesta rodada**.
+**Atualização 2026-12-12 — tronco real medido de verdade, e o transporte estava errado.**
 
-O que mudou de fato é o motivo do bloqueio da opção (b): antes era "não existe tronco real", agora
-é **"não há acesso ao painel/API do provedor FaleFacilVoip"** — a credencial fornecida é só de
-registro SIP (usuário/senha do ramal), não um login administrativo da operadora para configurar
-bloqueio de prefixo/horário. Sem esse acesso, (b) continua fora do alcance de um agente de código.
-A etapa 037/162 segue aberta; agora a decisão do dono é entre (1) conseguir acesso ao painel da
-FaleFacilVoip para configurar a política no tronco, ou (2) aceitar o risco residual documentado
-acima e registrar essa aceitação, em vez de implementar uma mitigação parcial que pareça mais forte
-do que é.
+`voip_trunks` tem um tronco real (FaleFacilVoip, `sip.falefacilvoip.com.br`), com a senha só no
+Vault (`vault_secret_name`). Medições desta data, feitas fora da aplicação:
 
-Também não foi possível validar um `REGISTER` SIP real (apenas alcançabilidade HTTP) a partir deste
-ambiente: a porta 5060/5061 (SIP) está bloqueada para saída neste sandbox, só HTTP(S) (80/443)
-chega ao host. A confirmação de registro SIP de verdade só acontece quando um agente abrir o
-softphone na aplicação e o `jssip` completar o `REGISTER` contra o tronco.
+- DNS: `sip.falefacilvoip.com.br` → `186.226.58.207` (`sip2` → `.161`, `sip3` → `.136`); o host é
+  Asterisk PBX 13.35.0.
+- **TCP 5060/5061/5062/5080/5090: timeout** — o provedor não serve SIP por TCP; só 80/443 abrem.
+- **UDP 5060 responde**: `OPTIONS` devolve `SIP/2.0 404 Not Found` (e `401 Unauthorized` em `sip3`), e um
+  `REGISTER` com digest MD5 e a credencial real do ramal `5694504` devolve **`SIP/2.0 200 OK`** com
+  `Contact: <sip:5694504@...;expires=120>`. A credencial é válida e o ramal registra.
+- **O caminho do softphone também está fechado**: `useSipCall.ts:177` monta `wss://<server>:8089/ws`, e
+  **8089/8088/7443/5063 morrem em timeout** no host do provedor. Sem WSS não existe `REGISTER` a partir do
+  navegador, ou seja **a telefonia SIP não funciona hoje em nenhum cliente, e não é bug do app**: o
+  provedor precisa liberar TCP 5060 (SIP/TCP), 5061 (SIP/TLS) ou 8089 (WSS) no firewall dele. A 5060/UDP
+  só serve para tronco trunk-to-trunk, não para WebRTC.
+- Consequência prática: o tronco estava cadastrado como `transport='tcp'` e a edge
+  `voip-trunks-healthcheck` só media TCP, caía no consolo HTTP e marcava `degraded` eterno num tronco
+  que responde UDP. O transporte do tronco foi corrigido para `udp` e a edge ganhou medição de datagrama
+  SIP (`medirSipUdp`), com teste de servidor UDP real.
+- **Mas o runtime das edges não expõe UDP**: em produção a chamada devolve
+  `Deno.listenDatagram is not a function` (medido em 2026-12-12 invocando a edge). Portanto o `degraded`
+  continua sendo limitação de método, não defeito do tronco — e não existe hoje, de dentro do
+  Supabase, como medir SIP/UDP. Quem prova saúde real do tronco é o `REGISTER` do softphone; enquanto o
+  provedor não liberar WSS/TCP, não há o que medir de nenhum dos dois lados.
+- **O registro do health check passou a dizer "não medido" em vez de "porta bloqueada".** A primeira
+  versão da correção gravava `reachable: true` e `error_message: "porta SIP inalcancavel: Deno.listenDatagram
+  is not a function"` — afirmava bloqueio sem nenhum pacote ter saído e marcava o host como alcançável
+  pelo consolo HTTP. Desde 10:15 de 2026-12-12 as linhas de `voip_trunk_health_checks` saem com
+  `reachable: false`, latência 0 e `error_message: "runtime sem UDP (Deno.listenDatagram indisponivel)"`,
+  com motivo "medicao SIP indisponivel neste runtime; tronco nao verificado". Medicao de verdade
+  (TCP/TLS, ou UDP num runtime que exponha `listenDatagram`) segue com o comportamento antigo.
+
+**O que continua valendo da análise de compliance:** a opção (a) fecha só o lado do cliente da nossa
+aplicação — quem tiver a credencial SIP direta continua fora dela. Implementá-la sozinha, sem (b),
+daria falsa sensação de barreira "no servidor" sem fechar o risco real. Por isso ela continua
+**não implementada**.
+
+O bloqueio da opção (b) também não mudou: **não há acesso ao painel/API do provedor** — a credencial
+fornecida é só de registro SIP (usuário/senha do ramal), não um login administrativo da operadora
+para configurar bloqueio de prefixo/horário. A etapa 037/162 segue aberta; a decisão do dono continua
+entre (1) conseguir acesso ao painel da FaleFacilVoip para configurar a política no tronco, ou (2)
+aceitar o risco residual documentado acima e registrar essa aceitação, em vez de implementar uma
+mitigação parcial que pareça mais forte do que é.
+
+**Correção de fato da versão anterior desta nota:** ela dizia que o tronco havia respondido `healthy` e
+que "a porta 5060 está bloqueada para saída neste sandbox". As duas coisas estavam erradas — o
+`healthy` nunca aconteceu (o registro em `voip_trunks` mostrava `degraded`), e a 5060/UDP sai normalmente
+deste ambiente; o que não responde é a 5060/**TCP**, por escolha do provedor.

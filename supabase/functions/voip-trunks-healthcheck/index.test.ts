@@ -73,3 +73,61 @@ Deno.test("voip-trunks-healthcheck: destino invalido nunca vira saudavel", async
   assertEquals(resultado.status, "offline");
   assertEquals(resultado.reachable, false);
 });
+
+const UDP_DISPONIVEL = typeof Deno.listenDatagram === "function";
+
+Deno.test({
+  name: "voip-trunks-healthcheck: mede OPTIONS SIP de verdade em servidor UDP",
+  ignore: !UDP_DISPONIVEL,
+  fn: async () => {
+    const socket = Deno.listenDatagram({
+      hostname: "127.0.0.1",
+      port: 0,
+      transport: "udp",
+    });
+    const porta = (socket.addr as Deno.NetAddr).port;
+    const atendimento = (async () => {
+      const buf = new Uint8Array(2048);
+      const [dados, endereco] = await socket.receive(buf);
+      const pedido = new TextDecoder().decode(dados);
+      const resposta = pedido.startsWith("OPTIONS ")
+        ? "SIP/2.0 200 OK\r\nContent-Length: 0\r\n\r\n"
+        : "SIP/2.0 400 Bad Request\r\n\r\n";
+      await socket.send(new TextEncoder().encode(resposta), endereco);
+    })().catch(() => {});
+
+    const resultado = await checkTrunk(`127.0.0.1:${porta}`, "udp");
+    socket.close();
+    await atendimento;
+
+    assertEquals(resultado.metodo, "sip");
+    assertEquals(resultado.reachable, true);
+    assertEquals(resultado.status, "healthy");
+    assertEquals(resultado.motivo.includes("200"), true);
+  },
+});
+
+Deno.test("voip-trunks-healthcheck: UDP sem resposta nao vira saudavel", async () => {
+  // Porta UDP fechada do loopback: o datagrama sai, nada volta -- e o caminho
+  // HTTP de consolo tambem nao responde, entao o tronco nunca fica saudavel.
+  const resultado = await checkTrunk("127.0.0.1:9", "udp");
+  assertEquals(resultado.status === "healthy", false);
+});
+
+Deno.test({
+  name: "voip-trunks-healthcheck: runtime sem UDP nao afirma bloqueio de porta",
+  // Sem --unstable-net, Deno.listenDatagram nao existe (que e o runtime real das
+  // edges do Supabase). Nesse caso o registro precisa dizer "nao medido", e nao
+  // "porta SIP inalcancavel" com reachable: true -- as linhas de 2026-12-12 em
+  // voip_trunk_health_checks afirmaram bloqueio sem pacote nenhum ter saido.
+  ignore: UDP_DISPONIVEL,
+  fn: async () => {
+    const resultado = await checkTrunk("127.0.0.1:9", "udp");
+    assertEquals(resultado.reachable, false);
+    assertEquals(resultado.status, "degraded");
+    assertEquals(resultado.latency_ms, 0);
+    assertEquals(resultado.metodo, "sip");
+    assertEquals((resultado.error ?? "").includes("runtime sem UDP"), true);
+    assertEquals(resultado.motivo.includes("nao verificado"), true);
+  },
+});
