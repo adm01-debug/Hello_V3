@@ -421,7 +421,7 @@
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",
    "descricao": "* Inventario do banco oficial -> inventario/estado/banco.json (fonte de consulta dos agentes).",
-   "linhas": 361,
+   "linhas": 364,
    "env": [
     "INVENTARIO_PERMITIR_OUTRO_PROJETO",
     "SUPABASE_ACCESS_TOKEN",
@@ -450,7 +450,7 @@
   {
    "arquivo": "scripts/inventario/gerar-hooks-dormentes.mjs",
    "descricao": "* Hooks dormentes -> docs/estado/hooks-dormentes.md (etapa 159 do plano de QA).",
-   "linhas": 249,
+   "linhas": 254,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

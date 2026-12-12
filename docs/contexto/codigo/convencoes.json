@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): fixa security_invoker nas 3 views de diagnostico e fecha o drift (etapa 320) (#834)",
+   "fix(inventario): remove dois falsos positivos do gerador (RLS allowlist e invoke em comentario) (#832)",
    "chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)",
    "fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)",
-   "fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)",
-   "docs(manifest): cobrir as 4 migrations recentes sem entrada (#827)",
-   "chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)"
+   "fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)"
   ]
  },
  "pr_template": null,
