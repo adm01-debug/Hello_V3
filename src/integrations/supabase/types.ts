@@ -3931,36 +3931,6 @@ export type Database = {
           },
         ]
       }
-      email_verification_tokens: {
-        Row: {
-          created_at: string | null
-          email: string
-          expires_at: string
-          id: string
-          token: string
-          user_id: string
-          verified_at: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          email: string
-          expires_at: string
-          id?: string
-          token: string
-          user_id: string
-          verified_at?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          email?: string
-          expires_at?: string
-          id?: string
-          token?: string
-          user_id?: string
-          verified_at?: string | null
-        }
-        Relationships: []
-      }
       entity_versions: {
         Row: {
           change_summary: string | null
@@ -5359,36 +5329,6 @@ export type Database = {
           status?: string
           user_agent?: string | null
           user_email?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      password_reset_tokens: {
-        Row: {
-          created_at: string | null
-          expires_at: string
-          id: string
-          ip_address: string | null
-          token: string
-          used_at: string | null
-          user_id: string
-        }
-        Insert: {
-          created_at?: string | null
-          expires_at: string
-          id?: string
-          ip_address?: string | null
-          token: string
-          used_at?: string | null
-          user_id: string
-        }
-        Update: {
-          created_at?: string | null
-          expires_at?: string
-          id?: string
-          ip_address?: string | null
-          token?: string
-          used_at?: string | null
           user_id?: string
         }
         Relationships: []
@@ -8003,6 +7943,107 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      agent_status_history: {
+        Row: {
+          agent_id: string | null
+          agent_name: string
+          changed_at: string
+          id: string
+          source: string
+          status: string
+        }
+        Insert: {
+          agent_id?: string | null
+          agent_name: string
+          changed_at?: string
+          id?: string
+          source?: string
+          status: string
+        }
+        Update: {
+          agent_id?: string | null
+          agent_name?: string
+          changed_at?: string
+          id?: string
+          source?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_status_history_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      retencao_execucoes: {
+        Row: {
+          apagadas: number
+          classe: string
+          executado_em: string
+          id: number
+        }
+        Insert: {
+          apagadas: number
+          classe: string
+          executado_em?: string
+          id?: number
+        }
+        Update: {
+          apagadas?: number
+          classe?: string
+          executado_em?: string
+          id?: number
+        }
+        Relationships: []
+      }
+      webhook_inbox: {
+        Row: {
+          attempts: number
+          created_at: string
+          event_id: string
+          event_type: string
+          id: string
+          last_error: string | null
+          payload: Json
+          processed_at: string | null
+          provider: string
+          received_at: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          attempts?: number
+          created_at?: string
+          event_id: string
+          event_type: string
+          id?: string
+          last_error?: string | null
+          payload: Json
+          processed_at?: string | null
+          provider: string
+          received_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          event_id?: string
+          event_type?: string
+          id?: string
+          last_error?: string | null
+          payload?: Json
+          processed_at?: string | null
+          provider?: string
+          received_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
     }
     Views: {
