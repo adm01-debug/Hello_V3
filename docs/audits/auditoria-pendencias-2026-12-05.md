@@ -288,7 +288,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [méd] voip-anomaly-detector: detecção de volume nunca dispara (E2-04)
 - [méd] voip-trunks-healthcheck: health SIP simulado por HTTP HEAD (E2-22)
 - [méd] logger promete mascarar PII e só mascara chaves (L2-01)
-- [méd] security-alerts-webhook envia sem assinatura em silêncio quando o HMAC falha (L2-31)
+- [méd] security-alerts-webhook envia sem assinatura em silêncio quando o HMAC falha (L2-31). `[resolvido 2026-12-11]` `src/lib/security-alerts-webhook.ts` (bloco `catch` do `hmacSha256Hex`) agora devolve `ok:false` com `attempts:0` e mensagem explicita em vez de entregar o corpo sem `X-Lovable-Signature`; os 3 consumidores (`useAlertsExport`, `useTestWebhook`, `security-alerts-webhook-queue`) ja exibem/registram `result.error`. Testes `security-alerts-webhook.test.ts` atualizados (81/81 nas suites relacionadas).
 - [méd] Trilha de auditoria do webhook de exportação só em localStorage (L2-32)
 - [baixa] Testes Deno ignorados/legados lendo VITE_* (SC-deno-ignorados, agentes-edge-07)
 - [baixa] Avaliar unificação /security com /admin/security-audit (A2)
