@@ -9,6 +9,8 @@ import {
   computeRecurring,
   computeProblematic,
   computeTotals,
+  scopeQualityToActions,
+  sessionIdFromRecommendation,
   type ActionRow,
   type QualityRow,
 } from '../index.ts';
@@ -60,18 +62,60 @@ Deno.test('calcEffectiveness retorna null sem amostras', () => {
 
 Deno.test('calcEffectiveness detecta melhoria de MOS pós-ação', () => {
   const t0 = new Date('2026-04-15T12:00:00Z').getTime();
+  const SESSION = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
   const action: ActionRow = {
-    id: '1', user_id: 'u', recommendation_id: 'r', category: 'infra',
-    severity: 'critical', action_type: 'function', outcome: 'applied',
+    id: '1', user_id: 'u', recommendation_id: `sip-qualidade-${SESSION}`, category: 'infra',
+    severity: 'critical', action_type: 'reconnect_sip', outcome: 'applied',
     applied_at: new Date(t0).toISOString(),
   };
   const quality: QualityRow[] = [
-    { created_at: new Date(t0 - 30 * 60_000).toISOString(), mos_avg: 3.2 },
-    { created_at: new Date(t0 + 30 * 60_000).toISOString(), mos_avg: 4.1 },
+    { created_at: new Date(t0 - 30 * 60_000).toISOString(), mos_avg: 3.2, call_session_id: SESSION },
+    { created_at: new Date(t0 + 30 * 60_000).toISOString(), mos_avg: 4.1, call_session_id: SESSION },
   ];
   const r = calcEffectiveness([action], quality);
   assertEquals(r.pct, 100);
   assertEquals(r.sample, 1);
+});
+
+Deno.test('sessionIdFromRecommendation só reconhece o prefixo com UUID válido', () => {
+  const sid = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
+  assertEquals(sessionIdFromRecommendation(`sip-qualidade-${sid}`), sid);
+  assertEquals(sessionIdFromRecommendation('sip-qualidade-nao-e-uuid'), null);
+  assertEquals(sessionIdFromRecommendation('conectividade'), null);
+});
+
+Deno.test('calcEffectiveness não atribui melhoria de MOS de outra sessão (E2-17)', () => {
+  const t0 = new Date('2026-04-15T12:00:00Z').getTime();
+  const minha = '11111111-2222-3333-4444-555555555555';
+  const outra = '99999999-8888-7777-6666-555555555555';
+  const action: ActionRow = {
+    id: '1', user_id: 'u', recommendation_id: `sip-qualidade-${minha}`, category: 'qualidade',
+    severity: 'critical', action_type: 'reconnect_sip', outcome: 'applied',
+    applied_at: new Date(t0).toISOString(),
+  };
+  // Apenas a outra sessão melhorou: o MOS global subiria, mas não é evidência desta ação.
+  const quality: QualityRow[] = [
+    { created_at: new Date(t0 - 30 * 60_000).toISOString(), mos_avg: 2.0, call_session_id: outra },
+    { created_at: new Date(t0 + 30 * 60_000).toISOString(), mos_avg: 4.5, call_session_id: outra },
+  ];
+  const r = calcEffectiveness([action], quality);
+  assertEquals(r.sample, 0);
+  assertEquals(r.pct, null);
+});
+
+Deno.test('calcEffectiveness ignora ação sem sessão identificável em vez de usar o MOS global', () => {
+  const t0 = new Date('2026-04-15T12:00:00Z').getTime();
+  const action: ActionRow = {
+    id: '1', user_id: 'u', recommendation_id: 'conectividade-global', category: 'infra',
+    severity: 'warning', action_type: 'run_connectivity_test', outcome: 'applied',
+    applied_at: new Date(t0).toISOString(),
+  };
+  const quality: QualityRow[] = [
+    { created_at: new Date(t0 - 30 * 60_000).toISOString(), mos_avg: 3.0, call_session_id: 'x' },
+    { created_at: new Date(t0 + 30 * 60_000).toISOString(), mos_avg: 4.0, call_session_id: 'x' },
+  ];
+  assertEquals(scopeQualityToActions([action], quality), []);
+  assertEquals(calcEffectiveness([action], quality).sample, 0);
 });
 
 Deno.test('computeRecurring filtra categorias > 3 ocorrências', () => {
@@ -124,12 +168,12 @@ Deno.test('computeTotals agrega outcomes corretamente', () => {
 
 Deno.test('calcEffectiveness ignora sugestões que nada executaram', () => {
   const actions: ActionRow[] = [
-    { id: '1', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'link', outcome: 'suggested', applied_at: '2026-04-15T10:00:00Z' },
-    { id: '2', user_id: 'u', recommendation_id: 'r', category: 'infra', severity: 'info', action_type: 'link', outcome: 'applied', applied_at: '2026-04-15T10:00:00Z' },
+    { id: '1', user_id: 'u', recommendation_id: 'sip-qualidade-77777777-8888-9999-0000-111111111111', category: 'infra', severity: 'info', action_type: 'link', outcome: 'suggested', applied_at: '2026-04-15T10:00:00Z' },
+    { id: '2', user_id: 'u', recommendation_id: 'sip-qualidade-77777777-8888-9999-0000-111111111111', category: 'infra', severity: 'info', action_type: 'link', outcome: 'applied', applied_at: '2026-04-15T10:00:00Z' },
   ];
   const quality: QualityRow[] = [
-    { created_at: '2026-04-15T09:00:00Z', mos_avg: 2.1 },
-    { created_at: '2026-04-15T11:00:00Z', mos_avg: 3.9 },
+    { created_at: '2026-04-15T09:00:00Z', mos_avg: 2.1, call_session_id: '77777777-8888-9999-0000-111111111111' },
+    { created_at: '2026-04-15T11:00:00Z', mos_avg: 3.9, call_session_id: '77777777-8888-9999-0000-111111111111' },
   ];
   const r = calcEffectiveness(actions, quality);
   assertEquals(r.sample, 1);
