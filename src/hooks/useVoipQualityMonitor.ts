@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
+import { cleanUuid } from '@/lib/uuid';
 import { classifyMos } from '@/lib/metrics/mos';
 
 const log = logger.create('VoipQuality');
@@ -159,7 +160,7 @@ export function useVoipQualityMonitor(
 
     try {
       const payload = {
-        call_session_id: options.callSessionId ?? null,
+        call_session_id: cleanUuid(options.callSessionId),
         agent_name: options.agentName ?? null,
         channel: options.channel ?? 'webrtc',
         mos_avg: Number(mosAvg.toFixed(2)),
