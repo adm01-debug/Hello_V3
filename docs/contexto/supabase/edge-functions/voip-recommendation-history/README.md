@@ -4,9 +4,9 @@
 |---|---|
 | nome | voip-recommendation-history |
 | status | ACTIVE |
-| versão | 20 |
+| versão | 21 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_5d17f6f0-5a70-4dea-a9c7-4588aa6e241c_20/source/supabase/functions/voip-recommendation-history/index.ts |
+| entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-recommendation-history/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/voip-recommendation-history |
 | fonte no repo | `supabase/functions/voip-recommendation-history/` |

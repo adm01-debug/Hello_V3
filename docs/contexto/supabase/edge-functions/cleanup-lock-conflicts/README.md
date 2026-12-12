@@ -4,9 +4,9 @@
 |---|---|
 | nome | cleanup-lock-conflicts |
 | status | ACTIVE |
-| versão | 70 |
+| versão | 71 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_1c9eb5b3-05ad-4290-bd2d-b2b65ff6918f_70/source/supabase/functions/cleanup-lock-conflicts/index.ts |
+| entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/cleanup-lock-conflicts/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/cleanup-lock-conflicts |
 | fonte no repo | `supabase/functions/cleanup-lock-conflicts/` |

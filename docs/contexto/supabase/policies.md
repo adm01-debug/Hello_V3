@@ -222,10 +222,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.email_tickets | Admin/Supervisor manage email tickets | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.email_tickets | Admin/Supervisor view all email tickets | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.email_tickets | Agents view tickets from assigned convs | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM conversations c   WHERE ((c.id = email_tickets.conversation_id) AND (c.assigned_agent_name = get_user_agent_name()))))` |  |
-| public.email_verification_tokens | Authenticated users can insert own verification tokens | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
-| public.email_verification_tokens | Deny update email_verification_tokens | UPDATE | PERMISSIVE | authenticated |  | `false` |
-| public.email_verification_tokens | Users can delete own verification tokens | DELETE | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = user_id) OR is_admin_user(( SELECT auth.uid() AS uid)))` |  |
-| public.email_verification_tokens | Users can view own verification tokens | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.entity_versions | Authenticated can insert versions | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = changed_by)` |
 | public.entity_versions | Authenticated can view versions | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.entity_versions | Users can insert versions | INSERT | PERMISSIVE | authenticated |  | `((auth.uid() = changed_by) OR (changed_by IS NULL))` |
@@ -316,10 +312,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.password_reset_requests | Admins can manage password_reset_requests | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.password_reset_requests | Users can request own password reset | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.password_reset_requests | Users can view own reset requests | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.password_reset_tokens | Authenticated users can insert own reset tokens | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
-| public.password_reset_tokens | Deny update password_reset_tokens | UPDATE | PERMISSIVE | authenticated |  | `false` |
-| public.password_reset_tokens | Users can delete own reset tokens | DELETE | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = user_id) OR is_admin_user(( SELECT auth.uid() AS uid)))` |  |
-| public.password_reset_tokens | Users can view own reset tokens | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.performance_metrics | Apenas admin pode ver métricas | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.performance_metrics | Qualquer autenticado pode inserir métricas | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.permissions | Admins can manage permissions | ALL | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
@@ -332,8 +324,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.queue_items | Admins can view queue_items | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.queue_metrics_settings | Admins can manage queue_metrics_settings | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.queue_metrics_settings | Authenticated users can view queue_metrics_settings | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
-| public.queue_skill_requirements | Admin/supervisor manage queue requirements | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
-| public.queue_skill_requirements | Authenticated view queue requirements | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.rate_limit_alerts | Admins can update rate_limit_alerts | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.rate_limit_alerts | Admins can view rate_limit_alerts | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.rate_limit_alerts | Only admins can insert rate limit alerts | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |

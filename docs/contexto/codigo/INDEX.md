@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `94dfcbdb463dff5ae9ce496dc0ab950f10d20f7d` (2026-12-12T01:59:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6c40355a410fae343d020cb0f9df31da585b88a7` (2026-12-12T02:31:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1492), SQL (430), Markdown (139), JavaScript (39), JSON (15), YAML (8), Python (5), Shell (5)
+- linguagens: TypeScript (1496), SQL (432), Markdown (139), JavaScript (39), JSON (15), YAML (8), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2147 |
-| arquivos_codigo | 1535 |
-| linhas_codigo | 206197 |
+| arquivos_total | 2153 |
+| arquivos_codigo | 1539 |
+| linhas_codigo | 206578 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 214 |
 | edge_functions | 101 |
 | tabelas | 175 |
-| migrations | 354 |
+| migrations | 356 |
 | cron_jobs | 23 |
-| testes | 591 |
+| testes | 594 |
 | workflows | 7 |
 | scripts | 44 |
 | docs_md | 139 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (330), src/pages (131), src/contexts (6)
 - hooks: src/hooks (193), src/components (12), src/contexts (6)
 - servicos_logica: src/lib (91), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (491), tests/ (16), co-localizado (*.test) (5)
+- testes: co-localizado (__tests__) (493), tests/ (16), co-localizado (*.test) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/diagnostico (12), scripts/inventario (7)
@@ -80,7 +80,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/dialer | 0 | 0 | 16 | 26 | 6 | 22 |
 | components/executive | 0 | 0 | 18 | 29 | 6 | 22 |
 | components/gamification | 0 | 0 | 7 | 3 | 0 | 7 |
-| components/layout | 0 | 0 | 9 | 253 | 73 | 161 |
+| components/layout | 0 | 0 | 9 | 254 | 73 | 161 |
 | components/navigation | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/network | 0 | 0 | 17 | 17 | 12 | 3 |
 | components/observability | 0 | 0 | 6 | 0 | 0 | 0 |
@@ -93,16 +93,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 56 | 7 | 0 | 0 |
 | components/voice | 0 | 0 | 7 | 4 | 2 | 1 |
 | contexts | 0 | 0 | 6 | 22 | 6 | 18 |
-| hooks | 0 | 0 | 187 | 237 | 59 | 140 |
+| hooks | 0 | 0 | 187 | 238 | 59 | 140 |
 | hooks/auth | 0 | 0 | 5 | 5 | 0 | 2 |
-| lib | 0 | 0 | 62 | 134 | 34 | 84 |
+| lib | 0 | 0 | 62 | 135 | 34 | 84 |
 | lib/validation | 0 | 0 | 5 | 7 | 1 | 0 |
-| pages | 91 | 96 | 96 | 217 | 73 | 149 |
+| pages | 91 | 96 | 96 | 218 | 73 | 149 |
 | pages/admin | 10 | 10 | 18 | 44 | 5 | 22 |
 | pages/call-analytics | 0 | 0 | 7 | 1 | 0 | 2 |
 | pages/marketing | 2 | 3 | 4 | 0 | 0 | 0 |
 | pages/roles | 0 | 0 | 6 | 1 | 0 | 3 |
-| routes | 0 | 1 | 3 | 240 | 76 | 159 |
+| routes | 0 | 1 | 3 | 241 | 76 | 159 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/PhoneDialer.tsx
@@ -390,23 +390,23 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11958 nós · 31029 arestas · 1074 comunidades · grafo do commit `94dfcbdb`
-- comunidades maiores: card.tsx (333), cn (297), vitest (263), supabase/client.ts (227), react (218), buildCorsHeaders (176), traceHeaders (172), @tanstack/react-query (120), 5. Em uso por rota (119), protectedRoutes.tsx (116), sonner (113), ONDA 2 — Fluxos principais quebrados (056–100) (111)
+- 11971 nós · 31072 arestas · 1111 comunidades · grafo do commit `6c40355a`
+- comunidades maiores: lucide-react (286), supabase/client.ts (240), vitest (193), usePageTitle (175), buildCorsHeaders (168), 5. Em uso por rota (149), react (134), select.tsx (131), Onda 6 — Performance (236–258, 23 etapas) (130), safe-date.ts (126), utils.ts (123), @tanstack/react-query (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (163)
-- docs/edge-functions/README.md (41)
-- docs/audits/auditoria-pendencias-2026-12-05.md (33)
+- docs/qa/05-PROGRESSO.md (165)
+- docs/edge-functions/README.md (46)
+- docs/audits/auditoria-pendencias-2026-12-05.md (34)
 - .github/workflows/ci.yml (15)
-- package.json (14)
+- package.json (13)
 - src/integrations/supabase/types.ts (13)
 - bun.lock (12)
+- .env.example (10)
+- supabase/migrations/manifest.json (10)
 - docs/agentes/banco.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
-- supabase/migrations/manifest.json (9)
-- .env.example (8)
 - .github/workflows/inventario-estado-semanal.yml (7)
 - deno.lock (7)
 - src/hooks/useSipCall.ts (7)
@@ -453,6 +453,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `6c40355` fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)
+- 2026-12-12 `1666946` fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)
+- 2026-12-12 `416ea25` feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)
+- 2026-12-12 `d9bca85` fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)
+- 2026-12-12 `6ddc0ea` chore(dados): expurgar registros de teste de carga e impedir nova contaminacao (#796)
 - 2026-12-12 `94dfcbd` feat(chamadas): abrir a central de chamadas com o telefone que veio de outro sistema (#804)
 - 2026-12-12 `990c84f` fix(conhecimento): editor volta a achar o proprio rascunho na busca (#802)
 - 2026-12-12 `8315c0d` chore(docs): marcar no ledger o que foi provado contra producao (#803)
@@ -463,11 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `9e059da` fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)
 - 2026-12-11 `17bf577` fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)
 - 2026-12-11 `02faafe` fix(calls): gravar metricas e traducoes com o UUID real da sessao (#790)
-- 2026-12-11 `5c05c5a` chore(ui): unificar o campo de busca e ligar spinner/debounce na versao usada (#788)
-- 2026-12-11 `27a12df` fix(seguranca): mascarar PII (e-mail, telefone, CPF/CNPJ) no logger (#781)
-- 2026-12-11 `ebe41fd` fix(chamadas): gravar quem realmente agendou, criou a campanha e atendeu a chamada (#786)
-- 2026-12-11 `7b458ab` fix(voip): listar o tronco preferido primeiro e explicar a prioridade no formulario (#785)
-- 2026-12-11 `a58f532` fix(softphone): latencia e codec vem do WebRTC, nao de literais (#780)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -76,7 +76,6 @@
 | public.dialer_queue | campaign_id | public.dialer_campaigns | id | CASCADE | NO ACTION |
 | public.dialer_queue | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.email_tickets | conversation_id | public.conversations | id | CASCADE | NO ACTION |
-| public.email_verification_tokens | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.entity_versions | changed_by | auth.users | id | SET NULL | NO ACTION |
 | public.fraud_signals | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.goal_violations | goal_id | public.dashboard_goals | id | CASCADE | NO ACTION |
@@ -98,11 +97,9 @@
 | public.parked_calls | orbit_id | public.call_park_orbits | id | CASCADE | NO ACTION |
 | public.parked_calls | parked_by | auth.users | id | SET NULL | NO ACTION |
 | public.parked_calls | retrieved_by | auth.users | id | SET NULL | NO ACTION |
-| public.password_reset_tokens | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.performance_metrics | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.playlist_items | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.playlist_items | playlist_id | public.call_playlists | id | CASCADE | NO ACTION |
-| public.queue_skill_requirements | skill_id | public.skills | id | CASCADE | NO ACTION |
 | public.rate_limit_alerts | resolved_by | auth.users | id | SET NULL | NO ACTION |
 | public.rate_limit_alerts | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.rate_limit_logs | user_id | auth.users | id | SET NULL | NO ACTION |

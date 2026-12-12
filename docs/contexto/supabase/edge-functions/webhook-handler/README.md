@@ -4,9 +4,9 @@
 |---|---|
 | nome | webhook-handler |
 | status | ACTIVE |
-| versão | 19 |
+| versão | 20 |
 | verify_jwt | não |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/webhook-handler/index.ts |
+| entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webhook-handler/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/webhook-handler |
 | fonte no repo | `supabase/functions/webhook-handler/` |

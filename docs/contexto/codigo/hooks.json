@@ -2989,9 +2989,10 @@
     "useKbArticles",
     "useKbCategories",
     "useRecordKbView",
+    "useReindexKbEmbeddings",
     "useUpsertArticle"
    ],
-   "linhas": 221,
+   "linhas": 273,
    "dominio": "hooks",
    "tabelas": [
     "kb_article_views",

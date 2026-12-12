@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "94dfcbdb463dff5ae9ce496dc0ab950f10d20f7d",
+  "commit": "6c40355a410fae343d020cb0f9df31da585b88a7",
   "branch": "main",
-  "data_commit": "2026-12-12T01:59:44-03:00",
+  "data_commit": "2026-12-12T02:31:06-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6c40355",
+    "data": "2026-12-12",
+    "assunto": "fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)"
+   },
+   {
+    "sha": "1666946",
+    "data": "2026-12-12",
+    "assunto": "fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)"
+   },
+   {
+    "sha": "416ea25",
+    "data": "2026-12-12",
+    "assunto": "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)"
+   },
+   {
+    "sha": "d9bca85",
+    "data": "2026-12-12",
+    "assunto": "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)"
+   },
+   {
+    "sha": "6ddc0ea",
+    "data": "2026-12-12",
+    "assunto": "chore(dados): expurgar registros de teste de carga e impedir nova contaminacao (#796)"
+   },
    {
     "sha": "94dfcbd",
     "data": "2026-12-12",
@@ -106,42 +131,17 @@
     "sha": "f5d7e6e",
     "data": "2026-12-11",
     "assunto": "fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)"
-   },
-   {
-    "sha": "5d19ec6",
-    "data": "2026-12-11",
-    "assunto": "fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)"
-   },
-   {
-    "sha": "e9c767d",
-    "data": "2026-12-11",
-    "assunto": "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)"
-   },
-   {
-    "sha": "8aaa4d3",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): anotar na auditoria os achados que a varredura provou resolvidos (#774)"
-   },
-   {
-    "sha": "8596ad3",
-    "data": "2026-12-11",
-    "assunto": "docs(progresso): corrigir nota A-296 - migration agent_status_history ja aplicada (#771)"
-   },
-   {
-    "sha": "e488631",
-    "data": "2026-12-11",
-    "assunto": "docs(progresso): corrigir notas desatualizadas de PR/migration pendente (etapas 082, 117, 130, 131, 207) (#770)"
    }
   ],
-  "arquivos_mudados_7d": 554,
+  "arquivos_mudados_7d": 566,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 257
+    "mudancas": 258
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 163
+    "mudancas": 165
    },
    {
     "pasta": "src/lib/__tests__",
@@ -160,16 +160,16 @@
     "mudancas": 56
    },
    {
+    "pasta": "docs/edge-functions/README.md",
+    "mudancas": 46
+   },
+   {
     "pasta": "src/lib/security",
     "mudancas": 44
    },
    {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 41
-   },
-   {
     "pasta": "src/pages/__tests__",
-    "mudancas": 41
+    "mudancas": 44
    },
    {
     "pasta": "src/components/admin",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/pages/admin",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 163
+    "mudancas": 165
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 41
+    "mudancas": 46
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -226,20 +226,20 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/migrations/manifest.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".env.example",
-    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
@@ -258,7 +258,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
+    "arquivo": "docs/qa/04-PLANO.md",
     "mudancas": 6
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/voip-recommendation-insights/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/voip-recommendations/index.ts",
     "mudancas": 6
    },
@@ -290,22 +294,18 @@
     "mudancas": 6
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/agentes/edge-functions.md",
+    "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 273
+    "commits": 274
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 26
+    "commits": 25
    },
    {
     "autor": "Joaquim Ataides",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2147,
-  "arquivos_codigo": 1535,
-  "linhas_codigo": 206197,
+  "arquivos_total": 2153,
+  "arquivos_codigo": 1539,
+  "linhas_codigo": 206578,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 175,
-  "migrations": 354,
+  "migrations": 356,
   "cron_jobs": 23,
-  "testes": 591,
+  "testes": 594,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 139
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 407,
-   "linhas": 54118
+   "linhas": 54250
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 27080
+   "linhas": 27096
   },
   "src/routes": {
    "arquivos": 5,
@@ -439,8 +439,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 263,
-   "linhas": 29581
+   "arquivos": 267,
+   "linhas": 29814
   },
   "tailwind.config.ts": {
    "arquivos": 1,

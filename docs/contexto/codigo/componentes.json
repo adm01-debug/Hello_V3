@@ -6513,7 +6513,7 @@
     "Knowledge"
    ],
    "export_default": "Knowledge",
-   "linhas": 358,
+   "linhas": 371,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -6522,6 +6522,7 @@
     "useKbCategories",
     "usePageTitle",
     "useRecordKbView",
+    "useReindexKbEmbeddings",
     "useUpsertArticle"
    ],
    "tabelas": [],

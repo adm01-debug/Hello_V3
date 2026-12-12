@@ -82,7 +82,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dnc_import_logs](tables/public/dnc_import_logs.md) | table | sim | 2 | 12 | não |  |
 | [public.dnc_list](tables/public/dnc_list.md) | table | sim | 2 | 14 | não |  |
 | [public.email_tickets](tables/public/email_tickets.md) | table | sim | 3 | 14 | não |  |
-| [public.email_verification_tokens](tables/public/email_verification_tokens.md) | table | sim | 4 | 7 | não |  |
 | [public.entity_versions](tables/public/entity_versions.md) | table | sim | 4 | 8 | não |  |
 | [public.fraud_signals](tables/public/fraud_signals.md) | table | sim | 3 | 14 | não |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 3 | 12 | não |  |
@@ -114,14 +113,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.optimistic_lock_conflicts](tables/public/optimistic_lock_conflicts.md) | table | sim | 2 | 7 | não |  |
 | [public.parked_calls](tables/public/parked_calls.md) | table | sim | 4 | 17 | não |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 3 | 13 | não |  |
-| [public.password_reset_tokens](tables/public/password_reset_tokens.md) | table | sim | 4 | 7 | não |  |
 | [public.performance_metrics](tables/public/performance_metrics.md) | table | sim | 2 | 9 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
 | [public.playlist_items](tables/public/playlist_items.md) | table | sim | 2 | 7 | não |  |
 | [public.queue_audio_prompts](tables/public/queue_audio_prompts.md) | table | sim | 2 | 12 | não |  |
 | [public.queue_items](tables/public/queue_items.md) | table | sim | 2 | 10 | não |  |
 | [public.queue_metrics_settings](tables/public/queue_metrics_settings.md) | table | sim | 2 | 12 | não |  |
-| [public.queue_skill_requirements](tables/public/queue_skill_requirements.md) | table | sim | 2 | 6 | não |  |
 | [public.rate_limit_alerts](tables/public/rate_limit_alerts.md) | table | sim | 3 | 11 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 4 | 10 | não |  |
 | [public.rate_limit_settings](tables/public/rate_limit_settings.md) | table | sim | 2 | 8 | não |  |
@@ -161,7 +158,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_ip_restrictions](tables/public/user_ip_restrictions.md) | table | sim | 2 | 5 | não |  |
 | [public.user_mfa_settings](tables/public/user_mfa_settings.md) | table | sim | 5 | 9 | não |  |
 | [public.user_passkeys](tables/public/user_passkeys.md) | table | sim | 4 | 11 | não |  |
-| [public.user_preferences](tables/public/user_preferences.md) | table | sim | 3 | 12 | não | Preferências de notificação e áudio por usuário (E076/E077) |
+| [public.user_preferences](tables/public/user_preferences.md) | table | sim | 3 | 13 | não | Preferências de notificação e áudio por usuário (E076/E077) |
 | [public.user_profiles](tables/public/user_profiles.md) | table | sim | 6 | 23 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 9 | não |  |
 | [public.video_conferences](tables/public/video_conferences.md) | table | sim | 4 | 14 | não |  |

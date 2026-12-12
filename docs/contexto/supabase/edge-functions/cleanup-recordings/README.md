@@ -4,9 +4,9 @@
 |---|---|
 | nome | cleanup-recordings |
 | status | ACTIVE |
-| versão | 51 |
+| versão | 52 |
 | verify_jwt | não |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/cleanup-recordings/index.ts |
+| entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/cleanup-recordings/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/cleanup-recordings |
 | fonte no repo | `supabase/functions/cleanup-recordings/` |

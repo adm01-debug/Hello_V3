@@ -1732,7 +1732,7 @@
    "nome": "global-load-test",
    "entrada": "supabase/functions/global-load-test/index.ts",
    "arquivos": 1,
-   "linhas": 140,
+   "linhas": 154,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1742,6 +1742,7 @@
     "is_admin_user"
    ],
    "env": [
+    "ALLOW_LOAD_TEST",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1879,7 +1880,7 @@
    "nome": "notify-blocked-ip",
    "entrada": "supabase/functions/notify-blocked-ip/index.ts",
    "arquivos": 1,
-   "linhas": 152,
+   "linhas": 163,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1911,13 +1912,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "notify-new-device",
    "entrada": "supabase/functions/notify-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 175,
+   "linhas": 186,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1948,7 +1949,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "ocr-virtual-fax",
@@ -2171,8 +2172,8 @@
   {
    "nome": "rls-audit",
    "entrada": "supabase/functions/rls-audit/index.ts",
-   "arquivos": 1,
-   "linhas": 102,
+   "arquivos": 2,
+   "linhas": 110,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2203,7 +2204,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "score-call",
@@ -3372,7 +3373,7 @@
    "nome": "voip-recommendation-insights",
    "entrada": "supabase/functions/voip-recommendation-insights/index.ts",
    "arquivos": 1,
-   "linhas": 223,
+   "linhas": 252,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

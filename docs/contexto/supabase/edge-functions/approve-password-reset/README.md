@@ -4,9 +4,9 @@
 |---|---|
 | nome | approve-password-reset |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 23 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_29fa0a8a-5f38-49a0-b978-61b085632d5b_21/source/supabase/functions/approve-password-reset/index.ts |
+| entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/approve-password-reset/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/approve-password-reset |
 | fonte no repo | `supabase/functions/approve-password-reset/` |

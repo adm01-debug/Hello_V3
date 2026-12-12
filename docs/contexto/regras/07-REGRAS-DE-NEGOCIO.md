@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94dfcbdb46` · branch `main` · 2026-12-12 05:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c40355a41` · branch `main` · 2026-12-12 06:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2377,6 +2377,7 @@ _nenhum item encontrado_
 | 1 | `src/hooks/useHoldSoundAlert.ts` |
 | 100 | `src/hooks/useIPWhitelist.ts` |
 | 200 | `src/hooks/useKnowledgeBase.ts` |
+| 50 | `src/hooks/useKnowledgeBase.ts` |
 | 50 | `src/hooks/useLiveAssist.ts` |
 | 100 | `src/hooks/useMeetingSummary.ts` |
 | 1 | `src/hooks/useMultiChannelCall.ts` |
@@ -2755,6 +2756,8 @@ _nenhum item encontrado_
 | Este IP já está na whitelist | `src/hooks/useIPWhitelist.ts` |
 | IP é obrigatório | `src/hooks/useIPWhitelist.ts` |
 | Usuário e IP são obrigatórios | `src/hooks/useIPWhitelist.ts` |
+| ${ok} de ${pendentes} artigos reindexados; ${falhas.length} falharam | `src/hooks/useKnowledgeBase.ts` |
+| Falha ao reindexar a busca semântica | `src/hooks/useKnowledgeBase.ts` |
 | Falha ao salvar artigo | `src/hooks/useKnowledgeBase.ts` |
 | Configure o servidor LDAP primeiro | `src/hooks/useLDAPSync.ts` |
 | Falha na conexão: ${result.error ??  | `src/hooks/useLDAPSync.ts` |
@@ -2773,9 +2776,7 @@ _nenhum item encontrado_
 | Erro ao salvar preferências | `src/hooks/useNotificationPreferences.ts` |
 | Not authenticated | `src/hooks/useNotificationPreferences.ts` |
 | Contato ${queueItem.name \|\| queueItem.phone} pulado | `src/hooks/usePredictiveDialer.ts` |
-| Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
-| … +286 linhas — lista completa em `context.json` | |
+| … +288 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2829,7 +2830,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4161 testes em 508 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4175 testes em 511 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2840,12 +2841,12 @@ _nenhum item encontrado_
 | `src/lib/__tests__/fixes-exhaustive.test.ts` | 38 | generateBackupCodes (CSPRNG) · returns exactly 10 codes · all codes are 6 characters long · all codes use only Crockford alphabet characters … |
 | `src/lib/__tests__/utilities-comprehensive.test.ts` | 37 | Password Strength · rates empty password as very weak · rates short password as weak · rates 8-char mixed as reasonable … |
 | `src/lib/__tests__/accessibility-improvements.test.ts` | 36 | Accessibility: Dashboard page (Index.tsx) · main element has aria-label · stats section has aria-label for metrics · active calls section has aria-label … |
+| `src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx` | 31 | useKbCategories · returns published categories · surfaces a query error · useKbArticles … |
 | `src/hooks/__tests__/useBusinessLogic.test.ts` | 28 | Hold Alert Type Consistency · useRealtimeHoldAlerts filters for hold_time_exceeded matching edge function · Hold reminder configuration logic · valid reminder intervals are 15, 30, 60 … |
 | `src/lib/__tests__/dashboard-integration.test.ts` | 27 | Dashboard Integration: All improvements present in Index.tsx · imports memoized StatsCard · imports memoized CallVolumeChart · imports SectionBoundary … |
 | `src/hooks/__tests__/useWebAuthn.coverage.test.tsx` | 26 | useWebAuthn · loads passkeys and reports support on mount · handles loadPasskeys error path · does not load when no user … |
 | `src/lib/__tests__/agent-assist-utils.test.ts` | 26 | agent-assist-utils · rankSignals · ordena por prioridade × confiança · lida com array vazio … |
 | `src/lib/__tests__/webhook-health-and-export.simulation.test.ts` | 26 | webhook-health-utils · simulação massiva · ratioColor sempre retorna classe válida para qualquer entrada · aggregateEndpoints preserva invariante attempts = sent+failed acumulados · aggregateEndpoints: sortMode  … |
-| `src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx` | 25 | useKbCategories · returns published categories · surfaces a query error · useKbArticles … |
 | `src/lib/__tests__/call-park.test.ts` | 25 | call-park :: clampInt · nunca lança e respeita a faixa · tolera símbolos, objetos sem primitivo e NaN · call-park :: normalizeOrbitDraft … |
 | `src/lib/__tests__/logger.test.ts` | 25 | Logger Module · Basic logging methods · logger.debug calls console.debug · logger.info calls console.info … |
 | `src/hooks/__tests__/useDeepLinkTelefone.test.tsx` | 24 | normalizarTelefoneDeepLink · mantem E.164 que já chega pronto · normaliza celular com máscara · normaliza fixo de 10 dígitos … |
@@ -2906,6 +2907,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
 | `src/lib/__tests__/executive-dashboard-utils.test.ts` | 13 | getPeriodLabel · returns correct label for today · returns correct label for week · returns correct label for month … |
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
+| `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
@@ -2965,7 +2967,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/utils.test.ts` | 10 | cn (classname utility) · merges class names · handles conditional classes · handles undefined and null … |
 | `src/lib/compliance/__tests__/discagem.test.ts` | 10 | regras de compliance na discagem (etapas 121 e 123) · libera quando nao ha historico nem limite estourado · recusa ao atingir o maximo de tentativas do dia · recusa quando o intervalo minimo ainda nao passou e diz quanto falta … |
 | `src/pages/__tests__/Status.test.tsx` | 10 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
-| `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 10 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/contexts/__tests__/SipContext.test.tsx` | 9 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |
@@ -3133,7 +3134,7 @@ _nenhum item encontrado_
 | `tests/e2e/legado/login.spec.ts` | 6 | Login — estrutura da tela · exibe o formulario de login · nao envia com campos vazios (email required) · credencial invalida nao entra … |
 | `src/components/calls/__tests__/AudioOutputSelector.test.tsx` | 5 | AudioOutputSelector · mostra mensagem quando não suportado · renderiza o combobox quando suportado · desabilita quando não há dispositivos disponíveis (usa fallback padrão) … |
 | `src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx` | 5 | MeetingSummaryCard — tradução do resumo (etapa 161) · oferece o seletor de tradução quando há resumo · chama a edge translate-summary e exibe a tradução · mostra erro sem quebrar a tela quando a edge falha … |
-| … +208 linhas — lista completa em `context.json` | | |
+| … +211 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -278,9 +278,6 @@ Uso e tamanho em `stats.md`.
 | public.email_tickets | email_tickets_pkey | btree | id | sim | sim |  |
 | public.email_tickets | idx_email_tickets_conversation_id | btree | conversation_id | não | sim |  |
 | public.email_tickets | idx_email_tickets_thread | btree | thread_id | não | sim |  |
-| public.email_verification_tokens | email_verification_tokens_pkey | btree | id | sim | sim |  |
-| public.email_verification_tokens | email_verification_tokens_token_key | btree | token | sim | sim |  |
-| public.email_verification_tokens | idx_email_verification_tokens_user_id | btree | user_id | não | sim |  |
 | public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
 | public.entity_versions | idx_versions_date | btree | changed_at | não | sim |  |
 | public.entity_versions | idx_versions_entity | btree | entity_type, entity_id | não | sim |  |
@@ -382,9 +379,6 @@ Uso e tamanho em `stats.md`.
 | public.password_reset_requests | idx_password_reset_requests_status | btree | status | não | sim |  |
 | public.password_reset_requests | idx_password_reset_requests_user_id | btree | user_id | não | sim |  |
 | public.password_reset_requests | password_reset_requests_pkey | btree | id | sim | sim |  |
-| public.password_reset_tokens | idx_password_reset_tokens_user_id | btree | user_id | não | sim |  |
-| public.password_reset_tokens | password_reset_tokens_pkey | btree | id | sim | sim |  |
-| public.password_reset_tokens | password_reset_tokens_token_key | btree | token | sim | sim |  |
 | public.performance_metrics | idx_perf_metrics_created_at | btree | created_at | não | sim |  |
 | public.performance_metrics | idx_performance_metrics_created_brin | brin | created_at | não | sim |  |
 | public.performance_metrics | idx_performance_metrics_user_id | btree | user_id | não | sim |  |
@@ -402,9 +396,6 @@ Uso e tamanho em `stats.md`.
 | public.queue_items | idx_queue_status | btree | status | não | sim |  |
 | public.queue_items | queue_items_pkey | btree | id | sim | sim |  |
 | public.queue_metrics_settings | queue_metrics_settings_pkey | btree | id | sim | sim |  |
-| public.queue_skill_requirements | idx_queue_skill_requirements_skill_id | btree | skill_id | não | sim |  |
-| public.queue_skill_requirements | queue_skill_requirements_pkey | btree | id | sim | sim |  |
-| public.queue_skill_requirements | queue_skill_requirements_queue_name_skill_id_key | btree | queue_name, skill_id | sim | sim |  |
 | public.rate_limit_alerts | idx_rate_limit_alerts_resolved_by | btree | resolved_by | não | sim |  |
 | public.rate_limit_alerts | idx_rate_limit_alerts_user_id | btree | user_id | não | sim |  |
 | public.rate_limit_alerts | rate_limit_alerts_pkey | btree | id | sim | sim |  |

@@ -22,9 +22,9 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (491)",
+   "co-localizado (__tests__) (493)",
    "tests/ (16)",
-   "co-localizado (*.test) (5)"
+   "co-localizado (*.test) (6)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(chamadas): abrir a central de chamadas com o telefone que veio de outro sistema (#804)",
-   "fix(conhecimento): editor volta a achar o proprio rascunho na busca (#802)",
-   "chore(docs): marcar no ledger o que foi provado contra producao (#803)",
-   "fix(infra): destravar o CI trocando a label ubuntu-24.04 por ubuntu-latest (#807)",
-   "feat(conhecimento): ligar a busca semantica na tela de artigos (#794)"
+   "fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)",
+   "fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)",
+   "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)",
+   "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)",
+   "chore(dados): expurgar registros de teste de carga e impedir nova contaminacao (#796)"
   ]
  },
  "pr_template": null,

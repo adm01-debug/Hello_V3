@@ -2972,6 +2972,7 @@
     "useQueryClient",
     "useRecordKbView",
     "useRef",
+    "useReindexKbEmbeddings",
     "useState",
     "useUpsertArticle"
    ],
@@ -2988,6 +2989,7 @@
     "useKbCategories",
     "usePageTitle",
     "useRecordKbView",
+    "useReindexKbEmbeddings",
     "useUpsertArticle"
    ],
    "tabelas": [

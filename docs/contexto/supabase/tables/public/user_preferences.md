@@ -30,6 +30,7 @@
 | 10 | `beta_program` | `boolean` | não | `false` |  |  |
 | 11 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
 | 12 | `updated_at` | `timestamp with time zone` | sim | `now()` |  |  |
+| 13 | `dashboard_layout` | `jsonb` | sim |  |  | Layout de widgets do dashboard (array de {id, visible}); null = usa o padrao do cliente |
 
 
 ## Constraints

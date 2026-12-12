@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1492)",
-   "SQL (430)",
+   "TypeScript (1496)",
+   "SQL (432)",
    "Markdown (139)",
    "JavaScript (39)",
    "JSON (15)",
@@ -456,6 +456,7 @@
    "AI_CONTEXT_DIR",
    "AI_CONTEXT_PUBLICACAO",
    "AI_CONTEXT_ROOT",
+   "ALLOW_LOAD_TEST",
    "APP_SITE_URL",
    "BITRIX_WEBHOOK_URL",
    "CLAUDE_MD_BASE",
@@ -515,6 +516,7 @@
   ],
   "usadas_nas_edges": [
    "ADMIN_EMAIL",
+   "ALLOW_LOAD_TEST",
    "APP_SITE_URL",
    "BITRIX_WEBHOOK_URL",
    "CORS_EXTRA_ORIGINS",
@@ -631,7 +633,7 @@
    },
    {
     "host": "mock.supabase.co",
-    "arquivos": 11
+    "arquivos": 13
    },
    {
     "host": "lovable.dev",

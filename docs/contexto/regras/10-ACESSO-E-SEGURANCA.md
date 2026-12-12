@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94dfcbdb46` · branch `main` · 2026-12-12 05:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c40355a41` · branch `main` · 2026-12-12 06:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -206,7 +206,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 186 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 188 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -281,6 +281,8 @@
 - `supabase/functions/health-check/index.ts`
 - `supabase/functions/ldap-sync/index.ts`
 - `supabase/functions/login-attempt/index.ts`
+- `supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts`
+- `supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts`
 - `supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts`
 - `supabase/functions/ocr-virtual-fax/index.ts`
 - `supabase/functions/process-digest/index.ts`
@@ -356,9 +358,7 @@
 - `supabase/migrations/20261126170000_cron_watchdog.sql`
 - `supabase/migrations/20261126190000_cron_watchdog_privilegios.sql`
 - `supabase/migrations/20261127200000_revoke_anon_role_helpers.sql`
-- `supabase/migrations/20261127250000_increment_weekly_stats_rpc.sql`
-- `supabase/migrations/20261127280000_is_own_call_session_grants.sql`
-- … +36 (lista completa em `context.json`)
+- … +38 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

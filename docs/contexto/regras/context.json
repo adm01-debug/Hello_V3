@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "94dfcbdb463dff5ae9ce496dc0ab950f10d20f7d",
+  "sha": "6c40355a410fae343d020cb0f9df31da585b88a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 05:19 UTC",
-  "files_total": 2197,
-  "code_files": 1966,
-  "code_lines": 242004
+  "generated_at": "2026-12-12 06:13 UTC",
+  "files_total": 2203,
+  "code_files": 1972,
+  "code_lines": 242545
  },
  "version": "1.3.2",
- "facts_hash": "bc44bca0d7128023",
+ "facts_hash": "86f29c7c6152c65a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,8 +185,8 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 763,
-   ".ts": 729,
-   ".sql": 430,
+   ".ts": 733,
+   ".sql": 432,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -28062,6 +28062,8 @@
    "supabase/migrations/20261210180000_revoke_anon_execute_funcoes.sql",
    "supabase/migrations/20261211120000_dashboard_layout_user_preferences.sql",
    "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
+   "supabase/migrations/20261212160000_seed_base_conhecimento.sql",
+   "supabase/migrations/20261212170000_expurgar_dados_de_teste.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -30970,6 +30972,12 @@
     "columns": "name, date, region_code, is_national, recurring",
     "values": "('Confraternizacao Universal', '2026-01-01', 'BR', true, true), ('Carnaval', '2026-02-17', 'BR', true, false), ('Sexta-feira Santa', '2026-04-03', 'BR', true, false), ('Tiradentes', '2026-04-21', 'BR', true, true), ('Dia do Trabalho', '2026-05-01', 'BR', true, true), ('Corpus Christi', '2026-06-04', 'BR', true, false), ('Independencia', '2026-09-07', 'BR', true, true), ('Nossa Senhora Aparecida', …",
     "src": "supabase/migrations/20261122310000_seed_compliance_baseline.sql"
+   },
+   {
+    "table": "kb_categories",
+    "columns": "name, slug, description, icon, sort_order, is_published",
+    "values": "('Primeiros passos', 'primeiros-passos', 'Acesso, papéis e visão geral do sistema de telefonia.', 'Rocket', 1, true), ('Softphone e chamadas', 'softphone-e-chamadas', 'Fazer, receber, transferir e recuperar chamadas.', 'Phone', 2, true), ('Filas e roteamento', 'filas-e-roteamento', 'Como a chamada chega ao agente certo e como acompanhar a fila.', 'GitBranch', 3, true), ('Qualidade e coaching', 'qu …",
+    "src": "supabase/migrations/20261212160000_seed_base_conhecimento.sql"
    }
   ],
   "comments": {
@@ -33835,6 +33843,7 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [],
     "env": [
+     "ALLOW_LOAD_TEST",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -36077,6 +36086,10 @@
     "file": "src/hooks/useKnowledgeBase.ts"
    },
    {
+    "name": "useReindexKbEmbeddings",
+    "file": "src/hooks/useKnowledgeBase.ts"
+   },
+   {
     "name": "useLDAPSync",
     "file": "src/hooks/useLDAPSync.ts"
    },
@@ -37071,7 +37084,7 @@
   {
    "module": "src/hooks",
    "files": 407,
-   "lines": 54118,
+   "lines": 54250,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37573,7 +37586,7 @@
   {
    "module": "src/pages",
    "files": 174,
-   "lines": 27080,
+   "lines": 27096,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -37810,8 +37823,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 263,
-   "lines": 29581,
+   "files": 267,
+   "lines": 29814,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -38050,8 +38063,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 354,
-   "lines": 26044,
+   "files": 356,
+   "lines": 26204,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40497,6 +40510,7 @@
    ],
    "call_quality_metrics": [
     "agent_name",
+    "call_session_id",
     "channel",
     "created_at",
     "id",
@@ -40841,6 +40855,7 @@
    ],
    "kb_articles": [
     "content",
+    "embedding",
     "excerpt",
     "id",
     "search_vector",
@@ -41287,6 +41302,9 @@
    ],
    "AI_CONTEXT_SCHEMA_SNAPSHOT": [
     "scripts/regras_negocio/generate.py"
+   ],
+   "ALLOW_LOAD_TEST": [
+    "supabase/functions/global-load-test/index.ts"
    ],
    "ANTHROPIC_API_KEY": [
     "scripts/regras_negocio/generate.py"
@@ -45505,6 +45523,14 @@
    {
     "file": "src/hooks/useIPWhitelist.ts",
     "msg": "Usuário e IP são obrigatórios"
+   },
+   {
+    "file": "src/hooks/useKnowledgeBase.ts",
+    "msg": "${ok} de ${pendentes} artigos reindexados; ${falhas.length} falharam"
+   },
+   {
+    "file": "src/hooks/useKnowledgeBase.ts",
+    "msg": "Falha ao reindexar a busca semântica"
    },
    {
     "file": "src/hooks/useKnowledgeBase.ts",
@@ -58152,6 +58178,12 @@
     "kind": "filtra"
    },
    {
+    "file": "src/hooks/useKnowledgeBase.ts",
+    "field": "status",
+    "value": "published",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/useMFA.ts",
     "field": "type",
     "value": "totp",
@@ -67810,6 +67842,30 @@
    {
     "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
     "name": "records a view with defaults and tolerates insert error"
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "useReindexKbEmbeddings"
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "gera o embedding dos artigos publicados sem vetor"
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "reporta os artigos que falharam sem impedir os demais"
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "avisa quando todos os artigos já estão indexados"
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "mostra erro quando a listagem falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "name": "invalida a lista depois de reindexar"
    },
    {
     "file": "src/hooks/__tests__/useLDAPSync.test.tsx",
@@ -78800,6 +78856,10 @@
     "name": "notify-blocked-ip: template do alerta permanece igual para dados normais"
    },
    {
+    "file": "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
+    "name": "notify-blocked-ip: sem FROM_EMAIL nao envia e nao cai no dominio de sandbox"
+   },
+   {
     "file": "supabase/functions/notify-new-device/__tests__/index.test.ts",
     "name": "notify-new-device: sem header Authorization devolve 401"
    },
@@ -78818,6 +78878,10 @@
    {
     "file": "supabase/functions/notify-new-device/__tests__/index.test.ts",
     "name": "notify-new-device: template visual permanece igual para dados normais"
+   },
+   {
+    "file": "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
+    "name": "notify-new-device: sem FROM_EMAIL nao envia e nao cai no dominio de sandbox"
    },
    {
     "file": "supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts",
@@ -78878,6 +78942,18 @@
    {
     "file": "supabase/functions/request-password-reset/__tests__/index.test.ts",
     "name": "request-password-reset: resposta generica nao revela existencia da conta"
+   },
+   {
+    "file": "supabase/functions/rls-audit/index.test.ts",
+    "name": "toda tabela critica e nome de tabela de public"
+   },
+   {
+    "file": "supabase/functions/rls-audit/index.test.ts",
+    "name": "auditoria cobre a base de conhecimento"
+   },
+   {
+    "file": "supabase/functions/rls-audit/index.test.ts",
+    "name": "lista nao perde as tabelas de telefonia"
    },
    {
     "file": "supabase/functions/score-call/index.test.ts",
@@ -79258,6 +79334,18 @@
    {
     "file": "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
     "name": "calcEffectiveness detecta melhoria de MOS pós-ação"
+   },
+   {
+    "file": "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
+    "name": "sessionIdFromRecommendation só reconhece o prefixo com UUID válido"
+   },
+   {
+    "file": "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
+    "name": "calcEffectiveness não atribui melhoria de MOS de outra sessão (E2-17)"
+   },
+   {
+    "file": "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
+    "name": "calcEffectiveness ignora ação sem sessão identificável em vez de usar o MOS global"
    },
    {
     "file": "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
@@ -89625,6 +89713,10 @@
     "limit": "200"
    },
    {
+    "file": "src/hooks/useKnowledgeBase.ts",
+    "limit": "50"
+   },
+   {
     "file": "src/hooks/useLiveAssist.ts",
     "limit": "50"
    },
@@ -94590,6 +94682,8 @@
    "supabase/functions/health-check/index.ts",
    "supabase/functions/ldap-sync/index.ts",
    "supabase/functions/login-attempt/index.ts",
+   "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
+   "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
    "supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts",
    "supabase/functions/ocr-virtual-fax/index.ts",
    "supabase/functions/process-digest/index.ts",
@@ -111082,14 +111176,15 @@
   },
   "src/hooks/useKnowledgeBase.ts": {
    "path": "src/hooks/useKnowledgeBase.ts",
-   "lines": 221,
+   "lines": 273,
    "exports": [
     "interface KbCategory",
     "interface KbArticle",
     "function useKbCategories",
     "function useKbArticle",
     "function useUpsertArticle",
-    "function useRecordKbView"
+    "function useRecordKbView",
+    "function useReindexKbEmbeddings"
    ],
    "tables": [
     {
@@ -111115,6 +111210,10 @@
     {
      "table": "kb_article_views",
      "op": "insert"
+    },
+    {
+     "table": "kb_articles",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -111122,7 +111221,12 @@
      "is_published"
     ],
     "kb_articles": [
-     "id"
+     "content",
+     "embedding",
+     "excerpt",
+     "id",
+     "status",
+     "title"
     ]
    },
    "rpc": [
@@ -111132,6 +111236,8 @@
     "embed-kb-article"
    ],
    "errors": [
+    "${ok} de ${pendentes} artigos reindexados; ${falhas.length} falharam",
+    "Falha ao reindexar a busca semântica",
     "Falha ao salvar artigo"
    ],
    "status_values": [
@@ -111169,6 +111275,11 @@
      "field": "status",
      "value": "published",
      "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "published",
+     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -111178,13 +111289,15 @@
     "useKbCategories",
     "useKbArticle",
     "useUpsertArticle",
-    "useRecordKbView"
+    "useRecordKbView",
+    "useReindexKbEmbeddings"
    ],
    "side_effects": [
     "invoke("
    ],
    "pagination": [
-    "200"
+    "200",
+    "50"
    ]
   },
   "src/hooks/useLDAPSync.ts": {
@@ -117191,7 +117304,7 @@
   },
   "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
-   "lines": 275,
+   "lines": 355,
    "is_test": true,
    "tests": [
     "useKbCategories",
@@ -117218,7 +117331,13 @@
     "invalida a lista e o artigo aberto depois de salvar",
     "useRecordKbView",
     "records a view with helpful flag and conversation id",
-    "records a view with defaults and tolerates insert error"
+    "records a view with defaults and tolerates insert error",
+    "useReindexKbEmbeddings",
+    "gera o embedding dos artigos publicados sem vetor",
+    "reporta os artigos que falharam sem impedir os demais",
+    "avisa quando todos os artigos já estão indexados",
+    "mostra erro quando a listagem falha",
+    "invalida a lista depois de reindexar"
    ]
   },
   "src/hooks/__tests__/useLDAPSync.test.tsx": {
@@ -125006,7 +125125,7 @@
   },
   "src/pages/Knowledge.tsx": {
    "path": "src/pages/Knowledge.tsx",
-   "lines": 358,
+   "lines": 371,
    "exports": [
     "function Knowledge"
    ],
@@ -126565,7 +126684,7 @@
   },
   "src/pages/__tests__/Knowledge.reader.test.tsx": {
    "path": "src/pages/__tests__/Knowledge.reader.test.tsx",
-   "lines": 72,
+   "lines": 73,
    "is_test": true,
    "tests": [
     "Knowledge — leitura do artigo (etapa 153)",
@@ -126576,7 +126695,7 @@
   },
   "src/pages/__tests__/Knowledge.semantic.test.tsx": {
    "path": "src/pages/__tests__/Knowledge.semantic.test.tsx",
-   "lines": 57,
+   "lines": 58,
    "is_test": true,
    "tests": [
     "Knowledge - busca semantica ligada na tela",
@@ -126586,7 +126705,7 @@
   },
   "src/pages/__tests__/Knowledge.viewTracking.test.tsx": {
    "path": "src/pages/__tests__/Knowledge.viewTracking.test.tsx",
-   "lines": 57,
+   "lines": 58,
    "is_test": true,
    "tests": [
     "Knowledge — registro de visualizacao (etapa 152)",
@@ -132693,12 +132812,13 @@
   },
   "supabase/functions/global-load-test/index.ts": {
    "path": "supabase/functions/global-load-test/index.ts",
-   "lines": 140,
+   "lines": 154,
    "dyn_from": 1,
    "rpc": [
     "is_admin_user"
    ],
    "env": [
+    "ALLOW_LOAD_TEST",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -133139,7 +133259,7 @@
   },
   "supabase/functions/notify-blocked-ip/index.ts": {
    "path": "supabase/functions/notify-blocked-ip/index.ts",
-   "lines": 152,
+   "lines": 163,
    "exports": [
     "function buildBlockedIpEmail",
     "function handler"
@@ -133173,9 +133293,22 @@
     "notify"
    ]
   },
+  "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts": {
+   "path": "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "doc": "Etapa 306 - sem FROM_EMAIL verificado o alerta nao sai com o dominio de sandbox do Resend.",
+   "tests": [
+    "notify-blocked-ip: sem FROM_EMAIL nao envia e nao cai no dominio de sandbox"
+   ],
+   "side_effects": [
+    "notify"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/notify-new-device/index.ts": {
    "path": "supabase/functions/notify-new-device/index.ts",
-   "lines": 175,
+   "lines": 186,
    "exports": [
     "function buildNewDeviceEmail",
     "function handler"
@@ -133208,6 +133341,19 @@
    "side_effects": [
     "notify"
    ]
+  },
+  "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts": {
+   "path": "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "doc": "Etapa 306 - sem FROM_EMAIL verificado o alerta nao sai com o dominio de sandbox do Resend.",
+   "tests": [
+    "notify-new-device: sem FROM_EMAIL nao envia e nao cai no dominio de sandbox"
+   ],
+   "side_effects": [
+    "notify"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts": {
    "path": "supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts",
@@ -133520,9 +133666,20 @@
     "request-password-reset: resposta generica nao revela existencia da conta"
    ]
   },
+  "supabase/functions/rls-audit/index.test.ts": {
+   "path": "supabase/functions/rls-audit/index.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "doc": "A lista de tabelas da auditoria de RLS e curada a mao. Ela ja nasceu incompleta: kb_articles (a unica tabela com coluna vector) ficou de fora e a auditoria reportava \"tudo verde\" sem ter olhado para ela.",
+   "tests": [
+    "toda tabela critica e nome de tabela de public",
+    "auditoria cobre a base de conhecimento",
+    "lista nao perde as tabelas de telefonia"
+   ]
+  },
   "supabase/functions/rls-audit/index.ts": {
    "path": "supabase/functions/rls-audit/index.ts",
-   "lines": 102,
+   "lines": 97,
    "tables": [
     {
      "table": "pg_class",
@@ -133544,6 +133701,14 @@
    ],
    "doc": "RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor. Usa service_role so depois de identificar o usuario; o probe por tabela roda como anon (com a anon key) para enxergar o que um visitante anonimo enxergaria.",
    "uses_service_role": true
+  },
+  "supabase/functions/rls-audit/tabelas-criticas.ts": {
+   "path": "supabase/functions/rls-audit/tabelas-criticas.ts",
+   "lines": 13,
+   "exports": [
+    "const TABELAS_CRITICAS"
+   ],
+   "doc": "Tabelas que a auditoria de RLS de /admin/security-audit precisa cobrir. Fica em modulo proprio para o teste conseguir validar a lista sem executar `serve()` do index.ts. Curada a mao: entrou incompleta uma vez e a auditoria reportava \"tudo verde\" sem ter olhado para kb_articles (unica tabela com col …"
   },
   "supabase/functions/score-call/index.test.ts": {
    "path": "supabase/functions/score-call/index.test.ts",
@@ -135255,12 +135420,14 @@
   },
   "supabase/functions/voip-recommendation-insights/index.ts": {
    "path": "supabase/functions/voip-recommendation-insights/index.ts",
-   "lines": 223,
+   "lines": 252,
    "exports": [
     "interface ActionRow",
     "interface QualityRow",
     "interface InsightsResponse",
     "function buildHeatmap",
+    "function sessionIdFromRecommendation",
+    "function scopeQualityToActions",
     "function calcEffectiveness",
     "function computeRecurring",
     "function computeProblematic",
@@ -135288,6 +135455,7 @@
      "user_id"
     ],
     "call_quality_metrics": [
+     "call_session_id",
      "created_at",
      "mos_avg"
     ]
@@ -135338,14 +135506,21 @@
   },
   "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
-   "lines": 138,
+   "lines": 182,
    "is_test": true,
    "env": [
     "VITE_SUPABASE_URL"
    ],
+   "params": [
+    {
+     "name": "SESSION",
+     "value": "'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'"
+    }
+   ],
    "rule_comments": [
     "Cobertura: auth, validação de período, cálculo de heatmap, efetividade.",
-    "400 (validação) ou 401 (auth) — ambos provam que validação está em pé"
+    "400 (validação) ou 401 (auth) — ambos provam que validação está em pé",
+    "Apenas a outra sessão melhorou: o MOS global subiria, mas não é evidência desta ação."
    ],
    "doc": "Testes Deno para voip-recommendation-insights. Cobertura: auth, validação de período, cálculo de heatmap, efetividade.",
    "tests": [
@@ -135355,6 +135530,9 @@
     "buildHeatmap incrementa bucket correto",
     "calcEffectiveness retorna null sem amostras",
     "calcEffectiveness detecta melhoria de MOS pós-ação",
+    "sessionIdFromRecommendation só reconhece o prefixo com UUID válido",
+    "calcEffectiveness não atribui melhoria de MOS de outra sessão (E2-17)",
+    "calcEffectiveness ignora ação sem sessão identificável em vez de usar o MOS global",
     "computeRecurring filtra categorias > 3 ocorrências",
     "computeProblematic identifica não resolvidos",
     "computeTotals agrega outcomes corretamente",
@@ -138020,6 +138198,14 @@
    "path": "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
    "lines": 13
   },
+  "supabase/migrations/20261212160000_seed_base_conhecimento.sql": {
+   "path": "supabase/migrations/20261212160000_seed_base_conhecimento.sql",
+   "lines": 131
+  },
+  "supabase/migrations/20261212170000_expurgar_dados_de_teste.sql": {
+   "path": "supabase/migrations/20261212170000_expurgar_dados_de_teste.sql",
+   "lines": 29
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -138766,10 +138952,81 @@
   }
  },
  "git": {
-  "sha": "94dfcbdb463dff5ae9ce496dc0ab950f10d20f7d",
+  "sha": "6c40355a410fae343d020cb0f9df31da585b88a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6c40355",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)",
+    "files": [
+     ".env.example",
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/edge-functions/README.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
+     "supabase/functions/notify-blocked-ip/index.ts",
+     "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
+     "supabase/functions/notify-new-device/index.ts"
+    ]
+   },
+   {
+    "sha": "1666946",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
+     "supabase/functions/voip-recommendation-insights/index.ts"
+    ]
+   },
+   {
+    "sha": "416ea25",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+     "src/hooks/useKnowledgeBase.ts",
+     "src/pages/Knowledge.tsx",
+     "src/pages/__tests__/Knowledge.reader.test.tsx",
+     "src/pages/__tests__/Knowledge.semantic.test.tsx",
+     "src/pages/__tests__/Knowledge.viewTracking.test.tsx",
+     "supabase/migrations/20261212160000_seed_base_conhecimento.sql"
+    ]
+   },
+   {
+    "sha": "d9bca85",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "supabase/functions/rls-audit/index.test.ts",
+     "supabase/functions/rls-audit/index.ts",
+     "supabase/functions/rls-audit/tabelas-criticas.ts"
+    ]
+   },
+   {
+    "sha": "6ddc0ea",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(dados): expurgar registros de teste de carga e impedir nova contaminacao (#796)",
+    "files": [
+     ".env.example",
+     "docs/edge-functions/README.md",
+     "supabase/functions/global-load-test/index.ts",
+     "supabase/migrations/20261212170000_expurgar_dados_de_teste.sql",
+     "supabase/migrations/manifest.json"
+    ]
+   },
    {
     "sha": "94dfcbd",
     "date": "2026-12-12",
@@ -139082,89 +139339,51 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "943449b",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(banco): remover tabelas órfãs etapa 149 (password_reset_tokens, email_verification_tokens, queue_skill_requirements) (#769)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
-     "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "c84bdae",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(voip-failover-notifier): comparacao do fallback service_role vira constant-time (etapa 023) (#768)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
-     "supabase/functions/voip-failover-notifier/index.ts"
-    ]
-   },
-   {
-    "sha": "dbb12fe",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(webhooks): enforce HMAC nao aceita segredo nao configurado (etapa 013) (#767)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "supabase/functions/email-inbound/__tests__/index.test.ts",
-     "supabase/functions/email-inbound/index.ts",
-     "supabase/functions/whatsapp-inbound/hmac_test.ts",
-     "supabase/functions/whatsapp-inbound/index.ts"
-    ]
-   },
-   {
-    "sha": "c5ea401",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(inventario): parser tabelasDeTypesTs ancora no schema public, nao no primeiro Tables: { (#766)",
-    "files": [
-     "scripts/inventario/gerar-banco.mjs"
-    ]
-   },
-   {
-    "sha": "e4dc386",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(ci): troca peter-evans/create-pull-request por git+gh nativos no inventario semanal (#765)",
-    "files": [
-     ".github/workflows/inventario-estado-semanal.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    16
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    13
+    14
    ],
    [
     "docs/edge-functions/README.md",
-    7
+    10
+   ],
+   [
+    "docs/qa/04-PLANO.md",
+    4
+   ],
+   [
+    ".env.example",
+    3
+   ],
+   [
+    "src/pages/Knowledge.tsx",
+    3
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
     3
    ],
    [
+    "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useKnowledgeBase.ts",
+    2
+   ],
+   [
+    "src/pages/__tests__/Knowledge.semantic.test.tsx",
+    2
+   ],
+   [
     "src/pages/Calls.tsx",
-    2
-   ],
-   [
-    "docs/qa/04-PLANO.md",
-    2
-   ],
-   [
-    "src/pages/Knowledge.tsx",
     2
    ],
    [
@@ -139172,51 +139391,35 @@
     2
    ],
    [
-    ".github/workflows/inventario-estado-semanal.yml",
-    2
-   ],
-   [
     "src/components/calls/softphone/ActiveCallDisplay.tsx",
     2
    ],
    [
-    "scripts/bundle-budget.json",
+    "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useDeepLinkTelefone.test.tsx",
+    "supabase/functions/notify-blocked-ip/index.ts",
     1
    ],
    [
-    "src/hooks/useDeepLinkTelefone.ts",
+    "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
+    "supabase/functions/notify-new-device/index.ts",
     1
    ],
    [
-    "src/hooks/useKnowledgeBase.ts",
+    "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
     1
    ],
    [
-    ".github/workflows/banco-virgem.yml",
+    "supabase/functions/voip-recommendation-insights/index.ts",
     1
    ],
    [
-    ".github/workflows/contexto.yml",
-    1
-   ],
-   [
-    ".github/workflows/deploy-edge.yml",
-    1
-   ],
-   [
-    ".github/workflows/migrations.yml",
-    1
-   ],
-   [
-    "src/pages/__tests__/Knowledge.semantic.test.tsx",
+    "src/pages/__tests__/Knowledge.reader.test.tsx",
     1
    ]
   ]

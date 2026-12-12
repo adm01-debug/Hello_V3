@@ -38,7 +38,6 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.agent_skills | agent_skills_skill_id_fkey | skill_id | CASCADE |
-| public.queue_skill_requirements | queue_skill_requirements_skill_id_fkey | skill_id | CASCADE |
 
 
 ## Índices

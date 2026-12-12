@@ -4,9 +4,9 @@
 |---|---|
 | nome | voip-sla-report |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 22 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_cfmlmcdyjuotqobjapng_85d4c80a-450c-45e6-802c-a78fa07a2814_21/source/supabase/functions/voip-sla-report/index.ts |
+| entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-sla-report/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/voip-sla-report |
 | fonte no repo | `supabase/functions/voip-sla-report/` |

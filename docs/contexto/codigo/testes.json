@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 591,
+ "total": 594,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 498
+  "unit": 501
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 491
+   "arquivos": 493
   },
   {
    "padrao": "tests/",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 5
+   "arquivos": 6
   },
   {
    "padrao": "outro",
@@ -1605,12 +1605,12 @@
   {
    "arquivo": "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 275,
+   "linhas": 355,
    "testa": [
     "src/hooks/useKnowledgeBase.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 20
+   "casos": 25
   },
   {
    "arquivo": "src/hooks/__tests__/useLDAPSync.test.tsx",
@@ -3629,7 +3629,7 @@
   {
    "arquivo": "src/pages/__tests__/Knowledge.reader.test.tsx",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 73,
    "testa": [
     "src/pages/Knowledge.tsx"
    ],
@@ -3638,7 +3638,7 @@
   {
    "arquivo": "src/pages/__tests__/Knowledge.semantic.test.tsx",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 58,
    "testa": [
     "src/pages/Knowledge.tsx"
    ],
@@ -3647,7 +3647,7 @@
   {
    "arquivo": "src/pages/__tests__/Knowledge.viewTracking.test.tsx",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 58,
    "testa": [
     "src/pages/Knowledge.tsx"
    ],
@@ -4358,6 +4358,16 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/notify-blocked-ip/index.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/notify-new-device/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 78,
@@ -4365,6 +4375,16 @@
     "supabase/functions/notify-new-device/index.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/notify-new-device/index.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts",
@@ -4393,6 +4413,15 @@
     "supabase/functions/request-password-reset/email.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/rls-audit/index.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "supabase/functions/rls-audit/tabelas-criticas.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/score-call-attempt/__tests__/index.test.ts",
@@ -4547,11 +4576,11 @@
   {
    "arquivo": "supabase/functions/voip-recommendation-insights/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 182,
    "testa": [
     "supabase/functions/voip-recommendation-insights/index.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/voip-recommendation-simulate/__tests__/index.test.ts",
@@ -5215,7 +5244,7 @@
   "supabase/functions/_shared/cron-db-token.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
   "supabase/functions/_shared/resilience.ts": 3,
-  "supabase/functions/_shared/testing/backend-falso.ts": 7,
+  "supabase/functions/_shared/testing/backend-falso.ts": 9,
   "supabase/functions/_shared/validator.ts": 2,
   "supabase/functions/_shared/webhook-signature.ts": 1,
   "supabase/functions/analyze-call/index.ts": 1,
@@ -5234,10 +5263,11 @@
   "supabase/functions/health-check/slo-alerta-entrega.ts": 1,
   "supabase/functions/health-check/slo-alerta.ts": 2,
   "supabase/functions/health-check/slo-budget.ts": 1,
-  "supabase/functions/notify-blocked-ip/index.ts": 1,
-  "supabase/functions/notify-new-device/index.ts": 2,
+  "supabase/functions/notify-blocked-ip/index.ts": 2,
+  "supabase/functions/notify-new-device/index.ts": 3,
   "supabase/functions/record-consent/index.ts": 1,
   "supabase/functions/request-password-reset/email.ts": 1,
+  "supabase/functions/rls-audit/tabelas-criticas.ts": 1,
   "supabase/functions/score-call/index.ts": 1,
   "supabase/functions/search-calls/index.ts": 1,
   "supabase/functions/send-notification/index.ts": 1,
@@ -5390,7 +5420,6 @@
    "process-digest",
    "realtime-analysis",
    "redact-sensitive-audio",
-   "rls-audit",
    "send-survey",
    "sip-config",
    "suggest-shift-swaps",

@@ -4,9 +4,9 @@
 |---|---|
 | nome | validate-geo |
 | status | ACTIVE |
-| versão | 25 |
+| versão | 26 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/validate-geo/index.ts |
+| entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/validate-geo/index.ts |
 | import_map |  |
 | URL | https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/validate-geo |
 | fonte no repo | `supabase/functions/validate-geo/` |
