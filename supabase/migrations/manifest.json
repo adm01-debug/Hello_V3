@@ -964,6 +964,16 @@
         }
       ],
       "observacao": "A funcao tinha `k.nivel` no SQL enviado ao DP, mas public.cargos do DP tem nivel_hierarquico integer (14 cargos, 1..5) e nao tem nivel. O erro ficou escondido enquanto vault.dp_hellov3_dsn era placeholder; com o DSN real (role dp_reader) o cron sync-colaboradores-dp-hourly passou a falhar com column k.nivel does not exist - reproduzido em producao com BEGIN/ROLLBACK. A migration recria a funcao com k.nivel_hierarquico::text, reafirma COMMENT e os grants e documenta o provisionamento do dp_reader no DP (13 colunas em colaboradores, 3 em cargos, policy dp_reader_select nas duas tabelas por causa da RLS)."
+    },
+    {
+      "arquivo": "20261213130000_queue_skill_requirements.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "queue_skill_requirements"
+        }
+      ],
+      "observacao": "Cria a tabela que src/hooks/useQueueSkillRequirements.ts ja consumia e que nunca existia no banco (to_regclass = null em 2026-12-12). Conferir: to_regclass('public.queue_skill_requirements') is not null, unique (queue_name, skill_id) e RLS com escrita so para is_admin_or_supervisor()."
     }
   ],
   "medicao20261209": {
