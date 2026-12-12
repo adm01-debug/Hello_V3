@@ -125,7 +125,11 @@ jobs:
             exit 0
           fi
           git commit --quiet -m 'chore: inventario do estado real [auto]'
-          git push --quiet --force origin "HEAD:refs/heads/$branch"
+          # persist-credentials: false (checkout) deixa o push sem credencial;
+          # o token vai so neste comando, sem gravar no remote local.
+          git -c credential.helper= \
+            -c http.extraHeader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            push --quiet --force origin "HEAD:refs/heads/$branch"
           head_sha="$(git rev-parse HEAD)"
           corpo="$(cat <<BODYEOF
           Inventario refeito automaticamente por \`.github/workflows/inventario-estado-semanal.yml\`:
