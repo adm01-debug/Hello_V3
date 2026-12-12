@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
+import { cleanUuid } from '@/lib/uuid';
 import { MOS_THRESHOLDS, isPoorMos } from '@/lib/metrics/mos';
 
 const log = logger.create('QualityTrend');
@@ -79,7 +80,7 @@ export function useQualityTrendAnalyzer(
           slope: Number(slope.toFixed(3)),
           jitter_ms: opts.jitterMs ?? null,
           rtt_ms: opts.rttMs ?? null,
-          call_session_id: opts.callSessionId ?? null,
+          call_session_id: cleanUuid(opts.callSessionId),
         });
       }
     } else if (slope > -0.05) {

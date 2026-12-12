@@ -201,6 +201,32 @@ describe('useSipCall (coverage)', () => {
     await waitFor(() => expect(result.current.callId).toBeNull());
   });
 
+  it('callId usa o UUID de call_sessions informado pelo pai (etapa 166)', async () => {
+    const { result } = renderHook(() => useSipCall());
+    await connectAndRegister(result);
+    const realId = '3f0e1c1a-9d2b-4b7e-8f6a-1c2d3e4f5a6b';
+    // O pai (UnifiedSoftphone) injeta o UUID do insert em call_sessions.
+    await act(async () => { result.current.setDbSessionId(realId); });
+    await act(async () => { await result.current.startCall('(11) 99999-8888'); });
+    const session = MockSession.last!;
+    await act(async () => { session.emit('accepted'); });
+    await waitFor(() => expect(result.current.status).toBe('active'));
+    expect(result.current.callId).toBe(realId);
+  });
+
+  it('setDbSessionId depois do accepted troca o id sintetico pelo UUID real', async () => {
+    const { result } = renderHook(() => useSipCall());
+    await connectAndRegister(result);
+    await act(async () => { await result.current.startCall('(11) 99999-8888'); });
+    const session = MockSession.last!;
+    await act(async () => { session.emit('accepted'); });
+    await waitFor(() => expect(result.current.status).toBe('active'));
+    expect(result.current.callId).toMatch(/^sip-/);
+    const realId = '3f0e1c1a-9d2b-4b7e-8f6a-1c2d3e4f5a6b';
+    await act(async () => { result.current.setDbSessionId(realId); });
+    await waitFor(() => expect(result.current.callId).toBe(realId));
+  });
+
   it('startCall failed branch', async () => {
     const { result } = renderHook(() => useSipCall());
     await connectAndRegister(result);

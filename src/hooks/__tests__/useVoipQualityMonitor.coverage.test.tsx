@@ -92,6 +92,37 @@ describe('useVoipQualityMonitor', () => {
     await waitFor(() => expect(insertMock).toHaveBeenCalled());
   });
 
+  it('nunca grava id sintetico em call_session_id (coluna UUID com FK)', async () => {
+    const stats = makeStats([
+      { type: 'inbound-rtp', kind: 'audio', jitter: 0.002, packetsLost: 0, packetsReceived: 200, audioLevel: 0.3 },
+    ]);
+    const pc = makePc(stats);
+    const { result, unmount } = renderHook(() =>
+      useVoipQualityMonitor(pc, { persistOnEnd: true, callSessionId: 'sip-1765490000000', channel: 'sip' }),
+    );
+    await waitFor(() => expect(result.current.samplesCount).toBeGreaterThan(0));
+    await act(async () => { unmount(); });
+    await waitFor(() => expect(insertMock).toHaveBeenCalled());
+    const payload = insertMock.mock.calls.at(-1)?.[0] as Record<string, unknown>;
+    expect(payload.call_session_id).toBeNull();
+  });
+
+  it('preserva o UUID de call_session_id quando o id e real', async () => {
+    const stats = makeStats([
+      { type: 'inbound-rtp', kind: 'audio', jitter: 0.002, packetsLost: 0, packetsReceived: 200, audioLevel: 0.3 },
+    ]);
+    const pc = makePc(stats);
+    const realId = '3F0E1C1A-9D2B-4B7E-8F6A-1C2D3E4F5A6B';
+    const { result, unmount } = renderHook(() =>
+      useVoipQualityMonitor(pc, { persistOnEnd: true, callSessionId: realId, channel: 'sip' }),
+    );
+    await waitFor(() => expect(result.current.samplesCount).toBeGreaterThan(0));
+    await act(async () => { unmount(); });
+    await waitFor(() => expect(insertMock).toHaveBeenCalled());
+    const payload = insertMock.mock.calls.at(-1)?.[0] as Record<string, unknown>;
+    expect(payload.call_session_id).toBe(realId.toLowerCase());
+  });
+
   it('collects repeatedly on interval', async () => {
     vi.useFakeTimers();
     const stats = makeStats([
