@@ -29,6 +29,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useScheduledCallbacks, CreateCallbackInput, ScheduledCallback } from '@/hooks/useScheduledCallbacks';
+import { useAuthContext } from '@/contexts/AuthContext';
 import { format, addHours, addDays, setHours, setMinutes } from 'date-fns';
 
 import { safeFormatDate } from "@/lib/safe-date";
@@ -78,6 +79,7 @@ export function ScheduleCallbackDialog({
   const setOpen = onOpenChange ?? setInternalOpen;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { createCallback, updateCallback } = useScheduledCallbacks();
+  const { profile } = useAuthContext();
   const isEdit = Boolean(callback);
 
   const [formData, setFormData] = useState(() =>
@@ -109,7 +111,7 @@ export function ScheduleCallbackDialog({
       notes: formData.notes || undefined,
       priority: formData.priority,
       assigned_agent: formData.assigned_agent || undefined,
-      created_by: 'Agente Demo'
+      created_by: profile?.full_name ?? profile?.email
     };
 
     const result = isEdit && callback
