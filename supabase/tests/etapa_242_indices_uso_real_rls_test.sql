@@ -4,7 +4,8 @@ begin;
 create index if not exists idx_cqm_created on public.call_quality_metrics(created_at desc);
 create index if not exists idx_cqm_agent on public.call_quality_metrics(agent_name);
 
-\i /tmp/mig.sql
+-- A migration testada nao pode ser replicada aqui: roda a versao real do repositorio.
+\ir ../migrations/20261205170000_indices_uso_real_etapa242.sql
 
 do $$ begin
   if to_regclass('public.idx_cqm_agent') is not null then raise exception 'idx_cqm_agent deveria ter sido removido'; end if;
@@ -29,8 +30,21 @@ end $$;
 -- created_at). Base com volume e o índice antigo de uma coluna removido, como a migration
 -- deixa a tabela em produção: o recorte tem de ser atendido sem sobrar varredura sequencial.
 drop index if exists public.idx_cqm_created;
+-- Isola o candidato: qualquer outro indice de call_quality_metrics que o harness tenha
+-- criado antes (indices de producao) atenderia o mesmo recorte e esconderia a prova.
+do $$
+declare r record;
+begin
+  for r in select c.oid::regclass as idx
+             from pg_index i join pg_class c on c.oid = i.indexrelid
+            where i.indrelid = 'public.call_quality_metrics'::regclass
+              and c.relname not in ('call_quality_metrics_pkey', 'idx_cqm_created_agent')
+  loop
+    execute format('drop index if exists public.%I', r.idx);
+  end loop;
+end $$;
 insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at)
-select 'agente ' || (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'boa', now() - (g % 300) * interval '1 hour'
+select 'agente ' || (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'good', now() - (g % 300) * interval '1 hour'
   from generate_series(1, 200000) g;
 analyze public.call_quality_metrics;
 
@@ -57,7 +71,8 @@ do $$ begin
 end $$;
 
 -- reaplicar é idempotente
-\i /tmp/mig.sql
+-- A migration testada nao pode ser replicada aqui: roda a versao real do repositorio.
+\ir ../migrations/20261205170000_indices_uso_real_etapa242.sql
 do $$ begin
   raise notice 'ok 6 - migration idempotente (não falha ao reaplicar)';
 end $$;

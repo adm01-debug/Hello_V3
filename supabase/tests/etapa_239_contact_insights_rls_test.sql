@@ -51,7 +51,7 @@ declare
   v_contact uuid;
   v_res jsonb;
 begin
-  insert into public.contacts (id, name) values (gen_random_uuid(), 'gate-239') returning id into v_contact;
+  insert into public.contacts (id, name, phone) values (gen_random_uuid(), 'gate-239', '+5511999990239') returning id into v_contact;
   insert into public.contact_interactions (contact_id, interaction_type, created_at) values
     (v_contact, 'call', now()),
     (v_contact, 'call', now()),
