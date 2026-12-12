@@ -31,7 +31,7 @@ end $$;
 -- deixa a tabela em produção: o recorte tem de ser atendido sem sobrar varredura sequencial.
 drop index if exists public.idx_cqm_created;
 insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at)
-select 'agente ' || (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'boa', now() - (g % 300) * interval '1 hour'
+select 'agente ' || (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'good', now() - (g % 300) * interval '1 hour'
   from generate_series(1, 200000) g;
 analyze public.call_quality_metrics;
 

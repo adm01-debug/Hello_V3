@@ -43,8 +43,8 @@ begin
 end $$;
 
 -- dados de teste
-insert into public.voip_trunks (id, name, sip_domain, username, status)
-values ('11111111-1111-1111-1111-111111111111', 'gate-240', 'gate.test', 'gate', 'active')
+insert into public.voip_trunks (id, name, sip_server, sip_username, sip_password_encrypted, sip_realm, is_active)
+values ('11111111-1111-1111-1111-111111111111', 'gate-240', 'gate.test', 'gate', 'x', 'gate.test', true)
 on conflict do nothing;
 
 insert into public.voip_trunk_health_checks (trunk_id, checked_at, reachable) values
