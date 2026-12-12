@@ -1,0 +1,46 @@
+name: Cancelar runs obsoletos
+
+# Medido em 2026-12-12: cada push abria um CI novo e o anterior ficava `queued`.
+# A `concurrency` do ci.yml nunca era avaliada, porque um run que ainda esta na fila
+# nao cancela o grupo ocupado. Resultado: 5 runs de CI enfileirados por mais de 20
+# minutos em 4 branches diferentes, e todos os PRs travados em BLOCKED.
+# Este workflow encerra os runs antigos da MESMA branch e do MESMO workflow antes de
+# o novo entrar na fila, liberando o runner para o run mais recente.
+
+on:
+  workflow_run:
+    workflows:
+      - "CI"
+      - "Banco virgem (recriar do zero)"
+    types: [requested]
+
+permissions:
+  actions: write
+
+jobs:
+  cancelar:
+    name: Cancelar o anterior da mesma branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cancelar runs pendentes do mesmo workflow na mesma branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ATUAL: ${{ github.event.workflow_run.id }}
+          WORKFLOW: ${{ github.event.workflow_run.workflow_id }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          echo "run atual: $ATUAL (workflow $WORKFLOW) branch=$BRANCH"
+          gh api --paginate \
+            "repos/$REPO/actions/workflows/$WORKFLOW/runs?branch=$BRANCH&per_page=50" \
+            --jq '.workflow_runs[] | select(.id != ('"$ATUAL"')) | select(.status == "queued" or .status == "in_progress") | "\(.id) \(.status)"' \
+            > /tmp/antigos.txt || true
+          if [ ! -s /tmp/antigos.txt ]; then
+            echo "nada para cancelar"
+            exit 0
+          fi
+          while read -r id status; do
+            echo "cancelando run $id ($status)"
+            gh api -X POST "repos/$REPO/actions/runs/$id/cancel" >/dev/null || echo "falhou cancelar $id"
+          done < /tmp/antigos.txt
