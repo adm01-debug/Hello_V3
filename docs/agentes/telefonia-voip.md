@@ -242,6 +242,16 @@ Vault (`vault_secret_name`). Medições desta data, feitas fora da aplicação:
   com motivo "medicao SIP indisponivel neste runtime; tronco nao verificado". Medicao de verdade
   (TCP/TLS, ou UDP num runtime que exponha `listenDatagram`) segue com o comportamento antigo.
 
+**Medição 2026-12-12: não existe hoje nenhum caminho de discagem no servidor.** `grep -rn "gateway-dial"`
+em código e config devolve **0 ocorrências** — a edge citada em versões antigas da etapa 162 nunca existiu — e a
+única edge de discagem, `wavoip-call`, responde **501** porque nenhum provedor de WhatsApp-Voz está integrado
+(`supabase/functions/wavoip-call/index.ts`, `edge-stub-ok`). A discagem real acontece no navegador
+(`useSipCall.startCall`), onde a barreira roda em três camadas: `src/lib/dialer/dialing-gate.ts` (etapa 297,
+fail-closed: consulta `check-dnc` e `check-calling-hours` em paralelo e bloqueia se qualquer uma falhar),
+`PhoneDialer.preDialCheck` (`useDNCCompliance`) e `useMultiChannelCall`. Consequência para a decisão: a opção (a)
+é **construção nova**, não ajuste de uma edge existente, porque não há edge no caminho de saída; e nenhuma das
+três camadas atuais resiste a um cliente modificado.
+
 **O que continua valendo da análise de compliance:** a opção (a) fecha só o lado do cliente da nossa
 aplicação — quem tiver a credencial SIP direta continua fora dela. Implementá-la sozinha, sem (b),
 daria falsa sensação de barreira "no servidor" sem fechar o risco real. Por isso ela continua
