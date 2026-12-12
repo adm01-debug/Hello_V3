@@ -1,57 +1,58 @@
--- Etapa 316 - a tabela dos requisitos de habilidade por fila nunca chegou ao banco.
+-- Etapa 316 - restaurar a tabela dos requisitos de habilidade por fila.
 --
 -- Contexto (2026-12-12): src/hooks/useQueueSkillRequirements.ts le e grava em
 -- public.queue_skill_requirements, e a tela CallQueues.tsx mostra a contagem de
--- requisitos por fila (QueueCard) e abre o QueueSkillDialog para editar. A tabela,
--- porem, nao existe em producao (to_regclass('public.queue_skill_requirements') = null)
--- e nenhuma migration do repo a criava: salvar um requisito devolvia
--- "Nao foi possivel salvar o requisito" e a distribuicao por `strategy = 'skillbased'`
--- ficava sem nenhuma configuracao possivel.
+-- requisitos por fila (QueueCard) e abre o QueueSkillDialog para editar. A tabela
+-- nao existe em producao (to_regclass('public.queue_skill_requirements') = null):
+-- salvar requisito devolve "Nao foi possivel salvar o requisito" e a fila com
+-- strategy = 'skillbased' fica sem nenhuma configuracao possivel.
 --
--- O contrato desta migration e o bloco queue_skill_requirements de
--- src/integrations/supabase/types.ts (id, created_at, queue_name, skill_id,
--- min_proficiency, weight, FK skill_id -> skills.id). As colunas saem exatamente
--- nesse formato para o types.ts continuar verdadeiro.
+-- A tabela nasceu em 20260417000338_f03874c1 (linhas 118-131) e foi derrubada na
+-- etapa 149 (20261211140000_drop_tabelas_sem_consumidor_etapa149.sql) porque a
+-- medicao de 2026-12-05 nao achou consumidor em src/ -- mas useQueueSkillRequirements.ts,
+-- QueueSkillDialog e QueueCard ja existiam e continuaram chamando a tabela. Esta
+-- migration devolve a MESMA definicao (colunas, tipos, unique, FK, indices e os
+-- nomes das policies que 20260417124027_d4a7b08a reinstalou), para o schema nao
+-- divergir do que foi desenhado, e acrescenta o que faltava: grants explicitos e
+-- anon revogado.
 
-create table if not exists public.queue_skill_requirements (
-  id uuid primary key default gen_random_uuid(),
-  created_at timestamptz not null default now(),
-  queue_name text not null check (length(btrim(queue_name)) between 1 and 120),
-  skill_id uuid not null references public.skills(id) on delete cascade,
-  -- Limites espelhados em MIN_PROFICIENCY_RANGE / WEIGHT_RANGE do hook.
-  min_proficiency smallint not null default 3 check (min_proficiency between 1 and 5),
-  weight numeric(4,2) not null default 1 check (weight between 0.1 and 10),
-  -- Chave do upsert do hook: onConflict: 'queue_name,skill_id'.
-  constraint queue_skill_requirements_queue_skill_uniq unique (queue_name, skill_id)
+-- Definicao identica a 20260417000338_f03874c1 (linhas 118-126).
+CREATE TABLE IF NOT EXISTS public.queue_skill_requirements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  queue_name TEXT NOT NULL,
+  skill_id UUID NOT NULL REFERENCES public.skills(id) ON DELETE CASCADE,
+  min_proficiency INTEGER NOT NULL DEFAULT 3 CHECK (min_proficiency BETWEEN 1 AND 5),
+  weight NUMERIC NOT NULL DEFAULT 1.0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (queue_name, skill_id)
 );
 
-comment on table public.queue_skill_requirements is
-  'Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name).';
+COMMENT ON TABLE public.queue_skill_requirements IS
+  'Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id).';
 
-create index if not exists queue_skill_requirements_queue_name_idx
-  on public.queue_skill_requirements (queue_name);
+-- Indice de 20260711192442_41aba975, com o mesmo nome.
+CREATE INDEX IF NOT EXISTS idx_queue_skill_requirements_skill_id
+  ON public.queue_skill_requirements(skill_id);
+CREATE INDEX IF NOT EXISTS idx_queue_skill_requirements_queue_name
+  ON public.queue_skill_requirements(queue_name);
 
-create index if not exists queue_skill_requirements_skill_id_idx
-  on public.queue_skill_requirements (skill_id);
+ALTER TABLE public.queue_skill_requirements ENABLE ROW LEVEL SECURITY;
 
-alter table public.queue_skill_requirements enable row level security;
+-- Policy de leitura na versao de 20260417124027_d4a7b08a (auth.uid() IS NOT NULL).
+DROP POLICY IF EXISTS "Authenticated view queue requirements" ON public.queue_skill_requirements;
+CREATE POLICY "Authenticated view queue requirements"
+  ON public.queue_skill_requirements FOR SELECT TO authenticated
+  USING (auth.uid() IS NOT NULL);
 
--- Leitura: qualquer usuario autenticado (agente precisa saber a exigencia da fila).
-drop policy if exists "Authenticated read queue skill requirements" on public.queue_skill_requirements;
-create policy "Authenticated read queue skill requirements"
-  on public.queue_skill_requirements for select
-  to authenticated
-  using (true);
+-- Escrita: admin/supervisor -- o mesmo criterio do canManage do QueueSkillDialog.
+DROP POLICY IF EXISTS "Admin/supervisor manage queue requirements" ON public.queue_skill_requirements;
+CREATE POLICY "Admin/supervisor manage queue requirements"
+  ON public.queue_skill_requirements FOR ALL TO authenticated
+  USING (public.is_admin_or_supervisor())
+  WITH CHECK (public.is_admin_or_supervisor());
 
--- Escrita: so admin/supervisor, o mesmo criterio de canManage do QueueSkillDialog.
-drop policy if exists "Admin and supervisor manage queue skill requirements" on public.queue_skill_requirements;
-create policy "Admin and supervisor manage queue skill requirements"
-  on public.queue_skill_requirements for all
-  to authenticated
-  using (public.is_admin_or_supervisor())
-  with check (public.is_admin_or_supervisor());
-
-grant select on public.queue_skill_requirements to authenticated;
-grant insert, update, delete on public.queue_skill_requirements to authenticated;
-grant all on public.queue_skill_requirements to service_role;
-revoke all on public.queue_skill_requirements from anon;
+-- Grants explicitos: a tabela foi recriada depois de a etapa 149 a derrubar, entao
+-- nao herda privilegio nenhum do desenho antigo.
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.queue_skill_requirements TO authenticated;
+GRANT ALL ON public.queue_skill_requirements TO service_role;
+REVOKE ALL ON public.queue_skill_requirements FROM anon;
