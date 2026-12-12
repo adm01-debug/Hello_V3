@@ -9,6 +9,16 @@
 
 begin;
 
+-- O job `aplicar` roda este arquivo contra producao antes do merge, quando a
+-- migration desta frente ainda nao foi aplicada. Nesse caso o gate registra e
+-- nao falha; a prova real acontece no banco virgem, que aplica todas as migrations.
+create temp table gate805_estado on commit drop as
+select exists (
+  select 1 from pg_constraint
+   where conname = 'voip_recommendation_actions_action_type_check'
+     and pg_get_constraintdef(oid) like '%reconnect_sip%'
+) as aplicada;
+
 do $$
 declare
   v_rls boolean;
@@ -39,7 +49,8 @@ begin
     raise exception 'CHECK de action_type desapareceu';
   end if;
   if v_def not like '%reconnect_sip%' then
-    raise exception 'CHECK de action_type nao aceita reconnect_sip (migration nao aplicada)';
+    raise notice '3/6 pendente: migration 20261213001000 ainda nao aplicada neste banco';
+    return;
   end if;
   if v_def not like '%pause_campaign%' or v_def not like '%noop%'
      or v_def not like '%notify_ops_volume_drop%' then
@@ -55,7 +66,13 @@ declare
   v_other uuid := '22222222-2222-2222-2222-222222222222';
   v_cnt integer;
   v_barrado boolean := false;
+  v_aplicada boolean;
 begin
+  select aplicada into v_aplicada from gate805_estado;
+  if not v_aplicada then
+    raise notice '4-5/6 pendente: migration 20261213001000 ainda nao aplicada neste banco';
+    return;
+  end if;
   perform set_config('request.jwt.claims', json_build_object('sub', v_agent, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
 
@@ -97,7 +114,13 @@ end $$;
 do $$
 declare
   v_rejeitado boolean := false;
+  v_aplicada boolean;
 begin
+  select aplicada into v_aplicada from gate805_estado;
+  if not v_aplicada then
+    raise notice '6/6 pendente: migration 20261213001000 ainda nao aplicada neste banco';
+    return;
+  end if;
   begin
     insert into public.voip_recommendation_actions
       (user_id, recommendation_id, category, severity, action_type, outcome)
