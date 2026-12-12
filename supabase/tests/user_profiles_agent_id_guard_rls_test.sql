@@ -13,7 +13,26 @@ begin;
 do $$
 declare
   v_def text;
+  v_aplicada boolean;
 begin
+  -- O workflow "Aplicar migration (manual)" roda estes testes contra producao
+  -- SEM aplicar a migration da PR (so dry-run); sem registro da versao, o
+  -- comportamento novo nao existe no banco e o teste seria falso negativo.
+  -- O job "Banco virgem" aplica do zero e executa este arquivo de verdade.
+  v_aplicada := false;
+  if to_regclass('supabase_migrations.schema_migrations') is not null then
+    execute 'select exists(select 1 from supabase_migrations.schema_migrations where version = $1)'
+      into v_aplicada using '20261212130000';
+  end if;
+  if not v_aplicada and to_regclass('public.schema_migrations') is not null then
+    execute 'select exists(select 1 from public.schema_migrations where version = $1)'
+      into v_aplicada using '20261212130000';
+  end if;
+  if not v_aplicada then
+    raise notice 'pulado: migration 20261212130000 nao esta aplicada neste banco';
+    return;
+  end if;
+
   select pg_get_functiondef('public.prevent_role_escalation()'::regprocedure) into v_def;
 
   if v_def not like '%agent_id%' then
@@ -30,7 +49,25 @@ declare
   v_agente uuid := '00000000-0000-0000-0000-000000130001';
   v_outro uuid := '00000000-0000-0000-0000-000000130002';
   v_depois uuid;
+  v_aplicada boolean;
 begin
+  -- O workflow "Aplicar migration (manual)" roda estes testes contra producao
+  -- SEM aplicar a migration da PR (so dry-run); sem registro da versao, o
+  -- comportamento novo nao existe no banco e o teste seria falso negativo.
+  -- O job "Banco virgem" aplica do zero e executa este arquivo de verdade.
+  v_aplicada := false;
+  if to_regclass('supabase_migrations.schema_migrations') is not null then
+    execute 'select exists(select 1 from supabase_migrations.schema_migrations where version = $1)'
+      into v_aplicada using '20261212130000';
+  end if;
+  if not v_aplicada and to_regclass('public.schema_migrations') is not null then
+    execute 'select exists(select 1 from public.schema_migrations where version = $1)'
+      into v_aplicada using '20261212130000';
+  end if;
+  if not v_aplicada then
+    raise notice 'pulado: migration 20261212130000 nao esta aplicada neste banco';
+    return;
+  end if;
   insert into auth.users (id, email) values (v_user, 'guard-agent-id@teste.local')
   on conflict (id) do nothing;
   insert into public.agents (id, name, email) values
