@@ -56,4 +56,29 @@ describe("SearchInput", () => {
     render(<SearchInput value="x" onValueChange={() => {}} disabled />);
     expect(screen.queryByRole("button", { name: /limpar busca/i })).toBeNull();
   });
+
+  it("isLoading mostra spinner e esconde bot?o limpar", () => {
+    render(<SearchInput value="x" onValueChange={() => {}} isLoading />);
+    expect(screen.queryByRole("button", { name: /limpar busca/i })).toBeNull();
+    expect(document.querySelector(".animate-spin")).not.toBeNull();
+  });
+
+  it("debounceMs agrupa a rajada antes de entregar ao pai", () => {
+    vi.useFakeTimers();
+    try {
+      const onChange = vi.fn();
+      render(<SearchInput value="" onValueChange={onChange} debounceMs={300} />);
+      const campo = screen.getByRole("searchbox");
+      fireEvent.change(campo, { target: { value: "a" } });
+      fireEvent.change(campo, { target: { value: "ab" } });
+      fireEvent.change(campo, { target: { value: "abc" } });
+      expect(onChange).not.toHaveBeenCalled();
+      expect(campo).toHaveValue("abc");
+      vi.advanceTimersByTime(300);
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledWith("abc");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
