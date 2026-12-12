@@ -827,21 +827,21 @@
         "name": "global-load-test",
         "slug": "global-load-test",
         "status": "ACTIVE",
-        "updated_at": 1797028400125,
+        "updated_at": 1797083112942,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928345786,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/health-check/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/health-check/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "health-check",
         "slug": "health-check",
         "status": "ACTIVE",
-        "updated_at": 1796680079030,
+        "updated_at": 1797083108991,
         "verify_jwt": false,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1795295547558,
@@ -875,9 +875,9 @@
         "name": "notify-blocked-ip",
         "slug": "notify-blocked-ip",
         "status": "ACTIVE",
-        "updated_at": 1797028407281,
+        "updated_at": 1797103333205,
         "verify_jwt": true,
-        "version": 21
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -887,9 +887,9 @@
         "name": "notify-new-device",
         "slug": "notify-new-device",
         "status": "ACTIVE",
-        "updated_at": 1797028410398,
+        "updated_at": 1797103335704,
         "verify_jwt": true,
-        "version": 21
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -971,9 +971,9 @@
         "name": "rls-audit",
         "slug": "rls-audit",
         "status": "ACTIVE",
-        "updated_at": 1797028425694,
+        "updated_at": 1797060994684,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1235,9 +1235,9 @@
         "name": "voip-capacity-recommendations",
         "slug": "voip-capacity-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1797027818334,
+        "updated_at": 1797058348723,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1259,9 +1259,9 @@
         "name": "voip-executive-narrative",
         "slug": "voip-executive-narrative",
         "status": "ACTIVE",
-        "updated_at": 1797027825532,
+        "updated_at": 1797058346309,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1355,9 +1355,9 @@
         "name": "voip-recommendation-insights",
         "slug": "voip-recommendation-insights",
         "status": "ACTIVE",
-        "updated_at": 1797027851406,
+        "updated_at": 1797083111162,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1391,9 +1391,9 @@
         "name": "voip-sla-report",
         "slug": "voip-sla-report",
         "status": "ACTIVE",
-        "updated_at": 1797027862010,
+        "updated_at": 1797058350898,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1403,9 +1403,9 @@
         "name": "voip-trunks-healthcheck",
         "slug": "voip-trunks-healthcheck",
         "status": "ACTIVE",
-        "updated_at": 1797035488032,
+        "updated_at": 1797083116334,
         "verify_jwt": false,
-        "version": 24
+        "version": 27
       },
       {
         "created_at": 1785928545315,
@@ -1415,9 +1415,9 @@
         "name": "voip-trunks-manage",
         "slug": "voip-trunks-manage",
         "status": "ACTIVE",
-        "updated_at": 1797029272581,
+        "updated_at": 1797083114649,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -18476,6 +18476,84 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "queue_name",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "skill_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "3",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "min_proficiency",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "1.0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "weight",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "rate_limit_alerts",
         "type": "uuid"
       },
@@ -32258,6 +32336,77 @@
       },
       {
         "columns": [
+          "min_proficiency"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (min_proficiency >= 1 AND min_proficiency <= 5)",
+        "name": "queue_skill_requirements_min_proficiency_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "queue_skill_requirements_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "queue_name",
+          "skill_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (queue_name, skill_id)",
+        "name": "queue_skill_requirements_queue_name_skill_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "skill_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE",
+        "name": "queue_skill_requirements_skill_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "skills",
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -34536,7 +34685,7 @@
           "action_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (action_type = ANY (ARRAY['pause_campaign'::text, 'throttle_concurrent_calls'::text, 'add_agents'::text, 'shift_codec'::text, 'force_codec_opus_low'::text, 'preheat_warmup'::text, 'pause_outbound_campaigns'::text, 'notify_supervisor_quality_drift'::text, 'notify_ops_volume_drop'::text, 'acknowledge'::text, 'noop'::text]))",
+        "definition": "CHECK (action_type = ANY (ARRAY['pause_campaign'::text, 'throttle_concurrent_calls'::text, 'add_agents'::text, 'shift_codec'::text, 'force_codec_opus_low'::text, 'preheat_warmup'::text, 'pause_outbound_campaigns'::text, 'notify_supervisor_quality_drift'::text, 'notify_ops_volume_drop'::text, 'acknowledge'::text, 'noop'::text, 'reconnect_sip'::text]))",
         "name": "voip_recommendation_actions_action_type_check",
         "on_delete": null,
         "on_update": null,
@@ -35114,20 +35263,164 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(\n      url := public.edge_function_url('sync-colaboradores-dp'),\n      headers := jsonb_build_object(\n        'Content-Type', 'application/json',\n        'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'colaboradores_dp_cron_token')\n      ),\n      body := '{}'::jsonb,\n      timeout_milliseconds := 120000\n    );\n  ",
-          "database": "postgres",
-          "jobid": 97,
-          "jobname": "sync-colaboradores-dp-hourly",
-          "schedule": "20 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\n    DELETE FROM net._http_response WHERE created < now() - interval '1 day';\n  ",
           "database": "postgres",
           "jobid": 98,
           "jobname": "sync-colaboradores-dp-limpar-respostas",
           "schedule": "25 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_logs();",
+          "database": "postgres",
+          "jobid": 131,
+          "jobname": "daily-cleanup-old-logs",
+          "schedule": "15 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.registrar_indices_sem_uso();",
+          "database": "postgres",
+          "jobid": 132,
+          "jobname": "daily-indices-sem-uso",
+          "schedule": "50 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT pg_stat_statements_reset();",
+          "database": "postgres",
+          "jobid": 133,
+          "jobname": "weekly-pgss-reset",
+          "schedule": "0 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.notify_bloat_hotspots();",
+          "database": "postgres",
+          "jobid": 134,
+          "jobname": "weekly-bloat-monitor",
+          "schedule": "0 5 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.notify_idle_indexes();",
+          "database": "postgres",
+          "jobid": 135,
+          "jobname": "weekly-idle-index-monitor",
+          "schedule": "30 5 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.reset_public_index_stats();",
+          "database": "postgres",
+          "jobid": 136,
+          "jobname": "quarterly-reset-index-stats",
+          "schedule": "0 6 1 1,4,7,10 *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.audit_logs;",
+          "database": "postgres",
+          "jobid": 137,
+          "jobname": "vacuum-hot-audit-logs",
+          "schedule": "30 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.performance_metrics;",
+          "database": "postgres",
+          "jobid": 138,
+          "jobname": "vacuum-hot-performance-metrics",
+          "schedule": "32 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.call_quality_metrics;",
+          "database": "postgres",
+          "jobid": 139,
+          "jobname": "vacuum-hot-call-quality-metrics",
+          "schedule": "34 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.rate_limit_logs;",
+          "database": "postgres",
+          "jobid": 140,
+          "jobname": "vacuum-hot-rate-limit-logs",
+          "schedule": "36 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.notifications;",
+          "database": "postgres",
+          "jobid": 141,
+          "jobname": "vacuum-hot-notifications",
+          "schedule": "38 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.call_sessions;",
+          "database": "postgres",
+          "jobid": 142,
+          "jobname": "vacuum-hot-call-sessions",
+          "schedule": "40 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.dialer_queue;",
+          "database": "postgres",
+          "jobid": 143,
+          "jobname": "vacuum-hot-dialer-queue",
+          "schedule": "42 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.voip_quality_alerts;",
+          "database": "postgres",
+          "jobid": 144,
+          "jobname": "vacuum-hot-voip-quality-alerts",
+          "schedule": "44 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.login_attempts;",
+          "database": "postgres",
+          "jobid": 145,
+          "jobname": "vacuum-hot-login-attempts",
+          "schedule": "46 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "VACUUM (ANALYZE) public.call_control_audit_logs;",
+          "database": "postgres",
+          "jobid": 146,
+          "jobname": "vacuum-hot-call-control-audit-logs",
+          "schedule": "48 4 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.rh_espelho_sincronizar();",
+          "database": "postgres",
+          "jobid": 147,
+          "jobname": "sync-colaboradores-dp-hourly",
+          "schedule": "20 * * * *",
           "username": "postgres"
         }
       ]
@@ -35312,11 +35605,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/inventario/banco.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/inventario/gerar-banco.mjs",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36513,10 +36814,16 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
-          "cron": [],
+          "code_total_files": 4,
+          "cron": [
+            "131:daily-cleanup-old-logs"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -36743,20 +37050,30 @@
             {
               "file": "supabase/functions/sync-colaboradores-dp/index.ts",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.rh_espelho_sincronizar"
+          ],
           "triggers": [],
           "views": []
         },
-        "comment": "Le public.colaboradores (DP V3) por dblink com vault.dp_hellov3_dsn. Chamada apenas pela edge sync-colaboradores-dp.",
+        "comment": "Le colaboradores do DP V3 por dblink (DSN em vault.dp_hellov3_dsn, role dp_reader). cargo_nivel vem de cargos.nivel_hierarquico.",
         "config": [
           "search_path=public, extensions"
         ],
         "definition": null,
-        "definition_sha": "4387f3fc814a37ee",
+        "definition_sha": "a0558dbc82eeb9c8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -36834,8 +37151,7 @@
             "93:cleanup-lock-conflicts-weekly",
             "94:cleanup-recordings-daily",
             "95:dialer-pacing-tick",
-            "96:generate-coaching-tracks-daily",
-            "97:sync-colaboradores-dp-hourly"
+            "96:generate-coaching-tracks-daily"
           ],
           "db": [
             "public.trigger_auto_scorecard"
@@ -37850,9 +38166,13 @@
             {
               "file": "supabase/migrations/20261127200000_revoke_anon_role_helpers.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.record_trunk_usage"
@@ -38820,7 +39140,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 97,
+          "code_total_files": 98,
           "cron": [],
           "db": [
             "public.call_scorecards_valida_transicao",
@@ -38980,7 +39300,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 36,
+          "code_total_files": 37,
           "cron": [],
           "db": [
             "public.prevent_role_escalation"
@@ -39444,10 +39764,16 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
-          "cron": [],
+          "code_total_files": 4,
+          "cron": [
+            "134:weekly-bloat-monitor"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -39487,10 +39813,16 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
-          "cron": [],
+          "code_total_files": 4,
+          "cron": [
+            "135:weekly-idle-index-monitor"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -39729,7 +40061,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5a22f8c825d6eb93",
+        "definition_sha": "0028f0e192c46643",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -40174,10 +40506,16 @@
             {
               "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "132:daily-indices-sem-uso"
+          ],
           "db": [
             "public.descartar_indice"
           ],
@@ -40303,10 +40641,16 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
-          "cron": [],
+          "code_total_files": 4,
+          "cron": [
+            "136:quarterly-reset-index-stats"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -40412,11 +40756,17 @@
             {
               "file": "supabase/functions/sync-colaboradores-dp/index.ts",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.rh_espelho_sincronizar"
+          ],
           "triggers": [],
           "views": []
         },
@@ -40435,6 +40785,43 @@
         "name": "rh_espelho_registrar_sync",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "147:sync-colaboradores-dp-hourly"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Sincroniza rh_colaboradores_espelho a partir de dp_ler_colaboradores(). Substitui a edge sync-colaboradores-dp enquanto o projeto estiver no teto de 100 funcoes.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2ffbc68c9f8a7a62",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "rh_espelho_sincronizar",
+        "owner": "postgres",
+        "returns": "TABLE(origem_total integer, gravados integer)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -41280,6 +41667,43 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.user_roles.trg_user_roles_guard_ultimo_admin"
+          ],
+          "views": []
+        },
+        "comment": "Etapa 235: bloqueia DELETE/UPDATE que deixaria public.user_roles sem nenhum admin ativo.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1c231aee6fcc9159",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "user_roles_guard_ultimo_admin",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -44095,6 +44519,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "queue_metrics_settings"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "queue_skill_requirements"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "queue_skill_requirements"
         },
         {
           "grantee": "anon",
@@ -50771,6 +51207,63 @@
       },
       {
         "columns": [
+          "queue_name"
+        ],
+        "definition": "CREATE INDEX idx_queue_skill_requirements_queue_name ON public.queue_skill_requirements USING btree (queue_name)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_queue_skill_requirements_queue_name",
+        "predicate": null,
+        "schema": "public",
+        "table": "queue_skill_requirements"
+      },
+      {
+        "columns": [
+          "skill_id"
+        ],
+        "definition": "CREATE INDEX idx_queue_skill_requirements_skill_id ON public.queue_skill_requirements USING btree (skill_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_queue_skill_requirements_skill_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "queue_skill_requirements"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX queue_skill_requirements_pkey ON public.queue_skill_requirements USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "queue_skill_requirements_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "queue_skill_requirements"
+      },
+      {
+        "columns": [
+          "queue_name",
+          "skill_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX queue_skill_requirements_queue_name_skill_id_key ON public.queue_skill_requirements USING btree (queue_name, skill_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "queue_skill_requirements_queue_name_skill_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "queue_skill_requirements"
+      },
+      {
+        "columns": [
           "resolved_by"
         ],
         "definition": "CREATE INDEX idx_rate_limit_alerts_resolved_by ON public.rate_limit_alerts USING btree (resolved_by)",
@@ -53049,24 +53542,6 @@
     ],
     "lints": [
       {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.index_usage",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.migration_status",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.unused_indexes",
-        "severity": "ALTA"
-      },
-      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.migration_rollbacks",
@@ -53214,6 +53689,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.entity_versions.Users can insert versions",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.queue_skill_requirements.Authenticated view queue requirements",
         "severity": "BAIXA"
       },
       {
@@ -58520,6 +59001,30 @@
         "with_check": null
       },
       {
+        "cmd": "ALL",
+        "name": "Admin/supervisor manage queue requirements",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "using": "is_admin_or_supervisor()",
+        "with_check": "is_admin_or_supervisor()"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Authenticated view queue requirements",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "queue_skill_requirements",
+        "using": "(auth.uid() IS NOT NULL)",
+        "with_check": null
+      },
+      {
         "cmd": "UPDATE",
         "name": "Admins can update rate_limit_alerts",
         "permissive": "PERMISSIVE",
@@ -62507,6 +63012,21 @@
         "schema": "public"
       },
       {
+        "comment": "Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "queue_skill_requirements",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -64563,6 +65083,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_user_roles_guard_ultimo_admin BEFORE DELETE OR UPDATE OF role, is_active, expires_at ON user_roles FOR EACH ROW EXECUTE FUNCTION user_roles_guard_ultimo_admin()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.user_roles_guard_ultimo_admin",
+        "level": "ROW",
+        "name": "trg_user_roles_guard_ultimo_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_roles",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_user_roles_updated_at BEFORE UPDATE ON user_roles FOR EACH ROW EXECUTE FUNCTION update_security_updated_at()",
         "events": "UPDATE",
         "function": "public.update_security_updated_at",
@@ -64871,7 +65402,7 @@
       },
       {
         "created_at": "2026-12-08T22:15:56.393925+00:00",
-        "description": "DSN de leitura (role dp_reader) do Departamento Pessoal V3 usado pelo espelho rh_colaboradores_espelho",
+        "description": "DSN leitura do DP (role dp_reader)",
         "name": "dp_hellov3_dsn"
       },
       {
@@ -64936,11 +65467,13 @@
         ],
         "kind": "view",
         "name": "index_usage",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -64951,11 +65484,13 @@
         ],
         "kind": "view",
         "name": "migration_status",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -64965,11 +65500,13 @@
         ],
         "kind": "view",
         "name": "unused_indexes",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       }
     ],
     "webhooks": []

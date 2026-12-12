@@ -396,6 +396,10 @@ Uso e tamanho em `stats.md`.
 | public.queue_items | idx_queue_status | btree | status | não | sim |  |
 | public.queue_items | queue_items_pkey | btree | id | sim | sim |  |
 | public.queue_metrics_settings | queue_metrics_settings_pkey | btree | id | sim | sim |  |
+| public.queue_skill_requirements | idx_queue_skill_requirements_queue_name | btree | queue_name | não | sim |  |
+| public.queue_skill_requirements | idx_queue_skill_requirements_skill_id | btree | skill_id | não | sim |  |
+| public.queue_skill_requirements | queue_skill_requirements_pkey | btree | id | sim | sim |  |
+| public.queue_skill_requirements | queue_skill_requirements_queue_name_skill_id_key | btree | queue_name, skill_id | sim | sim |  |
 | public.rate_limit_alerts | idx_rate_limit_alerts_resolved_by | btree | resolved_by | não | sim |  |
 | public.rate_limit_alerts | idx_rate_limit_alerts_user_id | btree | user_id | não | sim |  |
 | public.rate_limit_alerts | rate_limit_alerts_pkey | btree | id | sim | sim |  |

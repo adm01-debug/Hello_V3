@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0bc0e248aabef105e6ae5275099d9f7c61fe028b",
+  "commit": "49321bce6890927a6e336969e4b09e7d8fbe2b81",
   "branch": "main",
-  "data_commit": "2026-12-12T17:45:53-03:00",
+  "data_commit": "2026-12-12T18:24:17-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "49321bc",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): fechar validacoes das etapas 306 e 310 e registrar a auditoria das 80 PRs fechadas sem merge (#842)"
+   },
    {
     "sha": "0bc0e24",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "6f18226",
     "data": "2026-12-12",
     "assunto": "fix(testes): suite de RLS contra producao volta a passar (#813)"
-   },
-   {
-    "sha": "9adf178",
-    "data": "2026-12-12",
-    "assunto": "fix(colaboradores): sincronizar o espelho do DP dentro do banco (#797)"
    }
   ],
   "arquivos_mudados_7d": 613,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "pasta": "docs/edge-functions/README.md",
@@ -218,15 +218,15 @@
     "mudancas": 15
    },
    {
+    "arquivo": "docs/qa/04-PLANO.md",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "docs/qa/04-PLANO.md",
     "mudancas": 13
    },
    {

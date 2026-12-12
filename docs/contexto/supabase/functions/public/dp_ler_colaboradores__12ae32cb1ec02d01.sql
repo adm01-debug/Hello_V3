@@ -25,7 +25,7 @@ BEGIN
            c.status,
            c.data_admissao,
            c.data_desligamento,
-           k.nivel,
+           k.nivel_hierarquico::text,
            k.cbo,
            c.updated_at
       FROM public.colaboradores c

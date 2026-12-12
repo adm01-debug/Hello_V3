@@ -100,6 +100,7 @@
 | public.performance_metrics | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.playlist_items | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.playlist_items | playlist_id | public.call_playlists | id | CASCADE | NO ACTION |
+| public.queue_skill_requirements | skill_id | public.skills | id | CASCADE | NO ACTION |
 | public.rate_limit_alerts | resolved_by | auth.users | id | SET NULL | NO ACTION |
 | public.rate_limit_alerts | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.rate_limit_logs | user_id | auth.users | id | SET NULL | NO ACTION |

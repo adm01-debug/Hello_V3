@@ -119,6 +119,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.queue_audio_prompts](tables/public/queue_audio_prompts.md) | table | sim | 2 | 12 | não |  |
 | [public.queue_items](tables/public/queue_items.md) | table | sim | 2 | 10 | não |  |
 | [public.queue_metrics_settings](tables/public/queue_metrics_settings.md) | table | sim | 2 | 12 | não |  |
+| [public.queue_skill_requirements](tables/public/queue_skill_requirements.md) | table | sim | 2 | 6 | não | Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id). |
 | [public.rate_limit_alerts](tables/public/rate_limit_alerts.md) | table | sim | 3 | 11 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 4 | 10 | não |  |
 | [public.rate_limit_settings](tables/public/rate_limit_settings.md) | table | sim | 2 | 8 | não |  |

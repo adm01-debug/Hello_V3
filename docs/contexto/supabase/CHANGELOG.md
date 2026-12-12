@@ -2,6 +2,26 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 21:58 UTC
+
+- **colunas** adicionado (6): `public.queue_skill_requirements.created_at`, `public.queue_skill_requirements.id`, `public.queue_skill_requirements.min_proficiency`, `public.queue_skill_requirements.queue_name`, `public.queue_skill_requirements.skill_id`, `public.queue_skill_requirements.weight`
+- **constraints** adicionado (4): `public.queue_skill_requirements.queue_skill_requirements_min_proficiency_check`, `public.queue_skill_requirements.queue_skill_requirements_pkey`, `public.queue_skill_requirements.queue_skill_requirements_queue_name_skill_id_key`, `public.queue_skill_requirements.queue_skill_requirements_skill_id_fkey`
+- **constraints** alterado (1): `public.voip_recommendation_actions.voip_recommendation_actions_action_type_check`
+- **cron jobs** adicionado (17): `131:daily-cleanup-old-logs`, `132:daily-indices-sem-uso`, `133:weekly-pgss-reset`, `134:weekly-bloat-monitor`, `135:weekly-idle-index-monitor`, `136:quarterly-reset-index-stats`, `137:vacuum-hot-audit-logs`, `138:vacuum-hot-performance-metrics`, `139:vacuum-hot-call-quality-metrics`, `140:vacuum-hot-rate-limit-logs`, `141:vacuum-hot-notifications`, `142:vacuum-hot-call-sessions`, `143:vacuum-hot-dialer-queue`, `144:vacuum-hot-voip-quality-alerts`, `145:vacuum-hot-login-attempts`, `146:vacuum-hot-call-control-audit-logs`, `147:sync-colaboradores-dp-hourly`
+- **cron jobs** removido (1): `97:sync-colaboradores-dp-hourly`
+- **edge functions** alterado (11): `global-load-test`, `health-check`, `notify-blocked-ip`, `notify-new-device`, `rls-audit`, `voip-capacity-recommendations`, `voip-executive-narrative`, `voip-recommendation-insights`, `voip-sla-report`, `voip-trunks-healthcheck`, `voip-trunks-manage`
+- **functions** adicionado (2): `public.rh_espelho_sincronizar()`, `public.user_roles_guard_ultimo_admin()`
+- **functions** alterado (13): `public.apply_migration(p_version character varying, p_name character varying, p_checksum character varying)`, `public.cleanup_old_logs()`, `public.dp_ler_colaboradores()`, `public.edge_function_url(p_slug text)`, `public.get_user_agent_id()`, `public.is_admin_or_supervisor()`, `public.is_admin_user(_user_id uuid)`, `public.notify_bloat_hotspots()`, `public.notify_idle_indexes()`, `public.prevent_role_escalation()`, `public.registrar_indices_sem_uso()`, `public.reset_public_index_stats()`, `public.rh_espelho_registrar_sync(p_origem_max timestamp with time zone, p_total integer, p_erro text)`
+- **grants** adicionado (2): `public.queue_skill_requirements:authenticated`, `public.queue_skill_requirements:service_role`
+- **indexes** adicionado (4): `public.idx_queue_skill_requirements_queue_name`, `public.idx_queue_skill_requirements_skill_id`, `public.queue_skill_requirements_pkey`, `public.queue_skill_requirements_queue_name_skill_id_key`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.queue_skill_requirements.Authenticated view queue requirements`
+- **lints** removido (3): `view_security_definer:public.index_usage`, `view_security_definer:public.migration_status`, `view_security_definer:public.unused_indexes`
+- **policies (RLS)** adicionado (2): `public.queue_skill_requirements.Admin/supervisor manage queue requirements`, `public.queue_skill_requirements.Authenticated view queue requirements`
+- **tabelas** adicionado (1): `public.queue_skill_requirements`
+- **triggers** adicionado (1): `public.user_roles.trg_user_roles_guard_ultimo_admin`
+- **vault secrets (nomes)** alterado (1): `dp_hellov3_dsn`
+- **views** alterado (3): `public.index_usage`, `public.migration_status`, `public.unused_indexes`
+
 ## 2026-12-12 06:12 UTC
 
 - **colunas** adicionado (1): `public.user_preferences.dashboard_layout`

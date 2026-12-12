@@ -324,6 +324,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.queue_items | Admins can view queue_items | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.queue_metrics_settings | Admins can manage queue_metrics_settings | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.queue_metrics_settings | Authenticated users can view queue_metrics_settings | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
+| public.queue_skill_requirements | Admin/supervisor manage queue requirements | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
+| public.queue_skill_requirements | Authenticated view queue requirements | SELECT | PERMISSIVE | authenticated | `(auth.uid() IS NOT NULL)` |  |
 | public.rate_limit_alerts | Admins can update rate_limit_alerts | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.rate_limit_alerts | Admins can view rate_limit_alerts | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.rate_limit_alerts | Only admins can insert rate limit alerts | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |

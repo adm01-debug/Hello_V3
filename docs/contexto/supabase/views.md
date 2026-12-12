@@ -47,8 +47,8 @@ WITH calls_daily AS (
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | pg_catalog.pg_stat_user_indexes |
 | populada | n/a |
 | comentário |  |
@@ -71,8 +71,8 @@ SELECT schemaname,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.migration_rollbacks, public.schema_migrations |
 | populada | n/a |
 | comentário |  |
@@ -99,8 +99,8 @@ SELECT sm.version,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | pg_catalog.pg_stat_user_indexes |
 | populada | n/a |
 | comentário |  |

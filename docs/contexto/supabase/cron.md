@@ -19,5 +19,21 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 94 | cleanup-recordings-daily | `45 3 * * *` | sim | postgres | postgres | `   SELECT net.http_post(     url := public.edge_function_url('cleanup-recordings'),     headers := jsonb_build_object(       'Content-Type', 'application/json',       'Authorization', 'Bearer ' \|\| (         SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'cleanup_recordings_cron_token'       )     ),     body := jsonb_build_object('trigger', 'cron')   );   ` |
 | 95 | dialer-pacing-tick | `* * * * *` | sim | postgres | postgres | `   SELECT net.http_post(     url := public.edge_function_url('dialer-pacing-tick'),     headers := jsonb_build_object(       'Content-Type', 'application/json',       'Authorization', 'Bearer ' \|\| (         SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'dialer_cron_token'       )     ),     body := jsonb_build_object('trigger', 'cron')   );   ` |
 | 96 | generate-coaching-tracks-daily | `15 3 * * *` | sim | postgres | postgres | `   SELECT net.http_post(     url := public.edge_function_url('generate-coaching-track'),     headers := jsonb_build_object(       'Content-Type', 'application/json',       'Authorization', 'Bearer ' \|\| (         SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'coaching_cron_token'       )     ),     body := jsonb_build_object('trigger', 'cron')   );   ` |
-| 97 | sync-colaboradores-dp-hourly | `20 * * * *` | sim | postgres | postgres | `     SELECT net.http_post(       url := public.edge_function_url('sync-colaboradores-dp'),       headers := jsonb_build_object(         'Content-Type', 'application/json',         'Authorization', 'Bearer ' \|\| (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'colaboradores_dp_cron_token')       ),       body := '{}'::jsonb,       timeout_milliseconds := 120000     );   ` |
 | 98 | sync-colaboradores-dp-limpar-respostas | `25 * * * *` | sim | postgres | postgres | `     DELETE FROM net._http_response WHERE created < now() - interval '1 day';   ` |
+| 131 | daily-cleanup-old-logs | `15 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_logs();` |
+| 132 | daily-indices-sem-uso | `50 3 * * *` | sim | postgres | postgres | `SELECT public.registrar_indices_sem_uso();` |
+| 133 | weekly-pgss-reset | `0 4 * * 0` | sim | postgres | postgres | `SELECT pg_stat_statements_reset();` |
+| 134 | weekly-bloat-monitor | `0 5 * * 0` | sim | postgres | postgres | `SELECT public.notify_bloat_hotspots();` |
+| 135 | weekly-idle-index-monitor | `30 5 * * 0` | sim | postgres | postgres | `SELECT public.notify_idle_indexes();` |
+| 136 | quarterly-reset-index-stats | `0 6 1 1,4,7,10 *` | sim | postgres | postgres | `SELECT public.reset_public_index_stats();` |
+| 137 | vacuum-hot-audit-logs | `30 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.audit_logs;` |
+| 138 | vacuum-hot-performance-metrics | `32 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.performance_metrics;` |
+| 139 | vacuum-hot-call-quality-metrics | `34 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.call_quality_metrics;` |
+| 140 | vacuum-hot-rate-limit-logs | `36 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.rate_limit_logs;` |
+| 141 | vacuum-hot-notifications | `38 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.notifications;` |
+| 142 | vacuum-hot-call-sessions | `40 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.call_sessions;` |
+| 143 | vacuum-hot-dialer-queue | `42 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.dialer_queue;` |
+| 144 | vacuum-hot-voip-quality-alerts | `44 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.voip_quality_alerts;` |
+| 145 | vacuum-hot-login-attempts | `46 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.login_attempts;` |
+| 146 | vacuum-hot-call-control-audit-logs | `48 4 * * 0` | sim | postgres | postgres | `VACUUM (ANALYZE) public.call_control_audit_logs;` |
+| 147 | sync-colaboradores-dp-hourly | `20 * * * *` | sim | postgres | postgres | `SELECT public.rh_espelho_sincronizar();` |
