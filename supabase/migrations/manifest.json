@@ -814,7 +814,77 @@
       "arquivo": "20261212170000_expurgar_dados_de_teste.sql",
       "objetos": [],
       "observacao": "DML puro, sem DDL. Apaga o que a ferramenta de teste de carga e o botao 'Criar Testes' da Central de Alertas gravaram em producao, medido em 2026-12-12: 100 call_sessions com agent_name 'Load Test Bot', 100 contacts com source 'load_test', 100 deals 'Load Test Deal', 100 audit_logs com details msg 'Global load test automated run' e 1 call_session 'Cliente Teste'/'Agente Teste'. Seleciona por assinatura literal (nenhum registro real usa esses nomes); idempotente, DELETE afeta 0 linhas se os dados ja estiverem limpos."
-  }
+    },
+    {
+      "arquivo": "20261212150000_reagendar_jobs_manutencao.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "daily-cleanup-old-logs"
+        },
+        {
+          "tipo": "cron",
+          "nome": "daily-indices-sem-uso"
+        },
+        {
+          "tipo": "cron",
+          "nome": "weekly-pgss-reset"
+        },
+        {
+          "tipo": "cron",
+          "nome": "weekly-bloat-monitor"
+        },
+        {
+          "tipo": "cron",
+          "nome": "weekly-idle-index-monitor"
+        },
+        {
+          "tipo": "cron",
+          "nome": "quarterly-reset-index-stats"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-audit-logs"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-performance-metrics"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-call-quality-metrics"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-rate-limit-logs"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-notifications"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-call-sessions"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-dialer-queue"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-voip-quality-alerts"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-login-attempts"
+        },
+        {
+          "tipo": "cron",
+          "nome": "vacuum-hot-call-control-audit-logs"
+        }
+      ],
+      "observacao": "Jobs de manutencao versionados em 2026-07 estavam registrados como aplicados mas ausentes de cron.job; a migration os reagenda (um VACUUM por job, porque pg_cron aceita um statement) e cria daily-indices-sem-uso, o retrato diario que registrar_indices_sem_uso() prometia desde a etapa 294 e nenhum job chamava."
+    }
   ],
   "medicao20261209": {
     "migrationsNoRepo": 350,
