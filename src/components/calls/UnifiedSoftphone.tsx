@@ -219,7 +219,11 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
       return;
     }
 
-    const started = await recording.startRecording();
+    const remoteStream = (sipCall.remoteAudioRef?.current?.srcObject ?? null) as MediaStream | null;
+    const started = await recording.startRecording({
+      callSessionId: currentCall?.id,
+      remoteStream,
+    });
     if (!started) {
       toast.error('Não foi possível iniciar a gravação', {
         description: 'Verifique a permissão de microfone do navegador.',
@@ -228,7 +232,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
     }
     toggleRecording();
     toast.info('Gravação iniciada');
-  }, [recording, toggleRecording, currentCall, activeCalls.length]);
+  }, [recording, toggleRecording, currentCall, activeCalls.length, sipCall.remoteAudioRef]);
 
   const emChamada = isInCall && !!currentCall;
   useAtalhosChamada({
