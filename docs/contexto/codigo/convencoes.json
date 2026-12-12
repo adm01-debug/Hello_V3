@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)",
+   "docs(qa): registrar que o deploy de edge era cego e como verificar (etapa 308) (#812)",
+   "docs(qa): onda 7 fecha A-139 a A-144 com evidencia no codigo (#811)",
    "fix(teste): renomear 6 gates SQL que a CI nunca executava (#800)",
-   "feat(voip): ligar os campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20) (#810)",
-   "fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)",
-   "fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)",
-   "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)"
+   "feat(voip): ligar os campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20) (#810)"
   ]
  },
  "pr_template": null,

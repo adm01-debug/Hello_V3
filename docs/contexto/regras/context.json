@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "040f922c4404dc0741acc1e09976f66c62ad81e8",
+  "sha": "8ae7626eb5802b3eafd7be0e64bf81bc7b19a110",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 06:58 UTC",
+  "generated_at": "2026-12-12 08:06 UTC",
   "files_total": 2204,
   "code_files": 1972,
   "code_lines": 242685
@@ -138998,10 +138998,38 @@
   }
  },
  "git": {
-  "sha": "040f922c4404dc0741acc1e09976f66c62ad81e8",
+  "sha": "8ae7626eb5802b3eafd7be0e64bf81bc7b19a110",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8ae7626",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "sha": "a9acc9a",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): registrar que o deploy de edge era cego e como verificar (etapa 308) (#812)",
+    "files": [
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "61fbc64",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): onda 7 fecha A-139 a A-144 com evidencia no codigo (#811)",
+    "files": [
+     "docs/qa/03-ACHADOS.md"
+    ]
+   },
    {
     "sha": "040f922",
     "date": "2026-12-12",
@@ -139365,63 +139393,24 @@
      "supabase/functions/process-digest/index.ts",
      "supabase/functions/request-password-reset/index.ts"
     ]
-   },
-   {
-    "sha": "5d19ec6",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/alerts/CallAlertsList.tsx",
-     "src/components/alerts/__tests__/CallAlertsList.test.tsx"
-    ]
-   },
-   {
-    "sha": "e9c767d",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)",
-    "files": [
-     ".env.example",
-     "docs/edge-functions/README.md",
-     "supabase/functions/approve-password-reset/__tests__/index.test.ts",
-     "supabase/functions/approve-password-reset/index.ts",
-     "supabase/functions/approve-password-reset/regra.ts"
-    ]
-   },
-   {
-    "sha": "8aaa4d3",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): anotar na auditoria os achados que a varredura provou resolvidos (#774)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
-   ],
-   [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
     14
    ],
    [
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    12
+   ],
+   [
     "docs/edge-functions/README.md",
-    11
+    10
    ],
    [
     "docs/qa/04-PLANO.md",
-    5
-   ],
-   [
-    ".env.example",
-    3
+    6
    ],
    [
     "src/pages/Knowledge.tsx",
@@ -139430,6 +139419,14 @@
    [
     "src/components/calls/UnifiedSoftphone.tsx",
     3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    ".env.example",
+    2
    ],
    [
     "src/hooks/__tests__/useKnowledgeBase.coverage.test.tsx",
@@ -139450,6 +139447,10 @@
    [
     "src/components/calls/softphone/ActiveCallDisplay.tsx",
     2
+   ],
+   [
+    "docs/qa/03-ACHADOS.md",
+    1
    ],
    [
     "supabase/tests/README.md",
@@ -139473,14 +139474,6 @@
    ],
    [
     "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
-    1
-   ],
-   [
-    "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
-    1
-   ],
-   [
-    "supabase/tests/role_source_of_truth_rls_test.sql",
     1
    ]
   ]

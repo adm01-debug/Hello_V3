@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `040f922c4404dc0741acc1e09976f66c62ad81e8` (2026-12-12T03:38:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8ae7626eb5802b3eafd7be0e64bf81bc7b19a110` (2026-12-12T04:45:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -390,26 +390,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11980 nós · 31090 arestas · 1089 comunidades · grafo do commit `040f922c`
-- comunidades maiores: lucide-react (318), vitest (272), react (204), usePageTitle (158), utils.ts (158), buildCorsHeaders (146), cn (118), sonner (116), 5. Em uso por rota (109), react-router-dom (103), protectedRoutes.tsx (97), Rotas protegidas sem `roles:` (etapa 090) (94)
+- 11981 nós · 31099 arestas · 1108 comunidades · grafo do commit `8ae7626e`
+- comunidades maiores: lucide-react (345), protectedRoutes.tsx (267), cn (265), vitest (237), react (234), traceHeaders (153), sonner (148), buildCorsHeaders (130), validator.ts (129), safe-date.ts (122), usePageTitle (121), supabase/client.ts (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (166)
+- docs/qa/05-PROGRESSO.md (167)
 - docs/edge-functions/README.md (47)
 - docs/audits/auditoria-pendencias-2026-12-05.md (34)
-- .github/workflows/ci.yml (15)
-- package.json (13)
+- .github/workflows/ci.yml (16)
 - src/integrations/supabase/types.ts (13)
 - bun.lock (12)
+- package.json (12)
 - .env.example (10)
 - supabase/migrations/manifest.json (10)
 - docs/agentes/banco.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
+- docs/qa/04-PLANO.md (8)
 - .github/workflows/inventario-estado-semanal.yml (7)
 - deno.lock (7)
-- docs/qa/04-PLANO.md (7)
 - src/hooks/useSipCall.ts (7)
 
 ## Workflows
@@ -453,6 +453,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `8ae7626` fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)
+- 2026-12-12 `a9acc9a` docs(qa): registrar que o deploy de edge era cego e como verificar (etapa 308) (#812)
+- 2026-12-12 `61fbc64` docs(qa): onda 7 fecha A-139 a A-144 com evidencia no codigo (#811)
 - 2026-12-12 `040f922` fix(teste): renomear 6 gates SQL que a CI nunca executava (#800)
 - 2026-12-12 `dd77898` feat(voip): ligar os campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20) (#810)
 - 2026-12-12 `6c40355` fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)
@@ -465,9 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `8315c0d` chore(docs): marcar no ledger o que foi provado contra producao (#803)
 - 2026-12-12 `91b2d33` fix(infra): destravar o CI trocando a label ubuntu-24.04 por ubuntu-latest (#807)
 - 2026-12-11 `6442195` feat(conhecimento): ligar a busca semantica na tela de artigos (#794)
-- 2026-12-11 `31c9d37` chore(auditoria): registrar provas de 6 pendencias verificadas em 2026-12-12 (#791)
-- 2026-12-11 `41b4e75` fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)
-- 2026-12-11 `9e059da` fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

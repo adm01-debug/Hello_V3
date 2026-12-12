@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "040f922c4404dc0741acc1e09976f66c62ad81e8",
+  "commit": "8ae7626eb5802b3eafd7be0e64bf81bc7b19a110",
   "branch": "main",
-  "data_commit": "2026-12-12T03:38:28-03:00",
+  "data_commit": "2026-12-12T04:45:14-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "8ae7626",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)"
+   },
+   {
+    "sha": "a9acc9a",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): registrar que o deploy de edge era cego e como verificar (etapa 308) (#812)"
+   },
+   {
+    "sha": "61fbc64",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): onda 7 fecha A-139 a A-144 com evidencia no codigo (#811)"
+   },
    {
     "sha": "040f922",
     "data": "2026-12-12",
@@ -116,21 +131,6 @@
     "sha": "a58f532",
     "data": "2026-12-11",
     "assunto": "fix(softphone): latencia e codec vem do WebRTC, nao de literais (#780)"
-   },
-   {
-    "sha": "7285e64",
-    "data": "2026-12-11",
-    "assunto": "chore(auditoria): provar 13 pendencias ja resolvidas no ledger (#784)"
-   },
-   {
-    "sha": "1e61621",
-    "data": "2026-12-11",
-    "assunto": "fix(slo): avisar quem opera quando o SLO e violado (item C1) (#783)"
-   },
-   {
-    "sha": "36bcc64",
-    "data": "2026-12-11",
-    "assunto": "fix(voip): health check mede OPTIONS SIP em vez de HEAD HTTP (#782)"
    }
   ],
   "arquivos_mudados_7d": 579,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 166
+    "mudancas": 167
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 166
+    "mudancas": 167
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,11 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -223,6 +219,10 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -242,15 +242,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/qa/04-PLANO.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 7
    },
    {
     "arquivo": "deno.lock",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/qa/04-PLANO.md",
     "mudancas": 7
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 276
+    "commits": 279
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 23
+    "commits": 20
    },
    {
     "autor": "Joaquim Ataides",
