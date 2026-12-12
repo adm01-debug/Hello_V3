@@ -209,25 +209,35 @@ cache ou um erro de deploy contornam a barreira. As duas opções, com custo:
 Recomendação registrada: **(a) + (b)**. Nada foi implementado; até a decisão, 034–036 são a
 mitigação e é isso que está em produção.
 
-**Atualização 2026-12-11 — o tronco real existe, a decisão continua bloqueada, mas por outro motivo.**
-`voip_trunks` deixou de ter só o placeholder `sip.exemplo.com`: um tronco real (FaleFacilVoip,
-`sip.falefacilvoip.com.br`, transporte `tcp`) foi cadastrado, com a senha só no Vault
-(`vault_secret_name`), e respondeu `healthy` no health check de alcançabilidade HTTP. Isso **não**
-muda a conclusão da opção (a): ela continua fechando só o lado do cliente da nossa aplicação, não
-quem tiver a credencial SIP direta — então implementá-la sozinha, sem (b), continuaria dando uma
-falsa sensação de barreira "no servidor" sem fechar o risco real descrito acima. Por isso ela
-**não foi implementada nesta rodada**.
+**Atualização 2026-12-12 — tronco real medido de verdade, e o transporte estava errado.**
 
-O que mudou de fato é o motivo do bloqueio da opção (b): antes era "não existe tronco real", agora
-é **"não há acesso ao painel/API do provedor FaleFacilVoip"** — a credencial fornecida é só de
-registro SIP (usuário/senha do ramal), não um login administrativo da operadora para configurar
-bloqueio de prefixo/horário. Sem esse acesso, (b) continua fora do alcance de um agente de código.
-A etapa 037/162 segue aberta; agora a decisão do dono é entre (1) conseguir acesso ao painel da
-FaleFacilVoip para configurar a política no tronco, ou (2) aceitar o risco residual documentado
-acima e registrar essa aceitação, em vez de implementar uma mitigação parcial que pareça mais forte
-do que é.
+`voip_trunks` tem um tronco real (FaleFacilVoip, `sip.falefacilvoip.com.br`), com a senha só no
+Vault (`vault_secret_name`). Medições desta data, feitas fora da aplicação:
 
-Também não foi possível validar um `REGISTER` SIP real (apenas alcançabilidade HTTP) a partir deste
-ambiente: a porta 5060/5061 (SIP) está bloqueada para saída neste sandbox, só HTTP(S) (80/443)
-chega ao host. A confirmação de registro SIP de verdade só acontece quando um agente abrir o
-softphone na aplicação e o `jssip` completar o `REGISTER` contra o tronco.
+- DNS: `sip.falefacilvoip.com.br` → `186.226.58.207` (`sip2` → `.161`, `sip3` → `.136`); o host é
+  Asterisk PBX 13.35.0.
+- **TCP 5060/5061/5062/5080/5090: timeout** — o provedor não serve SIP por TCP; só 80/443 abrem.
+- **UDP 5060 responde**: `OPTIONS` devolve `SIP/2.0 404 Not Found` (e `401 Unauthorized` em `sip3`), e um
+  `REGISTER` com digest MD5 e a credencial real do ramal `5694504` devolve **`SIP/2.0 200 OK`** com
+  `Contact: <sip:5694504@...;expires=120>`. A credencial é válida e o ramal registra.
+- Consequência prática: o tronco estava cadastrado como `transport='tcp'` e a edge
+  `voip-trunks-healthcheck` só media TCP, caía no consolo HTTP e marcava `degraded` eterno
+  (4001 ms) num tronco saudável. Corrigido: transporte do tronco em `udp` e a edge mede datagrama
+  SIP de verdade (`medirSipUdp`), com teste de servidor UDP real no CI.
+
+**O que continua valendo da análise de compliance:** a opção (a) fecha só o lado do cliente da nossa
+aplicação — quem tiver a credencial SIP direta continua fora dela. Implementá-la sozinha, sem (b),
+daria falsa sensação de barreira "no servidor" sem fechar o risco real. Por isso ela continua
+**não implementada**.
+
+O bloqueio da opção (b) também não mudou: **não há acesso ao painel/API do provedor** — a credencial
+fornecida é só de registro SIP (usuário/senha do ramal), não um login administrativo da operadora
+para configurar bloqueio de prefixo/horário. A etapa 037/162 segue aberta; a decisão do dono continua
+entre (1) conseguir acesso ao painel da FaleFacilVoip para configurar a política no tronco, ou (2)
+aceitar o risco residual documentado acima e registrar essa aceitação, em vez de implementar uma
+mitigação parcial que pareça mais forte do que é.
+
+**Correção de fato da versão anterior desta nota:** ela dizia que o tronco havia respondido `healthy` e
+que "a porta 5060 está bloqueada para saída neste sandbox". As duas coisas estavam erradas — o
+`healthy` nunca aconteceu (o registro em `voip_trunks` mostrava `degraded`), e a 5060/UDP sai normalmente
+deste ambiente; o que não responde é a 5060/**TCP**, por escolha do provedor.
