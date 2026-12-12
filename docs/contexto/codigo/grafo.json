@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validator.ts",
-   "importado_por": 72
+   "importado_por": 73
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",

@@ -5026,7 +5026,7 @@
    "hooks_exportados": [
     "useVoipExecutiveNarrative"
    ],
-   "linhas": 55,
+   "linhas": 57,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

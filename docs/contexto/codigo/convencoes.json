@@ -46,7 +46,7 @@
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
- "barrels_index": 16,
+ "barrels_index": 17,
  "extensao_componentes": [
   ".tsx (469)"
  ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(voip): ligar os campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20) (#810)",
    "fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)",
    "fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)",
    "feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)",
-   "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)",
-   "chore(dados): expurgar registros de teste de carga e impedir nova contaminacao (#796)"
+   "fix(seguranca): auditoria de RLS cobre kb_articles e tem teste-gate (#799)"
   ]
  },
  "pr_template": null,

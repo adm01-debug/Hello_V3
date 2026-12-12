@@ -3018,7 +3018,7 @@
    "nome": "voip-capacity-recommendations",
    "entrada": "supabase/functions/voip-capacity-recommendations/index.ts",
    "arquivos": 1,
-   "linhas": 200,
+   "linhas": 213,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3093,7 +3093,7 @@
    "nome": "voip-executive-narrative",
    "entrada": "supabase/functions/voip-executive-narrative/index.ts",
    "arquivos": 1,
-   "linhas": 167,
+   "linhas": 184,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

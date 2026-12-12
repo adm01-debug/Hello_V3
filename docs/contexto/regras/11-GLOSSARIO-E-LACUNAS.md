@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c40355a41` · branch `main` · 2026-12-12 06:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd77898560` · branch `main` · 2026-12-12 06:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -251,6 +251,7 @@
 | `AnomalyMetric` (TS) | mos \| jitter \| volume |  | `src/hooks/useVoipAnomalies.ts` |
 | `QAPeriod` (TS) | day \| week \| month |  | `src/hooks/useVoipDiagnosticVoiceQA.ts` |
 | `NarrativePeriod` (TS) | week \| month |  | `src/hooks/useVoipExecutiveNarrative.ts` |
+| `NarrativeFormat` (TS) | markdown \| plain |  | `src/hooks/useVoipExecutiveNarrative.ts` |
 | `ExecutivePeriod` (TS) | day \| week \| month |  | `src/hooks/useVoipExecutiveSummary.ts` |
 | `AlertsSummaryPeriod` (TS) | day \| week \| month |  | `src/hooks/useVoipQualityAlertsSummary.ts` |
 | `QualityLabel` (TS) | excellent \| good \| fair \| poor \| unknown |  | `src/hooks/useVoipQualityMonitor.ts` |
@@ -306,8 +307,7 @@
 | `AcaoPedido` (TS) | aprovar \| nao_encontrado \| ja_processado \| expirado |  | `supabase/functions/approve-password-reset/regra.ts` |
 | `SeveridadeEspera` (TS) | critical \| warning |  | `supabase/functions/check-hold-alerts/severity.ts` |
 | `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed", "resolved" |  | `supabase/functions/enforce-sla/index.ts` |
-| `SeveridadeAlerta` (TS) | warning \| critical |  | `supabase/functions/health-check/slo-alerta.ts` |
-| … +9 linhas — lista completa em `context.json` | | | |
+| … +11 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

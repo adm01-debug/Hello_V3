@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6c40355a410fae343d020cb0f9df31da585b88a7` (2026-12-12T02:31:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dd77898560404ea94c7bd2349e1b950e0f22e199` (2026-12-12T03:11:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2153 |
 | arquivos_codigo | 1539 |
-| linhas_codigo | 206578 |
+| linhas_codigo | 206667 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -390,14 +390,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11971 nós · 31072 arestas · 1111 comunidades · grafo do commit `6c40355a`
-- comunidades maiores: lucide-react (286), supabase/client.ts (240), vitest (193), usePageTitle (175), buildCorsHeaders (168), 5. Em uso por rota (149), react (134), select.tsx (131), Onda 6 — Performance (236–258, 23 etapas) (130), safe-date.ts (126), utils.ts (123), @tanstack/react-query (121)
+- 11975 nós · 31086 arestas · 1088 comunidades · grafo do commit `dd778985`
+- comunidades maiores: lucide-react (308), vitest (220), badge.tsx (195), react (187), utils.ts (180), validator.ts (146), traceHeaders (144), A-283 — Extração de campos CRM sem gatilho manual (141), protectedRoutes.tsx (131), @tanstack/react-query (126), buildCorsHeaders (123), cn (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (165)
-- docs/edge-functions/README.md (46)
+- docs/qa/05-PROGRESSO.md (166)
+- docs/edge-functions/README.md (47)
 - docs/audits/auditoria-pendencias-2026-12-05.md (34)
 - .github/workflows/ci.yml (15)
 - package.json (13)
@@ -409,8 +409,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - .github/workflows/inventario-estado-semanal.yml (7)
 - deno.lock (7)
+- docs/qa/04-PLANO.md (7)
 - src/hooks/useSipCall.ts (7)
-- supabase/functions/analyze-live-utterance/index.ts (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `dd77898` feat(voip): ligar os campos declarados e nunca usados nas edges de VoIP (E2-08, E2-10, E2-20) (#810)
 - 2026-12-12 `6c40355` fix(seguranca): alerta nao sai pelo dominio de sandbox do Resend (#809)
 - 2026-12-12 `1666946` fix(telefonia): atribuir a melhoria de MOS a sessao da propria acao (#808)
 - 2026-12-12 `416ea25` feat(conhecimento): semear a base de conhecimento e indexar embeddings (#795)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `41b4e75` fix(chamadas): estatisticas de hoje leem as chamadas reais do agente (#779)
 - 2026-12-11 `9e059da` fix(softphone): tirar latencia e codec fixos da chamada em andamento (#789)
 - 2026-12-11 `17bf577` fix(chamadas): gravar os dois lados e o id da sessao no audio (#792)
-- 2026-12-11 `02faafe` fix(calls): gravar metricas e traducoes com o UUID real da sessao (#790)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
