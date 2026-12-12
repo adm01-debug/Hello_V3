@@ -191,3 +191,55 @@ export function useRecordKbView() {
     },
   });
 }
+
+/**
+ * Gera o embedding dos artigos que ainda não têm vetor.
+ * Sem isso o `match_kb_articles` nunca devolve nada: a busca semântica existe
+ * no código mas a coluna `embedding` fica nula em artigo criado pela tela.
+ */
+export function useReindexKbEmbeddings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { data, error } = await supabase
+        .from('kb_articles')
+        .select('id, title, excerpt, content')
+        .is('embedding', null)
+        .eq('status', 'published')
+        .limit(50);
+      if (error) throw error;
+
+      const pendentes = (data ?? []) as Array<{
+        id: string;
+        title: string;
+        excerpt: string | null;
+        content: string;
+      }>;
+
+      let ok = 0;
+      const falhas: string[] = [];
+      for (const artigo of pendentes) {
+        const { error: embedError } = await supabase.functions.invoke('embed-kb-article', {
+          body: { record: artigo },
+        });
+        if (embedError) falhas.push(artigo.title);
+        else ok += 1;
+      }
+      return { pendentes: pendentes.length, ok, falhas };
+    },
+    onSuccess: ({ pendentes, ok, falhas }) => {
+      queryClient.invalidateQueries({ queryKey: ['kb-articles'] });
+      if (pendentes === 0) {
+        toast.info('Todos os artigos publicados já estão indexados');
+      } else if (falhas.length === 0) {
+        toast.success(`Busca semântica reindexada: ${ok} artigo(s)`);
+      } else {
+        toast.warning(`${ok} de ${pendentes} artigos reindexados; ${falhas.length} falharam`);
+      }
+    },
+    onError: (err) => {
+      logger.error('useReindexKbEmbeddings.error', { err });
+      toast.error('Falha ao reindexar a busca semântica');
+    },
+  });
+}

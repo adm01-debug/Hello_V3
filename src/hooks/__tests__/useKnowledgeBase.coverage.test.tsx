@@ -19,7 +19,7 @@ const insertSpy = vi.fn(() => insertResult.current);
 vi.mock('@/integrations/supabase/client', () => {
   const makeChain = (table: string) => {
     const c: Record<string, unknown> = {};
-    ['select', 'order', 'eq', 'limit', 'upsert', 'textSearch', 'maybeSingle', 'single'].forEach((m) => {
+    ['select', 'order', 'eq', 'limit', 'upsert', 'textSearch', 'maybeSingle', 'single', 'is'].forEach((m) => {
       c[m] = vi.fn(() => c);
     });
     (c as { then: (r: (v: QueryResult) => void) => void }).then = (resolve) =>
@@ -55,6 +55,7 @@ import {
   useKbArticle,
   useUpsertArticle,
   useRecordKbView,
+  useReindexKbEmbeddings,
 } from '@/hooks/useKnowledgeBase';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -220,5 +221,84 @@ describe('useRecordKbView', () => {
     const { result } = renderHook(() => useRecordKbView(), { wrapper });
     result.current.mutate({ articleId: 'a2' });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
+  });
+});
+
+describe('useReindexKbEmbeddings', () => {
+  it('gera o embedding dos artigos publicados sem vetor', async () => {
+    tableResults['kb_articles'] = {
+      data: [
+        { id: 'a1', title: 'Um', excerpt: null, content: 'c1' },
+        { id: 'a2', title: 'Dois', excerpt: 'e', content: 'c2' },
+      ],
+      error: null,
+    };
+    const { result } = renderHook(() => useReindexKbEmbeddings(), { wrapper });
+    result.current.mutate();
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toEqual({ pendentes: 2, ok: 2, falhas: [] });
+    expect(supabase.functions.invoke).toHaveBeenCalledWith('embed-kb-article', {
+      body: { record: { id: 'a1', title: 'Um', excerpt: null, content: 'c1' } },
+    });
+    expect(toast.success).toHaveBeenCalledWith('Busca semântica reindexada: 2 artigo(s)');
+  });
+
+  it('reporta os artigos que falharam sem impedir os demais', async () => {
+    tableResults['kb_articles'] = {
+      data: [
+        { id: 'a1', title: 'Um', excerpt: null, content: 'c1' },
+        { id: 'a2', title: 'Dois', excerpt: null, content: 'c2' },
+      ],
+      error: null,
+    };
+    vi.mocked(supabase.functions.invoke)
+      .mockResolvedValueOnce({ data: { success: true }, error: null } as never)
+      .mockResolvedValueOnce({ data: null, error: { message: 'gateway' } } as never);
+
+    const { result } = renderHook(() => useReindexKbEmbeddings(), { wrapper });
+    result.current.mutate();
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toEqual({ pendentes: 2, ok: 1, falhas: ['Dois'] });
+    expect(toast.warning).toHaveBeenCalledWith('1 de 2 artigos reindexados; 1 falharam');
+  });
+
+  it('avisa quando todos os artigos já estão indexados', async () => {
+    tableResults['kb_articles'] = { data: [], error: null };
+    const { result } = renderHook(() => useReindexKbEmbeddings(), { wrapper });
+    result.current.mutate();
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(supabase.functions.invoke).not.toHaveBeenCalled();
+    expect(toast.info).toHaveBeenCalledWith('Todos os artigos publicados já estão indexados');
+  });
+
+  it('mostra erro quando a listagem falha', async () => {
+    tableResults['kb_articles'] = { data: null, error: { message: 'boom' } };
+    const { result } = renderHook(() => useReindexKbEmbeddings(), { wrapper });
+    result.current.mutate();
+
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(toast.error).toHaveBeenCalledWith('Falha ao reindexar a busca semântica');
+  });
+
+  it('invalida a lista depois de reindexar', async () => {
+    tableResults['kb_articles'] = {
+      data: [{ id: 'a1', title: 'Um', excerpt: null, content: 'c1' }],
+      error: null,
+    };
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+    const invalidateSpy = vi.spyOn(client, 'invalidateQueries');
+    const localWrapper = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+
+    const { result } = renderHook(() => useReindexKbEmbeddings(), { wrapper: localWrapper });
+    result.current.mutate();
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const keys = invalidateSpy.mock.calls.map((c) => JSON.stringify((c[0] as { queryKey?: unknown })?.queryKey));
+    expect(keys).toContain(JSON.stringify(['kb-articles']));
   });
 });
