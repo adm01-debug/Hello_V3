@@ -27,6 +27,8 @@ const decoder = new TextDecoder();
 // caminho HTTP de emergencia assume e o tronco nunca e declarado saudavel sem
 // resposta SIP (achado E2-22: HEAD HTTP dizia "healthy" com o SIP morto).
 async function medirSip(destino: DestinoSip, prazoMs = 4000): Promise<{ conectou: boolean; codigoSip: number | null; latenciaMs: number; erro?: string }> {
+  // UDP nao tem socket conectado no Deno: caminho proprio em medirSipUdp.
+  if (destino.transporte === "udp") return medirSipUdp(destino, prazoMs);
   const inicio = Date.now();
   let conexao: Deno.Conn | null = null;
   try {
@@ -58,6 +60,53 @@ async function medirSip(destino: DestinoSip, prazoMs = 4000): Promise<{ conectou
       conexao?.close();
     } catch {
       // socket ja encerrado pelo servidor
+    }
+  }
+}
+
+// SIP em 5060 costuma ser servido SO por datagrama. Deno nao expoe socket UDP
+// conectado: abre um datagrama efemero, envia OPTIONS e espera a resposta. Se o
+// runtime negar UDP, o throw cai no catch e o caminho HTTP assume (nunca
+// declarando o tronco saudavel).
+async function medirSipUdp(destino: DestinoSip, prazoMs = 4000): Promise<{ conectou: boolean; codigoSip: number | null; latenciaMs: number; erro?: string }> {
+  const inicio = Date.now();
+  let socket: Deno.DatagramConn | null = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    socket = Deno.listenDatagram({ hostname: "0.0.0.0", port: 0, transport: "udp" });
+    await socket.send(encoder.encode(montarOptionsSip(destino)), {
+      hostname: destino.host,
+      port: destino.porta,
+      transport: "udp",
+    } as Deno.NetAddr);
+
+    const espera = (async () => {
+      const buffer = new Uint8Array(4096);
+      let acumulado = "";
+      while (codigoRespostaSip(acumulado) === null) {
+        const [dados] = await socket!.receive(buffer);
+        acumulado += decoder.decode(dados);
+        if (codigoRespostaSip(acumulado) !== null) break;
+      }
+      return acumulado;
+    })();
+    espera.catch(() => {});
+
+    const resposta = await Promise.race([
+      espera,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("sem resposta SIP UDP no prazo")), prazoMs);
+      }),
+    ]);
+    return { conectou: true, codigoSip: codigoRespostaSip(resposta), latenciaMs: Date.now() - inicio };
+  } catch (e) {
+    return { conectou: false, codigoSip: null, latenciaMs: Date.now() - inicio, erro: (e as Error).message };
+  } finally {
+    clearTimeout(timer);
+    try {
+      socket?.close();
+    } catch {
+      // socket ja encerrado
     }
   }
 }
@@ -105,9 +154,10 @@ export async function checkTrunk(server: string, transport: string): Promise<Res
     return { reachable: false, latency_ms: 0, error: "destino SIP inválido", status: "offline", motivo: "destino SIP inválido", metodo: "sip" };
   }
 
-  // UDP exige datagrama, que o Deno.connect nao expoe: nesse transporte fica o
-  // caminho HTTP, que nunca declara o tronco saudavel.
-  if (SOCKET_DISPONIVEL && destino.transporte !== "udp") {
+  // UDP ja e medido de verdade (Deno.connect transport "udp"). Quando o socket
+  // nao esta disponivel no runtime, so o caminho HTTP responde -- e ele nunca
+  // declara o tronco saudavel.
+  if (SOCKET_DISPONIVEL) {
     const medicao = await medirSip(destino);
     const saude = classificarSaude({
       metodo: "sip",
