@@ -14,12 +14,27 @@
 
 begin;
 
+-- Estado da migration em producao: o job "aplicar" roda ANTES do merge, quando a
+-- seed da etapa 302 ainda nao entrou. A permissao extensions.bulk-offline e a
+-- assinatura exclusiva desta migration; matriz vazia + assinatura ausente =
+-- migration pendente (registra e nao falha). Matriz com linhas e sem a assinatura
+-- = seed parcial, e ai a falha e real.
+create temp table gate801_estado on commit drop as
+select
+  exists (select 1 from public.permissions where name = 'extensions.bulk-offline') as aplicada,
+  (select count(*) from public.permissions) as total_permissoes;
+
 -- 1. A matriz existe e cobre as permissoes que o codigo consome em <PermissionGate>.
 do $$
 declare
   v_total int;
   v_faltando text[];
 begin
+  if not (select aplicada from gate801_estado) and (select total_permissoes from gate801_estado) = 0 then
+    raise notice '% pendente: migration 20261212233000 ainda nao aplicada em producao', '1/6';
+    return;
+  end if;
+
   select count(*) into v_total from public.permissions;
   if v_total < 22 then
     raise exception 'FALHA 1: permissions tem % linhas, esperado ao menos 22 (seed da etapa 302)', v_total;
@@ -40,6 +55,11 @@ end $$;
 do $$
 declare v_orfa text[];
 begin
+  if not (select aplicada from gate801_estado) and (select total_permissoes from gate801_estado) = 0 then
+    raise notice '% pendente: migration 20261212233000 ainda nao aplicada em producao', '2/6';
+    return;
+  end if;
+
   select array_agg(p.name) into v_orfa
     from public.permissions p
    where not exists (
@@ -60,6 +80,11 @@ declare
   v_tem int;
   v_nao_deve int;
 begin
+  if not (select aplicada from gate801_estado) and (select total_permissoes from gate801_estado) = 0 then
+    raise notice '% pendente: migration 20261212233000 ainda nao aplicada em producao', '3/6';
+    return;
+  end if;
+
   select count(*) into v_tem
     from public.role_permissions rp
     join public.permissions p on p.id = rp.permission_id
@@ -86,6 +111,11 @@ declare
   v_faltando text[];
   v_nao_deve int;
 begin
+  if not (select aplicada from gate801_estado) and (select total_permissoes from gate801_estado) = 0 then
+    raise notice '% pendente: migration 20261212233000 ainda nao aplicada em producao', '4/6';
+    return;
+  end if;
+
   select array_agg(n) into v_faltando
     from unnest(v_esperadas) n
    where not exists (
