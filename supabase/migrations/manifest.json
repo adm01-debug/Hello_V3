@@ -954,6 +954,16 @@
       "arquivo": "20261212160000_seed_base_conhecimento.sql",
       "objetos": [],
       "observacao": "Seed idempotente por slug, sem objeto de schema a conferir. Medido em producao em 2026-12-12: 5 categorias (uma por slug do seed) e 16 artigos publicados."
+    },
+    {
+      "arquivo": "20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "dp_ler_colaboradores"
+        }
+      ],
+      "observacao": "A funcao tinha `k.nivel` no SQL enviado ao DP, mas public.cargos do DP tem nivel_hierarquico integer (14 cargos, 1..5) e nao tem nivel. O erro ficou escondido enquanto vault.dp_hellov3_dsn era placeholder; com o DSN real (role dp_reader) o cron sync-colaboradores-dp-hourly passou a falhar com column k.nivel does not exist - reproduzido em producao com BEGIN/ROLLBACK. A migration recria a funcao com k.nivel_hierarquico::text, reafirma COMMENT e os grants e documenta o provisionamento do dp_reader no DP (13 colunas em colaboradores, 3 em cargos, policy dp_reader_select nas duas tabelas por causa da RLS)."
     }
   ],
   "medicao20261209": {
