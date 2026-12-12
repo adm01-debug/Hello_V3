@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e9c767d7be` · branch `main` · 2026-12-11 23:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5d7e6e6b4` · branch `main` · 2026-12-12 00:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2151,6 +2151,7 @@ _nenhum item encontrado_
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-new-device/index.ts` |
 | `MAX_FAX_BYTES` | `20` | `supabase/functions/ocr-virtual-fax/index.ts` |
 | `TAMANHO_MAXIMO_EMAIL` | `255` | `supabase/functions/request-password-reset/email.ts` |
+| `PER_PAGE` | `1000` | `supabase/functions/request-password-reset/index.ts` |
 | `SEGREDO_CRON` | `"colaboradores_dp_cron_token"` | `supabase/functions/sync-colaboradores-dp/index.ts` |
 | `TAMANHO_LOTE` | `500` | `supabase/functions/sync-colaboradores-dp/index.ts` |
 | `ITENS_POR_EXECUCAO` | `50` | `supabase/functions/sync-crm-queue/index.ts` |
@@ -2765,12 +2766,13 @@ _nenhum item encontrado_
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +281 linhas — lista completa em `context.json` | |
+| … +282 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
 | Valor comparado | Arquivo |
 |---|---|
+| `supervisor` | `src/components/alerts/CallAlertsList.tsx` |
 | `user` | `src/components/calls/softphone/ActiveCallDisplay.tsx` |
 | `admin` | `src/components/layout/AppLayout.tsx` |
 | `supervisor` | `src/components/layout/AppLayout.tsx` |
@@ -2818,7 +2820,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4070 testes em 497 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4073 testes em 498 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3122,7 +3124,7 @@ _nenhum item encontrado_
 | `src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx` | 5 | TrendChartToggle · não monta o gráfico antes do primeiro clique · conserva o gráfico montado ao fechar, para o histórico não zerar · não reinicia o gráfico quando o pai reflete o fechamento … |
 | `src/hooks/__tests__/callLifecycle-integration.test.tsx` | 5 | Ciclo de vida da chamada — integracao (E064) · INSERT em call_sessions ao ficar ativa com campos corretos · UPDATE em call_sessions ao encerrar chamada · registra a chamada perdida que nunca ficou ativa (doc 08 §5, Lado B) … |
 | `src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx` | 5 | useAnimatedCounter · returns 0 initially and animates toward the end value · respects decimals option · early-returns when diff is zero … |
-| … +197 linhas — lista completa em `context.json` | | |
+| … +198 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

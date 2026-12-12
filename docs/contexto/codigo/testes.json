@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 580,
+ "total": 581,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 487
+  "unit": 488
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 480
+   "arquivos": 481
   },
   {
    "padrao": "tests/",
@@ -120,6 +120,15 @@
    "linhas": 97,
    "testa": [
     "src/components/ai/AICallAnalysis.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/alerts/__tests__/CallAlertsList.test.tsx",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/alerts/CallAlertsList.tsx"
    ],
    "casos": 2
   },
@@ -1521,7 +1530,7 @@
   {
    "arquivo": "src/hooks/__tests__/useIPWhitelist.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 139,
    "testa": [
     "src/hooks/useIPWhitelist.ts"
    ],
@@ -4727,6 +4736,7 @@
   "src/components/admin/extensions/HealthScoreBadge.tsx": 1,
   "src/components/admin/webhook-health/WebhookSecretsCard.tsx": 1,
   "src/components/ai/AICallAnalysis.tsx": 1,
+  "src/components/alerts/CallAlertsList.tsx": 1,
   "src/components/auth/PermissionGate.tsx": 1,
   "src/components/auth/ProtectedRoute.tsx": 3,
   "src/components/auth/SessionExpiredDialog.tsx": 1,

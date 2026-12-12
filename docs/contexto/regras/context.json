@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e9c767d7be62e33166153fd8961ffa4d92ff0e05",
+  "sha": "f5d7e6e6b4851e35590bfe3db9431bfcf644cf8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-11 23:48 UTC",
-  "files_total": 2179,
-  "code_files": 1948,
-  "code_lines": 239554
+  "generated_at": "2026-12-12 00:00 UTC",
+  "files_total": 2180,
+  "code_files": 1949,
+  "code_lines": 239597
  },
  "version": "1.3.2",
- "facts_hash": "af0158b386ecabfb",
+ "facts_hash": "83abc62e780862d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,7 +184,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 756,
+   ".tsx": 757,
    ".ts": 718,
    ".sql": 430,
    ".mjs": 37,
@@ -31141,14 +31141,16 @@
     "tables_transitive": [
      "call_alerts",
      "call_sessions",
-     "contact_alerts"
+     "contact_alerts",
+     "user_profiles",
+     "user_roles"
     ],
     "invokes_transitive": [
      "charge",
      "check-contact-alerts"
     ],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 25
    },
    {
     "path": "",
@@ -32967,13 +32969,12 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
      "call_alerts"
     ],
     "env": [
-     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -33091,12 +33092,12 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "call_alerts",
      "hold_alert_settings",
      "hold_events"
     ],
     "env": [
-     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -34000,13 +34001,13 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "audit_logs",
      "notification_preferences",
      "notifications"
     ],
     "env": [
-     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -35559,7 +35560,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 413,
+  "components_count": 414,
   "hooks": [
    {
     "name": "useContacts",
@@ -36782,8 +36783,8 @@
   },
   {
    "module": "src/components",
-   "files": 413,
-   "lines": 49569,
+   "files": 414,
+   "lines": 49616,
    "tables": [
     "accounts",
     "agent_goals",
@@ -36955,6 +36956,7 @@
     "src/components/alerts/AlertsTrendChart.tsx",
     "src/components/alerts/CallAlertsList.tsx",
     "src/components/alerts/ContactAlertsList.tsx",
+    "src/components/alerts/__tests__/CallAlertsList.test.tsx",
     "src/components/auth/LoginBranding.tsx",
     "src/components/auth/PasskeyLogin.tsx",
     "src/components/auth/PasskeyManager.tsx",
@@ -36988,8 +36990,7 @@
     "src/components/calls/LiveTranscription.tsx",
     "src/components/calls/MeetingSummaryCard.tsx",
     "src/components/calls/NetworkStatusBadge.tsx",
-    "src/components/calls/NextBestActionPanel.tsx",
-    "src/components/calls/SipConnectionStatus.tsx"
+    "src/components/calls/NextBestActionPanel.tsx"
    ]
   },
   {
@@ -37052,7 +37053,7 @@
   {
    "module": "src/hooks",
    "files": 401,
-   "lines": 53056,
+   "lines": 53064,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37554,7 +37555,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 26991,
+   "lines": 26999,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -37792,7 +37793,7 @@
   {
    "module": "supabase/functions",
    "files": 257,
-   "lines": 28670,
+   "lines": 28650,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -41467,12 +41468,10 @@
     "supabase/functions/analyze-sentiment/index.ts",
     "supabase/functions/approve-password-reset/index.ts",
     "supabase/functions/bitrix-api/index.ts",
-    "supabase/functions/check-alerts/index.ts",
     "supabase/functions/check-calling-hours/index.ts",
     "supabase/functions/check-contact-alerts/index.ts",
     "supabase/functions/check-dnc/index.ts",
     "supabase/functions/check-goals/index.ts",
-    "supabase/functions/check-hold-alerts/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
     "supabase/functions/cleanup-lock-conflicts/index.ts",
     "supabase/functions/cleanup-recordings/index.ts",
@@ -41499,7 +41498,6 @@
     "supabase/functions/global-load-test/index.ts",
     "supabase/functions/ldap-sync/index.ts",
     "supabase/functions/ocr-virtual-fax/index.ts",
-    "supabase/functions/process-digest/index.ts",
     "supabase/functions/realtime-analysis/index.ts",
     "supabase/functions/redact-sensitive-audio/index.ts",
     "supabase/functions/rls-audit/index.ts",
@@ -46277,6 +46275,10 @@
    },
    {
     "file": "src/pages/Login.tsx",
+    "msg": "Acesso não confirmado"
+   },
+   {
+    "file": "src/pages/Login.tsx",
     "msg": "Conta bloqueada"
    },
    {
@@ -46673,6 +46675,10 @@
    }
   ],
   "role_checks": [
+   {
+    "file": "src/components/alerts/CallAlertsList.tsx",
+    "value": "supervisor"
+   },
    {
     "file": "src/components/calls/softphone/ActiveCallDisplay.tsx",
     "value": "user"
@@ -56003,6 +56009,11 @@
     "value": "255"
    },
    {
+    "file": "supabase/functions/request-password-reset/index.ts",
+    "name": "PER_PAGE",
+    "value": "1000"
+   },
+   {
     "file": "supabase/functions/sync-colaboradores-dp/index.ts",
     "name": "SEGREDO_CRON",
     "value": "\"colaboradores_dp_cron_token\""
@@ -62982,6 +62993,18 @@
    {
     "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
     "name": "reanalisar a mesma transcricao devolve a triagem ja gravada"
+   },
+   {
+    "file": "src/components/alerts/__tests__/CallAlertsList.test.tsx",
+    "name": "CallAlertsList — gate do botão de dados de teste"
+   },
+   {
+    "file": "src/components/alerts/__tests__/CallAlertsList.test.tsx",
+    "name": "admin vê o botão "
+   },
+   {
+    "file": "src/components/alerts/__tests__/CallAlertsList.test.tsx",
+    "name": "agente comum não vê nem o botão nem a dica de simulação"
    },
    {
     "file": "src/components/auth/__tests__/PermissionGate.test.tsx",
@@ -100540,9 +100563,12 @@
   },
   "src/components/alerts/CallAlertsList.tsx": {
    "path": "src/components/alerts/CallAlertsList.tsx",
-   "lines": 143,
+   "lines": 148,
    "exports": [
     "function CallAlertsList"
+   ],
+   "role_checks": [
+    "supervisor"
    ]
   },
   "src/components/alerts/ContactAlertsList.tsx": {
@@ -100550,6 +100576,19 @@
    "lines": 164,
    "exports": [
     "function ContactAlertsList"
+   ]
+  },
+  "src/components/alerts/__tests__/CallAlertsList.test.tsx": {
+   "path": "src/components/alerts/__tests__/CallAlertsList.test.tsx",
+   "lines": 42,
+   "is_test": true,
+   "role_checks": [
+    "role"
+   ],
+   "tests": [
+    "CallAlertsList — gate do botão de dados de teste",
+    "admin vê o botão ",
+    "agente comum não vê nem o botão nem a dica de simulação"
    ]
   },
   "src/components/auth/LoginBranding.tsx": {
@@ -110129,7 +110168,7 @@
   },
   "src/hooks/useIPValidation.ts": {
    "path": "src/hooks/useIPValidation.ts",
-   "lines": 29,
+   "lines": 32,
    "exports": [
     "function useIPValidation"
    ],
@@ -110145,7 +110184,7 @@
   },
   "src/hooks/useIPWhitelist.ts": {
    "path": "src/hooks/useIPWhitelist.ts",
-   "lines": 165,
+   "lines": 167,
    "exports": [
     "interface IPEntry",
     "interface UserRestriction",
@@ -116269,7 +116308,7 @@
   },
   "src/hooks/__tests__/useIPWhitelist.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useIPWhitelist.coverage.test.tsx",
-   "lines": 136,
+   "lines": 139,
    "is_test": true,
    "rule_comments": [
     "select chains that end without limit resolve via then"
@@ -124134,7 +124173,7 @@
   },
   "src/pages/Login.tsx": {
    "path": "src/pages/Login.tsx",
-   "lines": 186,
+   "lines": 194,
    "exports": [
     "function Login"
    ],
@@ -124144,6 +124183,7 @@
    "errors": [
     ";\nimport { Separator } from ",
     "Acesso bloqueado",
+    "Acesso não confirmado",
     "Conta bloqueada",
     "Conta temporariamente bloqueada",
     "Erro ao entrar com Google",
@@ -128623,7 +128663,7 @@
   },
   "supabase/functions/analyze-talk-ratio/index.ts": {
    "path": "supabase/functions/analyze-talk-ratio/index.ts",
-   "lines": 136,
+   "lines": 141,
    "exports": [
     "type TalkRatioStatus",
     "function talkRatioStatus"
@@ -129382,7 +129422,7 @@
   },
   "supabase/functions/check-alerts/index.ts": {
    "path": "supabase/functions/check-alerts/index.ts",
-   "lines": 115,
+   "lines": 101,
    "tables": [
     {
      "table": "call_alerts",
@@ -129390,7 +129430,6 @@
     }
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -129623,7 +129662,7 @@
   },
   "supabase/functions/check-hold-alerts/index.ts": {
    "path": "supabase/functions/check-hold-alerts/index.ts",
-   "lines": 119,
+   "lines": 114,
    "tables": [
     {
      "table": "hold_alert_settings",
@@ -129658,7 +129697,6 @@
     ]
    },
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -132231,7 +132269,7 @@
   },
   "supabase/functions/process-digest/index.ts": {
    "path": "supabase/functions/process-digest/index.ts",
-   "lines": 107,
+   "lines": 93,
    "tables": [
     {
      "table": "notification_preferences",
@@ -132264,7 +132302,6 @@
     ]
    },
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -132398,7 +132435,7 @@
   },
   "supabase/functions/request-password-reset/index.ts": {
    "path": "supabase/functions/request-password-reset/index.ts",
-   "lines": 123,
+   "lines": 131,
    "tables": [
     {
      "table": "password_reset_requests",
@@ -132423,6 +132460,12 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "PER_PAGE",
+     "value": "1000"
+    }
    ],
    "status_values": [
     {
@@ -137623,10 +137666,43 @@
   }
  },
  "git": {
-  "sha": "e9c767d7be62e33166153fd8961ffa4d92ff0e05",
+  "sha": "f5d7e6e6b4851e35590bfe3db9431bfcf644cf8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f5d7e6e",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/edge-functions/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useIPValidation.coverage.test.tsx",
+     "src/hooks/__tests__/useIPWhitelist.coverage.test.tsx",
+     "src/hooks/useIPValidation.ts",
+     "src/hooks/useIPWhitelist.ts",
+     "src/pages/Login.tsx",
+     "supabase/functions/analyze-talk-ratio/index.ts",
+     "supabase/functions/check-alerts/index.ts",
+     "supabase/functions/check-hold-alerts/index.ts",
+     "supabase/functions/process-digest/index.ts",
+     "supabase/functions/request-password-reset/index.ts"
+    ]
+   },
+   {
+    "sha": "5d19ec6",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)",
+    "files": [
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/alerts/CallAlertsList.tsx",
+     "src/components/alerts/__tests__/CallAlertsList.test.tsx"
+    ]
+   },
    {
     "sha": "e9c767d",
     "date": "2026-12-11",
@@ -137948,39 +138024,24 @@
     "files": [
      "docs/qa/07-AUDITORIA-BRANCHES.md"
     ]
-   },
-   {
-    "sha": "c29acbe",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(qa): etapa 280 aponta as 3 decisoes reais e o checklist deixa de listar D-02/D-03 (#746)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-PAGINAS-PUBLICAS.md"
-    ]
-   },
-   {
-    "sha": "3a89239",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(qa): D-02 e D-03 caem na reauditoria - remediacao tem toast e traducao ao vivo esta em /calls (#745)",
-    "files": [
-     "docs/qa/06-PAGINAS-PUBLICAS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    8
+    9
    ],
    [
     "docs/edge-functions/README.md",
-    6
+    7
    ],
    [
     "supabase/migrations/manifest.json",
     4
+   ],
+   [
+    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    3
    ],
    [
     "docs/agentes/telefonia-voip.md",
@@ -137988,10 +138049,6 @@
    ],
    [
     "docs/agentes/edge-functions.md",
-    3
-   ],
-   [
-    "docs/qa/06-PAGINAS-PUBLICAS.md",
     3
    ],
    [
@@ -138007,47 +138064,47 @@
     2
    ],
    [
-    ".env.example",
+    "src/hooks/__tests__/useIPValidation.coverage.test.tsx",
     1
    ],
    [
-    "supabase/functions/approve-password-reset/__tests__/index.test.ts",
+    "src/hooks/__tests__/useIPWhitelist.coverage.test.tsx",
     1
    ],
    [
-    "supabase/functions/approve-password-reset/index.ts",
+    "src/hooks/useIPValidation.ts",
     1
    ],
    [
-    "supabase/functions/approve-password-reset/regra.ts",
+    "src/hooks/useIPWhitelist.ts",
     1
    ],
    [
-    "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "src/pages/Login.tsx",
     1
    ],
    [
-    ".github/workflows/ci.yml",
+    "supabase/functions/analyze-talk-ratio/index.ts",
     1
    ],
    [
-    "docs/agentes/banco.md",
+    "supabase/functions/check-alerts/index.ts",
     1
    ],
    [
-    "supabase/migrations/20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
+    "supabase/functions/check-hold-alerts/index.ts",
     1
    ],
    [
-    "supabase/tests/etapa_171_fluxo_de_email_rls_test.sql",
+    "supabase/functions/process-digest/index.ts",
     1
    ],
    [
-    "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
+    "supabase/functions/request-password-reset/index.ts",
     1
    ],
    [
-    "supabase/functions/voip-failover-notifier/index.ts",
+    "src/components/alerts/CallAlertsList.tsx",
     1
    ]
   ]

@@ -260,7 +260,7 @@
    "nome": "analyze-talk-ratio",
    "entrada": "supabase/functions/analyze-talk-ratio/index.ts",
    "arquivos": 1,
-   "linhas": 136,
+   "linhas": 141,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -272,6 +272,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -491,7 +492,7 @@
    "nome": "check-alerts",
    "entrada": "supabase/functions/check-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 115,
+   "linhas": 101,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -501,7 +502,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -509,6 +509,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"
@@ -659,7 +660,7 @@
    "nome": "check-hold-alerts",
    "entrada": "supabase/functions/check-hold-alerts/index.ts",
    "arquivos": 2,
-   "linhas": 167,
+   "linhas": 162,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -671,7 +672,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -679,6 +679,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts"
    ],
@@ -1991,7 +1992,7 @@
    "nome": "process-digest",
    "entrada": "supabase/functions/process-digest/index.ts",
    "arquivos": 1,
-   "linhas": 107,
+   "linhas": 93,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2002,7 +2003,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2010,6 +2010,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "digest.ts"
    ],
@@ -2133,7 +2134,7 @@
    "nome": "request-password-reset",
    "entrada": "supabase/functions/request-password-reset/index.ts",
    "arquivos": 2,
-   "linhas": 140,
+   "linhas": 148,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

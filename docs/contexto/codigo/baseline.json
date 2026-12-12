@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e9c767d7be62e33166153fd8961ffa4d92ff0e05",
+  "commit": "f5d7e6e6b4851e35590bfe3db9431bfcf644cf8e",
   "branch": "main",
-  "data_commit": "2026-12-11T20:33:57-03:00",
+  "data_commit": "2026-12-11T20:42:31-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f5d7e6e",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)"
+   },
+   {
+    "sha": "5d19ec6",
+    "data": "2026-12-11",
+    "assunto": "fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)"
+   },
    {
     "sha": "e9c767d",
     "data": "2026-12-11",
@@ -121,23 +131,13 @@
     "sha": "52d4e01",
     "data": "2026-12-09",
     "assunto": "feat(ci): vigia semanal de objeto de producao sem migration no repositorio (#742)"
-   },
-   {
-    "sha": "c6ba7ce",
-    "data": "2026-12-09",
-    "assunto": "fix(seguranca): revoga EXECUTE de anon na funcao de gatilho registrar_mudanca_status_agente (#750)"
-   },
-   {
-    "sha": "96dd876",
-    "data": "2026-12-09",
-    "assunto": "fix(marketing): tira do ar as promessas que o sistema nao cumpre (#751)"
    }
   ],
-  "arquivos_mudados_7d": 520,
+  "arquivos_mudados_7d": 530,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 251
+    "mudancas": 252
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/components/admin",
@@ -192,8 +192,8 @@
     "mudancas": 25
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 22
+    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,22 +203,22 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 21
+    "mudancas": 23
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "docs/agentes/banco.md",
     "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 14
    },
    {
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "deno.lock",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/config.toml",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/whatsapp-inbound/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 5
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2129,
-  "arquivos_codigo": 1517,
-  "linhas_codigo": 203747,
+  "arquivos_total": 2130,
+  "arquivos_codigo": 1518,
+  "linhas_codigo": 203790,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 175,
   "migrations": 354,
   "cron_jobs": 23,
-  "testes": 580,
+  "testes": 581,
   "workflows": 7,
   "scripts": 44,
   "docs_md": 139
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 413,
-   "linhas": 49569
+   "arquivos": 414,
+   "linhas": 49616
   },
   "src/contexts": {
    "arquivos": 7,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 401,
-   "linhas": 53056
+   "linhas": 53064
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 26991
+   "linhas": 26999
   },
   "src/routes": {
    "arquivos": 5,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 257,
-   "linhas": 28670
+   "linhas": 28650
   },
   "tailwind.config.ts": {
    "arquivos": 1,

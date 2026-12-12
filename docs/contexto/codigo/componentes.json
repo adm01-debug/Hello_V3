@@ -598,9 +598,11 @@
     "CallAlertsList"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 148,
    "dominio": "components/alerts",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6581,7 +6583,7 @@
     "Login"
    ],
    "export_default": "Login",
-   "linhas": 186,
+   "linhas": 194,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",

@@ -1147,8 +1147,9 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_arquivos": [
+    "src/components/alerts/CallAlertsList.tsx",
     "src/components/dialer/phone/SyncHistoryPanel.tsx",
     "src/contexts/AuthContext.tsx",
     "src/hooks/auth/index.ts",
@@ -2841,7 +2842,7 @@
    "hooks_exportados": [
     "useIPValidation"
    ],
-   "linhas": 29,
+   "linhas": 32,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2863,7 +2864,7 @@
    "hooks_exportados": [
     "useIPWhitelist"
    ],
-   "linhas": 165,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [
     "blocked_access_logs",

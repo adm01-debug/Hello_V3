@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (480)",
+   "co-localizado (__tests__) (481)",
    "tests/ (16)",
    "co-localizado (*.test) (5)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seguranca): fechar fail-open de IP e exigir admin nas edges de alertas/digest (#772)",
+   "fix(alertas): mostrar 'Criar Testes' apenas para admin e supervisor (#775)",
    "fix(auth): link de recuperacao de senha ia para *.lovable.app em vez da producao (#773)",
    "chore(docs): anotar na auditoria os achados que a varredura provou resolvidos (#774)",
-   "docs(progresso): corrigir nota A-296 - migration agent_status_history ja aplicada (#771)",
-   "docs(progresso): corrigir notas desatualizadas de PR/migration pendente (etapas 082, 117, 130, 131, 207) (#770)",
-   "chore(banco): remover tabelas órfãs etapa 149 (password_reset_tokens, email_verification_tokens, queue_skill_requirements) (#769)"
+   "docs(progresso): corrigir nota A-296 - migration agent_status_history ja aplicada (#771)"
   ]
  },
  "pr_template": null,

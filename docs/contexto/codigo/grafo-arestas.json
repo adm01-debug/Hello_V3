@@ -282,6 +282,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/hooks/useAuth.ts",
    "src/lib/safe-date.ts"
   ],
   "src/components/alerts/ContactAlertsList.tsx": [
@@ -5135,6 +5136,7 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/analyze-talk-ratio/index.ts": [
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/validator.ts"
@@ -5186,6 +5188,7 @@
    "supabase/functions/chatbot-respond/schema.ts"
   ],
   "supabase/functions/check-alerts/index.ts": [
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
    "supabase/functions/_shared/validator.ts"
@@ -5211,6 +5214,7 @@
    "supabase/functions/_shared/queue-metrics.ts"
   ],
   "supabase/functions/check-hold-alerts/index.ts": [
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/check-hold-alerts/severity.ts"
@@ -5439,6 +5443,7 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/process-digest/index.ts": [
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/digest.ts"
   ],

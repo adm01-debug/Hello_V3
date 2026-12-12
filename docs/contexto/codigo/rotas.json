@@ -838,19 +838,33 @@
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
     "useAlerts",
+    "useAuth",
+    "useAuthActions",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
+    "useCallback",
     "useEffect",
     "useMemo",
     "usePageTitle",
+    "useRef",
     "useState"
    ],
    "hooks_locais": [
     "useAlerts",
+    "useAuth",
+    "useAuthActions",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
     "usePageTitle"
    ],
    "tabelas": [
     "call_alerts",
     "call_sessions",
-    "contact_alerts"
+    "contact_alerts",
+    "user_profiles",
+    "user_roles"
    ],
    "rpcs": [],
    "edges": [
@@ -861,8 +875,10 @@
     "alerts_page_contacts"
    ],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 20
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
