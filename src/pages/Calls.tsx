@@ -11,6 +11,7 @@ import { useSipContext } from '@/contexts/SipContext';
 import { toast } from 'sonner';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useTodayCallStats, formatarDuracao } from '@/hooks/useTodayCallStats';
+import { useDeepLinkTelefone } from '@/hooks/useDeepLinkTelefone';
 
 // O painel so aparece durante a chamada e concentra o maior peso da rota (hooks de
 // traducao/hints + scroll-area): carrega sob demanda para o chunk da pagina caber no
@@ -25,6 +26,8 @@ const Calls = () => {
   const navigate = useNavigate();
 
   const callStats = useTodayCallStats();
+  // Telefone que chegou de outro sistema (?tel=&origem=&ref=&nome=): preenche o softphone sem discar.
+  const chamadaExterna = useDeepLinkTelefone();
 
   return (
     <div className="space-y-6 relative">
@@ -45,6 +48,8 @@ const Calls = () => {
         {/* Softphone Principal */}
         <div>
           <UnifiedSoftphone 
+            telefoneInicial={chamadaExterna?.telefone ?? null}
+            origemExterna={chamadaExterna ? { sistema: chamadaExterna.origem, ref: chamadaExterna.ref, nome: chamadaExterna.nome } : null}
             onCallStart={(call) => {
               toast.success('📞 Chamada iniciada', { description: `Canal: ${call.channel.toUpperCase()}` });
             }}

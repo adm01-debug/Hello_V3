@@ -34,6 +34,10 @@ interface UnifiedSoftphoneProps {
   onCallStart?: (call: CallSession) => void;
   onCallEnd?: (call: CallSession) => void;
   onTranscript?: (text: string, speaker: 'user' | 'agent') => void;
+  /** Numero que chegou de outro sistema pelo link (?tel=): preenche o teclado, sem discar. */
+  telefoneInicial?: string | null;
+  /** Quem mandou o numero, para quem atende saber de onde veio. */
+  origemExterna?: { sistema: string | null; ref: string | null; nome: string | null } | null;
 }
 
 /** Espera antes da próxima tentativa de registro SIP: imediata, 5s, 10s, 20s e 30s (teto). */
@@ -41,13 +45,21 @@ function sipRetryDelayMs(attempt: number): number {
   return attempt === 0 ? 0 : Math.min(5000 * 2 ** (attempt - 1), 30000);
 }
 
-export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: UnifiedSoftphoneProps) {
-  const [phoneNumber, setPhoneNumber] = useState('');
+export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript, telefoneInicial = null, origemExterna = null }: UnifiedSoftphoneProps) {
+  const [phoneNumber, setPhoneNumber] = useState(telefoneInicial ?? '');
   const [activeTab, setActiveTab] = useState<'dialpad' | 'contacts' | 'history'>('dialpad');
   const [volume, setVolume] = useState(1);
   const [micError, setMicError] = useState<string | null>(null);
   const [sipAttempt, setSipAttempt] = useState(0);
   const [atalhosOpen, setAtalhosOpen] = useState(false);
+
+  // O numero do link chega depois do primeiro render (a rota resolve a query e o contato e async):
+  // preenche o teclado quando ele aparece. Nunca disca sozinho (A2 do plano).
+  useEffect(() => {
+    if (!telefoneInicial) return;
+    setPhoneNumber(telefoneInicial);
+    setActiveTab('dialpad');
+  }, [telefoneInicial]);
 
   const {
     activeChannel, currentCall, activeCalls, activeCallId, callHistory, channels, conference,
@@ -359,6 +371,16 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript }: Unifi
                pc={activeChannel === 'sip' ? sipCall.pc : null}
                remoteAudioRef={activeChannel === 'sip' ? sipCall.remoteAudioRef : undefined}
             />
+          )}
+
+          {telefoneInicial && !isInCall && (
+            <div className="mx-4 mt-4 rounded-md border border-primary/30 bg-primary/5 p-3 text-sm">
+              <p className="font-medium">
+                Numero recebido{origemExterna?.sistema ? ` do ${origemExterna.sistema}` : ''}: {telefoneInicial}
+              </p>
+              {origemExterna?.nome && <p className="text-muted-foreground">{origemExterna.nome}</p>}
+              <p className="text-muted-foreground">Confira e aperte Ligar — a chamada nao comeca sozinha.</p>
+            </div>
           )}
 
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as 'dialpad' | 'contacts' | 'history')} className="p-4">
