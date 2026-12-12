@@ -320,8 +320,8 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] useDashboardLayout persiste só em localStorage (H1-21)
 - [baixa] useVoipAutoRemediation não registra trilha das sugestões (H2-12)
 - [baixa] 7 barris/libs órfãos que duplicam hooks (audit, mfa, session, notifications, password, validation, hooks/auth) (H3-01, L2-06, L2-24 a L2-28)
-- [baixa] analyze-call não grava o resultado (E1-01)
-- [baixa] realtime-analysis não persiste (E1-29)
+- [baixa] analyze-call não grava o resultado (E1-01) **[provado 2026-12-12: edge stateless por design; AICallAnalysis grava triagem em ai_call_triage e call_analyses tem consumidor]**
+- [baixa] realtime-analysis não persiste (E1-29) **[provado 2026-12-12: useLiveInsights grava live_sentiment_snapshots a cada 5s]**
 - [baixa] voip-anomaly-remediation: idempotência por LIKE em texto livre (E2-06)
 - [baixa] voip-capacity-recommendations: fallback agentsCount ?? 5 (E2-08)
 - [baixa] voip-executive-narrative: 'format' validado e nunca usado (E2-10)
@@ -330,7 +330,7 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 - [baixa] voip-recommendations emite ação run_connectivity_test sem executor (E2-19)
 - [baixa] voip-sla-report: import morto vstring (E2-20)
 - [baixa] whatsapp-inbound: roteamento com N+1 de counts (E2-30)
-- [baixa] src/lib/meeting-summary-utils.ts sem consumidor (L1-01)
+- [baixa] src/lib/meeting-summary-utils.ts sem consumidor (L1-01) **[provado 2026-12-12: consumido por MeetingSummaryCard.tsx:25]**
 - [baixa] export/__tests__: testes não conferem BOM/escaping que o nome promete (L2-30)
 - [baixa] pg_cron declarado em schemas divergentes (D-15)
 - [baixa] 21 subcomponentes residindo em src/pages (I-02)
@@ -340,13 +340,13 @@ Formato: [gravidade] assunto (ids de origem agrupados).
 
 **NAO_VERIFICAVEL (21)**
 - [alta] Retrato diário do pipeline nunca gravado (A-143)
-- [alta] Migrations aplicadas em produção e RLS efetiva (094)
-- [alta] fix_user_profiles_recursion: perda líquida de defesa em user_profiles (D-11)
+- [alta] Migrations aplicadas em produção e RLS efetiva (094) **[provado 2026-12-12: dois ledgers, uniao 358 versoes, 0 das 354 migrations do repo ausentes]**
+- [alta] fix_user_profiles_recursion: perda líquida de defesa em user_profiles (D-11) **[provado 2026-12-12]**
 - [méd] Identificar e expurgar dados fabricados já inseridos por 'Criar Dados'/'Criar Testes' (R4b-dados)
-- [méd] RBAC permissions/role_permissions vazio — PermissionGate pode esconder ação de coaching (WIRING-01b, A4)
+- [méd] RBAC permissions/role_permissions vazio — PermissionGate pode esconder ação de coaching (WIRING-01b, A4) **[provado 2026-12-12: correcao na PR #801]**
 - [méd] user_roles com 2 admins reais e RLS fechada a anon (R3)
 - [méd] Biometria de voz/fraude: consequências do ADR-014 (modelo real de voz) não verificadas em runtime (062)
-- [méd] Crons existentes (cadence, cleanup, crm-sync, watchdog, data-lake, coaching, pacing, queue-metrics) aplicados em produção (086)
+- [méd] Crons existentes (cadence, cleanup, crm-sync, watchdog, data-lake, coaching, pacing, queue-metrics) aplicados em produção (086) **[medido 2026-12-12: faltava o job daily-indices-sem-uso em producao, reagendado na PR #793]**
 - [méd] verify_jwt de 86 edges fora do repo (só 8 versionadas) (095)
 - [méd] Credenciais E2E (E2E_ADMIN_*, sessão) não injetadas no CI (I-11)
 - [méd] SMS (2FA) sem backend apesar de SmsCard na UI (I-23)
