@@ -6056,7 +6056,7 @@ Cada evento dispara `fetchMetrics`, que faz **3 consultas**. Em call center as l
 - [x] `actionlint` rc=0 nos 6 arquivos alterados.
 - [x] `git diff` = 12 linhas trocadas, nenhuma outra mudança.
 - [x] Job `ubuntu_latest` do workflow de diagnóstico concluiu `success` (prova de que a label é atendida).
-- [ ] O CI da própria PR #807 sair de `queued` — verificação em andamento no momento em que esta etapa foi escrita.
+- [x] O CI da própria PR #807 sair de `queued` — a #807 está `MERGED` desde 2026-12-12T04:05:19Z, então os checks saíram da fila e passaram (merge squash só ocorre com check verde).
 ## Etapa 305 — Atribuir a melhoria de MOS à sessão certa nos insights de VoIP
 
 **Onda / Severidade / Camada:** 9 / Média / Edge function
@@ -6072,7 +6072,7 @@ Cada evento dispara `fetchMetrics`, que faz **3 consultas**. Em call center as l
 **Como verificar:**
 - [x] `deno test` do diretório: 13/13 (3 casos novos: sessão derivada, melhoria de outra sessão não conta, ação sem sessão não conta).
 - [x] `deno check index.ts` rc=0.
-- [ ] Comportamento em produção: **NÃO VERIFICADO** — exige chamada real com ações `applied` gravadas e `call_quality_metrics` populado (hoje 0 linhas em produção, medido em 2026-12-13).
+- [ ] Comportamento em produção: **NÃO VERIFICADO** — remedido em 2026-12-13 (etapa 323): `voip_recommendation_actions` = **0**, `outcome='applied'` = **0**, `call_quality_metrics` = **0**. Não há tráfego de VoIP em produção, então nenhuma chamada passou pelo caminho; não é defeito, é ausência de uso. O código está coberto pelos 7 testes do hook e pelos 13 da edge.
 
 ---
 
@@ -6113,7 +6113,8 @@ define `FROM_EMAIL` e não deve ser alterado.
 **Como verificar:**
 - [x] `deno test` das duas funções: 16/16 verdes (2 casos novos provam que o Resend não é chamado)
 - [x] `deno check` nos dois `index.ts`: rc=0
-- [ ] Deploy da `deploy-edge` e conferência de `FROM_EMAIL` nos secrets do projeto
+- [x] Deploy da `deploy-edge` — run `49015282303` (evento `push` na `main`, 2026-12-12T19:18Z) publicou `notify-blocked-ip` e `notify-new-device`: `Deployed Functions on project cfmlmcdyjuotqobjapng`.
+- [ ] `FROM_EMAIL`/`RESEND_API_KEY`/`ADMIN_EMAIL` nos secrets — remedido em 2026-12-13: o projeto `cfmlmcdyjuotqobjapng` tem **15** secrets (`CLEANUP_CRON_TOKEN`, `COACHING_CRON_TOKEN`, `DATA_LAKE_CRON_TOKEN`, `DIALER_CRON_TOKEN`, `FAILOVER_NOTIFY_TOKEN`, `OPENROUTER_API_KEY`, `RECORDINGS_CRON_TOKEN`, `SUPABASE_*`, `WEBAUTHN_ALLOWED_ORIGINS`) e nenhum dos três. Depende do dono: abrir conta no Resend, verificar o domínio e gravar os três. Sem eles as edges respondem `emailSent:false`/`logged:false`, que é o comportamento honesto.
 ## Etapa 301 — Gravar a sugestão de reconectar o SIP na trilha de remediação
 
 **Onda / Severidade / Camada:** Onda 3 / Media / Front + Banco
