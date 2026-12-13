@@ -1369,3 +1369,12 @@ notificacoes, hold, fila, sentiment, callbacks) continuam so no canal e entram n
 alternativa de raiz -- migration devolvendo as tabelas necessarias para `supabase_realtime` -- mexe em publicacao e custo
 de Realtime em producao, entao fica **para o dono decidir**; o fallback por leitura nao precisa dessa decisao e ja
 destrava as telas.
+
+### A-395: filtro de etiquetas do discador passa a propagar sem canal realtime (2026-12-14)
+
+`usePersistedTagFilter` avisava "o filtro mudou em outro dispositivo" **somente** por `postgres_changes` em
+`user_profiles` — canal que nunca entrega, pela mesma publicação vazia do A-393/A-394. O aviso era inalcançável em
+produção. Substituído por releitura do perfil a cada **30 s**, mais rechecagem ao voltar o foco/aba, comparando o
+carimbo `dialer_filter_updated_at`: primeira leitura só memoriza o carimbo, carimbo novo aplica o valor, e o eco da
+própria escrita continua sendo ignorado por comparação de valor. Canal removido. Cobertura: 4 casos novos no lugar dos
+3 que dependiam do canal artificial — sem o fix, 4 falham.
