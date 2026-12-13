@@ -1187,3 +1187,10 @@ portanto regra 8, decisao do dono.
 
 **Licao.** Relatorio de pendencia envelhece mais rapido que o codigo. Antes de repetir "X esta vazio" ou "Y esta quebrado", medir de
 novo: tres dos seis itens ja tinham sido resolvidos entre a medicao anterior e esta, e teriam virado trabalho inventado.
+
+**Duas pendencias que morreram na medicao.** (a) O A-337 fechou com "NAO VERIFICADO: os dados de teste gravados no banco real continuam
+la - o expurgo exige decisao do dono". Medido agora: `public.call_alerts` tem **0 linhas** -- o botao "Criar Testes" foi protegido antes
+de alguem gravar em producao, entao nao existe nada para expurgar e a decisao de apagar dado sai da fila. (b) A pendencia herdada da
+etapa 161 anotava `sync-crm-queue` "sem chamador, com rota de cron propria". O `cron.job` tem `crm-sync-queue`, `*/5 * * * *`,
+`active=true`, chamando `public.edge_function_url('sync-crm-queue')` por `net.http_post` -- a edge **tem** chamador agendado; o que
+falta nao e ligacao, e sim alguem olhar o resultado do job.
