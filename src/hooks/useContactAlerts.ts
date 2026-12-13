@@ -165,6 +165,9 @@ export const useContactAlerts = () => {
   useEffect(() => {
     fetchAlerts();
 
+    // Canal inerte pela publicação vazia (A-393/A-394): relê os alertas a cada 30 s.
+    const poll = setInterval(() => { void fetchAlerts(); }, 30_000);
+
     const channel = supabase
       .channel('contact-alerts-changes')
       .on(
@@ -189,6 +192,7 @@ export const useContactAlerts = () => {
       .subscribe();
 
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(channel);
     };
   }, [fetchAlerts]);

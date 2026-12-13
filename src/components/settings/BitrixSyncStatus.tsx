@@ -109,6 +109,9 @@ export function BitrixSyncStatus() {
       return (data as Row[]).map(toAttempt);
     },
     staleTime: 15_000,
+    // O canal realtime não entrega nada com a publicação vazia (A-393/A-394);
+    // sem esta releitura o painel de sincronização ficaria na primeira foto.
+    refetchInterval: 30_000,
   });
 
   // Realtime — atualiza quando a fila muda

@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Shield, Search, Filter, RefreshCw, Calendar, User, Activity, Info, Eye } from 'lucide-react';
 
 import { safeFormatDatePtBR } from '@/lib/safe-date';
@@ -310,7 +311,15 @@ export default function AuditLogs() {
                 {filteredLogs.length === 0 && (
                   <TableRow>
                     <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
-                      {loading ? 'Carregando...' : 'Nenhum log encontrado'}
+                      {loading ? 'Carregando...' : (
+                        <EmptyState
+                          variant="minimal"
+                          size="sm"
+                          iconType="search"
+                          title="Nenhum log encontrado"
+                          description="O log registra ação administrativa e de segurança no momento em que ela acontece. Se algo aconteceu e não aparece, confira o período e os filtros de ação e usuário."
+                        />
+                      )}
                     </TableCell>
                   </TableRow>
                 )}

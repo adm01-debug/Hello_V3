@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 import { Search, RefreshCw, ShieldX, Globe, MapPin, TrendingUp, Filter, X } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, Legend } from "recharts";
+import { EmptyState } from '@/components/ui/empty-state';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useBlockedAccessLogs } from '@/hooks/useBlockedAccessLogs';
 
@@ -216,7 +217,15 @@ const BlockedAccessLogs = () => {
                 {loading ? (
                   <TableRow><TableCell colSpan={6} className="text-center py-8"><RefreshCw className="h-6 w-6 animate-spin mx-auto text-muted-foreground" /></TableCell></TableRow>
                 ) : filteredLogs.length === 0 ? (
-                  <TableRow><TableCell colSpan={6} className="text-center py-8 text-muted-foreground">Nenhum registro encontrado</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={6} className="py-4">
+                    <EmptyState
+                      variant="minimal"
+                      size="sm"
+                      iconType="denied"
+                      title="Nenhum registro encontrado"
+                      description="Uma tentativa só entra aqui quando o bloqueio por IP está ligado e alguém de fora tenta acessar. Com a whitelist desligada nada é barrado, então a tabela vazia é o esperado."
+                    />
+                  </TableCell></TableRow>
                 ) : (
                   filteredLogs.slice(0, 50).map((log) => (
                     <TableRow key={log.id}>

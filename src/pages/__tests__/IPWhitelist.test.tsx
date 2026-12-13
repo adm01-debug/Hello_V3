@@ -46,6 +46,17 @@ describe('IPWhitelist', () => {
     expect(screen.queryByText('Não foi possível carregar a whitelist')).not.toBeInTheDocument();
   });
 
+  it('estado vazio da whitelist explica o efeito e abre o cadastro (etapa 268)', () => {
+    render(<IPWhitelist />);
+
+    expect(
+      screen.getByText(/Sem nenhum IP aqui não existe faixa liberada/),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cadastrar o primeiro IP' }));
+    expect(screen.getByPlaceholderText('192.168.1.100')).toBeInTheDocument();
+  });
+
   it('does not present an empty user table as "no restriction configured" on failure', () => {
     vi.mocked(useIPWhitelist).mockReturnValue({ ...baseHook, error: 'timeout' } as unknown as ReturnType<typeof useIPWhitelist>);
     render(<IPWhitelist />);

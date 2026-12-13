@@ -2,6 +2,7 @@ import { Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { EmptyState } from '@/components/ui/empty-state';
 import { ROLE_LABELS, type UserRoleRow } from './types';
 
 import { safeToLocaleDateString } from "@/lib/safe-date";
@@ -27,8 +28,14 @@ export function RolesTable({ roles, onToggle, onRemove }: Props) {
       <TableBody>
         {roles.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
-              Nenhuma role encontrada
+            <TableCell colSpan={6} className="py-4">
+              <EmptyState
+                variant="minimal"
+                size="sm"
+                iconType="contacts"
+                title="Nenhuma role encontrada"
+                description="As roles aparecem aqui depois de atribuídas. Use Atribuir role para conceder a primeira — sem role, o usuário entra sem nenhuma permissão liberada."
+              />
             </TableCell>
           </TableRow>
         ) : (
