@@ -972,7 +972,7 @@ Medido assim em producao (`470` policies em `public`), sobram **2** grupos:
 Os dois pares sao `PERMISSIVE` / `to authenticated` / `INSERT` / `with check (false)`: a uniao de duas regras `false` continua `false`,
 o INSERT direto segue barrado. As outras **165** linhas do advisor sao policies `PERMISSIVE` **distintas** (roles ou expressoes
 diferentes) - a uniao delas e o comportamento de hoje e apagar qualquer uma muda o resultado do RLS. Ou seja: `multiple_permissive_policies`
-nao baixa de 167 para perto de zero; o piso real e **165**, e as 165 sao decisao de produto, policy por policy.
+nao baixa de 167 para perto de zero. Depois do apply (A-381) ficou em **163**, e as 163 sao policies `PERMISSIVE` distintas - decisao de produto, policy por policy.
 
 **Licao operacional.** `recriar` (banco virgem) valida sintaxe e ordem de migration; quem mede o **comportamento** do RLS e o job
 `Banco descartavel - apply + RLS`. Uma migration de policy precisa passar nos dois, e o numero de policies de `public` e o primeiro
