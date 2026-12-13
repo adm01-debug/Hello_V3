@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook } from '@testing-library/react';
+import { renderHook, act } from '@testing-library/react';
 
 const h = vi.hoisted(() => ({
   capturedCallback: undefined as ((payload: unknown) => void) | undefined,
   removeChannelMock: vi.fn(),
   subscribeMock: vi.fn(),
+  trunks: [] as Array<{ id: string; name: string; failover_count: number; failover_reason: string | null }>,
   toastWarning: vi.fn(),
   warnMock: vi.fn(),
 }));
@@ -24,6 +25,12 @@ vi.mock('@/integrations/supabase/client', () => ({
       return ch;
     }),
     removeChannel: (...a: unknown[]) => h.removeChannelMock(...a),
+    from: vi.fn(() => {
+      const q: Record<string, unknown> = {};
+      q.select = vi.fn(() => q);
+      q.order = vi.fn(() => Promise.resolve({ data: h.trunks, error: null }));
+      return q;
+    }),
   },
 }));
 
@@ -49,6 +56,7 @@ describe('useTrunkFailoverMonitor', () => {
     h.subscribeMock.mockReset();
     h.toastWarning.mockReset();
     h.warnMock.mockReset();
+    h.trunks = [{ id: 't1', name: 'Tronco Principal', failover_count: 1, failover_reason: null }];
   });
 
   it('subscribes to channel and cleans up on unmount', () => {
@@ -85,5 +93,23 @@ describe('useTrunkFailoverMonitor', () => {
     renderHook(() => useTrunkFailoverMonitor());
     h.capturedCallback?.({ old: {}, new: { failover_count: 1, name: 'Trunk-B' } });
     expect(h.toastWarning).toHaveBeenCalled();
+  });
+
+  it('avisa failover quando a contagem sobe, sem depender do canal Realtime', async () => {
+    const intervalSpy = vi.spyOn(globalThis, 'setInterval');
+    renderHook(() => useTrunkFailoverMonitor());
+    await act(async () => { await Promise.resolve(); });
+    expect(h.toastWarning).not.toHaveBeenCalled();
+
+    h.trunks = [{ id: 't1', name: 'Tronco Principal', failover_count: 2, failover_reason: 'timeout' }];
+    const interval = intervalSpy.mock.calls.find((c) => c[1] === 60_000);
+    expect(interval).toBeDefined();
+    await act(async () => { await (interval![0] as () => Promise<void>)(); });
+
+    expect(h.toastWarning).toHaveBeenCalledWith(
+      'Failover Automático Realizado',
+      expect.objectContaining({ description: expect.stringContaining('Tronco Principal') }),
+    );
+    intervalSpy.mockRestore();
   });
 });

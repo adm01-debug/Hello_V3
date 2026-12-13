@@ -198,7 +198,10 @@ export function useSupervisorPanel() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'barge_in_sessions' }, () => fetchActiveBargeIn())
       .subscribe();
     const metricsInterval = setInterval(fetchQueueMetrics, 30000);
-    return () => { supabase.removeChannel(channel); clearInterval(metricsInterval); };
+    // Motivo: `supabase_realtime` está sem tabelas (migrations 20260403173838..20260418123303 removem todas), então as
+    // assinaturas acima nunca disparam. O intervalo mantém as chamadas ativas e o barge-in atualizados.
+    const callsInterval = setInterval(() => { fetchActiveCalls(); fetchActiveBargeIn(); }, 20000);
+    return () => { supabase.removeChannel(channel); clearInterval(metricsInterval); clearInterval(callsInterval); };
   }, []);
 
   useEffect(() => {
@@ -207,7 +210,10 @@ export function useSupervisorPanel() {
       const channel = supabase.channel(`whisper-history-${selectedCall.id}`)
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'whisper_messages', filter: `call_session_id=eq.${selectedCall.id}` }, () => fetchWhisperHistory(selectedCall.id))
         .subscribe();
-      return () => { supabase.removeChannel(channel); };
+      // Motivo: o canal de `whisper_messages` nunca dispara (tabela fora de `supabase_realtime`), então o historico e
+      // relido por intervalo enquanto a chamada esta selecionada.
+      const whisperInterval = setInterval(() => fetchWhisperHistory(selectedCall.id), 20000);
+      return () => { supabase.removeChannel(channel); clearInterval(whisperInterval); };
     }
   }, [selectedCall]);
 
