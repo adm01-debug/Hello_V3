@@ -1,0 +1,58 @@
+# PRs fechadas sem merge - segunda passada (14/12/2026)
+
+> Continuacao de `prs-fechadas-sem-merge-2026-12-10.md`. Auditoria sobre a `main` em **`4d64ee3a`**.
+> A regra da sessao: nenhuma PR/branch de outro agente e descartada sem prova de conteudo. Squash engana o
+> historico, entao a prova aqui e **linha a linha** contra a `main`, nao `merge-base`.
+
+## 1. O que mudou desde a auditoria de 10/12
+
+- `gh pr list --state all` -> **139 PRs sem `mergedAt`** (4 abertas, 135 fechadas). Antes eram 110.
+- Heads recuperados: `git fetch origin '+refs/pull/*/head:refs/remotes/pr/*'` -> **872 refs** (antes 720).
+- `git merge-base --is-ancestor` foi descartado como criterio: **866 das 872 refs nao sao ancestrais** da `main`
+  mesmo quando a PR foi mergeada, porque o repo usa squash. Ancestralidade aqui mede historia, nao conteudo.
+- Novidade desta passada: cruzar as PRs com **mencao em `docs/`**. 95 das 139 aparecem em algum doc; as **44 sem
+  nenhuma mencao** foram auditadas uma a uma, porque sao exatamente as candidatas a trabalho perdido.
+
+## 2. Resultado
+
+**Uma perda real encontrada e recuperada** - e o resto explicado, item a item.
+
+| PR | veredito | prova |
+| --- | --- | --- |
+| **#756** | **PERDA - recuperada na #876 (A-399)** | `SeletorColaborador` existia na `main` mas so dentro do `ExtensionDetailsDrawer`; a coluna **Colaborador (DP)** na tabela de ramais nunca chegou (`git diff origin/main pr/756 -- src/components/admin/extensions/ExtensionsTable.tsx` mostrava `+<TableHead>Colaborador (DP)</TableHead>` ausente da `main`). |
+| #606 | **rejeitada de proposito - apagaria funcao em uso** | a PR remove `check-dnc` e `check-calling-hours`. A `main` as **chama**: `src/lib/dialer/dialing-gate.ts:58-59` faz `invoke('check-dnc')` e `invoke('check-calling-hours')` antes de qualquer discagem (etapa 297). Aplicar a #606 tiraria a barreira de conformidade do discador. A decisao de fundir os dois caminhos (RPC x edge) e do dono - etapa **162** continua aberta em `docs/qa/05-PROGRESSO.md:219`. |
+| #806 | obsoleta | workflow de diagnostico temporario (`diag-runner-261213.yml`, 17 linhas); a fila de runners e externa ao repo. |
+| #406 | ja aplicada | pede `supabase/setup-cli` v1->v3; a `main` ja esta em v3.2.0 por SHA em `deploy-edge-functions.yml:57` e `deploy-edge.yml:72`. |
+| #524 | ja aplicada | `gerar-catalogo-edges.mjs` na `main:29-39` ja tem a busca nativa em `readdirSync` com o comentario de que o runner nao traz ripgrep. |
+| #620, #626 | ja aplicada, em versao posterior | `scripts/ci/check-csp.mjs` na `main` aceita Report-Only como politica valida - comentario "A CSP aplicada hoje e a de Report-Only" - acima do que a PR fazia. |
+| #625 | ja aplicada | a "declaracao orfa do type-check" nao existe mais: `npx tsc --noEmit` na `main` = 0 erros; `run-rls-tests.sh`, `apply-migrations.sh` e `seed-rls-fixtures.sh` estao em `scripts/ci/`. |
+| #526, #514 | ja aplicada | `Status.tsx` na `main` usa os RPCs `status_trunk_daily`/`status_webhook_daily` (`20261204011000_status_diario_publico.sql`); o teste virou `etapa_240_status_diario_publico_rls_test.sql`. A #526 (agrupar no cliente) foi o passo anterior. |
+| #622 | ja aplicada | coluna `queue_metrics_service_level_threshold` na `main` como `20261205005600_...` + teste `queue_metrics_service_level_threshold_rls_test.sql`. |
+| #623 | ja aplicada | `call_scorecards` transicao e `audit_logs` resource_type na `main` como `20261204320000_` e `20261204260000_`. |
+| #608 | ja aplicada | `20261205000000_abandono_formula_unica.sql` esta na `main`. |
+| #637, #630, #629, #628, #627, #624, #621 | ja aplicada | migrations entregues com outro timestamp: `20261205160000_jobs_sem_host_literal_restantes.sql`, `...170000_indices_uso_real_etapa242.sql`, `...180000_indices_trigram_buscas_etapa243.sql`, `...190000_kb_article_history_create_check.sql`, `20261206180000_voip_quality_source_type_check.sql`, `20261205004000_colunas_de_tipo_restantes_check.sql`. |
+| #656, #636 | ja aplicada | `useColaboradores`, `Colaboradores.tsx`, `sync-colaboradores-dp` e o espelho estao na `main` (#656 e #636 sao a mesma entrega). |
+| #640 | ja aplicada | `useAtalhosChamada.ts`, `AtalhosChamadaDialog.tsx` e a Central de Ajuda estao na `main` (`PhoneDialer.tsx:28-29,271-276,393`). |
+| #650 | ja aplicada | `chatbot-respond` e `extract-crm-fields` na `main` com validacao de output; o diff residual e o catalogo regenerado. |
+| #577 | ja aplicada | coluna XOR do tronco SIP caiu (`_shared/sip-secret.ts` le do Vault). |
+| #572, #569, #554, #550, #522, #520, #509, #502, #498, #490, #420, #418, #415, #510, #659, #690, #693, #607 | ja aplicada | diff residual so em `docs/`, `package.json` do dependabot, lockfiles, `vercel.json` (headers depois substituidos) ou teste de RLS cujo conteudo esta na `main` com outro nome. |
+
+## 3. Como reproduzir
+
+```bash
+git fetch origin '+refs/pull/*/head:refs/remotes/pr/*'
+mb=$(git merge-base origin/main pr/<N>)
+git diff -U0 "$mb" pr/<N>            # so o que a PR mudou
+# para cada linha adicionada: git show origin/main:<arquivo> | grep -F '<linha>'
+```
+
+Ausencia de linha na `main` **nao** prova perda sozinha: pode ser arquivo renomeado (timestamp de migration) ou
+codigo que evoluiu depois. Por isso todo veredito acima foi confirmado procurando o **objeto** (coluna, RPC,
+constraint, funcao) na `main` e em producao, nao o texto.
+
+## 4. Pendencias que esta auditoria deixa explicitas
+
+- **#606 / etapa 162**: decidir se `check-dnc` e `check-calling-hours` continuam edges (hoje sao chamadas pelo
+  discador) ou se a regra passa a viver so na RPC. Enquanto nao houver decisao, a edge **e** o caminho oficial e
+  nao pode ser removida.
+- **#873, #863, #862** continuam abertas por regra 8 (banco/CI/deploy).
