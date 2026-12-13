@@ -69,15 +69,22 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
     try { return localStorage.getItem(AUTO_APPLY_KEY) === '1'; } catch { return false; }
   });
   const [pendingAuto, setPendingAuto] = useState<{ id: string; secondsLeft: number } | null>(null);
+  // Acoes ja executadas nesta sessao: `function` reage a um evento e `acknowledge` fecha
+  // alertas; reofertar a mesma acao depois de aplicada nao reflete o estado real (A-391).
+  const [appliedIds, setAppliedIds] = useState<Record<string, true>>({});
   const autoTimerRef = useRef<number | null>(null);
   const autoAppliedRef = useRef<Set<string>>(new Set());
 
   const visible = useMemo(() => {
     const list = data?.recommendations ?? [];
-    return list.filter(r => !snoozed[r.id]);
-  }, [data, snoozed]);
+    return list.filter(r => !snoozed[r.id] && !appliedIds[r.id]);
+  }, [data, snoozed, appliedIds]);
 
   const recordVoipAction = useRecordVoipRecommendationAction();
+
+  const markApplied = useCallback((rec: VoipRecommendation) => {
+    setAppliedIds(prev => ({ ...prev, [rec.id]: true }));
+  }, []);
 
   const recordAction = useCallback((rec: VoipRecommendation, outcome: RecommendationOutcome, notes?: string) =>
     recordVoipAction({
@@ -128,7 +135,15 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
     log.info('Aplicando recomendação', { id: rec.id });
     try {
       await executeAction(rec);
+      // `link` so navega: nada foi aplicado no backend. Registrar como `applied` contaminava
+      // a metrica de efetividade com acoes que nao mudaram nada (A-390).
+      if (rec.action_type === 'link') {
+        toast.info(`Abrindo: ${rec.action_label}`);
+        void recordAction(rec, 'suggested', 'Atalho de navegacao - nada aplicado no backend');
+        return;
+      }
       if (rec.action_type !== 'acknowledge') toast.success(`Aplicado: ${rec.action_label}`);
+      markApplied(rec);
       void recordAction(rec, 'applied');
       void scheduleCoachingCheck(rec.id, rec.title);
     } catch (err) {
@@ -136,7 +151,7 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
       toast.error(err instanceof Error ? err.message : 'Não foi possível aplicar a recomendação');
       void recordAction(rec, 'dismissed', err instanceof Error ? err.message : undefined);
     }
-  }, [executeAction, recordAction]);
+  }, [executeAction, recordAction, markApplied]);
 
   // Processa fila de coaching ao montar o painel (uma vez por sessão)
   useEffect(() => {
@@ -190,6 +205,7 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
         autoTimerRef.current = null;
         executeAction(candidate).then(() => {
           toast.success(`Auto-aplicado: ${candidate.action_label}`);
+          markApplied(candidate);
           void recordAction(candidate, 'auto_applied', 'Disparado automaticamente apos countdown');
           void scheduleCoachingCheck(candidate.id, candidate.title);
         }).catch((err: unknown) => {
@@ -205,7 +221,7 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
     return () => {
       if (autoTimerRef.current) window.clearInterval(autoTimerRef.current);
     };
-  }, [autoApply, visible, pendingAuto, executeAction, recordAction]);
+  }, [autoApply, visible, pendingAuto, executeAction, recordAction, markApplied]);
 
   if (isLoading) {
     return (
@@ -320,7 +336,14 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
                   recommendation={rec}
                   onApplyWithSimulation={(notes) => {
                     executeAction(rec)
-                      .then(() => recordAction(rec, 'applied', notes))
+                      .then(() => {
+                        if (rec.action_type === 'link') {
+                          void recordAction(rec, 'suggested', 'Atalho de navegacao - nada aplicado no backend');
+                          return;
+                        }
+                        markApplied(rec);
+                        void recordAction(rec, 'applied', notes);
+                      })
                       .then(() => scheduleCoachingCheck(rec.id, rec.title))
                       .catch((err: unknown) => {
                         log.error('Falha ao aplicar com simulação', { id: rec.id, err });
