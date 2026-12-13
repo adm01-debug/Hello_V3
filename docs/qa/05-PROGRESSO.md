@@ -1232,7 +1232,7 @@ da linha inteira (apagava chaves de terceiros e religava a sincronizacao). Agora
 - `pages/VideoConference.tsx:40` monta `https://meet.jit.si/<titulo>-<id8>`: sala publica sem JWT, entra quem adivinhar o slug.
 - `useAgentRanking` `createTestData` (`:312-315`) fabrica chamadas com `Math.random` -- gerador de dados de teste, atras de guard.
 
-## A-391: etapa 268 saiu de 2 para 6 telas com estado vazio explicativo (2026-12-14, sessao 7)
+## A-391: etapa 268 saiu de 2 para 6 telas com estado vazio explicativo (2026-12-13, sessao 7)
 
 **O que estava parcial.** A etapa 268 pedia "estado vazio que diz o que falta e como obter" nas telas do fluxo central; a
 auditoria de 05/12 registrou **2 telas** atendidas. Conferido na `main` de `92c95dc6`: `EmptyState`
