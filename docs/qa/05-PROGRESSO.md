@@ -1097,3 +1097,44 @@ que voltaram vazias eram **nome de policy chutado** no meu proprio `select`, nao
 diferentes, com formatos de `version` diferentes (`20261213140000` vs o timestamp do Supabase). Antes de anunciar "migration nao
 aplicada", ler `scripts/ci/apply-migrations.sh` e `migrations.yml` para descobrir **onde o projeto grava o ledger** e casar pelos
 dois. E `count(*)` de um ledger nunca prova efeito: a sonda tem que ser o objeto criado pela migration.
+
+## A-387 - varredura de trabalho orfao de 2026-12-13: nada perdido, e 3 funcoes que parecem mortas sao operacionais
+
+Varredura feita depois do goal "nenhum trabalho de agente pode ser perdido". Cada eixo foi medido contra a producao ou contra o
+proprio codigo, nao por impressao.
+
+| Eixo | Metodo | Resultado |
+|---|---|---|
+| Objetos em `public` | 177 objetos x todos os identificadores de `src`, `supabase/functions`, `scripts`, `tests` | **0 sem referencia** |
+| Funcoes das migrations | 148 `create function` do repo x `pg_proc` da producao | 10 ausentes, **todas explicadas**, 0 defeitos |
+| Triggers | 133 criados x criacao/remocao por arquivo, ultimo evento vence | 7 ausentes: 3 de `public.calls` e 3 de `public.users` (tabelas nao existem) + o de `auth.users` (A-386) |
+| Arquivos de `src` | 1.209 arquivos x corpus inteiro de imports | 10 sem consumidor = **primitivas shadcn/ui**, scaffold padrao |
+| Hooks/lib/services | 292 arquivos | **0 sem consumidor** |
+| Paginas | 131 paginas (sem testes) x `publicRoutes`/`protectedRoutes` | 22 "sem rota" sao subcomponentes em `src/pages/` (Cards, Charts, Tables, Dialog) e **todos importados** |
+| Edge functions | 103 x chamadas da UI, cron, trigger e edge-a-edge | **todas ligadas**: 98 na UI, `data-lake-flush` em cron, `auto-scorecard` em trigger `pg_net`, `voip-failover-notifier` chamada por `voip-trunks-healthcheck`, `email-inbound`/`whatsapp-inbound` sao webhooks de provedor |
+| TODO/FIXME/WIP e handler vazio | grep em `src` e `supabase/functions` | **0** (os 3 achados sao a palavra portuguesa "TODOS") |
+| Rotas para arquivo inexistente | 111 rotas | **0** |
+
+**As 10 funcoes "ausentes em producao" nao sao defeito**
+
+- `voip_trunk_senha_pendente_total`, `voip_trunks_sem_senha_legada`: a migration `20261204340000` tem um `else` que faz
+  `drop function` quando a coluna `sip_password_encrypted` nao existe mais (etapa 022). Foi dropada de proposito.
+- `audit_trigger_func`, `notify_critical_event`, `update_timestamp`, `validate_email`, `validate_phone`, `calculate_call_duration`,
+  `prevent_active_call_deletion`, `cascade_user_deletion`: todas nascem em `20250103000000_triggers.sql` dentro de
+  `IF to_regclass('public.users'/'public.calls') IS NOT NULL`. As duas tabelas legadas nao existem, entao o bloco inteiro e pulado.
+
+**Correcao de um achado anterior desta sessao.** Eu havia classificado `descartar_indice`, `hold_events_marcar_orfaos` e
+`hold_events_orfaos` como "funcoes mortas". **Errado, nao remover:**
+
+- `descartar_indice` e metade do procedimento operacional `registrar_indices_sem_uso()` + `descartar_indice()` (etapa 294,
+  `docs/qa/06-ONDA6-FECHAMENTO.md:25`): grava o retrato em `index_drop_audit` e guarda o DDL de recriacao. O descarte real so deve
+  acontecer depois de uma janela de >= 14 dias de uso, porque `idx_scan` zera no restart. Ela existe justamente para ser usada
+  depois de uma data, nao agora.
+- `hold_events_marcar_orfaos` e `hold_events_orfaos` tem teste RLS (`hold_events_orfaos_rls_test.sql`) e o CHECK foi conferido em
+  producao (`docs/qa/07-AUDITORIA-BRANCHES.md:54`).
+
+Funcao sem chamada no codigo **nao** e funcao morta quando o chamador e cron, trigger, policy, `pg_net` ou um procedimento humano
+documentado. Antes de propor remocao, procurar em `pg_trigger`, `cron.job`, `pg_policy`, `pg_views` e nos `docs/qa` pelo nome.
+
+**Licao.** A varredura de orfao so vale se cruzar as cinco camadas: codigo, banco, cron, trigger e documentacao. Cruzar so o codigo
+produz dois erros opostos -- chamar de morto o que e operacional e chamar de pronto o que nunca foi montado.
