@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "docs(qa): fechar validacoes das etapas 306 e 310 e registrar a auditoria das 80 PRs fechadas sem merge (#842)",
-   "feat(queues): criar a tabela dos requisitos de habilidade por fila (#830)",
-   "fix(inbox): avisar que a resposta nao foi entregue quando nao ha provedor de envio (#841)",
-   "docs(auditoria): remove os marcadores de conflito deixados em auditoria-pendencias (#840)",
-   "infra: deploy de edge no push da main + fim do logged:true falso nos alertas (#825)"
+   "infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)",
+   "chore: inventario do estado real [auto] (#848)",
+   "docs(qa): auditoria de branches e tags (A-371) (#846)",
+   "docs(qa): registrar a auditoria operacional de 13/12 (A-370) (#845)",
+   "docs(qa): fechar as validacoes que dependiam de medicao em producao (#843)"
   ]
  },
  "pr_template": null,

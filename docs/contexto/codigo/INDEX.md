@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `49321bce6890927a6e336969e4b09e7d8fbe2b81` (2026-12-12T18:24:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9af0cf9526e1579a951c0554400f269249693f2` (2026-12-12T21:57:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -401,27 +401,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12029 nós · 31188 arestas · 1064 comunidades · grafo do commit `49321bce`
+- 12029 nós · 31188 arestas · 1064 comunidades · grafo do commit `f9af0cf9`
 - comunidades maiores: lucide-react (303), vitest (281), supabase/client.ts (242), cn (237), react (200), buildCorsHeaders (184), badge.tsx (178), @tanstack/react-query (177), protectedRoutes.tsx (163), sonner (133), button.tsx (119), ONDA 2 — Fluxos principais quebrados (056–100) (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (175)
+- docs/qa/05-PROGRESSO.md (174)
 - docs/edge-functions/README.md (49)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (17)
 - .github/workflows/ci.yml (15)
-- docs/qa/04-PLANO.md (14)
+- docs/qa/04-PLANO.md (15)
 - src/integrations/supabase/types.ts (14)
 - bun.lock (13)
 - .env.example (10)
 - package.json (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
-- docs/agentes/banco.md (8)
 - src/hooks/useSipCall.ts (8)
 - .github/workflows/inventario-estado-semanal.yml (7)
 - deno.lock (7)
+- docs/agentes/banco.md (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -465,6 +465,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `f9af0cf` infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)
+- 2026-12-13 `7de482b` chore: inventario do estado real [auto] (#848)
+- 2026-12-12 `190dbe6` docs(qa): auditoria de branches e tags (A-371) (#846)
+- 2026-12-12 `d69c1fb` docs(qa): registrar a auditoria operacional de 13/12 (A-370) (#845)
+- 2026-12-12 `a57c15f` docs(qa): fechar as validacoes que dependiam de medicao em producao (#843)
 - 2026-12-12 `49321bc` docs(qa): fechar validacoes das etapas 306 e 310 e registrar a auditoria das 80 PRs fechadas sem merge (#842)
 - 2026-12-12 `0bc0e24` feat(queues): criar a tabela dos requisitos de habilidade por fila (#830)
 - 2026-12-12 `99319b0` fix(inbox): avisar que a resposta nao foi entregue quando nao ha provedor de envio (#841)
@@ -475,11 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `bf3fe2c` docs(qa): registra A-365 (fila de runners travada) com a medicao de 0 runner disponivel (#839)
 - 2026-12-12 `2a5331b` fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)
 - 2026-12-12 `9bf18b1` docs(auditoria): comprova que os jobs de cron da etapa de bloat/indices existem em producao (#836)
-- 2026-12-12 `e9067c4` fix(banco): fixa security_invoker nas 3 views de diagnostico e fecha o drift (etapa 320) (#834)
-- 2026-12-12 `9f7285b` fix(inventario): remove dois falsos positivos do gerador (RLS allowlist e invoke em comentario) (#832)
-- 2026-12-12 `437698b` chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)
-- 2026-12-12 `9a0677f` fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)
-- 2026-12-12 `1df496d` fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

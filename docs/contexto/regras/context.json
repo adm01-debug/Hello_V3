@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "49321bce6890927a6e336969e4b09e7d8fbe2b81",
+  "sha": "f9af0cf9526e1579a951c0554400f269249693f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-12 21:54 UTC",
+  "generated_at": "2026-12-13 01:05 UTC",
   "files_total": 2221,
   "code_files": 1988,
   "code_lines": 244433
@@ -139352,10 +139352,60 @@
   }
  },
  "git": {
-  "sha": "49321bce6890927a6e336969e4b09e7d8fbe2b81",
+  "sha": "f9af0cf9526e1579a951c0554400f269249693f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f9af0cf",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)",
+    "files": [
+     ".github/workflows/cancel-runs-obsoletos.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "7de482b",
+    "date": "2026-12-13",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#848)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
+   {
+    "sha": "190dbe6",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): auditoria de branches e tags (A-371) (#846)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "d69c1fb",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): registrar a auditoria operacional de 13/12 (A-370) (#845)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "a57c15f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): fechar as validacoes que dependiam de medicao em producao (#843)",
+    "files": [
+     "docs/pendencias/WIRING-02-livetranslationpanel.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "49321bc",
     "date": "2026-12-12",
@@ -139631,79 +139681,36 @@
      "supabase/tests/role_helpers_stable_rls_test.sql",
      "supabase/tests/user_profiles_agent_id_guard_rls_test.sql"
     ]
-   },
-   {
-    "sha": "9adf178",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(colaboradores): sincronizar o espelho do DP dentro do banco (#797)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/sync_colaboradores_dp_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "d818047",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): impedir que o sistema fique sem ultimo administrador ativo (#777)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
-     "supabase/tests/user_roles_ultimo_admin_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "9238aa6",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(banco): reagendar os jobs de manutencao ausentes em producao (#793)",
-    "files": [
-     "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/cron_jobs_manutencao_test.sql"
-    ]
-   },
-   {
-    "sha": "d0a8e49",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): impedir troca de agent_id no proprio perfil (#787)",
-    "files": [
-     "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
-     "supabase/tests/user_profiles_agent_id_guard_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "8ae7626",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ci): repo de terceiro com 403 nao pode derrubar o job de migrations (#776)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    17
-   ],
-   [
-    "supabase/migrations/manifest.json",
-    7
+    19
    ],
    [
     "docs/qa/04-PLANO.md",
-    6
+    7
+   ],
+   [
+    "supabase/migrations/manifest.json",
+    5
+   ],
+   [
+    ".github/workflows/cancel-runs-obsoletos.yml",
+    2
+   ],
+   [
+    "inventario/estado/banco.json",
+    2
+   ],
+   [
+    "docs/pendencias/WIRING-02-livetranslationpanel.md",
+    2
    ],
    [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
-    4
+    2
    ],
    [
     "docs/edge-functions/README.md",
@@ -139722,8 +139729,12 @@
     2
    ],
    [
-    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
-    2
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
+    "inventario/estado/rotas.json",
+    1
    ],
    [
     "supabase/migrations/20261213130000_queue_skill_requirements.sql",
@@ -139751,22 +139762,6 @@
    ],
    [
     "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/notify-blocked-ip/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/notify-new-device/index.ts",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
     1
    ]
   ]

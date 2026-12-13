@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "49321bce6890927a6e336969e4b09e7d8fbe2b81",
+  "commit": "f9af0cf9526e1579a951c0554400f269249693f2",
   "branch": "main",
-  "data_commit": "2026-12-12T18:24:17-03:00",
+  "data_commit": "2026-12-12T21:57:22-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f9af0cf",
+    "data": "2026-12-12",
+    "assunto": "infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)"
+   },
+   {
+    "sha": "7de482b",
+    "data": "2026-12-13",
+    "assunto": "chore: inventario do estado real [auto] (#848)"
+   },
+   {
+    "sha": "190dbe6",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): auditoria de branches e tags (A-371) (#846)"
+   },
+   {
+    "sha": "d69c1fb",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): registrar a auditoria operacional de 13/12 (A-370) (#845)"
+   },
+   {
+    "sha": "a57c15f",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): fechar as validacoes que dependiam de medicao em producao (#843)"
+   },
    {
     "sha": "49321bc",
     "data": "2026-12-12",
@@ -106,34 +131,9 @@
     "sha": "ebb8f03",
     "data": "2026-12-12",
     "assunto": "fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)"
-   },
-   {
-    "sha": "a6e05f6",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): corrigir o encoding da etapa 301 no plano (#815)"
-   },
-   {
-    "sha": "c7d7efe",
-    "data": "2026-12-12",
-    "assunto": "feat(telefonia): gravar na trilha a sugestao de reconectar o SIP (#805)"
-   },
-   {
-    "sha": "d25f9cc",
-    "data": "2026-12-12",
-    "assunto": "chore(docs): registrar a etapa 309 (suite de RLS sem dado ambiente) (#814)"
-   },
-   {
-    "sha": "a0c0717",
-    "data": "2026-12-12",
-    "assunto": "feat(seguranca): semear a matriz de permissoes que nunca chegou a producao (#801)"
-   },
-   {
-    "sha": "6f18226",
-    "data": "2026-12-12",
-    "assunto": "fix(testes): suite de RLS contra producao volta a passar (#813)"
    }
   ],
-  "arquivos_mudados_7d": 613,
+  "arquivos_mudados_7d": 561,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 175
+    "mudancas": 174
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 86
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 175
+    "mudancas": 174
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -242,10 +242,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 8
    },
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "deno.lock",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
@@ -309,6 +309,10 @@
    },
    {
     "autor": "Joaquim Ataides",
+    "commits": 1
+   },
+   {
+    "autor": "github-actions[bot]",
     "commits": 1
    }
   ]
