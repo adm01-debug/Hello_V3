@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "654da0107c65cd31b85d1eb1ffa4ebfdb0c87926",
+  "sha": "76afeba842922b59d7f73e7025387897b1790fbb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 11:00 UTC",
-  "files_total": 2239,
-  "code_files": 2005,
-  "code_lines": 246479
+  "generated_at": "2026-12-13 14:30 UTC",
+  "files_total": 2240,
+  "code_files": 2006,
+  "code_lines": 246532
  },
  "version": "1.3.2",
- "facts_hash": "e20beea14cea7bf4",
+ "facts_hash": "a8110d30fdb36138",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".tsx": 769,
    ".ts": 734,
-   ".sql": 458,
+   ".sql": 459,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -28105,6 +28105,7 @@
    "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
    "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
    "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
+   "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -38213,8 +38214,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 370,
-   "lines": 27063,
+   "files": 371,
+   "lines": 27116,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -138973,6 +138974,10 @@
    "path": "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
    "lines": 28
   },
+  "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql": {
+   "path": "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
+   "lines": 53
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -139784,10 +139789,38 @@
   }
  },
  "git": {
-  "sha": "654da0107c65cd31b85d1eb1ffa4ebfdb0c87926",
+  "sha": "76afeba842922b59d7f73e7025387897b1790fbb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "76afeba",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)",
+    "files": [
+     "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql"
+    ]
+   },
+   {
+    "sha": "1328aac",
+    "date": "2026-12-13",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#880)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json"
+    ]
+   },
+   {
+    "sha": "1c847b6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): terceira passada - 3 PRs fechadas e 3 branches orfas provadas byte a byte (A-402) (#879)",
+    "files": [
+     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md"
+    ]
+   },
    {
     "sha": "654da01",
     "date": "2026-12-13",
@@ -140120,66 +140153,44 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "d69c1fb",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): registrar a auditoria operacional de 13/12 (A-370) (#845)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "a57c15f",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): fechar as validacoes que dependiam de medicao em producao (#843)",
-    "files": [
-     "docs/pendencias/WIRING-02-livetranslationpanel.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "49321bc",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): fechar validacoes das etapas 306 e 310 e registrar a auditoria das 80 PRs fechadas sem merge (#842)",
-    "files": [
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    16
    ],
    [
     "docs/audits/pendencias-2026-07.md",
     5
    ],
    [
+    "inventario/estado/banco.json",
+    3
+   ],
+   [
+    "inventario/estado/edges.json",
+    3
+   ],
+   [
+    "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
+    2
+   ],
+   [
     "docs/qa/04-PLANO.md",
-    4
+    2
    ],
    [
     "docs/edge-functions/README.md",
     2
    ],
    [
-    "inventario/estado/banco.json",
-    2
-   ],
-   [
-    "inventario/estado/edges.json",
-    2
-   ],
-   [
     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
     2
+   ],
+   [
+    "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
+    1
    ],
    [
     "src/components/admin/extensions/ExtensionsTable.tsx",
@@ -140223,14 +140234,6 @@
    ],
    [
     "src/hooks/useRateLimitData.ts",
-    1
-   ],
-   [
-    "src/hooks/useRingtoneSettings.ts",
-    1
-   ],
-   [
-    "src/hooks/useSecurityAlertNotifications.ts",
     1
    ]
   ]

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "654da0107c65cd31b85d1eb1ffa4ebfdb0c87926",
+  "commit": "76afeba842922b59d7f73e7025387897b1790fbb",
   "branch": "main",
-  "data_commit": "2026-12-13T07:13:27-03:00",
+  "data_commit": "2026-12-13T10:55:17-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "76afeba",
+    "data": "2026-12-13",
+    "assunto": "feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)"
+   },
+   {
+    "sha": "1328aac",
+    "data": "2026-12-13",
+    "assunto": "chore: inventario do estado real [auto] (#880)"
+   },
+   {
+    "sha": "1c847b6",
+    "data": "2026-12-13",
+    "assunto": "docs(auditoria): terceira passada - 3 PRs fechadas e 3 branches orfas provadas byte a byte (A-402) (#879)"
+   },
    {
     "sha": "654da01",
     "data": "2026-12-13",
@@ -116,24 +131,9 @@
     "sha": "0fd9382",
     "data": "2026-12-12",
     "assunto": "fix(banco): fixar search_path em helpers.notification_source_type_valido(text) (A-376) (#852)"
-   },
-   {
-    "sha": "062e544",
-    "data": "2026-12-12",
-    "assunto": "fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)"
-   },
-   {
-    "sha": "a47c4c8",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)"
-   },
-   {
-    "sha": "f9af0cf",
-    "data": "2026-12-12",
-    "assunto": "infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)"
    }
   ],
-  "arquivos_mudados_7d": 581,
+  "arquivos_mudados_7d": 582,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/components/calls",
@@ -218,12 +218,12 @@
     "mudancas": 17
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
     "arquivo": "bun.lock",
@@ -290,18 +290,18 @@
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/ci/apply-migrations.sh",
+    "arquivo": "inventario/estado/banco.json",
     "mudancas": 5
    },
    {
-    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
+    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 2
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2189,
+  "arquivos_total": 2190,
   "arquivos_codigo": 1546,
   "linhas_codigo": 208423,
   "rotas": 110,
@@ -326,7 +326,7 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 370,
+  "migrations": 371,
   "cron_jobs": 34,
   "testes": 613,
   "workflows": 8,
