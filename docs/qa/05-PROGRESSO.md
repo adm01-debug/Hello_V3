@@ -1298,3 +1298,31 @@ antigo via `git stash`).
 Fecho do A-389 + A-390: as 28 linhas 🟨 de `docs/estado/` estao **todas** conferidas contra a main. `docs/estado/` e
 um retrato de data anterior e envelhece sozinho; antes de qualquer rodada futura que use esse diretorio como fila de
 trabalho, conferir a linha contra o codigo -- refazer o que ja esta pronto tambem e regressao.
+
+### A-392 - auditoria de pendencias de 05/12 reconferida contra a main: o que resta esta marcado, o resto e regra 8 (13/12)
+
+Varredura das secoes 2 a 6 de `docs/audits/auditoria-pendencias-2026-12-05.md` (394 linhas) contra o codigo de hoje.
+O arquivo e um retrato de 05/12: quase todo item ja recebeu veredito na epoca. O que sobrava **sem** veredito foi
+medido agora, item por item, e o resultado e que **nenhum deles e trabalho entregue que ficou para tras**:
+
+| Item | Texto do auditor | Estado real em 2026-12-13 |
+|---|---|---|
+| **134** | "`apply-migrations.sh` existe, mas nenhum workflow o chama" | chamado em `.github/workflows/ci.yml:272` e `.github/workflows/banco-virgem.yml:74` |
+| **225** | "PR #459 fechada sem merge, branch apagada" | a sonda existe na main: `supabase/tests/etapa_225_lock_otimista_rls_test.sql`, criada pela #654 e ligada ao job `Banco descartavel • apply + RLS` -- fixa o contrato do trigger (`version` divergente, `version` omitida e `version` correta), nao so o mock que o plano criticava |
+| **014** | "Assinatura email-inbound -- PR #421" | `email-inbound/index.ts:6,37` usa `verifyHmac`; a PR nao deixou nada aberto |
+| **020** | "a senha mestre continua em uso; o ledger marca `[~]`" | fechado em 2026-12-08 (helper `sip-secret.ts` + `20261129120000_voip_trunk_vault.sql`, aplicada em producao) |
+| **237** | "Paginacao de 50 quebrou consumidores que esperavam a lista inteira" | entregue na #865 (A-320): `useAccounts`/`useContacts` voltam ao default sem paginar e as duas telas com "Carregar mais" passam `paginar: true` |
+| **272** | "O teste de toque 44px e flaky no CI (o 'Close' do tour)" | **falso positivo**: nao existe nenhum teste de alvo de toque em `src/` nem em `scripts/ci/__tests__/` (grep por `44` + `toque|touch|tour` nao acha arquivo de teste); os `h-11 w-11` do softphone sao a correcao do proprio alvo, nao um teste. Nada a estabilizar. |
+| **268** | "So 2 telas ganharam estado vazio explicativo" | 6 telas agora (A-391, #870) |
+| **040** (residuo) | "o conserto da chave anon nas migrations existe, mas o residuo continua" | `cron_credentials_rls_test.sql` exige `count(*) from cron.job where command like '%supabase.co%'` = 0 **e** nenhuma funcao com JWT literal, entao o residuo tem guard rodando no `migrations.yml modo=verificar`; regravar a chave anon nas migrations seria regressao (a etapa 040 trocou justamente isso por `public.edge_function_url()` + Vault) |
+| **Locking otimista em 7 entidades** (fora do plano) | "incluindo playbooks" | confirmado por desenho: `20260418132329_*:66` documenta `deals, contacts, agents, cadences, playbooks, accounts, success_plans`; nenhuma entidade ficou sem gatilho |
+| **Scripts orfaos com DSN / `rejectUnauthorized:false`** (fora do plano) | "4 destrutivos com host de producao" | os 4 `scripts/diagnostico/*.mjs` **nao tem** DSN literal: leem `SUPABASE_DB_URL`, `DB_PASSWORD`, `DB_HOST` do ambiente (linha 7-16 de cada); `migrar.mjs` tambem le do ambiente. O `rejectUnauthorized:false` deles e o mesmo do pooler do Supabase (certificado nao encadeavel) e nao ha segredo no arquivo. Nada a remover. |
+
+**O que resta do arquivo e decisao do dono, nao codigo esquecido:** 037 (autorizacao de discagem no servidor -- a
+propria etapa manda apresentar as opcoes (a)/(b) e **nao implementar** antes da escolha, e isso muda o caminho do
+softphone), guard do ultimo admin (#777) e as demais linhas de regra 8. Fora do plano, os temas de telefonia
+(Wavoip fachada, gravacao so do microfone local, ElevenLabs stub, call parking) dependem do **lado A da telefonia** --
+nao existe caminho de codigo que os feche so no repositorio.
+
+Metodo: leitura das linhas 32-362 do arquivo + `grep` de cada alvo citado no codigo atual. Nenhum item foi marcado
+como resolvido sem a linha de prova na coluna da direita.
