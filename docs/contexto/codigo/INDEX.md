@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1602ad5590b2925578877fd94cf9d4a1357e219` (2026-12-13T16:46:43Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7fa1ef9f1958991756ec515a69b7bb223b8886bd` (2026-12-13T16:31:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2192 |
 | arquivos_codigo | 1546 |
-| linhas_codigo | 208422 |
+| linhas_codigo | 208450 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -401,13 +401,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12140 nós · 31395 arestas · 1082 comunidades · grafo do commit `c1602ad5`
+- 12140 nós · 31395 arestas · 1082 comunidades · grafo do commit `7fa1ef9f`
 - comunidades maiores: lucide-react (310), vitest (226), supabase/client.ts (211), buildCorsHeaders (196), react (186), badge.tsx (159), traceHeaders (140), usePageTitle (140), utils.ts (129), @tanstack/react-query (126), protectedRoutes.tsx (117), sonner (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (168)
+- docs/qa/05-PROGRESSO.md (167)
 - docs/edge-functions/README.md (51)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - docs/qa/04-PLANO.md (18)
@@ -418,8 +418,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (9)
 - .env.example (8)
 - src/components/calls/UnifiedSoftphone.tsx (8)
-- src/hooks/useSipCall.ts (8)
 - .github/workflows/inventario-estado-semanal.yml (7)
+- src/hooks/useSipCall.ts (7)
 - deno.lock (6)
 - docs/agentes/banco.md (6)
 
@@ -465,6 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `7fa1ef9` fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)
 - 2026-12-13 `c1602ad` perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)
 - 2026-12-13 `47df052` fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)
 - 2026-12-13 `a8dc7ac` fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)
@@ -479,7 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `fa5fa6b` fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)
 - 2026-12-13 `33231e0` fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)
 - 2026-12-13 `190e62c` feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)
-- 2026-12-13 `92c95dc` fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1602ad559` · branch `main` · 2026-12-13 17:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7fa1ef9f19` · branch `main` · 2026-12-13 19:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2786,7 +2786,7 @@ _nenhum item encontrado_
 | Chamada bloqueada por compliance | `src/hooks/useMultiChannelCall.ts` |
 | Erro ao adicionar dispositivo | `src/hooks/useMultiDeviceRing.ts` |
 | Erro ao salvar preferências | `src/hooks/useNotificationPreferences.ts` |
-| … +290 linhas — lista completa em `context.json` | |
+| … +291 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2840,7 +2840,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4218 testes em 518 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4219 testes em 518 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3072,6 +3072,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
 | `src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx` | 7 | useRealtimeHoldAlerts · initializes and fetches unread count · toggles notifications on and off · requests browser notification permission … |
 | `src/hooks/__tests__/useRoutingRules.coverage.test.tsx` | 7 | useRoutingRules (coverage) · loads rules · rules fetch error · upsert success … |
+| `src/hooks/__tests__/useScorecards.transicao.test.tsx` | 7 | useScorecards.updateStatus · aceita draft -> submitted · aceita draft -> approved (aprovacao direta pelo supervisor) · recusa transicao inexistente na maquina de estados … |
 | `src/hooks/__tests__/useTodayCallStats.test.tsx` | 7 | useTodayCallStats · conta total, atendidas e perdidas do dia e calcula a media das atendidas · nao inventa numeros quando o usuario nao tem agente vinculado · expoe erro e zera as metricas quando a leitura de call_sessions falha … |
 | `src/hooks/__tests__/useVoipQualityForecast.coverage.test.tsx` | 7 | useVoipQualityForecast · returns forecast payload via functions.invoke · throws on invoke error · useVoipQualityForecastFetch … |
 | `src/hooks/__tests__/useWebhookConfig.test.tsx` | 7 | useWebhookConfig · hidrata o estado com o que esta persistido · modal fecha por padrao e abre copiando o estado salvo para o rascunho · salvar com erro bloqueia, avisa e nao persiste … |
@@ -3111,7 +3112,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx` | 6 | useOptimisticLockConflicts · aggregates stats for default 24h period · applies table filter via eq and to the RPC · does not filter when tableFilter is  … |
 | `src/hooks/__tests__/useQueueSkillRequirements.test.tsx` | 6 | useQueueSkillRequirements · agrupa requisitos por nome da fila · grava com onConflict queue_name,skill_id e normaliza os limites · remove requisito por id … |
 | `src/hooks/__tests__/useRateLimitData.writeResult.test.tsx` | 6 | useRateLimitData — resultado real das escritas · pede a contagem ao banco nas duas escritas · unblockIP nao anuncia sucesso quando 0 linhas foram alteradas · unblockIP anuncia sucesso quando a linha foi alterada … |
-| `src/hooks/__tests__/useScorecards.transicao.test.tsx` | 6 | useScorecards.updateStatus · aceita draft -> submitted · aceita draft -> approved (aprovacao direta pelo supervisor) · recusa transicao inexistente na maquina de estados … |
 | `src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx` | 6 | useTrunkFailoverMonitor · subscribes to channel and cleans up on unmount · fires a warning toast when failover_count increases · does not fire when failover_count did not increase … |
 | `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
 | `src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx` | 6 | useTrunkUsageReporter · records usage when trunk context present · no-op when no trunk_id · no-op when start given null … |
