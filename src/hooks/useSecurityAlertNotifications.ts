@@ -75,6 +75,9 @@ export function useSecurityAlertNotifications({
       return last ? { createdAt: last.created_at, id: last.id } : null;
     },
     staleTime: 30_000,
+    // Canal inerte pela publicação vazia (A-393/A-394): o painel de alertas de
+    // segurança relê sozinho.
+    refetchInterval: 60_000,
   });
 
   useEffect(() => {

@@ -38,6 +38,7 @@ export function useRingtoneSettings() {
   const userIdRef = useRef<string | null>(null);
   /** Rótulo deste dispositivo, calculado uma vez (evita ler navigator a cada render). */
   const deviceLabelRef = useRef<string>(getCurrentDeviceLabel());
+  const ringtoneStampRef = useRef<string>('');
 
 
   /** Último valor efetivamente aplicado aqui — usado para ignorar o eco da própria escrita. */
@@ -106,68 +107,107 @@ export function useRingtoneSettings() {
   }, []);
 
   /**
-   * Propagação em tempo real: quando o perfil é atualizado em outra aba ou
-   * dispositivo, o toque muda aqui sem recarregar a página. Os valores vindos
-   * do banco passam pelos mesmos normalizadores usados na escrita, então um
-   * preset removido ou um volume fora de faixa degrada para o padrão.
+   * Propagação entre abas/dispositivos: quando o perfil muda em outro aparelho,
+   * o toque muda aqui sem recarregar a página. Os valores vindos do banco passam
+   * pelos mesmos normalizadores da escrita, então preset removido ou volume fora
+   * de faixa degrada para o padrão.
    *
-   * Eco da própria escrita: a atualização feita neste dispositivo também volta
-   * pelo canal. Comparamos com o último valor gravado localmente e só sinalizamos
-   * "atualizado em outro dispositivo" quando algo de fato divergiu.
+   * O canal Realtime de user_profiles não entrega nada (a publicação
+   * supabase_realtime está vazia em produção — A-393/A-394), então a releitura do
+   * perfil a cada 30 s faz o papel do canal, comparando o carimbo
+   * ringtone_updated_at. O corpo de aplicação é o mesmo nos dois caminhos e o eco
+   * da própria escrita continua sendo ignorado por comparação de valor.
    */
   useEffect(() => {
     if (!userId) return;
+
+    type RingtonePayload = {
+      ringtone_preset?: unknown;
+      ringtone_volume?: unknown;
+      ringtone_updated_by_device?: unknown;
+    } | null;
+
+    let cancelled = false;
+    let first = true;
+
+    const applyRemote = (next: RingtonePayload) => {
+      if (!next) return;
+
+      let changed = false;
+
+      if (typeof next.ringtone_preset === 'string' && next.ringtone_preset.length > 0) {
+        const resolved = getRingtonePreset(next.ringtone_preset).id;
+        if (resolved !== localRef.current.presetId) changed = true;
+        localRef.current.presetId = resolved;
+        setPresetId(resolved);
+        saveRingtoneSettings({ presetId: resolved });
+      }
+      if (next.ringtone_volume !== null && next.ringtone_volume !== undefined) {
+        const parsed = clampVolume(Number(next.ringtone_volume));
+        if (Math.abs(parsed - localRef.current.volume) > 0.001) changed = true;
+        localRef.current.volume = parsed;
+        setVolume(parsed);
+        saveRingtoneSettings({ volume: parsed });
+      }
+
+      if (!changed) return;
+
+      const origin = sanitizeDeviceLabel(next.ringtone_updated_by_device);
+      // Origem igual a este dispositivo indica eco de outra aba local:
+      // ainda avisamos, mas sem atribuir a um aparelho diferente.
+      const remote = origin && origin !== deviceLabelRef.current ? origin : null;
+      setRemoteDevice(remote);
+      setRemoteUpdatedAt(Date.now());
+      pushSyncEvent(userId, {
+        subject: 'Toque',
+        detail: getRingtonePreset(localRef.current.presetId).label,
+        device: remote,
+      });
+    };
+
+    const pull = () => {
+      if (cancelled) return;
+      void (async () => {
+        try {
+          const { data, error } = await supabase
+            .from('user_profiles')
+            .select('ringtone_preset, ringtone_volume, ringtone_updated_by_device, ringtone_updated_at')
+            .eq('id', userId)
+            .maybeSingle();
+          if (error) throw error;
+          if (cancelled || !data) return;
+
+          const stamp = String(data.ringtone_updated_at ?? '');
+          if (first) {
+            first = false;
+            ringtoneStampRef.current = stamp;
+            return;
+          }
+          if (!stamp || stamp === ringtoneStampRef.current) return;
+          ringtoneStampRef.current = stamp;
+          applyRemote(data as RingtonePayload);
+        } catch (error) {
+          // Preferência acessória: a próxima leitura tenta de novo.
+          log.warn('Falha ao propagar preferência de toque do perfil', { error });
+        }
+      })();
+    };
+
+    pull();
+    const poll = setInterval(pull, 30_000);
 
     const channel = supabase
       .channel(`ringtone-profile-${userId}`)
       .on(
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'user_profiles', filter: `id=eq.${userId}` },
-        (payload) => {
-          const next = payload.new as {
-            ringtone_preset?: unknown;
-            ringtone_volume?: unknown;
-            ringtone_updated_by_device?: unknown;
-          } | null;
-          if (!next) return;
-
-          let changed = false;
-
-          if (typeof next.ringtone_preset === 'string' && next.ringtone_preset.length > 0) {
-            const resolved = getRingtonePreset(next.ringtone_preset).id;
-            if (resolved !== localRef.current.presetId) changed = true;
-            localRef.current.presetId = resolved;
-            setPresetId(resolved);
-            saveRingtoneSettings({ presetId: resolved });
-          }
-          if (next.ringtone_volume !== null && next.ringtone_volume !== undefined) {
-            const parsed = clampVolume(Number(next.ringtone_volume));
-            if (Math.abs(parsed - localRef.current.volume) > 0.001) changed = true;
-            localRef.current.volume = parsed;
-            setVolume(parsed);
-            saveRingtoneSettings({ volume: parsed });
-          }
-
-          if (changed) {
-            const origin = sanitizeDeviceLabel(next.ringtone_updated_by_device);
-            // Origem igual a este dispositivo indica eco de outra aba local:
-            // ainda avisamos, mas sem atribuir a um aparelho diferente.
-            const remote = origin && origin !== deviceLabelRef.current ? origin : null;
-            setRemoteDevice(remote);
-            setRemoteUpdatedAt(Date.now());
-            pushSyncEvent(userId, {
-              subject: 'Toque',
-              detail: getRingtonePreset(localRef.current.presetId).label,
-              device: remote,
-            });
-          }
-
-        },
+        (payload) => applyRemote(payload.new as RingtonePayload),
       )
-
       .subscribe();
 
     return () => {
+      cancelled = true;
+      clearInterval(poll);
       void supabase.removeChannel(channel);
     };
   }, [userId]);
