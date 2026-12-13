@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 608,
+ "total": 610,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 503
+  "unit": 505
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 495
+   "arquivos": 497
   },
   {
    "padrao": "tests/",
@@ -642,6 +642,15 @@
     "src/hooks/useRenewals.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/components/settings/BitrixIntegration.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx",
@@ -2474,6 +2483,15 @@
     "src/hooks/useVoipQualityMonitor.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useVoipRecommendationActions.check.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/hooks/useVoipRecommendationActions.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useVoipRecommendationActions.test.tsx",
@@ -4947,6 +4965,7 @@
   "src/components/queues/QueueSkillRequirements.tsx": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
   "src/components/renewals/RenewalDialog.tsx": 1,
+  "src/components/settings/BitrixIntegration.tsx": 1,
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
   "src/components/supervisor/panel/types.ts": 1,
   "src/components/ui/button.tsx": 1,
@@ -5135,7 +5154,7 @@
   "src/hooks/useVoipQualityAlertsSummary.ts": 1,
   "src/hooks/useVoipQualityForecast.ts": 1,
   "src/hooks/useVoipQualityMonitor.ts": 1,
-  "src/hooks/useVoipRecommendationActions.ts": 1,
+  "src/hooks/useVoipRecommendationActions.ts": 2,
   "src/hooks/useVoipRecommendationHistory.ts": 1,
   "src/hooks/useVoipRecommendationInsights.ts": 1,
   "src/hooks/useVoipRecommendationSimulate.ts": 1,

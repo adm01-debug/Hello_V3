@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7fc8737dd0` · branch `main` · 2026-12-13 07:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92c95dc675` · branch `main` · 2026-12-13 07:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2617,6 +2617,7 @@ _nenhum item encontrado_
 | ; day: string; alert: SecurityNotification; key: string }   \| { kind:  | `src/components/security-alerts/VirtualTimeline.tsx` |
 |  className= | `src/components/security-alerts/WebhookConfigDialog.tsx` |
 | Não foi possível copiar | `src/components/security-alerts/WebhookHistoryEntryRow.tsx` |
+| Não foi possível salvar a configuração de log | `src/components/settings/BitrixIntegration.tsx` |
 | Não foi possível processar a fila agora | `src/components/settings/BitrixSyncStatus.tsx` |
 | O navegador bloqueou a cópia; selecione o texto manualmente | `src/components/settings/ChatWidgetSettings.tsx` |
 | ${fnName} executado, mas a auditoria não registrou a ação | `src/components/settings/SystemMaintenancePanel.tsx` |
@@ -2780,8 +2781,7 @@ _nenhum item encontrado_
 | Chamada bloqueada por compliance | `src/hooks/useMultiChannelCall.ts` |
 | Erro ao adicionar dispositivo | `src/hooks/useMultiDeviceRing.ts` |
 | Erro ao salvar preferências | `src/hooks/useNotificationPreferences.ts` |
-| Not authenticated | `src/hooks/useNotificationPreferences.ts` |
-| … +289 linhas — lista completa em `context.json` | |
+| … +290 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2835,7 +2835,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4191 testes em 513 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4199 testes em 515 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3139,7 +3139,7 @@ _nenhum item encontrado_
 | `supabase/functions/voip-sla-report/__tests__/index.test.ts` | 6 | voip-sla-report: exige Authorization · voip-sla-report: rejeita token inválido · voip-sla-report: rejeita period inválido · voip-sla-report: aceita period=day/week/month na shape … |
 | `supabase/functions/voip-trunks-healthcheck/index.test.ts` | 6 | voip-trunks-healthcheck: CORS handling · voip-trunks-healthcheck: returns 401 for unauthorized requests · voip-trunks-healthcheck: basic execution logic · voip-trunks-healthcheck: mede OPTIONS SIP de verdade em servidor TCP … |
 | `supabase/functions/whatsapp-inbound/contract.test.ts` | 6 | WhatsApp Inbound V1 - Valid Payload · WhatsApp Inbound V1 - Missing Required Fields · WhatsApp Inbound V1 - Invalid Attachment URL · WhatsApp Inbound V2 - Valid Payload (New ID field) … |
-| … +213 linhas — lista completa em `context.json` | | |
+| … +215 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3228,6 +3228,8 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useVoipExecutiveSummary.ts` |
 | `invoke(` | `src/hooks/useVoipQualityAlertsSummary.ts` |
 | `invoke(` | `src/hooks/useVoipQualityForecast.ts` |
+| `notify_ops_volume_drop` | `src/hooks/useVoipRecommendationActions.ts` |
+| `notify_supervisor_quality_drift` | `src/hooks/useVoipRecommendationActions.ts` |
 | `invoke(` | `src/hooks/useVoipRecommendationHistory.ts` |
 | `invoke(` | `src/hooks/useVoipRecommendationInsights.ts` |
 | `invoke(` | `src/hooks/useVoipRecommendationSimulate.ts` |

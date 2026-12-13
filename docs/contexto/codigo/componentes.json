@@ -3910,7 +3910,7 @@
     "BitrixIntegration"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 199,
    "dominio": "components/settings",
    "hooks_locais": [
     "useBitrix"

@@ -5161,7 +5161,7 @@
    "hooks_exportados": [
     "useRecordVoipRecommendationAction"
    ],
-   "linhas": 62,
+   "linhas": 73,
    "dominio": "hooks",
    "tabelas": [
     "voip_recommendation_actions"
@@ -5178,7 +5178,7 @@
     "src/components/network/QualityForecastCard.tsx",
     "src/components/network/VoipRecommendationsPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useVoipRecommendationHistory.ts",

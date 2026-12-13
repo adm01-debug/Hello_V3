@@ -3216,8 +3216,8 @@
   {
    "modulo": "components/settings",
    "arquivos": 7,
-   "testes": 0,
-   "linhas": 893,
+   "testes": 1,
+   "linhas": 906,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3915,7 +3915,7 @@
    "modulo": "hooks",
    "arquivos": 187,
    "testes": 0,
-   "linhas": 25400,
+   "linhas": 25411,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4985,7 +4985,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 208,
+   "testes": 209,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

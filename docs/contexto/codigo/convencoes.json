@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (495)",
+   "co-localizado (__tests__) (497)",
    "tests/ (16)",
    "co-localizado (*.test) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)",
+   "docs(qa): A-388 - estados pendentes conferidos em 13/12 (permissoes, RH, trigger, contexto) (#865)",
+   "fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)",
    "test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)",
-   "docs(qa): A-387 - varredura de orfao de 2026-12-13 e as 3 funcoes operacionais (#864)",
-   "fix(edges): corpo ausente ou nao-JSON responde 400 em vez de 500 em quatro edges (#860)",
-   "chore: inventario do estado real [auto] (#861)",
-   "fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)"
+   "docs(qa): A-387 - varredura de orfao de 2026-12-13 e as 3 funcoes operacionais (#864)"
   ]
  },
  "pr_template": null,

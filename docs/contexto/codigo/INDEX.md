@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7fc8737dd0d5bfa90beedcd1821aebec5179aacf` (2026-12-13T04:21:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `92c95dc6750ead19fd064bae3e6962e42dc37e91` (2026-12-13T04:35:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1498), SQL (458), Markdown (140), JavaScript (39), JSON (15), YAML (9), Python (5), Shell (5)
+- linguagens: TypeScript (1500), SQL (458), Markdown (140), JavaScript (39), JSON (15), YAML (9), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2183 |
-| arquivos_codigo | 1541 |
-| linhas_codigo | 207324 |
+| arquivos_total | 2185 |
+| arquivos_codigo | 1543 |
+| linhas_codigo | 207502 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 176 |
 | migrations | 370 |
 | cron_jobs | 34 |
-| testes | 608 |
+| testes | 610 |
 | workflows | 8 |
 | scripts | 44 |
 | docs_md | 140 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (330), src/pages (131), src/contexts (6)
 - hooks: src/hooks (193), src/components (12), src/contexts (6)
 - servicos_logica: src/lib (91), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (495), tests/ (16), co-localizado (*.test) (6)
+- testes: co-localizado (__tests__) (497), tests/ (16), co-localizado (*.test) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/diagnostico (12), scripts/inventario (7)
@@ -401,17 +401,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12062 nós · 31213 arestas · 1086 comunidades · grafo do commit `7fc8737d`
-- comunidades maiores: lucide-react (292), vitest (264), supabase/client.ts (263), 5. Em uso por rota (247), react (209), cn (205), buildCorsHeaders (193), Onda 6 — Performance (236–258, 23 etapas) (155), badge.tsx (152), @tanstack/react-query (151), sonner (139), usePageTitle.ts (123)
+- 12072 nós · 31240 arestas · 1094 comunidades · grafo do commit `92c95dc6`
+- comunidades maiores: lucide-react (331), vitest (294), supabase/client.ts (280), cn (226), protectedRoutes.tsx (210), react (209), traceHeaders (191), @tanstack/react-query (134), safeFormatDatePtBR (133), buildCorsHeaders (127), 5. Em uso por rota (114), A-283 — Extração de campos CRM sem gatilho manual (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (169)
+- docs/qa/05-PROGRESSO.md (167)
 - docs/edge-functions/README.md (51)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
+- docs/qa/04-PLANO.md (17)
 - supabase/migrations/manifest.json (17)
-- docs/qa/04-PLANO.md (16)
 - .github/workflows/ci.yml (15)
 - src/integrations/supabase/types.ts (14)
 - bun.lock (13)
@@ -465,6 +465,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `92c95dc` fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)
+- 2026-12-13 `afcf9a0` docs(qa): A-388 - estados pendentes conferidos em 13/12 (permissoes, RH, trigger, contexto) (#865)
+- 2026-12-13 `1d14a32` fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)
 - 2026-12-13 `7fc8737` test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)
 - 2026-12-13 `f52ab95` docs(qa): A-387 - varredura de orfao de 2026-12-13 e as 3 funcoes operacionais (#864)
 - 2026-12-13 `ceccc90` fix(edges): corpo ausente ou nao-JSON responde 400 em vez de 500 em quatro edges (#860)
@@ -477,9 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `52a00bb` perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)
 - 2026-12-13 `0b2c58f` perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)
 - 2026-12-13 `7eeaa35` chore(docs): registrar C7 fechado, o pin de search_path que a #844 errou e o E2 re-medido (#854)
-- 2026-12-12 `0fd9382` fix(banco): fixar search_path em helpers.notification_source_type_valido(text) (A-376) (#852)
-- 2026-12-12 `062e544` fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)
-- 2026-12-13 `a47c4c8` chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

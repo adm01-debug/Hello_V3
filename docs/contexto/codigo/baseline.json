@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7fc8737dd0d5bfa90beedcd1821aebec5179aacf",
+  "commit": "92c95dc6750ead19fd064bae3e6962e42dc37e91",
   "branch": "main",
-  "data_commit": "2026-12-13T04:21:20-03:00",
+  "data_commit": "2026-12-13T04:35:31-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "92c95dc",
+    "data": "2026-12-13",
+    "assunto": "fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)"
+   },
+   {
+    "sha": "afcf9a0",
+    "data": "2026-12-13",
+    "assunto": "docs(qa): A-388 - estados pendentes conferidos em 13/12 (permissoes, RH, trigger, contexto) (#865)"
+   },
+   {
+    "sha": "1d14a32",
+    "data": "2026-12-13",
+    "assunto": "fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)"
+   },
    {
     "sha": "7fc8737",
     "data": "2026-12-13",
@@ -116,32 +131,17 @@
     "sha": "0bc0e24",
     "data": "2026-12-12",
     "assunto": "feat(queues): criar a tabela dos requisitos de habilidade por fila (#830)"
-   },
-   {
-    "sha": "99319b0",
-    "data": "2026-12-12",
-    "assunto": "fix(inbox): avisar que a resposta nao foi entregue quando nao ha provedor de envio (#841)"
-   },
-   {
-    "sha": "ff5297f",
-    "data": "2026-12-12",
-    "assunto": "docs(auditoria): remove os marcadores de conflito deixados em auditoria-pendencias (#840)"
-   },
-   {
-    "sha": "026c78c",
-    "data": "2026-12-12",
-    "assunto": "infra: deploy de edge no push da main + fim do logged:true falso nos alertas (#825)"
    }
   ],
-  "arquivos_mudados_7d": 536,
+  "arquivos_mudados_7d": 540,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 254
+    "mudancas": 253
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 169
+    "mudancas": 167
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 169
+    "mudancas": 167
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -210,12 +210,12 @@
     "mudancas": 38
    },
    {
-    "arquivo": "supabase/migrations/manifest.json",
+    "arquivo": "docs/qa/04-PLANO.md",
     "mudancas": 17
    },
    {
-    "arquivo": "docs/qa/04-PLANO.md",
-    "mudancas": 16
+    "arquivo": "supabase/migrations/manifest.json",
+    "mudancas": 17
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/qa/06-PAGINAS-PUBLICAS.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2183,
-  "arquivos_codigo": 1541,
-  "linhas_codigo": 207324,
+  "arquivos_total": 2185,
+  "arquivos_codigo": 1543,
+  "linhas_codigo": 207502,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 176,
   "migrations": 370,
   "cron_jobs": 34,
-  "testes": 608,
+  "testes": 610,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 418,
-   "linhas": 50001
+   "arquivos": 419,
+   "linhas": 50092
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 407,
-   "linhas": 54414
+   "arquivos": 408,
+   "linhas": 54501
   },
   "src/integrations": {
    "arquivos": 4,
