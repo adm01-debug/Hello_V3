@@ -110,6 +110,9 @@ export function useExtensionsOverview() {
   return useQuery({
     queryKey: ['extensions-overview'],
     staleTime: 60 * 1000,
+    // Motivo: `supabase_realtime` está sem tabelas (migrations 20260403173838..20260418123303 removem todas), então o
+    // canal `agents` do efeito acima nunca dispara. O intervalo refaz a leitura enquanto a aba está visível.
+    refetchInterval: isVisible ? 60 * 1000 : false,
     refetchIntervalInBackground: false,
     enabled: isVisible,
     queryFn: async (): Promise<ExtensionOverview[]> => {

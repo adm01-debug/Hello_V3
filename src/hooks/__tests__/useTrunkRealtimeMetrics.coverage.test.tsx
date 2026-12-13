@@ -84,4 +84,30 @@ describe('useTrunkRealtimeMetrics', () => {
     expect(result.current.metrics[0].occupancy).toBe(0);
     expect(result.current.metrics[0].latency).toBe(0);
   });
+
+  // Captura o callback do intervalo de releitura sem congelar o relogio do waitFor.
+  function captureInterval(ms: number) {
+    const calls: Array<() => void> = [];
+    const realSetInterval = globalThis.setInterval;
+    vi.spyOn(globalThis, 'setInterval').mockImplementation(((
+      fn: () => void,
+      delay?: number,
+    ) => {
+      if (delay === ms) {
+        calls.push(fn);
+        return 0 as unknown as ReturnType<typeof setInterval>;
+      }
+      return realSetInterval(fn as never, delay) as never;
+    }) as unknown as typeof setInterval);
+    return calls;
+  }
+
+  it('registra releitura da ocupação por intervalo (A-393/A-394)', async () => {
+    const poll = captureInterval(30_000);
+    const { result } = renderHook(() => useTrunkRealtimeMetrics());
+    await waitFor(() => expect(result.current.metrics.length).toBe(2));
+    expect(poll).toHaveLength(1);
+    vi.restoreAllMocks();
+  });
+
 });

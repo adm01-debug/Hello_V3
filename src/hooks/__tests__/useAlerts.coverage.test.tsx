@@ -52,6 +52,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 
 import { toast } from 'sonner';
+import { supabase } from '@/integrations/supabase/client';
 
 describe('useAlerts', () => {
   beforeEach(() => {
@@ -163,5 +164,21 @@ describe('useAlerts', () => {
 
     expect(toast.error).toHaveBeenCalledWith('Erro ao consultar a sessão de teste');
     expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it('relê as duas listas por intervalo quando o Realtime nao dispara', async () => {
+    const intervalSpy = vi.spyOn(globalThis, 'setInterval');
+    const { result } = renderHook(() => useAlerts());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    const readsOf = (table: string) => vi.mocked(supabase.from).mock.calls.filter((c) => c[0] === table).length;
+    const before = readsOf('call_alerts');
+    const interval = intervalSpy.mock.calls.find((c) => c[1] === 30_000);
+    expect(interval).toBeDefined();
+
+    await act(async () => { (interval![0] as () => void)(); });
+    await waitFor(() => expect(readsOf('call_alerts')).toBeGreaterThan(before));
+    expect(readsOf('contact_alerts')).toBeGreaterThan(1);
+    intervalSpy.mockRestore();
   });
 });

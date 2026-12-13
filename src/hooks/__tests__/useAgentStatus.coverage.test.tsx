@@ -117,4 +117,34 @@ describe('useAgentStatus (coverage)', () => {
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.agents).toEqual([]);
   });
+
+  // Captura o callback do intervalo de releitura sem congelar o relogio do waitFor.
+  function captureInterval(ms: number) {
+    const calls: Array<() => void> = [];
+    const realSetInterval = globalThis.setInterval;
+    vi.spyOn(globalThis, 'setInterval').mockImplementation(((
+      fn: () => void,
+      delay?: number,
+    ) => {
+      if (delay === ms) {
+        calls.push(fn);
+        return 0 as unknown as ReturnType<typeof setInterval>;
+      }
+      return realSetInterval(fn as never, delay) as never;
+    }) as unknown as typeof setInterval);
+    return calls;
+  }
+
+  it('relê a lista por intervalo porque o canal realtime não entrega (A-393/A-394)', async () => {
+    const poll = captureInterval(30_000);
+    renderHook(() => useAgentStatus());
+    await waitFor(() => expect(poll).toHaveLength(1));
+
+    const antes = fromMock.mock.calls.length;
+    await act(async () => { poll[0](); });
+    await waitFor(() => expect(fromMock.mock.calls.length).toBeGreaterThan(antes));
+
+    vi.restoreAllMocks();
+  });
+
 });

@@ -93,10 +93,12 @@ export function useDeals() {
   useEffect(() => { fetchDeals(); }, [fetchDeals]);
 
   useEffect(() => {
+    // Canal inerte pela publicação vazia (A-393/A-394): relê a carteira a cada 30 s.
+    const poll = setInterval(() => { void fetchDeals(); }, 30_000);
     const ch = supabase.channel("deals-rt")
       .on("postgres_changes", { event: "*", schema: "public", table: "deals" }, () => fetchDeals())
       .subscribe();
-    return () => { supabase.removeChannel(ch); };
+    return () => { clearInterval(poll); supabase.removeChannel(ch); };
   }, [fetchDeals]);
 
   const createDeal = useCallback(async (payload: Partial<Deal>) => {

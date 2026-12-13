@@ -86,6 +86,9 @@ export function useConversations(filters: ConversationFilters = {}) {
       }
       return (data ?? []) as Conversation[];
     },
+    // Canal inerte pela publicação vazia (A-393/A-394): a caixa de entrada do
+    // WhatsApp ficaria congelada até o usuário trocar de tela.
+    refetchInterval: 30_000,
   });
 
   useEffect(() => {
@@ -127,6 +130,7 @@ export function useConversationMessages(conversationId: string | null) {
       }
       return (data ?? []) as ConversationMessage[];
     },
+    refetchInterval: conversationId ? 15_000 : false,
   });
 
   useEffect(() => {

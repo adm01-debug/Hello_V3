@@ -103,7 +103,11 @@ export function useSecurityMonitoringData(profileEmail: string | undefined) {
     // Ao voltar a ficar visível, refaz um fetch para preencher gaps ocorridos enquanto oculta
     void fetchData();
 
-    return () => { supabase.removeChannel(logsChannel); supabase.removeChannel(alertsChannel); };
+    // Motivo: `supabase_realtime` está sem tabelas (migrations 20260403173838..20260418123303 removem todas), então os
+    // canais acima nunca disparam. O intervalo mantém logs e alertas atualizados sem depender do Realtime.
+    const poll = setInterval(() => { void fetchData(); }, 30_000);
+
+    return () => { clearInterval(poll); supabase.removeChannel(logsChannel); supabase.removeChannel(alertsChannel); };
   }, [isLive, isVisible, fetchData]);
 
   const resolveAlert = async (alertId: string) => {

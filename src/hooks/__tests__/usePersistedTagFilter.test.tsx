@@ -125,48 +125,138 @@ describe('usePersistedTagFilter', () => {
     );
   });
 
-  it('troca em outra aba propaga e marca o dispositivo de origem', async () => {
+  // Helper: captura o callback do intervalo de releitura sem congelar o relogio.
+  function capturePoll() {
+    const poll: Array<() => void> = [];
+    const realSetInterval = globalThis.setInterval;
+    vi.spyOn(globalThis, 'setInterval').mockImplementation(((
+      fn: () => void,
+      ms?: number,
+    ) => {
+      if (ms === 30_000) {
+        poll.push(fn);
+        return 0 as unknown as ReturnType<typeof setInterval>;
+      }
+      return realSetInterval(fn as never, ms) as never;
+    }) as unknown as typeof setInterval);
+    return poll;
+  }
+
+  it('rele o perfil por intervalo e propaga a troca feita em outro dispositivo', async () => {
+    mocks.maybeSingle.mockResolvedValue({ data: null, error: null });
+    const poll = capturePoll();
+
     const { result } = renderHook(() => usePersistedTagFilter());
-    await waitFor(() => expect(mocks.channel).toHaveBeenCalled());
+    await waitFor(() => expect(mocks.maybeSingle).toHaveBeenCalled());
+    expect(poll).toHaveLength(1);
 
-    act(() =>
-      mocks.fireRealtime({
-        new: { dialer_tag_filter: 'De fora', dialer_filter_updated_by_device: 'Notebook do Joaquim' },
-      }),
-    );
+    // Primeira leitura do intervalo: so memoriza o carimbo, nao aplica.
+    mocks.maybeSingle.mockResolvedValue({
+      data: { dialer_tag_filter: 'Do perfil', dialer_filter_updated_at: 't1' },
+      error: null,
+    });
+    await act(async () => {
+      poll[0]();
+    });
+    expect(result.current.filter).toBe(ALL_TAGS_FILTER);
 
-    expect(result.current.filter).toBe('De fora');
+    // Carimbo novo = outra estacao gravou o perfil.
+    mocks.maybeSingle.mockResolvedValue({
+      data: {
+        dialer_tag_filter: 'De fora',
+        dialer_filter_updated_by_device: 'Notebook do Joaquim',
+        dialer_filter_updated_at: 't2',
+      },
+      error: null,
+    });
+    await act(async () => {
+      poll[0]();
+    });
+
+    await waitFor(() => expect(result.current.filter).toBe('De fora'));
     expect(result.current.remoteUpdatedAt).not.toBeNull();
+    expect(mocks.pushSyncEvent).toHaveBeenCalledWith(
+      'u1',
+      expect.objectContaining({ device: 'Notebook do Joaquim' }),
+    );
+    vi.restoreAllMocks();
   });
 
   it('eco da propria escrita nao conta como atualizacao remota', async () => {
+    mocks.maybeSingle.mockResolvedValue({ data: null, error: null });
+    const poll = capturePoll();
     const { result } = renderHook(() => usePersistedTagFilter());
-    await waitFor(() => expect(mocks.channel).toHaveBeenCalled());
+    await waitFor(() => expect(mocks.maybeSingle).toHaveBeenCalled());
+
+    mocks.maybeSingle.mockResolvedValue({
+      data: { dialer_tag_filter: 'Todos', dialer_filter_updated_at: 't1' },
+      error: null,
+    });
+    await act(async () => {
+      poll[0]();
+    });
+
     act(() => result.current.setFilter('VIP'));
     const antes = mocks.pushSyncEvent.mock.calls.length;
 
-    act(() => mocks.fireRealtime({ new: { dialer_tag_filter: 'VIP' } }));
+    mocks.maybeSingle.mockResolvedValue({
+      data: { dialer_tag_filter: 'VIP', dialer_filter_updated_at: 't2' },
+      error: null,
+    });
+    await act(async () => {
+      poll[0]();
+    });
 
     expect(result.current.remoteUpdatedAt).toBeNull();
     expect(mocks.pushSyncEvent.mock.calls.length).toBe(antes);
+    vi.restoreAllMocks();
   });
 
   it('acknowledgeRemoteUpdate limpa o aviso', async () => {
+    mocks.maybeSingle.mockResolvedValue({ data: null, error: null });
+    const poll = capturePoll();
     const { result } = renderHook(() => usePersistedTagFilter());
-    await waitFor(() => expect(mocks.channel).toHaveBeenCalled());
-    act(() => mocks.fireRealtime({ new: { dialer_tag_filter: 'De fora', dialer_filter_updated_by_device: 'Outro PC' } }));
+    await waitFor(() => expect(mocks.maybeSingle).toHaveBeenCalled());
+
+    mocks.maybeSingle.mockResolvedValue({
+      data: { dialer_tag_filter: 'Base', dialer_filter_updated_at: 't1' },
+      error: null,
+    });
+    await act(async () => {
+      poll[0]();
+    });
+
+    mocks.maybeSingle.mockResolvedValue({
+      data: {
+        dialer_tag_filter: 'De fora',
+        dialer_filter_updated_by_device: 'Outro PC',
+        dialer_filter_updated_at: 't2',
+      },
+      error: null,
+    });
+    await act(async () => {
+      poll[0]();
+    });
     await waitFor(() => expect(result.current.remoteUpdatedAt).not.toBeNull());
 
     act(() => result.current.acknowledgeRemoteUpdate());
 
     expect(result.current.remoteUpdatedAt).toBeNull();
     expect(result.current.remoteDevice).toBeNull();
+    vi.restoreAllMocks();
   });
 
-  it('desmontar remove o canal realtime', async () => {
+  it('depois de desmontar a releitura nao consulta mais o perfil', async () => {
+    mocks.maybeSingle.mockResolvedValue({ data: null, error: null });
+    const poll = capturePoll();
     const { unmount } = renderHook(() => usePersistedTagFilter());
-    await waitFor(() => expect(mocks.channel).toHaveBeenCalled());
+    await waitFor(() => expect(mocks.maybeSingle).toHaveBeenCalled());
+    const antes = mocks.maybeSingle.mock.calls.length;
+
     unmount();
-    expect(mocks.removeChannel).toHaveBeenCalled();
+    poll[0]();
+
+    expect(mocks.maybeSingle.mock.calls.length).toBe(antes);
+    vi.restoreAllMocks();
   });
 });

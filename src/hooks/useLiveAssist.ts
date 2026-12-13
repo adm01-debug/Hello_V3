@@ -54,6 +54,9 @@ export function useLiveAssist(callSessionId?: string) {
       if (error) throw error;
       return (data ?? []) as LiveAssistSignal[];
     },
+    // Motivo: `supabase_realtime` está sem tabelas (migrations 20260403173838..20260418123303 removem todas), então o
+    // canal `live_assist_signals` abaixo nunca dispara. Sinais ao vivo precisam de leitura curta.
+    refetchInterval: 10_000,
   });
 
   // Realtime: novos sinais aparecem instantaneamente

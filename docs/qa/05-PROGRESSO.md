@@ -1326,3 +1326,74 @@ nao existe caminho de codigo que os feche so no repositorio.
 
 Metodo: leitura das linhas 32-362 do arquivo + `grep` de cada alvo citado no codigo atual. Nenhum item foi marcado
 como resolvido sem a linha de prova na coluna da direita.
+## A-393: o Realtime do app inteiro estava inerte (`supabase_realtime` sem tabelas) e 5 telas dependiam so dele (2026-12-14, sessao 8)
+
+**Como apareceu.** Fechando o A-392 ficou a pergunta "existe outro canal Realtime morto como o do resumo de reuniao?". A
+varredura de `postgres_changes` em `src/` achou 24 tabelas assinadas por 7 hooks. Consulta a producao
+(`pg_publication_tables`):
+
+```
+pubname = supabase_realtime  -> 0 tabelas
+pubname = supabase_realtime_messages_publication -> 1 tabela
+```
+
+Ou seja: **nenhuma** assinatura `postgres_changes` do app dispara em producao. A causa esta no proprio historico de
+migrations: 21 `ALTER PUBLICATION ... ADD TABLE` contra 23 `DROP TABLE` (lotes `20260403173838`, `20260403173933`,
+`20260403174132`, `20260403174223` e o `20260418123303`, do vazamento cross-agent do `meeting_summaries`) -- o saldo e
+zero.
+
+**O que este PR muda (fallback por leitura, nada de DDL).** Cinco hooks dependiam **somente** do canal (sem polling):
+
+| hook | tela | antes | agora |
+| --- | --- | --- | --- |
+| `useAlerts` | Alertas | canal `call_alerts`/`contact_alerts` | relê as duas listas a cada 30 s |
+| `useSecurityMonitoringData` | Monitoramento de seguranca | canais `audit_logs`/`security_alerts` | relê a cada 30 s (so com a aba visivel) |
+| `useTrunkFailoverMonitor` | Telefonia | canal `voip_trunks` | compara `failover_count` a cada 60 s e avisa o failover |
+| `useExtensionsOverview` | Ramais | canal `agents` | `refetchInterval` 60 s enquanto visivel |
+| `useLiveAssist` | Assistencia ao vivo | canal `live_assist_signals` | `refetchInterval` 10 s |
+| `useSupervisorPanel` | Supervisao | canais `call_sessions`/`barge_in_sessions`/`whisper_messages` (so a fila tinha 30 s) | chamadas ativas e barge-in a cada 20 s; historico de whisper a cada 20 s |
+
+Os canais foram mantidos: se um dia as tabelas voltarem a publicacao, o caminho rapido volta sozinho. `useMeetingSummary`
+saiu do canal no #871 e `usePersistedTagFilter` fica registrado abaixo.
+
+**Alcance real:** a varredura achou **38 arquivos** com `postgres_changes` em `src/` (nao 7). Este PR cobre os de dado
+operacional critico -- alertas, seguranca, telefonia, ramais, assistencia ao vivo e supervisao. Os demais (CRM, deals,
+notificacoes, hold, fila, sentiment, callbacks) continuam so no canal e entram na mesma fila de correcao.
+
+**Verificado:** `bunx tsc --noEmit` limpo, `eslint` nos 7 arquivos limpo, 81 testes dos hooks verdes. Os dois casos novos
+("relê as duas listas por intervalo" e "avisa failover quando a contagem sobe") **falham** com os hooks da `main` via
+`git stash` -- 2 failed | 13 passed -- e passam com a correcao.
+
+**Pendente (nao perdido, registrado):** `usePersistedTagFilter` sincroniza o filtro entre dispositivos so por canal
+(`user_profiles`): hoje a sincronizacao nao chega, o usuario ve o filtro antigo ate recarregar. E o proximo da fila. A
+alternativa de raiz -- migration devolvendo as tabelas necessarias para `supabase_realtime` -- mexe em publicacao e custo
+de Realtime em producao, entao fica **para o dono decidir**; o fallback por leitura nao precisa dessa decisao e ja
+destrava as telas.
+
+### A-395: filtro de etiquetas do discador passa a propagar sem canal realtime (2026-12-14)
+
+`usePersistedTagFilter` avisava "o filtro mudou em outro dispositivo" **somente** por `postgres_changes` em
+`user_profiles` — canal que nunca entrega, pela mesma publicação vazia do A-393/A-394. O aviso era inalcançável em
+produção. Substituído por releitura do perfil a cada **30 s**, mais rechecagem ao voltar o foco/aba, comparando o
+carimbo `dialer_filter_updated_at`: primeira leitura só memoriza o carimbo, carimbo novo aplica o valor, e o eco da
+própria escrita continua sendo ignorado por comparação de valor. Canal removido. Cobertura: 4 casos novos no lugar dos
+3 que dependiam do canal artificial — sem o fix, 4 falham.
+
+### A-396: o segundo lote de hooks deixa de depender do canal inerte (2026-12-14)
+
+Continuidade do A-393: 8 hooks cujo único gatilho era `postgres_changes` passam a ter releitura própria, e continuam
+com o canal (volta a funcionar quando a publicação for restaurada — A-394):
+
+| Hook | Releitura | Efeito no negócio |
+| --- | --- | --- |
+| `useNotifications` | 30 s | notificação nova do app aparece sem recarregar a página |
+| `useScheduledCallbacks` | 30 s | agenda de retornos e contador do topo param de congelar |
+| `useGoalViolations` | 60 s | violação de meta nova entra no histórico e no gráfico |
+| `useTrunkRealtimeMetrics` | 30 s | ocupação/latência de tronco deixam de ficar na primeira foto |
+| `useAgentStatus` | 30 s (leitura silenciosa, sem piscar loading) | presença dos agentes acompanha a realidade |
+| `useDeals` | 30 s | carteira do CRM recebe negócio criado por outro usuário/integração |
+| `useExecutiveDashboard` | 60 s | painel executivo recalcula sem F5 |
+| `useConversations` / `useConversationMessages` | `refetchInterval` 30 s / 15 s | caixa de entrada do WhatsApp e conversa aberta acompanham |
+
+Cobertura: 5 casos novos provando que o intervalo é registrado (e, em `useAgentStatus` e `useGoalViolations`, que
+executa de fato a releitura). Sem o fix, os 5 falham; suítes vizinhas dos hooks tocados: 31 testes verdes.

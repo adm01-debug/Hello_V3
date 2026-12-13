@@ -47,6 +47,8 @@ export function usePersistedTagFilter() {
   const userIdRef = useRef<string | null>(null);
   const localRef = useRef<TagFilter>(ALL_TAGS_FILTER);
   const deviceLabelRef = useRef<string>(getCurrentDeviceLabel());
+  const deviceStampRef = useRef<string>('');
+  const mountedRef = useRef(true);
 
 
   const applyLocal = useCallback((next: TagFilter) => {
@@ -99,34 +101,81 @@ export function usePersistedTagFilter() {
     };
   }, [applyLocal]);
 
-  // Propagação em tempo real entre abas/dispositivos.
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  // Propagação entre abas/dispositivos.
+  //
+  // O canal Realtime de user_profiles não entrega nada: a publicação
+  // supabase_realtime está vazia em produção (21 ADD x 23 DROP no histórico de
+  // migrations). Enquanto isso o aviso "o filtro mudou em X" nunca apareceria,
+  // então a leitura periódica do perfil faz o papel do canal.
   useEffect(() => {
     if (!userId) return;
 
-    const channel = supabase
-      .channel(`dialer-filter-profile-${userId}`)
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'user_profiles', filter: `id=eq.${userId}` },
-        (payload) => {
-          const next = payload.new as {
-            dialer_tag_filter?: unknown;
-            dialer_filter_updated_by_device?: unknown;
-          } | null;
-          if (!next || typeof next.dialer_tag_filter !== 'string') return;
-          const sanitized = sanitizeStoredFilter(next.dialer_tag_filter);
+    let cancelled = false;
+    let first = true;
+
+    const syncFromProfile = () => {
+      if (cancelled) return;
+      void (async () => {
+        try {
+          const { data, error } = await supabase
+            .from('user_profiles')
+            .select('dialer_tag_filter, dialer_filter_updated_by_device, dialer_filter_updated_at')
+            .eq('id', userId)
+            .maybeSingle();
+          if (error) throw error;
+          if (cancelled || !data) return;
+
+          const stamp = String(data.dialer_filter_updated_at ?? '');
+          const baseline = first;
+          first = false;
+          // No primeiro ciclo só memoriza o carimbo: o valor já veio do hydrate.
+          if (baseline) {
+            deviceStampRef.current = stamp;
+            return;
+          }
+          if (!stamp || stamp === deviceStampRef.current) return;
+          deviceStampRef.current = stamp;
+
+          const remote = data.dialer_tag_filter;
+          if (typeof remote !== 'string') return;
+          const sanitized = sanitizeStoredFilter(remote);
           if (sanitized === localRef.current) return; // eco da própria escrita
+
           applyLocal(saveTagFilter(userId, sanitized));
-          const origin = sanitizeDeviceLabel(next.dialer_filter_updated_by_device);
+          if (!mountedRef.current) return;
+          const origin = sanitizeDeviceLabel(data.dialer_filter_updated_by_device);
           setRemoteDevice(origin && origin !== deviceLabelRef.current ? origin : null);
           setRemoteUpdatedAt(Date.now());
           trackFilterChange(userId, sanitized, origin ?? 'Outro dispositivo');
-        },
-      )
-      .subscribe();
+        } catch (error) {
+          // Preferência acessória: a próxima leitura tenta de novo.
+          log.warn('Falha ao propagar filtro de etiquetas do perfil', { error });
+        }
+      })();
+    };
+
+    syncFromProfile();
+    const interval = setInterval(syncFromProfile, 30_000);
+
+    const onRefocus = () => {
+      if (document.visibilityState === 'visible') syncFromProfile();
+    };
+    document.addEventListener('visibilitychange', onRefocus);
+    window.addEventListener('focus', onRefocus);
 
     return () => {
-      void supabase.removeChannel(channel);
+      cancelled = true;
+
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onRefocus);
+      window.removeEventListener('focus', onRefocus);
     };
   }, [userId, applyLocal]);
 

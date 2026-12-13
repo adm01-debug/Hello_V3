@@ -117,4 +117,30 @@ describe('useNotifications', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.preferences.digest_frequency).toBe('daily');
   });
+
+  // Captura o callback do intervalo de releitura sem congelar o relogio do waitFor.
+  function captureInterval(ms: number) {
+    const calls: Array<() => void> = [];
+    const realSetInterval = globalThis.setInterval;
+    vi.spyOn(globalThis, 'setInterval').mockImplementation(((
+      fn: () => void,
+      delay?: number,
+    ) => {
+      if (delay === ms) {
+        calls.push(fn);
+        return 0 as unknown as ReturnType<typeof setInterval>;
+      }
+      return realSetInterval(fn as never, delay) as never;
+    }) as unknown as typeof setInterval);
+    return calls;
+  }
+
+  it('registra releitura das notificações por intervalo (A-393/A-394)', async () => {
+    const poll = captureInterval(30_000);
+    const { result } = renderHook(() => useNotifications());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(poll).toHaveLength(1);
+    vi.restoreAllMocks();
+  });
+
 });

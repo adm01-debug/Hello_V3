@@ -54,7 +54,14 @@ export function useAlerts() {
       .channel('alerts_page_contacts')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'contact_alerts' }, () => fetchContactAlerts())
       .subscribe();
+    // Motivo: `supabase_realtime` ficou sem tabelas (migrations 20260403173838..20260418123303 as removem todas),
+    // então `postgres_changes` nunca dispara. O intervalo relê as duas listas para não deixar a tela congelada.
+    const poll = setInterval(() => {
+      void fetchCallAlerts();
+      void fetchContactAlerts();
+    }, 30_000);
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(callChannel);
       supabase.removeChannel(contactChannel);
     };

@@ -173,6 +173,10 @@ export function useNotifications() {
     fetchNotifications();
     fetchPreferences();
 
+    // A publicação supabase_realtime está vazia em produção (A-393/A-394), então o canal
+    // abaixo não entrega INSERT e a lista ficaria congelada. A releitura cobre o intervalo.
+    const poll = setInterval(() => { void fetchNotifications(); }, 30_000);
+
     const channel = supabase
       .channel(`notifications-${user.id}`)
       .on(
@@ -200,6 +204,7 @@ export function useNotifications() {
       .subscribe();
 
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(channel);
     };
   }, [user, fetchNotifications, fetchPreferences, playSound, preferences.push_enabled]);
