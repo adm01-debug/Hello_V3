@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "062e544b2cbdd30508f189e4313f120fe4651d90",
+  "commit": "0fd93821e5fa4bfde5ec777d1175cc42c3142351",
   "branch": "main",
-  "data_commit": "2026-12-12T22:54:27-03:00",
+  "data_commit": "2026-12-12T23:50:56-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0fd9382",
+    "data": "2026-12-12",
+    "assunto": "fix(banco): fixar search_path em helpers.notification_source_type_valido(text) (A-376) (#852)"
+   },
    {
     "sha": "062e544",
     "data": "2026-12-12",
@@ -126,22 +131,17 @@
     "sha": "5746e14",
     "data": "2026-12-12",
     "assunto": "chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)"
-   },
-   {
-    "sha": "11e5ad1",
-    "data": "2026-12-12",
-    "assunto": "docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)"
    }
   ],
-  "arquivos_mudados_7d": 563,
+  "arquivos_mudados_7d": 565,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 257
+    "mudancas": 256
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 174
+    "mudancas": 173
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 174
+    "mudancas": 173
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2173,
+  "arquivos_total": 2175,
   "arquivos_codigo": 1539,
   "linhas_codigo": 207033,
   "rotas": 110,
@@ -330,9 +330,9 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 366,
+  "migrations": 367,
   "cron_jobs": 34,
-  "testes": 602,
+  "testes": 603,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140

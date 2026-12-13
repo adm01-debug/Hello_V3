@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "062e544b2cbdd30508f189e4313f120fe4651d90",
+  "sha": "0fd93821e5fa4bfde5ec777d1175cc42c3142351",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 02:11 UTC",
-  "files_total": 2223,
-  "code_files": 1990,
-  "code_lines": 244640
+  "generated_at": "2026-12-13 03:01 UTC",
+  "files_total": 2225,
+  "code_files": 1992,
+  "code_lines": 244715
  },
  "version": "1.3.2",
- "facts_hash": "d2945014801df67d",
+ "facts_hash": "88cd82c09e0d6173",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".tsx": 763,
    ".ts": 733,
-   ".sql": 450,
+   ".sql": 452,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -28120,6 +28120,7 @@
    "supabase/migrations/20261213130000_queue_skill_requirements.sql",
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+   "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -28194,6 +28195,7 @@
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/role_source_of_truth_rls_test.sql",
+   "supabase/tests/search_path_helpers_valido_rls_test.sql",
    "supabase/tests/storage_objects_policies_rls_test.sql",
    "supabase/tests/sync_colaboradores_dp_rls_test.sql",
    "supabase/tests/unique_conversation_message_id_rls_test.sql",
@@ -38224,8 +38226,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 366,
-   "lines": 26886,
+   "files": 367,
+   "lines": 26915,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38316,8 +38318,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 82,
-   "lines": 10505,
+   "files": 83,
+   "lines": 10551,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38398,12 +38400,12 @@
     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
     "supabase/tests/role_helpers_stable_rls_test.sql",
     "supabase/tests/role_source_of_truth_rls_test.sql",
+    "supabase/tests/search_path_helpers_valido_rls_test.sql",
     "supabase/tests/storage_objects_policies_rls_test.sql",
     "supabase/tests/sync_colaboradores_dp_rls_test.sql",
     "supabase/tests/unique_conversation_message_id_rls_test.sql",
     "supabase/tests/user_preferences_rls_test.sql",
-    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
-    "supabase/tests/user_roles_ultimo_admin_rls_test.sql"
+    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql"
    ]
   },
   {
@@ -138640,6 +138642,10 @@
    "lines": 51,
    "uses_service_role": true
   },
+  "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql": {
+   "path": "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
+   "lines": 29
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -139135,6 +139141,11 @@
    "lines": 72,
    "is_test": true
   },
+  "supabase/tests/search_path_helpers_valido_rls_test.sql": {
+   "path": "supabase/tests/search_path_helpers_valido_rls_test.sql",
+   "lines": 46,
+   "is_test": true
+  },
   "supabase/tests/storage_objects_policies_rls_test.sql": {
    "path": "supabase/tests/storage_objects_policies_rls_test.sql",
    "lines": 278,
@@ -139431,10 +139442,21 @@
   }
  },
  "git": {
-  "sha": "062e544b2cbdd30508f189e4313f120fe4651d90",
+  "sha": "0fd93821e5fa4bfde5ec777d1175cc42c3142351",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0fd9382",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(banco): fixar search_path em helpers.notification_source_type_valido(text) (A-376) (#852)",
+    "files": [
+     "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
+     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
+     "supabase/tests/search_path_helpers_valido_rls_test.sql"
+    ]
+   },
    {
     "sha": "062e544",
     "date": "2026-12-12",
@@ -139748,30 +139770,24 @@
      "supabase/migrations/manifest.json",
      "supabase/tests/voip_remediacao_trilha_rls_test.sql"
     ]
-   },
-   {
-    "sha": "d25f9cc",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registrar a etapa 309 (suite de RLS sem dado ambiente) (#814)",
-    "files": [
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    19
    ],
    [
     "docs/qa/04-PLANO.md",
-    6
+    5
    ],
    [
     "supabase/migrations/manifest.json",
     4
+   ],
+   [
+    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
+    2
    ],
    [
     ".github/workflows/cancel-runs-obsoletos.yml",
@@ -139806,15 +139822,19 @@
     2
    ],
    [
+    "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
+    1
+   ],
+   [
+    "supabase/tests/search_path_helpers_valido_rls_test.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
     1
    ],
    [
     "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
-    1
-   ],
-   [
-    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
     1
    ],
    [
@@ -139831,14 +139851,6 @@
    ],
    [
     "supabase/tests/queue_skill_requirements_rls_test.sql",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useConversations.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useConversations.ts",
     1
    ]
   ]

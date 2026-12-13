@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): fixar search_path em helpers.notification_source_type_valido(text) (A-376) (#852)",
    "fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)",
    "chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)",
    "infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)",
-   "chore: inventario do estado real [auto] (#848)",
-   "docs(qa): auditoria de branches e tags (A-371) (#846)"
+   "chore: inventario do estado real [auto] (#848)"
   ]
  },
  "pr_template": null,
