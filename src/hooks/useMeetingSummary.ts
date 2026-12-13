@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -73,30 +72,14 @@ export function useMeetingSummary(callSessionId?: string) {
       if (error) throw error;
       return data ? parse(data as unknown as Record<string, unknown>) : null;
     },
+    // `meeting_summaries` saiu da publicacao `supabase_realtime` em
+    // 20260418123303 (vazamento cross-agent) e o canal que existia aqui nunca disparava.
+    // Enquanto a geracao nao termina, o resumo e relido; concluido ou falho, para.
+    refetchInterval: (q) => {
+      const status = (q.state.data as MeetingSummary | null | undefined)?.status;
+      return status === 'pending' || status === 'generating' ? 5_000 : false;
+    },
   });
-
-  // Realtime
-  useEffect(() => {
-    if (!callSessionId) return;
-    const channel = supabase
-      .channel(`meeting-summary-${callSessionId}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'meeting_summaries',
-          filter: `call_session_id=eq.${callSessionId}`,
-        },
-        () => {
-          queryClient.invalidateQueries({ queryKey: ['meeting-summary', callSessionId] });
-        }
-      )
-      .subscribe();
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [callSessionId, queryClient]);
 
   const generate = useMutation({
     mutationFn: async (force: boolean = false) => {
