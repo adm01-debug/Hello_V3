@@ -45,7 +45,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref || github.ref }}
+          # `github.ref` e o nome da branch, entao o checkout pega o TIP da main no instante em que o
+          # job comeca -- nao o commit que disparou o run. Com dois merges em sequencia (05:37 e
+          # 05:50 em 2026-12-13) o run do primeiro pegou o diff do segundo: as 4 edges de #860 foram
+          # publicadas duas vezes e `request-password-reset` (#859) NUNCA foi publicada, ficando
+          # 500 em producao. `github.sha` e o commit que disparou, e o `git diff HEAD~1 HEAD` volta a
+          # ser exatamente o que esse push mudou.
+          ref: ${{ inputs.ref || github.sha }}
           fetch-depth: 0
 
       - name: Descobrir o alvo
