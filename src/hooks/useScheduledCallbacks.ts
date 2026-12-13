@@ -215,6 +215,13 @@ export const useScheduledCallbacks = () => {
 
   // Subscribe to realtime updates
   useEffect(() => {
+    // O canal não entrega nada com a publicação supabase_realtime vazia (A-393/A-394);
+    // a releitura de 30 s mantém a agenda de retornos correta.
+    const poll = setInterval(() => {
+      void fetchCallbacks('pending');
+      void fetchUpcomingCount();
+    }, 30_000);
+
     const channel = supabase
       .channel('scheduled-callbacks-changes')
       .on(
@@ -232,6 +239,7 @@ export const useScheduledCallbacks = () => {
       .subscribe();
 
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(channel);
     };
   }, [fetchCallbacks, fetchUpcomingCount]);

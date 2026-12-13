@@ -104,4 +104,34 @@ describe('useGoalViolations', () => {
     expect(result.current.formatValue(125, 'avg_wait_time')).toBe('2m 5s');
     expect(result.current.formatValue(90, 'avg_handle_time')).toBe('1m 30s');
   });
+
+  // Captura o callback do intervalo de releitura sem congelar o relogio do waitFor.
+  function captureInterval(ms: number) {
+    const calls: Array<() => void> = [];
+    const realSetInterval = globalThis.setInterval;
+    vi.spyOn(globalThis, 'setInterval').mockImplementation(((
+      fn: () => void,
+      delay?: number,
+    ) => {
+      if (delay === ms) {
+        calls.push(fn);
+        return 0 as unknown as ReturnType<typeof setInterval>;
+      }
+      return realSetInterval(fn as never, delay) as never;
+    }) as unknown as typeof setInterval);
+    return calls;
+  }
+
+  it('relê o histórico por intervalo porque o canal realtime não entrega (A-393/A-394)', async () => {
+    const poll = captureInterval(60_000);
+    const { result } = renderHook(() => useGoalViolations());
+    await waitFor(() => expect(poll).toHaveLength(1));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    await act(async () => { poll[0](); });
+    await waitFor(() => expect(supabase.from).toHaveBeenCalledTimes(2));
+
+    vi.restoreAllMocks();
+  });
+
 });

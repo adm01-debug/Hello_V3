@@ -257,13 +257,16 @@ export function useExecutiveDashboardData(period: PeriodType) {
 
   // Realtime subscription
   useEffect(() => {
+    // Canal inerte pela publicação vazia (A-393/A-394): relê os agregados a cada 60 s.
+    const poll = setInterval(() => { void fetchAllMetrics(); }, 60_000);
+
     const channel = supabase
       .channel('executive-dashboard-realtime')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'call_sessions' }, () => fetchAllMetrics())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'call_summaries' }, () => fetchAllMetrics())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'call_alerts' }, () => fetchAllMetrics())
       .subscribe();
-    return () => { supabase.removeChannel(channel); };
+    return () => { clearInterval(poll); supabase.removeChannel(channel); };
   }, [fetchAllMetrics]);
 
   return {

@@ -1378,3 +1378,22 @@ produção. Substituído por releitura do perfil a cada **30 s**, mais rechecage
 carimbo `dialer_filter_updated_at`: primeira leitura só memoriza o carimbo, carimbo novo aplica o valor, e o eco da
 própria escrita continua sendo ignorado por comparação de valor. Canal removido. Cobertura: 4 casos novos no lugar dos
 3 que dependiam do canal artificial — sem o fix, 4 falham.
+
+### A-396: o segundo lote de hooks deixa de depender do canal inerte (2026-12-14)
+
+Continuidade do A-393: 8 hooks cujo único gatilho era `postgres_changes` passam a ter releitura própria, e continuam
+com o canal (volta a funcionar quando a publicação for restaurada — A-394):
+
+| Hook | Releitura | Efeito no negócio |
+| --- | --- | --- |
+| `useNotifications` | 30 s | notificação nova do app aparece sem recarregar a página |
+| `useScheduledCallbacks` | 30 s | agenda de retornos e contador do topo param de congelar |
+| `useGoalViolations` | 60 s | violação de meta nova entra no histórico e no gráfico |
+| `useTrunkRealtimeMetrics` | 30 s | ocupação/latência de tronco deixam de ficar na primeira foto |
+| `useAgentStatus` | 30 s (leitura silenciosa, sem piscar loading) | presença dos agentes acompanha a realidade |
+| `useDeals` | 30 s | carteira do CRM recebe negócio criado por outro usuário/integração |
+| `useExecutiveDashboard` | 60 s | painel executivo recalcula sem F5 |
+| `useConversations` / `useConversationMessages` | `refetchInterval` 30 s / 15 s | caixa de entrada do WhatsApp e conversa aberta acompanham |
+
+Cobertura: 5 casos novos provando que o intervalo é registrado (e, em `useAgentStatus` e `useGoalViolations`, que
+executa de fato a releitura). Sem o fix, os 5 falham; suítes vizinhas dos hooks tocados: 31 testes verdes.

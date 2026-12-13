@@ -39,8 +39,8 @@ export function useAgentStatus() {
   // da sessao precisa ter acontecido antes de a aba descarregar.
   const accessTokenRef = useRef<string | null>(null);
 
-  const fetchAgents = useCallback(async () => {
-    setIsLoading(true);
+  const fetchAgents = useCallback(async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const { data, error } = await supabase.from('agents').select('*').order('name');
       if (error) throw error;
@@ -52,7 +52,7 @@ export function useAgentStatus() {
     } catch (error) {
       log.error('Error fetching agents', error);
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   }, [currentAgentId]);
 
@@ -107,6 +107,10 @@ export function useAgentStatus() {
     // anterior (ja em `subscribed`) quando o efeito reexecuta por troca de
     // currentAgentId, e o `.on()` seguinte lanca "cannot add postgres_changes
     // callbacks after subscribe()", derrubando a /calls inteira no ErrorBoundary.
+    // Canal inerte pela publicação vazia (A-393/A-394): a presença dos agentes
+    // ficaria congelada na primeira leitura.
+    const poll = setInterval(() => { void fetchAgents(true); }, 30_000);
+
     const channel = supabase
       .channel(`agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'agents' }, (payload) => {
@@ -116,8 +120,8 @@ export function useAgentStatus() {
         if (currentAgentId === updatedAgent.id) setCurrentAgent(updatedAgent);
       })
       .subscribe();
-    return () => { supabase.removeChannel(channel); };
-  }, [currentAgentId]);
+    return () => { clearInterval(poll); supabase.removeChannel(channel); };
+  }, [currentAgentId, fetchAgents]);
 
   useEffect(() => {
     let active = true;

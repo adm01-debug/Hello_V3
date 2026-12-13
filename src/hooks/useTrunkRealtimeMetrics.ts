@@ -45,6 +45,9 @@ export function useTrunkRealtimeMetrics() {
 
     fetchData();
 
+    // Canal inerte pela publicação vazia (A-393/A-394): relê ocupação e saúde a cada 30 s.
+    const poll = setInterval(() => { void fetchData(); }, 30_000);
+
     const channel = supabase.channel('trunk-realtime')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'voip_trunk_usage_metrics' }, () => {
         fetchData();
@@ -54,7 +57,7 @@ export function useTrunkRealtimeMetrics() {
       })
       .subscribe();
 
-    return () => { supabase.removeChannel(channel); };
+    return () => { clearInterval(poll); supabase.removeChannel(channel); };
   }, []);
 
   const metrics = useMemo(() => {

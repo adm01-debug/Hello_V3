@@ -86,11 +86,14 @@ export function useGoalViolations() {
   }, [dateRange]);
 
   useEffect(() => {
+    // Canal inerte pela publicação vazia (A-393/A-394): relê o histórico a cada 60 s.
+    const poll = setInterval(() => { void fetchViolations(); }, 60_000);
+
     const channel = supabase.channel('goal-violations')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'goal_violations' }, () => fetchViolations())
       .subscribe();
     // Motivo: assinatura de canal realtime; refazer o efeito a cada render derrubaria a subscription.
-    return () => { supabase.removeChannel(channel); };
+    return () => { clearInterval(poll); supabase.removeChannel(channel); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange]);
 
