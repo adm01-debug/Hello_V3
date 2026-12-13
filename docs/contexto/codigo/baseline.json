@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c24b9fe842aea6f847e79bf977392277c4c2ab7",
+  "commit": "a4b495a1b7f334cb6ba326d6dc90434579d0aab9",
   "branch": "main",
-  "data_commit": "2026-12-13T01:24:45-03:00",
+  "data_commit": "2026-12-13T02:37:35-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a4b495a",
+    "data": "2026-12-13",
+    "assunto": "fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)"
+   },
+   {
+    "sha": "fef9de6",
+    "data": "2026-12-13",
+    "assunto": "docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)"
+   },
    {
     "sha": "4c24b9f",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "2a5331b",
     "data": "2026-12-12",
     "assunto": "fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)"
-   },
-   {
-    "sha": "9bf18b1",
-    "data": "2026-12-12",
-    "assunto": "docs(auditoria): comprova que os jobs de cron da etapa de bloat/indices existem em producao (#836)"
-   },
-   {
-    "sha": "e9067c4",
-    "data": "2026-12-12",
-    "assunto": "fix(banco): fixa security_invoker nas 3 views de diagnostico e fecha o drift (etapa 320) (#834)"
    }
   ],
-  "arquivos_mudados_7d": 546,
+  "arquivos_mudados_7d": 547,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/lib/security",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "package.json",
@@ -250,19 +250,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/voip-trunks-healthcheck/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "deno.lock",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 6
    },
    {
@@ -274,27 +266,35 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/compute-best-time/index.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/enforce-sla/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/extract-crm-fields/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/voip-recommendation-insights/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/voip-recommendations/index.ts",
+    "arquivo": "supabase/functions/voip-trunks-healthcheck/index.ts",
     "mudancas": 6
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/edge-functions.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/lovable-deploy.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/audits/pendencias-2026-07.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2182,
   "arquivos_codigo": 1540,
-  "linhas_codigo": 207152,
+  "linhas_codigo": 207170,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 267,
-   "linhas": 30022
+   "linhas": 30040
   },
   "tailwind.config.ts": {
    "arquivos": 1,

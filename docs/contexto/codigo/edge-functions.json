@@ -2138,7 +2138,7 @@
    "nome": "request-password-reset",
    "entrada": "supabase/functions/request-password-reset/index.ts",
    "arquivos": 2,
-   "linhas": 148,
+   "linhas": 150,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

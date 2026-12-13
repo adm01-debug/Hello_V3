@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c24b9fe842aea6f847e79bf977392277c4c2ab7",
+  "sha": "a4b495a1b7f334cb6ba326d6dc90434579d0aab9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 04:53 UTC",
+  "generated_at": "2026-12-13 05:54 UTC",
   "files_total": 2232,
   "code_files": 1999,
-  "code_lines": 245208
+  "code_lines": 245226
  },
  "version": "1.3.2",
- "facts_hash": "67c1e6573e7bea44",
+ "facts_hash": "5e14b40345ec9a16",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37974,7 +37974,7 @@
   {
    "module": "supabase/functions",
    "files": 267,
-   "lines": 30022,
+   "lines": 30040,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -133939,7 +133939,7 @@
   },
   "supabase/functions/request-password-reset/index.ts": {
    "path": "supabase/functions/request-password-reset/index.ts",
-   "lines": 131,
+   "lines": 133,
    "tables": [
     {
      "table": "password_reset_requests",
@@ -133993,7 +133993,7 @@
   },
   "supabase/functions/request-password-reset/__tests__/index.test.ts": {
    "path": "supabase/functions/request-password-reset/__tests__/index.test.ts",
-   "lines": 91,
+   "lines": 107,
    "is_test": true,
    "external_urls": [
     "http://localhost:54321/functions/v1/…"
@@ -139459,10 +139459,33 @@
   }
  },
  "git": {
-  "sha": "4c24b9fe842aea6f847e79bf977392277c4c2ab7",
+  "sha": "a4b495a1b7f334cb6ba326d6dc90434579d0aab9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a4b495a",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)",
+    "files": [
+     "deno.lock",
+     "docs/edge-functions/README.md",
+     "supabase/functions/request-password-reset/__tests__/index.test.ts",
+     "supabase/functions/request-password-reset/index.ts"
+    ]
+   },
+   {
+    "sha": "fef9de6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)",
+    "files": [
+     "docs/audits/pendencias-2026-07.md",
+     "docs/prod-readiness.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "4c24b9f",
     "date": "2026-12-13",
@@ -139760,44 +139783,24 @@
      "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
      "supabase/migrations/manifest.json"
     ]
-   },
-   {
-    "sha": "1df496d",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)",
-    "files": [
-     "scripts/inventario/banco.sql",
-     "scripts/inventario/gerar-banco.mjs",
-     "scripts/inventario/gerar-repo.mjs"
-    ]
-   },
-   {
-    "sha": "71f247a",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(manifest): cobrir as 4 migrations recentes sem entrada (#827)",
-    "files": [
-     "supabase/migrations/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    21
    ],
    [
     "docs/audits/pendencias-2026-07.md",
-    3
+    4
    ],
    [
     "docs/qa/04-PLANO.md",
     3
    ],
    [
-    "supabase/migrations/manifest.json",
-    3
+    "docs/edge-functions/README.md",
+    2
    ],
    [
     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
@@ -139812,12 +139815,28 @@
     2
    ],
    [
+    "supabase/migrations/manifest.json",
+    2
+   ],
+   [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
     2
    ],
    [
-    "scripts/inventario/gerar-banco.mjs",
-    2
+    "deno.lock",
+    1
+   ],
+   [
+    "supabase/functions/request-password-reset/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/request-password-reset/index.ts",
+    1
+   ],
+   [
+    "docs/prod-readiness.md",
+    1
    ],
    [
     "src/components/calls/VoipQualityIndicator.tsx",
@@ -139845,22 +139864,6 @@
    ],
    [
     "supabase/tests/etapa_330_policies_identicas_test.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
-    1
-   ],
-   [
-    "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
-    1
-   ],
-   [
-    "scripts/bundle-budget.json",
-    1
-   ],
-   [
-    "src/lib/__tests__/performance-optimizations.test.ts",
     1
    ]
   ]

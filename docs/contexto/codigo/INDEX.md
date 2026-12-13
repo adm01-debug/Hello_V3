@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4c24b9fe842aea6f847e79bf977392277c4c2ab7` (2026-12-13T01:24:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a4b495a1b7f334cb6ba326d6dc90434579d0aab9` (2026-12-13T02:37:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2182 |
 | arquivos_codigo | 1540 |
-| linhas_codigo | 207152 |
+| linhas_codigo | 207170 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -401,27 +401,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12046 nós · 31205 arestas · 1090 comunidades · grafo do commit `4c24b9fe`
-- comunidades maiores: lucide-react (377), Button (326), react (296), vitest (277), cn (271), traceHeaders (181), 5. Em uso por rota (180), usePageTitle (175), @tanstack/react-query (130), validator.ts (123), safeFormatDistanceToNow (122), buildCorsHeaders (118)
+- 12050 nós · 31210 arestas · 1112 comunidades · grafo do commit `a4b495a1`
+- comunidades maiores: cn (306), vitest (280), button.tsx (266), supabase/client.ts (212), usePageTitle (204), react (200), 5. Em uso por rota (182), buildCorsHeaders (167), traceHeaders (139), A-283 — Extração de campos CRM sem gatilho manual (135), dialog.tsx (109), VoipRecommendationsPanel.tsx (105)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (173)
-- docs/edge-functions/README.md (49)
+- docs/qa/05-PROGRESSO.md (172)
+- docs/edge-functions/README.md (50)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (17)
 - .github/workflows/ci.yml (15)
 - docs/qa/04-PLANO.md (15)
 - src/integrations/supabase/types.ts (14)
 - bun.lock (13)
-- .env.example (10)
+- .env.example (9)
 - package.json (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - src/hooks/useSipCall.ts (8)
 - .github/workflows/inventario-estado-semanal.yml (7)
-- docs/agentes/banco.md (7)
-- supabase/functions/analyze-live-utterance/index.ts (7)
+- deno.lock (7)
+- docs/agentes/banco.md (6)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -465,6 +465,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `a4b495a` fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)
+- 2026-12-13 `fef9de6` docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)
 - 2026-12-13 `4c24b9f` fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)
 - 2026-12-13 `fd3834c` perf(banco): apagar os 2 pares de policies realmente identicas (etapa 330, A-380) (#857)
 - 2026-12-13 `ad72e93` chore(docs): medir de novo C4 e E2 e registrar a divergencia producao x migrations (A-379) (#856)
@@ -478,8 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `7de482b` chore: inventario do estado real [auto] (#848)
 - 2026-12-12 `190dbe6` docs(qa): auditoria de branches e tags (A-371) (#846)
 - 2026-12-12 `d69c1fb` docs(qa): registrar a auditoria operacional de 13/12 (A-370) (#845)
-- 2026-12-12 `a57c15f` docs(qa): fechar as validacoes que dependiam de medicao em producao (#843)
-- 2026-12-12 `49321bc` docs(qa): fechar validacoes das etapas 306 e 310 e registrar a auditoria das 80 PRs fechadas sem merge (#842)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
