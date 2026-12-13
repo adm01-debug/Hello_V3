@@ -63,6 +63,22 @@ begin
     raise exception 'FALHA 3: policy fora de authenticated: %', v_cruas;
   end if;
   raise notice 'ok 3: todas as policies seguem valendo so para authenticated';
+
+  -- Par permissivo orfao: em producao as policies de 20261122183000 nao foram
+  -- aplicadas, entao o par antigo de entity_versions e a policy de leitura de
+  -- 20260417124027 conviviam com o par correto e, somando, davam a regra mais
+  -- frouxa. A migration apaga esses restos; se voltarem, o gate barra.
+  select string_agg(tablename || '.' || policyname, ', ') into v_cruas
+    from pg_policies
+   where schemaname = 'public'
+     and ((tablename = 'entity_versions'
+           and policyname in ('Users can view versions', 'Users can insert versions'))
+       or (tablename = 'queue_skill_requirements'
+           and policyname = 'Users can view queue requirements'));
+  if v_cruas is not null then
+    raise exception 'FALHA 4: policy permissiva duplicada de volta: %', v_cruas;
+  end if;
+  raise notice 'ok 4: nenhuma policy permissiva duplicada em entity_versions/queue_skill_requirements';
 end $$;
 
 \echo '=== fim: nada foi gravado (rollback) ==='
