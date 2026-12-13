@@ -1397,3 +1397,26 @@ com o canal (volta a funcionar quando a publicação for restaurada — A-394):
 
 Cobertura: 5 casos novos provando que o intervalo é registrado (e, em `useAgentStatus` e `useGoalViolations`, que
 executa de fato a releitura). Sem o fix, os 5 falham; suítes vizinhas dos hooks tocados: 31 testes verdes.
+## A-394: a publicacao `supabase_realtime` esta vazia e 38 arquivos dependem dela (2026-12-14, sessao 8) -- AGUARDA O DONO
+
+**Medido em producao:** `pg_publication_tables` para `supabase_realtime` = **0 tabelas**. O historico explica: 21
+`ALTER PUBLICATION ... ADD TABLE` contra 23 `DROP TABLE` (lotes `20260403173838`, `20260403173933`, `20260403174132`,
+`20260403174223` e o `20260418123303`, do vazamento cross-agent do `meeting_summaries`). Saldo zero. Em `src/` ha **38
+arquivos** com `postgres_changes`.
+
+**O que o #872 ja resolveu sem DDL:** os 6 hooks de dado operacional critico passaram a reler por intervalo (alertas,
+seguranca, failover, ramais, assistencia ao vivo, supervisao).
+
+**O que este PR prepara (migration, regra 8):** `20261214100000_restaurar_publicacao_realtime.sql` devolve **33 tabelas**
+para a publicacao -- todas as que o codigo assina, menos `meeting_summaries` (segue fora, por causa do vazamento
+cross-agent). Guardado por `to_regclass` e por `pg_publication_tables`: rodar duas vezes nao quebra.
+
+**Verificado por dry-run em producao, com `BEGIN`/`ROLLBACK`:** a migration roda limpa, deixa **33 tabelas** na
+publicacao, `meeting_summaries` = 0, e o `ROLLBACK` devolve o estado original (conferido: 0 tabelas depois). Nada foi
+persistido.
+
+**Seguranca:** as 33 tabelas estao com RLS habilitado e 2 a 8 policies cada (medido em 14/12); `postgres_changes` respeita
+RLS por assinante.
+
+**Por que precisa da sua decisao:** reativar Realtime aumenta o consumo de mensagens/coneccoes do plano Supabase, e a
+publicacao e superficie de dados em producao. Nao mergeio sozinho.
