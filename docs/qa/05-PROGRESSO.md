@@ -925,3 +925,15 @@ Validacao local da #853, sem depender de CI: Postgres 16 em `~/projetos/_tmp/pg8
 **C4 (contratos Deno) re-medido:** 103 edges hoje, **33** chamam `validate()` - era 30 de 98 em 2026-11-22, entao a cobertura cresceu junto com o codigo. Continua sendo cobertura parcial e **nao** funcionalidade ausente: as edges sem contrato validam payload na mao e respondem 400 nas sondagens. Reescrever 70 edges de uma vez e diff grande sem ganho de negocio; a regra util e contrato entra quando a edge for tocada.
 
 **Estado do CI no fecho desta entrada:** desde ~02:13Z de 2026-12-13 o Actions do repositorio nao inicia job nenhum (15 runs `queued`, 0 `in_progress`, inclusive runs de `main`); os checks da Vercel, do Devin e do `Security audit` de runs anteriores passaram. Nada nos PRs #851/#852/#853 foi reprovado - os jobs simplesmente nao rodaram. Validacao local de cada um: `check-migrations.mjs` OK (367 migrations, timestamps unicos) nas duas branches de banco e `check-bundle-budget.mjs` OK na do bundle.
+
+**A-378 - nenhuma Edge Function do repositorio esta fora do ar, mas o projeto bateu o teto de 100 funcoes (etapa 329).** Medido em 2026-12-13.
+
+Comparei o que existe em `supabase/functions/*/` com o que esta publicado, pelo endpoint `/v1/projects/<ref>/functions` da Management API:
+
+- producao: **100** funcoes, todas `ACTIVE`, nenhuma `REMOVED`/`THROTTLED`;
+- repositorio: 102 pastas, sendo `__tests__` (nao e funcao) e `sync-colaboradores-dp`;
+- diferenca nos dois sentidos: **vazia**, exceto `sync-colaboradores-dp`.
+
+Ou seja, **nao ha codigo de edge parado esperando deploy** - o cenario que produziu o incidente das 8h fora do ar (entrada anterior) hoje nao existe. A excecao e conhecida e esta resolvida: `sync-colaboradores-dp` nunca pode ser publicada porque o projeto esta no **teto de 100 funcoes do plano**, e a `20261212180000_sync_colaboradores_dp_no_banco.sql` substituiu a edge por uma funcao no banco (`rh_espelho_sincronizar()`), com o cron `sync-colaboradores-dp-hourly` apontando para ela.
+
+**Consequencia para decidir:** qualquer edge nova esbarra no teto. Antes de criar uma, ou se aposenta uma das 100 (exige medir chamadas reais no gateway, dado que a Management API nao expoe), ou a funcionalidade nasce como funcao de banco + cron, que e o caminho que a `20261212180000` provou funcionar.
