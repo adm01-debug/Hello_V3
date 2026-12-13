@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "52a00bb733fa92a9644fccdf5e8332901d74da0b",
+  "commit": "fd3834c51ed8d6c231833cda20e197a1e4de67e7",
   "branch": "main",
-  "data_commit": "2026-12-13T00:03:22-03:00",
+  "data_commit": "2026-12-13T00:48:50-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "fd3834c",
+    "data": "2026-12-13",
+    "assunto": "perf(banco): apagar os 2 pares de policies realmente identicas (etapa 330, A-380) (#857)"
+   },
+   {
+    "sha": "ad72e93",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): medir de novo C4 e E2 e registrar a divergencia producao x migrations (A-379) (#856)"
+   },
    {
     "sha": "52a00bb",
     "data": "2026-12-13",
@@ -121,23 +131,13 @@
     "sha": "9f7285b",
     "data": "2026-12-12",
     "assunto": "fix(inventario): remove dois falsos positivos do gerador (RLS allowlist e invoke em comentario) (#832)"
-   },
-   {
-    "sha": "437698b",
-    "data": "2026-12-12",
-    "assunto": "chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)"
-   },
-   {
-    "sha": "9a0677f",
-    "data": "2026-12-12",
-    "assunto": "fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)"
    }
   ],
-  "arquivos_mudados_7d": 569,
+  "arquivos_mudados_7d": 571,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 255
+    "mudancas": 254
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -301,15 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 293
    },
    {
     "autor": "dependabot[bot]",
     "commits": 6
-   },
-   {
-    "autor": "Joaquim Ataides",
-    "commits": 1
    },
    {
     "autor": "github-actions[bot]",
@@ -318,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2177,
+  "arquivos_total": 2179,
   "arquivos_codigo": 1539,
   "linhas_codigo": 207114,
   "rotas": 110,
@@ -330,9 +326,9 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 368,
+  "migrations": 369,
   "cron_jobs": 34,
-  "testes": 604,
+  "testes": 605,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140

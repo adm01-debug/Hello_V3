@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52a00bb733` · branch `main` · 2026-12-13 03:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd3834c51e` · branch `main` · 2026-12-13 04:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -224,7 +224,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | Deny direct update account_lockouts | UPDATE | public | permissive | `false` |  |
 | `account_lockouts` | Deny direct delete account_lockouts | DELETE | public | permissive | `false` |  |
 | `storage.objects` | Agents can read own call-recordings | SELECT | public | permissive | `bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.call_recordings cr JOIN public.call_sessions cs ON cs.id = cr.call_session_id WHERE cr.file_path = name AND cs.agent_name = get_user_agent_name() )` |  |
-| `audit_logs` | Deny direct insert audit_logs | INSERT | public | permissive |  | `false` |
 | `consent_history` | Admins can insert consent_history | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
 | `hot_desking_stations` | Users can update own station or admins all | UPDATE | public | permissive | `is_admin_or_supervisor() OR current_user_name = (SELECT full_name FROM public.user_profiles WHERE id = auth.uid())` |  |
 | `manager_alerts` | Admins can insert manager_alerts | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
@@ -242,7 +241,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `topic_detections` | Only admins can insert topic detections | INSERT | authenticated | permissive |  | `is_admin_or_supervisor()` |
 | `password_reset_requests` | Users can request own password reset | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
 | `geo_access_logs` | Admins can delete geo access logs | DELETE | authenticated | permissive | `is_admin_or_supervisor()` |  |
-| `login_attempts` | Block direct insert login_attempts | INSERT | authenticated | permissive |  | `false` |
 | `login_attempts` | Block direct update login_attempts | UPDATE | authenticated | permissive | `false` |  |
 | `login_attempts` | Block direct delete login_attempts | DELETE | authenticated | permissive | `false` |  |
 | `webauthn_challenges` | Users can delete own expired challenges | DELETE | authenticated | permissive | `expires_at < now() AND (user_id = auth.uid() OR is_admin_or_supervisor())` |  |
@@ -311,7 +309,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracker_matches` | Supervisors insert matches | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
 | `accounts` | Admin/supervisor full access on accounts | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `accounts` | CSM can view their accounts | SELECT | authenticated | permissive | `csm_agent_name = get_user_agent_name()` |  |
-| … +253 linhas — lista completa em `context.json` | | | | | | |
+| `accounts` | CSM can update their accounts | UPDATE | authenticated | permissive | `csm_agent_name = get_user_agent_name()` | `csm_agent_name = get_user_agent_name()` |
+| `churn_risk_signals` | Admin/supervisor full access on churn signals | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
+| … +251 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 

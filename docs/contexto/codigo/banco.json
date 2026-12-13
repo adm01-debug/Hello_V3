@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 368,
+ "migrations": 369,
  "seeds": [],
  "avisos": [
   "46 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2946,12 +2946,6 @@
      "nome": "Block direct insert audit_logs",
      "comando": "insert",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Deny direct insert audit_logs",
-     "comando": "insert",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -13486,12 +13480,6 @@
     {
      "nome": "Block direct delete login_attempts",
      "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Block direct insert login_attempts",
-     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },

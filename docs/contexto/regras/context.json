@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "52a00bb733fa92a9644fccdf5e8332901d74da0b",
+  "sha": "fd3834c51ed8d6c231833cda20e197a1e4de67e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 03:23 UTC",
-  "files_total": 2227,
-  "code_files": 1994,
-  "code_lines": 244965
+  "generated_at": "2026-12-13 04:18 UTC",
+  "files_total": 2229,
+  "code_files": 1996,
+  "code_lines": 245058
  },
  "version": "1.3.2",
- "facts_hash": "7d993e0b1276b7ba",
+ "facts_hash": "2d0b5eb4f4641009",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".tsx": 763,
    ".ts": 733,
-   ".sql": 454,
+   ".sql": 456,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -17491,16 +17491,6 @@
     "src": "supabase/migrations/20260403173933_5a9601f2-c73d-440f-a5ec-6bec06c2c21f.sql"
    },
    {
-    "name": "Deny direct insert audit_logs",
-    "table": "audit_logs",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "false",
-    "src": "supabase/migrations/20260403174025_0883bf21-8a5b-4da0-b298-b2e0c69fd922.sql"
-   },
-   {
     "name": "Admins can insert consent_history",
     "table": "consent_history",
     "cmd": "INSERT",
@@ -17669,16 +17659,6 @@
     "using": "is_admin_or_supervisor()",
     "check": "",
     "src": "supabase/migrations/20260404153443_fc5cc758-4c59-429e-9665-c491cf8b15a7.sql"
-   },
-   {
-    "name": "Block direct insert login_attempts",
-    "table": "login_attempts",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "false",
-    "src": "supabase/migrations/20260404153529_f5087013-0957-4e7a-a90d-b0aa3c45520c.sql"
    },
    {
     "name": "Block direct update login_attempts",
@@ -28122,6 +28102,7 @@
    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
    "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
    "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
+   "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -28162,6 +28143,7 @@
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
    "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
+   "supabase/tests/etapa_330_policies_identicas_test.sql",
    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
@@ -38228,8 +38210,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 368,
-   "lines": 26999,
+   "files": 369,
+   "lines": 27027,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38320,8 +38302,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 84,
-   "lines": 10636,
+   "files": 85,
+   "lines": 10701,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38368,6 +38350,7 @@
     "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
     "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
+    "supabase/tests/etapa_330_policies_identicas_test.sql",
     "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
@@ -38406,8 +38389,7 @@
     "supabase/tests/search_path_helpers_valido_rls_test.sql",
     "supabase/tests/storage_objects_policies_rls_test.sql",
     "supabase/tests/sync_colaboradores_dp_rls_test.sql",
-    "supabase/tests/unique_conversation_message_id_rls_test.sql",
-    "supabase/tests/user_preferences_rls_test.sql"
+    "supabase/tests/unique_conversation_message_id_rls_test.sql"
    ]
   },
   {
@@ -82791,16 +82773,6 @@
     "src": "supabase/migrations/20260403173933_5a9601f2-c73d-440f-a5ec-6bec06c2c21f.sql"
    },
    {
-    "name": "Deny direct insert audit_logs",
-    "table": "audit_logs",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "false",
-    "src": "supabase/migrations/20260403174025_0883bf21-8a5b-4da0-b298-b2e0c69fd922.sql"
-   },
-   {
     "name": "Admins can insert consent_history",
     "table": "consent_history",
     "cmd": "INSERT",
@@ -82969,16 +82941,6 @@
     "using": "is_admin_or_supervisor()",
     "check": "",
     "src": "supabase/migrations/20260404153443_fc5cc758-4c59-429e-9665-c491cf8b15a7.sql"
-   },
-   {
-    "name": "Block direct insert login_attempts",
-    "table": "login_attempts",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "false",
-    "src": "supabase/migrations/20260404153529_f5087013-0957-4e7a-a90d-b0aa3c45520c.sql"
    },
    {
     "name": "Block direct update login_attempts",
@@ -92268,7 +92230,6 @@
      "public: get_user_role() = 'admin'"
     ],
     "INSERT": [
-     "public: false",
      "authenticated: false"
     ],
     "UPDATE": [],
@@ -93604,7 +93565,6 @@
      "authenticated: is_admin_or_supervisor()"
     ],
     "INSERT": [
-     "authenticated: false",
      "public: false"
     ],
     "UPDATE": [
@@ -138655,6 +138615,10 @@
    "path": "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
    "lines": 84
   },
+  "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql": {
+   "path": "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
+   "lines": 28
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -138926,6 +138890,11 @@
   "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql": {
    "path": "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
    "lines": 85,
+   "is_test": true
+  },
+  "supabase/tests/etapa_330_policies_identicas_test.sql": {
+   "path": "supabase/tests/etapa_330_policies_identicas_test.sql",
+   "lines": 65,
    "is_test": true
   },
   "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql": {
@@ -139456,10 +139425,32 @@
   }
  },
  "git": {
-  "sha": "52a00bb733fa92a9644fccdf5e8332901d74da0b",
+  "sha": "fd3834c51ed8d6c231833cda20e197a1e4de67e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "fd3834c",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "perf(banco): apagar os 2 pares de policies realmente identicas (etapa 330, A-380) (#857)",
+    "files": [
+     "docs/audits/pendencias-2026-07.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
+     "supabase/tests/etapa_330_policies_identicas_test.sql"
+    ]
+   },
+   {
+    "sha": "ad72e93",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): medir de novo C4 e E2 e registrar a divergencia producao x migrations (A-379) (#856)",
+    "files": [
+     "docs/audits/pendencias-2026-07.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "52a00bb",
     "date": "2026-12-13",
@@ -139751,37 +139742,16 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "11e5ad1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)",
-    "files": [
-     "docs/agentes/telefonia-voip.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "6ddea05",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs: estado real do ADR 009 (cadencias e trackers ja implementados) e da decisao 149 (#817)",
-    "files": [
-     "docs/adr/009-sales-enablement-suite.md",
-     "docs/pendencias/WIRING-01-permissiongate.md",
-     "docs/pendencias/WIRING-02-livetranslationpanel.md",
-     "docs/pendencias/WIRING-03-whatsappcomposer.md",
-     "docs/pendencias/WIRING-04-gamificationdashboard.md",
-     "docs/pendencias/WIRING-05-securityauditdashboard.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     19
+   ],
+   [
+    "docs/audits/pendencias-2026-07.md",
+    3
    ],
    [
     "docs/qa/04-PLANO.md",
@@ -139804,10 +139774,6 @@
     2
    ],
    [
-    "docs/pendencias/WIRING-02-livetranslationpanel.md",
-    2
-   ],
-   [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
     2
    ],
@@ -139816,15 +139782,19 @@
     2
    ],
    [
+    "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
+    1
+   ],
+   [
+    "supabase/tests/etapa_330_policies_identicas_test.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
     1
    ],
    [
     "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
-    1
-   ],
-   [
-    "docs/audits/pendencias-2026-07.md",
     1
    ],
    [
@@ -139853,10 +139823,6 @@
    ],
    [
     "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
-    1
-   ],
-   [
-    "inventario/estado/edges.json",
     1
    ]
   ]

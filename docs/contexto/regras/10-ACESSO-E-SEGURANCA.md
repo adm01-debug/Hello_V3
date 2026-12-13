@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52a00bb733` · branch `main` · 2026-12-13 03:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd3834c51e` · branch `main` · 2026-12-13 04:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -34,7 +34,7 @@
 | `agent_weekly_stats` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR agent_id = get_user_agent_id() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
 | `agents` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR id = get_user_agent_id()<br>public: auth.uid() IS NOT NULL | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
 | `ai_call_triage` | enabled | authenticated: created_by = auth.uid() OR is_admin_or_supervisor() | authenticated: created_by = auth.uid() | authenticated: created_by = auth.uid() | — |
-| `audit_logs` | enabled | public: get_user_role() = 'admin' | public: false<br>authenticated: false | — | authenticated: false |
+| `audit_logs` | enabled | public: get_user_role() = 'admin' | authenticated: false | — | authenticated: false |
 | `badges` | enabled | public: true<br>public: auth.uid() IS NOT NULL<br>public: public.get_user_role() = 'admin' | public: true<br>public: public.get_user_role() = 'admin' | public: public.get_user_role() = 'admin' | public: public.get_user_role() = 'admin' |
 | `barge_in_sessions` | enabled | public: true<br>public: public.is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() OR supervisor_name = get_user_agent_name() OR agent_name = get_user_agent_name() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() |
 | `battle_card_triggers` | não encontrado | public: auth.uid() IS NOT NULL<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
@@ -123,7 +123,7 @@
 | `learning_modules` | enabled | authenticated: is_active OR is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() |
 | `live_assist_signals` | enabled | public: is_admin_or_supervisor() OR agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() | public: is_admin_or_supervisor() OR agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() |
 | `live_sentiment_snapshots` | não encontrado | public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = live_sentiment_snapshots.call_session_id AN | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = live_sentiment_snapshots.call_sessio | sem RLS | sem RLS |
-| `login_attempts` | enabled | authenticated: is_admin_or_supervisor() | authenticated: false<br>public: false | authenticated: false | authenticated: false |
+| `login_attempts` | enabled | authenticated: is_admin_or_supervisor() | public: false | authenticated: false | authenticated: false |
 | `manager_alerts` | enabled | public: is_admin_or_supervisor() | public: is_admin_or_supervisor()<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `meeting_summaries` | enabled | public: public.is_admin_or_supervisor()<br>public: EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = meeting_summaries.call_session_id AND cs.agent_name = public.get_user_a | public: EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = meeting_summaries.call_session_id AND cs.agent_name = public.get_user_a<br>authenticated: is_admin_or_supervisor() | public: public.is_admin_or_supervisor()<br>public: EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = meeting_summaries.call_session_id AND cs.agent_name = public.get_user_a | public: public.is_admin_user(auth.uid()) |
 | `migration_rollbacks` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
