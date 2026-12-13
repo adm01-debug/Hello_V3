@@ -4,7 +4,7 @@
 |---|---|
 | nome | request-password-reset |
 | status | ACTIVE |
-| versão | 23 |
+| versão | 25 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/request-password-reset/index.ts |
 | import_map |  |

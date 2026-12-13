@@ -335,9 +335,9 @@
         "name": "analyze-sentiment",
         "slug": "analyze-sentiment",
         "status": "ACTIVE",
-        "updated_at": 1797027682132,
+        "updated_at": 1797141049959,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -935,9 +935,9 @@
         "name": "record-consent",
         "slug": "record-consent",
         "status": "ACTIVE",
-        "updated_at": 1797028419107,
+        "updated_at": 1797142655312,
         "verify_jwt": true,
-        "version": 23
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -959,9 +959,9 @@
         "name": "request-password-reset",
         "slug": "request-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1797033241398,
+        "updated_at": 1797143580018,
         "verify_jwt": false,
-        "version": 23
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -995,9 +995,9 @@
         "name": "score-call-attempt",
         "slug": "score-call-attempt",
         "status": "ACTIVE",
-        "updated_at": 1797028431650,
+        "updated_at": 1797142657522,
         "verify_jwt": true,
-        "version": 20
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1007,9 +1007,9 @@
         "name": "search-calls",
         "slug": "search-calls",
         "status": "ACTIVE",
-        "updated_at": 1797028434974,
+        "updated_at": 1797141057184,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1295,9 +1295,9 @@
         "name": "voip-load-test",
         "slug": "voip-load-test",
         "status": "ACTIVE",
-        "updated_at": 1797029269675,
+        "updated_at": 1797136240151,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -27978,6 +27978,23 @@
       },
       {
         "columns": [
+          "channel"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (channel = ANY (ARRAY['sip'::text, 'webrtc'::text]))",
+        "name": "call_quality_metrics_channel_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "call_quality_metrics",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -35500,18 +35517,32 @@
             {
               "file": "supabase/migrations/20261206180000_voip_quality_source_type_check.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=helpers, public, pg_temp"
+        ],
         "definition": null,
-        "definition_sha": "8cdf13085ab65d27",
+        "definition_sha": "4f4148e72645f912",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": false,
@@ -35615,18 +35646,28 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
         "definition": null,
-        "definition_sha": "b14592543b252a09",
+        "definition_sha": "410378ab5903cb9d",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37258,9 +37299,17 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -37269,9 +37318,11 @@
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
         "definition": null,
-        "definition_sha": "c59d1ee1f00d9203",
+        "definition_sha": "3dd717a4a51cd661",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -39140,7 +39191,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 98,
+          "code_total_files": 99,
           "cron": [],
           "db": [
             "public.call_scorecards_valida_transicao",
@@ -40869,18 +40920,28 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
         "definition": null,
-        "definition_sha": "9a412cc800017fa4",
+        "definition_sha": "ab88720039a86213",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41291,9 +41352,17 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -41302,9 +41371,11 @@
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
         "definition": null,
-        "definition_sha": "b6ce9036bc45dc51",
+        "definition_sha": "2fb3482e13641c07",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -41677,9 +41748,13 @@
             {
               "file": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -41693,8 +41768,8 @@
         ],
         "definition": null,
         "definition_sha": "1c231aee6fcc9159",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -53654,72 +53729,6 @@
         "detail": "FK sem índice nas colunas ['retrieved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.parked_calls.parked_calls_retrieved_by_fkey",
         "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.ai_call_triage.Analista atualiza a propria triagem",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.ai_call_triage.Analista grava a propria triagem",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.ai_call_triage.Analista le a propria triagem e gestao le todas",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.crm_sync_queue.Agente enfileira a propria acao",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.crm_sync_queue.Agente le a propria acao",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.entity_versions.Users can insert versions",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.queue_skill_requirements.Authenticated view queue requirements",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.retencao_execucoes.Admin le execucoes de retencao",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_preferences.Users can insert own preferences",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_preferences.Users can update own preferences",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_preferences.Users can view own preferences",
-        "severity": "BAIXA"
       }
     ],
     "migrations": [
@@ -55624,8 +55633,8 @@
         ],
         "schema": "public",
         "table": "ai_call_triage",
-        "using": "(created_by = auth.uid())",
-        "with_check": "(created_by = auth.uid())"
+        "using": "(created_by = ( SELECT auth.uid() AS uid))",
+        "with_check": "(created_by = ( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "INSERT",
@@ -55637,7 +55646,7 @@
         "schema": "public",
         "table": "ai_call_triage",
         "using": null,
-        "with_check": "(created_by = auth.uid())"
+        "with_check": "(created_by = ( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "SELECT",
@@ -55648,7 +55657,7 @@
         ],
         "schema": "public",
         "table": "ai_call_triage",
-        "using": "((created_by = auth.uid()) OR is_admin_or_supervisor())",
+        "using": "((created_by = ( SELECT auth.uid() AS uid)) OR is_admin_or_supervisor())",
         "with_check": null
       },
       {
@@ -55678,18 +55687,6 @@
       {
         "cmd": "INSERT",
         "name": "Block direct insert audit_logs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "audit_logs",
-        "using": null,
-        "with_check": "false"
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Deny direct insert audit_logs",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -57449,7 +57446,7 @@
         "schema": "public",
         "table": "crm_sync_queue",
         "using": null,
-        "with_check": "(requested_by = auth.uid())"
+        "with_check": "(requested_by = ( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "SELECT",
@@ -57460,7 +57457,7 @@
         ],
         "schema": "public",
         "table": "crm_sync_queue",
-        "using": "(requested_by = auth.uid())",
+        "using": "(requested_by = ( SELECT auth.uid() AS uid))",
         "with_check": null
       },
       {
@@ -57797,30 +57794,6 @@
         "schema": "public",
         "table": "entity_versions",
         "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Users can insert versions",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "entity_versions",
-        "using": null,
-        "with_check": "((auth.uid() = changed_by) OR (changed_by IS NULL))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Users can view versions",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "entity_versions",
-        "using": "true",
         "with_check": null
       },
       {
@@ -58472,18 +58445,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Block direct insert login_attempts",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "login_attempts",
-        "using": null,
-        "with_check": "false"
-      },
-      {
         "cmd": "UPDATE",
         "name": "Block direct update login_attempts",
         "permissive": "PERMISSIVE",
@@ -59021,7 +58982,7 @@
         ],
         "schema": "public",
         "table": "queue_skill_requirements",
-        "using": "(auth.uid() IS NOT NULL)",
+        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
         "with_check": null
       },
       {
@@ -59189,7 +59150,7 @@
         ],
         "schema": "public",
         "table": "retencao_execucoes",
-        "using": "(EXISTS ( SELECT 1\n   FROM user_roles\n  WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))",
+        "using": "(EXISTS ( SELECT 1\n   FROM user_roles ur\n  WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND (ur.role = 'admin'::app_role))))",
         "with_check": null
       },
       {
@@ -60150,7 +60111,7 @@
         "schema": "public",
         "table": "user_preferences",
         "using": null,
-        "with_check": "(auth.uid() = user_id)"
+        "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
       },
       {
         "cmd": "UPDATE",
@@ -60161,8 +60122,8 @@
         ],
         "schema": "public",
         "table": "user_preferences",
-        "using": "(auth.uid() = user_id)",
-        "with_check": "(auth.uid() = user_id)"
+        "using": "(( SELECT auth.uid() AS uid) = user_id)",
+        "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
       },
       {
         "cmd": "SELECT",
@@ -60173,7 +60134,7 @@
         ],
         "schema": "public",
         "table": "user_preferences",
-        "using": "(auth.uid() = user_id)",
+        "using": "(( SELECT auth.uid() AS uid) = user_id)",
         "with_check": null
       },
       {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "190e62c9d482daa47b723580ac16770401e752a9",
+  "sha": "4d64ee3a635c36e27465b810a7c8ff22cb160b7b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 08:59 UTC",
-  "files_total": 2235,
-  "code_files": 2002,
-  "code_lines": 245585
+  "generated_at": "2026-12-13 10:16 UTC",
+  "files_total": 2237,
+  "code_files": 2004,
+  "code_lines": 246171
  },
  "version": "1.3.2",
- "facts_hash": "44b41ed1f67d2d98",
+ "facts_hash": "dc30e14fcb9a918f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,7 +190,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 766,
+   ".tsx": 768,
    ".ts": 734,
    ".sql": 458,
    ".mjs": 37,
@@ -35725,7 +35725,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 419,
+  "components_count": 420,
   "hooks": [
    {
     "name": "useContacts",
@@ -36964,8 +36964,8 @@
   },
   {
    "module": "src/components",
-   "files": 419,
-   "lines": 50092,
+   "files": 420,
+   "lines": 50203,
    "tables": [
     "accounts",
     "agent_goals",
@@ -37233,8 +37233,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 408,
-   "lines": 54501,
+   "files": 409,
+   "lines": 54976,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -40435,6 +40435,7 @@
    "voip_trunks": {
     "select": [
      "src/components/admin/extensions/BulkAssignTrunkDialog.tsx",
+     "src/hooks/useTrunkFailoverMonitor.ts",
      "src/hooks/useTrunkMetrics.ts",
      "src/hooks/useTrunkRealtimeMetrics.ts",
      "supabase/functions/_shared/operation-capacity.ts",
@@ -41310,6 +41311,8 @@
    ],
    "user_profiles": [
     "agent_id",
+    "dialer_filter_updated_at",
+    "dialer_filter_updated_by_device",
     "dialer_tag_filter",
     "email",
     "full_name",
@@ -41393,6 +41396,7 @@
    "voip_trunks": [
     "created_at",
     "failover_count",
+    "failover_reason",
     "id",
     "is_active",
     "last_health_latency_ms",
@@ -42628,9 +42632,6 @@
    "dialer-changes": [
     "src/hooks/usePredictiveDialer.ts"
    ],
-   "dialer-filter-profile-${userId}": [
-    "src/hooks/usePersistedTagFilter.ts"
-   ],
    "executive-dashboard-realtime": [
     "src/hooks/useExecutiveDashboard.ts"
    ],
@@ -42657,9 +42658,6 @@
    ],
    "live-assist-${callSessionId}": [
     "src/hooks/useLiveAssist.ts"
-   ],
-   "meeting-summary-${callSessionId}": [
-    "src/hooks/useMeetingSummary.ts"
    ],
    "messages-${conversationId}": [
     "src/hooks/useConversations.ts"
@@ -58414,6 +58412,18 @@
    {
     "file": "src/hooks/useMeetingSummary.ts",
     "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useMeetingSummary.ts",
+    "field": "status",
+    "value": "generating",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useMeetingSummary.ts",
+    "field": "status",
     "value": "generating",
     "kind": "compara"
    },
@@ -64338,6 +64348,18 @@
     "name": "nao afirma sucesso quando o insert falha"
    },
    {
+    "file": "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx",
+    "name": "VoipRecommendationsPanel - semantica das acoes"
+   },
+   {
+    "file": "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx",
+    "name": "atalho de navegacao registra suggested e nao applied"
+   },
+   {
+    "file": "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx",
+    "name": "acao de funcao registra applied e some da lista por nao refletir mais o estado"
+   },
+   {
     "file": "src/components/notification-center/__tests__/useNotificationCenter.cache.test.tsx",
     "name": "useNotificationCenter — chave de cache por usuario"
    },
@@ -65030,6 +65052,10 @@
     "name": "fetchAgents handles error gracefully"
    },
    {
+    "file": "src/hooks/__tests__/useAgentStatus.coverage.test.tsx",
+    "name": "relê a lista por intervalo porque o canal realtime não entrega (A-393/A-394)"
+   },
+   {
     "file": "src/hooks/__tests__/useAlertHistory.coverage.test.tsx",
     "name": "useAlertHistory"
    },
@@ -65132,6 +65158,10 @@
    {
     "file": "src/hooks/__tests__/useAlerts.coverage.test.tsx",
     "name": "nao cria sessao de teste quando a leitura da sessao falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlerts.coverage.test.tsx",
+    "name": "relê as duas listas por intervalo quando o Realtime nao dispara"
    },
    {
     "file": "src/hooks/__tests__/useAlertsExport.test.ts",
@@ -67754,6 +67784,10 @@
     "name": "formatValue handles percentage and time metrics"
    },
    {
+    "file": "src/hooks/__tests__/useGoalViolations.coverage.test.tsx",
+    "name": "relê o histórico por intervalo porque o canal realtime não entrega (A-393/A-394)"
+   },
+   {
     "file": "src/hooks/__tests__/useHealthCheck.coverage.test.tsx",
     "name": "useHealthCheck"
    },
@@ -68482,6 +68516,18 @@
     "name": "aggregates pending action items"
    },
    {
+    "file": "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
+    "name": "useMeetingSummary - acompanhamento da geracao"
+   },
+   {
+    "file": "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
+    "name": "relê enquanto o resumo esta em generating parando em completed"
+   },
+   {
+    "file": "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
+    "name": "nao fica batendo no banco quando o resumo ja esta concluido"
+   },
+   {
     "file": "src/hooks/__tests__/useMeetingSummary.test.ts",
     "name": "useMeetingSummary - parse"
    },
@@ -68702,6 +68748,10 @@
     "name": "uses defaults when prefs null"
    },
    {
+    "file": "src/hooks/__tests__/useNotifications.coverage.test.tsx",
+    "name": "registra releitura das notificações por intervalo (A-393/A-394)"
+   },
+   {
     "file": "src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx",
     "name": "useObjectionLibrary (coverage)"
    },
@@ -68871,7 +68921,7 @@
    },
    {
     "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
-    "name": "troca em outra aba propaga e marca o dispositivo de origem"
+    "name": "rele o perfil por intervalo e propaga a troca feita em outro dispositivo"
    },
    {
     "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
@@ -68883,7 +68933,7 @@
    },
    {
     "file": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
-    "name": "desmontar remove o canal realtime"
+    "name": "depois de desmontar a releitura nao consulta mais o perfil"
    },
    {
     "file": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
@@ -69772,6 +69822,10 @@
    {
     "file": "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
     "name": "nao confirma sucesso quando a escrita nao afeta nenhuma linha"
+   },
+   {
+    "file": "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
+    "name": "registra releitura da agenda por intervalo (A-393/A-394)"
    },
    {
     "file": "src/hooks/__tests__/useScorecards.coverage.test.tsx",
@@ -70742,6 +70796,10 @@
     "name": "handles missing counts via defaults"
    },
    {
+    "file": "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx",
+    "name": "avisa failover quando a contagem sobe, sem depender do canal Realtime"
+   },
+   {
     "file": "src/hooks/__tests__/useTrunkHealth.coverage.test.tsx",
     "name": "useTrunkHealth (coverage)"
    },
@@ -70796,6 +70854,10 @@
    {
     "file": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
     "name": "nao divide por zero quando max_channels e 0"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
+    "name": "registra releitura da ocupação por intervalo (A-393/A-394)"
    },
    {
     "file": "src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx",
@@ -91102,6 +91164,7 @@
       "compara:src/components/settings/BitrixSyncStatus.tsx",
       "compara:src/hooks/useCrmFieldSuggestions.ts",
       "compara:src/hooks/useDataLakeExports.ts",
+      "compara:src/hooks/useMeetingSummary.ts",
       "compara:src/pages/PasswordResetApproval.tsx",
       "compara:src/pages/Scheduling.tsx",
       "compara:src/pages/SecurityReport.tsx",
@@ -105162,7 +105225,7 @@
   },
   "src/components/network/VoipRecommendationsPanel.tsx": {
    "path": "src/components/network/VoipRecommendationsPanel.tsx",
-   "lines": 342,
+   "lines": 365,
    "exports": [
     "function VoipRecommendationsPanel"
    ],
@@ -105260,6 +105323,16 @@
     "nao promete execucao: o botao diz ",
     "grava a acao com outcome dismissed e os dados da recomendacao",
     "nao afirma sucesso quando o insert falha"
+   ]
+  },
+  "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx": {
+   "path": "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "VoipRecommendationsPanel - semantica das acoes",
+    "atalho de navegacao registra suggested e nao applied",
+    "acao de funcao registra applied e some da lista por nao refletir mais o estado"
    ]
   },
   "src/components/notification-center/NotificationList.tsx": {
@@ -107850,7 +107923,7 @@
   },
   "src/hooks/useAgentStatus.ts": {
    "path": "src/hooks/useAgentStatus.ts",
-   "lines": 187,
+   "lines": 191,
    "exports": [
     "function useAgentStatus"
    ],
@@ -107934,7 +108007,7 @@
   },
   "src/hooks/useAlerts.ts": {
    "path": "src/hooks/useAlerts.ts",
-   "lines": 287,
+   "lines": 294,
    "exports": [
     "interface CallAlert",
     "interface ContactAlert",
@@ -109855,7 +109928,7 @@
   },
   "src/hooks/useConversations.ts": {
    "path": "src/hooks/useConversations.ts",
-   "lines": 303,
+   "lines": 307,
    "exports": [
     "type ConversationChannel",
     "type ConversationStatus",
@@ -110426,7 +110499,7 @@
   },
   "src/hooks/useDeals.ts": {
    "path": "src/hooks/useDeals.ts",
-   "lines": 150,
+   "lines": 152,
    "exports": [
     "interface Deal",
     "const DEAL_STAGES",
@@ -110682,7 +110755,7 @@
   },
   "src/hooks/useExecutiveDashboard.ts": {
    "path": "src/hooks/useExecutiveDashboard.ts",
-   "lines": 275,
+   "lines": 278,
    "exports": [
     "interface DashboardMetrics",
     "interface CallsByDay",
@@ -110852,7 +110925,7 @@
   },
   "src/hooks/useExtensionsOverview.ts": {
    "path": "src/hooks/useExtensionsOverview.ts",
-   "lines": 247,
+   "lines": 250,
    "exports": [
     "type AgentStatus",
     "interface ExtensionOverview",
@@ -111145,7 +111218,7 @@
   },
   "src/hooks/useGoalViolations.ts": {
    "path": "src/hooks/useGoalViolations.ts",
-   "lines": 115,
+   "lines": 118,
    "exports": [
     "interface GoalViolation",
     "interface DailyTrend",
@@ -111771,7 +111844,7 @@
   },
   "src/hooks/useLiveAssist.ts": {
    "path": "src/hooks/useLiveAssist.ts",
-   "lines": 163,
+   "lines": 166,
    "exports": [
     "interface LiveAssistSignal",
     "function useLiveAssist",
@@ -112004,7 +112077,7 @@
   },
   "src/hooks/useMeetingSummary.ts": {
    "path": "src/hooks/useMeetingSummary.ts",
-   "lines": 227,
+   "lines": 210,
    "exports": [
     "interface ActionItem",
     "interface ParticipantSentiment",
@@ -112047,9 +112120,6 @@
    "invokes": [
     "generate-meeting-summary"
    ],
-   "channels": [
-    "meeting-summary-${callSessionId}"
-   ],
    "errors": [
     "Resumo inexistente",
     "callSessionId ausente"
@@ -112059,6 +112129,16 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "generating",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -112474,7 +112554,7 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 220,
+   "lines": 225,
    "exports": [
     "interface Notification",
     "interface NotificationPreferences",
@@ -112651,11 +112731,15 @@
   },
   "src/hooks/usePersistedTagFilter.ts": {
    "path": "src/hooks/usePersistedTagFilter.ts",
-   "lines": 171,
+   "lines": 220,
    "exports": [
     "function usePersistedTagFilter"
    ],
    "tables": [
+    {
+     "table": "user_profiles",
+     "op": "select"
+    },
     {
      "table": "user_profiles",
      "op": "select"
@@ -112667,13 +112751,12 @@
    ],
    "table_cols": {
     "user_profiles": [
+     "dialer_filter_updated_at",
+     "dialer_filter_updated_by_device",
      "dialer_tag_filter",
      "id"
     ]
    },
-   "channels": [
-    "dialer-filter-profile-${userId}"
-   ],
    "hooks": [
     "usePersistedTagFilter"
    ]
@@ -113733,7 +113816,7 @@
   },
   "src/hooks/useScheduledCallbacks.ts": {
    "path": "src/hooks/useScheduledCallbacks.ts",
-   "lines": 258,
+   "lines": 266,
    "exports": [
     "interface ScheduledCallback",
     "interface CreateCallbackInput",
@@ -114024,7 +114107,7 @@
   },
   "src/hooks/useSecurityMonitoringData.ts": {
    "path": "src/hooks/useSecurityMonitoringData.ts",
-   "lines": 120,
+   "lines": 124,
    "exports": [
     "interface AuditLog",
     "interface SecurityAlertItem",
@@ -114511,7 +114594,7 @@
   },
   "src/hooks/useSupervisorPanel.ts": {
    "path": "src/hooks/useSupervisorPanel.ts",
-   "lines": 330,
+   "lines": 336,
    "exports": [
     "interface ActiveCall",
     "interface WhisperMessage",
@@ -114936,10 +115019,24 @@
   },
   "src/hooks/useTrunkFailoverMonitor.ts": {
    "path": "src/hooks/useTrunkFailoverMonitor.ts",
-   "lines": 51,
+   "lines": 88,
    "exports": [
     "function useTrunkFailoverMonitor"
    ],
+   "tables": [
+    {
+     "table": "voip_trunks",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "voip_trunks": [
+     "failover_count",
+     "failover_reason",
+     "id",
+     "name"
+    ]
+   },
    "channels": [
     "voip-failover-events"
    ],
@@ -115023,7 +115120,7 @@
   },
   "src/hooks/useTrunkRealtimeMetrics.ts": {
    "path": "src/hooks/useTrunkRealtimeMetrics.ts",
-   "lines": 83,
+   "lines": 86,
    "exports": [
     "interface TrunkPerformance",
     "function useTrunkRealtimeMetrics"
@@ -116301,7 +116398,7 @@
   },
   "src/hooks/__tests__/useAgentStatus.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useAgentStatus.coverage.test.tsx",
-   "lines": 121,
+   "lines": 151,
    "is_test": true,
    "rule_comments": [
     "`pagehide` tambem dispara em mobile, mas nao pode duplicar o PATCH."
@@ -116314,7 +116411,8 @@
     "status helper updates succeed when agent selected",
     "updateStatus handles supabase error",
     "marca o agente offline no beforeunload sem esperar a sessao",
-    "fetchAgents handles error gracefully"
+    "fetchAgents handles error gracefully",
+    "relê a lista por intervalo porque o canal realtime não entrega (A-393/A-394)"
    ]
   },
   "src/hooks/__tests__/useAlertHistory.coverage.test.tsx": {
@@ -116352,7 +116450,7 @@
   },
   "src/hooks/__tests__/useAlerts.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useAlerts.coverage.test.tsx",
-   "lines": 168,
+   "lines": 185,
    "is_test": true,
    "tests": [
     "useAlerts",
@@ -116364,7 +116462,8 @@
     "toggle removes existing selection",
     "batch no-ops with empty selection",
     "creates test alerts (existing session path)",
-    "nao cria sessao de teste quando a leitura da sessao falha"
+    "nao cria sessao de teste quando a leitura da sessao falha",
+    "relê as duas listas por intervalo quando o Realtime nao dispara"
    ]
   },
   "src/hooks/__tests__/useAlertsExport.test.ts": {
@@ -117602,7 +117701,7 @@
   },
   "src/hooks/__tests__/useGoalViolations.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useGoalViolations.coverage.test.tsx",
-   "lines": 108,
+   "lines": 138,
    "is_test": true,
    "tests": [
     "useGoalViolations",
@@ -117610,7 +117709,8 @@
     "subscribes to realtime channel and cleans up",
     "handles fetch error",
     "refetches when dateRange changes",
-    "formatValue handles percentage and time metrics"
+    "formatValue handles percentage and time metrics",
+    "relê o histórico por intervalo porque o canal realtime não entrega (A-393/A-394)"
    ]
   },
   "src/hooks/__tests__/useHealthCheck.coverage.test.tsx": {
@@ -117946,6 +118046,20 @@
     "invoke("
    ]
   },
+  "src/hooks/__tests__/useMeetingSummary.polling.test.tsx": {
+   "path": "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "temporal": [
+    "await waitFor(() => expect(result.current.summary?.status).toBe('completed'), { timeout: 8_000 });",
+    "timeout: 8_000,"
+   ],
+   "tests": [
+    "useMeetingSummary - acompanhamento da geracao",
+    "relê enquanto o resumo esta em generating parando em completed",
+    "nao fica batendo no banco quando o resumo ja esta concluido"
+   ]
+  },
   "src/hooks/__tests__/useMeetingSummary.test.ts": {
    "path": "src/hooks/__tests__/useMeetingSummary.test.ts",
    "lines": 108,
@@ -118055,7 +118169,7 @@
   },
   "src/hooks/__tests__/useNotifications.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useNotifications.coverage.test.tsx",
-   "lines": 121,
+   "lines": 147,
    "is_test": true,
    "tests": [
     "useNotifications",
@@ -118066,7 +118180,8 @@
     "updates preferences",
     "handles realtime insert event",
     "refetch works",
-    "uses defaults when prefs null"
+    "uses defaults when prefs null",
+    "registra releitura das notificações por intervalo (A-393/A-394)"
    ]
   },
   "src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx": {
@@ -118151,7 +118266,7 @@
   },
   "src/hooks/__tests__/usePersistedTagFilter.test.tsx": {
    "path": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
-   "lines": 172,
+   "lines": 263,
    "is_test": true,
    "tests": [
     "usePersistedTagFilter",
@@ -118161,10 +118276,10 @@
     "o perfil (multi-dispositivo) vence o valor local",
     "falha ao ler o perfil nao derruba o filtro local",
     "trocar o filtro grava local, replica no perfil e registra no historico",
-    "troca em outra aba propaga e marca o dispositivo de origem",
+    "rele o perfil por intervalo e propaga a troca feita em outro dispositivo",
     "eco da propria escrita nao conta como atualizacao remota",
     "acknowledgeRemoteUpdate limpa o aviso",
-    "desmontar remove o canal realtime"
+    "depois de desmontar a releitura nao consulta mais o perfil"
    ]
   },
   "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx": {
@@ -118569,7 +118684,7 @@
   },
   "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
-   "lines": 246,
+   "lines": 271,
    "is_test": true,
    "tests": [
     "useScheduledCallbacks",
@@ -118582,7 +118697,8 @@
     "cancelCallback success and error",
     "deleteCallback success and error",
     "confirma o retorno com a data do registro gravado, nao a que foi digitada",
-    "nao confirma sucesso quando a escrita nao afeta nenhuma linha"
+    "nao confirma sucesso quando a escrita nao afeta nenhuma linha",
+    "registra releitura da agenda por intervalo (A-393/A-394)"
    ]
   },
   "src/hooks/__tests__/useScorecards.coverage.test.tsx": {
@@ -119016,14 +119132,15 @@
   },
   "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx",
-   "lines": 90,
+   "lines": 116,
    "is_test": true,
    "tests": [
     "useTrunkFailoverMonitor",
     "subscribes to channel and cleans up on unmount",
     "fires a warning toast when failover_count increases",
     "does not fire when failover_count did not increase",
-    "handles missing counts via defaults"
+    "handles missing counts via defaults",
+    "avisa failover quando a contagem sobe, sem depender do canal Realtime"
    ]
   },
   "src/hooks/__tests__/useTrunkHealth.coverage.test.tsx": {
@@ -119052,13 +119169,14 @@
   },
   "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
-   "lines": 87,
+   "lines": 114,
    "is_test": true,
    "tests": [
     "useTrunkRealtimeMetrics",
     "conta chamadas abertas por tronco em vez de ratear igualmente",
     "zera tronco sem chamada aberta, mesmo com outro tronco ocupado",
-    "nao divide por zero quando max_channels e 0"
+    "nao divide por zero quando max_channels e 0",
+    "registra releitura da ocupação por intervalo (A-393/A-394)"
    ]
   },
   "src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx": {
@@ -139574,10 +139692,63 @@
   }
  },
  "git": {
-  "sha": "190e62c9d482daa47b723580ac16770401e752a9",
+  "sha": "4d64ee3a635c36e27465b810a7c8ff22cb160b7b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "4d64ee3",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(resumo): acompanha a geracao por releitura, nao por canal realtime que ja nao existe (#871)",
+    "files": [
+     "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
+     "src/hooks/useMeetingSummary.ts"
+    ]
+   },
+   {
+    "sha": "fa5fa6b",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useAgentStatus.coverage.test.tsx",
+     "src/hooks/__tests__/useAlerts.coverage.test.tsx",
+     "src/hooks/__tests__/useGoalViolations.coverage.test.tsx",
+     "src/hooks/__tests__/useNotifications.coverage.test.tsx",
+     "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+     "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
+     "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx",
+     "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
+     "src/hooks/useAgentStatus.ts",
+     "src/hooks/useAlerts.ts",
+     "src/hooks/useConversations.ts",
+     "src/hooks/useDeals.ts",
+     "src/hooks/useExecutiveDashboard.ts",
+     "src/hooks/useExtensionsOverview.ts",
+     "src/hooks/useGoalViolations.ts",
+     "src/hooks/useLiveAssist.ts",
+     "src/hooks/useNotifications.ts",
+     "src/hooks/usePersistedTagFilter.ts",
+     "src/hooks/useScheduledCallbacks.ts",
+     "src/hooks/useSecurityMonitoringData.ts",
+     "src/hooks/useSupervisorPanel.ts",
+     "src/hooks/useTrunkFailoverMonitor.ts",
+     "src/hooks/useTrunkRealtimeMetrics.ts"
+    ]
+   },
+   {
+    "sha": "33231e0",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/network/VoipRecommendationsPanel.tsx",
+     "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx"
+    ]
+   },
    {
     "sha": "190e62c",
     "date": "2026-12-13",
@@ -139871,41 +140042,6 @@
      "src/hooks/useConversations.ts",
      "src/pages/Inbox.tsx"
     ]
-   },
-   {
-    "sha": "ff5297f",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): remove os marcadores de conflito deixados em auditoria-pendencias (#840)",
-    "files": [
-     "docs/audits/auditoria-pendencias-2026-12-05.md"
-    ]
-   },
-   {
-    "sha": "026c78c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "infra: deploy de edge no push da main + fim do logged:true falso nos alertas (#825)",
-    "files": [
-     ".github/workflows/deploy-edge.yml",
-     "docs/edge-functions/README.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
-     "supabase/functions/notify-blocked-ip/index.ts",
-     "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
-     "supabase/functions/notify-new-device/index.ts"
-    ]
-   },
-   {
-    "sha": "320a119",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ci): autentica o push do inventario com o token do job (#829)",
-    "files": [
-     ".github/workflows/inventario-estado-semanal.yml",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -139914,16 +140050,20 @@
     19
    ],
    [
-    "docs/qa/04-PLANO.md",
-    5
-   ],
-   [
     "docs/audits/pendencias-2026-07.md",
     5
    ],
    [
+    "docs/qa/04-PLANO.md",
+    4
+   ],
+   [
+    "src/hooks/useConversations.ts",
+    2
+   ],
+   [
     "docs/edge-functions/README.md",
-    3
+    2
    ],
    [
     "inventario/estado/banco.json",
@@ -139938,55 +140078,51 @@
     2
    ],
    [
-    "src/pages/Cadences.tsx",
+    "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
     1
    ],
    [
-    "src/pages/Recordings.tsx",
+    "src/hooks/useMeetingSummary.ts",
     1
    ],
    [
-    "src/pages/Scheduling.tsx",
+    "src/hooks/__tests__/useAgentStatus.coverage.test.tsx",
     1
    ],
    [
-    "src/pages/Voicemail.tsx",
+    "src/hooks/__tests__/useAlerts.coverage.test.tsx",
     1
    ],
    [
-    "src/pages/__tests__/Scheduling.folga.test.tsx",
+    "src/hooks/__tests__/useGoalViolations.coverage.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useVoipRecommendationActions.check.test.ts",
+    "src/hooks/__tests__/useNotifications.coverage.test.tsx",
     1
    ],
    [
-    "src/hooks/useVoipRecommendationActions.ts",
+    "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
     1
    ],
    [
-    "src/components/settings/BitrixIntegration.tsx",
+    "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
     1
    ],
    [
-    "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
+    "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx",
     1
    ],
    [
-    "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
+    "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+    "src/hooks/useAgentStatus.ts",
     1
    ],
    [
-    "supabase/functions/analyze-sentiment/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/record-consent/index.ts",
+    "src/hooks/useAlerts.ts",
     1
    ]
   ]

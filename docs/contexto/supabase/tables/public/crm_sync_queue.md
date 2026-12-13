@@ -85,7 +85,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(requested_by = auth.uid())` |
+| WITH CHECK | `(requested_by = ( SELECT auth.uid() AS uid))` |
 
 ### `Agente le a propria acao`
 
@@ -94,7 +94,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(requested_by = auth.uid())` |
+| USING | `(requested_by = ( SELECT auth.uid() AS uid))` |
 | WITH CHECK |  |
 
 

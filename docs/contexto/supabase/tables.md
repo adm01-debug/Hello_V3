@@ -19,7 +19,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.agent_weekly_stats](tables/public/agent_weekly_stats.md) | table | sim | 2 | 11 | não |  |
 | [public.agents](tables/public/agents.md) | table | sim | 3 | 12 | não |  |
 | [public.ai_call_triage](tables/public/ai_call_triage.md) | table | sim | 3 | 10 | não | Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista. |
-| [public.audit_logs](tables/public/audit_logs.md) | table | sim | 4 | 11 | não |  |
+| [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 11 | não |  |
 | [public.badges](tables/public/badges.md) | table | sim | 2 | 10 | não |  |
 | [public.barge_in_sessions](tables/public/barge_in_sessions.md) | table | sim | 2 | 8 | não |  |
 | [public.battle_card_triggers](tables/public/battle_card_triggers.md) | table | sim | 2 | 6 | não |  |
@@ -82,7 +82,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dnc_import_logs](tables/public/dnc_import_logs.md) | table | sim | 2 | 12 | não |  |
 | [public.dnc_list](tables/public/dnc_list.md) | table | sim | 2 | 14 | não |  |
 | [public.email_tickets](tables/public/email_tickets.md) | table | sim | 3 | 14 | não |  |
-| [public.entity_versions](tables/public/entity_versions.md) | table | sim | 4 | 8 | não |  |
+| [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
 | [public.fraud_signals](tables/public/fraud_signals.md) | table | sim | 3 | 14 | não |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 3 | 12 | não |  |
 | [public.geo_restrictions](tables/public/geo_restrictions.md) | table | sim | 2 | 8 | não |  |
@@ -102,7 +102,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.learning_modules](tables/public/learning_modules.md) | table | sim | 2 | 14 | não |  |
 | [public.live_assist_signals](tables/public/live_assist_signals.md) | table | sim | 4 | 14 | não |  |
 | [public.live_sentiment_snapshots](tables/public/live_sentiment_snapshots.md) | table | sim | 2 | 9 | não |  |
-| [public.login_attempts](tables/public/login_attempts.md) | table | sim | 5 | 6 | não |  |
+| [public.login_attempts](tables/public/login_attempts.md) | table | sim | 4 | 6 | não |  |
 | [public.manager_alerts](tables/public/manager_alerts.md) | table | sim | 2 | 11 | não |  |
 | [public.meeting_summaries](tables/public/meeting_summaries.md) | table | sim | 7 | 24 | não |  |
 | [public.migration_rollbacks](tables/public/migration_rollbacks.md) | table | sim | 0 | 5 | não |  |

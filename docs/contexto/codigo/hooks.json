@@ -869,7 +869,7 @@
    "hooks_exportados": [
     "useAgentStatus"
    ],
-   "linhas": 187,
+   "linhas": 191,
    "dominio": "hooks",
    "tabelas": [
     "agents"
@@ -943,7 +943,7 @@
    "hooks_exportados": [
     "useAlerts"
    ],
-   "linhas": 287,
+   "linhas": 294,
    "dominio": "hooks",
    "tabelas": [
     "call_alerts",
@@ -2054,7 +2054,7 @@
     "useSendMessage",
     "useUpdateConversation"
    ],
-   "linhas": 303,
+   "linhas": 307,
    "dominio": "hooks",
    "tabelas": [
     "conversation_messages",
@@ -2319,7 +2319,7 @@
    "hooks_exportados": [
     "useDeals"
    ],
-   "linhas": 150,
+   "linhas": 152,
    "dominio": "hooks",
    "tabelas": [
     "deals"
@@ -2517,7 +2517,7 @@
    "hooks_exportados": [
     "useExecutiveDashboardData"
    ],
-   "linhas": 275,
+   "linhas": 278,
    "dominio": "hooks",
    "tabelas": [
     "agent_goals",
@@ -2621,7 +2621,7 @@
    "hooks_exportados": [
     "useExtensionsOverview"
    ],
-   "linhas": 247,
+   "linhas": 250,
    "dominio": "hooks",
    "tabelas": [
     "agent_devices",
@@ -2762,7 +2762,7 @@
    "hooks_exportados": [
     "useGoalViolations"
    ],
-   "linhas": 115,
+   "linhas": 118,
    "dominio": "hooks",
    "tabelas": [
     "goal_violations"
@@ -3072,7 +3072,7 @@
     "useAgentAssistHistory",
     "useLiveAssist"
    ],
-   "linhas": 163,
+   "linhas": 166,
    "dominio": "hooks",
    "tabelas": [
     "live_assist_signals"
@@ -3205,7 +3205,7 @@
     "useMeetingSummary",
     "usePendingActionItems"
    ],
-   "linhas": 227,
+   "linhas": 210,
    "dominio": "hooks",
    "tabelas": [
     "meeting_summaries"
@@ -3215,14 +3215,11 @@
     "generate-meeting-summary"
    ],
    "hooks_internos": [
-    "useEffect",
     "useMutation",
     "useQuery",
     "useQueryClient"
    ],
-   "canais_realtime": [
-    "meeting-summary-${callSessionId}"
-   ],
+   "canais_realtime": [],
    "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/calls/MeetingSummaryCard.tsx",
@@ -3230,7 +3227,7 @@
     "src/lib/meeting-summary-utils.ts",
     "src/pages/MeetingSummaries.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useMFA.ts",
@@ -3388,7 +3385,7 @@
    "hooks_exportados": [
     "useNotifications"
    ],
-   "linhas": 220,
+   "linhas": 225,
    "dominio": "hooks",
    "tabelas": [
     "notification_preferences",
@@ -3586,7 +3583,7 @@
    "hooks_exportados": [
     "usePersistedTagFilter"
    ],
-   "linhas": 171,
+   "linhas": 220,
    "dominio": "hooks",
    "tabelas": [
     "user_profiles"
@@ -3595,11 +3592,10 @@
    "edges": [],
    "hooks_internos": [
     "useCallback",
-    "useEffect"
+    "useEffect",
+    "useRef"
    ],
-   "canais_realtime": [
-    "dialer-filter-profile-${userId}"
-   ],
+   "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/dialer/phone/PhoneQuickAccess.tsx"
@@ -4113,7 +4109,7 @@
    "hooks_exportados": [
     "useScheduledCallbacks"
    ],
-   "linhas": 258,
+   "linhas": 266,
    "dominio": "hooks",
    "tabelas": [
     "scheduled_callbacks"
@@ -4228,7 +4224,7 @@
    "hooks_exportados": [
     "useSecurityMonitoringData"
    ],
-   "linhas": 120,
+   "linhas": 124,
    "dominio": "hooks",
    "tabelas": [
     "audit_logs",
@@ -4480,7 +4476,7 @@
    "hooks_exportados": [
     "useSupervisorPanel"
    ],
-   "linhas": 330,
+   "linhas": 336,
    "dominio": "hooks",
    "tabelas": [
     "barge_in_sessions",
@@ -4691,13 +4687,16 @@
    "hooks_exportados": [
     "useTrunkFailoverMonitor"
    ],
-   "linhas": 51,
+   "linhas": 88,
    "dominio": "hooks",
-   "tabelas": [],
+   "tabelas": [
+    "voip_trunks"
+   ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useEffect"
+    "useEffect",
+    "useRef"
    ],
    "canais_realtime": [
     "voip-failover-events"
@@ -4764,7 +4763,7 @@
    "hooks_exportados": [
     "useTrunkRealtimeMetrics"
    ],
-   "linhas": 83,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [
     "voip_trunk_usage_metrics",

@@ -4,7 +4,7 @@
 |---|---|
 | nome | score-call-attempt |
 | status | ACTIVE |
-| versão | 20 |
+| versão | 22 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/score-call-attempt/index.ts |
 | import_map |  |

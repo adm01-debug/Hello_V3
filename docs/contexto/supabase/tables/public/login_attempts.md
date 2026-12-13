@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -62,16 +62,6 @@
 | roles | authenticated |
 | USING | `false` |
 | WITH CHECK |  |
-
-### `Block direct insert login_attempts`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `false` |
 
 ### `Block direct update login_attempts`
 

@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 10:18 UTC
+
+- **constraints** adicionado (1): `public.call_quality_metrics.call_quality_metrics_channel_check`
+- **edge functions** alterado (6): `analyze-sentiment`, `record-consent`, `request-password-reset`, `score-call-attempt`, `search-calls`, `voip-load-test`
+- **functions** alterado (7): `helpers.notification_source_type_valido(valor text)`, `public.apply_migration(p_version character varying, p_name character varying, p_checksum character varying)`, `public.ensure_single_default_filter()`, `public.is_admin_or_supervisor()`, `public.rollback_migration(p_version character varying, p_reason text)`, `public.update_saved_filters_updated_at()`, `public.user_roles_guard_ultimo_admin()`
+- **lints** removido (11): `policy_auth_fn_not_wrapped:public.ai_call_triage.Analista atualiza a propria triagem`, `policy_auth_fn_not_wrapped:public.ai_call_triage.Analista grava a propria triagem`, `policy_auth_fn_not_wrapped:public.ai_call_triage.Analista le a propria triagem e gestao le todas`, `policy_auth_fn_not_wrapped:public.crm_sync_queue.Agente enfileira a propria acao`, `policy_auth_fn_not_wrapped:public.crm_sync_queue.Agente le a propria acao`, `policy_auth_fn_not_wrapped:public.entity_versions.Users can insert versions`, `policy_auth_fn_not_wrapped:public.queue_skill_requirements.Authenticated view queue requirements`, `policy_auth_fn_not_wrapped:public.retencao_execucoes.Admin le execucoes de retencao`, `policy_auth_fn_not_wrapped:public.user_preferences.Users can insert own preferences`, `policy_auth_fn_not_wrapped:public.user_preferences.Users can update own preferences`, `policy_auth_fn_not_wrapped:public.user_preferences.Users can view own preferences`
+- **policies (RLS)** removido (4): `public.audit_logs.Deny direct insert audit_logs`, `public.entity_versions.Users can insert versions`, `public.entity_versions.Users can view versions`, `public.login_attempts.Block direct insert login_attempts`
+- **policies (RLS)** alterado (10): `public.ai_call_triage.Analista atualiza a propria triagem`, `public.ai_call_triage.Analista grava a propria triagem`, `public.ai_call_triage.Analista le a propria triagem e gestao le todas`, `public.crm_sync_queue.Agente enfileira a propria acao`, `public.crm_sync_queue.Agente le a propria acao`, `public.queue_skill_requirements.Authenticated view queue requirements`, `public.retencao_execucoes.Admin le execucoes de retencao`, `public.user_preferences.Users can insert own preferences`, `public.user_preferences.Users can update own preferences`, `public.user_preferences.Users can view own preferences`
+
 ## 2026-12-12 21:58 UTC
 
 - **colunas** adicionado (6): `public.queue_skill_requirements.created_at`, `public.queue_skill_requirements.id`, `public.queue_skill_requirements.min_proficiency`, `public.queue_skill_requirements.queue_name`, `public.queue_skill_requirements.skill_id`, `public.queue_skill_requirements.weight`

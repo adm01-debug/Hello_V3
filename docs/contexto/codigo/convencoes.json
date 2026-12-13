@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (497)",
+   "co-localizado (__tests__) (499)",
    "tests/ (16)",
    "co-localizado (*.test) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(resumo): acompanha a geracao por releitura, nao por canal realtime que ja nao existe (#871)",
+   "fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)",
+   "fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)",
    "feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)",
-   "fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)",
-   "docs(qa): A-388 - estados pendentes conferidos em 13/12 (permissoes, RH, trigger, contexto) (#865)",
-   "fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)",
-   "test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)"
+   "fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)"
   ]
  },
  "pr_template": null,

@@ -58,8 +58,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(created_by = auth.uid())` |
-| WITH CHECK | `(created_by = auth.uid())` |
+| USING | `(created_by = ( SELECT auth.uid() AS uid))` |
+| WITH CHECK | `(created_by = ( SELECT auth.uid() AS uid))` |
 
 ### `Analista grava a propria triagem`
 
@@ -69,7 +69,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(created_by = auth.uid())` |
+| WITH CHECK | `(created_by = ( SELECT auth.uid() AS uid))` |
 
 ### `Analista le a propria triagem e gestao le todas`
 
@@ -78,7 +78,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((created_by = auth.uid()) OR is_admin_or_supervisor())` |
+| USING | `((created_by = ( SELECT auth.uid() AS uid)) OR is_admin_or_supervisor())` |
 | WITH CHECK |  |
 
 

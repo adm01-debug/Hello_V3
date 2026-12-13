@@ -7,7 +7,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | analyze-call | analyze-call | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-call/index.ts |
 | analyze-contact-profile | analyze-contact-profile | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-contact-profile/index.ts |
 | analyze-live-utterance | analyze-live-utterance | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-live-utterance/index.ts |
-| analyze-sentiment | analyze-sentiment | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-sentiment/index.ts |
+| analyze-sentiment | analyze-sentiment | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-sentiment/index.ts |
 | analyze-talk-ratio | analyze-talk-ratio | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-talk-ratio/index.ts |
 | approve-password-reset | approve-password-reset | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/approve-password-reset/index.ts |
 | auto-scorecard | auto-scorecard | ACTIVE | 22 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/auto-scorecard/index.ts |
@@ -57,13 +57,13 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | ocr-virtual-fax | ocr-virtual-fax | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ocr-virtual-fax/index.ts |
 | process-digest | process-digest | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/process-digest/index.ts |
 | realtime-analysis | realtime-analysis | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/realtime-analysis/index.ts |
-| record-consent | record-consent | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/record-consent/index.ts |
+| record-consent | record-consent | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/record-consent/index.ts |
 | redact-sensitive-audio | redact-sensitive-audio | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/redact-sensitive-audio/index.ts |
-| request-password-reset | request-password-reset | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/request-password-reset/index.ts |
+| request-password-reset | request-password-reset | ACTIVE | 25 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/request-password-reset/index.ts |
 | rls-audit | rls-audit | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/rls-audit/index.ts |
 | score-call | score-call | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/score-call/index.ts |
-| score-call-attempt | score-call-attempt | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/score-call-attempt/index.ts |
-| search-calls | search-calls | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/search-calls/index.ts |
+| score-call-attempt | score-call-attempt | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/score-call-attempt/index.ts |
+| search-calls | search-calls | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/search-calls/index.ts |
 | send-notification | send-notification | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/send-notification/index.ts |
 | send-survey | send-survey | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/send-survey/index.ts |
 | sip-config | sip-config | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sip-config/index.ts |
@@ -87,7 +87,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | voip-executive-narrative | voip-executive-narrative | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-executive-narrative/index.ts |
 | voip-executive-summary | voip-executive-summary | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-executive-summary/index.ts |
 | voip-failover-notifier | voip-failover-notifier | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-failover-notifier/index.ts |
-| voip-load-test | voip-load-test | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-load-test/index.ts |
+| voip-load-test | voip-load-test | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-load-test/index.ts |
 | voip-quality-alerts-summary | voip-quality-alerts-summary | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-quality-alerts-summary/index.ts |
 | voip-quality-forecast | voip-quality-forecast | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-quality-forecast/index.ts |
 | voip-quality-heatmap | voip-quality-heatmap | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-quality-heatmap/index.ts |

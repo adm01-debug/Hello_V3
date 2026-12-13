@@ -3138,7 +3138,7 @@
     "VoipRecommendationsPanel"
    ],
    "export_default": null,
-   "linhas": 342,
+   "linhas": 365,
    "dominio": "components/network",
    "hooks_locais": [
     "useRecordVoipRecommendationAction",

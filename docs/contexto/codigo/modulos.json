@@ -473,7 +473,6 @@
     "call-recordings"
    ],
    "canais_realtime": [
-    "meeting-summary-${callSessionId}",
     "sentiment-${callSessionId}"
    ],
    "env": [
@@ -748,7 +747,6 @@
     "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
     "crm-suggestions-${callSessionId}",
     "live-assist-${callSessionId}",
-    "meeting-summary-${callSessionId}",
     "sentiment-${callSessionId}"
    ],
    "env": [
@@ -1316,7 +1314,6 @@
    "buckets": [],
    "canais_realtime": [
     "dialer-changes",
-    "dialer-filter-profile-${userId}",
     "ringtone-profile-${userId}"
    ],
    "env": [
@@ -1471,7 +1468,6 @@
     "conversations-realtime",
     "executive-dashboard-realtime",
     "live-assist-${callSessionId}",
-    "meeting-summary-${callSessionId}",
     "messages-${conversationId}"
    ],
    "env": [
@@ -2265,7 +2261,6 @@
     "crm-sync-queue-live",
     "deals-rt",
     "dialer-changes",
-    "dialer-filter-profile-${userId}",
     "executive-dashboard-realtime",
     "extensions-overview-realtime",
     "goal-violations",
@@ -2274,7 +2269,6 @@
     "hold-sound-settings",
     "hold-trend-realtime",
     "live-assist-${callSessionId}",
-    "meeting-summary-${callSessionId}",
     "messages-${conversationId}",
     "notifications-${user.id}",
     "queue-metrics",
@@ -2392,8 +2386,8 @@
   {
    "modulo": "components/network",
    "arquivos": 17,
-   "testes": 3,
-   "linhas": 3162,
+   "testes": 4,
+   "linhas": 3185,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3915,7 +3909,7 @@
    "modulo": "hooks",
    "arquivos": 187,
    "testes": 0,
-   "linhas": 25411,
+   "linhas": 25535,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4644,7 +4638,6 @@
     "crm-suggestions-${callSessionId}",
     "deals-rt",
     "dialer-changes",
-    "dialer-filter-profile-${userId}",
     "executive-dashboard-realtime",
     "extensions-overview-realtime",
     "goal-achievements",
@@ -4653,7 +4646,6 @@
     "hold-alerts-realtime",
     "hold-sound-settings",
     "live-assist-${callSessionId}",
-    "meeting-summary-${callSessionId}",
     "messages-${conversationId}",
     "notifications-${user.id}",
     "queue-metrics",
@@ -4985,7 +4977,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 209,
+   "testes": 210,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5585,13 +5577,11 @@
     "crm-sync-queue-live",
     "deals-rt",
     "dialer-changes",
-    "dialer-filter-profile-${userId}",
     "executive-dashboard-realtime",
     "goal-violations",
     "hold-sound-settings",
     "hold-trend-realtime",
     "live-assist-${callSessionId}",
-    "meeting-summary-${callSessionId}",
     "messages-${conversationId}",
     "queue-metrics",
     "ringtone-profile-${userId}",
@@ -7018,14 +7008,12 @@
     "crm-sync-queue-live",
     "deals-rt",
     "dialer-changes",
-    "dialer-filter-profile-${userId}",
     "executive-dashboard-realtime",
     "goal-violations",
     "health-check-probe",
     "hold-sound-settings",
     "hold-trend-realtime",
     "live-assist-${callSessionId}",
-    "meeting-summary-${callSessionId}",
     "messages-${conversationId}",
     "queue-metrics",
     "rate-limit-alerts",
@@ -8129,7 +8117,6 @@
     "crm-sync-queue-live",
     "deals-rt",
     "dialer-changes",
-    "dialer-filter-profile-${userId}",
     "executive-dashboard-realtime",
     "extensions-overview-realtime",
     "goal-violations",
@@ -8137,7 +8124,6 @@
     "hold-sound-settings",
     "hold-trend-realtime",
     "live-assist-${callSessionId}",
-    "meeting-summary-${callSessionId}",
     "messages-${conversationId}",
     "queue-metrics",
     "rate-limit-alerts",

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "190e62c9d482daa47b723580ac16770401e752a9",
+  "commit": "4d64ee3a635c36e27465b810a7c8ff22cb160b7b",
   "branch": "main",
-  "data_commit": "2026-12-13T05:00:58-03:00",
+  "data_commit": "2026-12-13T05:48:18-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4d64ee3",
+    "data": "2026-12-13",
+    "assunto": "fix(resumo): acompanha a geracao por releitura, nao por canal realtime que ja nao existe (#871)"
+   },
+   {
+    "sha": "fa5fa6b",
+    "data": "2026-12-13",
+    "assunto": "fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)"
+   },
+   {
+    "sha": "33231e0",
+    "data": "2026-12-13",
+    "assunto": "fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)"
+   },
    {
     "sha": "190e62c",
     "data": "2026-12-13",
@@ -116,40 +131,25 @@
     "sha": "190dbe6",
     "data": "2026-12-12",
     "assunto": "docs(qa): auditoria de branches e tags (A-371) (#846)"
-   },
-   {
-    "sha": "d69c1fb",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): registrar a auditoria operacional de 13/12 (A-370) (#845)"
-   },
-   {
-    "sha": "a57c15f",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): fechar as validacoes que dependiam de medicao em producao (#843)"
-   },
-   {
-    "sha": "49321bc",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): fechar validacoes das etapas 306 e 310 e registrar a auditoria das 80 PRs fechadas sem merge (#842)"
    }
   ],
-  "arquivos_mudados_7d": 542,
+  "arquivos_mudados_7d": 562,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 253
+    "mudancas": 262
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 100
+    "mudancas": 88
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
+    "mudancas": 83
    },
    {
     "pasta": "src/components/ui",
@@ -168,10 +168,6 @@
     "mudancas": 45
    },
    {
-    "pasta": "src/lib/security",
-    "mudancas": 44
-   },
-   {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
     "mudancas": 38
    },
@@ -184,22 +180,26 @@
     "mudancas": 33
    },
    {
+    "pasta": "src/components/network",
+    "mudancas": 29
+   },
+   {
     "pasta": "src/components/compliance",
     "mudancas": 28
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 27
-   },
-   {
     "pasta": "src/components/executive",
     "mudancas": 26
+   },
+   {
+    "pasta": "src/components/dialer",
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -230,12 +230,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "package.json",
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 9
+    "arquivo": ".env.example",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -251,7 +251,7 @@
    },
    {
     "arquivo": "deno.lock",
-    "mudancas": 7
+    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -270,19 +270,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/compute-best-time/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/voip-trunks-healthcheck/index.ts",
     "mudancas": 6
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 5
    },
    {
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "docs/qa/06-PAGINAS-PUBLICAS.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2185,
-  "arquivos_codigo": 1543,
-  "linhas_codigo": 207529,
+  "arquivos_total": 2187,
+  "arquivos_codigo": 1545,
+  "linhas_codigo": 208115,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 176,
   "migrations": 370,
   "cron_jobs": 34,
-  "testes": 610,
+  "testes": 612,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 419,
-   "linhas": 50092
+   "arquivos": 420,
+   "linhas": 50203
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,8 +411,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 408,
-   "linhas": 54501
+   "arquivos": 409,
+   "linhas": 54976
   },
   "src/integrations": {
    "arquivos": 4,

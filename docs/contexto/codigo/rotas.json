@@ -141,7 +141,6 @@
     "voice-transcribe"
    ],
    "canais_realtime": [
-    "dialer-filter-profile-${userId}",
     "ringtone-profile-${userId}"
    ],
    "flags": [],
@@ -2408,7 +2407,6 @@
     "conversations-realtime",
     "executive-dashboard-realtime",
     "live-assist-${callSessionId}",
-    "meeting-summary-${callSessionId}",
     "messages-${conversationId}"
    ],
    "flags": [],
@@ -2679,7 +2677,6 @@
     "translate-summary"
    ],
    "canais_realtime": [
-    "meeting-summary-${callSessionId}",
     "sentiment-${callSessionId}"
    ],
    "flags": [],
@@ -3259,9 +3256,7 @@
     "generate-meeting-summary",
     "translate-summary"
    ],
-   "canais_realtime": [
-    "meeting-summary-${callSessionId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "searchbox",

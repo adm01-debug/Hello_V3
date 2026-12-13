@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 610,
+ "total": 612,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 505
+  "unit": 507
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 497
+   "arquivos": 499
   },
   {
    "padrao": "tests/",
@@ -588,6 +588,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/components/network/VoipRecommendationsPanel.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/notification-center/__tests__/useNotificationCenter.cache.test.tsx",
    "tipo": "unit",
    "linhas": 60,
@@ -824,11 +833,11 @@
   {
    "arquivo": "src/hooks/__tests__/useAgentStatus.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 121,
+   "linhas": 151,
    "testa": [
     "src/hooks/useAgentStatus.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useAlertHistory.coverage.test.tsx",
@@ -852,11 +861,12 @@
   {
    "arquivo": "src/hooks/__tests__/useAlerts.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 168,
+   "linhas": 185,
    "testa": [
-    "src/hooks/useAlerts.ts"
+    "src/hooks/useAlerts.ts",
+    "src/integrations/supabase/client.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useAlertsExport.test.ts",
@@ -1549,12 +1559,12 @@
   {
    "arquivo": "src/hooks/__tests__/useGoalViolations.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 138,
    "testa": [
     "src/hooks/useGoalViolations.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useHealthCheck.coverage.test.tsx",
@@ -1725,6 +1735,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/hooks/useMeetingSummary.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/__tests__/useMeetingSummary.test.ts",
    "tipo": "unit",
    "linhas": 108,
@@ -1799,11 +1818,11 @@
   {
    "arquivo": "src/hooks/__tests__/useNotifications.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 121,
+   "linhas": 147,
    "testa": [
     "src/hooks/useNotifications.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx",
@@ -1862,7 +1881,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
    "tipo": "unit",
-   "linhas": 172,
+   "linhas": 263,
    "testa": [
     "src/hooks/usePersistedTagFilter.ts",
     "src/lib/dialer-favorite-tags.ts"
@@ -2069,11 +2088,11 @@
   {
    "arquivo": "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 246,
+   "linhas": 271,
    "testa": [
     "src/hooks/useScheduledCallbacks.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useScorecards.coverage.test.tsx",
@@ -2306,11 +2325,11 @@
   {
    "arquivo": "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 116,
    "testa": [
     "src/hooks/useTrunkFailoverMonitor.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useTrunkHealth.coverage.test.tsx",
@@ -2333,11 +2352,11 @@
   {
    "arquivo": "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 114,
    "testa": [
     "src/hooks/useTrunkRealtimeMetrics.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx",
@@ -4960,6 +4979,7 @@
   "src/components/network/AnomalyDetectionCard.tsx": 1,
   "src/components/network/ExecutiveSummaryDialog.tsx": 1,
   "src/components/network/QualityForecastCard.tsx": 1,
+  "src/components/network/VoipRecommendationsPanel.tsx": 1,
   "src/components/notification-center/useNotificationCenter.ts": 1,
   "src/components/queues/QueueAudioLibrary.tsx": 1,
   "src/components/queues/QueueSkillRequirements.tsx": 1,
@@ -5081,7 +5101,7 @@
   "src/hooks/useLockedWrite.ts": 1,
   "src/hooks/useLoginLockout.ts": 1,
   "src/hooks/useMFA.ts": 1,
-  "src/hooks/useMeetingSummary.ts": 3,
+  "src/hooks/useMeetingSummary.ts": 4,
   "src/hooks/useMultiChannelCall.ts": 12,
   "src/hooks/useMultiDeviceRing.ts": 1,
   "src/hooks/useNetworkMonitor.ts": 1,
@@ -5169,7 +5189,7 @@
   "src/hooks/useWebhookQueue.ts": 1,
   "src/hooks/useWebhookSecrets.ts": 2,
   "src/hooks/useWhatsappRewrite.ts": 1,
-  "src/integrations/supabase/client.ts": 36,
+  "src/integrations/supabase/client.ts": 37,
   "src/lib/a11y-clickable.ts": 1,
   "src/lib/agent-assist-utils.ts": 2,
   "src/lib/agentStatus.ts": 1,

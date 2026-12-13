@@ -7,165 +7,177 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 03:05:00 | succeeded | 0.08 | 1 row |
 | 2026-12-12 03:05:00 | succeeded | 0.05 | 1 row |
 | 2026-12-11 03:05:00 | succeeded | 0.08 | 1 row |
-| 2026-12-10 03:05:00 | succeeded | 0.06 | 1 row |
 
 
 ## 67 · crm-sync-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:55:00 | succeeded | 0.07 | 0 rows |
-| 2026-12-12 21:50:00 | succeeded | 0.03 | 0 rows |
-| 2026-12-12 21:45:00 | succeeded | 0.02 | 0 rows |
+| 2026-12-13 10:15:00 | succeeded | 0.08 | 0 rows |
+| 2026-12-13 10:10:00 | succeeded | 0.05 | 0 rows |
+| 2026-12-13 10:05:00 | succeeded | 0.03 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:45:00 | succeeded | 0.07 | 1 row |
-| 2026-12-12 21:30:00 | succeeded | 0.03 | 1 row |
-| 2026-12-12 21:15:00 | succeeded | 0.07 | 1 row |
+| 2026-12-13 10:15:00 | succeeded | 0.10 | 1 row |
+| 2026-12-13 10:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-13 09:45:00 | succeeded | 0.06 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:05:00 | succeeded | 1.46 | 1 row |
-| 2026-12-12 20:05:00 | succeeded | 1.57 | 1 row |
-| 2026-12-12 19:05:00 | succeeded | 1.64 | 1 row |
+| 2026-12-13 10:05:00 | succeeded | 1.30 | 1 row |
+| 2026-12-13 09:05:00 | succeeded | 1.74 | 1 row |
+| 2026-12-13 08:05:00 | succeeded | 1.56 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 04:20:00 | succeeded | 0.04 | 1 row |
 | 2026-12-12 04:20:00 | succeeded | 0.08 | 1 row |
 | 2026-12-11 04:20:00 | succeeded | 0.03 | 1 row |
-| 2026-12-10 04:20:00 | succeeded | 0.03 | 1 row |
 
 
 ## 85 · queue-metrics-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:55:00 | succeeded | 0.11 | 1 row |
-| 2026-12-12 21:50:00 | succeeded | 0.04 | 1 row |
-| 2026-12-12 21:45:00 | succeeded | 0.03 | 1 row |
+| 2026-12-13 10:15:00 | succeeded | 0.12 | 1 row |
+| 2026-12-13 10:10:00 | succeeded | 0.12 | 1 row |
+| 2026-12-13 10:05:00 | succeeded | 0.06 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 04:05:00 | succeeded | 1.52 | 1 row |
 | 2026-12-12 04:05:00 | succeeded | 1.51 | 1 row |
 | 2026-12-11 04:05:00 | succeeded | 1.25 | 1 row |
-| 2026-12-10 04:05:00 | succeeded | 1.39 | 1 row |
 
 
 ## 89 · data-lake-flush-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 03:00:00 | succeeded | 0.02 | 1 row |
 | 2026-12-12 03:00:00 | succeeded | 0.05 | 1 row |
 | 2026-12-11 03:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-10 03:00:00 | succeeded | 0.01 | 1 row |
 
 
 ## 90 · enforce-sla
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:50:00 | succeeded | 0.05 | 1 row |
-| 2026-12-12 21:40:00 | succeeded | 0.05 | 1 row |
-| 2026-12-12 21:30:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 10:10:00 | succeeded | 0.12 | 1 row |
+| 2026-12-13 10:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-13 09:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 91 · voip-trunks-healthcheck
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:55:00 | succeeded | 0.11 | 1 row |
-| 2026-12-12 21:50:00 | succeeded | 0.03 | 1 row |
-| 2026-12-12 21:45:00 | succeeded | 0.03 | 1 row |
+| 2026-12-13 10:15:00 | succeeded | 0.12 | 1 row |
+| 2026-12-13 10:10:00 | succeeded | 0.12 | 1 row |
+| 2026-12-13 10:05:00 | succeeded | 0.04 | 1 row |
 
 
 ## 92 · retencao_logs_diaria
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 04:20:00 | succeeded | 0.31 | 1 row |
 | 2026-12-12 04:20:00 | succeeded | 5.03 | 1 row |
 | 2026-12-11 04:20:00 | succeeded | 1.03 | 1 row |
-| 2026-12-10 04:20:00 | succeeded | 0.98 | 1 row |
 
 
 ## 93 · cleanup-lock-conflicts-weekly
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 03:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 94 · cleanup-recordings-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 03:45:00 | succeeded | 0.06 | 1 row |
 | 2026-12-12 03:45:00 | succeeded | 0.05 | 1 row |
 | 2026-12-11 03:45:00 | succeeded | 0.06 | 1 row |
-| 2026-12-10 03:45:00 | succeeded | 0.12 | 1 row |
 
 
 ## 95 · dialer-pacing-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:58:00 | succeeded | 0.02 | 1 row |
-| 2026-12-12 21:57:00 | succeeded | 0.04 | 1 row |
-| 2026-12-12 21:56:00 | succeeded | 0.03 | 1 row |
+| 2026-12-13 10:18:00 | succeeded | 0.04 | 1 row |
+| 2026-12-13 10:17:00 | succeeded | 0.05 | 1 row |
+| 2026-12-13 10:16:00 | succeeded | 0.01 | 1 row |
 
 
 ## 96 · generate-coaching-tracks-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 03:15:00 | succeeded | 0.05 | 1 row |
 | 2026-12-12 03:15:00 | succeeded | 0.07 | 1 row |
 | 2026-12-11 03:15:00 | succeeded | 0.01 | 1 row |
-| 2026-12-10 03:15:00 | succeeded | 0.01 | 1 row |
 
 
 ## 98 · sync-colaboradores-dp-limpar-respostas
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:25:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-12-12 20:25:00 | succeeded | 0.04 | DELETE 0 |
-| 2026-12-12 19:25:00 | succeeded | 0.02 | DELETE 0 |
+| 2026-12-13 09:25:00 | succeeded | 0.02 | DELETE 0 |
+| 2026-12-13 08:25:00 | succeeded | 0.05 | DELETE 0 |
+| 2026-12-13 07:25:00 | succeeded | 0.01 | DELETE 0 |
 
 
 ## 131 · daily-cleanup-old-logs
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 03:15:00 | succeeded | 0.63 | 1 row |
 
 
 ## 132 · daily-indices-sem-uso
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 03:50:00 | succeeded | 0.12 | 1 row |
 
 
 ## 133 · weekly-pgss-reset
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 134 · weekly-bloat-monitor
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 05:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 135 · weekly-idle-index-monitor
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 05:30:00 | succeeded | 0.12 | 1 row |
 
 
 ## 136 · quarterly-reset-index-stats
@@ -175,58 +187,78 @@ _nenhum_
 
 ## 137 · vacuum-hot-audit-logs
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:30:00 | succeeded | 0.52 | VACUUM |
 
 
 ## 138 · vacuum-hot-performance-metrics
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:32:00 | succeeded | 2.56 | VACUUM |
 
 
 ## 139 · vacuum-hot-call-quality-metrics
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:34:00 | succeeded | 2.17 | VACUUM |
 
 
 ## 140 · vacuum-hot-rate-limit-logs
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:36:00 | succeeded | 0.74 | VACUUM |
 
 
 ## 141 · vacuum-hot-notifications
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:38:00 | succeeded | 0.20 | VACUUM |
 
 
 ## 142 · vacuum-hot-call-sessions
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:40:00 | succeeded | 0.09 | VACUUM |
 
 
 ## 143 · vacuum-hot-dialer-queue
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:42:00 | succeeded | 0.02 | VACUUM |
 
 
 ## 144 · vacuum-hot-voip-quality-alerts
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:44:00 | succeeded | 0.03 | VACUUM |
 
 
 ## 145 · vacuum-hot-login-attempts
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:46:00 | succeeded | 0.37 | VACUUM |
 
 
 ## 146 · vacuum-hot-call-control-audit-logs
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-13 04:48:00 | succeeded | 0.07 | VACUUM |
 
 
 ## 147 · sync-colaboradores-dp-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-12 21:20:00 | succeeded | 0.25 | 1 row |
-| 2026-12-12 20:20:00 | succeeded | 0.22 | 1 row |
-| 2026-12-12 19:20:00 | succeeded | 0.26 | 1 row |
+| 2026-12-13 09:20:00 | succeeded | 0.26 | 1 row |
+| 2026-12-13 08:20:00 | succeeded | 0.20 | 1 row |
+| 2026-12-13 07:20:00 | succeeded | 0.26 | 1 row |

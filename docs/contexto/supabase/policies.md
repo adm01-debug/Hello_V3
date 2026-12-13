@@ -42,13 +42,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.agents | Admins can manage agents | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.agents | Agents can view own record, admins/supervisors view all | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (id = get_user_agent_id()))` |  |
 | public.agents | Users can view agents | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
-| public.ai_call_triage | Analista atualiza a propria triagem | UPDATE | PERMISSIVE | authenticated | `(created_by = auth.uid())` | `(created_by = auth.uid())` |
-| public.ai_call_triage | Analista grava a propria triagem | INSERT | PERMISSIVE | authenticated |  | `(created_by = auth.uid())` |
-| public.ai_call_triage | Analista le a propria triagem e gestao le todas | SELECT | PERMISSIVE | authenticated | `((created_by = auth.uid()) OR is_admin_or_supervisor())` |  |
+| public.ai_call_triage | Analista atualiza a propria triagem | UPDATE | PERMISSIVE | authenticated | `(created_by = ( SELECT auth.uid() AS uid))` | `(created_by = ( SELECT auth.uid() AS uid))` |
+| public.ai_call_triage | Analista grava a propria triagem | INSERT | PERMISSIVE | authenticated |  | `(created_by = ( SELECT auth.uid() AS uid))` |
+| public.ai_call_triage | Analista le a propria triagem e gestao le todas | SELECT | PERMISSIVE | authenticated | `((created_by = ( SELECT auth.uid() AS uid)) OR is_admin_or_supervisor())` |  |
 | public.audit_logs | Admins can view audit_logs | SELECT | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
 | public.audit_logs | Block direct delete audit_logs | DELETE | PERMISSIVE | authenticated | `false` |  |
 | public.audit_logs | Block direct insert audit_logs | INSERT | PERMISSIVE | authenticated |  | `false` |
-| public.audit_logs | Deny direct insert audit_logs | INSERT | PERMISSIVE | authenticated |  | `false` |
 | public.badges | Admins can manage badges | ALL | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
 | public.badges | Authenticated users can view badges | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.barge_in_sessions | Involved parties view barge_in_sessions | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (supervisor_name = get_user_agent_name()) OR (agent_name = get_user_agent_name()))` |  |
@@ -194,8 +193,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.crm_sync_queue | Admin supervisor insert crm sync queue | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
 | public.crm_sync_queue | Admin supervisor update crm sync queue | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.crm_sync_queue | Admins e supervisores podem ler fila CRM | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
-| public.crm_sync_queue | Agente enfileira a propria acao | INSERT | PERMISSIVE | authenticated |  | `(requested_by = auth.uid())` |
-| public.crm_sync_queue | Agente le a propria acao | SELECT | PERMISSIVE | authenticated | `(requested_by = auth.uid())` |  |
+| public.crm_sync_queue | Agente enfileira a propria acao | INSERT | PERMISSIVE | authenticated |  | `(requested_by = ( SELECT auth.uid() AS uid))` |
+| public.crm_sync_queue | Agente le a propria acao | SELECT | PERMISSIVE | authenticated | `(requested_by = ( SELECT auth.uid() AS uid))` |  |
 | public.cultural_hints | Admin can manage cultural hints | ALL | PERMISSIVE | authenticated | `is_admin_user(( SELECT auth.uid() AS uid))` | `is_admin_user(( SELECT auth.uid() AS uid))` |
 | public.cultural_hints | Authenticated can view cultural hints | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.customer_journey_stages | Admin/supervisor manage journey stages | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
@@ -224,8 +223,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.email_tickets | Agents view tickets from assigned convs | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM conversations c   WHERE ((c.id = email_tickets.conversation_id) AND (c.assigned_agent_name = get_user_agent_name()))))` |  |
 | public.entity_versions | Authenticated can insert versions | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = changed_by)` |
 | public.entity_versions | Authenticated can view versions | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
-| public.entity_versions | Users can insert versions | INSERT | PERMISSIVE | authenticated |  | `((auth.uid() = changed_by) OR (changed_by IS NULL))` |
-| public.entity_versions | Users can view versions | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.fraud_signals | Admins and supervisors view all fraud signals | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.fraud_signals | Admins manage fraud signals | ALL | PERMISSIVE | authenticated | `is_admin_user(( SELECT auth.uid() AS uid))` | `is_admin_user(( SELECT auth.uid() AS uid))` |
 | public.fraud_signals | Agents view fraud signals on own calls | SELECT | PERMISSIVE | authenticated | `(agent_name = get_user_agent_name())` |  |
@@ -280,7 +277,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.live_sentiment_snapshots | View sentiment snapshots | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = live_sentiment_snapshots.call_session_id) AND can_access_agent_data(cs.agent_name)))))` |  |
 | public.login_attempts | Admins can view login_attempts | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.login_attempts | Block direct delete login_attempts | DELETE | PERMISSIVE | authenticated | `false` |  |
-| public.login_attempts | Block direct insert login_attempts | INSERT | PERMISSIVE | authenticated |  | `false` |
 | public.login_attempts | Block direct update login_attempts | UPDATE | PERMISSIVE | authenticated | `false` |  |
 | public.login_attempts | Deny direct insert login_attempts public | INSERT | PERMISSIVE | authenticated |  | `false` |
 | public.manager_alerts | Admins can insert manager_alerts | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
@@ -325,7 +321,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.queue_metrics_settings | Admins can manage queue_metrics_settings | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.queue_metrics_settings | Authenticated users can view queue_metrics_settings | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.queue_skill_requirements | Admin/supervisor manage queue requirements | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
-| public.queue_skill_requirements | Authenticated view queue requirements | SELECT | PERMISSIVE | authenticated | `(auth.uid() IS NOT NULL)` |  |
+| public.queue_skill_requirements | Authenticated view queue requirements | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.rate_limit_alerts | Admins can update rate_limit_alerts | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.rate_limit_alerts | Admins can view rate_limit_alerts | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.rate_limit_alerts | Only admins can insert rate limit alerts | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
@@ -339,7 +335,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.renewals | Admin/supervisor full access on renewals | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.renewals | CSM can update their renewals | UPDATE | PERMISSIVE | authenticated | `(owner_agent_name = get_user_agent_name())` | `(owner_agent_name = get_user_agent_name())` |
 | public.renewals | CSM can view their renewals | SELECT | PERMISSIVE | authenticated | `((owner_agent_name = get_user_agent_name()) OR (EXISTS ( SELECT 1    FROM accounts a   WHERE ((a.id = renewals.account_id) AND (a.csm_agent_name = get_user_agent_name())))))` |  |
-| public.retencao_execucoes | Admin le execucoes de retencao | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |  |
+| public.retencao_execucoes | Admin le execucoes de retencao | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND (ur.role = 'admin'::app_role))))` |  |
 | public.rh_colaboradores_espelho | Equipe ve o espelho de colaboradores | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.rh_colaboradores_espelho_estado | Equipe ve o estado do espelho de colaboradores | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.ring_group_members | ring_group_members_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
@@ -419,9 +415,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_passkeys | Users can insert their own passkeys | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.user_passkeys | Users can update their own passkeys | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.user_passkeys | Users can view their own passkeys | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.user_preferences | Users can insert own preferences | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
-| public.user_preferences | Users can update own preferences | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| public.user_preferences | Users can view own preferences | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.user_preferences | Users can insert own preferences | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.user_preferences | Users can update own preferences | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.user_preferences | Users can view own preferences | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.user_profiles | Admins can insert profiles with any role | INSERT | PERMISSIVE | authenticated |  | `is_admin_user(( SELECT auth.uid() AS uid))` |
 | public.user_profiles | Admins manage all profiles | ALL | PERMISSIVE | authenticated | `is_admin_user(( SELECT auth.uid() AS uid))` |  |
 | public.user_profiles | Admins supervisors view all profiles | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |

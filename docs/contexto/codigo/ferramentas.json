@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1500)",
+   "TypeScript (1502)",
    "SQL (458)",
    "Markdown (140)",
    "JavaScript (39)",
@@ -872,7 +872,6 @@
    "crm-sync-queue-live",
    "deals-rt",
    "dialer-changes",
-   "dialer-filter-profile-${userId}",
    "executive-dashboard-realtime",
    "extensions-overview-realtime",
    "goal-achievements",
@@ -882,7 +881,6 @@
    "hold-sound-settings",
    "hold-trend-realtime",
    "live-assist-${callSessionId}",
-   "meeting-summary-${callSessionId}",
    "messages-${conversationId}",
    "notifications-${user.id}",
    "queue-metrics",
