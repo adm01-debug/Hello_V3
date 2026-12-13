@@ -34,6 +34,8 @@ vi.mock('@/integrations/supabase/client', () => {
       from: vi.fn(() => ({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
+        order: vi.fn().mockReturnThis(),
+        limit: vi.fn(() => Promise.resolve({ data: [] as unknown[], error: null })),
         maybeSingle: (...a: unknown[]) => (maybeSingle as (...args: unknown[]) => unknown)(...a),
       })),
     },
