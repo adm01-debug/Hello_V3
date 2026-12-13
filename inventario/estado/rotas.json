@@ -2,11 +2,11 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/publicRoutes.tsx, src/routes/protectedRoutes.tsx, src/pages/ e os imports de cada pagina)",
   "resumo": {
-    "rotas": 108,
-    "rotas_publicas": 11,
-    "rotas_protegidas": 97,
+    "rotas": 110,
+    "rotas_publicas": 12,
+    "rotas_protegidas": 98,
     "paginas_orfas": 0,
-    "hooks_distintos": 220,
+    "hooks_distintos": 230,
     "problemas": 0
   },
   "rotas": [
@@ -15,7 +15,12 @@
       "componente": "NotFound",
       "arquivo": "src/pages/NotFound.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "viewer",
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 3,
       "hooks": [
@@ -35,10 +40,19 @@
       "componente": "PhoneDialer",
       "arquivo": "src/pages/PhoneDialer.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "viewer",
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 63,
+      "arquivos_lidos": 61,
       "hooks": [
+        {
+          "nome": "useAtalhosChamada",
+          "arquivo": "src/hooks/useAtalhosChamada.ts"
+        },
         {
           "nome": "useAuditLog",
           "arquivo": "src/hooks/useAuditLog.ts"
@@ -112,24 +126,16 @@
           "arquivo": "src/components/voice/overlay/usePhaseColors.ts"
         },
         {
-          "nome": "useQualityTrendAnalyzer",
-          "arquivo": "src/hooks/useQualityTrendAnalyzer.ts"
-        },
-        {
           "nome": "useRingtoneSettings",
           "arquivo": "src/hooks/useRingtoneSettings.ts"
         },
         {
-          "nome": "useSipCall",
-          "arquivo": "src/hooks/useSipCall.ts"
+          "nome": "useSipContext",
+          "arquivo": "src/contexts/SipContext.tsx"
         },
         {
           "nome": "useSyncHistory",
           "arquivo": "src/hooks/useSyncHistory.ts"
-        },
-        {
-          "nome": "useTrunkUsageReporter",
-          "arquivo": "src/hooks/useTrunkUsageReporter.ts"
         },
         {
           "nome": "useVoiceCommand",
@@ -138,14 +144,6 @@
         {
           "nome": "useVoicePreferences",
           "arquivo": "src/hooks/useVoicePreferences.ts"
-        },
-        {
-          "nome": "useVoipAutoRemediation",
-          "arquivo": "src/hooks/useVoipAutoRemediation.ts"
-        },
-        {
-          "nome": "useVoipQualityMonitor",
-          "arquivo": "src/hooks/useVoipQualityMonitor.ts"
         }
       ],
       "buckets": [],
@@ -154,7 +152,6 @@
         "bitrix-api",
         "detect-key-moments",
         "generate-meeting-summary",
-        "sip-config",
         "voice-command",
         "voice-transcribe"
       ],
@@ -164,26 +161,26 @@
         "check_dnc",
         "get_call_history_with_summaries",
         "log_audit_event",
-        "record_trunk_usage"
+        "reorder_dialer_favorites"
       ],
       "tabelas": [
+        "agents",
         "bitrix_departments",
         "bitrix_users",
         "call_analyses",
-        "call_quality_metrics",
         "call_sessions",
         "call_summaries",
         "call_transcriptions",
         "call_transcripts_searchable",
         "calling_hours_config",
         "compliance_settings",
+        "consent_history",
         "crm_sync_queue",
         "dialer_favorites",
         "dnc_list",
         "hold_events",
         "user_profiles",
-        "user_roles",
-        "voip_quality_alerts"
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -192,7 +189,11 @@
       "componente": "Accounts",
       "arquivo": "src/pages/Accounts.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 11,
       "hooks": [
@@ -339,11 +340,15 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuthContext",
           "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useColaboradores",
+          "arquivo": "src/hooks/useColaboradores.ts"
         },
         {
           "nome": "useExtensionAudit",
@@ -372,6 +377,10 @@
         {
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
+          "nome": "useVincularColaborador",
+          "arquivo": "src/hooks/useColaboradores.ts"
         }
       ],
       "buckets": [],
@@ -385,6 +394,8 @@
         "agents",
         "audit_logs",
         "call_sessions",
+        "rh_colaboradores_espelho",
+        "rh_colaboradores_espelho_estado",
         "role_permissions",
         "user_profiles",
         "user_roles",
@@ -442,7 +453,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "security_alert_sources"
+      ],
       "tabelas": [
         "notifications"
       ],
@@ -469,12 +482,15 @@
         }
       ],
       "buckets": [],
-      "edges": [],
-      "rpcs": [],
+      "edges": [
+        "rls-audit"
+      ],
+      "rpcs": [
+        "get_webhook_flush_daily"
+      ],
       "tabelas": [
         "audit_logs",
-        "rls_audit_logs",
-        "webhook_flush_metrics"
+        "rls_audit_logs"
       ],
       "imports_quebrados": []
     },
@@ -589,7 +605,6 @@
       "rpcs": [],
       "tabelas": [
         "agents",
-        "call_sessions",
         "voip_monitoring_settings",
         "voip_trunk_health_checks",
         "voip_trunk_usage_metrics",
@@ -635,7 +650,11 @@
       "componente": "AgentAssist",
       "arquivo": "src/pages/AgentAssist.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 10,
       "hooks": [
@@ -668,10 +687,18 @@
       "componente": "AIAssistant",
       "arquivo": "src/pages/AIAssistant.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useCallTriage",
+          "arquivo": "src/hooks/useCallTriage.ts"
+        },
         {
           "nome": "useLiveInsights",
           "arquivo": "src/components/ai/live-call/useLiveInsights.ts"
@@ -691,6 +718,7 @@
       ],
       "rpcs": [],
       "tabelas": [
+        "ai_call_triage",
         "scheduled_callbacks"
       ],
       "imports_quebrados": []
@@ -700,7 +728,10 @@
       "componente": "AlertHistory",
       "arquivo": "src/pages/AlertHistory.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 5,
       "hooks": [
@@ -726,13 +757,36 @@
       "componente": "Alerts",
       "arquivo": "src/pages/Alerts.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAlerts",
           "arquivo": "src/hooks/useAlerts.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useAuthActions",
+          "arquivo": "src/hooks/auth/useAuthActions.ts"
+        },
+        {
+          "nome": "useAuthProfile",
+          "arquivo": "src/hooks/auth/useAuthProfile.ts"
+        },
+        {
+          "nome": "useAuthSession",
+          "arquivo": "src/hooks/auth/useAuthSession.ts"
+        },
+        {
+          "nome": "useAuthState",
+          "arquivo": "src/hooks/auth/useAuthState.ts"
         },
         {
           "nome": "usePageTitle",
@@ -747,7 +801,9 @@
       "tabelas": [
         "call_alerts",
         "call_sessions",
-        "contact_alerts"
+        "contact_alerts",
+        "user_profiles",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -756,7 +812,10 @@
       "componente": "CallAnalytics",
       "arquivo": "src/pages/CallAnalytics.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 13,
       "hooks": [
@@ -837,7 +896,11 @@
       "componente": "BlfBoard",
       "arquivo": "src/pages/BlfBoard.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 9,
       "hooks": [
@@ -931,6 +994,7 @@
       "tabelas": [
         "agents",
         "cadence_enrollments",
+        "cadence_step_runs",
         "cadence_steps",
         "cadences",
         "contact_interactions",
@@ -968,7 +1032,11 @@
       "componente": "CallHistoryAlias",
       "arquivo": "src/routes/CallHistoryAlias.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 1,
       "hooks": [],
@@ -983,7 +1051,10 @@
       "componente": "CallLibrary",
       "arquivo": "src/pages/CallLibrary.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 13,
       "hooks": [
@@ -1031,7 +1102,11 @@
       "componente": "CallPark",
       "arquivo": "src/pages/CallPark.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 14,
       "hooks": [
@@ -1054,6 +1129,10 @@
         {
           "nome": "useAuthState",
           "arquivo": "src/hooks/auth/useAuthState.ts"
+        },
+        {
+          "nome": "useCallContext",
+          "arquivo": "src/contexts/CallContext.tsx"
         },
         {
           "nome": "useCallPark",
@@ -1087,7 +1166,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1110,6 +1189,10 @@
           "arquivo": "src/hooks/auth/useAuthState.ts"
         },
         {
+          "nome": "useCallMediaInjection",
+          "arquivo": "src/hooks/useCallMediaInjection.ts"
+        },
+        {
           "nome": "useCallQueues",
           "arquivo": "src/hooks/useCallQueues.ts"
         },
@@ -1120,6 +1203,18 @@
         {
           "nome": "useQueueAudioPrompts",
           "arquivo": "src/hooks/useQueueAudioPrompts.ts"
+        },
+        {
+          "nome": "useQueueSkillRequirements",
+          "arquivo": "src/hooks/useQueueSkillRequirements.ts"
+        },
+        {
+          "nome": "useSipContext",
+          "arquivo": "src/contexts/SipContext.tsx"
+        },
+        {
+          "nome": "useSkills",
+          "arquivo": "src/hooks/useSkills.ts"
         }
       ],
       "buckets": [
@@ -1128,9 +1223,13 @@
       "edges": [],
       "rpcs": [],
       "tabelas": [
+        "agent_skills",
+        "agents",
         "call_queue_members",
         "call_queues",
         "queue_audio_prompts",
+        "queue_skill_requirements",
+        "skills",
         "user_profiles",
         "user_roles"
       ],
@@ -1141,10 +1240,18 @@
       "componente": "Callbacks",
       "arquivo": "src/pages/Callbacks.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useAuthContext",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
         {
           "nome": "useLockedWrite",
           "arquivo": "src/hooks/useLockedWrite.ts"
@@ -1171,21 +1278,49 @@
       "componente": "Calls",
       "arquivo": "src/pages/Calls.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 48,
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useAgentStatus",
           "arquivo": "src/hooks/useAgentStatus.ts"
         },
         {
+          "nome": "useAtalhosChamada",
+          "arquivo": "src/hooks/useAtalhosChamada.ts"
+        },
+        {
           "nome": "useAudioOutputDevices",
           "arquivo": "src/hooks/useAudioOutputDevices.ts"
         },
         {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useAuthActions",
+          "arquivo": "src/hooks/auth/useAuthActions.ts"
+        },
+        {
           "nome": "useAuthContext",
           "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useAuthProfile",
+          "arquivo": "src/hooks/auth/useAuthProfile.ts"
+        },
+        {
+          "nome": "useAuthSession",
+          "arquivo": "src/hooks/auth/useAuthSession.ts"
+        },
+        {
+          "nome": "useAuthState",
+          "arquivo": "src/hooks/auth/useAuthState.ts"
         },
         {
           "nome": "useBitrix",
@@ -1194,6 +1329,10 @@
         {
           "nome": "useCallContext",
           "arquivo": "src/contexts/CallContext.tsx"
+        },
+        {
+          "nome": "useCallMediaInfo",
+          "arquivo": "src/hooks/useCallMediaInfo.ts"
         },
         {
           "nome": "useCallRecording",
@@ -1224,6 +1363,10 @@
           "arquivo": "src/hooks/useCulturalHints.ts"
         },
         {
+          "nome": "useDeepLinkTelefone",
+          "arquivo": "src/hooks/useDeepLinkTelefone.ts"
+        },
+        {
           "nome": "useHoldReminder",
           "arquivo": "src/hooks/useHoldReminder.ts"
         },
@@ -1244,28 +1387,16 @@
           "arquivo": "src/hooks/usePageTitle.ts"
         },
         {
-          "nome": "useQualityTrendAnalyzer",
-          "arquivo": "src/hooks/useQualityTrendAnalyzer.ts"
+          "nome": "useSipContext",
+          "arquivo": "src/contexts/SipContext.tsx"
         },
         {
-          "nome": "useSipCall",
-          "arquivo": "src/hooks/useSipCall.ts"
-        },
-        {
-          "nome": "useTrunkUsageReporter",
-          "arquivo": "src/hooks/useTrunkUsageReporter.ts"
+          "nome": "useTodayCallStats",
+          "arquivo": "src/hooks/useTodayCallStats.ts"
         },
         {
           "nome": "useVoiceCommand",
           "arquivo": "src/hooks/useVoiceCommand.ts"
-        },
-        {
-          "nome": "useVoipAutoRemediation",
-          "arquivo": "src/hooks/useVoipAutoRemediation.ts"
-        },
-        {
-          "nome": "useVoipQualityMonitor",
-          "arquivo": "src/hooks/useVoipQualityMonitor.ts"
         },
         {
           "nome": "useWavoipCall",
@@ -1282,32 +1413,47 @@
         "detect-key-moments",
         "elevenlabs-conversation-token",
         "generate-meeting-summary",
-        "sip-config",
         "translate-utterance",
         "voice-command",
         "voice-transcribe",
         "wavoip-call"
       ],
-      "rpcs": [
-        "record_trunk_usage"
-      ],
+      "rpcs": [],
       "tabelas": [
         "agents",
         "bitrix_departments",
         "bitrix_users",
         "call_analyses",
-        "call_quality_metrics",
         "call_recordings",
         "call_sessions",
         "call_summaries",
         "call_transcriptions",
         "call_transcripts_searchable",
+        "contacts",
         "crm_sync_queue",
         "cultural_hints",
         "hold_events",
         "live_sentiment_snapshots",
-        "voip_quality_alerts"
+        "user_profiles",
+        "user_roles"
       ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/chat-widget",
+      "componente": "ChatWidget",
+      "arquivo": "src/pages/ChatWidget.tsx",
+      "protegida": false,
+      "papeis": [],
+      "declarada_em": "src/routes/publicRoutes.tsx",
+      "arquivos_lidos": 3,
+      "hooks": [],
+      "buckets": [],
+      "edges": [
+        "chat-widget-session"
+      ],
+      "rpcs": [],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -1315,7 +1461,11 @@
       "componente": "Coaching",
       "arquivo": "src/pages/Coaching.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 15,
       "hooks": [
@@ -1371,6 +1521,43 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/colaboradores",
+      "componente": "Colaboradores",
+      "arquivo": "src/pages/Colaboradores.tsx",
+      "protegida": true,
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
+      "declarada_em": "src/routes/protectedRoutes.tsx",
+      "arquivos_lidos": 5,
+      "hooks": [
+        {
+          "nome": "useColaboradores",
+          "arquivo": "src/hooks/useColaboradores.ts"
+        },
+        {
+          "nome": "useEstadoEspelhoColaboradores",
+          "arquivo": "src/hooks/useColaboradores.ts"
+        },
+        {
+          "nome": "usePageTitle",
+          "arquivo": "src/hooks/usePageTitle.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "log_audit_event"
+      ],
+      "tabelas": [
+        "agents",
+        "rh_colaboradores_espelho",
+        "rh_colaboradores_espelho_estado"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/compliance",
       "componente": "Compliance",
       "arquivo": "src/pages/Compliance.tsx",
@@ -1380,7 +1567,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useCallingHoursManager",
@@ -1407,6 +1594,7 @@
         "check_dnc"
       ],
       "tabelas": [
+        "call_sessions",
         "calling_hours_config",
         "compliance_rules",
         "compliance_settings",
@@ -1440,7 +1628,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "get_optimistic_lock_stats"
+      ],
       "tabelas": [
         "optimistic_lock_conflicts"
       ],
@@ -1451,7 +1641,11 @@
       "componente": "Contacts",
       "arquivo": "src/pages/Contacts.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 30,
       "hooks": [
@@ -1507,7 +1701,10 @@
       "componente": "ContactInsights",
       "arquivo": "src/pages/ContactInsights.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 9,
       "hooks": [
@@ -1526,7 +1723,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "contact_insights_metrics"
+      ],
       "tabelas": [
         "contact_interactions",
         "contacts"
@@ -1538,9 +1737,14 @@
       "componente": "Index",
       "arquivo": "src/pages/Index.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "viewer",
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 46,
       "hooks": [
         {
           "nome": "useActiveCallsRealtime",
@@ -1621,7 +1825,9 @@
         "call_sessions",
         "hold_alert_settings",
         "hold_events",
+        "queue_metrics_settings",
         "scheduled_callbacks",
+        "user_preferences",
         "user_profiles",
         "whisper_messages"
       ],
@@ -1632,7 +1838,11 @@
       "componente": "Deals",
       "arquivo": "src/pages/Deals.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 9,
       "hooks": [
@@ -1670,8 +1880,12 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 18,
       "hooks": [
+        {
+          "nome": "useAuthContext",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
         {
           "nome": "useCallContext",
           "arquivo": "src/contexts/CallContext.tsx"
@@ -1693,47 +1907,28 @@
           "arquivo": "src/hooks/usePredictiveDialer.ts"
         },
         {
-          "nome": "useQualityTrendAnalyzer",
-          "arquivo": "src/hooks/useQualityTrendAnalyzer.ts"
-        },
-        {
-          "nome": "useSipCall",
-          "arquivo": "src/hooks/useSipCall.ts"
-        },
-        {
-          "nome": "useTrunkUsageReporter",
-          "arquivo": "src/hooks/useTrunkUsageReporter.ts"
-        },
-        {
-          "nome": "useVoipAutoRemediation",
-          "arquivo": "src/hooks/useVoipAutoRemediation.ts"
-        },
-        {
-          "nome": "useVoipQualityMonitor",
-          "arquivo": "src/hooks/useVoipQualityMonitor.ts"
+          "nome": "useSipContext",
+          "arquivo": "src/contexts/SipContext.tsx"
         }
       ],
       "buckets": [],
-      "edges": [
-        "sip-config"
-      ],
+      "edges": [],
       "rpcs": [
         "add_to_dnc",
         "check_calling_hours",
         "check_dnc",
-        "claim_next_dialer_contact",
-        "record_trunk_usage"
+        "claim_next_dialer_contact"
       ],
       "tabelas": [
-        "call_quality_metrics",
+        "call_sessions",
         "calling_hours_config",
         "compliance_settings",
+        "consent_history",
         "contact_interactions",
         "contacts",
         "dialer_campaigns",
         "dialer_queue",
-        "dnc_list",
-        "voip_quality_alerts"
+        "dnc_list"
       ],
       "imports_quebrados": []
     },
@@ -1828,7 +2023,9 @@
         "forecast-deals",
         "generate-meeting-summary"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "get_sla_compliance"
+      ],
       "tabelas": [
         "accounts",
         "agent_goals",
@@ -1966,7 +2163,9 @@
         "agent_goals",
         "agent_weekly_stats",
         "agents",
-        "badges"
+        "badges",
+        "call_sessions",
+        "call_summaries"
       ],
       "imports_quebrados": []
     },
@@ -2007,9 +2206,13 @@
       "componente": "CallHistory",
       "arquivo": "src/pages/CallHistory.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuditLog",
@@ -2075,7 +2278,10 @@
       "componente": "HoldAlerts",
       "arquivo": "src/pages/HoldAlerts.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 7,
       "hooks": [
@@ -2097,7 +2303,10 @@
       "componente": "HoldMetrics",
       "arquivo": "src/pages/HoldMetrics.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 4,
       "hooks": [
@@ -2125,10 +2334,16 @@
       "componente": "HoldAlertSettings",
       "arquivo": "src/pages/HoldAlertSettings.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 5,
       "hooks": [
+        {
+          "nome": "useHoldSoundAlert",
+          "arquivo": "src/hooks/useHoldSoundAlert.ts"
+        },
         {
           "nome": "usePageTitle",
           "arquivo": "src/hooks/usePageTitle.ts"
@@ -2147,7 +2362,10 @@
       "componente": "HotDesking",
       "arquivo": "src/pages/HotDesking.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 2,
       "hooks": [
@@ -2173,7 +2391,11 @@
       "componente": "Inbox",
       "arquivo": "src/pages/Inbox.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 13,
       "hooks": [
@@ -2260,7 +2482,11 @@
       "componente": "Knowledge",
       "arquivo": "src/pages/Knowledge.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 10,
       "hooks": [
@@ -2290,6 +2516,10 @@
         },
         {
           "nome": "useRecordKbView",
+          "arquivo": "src/hooks/useKnowledgeBase.ts"
+        },
+        {
+          "nome": "useReindexKbEmbeddings",
           "arquivo": "src/hooks/useKnowledgeBase.ts"
         },
         {
@@ -2360,7 +2590,12 @@
       "componente": "Learning",
       "arquivo": "src/pages/Learning.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "viewer",
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 7,
       "hooks": [
@@ -2393,7 +2628,7 @@
       "protegida": false,
       "papeis": [],
       "declarada_em": "src/routes/publicRoutes.tsx",
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -2421,6 +2656,7 @@
         "charge",
         "login-attempt",
         "notify-blocked-ip",
+        "validate-geo",
         "validate-ip",
         "webauthn-authenticate",
         "webauthn-challenge"
@@ -2452,9 +2688,13 @@
       "componente": "MeetingSummaries",
       "arquivo": "src/pages/MeetingSummaries.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useDebouncedSearchParam",
@@ -2490,7 +2730,11 @@
       "componente": "MultiDeviceRing",
       "arquivo": "src/pages/MultiDeviceRing.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 3,
       "hooks": [
@@ -2526,11 +2770,15 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 41,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useAnomalyRemediation",
           "arquivo": "src/hooks/useAnomalyRemediation.ts"
+        },
+        {
+          "nome": "useAnomalyRemediationHistory",
+          "arquivo": "src/hooks/useAnomalyRemediationHistory.ts"
         },
         {
           "nome": "useNetworkMonitor",
@@ -2611,7 +2859,9 @@
         "voip-recommendations",
         "voip-sla-report"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "agent_quality_ranking"
+      ],
       "tabelas": [
         "call_quality_metrics",
         "voip_quality_alerts",
@@ -2624,7 +2874,11 @@
       "componente": "NotificationCenter",
       "arquivo": "src/pages/NotificationCenter.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 13,
       "hooks": [
@@ -2735,8 +2989,9 @@
       "buckets": [],
       "edges": [
         "charge",
+        "fuzz-test-runner",
+        "global-load-test",
         "health-check",
-        "voip-load-test",
         "voip-trunks-manage"
       ],
       "rpcs": [
@@ -2754,10 +3009,20 @@
       "componente": "Onboarding",
       "arquivo": "src/pages/Onboarding.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 3,
       "hooks": [
+        {
+          "nome": "useAuthContext",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useOnboardingProgress",
+          "arquivo": "src/hooks/useOnboardingProgress.ts"
+        },
         {
           "nome": "usePageTitle",
           "arquivo": "src/hooks/usePageTitle.ts"
@@ -2817,7 +3082,12 @@
       "componente": "Passkeys",
       "arquivo": "src/pages/Passkeys.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "viewer",
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 8,
       "hooks": [
@@ -2957,7 +3227,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useDashboardGoals",
@@ -2989,7 +3259,8 @@
         "agents",
         "call_sessions",
         "dashboard_goals",
-        "goal_violations"
+        "goal_violations",
+        "queue_metrics_settings"
       ],
       "imports_quebrados": []
     },
@@ -3027,7 +3298,10 @@
       "componente": "AgentRanking",
       "arquivo": "src/pages/AgentRanking.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 20,
       "hooks": [
@@ -3101,7 +3375,10 @@
       "componente": "Recordings",
       "arquivo": "src/pages/Recordings.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 9,
       "hooks": [
@@ -3170,10 +3447,38 @@
       "componente": "Renewals",
       "arquivo": "src/pages/Renewals.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 13,
       "hooks": [
+        {
+          "nome": "useAccounts",
+          "arquivo": "src/hooks/useAccounts.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useAuthActions",
+          "arquivo": "src/hooks/auth/useAuthActions.ts"
+        },
+        {
+          "nome": "useAuthProfile",
+          "arquivo": "src/hooks/auth/useAuthProfile.ts"
+        },
+        {
+          "nome": "useAuthSession",
+          "arquivo": "src/hooks/auth/useAuthSession.ts"
+        },
+        {
+          "nome": "useAuthState",
+          "arquivo": "src/hooks/auth/useAuthState.ts"
+        },
         {
           "nome": "usePageTitle",
           "arquivo": "src/hooks/usePageTitle.ts"
@@ -3184,10 +3489,16 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "compute-account-health",
+        "detect-churn-risk"
+      ],
       "rpcs": [],
       "tabelas": [
-        "renewals"
+        "accounts",
+        "renewals",
+        "user_profiles",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -3196,7 +3507,10 @@
       "componente": "Reports",
       "arquivo": "src/pages/Reports.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 7,
       "hooks": [
@@ -3215,6 +3529,10 @@
         {
           "nome": "usePageVisibility",
           "arquivo": "src/hooks/usePageVisibility.ts"
+        },
+        {
+          "nome": "useReportStats",
+          "arquivo": "src/hooks/useDashboardData.ts"
         }
       ],
       "buckets": [],
@@ -3319,7 +3637,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -3436,7 +3754,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -3466,9 +3784,14 @@
       "componente": "SecurityDashboard",
       "arquivo": "src/pages/SecurityDashboard.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "viewer",
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -3501,7 +3824,8 @@
       ],
       "buckets": [],
       "edges": [
-        "notify-new-device"
+        "notify-new-device",
+        "validate-geo"
       ],
       "rpcs": [],
       "tabelas": [
@@ -3621,9 +3945,13 @@
       "componente": "SessionManagement",
       "arquivo": "src/pages/SessionManagement.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -3652,7 +3980,8 @@
       ],
       "buckets": [],
       "edges": [
-        "notify-new-device"
+        "notify-new-device",
+        "validate-geo"
       ],
       "rpcs": [],
       "tabelas": [
@@ -3665,10 +3994,16 @@
       "componente": "Settings",
       "arquivo": "src/pages/Settings.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 23,
       "hooks": [
+        {
+          "nome": "useAudioOutputDevices",
+          "arquivo": "src/hooks/useAudioOutputDevices.ts"
+        },
         {
           "nome": "useAuthContext",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -3780,6 +4115,7 @@
       "rpcs": [],
       "tabelas": [
         "agent_skills",
+        "agents",
         "skills"
       ],
       "imports_quebrados": []
@@ -3822,7 +4158,9 @@
         "charge",
         "enforce-sla"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "get_sla_compliance"
+      ],
       "tabelas": [
         "conversations",
         "sla_policies"
@@ -3859,7 +4197,9 @@
         "charge",
         "enforce-sla"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "get_sla_compliance"
+      ],
       "tabelas": [
         "conversations",
         "sla_policies"
@@ -3877,11 +4217,11 @@
       "hooks": [],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [
-        "voip_trunk_health_checks",
-        "webhook_flush_metrics"
+      "rpcs": [
+        "status_trunk_daily",
+        "status_webhook_daily"
       ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -3889,10 +4229,38 @@
       "componente": "SuccessPlans",
       "arquivo": "src/pages/SuccessPlans.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 15,
       "hooks": [
+        {
+          "nome": "useAccounts",
+          "arquivo": "src/hooks/useAccounts.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useAuthActions",
+          "arquivo": "src/hooks/auth/useAuthActions.ts"
+        },
+        {
+          "nome": "useAuthProfile",
+          "arquivo": "src/hooks/auth/useAuthProfile.ts"
+        },
+        {
+          "nome": "useAuthSession",
+          "arquivo": "src/hooks/auth/useAuthSession.ts"
+        },
+        {
+          "nome": "useAuthState",
+          "arquivo": "src/hooks/auth/useAuthState.ts"
+        },
         {
           "nome": "usePageTitle",
           "arquivo": "src/hooks/usePageTitle.ts"
@@ -3903,11 +4271,17 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "compute-account-health",
+        "detect-churn-risk"
+      ],
       "rpcs": [],
       "tabelas": [
+        "accounts",
         "success_plan_milestones",
-        "success_plans"
+        "success_plans",
+        "user_profiles",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -4005,7 +4379,11 @@
       "componente": "TranslationCenter",
       "arquivo": "src/pages/TranslationCenter.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 5,
       "hooks": [
@@ -4028,7 +4406,12 @@
       "componente": "TwoFactorAuth",
       "arquivo": "src/pages/TwoFactorAuth.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "viewer",
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 9,
       "hooks": [
@@ -4110,7 +4493,11 @@
       "componente": "VideoConference",
       "arquivo": "src/pages/VideoConference.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 5,
       "hooks": [
@@ -4136,7 +4523,11 @@
       "componente": "VirtualFax",
       "arquivo": "src/pages/VirtualFax.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 4,
       "hooks": [
@@ -4164,9 +4555,11 @@
       "componente": "VoiceSecurity",
       "arquivo": "src/pages/VoiceSecurity.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useFraudSignals",
@@ -4209,7 +4602,11 @@
       "componente": "Voicemail",
       "arquivo": "src/pages/Voicemail.tsx",
       "protegida": true,
-      "papeis": [],
+      "papeis": [
+        "agent",
+        "supervisor",
+        "admin"
+      ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
       "arquivos_lidos": 5,
       "hooks": [
@@ -4256,7 +4653,9 @@
     "useAccounts": {
       "arquivo": "src/hooks/useAccounts.ts",
       "rotas": [
-        "/accounts"
+        "/accounts",
+        "/renewals",
+        "/success-plans"
       ]
     },
     "useActiveCallsRealtime": {
@@ -4341,16 +4740,30 @@
         "/network-diagnostics"
       ]
     },
+    "useAnomalyRemediationHistory": {
+      "arquivo": "src/hooks/useAnomalyRemediationHistory.ts",
+      "rotas": [
+        "/network-diagnostics"
+      ]
+    },
     "useApplyPacingNow": {
       "arquivo": "src/hooks/usePredictivePacing.ts",
       "rotas": [
         "/dialer/predictive"
       ]
     },
+    "useAtalhosChamada": {
+      "arquivo": "src/hooks/useAtalhosChamada.ts",
+      "rotas": [
+        "/",
+        "/calls"
+      ]
+    },
     "useAudioOutputDevices": {
       "arquivo": "src/hooks/useAudioOutputDevices.ts",
       "rotas": [
-        "/calls"
+        "/calls",
+        "/settings"
       ]
     },
     "useAuditLog": {
@@ -4367,24 +4780,32 @@
       "arquivo": "src/hooks/useAuth.ts",
       "rotas": [
         "/",
+        "/alerts",
         "/call-park",
         "/call-queues",
+        "/calls",
         "/notifications",
+        "/renewals",
         "/ring-groups",
         "/security-monitoring",
-        "/security-report"
+        "/security-report",
+        "/success-plans"
       ]
     },
     "useAuthActions": {
       "arquivo": "src/hooks/auth/useAuthActions.ts",
       "rotas": [
         "/",
+        "/alerts",
         "/call-park",
         "/call-queues",
+        "/calls",
         "/notifications",
+        "/renewals",
         "/ring-groups",
         "/security-monitoring",
-        "/security-report"
+        "/security-report",
+        "/success-plans"
       ]
     },
     "useAuthContext": {
@@ -4394,15 +4815,18 @@
         "/admin/extensions",
         "/admin/security-audit",
         "/audit-logs",
+        "/callbacks",
         "/calls",
         "/coaching",
         "/dashboard",
+        "/dialer",
         "/hot-desking",
         "/ip-whitelist",
         "/knowledge",
         "/learning",
         "/login",
         "/multi-device-ring",
+        "/onboarding",
         "/passkeys",
         "/password-reset-approval",
         "/register",
@@ -4418,36 +4842,48 @@
       "arquivo": "src/hooks/auth/useAuthProfile.ts",
       "rotas": [
         "/",
+        "/alerts",
         "/call-park",
         "/call-queues",
+        "/calls",
         "/notifications",
+        "/renewals",
         "/ring-groups",
         "/security-monitoring",
-        "/security-report"
+        "/security-report",
+        "/success-plans"
       ]
     },
     "useAuthSession": {
       "arquivo": "src/hooks/auth/useAuthSession.ts",
       "rotas": [
         "/",
+        "/alerts",
         "/call-park",
         "/call-queues",
+        "/calls",
         "/notifications",
+        "/renewals",
         "/ring-groups",
         "/security-monitoring",
-        "/security-report"
+        "/security-report",
+        "/success-plans"
       ]
     },
     "useAuthState": {
       "arquivo": "src/hooks/auth/useAuthState.ts",
       "rotas": [
         "/",
+        "/alerts",
         "/call-park",
         "/call-queues",
+        "/calls",
         "/notifications",
+        "/renewals",
         "/ring-groups",
         "/security-monitoring",
-        "/security-report"
+        "/security-report",
+        "/success-plans"
       ]
     },
     "useAvatar": {
@@ -4511,6 +4947,7 @@
       "arquivo": "src/contexts/CallContext.tsx",
       "rotas": [
         "/",
+        "/call-park",
         "/calls",
         "/dialer"
       ]
@@ -4520,6 +4957,18 @@
       "rotas": [
         "/",
         "/history"
+      ]
+    },
+    "useCallMediaInfo": {
+      "arquivo": "src/hooks/useCallMediaInfo.ts",
+      "rotas": [
+        "/calls"
+      ]
+    },
+    "useCallMediaInjection": {
+      "arquivo": "src/hooks/useCallMediaInjection.ts",
+      "rotas": [
+        "/call-queues"
       ]
     },
     "useCallPark": {
@@ -4578,6 +5027,12 @@
       "rotas": [
         "/",
         "/calls"
+      ]
+    },
+    "useCallTriage": {
+      "arquivo": "src/hooks/useCallTriage.ts",
+      "rotas": [
+        "/ai"
       ]
     },
     "useCallVolumeData": {
@@ -4639,6 +5094,13 @@
       "arquivo": "src/hooks/useCoachingTrack.ts",
       "rotas": [
         "/coaching"
+      ]
+    },
+    "useColaboradores": {
+      "arquivo": "src/hooks/useColaboradores.ts",
+      "rotas": [
+        "/admin/extensions",
+        "/colaboradores"
       ]
     },
     "useComplianceRules": {
@@ -4773,6 +5235,12 @@
         "/voicemail"
       ]
     },
+    "useDeepLinkTelefone": {
+      "arquivo": "src/hooks/useDeepLinkTelefone.ts",
+      "rotas": [
+        "/calls"
+      ]
+    },
     "useDeleteAssignment": {
       "arquivo": "src/hooks/useVoipTrunks.ts",
       "rotas": [
@@ -4808,6 +5276,12 @@
       "arquivo": "src/hooks/useSLA.ts",
       "rotas": [
         "/sla-policies"
+      ]
+    },
+    "useEstadoEspelhoColaboradores": {
+      "arquivo": "src/hooks/useColaboradores.ts",
+      "rotas": [
+        "/colaboradores"
       ]
     },
     "useExecutiveDashboardData": {
@@ -4904,7 +5378,8 @@
     "useHoldSoundAlert": {
       "arquivo": "src/hooks/useHoldSoundAlert.ts",
       "rotas": [
-        "/dashboard"
+        "/dashboard",
+        "/hold-settings"
       ]
     },
     "useIPValidation": {
@@ -5047,6 +5522,12 @@
         "/agent-assist"
       ]
     },
+    "useOnboardingProgress": {
+      "arquivo": "src/hooks/useOnboardingProgress.ts",
+      "rotas": [
+        "/onboarding"
+      ]
+    },
     "useOptimisticLockConflicts": {
       "arquivo": "src/hooks/useOptimisticLockConflicts.ts",
       "rotas": [
@@ -5084,6 +5565,7 @@
         "/callbacks",
         "/calls",
         "/coaching",
+        "/colaboradores",
         "/compliance",
         "/concurrency-conflicts",
         "/contacts",
@@ -5226,14 +5708,6 @@
         "/observability"
       ]
     },
-    "useQualityTrendAnalyzer": {
-      "arquivo": "src/hooks/useQualityTrendAnalyzer.ts",
-      "rotas": [
-        "/",
-        "/calls",
-        "/dialer"
-      ]
-    },
     "useQueueAudioPrompts": {
       "arquivo": "src/hooks/useQueueAudioPrompts.ts",
       "rotas": [
@@ -5250,6 +5724,12 @@
       "arquivo": "src/components/queue-alerts/useQueueMetricsSettings.ts",
       "rotas": [
         "/queue-metrics-settings"
+      ]
+    },
+    "useQueueSkillRequirements": {
+      "arquivo": "src/hooks/useQueueSkillRequirements.ts",
+      "rotas": [
+        "/call-queues"
       ]
     },
     "useQueueStatsData": {
@@ -5316,10 +5796,22 @@
         "/voice-security"
       ]
     },
+    "useReindexKbEmbeddings": {
+      "arquivo": "src/hooks/useKnowledgeBase.ts",
+      "rotas": [
+        "/knowledge"
+      ]
+    },
     "useRenewals": {
       "arquivo": "src/hooks/useRenewals.ts",
       "rotas": [
         "/renewals"
+      ]
+    },
+    "useReportStats": {
+      "arquivo": "src/hooks/useDashboardData.ts",
+      "rotas": [
+        "/reports"
       ]
     },
     "useResolveClientError": {
@@ -5439,10 +5931,11 @@
         "/scheduling"
       ]
     },
-    "useSipCall": {
-      "arquivo": "src/hooks/useSipCall.ts",
+    "useSipContext": {
+      "arquivo": "src/contexts/SipContext.tsx",
       "rotas": [
         "/",
+        "/call-queues",
         "/calls",
         "/dialer"
       ]
@@ -5450,6 +5943,7 @@
     "useSkills": {
       "arquivo": "src/hooks/useSkills.ts",
       "rotas": [
+        "/call-queues",
         "/skills"
       ]
     },
@@ -5532,6 +6026,12 @@
         "/scheduling"
       ]
     },
+    "useTodayCallStats": {
+      "arquivo": "src/hooks/useTodayCallStats.ts",
+      "rotas": [
+        "/calls"
+      ]
+    },
     "useTrackerMatches": {
       "arquivo": "src/hooks/useTrackers.ts",
       "rotas": [
@@ -5574,14 +6074,6 @@
         "/observability"
       ]
     },
-    "useTrunkUsageReporter": {
-      "arquivo": "src/hooks/useTrunkUsageReporter.ts",
-      "rotas": [
-        "/",
-        "/calls",
-        "/dialer"
-      ]
-    },
     "useUpdateConversation": {
       "arquivo": "src/hooks/useConversations.ts",
       "rotas": [
@@ -5610,6 +6102,12 @@
       "arquivo": "src/hooks/useSLA.ts",
       "rotas": [
         "/sla-policies"
+      ]
+    },
+    "useVincularColaborador": {
+      "arquivo": "src/hooks/useColaboradores.ts",
+      "rotas": [
+        "/admin/extensions"
       ]
     },
     "useVirtualFaxOcr": {
@@ -5641,14 +6139,6 @@
       "arquivo": "src/hooks/useVoipAnomalies.ts",
       "rotas": [
         "/network-diagnostics"
-      ]
-    },
-    "useVoipAutoRemediation": {
-      "arquivo": "src/hooks/useVoipAutoRemediation.ts",
-      "rotas": [
-        "/",
-        "/calls",
-        "/dialer"
       ]
     },
     "useVoipCapacityRecommendations": {
@@ -5691,14 +6181,6 @@
       "arquivo": "src/hooks/useVoipQualityForecast.ts",
       "rotas": [
         "/network-diagnostics"
-      ]
-    },
-    "useVoipQualityMonitor": {
-      "arquivo": "src/hooks/useVoipQualityMonitor.ts",
-      "rotas": [
-        "/",
-        "/calls",
-        "/dialer"
       ]
     },
     "useVoipRecommendationHistory": {
