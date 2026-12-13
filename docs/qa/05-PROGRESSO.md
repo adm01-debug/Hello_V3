@@ -1230,7 +1230,11 @@ da linha inteira (apagava chaves de terceiros e religava a sincronizacao). Agora
 - `pages/VideoConference.tsx:40` monta `https://meet.jit.si/<titulo>-<id8>`: sala publica sem JWT, entra quem adivinhar o slug.
 - `useAgentRanking` `createTestData` (`:312-315`) fabrica chamadas com `Math.random` -- gerador de dados de teste, atras de guard.
 
+
 ## A-391: etapa 268 saiu de 2 para 6 telas com estado vazio explicativo (2026-12-13, sessao 7)
+
+## A-391: etapa 268 saiu de 2 para 6 telas com estado vazio explicativo (2026-12-14, sessao 7)
+
 
 **O que estava parcial.** A etapa 268 pedia "estado vazio que diz o que falta e como obter" nas telas do fluxo central; a
 auditoria de 05/12 registrou **2 telas** atendidas. Conferido na `main` de `92c95dc6`: `EmptyState`
@@ -1256,6 +1260,7 @@ e oferece a acao de solicitar") **falha** com o `Scheduling.tsx` antigo via `git
 **O que continua pendente na etapa 268:** as telas de configuracao (`admin/ExtensionsAdmin`, `AuditLogs`,
 `BlockedAccessLogs`, `IPWhitelist`, `roles/*`) seguem com texto solto. Nao sao fluxo central e mexer nelas e acabamento,
 nao correcao -- fica registrado para nao confundir com perda de trabalho.
+
 
 ### A-390 - fecho da varredura das 28 linhas IMPLEMENTADO_PARCIAL de `docs/estado/` (13/12)
 
@@ -1397,3 +1402,5 @@ Cobertura: 5 casos novos provando que o intervalo é registrado (e, em `useAgent
 executa de fato a releitura). Sem o fix, os 5 falham; suítes vizinhas dos hooks tocados: 31 testes verdes.
 
 **A-401 — o ledger tinha 303 etapas escritas em 305 linhas, contadores falsos e uma etapa aguardando uma decisao que ja estava tomada (2026-12-14).** Medicao: `grep -oE '^- \[.\] \*\*[0-9]{3}\*\*' docs/qa/05-PROGRESSO.md | grep -oE '[0-9]{3}' | sort -u | wc -l` devolvia **303 ids unicos para 305 linhas** — as etapas `024` e `025` estavam escritas duas vezes (uma copia com a evidencia de producao dos cinco cabecalhos, outra seca, sem evidencia), as etapas `301` a `308` nunca existiram e a numeracao saltava direto para `309`, `310`, `311`. No cabecalho, a legenda das marcas tinha sido sobrescrita por contadores (`| \`[ ]\` | **1** |`, `| \`[x]\` | 311 |`) e o resumo declarava "302 etapas / 300 concluidas / 1 nao iniciada" — mas nao havia **nenhuma** linha `[ ]` aberta no arquivo: a etapa "nao iniciada" era fantasma de contador, nao trabalho pendente. Correcao: mantida a copia boa de `024` (`turn-credentials`, com a prova de 401 sem credencial) e de `025` (com o `curl -sI` dos cinco cabecalhos em producao), removidas as duas linhas secas; `309/310/311` renumeradas para `301/302/303` (fechando a lacuna) com as tres referencias internas atualizadas (`A-356`, `A-357`, `A-367`); legenda restaurada com o significado de cada marca; resumo passa a 303 etapas, 302 `[x]`, 1 `[P]`, zero nas demais. Prova final: `unicos=303 max=303`, `faltando:` e `dup:` vazios. Isso importa porque `04-PLANO.md` e o vigia leem essa tabela para saber o que falta — contador que mente faz o proximo agente refazer etapa concluida ou ignorar pendencia real. **Junto: etapa 162 fechada** (a duplicidade de gate que ela supunha nao existe mais; ver a propria linha 162) e as 44 PRs fechadas sem merge da segunda passada auditadas em `docs/audits/prs-fechadas-sem-merge-2026-12-14.md` — 40 ja aplicadas, 1 perda real recuperada (#756, A-399), 1 rejeitada de proposito (#606) e 2 obsoletas.
+
+
