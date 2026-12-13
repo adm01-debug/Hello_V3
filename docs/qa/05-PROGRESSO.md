@@ -871,3 +871,13 @@ Testemunho na #843 em 12/12: `gh pr checks` mostrou `fail` com **todos** os jobs
 **Correcao:** o filtro passou a exigir `.id < ATUAL`. O id do run cresce com o tempo, entao isso e exatamente "o run nasceu antes do que disparou este cancelador" — o cancelamento fica monotonico e nenhum run mais novo pode ser derrubado por um cancelador mais velho. Diff: uma condicao no `--jq` e o comentario. `actionlint` verde; filtro exercitado contra a API real (0 erro, 0 linha quando nao ha run pendente).
 
 **Nao verificado:** o comportamento sob dois pushes em sequencia apos o merge (precisa do workflow no ar). **Regra 8:** mudanca de workflow, PR aberta aguardando o dono.
+
+**A-374 - duas pendencias herdadas eram falso alarme: nao ha fila de migration parada e a matriz de permissoes esta populada (etapa 328).** Medido em 2026-12-13.
+
+O projeto grava o historico de migrations em **duas** tabelas: `supabase_migrations.schema_migrations` (historico nativo do CLI, 279 linhas) e `public.schema_migrations` (registro do `public.apply_migration`, caminho do workflow `migrations.yml`, 143 linhas). Comparar o repositorio so com a nativa produz um alarme falso de 87 arquivos "nunca aplicados" (o mais antigo `20261128170000`). Os 87 estao todos em `public.schema_migrations`, e o proprio banco prova: `queue_metrics_settings.service_level_threshold_seconds` e `public.ai_call_triage` existem em producao e nascem em duas dessas 87.
+
+Prova direta: `gh workflow run migrations.yml -f modo=pendentes -f confirmar=APLICAR` (run `49049427807`) levantou a fila pelas duas fontes e respondeu `pendentes: 0` / `nada pendente`. **Nao existe fila parada**; o que existe e a aplicacao manual (uma migration por vez quando alguem decide), que e a regra do dono para DDL em producao.
+
+A segunda pendencia herdada dizia que `permissions` e `role_permissions` estavam vazias e por isso todo `<PermissionGate>` fecharia, inclusive acoes de admin. Medido: `permissions` = 22 linhas, `role_permissions` = 38, `user_roles` com 4 `admin` ativos e 1 `supervisor` ativo; `coaching.manage` concedida a `admin|supervisor` e `extensions.bulk-offline` a `admin`. O caminho que o gate percorre (`usePermissions.ts`: `user_roles` -> `role_permissions` -> `permissions`) resolve nas duas unicas telas que usam o gate fora de teste (`CoachingAssignmentsPanel`, `ExtensionsAdmin`). O gate nao esta fechado.
+
+**Licao para o proximo agente:** a fila de migrations se mede pelo workflow (`modo=pendentes`), nunca contra uma das tabelas de historico isolada; e estado de permissao se mede pelo caminho real do hook, nao pela contagem de uma tabela.
