@@ -25,7 +25,9 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const body = await req.json();
+    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400 do
+    // validador abaixo, nao no catch generico (500) do handler.
+    const body = await req.json().catch(() => null);
     const result = validate(body, {
       contact_id: optional(string()),
       phone: optional(string({ max: 30 })),

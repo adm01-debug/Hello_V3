@@ -29,7 +29,9 @@ export async function handler(req: Request): Promise<Response> {
       });
     }
 
-    const body = await req.json();
+    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400 do
+    // validador abaixo, nao no catch generico (500) do handler.
+    const body = await req.json().catch(() => null);
     const parsed = validate(body, {
       query: string({ min: 1, max: 200 }),
       agentName: optional(string({ max: 100 })),
