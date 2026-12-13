@@ -1396,4 +1396,67 @@ com o canal (volta a funcionar quando a publicação for restaurada — A-394):
 Cobertura: 5 casos novos provando que o intervalo é registrado (e, em `useAgentStatus` e `useGoalViolations`, que
 executa de fato a releitura). Sem o fix, os 5 falham; suítes vizinhas dos hooks tocados: 31 testes verdes.
 
+### A-397: fecha a varredura do Realtime — nenhum hook fica só com o canal inerte (2026-12-14)
+
+Terceiro e último lote do A-393. Depois dele **nenhum** arquivo de `src/` com `postgres_changes` fica sem caminho
+alternativo de atualização:
+
+| Arquivo | Releitura | Efeito no negócio |
+| --- | --- | --- |
+| `useCoaching` | 60 s | recomendação de coaching nova entra na lista do supervisor |
+| `useContactAlerts` | 30 s | alerta de contato novo aparece (antes só no refetch manual) |
+| `useRateLimitData` | 30 s | log/alerta de rate limit no painel de admin |
+| `useRingtoneSettings` | 30 s por carimbo `ringtone_updated_at` | toque trocado em outro aparelho chega; eco da própria escrita ignorado |
+| `useLiveSentiment` | 15 s | gráfico de sentimento da chamada em andamento |
+| `useAchievementNotifications` | 30 s (ids memorizados) | badge concedida vira toast sem F5; a primeira leitura não celebra conquista antiga |
+| `WhisperNotification` | 15 s (diff de ids) | sussurro do supervisor aparece com som; primeira leitura silenciosa |
+| `BitrixSyncStatus` | `refetchInterval` 30 s | painel de sincronização do Bitrix acompanha a fila |
+| `useCrmFieldSuggestions` | `refetchInterval` 30 s | sugestão de campo do CRM da chamada |
+| `useSecurityAlertNotifications` | `refetchInterval` 60 s | lista de alertas de segurança do admin |
+
+Cobertura nova: 1 caso em `useAchievementNotifications` provando que o intervalo é registrado e lido; sem o fix ele
+falha. Suítes vizinhas dos arquivos tocados: 83 testes verdes (inclui `useRingtoneSettings` 21/21 depois da extração
+do `applyRemote` compartilhado entre canal e releitura).
+
+### A-398: etapa 268 fecha as telas de configuração — 6 vazios deixam de ser texto solto (2026-12-14)
+
+O A-391 levou o `EmptyState` para as 4 telas do fluxo central e registrou o resto como pendência: as telas de
+configuração mostravam frase seca, sem dizer por que o vazio existe nem o que fazer. Este item fecha as 6 restantes.
+
+| tela | vazio | agora diz |
+| --- | --- | --- |
+| `admin/ExtensionsAdmin` | "Nenhum ramal encontrado." | ramal vem do provisionamento SIP, não é criado ali; manda conferir os filtros de status/tronco/saúde |
+| `AuditLogs` | "Nenhum log encontrado" | log nasce no momento da ação; manda conferir período e filtros de ação/usuário |
+| `BlockedAccessLogs` | "Nenhum registro encontrado" | só registra com bloqueio por IP ligado; lista vazia é o esperado com whitelist desligada |
+| `IPWhitelist` (global) | "Nenhum IP na whitelist global." | sem IP não há faixa liberada + botão **Cadastrar o primeiro IP** que abre o mesmo diálogo |
+| `roles/RolesTable` | "Nenhuma role encontrada" | role só aparece depois de atribuída; avisa que sem role o usuário não tem permissão liberada |
+| `roles/RoleAuditTrail` | "Nenhuma alteração para os filtros aplicados." | histórico começa na primeira mudança; filtros de período/usuário/operação também escondem |
+
+Os textos de título originais foram preservados como `title` do `EmptyState`, então nenhuma asserção existente
+quebrou. Nos dois casos de tabela o componente entra dentro da célula com `variant="minimal" size="sm"`.
+
+**Verificado:** `tsc --noEmit` limpo; `eslint` nos 6 arquivos limpo (0 erros); `IPWhitelist.test.tsx` 5/5 e
+`roles/__tests__` 16/16 verdes. O caso novo ("estado vazio da whitelist explica o efeito e abre o cadastro")
+**falha** com `IPWhitelist.tsx` antigo via `git stash` — o botão não existia.
+
 **A-401 — o ledger tinha 303 etapas escritas em 305 linhas, contadores falsos e uma etapa aguardando uma decisao que ja estava tomada (2026-12-14).** Medicao: `grep -oE '^- \[.\] \*\*[0-9]{3}\*\*' docs/qa/05-PROGRESSO.md | grep -oE '[0-9]{3}' | sort -u | wc -l` devolvia **303 ids unicos para 305 linhas** — as etapas `024` e `025` estavam escritas duas vezes (uma copia com a evidencia de producao dos cinco cabecalhos, outra seca, sem evidencia), as etapas `301` a `308` nunca existiram e a numeracao saltava direto para `309`, `310`, `311`. No cabecalho, a legenda das marcas tinha sido sobrescrita por contadores (`| \`[ ]\` | **1** |`, `| \`[x]\` | 311 |`) e o resumo declarava "302 etapas / 300 concluidas / 1 nao iniciada" — mas nao havia **nenhuma** linha `[ ]` aberta no arquivo: a etapa "nao iniciada" era fantasma de contador, nao trabalho pendente. Correcao: mantida a copia boa de `024` (`turn-credentials`, com a prova de 401 sem credencial) e de `025` (com o `curl -sI` dos cinco cabecalhos em producao), removidas as duas linhas secas; `309/310/311` renumeradas para `301/302/303` (fechando a lacuna) com as tres referencias internas atualizadas (`A-356`, `A-357`, `A-367`); legenda restaurada com o significado de cada marca; resumo passa a 303 etapas, 302 `[x]`, 1 `[P]`, zero nas demais. Prova final: `unicos=303 max=303`, `faltando:` e `dup:` vazios. Isso importa porque `04-PLANO.md` e o vigia leem essa tabela para saber o que falta — contador que mente faz o proximo agente refazer etapa concluida ou ignorar pendencia real. **Junto: etapa 162 fechada** (a duplicidade de gate que ela supunha nao existe mais; ver a propria linha 162) e as 44 PRs fechadas sem merge da segunda passada auditadas em `docs/audits/prs-fechadas-sem-merge-2026-12-14.md` — 40 ja aplicadas, 1 perda real recuperada (#756, A-399), 1 rejeitada de proposito (#606) e 2 obsoletas.
+
+executa de fato a releitura). Sem o fix, os 5 falham; suítes vizinhas dos hooks tocados: 31 testes verdes.
+
+### A-399: vínculo ramal→colaborador do DP sai do drawer e volta para a lista (2026-12-14)
+
+O seletor `SeletorColaborador` existe desde a etapa de RH do DP e é usado **só** dentro de
+`ExtensionDetailsDrawer` — para trocar o colaborador de um ramal o administrador precisava abrir o drawer de cada
+ramal, um por um. A PR #756 ("liga o seletor de colaborador do DP na tabela de ramais") implementou a coluna na
+lista, foi fechada sem merge e o trabalho ficou órfão; a coluna nunca chegou à `main`. Reaproveitada aqui como
+coluna **Colaborador (DP)**, entre Nome e Status, com o seletor em cada linha:
+
+| Item | Como ficou |
+| --- | --- |
+| Carregamento | `lazy(() => import('./SeletorColaborador'))` + `Suspense`, mesmo motivo do drawer — a lista de colaboradores do DP não entra no chunk da tela administrativa |
+| Clique na linha | célula usa `stopPropagation`, então mexer no seletor não abre o drawer do ramal |
+| Regra de negócio | herdada do componente: desligado não aparece; ativo e afastado continuam vinculáveis |
+
+Cobertura: `ExtensionsTable.colaborador.test.tsx`, 2 casos — coluna antes de Status e um seletor por ramal; clique no
+seletor não dispara `onSelect` enquanto o clique no nome dispara. Sem o fix os 2 falham. Suítes vizinhas
+(`HealthScoreBadge`, `useExtensionsAdmin`): 127 testes verdes; `tsc` e `eslint` limpos.

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { EmptyErrorState } from '@/components/ui/empty-state';
+import { EmptyErrorState, EmptyState } from '@/components/ui/empty-state';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -112,7 +112,12 @@ export default function IPWhitelist() {
                 error ? (
                   <div className="text-center py-8 text-destructive"><AlertTriangle className="h-12 w-12 mx-auto mb-4 opacity-60" /><p>Não foi possível carregar os IPs — a lista não está vazia por falta de cadastro.</p></div>
                 ) : (
-                  <div className="text-center py-8 text-muted-foreground"><Globe className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhum IP na whitelist global.</p></div>
+                  <EmptyState
+                    iconType="denied"
+                    title="Nenhum IP na whitelist global."
+                    description="A lista global vale para todo o sistema quando a restrição por IP está ligada. Sem nenhum IP aqui não existe faixa liberada — cadastre o IP do escritório ou da VPN."
+                    action={{ label: 'Cadastrar o primeiro IP', onClick: () => setAddIPDialogOpen(true), icon: <Plus className="h-4 w-4" /> }}
+                  />
                 )
               ) : (
                 <Table>

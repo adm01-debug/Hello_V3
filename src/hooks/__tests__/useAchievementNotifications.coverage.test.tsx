@@ -34,6 +34,8 @@ vi.mock('@/integrations/supabase/client', () => {
       from: vi.fn(() => ({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
+        order: vi.fn().mockReturnThis(),
+        limit: vi.fn(() => Promise.resolve({ data: [] as unknown[], error: null })),
         maybeSingle: (...a: unknown[]) => (maybeSingle as (...args: unknown[]) => unknown)(...a),
       })),
     },
@@ -135,5 +137,28 @@ describe('useAchievementNotifications (coverage)', () => {
     await waitFor(() => expect(result.current.latestAchievement).not.toBeNull());
     act(() => result.current.clearLatestAchievement());
     expect(result.current.latestAchievement).toBeNull();
+  });
+
+  it('relê as badges por intervalo para não depender do canal inerte (A-393/A-394)', async () => {
+    const calls: Array<() => void> = [];
+    const realSetInterval = globalThis.setInterval;
+    vi.spyOn(globalThis, 'setInterval').mockImplementation(((
+      fn: () => void,
+      delay?: number,
+    ) => {
+      if (delay === 30_000) {
+        calls.push(fn);
+        return 0 as unknown as ReturnType<typeof setInterval>;
+      }
+      return realSetInterval(fn as never, delay) as never;
+    }) as unknown as typeof setInterval);
+
+    const { result } = renderHook(() => useAchievementNotifications());
+    await waitFor(() => expect(calls).toHaveLength(1));
+
+    await act(async () => { calls[0](); });
+    expect(result.current.notifications).toEqual([]);
+
+    vi.restoreAllMocks();
   });
 });

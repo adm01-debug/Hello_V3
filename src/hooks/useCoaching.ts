@@ -120,6 +120,9 @@ export function useCoaching(agentId?: string) {
   useEffect(() => {
     if (!agentId) return;
 
+    // Canal inerte pela publicação vazia (A-393/A-394): relê as recomendações a cada 60 s.
+    const poll = setInterval(() => { void fetchRecommendations(); }, 60_000);
+
     const channel = supabase
       .channel('coaching-updates')
       .on(
@@ -137,6 +140,7 @@ export function useCoaching(agentId?: string) {
       .subscribe();
 
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(channel);
     };
   }, [agentId, fetchRecommendations]);

@@ -28,14 +28,20 @@ export function useLiveSentiment(callSessionId?: string) {
 
   useEffect(() => {
     if (!callSessionId) return;
-    (async () => {
+    const load = async () => {
       const { data } = await supabase
         .from('live_sentiment_snapshots')
         .select('*')
         .eq('call_session_id', callSessionId)
         .order('timestamp_seconds', { ascending: true });
       setSnapshots(((data as SentimentRow[] | null) ?? []) as unknown as SentimentSnapshot[]);
-    })();
+    };
+
+    void load();
+
+    // Canal inerte pela publicação vazia (A-393/A-394): a leitura periódica
+    // mantém o gráfico de sentimento da chamada em andamento.
+    const poll = setInterval(() => { void load(); }, 15_000);
 
     const channel = supabase
       .channel(`sentiment-${callSessionId}`)
@@ -43,7 +49,7 @@ export function useLiveSentiment(callSessionId?: string) {
         (payload) => { setSnapshots(prev => [...prev, payload.new as unknown as SentimentSnapshot]); })
       .subscribe();
 
-    return () => { supabase.removeChannel(channel); };
+    return () => { clearInterval(poll); supabase.removeChannel(channel); };
   }, [callSessionId]);
 
   return { snapshots, recordSnapshot };

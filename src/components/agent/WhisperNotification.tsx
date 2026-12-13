@@ -75,6 +75,35 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
   useEffect(() => {
     fetchUnreadWhispers();
 
+    // Canal inerte pela publicação vazia (A-393/A-394): relê os sussurros não lidos
+    // e avisa o que for novo. A primeira leitura só memoriza os ids, para não
+    // tocar o som de algo que já estava na tela.
+    const known = new Set<string>();
+    let primed = false;
+    const poll = setInterval(() => {
+      void (async () => {
+        const { data } = await supabase
+          .from('whisper_messages')
+          .select('*')
+          .eq('agent_name', agentName)
+          .eq('is_read', false)
+          .order('created_at', { ascending: false });
+        if (!data) return;
+        const rows = data as WhisperMessage[];
+        setWhispers(rows);
+        const fresh = rows.filter((row) => !known.has(row.id));
+        rows.forEach((row) => known.add(row.id));
+        if (!primed) {
+          primed = true;
+          return;
+        }
+        if (fresh.length === 0) return;
+        setLatestWhisper(fresh[0]);
+        setShowNotification(true);
+        playNotificationSound();
+      })();
+    }, 15_000);
+
     // Subscribe to new whispers
     const channel = supabase
       .channel(`agent-whispers-${agentName}`)
@@ -97,6 +126,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
       .subscribe();
 
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(channel);
     };
     // Motivo: assinatura de canal realtime; refazer o efeito a cada render derrubaria e reassinaria o canal.

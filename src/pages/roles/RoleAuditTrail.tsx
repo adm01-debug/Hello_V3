@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { EmptyState } from '@/components/ui/empty-state';
 import {
   Select,
   SelectContent,
@@ -246,9 +247,13 @@ export function RoleAuditTrail() {
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         ) : entries.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center py-8">
-            Nenhuma alteração para os filtros aplicados.
-          </p>
+          <EmptyState
+            variant="minimal"
+            size="sm"
+            iconType="search"
+            title="Nenhuma alteração para os filtros aplicados."
+            description="O histórico grava a partir da primeira mudança de role. Filtros de período, usuário e operação também escondem registro — amplie o período antes de concluir que nada mudou."
+          />
         ) : (
           <>
             <ScrollArea className="h-[360px] pr-3">
