@@ -26,6 +26,8 @@
   export function BitrixIntegration() {
     const { isConfigured, isLoading, checkConfiguration, syncAgents, syncDepartments } = useBitrix();
     const [logDestination, setLogDestination] = useState<LogDestination>('crm_timeline');
+    // Valor persistido na linha, para gravar de volta sem sobrescrever chaves de terceiros.
+    const [savedConfig, setSavedConfig] = useState<Record<string, unknown>>({});
     const [saving, setSaving] = useState(false);
   
     useEffect(() => {
@@ -35,8 +37,10 @@
 
     const loadSettings = async () => {
       const { data } = await supabase.from('system_settings').select('value').eq('key', 'bitrix_config').single();
-      if (data?.value && typeof data.value === 'object' && 'log_destination' in data.value) {
-        const dest = (data.value as Record<string, unknown>).log_destination;
+      if (data?.value && typeof data.value === 'object' && !Array.isArray(data.value)) {
+        const stored = data.value as Record<string, unknown>;
+        setSavedConfig(stored);
+        const dest = stored.log_destination;
         if (isLogDestination(dest)) {
           setLogDestination(dest);
         }
@@ -44,14 +48,23 @@
     };
 
     const saveSettings = async (val: string) => {
+      if (!isLogDestination(val)) return;
       setSaving(true);
-      const { error } = await supabase.from('system_settings').upsert({
-        key: 'bitrix_config',
-        value: { log_destination: val, sync_enabled: true }
-      });
-      if (!error && isLogDestination(val)) {
+      // A linha bitrix_config carrega outras chaves (sync_enabled e as que o backend gravar);
+      // trocar o destino reescrevia o objeto inteiro e apagava o resto.
+      const { error } = await supabase.from('system_settings').upsert(
+        {
+          key: 'bitrix_config',
+          value: { ...savedConfig, log_destination: val },
+        },
+        { onConflict: 'key' }
+      );
+      if (!error) {
+        setSavedConfig((prev) => ({ ...prev, log_destination: val }));
         setLogDestination(val);
         toast.success('Configuração de log atualizada');
+      } else {
+        toast.error('Não foi possível salvar a configuração de log');
       }
       setSaving(false);
     };
