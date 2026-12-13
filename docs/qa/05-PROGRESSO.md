@@ -1231,3 +1231,30 @@ da linha inteira (apagava chaves de terceiros e religava a sincronizacao). Agora
   conclusao falsa.
 - `pages/VideoConference.tsx:40` monta `https://meet.jit.si/<titulo>-<id8>`: sala publica sem JWT, entra quem adivinhar o slug.
 - `useAgentRanking` `createTestData` (`:312-315`) fabrica chamadas com `Math.random` -- gerador de dados de teste, atras de guard.
+
+## A-391: etapa 268 saiu de 2 para 6 telas com estado vazio explicativo (2026-12-13, sessao 7)
+
+**O que estava parcial.** A etapa 268 pedia "estado vazio que diz o que falta e como obter" nas telas do fluxo central; a
+auditoria de 05/12 registrou **2 telas** atendidas. Conferido na `main` de `92c95dc6`: `EmptyState`
+(`src/components/ui/empty-state.tsx`, com `variant`, `iconType`, `action`, `secondaryAction`, `hint`) era usado por 18
+arquivos, mas quatro telas do fluxo central ainda mostravam texto solto e sem saida -- o vazio nao dizia por que nem o
+que fazer.
+
+**O que este PR muda (4 telas, nada mais):**
+
+| tela | antes | agora |
+| --- | --- | --- |
+| `pages/Recordings.tsx:98` | `<p>Nenhuma gravacao encontrada</p>` | explica que a gravacao nasce na primeira chamada com gravacao ligada, e avisa que filtro de busca tambem esconde resultado |
+| `pages/Voicemail.tsx:148` | card com icone + `Nenhuma mensagem de voz` | explica que a mensagem nasce do recado na caixa postal do ramal e sugere ligar para o proprio numero |
+| `pages/Cadences.tsx:246` | `Card` com `Nenhuma cadencia criada.` | explica o que e cadencia e que o motor roda a cada 15 min, com botao **Criar cadencia** que abre o mesmo dialogo de criacao (`setOpen(true)`) |
+| `pages/Scheduling.tsx:234` | `Card` com `Nenhuma solicitacao` | explica de onde vem a solicitacao, com botao **Solicitar folga para um agente** que abre o formulario (`setTimeOffOpen(true)`) |
+
+Nenhuma cor fixa, nenhum componente novo: usa o `EmptyState` da etapa 202, como a etapa manda.
+
+**Verificado:** `bunx tsc --noEmit` limpo; `eslint` nos 5 arquivos limpo; `Scheduling.folga.test.tsx` 5/5 e
+`Cadences.crud.test.tsx` 11/11 e `Recordings.pagination.test.tsx` 2/2 verdes. O caso novo ("estado vazio explica o vazio
+e oferece a acao de solicitar") **falha** com o `Scheduling.tsx` antigo via `git stash` -- o botao nao existia.
+
+**O que continua pendente na etapa 268:** as telas de configuracao (`admin/ExtensionsAdmin`, `AuditLogs`,
+`BlockedAccessLogs`, `IPWhitelist`, `roles/*`) seguem com texto solto. Nao sao fluxo central e mexer nelas e acabamento,
+nao correcao -- fica registrado para nao confundir com perda de trabalho.

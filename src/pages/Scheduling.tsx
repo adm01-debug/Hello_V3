@@ -16,6 +16,7 @@ import { Calendar, CalendarDays, Plus, CheckCircle2, XCircle, Clock3, Pencil } f
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { toast } from 'sonner';
 import { AdherencePanel } from '@/components/scheduling/AdherencePanel';
+import { EmptyState } from '@/components/ui/empty-state';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
 const DAYS_PT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -231,7 +232,12 @@ export default function Scheduling() {
             </Dialog>
           </div>
           {requests.length === 0 ? (
-            <Card><CardContent className="py-12 text-center text-muted-foreground">Nenhuma solicitação</CardContent></Card>
+            <EmptyState
+              iconType="calendar"
+              title="Nenhuma solicitação de folga"
+              description="Solicitações aparecem aqui quando um agente pede folga ou troca. Você pode registrar uma em nome de um agente pelo botão de solicitar folga."
+              action={{ label: "Solicitar folga para um agente", onClick: () => setTimeOffOpen(true) }}
+            />
           ) : requests.map(r => (
             <Card key={r.id}>
               <CardContent className="p-4 flex items-center justify-between">

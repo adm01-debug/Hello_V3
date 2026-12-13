@@ -94,4 +94,11 @@ describe('Scheduling - solicitar folga', () => {
     fireEvent.click(screen.getByRole('button', { name: /Enviar solicita/ }));
     expect(createMock.mock.calls[0][0].reason).toBeNull();
   });
+
+  it('estado vazio explica o vazio e oferece a acao de solicitar', () => {
+    render(<Scheduling />);
+    expect(screen.getByText(/Nenhuma solicita/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Solicitar folga para um agente/ }));
+    expect(screen.getByTestId('dialog')).toBeInTheDocument();
+  });
 });

@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { NeonPageLayout } from "@/components/layout/NeonPageLayout";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const STEP_ICONS: Record<string, typeof Phone> = {
   call: Phone, whatsapp: MessageSquare, task: CheckSquare, email: Mail,
@@ -243,7 +244,12 @@ export default function Cadences() {
       {loading ? (
         <p className="text-muted-foreground">Carregando...</p>
       ) : cadences.length === 0 ? (
-        <Card><CardContent className="p-8 text-center text-muted-foreground">Nenhuma cadência criada.</CardContent></Card>
+        <EmptyState
+          iconType="settings"
+          title="Nenhuma cadência criada"
+          description="Cadência é uma sequência automática de contato (ligação, e-mail, tarefa) aplicada aos contatos inscritos. O motor roda a cada 15 minutos e registra cada etapa aqui."
+          action={{ label: "Criar cadência", onClick: () => setOpen(true) }}
+        />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {cadences.map((c) => {

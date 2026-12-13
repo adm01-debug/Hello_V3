@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 
 import { ptBR } from 'date-fns/locale';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { EmptyState } from '@/components/ui/empty-state';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
@@ -143,10 +144,11 @@ export default function VoicemailPage() {
         {isLoading ? (
           <p className="text-muted-foreground text-center py-8">Carregando...</p>
         ) : filtered.length === 0 ? (
-          <Card className="p-12 text-center">
-            <Voicemail className="h-12 w-12 mx-auto mb-4 text-muted-foreground/30" />
-            <p className="text-lg font-medium text-muted-foreground">Nenhuma mensagem de voz</p>
-          </Card>
+          <EmptyState
+            icon={<Voicemail className="h-8 w-8" />}
+            title="Nenhuma mensagem de voz"
+            description="As mensagens aparecem quando alguém deixa um recado na caixa postal do ramal. Ligue para o próprio número e deixe um recado para confirmar que a caixa está funcionando."
+          />
         ) : filtered.map(msg => (
           <Card key={msg.id} className={`transition-all hover:shadow-md ${!msg.is_read ? 'border-primary/50 bg-primary/5' : ''}`}>
             <CardContent className="p-4">
