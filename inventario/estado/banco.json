@@ -2,16 +2,9 @@
   "alertas": [
     {
       "detalhe": [
-        "sync-colaboradores-dp-hourly (25% em 7d)"
+        "sync-colaboradores-dp-hourly (19% em 7d)"
       ],
       "tipo": "cron_falhando"
-    },
-    {
-      "detalhe": [
-        "daily-cleanup-old-logs",
-        "daily-indices-sem-uso"
-      ],
-      "tipo": "cron_sem_execucao"
     },
     {
       "detalhe": [
@@ -33,10 +26,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 13041664,
-      "linhas": 19698,
-      "mais_antigo": "2026-12-05T04:05:00Z",
-      "mais_de_7_dias": 1828
+      "bytes": 13033472,
+      "linhas": 18118,
+      "mais_antigo": "2026-12-06T04:05:00Z",
+      "mais_de_7_dias": 133
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -63,9 +56,9 @@
           "net.http_post",
           "public.edge_function_url"
         ],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "cleanup-lock-conflicts-weekly",
@@ -82,7 +75,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 6,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "cleanup-recordings-daily",
@@ -114,7 +107,7 @@
           "public.check_cron_health",
           "public.check_queue_health"
         ],
-        "duracao_max_s_7d": 9,
+        "duracao_max_s_7d": 12,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
@@ -130,9 +123,9 @@
         "chama": [
           "public.cleanup_old_logs"
         ],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "daily-cleanup-old-logs",
@@ -146,9 +139,9 @@
         "chama": [
           "public.registrar_indices_sem_uso"
         ],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "daily-indices-sem-uso",
@@ -198,7 +191,7 @@
         ],
         "duracao_max_s_7d": 2,
         "execucoes_24h": 1440,
-        "execucoes_7d": 8903,
+        "execucoes_7d": 9198,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "dialer-pacing-tick",
@@ -215,7 +208,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 144,
-        "execucoes_7d": 890,
+        "execucoes_7d": 920,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enforce-sla",
@@ -232,7 +225,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 6,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "generate-coaching-tracks-daily",
@@ -298,7 +291,7 @@
         ],
         "duracao_max_s_7d": 5,
         "execucoes_24h": 1,
-        "execucoes_7d": 6,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "retencao_logs_diaria",
@@ -330,13 +323,13 @@
           "public.rh_espelho_sincronizar"
         ],
         "duracao_max_s_7d": 119,
-        "execucoes_24h": 16,
-        "execucoes_7d": 16,
+        "execucoes_24h": 21,
+        "execucoes_7d": 21,
         "falhas_24h": 4,
         "falhas_7d": 4,
         "nome": "sync-colaboradores-dp-hourly",
         "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 25,
+        "taxa_falha_7d_pct": 19,
         "ultima_falha": "2026-12-12T12:20:00Z"
       },
       {
@@ -345,7 +338,7 @@
         "chama": [],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 99,
+        "execucoes_7d": 104,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-colaboradores-dp-limpar-respostas",
@@ -357,9 +350,9 @@
         "agenda": "30 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-audit-logs",
@@ -371,9 +364,9 @@
         "agenda": "48 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-call-control-audit-logs",
@@ -385,9 +378,9 @@
         "agenda": "34 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 2,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-call-quality-metrics",
@@ -399,9 +392,9 @@
         "agenda": "40 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-call-sessions",
@@ -413,9 +406,9 @@
         "agenda": "42 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-dialer-queue",
@@ -427,9 +420,9 @@
         "agenda": "46 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-login-attempts",
@@ -441,9 +434,9 @@
         "agenda": "38 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-notifications",
@@ -455,9 +448,9 @@
         "agenda": "32 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 3,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-performance-metrics",
@@ -469,9 +462,9 @@
         "agenda": "36 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-rate-limit-logs",
@@ -483,9 +476,9 @@
         "agenda": "44 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "vacuum-hot-voip-quality-alerts",
@@ -502,7 +495,7 @@
         ],
         "duracao_max_s_7d": 2,
         "execucoes_24h": 288,
-        "execucoes_7d": 1781,
+        "execucoes_7d": 1840,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "voip-trunks-healthcheck",
@@ -516,9 +509,9 @@
         "chama": [
           "public.notify_bloat_hotspots"
         ],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "weekly-bloat-monitor",
@@ -532,9 +525,9 @@
         "chama": [
           "public.notify_idle_indexes"
         ],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "weekly-idle-index-monitor",
@@ -546,9 +539,9 @@
         "agenda": "0 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "weekly-pgss-reset",
@@ -1146,11 +1139,11 @@
         "versao": 24
       },
       {
-        "atualizada_em": "2026-12-11T22:47Z",
+        "atualizada_em": "2026-12-13T04:30Z",
         "slug": "voip-load-test",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
         "atualizada_em": "2026-12-11T22:23Z",
@@ -1269,19 +1262,19 @@
   },
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-13T00:36:35Z",
+  "medido_em": "2026-12-13T05:31:29Z",
   "resumo": {
     "cron_ativos": 33,
     "cron_jobs": 33,
     "funcoes_public": 325,
-    "ledger_registros": 143,
-    "ledger_versao_max": "20261213140000",
+    "ledger_registros": 148,
+    "ledger_versao_max": "20261213190000",
     "max_connections": 60,
-    "policies": 470,
+    "policies": 466,
     "postgres": "17.6",
     "tabelas_public": 173,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 147000467,
+    "tamanho_bytes": 148122771,
     "triggers_public": 120,
     "views_public": 4
   },
@@ -1304,7 +1297,7 @@
     {
       "bytes": 385024,
       "citada_no_banco": true,
-      "linhas": 716,
+      "linhas": 736,
       "linhas_exatas": true,
       "nome": "account_lockouts",
       "policies": 4,
@@ -1512,12 +1505,12 @@
       }
     },
     {
-      "bytes": 4030464,
+      "bytes": 4177920,
       "citada_no_banco": true,
-      "linhas": 1880,
+      "linhas": 1788,
       "linhas_exatas": true,
       "nome": "audit_logs",
-      "policies": 4,
+      "policies": 3,
       "rls": true,
       "rls_forcado": true,
       "triggers": 1,
@@ -1647,7 +1640,7 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 122880,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2022,9 +2015,9 @@
       }
     },
     {
-      "bytes": 6701056,
+      "bytes": 6750208,
       "citada_no_banco": false,
-      "linhas": 4532,
+      "linhas": 4652,
       "linhas_exatas": true,
       "nome": "client_errors",
       "policies": 3,
@@ -2309,7 +2302,7 @@
     {
       "bytes": 90112,
       "citada_no_banco": false,
-      "linhas": 97,
+      "linhas": 100,
       "linhas_exatas": true,
       "nome": "data_lake_exports",
       "policies": 1,
@@ -2324,7 +2317,7 @@
     {
       "bytes": 57344,
       "citada_no_banco": true,
-      "linhas": 17,
+      "linhas": 18,
       "linhas_exatas": true,
       "nome": "deal_pipeline_snapshots",
       "policies": 1,
@@ -2367,7 +2360,7 @@
       }
     },
     {
-      "bytes": 57344,
+      "bytes": 65536,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2397,7 +2390,7 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 122880,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2427,7 +2420,7 @@
       }
     },
     {
-      "bytes": 114688,
+      "bytes": 106496,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2462,7 +2455,7 @@
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "entity_versions",
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -2607,9 +2600,9 @@
       }
     },
     {
-      "bytes": 57344,
+      "bytes": 122880,
       "citada_no_banco": true,
-      "linhas": 36,
+      "linhas": 225,
       "linhas_exatas": true,
       "nome": "index_drop_audit",
       "policies": 1,
@@ -2757,12 +2750,12 @@
       }
     },
     {
-      "bytes": 2105344,
+      "bytes": 2170880,
       "citada_no_banco": true,
-      "linhas": 4310,
+      "linhas": 4429,
       "linhas_exatas": true,
       "nome": "login_attempts",
-      "policies": 5,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -2832,9 +2825,9 @@
       }
     },
     {
-      "bytes": 1597440,
+      "bytes": 1638400,
       "citada_no_banco": true,
-      "linhas": 1576,
+      "linhas": 1600,
       "linhas_exatas": true,
       "nome": "notifications",
       "policies": 4,
@@ -2879,7 +2872,7 @@
     {
       "bytes": 114688,
       "citada_no_banco": true,
-      "linhas": 155,
+      "linhas": 173,
       "linhas_exatas": true,
       "nome": "optimistic_lock_conflicts",
       "policies": 2,
@@ -2922,9 +2915,9 @@
       }
     },
     {
-      "bytes": 36700160,
+      "bytes": 36790272,
       "citada_no_banco": true,
-      "linhas": 100520,
+      "linhas": 100481,
       "linhas_exatas": true,
       "nome": "performance_metrics",
       "policies": 2,
@@ -3042,9 +3035,9 @@
       }
     },
     {
-      "bytes": 9379840,
+      "bytes": 9527296,
       "citada_no_banco": true,
-      "linhas": 32254,
+      "linhas": 17423,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 4,
@@ -3072,7 +3065,7 @@
       }
     },
     {
-      "bytes": 73728,
+      "bytes": 81920,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -3102,9 +3095,9 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 73728,
       "citada_no_banco": true,
-      "linhas": 54,
+      "linhas": 60,
       "linhas_exatas": true,
       "nome": "retencao_execucoes",
       "policies": 1,
@@ -3254,7 +3247,7 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 143,
+      "linhas": 148,
       "linhas_exatas": true,
       "nome": "schema_migrations",
       "policies": 0,
@@ -3612,7 +3605,7 @@
       }
     },
     {
-      "bytes": 57344,
+      "bytes": 65536,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -3762,9 +3755,9 @@
       }
     },
     {
-      "bytes": 466944,
+      "bytes": 491520,
       "citada_no_banco": true,
-      "linhas": 1484,
+      "linhas": 1543,
       "linhas_exatas": true,
       "nome": "voip_trunk_health_checks",
       "policies": 2,
@@ -3792,7 +3785,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 2,
       "linhas_exatas": true,
@@ -3912,9 +3905,9 @@
       },
       {
         "ativo": true,
-        "atualizado_em": "2026-12-13T00:35:07Z",
+        "atualizado_em": "2026-12-13T05:30:08Z",
         "failovers": 0,
-        "health_latencia_ms": 4001,
+        "health_latencia_ms": 4002,
         "health_status": "degraded",
         "max_canais": 1,
         "nome": "Tronco FaleFacilVoip (producao)",
@@ -3923,7 +3916,7 @@
         "servidor_sip": "sip.falefacilvoip.com.br",
         "transporte": "tcp",
         "ultimo_failover": null,
-        "ultimo_health_check": "2026-12-13T00:35:07Z"
+        "ultimo_health_check": "2026-12-13T05:30:07Z"
       }
     ]
   }
