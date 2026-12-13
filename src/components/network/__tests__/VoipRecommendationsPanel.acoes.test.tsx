@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 
 const recordSpy = vi.fn();
 const navigateSpy = vi.fn();
@@ -66,7 +65,7 @@ describe('VoipRecommendationsPanel - semantica das acoes', () => {
     ];
     render(<VoipRecommendationsPanel />);
 
-    await userEvent.click(screen.getByRole('button', { name: /Ver troncos/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Ver troncos/ }));
 
     await waitFor(() => expect(recordSpy).toHaveBeenCalledTimes(1));
     expect(recordSpy.mock.calls[0][0]).toMatchObject({ recommendation_id: 'r-link', outcome: 'suggested' });
@@ -79,7 +78,7 @@ describe('VoipRecommendationsPanel - semantica das acoes', () => {
     ];
     render(<VoipRecommendationsPanel />);
 
-    await userEvent.click(screen.getByRole('button', { name: /Testar conectividade/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Testar conectividade/ }));
 
     await waitFor(() => expect(recordSpy).toHaveBeenCalledTimes(1));
     expect(recordSpy.mock.calls[0][0]).toMatchObject({ recommendation_id: 'r-fn', outcome: 'applied' });
