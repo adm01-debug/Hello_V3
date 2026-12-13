@@ -1490,3 +1490,21 @@ mudou.
 
 **Licao.** Depois de mergear edge, nao basta "o workflow rodou verde": conferir que **aquela** funcao esta na lista de alvos do log e
 que o `updated_at` dela na Management API mudou. Run verde com alvos errados e pior que run ausente, porque parece cobertura.
+
+**A-404 — o teste `hold_events_write_rls_test` acusava a policy aberta por causa do proprio teste (2026-12-13).** O job
+`aplicar` do workflow `Aplicar migration (manual)` (que roda os `supabase/tests/*_rls_test.sql` contra producao em transacao
+revertida) passou a falhar em `supabase/tests/hold_events_write_rls_test.sql:211` com "outro agente conseguiu gravar hold em
+sessao alheia: a policy esta aberta". A falha nao era da policy. Medicao em producao: o SELECT que escolhe o usuario de
+contraste rodava **depois** de `set local role authenticated` (linha 145) e a RLS da propria `user_roles` esconde os papeis
+alheios, entao o `not exists (...)` sobre `user_roles` era sempre verdadeiro e o "outro" escolhido era `58f7d4ae` — que **e
+admin** (`user_roles.role='admin'`). Log do run: o `set_config` do passo 5 injeta `{"sub": "58f7d4ae-..."}`. Como admin tem
+policy propria, o INSERT e liberado e o teste lanca a excecao dele mesmo. O caminho nunca tinha rodado: os runs anteriores
+(49089673667, 49105480510, 49106358538) saltavam o passo com `PULADO 5-6: nao ha segundo agente vinculado`, porque ate o
+backfill de `20261213200000` os 11 `user_profiles` eram todos admin/supervisor. Correcao: `reset role;` antes do SELECT e
+`set local role authenticated;` depois, de modo que a exclusao de admin/supervisor rode com a role de superusuario — como a
+sonda `tem_outro`, que sempre rodou antes do SET. Prova de que a policy de producao esta correta: repetido o passo 5 contra
+producao para os seis perfis sem papel (`e2e.rewrite.hello@gmail.com`, `ht.15222...@mailinator.com`,
+`probe-ai...@example.com`, `djalma`, `v3t...@euploading.com`, `admin@hello-v3.test`) — **todos bloqueados com 42501**;
+`hold_events` continua com 0 linhas e a sessao de teste nao ficou gravada. Nenhuma linha de `supabase/migrations/**` foi
+tocada.
+
