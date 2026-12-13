@@ -1460,3 +1460,33 @@ coluna **Colaborador (DP)**, entre Nome e Status, com o seletor em cada linha:
 Cobertura: `ExtensionsTable.colaborador.test.tsx`, 2 casos — coluna antes de Status e um seletor por ramal; clique no
 seletor não dispara `onSelect` enquanto o clique no nome dispara. Sem o fix os 2 falham. Suítes vizinhas
 (`HealthScoreBadge`, `useExtensionsAdmin`): 127 testes verdes; `tsc` e `eslint` limpos.
+
+## A-385 - edge mergeada nao garante edge publicada: `deploy-edge.yml` publicava o diff errado (2026-12-13)
+
+Toda edge deste repositorio e publicada por `.github/workflows/deploy-edge.yml`, disparado por `push` em `main` com paths
+`supabase/functions/**`. A selecao do alvo era `git diff --name-only HEAD~1 HEAD -- supabase/functions`, o que esta correto **se** o
+`HEAD` do checkout for o commit que disparou o run. Nao era.
+
+O step de checkout usava `ref: ${{ inputs.ref || github.ref }}`. `github.ref` e o **nome** da branch (`refs/heads/main`), nao o
+commit do evento: o `actions/checkout` resolve para o tip da main **no instante em que o job comeca**. Em 2026-12-13 o job ficou
+13 minutos na fila, e dois merges entraram em sequencia:
+
+```
+#859 a4b495a1  05:37  deploy-edge 49072551913  -> log: alvos: analyze-sentiment record-consent score-call-attempt search-calls
+#860 ceccc908  05:50  deploy-edge 49073604830  -> queued
+```
+
+O run de **#859** publicou o diff de **#860** (as quatro edges do commit seguinte). Consequencia: as 4 edges de #860 foram
+deployadas **duas vezes** e `request-password-reset` (#859) **nunca foi publicada**.
+
+**Sintoma em producao.** `POST /functions/v1/request-password-reset` com corpo vazio devolve `500 internal_error`
+(`correlation_id d6930fb9-3d9b-403b-a381-30cee9d78101`), quando o codigo na main devolve `400`
+(`supabase/functions/request-password-reset/index.ts:30` `req.json().catch(() => null)`, linha 36 `status: 400`). A versao
+deployada da funcao era `v23`, com `updated_at` anterior ao merge.
+
+**Correcao.** `ref: ${{ inputs.ref || github.sha }}`. Para `workflow_dispatch` o comportamento e identico (sha do tip da ref
+escolhida); para `push` o checkout passa a ser o commit do evento e `git diff HEAD~1 HEAD` volta a ser exatamente o que aquele push
+mudou.
+
+**Licao.** Depois de mergear edge, nao basta "o workflow rodou verde": conferir que **aquela** funcao esta na lista de alvos do log e
+que o `updated_at` dela na Management API mudou. Run verde com alvos errados e pior que run ausente, porque parece cobertura.
