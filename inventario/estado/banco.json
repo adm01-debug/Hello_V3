@@ -2,7 +2,7 @@
   "alertas": [
     {
       "detalhe": [
-        "sync-colaboradores-dp-hourly (80% em 7d)"
+        "sync-colaboradores-dp-hourly (25% em 7d)"
       ],
       "tipo": "cron_falhando"
     },
@@ -34,9 +34,9 @@
     },
     "historico": {
       "bytes": 13041664,
-      "linhas": 18564,
+      "linhas": 19698,
       "mais_antigo": "2026-12-05T04:05:00Z",
-      "mais_de_7_dias": 903
+      "mais_de_7_dias": 1828
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -198,7 +198,7 @@
         ],
         "duracao_max_s_7d": 2,
         "execucoes_24h": 1440,
-        "execucoes_7d": 8280,
+        "execucoes_7d": 8903,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "dialer-pacing-tick",
@@ -215,7 +215,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 144,
-        "execucoes_7d": 828,
+        "execucoes_7d": 890,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enforce-sla",
@@ -329,14 +329,14 @@
         "chama": [
           "public.rh_espelho_sincronizar"
         ],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 5,
-        "execucoes_7d": 5,
+        "duracao_max_s_7d": 119,
+        "execucoes_24h": 16,
+        "execucoes_7d": 16,
         "falhas_24h": 4,
         "falhas_7d": 4,
         "nome": "sync-colaboradores-dp-hourly",
         "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 80,
+        "taxa_falha_7d_pct": 25,
         "ultima_falha": "2026-12-12T12:20:00Z"
       },
       {
@@ -345,7 +345,7 @@
         "chama": [],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 88,
+        "execucoes_7d": 99,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-colaboradores-dp-limpar-respostas",
@@ -502,7 +502,7 @@
         ],
         "duracao_max_s_7d": 2,
         "execucoes_24h": 288,
-        "execucoes_7d": 1656,
+        "execucoes_7d": 1781,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "voip-trunks-healthcheck",
@@ -901,18 +901,18 @@
         "versao": 3
       },
       {
-        "atualizada_em": "2026-12-12T07:36Z",
+        "atualizada_em": "2026-12-12T19:22Z",
         "slug": "notify-blocked-ip",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 22
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-12-12T07:36Z",
+        "atualizada_em": "2026-12-12T19:22Z",
         "slug": "notify-new-device",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 22
+        "versao": 23
       },
       {
         "atualizada_em": "2026-12-11T22:33Z",
@@ -1269,19 +1269,19 @@
   },
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-12T14:13:33Z",
+  "medido_em": "2026-12-13T00:36:35Z",
   "resumo": {
     "cron_ativos": 33,
     "cron_jobs": 33,
     "funcoes_public": 325,
-    "ledger_registros": 141,
-    "ledger_versao_max": "20261213120000",
+    "ledger_registros": 143,
+    "ledger_versao_max": "20261213140000",
     "max_connections": 60,
-    "policies": 468,
+    "policies": 470,
     "postgres": "17.6",
-    "tabelas_public": 172,
+    "tabelas_public": 173,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 167079059,
+    "tamanho_bytes": 147000467,
     "triggers_public": 120,
     "views_public": 4
   },
@@ -1304,7 +1304,7 @@
     {
       "bytes": 385024,
       "citada_no_banco": true,
-      "linhas": 674,
+      "linhas": 716,
       "linhas_exatas": true,
       "nome": "account_lockouts",
       "policies": 4,
@@ -1512,9 +1512,9 @@
       }
     },
     {
-      "bytes": 3932160,
+      "bytes": 4030464,
       "citada_no_banco": true,
-      "linhas": 1755,
+      "linhas": 1880,
       "linhas_exatas": true,
       "nome": "audit_logs",
       "policies": 4,
@@ -1812,7 +1812,7 @@
       }
     },
     {
-      "bytes": 44843008,
+      "bytes": 23011328,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -1902,7 +1902,7 @@
       }
     },
     {
-      "bytes": 344064,
+      "bytes": 335872,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2022,9 +2022,9 @@
       }
     },
     {
-      "bytes": 6651904,
+      "bytes": 6701056,
       "citada_no_banco": false,
-      "linhas": 4283,
+      "linhas": 4532,
       "linhas_exatas": true,
       "nome": "client_errors",
       "policies": 3,
@@ -2172,7 +2172,7 @@
       }
     },
     {
-      "bytes": 106496,
+      "bytes": 114688,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2367,7 +2367,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 57344,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2397,7 +2397,7 @@
       }
     },
     {
-      "bytes": 122880,
+      "bytes": 131072,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2667,7 +2667,7 @@
       }
     },
     {
-      "bytes": 319488,
+      "bytes": 327680,
       "citada_no_banco": true,
       "linhas": 16,
       "linhas_exatas": true,
@@ -2757,9 +2757,9 @@
       }
     },
     {
-      "bytes": 2031616,
+      "bytes": 2105344,
       "citada_no_banco": true,
-      "linhas": 4059,
+      "linhas": 4310,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 5,
@@ -2832,9 +2832,9 @@
       }
     },
     {
-      "bytes": 1564672,
+      "bytes": 1597440,
       "citada_no_banco": true,
-      "linhas": 1536,
+      "linhas": 1576,
       "linhas_exatas": true,
       "nome": "notifications",
       "policies": 4,
@@ -2879,7 +2879,7 @@
     {
       "bytes": 114688,
       "citada_no_banco": true,
-      "linhas": 137,
+      "linhas": 155,
       "linhas_exatas": true,
       "nome": "optimistic_lock_conflicts",
       "policies": 2,
@@ -2922,9 +2922,9 @@
       }
     },
     {
-      "bytes": 36298752,
+      "bytes": 36700160,
       "citada_no_banco": true,
-      "linhas": 97548,
+      "linhas": 100520,
       "linhas_exatas": true,
       "nome": "performance_metrics",
       "policies": 2,
@@ -3012,6 +3012,21 @@
       }
     },
     {
+      "bytes": 40960,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "queue_skill_requirements",
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 3
+      }
+    },
+    {
       "bytes": 32768,
       "citada_no_banco": true,
       "linhas": 0,
@@ -3027,9 +3042,9 @@
       }
     },
     {
-      "bytes": 9199616,
+      "bytes": 9379840,
       "citada_no_banco": true,
-      "linhas": 30849,
+      "linhas": 32254,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 4,
@@ -3057,7 +3072,7 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 73728,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -3239,7 +3254,7 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 141,
+      "linhas": 143,
       "linhas_exatas": true,
       "nome": "schema_migrations",
       "policies": 0,
@@ -3597,7 +3612,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 57344,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -3717,7 +3732,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 90112,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -3747,9 +3762,9 @@
       }
     },
     {
-      "bytes": 434176,
+      "bytes": 466944,
       "citada_no_banco": true,
-      "linhas": 1359,
+      "linhas": 1484,
       "linhas_exatas": true,
       "nome": "voip_trunk_health_checks",
       "policies": 2,
@@ -3897,9 +3912,9 @@
       },
       {
         "ativo": true,
-        "atualizado_em": "2026-12-12T14:10:06Z",
+        "atualizado_em": "2026-12-13T00:35:07Z",
         "failovers": 0,
-        "health_latencia_ms": 4002,
+        "health_latencia_ms": 4001,
         "health_status": "degraded",
         "max_canais": 1,
         "nome": "Tronco FaleFacilVoip (producao)",
@@ -3908,7 +3923,7 @@
         "servidor_sip": "sip.falefacilvoip.com.br",
         "transporte": "tcp",
         "ultimo_failover": null,
-        "ultimo_health_check": "2026-12-12T14:10:06Z"
+        "ultimo_health_check": "2026-12-13T00:35:07Z"
       }
     ]
   }
