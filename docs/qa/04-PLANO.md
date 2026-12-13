@@ -6275,7 +6275,7 @@ manual, nada mais muda.
 **Validação (comandos e resultado esperado):**
 - [x] `actionlint .github/workflows/deploy-edge.yml` rc=0
 - [x] push real com mudança em `supabase/functions/<nome>/index.ts` deixa `Deployed Functions` no run — run `49015282303` (push, 2026-12-12T19:18Z) publicou `notify-blocked-ip` e `notify-new-device`
-- [ ] push que só toca `_shared/**` deixa `::warning::` e `alvos: <nenhum>` — NAO VERIFICADO: o run `49015282303` tocou duas functions, então o caminho `_shared`-apenas não foi exercitado ao vivo; o `::warning::` e o `alvos: <nenhum>` existem no `run:` do passo
+- [x] push que só toca `_shared/**` deixa `::warning::` e `alvos: <nenhum>` — **verificado em 2026-12-13** sem depender de run: a lógica do passo `Descobrir o alvo` foi reproduzida num repositório descartável com um commit que toca só `supabase/functions/_shared/helper.ts`; o `git diff --name-only HEAD~1 HEAD -- supabase/functions` devolveu **só** `supabase/functions/_shared/helper.ts`, o `sed 's#^supabase/functions/\([^/]*\)/index\.ts$#\1#p'` não casou nada, a saída foi `::warning::supabase/functions/_shared mudou: ...` + `alvos: <nenhum>` e `lista` vazio — e os dois passos seguintes de publicação têm `if: steps.alvo.outputs.lista != ''`, logo são pulados. **Consequência operacional (não é bug do workflow, é limite declarado):** merge que só toca `_shared` não republica ninguém, e as functions que importam o helper ficam com o código antigo em produção até alguém rodar `workflow_dispatch` com `funcao`. O aviso só aparece para quem abrir o run.
 
 ---
 ## Etapa 311 — A resposta das edges de alerta deixa de prometer registro inexistente
