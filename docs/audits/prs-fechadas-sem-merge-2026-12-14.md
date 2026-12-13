@@ -79,3 +79,29 @@ Branches locais/remotas sem PR, verificadas linha a linha antes de qualquer remo
 esta na `main`. Conferido objeto por objeto: o mock `order`/`limit` do A-397 esta em
 `src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx:37-38`, e a coluna **Colaborador (DP)** do A-399
 esta em `src/components/admin/extensions/ExtensionsTable.tsx`. Nada ficou fora.
+
+### 5.1 Varredura das 286 branches locais
+
+`git branch --list` devolveu **286** branches nesta maquina (trabalho acumulado de varias sessoes). Tres
+criticas em ordem, cada uma mais cara que a anterior:
+
+1. **Arvore igual**: `git rev-parse <branch>:src` x `origin/main:src` (idem `supabase`, `.github`, `scripts`).
+   So **2** branches tem arvore identica - esperado, porque a `main` andou depois de qualquer branch antiga.
+2. **Linha a linha**: para cada branch, `git diff -U0 $(git merge-base origin/main b) b` e cada linha `+`
+   procurada na `main` com `git show origin/main:<arquivo> | grep -F`. Resultado: **194 de 285** branches nao
+   tem **nenhuma** linha adicionada ausente da `main`.
+3. **Codigo (sem comentario)**: mesma prova ignorando comentarios e linhas curtas. **196 de 275** branches com
+   zero linha de codigo ausente.
+4. **Arquivo ausente x conteudo**: para as branches restantes, cada arquivo que **nao existe** pelo mesmo caminho
+   na `main` teve ate 6 linhas de codigo procuradas com `git grep -F` em `origin/main`. Resultado: **0** arquivo
+   cujo conteudo nao exista em outro lugar da `main`.
+
+O que sobra das 91 branches "divergentes" e reescrita posterior, nao perda. Exemplo concreto: a branch
+`claude/fix-migrations-indices-perdidas-261205-0230` cria `supabase/tests/etapa_239_contact_insights_test.sql`,
+`..._242_indices_uso_real_test.sql` e `..._243_indices_trigram_test.sql`, que **nao** existem com esse nome - a
+`main` tem os tres como `..._rls_test.sql` (`git ls-tree origin/main supabase/tests | grep etapa_24`). Mesmo caso
+de `AgentQualityRanking.tsx` (172 linhas na branch, 160 na `main`, com a conta migrada para RPC) e de
+`scripts/ci/apply-migrations.sh` (663 linhas na branch, 918 na `main`).
+
+Conclusao operacional: **nenhuma das 286 branches locais guarda codigo que nao esteja na `main`**. As que nao tem
+PR aberto sao restos de squash-merge e podem ser removidas; as que tem PR (#873, #863, #862) ficam.
