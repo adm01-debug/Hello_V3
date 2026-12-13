@@ -32,9 +32,16 @@ jobs:
         run: |
           set -euo pipefail
           echo "run atual: $ATUAL (workflow $WORKFLOW) branch=$BRANCH"
+          # So cancela run MAIS ANTIGO que o que disparou este cancelador: o id do
+          # run cresce com o tempo, entao `id < ATUAL` e exatamente "nascido antes".
+          # Sem esse filtro, dois canceladores disparados por runs vizinhos (evento
+          # `requested` para run A e, segundos depois, para run B) cancelavam um o
+          # run do outro, porque cada um excluia apenas o proprio run. O run mais
+          # novo da branch morria sem log de falha e o check do PR aparecia como
+          # `fail` -- medido em 12/12 na PR #843, recuperado so com `gh run rerun`.
           gh api --paginate \
             "repos/$REPO/actions/workflows/$WORKFLOW/runs?branch=$BRANCH&per_page=50" \
-            --jq '.workflow_runs[] | select(.id != ('"$ATUAL"')) | select(.status == "queued" or .status == "in_progress") | "\(.id) \(.status)"' \
+            --jq '.workflow_runs[] | select(.id < ('"$ATUAL"')) | select(.status == "queued" or .status == "in_progress") | "\(.id) \(.status)"' \
             > /tmp/antigos.txt || true
           if [ ! -s /tmp/antigos.txt ]; then
             echo "nada para cancelar"
