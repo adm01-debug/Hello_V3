@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -8,6 +9,9 @@ import { toast } from 'sonner';
 import { ExtensionStatusBadge, TrunkHealthBadge } from './ExtensionStatusBadge';
 import { HealthScoreBadge } from './HealthScoreBadge';
 import type { ExtensionOverview } from '@/hooks/useExtensionsOverview';
+
+// Mesmo motivo do drawer: a lista de colaboradores do DP não pode entrar no chunk da tela.
+const SeletorColaborador = lazy(() => import('./SeletorColaborador'));
 
 export interface ExtensionsTableProps {
   rows: ExtensionOverview[];
@@ -46,6 +50,7 @@ export function ExtensionsTable({
             </TableHead>
             <TableHead>Ramal</TableHead>
             <TableHead>Nome</TableHead>
+            <TableHead>Colaborador (DP)</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="text-center">Disp.</TableHead>
             <TableHead>Trunk Primário</TableHead>
@@ -77,6 +82,11 @@ export function ExtensionsTable({
                     <span className="font-medium">{ext.name}</span>
                     {ext.department && <span className="text-xs text-muted-foreground">{ext.department}</span>}
                   </div>
+                </TableCell>
+                <TableCell onClick={e => e.stopPropagation()}>
+                  <Suspense fallback={<span className="text-xs text-muted-foreground">Carregando…</span>}>
+                    <SeletorColaborador extension={ext} />
+                  </Suspense>
                 </TableCell>
                 <TableCell><ExtensionStatusBadge status={ext.status} /></TableCell>
                 <TableCell className="text-center">

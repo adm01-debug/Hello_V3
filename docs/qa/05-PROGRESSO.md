@@ -1397,3 +1397,21 @@ Cobertura: 5 casos novos provando que o intervalo é registrado (e, em `useAgent
 executa de fato a releitura). Sem o fix, os 5 falham; suítes vizinhas dos hooks tocados: 31 testes verdes.
 
 **A-401 — o ledger tinha 303 etapas escritas em 305 linhas, contadores falsos e uma etapa aguardando uma decisao que ja estava tomada (2026-12-14).** Medicao: `grep -oE '^- \[.\] \*\*[0-9]{3}\*\*' docs/qa/05-PROGRESSO.md | grep -oE '[0-9]{3}' | sort -u | wc -l` devolvia **303 ids unicos para 305 linhas** — as etapas `024` e `025` estavam escritas duas vezes (uma copia com a evidencia de producao dos cinco cabecalhos, outra seca, sem evidencia), as etapas `301` a `308` nunca existiram e a numeracao saltava direto para `309`, `310`, `311`. No cabecalho, a legenda das marcas tinha sido sobrescrita por contadores (`| \`[ ]\` | **1** |`, `| \`[x]\` | 311 |`) e o resumo declarava "302 etapas / 300 concluidas / 1 nao iniciada" — mas nao havia **nenhuma** linha `[ ]` aberta no arquivo: a etapa "nao iniciada" era fantasma de contador, nao trabalho pendente. Correcao: mantida a copia boa de `024` (`turn-credentials`, com a prova de 401 sem credencial) e de `025` (com o `curl -sI` dos cinco cabecalhos em producao), removidas as duas linhas secas; `309/310/311` renumeradas para `301/302/303` (fechando a lacuna) com as tres referencias internas atualizadas (`A-356`, `A-357`, `A-367`); legenda restaurada com o significado de cada marca; resumo passa a 303 etapas, 302 `[x]`, 1 `[P]`, zero nas demais. Prova final: `unicos=303 max=303`, `faltando:` e `dup:` vazios. Isso importa porque `04-PLANO.md` e o vigia leem essa tabela para saber o que falta — contador que mente faz o proximo agente refazer etapa concluida ou ignorar pendencia real. **Junto: etapa 162 fechada** (a duplicidade de gate que ela supunha nao existe mais; ver a propria linha 162) e as 44 PRs fechadas sem merge da segunda passada auditadas em `docs/audits/prs-fechadas-sem-merge-2026-12-14.md` — 40 ja aplicadas, 1 perda real recuperada (#756, A-399), 1 rejeitada de proposito (#606) e 2 obsoletas.
+
+### A-399: vínculo ramal→colaborador do DP sai do drawer e volta para a lista (2026-12-14)
+
+O seletor `SeletorColaborador` existe desde a etapa de RH do DP e é usado **só** dentro de
+`ExtensionDetailsDrawer` — para trocar o colaborador de um ramal o administrador precisava abrir o drawer de cada
+ramal, um por um. A PR #756 ("liga o seletor de colaborador do DP na tabela de ramais") implementou a coluna na
+lista, foi fechada sem merge e o trabalho ficou órfão; a coluna nunca chegou à `main`. Reaproveitada aqui como
+coluna **Colaborador (DP)**, entre Nome e Status, com o seletor em cada linha:
+
+| Item | Como ficou |
+| --- | --- |
+| Carregamento | `lazy(() => import('./SeletorColaborador'))` + `Suspense`, mesmo motivo do drawer — a lista de colaboradores do DP não entra no chunk da tela administrativa |
+| Clique na linha | célula usa `stopPropagation`, então mexer no seletor não abre o drawer do ramal |
+| Regra de negócio | herdada do componente: desligado não aparece; ativo e afastado continuam vinculáveis |
+
+Cobertura: `ExtensionsTable.colaborador.test.tsx`, 2 casos — coluna antes de Status e um seletor por ramal; clique no
+seletor não dispara `onSelect` enquanto o clique no nome dispara. Sem o fix os 2 falham. Suítes vizinhas
+(`HealthScoreBadge`, `useExtensionsAdmin`): 127 testes verdes; `tsc` e `eslint` limpos.
