@@ -1397,3 +1397,25 @@ com o canal (volta a funcionar quando a publicação for restaurada — A-394):
 
 Cobertura: 5 casos novos provando que o intervalo é registrado (e, em `useAgentStatus` e `useGoalViolations`, que
 executa de fato a releitura). Sem o fix, os 5 falham; suítes vizinhas dos hooks tocados: 31 testes verdes.
+
+### A-397: fecha a varredura do Realtime — nenhum hook fica só com o canal inerte (2026-12-14)
+
+Terceiro e último lote do A-393. Depois dele **nenhum** arquivo de `src/` com `postgres_changes` fica sem caminho
+alternativo de atualização:
+
+| Arquivo | Releitura | Efeito no negócio |
+| --- | --- | --- |
+| `useCoaching` | 60 s | recomendação de coaching nova entra na lista do supervisor |
+| `useContactAlerts` | 30 s | alerta de contato novo aparece (antes só no refetch manual) |
+| `useRateLimitData` | 30 s | log/alerta de rate limit no painel de admin |
+| `useRingtoneSettings` | 30 s por carimbo `ringtone_updated_at` | toque trocado em outro aparelho chega; eco da própria escrita ignorado |
+| `useLiveSentiment` | 15 s | gráfico de sentimento da chamada em andamento |
+| `useAchievementNotifications` | 30 s (ids memorizados) | badge concedida vira toast sem F5; a primeira leitura não celebra conquista antiga |
+| `WhisperNotification` | 15 s (diff de ids) | sussurro do supervisor aparece com som; primeira leitura silenciosa |
+| `BitrixSyncStatus` | `refetchInterval` 30 s | painel de sincronização do Bitrix acompanha a fila |
+| `useCrmFieldSuggestions` | `refetchInterval` 30 s | sugestão de campo do CRM da chamada |
+| `useSecurityAlertNotifications` | `refetchInterval` 60 s | lista de alertas de segurança do admin |
+
+Cobertura nova: 1 caso em `useAchievementNotifications` provando que o intervalo é registrado e lido; sem o fix ele
+falha. Suítes vizinhas dos arquivos tocados: 83 testes verdes (inclui `useRingtoneSettings` 21/21 depois da extração
+do `applyRemote` compartilhado entre canal e releitura).

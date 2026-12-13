@@ -39,6 +39,8 @@ export function useCrmFieldSuggestions(callSessionId?: string) {
       if (error) throw error;
       return (data ?? []) as CrmFieldSuggestion[];
     },
+    // Canal inerte pela publicação vazia (A-393/A-394): relê as sugestões da chamada.
+    refetchInterval: callSessionId ? 30_000 : false,
   });
 
   useEffect(() => {

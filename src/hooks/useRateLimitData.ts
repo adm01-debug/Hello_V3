@@ -67,6 +67,8 @@ export function useRateLimitData() {
 
   useEffect(() => {
     loadData();
+    // Canal inerte pela publicação vazia (A-393/A-394): relê logs e alertas a cada 30 s.
+    const poll = setInterval(() => { void loadData(); }, 30_000);
     const channel = supabase
       .channel('rate-limit-alerts')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'rate_limit_alerts' }, (payload) => {
@@ -76,7 +78,7 @@ export function useRateLimitData() {
         setAlerts(prev => [payload.new as RateLimitAlert, ...prev]);
       })
       .subscribe();
-    return () => { supabase.removeChannel(channel); };
+    return () => { clearInterval(poll); supabase.removeChannel(channel); };
   }, [loadData]);
 
   const refresh = async () => {
