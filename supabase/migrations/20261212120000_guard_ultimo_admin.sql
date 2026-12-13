@@ -62,6 +62,39 @@ $$;
 COMMENT ON FUNCTION public.user_roles_guard_ultimo_admin() IS
   'Etapa 235: bloqueia DELETE/UPDATE que deixaria public.user_roles sem nenhum admin ativo.';
 
+-- Funcao de gatilho nao precisa de EXECUTE para ninguem: o trigger roda como o
+-- dono da tabela. Medido em producao em 2026-12-13 (pg_proc.proacl):
+--   {=X/postgres, postgres=X/postgres, authenticated=X/postgres, service_role=X/postgres}
+-- O `=X` e o grant implicito de PUBLIC, com que toda funcao nasce; o advisor
+-- apontava a funcao como executavel por `anon` via /rest/v1/rpc. Mesmo tratamento
+-- dado a recalc_hold_time_from_events/webhook_inbox_touch em 20261210180000.
+REVOKE ALL ON FUNCTION public.user_roles_guard_ultimo_admin() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.user_roles_guard_ultimo_admin() TO service_role;
+
+-- As quatro funcoes internas abaixo nasceram sem `SET search_path` (advisor
+-- `function_search_path_mutable`). Todas sao SECURITY INVOKER e so service_role
+-- tem EXECUTE, mas search_path implicito resolve nome por quem chama: fixar
+-- fecha a superficie e nao muda comportamento. Checadas com to_regprocedure para
+-- o arquivo continuar aplicavel em banco descartavel que nao as tenha.
+DO $$
+BEGIN
+  IF to_regprocedure('public.apply_migration(character varying, character varying, character varying)') IS NOT NULL THEN
+    EXECUTE 'ALTER FUNCTION public.apply_migration(character varying, character varying, character varying) SET search_path = public, pg_temp';
+  END IF;
+  IF to_regprocedure('public.rollback_migration(character varying, text)') IS NOT NULL THEN
+    EXECUTE 'ALTER FUNCTION public.rollback_migration(character varying, text) SET search_path = public, pg_temp';
+  END IF;
+  IF to_regprocedure('public.update_saved_filters_updated_at()') IS NOT NULL THEN
+    EXECUTE 'ALTER FUNCTION public.update_saved_filters_updated_at() SET search_path = public, pg_temp';
+  END IF;
+  IF to_regprocedure('public.ensure_single_default_filter()') IS NOT NULL THEN
+    EXECUTE 'ALTER FUNCTION public.ensure_single_default_filter() SET search_path = public, pg_temp';
+  END IF;
+  IF to_regprocedure('helpers.notification_source_type_valido()') IS NOT NULL THEN
+    EXECUTE 'ALTER FUNCTION helpers.notification_source_type_valido() SET search_path = helpers, public, pg_temp';
+  END IF;
+END $$;
+
 DROP TRIGGER IF EXISTS trg_user_roles_guard_ultimo_admin ON public.user_roles;
 CREATE TRIGGER trg_user_roles_guard_ultimo_admin
   BEFORE DELETE OR UPDATE OF role, is_active, expires_at ON public.user_roles
