@@ -2392,7 +2392,7 @@
   {
    "modulo": "components/network",
    "arquivos": 17,
-   "testes": 2,
+   "testes": 3,
    "linhas": 3162,
    "itens_menu": [],
    "telas": [],

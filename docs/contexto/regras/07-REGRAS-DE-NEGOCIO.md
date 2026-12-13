@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ceccc9080f` · branch `main` · 2026-12-13 06:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7fc8737dd0` · branch `main` · 2026-12-13 07:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2835,7 +2835,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4186 testes em 512 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4191 testes em 513 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3139,7 +3139,7 @@ _nenhum item encontrado_
 | `supabase/functions/voip-sla-report/__tests__/index.test.ts` | 6 | voip-sla-report: exige Authorization · voip-sla-report: rejeita token inválido · voip-sla-report: rejeita period inválido · voip-sla-report: aceita period=day/week/month na shape … |
 | `supabase/functions/voip-trunks-healthcheck/index.test.ts` | 6 | voip-trunks-healthcheck: CORS handling · voip-trunks-healthcheck: returns 401 for unauthorized requests · voip-trunks-healthcheck: basic execution logic · voip-trunks-healthcheck: mede OPTIONS SIP de verdade em servidor TCP … |
 | `supabase/functions/whatsapp-inbound/contract.test.ts` | 6 | WhatsApp Inbound V1 - Valid Payload · WhatsApp Inbound V1 - Missing Required Fields · WhatsApp Inbound V1 - Invalid Attachment URL · WhatsApp Inbound V2 - Valid Payload (New ID field) … |
-| … +212 linhas — lista completa em `context.json` | | |
+| … +213 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ceccc9080fef898e5f201e324b6b0864ac3b3c63",
+  "commit": "7fc8737dd0d5bfa90beedcd1821aebec5179aacf",
   "branch": "main",
-  "data_commit": "2026-12-13T02:50:17-03:00",
+  "data_commit": "2026-12-13T04:21:20-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7fc8737",
+    "data": "2026-12-13",
+    "assunto": "test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)"
+   },
+   {
+    "sha": "f52ab95",
+    "data": "2026-12-13",
+    "assunto": "docs(qa): A-387 - varredura de orfao de 2026-12-13 e as 3 funcoes operacionais (#864)"
+   },
    {
     "sha": "ceccc90",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "026c78c",
     "data": "2026-12-12",
     "assunto": "infra: deploy de edge no push da main + fim do logged:true falso nos alertas (#825)"
-   },
-   {
-    "sha": "320a119",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): autentica o push do inventario com o token do job (#829)"
-   },
-   {
-    "sha": "1283ae5",
-    "data": "2026-12-12",
-    "assunto": "infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)"
    }
   ],
-  "arquivos_mudados_7d": 535,
+  "arquivos_mudados_7d": 536,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "pasta": "src/lib/__tests__",
@@ -185,21 +185,21 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 29
-   },
-   {
-    "pasta": "src/components/executive",
-    "mudancas": 26
+    "mudancas": 28
    },
    {
     "pasta": "src/components/network",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/components/executive",
     "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -214,11 +214,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
+    "arquivo": "docs/qa/04-PLANO.md",
+    "mudancas": 16
    },
    {
-    "arquivo": "docs/qa/04-PLANO.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 15
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2182,
-  "arquivos_codigo": 1540,
-  "linhas_codigo": 207188,
+  "arquivos_total": 2183,
+  "arquivos_codigo": 1541,
+  "linhas_codigo": 207324,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 176,
   "migrations": 370,
   "cron_jobs": 34,
-  "testes": 607,
+  "testes": 608,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 417,
-   "linhas": 49865
+   "arquivos": 418,
+   "linhas": 50001
   },
   "src/contexts": {
    "arquivos": 7,
