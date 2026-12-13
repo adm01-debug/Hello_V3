@@ -6265,7 +6265,7 @@ pasta compartilhada mudou, em vez de publicar todas as functions às cegas.
 
 **Não tocar / armadilhas:** `deploy-edge-functions.yml` continua sendo o dispatch de **uma** function com `ref` —
 não é duplicata do gatilho novo e serve para republicar function que depende de `_shared`. `verify_jwt` vem de
-`supabase/config.toml` versionado; não passar flag nova.**Correção de 2026-12-13 (A-385):** o `ref` do checkout **precisou** mudar para `github.sha`. `github.ref` é o nome da branch,
+`supabase/config.toml` versionado; não passar flag nova. **Correção de 2026-12-13 (A-385):** o `ref` do checkout **precisou** mudar para `github.sha`. `github.ref` é o nome da branch,
 não o commit do evento, então o checkout pegava o tip da `main` no instante em que o job começava — e o `git diff HEAD~1 HEAD` passava a
 comparar o commit seguinte. Não reverter para `github.ref`: foi assim que `request-password-reset` ficou sem deploy em 2026-12-13
 (ver A-385 em `docs/qa/05-PROGRESSO.md`).
