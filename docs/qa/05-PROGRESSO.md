@@ -1041,3 +1041,29 @@ evidencia: a rodada `49046311599` (2026-12-13) fez `git push --force` na branch 
 
 **As 4 branches dependabot ficam no remoto de proposito**: apagar exigiria reabrir a mesma discussao de bump major. Elas nao contem nada alem da linha
 `package.json` que a PR fechada descrevia, entao nao ha trabalho escondido ali.
+
+
+---
+
+## A-383 - backlog herdado dos chats de 02/12/2026 triado com medicao real (2026-12-13)
+
+`~/projetos/_docs/passagem/Hello_V3-BACKLOG-HERDADO.md` listava 11 tarefas `[pending]`/`[blocked]` de chats anteriores. Nenhuma estava
+registrada como resolvida em `docs/`. Triagem item por item, com a evidencia medida nesta sessao:
+
+| # | Item do backlog | Veredito | Evidencia |
+|---| --- | --- | --- |
+| 1 | Tabelas `public.*` sem policy RLS | **fechado** | Producao: **173 tabelas** em `public`, **0 sem RLS**. **3 com RLS ligada e zero policy** (deny-all): `migration_rollbacks`, `schema_migrations`, `webhook_inbox`. Medido por `pg_class.relrowsecurity` + `pg_policy`. |
+| 2 | Cron/JWT/`service_role` hardcoded em migrations | **fechado** | Todo JWT versionado decodificado e tem `role: anon` (chave publica, vai no bundle) ou e fixture de teste. **Zero `service_role` literal** em `supabase/migrations/`. Os refs de projeto em cron (`cfmlmcdyjuotqobjapng.supabase.co`) sao URL publica, nao segredo - a fila `*_sem_host_literal` ja os migra para o Vault. |
+| 3 | Segredos em scripts e `.env` versionado | **fechado** | `git ls-files` acha apenas `.env.example`, sem chave real. Scripts leem `process.env`. |
+| 4 | Rodar type-check + lint | **coberto pelo CI** | `Lint - Type-check - Test - Build` roda em toda PR. Nao e tarefa manual pendente. |
+| 5 | Auditar `src/pages` (dados fabricados, estados, handlers) | **parcial** | Varredura estatica de `<Button>` sem handler: 71 candidatos brutos -> 19 apos excluir `*Trigger asChild` na linha anterior -> **0 reais** na inspecao dos 19 (todos sao `*Trigger asChild` na mesma linha ou `disabled` intencional). **Auditoria semantica de dado fabricado NAO foi feita** - nao ha como fechar por grep. |
+| 6 | Auditar `src/components` | **parcial** | Mesma varredura do item 5 cobriu os componentes: nenhum botao morto. Dado fabricado NAO verificado. |
+| 7 | Rotas `protectedRoutes` (rota sem pagina / pagina sem rota) | **fechado** | 96 paginas em `src/pages`, 98 referencias em `routes/{public,protected}Routes.tsx` + `App.tsx`, **0 paginas orfas e 0 referencias sem arquivo**. As 2 "faltando" (`admin`, `marketing`) sao subpastas, falso positivo. |
+| 8 | Produzir inventario + relatorio | **fechado** | Ja existe `Invenio do estado real (semanal)` (workflow) + `docs/qa/`; este A-383 e o relatorio dos itens herdados. |
+| 9 | Rodar `npx vitest run` e registrar baseline | **coberto pelo CI** | O job `Lint - Type-check - Test - Build` roda a suite. Baseline por chat individual nao agrega. |
+| 10 | Tabelas `geo_*` sem migration e `DROP POLICY` em relacao inexistente | **fechado** | `20260315143858_create_geo_tables_retroativo.sql` (etapa 130 / A-091) cria as tabelas com `IF NOT EXISTS` e as policies com guarda. |
+| 11 | Indices em FKs e filtros comuns | **medido, sem acao** | Producao: **144 colunas de FK**, **13 sem indice lider** (`i.indkey[0]`). So uma tem volume: `client_errors.user_id` e `client_errors.resolved_by` (**4.646 linhas**); as outras 11 estao em tabelas com 0-4 linhas. Indice em `client_errors` e melhoria marginal: nao foi aberto. |
+
+**Licao.** `int2vector` e 0-indexado: a primeira versao desta medicao usou `(indkey::int2[])[1]` e reportou **134 de 144 FKs sem indice** -
+falso positivo total (`call_quality_metrics.call_session_id` tem `idx_call_quality_metrics_call_session_id`). So `indkey[0]` da o resultado certo.
+Antes de abrir migration de indice, conferir com `pg_indexes` de uma tabela conhecida.
