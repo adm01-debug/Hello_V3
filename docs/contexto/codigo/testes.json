@@ -3769,12 +3769,12 @@
   {
    "arquivo": "src/pages/__tests__/Scheduling.folga.test.tsx",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 105,
    "testa": [
     "src/hooks/useTimeOff.ts",
     "src/pages/Scheduling.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/pages/__tests__/SecurityDashboard.test.tsx",

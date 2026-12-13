@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1019,
- "arestas": 4085,
+ "arestas": 4089,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -101,6 +101,10 @@
    "importado_por": 30
   },
   {
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 29
+  },
+  {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
    "importado_por": 29
   },
@@ -110,10 +114,6 @@
   },
   {
    "arquivo": "src/components/layout/NeonPageLayout.tsx",
-   "importado_por": 25
-  },
-  {
-   "arquivo": "src/components/ui/empty-state.tsx",
    "importado_por": 25
   },
   {

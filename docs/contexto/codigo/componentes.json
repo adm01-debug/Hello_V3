@@ -4589,7 +4589,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -5880,7 +5880,7 @@
     "Cadences"
    ],
    "export_default": "Cadences",
-   "linhas": 516,
+   "linhas": 522,
    "dominio": "pages",
    "hooks_locais": [
     "useAgentStatus",
@@ -6992,7 +6992,7 @@
     "Recordings"
    ],
    "export_default": "Recordings",
-   "linhas": 153,
+   "linhas": 159,
    "dominio": "pages",
    "hooks_locais": [
     "useDebouncedSearchParam",
@@ -7196,7 +7196,7 @@
     "Scheduling"
    ],
    "export_default": "Scheduling",
-   "linhas": 274,
+   "linhas": 280,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
@@ -7653,7 +7653,7 @@
     "VoicemailPage"
    ],
    "export_default": "VoicemailPage",
-   "linhas": 217,
+   "linhas": 219,
    "dominio": "pages",
    "hooks_locais": [
     "useDebouncedSearchParam",

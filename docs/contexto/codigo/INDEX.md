@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `92c95dc6750ead19fd064bae3e6962e42dc37e91` (2026-12-13T04:35:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `190e62c9d482daa47b723580ac16770401e752a9` (2026-12-13T05:00:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2185 |
 | arquivos_codigo | 1543 |
-| linhas_codigo | 207502 |
+| linhas_codigo | 207529 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -401,8 +401,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12072 nós · 31240 arestas · 1094 comunidades · grafo do commit `92c95dc6`
-- comunidades maiores: lucide-react (331), vitest (294), supabase/client.ts (280), cn (226), protectedRoutes.tsx (210), react (209), traceHeaders (191), @tanstack/react-query (134), safeFormatDatePtBR (133), buildCorsHeaders (127), 5. Em uso por rota (114), A-283 — Extração de campos CRM sem gatilho manual (110)
+- 12073 nós · 31253 arestas · 1095 comunidades · grafo do commit `190e62c9`
+- comunidades maiores: lucide-react (339), vitest (251), cn (212), react (187), usePageTitle.ts (161), usePageTitle (151), buildCorsHeaders (148), sonner (131), traceHeaders (127), supabase/client.ts (123), protectedRoutes.tsx (117), validator.ts (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -465,6 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `190e62c` feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)
 - 2026-12-13 `92c95dc` fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)
 - 2026-12-13 `afcf9a0` docs(qa): A-388 - estados pendentes conferidos em 13/12 (permissoes, RH, trigger, contexto) (#865)
 - 2026-12-13 `1d14a32` fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)
@@ -479,7 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `ad72e93` chore(docs): medir de novo C4 e E2 e registrar a divergencia producao x migrations (A-379) (#856)
 - 2026-12-13 `52a00bb` perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)
 - 2026-12-13 `0b2c58f` perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)
-- 2026-12-13 `7eeaa35` chore(docs): registrar C7 fechado, o pin de search_path que a #844 errou e o E2 re-medido (#854)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

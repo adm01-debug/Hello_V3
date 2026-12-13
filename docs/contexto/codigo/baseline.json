@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "92c95dc6750ead19fd064bae3e6962e42dc37e91",
+  "commit": "190e62c9d482daa47b723580ac16770401e752a9",
   "branch": "main",
-  "data_commit": "2026-12-13T04:35:31-03:00",
+  "data_commit": "2026-12-13T05:00:58-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "190e62c",
+    "data": "2026-12-13",
+    "assunto": "feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)"
+   },
    {
     "sha": "92c95dc",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "49321bc",
     "data": "2026-12-12",
     "assunto": "docs(qa): fechar validacoes das etapas 306 e 310 e registrar a auditoria das 80 PRs fechadas sem merge (#842)"
-   },
-   {
-    "sha": "0bc0e24",
-    "data": "2026-12-12",
-    "assunto": "feat(queues): criar a tabela dos requisitos de habilidade por fila (#830)"
    }
   ],
-  "arquivos_mudados_7d": 540,
+  "arquivos_mudados_7d": 542,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -164,11 +164,11 @@
     "mudancas": 51
    },
    {
-    "pasta": "src/lib/security",
-    "mudancas": 44
+    "pasta": "src/pages/__tests__",
+    "mudancas": 45
    },
    {
-    "pasta": "src/pages/__tests__",
+    "pasta": "src/lib/security",
     "mudancas": 44
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2185,
   "arquivos_codigo": 1543,
-  "linhas_codigo": 207502,
+  "linhas_codigo": 207529,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 27103
+   "linhas": 27130
   },
   "src/routes": {
    "arquivos": 5,
@@ -490,7 +490,7 @@
   },
   {
    "arquivo": "src/pages/Cadences.tsx",
-   "linhas": 516
+   "linhas": 522
   },
   {
    "arquivo": "src/hooks/usePredictiveDialer.ts",

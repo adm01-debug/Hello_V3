@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "92c95dc6750ead19fd064bae3e6962e42dc37e91",
+  "sha": "190e62c9d482daa47b723580ac16770401e752a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 07:59 UTC",
+  "generated_at": "2026-12-13 08:59 UTC",
   "files_total": 2235,
   "code_files": 2002,
-  "code_lines": 245558
+  "code_lines": 245585
  },
  "version": "1.3.2",
- "facts_hash": "91f2773196492cef",
+ "facts_hash": "44b41ed1f67d2d98",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -31377,7 +31377,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -32368,7 +32368,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -32510,7 +32510,7 @@
      "compute-adherence"
     ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -32833,7 +32833,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "/login",
@@ -37736,7 +37736,7 @@
   {
    "module": "src/pages",
    "files": 174,
-   "lines": 27103,
+   "lines": 27130,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -77680,6 +77680,10 @@
    {
     "file": "src/pages/__tests__/Scheduling.folga.test.tsx",
     "name": "motivo vazio vira null"
+   },
+   {
+    "file": "src/pages/__tests__/Scheduling.folga.test.tsx",
+    "name": "estado vazio explica o vazio e oferece a acao de solicitar"
    },
    {
     "file": "src/pages/__tests__/SecurityDashboard.test.tsx",
@@ -124968,7 +124972,7 @@
   },
   "src/pages/Cadences.tsx": {
    "path": "src/pages/Cadences.tsx",
-   "lines": 516,
+   "lines": 522,
    "exports": [
     "function Cadences"
    ],
@@ -126157,7 +126161,7 @@
   },
   "src/pages/Recordings.tsx": {
    "path": "src/pages/Recordings.tsx",
-   "lines": 153,
+   "lines": 159,
    "exports": [
     "function Recordings"
    ]
@@ -126265,7 +126269,7 @@
   },
   "src/pages/Scheduling.tsx": {
    "path": "src/pages/Scheduling.tsx",
-   "lines": 274,
+   "lines": 280,
    "exports": [
     "function Scheduling"
    ],
@@ -126998,7 +127002,7 @@
   },
   "src/pages/Voicemail.tsx": {
    "path": "src/pages/Voicemail.tsx",
-   "lines": 217,
+   "lines": 219,
    "exports": [
     "function VoicemailPage"
    ],
@@ -127267,14 +127271,15 @@
   },
   "src/pages/__tests__/Scheduling.folga.test.tsx": {
    "path": "src/pages/__tests__/Scheduling.folga.test.tsx",
-   "lines": 98,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "Scheduling - solicitar folga",
     "abre o formulario pelo botao",
     "nao envia sem agente",
     "envia periodo e motivo para o hook",
-    "motivo vazio vira null"
+    "motivo vazio vira null",
+    "estado vazio explica o vazio e oferece a acao de solicitar"
    ]
   },
   "src/pages/__tests__/SecurityDashboard.test.tsx": {
@@ -139569,10 +139574,24 @@
   }
  },
  "git": {
-  "sha": "92c95dc6750ead19fd064bae3e6962e42dc37e91",
+  "sha": "190e62c9d482daa47b723580ac16770401e752a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "190e62c",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/Cadences.tsx",
+     "src/pages/Recordings.tsx",
+     "src/pages/Scheduling.tsx",
+     "src/pages/Voicemail.tsx",
+     "src/pages/__tests__/Scheduling.folga.test.tsx"
+    ]
+   },
    {
     "sha": "92c95dc",
     "date": "2026-12-13",
@@ -139887,21 +139906,12 @@
      ".github/workflows/inventario-estado-semanal.yml",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "1283ae5",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)",
-    "files": [
-     ".github/workflows/cancel-runs-obsoletos.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    18
+    19
    ],
    [
     "docs/qa/04-PLANO.md",
@@ -139928,8 +139938,24 @@
     2
    ],
    [
-    ".github/workflows/cancel-runs-obsoletos.yml",
-    2
+    "src/pages/Cadences.tsx",
+    1
+   ],
+   [
+    "src/pages/Recordings.tsx",
+    1
+   ],
+   [
+    "src/pages/Scheduling.tsx",
+    1
+   ],
+   [
+    "src/pages/Voicemail.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/Scheduling.folga.test.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/useVoipRecommendationActions.check.test.ts",
@@ -139961,22 +139987,6 @@
    ],
    [
     "supabase/functions/record-consent/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/score-call-attempt/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/search-calls/index.ts",
-    1
-   ],
-   [
-    "deno.lock",
-    1
-   ],
-   [
-    "supabase/functions/request-password-reset/__tests__/index.test.ts",
     1
    ]
   ]

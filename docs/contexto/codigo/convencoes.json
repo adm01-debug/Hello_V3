@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)",
    "fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)",
    "docs(qa): A-388 - estados pendentes conferidos em 13/12 (permissoes, RH, trigger, contexto) (#865)",
    "fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)",
-   "test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)",
-   "docs(qa): A-387 - varredura de orfao de 2026-12-13 e as 3 funcoes operacionais (#864)"
+   "test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)"
   ]
  },
  "pr_template": null,
