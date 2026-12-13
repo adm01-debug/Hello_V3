@@ -89,3 +89,19 @@ Deno.test("request-password-reset: resposta generica nao revela existencia da co
   assert(RESPOSTA_GENERICA.success);
   assert(!/senha|criada|criado|enviado agora/i.test(RESPOSTA_GENERICA.message));
 });
+
+Deno.test({
+  name: "request-password-reset: corpo ausente ou nao-JSON vira 400, nao 500",
+  ignore: SEM_LOCAL,
+  fn: async () => {
+    for (const init of [
+      { method: "POST", headers: { "Content-Type": "application/json" } },
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: "{nao e json" },
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}) },
+    ]) {
+      const res = await fetch(FN_URL, init);
+      await res.text();
+      assertEquals(res.status, 400);
+    }
+  },
+});

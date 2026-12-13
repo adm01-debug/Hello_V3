@@ -25,8 +25,10 @@ Deno.serve(async (req) => {
       );
     }
 
-    const body = await req.json();
-    const sanitizedEmail = normalizarEmail(body?.email);
+    // Corpo ausente, vazio ou que nao seja JSON precisa chegar no 400 "email invalido":
+    // `req.json()` sem protecao jogava o pedido publico anonimo no catch generico (500).
+    const body = await req.json().catch(() => null);
+    const sanitizedEmail = normalizarEmail((body as { email?: unknown } | null)?.email);
 
     if (sanitizedEmail === null) {
       return new Response(
