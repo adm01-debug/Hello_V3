@@ -1138,3 +1138,52 @@ documentado. Antes de propor remocao, procurar em `pg_trigger`, `cron.job`, `pg_
 
 **Licao.** A varredura de orfao so vale se cruzar as cinco camadas: codigo, banco, cron, trigger e documentacao. Cruzar so o codigo
 produz dois erros opostos -- chamar de morto o que e operacional e chamar de pronto o que nunca foi montado.
+
+## A-388 - o que estava pendente e foi conferido na segunda passagem (2026-12-13)
+
+Segunda medicao do mesmo dia, depois dos merges de 12 e 13/12. O objetivo foi fechar as duvidas que sobraram dos relatorios
+anteriores -- nao reabrir o que ja estava provado. Tudo abaixo saiu de consulta ao banco de producao ou ao repositorio, nao de
+leitura de documentacao.
+
+**Permissoes: o gate deixou de estar cego.** O relatorio de 12/12 dizia `permissions` e `role_permissions` vazias, o que fecharia
+todo `<PermissionGate>`. Medido agora: **22 permissoes** e **38 vinculos** (`admin` 22 = todas, `supervisor` 12, `agent` 4),
+semeados em 2026-12-12 09:17, com RLS ligada nas tres tabelas. Os dois gates que existem na UI conferem: `coaching.manage`
+(`src/components/coaching/CoachingAssignmentsPanel.tsx:38`) e `extensions.bulk-offline`
+(`src/pages/admin/ExtensionsAdmin.tsx:103`) estao entre as 22, e os nomes usados por `hasPermission` (`calls.view`,
+`contacts.view`, `contacts.delete`) tambem. Nenhum nome exigido pelo codigo ficou de fora -- conferido tambem por
+`grep -rhoE "permission=\"[a-z_.-]+\"" src/`.
+
+**RH: o espelho encheu e o cron parou de falhar.** `rh_colaboradores_espelho` = **16 linhas**. Cron `sync-colaboradores-dp-hourly`
+(20 * * * *): 18 `succeeded` e 4 `failed`, com a ultima falha em **2026-12-12 12:20** -- anterior ao fix das 12:59 que removeu a
+referencia a `k.nivel`. `sync-colaboradores-dp-limpar-respostas` (25 * * * *): 105 `succeeded` e **0** falhas.
+
+**Trigger de cadastro: ainda ausente em producao.** `select count(*) from pg_trigger where tgname='on_auth_user_created'` = **0**
+e `public.user_profiles` = **5**. O conserto esta na PR #863 (migration `20261213200000`), que aplica a fila do zero no banco virgem
+e roda em dry-run com `rollback`. Nada foi persistido: e DDL em producao, decisao do dono.
+
+**FaleFacilVoip: o 4000 ms nao e latencia, e o proprio prazo.** O tronco esta `transport='tcp'`, `is_active=true`,
+`last_health_status='degraded'`, `last_health_latency_ms=4000` (check de 2026-12-13 06:45). O valor coincide com
+`prazoMs = 4000` de `medirSip` (`supabase/functions/voip-trunks-healthcheck/index.ts:33`) -- e o timeout do medidor, nao medida de
+rede. `degraded` continua significando "sem prova", nao "fora do ar" (comentario em `:170`).
+
+**`origin/contexto` nao e trabalho manual e nao deve ser mergeada.** Branch **orfa** (sem merge base com a `main`), 730 commits,
+**706 arquivos, todos sob `docs/contexto/**`** (`grafo.json`, `banco.json`, indice de codigo, regras de negocio, glossario). Todos os
+commits sao `chore(contexto): fonte(s) regerada(s) @ main <sha> [skip ci]`, gerados por `.github/workflows/contexto.yml`; o snapshot
+aponta para `a4b495a`, que **ja esta na `main`**. Mergear isso jogaria 730 commits de snapshot no historico; apagar nao perde nada,
+porque o workflow recria. Fica como esta.
+
+**`automation/inventario-estado`: conteudo ja incorporado.** O commit `bc05dbb9` (2026-12-13) gera `inventario/estado/banco.json`
+e `edges.json`, e o `banco.json` do branch e **identico ao da `main`** (`git diff --stat origin/main origin/automation/inventario-estado -- inventario/estado/` vazio). Nao ha PR aberta desse branch: nada pendente.
+
+**Dependabot: 4 majors fechadas sem merge -- pendencia consciente, nao trabalho perdido.** #820 (react-day-picker 9.14.0 -> 10.0.2),
+#821 (tailwindcss 3.4.19 -> 4.3.5), #822 (react 18.3.1 -> 19.3.1) e #823 (@types/node 22.20.8 -> 26.6.11) foram **CLOSED**. A `main`
+segue `react ^18.2.0`, `react-day-picker ^9.14.0`, `tailwindcss ^3.4.1`, `@types/node ^22.10.0`. Sao upgrades de quebra (tailwind 4
+muda a configuracao para CSS-first; react 19 mexe nos tipos) e nao sao indispensaveis -- por isso ficam fora, registrados aqui para
+que a proxima sessao nao trate a ausencia como esquecimento.
+
+**deploy-edge: o buraco de 8h esta fechado no workflow.** `deploy-edge.yml` ja dispara em `push` com `paths: supabase/functions/**`
+(merge da #825). O que continua aberto e a #862, que troca o checkout do tip da `main` pelo commit que disparou o run -- workflow,
+portanto regra 8, decisao do dono.
+
+**Licao.** Relatorio de pendencia envelhece mais rapido que o codigo. Antes de repetir "X esta vazio" ou "Y esta quebrado", medir de
+novo: tres dos seis itens ja tinham sido resolvidos entre a medicao anterior e esta, e teriam virado trabalho inventado.
