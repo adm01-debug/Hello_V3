@@ -2,49 +2,41 @@
   "generated_at": "2026-11-24T13:04:41.683Z",
   "_meta": {
     "meta_produto": "Cada rota deve transferir < 200 kB gzip de JS/CSS. O limite '*' é a meta: chunk acima disso precisa ser dividido ou carregado sob demanda.",
-    "derivacao": "Limites fixados à mão na etapa 252 (2026-11-24) a partir do build medido, com folga de ~5%. Antes eram 1,1x o tamanho medido no modo --update, que só impedia crescimento de 10% e nunca cobrava a meta.",
-    "medido_em": "2026-11-24",
+    "derivacao": "Limites fixados a mao na etapa 252 (2026-11-24) a partir do build medido, com folga de ~5%. Antes eram 1,1x o tamanho medido no modo --update, que so impedia crescimento de 10% e nunca cobrava a meta. O entry nao tem mais limite proprio: caiu para 104,6 kB gzip com a separacao de vendors (etapa 328) e passa a valer a meta do * (200 kB gzip).",
+    "medido_em": "2026-12-12",
     "formato_medido": "[gzip_kb, raw_kb]",
     "medido": {
       "index.js": [
-        271.1,
-        892.9
+        103.8,
+        352.6
       ],
-      "jspdf.es.min.js": [
-        123.2,
-        377
+      "vendor-supabase.js": [
+        58.8,
+        223.2
       ],
-      "CartesianChart.js": [
-        97.3,
-        319.5
+      "vendor-radix.js": [
+        58.3,
+        192.6
       ],
-      "NetworkDiagnostics.js": [
-        60.3,
-        209
+      "vendor-react.js": [
+        44.8,
+        139.1
       ],
-      "useSipCall.js": [
-        59.4,
-        255.5
+      "vendor-query.js": [
+        22.7,
+        78.7
       ],
-      "index.es.js": [
-        51.8,
-        155.3
+      "vendor-icons.js": [
+        17.4,
+        56.8
       ],
-      "html2canvas.esm.js": [
-        46.3,
-        196.3
+      "vendor-router.js": [
+        13.9,
+        38.4
       ],
-      "proxy.js": [
-        38.9,
-        119.1
-      ],
-      "SecurityAlerts.js": [
-        35.2,
-        106.8
-      ],
-      "index.css": [
-        22.3,
-        150.3
+      "vendor-date.js": [
+        9.4,
+        33.3
       ]
     },
     "update": "--update continua regravando o baseline por conveniência; regravar exige justificativa na PR (ver AGENTS.md).",
@@ -55,17 +47,13 @@
       "raw_kb": 700,
       "gzip_kb": 200
     },
-    "index.js": {
-      "gzip_kb": 334.9,
-      "raw_kb": 1111.0
-    },
     "jspdf.es.min.js": {
       "gzip_kb": 136,
       "raw_kb": 415
     },
     "CartesianChart.js": {
       "gzip_kb": 116.9,
-      "raw_kb": 401.0
+      "raw_kb": 401
     },
     "NetworkDiagnostics.js": {
       "gzip_kb": 66,
