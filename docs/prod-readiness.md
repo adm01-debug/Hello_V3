@@ -73,11 +73,11 @@
 
 ---
 
-## 5. BLOQUEADO (não resolvido nesta sessão)
-1. **Cron `update-contact-name-daily` falha diariamente** — `cron-runs.md`: `OPTIMISTIC_LOCK_CONFLICT` (registro alterado por outro usuário) em 11/12/13 nov. Causa raiz não corrigida nesta sessão (fora de escopo).
-2. **Lint ALTA `view_security_definer` em `public.financial_impact_daily`** — `lints.md`: view sem `security_invoker` executa como owner e ignora RLS das tabelas base. Correção = DDL/migration em produção (regra 8 → PR sem merge).
+## 5. BLOQUEADOS — re-medidos em 2026-12-13 (3 de 4 fechados)
+1. ~~**Cron `update-contact-name-daily` falha diariamente**~~ — **FECHADO em 2026-12-13.** Re-medido em `cron.job_run_details`: nos últimos 7 dias o único job com `status='failed'` é `sync-colaboradores-dp-hourly` (4 falhas em 12/12), e a causa era o erro `k.nivel` que a migration `20261213120000` (#828) já corrigiu — `rh_colaboradores_espelho` tem **16 linhas** hoje. `update-contact-name-daily` não aparece mais com falha. Auditoria de 2026-11-22 (A-380 e anteriores) mantida como histórico.
+2. ~~**Lint ALTA `view_security_definer`**~~ — **FECHADO em 2026-12-13.** Medição correta em `pg_class.reloptions` (`pg_options_to_table(...).option_value` vale `'true'`, **não** `'on'` — comparar com `<> 'on'` marca tudo como DEFINER e foi o falso positivo que manteve este item aberto): as **4** views (`financial_impact_daily`, `index_usage`, `unused_indexes`, `migration_status`) estão todas com `security_invoker=true`. A migration `20261213140000_views_diagnostico_security_invoker_etapa320.sql` (#834) está registrada em `schema_migrations` com `success=true` desde 2026-12-12T15:21:27Z. `financial_impact_daily` mantém `SELECT` para `authenticated` (consumida por `src/hooks/useFinancialImpact.ts`); as 3 de diagnóstico são `service_role`-only e não têm consumidor no front.
 3. **Erro no manifest: custom-hostname** — `manifest.json`: `HTTP 400 em /projects/cfmlmcdyjuotqobjapng/custom-hostname`. Config de domínio, não bloqueia app.
-4. **Projeto morto `dyibdjwuoibwwpidgsxu.supabase.co`** — apontava em `.env` versionado, cron `data-lake-flush` e docs. Corrigido na migration `20261114090557_…` + `.env` (aguarda aplicação no banco — regra 8).
+4. ~~**Projeto morto `dyibdjwuoibwwpidgsxu.supabase.co`**~~ — **FECHADO em 2026-12-13.** `select command from cron.job where command like '%dyibdjwuoibwwpidgsxu%'` devolve **0 linhas**: nenhum job em produção referencia o projeto morto. A migration `20261114090557_…` foi aplicada (o job `data-lake-flush` aponta para o ref atual) e o `.env` versionado é só `.env.example`, sem chave.
 
 ---
 
