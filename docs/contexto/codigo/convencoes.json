@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(deploy-edge): checkout do commit que disparou o run, nao do tip da main (#862)",
+   "fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)",
    "feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)",
    "chore: inventario do estado real [auto] (#880)",
-   "docs(auditoria): terceira passada - 3 PRs fechadas e 3 branches orfas provadas byte a byte (A-402) (#879)",
-   "feat(hello): rebuild consolidado do lote 3 (#874 + #875 + #876) (#878)",
-   "chore(docs): segunda passada da auditoria de PRs sem merge - uma perda recuperada, tres obsoletas (#877)"
+   "docs(auditoria): terceira passada - 3 PRs fechadas e 3 branches orfas provadas byte a byte (A-402) (#879)"
   ]
  },
  "pr_template": null,

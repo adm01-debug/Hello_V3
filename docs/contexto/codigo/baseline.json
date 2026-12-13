@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "76afeba842922b59d7f73e7025387897b1790fbb",
+  "commit": "1f5023c09cac443daa25b76b6d38533bc780ad56",
   "branch": "main",
-  "data_commit": "2026-12-13T10:55:17-03:00",
+  "data_commit": "2026-12-13T10:55:48-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "1f5023c",
+    "data": "2026-12-13",
+    "assunto": "fix(deploy-edge): checkout do commit que disparou o run, nao do tip da main (#862)"
+   },
+   {
+    "sha": "5e3d8be",
+    "data": "2026-12-13",
+    "assunto": "fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)"
+   },
    {
     "sha": "76afeba",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "0b2c58f",
     "data": "2026-12-13",
     "assunto": "perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)"
-   },
-   {
-    "sha": "7eeaa35",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): registrar C7 fechado, o pin de search_path que a #844 errou e o E2 re-medido (#854)"
-   },
-   {
-    "sha": "0fd9382",
-    "data": "2026-12-12",
-    "assunto": "fix(banco): fixar search_path em helpers.notification_source_type_valido(text) (A-376) (#852)"
    }
   ],
-  "arquivos_mudados_7d": 582,
+  "arquivos_mudados_7d": 583,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 169
+    "mudancas": 168
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 169
+    "mudancas": 168
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -274,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": ".github/workflows/deploy-edge.yml",
+    "mudancas": 5
+   },
+   {
     "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 5
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "inventario/estado/banco.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 5
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2190,
+  "arquivos_total": 2191,
   "arquivos_codigo": 1546,
   "linhas_codigo": 208423,
   "rotas": 110,
@@ -326,7 +326,7 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 371,
+  "migrations": 372,
   "cron_jobs": 34,
   "testes": 613,
   "workflows": 8,

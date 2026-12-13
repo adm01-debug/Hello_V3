@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `76afeba842` · branch `main` · 2026-12-13 14:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1f5023c09c` · branch `main` · 2026-12-13 14:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -636,7 +636,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | update_dialer_campaigns_updated_at | BEFORE UPDATE | `dialer_campaigns` | `update_updated_at_column` |  |
 | update_dialer_queue_updated_at | BEFORE UPDATE | `dialer_queue` | `update_updated_at_column` |  |
 | update_agent_weekly_stats_updated_at | BEFORE UPDATE | `agent_weekly_stats` | `update_updated_at_column` |  |
-| on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 | update_user_profiles_updated_at | BEFORE UPDATE | `user_profiles` | `update_updated_at_column` |  |
 | update_queue_metrics_settings_updated_at | BEFORE UPDATE | `queue_metrics_settings` | `update_updated_at_column` |  |
 | update_dashboard_goals_updated_at | BEFORE UPDATE | `dashboard_goals` | `update_updated_at_column` |  |
@@ -742,6 +741,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_interactions_recalc_deals | AFTER INSERT | `contact_interactions` | `trg_recalc_deals_on_interaction` |  |
 | call_scorecards_valida_transicao | BEFORE UPDATE OR INSERT | `call_scorecards` | `call_scorecards_valida_transicao` |  |
 | trg_agents_status_history | AFTER INSERT OR UPDATE OF STATUS | `agents` | `registrar_mudanca_status_agente` |  |
+| on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -3623,3 +3623,4 @@ _nenhum item encontrado_
 | ) AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | ) AS qtd FROM base WHERE user_id IS NOT NULL GROUP BY user_id ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | o DP e lido por dblink com um papel de privilegio minimo cujo DSN mora no | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
+| useAuthProfile.getProfile apenas LE (devolve null quando falta) | `supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql` |
