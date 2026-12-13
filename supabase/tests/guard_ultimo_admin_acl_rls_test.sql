@@ -103,7 +103,7 @@ begin
     'public.rollback_migration(character varying, text)',
     'public.update_saved_filters_updated_at()',
     'public.ensure_single_default_filter()',
-    'helpers.notification_source_type_valido()'
+    'helpers.notification_source_type_valido(text)'
   ]
   loop
     if to_regprocedure(v_assinatura) is null then
