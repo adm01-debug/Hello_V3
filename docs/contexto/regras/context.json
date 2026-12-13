@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a8dc7ac0bb745888a6b24224ce0503e3e0437d48",
+  "sha": "c1602ad5590b2925578877fd94cf9d4a1357e219",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 16:42 UTC",
-  "files_total": 2241,
-  "code_files": 2007,
-  "code_lines": 246605
+  "generated_at": "2026-12-13 17:15 UTC",
+  "files_total": 2242,
+  "code_files": 2008,
+  "code_lines": 246657
  },
  "version": "1.3.2",
- "facts_hash": "e259d9a5306c05d8",
+ "facts_hash": "44c10eb3c64d79aa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".tsx": 769,
    ".ts": 734,
-   ".sql": 460,
+   ".sql": 461,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -27516,6 +27516,102 @@
     "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
    },
    {
+    "name": "idx_agent_status_history_agent_id",
+    "table": "agent_status_history",
+    "columns": "agent_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_ai_call_triage_follow_up_callback_id",
+    "table": "ai_call_triage",
+    "columns": "follow_up_callback_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_bitrix_departments_parent_id",
+    "table": "bitrix_departments",
+    "columns": "parent_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_cadence_step_runs_cadence_id",
+    "table": "cadence_step_runs",
+    "columns": "cadence_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_cadence_step_runs_step_id",
+    "table": "cadence_step_runs",
+    "columns": "step_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_call_park_orbits_moh_prompt_id",
+    "table": "call_park_orbits",
+    "columns": "moh_prompt_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_call_scorecards_reviewer_id",
+    "table": "call_scorecards",
+    "columns": "reviewer_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_client_errors_resolved_by",
+    "table": "client_errors",
+    "columns": "resolved_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_client_errors_user_id",
+    "table": "client_errors",
+    "columns": "user_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_coaching_assignments_scorecard_id",
+    "table": "coaching_assignments",
+    "columns": "scorecard_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_entity_versions_changed_by",
+    "table": "entity_versions",
+    "columns": "changed_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
+    "name": "idx_parked_calls_retrieved_by",
+    "table": "parked_calls",
+    "columns": "retrieved_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+   },
+   {
     "name": "idx_cqm_created",
     "table": "call_quality_metrics",
     "columns": "created_at desc",
@@ -28106,6 +28202,7 @@
    "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
    "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
    "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql",
+   "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql",
    "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
@@ -36809,7 +36906,7 @@
   {
    "module": "scripts",
    "files": 45,
-   "lines": 11431,
+   "lines": 11430,
    "tables": [
     "a",
     "contacts",
@@ -38215,8 +38312,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 372,
-   "lines": 27181,
+   "files": 373,
+   "lines": 27234,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -100206,7 +100303,7 @@
   },
   "scripts/ci/check-csp.mjs": {
    "path": "scripts/ci/check-csp.mjs",
-   "lines": 94,
+   "lines": 93,
    "doc": "!/usr/bin/env node"
   },
   "scripts/ci/check-dark-theme.mjs": {
@@ -138986,6 +139083,10 @@
     "useAuthProfile.getProfile apenas LE (devolve null quando falta)"
    ]
   },
+  "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql": {
+   "path": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql",
+   "lines": 53
+  },
   "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql": {
    "path": "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
    "lines": 53
@@ -139801,10 +139902,29 @@
   }
  },
  "git": {
-  "sha": "a8dc7ac0bb745888a6b24224ce0503e3e0437d48",
+  "sha": "c1602ad5590b2925578877fd94cf9d4a1357e219",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c1602ad",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
+    ]
+   },
+   {
+    "sha": "47df052",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)",
+    "files": [
+     "scripts/ci/check-csp.mjs"
+    ]
+   },
    {
     "sha": "a8dc7ac",
     "date": "2026-12-13",
@@ -140144,33 +140264,12 @@
      "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
      "supabase/tests/search_path_helpers_valido_rls_test.sql"
     ]
-   },
-   {
-    "sha": "062e544",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
-     "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
-     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "a47c4c8",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    16
+    15
    ],
    [
     "docs/audits/pendencias-2026-07.md",
@@ -140197,8 +140296,12 @@
     2
    ],
    [
-    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
-    2
+    "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql",
+    1
+   ],
+   [
+    "scripts/ci/check-csp.mjs",
+    1
    ],
    [
     "supabase/tests/hold_events_write_rls_test.sql",
@@ -140242,10 +140345,6 @@
    ],
    [
     "src/hooks/useCoaching.ts",
-    1
-   ],
-   [
-    "src/hooks/useContactAlerts.ts",
     1
    ]
   ]

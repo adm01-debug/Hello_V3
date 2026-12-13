@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)",
+   "fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)",
    "fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)",
    "fix(deploy-edge): checkout do commit que disparou o run, nao do tip da main (#862)",
-   "fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)",
-   "feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)",
-   "chore: inventario do estado real [auto] (#880)"
+   "fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)"
   ]
  },
  "pr_template": null,

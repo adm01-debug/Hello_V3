@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 372,
+ "migrations": 373,
  "seeds": [],
  "avisos": [
   "47 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2352,6 +2352,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_agent_status_history_agent_id",
+     "colunas": "agent_id",
+     "unico": false
+    },
+    {
      "nome": "idx_agent_status_history_agent_time",
      "colunas": "agent_name, changed_at DESC",
      "unico": false
@@ -2835,6 +2840,11 @@
      "nome": "ai_call_triage_hash_analista_uidx",
      "colunas": "transcript_hash, created_by",
      "unico": true
+    },
+    {
+     "nome": "idx_ai_call_triage_follow_up_callback_id",
+     "colunas": "follow_up_callback_id",
+     "unico": false
     }
    ],
    "fks": [
@@ -3423,7 +3433,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_bitrix_departments_parent_id",
+     "colunas": "parent_id",
+     "unico": false
+    }
+   ],
    "fks": [
     "parent_id->bitrix_departments"
    ],
@@ -3961,8 +3977,18 @@
    ],
    "indices": [
     {
+     "nome": "idx_cadence_step_runs_cadence_id",
+     "colunas": "cadence_id",
+     "unico": false
+    },
+    {
      "nome": "idx_cadence_step_runs_enrollment",
      "colunas": "enrollment_id, created_at desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_cadence_step_runs_step_id",
+     "colunas": "step_id",
      "unico": false
     }
    ],
@@ -4860,6 +4886,11 @@
     {
      "nome": "idx_call_park_orbits_active",
      "colunas": "is_active",
+     "unico": false
+    },
+    {
+     "nome": "idx_call_park_orbits_moh_prompt_id",
+     "colunas": "moh_prompt_id",
      "unico": false
     }
    ],
@@ -5931,6 +5962,11 @@
     {
      "nome": "idx_call_scorecards_call_session_id",
      "colunas": "call_session_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_call_scorecards_reviewer_id",
+     "colunas": "reviewer_id",
      "unico": false
     },
     {
@@ -7235,6 +7271,11 @@
      "unico": false
     },
     {
+     "nome": "idx_client_errors_resolved_by",
+     "colunas": "resolved_by",
+     "unico": false
+    },
+    {
      "nome": "idx_client_errors_route",
      "colunas": "route, occurred_at DESC",
      "unico": false
@@ -7242,6 +7283,11 @@
     {
      "nome": "idx_client_errors_route_trgm",
      "colunas": "route gin_trgm_ops",
+     "unico": false
+    },
+    {
+     "nome": "idx_client_errors_user_id",
+     "colunas": "user_id",
      "unico": false
     }
    ],
@@ -7405,6 +7451,11 @@
     {
      "nome": "idx_coaching_assignments_pending",
      "colunas": "agent_name, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_coaching_assignments_scorecard_id",
+     "colunas": "scorecard_id",
      "unico": false
     },
     {
@@ -11273,6 +11324,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_entity_versions_changed_by",
+     "colunas": "changed_by",
+     "unico": false
+    },
+    {
      "nome": "idx_versions_date",
      "colunas": "changed_at DESC",
      "unico": false
@@ -14805,6 +14861,11 @@
     {
      "nome": "idx_parked_calls_parked_by",
      "colunas": "parked_by",
+     "unico": false
+    },
+    {
+     "nome": "idx_parked_calls_retrieved_by",
+     "colunas": "retrieved_by",
      "unico": false
     },
     {

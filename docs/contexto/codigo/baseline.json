@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8dc7ac0bb745888a6b24224ce0503e3e0437d48",
+  "commit": "c1602ad5590b2925578877fd94cf9d4a1357e219",
   "branch": "main",
-  "data_commit": "2026-12-13T13:08:53-03:00",
+  "data_commit": "2026-12-13T16:46:43Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c1602ad",
+    "data": "2026-12-13",
+    "assunto": "perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)"
+   },
+   {
+    "sha": "47df052",
+    "data": "2026-12-13",
+    "assunto": "fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)"
+   },
    {
     "sha": "a8dc7ac",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "fd3834c",
     "data": "2026-12-13",
     "assunto": "perf(banco): apagar os 2 pares de policies realmente identicas (etapa 330, A-380) (#857)"
-   },
-   {
-    "sha": "ad72e93",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): medir de novo C4 e E2 e registrar a divergencia producao x migrations (A-379) (#856)"
-   },
-   {
-    "sha": "52a00bb",
-    "data": "2026-12-13",
-    "assunto": "perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)"
    }
   ],
-  "arquivos_mudados_7d": 584,
+  "arquivos_mudados_7d": 586,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -180,11 +180,11 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 29
+    "pasta": "src/components/compliance",
+    "mudancas": 28
    },
    {
-    "pasta": "src/components/compliance",
+    "pasta": "src/components/network",
     "mudancas": 28
    },
    {
@@ -218,15 +218,15 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 13
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 13
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2191,
+  "arquivos_total": 2192,
   "arquivos_codigo": 1546,
-  "linhas_codigo": 208423,
+  "linhas_codigo": 208422,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 372,
+  "migrations": 373,
   "cron_jobs": 34,
   "testes": 613,
   "workflows": 8,
@@ -360,7 +360,7 @@
   },
   "scripts/ci": {
    "arquivos": 11,
-   "linhas": 1047
+   "linhas": 1046
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,

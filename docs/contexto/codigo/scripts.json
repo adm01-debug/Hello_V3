@@ -94,7 +94,7 @@
   {
    "arquivo": "scripts/ci/check-csp.mjs",
    "descricao": "* Guard da CSP bloqueante de vercel.json (etapa 026).",
-   "linhas": 94,
+   "linhas": 93,
    "env": [],
    "npm_scripts": [],
    "workflows": [
