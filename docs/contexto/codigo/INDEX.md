@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d64ee3a635c36e27465b810a7c8ff22cb160b7b` (2026-12-13T05:48:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `654da0107c65cd31b85d1eb1ffa4ebfdb0c87926` (2026-12-13T07:13:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1502), SQL (458), Markdown (140), JavaScript (39), JSON (15), YAML (9), Python (5), Shell (5)
+- linguagens: TypeScript (1503), SQL (458), Markdown (141), JavaScript (39), JSON (15), YAML (9), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2187 |
-| arquivos_codigo | 1545 |
-| linhas_codigo | 208115 |
+| arquivos_total | 2189 |
+| arquivos_codigo | 1546 |
+| linhas_codigo | 208423 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 176 |
 | migrations | 370 |
 | cron_jobs | 34 |
-| testes | 612 |
+| testes | 613 |
 | workflows | 8 |
 | scripts | 44 |
-| docs_md | 140 |
+| docs_md | 141 |
 
 ## Onde ficam as coisas
 - telas: src/pages (109), src/routes (1)
 - componentes: src/components (330), src/pages (131), src/contexts (6)
 - hooks: src/hooks (193), src/components (12), src/contexts (6)
 - servicos_logica: src/lib (91), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (499), tests/ (16), co-localizado (*.test) (6)
+- testes: co-localizado (__tests__) (500), tests/ (16), co-localizado (*.test) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/diagnostico (12), scripts/inventario (7)
@@ -401,13 +401,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12094 nós · 31310 arestas · 1141 comunidades · grafo do commit `4d64ee3a`
-- comunidades maiores: lucide-react (307), cn (236), vitest (217), react (214), usePageTitle.ts (201), badge.tsx (165), buildCorsHeaders (123), validator.ts (122), protectedRoutes.tsx (122), UnifiedSoftphone.tsx (102), A-283 — Extração de campos CRM sem gatilho manual (98), supabase (98)
+- 12109 nós · 31365 arestas · 1120 comunidades · grafo do commit `654da010`
+- comunidades maiores: lucide-react (335), supabase/client.ts (257), vitest (237), usePageTitle (184), logger.ts (171), 5. Em uso por rota (169), buildCorsHeaders (161), react (159), select.tsx (147), UnifiedSoftphone.tsx (139), @tanstack/react-query (124), validateBody (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (168)
+- docs/qa/05-PROGRESSO.md (169)
 - docs/edge-functions/README.md (51)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - docs/qa/04-PLANO.md (17)
@@ -461,10 +461,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/CONTEXTO-PARA-AGENTES.md` — Contexto para agentes de IA — leia ANTES de qualquer tarefa (41 linhas)
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (4), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
+- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (5), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/runbooks (1)
 
 
 ## Últimos commits
+- 2026-12-13 `654da01` feat(hello): rebuild consolidado do lote 3 (#874 + #875 + #876) (#878)
+- 2026-12-13 `32fe5f4` chore(docs): segunda passada da auditoria de PRs sem merge - uma perda recuperada, tres obsoletas (#877)
 - 2026-12-13 `4d64ee3` fix(resumo): acompanha a geracao por releitura, nao por canal realtime que ja nao existe (#871)
 - 2026-12-13 `fa5fa6b` fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)
 - 2026-12-13 `33231e0` fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)
@@ -478,8 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `300b9a8` chore: inventario do estado real [auto] (#861)
 - 2026-12-13 `a4b495a` fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)
 - 2026-12-13 `fef9de6` docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)
-- 2026-12-13 `4c24b9f` fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)
-- 2026-12-13 `fd3834c` perf(banco): apagar os 2 pares de policies realmente identicas (etapa 330, A-380) (#857)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

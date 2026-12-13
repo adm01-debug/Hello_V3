@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d64ee3a635c36e27465b810a7c8ff22cb160b7b",
+  "commit": "654da0107c65cd31b85d1eb1ffa4ebfdb0c87926",
   "branch": "main",
-  "data_commit": "2026-12-13T05:48:18-03:00",
+  "data_commit": "2026-12-13T07:13:27-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "654da01",
+    "data": "2026-12-13",
+    "assunto": "feat(hello): rebuild consolidado do lote 3 (#874 + #875 + #876) (#878)"
+   },
+   {
+    "sha": "32fe5f4",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): segunda passada da auditoria de PRs sem merge - uma perda recuperada, tres obsoletas (#877)"
+   },
    {
     "sha": "4d64ee3",
     "data": "2026-12-13",
@@ -121,27 +131,17 @@
     "sha": "f9af0cf",
     "data": "2026-12-12",
     "assunto": "infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)"
-   },
-   {
-    "sha": "7de482b",
-    "data": "2026-12-13",
-    "assunto": "chore: inventario do estado real [auto] (#848)"
-   },
-   {
-    "sha": "190dbe6",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): auditoria de branches e tags (A-371) (#846)"
    }
   ],
-  "arquivos_mudados_7d": 562,
+  "arquivos_mudados_7d": 581,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 262
+    "mudancas": 263
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 168
+    "mudancas": 169
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 34
+    "mudancas": 36
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 168
+    "mudancas": 169
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2187,
-  "arquivos_codigo": 1545,
-  "linhas_codigo": 208115,
+  "arquivos_total": 2189,
+  "arquivos_codigo": 1546,
+  "linhas_codigo": 208423,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 176,
   "migrations": 370,
   "cron_jobs": 34,
-  "testes": 612,
+  "testes": 613,
   "workflows": 8,
   "scripts": 44,
-  "docs_md": 140
+  "docs_md": 141
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 420,
-   "linhas": 50203
+   "arquivos": 421,
+   "linhas": 50345
   },
   "src/contexts": {
    "arquivos": 7,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 409,
-   "linhas": 54976
+   "linhas": 55091
   },
   "src/integrations": {
    "arquivos": 4,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 27130
+   "linhas": 27181
   },
   "src/routes": {
    "arquivos": 5,

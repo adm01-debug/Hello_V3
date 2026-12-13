@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d64ee3a63` · branch `main` · 2026-12-13 10:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `654da0107c` · branch `main` · 2026-12-13 11:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1688,6 +1688,10 @@ _nenhum item encontrado_
   ```
   const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const codes = new Set<string>(); while (codes.size < 10) { const bytes = crypto.getRandomValues(new Uint8Array(6)); const code = Array.from(bytes, b => ALPHABET[b % ALPHABET.length]).join(''); codes.add(code); } return [...codes];
   ```
+- **applyRemote(next: RingtonePayload)** — `src/hooks/useRingtoneSettings.ts`
+  ```
+  if (!next) return; let changed = false; if (typeof next.ringtone_preset === 'string' && next.ringtone_preset.length > 0) { const resolved = getRingtonePreset(next.ringtone_preset).id; if (resolved !== localRef.current.presetId) changed = true; localRef.current.presetId = resolved; setPresetId(resolved); saveRingtoneSettings({ presetId: resolved }); } if (next.ringtone_volume !== null && next.ringtone_volume !== undefined) { const parsed = clampVolume(Number(next.ringtone_volume)); if (Math.abs(p …
+  ```
 - **calculateSecurityScore(ipEnabled: boolean, alerts: SecurityAlert[])** — `src/hooks/useSecurityDashboard.ts`
   ```
   const score = { total: 0, mfa: 0, sessions: 0, ipRestriction: 0, recentActivity: 0 }; if (mfaSettings?.mfa_enabled) score.mfa = 40; const activeSessions = sessions.length; score.sessions = activeSessions === 1 ? 20 : activeSessions <= 3 ? 15 : activeSessions <= 5 ? 10 : 5; if (ipEnabled) score.ipRestriction = 25; const unresolvedAlerts = alerts.filter(a => !a.is_resolved).length; score.recentActivity = unresolvedAlerts === 0 ? 15 : unresolvedAlerts <= 2 ? 10 : 5; score.total = score.mfa + score. …
@@ -2362,6 +2366,7 @@ _nenhum item encontrado_
 | 1 | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
 | 30 | `src/components/settings/BitrixSyncStatus.tsx` |
 | 10 | `src/components/settings/SystemLogs.tsx` |
+| 20 | `src/hooks/useAchievementNotifications.ts` |
 | 1 | `src/hooks/useAlerts.ts` |
 | 200 | `src/hooks/useAnomalyRemediationHistory.ts` |
 | 50 | `src/hooks/useBestTimeToContact.ts` |
@@ -2835,7 +2840,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4213 testes em 517 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4218 testes em 518 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2976,6 +2981,7 @@ _nenhum item encontrado_
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/contexts/__tests__/SipContext.test.tsx` | 9 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |
+| `src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx` | 9 | useAchievementNotifications (coverage) · não injeta badge inválida quando o enriquecimento falha · subscribes to channels and exposes initial state · handles a new badge award and shows a toast (no agent filter) … |
 | `src/hooks/__tests__/useAgentStatus.coverage.test.tsx` | 9 | useAgentStatus (coverage) · fetches agents on mount · setAgent selects and toasts; clearAgent clears · updateStatus returns false without selected agent … |
 | `src/hooks/__tests__/useAlertPresets.test.tsx` | 9 | useAlertPresets · carrega os presets ja salvos na montagem · applyPreset entrega o preset ao chamador e avisa o usuario · savePreset sem nome nao grava nada … |
 | `src/hooks/__tests__/useAlertsExport.test.ts` | 9 | useAlertsExport · exporta CSV com escopo  · filtra por scope= · filtra por scope= … |
@@ -3013,7 +3019,6 @@ _nenhum item encontrado_
 | `src/components/knowledge/__tests__/ArticleHistoryCard.test.tsx` | 8 | ArticleHistoryCard · mostra carregamento enquanto a leitura nao termina · explica o vazio em vez de deixar a area muda · mostra erro e permite tentar de novo … |
 | `src/hooks/__tests__/pageVisibility.gating.test.tsx` | 8 | etapa 253: poll de painel respeita a visibilidade da aba · ${file} usa usePageVisibility · ${file} nao tem refetchInterval sempre ligado · useQualityMetrics entrega refetchInterval falso com a aba oculta … |
 | `src/hooks/__tests__/slaBreach.test.ts` | 8 | describeSlaBreach · sem primeira resposta e prazo vencido: culpa a primeira resposta · primeira resposta dentro do prazo mas resolucao atrasada · resolucao ainda em aberto conta o atraso contra agora … |
-| `src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx` | 8 | useAchievementNotifications (coverage) · não injeta badge inválida quando o enriquecimento falha · subscribes to channels and exposes initial state · handles a new badge award and shows a toast (no agent filter) … |
 | `src/hooks/__tests__/useCallHistory.coverage.test.tsx` | 8 | useCallHistory · fetches sessions on mount and maps summary · handles fetch error branch · exercises filters, setters, presets and clearFilters … |
 | `src/hooks/__tests__/useCallRecording.coverage.test.tsx` | 8 | useCallRecording · starts recording successfully · handles start recording failure · stopAndSaveRecording returns null when no recorder … |
 | `src/hooks/__tests__/useCoachingTrack.test.tsx` | 8 | useCoachingTrack · sucesso sem trilhas explica que nada foi analisado no periodo · sucesso com trilhas informa a quantidade criada · sucesso sem trilhas mas com agentes pulados mostra os motivos … |
@@ -3123,6 +3128,7 @@ _nenhum item encontrado_
 | `src/lib/audit/__tests__/index.coverage.test.ts` | 6 | audit/index (coverage) · logAuditEvent returns id on success · logAuditEvent defaults details to empty object and resourceId undefined · logAuditEvent returns null on supabase error … |
 | `src/lib/chat-widget/__tests__/client.test.ts` | 6 | chat widget client · monta o endpoint sem barra duplicada · cria sessão anônima e devolve o visitor_token · traduz 429 em erro com código RATE_LIMITED … |
 | `src/lib/conversations/__tests__/transitions.test.ts` | 6 | maquina de estados de conversa (etapa 124) · so aceita os estados que existem no produto · permite as transicoes de produto a partir de open · nao deixa uma conversa resolvida virar qualquer estado … |
+| `src/pages/__tests__/IPWhitelist.test.tsx` | 6 | IPWhitelist · alerts when the whitelist could not be read · shows the genuine empty state when the read succeeded · estado vazio da whitelist explica o efeito e abre o cadastro (etapa 268) … |
 | `src/pages/__tests__/Scheduling.folga.test.tsx` | 6 | Scheduling - solicitar folga · abre o formulario pelo botao · nao envia sem agente · envia periodo e motivo para o hook … |
 | `src/pages/__tests__/SuccessPlans.test.tsx` | 6 | SuccessPlans · shows the read error instead of  · shows the genuine empty state when the read succeeded · admin ganha o caminho para criar plano: o estado vazio nao era beco sem saida … |
 | `src/pages/__tests__/VideoConference.duploClique.test.tsx` | 6 | VideoConference - duplo clique (etapa 218) · cria uma unica reuniao quando o botao e clicado duas vezes rapido · inicia uma unica vez quando o botao de iniciar e tocado duas vezes rapido · VideoConference - encerrar reuniao (fluxo completo) … |
@@ -3138,8 +3144,7 @@ _nenhum item encontrado_
 | `supabase/functions/record-consent/__tests__/index.test.ts` | 6 | record-consent: OPTIONS devolve preflight · record-consent: sem Authorization responde 401 · record-consent: token invalido nao grava consentimento · record-consent: canal fora do enum nao e aceito … |
 | `supabase/functions/validate-ip/__tests__/index.test.ts` | 6 | validate-ip: CORS preflight retorna headers válidos · validate-ip: rejeita requisição sem Authorization header · validate-ip: extrai IP de cf-connecting-ip prioritariamente · validate-ip: fallback para x-forwarded-for quando cf/real ausentes … |
 | `supabase/functions/voip-executive-narrative/__tests__/index.test.ts` | 6 | exec-narrative rejeita sem JWT (401) · exec-narrative rejeita period inválido (400) · exec-narrative responde OPTIONS com CORS · exec-narrative: toPlainText remove a marcacao markdown do resumo … |
-| `supabase/functions/voip-sla-report/__tests__/index.test.ts` | 6 | voip-sla-report: exige Authorization · voip-sla-report: rejeita token inválido · voip-sla-report: rejeita period inválido · voip-sla-report: aceita period=day/week/month na shape … |
-| … +217 linhas — lista completa em `context.json` | | |
+| … +218 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3166,6 +3171,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/settings/SystemMaintenancePanel.tsx` |
 | `.add('dark'` | `src/contexts/ThemeContext.tsx` |
 | `invoke(` | `src/hooks/useAccounts.ts` |
+| `notifyNewBadge` | `src/hooks/useAchievementNotifications.ts` |
 | `invoke(` | `src/hooks/useAdherence.ts` |
 | `notifyError` | `src/hooks/useAgentRanking.ts` |
 | `invoke(` | `src/hooks/useAlerts.ts` |
@@ -3326,6 +3332,7 @@ _nenhum item encontrado_
 | Comentário | Arquivo |
 |---|---|
 | Corrigir isso é refatoração própria, não pode vir de carona num bump | `eslint.config.js` |
+| Mesmo motivo do drawer: a lista de colaboradores do DP não pode entrar no chunk da tela. | `src/components/admin/extensions/ExtensionsTable.tsx` |
 | Envia apenas os primeiros 5 caracteres (k-anonymity) | `src/components/auth/PasswordStrength.tsx` |
 | Requer mínimo de 8 caracteres e caractere especial como obrigatórios | `src/components/auth/PasswordStrength.tsx` |
 | Etapa 279: a tela de "sem permissão" precisa dizer o que fazer. Ela recebe | `src/components/auth/ProtectedRoute.tsx` |

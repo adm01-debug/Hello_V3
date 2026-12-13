@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 612,
+ "total": 613,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
   "pytest": 2,
-  "unit": 507
+  "unit": 508
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 499
+   "arquivos": 500
   },
   {
    "padrao": "tests/",
@@ -94,6 +94,15 @@
     "src/hooks/useAccountJourney.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "src/components/admin/extensions/ExtensionsTable.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
@@ -785,11 +794,11 @@
   {
    "arquivo": "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 165,
    "testa": [
     "src/hooks/useAchievementNotifications.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useActiveCallsRealtime.coverage.test.tsx",
@@ -3674,13 +3683,13 @@
   {
    "arquivo": "src/pages/__tests__/IPWhitelist.test.tsx",
    "tipo": "unit",
-   "linhas": 80,
+   "linhas": 91,
    "testa": [
     "src/contexts/AuthContext.tsx",
     "src/hooks/useIPWhitelist.ts",
     "src/pages/IPWhitelist.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/pages/__tests__/Knowledge.reader.test.tsx",
@@ -4926,6 +4935,7 @@
   "scripts/ci/vigia-schema-producao.mjs": 1,
   "scripts/inventario/gerar-rotas.mjs": 1,
   "src/components/accounts/AccountJourneyControl.tsx": 1,
+  "src/components/admin/extensions/ExtensionsTable.tsx": 1,
   "src/components/admin/extensions/HealthScoreBadge.tsx": 1,
   "src/components/admin/webhook-health/WebhookSecretsCard.tsx": 1,
   "src/components/ai/AICallAnalysis.tsx": 1,

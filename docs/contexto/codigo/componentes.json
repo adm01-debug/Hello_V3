@@ -164,7 +164,7 @@
     "ExtensionsTableProps"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 157,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -215,7 +215,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -454,7 +454,7 @@
     "WhisperNotification"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 296,
    "dominio": "components/agent",
    "hooks_locais": [],
    "tabelas": [
@@ -3928,7 +3928,7 @@
     "BitrixSyncStatus"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 302,
    "dominio": "components/settings",
    "hooks_locais": [],
    "tabelas": [
@@ -4589,7 +4589,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -5587,7 +5587,7 @@
     "ExtensionsAdmin"
    ],
    "export_default": "ExtensionsAdmin",
-   "linhas": 214,
+   "linhas": 219,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useExtensionsAdmin",
@@ -5808,7 +5808,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 325,
+   "linhas": 334,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -5863,7 +5863,7 @@
     "BlockedAccessLogs"
    ],
    "export_default": "BlockedAccessLogs",
-   "linhas": 247,
+   "linhas": 256,
    "dominio": "pages",
    "hooks_locais": [
     "useBlockedAccessLogs",
@@ -6495,7 +6495,7 @@
     "IPWhitelist"
    ],
    "export_default": "IPWhitelist",
-   "linhas": 222,
+   "linhas": 227,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -7133,7 +7133,7 @@
     "RoleAuditTrail"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 333,
    "dominio": "pages/roles",
    "hooks_locais": [],
    "tabelas": [
@@ -7149,7 +7149,7 @@
     "RolesTable"
    ],
    "export_default": null,
-   "linhas": 78,
+   "linhas": 85,
    "dominio": "pages/roles",
    "hooks_locais": [],
    "tabelas": [],

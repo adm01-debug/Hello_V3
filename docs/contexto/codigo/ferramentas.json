@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1502)",
+   "TypeScript (1503)",
    "SQL (458)",
-   "Markdown (140)",
+   "Markdown (141)",
    "JavaScript (39)",
    "JSON (15)",
    "YAML (9)",
@@ -445,7 +445,7 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 4
+   "arquivos_md": 5
   },
   {
    "pasta": "docs/contexto",

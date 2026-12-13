@@ -1752,7 +1752,7 @@
     "badge_id->badges"
    ],
    "criada_em": "20251224023654_29935900-12bb-4c40-bb31-a061340c76eb.sql",
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,

@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (499)",
+   "co-localizado (__tests__) (500)",
    "tests/ (16)",
    "co-localizado (*.test) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(hello): rebuild consolidado do lote 3 (#874 + #875 + #876) (#878)",
+   "chore(docs): segunda passada da auditoria de PRs sem merge - uma perda recuperada, tres obsoletas (#877)",
    "fix(resumo): acompanha a geracao por releitura, nao por canal realtime que ja nao existe (#871)",
    "fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)",
-   "fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)",
-   "feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)",
-   "fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)"
+   "fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)"
   ]
  },
  "pr_template": null,

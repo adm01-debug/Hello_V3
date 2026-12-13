@@ -959,9 +959,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -1065,8 +1066,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 15
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 16
   },
   {
    "protegida": false,
@@ -4369,11 +4372,12 @@
    "papeis": [
     "admin",
     "agent",
+    "status",
     "string",
     "supervisor",
     "viewer"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,

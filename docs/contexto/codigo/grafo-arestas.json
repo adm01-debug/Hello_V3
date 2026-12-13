@@ -89,6 +89,7 @@
   "src/components/admin/extensions/ExtensionsTable.tsx": [
    "src/components/admin/extensions/ExtensionStatusBadge.tsx",
    "src/components/admin/extensions/HealthScoreBadge.tsx",
+   "src/components/admin/extensions/SeletorColaborador.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dropdown-menu.tsx",
@@ -3504,6 +3505,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
@@ -3543,6 +3545,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
@@ -4683,6 +4686,7 @@
    "src/components/auth/PermissionGate.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useExtensionsAdmin.ts",
    "src/hooks/usePageTitle.ts"
@@ -4867,6 +4871,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
@@ -4883,6 +4888,7 @@
   "src/pages/roles/RolesTable.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/table.tsx",
    "src/lib/safe-date.ts",
    "src/pages/roles/types.ts"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d64ee3a635c36e27465b810a7c8ff22cb160b7b",
+  "sha": "654da0107c65cd31b85d1eb1ffa4ebfdb0c87926",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 10:16 UTC",
-  "files_total": 2237,
-  "code_files": 2004,
-  "code_lines": 246171
+  "generated_at": "2026-12-13 11:00 UTC",
+  "files_total": 2239,
+  "code_files": 2005,
+  "code_lines": 246479
  },
  "version": "1.3.2",
- "facts_hash": "dc30e14fcb9a918f",
+ "facts_hash": "e20beea14cea7bf4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,7 +190,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 768,
+   ".tsx": 769,
    ".ts": 734,
    ".sql": 458,
    ".mjs": 37,
@@ -31319,7 +31319,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -31358,7 +31358,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -32464,7 +32464,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -35725,7 +35725,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 420,
+  "components_count": 421,
   "hooks": [
    {
     "name": "useContacts",
@@ -36964,8 +36964,8 @@
   },
   {
    "module": "src/components",
-   "files": 420,
-   "lines": 50203,
+   "files": 421,
+   "lines": 50345,
    "tables": [
     "accounts",
     "agent_goals",
@@ -37106,6 +37106,7 @@
     "src/components/admin/extensions/HealthScoreBadge.tsx",
     "src/components/admin/extensions/SeletorColaborador.tsx",
     "src/components/admin/extensions/StatCard.tsx",
+    "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
     "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
     "src/components/admin/ldap/LDAPConfigTab.tsx",
     "src/components/admin/ldap/LDAPLogsTab.tsx",
@@ -37170,8 +37171,7 @@
     "src/components/calls/HoldReminderSettings.tsx",
     "src/components/calls/LiveTranscription.tsx",
     "src/components/calls/MeetingSummaryCard.tsx",
-    "src/components/calls/NetworkStatusBadge.tsx",
-    "src/components/calls/NextBestActionPanel.tsx"
+    "src/components/calls/NetworkStatusBadge.tsx"
    ]
   },
   {
@@ -37234,7 +37234,7 @@
   {
    "module": "src/hooks",
    "files": 409,
-   "lines": 54976,
+   "lines": 55091,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -37736,7 +37736,7 @@
   {
    "module": "src/pages",
    "files": 174,
-   "lines": 27130,
+   "lines": 27181,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -38483,6 +38483,7 @@
    },
    "agent_badges": {
     "select": [
+     "src/hooks/useAchievementNotifications.ts",
      "src/hooks/useGamification.ts"
     ],
     "insert": [
@@ -40526,7 +40527,10 @@
     "user_id"
    ],
    "agent_badges": [
-    "agent_id"
+    "agent_id",
+    "badge_id",
+    "earned_at",
+    "id"
    ],
    "agent_devices": [
     "agent_name",
@@ -41319,6 +41323,8 @@
     "id",
     "preferred_device_label",
     "ringtone_preset",
+    "ringtone_updated_at",
+    "ringtone_updated_by_device",
     "ringtone_volume",
     "role",
     "voice_command_history",
@@ -47125,6 +47131,10 @@
    {
     "file": "eslint.config.js",
     "text": "Corrigir isso é refatoração própria, não pode vir de carona num bump"
+   },
+   {
+    "file": "src/components/admin/extensions/ExtensionsTable.tsx",
+    "text": "Mesmo motivo do drawer: a lista de colaboradores do DP não pode entrar no chunk da tela."
    },
    {
     "file": "src/components/auth/PasswordStrength.tsx",
@@ -62048,6 +62058,12 @@
     "body": "const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const codes = new Set<string>(); while (codes.size < 10) { const bytes = crypto.getRandomValues(new Uint8Array(6)); const code = Array.from(bytes, b => ALPHABET[b % ALPHABET.length]).join(''); codes.add(code); } return [...codes];"
    },
    {
+    "file": "src/hooks/useRingtoneSettings.ts",
+    "name": "applyRemote",
+    "params": "next: RingtonePayload",
+    "body": "if (!next) return; let changed = false; if (typeof next.ringtone_preset === 'string' && next.ringtone_preset.length > 0) { const resolved = getRingtonePreset(next.ringtone_preset).id; if (resolved !== localRef.current.presetId) changed = true; localRef.current.presetId = resolved; setPresetId(resolved); saveRingtoneSettings({ presetId: resolved }); } if (next.ringtone_volume !== null && next.ringtone_volume !== undefined) { const parsed = clampVolume(Number(next.ringtone_volume)); if (Math.abs(p …"
+   },
+   {
     "file": "src/hooks/useSecurityDashboard.ts",
     "name": "calculateSecurityScore",
     "params": "ipEnabled: boolean, alerts: SecurityAlert[]",
@@ -63350,6 +63366,18 @@
    {
     "file": "src/components/accounts/__tests__/AccountJourneyControl.test.tsx",
     "name": "explica o historico vazio e o erro de etapas"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
+    "name": "ExtensionsTable — vínculo com o colaborador do DP (etapa 269)"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
+    "name": "mostra a coluna do colaborador antes de status, com seletor em cada ramal"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
+    "name": "interagir com o seletor não abre o drawer da linha"
    },
    {
     "file": "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
@@ -64878,6 +64906,10 @@
    {
     "file": "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
     "name": "clearLatestAchievement resets the latest achievement"
+   },
+   {
+    "file": "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
+    "name": "relê as badges por intervalo para não depender do canal inerte (A-393/A-394)"
    },
    {
     "file": "src/hooks/__tests__/useActiveCallsRealtime.coverage.test.tsx",
@@ -77541,6 +77573,10 @@
    },
    {
     "file": "src/pages/__tests__/IPWhitelist.test.tsx",
+    "name": "estado vazio da whitelist explica o efeito e abre o cadastro (etapa 268)"
+   },
+   {
+    "file": "src/pages/__tests__/IPWhitelist.test.tsx",
     "name": "does not present an empty user table as "
    },
    {
@@ -80173,6 +80209,10 @@
    {
     "file": "src/hooks/useAccounts.ts",
     "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useAchievementNotifications.ts",
+    "call": "notifyNewBadge"
    },
    {
     "file": "src/hooks/useAdherence.ts",
@@ -90009,6 +90049,10 @@
    {
     "file": "src/components/settings/SystemLogs.tsx",
     "limit": "10"
+   },
+   {
+    "file": "src/hooks/useAchievementNotifications.ts",
+    "limit": "20"
    },
    {
     "file": "src/hooks/useAlerts.ts",
@@ -101233,7 +101277,7 @@
   },
   "src/components/admin/extensions/ExtensionsTable.tsx": {
    "path": "src/components/admin/extensions/ExtensionsTable.tsx",
-   "lines": 147,
+   "lines": 157,
    "exports": [
     "interface ExtensionsTableProps",
     "function ExtensionsTable"
@@ -101243,6 +101287,9 @@
     "/admin/voip-trunks",
     "/multi-device-ring",
     "/qr-provisioning?ext="
+   ],
+   "rule_comments": [
+    "Mesmo motivo do drawer: a lista de colaboradores do DP não pode entrar no chunk da tela."
    ]
   },
   "src/components/admin/extensions/HealthScoreBadge.tsx": {
@@ -101281,6 +101328,16 @@
    "exports": [
     "interface StatCardProps",
     "function StatCard"
+   ]
+  },
+  "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx": {
+   "path": "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "tests": [
+    "ExtensionsTable — vínculo com o colaborador do DP (etapa 269)",
+    "mostra a coluna do colaborador antes de status, com seletor em cada ramal",
+    "interagir com o seletor não abre o drawer da linha"
    ]
   },
   "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx": {
@@ -101512,11 +101569,15 @@
   },
   "src/components/agent/WhisperNotification.tsx": {
    "path": "src/components/agent/WhisperNotification.tsx",
-   "lines": 266,
+   "lines": 296,
    "exports": [
     "const WhisperNotification"
    ],
    "tables": [
+    {
+     "table": "whisper_messages",
+     "op": "select"
+    },
     {
      "table": "whisper_messages",
      "op": "select"
@@ -106286,7 +106347,7 @@
   },
   "src/components/settings/BitrixSyncStatus.tsx": {
    "path": "src/components/settings/BitrixSyncStatus.tsx",
-   "lines": 299,
+   "lines": 302,
    "exports": [
     "function BitrixSyncStatus"
    ],
@@ -107677,7 +107738,7 @@
   },
   "src/hooks/useAchievementNotifications.ts": {
    "path": "src/hooks/useAchievementNotifications.ts",
-   "lines": 125,
+   "lines": 154,
    "exports": [
     "function useAchievementNotifications"
    ],
@@ -107689,6 +107750,10 @@
     {
      "table": "agents",
      "op": "select"
+    },
+    {
+     "table": "agent_badges",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -107698,6 +107763,12 @@
     "agents": [
      "id",
      "name"
+    ],
+    "agent_badges": [
+     "agent_id",
+     "badge_id",
+     "earned_at",
+     "id"
     ]
    },
    "channels": [
@@ -107706,6 +107777,12 @@
    ],
    "hooks": [
     "useAchievementNotifications"
+   ],
+   "side_effects": [
+    "notifyNewBadge"
+   ],
+   "pagination": [
+    "20"
    ]
   },
   "src/hooks/useActiveCallsRealtime.ts": {
@@ -109441,7 +109518,7 @@
   },
   "src/hooks/useCoaching.ts": {
    "path": "src/hooks/useCoaching.ts",
-   "lines": 154,
+   "lines": 158,
    "exports": [
     "interface CoachingRecommendation",
     "function useCoaching"
@@ -109734,7 +109811,7 @@
   },
   "src/hooks/useContactAlerts.ts": {
    "path": "src/hooks/useContactAlerts.ts",
-   "lines": 208,
+   "lines": 212,
    "exports": [
     "interface ContactAlert",
     "const useContactAlerts"
@@ -110056,7 +110133,7 @@
   },
   "src/hooks/useCrmFieldSuggestions.ts": {
    "path": "src/hooks/useCrmFieldSuggestions.ts",
-   "lines": 141,
+   "lines": 143,
    "exports": [
     "interface CrmFieldSuggestion",
     "function useCrmFieldSuggestions"
@@ -111899,7 +111976,7 @@
   },
   "src/hooks/useLiveSentiment.ts": {
    "path": "src/hooks/useLiveSentiment.ts",
-   "lines": 51,
+   "lines": 57,
    "exports": [
     "interface SentimentSnapshot",
     "function useLiveSentiment"
@@ -113199,7 +113276,7 @@
   },
   "src/hooks/useRateLimitData.ts": {
    "path": "src/hooks/useRateLimitData.ts",
-   "lines": 158,
+   "lines": 160,
    "exports": [
     "interface RateLimitLog",
     "interface RateLimitAlert",
@@ -113578,11 +113655,15 @@
   },
   "src/hooks/useRingtoneSettings.ts": {
    "path": "src/hooks/useRingtoneSettings.ts",
-   "lines": 286,
+   "lines": 326,
    "exports": [
     "function useRingtoneSettings"
    ],
    "tables": [
+    {
+     "table": "user_profiles",
+     "op": "select"
+    },
     {
      "table": "user_profiles",
      "op": "select"
@@ -113596,6 +113677,8 @@
     "user_profiles": [
      "id",
      "ringtone_preset",
+     "ringtone_updated_at",
+     "ringtone_updated_by_device",
      "ringtone_volume"
     ]
    },
@@ -113610,6 +113693,13 @@
    ],
    "hooks": [
     "useRingtoneSettings"
+   ],
+   "calc_fns": [
+    {
+     "name": "applyRemote",
+     "params": "next: RingtonePayload",
+     "body": "if (!next) return; let changed = false; if (typeof next.ringtone_preset === 'string' && next.ringtone_preset.length > 0) { const resolved = getRingtonePreset(next.ringtone_preset).id; if (resolved !== localRef.current.presetId) changed = true; localRef.current.presetId = resolved; setPresetId(resolved); saveRingtoneSettings({ presetId: resolved }); } if (next.ringtone_volume !== null && next.ringtone_volume !== undefined) { const parsed = clampVolume(Number(next.ringtone_volume)); if (Math.abs(p …"
+    }
    ]
   },
   "src/hooks/useRoutingRules.ts": {
@@ -113990,7 +114080,7 @@
   },
   "src/hooks/useSecurityAlertNotifications.ts": {
    "path": "src/hooks/useSecurityAlertNotifications.ts",
-   "lines": 225,
+   "lines": 228,
    "exports": [
     "function useSecurityAlertNotifications"
    ],
@@ -116320,7 +116410,7 @@
   },
   "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
-   "lines": 140,
+   "lines": 165,
    "is_test": true,
    "tests": [
     "useAchievementNotifications (coverage)",
@@ -116330,7 +116420,8 @@
     "does not toast when agentId filter does not match",
     "skips notification when badge or agent missing",
     "handles goal-achieved alerts with a toast",
-    "clearLatestAchievement resets the latest achievement"
+    "clearLatestAchievement resets the latest achievement",
+    "relê as badges por intervalo para não depender do canal inerte (A-393/A-394)"
    ]
   },
   "src/hooks/__tests__/useActiveCallsRealtime.coverage.test.tsx": {
@@ -124995,7 +125086,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 325,
+   "lines": 334,
    "exports": [
     "function AuditLogs"
    ],
@@ -125083,7 +125174,7 @@
   },
   "src/pages/BlockedAccessLogs.tsx": {
    "path": "src/pages/BlockedAccessLogs.tsx",
-   "lines": 247,
+   "lines": 256,
    "exports": [
     "default BlockedAccessLogs"
    ]
@@ -125639,7 +125730,7 @@
   },
   "src/pages/IPWhitelist.tsx": {
    "path": "src/pages/IPWhitelist.tsx",
-   "lines": 222,
+   "lines": 227,
    "exports": [
     "function IPWhitelist"
    ]
@@ -127237,12 +127328,13 @@
   },
   "src/pages/__tests__/IPWhitelist.test.tsx": {
    "path": "src/pages/__tests__/IPWhitelist.test.tsx",
-   "lines": 80,
+   "lines": 91,
    "is_test": true,
    "tests": [
     "IPWhitelist",
     "alerts when the whitelist could not be read",
     "shows the genuine empty state when the read succeeded",
+    "estado vazio da whitelist explica o efeito e abre o cadastro (etapa 268)",
     "does not present an empty user table as ",
     "grava um único IP quando o botão é clicado duas vezes antes da resposta"
    ]
@@ -127601,7 +127693,7 @@
   },
   "src/pages/admin/ExtensionsAdmin.tsx": {
    "path": "src/pages/admin/ExtensionsAdmin.tsx",
-   "lines": 214,
+   "lines": 219,
    "exports": [
     "function ExtensionsAdmin"
    ],
@@ -128008,7 +128100,7 @@
   },
   "src/pages/roles/RoleAuditTrail.tsx": {
    "path": "src/pages/roles/RoleAuditTrail.tsx",
-   "lines": 328,
+   "lines": 333,
    "exports": [
     "function RoleAuditTrail"
    ],
@@ -128091,7 +128183,7 @@
   },
   "src/pages/roles/RolesTable.tsx": {
    "path": "src/pages/roles/RolesTable.tsx",
-   "lines": 78,
+   "lines": 85,
    "exports": [
     "function RolesTable"
    ]
@@ -139692,10 +139784,50 @@
   }
  },
  "git": {
-  "sha": "4d64ee3a635c36e27465b810a7c8ff22cb160b7b",
+  "sha": "654da0107c65cd31b85d1eb1ffa4ebfdb0c87926",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "654da01",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(hello): rebuild consolidado do lote 3 (#874 + #875 + #876) (#878)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/admin/extensions/ExtensionsTable.tsx",
+     "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
+     "src/components/agent/WhisperNotification.tsx",
+     "src/components/settings/BitrixSyncStatus.tsx",
+     "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
+     "src/hooks/useAchievementNotifications.ts",
+     "src/hooks/useCoaching.ts",
+     "src/hooks/useContactAlerts.ts",
+     "src/hooks/useCrmFieldSuggestions.ts",
+     "src/hooks/useLiveSentiment.ts",
+     "src/hooks/useRateLimitData.ts",
+     "src/hooks/useRingtoneSettings.ts",
+     "src/hooks/useSecurityAlertNotifications.ts",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/BlockedAccessLogs.tsx",
+     "src/pages/IPWhitelist.tsx",
+     "src/pages/__tests__/IPWhitelist.test.tsx",
+     "src/pages/admin/ExtensionsAdmin.tsx",
+     "src/pages/roles/RoleAuditTrail.tsx",
+     "src/pages/roles/RolesTable.tsx"
+    ]
+   },
+   {
+    "sha": "32fe5f4",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): segunda passada da auditoria de PRs sem merge - uma perda recuperada, tres obsoletas (#877)",
+    "files": [
+     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
+     "docs/estado/funcionalidades-planejadas.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "4d64ee3",
     "date": "2026-12-13",
@@ -140018,30 +140150,6 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "0bc0e24",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(queues): criar a tabela dos requisitos de habilidade por fila (#830)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261213130000_queue_skill_requirements.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/queue_skill_requirements_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "99319b0",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): avisar que a resposta nao foi entregue quando nao ha provedor de envio (#841)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useConversations.coverage.test.tsx",
-     "src/hooks/useConversations.ts",
-     "src/pages/Inbox.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -140056,10 +140164,6 @@
    [
     "docs/qa/04-PLANO.md",
     4
-   ],
-   [
-    "src/hooks/useConversations.ts",
-    2
    ],
    [
     "docs/edge-functions/README.md",
@@ -140078,51 +140182,55 @@
     2
    ],
    [
-    "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
+    "src/components/admin/extensions/ExtensionsTable.tsx",
     1
    ],
    [
-    "src/hooks/useMeetingSummary.ts",
+    "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useAgentStatus.coverage.test.tsx",
+    "src/components/agent/WhisperNotification.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useAlerts.coverage.test.tsx",
+    "src/components/settings/BitrixSyncStatus.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useGoalViolations.coverage.test.tsx",
+    "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useNotifications.coverage.test.tsx",
+    "src/hooks/useAchievementNotifications.ts",
     1
    ],
    [
-    "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
+    "src/hooks/useCoaching.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
+    "src/hooks/useContactAlerts.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx",
+    "src/hooks/useCrmFieldSuggestions.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
+    "src/hooks/useLiveSentiment.ts",
     1
    ],
    [
-    "src/hooks/useAgentStatus.ts",
+    "src/hooks/useRateLimitData.ts",
     1
    ],
    [
-    "src/hooks/useAlerts.ts",
+    "src/hooks/useRingtoneSettings.ts",
+    1
+   ],
+   [
+    "src/hooks/useSecurityAlertNotifications.ts",
     1
    ]
   ]

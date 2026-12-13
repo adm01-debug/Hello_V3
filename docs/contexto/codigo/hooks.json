@@ -738,9 +738,10 @@
    "hooks_exportados": [
     "useAchievementNotifications"
    ],
-   "linhas": 125,
+   "linhas": 154,
    "dominio": "hooks",
    "tabelas": [
+    "agent_badges",
     "agents",
     "badges"
    ],
@@ -1781,7 +1782,7 @@
    "hooks_exportados": [
     "useCoaching"
    ],
-   "linhas": 154,
+   "linhas": 158,
    "dominio": "hooks",
    "tabelas": [
     "coaching_recommendations"
@@ -1961,7 +1962,7 @@
    "hooks_exportados": [
     "useContactAlerts"
    ],
-   "linhas": 208,
+   "linhas": 212,
    "dominio": "hooks",
    "tabelas": [
     "contact_alerts"
@@ -2109,7 +2110,7 @@
    "hooks_exportados": [
     "useCrmFieldSuggestions"
    ],
-   "linhas": 141,
+   "linhas": 143,
    "dominio": "hooks",
    "tabelas": [
     "contacts",
@@ -3105,7 +3106,7 @@
    "hooks_exportados": [
     "useLiveSentiment"
    ],
-   "linhas": 51,
+   "linhas": 57,
    "dominio": "hooks",
    "tabelas": [
     "live_sentiment_snapshots"
@@ -3848,7 +3849,7 @@
    "hooks_exportados": [
     "useRateLimitData"
    ],
-   "linhas": 158,
+   "linhas": 160,
    "dominio": "hooks",
    "tabelas": [
     "rate_limit_alerts",
@@ -4032,7 +4033,7 @@
    "hooks_exportados": [
     "useRingtoneSettings"
    ],
-   "linhas": 286,
+   "linhas": 326,
    "dominio": "hooks",
    "tabelas": [
     "user_profiles"
@@ -4166,7 +4167,7 @@
    "hooks_exportados": [
     "useSecurityAlertNotifications"
    ],
-   "linhas": 225,
+   "linhas": 228,
    "dominio": "hooks",
    "tabelas": [
     "notifications"
