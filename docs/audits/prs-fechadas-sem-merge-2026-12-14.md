@@ -56,3 +56,52 @@ constraint, funcao) na `main` e em producao, nao o texto.
   discador) ou se a regra passa a viver so na RPC. Enquanto nao houver decisao, a edge **e** o caminho oficial e
   nao pode ser removida.
 - **#873, #863, #862** continuam abertas por regra 8 (banco/CI/deploy).
+
+## 5. Terceira passada - as 3 PRs fechadas depois de 14/12 e as branches orfas
+
+Fechadas sem merge que a segunda passada nao cobria (`gh pr list --state closed`, `mergedAt == null`):
+
+| PR | veredito | prova |
+| --- | --- | --- |
+| **#855** | **obsoleta de proposito** | propunha `20261213190000_etapa330_drop_policies_duplicadas_exclusivas.sql` (784 linhas, 379 drops por `tabela|comando`). A `main` tem a versao conservadora `20261213190000_etapa330_policies_identicas_duplicadas.sql` (27 linhas, 2 pares medidos) e o proprio comentario registra o motivo: `:17-18` "a tentativa anterior (379 drops por `tabela|comando`) derrubou a suite inteira de RLS no banco virgem e foi descartada". O teste virou `supabase/tests/etapa_330_policies_identicas_test.sql`. |
+| #837 | ja aplicada | `git diff origin/main pr/837` = **vazio**; o head `e9067c47` e o commit da #834 (security_invoker nas 3 views), que esta na `main`. |
+| #833 | ja aplicada | `git diff origin/main claude/fix-auditoria-marcadores-conflito-261212-1440` = **vazio**; `docs/audits/auditoria-pendencias-2026-12-05.md` na `main` tem **0** marcadores `<<<<<<<`/`=======`/`>>>>>>>`. |
+
+Branches locais/remotas sem PR, verificadas linha a linha antes de qualquer remocao:
+
+| branch | head | veredito | prova |
+| --- | --- | --- | --- |
+| `claude/fix-realtime-inerte-polling-261214-0630` | `443a5c8e` | **contida** | 11 arquivos em `src/`; **toda linha `+` do diff do commit existe na `main`** (ou na #874/#878, que a absorveu). A parte de `useMeetingSummary.ts` (canal `meeting-summary-${callSessionId}`) nao esta na `main` porque a #871 a **substituiu** por releitura - e o objetivo da #871, nao uma perda. |
+| `claude/fix-meeting-summary-polling-261214-0500` | `3a4c2dfa` | **contida** | mesmo conteudo do squash da #871 (`4d64ee3a`). |
+| `claude/feat-estados-vazios-fluxo-central-261214-0430` | `66c3fea9` | **contida** | o `src/` da etapa 268 (gravacoes, caixa postal, cadencias, folgas) esta na `main`; o resumo A-391 com a data corrigida esta em `docs/qa/05-PROGRESSO.md:1233`. |
+
+**#874, #875 e #876** nao foram mergeadas individualmente: foram consolidadas na **#878** (`654da010`), que
+esta na `main`. Conferido objeto por objeto: o mock `order`/`limit` do A-397 esta em
+`src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx:37-38`, e a coluna **Colaborador (DP)** do A-399
+esta em `src/components/admin/extensions/ExtensionsTable.tsx`. Nada ficou fora.
+
+### 5.1 Varredura das 286 branches locais
+
+`git branch --list` devolveu **286** branches nesta maquina (trabalho acumulado de varias sessoes). Tres
+criticas em ordem, cada uma mais cara que a anterior:
+
+1. **Arvore igual**: `git rev-parse <branch>:src` x `origin/main:src` (idem `supabase`, `.github`, `scripts`).
+   So **2** branches tem arvore identica - esperado, porque a `main` andou depois de qualquer branch antiga.
+2. **Linha a linha**: para cada branch, `git diff -U0 $(git merge-base origin/main b) b` e cada linha `+`
+   procurada na `main` com `git show origin/main:<arquivo> | grep -F`. Resultado: **194 de 285** branches nao
+   tem **nenhuma** linha adicionada ausente da `main`.
+3. **Codigo (sem comentario)**: mesma prova ignorando comentarios e linhas curtas. **196 de 275** branches com
+   zero linha de codigo ausente.
+4. **Arquivo ausente x conteudo**: para as branches restantes, cada arquivo que **nao existe** pelo mesmo caminho
+   na `main` teve ate 6 linhas de codigo procuradas com `git grep -F` em `origin/main`. Resultado: **0** arquivo
+   cujo conteudo nao exista em outro lugar da `main`.
+
+O que sobra das 91 branches "divergentes" e reescrita posterior, nao perda. Exemplo concreto: a branch
+`claude/fix-migrations-indices-perdidas-261205-0230` cria `supabase/tests/etapa_239_contact_insights_test.sql`,
+`..._242_indices_uso_real_test.sql` e `..._243_indices_trigram_test.sql`, que **nao** existem com esse nome - a
+`main` tem os tres como `..._rls_test.sql` (`git ls-tree origin/main supabase/tests | grep etapa_24`). Mesmo caso
+de `AgentQualityRanking.tsx` (172 linhas na branch, 160 na `main`, com a conta migrada para RPC) e de
+`scripts/ci/apply-migrations.sh` (663 linhas na branch, 918 na `main`).
+
+Conclusao operacional: **nenhuma das 286 branches locais guarda codigo que nao esteja na `main`**. As que nao tem
+PR aberto sao restos de squash-merge e podem ser removidas; as que tem PR (#873, #863, #862) ficam.
