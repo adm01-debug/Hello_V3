@@ -992,3 +992,35 @@ A medicao do fio revelou o defeito maior: `UnifiedSoftphone.tsx:371` passa `pc={
 **Verificado:** tabela com **0 linhas** em producao (`select channel, count(*) ...` vazio), entao o CHECK nao tem dado a rejeitar. Dry-run da migration inteira em producao dentro de `begin/rollback`: aplicou, recusou `'SIP'` com `23514`, aceitou `'sip'`, `'webrtc'` e o padrao da coluna, e o rollback deixou a tabela com 0 linhas e **sem** a constraint. Teste de regressao de UI (`VoipQualityIndicator.naoPersiste.test.tsx`) passa, cobrando `persistOnEnd: false`. Teste SQL novo `call_quality_metrics_canal_dominio_rls_test.sql` com guarda de ledger (4 passos, transacao revertida).
 
 **Nao verificado:** chamada SIP real ponta a ponta apos o merge (precisa de tronco ativo e navegador).
+
+## A-381: a fila de migrations de 2026-12-13 saiu do repositorio e chegou em producao (2026-12-13, sessao 7)
+
+**O que estava parado.** `public.schema_migrations` (o ledger do `migrations.yml`, nao o `supabase_migrations` nativo) ia ate
+`20261213140000`, entao cinco migrations mergeadas na `main` nunca tinham rodado: `20261213150000` (guard de ACL e `search_path`),
+`20261213160000` (dominio de `call_quality_metrics.channel`), `20261213170000` (pin de `search_path` de
+`helpers.notification_source_type_valido(text)`), `20261213180000` (RLS com `(select auth.uid())` + drops dos restos permissivos) e
+`20261213190000` (2 policies identicas).
+
+**Aplicadas uma a uma** pelo workflow `Aplicar migration (manual)` em modo `arquivo` + `confirmar=APLICAR`, na ordem dos timestamps
+(runs `49061572917`, `49063160745`, `49063462508`, `49065386324`, `49066500431`, todos `success`). Uma a uma de proposito:
+`modo=pendentes` compara nome de arquivo e acha **231** pendentes historicos que ja estao no banco noutro nome, entao ele reaplicaria
+migration antiga.
+
+**Efeito medido depois do apply (nao inferido):**
+
+| medida | antes | depois |
+| --- | --- | --- |
+| `auth_rls_initplan` | 11 | **0** (o lint sumiu do advisor) |
+| `multiple_permissive_policies` | 167 | **163** |
+| `view_security_definer` | 0 | 0 |
+| policies em `public` | 470 | **466** |
+| policies de `entity_versions` | 4 (o par frouxo sobrevivia) | **2** (`Authenticated can view/insert versions`, insert com `(select auth.uid()) = changed_by`) |
+| policies de `queue_skill_requirements` | 3 (leitura `using (true)` por baixo) | **2** |
+| `call_quality_metrics.channel` | sem CHECK | `CHECK (channel = ANY (ARRAY['sip','webrtc']))` |
+
+**Por que isso importa.** A divergencia `producao x migrations` era o defeito-raiz do A-379: `entity_versions` valia a regra frouxa
+(`using (true)`) porque a migration que a corrige nunca tinha sido aplicada, nao porque o repositorio estivesse errado. Com a fila
+zerada, `recriar` (banco virgem) e producao passam a descrever o mesmo RLS pela primeira vez nesta serie.
+
+**Licao.** `pendentes: 0` no workflow nao prova nada - ele conta **nomes de arquivo**. A prova e o ledger
+(`public.schema_migrations`) e o estado do objeto em producao (`pg_policies`, `pg_constraint`).
