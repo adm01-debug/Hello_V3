@@ -53,36 +53,82 @@ describe('Performance: React.memo wrapping', () => {
   });
 });
 
-describe('Performance: Vite bundle splitting (automatic code-splitting)', () => {
+/**
+ * A regra que este bloco protege mudou em 2026-12-12 (etapa 329). Antes o
+ * projeto nao usava `manualChunks` por causa de uma regressao real: o agrupamento
+ * antigo colocava react/react-dom em `vendor-react` e o `vendor-radix` voltava a
+ * importar esse chunk, criando duas instancias de React e a SPA em branco
+ * (`React.forwardRef` undefined). Com o entry em 304,8 kB gzip (152% da meta) a
+ * decisao foi voltar ao manualChunks separando os vendors - e o que evita a
+ * regressao antiga nao e mais a ausencia do recurso, e a propriedade de cada
+ * pacote cair em UM grupo so. Se um pacote combinar com dois grupos, ele vira
+ * dependencia comum e o Rollup o duplica. O teste abaixo cobra essa propriedade
+ * executando o `manualChunks` do config de verdade.
+ */
+describe('Performance: Vite bundle splitting (vendors estaveis em chunks proprios)', () => {
   let viteConfig: string;
 
   beforeAll(() => {
     viteConfig = readSrc('vite.config.ts');
   });
 
-  it('em Vite automatic code-splitting, sem manualChunks', () => {
+  it('declara manualChunks dentro de build.rollupOptions.output', () => {
     expect(viteConfig).toContain('build:');
-    expect(viteConfig).not.toContain('manualChunks');
-    expect(viteConfig).not.toContain('rollupOptions:');
+    expect(viteConfig).toContain('rollupOptions:');
+    expect(viteConfig).toContain('manualChunks');
   });
 
-  it('não define chunks vendor explícitos', () => {
-    const vendorChunks = ['vendor-react', 'vendor-router', 'vendor-radix', 'vendor-charts', 'vendor-query', 'vendor-supabase', 'vendor-date', 'vendor-zod'];
+  const vendorChunks = ['vendor-react', 'vendor-router', 'vendor-radix', 'vendor-query', 'vendor-supabase', 'vendor-date'];
+
+  it('nomeia os chunks vendor esperados', () => {
     for (const chunk of vendorChunks) {
-      expect(viteConfig).not.toContain(chunk);
+      expect(viteConfig).toContain(chunk);
     }
   });
 
-  it('evita duplicar React no runtime (regressão do manualChunks circular)', () => {
-    // O manualChunks antigo isolava react/react-dom em 'vendor-react', que era
-    // importado de volta por 'vendor-radix', gerando 2 instâncias de React e
-    // React.forwardRef undefined (SPA em branco). Sem manualChunks o Vite
-    // resolve React em um único grafo.
-    expect(viteConfig).not.toContain('vendor-react');
-    expect(viteConfig).not.toContain('manualChunks');
+  it('cada pacote casa com exatamente um grupo (sem React duplicado)', () => {
+    // Importar o vite.config aqui carrega o esbuild, que nao funciona sob o jsdom
+    // do setup global. Entao o teste le o trecho real do config (VENDOR_GROUPS +
+    // vendorChunk), tira as anotacoes de tipo e executa a mesma funcao que o
+    // Rollup usa - sem reimplementar o regex, que e onde a duplicacao nasce.
+    const inicio = viteConfig.indexOf('VENDOR_GROUPS');
+    const fimBloco = viteConfig.indexOf('// https://vitejs.dev/config/');
+    expect(inicio, 'VENDOR_GROUPS nao encontrado no vite.config').toBeGreaterThan(-1);
+    expect(fimBloco, 'fim do bloco vendorChunk nao encontrado').toBeGreaterThan(inicio);
+    const fonte = viteConfig
+      .slice(inicio, fimBloco)
+      .replace(': ReadonlyArray<readonly [RegExp, string]>', '')
+      .replace(/function vendorChunk\(id: string\): string \| undefined/, 'function vendorChunk(id)');
+
+    const fabrica = new Function(`${fonte}\nreturn { VENDOR_GROUPS, vendorChunk };`) as () => {
+      VENDOR_GROUPS: ReadonlyArray<readonly [RegExp, string]>;
+      vendorChunk: (id: string) => string | undefined;
+    };
+    const { VENDOR_GROUPS, vendorChunk } = fabrica();
+
+    // Todo pacote vendor tem que casar com UM grupo so. Dois grupos = chunk
+    // comum = Rollup duplica o pacote e o React pode ser instanciado 2x.
+    const pacotes = [
+      'react', 'react-dom', 'scheduler', 'react-router', 'react-router-dom',
+      '@tanstack/query-core', '@supabase/supabase-js', '@radix-ui/react-dialog',
+      '@floating-ui/react-dom', 'react-remove-scroll', 'react-remove-scroll-bar',
+      'aria-hidden', 'use-callback-ref', 'use-sidecar', 'react-style-singleton',
+      'get-nonce', 'date-fns', 'lucide-react',
+    ];
+    for (const pacote of pacotes) {
+      const grupos = VENDOR_GROUPS.filter(([padrao]) => padrao.test(pacote)).map(([, grupo]) => grupo);
+      expect(grupos.length, `${pacote} casou com ${grupos.join(' + ')}`).toBe(1);
+    }
+
+    const reactId = '/app/node_modules/.deno/react@18.3.1/node_modules/react/index.js';
+    const reactDomId = '/app/node_modules/.deno/react-dom@18.3.1/node_modules/react-dom/client.js';
+    expect(vendorChunk(reactId)).toBe('vendor-react');
+    expect(vendorChunk(reactDomId)).toBe('vendor-react');
+    expect(vendorChunk('/app/node_modules/.deno/@radix-ui+dialog@1.1.0/node_modules/@radix-ui/dialog/dist/index.js')).toBe('vendor-radix');
+    // O codigo do app nunca entra em chunk vendor.
+    expect(vendorChunk('/app/src/pages/Index.tsx')).toBeUndefined();
   });
 });
-
 describe('Performance: Dashboard formatDuration utility', () => {
   // Test the inline formatDuration in Index.tsx
   const formatDuration = (seconds: number): string => {
