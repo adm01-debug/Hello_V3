@@ -12,6 +12,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
 import { useEffect } from 'react';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
+import { EmptyState } from '@/components/ui/empty-state';
 
 const formatFileSize = (bytes: number | null) => {
   if (!bytes) return '-';
@@ -95,7 +96,12 @@ export default function Recordings() {
           {loading ? (
             <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>
           ) : recordings.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground"><Disc className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhuma gravação encontrada</p></div>
+            <EmptyState
+              icon={<Disc className="h-8 w-8" />}
+              title="Nenhuma gravação no período"
+              description="As gravações aparecem aqui depois da primeira chamada com gravação ligada. Se o ramal está sem gravação, nada será registrado."
+              hint="Filtro de busca ativo também esconde resultado — limpe a busca antes de concluir que não há gravação."
+            />
           ) : (
             <Table>
               <TableHeader>
