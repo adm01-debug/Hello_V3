@@ -1194,3 +1194,40 @@ de alguem gravar em producao, entao nao existe nada para expurgar e a decisao de
 etapa 161 anotava `sync-crm-queue` "sem chamador, com rota de cron propria". O `cron.job` tem `crm-sync-queue`, `*/5 * * * *`,
 `active=true`, chamando `public.edge_function_url('sync-crm-queue')` por `net.http_post` -- a edge **tem** chamador agendado; o que
 falta nao e ligacao, e sim alguem olhar o resultado do job.
+
+### A-389 - as 28 linhas IMPLEMENTADO_PARCIAL de `docs/estado/` conferidas contra a main (13/12)
+
+`docs/estado/**` e um retrato de uma data anterior; antes de "terminar o trabalho parcial" mandei conferir cada linha
+contra o codigo atual, porque reimplementar o que outro agente ja fechou tambem e regressao. Veredito das 11 que eu
+abri uma a uma: **8 ja estavam resolvidas**, 1 corrigida agora e o resto e limite estrutural ou decisao de dono.
+
+**Ja resolvidas na main (doc vencido):**
+
+| Linha do doc | Estado real | Prova |
+|---|---|---|
+| `settings/ProfileSettings.tsx` "Alterar foto sem onClick" | botao com `onClick` -> input oculto, upload no bucket `avatars`, leitura por `createSignedUrl` | `7df1b5bb9`; `ProfileSettings.tsx:73-81`, `src/hooks/useAvatar.ts` |
+| `queue-alerts/useQueueMetricsSettings` "sem linha, save nao faz nada" | `fetchSettings` cria a linha (`insert({})`) e avisa erro | producao: `queue_metrics_settings` = **1 linha** |
+| `notifications/UnifiedNotificationDropdown` "nao inclui a tabela notifications" | usa `useNotifications` | `UnifiedNotificationDropdown.tsx:17,32`; producao: **1608** linhas em `notifications` |
+| `useCallTransfer` "conclui por `setTimeout(2000)`" | nenhum `setTimeout` no arquivo | `grep setTimeout src/hooks/useCallTransfer.ts` = 0 |
+| `voip-trunks-healthcheck` "nenhum pg_cron agenda" | `cron.job` tem `voip-trunks-healthcheck`, `*/5 * * * *`, ativo | medido no banco |
+| `webhook-handler` / `whatsapp-inbound` "sem `verify_jwt=false`" | os dois blocos tem `verify_jwt = false` (101 blocos, 6 falsos) | `supabase/config.toml` |
+| `loading/GlobalLoading.tsx` "orfao" | o arquivo **nao existe mais** | `ls src/components/loading/` |
+| `navigation/NavigationProgress.tsx` "barra falsa de 400 ms" | barra dirigida por `useSyncExternalStore` do store de Suspense | `NavigationProgress.tsx:3,14` |
+| `teams-fetch-recordings` "sem chamador" | chamada por `ExternalRecordingsImport.tsx:31` | grep |
+
+**Corrigida nesta sessao:** `settings/BitrixIntegration.tsx` gravava `{ log_destination, sync_enabled: true }` por cima
+da linha inteira (apagava chaves de terceiros e religava a sincronizacao). Agora faz merge do valor carregado, com
+`onConflict: 'key'` e erro visivel -- PR **#867**, 2 testes (provado que falham no codigo antigo).
+
+**Ainda reais:**
+
+- `observability/ErrorsTab` + `VitalsTab`: `src/lib/error-tracking.ts` e `src/lib/web-vitals.ts` nao escrevem em lugar
+  nenhum (nem `.from(`, nem `invoke`, nem `localStorage`) e **nao existe tabela** `error_reports`/`web_vitals` em
+  `supabase/migrations/`. O dashboard mostra so a sessao corrente: recarregou, sumiu. Persistir exige tabela nova = DDL
+  (regra 8), nao entra por conta propria.
+- `network/RecommendationInsightsCard` "Efetividade %": acoes `link`/`function` so navegam ou disparam evento, e mesmo
+  assim gravam `applied` em `voip_recommendation_actions` com `toast.success("Aplicado: ...")`
+  (`VoipRecommendationsPanel.tsx:131`). O percentual compara MOS pre/pos de acoes que nao mudaram nada -- numero real,
+  conclusao falsa.
+- `pages/VideoConference.tsx:40` monta `https://meet.jit.si/<titulo>-<id8>`: sala publica sem JWT, entra quem adivinhar o slug.
+- `useAgentRanking` `createTestData` (`:312-315`) fabrica chamadas com `Math.random` -- gerador de dados de teste, atras de guard.
