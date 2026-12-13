@@ -1491,6 +1491,17 @@ mudou.
 **Licao.** Depois de mergear edge, nao basta "o workflow rodou verde": conferir que **aquela** funcao esta na lista de alvos do log e
 que o `updated_at` dela na Management API mudou. Run verde com alvos errados e pior que run ausente, porque parece cobertura.
 
+
+**A-403 — 12 chaves estrangeiras de `public` estavam sem índice de cobertura (2026-12-14).** Medido em produção com
+`select c.conname, cl.relname from pg_constraint c join pg_class cl on cl.oid = c.conrelid where c.contype = 'f'
+and not exists (select 1 from pg_index i where i.indrelid = c.conrelid and i.indkey::int2[] @> c.conkey);` → **12 linhas**. O Postgres não
+cria índice no lado filho de uma FK: sem ele, cada `DELETE`/`UPDATE` no pai varre a tabela filha inteira e um `on delete cascade` fica O(n)
+por linha removida. O caso concreto já medido é `client_errors`: **4.867 linhas**, 6.976 kB, 231 varreduras sequenciais em `pg_stat_user_tables`.
+As outras 11 tabelas estão pequenas hoje (`coaching_assignments` 4, `agent_status_history` 1, o resto 0), mas são histórico/fila que só cresce.
+Correção: `supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql`, 12 `CREATE INDEX IF NOT EXISTS` no padrão `idx_<tabela>_<coluna>`
+— sem DROP, sem mexer em constraint. Prova de sintaxe: `node scripts/ci/check-migrations.mjs` (373 migrations, timestamps únicos) e o job
+`banco-descartavel`, que aplica todas as migrations num Postgres 17 limpo. Fica `[P]` até a autorização do dono (DDL em produção, regra 8).
+
 **A-404 — o teste `hold_events_write_rls_test` acusava a policy aberta por causa do proprio teste (2026-12-13).** O job
 `aplicar` do workflow `Aplicar migration (manual)` (que roda os `supabase/tests/*_rls_test.sql` contra producao em transacao
 revertida) passou a falhar em `supabase/tests/hold_events_write_rls_test.sql:211` com "outro agente conseguiu gravar hold em
@@ -1507,4 +1518,5 @@ producao para os seis perfis sem papel (`e2e.rewrite.hello@gmail.com`, `ht.15222
 `probe-ai...@example.com`, `djalma`, `v3t...@euploading.com`, `admin@hello-v3.test`) — **todos bloqueados com 42501**;
 `hold_events` continua com 0 linhas e a sessao de teste nao ficou gravada. Nenhuma linha de `supabase/migrations/**` foi
 tocada.
+
 
