@@ -972,7 +972,7 @@ Medido assim em producao (`470` policies em `public`), sobram **2** grupos:
 Os dois pares sao `PERMISSIVE` / `to authenticated` / `INSERT` / `with check (false)`: a uniao de duas regras `false` continua `false`,
 o INSERT direto segue barrado. As outras **165** linhas do advisor sao policies `PERMISSIVE` **distintas** (roles ou expressoes
 diferentes) - a uniao delas e o comportamento de hoje e apagar qualquer uma muda o resultado do RLS. Ou seja: `multiple_permissive_policies`
-nao baixa de 167 para perto de zero; o piso real e **165**, e as 165 sao decisao de produto, policy por policy.
+nao baixa de 167 para perto de zero. Depois do apply (A-381) ficou em **163**, e as 163 sao policies `PERMISSIVE` distintas - decisao de produto, policy por policy.
 
 **Licao operacional.** `recriar` (banco virgem) valida sintaxe e ordem de migration; quem mede o **comportamento** do RLS e o job
 `Banco descartavel - apply + RLS`. Uma migration de policy precisa passar nos dois, e o numero de policies de `public` e o primeiro
@@ -992,3 +992,108 @@ A medicao do fio revelou o defeito maior: `UnifiedSoftphone.tsx:371` passa `pc={
 **Verificado:** tabela com **0 linhas** em producao (`select channel, count(*) ...` vazio), entao o CHECK nao tem dado a rejeitar. Dry-run da migration inteira em producao dentro de `begin/rollback`: aplicou, recusou `'SIP'` com `23514`, aceitou `'sip'`, `'webrtc'` e o padrao da coluna, e o rollback deixou a tabela com 0 linhas e **sem** a constraint. Teste de regressao de UI (`VoipQualityIndicator.naoPersiste.test.tsx`) passa, cobrando `persistOnEnd: false`. Teste SQL novo `call_quality_metrics_canal_dominio_rls_test.sql` com guarda de ledger (4 passos, transacao revertida).
 
 **Nao verificado:** chamada SIP real ponta a ponta apos o merge (precisa de tronco ativo e navegador).
+
+## A-381: a fila de migrations de 2026-12-13 saiu do repositorio e chegou em producao (2026-12-13, sessao 7)
+
+**O que estava parado.** `public.schema_migrations` (o ledger do `migrations.yml`, nao o `supabase_migrations` nativo) ia ate
+`20261213140000`, entao cinco migrations mergeadas na `main` nunca tinham rodado: `20261213150000` (guard de ACL e `search_path`),
+`20261213160000` (dominio de `call_quality_metrics.channel`), `20261213170000` (pin de `search_path` de
+`helpers.notification_source_type_valido(text)`), `20261213180000` (RLS com `(select auth.uid())` + drops dos restos permissivos) e
+`20261213190000` (2 policies identicas).
+
+**Aplicadas uma a uma** pelo workflow `Aplicar migration (manual)` em modo `arquivo` + `confirmar=APLICAR`, na ordem dos timestamps
+(runs `49061572917`, `49063160745`, `49063462508`, `49065386324`, `49066500431`, todos `success`). Uma a uma de proposito:
+`modo=pendentes` compara nome de arquivo e acha **231** pendentes historicos que ja estao no banco noutro nome, entao ele reaplicaria
+migration antiga.
+
+**Efeito medido depois do apply (nao inferido):**
+
+| medida | antes | depois |
+| --- | --- | --- |
+| `auth_rls_initplan` | 11 | **0** (o lint sumiu do advisor) |
+| `multiple_permissive_policies` | 167 | **163** |
+| `view_security_definer` | 0 | 0 |
+| policies em `public` | 470 | **466** |
+| policies de `entity_versions` | 4 (o par frouxo sobrevivia) | **2** (`Authenticated can view/insert versions`, insert com `(select auth.uid()) = changed_by`) |
+| policies de `queue_skill_requirements` | 3 (leitura `using (true)` por baixo) | **2** |
+| `call_quality_metrics.channel` | sem CHECK | `CHECK (channel = ANY (ARRAY['sip','webrtc']))` |
+
+**Por que isso importa.** A divergencia `producao x migrations` era o defeito-raiz do A-379: `entity_versions` valia a regra frouxa
+(`using (true)`) porque a migration que a corrige nunca tinha sido aplicada, nao porque o repositorio estivesse errado. Com a fila
+zerada, `recriar` (banco virgem) e producao passam a descrever o mesmo RLS pela primeira vez nesta serie.
+
+**Licao.** `pendentes: 0` no workflow nao prova nada - ele conta **nomes de arquivo**. A prova e o ledger
+(`public.schema_migrations`) e o estado do objeto em producao (`pg_policies`, `pg_constraint`).
+
+## A-382: triagem final das branches restantes (2026-12-13, sessao 7)
+
+Depois do apply do A-381, o remoto ficou com **7** branches. Cada uma foi aberta e medida antes de qualquer decisao.
+
+| branch | veredito | prova |
+| --- | --- | --- |
+| `automation/inventario-estado` | **removida** (tag `arquivo/20261213/automation-inventario-estado-261213-0033`) | `git diff origin/main origin/automation/inventario-estado -- inventario/estado/` = **vazio**; o conteudo entrou pela PR **#848**, mergeada as 2026-12-13 com os 3 checks verdes |
+| `contexto` | **mantida** - nao e trabalho pendente | gerada por `contexto.yml` (`[skip ci]`, sem PR, `git push HEAD:refs/heads/contexto`); o proprio cabecalho do workflow diz "nunca abra PR dela". Canal vivo de leitura, nao fila de merge |
+| `dependabot/*` x4 (react 19.3.1, react-day-picker 10.0.2, tailwindcss 4.3.5, @types/node 26.6.11) | **fechadas por decisao, em 2026-12** | PRs #820, #821, #822, #823 todas `closed`, `merged=false`, com o motivo registrado: bump **major** nao entra como etapa atomica e PR de dependabot nunca fica verde aqui (sem secrets, o E2E roda sem ambiente - provado na #819). As branches sobraram orfas do fechamento |
+
+**Fato que vale registrar sobre o watchdog.** A duvida que ficou aberta na sessao anterior ("o workflow do inventario cria mesmo a PR?") esta resolvida por
+evidencia: a rodada `49046311599` (2026-12-13) fez `git push --force` na branch e `gh pr merge --auto --squash` com `PR_NUMBER: 848`; a **#848** apareceu com
+`Lint`, `Banco descartavel` e `Security` **verdes** e foi mergeada. O watchdog esta funcional de ponta a ponta - nao era verde-por-arte.
+
+**As 4 branches dependabot ficam no remoto de proposito**: apagar exigiria reabrir a mesma discussao de bump major. Elas nao contem nada alem da linha
+`package.json` que a PR fechada descrevia, entao nao ha trabalho escondido ali.
+
+
+---
+
+## A-383 - backlog herdado dos chats de 02/12/2026 triado com medicao real (2026-12-13)
+
+`~/projetos/_docs/passagem/Hello_V3-BACKLOG-HERDADO.md` listava 11 tarefas `[pending]`/`[blocked]` de chats anteriores. Nenhuma estava
+registrada como resolvida em `docs/`. Triagem item por item, com a evidencia medida nesta sessao:
+
+| # | Item do backlog | Veredito | Evidencia |
+|---| --- | --- | --- |
+| 1 | Tabelas `public.*` sem policy RLS | **fechado** | Producao: **173 tabelas** em `public`, **0 sem RLS**. **3 com RLS ligada e zero policy** (deny-all): `migration_rollbacks`, `schema_migrations`, `webhook_inbox`. Medido por `pg_class.relrowsecurity` + `pg_policy`. |
+| 2 | Cron/JWT/`service_role` hardcoded em migrations | **fechado** | Todo JWT versionado decodificado e tem `role: anon` (chave publica, vai no bundle) ou e fixture de teste. **Zero `service_role` literal** em `supabase/migrations/`. Os refs de projeto em cron (`cfmlmcdyjuotqobjapng.supabase.co`) sao URL publica, nao segredo - a fila `*_sem_host_literal` ja os migra para o Vault. |
+| 3 | Segredos em scripts e `.env` versionado | **fechado** | `git ls-files` acha apenas `.env.example`, sem chave real. Scripts leem `process.env`. |
+| 4 | Rodar type-check + lint | **coberto pelo CI** | `Lint - Type-check - Test - Build` roda em toda PR. Nao e tarefa manual pendente. |
+| 5 | Auditar `src/pages` (dados fabricados, estados, handlers) | **parcial** | Varredura estatica de `<Button>` sem handler: 71 candidatos brutos -> 19 apos excluir `*Trigger asChild` na linha anterior -> **0 reais** na inspecao dos 19 (todos sao `*Trigger asChild` na mesma linha ou `disabled` intencional). **Auditoria semantica de dado fabricado NAO foi feita** - nao ha como fechar por grep. |
+| 6 | Auditar `src/components` | **parcial** | Mesma varredura do item 5 cobriu os componentes: nenhum botao morto. Dado fabricado NAO verificado. |
+| 7 | Rotas `protectedRoutes` (rota sem pagina / pagina sem rota) | **fechado** | 96 paginas em `src/pages`, 98 referencias em `routes/{public,protected}Routes.tsx` + `App.tsx`, **0 paginas orfas e 0 referencias sem arquivo**. As 2 "faltando" (`admin`, `marketing`) sao subpastas, falso positivo. |
+| 8 | Produzir inventario + relatorio | **fechado** | Ja existe `Invenio do estado real (semanal)` (workflow) + `docs/qa/`; este A-383 e o relatorio dos itens herdados. |
+| 9 | Rodar `npx vitest run` e registrar baseline | **coberto pelo CI** | O job `Lint - Type-check - Test - Build` roda a suite. Baseline por chat individual nao agrega. |
+| 10 | Tabelas `geo_*` sem migration e `DROP POLICY` em relacao inexistente | **fechado** | `20260315143858_create_geo_tables_retroativo.sql` (etapa 130 / A-091) cria as tabelas com `IF NOT EXISTS` e as policies com guarda. |
+| 11 | Indices em FKs e filtros comuns | **medido, sem acao** | Producao: **144 colunas de FK**, **13 sem indice lider** (`i.indkey[0]`). So uma tem volume: `client_errors.user_id` e `client_errors.resolved_by` (**4.646 linhas**); as outras 11 estao em tabelas com 0-4 linhas. Indice em `client_errors` e melhoria marginal: nao foi aberto. |
+
+**Licao.** `int2vector` e 0-indexado: a primeira versao desta medicao usou `(indkey::int2[])[1]` e reportou **134 de 144 FKs sem indice** -
+falso positivo total (`call_quality_metrics.call_session_id` tem `idx_call_quality_metrics_call_session_id`). So `indkey[0]` da o resultado certo.
+Antes de abrir migration de indice, conferir com `pg_indexes` de uma tabela conhecida.
+
+## A-384 - o "drift de 226 migrations" era falso positivo: o ledger de producao e duplo (2026-12-13)
+
+Durante a auditoria desta sessao comparei os **370 arquivos** de `supabase/migrations/` com `public.schema_migrations` e concluí
+**226 migrations nunca registradas** e **4 registros sem arquivo** - o achado mais grave da sessao. Estava errado: a fonte do
+levantamento estava incompleta.
+
+`public.schema_migrations` e o ledger **do fluxo manual** deste repositorio (`.github/workflows/migrations.yml`, modos `arquivo` /
+`registrar`). Ele comeca em **2026-11-25 11:14** e tem **148 linhas**. O Supabase, desde sempre, grava o ledger dele em
+**`supabase_migrations.schema_migrations`** (`version`, `statements`, `name`), e as **279** linhas de la cobrem o periodo anterior.
+O modo `pendentes` do workflow le **as duas** tabelas (`migrations.yml:190-197` e `206-208`) justamente por isso, e o comentario
+das linhas `200-205` registra o bug que ja aconteceu por comparar errado (a etapa 241 nunca roda).
+
+Medicao correta, unindo os dois ledgers (casa por `name` sem `.sql` **ou** por `version` de 14 digitos):
+
+```
+arquivos no repositorio: 370
+supabase_migrations.schema_migrations: 279
+public.schema_migrations:             148
+FALTANDO DE VERDADE:                    0
+```
+
+**Fila de migrations pendentes em producao = 0.** As 6 sondas de efeito que eu tinha rodado antes sao consistentes com isso: o cron
+de coaching (1 job), o de dialer-pacing (1 job) e o `fix_user_delete_cascade` (19 constraints `ON DELETE CASCADE`) existem; as duas
+que voltaram vazias eram **nome de policy chutado** no meu proprio `select`, nao ausencia de migration.
+
+**Licao.** `schema_migrations`, sem qualificador, nao significa nada neste banco: existem **duas** tabelas com esse nome em schemas
+diferentes, com formatos de `version` diferentes (`20261213140000` vs o timestamp do Supabase). Antes de anunciar "migration nao
+aplicada", ler `scripts/ci/apply-migrations.sh` e `migrations.yml` para descobrir **onde o projeto grava o ledger** e casar pelos
+dois. E `count(*)` de um ledger nunca prova efeito: a sonda tem que ser o objeto criado pela migration.
