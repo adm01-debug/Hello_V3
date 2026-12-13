@@ -885,3 +885,43 @@ Prova direta: `gh workflow run migrations.yml -f modo=pendentes -f confirmar=APL
 A segunda pendencia herdada dizia que `permissions` e `role_permissions` estavam vazias e por isso todo `<PermissionGate>` fecharia, inclusive acoes de admin. Medido: `permissions` = 22 linhas, `role_permissions` = 38, `user_roles` com 4 `admin` ativos e 1 `supervisor` ativo; `coaching.manage` concedida a `admin|supervisor` e `extensions.bulk-offline` a `admin`. O caminho que o gate percorre (`usePermissions.ts`: `user_roles` -> `role_permissions` -> `permissions`) resolve nas duas unicas telas que usam o gate fora de teste (`CoachingAssignmentsPanel`, `ExtensionsAdmin`). O gate nao esta fechado.
 
 **Licao para o proximo agente:** a fila de migrations se mede pelo workflow (`modo=pendentes`), nunca contra uma das tabelas de historico isolada; e estado de permissao se mede pelo caminho real do hook, nao pela contagem de uma tabela.
+
+**A-375 - C7 fechado: o chunk de entrada cai de 304,8 para 103,8 kB gzip e o gate volta a cobrar a meta (etapa 329).** Medido em 2026-12-12.
+
+O entry do app era o unico asset acima de 200 kB gzip e passava no gate por um motivo errado: em 2026-11-24 media 271,1 kB; a PR #804 rodou `scripts/check-bundle-budget.mjs --update`, que regrava o limite com **1,1x o medido**, entao o teto de `index.js` virou 334,9 kB e a meta de 200 kB deixou de ser cobrada. `vite.config.ts` nao tinha `manualChunks`: react-dom, `@supabase/*`, react-router, `@radix-ui`, `@tanstack` e date-fns entravam todos no mesmo arquivo que o navegador baixa antes de pintar qualquer rota.
+
+Medicao por sourcemap do build de `origin/main` com `bun install` limpo: entry 1.113 kB crus / **304,8 kB gzip**, compostos por `@supabase/auth-js` 428 kB, `react-router` 369 kB, `@tanstack/query-core` 148 kB, `react-dom` 131 kB, `date-fns` 130 kB, `tailwind-merge` 111 kB.
+
+Correcao (PR #851): `manualChunks` separa os vendors estaveis em `vendor-react`, `vendor-router`, `vendor-query`, `vendor-supabase`, `vendor-radix` (inclui `@floating-ui` e `react-remove-scroll`), `vendor-date` e `vendor-icons`; o limite proprio de `index.js` saiu do `scripts/bundle-budget.json`, entao o entry passou a ser cobrado pelo `*` (200 kB gzip / 700 kB cru). Medido no mesmo build: entry **103,8 kB gzip** (-66%), maior vendor 58,8 kB, **nenhum** asset acima de 200 kB; `node scripts/check-bundle-budget.mjs` -> `OK`.
+
+**Efeito colateral honesto:** a soma dos chunks pre-carregados fica em ~352 kB gzip contra ~305 kB antes. Os vendors viajam em paralelo e so trocam de hash quando a versao do pacote muda, entao visita repetida e deploy novo reusam o cache - o ganho e o entry 3x menor (menos bloqueio antes do primeiro pixel) e o gate voltar a valer.
+
+**A-376 - a #844 mergeou, mas a migration dela nao foi aplicada, e o pin de `search_path` da funcao auxiliar nunca rodou (etapa 329).** Medido em 2026-12-13.
+
+Duas correcoes de fato sobre a entrada A-374:
+
+1. `pendentes: 0` era verdade naquele instante porque a migration da #844 **ainda nao estava na `main`**. Agora que a #844 mergeou, `migrations.yml -f modo=pendentes` (run `49055078062`) responde `arquivos 366, nomes registrados 422, **pendentes: 1**` -> `::warning::pendente 20261213150000_guard_admin_acl_e_search_path.sql`. Ou seja: a #844 esta no codigo, **nao** no banco. O apply continua sendo passo manual (regra do dono para DDL).
+2. O pin de `search_path` daquela migration acerta 4 funcoes e **erra a quinta**: usa `to_regprocedure('helpers.notification_source_type_valido()')`, que devolve NULL porque a funcao recebe um parametro. Medido em producao: `pronargs=1`, `proargtypes='25'` (text), `proconfig` vazio. O `EXECUTE` nunca rodou, entao o advisor `security` continuaria contando **5** `function_search_path_mutable` mesmo depois do apply.
+
+O mesmo defeito esta no teste `supabase/tests/guard_ultimo_admin_acl_rls_test.sql`: a lista de assinaturas usa `helpers.notification_source_type_valido()` e cai no `SKIP`, entao o passo 5 nunca cobrou aquela funcao.
+
+Correcao (PR #852): migration nova `20261213170000_pin_search_path_helpers_valido.sql` com a assinatura certa (`... (text)`, `SET search_path = helpers, public, pg_temp`) + ajuste da assinatura no teste da #844. Migration nova em vez de editar a da #844 de proposito: ela ja esta na `main` e ainda nao foi aplicada; editar o arquivo mudaria o checksum que o workflow grava no ledger e o apply quebraria.
+
+**Licao para o proximo agente:** `to_regprocedure` com assinatura errada devolve NULL em silencio - todo `IF to_regprocedure(...) IS NOT NULL` e um no-op disfarcado de guarda. E `pendentes: 0` so vale para o commit em que foi medido.
+
+**A-377 - E2 re-medido: 11 policies realmente ruins, o resto do advisor e ruido neste banco (etapa 329).** Medido em 2026-12-13 pelo endpoint `/advisors` do Supabase.
+
+`docs/audits/pendencias-2026-07.md` registrava, medido em 2026-11-22, 323 policies permissivas, 250 indices sem uso e 13 `auth_rls_initplan`. Hoje: **167** `multiple_permissive_policies`, **156** `unused_index`, **13** `unindexed_foreign_keys`, **11** `auth_rls_initplan`. A queda de `unused_index` e artefato de estatistica reiniciada, nao de limpeza.
+
+Antes de mexer, medi o custo de cada um:
+
+- `unused_index`: 238 indices, **6.456 kB no total, nenhum acima de 1 MB**. DDL para economizar 6 MB de disco e ganhar escrita marginal nao paga o risco.
+- `unindexed_foreign_keys`: so **2** dos 13 tem dado real (`client_errors.user_id` e `client_errors.resolved_by`, 4.337 linhas); os outros 11 estao em tabela vazia ou com 1 linha. E o app **nao filtra por essas colunas**: `useClientErrors.ts` consulta por `occurred_at DESC`, `resolved_at IS NULL` e `route ilike`, e as quatro consultas ja tem indice (`idx_client_errors_occurred_at`, `idx_client_errors_open`, `idx_client_errors_route`, `idx_client_errors_route_trgm`). Criar indice de FK aqui seria puro custo de escrita.
+- `auth_rls_initplan`: **11 policies de verdade** (ai_call_triage 3, user_preferences 3, crm_sync_queue 2, entity_versions 1, queue_skill_requirements 1, retencao_execucoes 1), todas chamando `auth.uid()` linha por linha. PR #853 troca por `(select auth.uid())` com `alter policy` - nao `drop`+`create`, porque `create policy` sem `to authenticated` abriria para PUBLIC.
+- policies duplicadas (2 em `entity_versions`: um INSERT mais frouxo e um SELECT `true` ao lado de outro mais estreito): **decisao de produto**, qual das duas deve valer. Anotado, nao alterado.
+
+Validacao local da #853, sem depender de CI: Postgres 16 em `~/projetos/_tmp/pg853`, schema stub com as 6 tabelas e as 11 policies no estado atual de producao. A migration rodou (`MIGRATION OK`), o teste novo passou (`ok 1: 11 policies`, `ok 2: nenhuma chama auth.uid() cru`, `ok 3: todas so para authenticated`) e `pg_policies` mostrou a forma normalizada `(( SELECT auth.uid() AS uid) = user_id)` com os papeis preservados. Mesmo cluster validou a `20261213170000`: `proconfig = {"search_path=helpers, public, pg_temp"}`.
+
+**C4 (contratos Deno) re-medido:** 103 edges hoje, **33** chamam `validate()` - era 30 de 98 em 2026-11-22, entao a cobertura cresceu junto com o codigo. Continua sendo cobertura parcial e **nao** funcionalidade ausente: as edges sem contrato validam payload na mao e respondem 400 nas sondagens. Reescrever 70 edges de uma vez e diff grande sem ganho de negocio; a regra util e contrato entra quando a edge for tocada.
+
+**Estado do CI no fecho desta entrada:** desde ~02:13Z de 2026-12-13 o Actions do repositorio nao inicia job nenhum (15 runs `queued`, 0 `in_progress`, inclusive runs de `main`); os checks da Vercel, do Devin e do `Security audit` de runs anteriores passaram. Nada nos PRs #851/#852/#853 foi reprovado - os jobs simplesmente nao rodaram. Validacao local de cada um: `check-migrations.mjs` OK (367 migrations, timestamps unicos) nas duas branches de banco e `check-bundle-budget.mjs` OK na do bundle.
