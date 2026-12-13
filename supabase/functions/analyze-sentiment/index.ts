@@ -29,7 +29,9 @@ serve(async (req) => {
       return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const body = await req.json();
+    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400 do
+    // validador abaixo, nao no catch generico (500) do handler.
+    const body = await req.json().catch(() => null);
     const parsed = validate(body, {
       transcription: string({ min: 1, max: 50000 }),
       callSessionId: optional(string({ max: 100 })),

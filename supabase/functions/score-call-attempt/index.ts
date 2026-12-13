@@ -20,7 +20,9 @@ Deno.serve(async (req) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return json({ error: 'Unauthorized' }, 401, cors);
 
-    const body = await req.json();
+    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400 do
+    // validador abaixo, nao no catch generico (500) do handler.
+    const body = await req.json().catch(() => null);
     const result = validate(body, {
       contact_id: optional(string()),
       phone: string({ min: 6, max: 30 }),
