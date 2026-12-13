@@ -6161,7 +6161,7 @@ define `FROM_EMAIL` e não deve ser alterado.
 - [x] `deno test` de `voip-executive-narrative` = 6 passed | 0 failed (inclui `toPlainText` e a validação do `format`).
 - [x] `npx tsc --noEmit` rc=0 nas telas e no hook.
 - [x] `npx vitest run src/hooks/__tests__/useVoipExecutiveNarrative.coverage.test.tsx` = 4 passed.
-- [ ] Render visual do seletor e do PDF em texto puro — NÃO VERIFICADO (sem browser nesta sessão).
+- [x] Render do seletor e do PDF em texto puro — **verificado em 2026-12-13** com teste de componente `src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx` (4 passed): (1) em `Formatado` a narrativa sai como marcação real (`<strong>`), sem `**` cru no DOM; (2) ao clicar em `Texto puro` o hook recebe `format='plain'` e o bloco renderiza o texto sem `#` nem `**`; (3) o PDF em `Formatado` achata `#`/`**` antes de `splitTextToSize` (o que chega ao `doc.text` não tem marcação); (4) o PDF em `Texto puro` usa o `summary` como veio da edge. Não substitui olhar humano em tela real, mas fecha a lacuna de 'ninguém nunca executou esse caminho'.
 
 ---
 
