@@ -860,3 +860,14 @@ O repositorio tem **7 branches remotas**: `main`, `contexto`, 4 de dependabot e 
 **Historico preservado:** 207 tags `arquivo/<data>/<nome>` e **71 PRs fechadas sem merge** - o padrao de arquivamento do dono ja garante que branch descartada vira tag antes de sumir. A auditoria das 80 PRs fechadas sem merge (entao) esta na entrada A-348; a contagem de hoje e menor porque as seguintes foram mergeadas.
 
 **Conclusao:** **0 branches com trabalho de agente de IA nao incorporado a `main`.**
+**A-372 - o cancelador de runs obsoletos podia derrubar o run mais novo da branch, e o CI aparecia vermelho sem falha (etapa 327).** Evidencia medida em 2026-12-12.
+
+O `.github/workflows/cancel-runs-obsoletos.yml` (entrada da #835) existe porque, medido em 12/12, cada push abria um CI novo e o anterior ficava `queued` por mais de 20 minutos, travando os PRs em `BLOCKED`. Ele escuta `workflow_run: types: [requested]` de `CI` e `Banco virgem` e cancela, na mesma branch e no mesmo workflow, os runs com status `queued` ou `in_progress` — excluindo **apenas o proprio run**.
+
+O furo: dois canceladores nascem quase juntos quando dois runs sao pedidos em sequencia. O cancelador do run A exclui A e cancela o que estiver `queued`/`in_progress`, incluindo **B, que e mais novo**; o cancelador do run B exclui B e cancela A. Resultado: o run mais novo da branch morre sem log de falha e o GitHub marca o check do PR como `fail`, embora todos os jobs tivessem passado.
+
+Testemunho na #843 em 12/12: `gh pr checks` mostrou `fail` com **todos** os jobs `success` no run `49028556641`, que estava `completed/cancelled`; `gh run view --log-failed` devolvia 404 (run cancelado nao tem log de falha) e so `gh run rerun 49028556641` recuperou o verde. O mesmo padrao apareceu no run `49028300180` (sha `4a200eb4`, `cancelled`).
+
+**Correcao:** o filtro passou a exigir `.id < ATUAL`. O id do run cresce com o tempo, entao isso e exatamente "o run nasceu antes do que disparou este cancelador" — o cancelamento fica monotonico e nenhum run mais novo pode ser derrubado por um cancelador mais velho. Diff: uma condicao no `--jq` e o comentario. `actionlint` verde; filtro exercitado contra a API real (0 erro, 0 linha quando nao ha run pendente).
+
+**Nao verificado:** o comportamento sob dois pushes em sequencia apos o merge (precisa do workflow no ar). **Regra 8:** mudanca de workflow, PR aberta aguardando o dono.
