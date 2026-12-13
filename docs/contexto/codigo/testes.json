@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 603,
+ "total": 604,
  "por_tipo": {
   "contrato": 1,
   "e2e": 16,
@@ -3047,9 +3047,9 @@
   {
    "arquivo": "src/lib/__tests__/performance-optimizations.test.ts",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 193,
    "testa": [],
-   "casos": 18
+   "casos": 19
   },
   {
    "arquivo": "src/lib/__tests__/phone-normalization.property.test.ts",
@@ -4817,6 +4817,7 @@
   "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
   "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
   "supabase/tests/etapa_254_volumes_rls_test.sql",
+  "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
   "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
   "supabase/tests/geo_tables_retroativo_rls_test.sql",
   "supabase/tests/geo_write_policies_rls_test.sql",

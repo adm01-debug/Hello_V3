@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (1496)",
-   "SQL (452)",
+   "SQL (454)",
    "Markdown (140)",
    "JavaScript (39)",
    "JSON (15)",
@@ -785,6 +785,10 @@
    },
    {
     "host": "test.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "vitejs.dev",
     "arquivos": 1
    },
    {

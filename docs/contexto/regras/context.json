@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0fd93821e5fa4bfde5ec777d1175cc42c3142351",
+  "sha": "52a00bb733fa92a9644fccdf5e8332901d74da0b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 03:01 UTC",
-  "files_total": 2225,
-  "code_files": 1992,
-  "code_lines": 244715
+  "generated_at": "2026-12-13 03:23 UTC",
+  "files_total": 2227,
+  "code_files": 1994,
+  "code_lines": 244965
  },
  "version": "1.3.2",
- "facts_hash": "88cd82c09e0d6173",
+ "facts_hash": "7d993e0b1276b7ba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".tsx": 763,
    ".ts": 733,
-   ".sql": 452,
+   ".sql": 454,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -28121,6 +28121,7 @@
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
    "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
+   "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -28160,6 +28161,7 @@
    "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_254_volumes_rls_test.sql",
+   "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
@@ -36781,7 +36783,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 473,
+   "lines": 508,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -37578,7 +37580,7 @@
   {
    "module": "src/lib",
    "files": 189,
-   "lines": 22038,
+   "lines": 22084,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -38226,8 +38228,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 367,
-   "lines": 26915,
+   "files": 368,
+   "lines": 26999,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38318,8 +38320,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 83,
-   "lines": 10551,
+   "files": 84,
+   "lines": 10636,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38365,6 +38367,7 @@
     "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
     "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
     "supabase/tests/etapa_254_volumes_rls_test.sql",
+    "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
     "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
@@ -38404,8 +38407,7 @@
     "supabase/tests/storage_objects_policies_rls_test.sql",
     "supabase/tests/sync_colaboradores_dp_rls_test.sql",
     "supabase/tests/unique_conversation_message_id_rls_test.sql",
-    "supabase/tests/user_preferences_rls_test.sql",
-    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql"
+    "supabase/tests/user_preferences_rls_test.sql"
    ]
   },
   {
@@ -74603,19 +74605,19 @@
    },
    {
     "file": "src/lib/__tests__/performance-optimizations.test.ts",
-    "name": "Performance: Vite bundle splitting (automatic code-splitting)"
+    "name": "Performance: Vite bundle splitting (vendors estaveis em chunks proprios)"
    },
    {
     "file": "src/lib/__tests__/performance-optimizations.test.ts",
-    "name": "em Vite automatic code-splitting, sem manualChunks"
+    "name": "declara manualChunks dentro de build.rollupOptions.output"
    },
    {
     "file": "src/lib/__tests__/performance-optimizations.test.ts",
-    "name": "não define chunks vendor explícitos"
+    "name": "nomeia os chunks vendor esperados"
    },
    {
     "file": "src/lib/__tests__/performance-optimizations.test.ts",
-    "name": "evita duplicar React no runtime (regressão do manualChunks circular)"
+    "name": "cada pacote casa com exatamente um grupo (sem React duplicado)"
    },
    {
     "file": "src/lib/__tests__/performance-optimizations.test.ts",
@@ -99489,7 +99491,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 38,
+   "lines": 73,
    "exports": [
     "default defineConfig"
    ]
@@ -122646,8 +122648,11 @@
   },
   "src/lib/__tests__/performance-optimizations.test.ts": {
    "path": "src/lib/__tests__/performance-optimizations.test.ts",
-   "lines": 147,
+   "lines": 193,
    "is_test": true,
+   "rule_comments": [
+    "* A regra que este bloco protege mudou em 2026-12-12 (etapa 329). Antes o"
+   ],
    "tests": [
     "Performance: React.memo wrapping",
     "${name} is wrapped with React.memo",
@@ -122656,10 +122661,10 @@
     "StatsCard memo uses named function for DevTools",
     "TrendIndicator memo uses named function for DevTools",
     "CallVolumeChart memo uses named function for DevTools",
-    "Performance: Vite bundle splitting (automatic code-splitting)",
-    "em Vite automatic code-splitting, sem manualChunks",
-    "não define chunks vendor explícitos",
-    "evita duplicar React no runtime (regressão do manualChunks circular)",
+    "Performance: Vite bundle splitting (vendors estaveis em chunks proprios)",
+    "declara manualChunks dentro de build.rollupOptions.output",
+    "nomeia os chunks vendor esperados",
+    "cada pacote casa com exatamente um grupo (sem React duplicado)",
     "Performance: Dashboard formatDuration utility",
     "formats 0 seconds as 0:00",
     "formats 60 seconds as 1:00",
@@ -138646,6 +138651,10 @@
    "path": "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
    "lines": 29
   },
+  "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql": {
+   "path": "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
+   "lines": 84
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -138912,6 +138921,11 @@
   "supabase/tests/etapa_254_volumes_rls_test.sql": {
    "path": "supabase/tests/etapa_254_volumes_rls_test.sql",
    "lines": 15,
+   "is_test": true
+  },
+  "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql": {
+   "path": "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
+   "lines": 85,
    "is_test": true
   },
   "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql": {
@@ -139442,10 +139456,41 @@
   }
  },
  "git": {
-  "sha": "0fd93821e5fa4bfde5ec777d1175cc42c3142351",
+  "sha": "52a00bb733fa92a9644fccdf5e8332901d74da0b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "52a00bb",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)",
+    "files": [
+     "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
+     "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql"
+    ]
+   },
+   {
+    "sha": "0b2c58f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)",
+    "files": [
+     "docs/audits/pendencias-2026-07.md",
+     "scripts/bundle-budget.json",
+     "src/lib/__tests__/performance-optimizations.test.ts",
+     "vite.config.ts"
+    ]
+   },
+   {
+    "sha": "7eeaa35",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registrar C7 fechado, o pin de search_path que a #844 errou e o E2 re-medido (#854)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "0fd9382",
     "date": "2026-12-12",
@@ -139731,45 +139776,6 @@
      "docs/pendencias/WIRING-05-securityauditdashboard.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "ebb8f03",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)",
-    "files": [
-     "bun.lock",
-     "docs/agentes/telefonia-voip.md",
-     "docs/edge-functions/README.md",
-     "supabase/functions/voip-trunks-healthcheck/index.test.ts",
-     "supabase/functions/voip-trunks-healthcheck/index.ts"
-    ]
-   },
-   {
-    "sha": "a6e05f6",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): corrigir o encoding da etapa 301 no plano (#815)",
-    "files": [
-     "docs/qa/04-PLANO.md"
-    ]
-   },
-   {
-    "sha": "c7d7efe",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(telefonia): gravar na trilha a sugestao de reconectar o SIP (#805)",
-    "files": [
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/seed-rls-fixtures.sh",
-     "src/hooks/__tests__/useVoipAutoRemediation.coverage.test.tsx",
-     "src/hooks/useSipCall.ts",
-     "src/hooks/useVoipAutoRemediation.ts",
-     "supabase/migrations/20261213001000_reconnect_sip_na_trilha.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/voip_remediacao_trilha_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -139779,11 +139785,11 @@
    ],
    [
     "docs/qa/04-PLANO.md",
-    5
+    3
    ],
    [
     "supabase/migrations/manifest.json",
-    4
+    3
    ],
    [
     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
@@ -139806,20 +139812,32 @@
     2
    ],
    [
-    "docs/edge-functions/README.md",
-    2
-   ],
-   [
     "scripts/inventario/gerar-banco.mjs",
     2
    ],
    [
-    "bun.lock",
-    2
+    "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
+    1
    ],
    [
-    "docs/agentes/telefonia-voip.md",
-    2
+    "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
+    1
+   ],
+   [
+    "docs/audits/pendencias-2026-07.md",
+    1
+   ],
+   [
+    "scripts/bundle-budget.json",
+    1
+   ],
+   [
+    "src/lib/__tests__/performance-optimizations.test.ts",
+    1
+   ],
+   [
+    "vite.config.ts",
+    1
    ],
    [
     "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
@@ -139839,18 +139857,6 @@
    ],
    [
     "inventario/estado/edges.json",
-    1
-   ],
-   [
-    "inventario/estado/rotas.json",
-    1
-   ],
-   [
-    "supabase/migrations/20261213130000_queue_skill_requirements.sql",
-    1
-   ],
-   [
-    "supabase/tests/queue_skill_requirements_rls_test.sql",
     1
    ]
   ]

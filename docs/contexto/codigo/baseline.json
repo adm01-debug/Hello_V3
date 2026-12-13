@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0fd93821e5fa4bfde5ec777d1175cc42c3142351",
+  "commit": "52a00bb733fa92a9644fccdf5e8332901d74da0b",
   "branch": "main",
-  "data_commit": "2026-12-12T23:50:56-03:00",
+  "data_commit": "2026-12-13T00:03:22-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "52a00bb",
+    "data": "2026-12-13",
+    "assunto": "perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)"
+   },
+   {
+    "sha": "0b2c58f",
+    "data": "2026-12-13",
+    "assunto": "perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)"
+   },
+   {
+    "sha": "7eeaa35",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): registrar C7 fechado, o pin de search_path que a #844 errou e o E2 re-medido (#854)"
+   },
    {
     "sha": "0fd9382",
     "data": "2026-12-12",
@@ -116,36 +131,21 @@
     "sha": "9a0677f",
     "data": "2026-12-12",
     "assunto": "fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)"
-   },
-   {
-    "sha": "1df496d",
-    "data": "2026-12-12",
-    "assunto": "fix(inventario): ler o ledger publico e aceitar tests/e2e (#826)"
-   },
-   {
-    "sha": "71f247a",
-    "data": "2026-12-12",
-    "assunto": "docs(manifest): cobrir as 4 migrations recentes sem entrada (#827)"
-   },
-   {
-    "sha": "5746e14",
-    "data": "2026-12-12",
-    "assunto": "chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)"
    }
   ],
-  "arquivos_mudados_7d": 565,
+  "arquivos_mudados_7d": 569,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 256
+    "mudancas": 255
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -250,10 +250,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "deno.lock",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 7
    },
@@ -266,11 +262,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "scripts/bundle-budget.json",
     "mudancas": 6
    },
    {
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2175,
+  "arquivos_total": 2177,
   "arquivos_codigo": 1539,
-  "linhas_codigo": 207033,
+  "linhas_codigo": 207114,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -330,9 +330,9 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 367,
+  "migrations": 368,
   "cron_jobs": 34,
-  "testes": 603,
+  "testes": 604,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140
@@ -424,7 +424,7 @@
   },
   "src/lib": {
    "arquivos": 189,
-   "linhas": 22038
+   "linhas": 22084
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -456,7 +456,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 38
+   "linhas": 73
   },
   "vitest.config.ts": {
    "arquivos": 1,

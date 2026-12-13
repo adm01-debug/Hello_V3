@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)",
+   "perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)",
+   "chore(docs): registrar C7 fechado, o pin de search_path que a #844 errou e o E2 re-medido (#854)",
    "fix(banco): fixar search_path em helpers.notification_source_type_valido(text) (A-376) (#852)",
-   "fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)",
-   "chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)",
-   "infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)",
-   "chore: inventario do estado real [auto] (#848)"
+   "fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)"
   ]
  },
  "pr_template": null,
