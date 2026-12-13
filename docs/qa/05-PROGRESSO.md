@@ -1024,3 +1024,20 @@ zerada, `recriar` (banco virgem) e producao passam a descrever o mesmo RLS pela 
 
 **Licao.** `pendentes: 0` no workflow nao prova nada - ele conta **nomes de arquivo**. A prova e o ledger
 (`public.schema_migrations`) e o estado do objeto em producao (`pg_policies`, `pg_constraint`).
+
+## A-382: triagem final das branches restantes (2026-12-13, sessao 7)
+
+Depois do apply do A-381, o remoto ficou com **7** branches. Cada uma foi aberta e medida antes de qualquer decisao.
+
+| branch | veredito | prova |
+| --- | --- | --- |
+| `automation/inventario-estado` | **removida** (tag `arquivo/20261213/automation-inventario-estado-261213-0033`) | `git diff origin/main origin/automation/inventario-estado -- inventario/estado/` = **vazio**; o conteudo entrou pela PR **#848**, mergeada as 2026-12-13 com os 3 checks verdes |
+| `contexto` | **mantida** - nao e trabalho pendente | gerada por `contexto.yml` (`[skip ci]`, sem PR, `git push HEAD:refs/heads/contexto`); o proprio cabecalho do workflow diz "nunca abra PR dela". Canal vivo de leitura, nao fila de merge |
+| `dependabot/*` x4 (react 19.3.1, react-day-picker 10.0.2, tailwindcss 4.3.5, @types/node 26.6.11) | **fechadas por decisao, em 2026-12** | PRs #820, #821, #822, #823 todas `closed`, `merged=false`, com o motivo registrado: bump **major** nao entra como etapa atomica e PR de dependabot nunca fica verde aqui (sem secrets, o E2E roda sem ambiente - provado na #819). As branches sobraram orfas do fechamento |
+
+**Fato que vale registrar sobre o watchdog.** A duvida que ficou aberta na sessao anterior ("o workflow do inventario cria mesmo a PR?") esta resolvida por
+evidencia: a rodada `49046311599` (2026-12-13) fez `git push --force` na branch e `gh pr merge --auto --squash` com `PR_NUMBER: 848`; a **#848** apareceu com
+`Lint`, `Banco descartavel` e `Security` **verdes** e foi mergeada. O watchdog esta funcional de ponta a ponta - nao era verde-por-arte.
+
+**As 4 branches dependabot ficam no remoto de proposito**: apagar exigiria reabrir a mesma discussao de bump major. Elas nao contem nada alem da linha
+`package.json` que a PR fechada descrevia, entao nao ha trabalho escondido ali.
