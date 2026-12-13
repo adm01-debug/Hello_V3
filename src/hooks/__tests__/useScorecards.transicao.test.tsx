@@ -10,6 +10,7 @@ const estado = {
   atual: 'draft' as string | null,
   erroLeitura: null as { message: string } | null,
   erroUpdate: null as { message: string } | null,
+  linhasUpdate: 1 as number,
 };
 const updateMock = vi.fn();
 
@@ -26,7 +27,13 @@ vi.mock('@/integrations/supabase/client', () => ({
 
         builder.update = vi.fn((valores: Record<string, unknown>) => {
           updateMock(valores);
-          return { eq: vi.fn(() => Promise.resolve({ error: estado.erroUpdate })) };
+          // `.select("id")` depois do `.eq()`: a resposta traz as linhas que a
+          // RLS deixou gravar (0 linhas = nada mudou, sem `error`).
+          const resultado = () => Promise.resolve({
+            data: estado.erroUpdate || estado.linhasUpdate === 0 ? [] : [{ id: 'sc-1' }],
+            error: estado.erroUpdate,
+          });
+          return { eq: vi.fn(() => ({ select: vi.fn(resultado) })) };
         });
         // O mesmo builder atende leitura e escrita: eq encadeia e quem resolve
         // e o metodo final (maybeSingle, in, then).
@@ -64,6 +71,7 @@ describe('useScorecards.updateStatus', () => {
     estado.atual = 'draft';
     estado.erroLeitura = null;
     estado.erroUpdate = null;
+    estado.linhasUpdate = 1;
   });
 
   it('aceita draft -> submitted', async () => {
@@ -115,5 +123,17 @@ describe('useScorecards.updateStatus', () => {
     await act(async () => { ok = await result.current.updateStatus('sc-1', 'submitted'); });
     expect(ok).toBe(false);
     expect(toast.error).toHaveBeenCalledWith('Erro ao atualizar a avaliação');
+  });
+
+  // RLS sem policy de escrita devolve 0 linhas com `error` nulo: antes o botao
+  // dizia "Avaliação enviada" sem ter gravado nada.
+  it('nao anuncia sucesso quando nenhuma linha foi atualizada', async () => {
+    estado.linhasUpdate = 0;
+    const result = await montar();
+    let ok: boolean | undefined;
+    await act(async () => { ok = await result.current.updateStatus('sc-1', 'submitted'); });
+    expect(ok).toBe(false);
+    expect(toast.error).toHaveBeenCalledWith('Avaliação não atualizada');
+    expect(toast.success).not.toHaveBeenCalled();
   });
 });
