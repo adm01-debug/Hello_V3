@@ -182,6 +182,13 @@ end $$;
 
 -- 5: outro agente nao grava na sessao alheia
 \if :tem_outro
+-- A role authenticated nao enxerga user_roles de outro usuario (RLS da
+-- propria tabela), entao a exclusao de admin/supervisor tem que rodar com a
+-- role de superusuario -- como ja acontece na sonda `tem_outro` acima, que
+-- roda antes do `set local role authenticated`. Selecionar depois do SET
+-- deixava o NOT EXISTS sempre verdadeiro e o "outro" saia admin: o teste
+-- acusava a policy aberta quando a policy estava correta.
+reset role;
 select up.id as outro_id
   from public.user_profiles up
  where up.id <> :'dono_id'
@@ -194,6 +201,7 @@ select up.id as outro_id
    )
  order by up.id
  limit 1 \gset
+set local role authenticated;
 
 select set_config('request.jwt.claims', json_build_object('sub', :'outro_id')::text, true);
 do $$
