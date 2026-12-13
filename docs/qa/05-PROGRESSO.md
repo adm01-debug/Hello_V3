@@ -948,3 +948,32 @@ Ou seja, **nao ha codigo de edge parado esperando deploy** - o cenario que produ
 - `entity_versions` tem **0 linhas** e nenhum consumidor em `src/` ou `supabase/functions/` (so o tipo gerado). `user_preferences`, `ai_call_triage` e `crm_sync_queue` tambem estao em 0 linhas; `retencao_execucoes` tem 54.
 
 **C4 re-medido:** 33 das 103 pastas de edge chamam `validate()` (era 30 de 98). **E2 re-medido** com os quatro numeros acima, e o custo de cada um medido antes de propor DDL - `unused_index` sao 238 indices, 6.456 kB no total, nenhum acima de 1 MB.
+
+---
+
+## A-380: a regra das duplicatas de policy estava errada (2026-12-13, sessao 7)
+
+**O que a CI pegou.** A etapa 330 abriu a #855 com 379 `drop policy`, geradas por uma query que tratava como "duplicata exclusiva"
+todo `(tabela, comando)` com **uma** policy quando a tabela tinha **mais de uma** policy no total. Resultado medido no banco virgem:
+`storage_objects_policies_rls_test.sql: FALHA 6: public passou a ter 91 policies (esperado >= 463)` e **25 testes de RLS no vermelho** -
+`call_sessions` sem UPDATE para `authenticated` (o agente nao grava desfecho nem CALL_ID), `crm_sync_queue`, `learning_completions` e
+`rate_limit_logs` sem UPDATE, `geo_settings`/`geo_restrictions` sem escrita de admin, `permissions` sem SELECT, `client_errors` com 0
+policies, `voip_recommendation_actions` sem INSERT, `agent_devices` sem nenhuma policy. A #855 foi **fechada sem merge** com a evidencia
+no proprio PR; producao nunca recebeu o apply, entao nenhum dado ou acesso foi afetado.
+
+**A regra certa.** Duplicata de policy so existe quando o mesmo `tablename + cmd + roles + qual + with_check` aparece mais de uma vez.
+Medido assim em producao (`470` policies em `public`), sobram **2** grupos:
+
+| tabela | fica | sai |
+| --- | --- | --- |
+| `audit_logs` | `Block direct insert audit_logs` | `Deny direct insert audit_logs` |
+| `login_attempts` | `Deny direct insert login_attempts public` | `Block direct insert login_attempts` |
+
+Os dois pares sao `PERMISSIVE` / `to authenticated` / `INSERT` / `with check (false)`: a uniao de duas regras `false` continua `false`,
+o INSERT direto segue barrado. As outras **165** linhas do advisor sao policies `PERMISSIVE` **distintas** (roles ou expressoes
+diferentes) - a uniao delas e o comportamento de hoje e apagar qualquer uma muda o resultado do RLS. Ou seja: `multiple_permissive_policies`
+nao baixa de 167 para perto de zero; o piso real e **165**, e as 165 sao decisao de produto, policy por policy.
+
+**Licao operacional.** `recriar` (banco virgem) valida sintaxe e ordem de migration; quem mede o **comportamento** do RLS e o job
+`Banco descartavel - apply + RLS`. Uma migration de policy precisa passar nos dois, e o numero de policies de `public` e o primeiro
+sinal de dano colateral.
