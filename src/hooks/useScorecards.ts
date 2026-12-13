@@ -102,10 +102,18 @@ export function useScorecards(callSessionId?: string) {
       logger.warn("scorecard.transicao_invalida", { de: atual, para: status });
       return false;
     }
-    const { error } = await supabase
+    // RLS sem policy devolve 0 linhas com `error` nulo: sem esta checagem o
+    // botao diria "aprovada" sem ter aprovado nada.
+    const { data: atualizados, error } = await supabase
       .from("call_scorecards").update({ status, updated_at: new Date().toISOString() })
-      .eq("id", scorecardId);
+      .eq("id", scorecardId)
+      .select("id");
     if (error) { toast.error("Erro ao atualizar a avaliação"); logger.error(error.message); return false; }
+    if (!atualizados || atualizados.length === 0) {
+      toast.error("Avaliação não atualizada");
+      logger.warn("scorecard.status_sem_efeito", { id: scorecardId, para: status });
+      return false;
+    }
     toast.success(status === "approved" ? "Avaliação aprovada" : "Avaliação enviada");
     await refresh();
     return true;
