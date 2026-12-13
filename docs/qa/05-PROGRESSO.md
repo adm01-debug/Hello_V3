@@ -977,3 +977,18 @@ nao baixa de 167 para perto de zero; o piso real e **165**, e as 165 sao decisao
 **Licao operacional.** `recriar` (banco virgem) valida sintaxe e ordem de migration; quem mede o **comportamento** do RLS e o job
 `Banco descartavel - apply + RLS`. Uma migration de policy precisa passar nos dois, e o numero de policies de `public` e o primeiro
 sinal de dano colateral.
+
+**A-373 - a mesma chamada gerava duas linhas de qualidade, com dois nomes de canal (etapa 327).** Medido em 2026-12-13.
+
+`call_quality_metrics.channel` convivia com tres grafias: o front gravava `'sip'` (`useSipCall.ts:75`) e `'webrtc'` (padrao do hook), a edge `voip-load-test` gravava `"SIP"` (`index.ts:35`) e havia o legado `'SIP/test-trunk'`. O padrao B6 (`20261123002000_b6_text_domain_checks.sql`, nota final) deixou esta coluna fora do CHECK exatamente por isso: um dominio fechado rejeitaria pelo menos um dos produtores.
+
+A medicao do fio revelou o defeito maior: `UnifiedSoftphone.tsx:371` passa `pc={activeChannel === 'sip' ? sipCall.pc : null}` para `ActiveCallDisplay`, que renderiza `VoipQualityIndicator`; o `pc` e o `activePc` do `useSipCall` (`useSipCall.ts:480`). Como os **dois** monitores subiam com `persistOnEnd: true` sobre o **mesmo** `RTCPeerConnection`, cada chamada SIP terminava gravando **duas** linhas: uma `'sip'` (monitor do `useSipCall`, dono da chamada) e outra `'webrtc'` (indicador, canal padrao). Consequencia no negocio: qualquer media por canal contava a mesma voz duas vezes, em canais diferentes.
+
+**Correcao em tres partes:**
+1. `VoipQualityIndicator` virou somente exibicao (`persistOnEnd: false`) -- o unico gravador passa a ser o monitor do `useSipCall`, que tem `callSessionId`, `agentName` e o canal certo.
+2. a edge `voip-load-test` passou a gravar `"sip"` em vez de `"SIP"`.
+3. migration `20261213160000_call_quality_metrics_canal_dominio.sql` fecha o dominio (`channel in ('sip','webrtc')`), normalizando antes o legado com `split_part(lower(channel),'/',1)` (o `SIP/test-trunk` vira `sip`) e **abortando com mensagem clara** se aparecer valor fora do dominio, em vez de coagir dado.
+
+**Verificado:** tabela com **0 linhas** em producao (`select channel, count(*) ...` vazio), entao o CHECK nao tem dado a rejeitar. Dry-run da migration inteira em producao dentro de `begin/rollback`: aplicou, recusou `'SIP'` com `23514`, aceitou `'sip'`, `'webrtc'` e o padrao da coluna, e o rollback deixou a tabela com 0 linhas e **sem** a constraint. Teste de regressao de UI (`VoipQualityIndicator.naoPersiste.test.tsx`) passa, cobrando `persistOnEnd: false`. Teste SQL novo `call_quality_metrics_canal_dominio_rls_test.sql` com guarda de ledger (4 passos, transacao revertida).
+
+**Nao verificado:** chamada SIP real ponta a ponta apos o merge (precisa de tronco ativo e navegador).

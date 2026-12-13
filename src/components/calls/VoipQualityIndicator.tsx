@@ -9,7 +9,10 @@ interface VoipQualityIndicatorProps {
 }
 
 export function VoipQualityIndicator({ pc, callSessionId }: VoipQualityIndicatorProps) {
-  const quality = useVoipQualityMonitor(pc, { callSessionId, persistOnEnd: true });
+  // So exibe: quem grava em call_quality_metrics e o monitor do useSipCall, dono da
+  // chamada (canal correto e UM registro por chamada). Com persistOnEnd aqui, o mesmo
+  // RTCPeerConnection era gravado duas vezes -- uma como 'sip', outra com o canal padrao.
+  const quality = useVoipQualityMonitor(pc, { callSessionId, persistOnEnd: false });
 
   if (quality.label === 'unknown') return null;
 

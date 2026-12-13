@@ -32,7 +32,7 @@ serve(async (req) => {
         .from("call_quality_metrics")
         .insert({
           agent_name: "Load Test Bot",
-          channel: "SIP",
+          channel: "sip",
           mos_avg: 4.2 + (Math.random() * 0.5),
           jitter_avg_ms: 10 + (Math.random() * 20),
           packet_loss_pct: Math.random() * 2,
