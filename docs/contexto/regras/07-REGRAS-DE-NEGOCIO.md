@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd3834c51e` · branch `main` · 2026-12-13 04:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c24b9fe84` · branch `main` · 2026-12-13 04:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | `id` | PK; default gen_random_uuid() |
 | `role_permissions` | `role` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório; FK → permissions.id ON DELETE CASCADE |
-| … +1109 linhas — lista completa em `context.json` | | |
+| … +1110 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -2835,7 +2835,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4183 testes em 511 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4185 testes em 512 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3139,7 +3139,7 @@ _nenhum item encontrado_
 | `supabase/functions/voip-trunks-healthcheck/index.test.ts` | 6 | voip-trunks-healthcheck: CORS handling · voip-trunks-healthcheck: returns 401 for unauthorized requests · voip-trunks-healthcheck: basic execution logic · voip-trunks-healthcheck: mede OPTIONS SIP de verdade em servidor TCP … |
 | `supabase/functions/whatsapp-inbound/contract.test.ts` | 6 | WhatsApp Inbound V1 - Valid Payload · WhatsApp Inbound V1 - Missing Required Fields · WhatsApp Inbound V1 - Invalid Attachment URL · WhatsApp Inbound V2 - Valid Payload (New ID field) … |
 | `tests/e2e/legado/login.spec.ts` | 6 | Login — estrutura da tela · exibe o formulario de login · nao envia com campos vazios (email required) · credencial invalida nao entra … |
-| … +211 linhas — lista completa em `context.json` | | |
+| … +212 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

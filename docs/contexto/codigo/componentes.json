@@ -1210,7 +1210,7 @@
     "VoipQualityIndicator"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 93,
    "dominio": "components/calls",
    "hooks_locais": [
     "useVoipQualityMonitor"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd3834c51ed8d6c231833cda20e197a1e4de67e7",
+  "commit": "4c24b9fe842aea6f847e79bf977392277c4c2ab7",
   "branch": "main",
-  "data_commit": "2026-12-13T00:48:50-03:00",
+  "data_commit": "2026-12-13T01:24:45-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4c24b9f",
+    "data": "2026-12-13",
+    "assunto": "fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)"
+   },
    {
     "sha": "fd3834c",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "e9067c4",
     "data": "2026-12-12",
     "assunto": "fix(banco): fixa security_invoker nas 3 views de diagnostico e fecha o drift (etapa 320) (#834)"
-   },
-   {
-    "sha": "9f7285b",
-    "data": "2026-12-12",
-    "assunto": "fix(inventario): remove dois falsos positivos do gerador (RLS allowlist e invoke em comentario) (#832)"
    }
   ],
-  "arquivos_mudados_7d": 571,
+  "arquivos_mudados_7d": 546,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 172
+    "mudancas": 173
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 55
+    "mudancas": 57
    },
    {
     "pasta": "docs/edge-functions/README.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 172
+    "mudancas": 173
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2179,
-  "arquivos_codigo": 1539,
-  "linhas_codigo": 207114,
+  "arquivos_total": 2182,
+  "arquivos_codigo": 1540,
+  "linhas_codigo": 207152,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 369,
+  "migrations": 370,
   "cron_jobs": 34,
-  "testes": 605,
+  "testes": 607,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 416,
-   "linhas": 49827
+   "arquivos": 417,
+   "linhas": 49865
   },
   "src/contexts": {
    "arquivos": 7,

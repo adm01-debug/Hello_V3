@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (493)",
+   "co-localizado (__tests__) (494)",
    "tests/ (16)",
    "co-localizado (*.test) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)",
    "perf(banco): apagar os 2 pares de policies realmente identicas (etapa 330, A-380) (#857)",
    "chore(docs): medir de novo C4 e E2 e registrar a divergencia producao x migrations (A-379) (#856)",
    "perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)",
-   "perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)",
-   "chore(docs): registrar C7 fechado, o pin de search_path que a #844 errou e o E2 re-medido (#854)"
+   "perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)"
   ]
  },
  "pr_template": null,

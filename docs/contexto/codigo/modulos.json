@@ -623,8 +623,8 @@
   {
    "modulo": "components/calls",
    "arquivos": 24,
-   "testes": 12,
-   "linhas": 3490,
+   "testes": 13,
+   "linhas": 3493,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

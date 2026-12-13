@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fd3834c51ed8d6c231833cda20e197a1e4de67e7",
+  "sha": "4c24b9fe842aea6f847e79bf977392277c4c2ab7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 04:18 UTC",
-  "files_total": 2229,
-  "code_files": 1996,
-  "code_lines": 245058
+  "generated_at": "2026-12-13 04:53 UTC",
+  "files_total": 2232,
+  "code_files": 1999,
+  "code_lines": 245208
  },
  "version": "1.3.2",
- "facts_hash": "2d0b5eb4f4641009",
+ "facts_hash": "67c1e6573e7bea44",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,9 +190,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 763,
+   ".tsx": 764,
    ".ts": 733,
-   ".sql": 456,
+   ".sql": 458,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -11427,7 +11427,8 @@
      }
     ],
     "constraints": [
-     "constraint call_quality_metrics_quality_label_check CHECK ( quality_label IS NULL OR lower(quality_label) IN ('excellent', 'good', 'fair', 'poor', 'unknown') )"
+     "constraint call_quality_metrics_quality_label_check CHECK ( quality_label IS NULL OR lower(quality_label) IN ('excellent', 'good', 'fair', 'poor', 'unknown') )",
+     "constraint call_quality_metrics_channel_check check (channel in ('sip', 'webrtc'))"
     ],
     "src": "supabase/migrations/20260515170309_98507006-514f-467b-b3e7-a1f30f5377d4.sql",
     "comment": "",
@@ -28100,12 +28101,14 @@
    "supabase/migrations/20261213130000_queue_skill_requirements.sql",
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+   "supabase/migrations/20261213160000_call_quality_metrics_canal_dominio.sql",
    "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
    "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
    "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
+   "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
    "supabase/tests/call_scorecards_status_rls_test.sql",
    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
    "supabase/tests/call_sessions_status_check_rls_test.sql",
@@ -35722,7 +35725,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 416,
+  "components_count": 417,
   "hooks": [
    {
     "name": "useContacts",
@@ -36961,8 +36964,8 @@
   },
   {
    "module": "src/components",
-   "files": 416,
-   "lines": 49827,
+   "files": 417,
+   "lines": 49865,
    "tables": [
     "accounts",
     "agent_goals",
@@ -38210,8 +38213,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 369,
-   "lines": 27027,
+   "files": 370,
+   "lines": 27063,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38302,8 +38305,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 85,
-   "lines": 10701,
+   "files": 86,
+   "lines": 10777,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38313,6 +38316,7 @@
     "supabase/tests/add_missing_fks_rls_test.sql",
     "supabase/tests/agents_status_vocabulario_rls_test.sql",
     "supabase/tests/cadence_tick_rls_test.sql",
+    "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
     "supabase/tests/call_scorecards_status_rls_test.sql",
     "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
     "supabase/tests/call_sessions_status_check_rls_test.sql",
@@ -38388,8 +38392,7 @@
     "supabase/tests/role_source_of_truth_rls_test.sql",
     "supabase/tests/search_path_helpers_valido_rls_test.sql",
     "supabase/tests/storage_objects_policies_rls_test.sql",
-    "supabase/tests/sync_colaboradores_dp_rls_test.sql",
-    "supabase/tests/unique_conversation_message_id_rls_test.sql"
+    "supabase/tests/sync_colaboradores_dp_rls_test.sql"
    ]
   },
   {
@@ -53549,6 +53552,11 @@
     "rule": "constraint call_quality_metrics_quality_label_check CHECK ( quality_label IS NULL OR lower(quality_label) IN ('excellent', 'good', 'fair', 'poor', 'unknown') )"
    },
    {
+    "table": "call_quality_metrics",
+    "column": "(tabela)",
+    "rule": "constraint call_quality_metrics_channel_check check (channel in ('sip', 'webrtc'))"
+   },
+   {
     "table": "voip_quality_alerts",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -63708,6 +63716,14 @@
    {
     "file": "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
     "name": "nao mexe no audio do SIP quando a chamada e de outro canal"
+   },
+   {
+    "file": "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
+    "name": "VoipQualityIndicator"
+   },
+   {
+    "file": "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
+    "name": "apenas exibe: nao persiste metrica (quem grava e o monitor do useSipCall)"
    },
    {
     "file": "src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts",
@@ -102368,7 +102384,7 @@
   },
   "src/components/calls/VoipQualityIndicator.tsx": {
    "path": "src/components/calls/VoipQualityIndicator.tsx",
-   "lines": 90,
+   "lines": 93,
    "exports": [
     "function VoipQualityIndicator"
    ]
@@ -102470,6 +102486,15 @@
     "instrui o agente quando o microfone e negado",
     "aplica no audio do SIP o mute pedido pelo estado da chamada",
     "nao mexe no audio do SIP quando a chamada e de outro canal"
+   ]
+  },
+  "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx": {
+   "path": "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "VoipQualityIndicator",
+    "apenas exibe: nao persiste metrica (quem grava e o monitor do useSipCall)"
    ]
   },
   "src/components/calls/live-transcription/TranscriptList.tsx": {
@@ -138607,6 +138632,10 @@
    "lines": 51,
    "uses_service_role": true
   },
+  "supabase/migrations/20261213160000_call_quality_metrics_canal_dominio.sql": {
+   "path": "supabase/migrations/20261213160000_call_quality_metrics_canal_dominio.sql",
+   "lines": 36
+  },
   "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql": {
    "path": "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
    "lines": 29
@@ -138643,6 +138672,11 @@
     "values (v_cad_tipo, v_contato, 'Gate 085 Agente', 'active', now() - interval '8 years')",
     "values (v_cad_zero, v_contato, 'Gate 085 Agente', 'active', now() - interval '7 years')"
    ]
+  },
+  "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql": {
+   "path": "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
+   "lines": 76,
+   "is_test": true
   },
   "supabase/tests/call_scorecards_status_rls_test.sql": {
    "path": "supabase/tests/call_scorecards_status_rls_test.sql",
@@ -139425,10 +139459,24 @@
   }
  },
  "git": {
-  "sha": "fd3834c51ed8d6c231833cda20e197a1e4de67e7",
+  "sha": "4c24b9fe842aea6f847e79bf977392277c4c2ab7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "4c24b9f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/calls/VoipQualityIndicator.tsx",
+     "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
+     "supabase/functions/voip-load-test/index.ts",
+     "supabase/migrations/20261213160000_call_quality_metrics_canal_dominio.sql",
+     "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql"
+    ]
+   },
    {
     "sha": "fd3834c",
     "date": "2026-12-13",
@@ -139732,22 +139780,12 @@
     "files": [
      "supabase/migrations/manifest.json"
     ]
-   },
-   {
-    "sha": "5746e14",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(deps): typescript-eslint 8.74.0 -> 8.75.0 (#824)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    20
    ],
    [
     "docs/audits/pendencias-2026-07.md",
@@ -139782,6 +139820,26 @@
     2
    ],
    [
+    "src/components/calls/VoipQualityIndicator.tsx",
+    1
+   ],
+   [
+    "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/voip-load-test/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261213160000_call_quality_metrics_canal_dominio.sql",
+    1
+   ],
+   [
+    "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
     1
    ],
@@ -139803,26 +139861,6 @@
    ],
    [
     "src/lib/__tests__/performance-optimizations.test.ts",
-    1
-   ],
-   [
-    "vite.config.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261213170000_pin_search_path_helpers_valido.sql",
-    1
-   ],
-   [
-    "supabase/tests/search_path_helpers_valido_rls_test.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
     1
    ]
   ]
