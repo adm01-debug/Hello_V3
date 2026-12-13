@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1f5023c09cac443daa25b76b6d38533bc780ad56` (2026-12-13T10:55:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a8dc7ac0bb745888a6b24224ce0503e3e0437d48` (2026-12-13T13:08:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -401,7 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12117 nós · 31371 arestas · 1093 comunidades · grafo do commit `1f5023c0`
+- 12117 nós · 31371 arestas · 1093 comunidades · grafo do commit `a8dc7ac0`
 - comunidades maiores: lucide-react (293), supabase/client.ts (278), vitest (251), react (206), protectedRoutes.tsx (155), usePageTitle (154), buildCorsHeaders (141), utils.ts (130), @tanstack/react-query (128), badge.tsx (125), cn (116), cors.ts (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -465,6 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `a8dc7ac` fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)
 - 2026-12-13 `1f5023c` fix(deploy-edge): checkout do commit que disparou o run, nao do tip da main (#862)
 - 2026-12-13 `5e3d8be` fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)
 - 2026-12-13 `76afeba` feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)
@@ -479,7 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `92c95dc` fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)
 - 2026-12-13 `afcf9a0` docs(qa): A-388 - estados pendentes conferidos em 13/12 (permissoes, RH, trigger, contexto) (#865)
 - 2026-12-13 `1d14a32` fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)
-- 2026-12-13 `7fc8737` test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1f5023c09cac443daa25b76b6d38533bc780ad56",
+  "sha": "a8dc7ac0bb745888a6b24224ce0503e3e0437d48",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 14:46 UTC",
+  "generated_at": "2026-12-13 16:42 UTC",
   "files_total": 2241,
   "code_files": 2007,
-  "code_lines": 246597
+  "code_lines": 246605
  },
  "version": "1.3.2",
- "facts_hash": "f4eaa7647aa896ef",
+ "facts_hash": "e259d9a5306c05d8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38308,7 +38308,7 @@
   {
    "module": "supabase/tests",
    "files": 86,
-   "lines": 10777,
+   "lines": 10785,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -139316,7 +139316,7 @@
   },
   "supabase/tests/hold_events_write_rls_test.sql": {
    "path": "supabase/tests/hold_events_write_rls_test.sql",
-   "lines": 248,
+   "lines": 256,
    "is_test": true
   },
   "supabase/tests/hold_time_from_events_rls_test.sql": {
@@ -139801,10 +139801,20 @@
   }
  },
  "git": {
-  "sha": "1f5023c09cac443daa25b76b6d38533bc780ad56",
+  "sha": "a8dc7ac0bb745888a6b24224ce0503e3e0437d48",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a8dc7ac",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/tests/hold_events_write_rls_test.sql"
+    ]
+   },
    {
     "sha": "1f5023c",
     "date": "2026-12-13",
@@ -140155,16 +140165,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "f9af0cf",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)",
-    "files": [
-     ".github/workflows/cancel-runs-obsoletos.yml",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -140199,6 +140199,10 @@
    [
     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
     2
+   ],
+   [
+    "supabase/tests/hold_events_write_rls_test.sql",
+    1
    ],
    [
     ".github/workflows/deploy-edge.yml",
@@ -140242,10 +140246,6 @@
    ],
    [
     "src/hooks/useContactAlerts.ts",
-    1
-   ],
-   [
-    "src/hooks/useCrmFieldSuggestions.ts",
     1
    ]
   ]

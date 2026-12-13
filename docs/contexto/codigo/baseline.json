@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1f5023c09cac443daa25b76b6d38533bc780ad56",
+  "commit": "a8dc7ac0bb745888a6b24224ce0503e3e0437d48",
   "branch": "main",
-  "data_commit": "2026-12-13T10:55:48-03:00",
+  "data_commit": "2026-12-13T13:08:53-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a8dc7ac",
+    "data": "2026-12-13",
+    "assunto": "fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)"
+   },
    {
     "sha": "1f5023c",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "52a00bb",
     "data": "2026-12-13",
     "assunto": "perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)"
-   },
-   {
-    "sha": "0b2c58f",
-    "data": "2026-12-13",
-    "assunto": "perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)"
    }
   ],
-  "arquivos_mudados_7d": 583,
+  "arquivos_mudados_7d": 584,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 263
+    "mudancas": 262
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
