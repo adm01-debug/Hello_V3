@@ -35,16 +35,15 @@ for (const bloco of cfg.headers ?? []) {
 const bloqueante = cabecalhos.get('Content-Security-Policy');
 const reportOnly = cabecalhos.get('Content-Security-Policy-Report-Only');
 
-// A CSP aplicada hoje e a de Report-Only: o que ainda quebrar em campo e
-// observado sem derrubar a tela do cliente. O texto da politica e o mesmo nos
-// dois modos, entao o guard confere a politica que esta valendo -- e recusa a
-// ausencia das duas. Quando o dono promover o Report-Only a bloqueante (trocar a
-// chave), o guard continua valendo sem mudanca.
-const politica = bloqueante ?? reportOnly;
+// A CSP bloqueante e a que vale em producao (etapa 026): apagar esse bloco
+// devolveria a tela do cliente ao estado sem politica, entao ele e exigido. A
+// Report-Only continua ao lado como sensor do que ainda quebraria em campo.
+const politica = bloqueante;
 
-if (!politica) {
-  erros.push('nenhuma CSP no vercel.json (bloqueante ou Report-Only)');
-} else if (!reportOnly) {
+if (!bloqueante) {
+  erros.push('Content-Security-Policy bloqueante ausente (a producao voltaria sem CSP)');
+}
+if (!reportOnly) {
   erros.push('Content-Security-Policy-Report-Only ausente (e o sensor de quebra em campo)');
 }
 
@@ -60,9 +59,9 @@ if (politica) {
   const script = diretiva(politica, 'script-src');
   if (script === null) erros.push("CSP sem script-src (cairia em default-src)");
   else {
-    // Em Report-Only a politica e a MEDICAO: o relatorio so mostra o que quebraria
-    // com 'unsafe-inline' e com o frame de video. Em bloqueante, os dois sao erro.
-    if (bloqueante && /unsafe-inline|unsafe-eval/.test(script))
+    // Em bloqueante, 'unsafe-inline'/'unsafe-eval' no script-src deixaria passar
+    // script injetado: e erro. Remoto tambem, porque a cadeia e de origem unica.
+    if (/unsafe-inline|unsafe-eval/.test(script))
       erros.push(`script-src com unsafe-inline/unsafe-eval: ${script}`);
     if (!/(^|\s)'self'(\s|$)/.test(script)) erros.push("script-src sem 'self'");
     if (/https?:/.test(script)) erros.push(`script-src aponta para origem remota: ${script}`);
@@ -89,5 +88,5 @@ if (erros.length) {
   process.exit(1);
 }
 console.log(
-  `check-csp OK: CSP ${bloqueante ? 'bloqueante' : 'em Report-Only'} de origem unica, sem script remoto`,
+  'check-csp OK: CSP bloqueante de origem unica, sem script remoto, com report-only ao lado',
 );
