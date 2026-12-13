@@ -1067,3 +1067,33 @@ registrada como resolvida em `docs/`. Triagem item por item, com a evidencia med
 **Licao.** `int2vector` e 0-indexado: a primeira versao desta medicao usou `(indkey::int2[])[1]` e reportou **134 de 144 FKs sem indice** -
 falso positivo total (`call_quality_metrics.call_session_id` tem `idx_call_quality_metrics_call_session_id`). So `indkey[0]` da o resultado certo.
 Antes de abrir migration de indice, conferir com `pg_indexes` de uma tabela conhecida.
+
+## A-384 - o "drift de 226 migrations" era falso positivo: o ledger de producao e duplo (2026-12-13)
+
+Durante a auditoria desta sessao comparei os **370 arquivos** de `supabase/migrations/` com `public.schema_migrations` e concluí
+**226 migrations nunca registradas** e **4 registros sem arquivo** - o achado mais grave da sessao. Estava errado: a fonte do
+levantamento estava incompleta.
+
+`public.schema_migrations` e o ledger **do fluxo manual** deste repositorio (`.github/workflows/migrations.yml`, modos `arquivo` /
+`registrar`). Ele comeca em **2026-11-25 11:14** e tem **148 linhas**. O Supabase, desde sempre, grava o ledger dele em
+**`supabase_migrations.schema_migrations`** (`version`, `statements`, `name`), e as **279** linhas de la cobrem o periodo anterior.
+O modo `pendentes` do workflow le **as duas** tabelas (`migrations.yml:190-197` e `206-208`) justamente por isso, e o comentario
+das linhas `200-205` registra o bug que ja aconteceu por comparar errado (a etapa 241 nunca roda).
+
+Medicao correta, unindo os dois ledgers (casa por `name` sem `.sql` **ou** por `version` de 14 digitos):
+
+```
+arquivos no repositorio: 370
+supabase_migrations.schema_migrations: 279
+public.schema_migrations:             148
+FALTANDO DE VERDADE:                    0
+```
+
+**Fila de migrations pendentes em producao = 0.** As 6 sondas de efeito que eu tinha rodado antes sao consistentes com isso: o cron
+de coaching (1 job), o de dialer-pacing (1 job) e o `fix_user_delete_cascade` (19 constraints `ON DELETE CASCADE`) existem; as duas
+que voltaram vazias eram **nome de policy chutado** no meu proprio `select`, nao ausencia de migration.
+
+**Licao.** `schema_migrations`, sem qualificador, nao significa nada neste banco: existem **duas** tabelas com esse nome em schemas
+diferentes, com formatos de `version` diferentes (`20261213140000` vs o timestamp do Supabase). Antes de anunciar "migration nao
+aplicada", ler `scripts/ci/apply-migrations.sh` e `migrations.yml` para descobrir **onde o projeto grava o ledger** e casar pelos
+dois. E `count(*)` de um ledger nunca prova efeito: a sonda tem que ser o objeto criado pela migration.
