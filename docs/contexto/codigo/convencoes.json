@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edges): corpo ausente ou nao-JSON responde 400 em vez de 500 em quatro edges (#860)",
+   "chore: inventario do estado real [auto] (#861)",
    "fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)",
    "docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)",
-   "fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)",
-   "perf(banco): apagar os 2 pares de policies realmente identicas (etapa 330, A-380) (#857)",
-   "chore(docs): medir de novo C4 e E2 e registrar a divergencia producao x migrations (A-379) (#856)"
+   "fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a4b495a1b7f334cb6ba326d6dc90434579d0aab9",
+  "sha": "ceccc9080fef898e5f201e324b6b0864ac3b3c63",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 05:54 UTC",
+  "generated_at": "2026-12-13 06:44 UTC",
   "files_total": 2232,
   "code_files": 1999,
-  "code_lines": 245226
+  "code_lines": 245244
  },
  "version": "1.3.2",
- "facts_hash": "5e14b40345ec9a16",
+ "facts_hash": "49385d3404f838c9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37974,7 +37974,7 @@
   {
    "module": "supabase/functions",
    "files": 267,
-   "lines": 30040,
+   "lines": 30058,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -78340,6 +78340,10 @@
    {
     "file": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
     "name": "optional deixa undefined passar"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+    "name": "validate recusa corpo ausente (null) sem lancar"
    },
    {
     "file": "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
@@ -129674,14 +129678,15 @@
   },
   "supabase/functions/_shared/__tests__/validate-schema_test.ts": {
    "path": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
-   "lines": 28,
+   "lines": 38,
    "is_test": true,
    "tests": [
     "number aceita numero e string numerica",
     "number recusa coercao crua (vazio, booleano, array, NaN)",
     "number recusa Infinity",
     "validate mantem o contrato { ok, errors }",
-    "optional deixa undefined passar"
+    "optional deixa undefined passar",
+    "validate recusa corpo ausente (null) sem lancar"
    ]
   },
   "supabase/functions/_shared/__tests__/validate.fuzz.test.ts": {
@@ -129987,7 +129992,7 @@
   },
   "supabase/functions/analyze-sentiment/index.ts": {
    "path": "supabase/functions/analyze-sentiment/index.ts",
-   "lines": 90,
+   "lines": 92,
    "tables": [
     {
      "table": "call_summaries",
@@ -133841,7 +133846,7 @@
   },
   "supabase/functions/record-consent/index.ts": {
    "path": "supabase/functions/record-consent/index.ts",
-   "lines": 104,
+   "lines": 106,
    "tables": [
     {
      "table": "user_profiles",
@@ -134149,7 +134154,7 @@
   },
   "supabase/functions/score-call-attempt/index.ts": {
    "path": "supabase/functions/score-call-attempt/index.ts",
-   "lines": 118,
+   "lines": 120,
    "tables": [
     {
      "table": "contact_engagement_patterns",
@@ -134198,7 +134203,7 @@
   },
   "supabase/functions/search-calls/index.ts": {
    "path": "supabase/functions/search-calls/index.ts",
-   "lines": 136,
+   "lines": 138,
    "exports": [
     "function handler"
    ],
@@ -139459,10 +139464,35 @@
   }
  },
  "git": {
-  "sha": "a4b495a1b7f334cb6ba326d6dc90434579d0aab9",
+  "sha": "ceccc9080fef898e5f201e324b6b0864ac3b3c63",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "ceccc90",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(edges): corpo ausente ou nao-JSON responde 400 em vez de 500 em quatro edges (#860)",
+    "files": [
+     "docs/audits/pendencias-2026-07.md",
+     "docs/edge-functions/README.md",
+     "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+     "supabase/functions/analyze-sentiment/index.ts",
+     "supabase/functions/record-consent/index.ts",
+     "supabase/functions/score-call-attempt/index.ts",
+     "supabase/functions/search-calls/index.ts"
+    ]
+   },
+   {
+    "sha": "300b9a8",
+    "date": "2026-12-13",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#861)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json"
+    ]
+   },
    {
     "sha": "a4b495a",
     "date": "2026-12-13",
@@ -139762,44 +139792,31 @@
      "scripts/inventario/gerar-banco.mjs",
      "scripts/inventario/gerar-hooks-dormentes.mjs"
     ]
-   },
-   {
-    "sha": "437698b",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(types): remove as tabelas derrubadas e inclui as 3 que faltavam (#831)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "9a0677f",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(dp): ler nivel_hierarquico do DP e destravar o espelho de colaboradores (#828)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
-     "supabase/migrations/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    19
    ],
    [
     "docs/audits/pendencias-2026-07.md",
-    4
+    5
+   ],
+   [
+    "docs/edge-functions/README.md",
+    3
+   ],
+   [
+    "inventario/estado/banco.json",
+    3
    ],
    [
     "docs/qa/04-PLANO.md",
     3
    ],
    [
-    "docs/edge-functions/README.md",
+    "inventario/estado/edges.json",
     2
    ],
    [
@@ -139811,16 +139828,28 @@
     2
    ],
    [
-    "inventario/estado/banco.json",
-    2
-   ],
-   [
-    "supabase/migrations/manifest.json",
-    2
-   ],
-   [
     "docs/audits/auditoria-pendencias-2026-12-05.md",
     2
+   ],
+   [
+    "supabase/functions/_shared/__tests__/validate-schema_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/analyze-sentiment/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/record-consent/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/score-call-attempt/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/search-calls/index.ts",
+    1
    ],
    [
     "deno.lock",
@@ -139844,26 +139873,6 @@
    ],
    [
     "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/voip-load-test/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261213160000_call_quality_metrics_canal_dominio.sql",
-    1
-   ],
-   [
-    "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
-    1
-   ],
-   [
-    "supabase/tests/etapa_330_policies_identicas_test.sql",
     1
    ]
   ]

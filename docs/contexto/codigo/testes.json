@@ -4065,11 +4065,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/validate-schema_test.ts",
    "tipo": "unit",
-   "linhas": 28,
+   "linhas": 38,
    "testa": [
     "supabase/functions/_shared/validator.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",

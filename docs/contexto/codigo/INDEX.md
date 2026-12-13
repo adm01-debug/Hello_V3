@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a4b495a1b7f334cb6ba326d6dc90434579d0aab9` (2026-12-13T02:37:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ceccc9080fef898e5f201e324b6b0864ac3b3c63` (2026-12-13T02:50:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2182 |
 | arquivos_codigo | 1540 |
-| linhas_codigo | 207170 |
+| linhas_codigo | 207188 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -401,14 +401,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12050 nós · 31210 arestas · 1112 comunidades · grafo do commit `a4b495a1`
-- comunidades maiores: cn (306), vitest (280), button.tsx (266), supabase/client.ts (212), usePageTitle (204), react (200), 5. Em uso por rota (182), buildCorsHeaders (167), traceHeaders (139), A-283 — Extração de campos CRM sem gatilho manual (135), dialog.tsx (109), VoipRecommendationsPanel.tsx (105)
+- 12050 nós · 31211 arestas · 1108 comunidades · grafo do commit `ceccc908`
+- comunidades maiores: vitest (258), card.tsx (218), react (196), usePageTitle (182), 5. Em uso por rota (154), supabase (152), react-router-dom (134), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (132), traceHeaders (130), buildCorsHeaders (123), validator.ts (123), badge.tsx (115)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (172)
-- docs/edge-functions/README.md (50)
+- docs/qa/05-PROGRESSO.md (170)
+- docs/edge-functions/README.md (51)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (17)
 - .github/workflows/ci.yml (15)
@@ -417,7 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (13)
 - .env.example (9)
 - package.json (9)
-- src/components/calls/UnifiedSoftphone.tsx (9)
+- src/components/calls/UnifiedSoftphone.tsx (8)
 - src/hooks/useSipCall.ts (8)
 - .github/workflows/inventario-estado-semanal.yml (7)
 - deno.lock (7)
@@ -465,6 +465,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `ceccc90` fix(edges): corpo ausente ou nao-JSON responde 400 em vez de 500 em quatro edges (#860)
+- 2026-12-13 `300b9a8` chore: inventario do estado real [auto] (#861)
 - 2026-12-13 `a4b495a` fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)
 - 2026-12-13 `fef9de6` docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)
 - 2026-12-13 `4c24b9f` fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)
@@ -478,8 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `a47c4c8` chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)
 - 2026-12-12 `f9af0cf` infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)
 - 2026-12-13 `7de482b` chore: inventario do estado real [auto] (#848)
-- 2026-12-12 `190dbe6` docs(qa): auditoria de branches e tags (A-371) (#846)
-- 2026-12-12 `d69c1fb` docs(qa): registrar a auditoria operacional de 13/12 (A-370) (#845)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a4b495a1b7f334cb6ba326d6dc90434579d0aab9",
+  "commit": "ceccc9080fef898e5f201e324b6b0864ac3b3c63",
   "branch": "main",
-  "data_commit": "2026-12-13T02:37:35-03:00",
+  "data_commit": "2026-12-13T02:50:17-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ceccc90",
+    "data": "2026-12-13",
+    "assunto": "fix(edges): corpo ausente ou nao-JSON responde 400 em vez de 500 em quatro edges (#860)"
+   },
+   {
+    "sha": "300b9a8",
+    "data": "2026-12-13",
+    "assunto": "chore: inventario do estado real [auto] (#861)"
+   },
    {
     "sha": "a4b495a",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "1283ae5",
     "data": "2026-12-12",
     "assunto": "infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)"
-   },
-   {
-    "sha": "bf3fe2c",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): registra A-365 (fila de runners travada) com a medicao de 0 runner disponivel (#839)"
-   },
-   {
-    "sha": "2a5331b",
-    "data": "2026-12-12",
-    "assunto": "fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)"
    }
   ],
-  "arquivos_mudados_7d": 547,
+  "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 172
+    "mudancas": 170
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/lib/security",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "pasta": "src/pages/admin",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 172
+    "mudancas": 170
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/hooks/useSipCall.ts",
@@ -259,6 +259,10 @@
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/audits/pendencias-2026-07.md",
     "mudancas": 6
    },
    {
@@ -290,10 +294,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/audits/pendencias-2026-07.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/qa/03-ACHADOS.md",
     "mudancas": 5
    }
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 1
+    "commits": 2
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2182,
   "arquivos_codigo": 1540,
-  "linhas_codigo": 207170,
+  "linhas_codigo": 207188,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "supabase/functions": {
    "arquivos": 267,
-   "linhas": 30040
+   "linhas": 30058
   },
   "tailwind.config.ts": {
    "arquivos": 1,

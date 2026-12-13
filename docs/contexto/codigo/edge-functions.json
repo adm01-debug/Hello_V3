@@ -222,7 +222,7 @@
    "nome": "analyze-sentiment",
    "entrada": "supabase/functions/analyze-sentiment/index.ts",
    "arquivos": 1,
-   "linhas": 90,
+   "linhas": 92,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2063,7 +2063,7 @@
    "nome": "record-consent",
    "entrada": "supabase/functions/record-consent/index.ts",
    "arquivos": 1,
-   "linhas": 104,
+   "linhas": 106,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2253,7 +2253,7 @@
    "nome": "score-call-attempt",
    "entrada": "supabase/functions/score-call-attempt/index.ts",
    "arquivos": 1,
-   "linhas": 118,
+   "linhas": 120,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2289,7 +2289,7 @@
    "nome": "search-calls",
    "entrada": "supabase/functions/search-calls/index.ts",
    "arquivos": 1,
-   "linhas": 136,
+   "linhas": 138,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
