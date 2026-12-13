@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9af0cf9526e1579a951c0554400f269249693f2` (2026-12-12T21:57:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `062e544b2cbdd30508f189e4313f120fe4651d90` (2026-12-12T22:54:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1496), SQL (448), Markdown (140), JavaScript (39), JSON (15), YAML (9), Python (5), Shell (5)
+- linguagens: TypeScript (1496), SQL (450), Markdown (140), JavaScript (39), JSON (15), YAML (9), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2171 |
+| arquivos_total | 2173 |
 | arquivos_codigo | 1539 |
 | linhas_codigo | 207033 |
 | rotas | 110 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 214 |
 | edge_functions | 101 |
 | tabelas | 176 |
-| migrations | 365 |
+| migrations | 366 |
 | cron_jobs | 34 |
-| testes | 601 |
+| testes | 602 |
 | workflows | 8 |
 | scripts | 44 |
 | docs_md | 140 |
@@ -401,8 +401,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12029 nós · 31188 arestas · 1064 comunidades · grafo do commit `f9af0cf9`
-- comunidades maiores: lucide-react (303), vitest (281), supabase/client.ts (242), cn (237), react (200), buildCorsHeaders (184), badge.tsx (178), @tanstack/react-query (177), protectedRoutes.tsx (163), sonner (133), button.tsx (119), ONDA 2 — Fluxos principais quebrados (056–100) (111)
+- 12031 nós · 31190 arestas · 1054 comunidades · grafo do commit `062e544b`
+- comunidades maiores: lucide-react (281), vitest (279), supabase/client.ts (250), react (234), cn (208), buildCorsHeaders (178), @tanstack/react-query (169), protectedRoutes.tsx (155), badge.tsx (153), sonner (140), CallDetailDialog.tsx (121), snapshot.py (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -465,6 +465,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `062e544` fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)
+- 2026-12-13 `a47c4c8` chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)
 - 2026-12-12 `f9af0cf` infra(ci): cancelar obsoletos so derruba run mais antigo que o gatilho (A-372) (#847)
 - 2026-12-13 `7de482b` chore: inventario do estado real [auto] (#848)
 - 2026-12-12 `190dbe6` docs(qa): auditoria de branches e tags (A-371) (#846)
@@ -478,8 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `320a119` fix(ci): autentica o push do inventario com o token do job (#829)
 - 2026-12-12 `1283ae5` infra(ci): cancela runs obsoletos da mesma branch para destravar a fila de runners (#835)
 - 2026-12-12 `bf3fe2c` docs(qa): registra A-365 (fila de runners travada) com a medicao de 0 runner disponivel (#839)
-- 2026-12-12 `2a5331b` fix(test): espera o erro do checkConfiguration em vez do status inicial (#838)
-- 2026-12-12 `9bf18b1` docs(auditoria): comprova que os jobs de cron da etapa de bloat/indices existem em producao (#836)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

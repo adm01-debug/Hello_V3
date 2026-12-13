@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f9af0cf9526e1579a951c0554400f269249693f2",
+  "sha": "062e544b2cbdd30508f189e4313f120fe4651d90",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 01:05 UTC",
-  "files_total": 2221,
-  "code_files": 1988,
-  "code_lines": 244433
+  "generated_at": "2026-12-13 02:11 UTC",
+  "files_total": 2223,
+  "code_files": 1990,
+  "code_lines": 244640
  },
  "version": "1.3.2",
- "facts_hash": "084cebd99661e48e",
+ "facts_hash": "d2945014801df67d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".tsx": 763,
    ".ts": 733,
-   ".sql": 448,
+   ".sql": 450,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -28119,6 +28119,7 @@
    "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
    "supabase/migrations/20261213130000_queue_skill_requirements.sql",
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
+   "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -28162,6 +28163,7 @@
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
    "supabase/tests/goals_achieved_notification_rls_test.sql",
+   "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
    "supabase/tests/hold_events_orfaos_rls_test.sql",
    "supabase/tests/hold_events_write_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
@@ -30686,6 +30688,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_roles_guard_ultimo_admin",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "user_roles_guard_ultimo_admin",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "rh_espelho_sincronizar",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -30738,6 +30756,22 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "user_roles_guard_ultimo_admin",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "user_roles_guard_ultimo_admin",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql"
    }
   ],
   "raises": [
@@ -38190,8 +38224,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 365,
-   "lines": 26802,
+   "files": 366,
+   "lines": 26886,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38282,8 +38316,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 81,
-   "lines": 10382,
+   "files": 82,
+   "lines": 10505,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38333,6 +38367,7 @@
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
     "supabase/tests/goals_achieved_notification_rls_test.sql",
+    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
     "supabase/tests/hold_events_orfaos_rls_test.sql",
     "supabase/tests/hold_events_write_rls_test.sql",
     "supabase/tests/hold_time_from_events_rls_test.sql",
@@ -38368,8 +38403,7 @@
     "supabase/tests/unique_conversation_message_id_rls_test.sql",
     "supabase/tests/user_preferences_rls_test.sql",
     "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
-    "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
-    "supabase/tests/voip_remediacao_trilha_rls_test.sql"
+    "supabase/tests/user_roles_ultimo_admin_rls_test.sql"
    ]
   },
   {
@@ -94989,11 +95023,13 @@
    "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
    "supabase/migrations/20261213130000_queue_skill_requirements.sql",
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
+   "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
+   "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
@@ -97469,6 +97505,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_roles_guard_ultimo_admin",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "user_roles_guard_ultimo_admin",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212120000_guard_ultimo_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "rh_espelho_sincronizar",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -97521,6 +97573,22 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "user_roles_guard_ultimo_admin",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "user_roles_guard_ultimo_admin",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql"
    }
   ],
   "guards": [
@@ -138511,7 +138579,7 @@
   },
   "supabase/migrations/20261212120000_guard_ultimo_admin.sql": {
    "path": "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
-   "lines": 70,
+   "lines": 103,
    "uses_service_role": true
   },
   "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql": {
@@ -138565,6 +138633,11 @@
   "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql": {
    "path": "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "lines": 83,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql": {
+   "path": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+   "lines": 51,
    "uses_service_role": true
   },
   "supabase/tests/add_missing_fks_rls_test.sql": {
@@ -138864,6 +138937,12 @@
    "temporal": [
     "and created_at > now() - interval '1 hour';"
    ]
+  },
+  "supabase/tests/guard_ultimo_admin_acl_rls_test.sql": {
+   "path": "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
+   "lines": 123,
+   "is_test": true,
+   "uses_service_role": true
   },
   "supabase/tests/hold_events_orfaos_rls_test.sql": {
    "path": "supabase/tests/hold_events_orfaos_rls_test.sql",
@@ -139352,10 +139431,31 @@
   }
  },
  "git": {
-  "sha": "f9af0cf9526e1579a951c0554400f269249693f2",
+  "sha": "062e544b2cbdd30508f189e4313f120fe4651d90",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "062e544",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+     "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql"
+    ]
+   },
+   {
+    "sha": "a47c4c8",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "f9af0cf",
     "date": "2026-12-12",
@@ -139658,43 +139758,20 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "a0c0717",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): semear a matriz de permissoes que nunca chegou a producao (#801)",
-    "files": [
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261212233000_semear_matriz_permissoes.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/permissoes_matriz_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "6f18226",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(testes): suite de RLS contra producao volta a passar (#813)",
-    "files": [
-     "supabase/tests/role_helpers_stable_rls_test.sql",
-     "supabase/tests/user_profiles_agent_id_guard_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    20
    ],
    [
     "docs/qa/04-PLANO.md",
-    7
+    6
    ],
    [
     "supabase/migrations/manifest.json",
-    5
+    4
    ],
    [
     ".github/workflows/cancel-runs-obsoletos.yml",
@@ -139729,6 +139806,18 @@
     2
    ],
    [
+    "supabase/migrations/20261212120000_guard_ultimo_admin.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+    1
+   ],
+   [
+    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
+    1
+   ],
+   [
     "inventario/estado/edges.json",
     1
    ],
@@ -139750,18 +139839,6 @@
    ],
    [
     "src/hooks/useConversations.ts",
-    1
-   ],
-   [
-    "src/pages/Inbox.tsx",
-    1
-   ],
-   [
-    ".github/workflows/deploy-edge.yml",
-    1
-   ],
-   [
-    "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
     1
    ]
   ]

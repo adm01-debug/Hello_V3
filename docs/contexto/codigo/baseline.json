@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9af0cf9526e1579a951c0554400f269249693f2",
+  "commit": "062e544b2cbdd30508f189e4313f120fe4651d90",
   "branch": "main",
-  "data_commit": "2026-12-12T21:57:22-03:00",
+  "data_commit": "2026-12-12T22:54:27-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "062e544",
+    "data": "2026-12-12",
+    "assunto": "fix(banco): fechar EXECUTE de anon na funcao do guard do ultimo admin (#844)"
+   },
+   {
+    "sha": "a47c4c8",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): registrar que nao ha fila de migration parada nem matriz de permissoes vazia (A-374) (#850)"
+   },
    {
     "sha": "f9af0cf",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "11e5ad1",
     "data": "2026-12-12",
     "assunto": "docs(telefonia): etapa 162 apontava uma edge que nunca existiu (#818)"
-   },
-   {
-    "sha": "6ddea05",
-    "data": "2026-12-12",
-    "assunto": "docs: estado real do ADR 009 (cadencias e trackers ja implementados) e da decisao 149 (#817)"
-   },
-   {
-    "sha": "ebb8f03",
-    "data": "2026-12-12",
-    "assunto": "fix(voip): healthcheck mede tronco SIP por UDP (provedor so aceita datagrama) (#816)"
    }
   ],
-  "arquivos_mudados_7d": 561,
+  "arquivos_mudados_7d": 563,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 258
+    "mudancas": 257
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2171,
+  "arquivos_total": 2173,
   "arquivos_codigo": 1539,
   "linhas_codigo": 207033,
   "rotas": 110,
@@ -330,9 +330,9 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 365,
+  "migrations": 366,
   "cron_jobs": 34,
-  "testes": 601,
+  "testes": 602,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 140
