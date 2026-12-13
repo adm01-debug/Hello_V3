@@ -1258,3 +1258,43 @@ e oferece a acao de solicitar") **falha** com o `Scheduling.tsx` antigo via `git
 **O que continua pendente na etapa 268:** as telas de configuracao (`admin/ExtensionsAdmin`, `AuditLogs`,
 `BlockedAccessLogs`, `IPWhitelist`, `roles/*`) seguem com texto solto. Nao sao fluxo central e mexer nelas e acabamento,
 nao correcao -- fica registrado para nao confundir com perda de trabalho.
+
+### A-390 - fecho da varredura das 28 linhas IMPLEMENTADO_PARCIAL de `docs/estado/` (13/12)
+
+O A-389 conferiu 11 linhas; este fecha as 17 restantes. Resultado: **nenhuma delas e trabalho parcial recuperavel
+sem DDL** -- 24 estao resolvidas ou sao comportamento por desenho, 2 sao limite estrutural/decisao, e 3 defeitos
+reais foram corrigidos (#867, #868 e a semantica das acoes do painel de recomendacoes). Reimplementar qualquer uma
+delas seria regressao.
+
+**Resolvidas / por desenho (conferidas agora):**
+
+| Linha | Estado real | Prova |
+|---|---|---|
+| `useAgentRanking.createTestData` "fabrica com Math.random" | guard `if (!import.meta.env.DEV) return` na primeira linha -- botao existe, mas em producao nao grava nada | `useAgentRanking.ts:301-305`; botao em `AgentRanking.tsx:50` |
+| `src/lib/voipRecommendationCoaching.ts`, `voice-biometrics.ts`, `health-score.ts`, `security-alerts-export.ts`, `holdReminderSounds.ts` "1-2 consumidores" | cada um tem consumidor real de produto | `VoipRecommendationsPanel`, `useVoiceBiometrics`, `Landing`+`VsThreeCPlus`+`useExtensionsOverview`, `useAlertsExport`, `useHoldReminder` |
+| `settings/VoipSettings.tsx` card estatico | card de atalho para `/admin/voip-trunks`, rota registrada | `protectedRoutes.tsx:191`, `Settings.tsx:136` |
+| `edge-functions/voice-command` "client service-role criado e nunca usado" | **nao existe service_role em `src/`** (unico hit e um comentario em `ObservabilityDashboard.tsx:40`); o hook usa `supabase.functions.invoke` | `grep -rn service_role src/` |
+| `edge-functions/voip-anomaly-detector` | edge presente em `supabase/functions/`, consumida por `useVoipAnomalies.ts` | `ls supabase/functions/voip-anomaly-detector` |
+| `lib-parte2.md:21` (`| 5 | ~440 |`) | linha de total de tabela; nao e item, e soma de contagem | formato do proprio doc |
+
+**Limite estrutural ou decisao (nao entra por conta propria):**
+
+1. `observability/ErrorsTab.tsx` + `VitalsTab.tsx` -- buffer em memoria e **sem tabela** `error_reports`/`web_vitals` no
+   repo. Persistir = DDL (regra 8).
+2. `network/RecommendationInsightsCard.tsx` "Efetividade %" -- **parcialmente corrigido hoje** (#868 + este PR): a
+   acao `link` deixou de contar como aplicada e acoes ja executadas somem da lista, entao o denominador nao infla
+   mais com navegacao nem reoferta. O que continua sem significado causal e o numerador das acoes `function` (mede
+   MOS pre/pos de um teste de conectividade, nao de uma mudanca aplicada) -- corrigir isso e mudar a definicao da
+   metrica (produto), nao so codigo.
+3. `pages/VideoConference.tsx:40` -- sala `meet.jit.si` publica montada por concatenacao de slug, sem JWT.
+
+**Defeito corrigido neste PR (`VoipRecommendationsPanel`):** a acao `link` gravava `Aplicado: ...` e `applied` no
+historico sem tocar no backend, e acao ja executada voltava a ser ofertada na renderizacao seguinte (o painel so
+filtrava por `snoozed`). Agora `link` registra `suggested` com "Abrindo: ..." e `function`/`acknowledge` executados
+saem da lista desta sessao -- `src/components/network/VoipRecommendationsPanel.tsx:74-81,133-154`, teste
+`src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx` (2 casos; os dois falham com o componente
+antigo via `git stash`).
+
+Fecho do A-389 + A-390: as 28 linhas 🟨 de `docs/estado/` estao **todas** conferidas contra a main. `docs/estado/` e
+um retrato de data anterior e envelhece sozinho; antes de qualquer rodada futura que use esse diretorio como fila de
+trabalho, conferir a linha contra o codigo -- refazer o que ja esta pronto tambem e regressao.
