@@ -7,6 +7,7 @@ import {
   FolderSync, Headphones, Heart, LayoutDashboard, Loader2, Network,
   PowerOff, QrCode, Smartphone, Users2, Download,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { PermissionGate } from '@/components/auth/PermissionGate';
 import { useExtensionsAdmin, type ExtensionOverview } from '@/hooks/useExtensionsAdmin';
@@ -145,7 +146,11 @@ export default function ExtensionsAdmin() {
                 {admin.isLoading ? (
                   <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
                 ) : admin.filtered.length === 0 ? (
-                  <div className="text-center py-12 text-muted-foreground">Nenhum ramal encontrado.</div>
+                  <EmptyState
+                    iconType="settings"
+                    title="Nenhum ramal encontrado"
+                    description="Os ramais chegam do provisionamento SIP do tronco — eles não são criados nesta tela. Se você esperava um ramal aqui, confira os filtros de status, tronco e saúde acima antes de concluir que ele não existe."
+                  />
                 ) : (
                   <ExtensionsTable
                     rows={admin.filtered}
