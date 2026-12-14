@@ -239,7 +239,7 @@
       "sessions_single_per_user": false,
       "sessions_tags": null,
       "sessions_timebox": 0,
-      "site_url": "https://hello-v3-juca1.vercel.app/",
+      "site_url": "https://hello-v3-promo-brindes-2027.vercel.app/",
       "sms_autoconfirm": false,
       "sms_max_frequency": 5,
       "sms_messagebird_access_key": null,
@@ -269,7 +269,7 @@
       "smtp_port": null,
       "smtp_sender_name": null,
       "smtp_user": null,
-      "uri_allow_list": "https://hello-v3-juca1.vercel.app/,https://hello-v3-juca1.vercel.app/**,https://hello-*-v3-juca1.vercel.app,https://hello-*-v3-juca1.vercel.app/**",
+      "uri_allow_list": "https://hello-v3-juca1.vercel.app/,https://hello-v3-juca1.vercel.app/**,https://hello-*-v3-juca1.vercel.app,https://hello-*-v3-juca1.vercel.app/**,https://hello-v3-promo-brindes-2027.vercel.app/,https://hello-v3-promo-brindes-2027.vercel.app/**,https://hello-*-v3-promo-brindes-2027.vercel.app,https://hello-*-v3-promo-brindes-2027.vercel.app/**",
       "webauthn_rp_display_name": null,
       "webauthn_rp_id": null,
       "webauthn_rp_origins": null
@@ -38665,12 +38665,18 @@
             {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
-          "triggers": [],
+          "triggers": [
+            "auth.users.on_auth_user_created"
+          ],
           "views": []
         },
         "comment": null,
@@ -38678,7 +38684,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "df8b14ef54edd072",
+        "definition_sha": "a03227038bdec360",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -53729,6 +53735,204 @@
         "detail": "FK sem índice nas colunas ['retrieved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.parked_calls.parked_calls_retrieved_by_fkey",
         "severity": "BAIXA"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.agent_badges",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.agents",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.audit_logs",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.barge_in_sessions",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.blocked_access_logs",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.cadence_enrollments",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.cadence_steps",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.cadences",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.call_alerts",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.call_sessions",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.coaching_recommendations",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.contact_alerts",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.conversation_messages",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.conversations",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.crm_field_suggestions",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.crm_sync_queue",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.deals",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.dialer_campaigns",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.dialer_queue",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.goal_violations",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.hold_alert_settings",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.hold_events",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.live_assist_signals",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.live_sentiment_snapshots",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.notifications",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.parked_calls",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.rate_limit_alerts",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.scheduled_callbacks",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.security_alerts",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.user_profiles",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.voip_trunk_usage_metrics",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.voip_trunks",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.whisper_messages",
+        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -60883,6 +61087,171 @@
       ],
       "tables": [
         {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "agent_badges"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "agents"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "audit_logs"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "barge_in_sessions"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "blocked_access_logs"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "cadence_enrollments"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "cadence_steps"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "cadences"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "call_alerts"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "call_sessions"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "coaching_recommendations"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "contact_alerts"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "conversation_messages"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "conversations"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "crm_field_suggestions"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "crm_sync_queue"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "deals"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "dialer_campaigns"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "dialer_queue"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "goal_violations"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "hold_alert_settings"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "hold_events"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "live_assist_signals"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "live_sentiment_snapshots"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "notifications"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "parked_calls"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "rate_limit_alerts"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "scheduled_callbacks"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "security_alerts"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "user_profiles"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "voip_trunk_usage_metrics"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "voip_trunks"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "whisper_messages"
+        },
+        {
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
           "table": "messages"
@@ -63844,6 +64213,17 @@
       }
     ],
     "triggers": [
+      {
+        "definition": "CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user()",
+        "events": "INSERT",
+        "function": "public.handle_new_user",
+        "level": "ROW",
+        "name": "on_auth_user_created",
+        "schema": "auth",
+        "status": "enabled",
+        "table": "users",
+        "timing": "AFTER"
+      },
       {
         "definition": "CREATE TRIGGER update_account_lockouts_updated_at BEFORE UPDATE ON account_lockouts FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",

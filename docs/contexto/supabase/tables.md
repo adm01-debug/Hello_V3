@@ -8,7 +8,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.account_lockouts](tables/public/account_lockouts.md) | table | sim | 4 | 7 | não |  |
 | [public.accounts](tables/public/accounts.md) | table | sim | 3 | 22 | não |  |
 | [public.active_sessions](tables/public/active_sessions.md) | table | sim | 2 | 11 | não |  |
-| [public.agent_badges](tables/public/agent_badges.md) | table | sim | 2 | 4 | não |  |
+| [public.agent_badges](tables/public/agent_badges.md) | table | sim | 2 | 4 | sim |  |
 | [public.agent_devices](tables/public/agent_devices.md) | table | sim | 5 | 11 | não |  |
 | [public.agent_goals](tables/public/agent_goals.md) | table | sim | 2 | 7 | não |  |
 | [public.agent_ring_settings](tables/public/agent_ring_settings.md) | table | sim | 4 | 9 | não |  |
@@ -17,22 +17,22 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.agent_status_history](tables/public/agent_status_history.md) | table | sim | 1 | 6 | não | Transicoes de agents.status (etapa 296). Fonte de compute-adherence para minutos reais em atendimento; escrita exclusiva do gatilho trg_agents_status_history. |
 | [public.agent_trunk_assignments](tables/public/agent_trunk_assignments.md) | table | sim | 2 | 8 | não |  |
 | [public.agent_weekly_stats](tables/public/agent_weekly_stats.md) | table | sim | 2 | 11 | não |  |
-| [public.agents](tables/public/agents.md) | table | sim | 3 | 12 | não |  |
+| [public.agents](tables/public/agents.md) | table | sim | 3 | 12 | sim |  |
 | [public.ai_call_triage](tables/public/ai_call_triage.md) | table | sim | 3 | 10 | não | Etapa 164: triagem feita pelo analista sobre a analise de IA de uma transcricao (resolvida ou com retorno agendado). Uma linha por transcricao e analista. |
-| [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 11 | não |  |
+| [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 11 | sim |  |
 | [public.badges](tables/public/badges.md) | table | sim | 2 | 10 | não |  |
-| [public.barge_in_sessions](tables/public/barge_in_sessions.md) | table | sim | 2 | 8 | não |  |
+| [public.barge_in_sessions](tables/public/barge_in_sessions.md) | table | sim | 2 | 8 | sim |  |
 | [public.battle_card_triggers](tables/public/battle_card_triggers.md) | table | sim | 2 | 6 | não |  |
 | [public.battle_cards](tables/public/battle_cards.md) | table | sim | 2 | 11 | não |  |
 | [public.bitrix_departments](tables/public/bitrix_departments.md) | table | sim | 1 | 4 | não |  |
 | [public.bitrix_users](tables/public/bitrix_users.md) | table | sim | 1 | 8 | não |  |
-| [public.blocked_access_logs](tables/public/blocked_access_logs.md) | table | sim | 2 | 10 | não |  |
+| [public.blocked_access_logs](tables/public/blocked_access_logs.md) | table | sim | 2 | 10 | sim |  |
 | [public.bot_conversations](tables/public/bot_conversations.md) | table | sim | 3 | 12 | não |  |
-| [public.cadence_enrollments](tables/public/cadence_enrollments.md) | table | sim | 4 | 12 | não |  |
+| [public.cadence_enrollments](tables/public/cadence_enrollments.md) | table | sim | 4 | 12 | sim |  |
 | [public.cadence_step_runs](tables/public/cadence_step_runs.md) | table | sim | 1 | 9 | não |  |
-| [public.cadence_steps](tables/public/cadence_steps.md) | table | sim | 2 | 10 | não |  |
-| [public.cadences](tables/public/cadences.md) | table | sim | 2 | 8 | não |  |
-| [public.call_alerts](tables/public/call_alerts.md) | table | sim | 5 | 8 | não |  |
+| [public.cadence_steps](tables/public/cadence_steps.md) | table | sim | 2 | 10 | sim |  |
+| [public.cadences](tables/public/cadences.md) | table | sim | 2 | 8 | sim |  |
+| [public.call_alerts](tables/public/call_alerts.md) | table | sim | 5 | 8 | sim |  |
 | [public.call_analyses](tables/public/call_analyses.md) | table | sim | 3 | 10 | não |  |
 | [public.call_control_audit_logs](tables/public/call_control_audit_logs.md) | table | sim | 4 | 6 | não |  |
 | [public.call_flows](tables/public/call_flows.md) | table | sim | 2 | 9 | não |  |
@@ -45,7 +45,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.call_recordings](tables/public/call_recordings.md) | table | sim | 3 | 10 | não |  |
 | [public.call_records](tables/public/call_records.md) | table | sim | 2 | 13 | não |  |
 | [public.call_scorecards](tables/public/call_scorecards.md) | table | sim | 2 | 13 | não |  |
-| [public.call_sessions](tables/public/call_sessions.md) | table | sim | 5 | 15 | não |  |
+| [public.call_sessions](tables/public/call_sessions.md) | table | sim | 5 | 15 | sim |  |
 | [public.call_summaries](tables/public/call_summaries.md) | table | sim | 3 | 10 | não |  |
 | [public.call_transcriptions](tables/public/call_transcriptions.md) | table | sim | 3 | 7 | não |  |
 | [public.call_transcripts_searchable](tables/public/call_transcripts_searchable.md) | table | sim | 3 | 8 | não |  |
@@ -55,30 +55,30 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.churn_risk_signals](tables/public/churn_risk_signals.md) | table | sim | 3 | 13 | não |  |
 | [public.client_errors](tables/public/client_errors.md) | table | sim | 3 | 11 | não | Erros nao tratados do navegador (etapa 230 / A-097). Alimentada por src/lib/errorReporter.ts, lida em /admin/client-errors. |
 | [public.coaching_assignments](tables/public/coaching_assignments.md) | table | sim | 4 | 15 | não |  |
-| [public.coaching_recommendations](tables/public/coaching_recommendations.md) | table | sim | 4 | 12 | não |  |
+| [public.coaching_recommendations](tables/public/coaching_recommendations.md) | table | sim | 4 | 12 | sim |  |
 | [public.coaching_timestamps](tables/public/coaching_timestamps.md) | table | sim | 3 | 9 | não |  |
 | [public.compliance_rules](tables/public/compliance_rules.md) | table | sim | 2 | 13 | não |  |
 | [public.compliance_settings](tables/public/compliance_settings.md) | table | sim | 2 | 7 | não |  |
 | [public.consent_history](tables/public/consent_history.md) | table | sim | 2 | 14 | não |  |
 | [public.consent_records](tables/public/consent_records.md) | table | sim | 4 | 16 | não |  |
-| [public.contact_alerts](tables/public/contact_alerts.md) | table | sim | 4 | 12 | não |  |
+| [public.contact_alerts](tables/public/contact_alerts.md) | table | sim | 4 | 12 | sim |  |
 | [public.contact_engagement_patterns](tables/public/contact_engagement_patterns.md) | table | sim | 2 | 16 | não |  |
 | [public.contact_interactions](tables/public/contact_interactions.md) | table | sim | 3 | 13 | não | Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134. |
 | [public.contacts](tables/public/contacts.md) | table | sim | 4 | 17 | não |  |
-| [public.conversation_messages](tables/public/conversation_messages.md) | table | sim | 5 | 13 | não |  |
-| [public.conversations](tables/public/conversations.md) | table | sim | 5 | 21 | não |  |
-| [public.crm_field_suggestions](tables/public/crm_field_suggestions.md) | table | sim | 4 | 14 | não |  |
-| [public.crm_sync_queue](tables/public/crm_sync_queue.md) | table | sim | 5 | 11 | não |  |
+| [public.conversation_messages](tables/public/conversation_messages.md) | table | sim | 5 | 13 | sim |  |
+| [public.conversations](tables/public/conversations.md) | table | sim | 5 | 21 | sim |  |
+| [public.crm_field_suggestions](tables/public/crm_field_suggestions.md) | table | sim | 4 | 14 | sim |  |
+| [public.crm_sync_queue](tables/public/crm_sync_queue.md) | table | sim | 5 | 11 | sim |  |
 | [public.cultural_hints](tables/public/cultural_hints.md) | table | sim | 2 | 8 | não |  |
 | [public.customer_journey_stages](tables/public/customer_journey_stages.md) | table | sim | 2 | 11 | não |  |
 | [public.dashboard_goals](tables/public/dashboard_goals.md) | table | sim | 2 | 12 | não |  |
 | [public.data_lake_exports](tables/public/data_lake_exports.md) | table | sim | 1 | 13 | não |  |
 | [public.deal_pipeline_snapshots](tables/public/deal_pipeline_snapshots.md) | table | sim | 1 | 6 | não |  |
 | [public.deal_revenue_snapshots](tables/public/deal_revenue_snapshots.md) | table | sim | 1 | 6 | não |  |
-| [public.deals](tables/public/deals.md) | table | sim | 4 | 20 | não |  |
-| [public.dialer_campaigns](tables/public/dialer_campaigns.md) | table | sim | 2 | 22 | não |  |
+| [public.deals](tables/public/deals.md) | table | sim | 4 | 20 | sim |  |
+| [public.dialer_campaigns](tables/public/dialer_campaigns.md) | table | sim | 2 | 22 | sim |  |
 | [public.dialer_favorites](tables/public/dialer_favorites.md) | table | sim | 1 | 8 | não |  |
-| [public.dialer_queue](tables/public/dialer_queue.md) | table | sim | 3 | 16 | não |  |
+| [public.dialer_queue](tables/public/dialer_queue.md) | table | sim | 3 | 16 | sim |  |
 | [public.dnc_import_logs](tables/public/dnc_import_logs.md) | table | sim | 2 | 12 | não |  |
 | [public.dnc_list](tables/public/dnc_list.md) | table | sim | 2 | 14 | não |  |
 | [public.email_tickets](tables/public/email_tickets.md) | table | sim | 3 | 14 | não |  |
@@ -87,9 +87,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 3 | 12 | não |  |
 | [public.geo_restrictions](tables/public/geo_restrictions.md) | table | sim | 2 | 8 | não |  |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 7 | não |  |
-| [public.goal_violations](tables/public/goal_violations.md) | table | sim | 3 | 9 | não |  |
-| [public.hold_alert_settings](tables/public/hold_alert_settings.md) | table | sim | 2 | 8 | não |  |
-| [public.hold_events](tables/public/hold_events.md) | table | sim | 8 | 7 | não |  |
+| [public.goal_violations](tables/public/goal_violations.md) | table | sim | 3 | 9 | sim |  |
+| [public.hold_alert_settings](tables/public/hold_alert_settings.md) | table | sim | 2 | 8 | sim |  |
+| [public.hold_events](tables/public/hold_events.md) | table | sim | 8 | 7 | sim |  |
 | [public.holidays](tables/public/holidays.md) | table | sim | 2 | 7 | não |  |
 | [public.hot_desking_stations](tables/public/hot_desking_stations.md) | table | sim | 3 | 11 | não |  |
 | [public.index_drop_audit](tables/public/index_drop_audit.md) | table | sim | 1 | 8 | não |  |
@@ -100,18 +100,18 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.kb_categories](tables/public/kb_categories.md) | table | sim | 2 | 10 | não |  |
 | [public.learning_completions](tables/public/learning_completions.md) | table | sim | 4 | 6 | não |  |
 | [public.learning_modules](tables/public/learning_modules.md) | table | sim | 2 | 14 | não |  |
-| [public.live_assist_signals](tables/public/live_assist_signals.md) | table | sim | 4 | 14 | não |  |
-| [public.live_sentiment_snapshots](tables/public/live_sentiment_snapshots.md) | table | sim | 2 | 9 | não |  |
+| [public.live_assist_signals](tables/public/live_assist_signals.md) | table | sim | 4 | 14 | sim |  |
+| [public.live_sentiment_snapshots](tables/public/live_sentiment_snapshots.md) | table | sim | 2 | 9 | sim |  |
 | [public.login_attempts](tables/public/login_attempts.md) | table | sim | 4 | 6 | não |  |
 | [public.manager_alerts](tables/public/manager_alerts.md) | table | sim | 2 | 11 | não |  |
 | [public.meeting_summaries](tables/public/meeting_summaries.md) | table | sim | 7 | 24 | não |  |
 | [public.migration_rollbacks](tables/public/migration_rollbacks.md) | table | sim | 0 | 5 | não |  |
 | [public.notification_preferences](tables/public/notification_preferences.md) | table | sim | 3 | 13 | não |  |
-| [public.notifications](tables/public/notifications.md) | table | sim | 4 | 18 | não |  |
+| [public.notifications](tables/public/notifications.md) | table | sim | 4 | 18 | sim |  |
 | [public.number_porting_requests](tables/public/number_porting_requests.md) | table | sim | 2 | 14 | não |  |
 | [public.objection_library](tables/public/objection_library.md) | table | sim | 2 | 16 | não |  |
 | [public.optimistic_lock_conflicts](tables/public/optimistic_lock_conflicts.md) | table | sim | 2 | 7 | não |  |
-| [public.parked_calls](tables/public/parked_calls.md) | table | sim | 4 | 17 | não |  |
+| [public.parked_calls](tables/public/parked_calls.md) | table | sim | 4 | 17 | sim |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 3 | 13 | não |  |
 | [public.performance_metrics](tables/public/performance_metrics.md) | table | sim | 2 | 9 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
@@ -120,7 +120,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.queue_items](tables/public/queue_items.md) | table | sim | 2 | 10 | não |  |
 | [public.queue_metrics_settings](tables/public/queue_metrics_settings.md) | table | sim | 2 | 12 | não |  |
 | [public.queue_skill_requirements](tables/public/queue_skill_requirements.md) | table | sim | 2 | 6 | não | Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id). |
-| [public.rate_limit_alerts](tables/public/rate_limit_alerts.md) | table | sim | 3 | 11 | não |  |
+| [public.rate_limit_alerts](tables/public/rate_limit_alerts.md) | table | sim | 3 | 11 | sim |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 4 | 10 | não |  |
 | [public.rate_limit_settings](tables/public/rate_limit_settings.md) | table | sim | 2 | 8 | não |  |
 | [public.redaction_log](tables/public/redaction_log.md) | table | sim | 1 | 10 | não |  |
@@ -134,12 +134,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 2 | 4 | não |  |
 | [public.routing_rules](tables/public/routing_rules.md) | table | sim | 2 | 13 | não |  |
 | [public.saved_filters](tables/public/saved_filters.md) | table | sim | 4 | 8 | não | Filtros salvos por usuários para diferentes entidades |
-| [public.scheduled_callbacks](tables/public/scheduled_callbacks.md) | table | sim | 4 | 13 | não |  |
+| [public.scheduled_callbacks](tables/public/scheduled_callbacks.md) | table | sim | 4 | 13 | sim |  |
 | [public.schema_migrations](tables/public/schema_migrations.md) | table | sim | 0 | 7 | não |  |
 | [public.scorecard_criteria](tables/public/scorecard_criteria.md) | table | sim | 2 | 8 | não |  |
 | [public.scorecard_responses](tables/public/scorecard_responses.md) | table | sim | 2 | 6 | não |  |
 | [public.scorecard_templates](tables/public/scorecard_templates.md) | table | sim | 2 | 7 | não |  |
-| [public.security_alerts](tables/public/security_alerts.md) | table | sim | 4 | 12 | não |  |
+| [public.security_alerts](tables/public/security_alerts.md) | table | sim | 4 | 12 | sim |  |
 | [public.shift_swap_suggestions](tables/public/shift_swap_suggestions.md) | table | sim | 1 | 13 | não |  |
 | [public.shift_templates](tables/public/shift_templates.md) | table | sim | 2 | 11 | não |  |
 | [public.skills](tables/public/skills.md) | table | sim | 2 | 7 | não |  |
@@ -160,7 +160,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_mfa_settings](tables/public/user_mfa_settings.md) | table | sim | 5 | 9 | não |  |
 | [public.user_passkeys](tables/public/user_passkeys.md) | table | sim | 4 | 11 | não |  |
 | [public.user_preferences](tables/public/user_preferences.md) | table | sim | 3 | 13 | não | Preferências de notificação e áudio por usuário (E076/E077) |
-| [public.user_profiles](tables/public/user_profiles.md) | table | sim | 6 | 23 | não |  |
+| [public.user_profiles](tables/public/user_profiles.md) | table | sim | 6 | 23 | sim |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 9 | não |  |
 | [public.video_conferences](tables/public/video_conferences.md) | table | sim | 4 | 14 | não |  |
 | [public.virtual_fax](tables/public/virtual_fax.md) | table | sim | 4 | 17 | não |  |
@@ -170,10 +170,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.voip_quality_alerts](tables/public/voip_quality_alerts.md) | table | sim | 4 | 11 | não |  |
 | [public.voip_recommendation_actions](tables/public/voip_recommendation_actions.md) | table | sim | 3 | 10 | não |  |
 | [public.voip_trunk_health_checks](tables/public/voip_trunk_health_checks.md) | table | sim | 2 | 7 | não |  |
-| [public.voip_trunk_usage_metrics](tables/public/voip_trunk_usage_metrics.md) | table | sim | 4 | 11 | não |  |
-| [public.voip_trunks](tables/public/voip_trunks.md) | table | sim | 5 | 23 | não |  |
+| [public.voip_trunk_usage_metrics](tables/public/voip_trunk_usage_metrics.md) | table | sim | 4 | 11 | sim |  |
+| [public.voip_trunks](tables/public/voip_trunks.md) | table | sim | 5 | 23 | sim |  |
 | [public.webauthn_challenges](tables/public/webauthn_challenges.md) | table | sim | 5 | 6 | não |  |
 | [public.webhook_flush_metrics](tables/public/webhook_flush_metrics.md) | table | sim | 2 | 10 | não |  |
 | [public.webhook_inbox](tables/public/webhook_inbox.md) | table | sim | 0 | 12 | não | Entrada dos webhooks externos (etapa 226). Chave de idempotencia (provider, event_id): o mesmo evento reenviado nao cria linha nova. Payload de cliente — apenas service_role acessa. |
 | [public.webhook_secrets](tables/public/webhook_secrets.md) | table | sim | 1 | 5 | não |  |
-| [public.whisper_messages](tables/public/whisper_messages.md) | table | sim | 4 | 7 | não |  |
+| [public.whisper_messages](tables/public/whisper_messages.md) | table | sim | 4 | 7 | sim |  |

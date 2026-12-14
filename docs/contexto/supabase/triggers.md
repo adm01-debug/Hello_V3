@@ -2,6 +2,7 @@
 
 | tabela | trigger | timing | eventos | nível | status | função | definição |
 |---|---|---|---|---|---|---|---|
+| auth.users | on_auth_user_created | AFTER | INSERT | ROW | enabled | public.handle_new_user | `CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user()` |
 | public.account_lockouts | update_account_lockouts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column | `CREATE TRIGGER update_account_lockouts_updated_at BEFORE UPDATE ON account_lockouts FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()` |
 | public.accounts | enforce_optimistic_lock_accounts | BEFORE | UPDATE | ROW | enabled | public.enforce_optimistic_lock | `CREATE TRIGGER enforce_optimistic_lock_accounts BEFORE UPDATE ON accounts FOR EACH ROW EXECUTE FUNCTION enforce_optimistic_lock()` |
 | public.accounts | update_accounts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column | `CREATE TRIGGER update_accounts_updated_at BEFORE UPDATE ON accounts FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()` |
