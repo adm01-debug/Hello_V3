@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7fa1ef9f1958991756ec515a69b7bb223b8886bd",
+  "commit": "d014b7d583c276d01e387a92430b8a7ea5b4f783",
   "branch": "main",
-  "data_commit": "2026-12-13T16:31:46-03:00",
+  "data_commit": "2026-12-14T14:56:45-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d014b7d",
+    "data": "2026-12-14",
+    "assunto": "docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)"
+   },
    {
     "sha": "7fa1ef9",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "fef9de6",
     "data": "2026-12-13",
     "assunto": "docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)"
-   },
-   {
-    "sha": "4c24b9f",
-    "data": "2026-12-13",
-    "assunto": "fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)"
    }
   ],
-  "arquivos_mudados_7d": 586,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 167
+    "mudancas": 166
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 167
+    "mudancas": 166
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -234,19 +234,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "arquivo": ".env.example",
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useSipCall.ts",
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 7
    },
    {
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "scripts/bundle-budget.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {

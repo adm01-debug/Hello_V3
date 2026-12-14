@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7fa1ef9f1958991756ec515a69b7bb223b8886bd` (2026-12-13T16:31:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d014b7d583c276d01e387a92430b8a7ea5b4f783` (2026-12-14T14:56:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -401,13 +401,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12140 nós · 31395 arestas · 1082 comunidades · grafo do commit `7fa1ef9f`
-- comunidades maiores: lucide-react (310), vitest (226), supabase/client.ts (211), buildCorsHeaders (196), react (186), badge.tsx (159), traceHeaders (140), usePageTitle (140), utils.ts (129), @tanstack/react-query (126), protectedRoutes.tsx (117), sonner (116)
+- 12141 nós · 31406 arestas · 1086 comunidades · grafo do commit `d014b7d5`
+- comunidades maiores: lucide-react (305), supabase/client.ts (271), vitest (264), react (234), protectedRoutes.tsx (200), traceHeaders (161), usePageTitle (153), buildCorsHeaders (150), react-router-dom (140), @tanstack/react-query (140), UnifiedSoftphone.tsx (131), validator.ts (125)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (167)
+- docs/qa/05-PROGRESSO.md (166)
 - docs/edge-functions/README.md (51)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - docs/qa/04-PLANO.md (18)
@@ -416,12 +416,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (13)
 - src/integrations/supabase/types.ts (13)
 - package.json (9)
-- .env.example (8)
 - src/components/calls/UnifiedSoftphone.tsx (8)
+- .env.example (7)
 - .github/workflows/inventario-estado-semanal.yml (7)
-- src/hooks/useSipCall.ts (7)
 - deno.lock (6)
 - docs/agentes/banco.md (6)
+- docs/agentes/telefonia-voip.md (6)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -465,6 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `d014b7d` docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)
 - 2026-12-13 `7fa1ef9` fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)
 - 2026-12-13 `c1602ad` perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)
 - 2026-12-13 `47df052` fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)
@@ -479,7 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `4d64ee3` fix(resumo): acompanha a geracao por releitura, nao por canal realtime que ja nao existe (#871)
 - 2026-12-13 `fa5fa6b` fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)
 - 2026-12-13 `33231e0` fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)
-- 2026-12-13 `190e62c` feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

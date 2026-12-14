@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)",
    "fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)",
    "perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)",
    "fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)",
-   "fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)",
-   "fix(deploy-edge): checkout do commit que disparou o run, nao do tip da main (#862)"
+   "fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)"
   ]
  },
  "pr_template": null,

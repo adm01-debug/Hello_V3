@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7fa1ef9f1958991756ec515a69b7bb223b8886bd",
+  "sha": "d014b7d583c276d01e387a92430b8a7ea5b4f783",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-13 19:38 UTC",
+  "generated_at": "2026-12-14 18:26 UTC",
   "files_total": 2242,
   "code_files": 2008,
   "code_lines": 246685
@@ -139912,10 +139912,19 @@
   }
  },
  "git": {
-  "sha": "7fa1ef9f1958991756ec515a69b7bb223b8886bd",
+  "sha": "d014b7d583c276d01e387a92430b8a7ea5b4f783",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d014b7d",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)",
+    "files": [
+     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md"
+    ]
+   },
    {
     "sha": "7fa1ef9",
     "date": "2026-12-13",
@@ -140264,25 +140273,20 @@
      "src/lib/__tests__/performance-optimizations.test.ts",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "7eeaa35",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registrar C7 fechado, o pin de search_path que a #844 errou e o E2 re-medido (#854)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    14
    ],
    [
     "docs/audits/pendencias-2026-07.md",
     5
+   ],
+   [
+    "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
+    3
    ],
    [
     "docs/qa/04-PLANO.md",
@@ -140294,10 +140298,6 @@
    ],
    [
     "inventario/estado/edges.json",
-    2
-   ],
-   [
-    "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
     2
    ],
    [
