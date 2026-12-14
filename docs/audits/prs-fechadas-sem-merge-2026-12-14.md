@@ -105,3 +105,51 @@ de `AgentQualityRanking.tsx` (172 linhas na branch, 160 na `main`, com a conta m
 
 Conclusao operacional: **nenhuma das 286 branches locais guarda codigo que nao esteja na `main`**. As que nao tem
 PR aberto sao restos de squash-merge e podem ser removidas; as que tem PR (#873, #863, #862) ficam.
+
+## 6. Quarta passada - as 10 branches remotas (14/12 17h, `main = 7fa1ef9f`)
+
+A §5 cobriu as **286 branches locais** (restos de squash de varias sessoes). Ficaram de fora as **remotas**, que
+sao as que um agente ve ao abrir o repositorio. Inventario completo em 14/12:
+
+```
+git for-each-ref --format='%(refname)' refs/remotes/origin | grep -v origin-arquivo
+```
+
+Devolveu 10: `main`, `contexto`, 4 `dependabot/npm_and_yarn/*`, `automation/inventario-estado` e 3 `claude/*`.
+Veredito item a item, com prova de conteudo (nao de ancestralidade - o repo squash-a):
+
+| branch | commit proprio | veredito | prova |
+| --- | --- | --- | --- |
+| `claude/feat-estados-vazios-configuracao-261214-1330` (PR #875 CLOSED) | `bf049940a` A-398 | **incorporada** | os 7 arquivos de `src/` tem **blob identico** ao da `main` (`git rev-parse origin/main:<f>` x `origin/<b>:<f>`): `AuditLogs.tsx`, `BlockedAccessLogs.tsx`, `IPWhitelist.tsx`, `IPWhitelist.test.tsx`, `ExtensionsAdmin.tsx`, `RoleAuditTrail.tsx`, `RolesTable.tsx`; a etapa esta documentada em `05-PROGRESSO.md:1421` |
+| `claude/feat-vinculo-colaborador-lista-ramais-261214-1500` (PR #876 CLOSED) | `b2b1d1d81` A-399 | **incorporada** | `ExtensionsTable.tsx` e `ExtensionsTable.colaborador.test.tsx` com blob identico; `A-399` em `05-PROGRESSO.md:1446`; a perda original da #756 esta registrada como recuperada em `prs-fechadas-sem-merge-2026-12-14.md:22` |
+| `claude/fix-realtime-inerte-polling2-261214-1200` (PR #874 CLOSED) | `e9847682f` + `05960641f` A-397 | **incorporada** | 11 de 11 arquivos com blob identico (`useAchievementNotifications`, `useRingtoneSettings`, `useLiveSentiment`, `useCoaching`, `useContactAlerts`, `useCrmFieldSuggestions`, `useRateLimitData`, `useSecurityAlertNotifications`, `WhisperNotification`, `BitrixSyncStatus`, teste de cobertura); `A-397` em `05-PROGRESSO.md:1399` |
+| `automation/inventario-estado` (PRs #861 e #880 MERGED) | `5ac4942d5` dump das 11:38 | **absorvida** | `git diff origin/main origin/automation/inventario-estado -- inventario/estado` = **vazio**; a `main` ja tem o dump mais novo (`1328aac8a`, 11:55) |
+| `contexto` | 753 commits | **automatica** | `chore(contexto): N fonte(s) regerada(s) @ main <sha> [skip ci]` a cada hora; regera o bundle de contexto a partir da `main`, nao guarda codigo |
+| `dependabot/npm_and_yarn/react-19.3.1` | 12/12 | **nao mergeavel, nao e trabalho de agente** | o commit muda **so** `package.json` (`^18.2.0` -> `^19.3.1`); `bun.lock` continua pinando `react@18.3.1` (`bun.lock:1347`) e o CI instala com `bun install` (`ci.yml:28,33`) - manifesto e lock divergem. Major de React exige migracao de codigo |
+| `dependabot/npm_and_yarn/react-day-picker-10.0.2` | 12/12 | idem | `^9.14.0` -> `^10.0.2`; `bun.lock` pinando `react-day-picker@9.14.0` (`bun.lock:1349`) |
+| `dependabot/npm_and_yarn/tailwindcss-4.3.5` | 12/12 | idem, com regressao concreta | `^3.4.1` -> `^4.3.5`, mas `lovable-tagger@1.3.5` declara peer `tailwindcss: ^3.4.17` (`bun.lock:1151`): Tailwind 4 quebra o plugin, alem da reescrita de config e classes |
+| `dependabot/npm_and_yarn/types/node-26.6.11` | 12/12 | idem | `^22.20.8` -> `^26.6.11`; `bun.lock` pinando `@types/node@22.20.7` (`bun.lock:573`) |
+
+Conclusao operacional:
+
+- **Nao ha trabalho de agente perdido em nenhuma das 10 branches remotas.** As 3 `claude/*` fechadas sem merge
+  foram reabsorvidas pela #878 (lote 3 rebuild) e pela #879; o conteudo esta na `main` byte a byte e as tres
+  etapas estao no ledger.
+- As 4 `dependabot/*` **nao devem ser mergeadas como estao**: o gerenciador e **bun** (`bun.lock`, `ci.yml:28,33`),
+  e o commit do bot mexe **so** em `package.json` - o lock continua pinando as versoes antigas. Alem disso cada bump
+  e **major** e pede adaptacao de codigo (o Tailwind 4 chega a quebrar o peer de `lovable-tagger@1.3.5`). Sao
+  proposta de bot, nao trabalho parcial de agente - ficam como referencia ate alguem abrir a migracao de verdade.
+- `automation/inventario-estado` e `contexto` sao geradas por automacao; a primeira ja entrou por PR (#861/#880),
+  a segunda e bundle de contexto e nunca deve ser mergeada.
+
+Como reproduzir (por branch):
+
+```bash
+b=claude/feat-estados-vazios-configuracao-261214-1330
+git rev-list --count origin/main..origin/$b          # quantos commits proprios
+for f in $(git show --stat --format='' origin/$b | awk '{print $1}' | grep -v '^$'); do
+  echo "$f main=$(git rev-parse origin/main:$f 2>/dev/null | cut -c1-8) br=$(git rev-parse origin/$b:$f | cut -c1-8)"
+done
+```
+
+Blob igual = conteudo identico, mesmo que o SHA do commit seja diferente (squash muda o commit, nao o arquivo).
