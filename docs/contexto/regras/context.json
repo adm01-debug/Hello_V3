@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d014b7d583c276d01e387a92430b8a7ea5b4f783",
+  "sha": "080ef5274dcaffddc0d3b42c6565dd0bae7d7847",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-14 18:26 UTC",
+  "generated_at": "2026-12-15 08:29 UTC",
   "files_total": 2242,
   "code_files": 2008,
   "code_lines": 246685
@@ -139912,10 +139912,20 @@
   }
  },
  "git": {
-  "sha": "d014b7d583c276d01e387a92430b8a7ea5b4f783",
+  "sha": "080ef5274dcaffddc0d3b42c6565dd0bae7d7847",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "080ef52",
+    "date": "2026-12-15",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#887)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json"
+    ]
+   },
    {
     "sha": "d014b7d",
     "date": "2026-12-14",
@@ -140261,18 +140271,6 @@
      "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
      "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql"
     ]
-   },
-   {
-    "sha": "0b2c58f",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "perf(build): chunk de entrada de 336,9 para 104,6 kB gzip (meta de 200 kB cumprida) (#851)",
-    "files": [
-     "docs/audits/pendencias-2026-07.md",
-     "scripts/bundle-budget.json",
-     "src/lib/__tests__/performance-optimizations.test.ts",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -140282,7 +140280,15 @@
    ],
    [
     "docs/audits/pendencias-2026-07.md",
-    5
+    4
+   ],
+   [
+    "inventario/estado/banco.json",
+    3
+   ],
+   [
+    "inventario/estado/edges.json",
+    3
    ],
    [
     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
@@ -140291,14 +140297,6 @@
    [
     "docs/qa/04-PLANO.md",
     3
-   ],
-   [
-    "inventario/estado/banco.json",
-    2
-   ],
-   [
-    "inventario/estado/edges.json",
-    2
    ],
    [
     "docs/edge-functions/README.md",

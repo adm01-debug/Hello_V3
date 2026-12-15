@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d014b7d583c276d01e387a92430b8a7ea5b4f783",
+  "commit": "080ef5274dcaffddc0d3b42c6565dd0bae7d7847",
   "branch": "main",
-  "data_commit": "2026-12-14T14:56:45-03:00",
+  "data_commit": "2026-12-15T08:03:21Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "080ef52",
+    "data": "2026-12-15",
+    "assunto": "chore: inventario do estado real [auto] (#887)"
+   },
    {
     "sha": "d014b7d",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "a4b495a",
     "data": "2026-12-13",
     "assunto": "fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)"
-   },
-   {
-    "sha": "fef9de6",
-    "data": "2026-12-13",
-    "assunto": "docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 166
+    "mudancas": 165
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 166
+    "mudancas": 165
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -262,15 +262,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "inventario/estado/banco.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/bundle-budget.json",
     "mudancas": 6
    },
    {
     "arquivo": "src/hooks/useSipCall.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/voip-trunks-healthcheck/index.ts",
     "mudancas": 6
    },
    {
@@ -294,14 +294,14 @@
     "mudancas": 5
    },
    {
-    "arquivo": "inventario/estado/banco.json",
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },
