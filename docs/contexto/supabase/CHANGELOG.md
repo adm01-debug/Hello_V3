@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 13:16 UTC
+
+- **config: storage_config** alterado (1): `storage_config`
+
 ## 2026-12-14 01:53 UTC
 
 - **config: auth_config** alterado (1): `auth_config`
