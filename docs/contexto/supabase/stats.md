@@ -21,10 +21,10 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.audit_logs | ~2.5k | 4.7 MB | 3.5 MB | 1.1 MB | ~140 | ~1.4k | ~20.7k | 2026-12-13 |
 | public.login_attempts | ~4.4k | 2.2 MB | 1.1 MB | 1.1 MB | ~110 | ~40 | ~760 | 2026-12-12 |
 | public.notifications | ~1.8k | 1.8 MB | 1.2 MB | 544.0 KB | ~380 | ~11.3k | ~41.8k | 2026-12-13 |
-| public.voip_trunk_health_checks | ~2.1k | 672.0 KB | 304.0 KB | 328.0 KB | ~290 | ~2.3k | ~2.5k | 2026-12-12 |
+| public.voip_trunk_health_checks | ~2.1k | 688.0 KB | 312.0 KB | 336.0 KB | ~290 | ~2.3k | ~2.5k | 2026-12-12 |
 | public.account_lockouts | ~770 | 400.0 KB | 112.0 KB | 248.0 KB | ~160 | ~1.4k | ~13.9k | 2026-12-13 |
 | public.call_control_audit_logs | ~120 | 360.0 KB | 224.0 KB | 96.0 KB | ~70 | ~180 | ~30 | 2026-12-15 |
-| public.call_sessions | 0 | 336.0 KB | 8.0 KB | 304.0 KB | ~40 | ~26.6k | ~105.2k | 2026-12-13 |
+| public.call_sessions | 0 | 336.0 KB | 8.0 KB | 304.0 KB | ~40 | ~26.7k | ~105.2k | 2026-12-13 |
 | public.kb_articles | ~20 | 320.0 KB | 40.0 KB | 224.0 KB | 6 | ~810 | ~350 | 2026-12-13 |
 | public.contacts | 1 | 256.0 KB | 16.0 KB | 200.0 KB | ~30 | ~80k | ~10.4k | 2026-12-13 |
 | public.voip_trunk_usage_metrics | 3 | 160.0 KB | 8.0 KB | 144.0 KB | 0 | ~1.8k | 0 |  |
@@ -86,13 +86,13 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.call_recordings | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~120 | ~660 |  |
 | public.calling_hours_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~510 | ~48.2k |  |
 | public.churn_risk_signals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~220 | ~6.8k |  |
-| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~36.4k | ~10.8k | 2026-12-15 |
+| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~36.5k | ~10.8k | 2026-12-15 |
 | public.geo_settings | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~30 | ~7.4k | ~20 | 2026-12-13 |
 | public.kb_categories | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~40 | ~130 |  |
 | public.meeting_summaries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~310 | ~4.1k |  |
 | public.permissions | 0 | 64.0 KB | 8.0 KB | 32.0 KB | 0 | ~1.4k | ~250 | 2026-12-12 |
 | public.rh_colaboradores_espelho | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~50 | ~1.3k |  |
-| public.rh_colaboradores_espelho_estado | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~30 | ~20 | ~90 | 2026-12-14 |
+| public.rh_colaboradores_espelho_estado | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~40 | ~20 | ~90 | 2026-12-14 |
 | public.scorecard_responses | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~40 | 4 |  |
 | public.time_off_requests | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~40 | 5 |  |
 | public.user_preferences | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~50 | ~12.4k | ~1.2k | 2026-12-12 |
@@ -223,21 +223,21 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~40 | ~272.6k | 6194.70 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
+| postgres | ~40 | ~278.7k | 6192.91 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
 | postgres | ~20 | ~179.6k | 10567.35 | `insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at) select $1 \|\| (g % $2), ($3 + (g % $4) * $5)::numeric(3,2), $6, now() - (g % $7) * interval $8 from generate_series($9, $10) g` |
-| postgres | ~5.7k | ~93.9k | 16.44 | `SELECT net.http_post( url := public.edge_function_url('?'), headers := jsonb_build_object( '?', '?', '?', '?' \|\| ( SELECT decrypted_secret FROM vault.decrypted` |
-| postgres | ~60 | ~92.2k | 1440.09 | `SELECT public.check_cron_health()` |
-| service_role | ~760 | ~61.9k | 81.37 | `WITH pgrst_source AS (UPDATE "public"."voip_trunks" SET "last_health_checked_at" = "pgrst_body"."last_health_checked_at", "last_health_latency_ms" = "pgrst_body"."last_health_latency_ms", "last_health_status" = "pgrst_bo` |
-| postgres | ~40 | ~42.8k | 972.77 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~5.8k | ~95.5k | 16.45 | `SELECT net.http_post( url := public.edge_function_url('?'), headers := jsonb_build_object( '?', '?', '?', '?' \|\| ( SELECT decrypted_secret FROM vault.decrypted` |
+| postgres | ~60 | ~93.3k | 1435.70 | `SELECT public.check_cron_health()` |
+| service_role | ~770 | ~62.6k | 80.96 | `WITH pgrst_source AS (UPDATE "public"."voip_trunks" SET "last_health_checked_at" = "pgrst_body"."last_health_checked_at", "last_health_latency_ms" = "pgrst_body"."last_health_latency_ms", "last_health_status" = "pgrst_bo` |
+| postgres | ~40 | ~43.6k | 969.97 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
 | authenticated | ~3.8k | ~37.5k | 10.01 | `WITH pgrst_source AS (INSERT INTO "public"."performance_metrics"("metric_name", "metric_value", "navigation_type", "rating", "url", "user_agent", "user_id") SELECT "pgrst_body"."metric_name", "pgrst_body"."metric_value",` |
 | authenticated | ~50 | ~28.9k | 556.56 | `WITH pgrst_source AS ( SELECT "public"."audit_logs".* FROM "public"."audit_logs" ORDER BY "public"."audit_logs"."created_at" DESC LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t)` |
 | authenticated | ~320 | ~25k | 78.10 | `WITH pgrst_source AS (INSERT INTO "public"."client_errors"("correlation_id", "error_type", "message", "route", "stack", "user_agent", "user_id") SELECT "pgrst_body"."correlation_id", "pgrst_body"."error_type", "pgrst_bod` |
 | authenticated | ~1.8k | ~23.9k | 13.65 | `WITH pgrst_source AS ( SELECT "public"."optimistic_lock_conflicts"."id" FROM "public"."optimistic_lock_conflicts" WHERE "public"."optimistic_lock_conflicts"."attempted_at" >= $1 LIMIT $2 OFFSET $3 ) , pgrst_source_count ` |
 | service_role | ~1.8k | ~19.5k | 11.02 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_ip_address", "_endpoint", "_user_id" FROM json_to_record(pgrst_payload.json_data) AS _("_ip_address" tex` |
-| service_role | ~3.8k | ~16.7k | 4.38 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."apply_predictive_pacing"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_result_set, $4 AS page_total, coalesce(json_agg(_postgrest_t.pgr` |
-| service_role | ~5.7k | ~16.6k | 2.90 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_nome", "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_nome" text, "p_token" text) LIMIT` |
-| service_role | ~760 | ~16.3k | 21.37 | `WITH pgrst_source AS (INSERT INTO "public"."voip_trunk_health_checks"("error_message", "latency_ms", "reachable", "trunk_id") SELECT "pgrst_body"."error_message", "pgrst_body"."latency_ms", "pgrst_body"."reachable", "pgr` |
-| postgres | ~60 | ~14.1k | 220.62 | `SELECT public.rh_espelho_sincronizar()` |
+| service_role | ~3.9k | ~16.9k | 4.37 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."apply_predictive_pacing"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_result_set, $4 AS page_total, coalesce(json_agg(_postgrest_t.pgr` |
+| service_role | ~5.8k | ~16.8k | 2.89 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_nome", "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_nome" text, "p_token" text) LIMIT` |
+| service_role | ~770 | ~16.4k | 21.27 | `WITH pgrst_source AS (INSERT INTO "public"."voip_trunk_health_checks"("error_message", "latency_ms", "reachable", "trunk_id") SELECT "pgrst_body"."error_message", "pgrst_body"."latency_ms", "pgrst_body"."reachable", "pgr` |
+| postgres | ~60 | ~14.4k | 221.10 | `SELECT public.rh_espelho_sincronizar()` |
 
 
 ## Conexões
@@ -280,7 +280,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
       "connected_cluster": 0,
       "db_connected": false,
       "healthy": true,
-      "node": "realtime@2600:1f18:67fc:ac00:6e49:e348:12fa:fdaf",
+      "node": "realtime@2600:1f18:67fc:ac00:f0d:2475:c912:3347",
       "region": "us-east-1",
       "replication_connected": false
     },
