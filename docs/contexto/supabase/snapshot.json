@@ -35253,15 +35253,6 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('cleanup-recordings'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'cleanup_recordings_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
-          "database": "postgres",
-          "jobid": 94,
-          "jobname": "cleanup-recordings-daily",
-          "schedule": "45 3 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('dialer-pacing-tick'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'dialer_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
           "database": "postgres",
           "jobid": 95,
@@ -36859,9 +36850,13 @@
             {
               "file": "supabase/migrations/20261212150000_reagendar_jobs_manutencao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "131:daily-cleanup-old-logs"
           ],
@@ -36874,7 +36869,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0abfb955b9fb6943",
+        "definition_sha": "be1cf33c8de47c0a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37190,7 +37185,6 @@
             "90:enforce-sla",
             "91:voip-trunks-healthcheck",
             "93:cleanup-lock-conflicts-weekly",
-            "94:cleanup-recordings-daily",
             "95:dialer-pacing-tick",
             "96:generate-coaching-tracks-daily"
           ],
