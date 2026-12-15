@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "080ef5274dcaffddc0d3b42c6565dd0bae7d7847",
+  "commit": "fc67e495fdf5ea77112205f89ef3d34f7ae57afd",
   "branch": "main",
-  "data_commit": "2026-12-15T08:03:21Z",
+  "data_commit": "2026-12-15T13:41:16-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "fc67e49",
+    "data": "2026-12-15",
+    "assunto": "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)"
+   },
    {
     "sha": "080ef52",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "300b9a8",
     "data": "2026-12-13",
     "assunto": "chore: inventario do estado real [auto] (#861)"
-   },
-   {
-    "sha": "a4b495a",
-    "data": "2026-12-13",
-    "assunto": "fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 354,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 165
+    "mudancas": 164
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 165
+    "mudancas": 164
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -238,12 +238,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 7
+    "arquivo": ".env.example",
+    "mudancas": 6
    },
    {
     "arquivo": "deno.lock",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2192,
+  "arquivos_total": 2193,
   "arquivos_codigo": 1546,
   "linhas_codigo": 208450,
   "rotas": 110,
@@ -326,7 +326,7 @@
   "hooks": 214,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 373,
+  "migrations": 374,
   "cron_jobs": 34,
   "testes": 613,
   "workflows": 8,

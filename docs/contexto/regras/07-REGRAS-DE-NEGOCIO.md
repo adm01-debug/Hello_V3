@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `080ef5274d` · branch `main` · 2026-12-15 08:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc67e495fd` · branch `main` · 2026-12-15 17:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2350,6 +2350,10 @@ _nenhum item encontrado_
 | `AND started_at < now() - interval '1 day';` | `supabase/migrations/20261205010000_hold_events_orfaos.sql` |
 | `'host=db.frjbfeamybqsejlvmqbl.supabase.co port=5432 dbname=postgres user=dp_reader password=PENDENTE sslmode=require connect_timeout=5',` | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
 | `DELETE FROM net._http_response WHERE created < now() - interval '1 day';` | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
+| `-- DELETE FROM public.audit_logs WHERE created_at < now() - interval '90 days';` | `supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql` |
+| `DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';` | `supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql` |
+| `DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days';` | `supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql` |
+| `DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days';` | `supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql` |
 
 ### H.3 Limites de paginação
 

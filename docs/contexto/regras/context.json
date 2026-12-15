@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "080ef5274dcaffddc0d3b42c6565dd0bae7d7847",
+  "sha": "fc67e495fdf5ea77112205f89ef3d34f7ae57afd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-15 08:29 UTC",
-  "files_total": 2242,
-  "code_files": 2008,
-  "code_lines": 246685
+  "generated_at": "2026-12-15 17:08 UTC",
+  "files_total": 2243,
+  "code_files": 2009,
+  "code_lines": 246740
  },
  "version": "1.3.2",
- "facts_hash": "54eeb6359624de2f",
+ "facts_hash": "5850c0f49ea54b82",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".tsx": 769,
    ".ts": 734,
-   ".sql": 461,
+   ".sql": 462,
    ".mjs": 37,
    ".py": 5,
    ".js": 2
@@ -22825,13 +22825,12 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711184851_d9161e14-4b44-49da-a117-f0770fc40585.sql",
+    "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN DELETE FROM public.audit_logs WHERE created_at < now() - interval '90 days'; DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days'; DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days'; DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days'; END;",
+    "body": "BEGIN DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days'; DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days'; DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days'; END;",
     "raises": [],
     "tables": [
-     "audit_logs",
      "call_quality_metrics",
      "performance_metrics",
      "rate_limit_logs"
@@ -28204,6 +28203,7 @@
    "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql",
    "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql",
    "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
+   "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -30860,6 +30860,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_old_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_old_logs",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql"
    }
   ],
   "raises": [
@@ -38312,8 +38328,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 373,
-   "lines": 27234,
+   "files": 374,
+   "lines": 27289,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63161,6 +63177,22 @@
    {
     "file": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
     "line": "DELETE FROM net._http_response WHERE created < now() - interval '1 day';"
+   },
+   {
+    "file": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+    "line": "-- DELETE FROM public.audit_logs WHERE created_at < now() - interval '90 days';"
+   },
+   {
+    "file": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+    "line": "DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';"
+   },
+   {
+    "file": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+    "line": "DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+    "line": "DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days';"
    }
   ],
   "percents": [
@@ -88407,13 +88439,12 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711184851_d9161e14-4b44-49da-a117-f0770fc40585.sql",
+    "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN DELETE FROM public.audit_logs WHERE created_at < now() - interval '90 days'; DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days'; DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days'; DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days'; END;",
+    "body": "BEGIN DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days'; DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days'; DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days'; END;",
     "raises": [],
     "tables": [
-     "audit_logs",
      "call_quality_metrics",
      "performance_metrics",
      "rate_limit_logs"
@@ -95294,6 +95325,7 @@
    "supabase/migrations/20261213130000_queue_skill_requirements.sql",
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
+   "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
@@ -97859,6 +97891,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_old_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_old_logs",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql"
    }
   ],
   "guards": [
@@ -139101,6 +139149,17 @@
    "path": "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
    "lines": 53
   },
+  "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql": {
+   "path": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+   "lines": 55,
+   "temporal": [
+    "-- DELETE FROM public.audit_logs WHERE created_at < now() - interval '90 days';",
+    "DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';",
+    "DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days';",
+    "DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/add_missing_fks_rls_test.sql": {
    "path": "supabase/tests/add_missing_fks_rls_test.sql",
    "lines": 144,
@@ -139912,10 +139971,19 @@
   }
  },
  "git": {
-  "sha": "080ef5274dcaffddc0d3b42c6565dd0bae7d7847",
+  "sha": "fc67e495fdf5ea77112205f89ef3d34f7ae57afd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "fc67e49",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)",
+    "files": [
+     "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql"
+    ]
+   },
    {
     "sha": "080ef52",
     "date": "2026-12-15",
@@ -140261,16 +140329,6 @@
      "docs/audits/pendencias-2026-07.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "52a00bb",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "perf(banco): policy avalia auth.uid() uma vez por consulta (11 policies do advisor) (#853)",
-    "files": [
-     "supabase/migrations/20261213180000_etapa329_rls_subselect_auth_uid.sql",
-     "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -140301,6 +140359,10 @@
    [
     "docs/edge-functions/README.md",
     2
+   ],
+   [
+    "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+    1
    ],
    [
     "src/hooks/__tests__/useScorecards.transicao.test.tsx",
@@ -140348,10 +140410,6 @@
    ],
    [
     "src/components/settings/BitrixSyncStatus.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
     1
    ]
   ]
