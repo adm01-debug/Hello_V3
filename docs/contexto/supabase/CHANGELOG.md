@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 19:09 UTC
+
+- **config: storage_config** alterado (1): `storage_config`
+
 ## 2026-12-15 17:15 UTC
 
 - **cron jobs** removido (1): `94:cleanup-recordings-daily`
