@@ -207,7 +207,7 @@ grep -rn "ui/carousel" src --include='*.ts' --include='*.tsx' | grep -v '^src/co
 
 ---
 
-## 8. Estado depois das correções (medido em 2026-12-17, `main` = `ebfe586c`)
+## 8. Estado depois das correções (medido em 2026-12-17, `main` = `4f230a4f`)
 
 Esta seção é o estado; as seções 1-7 são a medição original contra `fc67e495` e ficam como
 histórico da varredura.
@@ -235,6 +235,7 @@ re-export, `src/data/mockData.ts`, `src/lib/dialer/predictive-pace.ts` (porta de
 | [#892](https://github.com/adm01-debug/Hello_V3/pull/892) | **C** — remove 14 primitivos shadcn nunca importados (1.507 linhas) e as 9 dependências que só eles usavam | `60488ab2` |
 | [#893](https://github.com/adm01-debug/Hello_V3/pull/893) | Tira de produção o botão "Criar Testes" de `src/components/alerts/CallAlertsList.tsx`, que gravava `call_sessions`/`call_alerts` fictícios no banco real | `d02acef2` |
 | [#894](https://github.com/adm01-debug/Hello_V3/pull/894) | Spec E2E que prova `/admin/extensions` montada, sem depender de `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD` | `ebfe586c` |
+| [#896](https://github.com/adm01-debug/Hello_V3/pull/896) | Corrige a chave de status: o enum do DP é `pendente`, não `admissao`, e o espelho copia o valor sem traduzir — o badge mostrava a string crua | `4f230a4f` |
 
 As categorias **B** (4 duplicatas) e **D** (10 intencionais) continuam como estavam: a
 missão desta auditoria era relatório para B/C/D, e só os C sem nenhuma referência foram
@@ -252,10 +253,10 @@ A primeira versão desta auditoria dizia que remover os primitivos "tira peso de
 
 `https://hello-v3.vercel.app` → `server: Vercel`; deployment do GitHub
 `environment=Production sha=ebfe586c state=success`. O chunk servido
-`assets/SeletorColaborador-CUUKEtYS.js` (alcançado por `assets/index-DKwh8g8w.js` →
-`assets/ExtensionsAdmin-CDOVsOs9.js`) contém, uma vez cada:
-`Vínculo órfão: este id não está mais no espelho do DP`,
-`Colaborador desligado no DP — revise o vínculo`, `Em admissão` e `Colaborador do DP`.
+`assets/SeletorColaborador-BQJ9XQPl.js` (alcançado pelo `index-*.js` → `ExtensionsAdmin-*.js`)
+contém, uma vez cada: `Vínculo órfão: este id não está mais no espelho do DP`,
+`Colaborador desligado no DP — revise o vínculo`, `Em admissão`, `Colaborador do DP` e
+`pendente` — e **zero** ocorrências da chave `admissao:`, corrigida na #896.
 
 As colunas que o hook lê existem no banco oficial `cfmlmcdyjuotqobjapng`, provadas por
 request real só de leitura (o PostgREST valida a coluna **antes** da permissão, então
@@ -266,3 +267,21 @@ origem_id / nome / cargo / departamento / status  →  HTTP 401 code=42501   col
 coluna_fake                                       →  HTTP 400 code=42703   nao existe
 tabela inexistente (controle)                     →  HTTP 404 PGRST205
 ```
+
+### Onde o acesso ao banco para (medido, não citado)
+
+Os 7 MCPs Supabase carregados nesta sessão foram sondados um a um com
+`select count(*) from pg_class where relname in ('rh_colaboradores_espelho','call_sessions','agents')`:
+**nenhum** tem as tabelas do Hello V3 (o de Departamento Pessoal tem `colaboradores` e não tem
+`rh_colaboradores_espelho`; os de Finance, Zapp, Brindes, Singu e Gestão de Produtos devolvem 0
+nas três; o de Promo Champions responde `Management API 401: Invalid access token`). Pelo
+PostgREST de `cfmlmcdyjuotqobjapng`, com a chave publicável, `anon` é negado nas duas tabelas do
+espelho (`401 / 42501`) enquanto `dnc_list` responde `200` — a negativa não é geral. O RPC
+`check_rls_enabled`, que `supabase/functions/rls-audit/index.ts:38` usa, **existe** em produção
+(a resposta é `permission denied for function`, não `PGRST202`) mas nega `anon`.
+
+Conclusão: o estado de RLS no catálogo (`pg_policies`, `relrowsecurity`) **não é legível desta
+sessão**, e as duas formas de obtê-lo — chave `service_role` ou criar usuário admin — esbarram em
+`AGENTS.md` ("Destrutivo, segredos e rotação: só com o dono" e "Diagnóstico = produção só
+leitura"). Fica **BLOQUEADO** até o dono liberar leitura, como a própria seção Banco do
+`AGENTS.md` prevê.
