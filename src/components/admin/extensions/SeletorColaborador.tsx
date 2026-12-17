@@ -6,6 +6,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 const SEM_VINCULO = 'sem-vinculo';
 
+/**
+ * Valores possíveis de `status`, medidos no enum do DP em 2026-12-17:
+ * `ativo, ferias, afastado, desligado, pendente`. O espelho copia o valor sem traduzir
+ * (`rh_colaboradores_espelho.status` é TEXT e a sync grava `c.status` cru), então a chave
+ * aqui precisa ser a do enum de origem — `admissao` nunca existiu e caía no valor cru.
+ */
 /** Status do DP que o seletor esconde das opções — ver `opcoes` abaixo. */
 const STATUS_FORA_DA_LISTA = new Set(['desligado']);
 
@@ -13,7 +19,7 @@ const STATUS_VARIANTE: Record<string, 'subtle-success' | 'subtle-warning' | 'sub
   ativo: 'subtle-success',
   ferias: 'subtle-warning',
   afastado: 'subtle-warning',
-  admissao: 'subtle-warning',
+  pendente: 'subtle-warning',
   desligado: 'subtle-destructive',
 };
 
@@ -21,7 +27,7 @@ const STATUS_ROTULO: Record<string, string> = {
   ativo: 'Ativo',
   ferias: 'Férias',
   afastado: 'Afastado',
-  admissao: 'Em admissão',
+  pendente: 'Em admissão',
   desligado: 'Desligado',
 };
 

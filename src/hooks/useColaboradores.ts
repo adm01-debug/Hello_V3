@@ -17,7 +17,7 @@ export interface ColaboradorEspelho {
   departamento: string | null;
   matricula: string | null;
   email: string | null;
-  status: 'ativo' | 'ferias' | 'afastado' | 'desligado' | 'admissao' | string;
+  status: 'ativo' | 'ferias' | 'afastado' | 'desligado' | 'pendente' | string;
   data_admissao: string | null;
   data_desligamento: string | null;
   cargo_nivel: string | null;
