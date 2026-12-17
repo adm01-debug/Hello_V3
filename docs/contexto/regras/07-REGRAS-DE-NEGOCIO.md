@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c600aa6ddd` · branch `main` · 2026-12-17 03:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f230a4f04` · branch `main` · 2026-12-17 03:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2844,7 +2844,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4236 testes em 521 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4237 testes em 521 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2955,6 +2955,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/resilient-fetch.test.ts` | 11 | resilientFetch: sucesso em 2xx passa direto · resilientFetch: 500 é reciclado e sucede na 3ª tentativa · resilientFetch: 404 NÃO é reciclado · resilientFetch: 500 esgota retries e propaga … |
 | `supabase/functions/health-check/__tests__/slo-alerta_test.ts` | 11 | bucketDe: mesma janela devolve a mesma chave · decidirAlerta: operational sem budget esgotado nao alerta · decidirAlerta: outage e critico e nomeia o componente · decidirAlerta: degraded e aviso, nao critico … |
 | `supabase/functions/health-check/__tests__/slo-budget_test.ts` | 11 | budget - sem falhas mantem o budget intacto · budget - falha igual a tolerancia zera o budget · budget - falha acima da tolerancia escala o burn rate · budget - metade da tolerancia entra em warning … |
+| `src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx` | 10 | SeletorColaborador — badge de cargo e departamento · mostra cargo e departamento do colaborador vinculado · nao mostra badge nenhum quando o ramal nao tem vinculo · omite o departamento quando o DP nao preencheu … |
 | `src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx` | 10 | WebhookSecretsCard · mostra estado vazio com chamada para cadastrar quando nao ha segredo · nunca renderiza o segredo completo antes de revelar · revela e copia o valor completo quando o admin pede … |
 | `src/components/dialer/phone/__tests__/phone-dialer.test.ts` | 10 | phone-utils · sanitiza entrada removendo caracteres inválidos · formata número BR no display · valida se o número é discável … |
 | `src/components/layout/__tests__/AppSidebar.test.tsx` | 10 | routeRoles (E088) · declara o papel em cada nivel da hierarquia (A-292 fechou as rotas sem papel) · AppSidebar — filtro por papel (E089) · agente não vê itens de rota com roles (Executivo, Logs de Auditoria) … |
@@ -2982,7 +2983,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/utils.test.ts` | 10 | cn (classname utility) · merges class names · handles conditional classes · handles undefined and null … |
 | `src/lib/compliance/__tests__/discagem.test.ts` | 10 | regras de compliance na discagem (etapas 121 e 123) · libera quando nao ha historico nem limite estourado · recusa ao atingir o maximo de tentativas do dia · recusa quando o intervalo minimo ainda nao passou e diz quanto falta … |
 | `src/pages/__tests__/Status.test.tsx` | 10 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
-| `src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx` | 9 | SeletorColaborador — badge de cargo e departamento · mostra cargo e departamento do colaborador vinculado · nao mostra badge nenhum quando o ramal nao tem vinculo · omite o departamento quando o DP nao preencheu … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/contexts/__tests__/SipContext.test.tsx` | 9 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |

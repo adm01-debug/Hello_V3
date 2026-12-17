@@ -207,7 +207,7 @@
     "SeletorColaborador"
    ],
    "export_default": "SeletorColaborador",
-   "linhas": 110,
+   "linhas": 116,
    "dominio": "components/admin",
    "hooks_locais": [
     "useColaborador",

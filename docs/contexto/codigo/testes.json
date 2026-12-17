@@ -116,12 +116,12 @@
   {
    "arquivo": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 152,
    "testa": [
     "src/components/admin/extensions/SeletorColaborador.tsx",
     "src/hooks/useColaboradores.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx",

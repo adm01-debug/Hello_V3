@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c600aa6dddfa19fe1cb8a8e4f0d27302ac9a1065",
+  "commit": "4f230a4f04cf1105ada735059bc33c0feaeb2c88",
   "branch": "main",
-  "data_commit": "2026-12-17T03:04:00Z",
+  "data_commit": "2026-12-17T03:47:39Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4f230a4",
+    "data": "2026-12-17",
+    "assunto": "fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)"
+   },
    {
     "sha": "c600aa6",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "190e62c",
     "data": "2026-12-13",
     "assunto": "feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)"
-   },
-   {
-    "sha": "92c95dc",
-    "data": "2026-12-13",
-    "assunto": "fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)"
    }
   ],
-  "arquivos_mudados_7d": 302,
+  "arquivos_mudados_7d": 304,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 163
+    "mudancas": 162
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 39
+    "mudancas": 41
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -180,26 +180,26 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/compliance",
-    "mudancas": 28
-   },
-   {
     "pasta": "src/components/network",
     "mudancas": 28
    },
    {
-    "pasta": "src/components/executive",
+    "pasta": "src/components/compliance",
     "mudancas": 26
    },
    {
     "pasta": "src/components/dialer",
+    "mudancas": 23
+   },
+   {
+    "pasta": "src/components/executive",
     "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 163
+    "mudancas": 162
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "package.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2183,
   "arquivos_codigo": 1535,
-  "linhas_codigo": 207435,
+  "linhas_codigo": 207452,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 409,
-   "linhas": 49154
+   "linhas": 49171
   },
   "src/contexts": {
    "arquivos": 7,
