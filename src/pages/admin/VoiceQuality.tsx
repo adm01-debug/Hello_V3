@@ -4,7 +4,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Activity, AlertTriangle, Waves } from 'lucide-react';
+import { Activity, AlertTriangle, Waves, Database } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAgentQualityRanking } from '@/hooks/useAgentQualityRanking';
 
 interface QualityAggregate {
   agent_name: string | null;
@@ -57,6 +59,8 @@ export default function VoiceQuality() {
     refetchInterval: 30_000,
   });
 
+  const ranking = useAgentQualityRanking(24);
+
   const critical = (rows ?? []).filter((r) => r.mos_avg > 0 && r.mos_avg < 3.5);
 
   return (
@@ -68,6 +72,11 @@ export default function VoiceQuality() {
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
           MOS, jitter e perda de pacotes agregados por agente. Alerta automático quando MOS &lt; 3.5.
+        </p>
+        <p className="text-xs text-muted-foreground mt-1">
+          Os cartões e o &ldquo;Ranking por MOS&rdquo; abaixo são calculados no navegador a partir das{' '}
+          <strong>500 medições mais recentes</strong> de <code>call_quality_metrics</code> — servem para ver
+          tendência, não são o número da janela inteira. O ranking agregado no banco está no último cartão.
         </p>
       </header>
 
@@ -142,6 +151,66 @@ export default function VoiceQuality() {
               )}
             </TableBody>
           </Table>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Database className="h-4 w-4" />
+            Ranking agregado no banco (últimas 24h)
+          </CardTitle>
+          <p className="text-xs text-muted-foreground">
+            Vem da função <code>get_agent_quality_ranking(24)</code>, que agrega no Postgres sobre{' '}
+            <strong>todas</strong> as medições da janela — sem amostragem. Inclui o percentual de SLA, que o
+            painel acima não tem.
+          </p>
+        </CardHeader>
+        <CardContent>
+          {ranking.isLoading ? (
+            <div className="space-y-2">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-9 w-full" />
+              ))}
+            </div>
+          ) : ranking.isError ? (
+            <div className="flex items-center gap-2 text-destructive text-sm">
+              <AlertTriangle className="h-4 w-4" />
+              <span>
+                Não foi possível carregar o ranking do banco: {(ranking.error as Error)?.message}
+              </span>
+            </div>
+          ) : (ranking.data ?? []).length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              Nenhuma chamada com medição de qualidade nas últimas 24h. Enquanto não houver chamada
+              registrada em <code>call_quality_metrics</code>, este ranking fica vazio — é o esperado.
+            </p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Agente</TableHead>
+                  <TableHead className="text-right">Chamadas</TableHead>
+                  <TableHead className="text-right">MOS médio</TableHead>
+                  <TableHead className="text-right">SLA (%)</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {(ranking.data ?? []).map((r) => (
+                  <TableRow key={r.agent_name}>
+                    <TableCell className="font-medium">{r.agent_name}</TableCell>
+                    <TableCell className="text-right">{r.total_calls}</TableCell>
+                    <TableCell className="text-right">
+                      {r.mos_avg == null ? '—' : Number(r.mos_avg).toFixed(2)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {r.sla_pct == null ? '—' : `${Number(r.sla_pct).toFixed(1)}%`}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </CardContent>
       </Card>
     </div>

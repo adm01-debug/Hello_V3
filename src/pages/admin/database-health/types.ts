@@ -31,6 +31,17 @@ export type IdleIndex = {
   index_size_pretty: string;
 };
 
+export type IndexUsageRow = {
+  schemaname: string;
+  tablename: string;
+  indexname: string;
+  index_scans: number;
+  tuples_read: number;
+  tuples_fetched: number;
+  index_size_bytes: number;
+  index_size_pretty: string;
+};
+
 export type IndexDropAuditRow = {
   id: string;
   index_name: string;
