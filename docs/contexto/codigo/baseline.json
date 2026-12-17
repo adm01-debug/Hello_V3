@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d02acef2a13c167e7903f15d72d8a97b0e03d446",
+  "commit": "c600aa6dddfa19fe1cb8a8e4f0d27302ac9a1065",
   "branch": "main",
-  "data_commit": "2026-12-17T01:42:46Z",
+  "data_commit": "2026-12-17T03:04:00Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c600aa6",
+    "data": "2026-12-17",
+    "assunto": "docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)"
+   },
+   {
+    "sha": "ebfe586",
+    "data": "2026-12-17",
+    "assunto": "test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)"
+   },
    {
     "sha": "d02acef",
     "data": "2026-12-17",
@@ -121,19 +131,9 @@
     "sha": "92c95dc",
     "data": "2026-12-13",
     "assunto": "fix(voip): historico de recomendacoes grava action_type aceito pelo CHECK (#868)"
-   },
-   {
-    "sha": "afcf9a0",
-    "data": "2026-12-13",
-    "assunto": "docs(qa): A-388 - estados pendentes conferidos em 13/12 (permissoes, RH, trigger, contexto) (#865)"
-   },
-   {
-    "sha": "1d14a32",
-    "data": "2026-12-13",
-    "assunto": "fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)"
    }
   ],
-  "arquivos_mudados_7d": 301,
+  "arquivos_mudados_7d": 302,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 164
+    "mudancas": 163
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 164
+    "mudancas": 163
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -278,10 +278,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 5
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "inventario/estado/edges.json",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2182,
-  "arquivos_codigo": 1534,
-  "linhas_codigo": 207259,
+  "arquivos_total": 2183,
+  "arquivos_codigo": 1535,
+  "linhas_codigo": 207435,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 176,
   "migrations": 374,
   "cron_jobs": 34,
-  "testes": 615,
+  "testes": 616,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 142
@@ -447,8 +447,8 @@
    "linhas": 233
   },
   "tests/e2e": {
-   "arquivos": 16,
-   "linhas": 1393
+   "arquivos": 17,
+   "linhas": 1569
   },
   "vite.config.ts": {
    "arquivos": 1,

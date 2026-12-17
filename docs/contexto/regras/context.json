@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d02acef2a13c167e7903f15d72d8a97b0e03d446",
+  "sha": "c600aa6dddfa19fe1cb8a8e4f0d27302ac9a1065",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-17 02:21 UTC",
-  "files_total": 2232,
-  "code_files": 1997,
-  "code_lines": 245549
+  "generated_at": "2026-12-17 03:34 UTC",
+  "files_total": 2233,
+  "code_files": 1998,
+  "code_lines": 245725
  },
  "version": "1.3.2",
- "facts_hash": "6d423cc4294fbc36",
+ "facts_hash": "3c02c8f606a517e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -191,7 +191,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 758,
-   ".ts": 733,
+   ".ts": 734,
    ".sql": 462,
    ".mjs": 37,
    ".py": 5,
@@ -38512,8 +38512,8 @@
   },
   {
    "module": "tests",
-   "files": 16,
-   "lines": 1393,
+   "files": 17,
+   "lines": 1569,
    "tables": [],
    "exports": [
     "adminSession.ts: SeedAdminSessionOptions, seedAdminSession",
@@ -38529,6 +38529,7 @@
    "file_list": [
     "tests/e2e/auth.spec.ts",
     "tests/e2e/performance.spec.ts",
+    "tests/e2e/ramais-badge-colaborador.spec.ts",
     "tests/e2e/screenshots.spec.ts",
     "tests/e2e/teclado.spec.ts",
     "tests/e2e/toque.spec.ts",
@@ -80177,6 +80178,18 @@
    {
     "file": "tests/e2e/performance.spec.ts",
     "name": "should handle rapid requests to analyze-call"
+   },
+   {
+    "file": "tests/e2e/ramais-badge-colaborador.spec.ts",
+    "name": "Ramais — badge do colaborador do DP"
+   },
+   {
+    "file": "tests/e2e/ramais-badge-colaborador.spec.ts",
+    "name": "a tela abre e mostra cargo, departamento e aviso de desligado"
+   },
+   {
+    "file": "tests/e2e/ramais-badge-colaborador.spec.ts",
+    "name": "o ramal sem vinculo nao ganha badge nem aviso"
    },
    {
     "file": "tests/e2e/screenshots.spec.ts",
@@ -139788,6 +139801,25 @@
     "should handle rapid requests to analyze-call"
    ]
   },
+  "tests/e2e/ramais-badge-colaborador.spec.ts": {
+   "path": "tests/e2e/ramais-badge-colaborador.spec.ts",
+   "lines": 176,
+   "is_test": true,
+   "rule_comments": [
+    "A sessao nao pode ser gravada numa chave fixa: o supabase-js guarda em",
+    "A rota nao pode ter devolvido o usuario para o login."
+   ],
+   "temporal": [
+    "await expect(page.getByLabel('Colaborador do DP').first()).toBeVisible({ timeout: 20000 });",
+    "await expect(page.getByRole('columnheader', { name: 'Colaborador (DP)' })).toBeVisible({ timeout: 20000 });",
+    "expires_in: 3600,"
+   ],
+   "tests": [
+    "Ramais — badge do colaborador do DP",
+    "a tela abre e mostra cargo, departamento e aviso de desligado",
+    "o ramal sem vinculo nao ganha badge nem aviso"
+   ]
+  },
   "tests/e2e/screenshots.spec.ts": {
    "path": "tests/e2e/screenshots.spec.ts",
    "lines": 286,
@@ -140000,10 +140032,28 @@
   }
  },
  "git": {
-  "sha": "d02acef2a13c167e7903f15d72d8a97b0e03d446",
+  "sha": "c600aa6dddfa19fe1cb8a8e4f0d27302ac9a1065",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c600aa6",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)",
+    "files": [
+     "docs/audits/orfaos-src-2026-12-17.md"
+    ]
+   },
+   {
+    "sha": "ebfe586",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)",
+    "files": [
+     "tests/e2e/ramais-badge-colaborador.spec.ts"
+    ]
+   },
    {
     "sha": "d02acef",
     "date": "2026-12-16",
@@ -140343,42 +140393,12 @@
      "supabase/functions/score-call-attempt/index.ts",
      "supabase/functions/search-calls/index.ts"
     ]
-   },
-   {
-    "sha": "300b9a8",
-    "date": "2026-12-13",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#861)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json"
-    ]
-   },
-   {
-    "sha": "a4b495a",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(request-password-reset): corpo ausente ou nao-JSON responde 400 em vez de 500 (#859)",
-    "files": [
-     "deno.lock",
-     "docs/edge-functions/README.md",
-     "supabase/functions/request-password-reset/__tests__/index.test.ts",
-     "supabase/functions/request-password-reset/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     10
-   ],
-   [
-    "inventario/estado/banco.json",
-    3
-   ],
-   [
-    "inventario/estado/edges.json",
-    3
    ],
    [
     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
@@ -140389,12 +140409,24 @@
     3
    ],
    [
+    "docs/audits/orfaos-src-2026-12-17.md",
+    2
+   ],
+   [
     "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
     2
    ],
    [
-    "docs/edge-functions/README.md",
+    "inventario/estado/banco.json",
     2
+   ],
+   [
+    "inventario/estado/edges.json",
+    2
+   ],
+   [
+    "tests/e2e/ramais-badge-colaborador.spec.ts",
+    1
    ],
    [
     "src/components/alerts/CallAlertsList.tsx",
@@ -140442,10 +140474,6 @@
    ],
    [
     "src/components/ui/hover-card.tsx",
-    1
-   ],
-   [
-    "src/components/ui/input-otp.tsx",
     1
    ]
   ]

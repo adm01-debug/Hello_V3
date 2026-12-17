@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 615,
+ "total": 616,
  "por_tipo": {
   "contrato": 1,
-  "e2e": 16,
+  "e2e": 17,
   "pytest": 2,
   "unit": 510
  },
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 16
+   "arquivos": 17
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4824,6 +4824,13 @@
    "linhas": 73,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "tests/e2e/ramais-badge-colaborador.spec.ts",
+   "tipo": "e2e",
+   "linhas": 176,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/e2e/screenshots.spec.ts",

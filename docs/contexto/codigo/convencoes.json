@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (502)",
-   "tests/ (16)",
+   "tests/ (17)",
    "co-localizado (*.test) (6)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)",
+   "test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)",
    "fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)",
    "chore(ui): remove 14 primitivos orfaos e as 9 deps exclusivas deles (#892)",
-   "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)",
-   "docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)",
-   "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)"
+   "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)"
   ]
  },
  "pr_template": null,
