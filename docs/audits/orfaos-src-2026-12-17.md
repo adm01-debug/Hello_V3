@@ -8,9 +8,17 @@ Cada número traz o comando que o produziu. **Onde não consegui medir, está es
 **Pergunta da auditoria:** existe em `src/` algum módulo criado/extraído e nunca ligado ao
 sistema — o padrão "o arquivo existe e nada o consome"?
 
-**Resposta: não.** Zero arquivos na categoria A (feature perdida). Os 25 órfãos encontrados
-são boilerplate do template shadcn, duplicatas de módulos vivos, mock de teste e barrels de
-re-export. Nenhuma tela, rota, hook de produto ou serviço ficou de fora do sistema.
+**Resposta: um caso.** Nenhuma tela, rota ou serviço ficou de fora do sistema, mas um hook
+de produto (`useColaborador`) estava pronto e sem consumidor. Os outros 24 órfãos são
+boilerplate do template shadcn, duplicatas de módulos vivos, mock de teste e barrels de
+re-export.
+
+> **Correção de 2026-12-17, depois desta medição.** A primeira versão deste documento dizia
+> "zero arquivos na categoria A". Estava errado: eu tinha excluído `useColaborador` por
+> tecnicismo — o arquivo `src/hooks/useColaboradores.ts` é alcançável, mas o *export*
+> `useColaborador` não tinha nenhum consumidor, e a docstring dele
+> (`src/hooks/useColaboradores.ts:47`) diz para que servia: "para usar em badges". Isso é
+> exatamente o padrão que a auditoria procurava. Reclassificado para A e ligado; ver §8.
 
 ---
 
@@ -195,4 +203,66 @@ for p in src/pages/*.tsx; do n=$(basename "$p" .tsx); \
 
 # um órfão na mão: nenhuma linha = nenhum importador
 grep -rn "ui/carousel" src --include='*.ts' --include='*.tsx' | grep -v '^src/components/ui/carousel'
+```
+
+---
+
+## 8. Estado depois das correções (medido em 2026-12-17, `main` = `ebfe586c`)
+
+Esta seção é o estado; as seções 1-7 são a medição original contra `fc67e495` e ficam como
+histórico da varredura.
+
+```bash
+node scan.mjs
+# total src ts/tsx: 1203 | reachable: 768
+# orphans excluding test/spec/story files: 10 | barrel-only reachable: 0 | unresolved specs: 0
+
+npx madge@8 --extensions ts,tsx --ts-config tsconfig.json --json src
+# nodes: 1204 | reachable from main.tsx: 769 | non-test orphans: 12
+# (as 2 a mais que o scanner proprio: src/test/setup.ts e src/vite-env.d.ts)
+
+npx knip@5 --config knip.json
+# Unused files (2): src/hooks/auth/index.ts, src/lib/validation/index.ts
+```
+
+**De 25 órfãos para 10.** Os 10 restantes são todos categoria D (intencional): 7 barrels de
+re-export, `src/data/mockData.ts`, `src/lib/dialer/predictive-pace.ts` (porta de teste) e
+`src/vite-env.d.ts`.
+
+| PR | O que mudou | Merge |
+|---|---|---|
+| [#891](https://github.com/adm01-debug/Hello_V3/pull/891) | **A1** — liga `useColaborador` em `src/components/admin/extensions/SeletorColaborador.tsx`: badge de cargo/departamento e aviso de vínculo órfão ou desligado | `03ea7efb` |
+| [#892](https://github.com/adm01-debug/Hello_V3/pull/892) | **C** — remove 14 primitivos shadcn nunca importados (1.507 linhas) e as 9 dependências que só eles usavam | `60488ab2` |
+| [#893](https://github.com/adm01-debug/Hello_V3/pull/893) | Tira de produção o botão "Criar Testes" de `src/components/alerts/CallAlertsList.tsx`, que gravava `call_sessions`/`call_alerts` fictícios no banco real | `d02acef2` |
+| [#894](https://github.com/adm01-debug/Hello_V3/pull/894) | Spec E2E que prova `/admin/extensions` montada, sem depender de `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD` | `ebfe586c` |
+
+As categorias **B** (4 duplicatas) e **D** (10 intencionais) continuam como estavam: a
+missão desta auditoria era relatório para B/C/D, e só os C sem nenhuma referência foram
+removidos.
+
+### O que o #892 realmente ganhou
+
+A primeira versão desta auditoria dizia que remover os primitivos "tira peso de bundle".
+**Falso, e medido:** `grep -rl` nos assets de `dist/` antes da remoção não achou nenhum dos
+9 pacotes — eles já não entravam no bundle, porque nada os importava. O ganho real é
+**4,0 MB a menos em `node_modules` e 9 pacotes a menos na árvore de dependências**
+(`bun install` → `9 packages removed`), além das 1.507 linhas que ninguém precisa mais ler.
+
+### Prova de que o A1 está em produção
+
+`https://hello-v3.vercel.app` → `server: Vercel`; deployment do GitHub
+`environment=Production sha=ebfe586c state=success`. O chunk servido
+`assets/SeletorColaborador-CUUKEtYS.js` (alcançado por `assets/index-DKwh8g8w.js` →
+`assets/ExtensionsAdmin-CDOVsOs9.js`) contém, uma vez cada:
+`Vínculo órfão: este id não está mais no espelho do DP`,
+`Colaborador desligado no DP — revise o vínculo`, `Em admissão` e `Colaborador do DP`.
+
+As colunas que o hook lê existem no banco oficial `cfmlmcdyjuotqobjapng`, provadas por
+request real só de leitura (o PostgREST valida a coluna **antes** da permissão, então
+`42501` prova existência e `42703` prova ausência):
+
+```
+origem_id / nome / cargo / departamento / status  →  HTTP 401 code=42501   coluna existe
+coluna_fake                                       →  HTTP 400 code=42703   nao existe
+tabela inexistente (controle)                     →  HTTP 404 PGRST205
 ```
