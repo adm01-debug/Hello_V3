@@ -33,3 +33,15 @@ Deno.test("lista nao perde as tabelas de telefonia", () => {
   }
   assertEquals(new Set(TABELAS_CRITICAS).size, TABELAS_CRITICAS.length, "duplicata na lista");
 });
+
+Deno.test("auditoria cobre o espelho de colaboradores do DP", () => {
+  // Dado pessoal vindo de outro projeto: nome, cargo, departamento e status.
+  // Como anonimo o PostgREST responde 401/42501 (medido em 2026-12-17), mas a
+  // auditoria da tela de seguranca reportava "tudo verde" sem conferir a policy.
+  for (const t of ["rh_colaboradores_espelho", "rh_colaboradores_espelho_estado"]) {
+    assert(
+      TABELAS_CRITICAS.includes(t),
+      `${t} fora da auditoria: RLS de dado pessoal do DP nunca e verificada`,
+    );
+  }
+});

@@ -9,4 +9,10 @@ export const TABELAS_CRITICAS = [
   "call_recordings",
   "kb_articles",
   "voip_trunks",
+  // Espelho do DP: guarda nome, cargo, departamento e status de pessoa real,
+  // copiados de outro projeto. A policy e o grant existem na migration
+  // 20261206210000_espelho_colaboradores_dp.sql, mas a auditoria nunca olhou
+  // para eles — entrou aqui em 2026-12-17.
+  "rh_colaboradores_espelho",
+  "rh_colaboradores_espelho_estado",
 ];
