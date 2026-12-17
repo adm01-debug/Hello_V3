@@ -18,7 +18,7 @@ const ROTULO_STATUS: Record<string, string> = {
   ativo: 'Ativo',
   ferias: 'Férias',
   afastado: 'Afastado',
-  admissao: 'Em admissão',
+  pendente: 'Em admissão',
   desligado: 'Desligado',
 };
 

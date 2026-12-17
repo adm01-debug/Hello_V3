@@ -130,6 +130,17 @@ describe('SeletorColaborador — badge de cargo e departamento', () => {
     expect(screen.queryByText(/Vínculo órfão/)).not.toBeInTheDocument();
   });
 
+  // Regressao: o mapa de status usava a chave 'admissao', que nao existe no enum do DP
+  // (medido em 2026-12-17: ativo, ferias, afastado, desligado, pendente). Com isso o badge
+  // renderizava o valor cru 'pendente' em vez do rotulo.
+  it('traduz o status pendente em vez de mostrar o valor cru do enum', async () => {
+    mocks.linhas = [colaborador({ status: 'pendente' })];
+    montar('o1');
+
+    expect(await screen.findByText('Em admissão')).toBeInTheDocument();
+    expect(screen.queryByText('pendente')).not.toBeInTheDocument();
+  });
+
   it('mostra o erro do espelho em vez dos badges', async () => {
     mocks.erro = { message: 'falha' };
     montar('o1');
