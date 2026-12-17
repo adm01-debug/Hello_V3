@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `64993bd1109e528e2f1056f25404a950f456a9ed` (2026-12-17T04:55:29Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `868536cb45dce474b4e69a4ca0ea250a5ff78492` (2026-12-17T09:37:42Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -401,7 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12060 nós · 31236 arestas · 1056 comunidades · grafo do commit `64993bd1`
+- 12060 nós · 31236 arestas · 1056 comunidades · grafo do commit `868536cb`
 - comunidades maiores: lucide-react (313), react (246), usePageTitle (198), vitest (195), buildCorsHeaders (175), logger.ts (166), utils.ts (147), badge.tsx (140), supabase/client.ts (135), @tanstack/react-query (119), Tabela de funcionalidades (115), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -417,9 +417,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (11)
 - package.json (10)
 - src/components/calls/UnifiedSoftphone.tsx (8)
+- deno.lock (7)
 - .env.example (6)
 - .github/workflows/inventario-estado-semanal.yml (6)
-- deno.lock (6)
 - docs/agentes/banco.md (6)
 - docs/agentes/telefonia-voip.md (6)
 
@@ -465,6 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `868536c` chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)
 - 2026-12-17 `64993bd` test(rls): prova com sessao real que authenticated le o espelho do DP (#898)
 - 2026-12-17 `62642af` docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)
 - 2026-12-17 `4f230a4` fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)
@@ -479,7 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `d014b7d` docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)
 - 2026-12-13 `7fa1ef9` fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)
 - 2026-12-13 `c1602ad` perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)
-- 2026-12-13 `47df052` fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

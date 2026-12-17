@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "64993bd1109e528e2f1056f25404a950f456a9ed",
+  "sha": "868536cb45dce474b4e69a4ca0ea250a5ff78492",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-17 05:08 UTC",
+  "generated_at": "2026-12-17 10:12 UTC",
   "files_total": 2234,
   "code_files": 1999,
   "code_lines": 245838
@@ -140068,10 +140068,19 @@
   }
  },
  "git": {
-  "sha": "64993bd1109e528e2f1056f25404a950f456a9ed",
+  "sha": "868536cb45dce474b4e69a4ca0ea250a5ff78492",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "868536c",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)",
+    "files": [
+     "deno.lock"
+    ]
+   },
    {
     "sha": "64993bd",
     "date": "2026-12-17",
@@ -140417,16 +140426,6 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "1d14a32",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)",
-    "files": [
-     "src/components/settings/BitrixIntegration.tsx",
-     "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -140467,6 +140466,10 @@
     2
    ],
    [
+    "deno.lock",
+    1
+   ],
+   [
     "supabase/functions/rls-audit/index.test.ts",
     1
    ],
@@ -140504,10 +140507,6 @@
    ],
    [
     "package.json",
-    1
-   ],
-   [
-    "src/components/ui/animations.tsx",
     1
    ]
   ]

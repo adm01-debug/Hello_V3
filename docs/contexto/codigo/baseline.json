@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "64993bd1109e528e2f1056f25404a950f456a9ed",
+  "commit": "868536cb45dce474b4e69a4ca0ea250a5ff78492",
   "branch": "main",
-  "data_commit": "2026-12-17T04:55:29Z",
+  "data_commit": "2026-12-17T09:37:42Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "868536c",
+    "data": "2026-12-17",
+    "assunto": "chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)"
+   },
    {
     "sha": "64993bd",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "4d64ee3",
     "data": "2026-12-13",
     "assunto": "fix(resumo): acompanha a geracao por releitura, nao por canal realtime que ja nao existe (#871)"
-   },
-   {
-    "sha": "fa5fa6b",
-    "data": "2026-12-13",
-    "assunto": "fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)"
    }
   ],
   "arquivos_mudados_7d": 305,
@@ -238,15 +238,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".env.example",
     "mudancas": 6
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "deno.lock",
     "mudancas": 6
    },
    {
