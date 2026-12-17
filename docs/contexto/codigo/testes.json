@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 616,
+ "total": 617,
  "por_tipo": {
   "contrato": 1,
-  "e2e": 17,
+  "e2e": 18,
   "pytest": 2,
   "unit": 510
  },
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 17
+   "arquivos": 18
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4501,11 +4501,11 @@
   {
    "arquivo": "supabase/functions/rls-audit/index.test.ts",
    "tipo": "unit",
-   "linhas": 36,
+   "linhas": 48,
    "testa": [
     "supabase/functions/rls-audit/tabelas-criticas.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/score-call-attempt/__tests__/index.test.ts",
@@ -4829,6 +4829,13 @@
    "arquivo": "tests/e2e/ramais-badge-colaborador.spec.ts",
    "tipo": "e2e",
    "linhas": 176,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/e2e/ramais-espelho-sessao-real.spec.ts",
+   "tipo": "e2e",
+   "linhas": 78,
    "testa": [],
    "casos": 3
   },

@@ -2173,7 +2173,7 @@
    "nome": "rls-audit",
    "entrada": "supabase/functions/rls-audit/index.ts",
    "arquivos": 2,
-   "linhas": 110,
+   "linhas": 116,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

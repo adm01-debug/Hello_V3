@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (502)",
-   "tests/ (17)",
+   "tests/ (18)",
    "co-localizado (*.test) (6)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(rls): prova com sessao real que authenticated le o espelho do DP (#898)",
    "docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)",
    "fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)",
    "docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)",
-   "test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)",
-   "fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)"
+   "test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)"
   ]
  },
  "pr_template": null,

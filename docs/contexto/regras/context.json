@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "62642aff348481006e609a3967f24fdfe3723ba0",
+  "sha": "64993bd1109e528e2f1056f25404a950f456a9ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-17 04:41 UTC",
-  "files_total": 2233,
-  "code_files": 1998,
-  "code_lines": 245742
+  "generated_at": "2026-12-17 05:08 UTC",
+  "files_total": 2234,
+  "code_files": 1999,
+  "code_lines": 245838
  },
  "version": "1.3.2",
- "facts_hash": "136f3f0f0a5436eb",
+ "facts_hash": "25c01c413bb2ae34",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -191,7 +191,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 758,
-   ".ts": 734,
+   ".ts": 735,
    ".sql": 462,
    ".mjs": 37,
    ".py": 5,
@@ -38089,7 +38089,7 @@
   {
    "module": "supabase/functions",
    "files": 267,
-   "lines": 30058,
+   "lines": 30076,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -38512,8 +38512,8 @@
   },
   {
    "module": "tests",
-   "files": 17,
-   "lines": 1569,
+   "files": 18,
+   "lines": 1647,
    "tables": [],
    "exports": [
     "adminSession.ts: SeedAdminSessionOptions, seedAdminSession",
@@ -38530,6 +38530,7 @@
     "tests/e2e/auth.spec.ts",
     "tests/e2e/performance.spec.ts",
     "tests/e2e/ramais-badge-colaborador.spec.ts",
+    "tests/e2e/ramais-espelho-sessao-real.spec.ts",
     "tests/e2e/screenshots.spec.ts",
     "tests/e2e/teclado.spec.ts",
     "tests/e2e/toque.spec.ts",
@@ -79516,6 +79517,10 @@
     "name": "lista nao perde as tabelas de telefonia"
    },
    {
+    "file": "supabase/functions/rls-audit/index.test.ts",
+    "name": "auditoria cobre o espelho de colaboradores do DP"
+   },
+   {
     "file": "supabase/functions/score-call/index.test.ts",
     "name": "computeWeightedTotal — limita a nota ao max_score do critério"
    },
@@ -80194,6 +80199,14 @@
    {
     "file": "tests/e2e/ramais-badge-colaborador.spec.ts",
     "name": "o ramal sem vinculo nao ganha badge nem aviso"
+   },
+   {
+    "file": "tests/e2e/ramais-espelho-sessao-real.spec.ts",
+    "name": "Ramais — espelho do DP com sessão real"
+   },
+   {
+    "file": "tests/e2e/ramais-espelho-sessao-real.spec.ts",
+    "name": "o papel authenticated lê rh_colaboradores_espelho e a tela não mostra enum cru"
    },
    {
     "file": "tests/e2e/screenshots.spec.ts",
@@ -134541,13 +134554,14 @@
   },
   "supabase/functions/rls-audit/index.test.ts": {
    "path": "supabase/functions/rls-audit/index.test.ts",
-   "lines": 36,
+   "lines": 48,
    "is_test": true,
    "doc": "A lista de tabelas da auditoria de RLS e curada a mao. Ela ja nasceu incompleta: kb_articles (a unica tabela com coluna vector) ficou de fora e a auditoria reportava \"tudo verde\" sem ter olhado para ela.",
    "tests": [
     "toda tabela critica e nome de tabela de public",
     "auditoria cobre a base de conhecimento",
-    "lista nao perde as tabelas de telefonia"
+    "lista nao perde as tabelas de telefonia",
+    "auditoria cobre o espelho de colaboradores do DP"
    ]
   },
   "supabase/functions/rls-audit/index.ts": {
@@ -134577,7 +134591,7 @@
   },
   "supabase/functions/rls-audit/tabelas-criticas.ts": {
    "path": "supabase/functions/rls-audit/tabelas-criticas.ts",
-   "lines": 13,
+   "lines": 19,
    "exports": [
     "const TABELAS_CRITICAS"
    ],
@@ -139825,6 +139839,23 @@
     "o ramal sem vinculo nao ganha badge nem aviso"
    ]
   },
+  "tests/e2e/ramais-espelho-sessao-real.spec.ts": {
+   "path": "tests/e2e/ramais-espelho-sessao-real.spec.ts",
+   "lines": 78,
+   "is_test": true,
+   "rule_comments": [
+    "`401 / 42501 permission denied for table` — medido em 2026-12-17. Se o SELECT que",
+    "* Somente leitura: a tela só faz SELECT ao abrir. Nenhuma escrita, nenhum DDL —"
+   ],
+   "temporal": [
+    "await expect(page.getByLabel('Colaborador do DP').first()).toBeVisible({ timeout: 30000 });",
+    "timeout: 30000,"
+   ],
+   "tests": [
+    "Ramais — espelho do DP com sessão real",
+    "o papel authenticated lê rh_colaboradores_espelho e a tela não mostra enum cru"
+   ]
+  },
   "tests/e2e/screenshots.spec.ts": {
    "path": "tests/e2e/screenshots.spec.ts",
    "lines": 286,
@@ -140037,10 +140068,21 @@
   }
  },
  "git": {
-  "sha": "62642aff348481006e609a3967f24fdfe3723ba0",
+  "sha": "64993bd1109e528e2f1056f25404a950f456a9ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "64993bd",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "test(rls): prova com sessao real que authenticated le o espelho do DP (#898)",
+    "files": [
+     "supabase/functions/rls-audit/index.test.ts",
+     "supabase/functions/rls-audit/tabelas-criticas.ts",
+     "tests/e2e/ramais-espelho-sessao-real.spec.ts"
+    ]
+   },
    {
     "sha": "62642af",
     "date": "2026-12-17",
@@ -140385,16 +140427,6 @@
      "src/components/settings/BitrixIntegration.tsx",
      "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx"
     ]
-   },
-   {
-    "sha": "7fc8737",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)",
-    "files": [
-     "docs/qa/04-PLANO.md",
-     "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -140408,10 +140440,6 @@
    ],
    [
     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
-    3
-   ],
-   [
-    "docs/qa/04-PLANO.md",
     3
    ],
    [
@@ -140433,6 +140461,22 @@
    [
     "inventario/estado/edges.json",
     2
+   ],
+   [
+    "docs/qa/04-PLANO.md",
+    2
+   ],
+   [
+    "supabase/functions/rls-audit/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/rls-audit/tabelas-criticas.ts",
+    1
+   ],
+   [
+    "tests/e2e/ramais-espelho-sessao-real.spec.ts",
+    1
    ],
    [
     "src/hooks/useColaboradores.ts",
@@ -140464,18 +140508,6 @@
    ],
    [
     "src/components/ui/animations.tsx",
-    1
-   ],
-   [
-    "src/components/ui/aspect-ratio.tsx",
-    1
-   ],
-   [
-    "src/components/ui/breadcrumb.tsx",
-    1
-   ],
-   [
-    "src/components/ui/carousel.tsx",
     1
    ]
   ]

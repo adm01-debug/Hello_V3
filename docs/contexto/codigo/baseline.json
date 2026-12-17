@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "62642aff348481006e609a3967f24fdfe3723ba0",
+  "commit": "64993bd1109e528e2f1056f25404a950f456a9ed",
   "branch": "main",
-  "data_commit": "2026-12-17T04:10:25Z",
+  "data_commit": "2026-12-17T04:55:29Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "64993bd",
+    "data": "2026-12-17",
+    "assunto": "test(rls): prova com sessao real que authenticated le o espelho do DP (#898)"
+   },
    {
     "sha": "62642af",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "fa5fa6b",
     "data": "2026-12-13",
     "assunto": "fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)"
-   },
-   {
-    "sha": "33231e0",
-    "data": "2026-12-13",
-    "assunto": "fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)"
    }
   ],
-  "arquivos_mudados_7d": 304,
+  "arquivos_mudados_7d": 305,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2183,
-  "arquivos_codigo": 1535,
-  "linhas_codigo": 207452,
+  "arquivos_total": 2184,
+  "arquivos_codigo": 1536,
+  "linhas_codigo": 207548,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 176,
   "migrations": 374,
   "cron_jobs": 34,
-  "testes": 616,
+  "testes": 617,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 142
@@ -440,15 +440,15 @@
   },
   "supabase/functions": {
    "arquivos": 267,
-   "linhas": 30058
+   "linhas": 30076
   },
   "tailwind.config.ts": {
    "arquivos": 1,
    "linhas": 233
   },
   "tests/e2e": {
-   "arquivos": 17,
-   "linhas": 1569
+   "arquivos": 18,
+   "linhas": 1647
   },
   "vite.config.ts": {
    "arquivos": 1,
