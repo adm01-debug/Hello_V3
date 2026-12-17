@@ -55,7 +55,11 @@ const getTypeBadge = (type: string) => {
 export function CallAlertsList({ alerts }: Props) {
   const { filteredCallAlerts, selectedCallAlerts, isLoading } = alerts;
   const { hasRole } = useAuth();
-  const podeCriarTestes = hasRole(['admin', 'supervisor']);
+  // `createTestAlerts` grava `call_sessions` e `call_alerts` ficticios na mesma base da
+  // producao. Papel nao basta: admin e supervisor tambem contaminam relatorio e historico,
+  // e nao ha coluna que separe o fabricado do real depois. Mesmo tratamento ja dado ao
+  // botao gemeo em `src/pages/AgentRanking.tsx:47`.
+  const podeCriarTestes = import.meta.env.DEV && hasRole(['admin', 'supervisor']);
 
   return (
     <Card>
