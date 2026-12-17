@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4f230a4f04cf1105ada735059bc33c0feaeb2c88",
+  "sha": "62642aff348481006e609a3967f24fdfe3723ba0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-17 03:55 UTC",
+  "generated_at": "2026-12-17 04:41 UTC",
   "files_total": 2233,
   "code_files": 1998,
   "code_lines": 245742
@@ -140037,10 +140037,19 @@
   }
  },
  "git": {
-  "sha": "4f230a4f04cf1105ada735059bc33c0feaeb2c88",
+  "sha": "62642aff348481006e609a3967f24fdfe3723ba0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "62642af",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)",
+    "files": [
+     "docs/audits/orfaos-src-2026-12-17.md"
+    ]
+   },
    {
     "sha": "4f230a4",
     "date": "2026-12-17",
@@ -140386,21 +140395,16 @@
      "docs/qa/04-PLANO.md",
      "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx"
     ]
-   },
-   {
-    "sha": "f52ab95",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(qa): A-387 - varredura de orfao de 2026-12-13 e as 3 funcoes operacionais (#864)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    9
+   ],
+   [
+    "docs/audits/orfaos-src-2026-12-17.md",
+    3
    ],
    [
     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
@@ -140416,10 +140420,6 @@
    ],
    [
     "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
-    2
-   ],
-   [
-    "docs/audits/orfaos-src-2026-12-17.md",
     2
    ],
    [

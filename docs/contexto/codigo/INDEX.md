@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4f230a4f04cf1105ada735059bc33c0feaeb2c88` (2026-12-17T03:47:39Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62642aff348481006e609a3967f24fdfe3723ba0` (2026-12-17T04:10:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -401,8 +401,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12057 nós · 31227 arestas · 1140 comunidades · grafo do commit `4f230a4f`
-- comunidades maiores: usePageTitle (264), card.tsx (235), supabase/client.ts (220), react (212), vitest (206), lucide-react (199), badge.tsx (191), 5. Em uso por rota (189), buildCorsHeaders (181), logger.ts (166), A-283 — Extração de campos CRM sem gatilho manual (152), sonner (151)
+- 12058 nós · 31228 arestas · 1109 comunidades · grafo do commit `62642aff`
+- comunidades maiores: vitest (313), react (282), lucide-react (281), card.tsx (254), button.tsx (239), badge.tsx (164), @tanstack/react-query (158), safe-date.ts (151), validator.ts (123), buildCorsHeaders (113), 5. Em uso por rota (103), snapshot.py (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -417,8 +417,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (11)
 - package.json (10)
 - src/components/calls/UnifiedSoftphone.tsx (8)
-- .github/workflows/inventario-estado-semanal.yml (7)
 - .env.example (6)
+- .github/workflows/inventario-estado-semanal.yml (6)
 - deno.lock (6)
 - docs/agentes/banco.md (6)
 - docs/agentes/telefonia-voip.md (6)
@@ -465,6 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `62642af` docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)
 - 2026-12-17 `4f230a4` fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)
 - 2026-12-17 `c600aa6` docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)
 - 2026-12-17 `ebfe586` test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)
@@ -479,7 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `c1602ad` perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)
 - 2026-12-13 `47df052` fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)
 - 2026-12-13 `a8dc7ac` fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)
-- 2026-12-13 `1f5023c` fix(deploy-edge): checkout do commit que disparou o run, nao do tip da main (#862)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f230a4f04cf1105ada735059bc33c0feaeb2c88",
+  "commit": "62642aff348481006e609a3967f24fdfe3723ba0",
   "branch": "main",
-  "data_commit": "2026-12-17T03:47:39Z",
+  "data_commit": "2026-12-17T04:10:25Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "62642af",
+    "data": "2026-12-17",
+    "assunto": "docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)"
+   },
    {
     "sha": "4f230a4",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "33231e0",
     "data": "2026-12-13",
     "assunto": "fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)"
-   },
-   {
-    "sha": "190e62c",
-    "data": "2026-12-13",
-    "assunto": "feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)"
    }
   ],
   "arquivos_mudados_7d": 304,
@@ -238,11 +238,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 7
+    "arquivo": ".env.example",
+    "mudancas": 6
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 6
    },
    {
