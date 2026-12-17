@@ -91,10 +91,14 @@ test.describe('Ramais — badge do colaborador do DP', () => {
       user: USUARIO,
     };
 
-    // Registrada PRIMEIRO de proposito: no Playwright a ultima rota registrada vence,
-    // entao o catch-all precisa vir antes das especificas. Serve so para impedir que
-    // algo deste host (realtime por websocket, por exemplo) saia para a internet.
-    await context.route('**e2elocal.supabase.co/**', (route: Route) =>
+    // Todas as rotas casam por CAMINHO, nunca por host: o `VITE_SUPABASE_URL` do build
+    // muda entre a maquina local e o CI (la vem de `secrets.VITE_SUPABASE_URL`,
+    // ci.yml:100), entao um padrao com host fixo deixaria o trafego real passar.
+    // O realtime do supabase-js abre um WebSocket, e `context.route` nao intercepta WS:
+    // sem isto o teste abre conexao para o host real do `VITE_SUPABASE_URL` do build.
+    await page.routeWebSocket('**/*', (ws) => ws.close());
+    await context.route('**/realtime/v1/**', (route: Route) => route.abort());
+    await context.route('**/storage/v1/**', (route: Route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
     );
 
@@ -121,11 +125,17 @@ test.describe('Ramais — badge do colaborador do DP', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
     );
 
-    await page.goto('/');
-    await page.evaluate(
-      ([chave, valor]) => window.localStorage.setItem(chave, valor),
-      [`sb-e2elocal-auth-token`, JSON.stringify(sessao)] as const,
-    );
+    // A sessao nao pode ser gravada numa chave fixa: o supabase-js guarda em
+    // `sb-<ref-do-projeto>-auth-token`, e o ref sai do `VITE_SUPABASE_URL` do build, que
+    // difere entre local e CI. Em vez de adivinhar a chave, respondemos a leitura de
+    // qualquer chave desse formato — antes de qualquer script da pagina rodar.
+    await page.addInitScript((sessaoSerializada: string) => {
+      const original = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (chave: string) {
+        if (/^sb-.+-auth-token$/.test(chave)) return sessaoSerializada;
+        return original.call(this, chave);
+      };
+    }, JSON.stringify(sessao));
   });
 
   test('a tela abre e mostra cargo, departamento e aviso de desligado', async ({ page }) => {
