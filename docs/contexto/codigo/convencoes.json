@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (500)",
+   "co-localizado (__tests__) (501)",
    "tests/ (16)",
    "co-localizado (*.test) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)",
    "docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)",
    "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)",
    "chore: inventario do estado real [auto] (#887)",
-   "docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)",
-   "fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)"
+   "docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)"
   ]
  },
  "pr_template": null,

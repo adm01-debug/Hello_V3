@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4e9860f503` · branch `main` · 2026-12-17 01:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03ea7efb35` · branch `main` · 2026-12-17 02:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -325,6 +325,7 @@
 | Tipo | Problema | Onde |
 |---|---|---|
 | status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/extensions/SeletorColaborador.tsx`<br>`compara:src/pages/Colaboradores.tsx` |
+| status | valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/extensions/SeletorColaborador.tsx`<br>`compara:src/pages/Colaboradores.tsx`<br>`escreve:src/hooks/useColaboradores.ts` |
 | status | valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/ldap/LDAPLogsTab.tsx`<br>`compara:src/pages/SecurityReport.tsx` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/ReauthDialog.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/pages/TwoFactorAuth.tsx`<br>`compara:src/pages/two-factor/DevicesCard.tsx` |
 | status | valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/callbacks/ScheduledCallbacksList.tsx`<br>`escreve:src/components/callbacks/ScheduledCallbacksList.tsx` |
@@ -335,7 +336,6 @@
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`compara:src/components/executive/VoipInfrastructureTab.tsx`<br>`compara:src/components/observability/HealthTab.tsx`<br>`compara:src/pages/admin/SloDashboard.tsx` |
 | status | valor `down` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/observability/HealthTab.tsx`<br>`compara:src/hooks/useHealthCheck.ts`<br>`escreve:src/hooks/useHealthCheck.ts` |
 | status | valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/queue/QueueGoalsTab.tsx`<br>`compara:src/hooks/useQueueMetrics.ts`<br>`compara:src/pages/QueueMetricsDashboard.tsx`<br>`compara:supabase/functions/check-goals/index.ts` |
-| status | valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx`<br>`escreve:src/hooks/useColaboradores.ts` |
 | status | valor `accepted` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useCrmFieldSuggestions.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useHealthCheck.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useHealthCheck.ts` |

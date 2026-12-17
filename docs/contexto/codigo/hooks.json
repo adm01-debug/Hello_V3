@@ -1882,7 +1882,7 @@
     "src/components/admin/extensions/SeletorColaborador.tsx",
     "src/pages/Colaboradores.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useComplianceRules.ts",

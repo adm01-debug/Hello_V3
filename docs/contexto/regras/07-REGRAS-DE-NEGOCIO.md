@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4e9860f503` · branch `main` · 2026-12-17 01:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03ea7efb35` · branch `main` · 2026-12-17 02:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -897,7 +897,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `agent_low` | escreve | `src/hooks/useTalkRatio.ts`<br>`src/lib/talkRatio.ts` |
 | `status` | `all` | compara | `src/hooks/useKnowledgeBase.ts` |
 | `status` | `approved` | compara, escreve | `src/hooks/useScorecards.ts`<br>`src/hooks/useShiftSwapSuggestions.ts`<br>`src/hooks/useTimeOff.ts`<br>`src/pages/PasswordResetApproval.tsx`<br>`src/pages/Scheduling.tsx`<br>… +2 |
-| `status` | `ativo` | compara, escreve | `src/hooks/useColaboradores.ts`<br>`src/pages/Colaboradores.tsx` |
+| `status` | `ativo` | compara, escreve | `src/components/admin/extensions/SeletorColaborador.tsx`<br>`src/hooks/useColaboradores.ts`<br>`src/pages/Colaboradores.tsx` |
 | `status` | `available` | compara, escreve, filtra | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/components/dashboard/AgentsList.tsx`<br>`src/data/mockData.ts`<br>… +4 |
 | `status` | `away` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/HeaderDropdowns.tsx`<br>`src/data/mockData.ts`<br>`supabase/functions/_shared/adherence.ts` |
 | `status` | `beta` | escreve | `src/pages/Marketplace.tsx` |
@@ -2844,7 +2844,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4219 testes em 518 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4228 testes em 519 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2982,6 +2982,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/utils.test.ts` | 10 | cn (classname utility) · merges class names · handles conditional classes · handles undefined and null … |
 | `src/lib/compliance/__tests__/discagem.test.ts` | 10 | regras de compliance na discagem (etapas 121 e 123) · libera quando nao ha historico nem limite estourado · recusa ao atingir o maximo de tentativas do dia · recusa quando o intervalo minimo ainda nao passou e diz quanto falta … |
 | `src/pages/__tests__/Status.test.tsx` | 10 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
+| `src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx` | 9 | SeletorColaborador — badge de cargo e departamento · mostra cargo e departamento do colaborador vinculado · nao mostra badge nenhum quando o ramal nao tem vinculo · omite o departamento quando o DP nao preencheu … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/contexts/__tests__/SipContext.test.tsx` | 9 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |
@@ -3147,8 +3148,7 @@ _nenhum item encontrado_
 | `supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts` | 6 | bitrix-api: caminho feliz devolve os contatos · bitrix-api: 500 do Bitrix e reenviado 2x e termina em 502 · bitrix-api: 429 do Bitrix e tratado como indisponibilidade (502) · bitrix-api: timeout do Bitrix vira 504 … |
 | `supabase/functions/record-consent/__tests__/index.test.ts` | 6 | record-consent: OPTIONS devolve preflight · record-consent: sem Authorization responde 401 · record-consent: token invalido nao grava consentimento · record-consent: canal fora do enum nao e aceito … |
 | `supabase/functions/validate-ip/__tests__/index.test.ts` | 6 | validate-ip: CORS preflight retorna headers válidos · validate-ip: rejeita requisição sem Authorization header · validate-ip: extrai IP de cf-connecting-ip prioritariamente · validate-ip: fallback para x-forwarded-for quando cf/real ausentes … |
-| `supabase/functions/voip-executive-narrative/__tests__/index.test.ts` | 6 | exec-narrative rejeita sem JWT (401) · exec-narrative rejeita period inválido (400) · exec-narrative responde OPTIONS com CORS · exec-narrative: toPlainText remove a marcacao markdown do resumo … |
-| … +218 linhas — lista completa em `context.json` | | |
+| … +219 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

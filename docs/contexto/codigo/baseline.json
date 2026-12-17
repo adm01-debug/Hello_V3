@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4e9860f50387eb22fad37c6aa2e807221ead5127",
+  "commit": "03ea7efb35e2f382459fb4a790ec7db3c3b874ee",
   "branch": "main",
-  "data_commit": "2026-12-17T01:05:47Z",
+  "data_commit": "2026-12-17T01:35:33Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "03ea7ef",
+    "data": "2026-12-17",
+    "assunto": "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)"
+   },
    {
     "sha": "4e9860f",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "f52ab95",
     "data": "2026-12-13",
     "assunto": "docs(qa): A-387 - varredura de orfao de 2026-12-13 e as 3 funcoes operacionais (#864)"
-   },
-   {
-    "sha": "ceccc90",
-    "data": "2026-12-13",
-    "assunto": "fix(edges): corpo ausente ou nao-JSON responde 400 em vez de 500 em quatro edges (#860)"
    }
   ],
-  "arquivos_mudados_7d": 284,
+  "arquivos_mudados_7d": 286,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -168,12 +168,12 @@
     "mudancas": 46
    },
    {
-    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 38
+    "pasta": "src/components/admin",
+    "mudancas": 39
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 36
+    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 38
    },
    {
     "pasta": "src/pages/admin",
@@ -222,12 +222,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "arquivo": "bun.lock",
+    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2194,
-  "arquivos_codigo": 1546,
-  "linhas_codigo": 208450,
+  "arquivos_total": 2195,
+  "arquivos_codigo": 1547,
+  "linhas_codigo": 208653,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 176,
   "migrations": 374,
   "cron_jobs": 34,
-  "testes": 613,
+  "testes": 614,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 142
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 421,
-   "linhas": 50345
+   "arquivos": 422,
+   "linhas": 50548
   },
   "src/contexts": {
    "arquivos": 7,

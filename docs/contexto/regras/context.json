@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4e9860f50387eb22fad37c6aa2e807221ead5127",
+  "sha": "03ea7efb35e2f382459fb4a790ec7db3c3b874ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-17 01:17 UTC",
-  "files_total": 2244,
-  "code_files": 2009,
-  "code_lines": 246740
+  "generated_at": "2026-12-17 02:10 UTC",
+  "files_total": 2245,
+  "code_files": 2010,
+  "code_lines": 246943
  },
  "version": "1.3.2",
- "facts_hash": "5850c0f49ea54b82",
+ "facts_hash": "10efd5d396d29f60",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,7 +190,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 769,
+   ".tsx": 770,
    ".ts": 734,
    ".sql": 462,
    ".mjs": 37,
@@ -35840,7 +35840,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 421,
+  "components_count": 422,
   "hooks": [
    {
     "name": "useContacts",
@@ -37079,8 +37079,8 @@
   },
   {
    "module": "src/components",
-   "files": 421,
-   "lines": 50345,
+   "files": 422,
+   "lines": 50548,
    "tables": [
     "accounts",
     "agent_goals",
@@ -37164,12 +37164,12 @@
     "ContactAlertsList.tsx: ContactAlertsList"
    ],
    "docs": [
+    "SeletorColaborador.badge.test.tsx: Badge de cargo/departamento no seletor de colaborador do DP. `useColaborador` existia desde 2026-04 documentado \"para usar em badges\" e nenhum componente o importava (auditoria de órfãos, `docs/audits/orfaos-src-2026-12-17.md`). Aqui o hook roda de verdade: o mock é do cliente Supabase, não do hook, …",
     "PasswordStrength.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
     "VoicePreferencesPanel.tsx: Painel de preferências do assistente de voz exposto nas configurações rápidas do discador (fora do overlay do assistente). Reutiliza `useVoicePreferences`, garantindo que qualquer alteração feita aqui siga o mesmo caminho de persistência no perfil e de registro no histórico de sincronização usado pe …",
     "phone-utils.ts: Utilidades puras do discador estilo telefone. Mantidas fora dos componentes para permitir testes unitários diretos.",
     "LoadTestTab.contrato.test.tsx: A aba \"Teste de Carga\" chamava `voip-load-test` (nao existe no projeto) e lia `data.stats.insert_latency_avg_ms`, campos que `global-load-test` nunca devolveu: o painel recebia undefined e quebrava em toFixed. Estes testes travam o contrato real da edge e a ligacao das duas ferramentas de carga.",
-    "animations.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
-    "badge.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
+    "animations.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
    ],
    "deps": [
     "@dnd-kit/sortable",
@@ -37223,6 +37223,7 @@
     "src/components/admin/extensions/StatCard.tsx",
     "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
     "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
+    "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
     "src/components/admin/ldap/LDAPConfigTab.tsx",
     "src/components/admin/ldap/LDAPLogsTab.tsx",
     "src/components/admin/ldap/LDAPMappingTab.tsx",
@@ -37285,8 +37286,7 @@
     "src/components/calls/CrmSuggestionsCard.tsx",
     "src/components/calls/HoldReminderSettings.tsx",
     "src/components/calls/LiveTranscription.tsx",
-    "src/components/calls/MeetingSummaryCard.tsx",
-    "src/components/calls/NetworkStatusBadge.tsx"
+    "src/components/calls/MeetingSummaryCard.tsx"
    ]
   },
   {
@@ -56539,6 +56539,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/admin/extensions/SeletorColaborador.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/admin/ldap/LDAPLogsTab.tsx",
     "field": "status",
     "value": "success",
@@ -63545,6 +63551,42 @@
    {
     "file": "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
     "name": "boundary 49 vai para bad"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "SeletorColaborador — badge de cargo e departamento"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "mostra cargo e departamento do colaborador vinculado"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "nao mostra badge nenhum quando o ramal nao tem vinculo"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "omite o departamento quando o DP nao preencheu"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "marca status diferente de ativo"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "avisa quando o vinculo aponta para colaborador desligado"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "avisa quando o id vinculado sumiu do espelho do DP"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "nao acusa vinculo orfao enquanto o espelho esta carregando"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "name": "mostra o erro do espelho em vez dos badges"
    },
    {
     "file": "src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx",
@@ -91221,6 +91263,11 @@
       "compara:src/components/admin/extensions/SeletorColaborador.tsx",
       "compara:src/pages/Colaboradores.tsx"
      ],
+     "ativo": [
+      "compara:src/components/admin/extensions/SeletorColaborador.tsx",
+      "compara:src/pages/Colaboradores.tsx",
+      "escreve:src/hooks/useColaboradores.ts"
+     ],
      "success": [
       "compara:src/components/admin/ldap/LDAPLogsTab.tsx",
       "compara:src/components/settings/BitrixSyncStatus.tsx",
@@ -91587,10 +91634,6 @@
      "transferring": [
       "compara:src/hooks/useMultiChannelCall.ts",
       "escreve:src/hooks/useCallTransfer.ts"
-     ],
-     "ativo": [
-      "compara:src/pages/Colaboradores.tsx",
-      "escreve:src/hooks/useColaboradores.ts"
      ],
      "accepted": [
       "escreve:src/hooks/useCrmFieldSuggestions.ts"
@@ -98925,6 +98968,15 @@
    },
    {
     "kind": "status",
+    "msg": "valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/admin/extensions/SeletorColaborador.tsx",
+     "compara:src/pages/Colaboradores.tsx",
+     "escreve:src/hooks/useColaboradores.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/admin/ldap/LDAPLogsTab.tsx",
@@ -99008,14 +99060,6 @@
      "compara:src/hooks/useQueueMetrics.ts",
      "compara:src/pages/QueueMetricsDashboard.tsx",
      "compara:supabase/functions/check-goals/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/Colaboradores.tsx",
-     "escreve:src/hooks/useColaboradores.ts"
     ]
    },
    {
@@ -101460,7 +101504,7 @@
   },
   "src/components/admin/extensions/SeletorColaborador.tsx": {
    "path": "src/components/admin/extensions/SeletorColaborador.tsx",
-   "lines": 51,
+   "lines": 110,
    "exports": [
     "function SeletorColaborador"
    ],
@@ -101478,6 +101522,11 @@
      "field": "status",
      "value": "desligado",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "compara"
     }
    ]
   },
@@ -101491,7 +101540,7 @@
   },
   "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx": {
    "path": "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
-   "lines": 99,
+   "lines": 102,
    "is_test": true,
    "tests": [
     "ExtensionsTable — vínculo com o colaborador do DP (etapa 269)",
@@ -101511,6 +101560,23 @@
     "boundary 80 vai para good",
     "boundary 50 vai para warn",
     "boundary 49 vai para bad"
+   ]
+  },
+  "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx": {
+   "path": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+   "lines": 141,
+   "is_test": true,
+   "doc": "Badge de cargo/departamento no seletor de colaborador do DP. `useColaborador` existia desde 2026-04 documentado \"para usar em badges\" e nenhum componente o importava (auditoria de órfãos, `docs/audits/orfaos-src-2026-12-17.md`). Aqui o hook roda de verdade: o mock é do cliente Supabase, não do hook, …",
+   "tests": [
+    "SeletorColaborador — badge de cargo e departamento",
+    "mostra cargo e departamento do colaborador vinculado",
+    "nao mostra badge nenhum quando o ramal nao tem vinculo",
+    "omite o departamento quando o DP nao preencheu",
+    "marca status diferente de ativo",
+    "avisa quando o vinculo aponta para colaborador desligado",
+    "avisa quando o id vinculado sumiu do espelho do DP",
+    "nao acusa vinculo orfao enquanto o espelho esta carregando",
+    "mostra o erro do espelho em vez dos badges"
    ]
   },
   "src/components/admin/ldap/LDAPConfigTab.tsx": {
@@ -139971,10 +140037,21 @@
   }
  },
  "git": {
-  "sha": "4e9860f50387eb22fad37c6aa2e807221ead5127",
+  "sha": "03ea7efb35e2f382459fb4a790ec7db3c3b874ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "03ea7ef",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)",
+    "files": [
+     "src/components/admin/extensions/SeletorColaborador.tsx",
+     "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
+     "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx"
+    ]
+   },
    {
     "sha": "4e9860f",
     "date": "2026-12-16",
@@ -140316,24 +140393,12 @@
      "supabase/migrations/20261213160000_call_quality_metrics_canal_dominio.sql",
      "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql"
     ]
-   },
-   {
-    "sha": "fd3834c",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "perf(banco): apagar os 2 pares de policies realmente identicas (etapa 330, A-380) (#857)",
-    "files": [
-     "docs/audits/pendencias-2026-07.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261213190000_etapa330_policies_identicas_duplicadas.sql",
-     "supabase/tests/etapa_330_policies_identicas_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    12
    ],
    [
     "inventario/estado/banco.json",
@@ -140352,12 +140417,24 @@
     3
    ],
    [
+    "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
+    2
+   ],
+   [
     "docs/audits/pendencias-2026-07.md",
-    3
+    2
    ],
    [
     "docs/edge-functions/README.md",
     2
+   ],
+   [
+    "src/components/admin/extensions/SeletorColaborador.tsx",
+    1
+   ],
+   [
+    "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    1
    ],
    [
     "docs/audits/orfaos-src-2026-12-17.md",
@@ -140397,18 +140474,6 @@
    ],
    [
     "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
-    1
-   ],
-   [
-    "src/components/admin/extensions/ExtensionsTable.tsx",
-    1
-   ],
-   [
-    "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
-    1
-   ],
-   [
-    "src/components/agent/WhisperNotification.tsx",
     1
    ]
   ]

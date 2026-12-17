@@ -102,6 +102,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/admin/extensions/SeletorColaborador.tsx": [
+   "src/components/ui/badge.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useColaboradores.ts",
    "src/hooks/useExtensionsOverview.ts"
