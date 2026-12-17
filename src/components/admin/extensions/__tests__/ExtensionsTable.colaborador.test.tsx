@@ -14,6 +14,9 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@/hooks/useColaboradores', () => ({
   useColaboradores: () => mocks.colaboradores,
+  // O badge de cargo/departamento tem teste proprio em SeletorColaborador.badge.test.tsx;
+  // aqui so interessa a coluna e o seletor.
+  useColaborador: () => ({ colaborador: null, isLoading: false, isError: false }),
   useVincularColaborador: () => ({ mutate: mocks.mutate, isPending: false }),
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
