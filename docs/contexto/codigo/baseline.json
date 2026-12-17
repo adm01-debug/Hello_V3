@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc67e495fdf5ea77112205f89ef3d34f7ae57afd",
+  "commit": "4e9860f50387eb22fad37c6aa2e807221ead5127",
   "branch": "main",
-  "data_commit": "2026-12-15T13:41:16-03:00",
+  "data_commit": "2026-12-17T01:05:47Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4e9860f",
+    "data": "2026-12-17",
+    "assunto": "docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)"
+   },
    {
     "sha": "fc67e49",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "ceccc90",
     "data": "2026-12-13",
     "assunto": "fix(edges): corpo ausente ou nao-JSON responde 400 em vez de 500 em quatro edges (#860)"
-   },
-   {
-    "sha": "300b9a8",
-    "data": "2026-12-13",
-    "assunto": "chore: inventario do estado real [auto] (#861)"
    }
   ],
-  "arquivos_mudados_7d": 354,
+  "arquivos_mudados_7d": 284,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2193,
+  "arquivos_total": 2194,
   "arquivos_codigo": 1546,
   "linhas_codigo": 208450,
   "rotas": 110,
@@ -331,7 +331,7 @@
   "testes": 613,
   "workflows": 8,
   "scripts": 44,
-  "docs_md": 141
+  "docs_md": 142
  },
  "por_pasta": {
   "eslint.config.js": {

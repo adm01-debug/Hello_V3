@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)",
    "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)",
    "chore: inventario do estado real [auto] (#887)",
    "docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)",
-   "fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)",
-   "perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)"
+   "fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)"
   ]
  },
  "pr_template": null,
