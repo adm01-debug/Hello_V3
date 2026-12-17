@@ -8171,6 +8171,31 @@ export type Database = {
           schemaname: string
         }[]
       }
+      get_index_usage: {
+        Args: { p_limit?: number }
+        Returns: {
+          schemaname: string
+          tablename: string
+          indexname: string
+          index_scans: number
+          tuples_read: number
+          tuples_fetched: number
+          index_size_bytes: number
+          index_size_pretty: string
+        }[]
+      }
+      hold_events_orfaos: {
+        Args: never
+        Returns: {
+          sem_sessao: number
+          sem_fim: number
+          sem_sessao_e_fim: number
+        }[]
+      }
+      hold_events_marcar_orfaos: {
+        Args: { p_dry_run?: boolean }
+        Returns: number
+      }
       check_ip_allowed: {
         Args: { p_ip_address: string; p_user_id: string }
         Returns: boolean

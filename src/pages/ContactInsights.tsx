@@ -12,6 +12,8 @@ import {
   Tooltip, ResponsiveContainer, LineChart, Line
 } from 'recharts';
 import { useContactInsights } from '@/hooks/useContactInsights';
+import { useContactInteractionMetrics } from '@/hooks/useContactInteractionMetrics';
+import { Skeleton } from '@/components/ui/skeleton';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 import { safeToLocaleDateString } from "@/lib/safe-date";
@@ -24,6 +26,7 @@ const getInitials = (name: string) => name.split(' ').map(w => w[0]).join('').to
 const ContactInsights = () => {
   usePageTitle('Insights de Contatos');
   const { metrics, isLoading, profileCoverage, fetchContacts } = useContactInsights();
+  const interacoes = useContactInteractionMetrics(90);
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -262,6 +265,98 @@ const ContactInsights = () => {
           )}
         </>
       )}
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <MessageSquare className="h-5 w-5 text-primary" />
+            Interações registradas (últimos 90 dias)
+          </CardTitle>
+          <CardDescription>
+            Contagem feita no banco pela função <code>get_contact_interaction_metrics(90)</code> sobre a
+            tabela <code>contact_interactions</code> inteira. Os painéis acima usam apenas os contatos
+            carregados nesta tela, então os dois números não são a mesma coisa.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {interacoes.isLoading ? (
+            <div className="space-y-2">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-9 w-full" />
+              ))}
+            </div>
+          ) : interacoes.isError ? (
+            <div className="flex items-center gap-2 text-destructive text-sm">
+              <AlertCircle className="h-4 w-4" />
+              <span>
+                Não foi possível carregar as interações: {(interacoes.error as Error)?.message}
+              </span>
+            </div>
+          ) : (interacoes.data?.total ?? 0) === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              Nenhuma interação registrada em <code>contact_interactions</code> nos últimos 90 dias.
+              Enquanto nenhuma chamada, mensagem ou e-mail for gravado nessa tabela, este bloco fica
+              vazio — é o esperado, não um erro.
+            </p>
+          ) : (
+            <div className="space-y-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-lg border p-4">
+                  <p className="text-xs text-muted-foreground">Interações no período</p>
+                  <p className="text-2xl font-bold">{interacoes.data?.total ?? 0}</p>
+                </div>
+                <div className="rounded-lg border p-4">
+                  <p className="text-xs text-muted-foreground">Contatos distintos alcançados</p>
+                  <p className="text-2xl font-bold">{interacoes.data?.distinctContacts ?? 0}</p>
+                </div>
+              </div>
+
+              {(interacoes.data?.porDia ?? []).length > 0 && (
+                <div className="h-56">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={interacoes.data?.porDia ?? []}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="date" tick={{ fontSize: 11 }} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                      <Tooltip />
+                      <Line type="monotone" dataKey="count" name="Interações" strokeWidth={2} dot={false} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              )}
+
+              <div className="grid gap-6 md:grid-cols-2">
+                {(interacoes.data?.porTipo ?? []).length > 0 && (
+                  <div>
+                    <p className="text-sm font-medium mb-2">Por tipo</p>
+                    <ul className="space-y-1 text-sm">
+                      {(interacoes.data?.porTipo ?? []).map((t) => (
+                        <li key={t.tipo} className="flex justify-between gap-4">
+                          <span className="text-muted-foreground">{t.tipo}</span>
+                          <span className="font-medium">{t.qtd}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {(interacoes.data?.sentimento ?? []).length > 0 && (
+                  <div>
+                    <p className="text-sm font-medium mb-2">Por sentimento</p>
+                    <ul className="space-y-1 text-sm">
+                      {(interacoes.data?.sentimento ?? []).map((t) => (
+                        <li key={t.sentimento} className="flex justify-between gap-4">
+                          <span className="text-muted-foreground">{t.sentimento}</span>
+                          <span className="font-medium">{t.qtd}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 };

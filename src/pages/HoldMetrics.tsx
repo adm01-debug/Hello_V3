@@ -11,6 +11,7 @@ import type { Formatter } from 'recharts/types/component/DefaultTooltipContent';
 import type { PieLabelRenderProps } from 'recharts/types/polar/Pie';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useHoldMetrics } from '@/hooks/useHoldMetrics';
+import { HoldEventsIntegridadeCard } from '@/components/calls/HoldEventsIntegridadeCard';
 
 const CHART_COLORS = ['hsl(var(--primary))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))', 'hsl(var(--chart-5))'];
 
@@ -171,6 +172,8 @@ export default function HoldMetrics() {
           </div>
         </TabsContent>
       </Tabs>
+
+      <HoldEventsIntegridadeCard />
     </div>
   );
 }
