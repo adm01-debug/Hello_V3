@@ -47,3 +47,8 @@ docs/contexto/*
 !docs/contexto/regras/
 docs/contexto/regras/*
 !docs/contexto/regras/manual/
+
+# Saida local do gerador de contexto (scripts/ai-context/gerar.mjs). O que vale e
+# publicado pelo workflow `contexto` em docs/contexto/codigo/ na branch `contexto`;
+# commitar a copia local traz 17 arquivos gerados para a main sem necessidade.
+inventario/ia/
