@@ -154,7 +154,23 @@ const RE = {
   hook: /\b(use[A-Z]\w*)\s*\(/g,
   from: /\.from\(\s*['"`]([\w.]+)['"`]/g,
   rpc: /\.rpc\(\s*['"`](\w+)['"`]/g,
-  invoke: /functions\.invoke\(\s*['"`]([\w-]+)['"`]/g,
+  // `functions.invoke<T>(...)`: o argumento de tipo fica ENTRE `invoke` e `(`.
+  // Sem o `(?:<...>)?` abaixo, toda chamada tipada escapava e a edge era
+  // marcada como orfa sem ser (medido em 2026-12-17: voip-anomaly-detector,
+  // voip-anomaly-remediation, voip-quality-alerts-summary e whatsapp-rewrite,
+  // todas com consumidor em src/hooks).
+  // O nome pode vir com querystring, porque FunctionsClient.invoke nao tem opcao
+  // `query` e o jeito do repo e concatenar (src/hooks/useVoipQualityAlertsSummary.ts).
+  invoke: /functions\.invoke\s*(?:<[^>()]*>)?\s*\(\s*['"`]([\w-]+)(?:[?/][^'"`]*)?['"`]/g,
+  // Chamada por indirecao: o modulo recebe `invoke` por parametro e passa o
+  // nome da edge como literal (src/lib/dialer/dialing-gate.ts faz isso com
+  // check-dnc e check-calling-hours). O nome so entra no inventario se existir
+  // uma pasta com esse nome em supabase/functions -- ver filtro em `edgesDeArquivo`.
+  invokeIndireto: /\binvoke\s*(?:<[^>()]*>)?\s*\(\s*['"`]([\w-]+)(?:[?/][^'"`]*)?['"`]/g,
+  // `functions.invoke(fnName)` -- o nome vem de variavel. Acontece quando a tela
+  // monta os botoes a partir de uma lista (src/components/settings/SystemMaintenancePanel.tsx).
+  // Marca o arquivo; o nome da edge e procurado depois, no bloco `edges`.
+  invokeDinamico: /functions\.invoke\s*(?:<[^>()]*>)?\s*\(\s*(?!['"`])[A-Za-z_$]/,
   fnUrl: /\/functions\/v1\/([\w-]+)/g,
   envVite: /import\.meta\.env\.(\w+)/g,
   envNode: /process\.env\.(\w+)/g,
@@ -195,7 +211,13 @@ for (const f of CODE_FILES) secao(`arquivo:${f}`, () => {
   FILE.set(f, {
     linhas: countLines(raw), bytes: Buffer.byteLength(raw), imports: local, externos: external, exports: exportsNamed, export_default: expDef[0] || (/export\s+default\b/.test(src) ? '(anônimo)' : null),
     hooks: uniq(allMatches(RE.hook, src)), tabelas: uniq([...allMatches(RE.from, src), ...allMatches(RE.prisma, src)]), rpcs: uniq(allMatches(RE.rpc, src)),
-    edges: uniq([...allMatches(RE.invoke, src), ...allMatches(RE.fnUrl, src)]), env: envNames(src), buckets: uniq(allMatches(RE.storage, src)), canais_realtime: uniq(allMatches(RE.channel, src)),
+    edges: uniq([...allMatches(RE.invoke, src), ...allMatches(RE.fnUrl, src)]),
+    // Candidatas por indirecao: fica em campo separado porque `\binvoke(` casa
+    // com qualquer metodo chamado `invoke`. So vira chamador de verdade no
+    // bloco `edges`, onde o nome e comparado com uma pasta real de EDGE_DIR.
+    edges_indiretas: uniq(allMatches(RE.invokeIndireto, src)),
+    invoca_edge_por_variavel: RE.invokeDinamico.test(src),
+    env: envNames(src), buckets: uniq(allMatches(RE.storage, src)), canais_realtime: uniq(allMatches(RE.channel, src)),
     hosts_externos: uniq(allMatches(RE.urlHost, src).map((h) => h.toLowerCase())).filter((h) => !/localhost|example\.(com|org)|w3\.org|schema\.org|github\.com|npmjs\.com|deno\.land|esm\.sh|jsdelivr|unpkg/.test(h)),
     flags: uniq([...allMatches(RE.flag, src), ...allMatches(RE.flagEnv, src)]), papeis: uniq(allMatches(RE.role, src)), zod: (src.match(RE.zod) || []).length,
     rotas_http: rotasHttp, drizzle: uniq(allMatches(RE.drizzleTable, src)),
@@ -585,7 +607,16 @@ const edges = secao('edges', () => {
     const files = ALL.filter((f) => f.startsWith(dir + '/') && CODE_EXT.has(path.extname(f)) && !TEST_RE.test(f));
     const a = aggregate(files);
     const srcAll = files.map((f) => FILE.get(f)?.conteudo || '').join('\n');
-    const callers = uniq(appFiles.filter(([f, d]) => !f.startsWith(EDGE_DIR) && d.edges.includes(name)).map(([f]) => f));
+    // Tambem conta como chamador o arquivo que invoca por variavel E cita o nome da
+    // edge como literal entre aspas -- o caso da lista de botoes de manutencao.
+    const citaNomeLiteral = (f) => {
+      const txt = FILE.get(f)?.conteudo || '';
+      return txt.includes(`'${name}'`) || txt.includes(`"${name}"`) || txt.includes(`\`${name}\``);
+    };
+    const callers = uniq(appFiles.filter(([f, d]) => !f.startsWith(EDGE_DIR)
+      && (d.edges.includes(name)
+        || (d.edges_indiretas || []).includes(name)
+        || (d.invoca_edge_por_variavel === true && citaNomeLiteral(f)))).map(([f]) => f));
     const chamadaPorEdges = uniq(appFiles.filter(([f, d]) => f.startsWith(EDGE_DIR) && !f.startsWith(dir + '/') && !f.includes('/_shared/') && d.edges.includes(name)).map(([f]) => f.split('/').slice(-2)[0]));
     const noSql = SQL_TEXT_LOWER.includes(`/functions/v1/${name}`);
     out.push({
