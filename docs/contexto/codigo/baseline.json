@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03ea7efb35e2f382459fb4a790ec7db3c3b874ee",
+  "commit": "d02acef2a13c167e7903f15d72d8a97b0e03d446",
   "branch": "main",
-  "data_commit": "2026-12-17T01:35:33Z",
+  "data_commit": "2026-12-17T01:42:46Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d02acef",
+    "data": "2026-12-17",
+    "assunto": "fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)"
+   },
+   {
+    "sha": "60488ab",
+    "data": "2026-12-17",
+    "assunto": "chore(ui): remove 14 primitivos orfaos e as 9 deps exclusivas deles (#892)"
+   },
    {
     "sha": "03ea7ef",
     "data": "2026-12-17",
@@ -121,19 +131,9 @@
     "sha": "1d14a32",
     "data": "2026-12-13",
     "assunto": "fix(settings): salvar destino de log do Bitrix preserva o resto de bitrix_config (#867)"
-   },
-   {
-    "sha": "7fc8737",
-    "data": "2026-12-13",
-    "assunto": "test(voip): cobre o seletor Formatado/Texto puro e o PDF nos dois formatos (#866)"
-   },
-   {
-    "sha": "f52ab95",
-    "data": "2026-12-13",
-    "assunto": "docs(qa): A-387 - varredura de orfao de 2026-12-13 e as 3 funcoes operacionais (#864)"
    }
   ],
-  "arquivos_mudados_7d": 286,
+  "arquivos_mudados_7d": 301,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 63
+    "mudancas": 77
    },
    {
     "pasta": "src/components/calls",
@@ -218,7 +218,7 @@
     "mudancas": 17
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "bun.lock",
     "mudancas": 13
    },
    {
@@ -226,12 +226,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
     "arquivo": "package.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2195,
-  "arquivos_codigo": 1547,
-  "linhas_codigo": 208653,
+  "arquivos_total": 2182,
+  "arquivos_codigo": 1534,
+  "linhas_codigo": 207259,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 88,
-  "componentes": 469,
-  "hooks": 214,
+  "componentes": 457,
+  "hooks": 213,
   "edge_functions": 101,
   "tabelas": 176,
   "migrations": 374,
   "cron_jobs": 34,
-  "testes": 614,
+  "testes": 615,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 142
@@ -399,8 +399,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 422,
-   "linhas": 50548
+   "arquivos": 409,
+   "linhas": 49154
   },
   "src/contexts": {
    "arquivos": 7,
@@ -636,20 +636,7 @@
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [],
   "rpcs_sem_definicao": [],
-  "componentes_orfaos": [
-   "src/components/ui/animations.tsx",
-   "src/components/ui/breadcrumb.tsx",
-   "src/components/ui/carousel.tsx",
-   "src/components/ui/chart.tsx",
-   "src/components/ui/context-menu.tsx",
-   "src/components/ui/drawer.tsx",
-   "src/components/ui/hover-card.tsx",
-   "src/components/ui/input-otp.tsx",
-   "src/components/ui/menubar.tsx",
-   "src/components/ui/navigation-menu.tsx",
-   "src/components/ui/pagination.tsx",
-   "src/components/ui/resizable.tsx"
-  ],
+  "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
    "KpiCards",
    "Skeleton",

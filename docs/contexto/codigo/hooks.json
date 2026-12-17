@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 214,
+ "total": 213,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -276,22 +276,6 @@
     "src/components/layout/AppSidebar.tsx"
    ],
    "coberto_por_testes": 1
-  },
-  {
-   "arquivo": "src/components/ui/use-toast.ts",
-   "hooks_exportados": [
-    "useToast"
-   ],
-   "linhas": 4,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/components/voice/overlay/usePhaseColors.ts",
@@ -666,10 +650,9 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/ui/toaster.tsx",
-    "src/components/ui/use-toast.ts"
+    "src/components/ui/toaster.tsx"
    ],
    "coberto_por_testes": 1
   },

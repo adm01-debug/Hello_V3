@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "03ea7efb35e2f382459fb4a790ec7db3c3b874ee",
+  "sha": "d02acef2a13c167e7903f15d72d8a97b0e03d446",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-17 02:10 UTC",
-  "files_total": 2245,
-  "code_files": 2010,
-  "code_lines": 246943
+  "generated_at": "2026-12-17 02:21 UTC",
+  "files_total": 2232,
+  "code_files": 1997,
+  "code_lines": 245549
  },
  "version": "1.3.2",
- "facts_hash": "10efd5d396d29f60",
+ "facts_hash": "6d423cc4294fbc36",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,8 +190,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 770,
-   ".ts": 734,
+   ".tsx": 758,
+   ".ts": 733,
    ".sql": 462,
    ".mjs": 37,
    ".py": 5,
@@ -35840,7 +35840,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 422,
+  "components_count": 409,
   "hooks": [
    {
     "name": "useContacts",
@@ -37079,8 +37079,8 @@
   },
   {
    "module": "src/components",
-   "files": 422,
-   "lines": 50548,
+   "files": 409,
+   "lines": 49154,
    "tables": [
     "accounts",
     "agent_goals",
@@ -37165,11 +37165,11 @@
    ],
    "docs": [
     "SeletorColaborador.badge.test.tsx: Badge de cargo/departamento no seletor de colaborador do DP. `useColaborador` existia desde 2026-04 documentado \"para usar em badges\" e nenhum componente o importava (auditoria de órfãos, `docs/audits/orfaos-src-2026-12-17.md`). Aqui o hook roda de verdade: o mock é do cliente Supabase, não do hook, …",
+    "CallAlertsList.botaoTestes.test.tsx: O botão \"Criar Testes\" não pode existir em produção. `useAlerts.createTestAlerts` (`src/hooks/useAlerts.ts:241`) insere `call_sessions` e `call_alerts` fictícios na mesma base da produção, sem coluna que separe o fabricado do real depois. Papel de admin/supervisor não resolve isso. O botão gêmeo em …",
     "PasswordStrength.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
     "VoicePreferencesPanel.tsx: Painel de preferências do assistente de voz exposto nas configurações rápidas do discador (fora do overlay do assistente). Reutiliza `useVoicePreferences`, garantindo que qualquer alteração feita aqui siga o mesmo caminho de persistência no perfil e de registro no histórico de sincronização usado pe …",
     "phone-utils.ts: Utilidades puras do discador estilo telefone. Mantidas fora dos componentes para permitir testes unitários diretos.",
-    "LoadTestTab.contrato.test.tsx: A aba \"Teste de Carga\" chamava `voip-load-test` (nao existe no projeto) e lia `data.stats.insert_latency_avg_ms`, campos que `global-load-test` nunca devolveu: o painel recebia undefined e quebrava em toFixed. Estes testes travam o contrato real da edge e a ligacao das duas ferramentas de carga.",
-    "animations.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
+    "LoadTestTab.contrato.test.tsx: A aba \"Teste de Carga\" chamava `voip-load-test` (nao existe no projeto) e lia `data.stats.insert_latency_avg_ms`, campos que `global-load-test` nunca devolveu: o painel recebia undefined e quebrava em toFixed. Estes testes travam o contrato real da edge e a ligacao das duas ferramentas de carga."
    ],
    "deps": [
     "@dnd-kit/sortable",
@@ -37177,17 +37177,12 @@
     "@hookform/resolvers",
     "@radix-ui/react-accordion",
     "@radix-ui/react-alert-dialog",
-    "@radix-ui/react-aspect-ratio",
     "@radix-ui/react-avatar",
     "@radix-ui/react-checkbox",
     "@radix-ui/react-collapsible",
-    "@radix-ui/react-context-menu",
     "@radix-ui/react-dialog",
     "@radix-ui/react-dropdown-menu",
-    "@radix-ui/react-hover-card",
     "@radix-ui/react-label",
-    "@radix-ui/react-menubar",
-    "@radix-ui/react-navigation-menu",
     "@radix-ui/react-popover",
     "@radix-ui/react-progress",
     "@radix-ui/react-radio-group",
@@ -37196,7 +37191,12 @@
     "@radix-ui/react-separator",
     "@radix-ui/react-slider",
     "@radix-ui/react-slot",
-    "@radix-ui/react-switch"
+    "@radix-ui/react-switch",
+    "@radix-ui/react-tabs",
+    "@radix-ui/react-toast",
+    "@radix-ui/react-toggle",
+    "@radix-ui/react-toggle-group",
+    "@radix-ui/react-tooltip"
    ],
    "imports_modules": [
     "src/contexts",
@@ -37253,6 +37253,7 @@
     "src/components/alerts/AlertsTrendChart.tsx",
     "src/components/alerts/CallAlertsList.tsx",
     "src/components/alerts/ContactAlertsList.tsx",
+    "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
     "src/components/alerts/__tests__/CallAlertsList.test.tsx",
     "src/components/auth/LoginBranding.tsx",
     "src/components/auth/PasskeyLogin.tsx",
@@ -37285,8 +37286,7 @@
     "src/components/calls/ConferenceSection.tsx",
     "src/components/calls/CrmSuggestionsCard.tsx",
     "src/components/calls/HoldReminderSettings.tsx",
-    "src/components/calls/LiveTranscription.tsx",
-    "src/components/calls/MeetingSummaryCard.tsx"
+    "src/components/calls/LiveTranscription.tsx"
    ]
   },
   {
@@ -41646,6 +41646,8 @@
     "scripts/diagnostico/test-rls-access.mjs"
    ],
    "DEV": [
+    "src/components/alerts/CallAlertsList.tsx",
+    "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
     "src/hooks/useAgentRanking.ts",
     "src/pages/AgentRanking.tsx"
    ],
@@ -45266,14 +45268,6 @@
    {
     "file": "src/components/ui/alert.tsx",
     "msg": " className={cn(alertVariants({ variant }), className)} {...props} />\n));\nAlert.displayName = "
-   },
-   {
-    "file": "src/components/ui/carousel.tsx",
-    "msg": "useCarousel must be used within a <Carousel />"
-   },
-   {
-    "file": "src/components/ui/chart.tsx",
-    "msg": "useChart must be used within a <ChartContainer />"
    },
    {
     "file": "src/components/ui/form.tsx",
@@ -63639,6 +63633,26 @@
    {
     "file": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
     "name": "reanalisar a mesma transcricao devolve a triagem ja gravada"
+   },
+   {
+    "file": "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
+    "name": "CallAlertsList — botão que grava dados fictícios"
+   },
+   {
+    "file": "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
+    "name": "esconde o botão em build de produção, mesmo para admin"
+   },
+   {
+    "file": "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
+    "name": "mantém o botão em desenvolvimento para admin"
+   },
+   {
+    "file": "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
+    "name": "esconde o botão em desenvolvimento para quem não é admin nem supervisor"
+   },
+   {
+    "file": "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
+    "name": "mostra o estado vazio em produção sem citar o botão"
    },
    {
     "file": "src/components/alerts/__tests__/CallAlertsList.test.tsx",
@@ -101976,9 +101990,12 @@
   },
   "src/components/alerts/CallAlertsList.tsx": {
    "path": "src/components/alerts/CallAlertsList.tsx",
-   "lines": 148,
+   "lines": 152,
    "exports": [
     "function CallAlertsList"
+   ],
+   "env": [
+    "DEV"
    ],
    "role_checks": [
     "supervisor"
@@ -101989,6 +102006,25 @@
    "lines": 164,
    "exports": [
     "function ContactAlertsList"
+   ]
+  },
+  "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx": {
+   "path": "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "env": [
+    "DEV"
+   ],
+   "rule_comments": [
+    "* O botão \"Criar Testes\" não pode existir em produção."
+   ],
+   "doc": "O botão \"Criar Testes\" não pode existir em produção. `useAlerts.createTestAlerts` (`src/hooks/useAlerts.ts:241`) insere `call_sessions` e `call_alerts` fictícios na mesma base da produção, sem coluna que separe o fabricado do real depois. Papel de admin/supervisor não resolve isso. O botão gêmeo em …",
+   "tests": [
+    "CallAlertsList — botão que grava dados fictícios",
+    "esconde o botão em build de produção, mesmo para admin",
+    "mantém o botão em desenvolvimento para admin",
+    "esconde o botão em desenvolvimento para quem não é admin nem supervisor",
+    "mostra o estado vazio em produção sem citar o botão"
    ]
   },
   "src/components/alerts/__tests__/CallAlertsList.test.tsx": {
@@ -106873,21 +106909,6 @@
     " className={cn(alertVariants({ variant }), className)} {...props} />\n));\nAlert.displayName = "
    ]
   },
-  "src/components/ui/animations.tsx": {
-   "path": "src/components/ui/animations.tsx",
-   "lines": 36,
-   "exports": [
-    "const fadeIn",
-    "const slideUp",
-    "const scale",
-    "function AnimatedDiv"
-   ],
-   "doc": "eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
-  },
-  "src/components/ui/aspect-ratio.tsx": {
-   "path": "src/components/ui/aspect-ratio.tsx",
-   "lines": 6
-  },
   "src/components/ui/avatar.tsx": {
    "path": "src/components/ui/avatar.tsx",
    "lines": 39
@@ -106907,10 +106928,6 @@
     "function BreadcrumbNav",
     "function BreadcrumbCompact"
    ]
-  },
-  "src/components/ui/breadcrumb.tsx": {
-   "path": "src/components/ui/breadcrumb.tsx",
-   "lines": 91
   },
   "src/components/ui/button.tsx": {
    "path": "src/components/ui/button.tsx",
@@ -106935,23 +106952,6 @@
    ],
    "doc": "eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
   },
-  "src/components/ui/carousel.tsx": {
-   "path": "src/components/ui/carousel.tsx",
-   "lines": 225,
-   "errors": [
-    "useCarousel must be used within a <Carousel />"
-   ]
-  },
-  "src/components/ui/chart.tsx": {
-   "path": "src/components/ui/chart.tsx",
-   "lines": 310,
-   "exports": [
-    "type ChartConfig"
-   ],
-   "errors": [
-    "useChart must be used within a <ChartContainer />"
-   ]
-  },
   "src/components/ui/checkbox.tsx": {
    "path": "src/components/ui/checkbox.tsx",
    "lines": 27
@@ -106964,17 +106964,9 @@
    "path": "src/components/ui/command.tsx",
    "lines": 133
   },
-  "src/components/ui/context-menu.tsx": {
-   "path": "src/components/ui/context-menu.tsx",
-   "lines": 179
-  },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
    "lines": 104
-  },
-  "src/components/ui/drawer.tsx": {
-   "path": "src/components/ui/drawer.tsx",
-   "lines": 88
   },
   "src/components/ui/dropdown-menu.tsx": {
    "path": "src/components/ui/dropdown-menu.tsx",
@@ -107002,14 +106994,6 @@
     "useFormField should be used within <FormField>"
    ],
    "doc": "eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
-  },
-  "src/components/ui/hover-card.tsx": {
-   "path": "src/components/ui/hover-card.tsx",
-   "lines": 28
-  },
-  "src/components/ui/input-otp.tsx": {
-   "path": "src/components/ui/input-otp.tsx",
-   "lines": 62
   },
   "src/components/ui/input.tsx": {
    "path": "src/components/ui/input.tsx",
@@ -107040,19 +107024,6 @@
    "path": "src/components/ui/label.tsx",
    "lines": 18
   },
-  "src/components/ui/menubar.tsx": {
-   "path": "src/components/ui/menubar.tsx",
-   "lines": 208
-  },
-  "src/components/ui/navigation-menu.tsx": {
-   "path": "src/components/ui/navigation-menu.tsx",
-   "lines": 121,
-   "doc": "eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule"
-  },
-  "src/components/ui/pagination.tsx": {
-   "path": "src/components/ui/pagination.tsx",
-   "lines": 82
-  },
   "src/components/ui/popover.tsx": {
    "path": "src/components/ui/popover.tsx",
    "lines": 30
@@ -107064,10 +107035,6 @@
   "src/components/ui/radio-group.tsx": {
    "path": "src/components/ui/radio-group.tsx",
    "lines": 37
-  },
-  "src/components/ui/resizable.tsx": {
-   "path": "src/components/ui/resizable.tsx",
-   "lines": 36
   },
   "src/components/ui/scroll-area.tsx": {
    "path": "src/components/ui/scroll-area.tsx",
@@ -107206,10 +107173,6 @@
   "src/components/ui/tooltip.tsx": {
    "path": "src/components/ui/tooltip.tsx",
    "lines": 29
-  },
-  "src/components/ui/use-toast.ts": {
-   "path": "src/components/ui/use-toast.ts",
-   "lines": 4
   },
   "src/components/ui/__tests__/button.test.tsx": {
    "path": "src/components/ui/__tests__/button.test.tsx",
@@ -140037,10 +140000,44 @@
   }
  },
  "git": {
-  "sha": "03ea7efb35e2f382459fb4a790ec7db3c3b874ee",
+  "sha": "d02acef2a13c167e7903f15d72d8a97b0e03d446",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d02acef",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)",
+    "files": [
+     "src/components/alerts/CallAlertsList.tsx",
+     "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx"
+    ]
+   },
+   {
+    "sha": "60488ab",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(ui): remove 14 primitivos orfaos e as 9 deps exclusivas deles (#892)",
+    "files": [
+     "bun.lock",
+     "package.json",
+     "src/components/ui/animations.tsx",
+     "src/components/ui/aspect-ratio.tsx",
+     "src/components/ui/breadcrumb.tsx",
+     "src/components/ui/carousel.tsx",
+     "src/components/ui/chart.tsx",
+     "src/components/ui/context-menu.tsx",
+     "src/components/ui/drawer.tsx",
+     "src/components/ui/hover-card.tsx",
+     "src/components/ui/input-otp.tsx",
+     "src/components/ui/menubar.tsx",
+     "src/components/ui/navigation-menu.tsx",
+     "src/components/ui/pagination.tsx",
+     "src/components/ui/resizable.tsx",
+     "src/components/ui/use-toast.ts"
+    ]
+   },
    {
     "sha": "03ea7ef",
     "date": "2026-12-16",
@@ -140368,37 +140365,12 @@
      "supabase/functions/request-password-reset/__tests__/index.test.ts",
      "supabase/functions/request-password-reset/index.ts"
     ]
-   },
-   {
-    "sha": "fef9de6",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs: A-381 a A-384 + secao 5 do prod-readiness re-medida (3 de 4 bloqueios fechados) (#858)",
-    "files": [
-     "docs/audits/pendencias-2026-07.md",
-     "docs/prod-readiness.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "4c24b9f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(telefonia): uma gravacao de qualidade por chamada e canal com dominio fechado (A-373) (#849)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/calls/VoipQualityIndicator.tsx",
-     "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
-     "supabase/functions/voip-load-test/index.ts",
-     "supabase/migrations/20261213160000_call_quality_metrics_canal_dominio.sql",
-     "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    10
    ],
    [
     "inventario/estado/banco.json",
@@ -140421,59 +140393,59 @@
     2
    ],
    [
-    "docs/audits/pendencias-2026-07.md",
-    2
-   ],
-   [
     "docs/edge-functions/README.md",
     2
    ],
    [
-    "src/components/admin/extensions/SeletorColaborador.tsx",
+    "src/components/alerts/CallAlertsList.tsx",
     1
    ],
    [
-    "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
     1
    ],
    [
-    "docs/audits/orfaos-src-2026-12-17.md",
+    "bun.lock",
     1
    ],
    [
-    "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+    "package.json",
     1
    ],
    [
-    "src/hooks/__tests__/useScorecards.transicao.test.tsx",
+    "src/components/ui/animations.tsx",
     1
    ],
    [
-    "src/hooks/useScorecards.ts",
+    "src/components/ui/aspect-ratio.tsx",
     1
    ],
    [
-    "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql",
+    "src/components/ui/breadcrumb.tsx",
     1
    ],
    [
-    "scripts/ci/check-csp.mjs",
+    "src/components/ui/carousel.tsx",
     1
    ],
    [
-    "supabase/tests/hold_events_write_rls_test.sql",
+    "src/components/ui/chart.tsx",
     1
    ],
    [
-    ".github/workflows/deploy-edge.yml",
+    "src/components/ui/context-menu.tsx",
     1
    ],
    [
-    "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql",
+    "src/components/ui/drawer.tsx",
     1
    ],
    [
-    "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
+    "src/components/ui/hover-card.tsx",
+    1
+   ],
+   [
+    "src/components/ui/input-otp.tsx",
     1
    ]
   ]

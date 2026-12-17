@@ -7,13 +7,13 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (330)",
+   "src/components (318)",
    "src/pages (131)",
    "src/contexts (6)"
   ],
   "hooks": [
    "src/hooks (193)",
-   "src/components (12)",
+   "src/components (11)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (501)",
+   "co-localizado (__tests__) (502)",
    "tests/ (16)",
    "co-localizado (*.test) (6)"
   ],
@@ -40,7 +40,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (88%)",
+  "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
   "servicos": "kebab-case (52%)",
   "edge_functions": "kebab-case (100%)",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 17,
  "extensao_componentes": [
-  ".tsx (469)"
+  ".tsx (457)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)",
+   "chore(ui): remove 14 primitivos orfaos e as 9 deps exclusivas deles (#892)",
    "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)",
    "docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)",
-   "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)",
-   "chore: inventario do estado real [auto] (#887)",
-   "docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)"
+   "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)"
   ]
  },
  "pr_template": null,

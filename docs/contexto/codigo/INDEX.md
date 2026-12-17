@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03ea7efb35e2f382459fb4a790ec7db3c3b874ee` (2026-12-17T01:35:33Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d02acef2a13c167e7903f15d72d8a97b0e03d446` (2026-12-17T01:42:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1504), SQL (462), Markdown (142), JavaScript (39), JSON (15), YAML (9), Python (5), Shell (5)
+- linguagens: TypeScript (1491), SQL (462), Markdown (142), JavaScript (39), JSON (15), YAML (9), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2195 |
-| arquivos_codigo | 1547 |
-| linhas_codigo | 208653 |
+| arquivos_total | 2182 |
+| arquivos_codigo | 1534 |
+| linhas_codigo | 207259 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
 | modulos | 88 |
-| componentes | 469 |
-| hooks | 214 |
+| componentes | 457 |
+| hooks | 213 |
 | edge_functions | 101 |
 | tabelas | 176 |
 | migrations | 374 |
 | cron_jobs | 34 |
-| testes | 614 |
+| testes | 615 |
 | workflows | 8 |
 | scripts | 44 |
 | docs_md | 142 |
 
 ## Onde ficam as coisas
 - telas: src/pages (109), src/routes (1)
-- componentes: src/components (330), src/pages (131), src/contexts (6)
-- hooks: src/hooks (193), src/components (12), src/contexts (6)
+- componentes: src/components (318), src/pages (131), src/contexts (6)
+- hooks: src/hooks (193), src/components (11), src/contexts (6)
 - servicos_logica: src/lib (91), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (501), tests/ (16), co-localizado (*.test) (6)
+- testes: co-localizado (__tests__) (502), tests/ (16), co-localizado (*.test) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/diagnostico (12), scripts/inventario (7)
 - docs: (raiz) (5), docs (3), .github (1)
-- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
+- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -90,7 +90,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/security-alerts | 0 | 0 | 11 | 0 | 0 | 0 |
 | components/settings | 0 | 0 | 7 | 9 | 2 | 7 |
 | components/supervisor | 0 | 0 | 11 | 5 | 1 | 8 |
-| components/ui | 0 | 0 | 56 | 7 | 0 | 0 |
+| components/ui | 0 | 0 | 42 | 7 | 0 | 0 |
 | components/voice | 0 | 0 | 7 | 4 | 2 | 1 |
 | contexts | 0 | 0 | 6 | 22 | 6 | 19 |
 | hooks | 0 | 0 | 187 | 238 | 59 | 140 |
@@ -378,7 +378,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE, WEBHOOK_ENFORCE_WAVOIP_SIGNATURE
 
 ## Permissões / papéis
-- papéis no código: admin (39), agent (28), user (23), alert (17), system (17), button (14), supervisor (8), group (7), status (6), viewer (6), img (5), dialog (4), article (3), navigation (3), customer (2), link (2), region (2), string (2), tab (2), checkbox (1), combobox (1), god (1), log (1), menuitem (1), presentation (1), progressbar (1), radio (1), searchbox (1), separator (1), switch (1), tablist (1)
+- papéis no código: admin (39), agent (28), user (23), alert (17), system (17), button (14), supervisor (8), group (6), status (6), viewer (6), img (5), dialog (4), article (3), customer (2), navigation (2), string (2), tab (2), checkbox (1), combobox (1), god (1), link (1), log (1), menuitem (1), progressbar (1), radio (1), region (1), searchbox (1), switch (1), tablist (1)
 - enums de papel: app_role: admin|supervisor|agent|viewer
 - guards: src/components/auth/ProtectedRoute.tsx · rotas protegidas: 0 · públicas: /, /*, /accounts, /admin/client-errors, /admin/data-export, /admin/database-health, /admin/extensions, /admin/security-alerts, /admin/security-audit, /admin/slo, /admin/voice-quality, /admin/voip-trunks, /admin/webhook-health, /agent-assist, /ai, /alert-history, /alerts, /analytics, /audit-logs, /battle-cards, /blf, /blocked-access-logs, /cadences, /call-flow-designer, /call-history, /call-library, /call-park, /call-queues, /callbacks, /calls, /chat-widget, /coaching, /colaboradores, /compliance, /concurrency-conflicts, /contacts, /contacts/insights, /dashboard, /deals, /dialer, /dialer/predictive, /executive, /external-recordings-import, /financial-impact, /forgot-password, /gamification, /geo-blocking, /history, /hold-alerts, /hold-metrics, /hold-settings, /hot-desking, /inbox, /ip-whitelist, /knowledge, /landing, /ldap-sync, /learning, /login, /marketplace, /meeting-summaries, /multi-device-ring, /network-diagnostics, /notifications, /number-porting, /observability, /onboarding, /outbound-compliance, /passkeys, /password-reset-approval, /permissions, /pricing, /qr-provisioning, /queue-dashboard, /queue-metrics-settings, /ranking, /rate-limit, /recordings, /register, /renewals, /reports, /reset-password, /ring-groups, /roles, /routing-rules, /scheduling, /scorecards, /security, /security-monitoring, /security-report, /sessions, /settings, /shift-swap-suggestions, /skills, /sla-policies, /sla-violations, /status, /success-plans, /toll-free-numbers, /topic-detection, /trackers, /translation-center, /two-factor-auth, /unauthorized, /verify-email, /video-conference, /virtual-fax, /voice-security, /voicemail, /vs/3cplus
 - feature flags: novo-inbox
@@ -393,7 +393,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 0
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 12 — ex.: src/components/ui/animations.tsx, src/components/ui/breadcrumb.tsx, src/components/ui/carousel.tsx
+- componentes_orfaos: 0
 - componentes_com_nome_duplicado: 3 — ex.: KpiCards, Skeleton, Toaster
 - scripts_orfaos: 1 — ex.: scripts/ci/check-verify-jwt.mjs
 - env_usadas_nao_declaradas: 1 — ex.: DEV
@@ -401,8 +401,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12161 nós · 31445 arestas · 1121 comunidades · grafo do commit `03ea7efb`
-- comunidades maiores: lucide-react (321), cn (290), react (249), vitest (240), protectedRoutes.tsx (216), buildCorsHeaders (178), badge.tsx (153), traceHeaders (149), safe-date.ts (147), usePageTitle (140), supabase/client.ts (134), sonner (127)
+- 12047 nós · 31216 arestas · 1130 comunidades · grafo do commit `d02acef2`
+- comunidades maiores: lucide-react (309), supabase/client.ts (267), vitest (262), react (248), protectedRoutes.tsx (236), buildCorsHeaders (175), cn (175), @tanstack/react-query (170), gerar.mjs (148), 5. Em uso por rota (138), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (126), useAuthContext (120)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -412,10 +412,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - docs/qa/04-PLANO.md (18)
 - supabase/migrations/manifest.json (17)
-- .github/workflows/ci.yml (13)
+- bun.lock (13)
 - src/integrations/supabase/types.ts (13)
-- bun.lock (12)
-- package.json (9)
+- .github/workflows/ci.yml (12)
+- package.json (10)
 - src/components/calls/UnifiedSoftphone.tsx (8)
 - .github/workflows/inventario-estado-semanal.yml (7)
 - .env.example (6)
@@ -465,6 +465,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `d02acef` fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)
+- 2026-12-17 `60488ab` chore(ui): remove 14 primitivos orfaos e as 9 deps exclusivas deles (#892)
 - 2026-12-17 `03ea7ef` feat(ramais): badge de cargo e departamento do colaborador do DP (#891)
 - 2026-12-17 `4e9860f` docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)
 - 2026-12-15 `fc67e49` fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)
@@ -478,8 +480,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `5e3d8be` fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)
 - 2026-12-13 `76afeba` feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)
 - 2026-12-13 `1328aac` chore: inventario do estado real [auto] (#880)
-- 2026-12-13 `1c847b6` docs(auditoria): terceira passada - 3 PRs fechadas e 3 branches orfas provadas byte a byte (A-402) (#879)
-- 2026-12-13 `654da01` feat(hello): rebuild consolidado do lote 3 (#874 + #875 + #876) (#878)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
