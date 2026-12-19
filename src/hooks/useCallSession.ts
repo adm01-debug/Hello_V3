@@ -48,6 +48,8 @@ export function useCallSession() {
     callerPhone: string,
     agentName?: string,
     direction: 'inbound' | 'outbound' = 'inbound',
+    /** Fase A4: sistema e registro que pediram a ligacao pelo deep link. */
+    origemExterna?: { sistema: string | null; ref: string | null },
   ) => {
     try {
       const { data, error } = await supabase
@@ -56,7 +58,13 @@ export function useCallSession() {
         // chamada. O limite de tentativas do dia conta outbound em call_sessions
         // (useDNCCompliance), entao discagem ativa nunca somava e a regra
         // `max_attempts_per_day` nunca barrava ninguem.
-        .insert({ caller_name: callerName, caller_phone: callerPhone, agent_name: agentName, status: 'active', direction })
+        // Fase A4: origem_sistema/origem_ref carimbam de onde veio o numero
+        // (deep link de outro sistema); ficam nulos na discagem direta.
+        .insert({
+          caller_name: callerName, caller_phone: callerPhone, agent_name: agentName, status: 'active', direction,
+          origem_sistema: origemExterna?.sistema ?? null,
+          origem_ref: origemExterna?.ref ?? null,
+        })
         .select().single();
       if (error) throw error;
 

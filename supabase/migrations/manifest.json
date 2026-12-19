@@ -974,6 +974,26 @@
         }
       ],
       "observacao": "Cria a tabela que src/hooks/useQueueSkillRequirements.ts ja consumia e que nunca existia no banco (to_regclass = null em 2026-12-12). Conferir: to_regclass('public.queue_skill_requirements') is not null, unique (queue_name, skill_id) e RLS com escrita so para is_admin_or_supervisor()."
+    },
+    {
+      "arquivo": "20261219120000_ligacao_origem_externa.sql",
+      "objetos": [
+        {
+          "tipo": "coluna",
+          "tabela": "call_sessions",
+          "nome": "origem_sistema"
+        },
+        {
+          "tipo": "coluna",
+          "tabela": "call_sessions",
+          "nome": "origem_ref"
+        },
+        {
+          "tipo": "indice",
+          "nome": "idx_call_sessions_origem"
+        }
+      ],
+      "observacao": "Fase A4 do deep link de telefone: a origem que chega em /calls?tel=&origem=&ref= passa a ser gravada na propria ligacao. Ainda NAO conferido no banco de producao por esta sessao (sem acesso ao projeto cfmlmcdyjuotqobjapng); conferir com select 1 from information_schema.columns where table_name='call_sessions' and column_name in ('origem_sistema','origem_ref') e pg_indexes para idx_call_sessions_origem."
     }
   ],
   "medicao20261209": {
