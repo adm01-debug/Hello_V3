@@ -1987,6 +1987,8 @@ export type Database = {
           hold_count: number | null
           hold_time_seconds: number | null
           id: string
+          origem_ref: string | null
+          origem_sistema: string | null
           started_at: string
           status: string | null
         }
@@ -2004,6 +2006,8 @@ export type Database = {
           hold_count?: number | null
           hold_time_seconds?: number | null
           id?: string
+          origem_ref?: string | null
+          origem_sistema?: string | null
           started_at?: string
           status?: string | null
         }
@@ -2021,6 +2025,8 @@ export type Database = {
           hold_count?: number | null
           hold_time_seconds?: number | null
           id?: string
+          origem_ref?: string | null
+          origem_sistema?: string | null
           started_at?: string
           status?: string | null
         }

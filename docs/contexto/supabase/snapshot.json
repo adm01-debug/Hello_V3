@@ -7196,6 +7196,32 @@
         "type": "text"
       },
       {
+        "comment": "Sistema que pediu a ligacao via deep link (singu|champions|supply|finance|dp|loggi|lalamove|estoki|zapp|gifts). Nulo quando o operador discou direto no Hello.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_sistema",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "call_sessions",
+        "type": "text"
+      },
+      {
+        "comment": "Identificador do registro no sistema de origem (id do contato, da OS, do pedido). Nulo quando nao veio ref no deep link.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_ref",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "call_sessions",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -47700,6 +47726,21 @@
         "method": "btree",
         "name": "idx_call_sessions_deal_id",
         "predicate": null,
+        "schema": "public",
+        "table": "call_sessions"
+      },
+      {
+        "columns": [
+          "origem_sistema",
+          "origem_ref"
+        ],
+        "definition": "CREATE INDEX idx_call_sessions_origem ON public.call_sessions USING btree (origem_sistema, origem_ref) WHERE (origem_sistema IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_call_sessions_origem",
+        "predicate": "(origem_sistema IS NOT NULL)",
         "schema": "public",
         "table": "call_sessions"
       },

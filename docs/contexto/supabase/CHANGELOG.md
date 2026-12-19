@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-19 23:09 UTC
+
+- **colunas** adicionado (2): `public.call_sessions.origem_ref`, `public.call_sessions.origem_sistema`
+- **indexes** adicionado (1): `public.idx_call_sessions_origem`
+
 ## 2026-12-16 19:09 UTC
 
 - **config: storage_config** alterado (1): `storage_config`

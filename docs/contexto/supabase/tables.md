@@ -45,7 +45,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.call_recordings](tables/public/call_recordings.md) | table | sim | 3 | 10 | não |  |
 | [public.call_records](tables/public/call_records.md) | table | sim | 2 | 13 | não |  |
 | [public.call_scorecards](tables/public/call_scorecards.md) | table | sim | 2 | 13 | não |  |
-| [public.call_sessions](tables/public/call_sessions.md) | table | sim | 5 | 15 | sim |  |
+| [public.call_sessions](tables/public/call_sessions.md) | table | sim | 5 | 17 | sim |  |
 | [public.call_summaries](tables/public/call_summaries.md) | table | sim | 3 | 10 | não |  |
 | [public.call_transcriptions](tables/public/call_transcriptions.md) | table | sim | 3 | 7 | não |  |
 | [public.call_transcripts_searchable](tables/public/call_transcripts_searchable.md) | table | sim | 3 | 8 | não |  |

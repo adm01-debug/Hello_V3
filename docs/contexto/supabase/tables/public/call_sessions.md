@@ -32,6 +32,8 @@
 | 13 | `deal_id` | `uuid` | sim |  |  |  |
 | 14 | `direction` | `text` | sim | `'inbound'::text` |  |  |
 | 15 | `bitrix_call_id` | `text` | sim |  |  | CALL_ID devolvido por telephony.externalcall.register no Bitrix24; usado no telephony.externalcall.finish. NULL = chamada nao registrada no CRM (Bitrix fora do ar ou canal sem numero) - etapa 081. |
+| 16 | `origem_sistema` | `text` | sim |  |  | Sistema que pediu a ligacao via deep link (singu\|champions\|supply\|finance\|dp\|loggi\|lalamove\|estoki\|zapp\|gifts). Nulo quando o operador discou direto no Hello. |
+| 17 | `origem_ref` | `text` | sim |  |  | Identificador do registro no sistema de origem (id do contato, da OS, do pedido). Nulo quando nao veio ref no deep link. |
 
 
 ## Constraints
@@ -93,6 +95,7 @@
 | idx_call_sessions_caller_phone_trgm | gin | caller_phone | não | sim |  | `CREATE INDEX idx_call_sessions_caller_phone_trgm ON public.call_sessions USING gin (caller_phone gin_trgm_ops)` |
 | idx_call_sessions_contact_id | btree | contact_id | não | sim |  | `CREATE INDEX idx_call_sessions_contact_id ON public.call_sessions USING btree (contact_id)` |
 | idx_call_sessions_deal_id | btree | deal_id | não | sim |  | `CREATE INDEX idx_call_sessions_deal_id ON public.call_sessions USING btree (deal_id)` |
+| idx_call_sessions_origem | btree | origem_sistema, origem_ref | não | sim | `(origem_sistema IS NOT NULL)` | `CREATE INDEX idx_call_sessions_origem ON public.call_sessions USING btree (origem_sistema, origem_ref) WHERE (origem_sistema IS NOT NULL)` |
 | idx_call_sessions_status | btree | status | não | sim | `(status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text]))` | `CREATE INDEX idx_call_sessions_status ON public.call_sessions USING btree (status) WHERE (status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text]))` |
 | idx_call_sessions_status_created | btree | status, created_at | não | sim |  | `CREATE INDEX idx_call_sessions_status_created ON public.call_sessions USING btree (status, created_at DESC)` |
 | idx_sessions_started_at | btree | started_at | não | sim |  | `CREATE INDEX idx_sessions_started_at ON public.call_sessions USING btree (started_at DESC)` |

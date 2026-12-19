@@ -143,6 +143,7 @@ Uso e tamanho em `stats.md`.
 | public.call_sessions | idx_call_sessions_caller_phone_trgm | gin | caller_phone | não | sim |  |
 | public.call_sessions | idx_call_sessions_contact_id | btree | contact_id | não | sim |  |
 | public.call_sessions | idx_call_sessions_deal_id | btree | deal_id | não | sim |  |
+| public.call_sessions | idx_call_sessions_origem | btree | origem_sistema, origem_ref | não | sim | `(origem_sistema IS NOT NULL)` |
 | public.call_sessions | idx_call_sessions_status | btree | status | não | sim | `(status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text]))` |
 | public.call_sessions | idx_call_sessions_status_created | btree | status, created_at | não | sim |  |
 | public.call_sessions | idx_sessions_started_at | btree | started_at | não | sim |  |
