@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `868536cb45` · branch `main` · 2026-12-17 10:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0b658f3dc` · branch `main` · 2026-12-19 22:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -51,7 +51,7 @@
 | `call_recordings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `call_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `call_scorecards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `call_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `call_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `call_summaries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `call_transcriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `call_transcripts_searchable` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |

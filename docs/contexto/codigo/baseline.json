@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "868536cb45dce474b4e69a4ca0ea250a5ff78492",
+  "commit": "f0b658f3dc314e6f5edc8c374a4301cacecd91e7",
   "branch": "main",
-  "data_commit": "2026-12-17T09:37:42Z",
+  "data_commit": "2026-12-19T19:44:33-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f0b658f",
+    "data": "2026-12-19",
+    "assunto": "feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)"
+   },
    {
     "sha": "868536c",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "32fe5f4",
     "data": "2026-12-13",
     "assunto": "chore(docs): segunda passada da auditoria de PRs sem merge - uma perda recuperada, tres obsoletas (#877)"
-   },
-   {
-    "sha": "4d64ee3",
-    "data": "2026-12-13",
-    "assunto": "fix(resumo): acompanha a geracao por releitura, nao por canal realtime que ja nao existe (#871)"
    }
   ],
-  "arquivos_mudados_7d": 305,
+  "arquivos_mudados_7d": 136,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 263
+    "mudancas": 264
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "docs/edge-functions/README.md",
@@ -215,15 +215,15 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 13
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 14
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 12
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "deno.lock",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2184,
-  "arquivos_codigo": 1536,
-  "linhas_codigo": 207548,
+  "arquivos_total": 2186,
+  "arquivos_codigo": 1537,
+  "linhas_codigo": 207729,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 213,
   "edge_functions": 101,
   "tabelas": 176,
-  "migrations": 374,
+  "migrations": 375,
   "cron_jobs": 34,
-  "testes": 617,
+  "testes": 618,
   "workflows": 8,
   "scripts": 44,
   "docs_md": 142
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 409,
-   "linhas": 49171
+   "linhas": 49180
   },
   "src/contexts": {
    "arquivos": 7,
@@ -411,12 +411,12 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 409,
-   "linhas": 55119
+   "arquivos": 410,
+   "linhas": 55285
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8745
+   "linhas": 8751
   },
   "src/lib": {
    "arquivos": 189,
@@ -462,7 +462,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8611
+   "linhas": 8617
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -493,12 +493,12 @@
    "linhas": 522
   },
   {
-   "arquivo": "src/hooks/usePredictiveDialer.ts",
-   "linhas": 503
+   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "linhas": 511
   },
   {
-   "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "linhas": 494
+   "arquivo": "src/hooks/usePredictiveDialer.ts",
+   "linhas": 503
   },
   {
    "arquivo": "src/pages/Settings.tsx",
@@ -518,7 +518,7 @@
   },
   {
    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-   "linhas": 427
+   "linhas": 436
   },
   {
    "arquivo": "src/pages/Inbox.tsx",
@@ -567,7 +567,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 9
+  "arquivos_acima_500_linhas": 10
  },
  "todos": [
   {

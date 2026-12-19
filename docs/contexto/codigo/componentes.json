@@ -1186,7 +1186,7 @@
     "UnifiedSoftphone"
    ],
    "export_default": null,
-   "linhas": 427,
+   "linhas": 436,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAgentStatus",

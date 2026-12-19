@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (502)",
+   "co-localizado (__tests__) (503)",
    "tests/ (18)",
    "co-localizado (*.test) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)",
    "chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)",
    "test(rls): prova com sessao real que authenticated le o espelho do DP (#898)",
    "docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)",
-   "fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)",
-   "docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)"
+   "fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)"
   ]
  },
  "pr_template": null,

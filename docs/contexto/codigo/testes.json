@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 617,
+ "total": 618,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
   "pytest": 2,
-  "unit": 510
+  "unit": 511
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 502
+   "arquivos": 503
   },
   {
    "padrao": "tests/",
@@ -1815,6 +1815,15 @@
     "src/hooks/useMultiChannelCall.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
+   "tipo": "unit",
+   "linhas": 141,
+   "testa": [
+    "src/hooks/useMultiChannelCall.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx",
@@ -5147,7 +5156,7 @@
   "src/hooks/useLoginLockout.ts": 1,
   "src/hooks/useMFA.ts": 1,
   "src/hooks/useMeetingSummary.ts": 4,
-  "src/hooks/useMultiChannelCall.ts": 12,
+  "src/hooks/useMultiChannelCall.ts": 13,
   "src/hooks/useMultiDeviceRing.ts": 1,
   "src/hooks/useNetworkMonitor.ts": 1,
   "src/hooks/useNotificationPreferences.ts": 1,

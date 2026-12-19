@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 374,
+ "migrations": 375,
  "seeds": [],
  "avisos": [
   "47 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -6105,6 +6105,20 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "origem_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_sistema": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "phone_number": {
      "tipo": "text",
      "nn": false,
@@ -6208,6 +6222,11 @@
     {
      "nome": "idx_call_sessions_deal_id",
      "colunas": "deal_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_call_sessions_origem",
+     "colunas": "origem_sistema, origem_ref",
      "unico": false
     },
     {

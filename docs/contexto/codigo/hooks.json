@@ -1598,7 +1598,7 @@
    "hooks_exportados": [
     "useCallSession"
    ],
-   "linhas": 259,
+   "linhas": 267,
    "dominio": "hooks",
    "tabelas": [
     "call_analyses",
@@ -3245,7 +3245,7 @@
    "hooks_exportados": [
     "useMultiChannelCall"
    ],
-   "linhas": 494,
+   "linhas": 511,
    "dominio": "hooks",
    "tabelas": [
     "agents",
@@ -3285,7 +3285,7 @@
     "src/hooks/usePredictiveDialer.ts",
     "src/pages/PhoneDialer.tsx"
    ],
-   "coberto_por_testes": 12
+   "coberto_por_testes": 13
   },
   {
    "arquivo": "src/hooks/useMultiDeviceRing.ts",
