@@ -45,6 +45,12 @@ export interface CallSession {
   /** Etapa 081: CALL_ID do Bitrix, devolvido por telephony.externalcall.register. */
   bitrixCallId?: string;
   agentName?: string;
+  /**
+   * Fase A4: sistema que pediu a ligacao pelo deep link (/calls?tel=&origem=&ref=).
+   * Vai para call_sessions.origem_sistema/origem_ref; nulo em discagem direta.
+   */
+  origemSistema?: string;
+  origemRef?: string;
 }
 
 export interface ConferenceCall {
@@ -103,6 +109,12 @@ export interface InitiateCallOptions {
    * atendimento. Sem isto, um telefone da DNC nao conseguiria nem atender.
    */
   skipComplianceCheck?: boolean;
+  /**
+   * Fase A4: de qual sistema veio o numero discado. Quem chama so manda isto
+   * quando o telefone na tela ainda e o que chegou pelo deep link -- se o
+   * operador trocou o numero, a ligacao nao e mais daquele registro.
+   */
+  origemExterna?: { sistema: string | null; ref: string | null };
 }
 
 const AVAILABLE_CHANNELS: ChannelConfig[] = [
@@ -201,6 +213,8 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
       id: `call-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, channel, status: 'connecting', direction: 'outbound',
       phoneNumber, contactName, startedAt: new Date(), duration: 0, totalHoldTime: 0,
       holdCount: 0, isMuted: false, isOnHold: false, isRecording: false, isInConference: false, transcripts: [],
+      origemSistema: options?.origemExterna?.sistema ?? undefined,
+      origemRef: options?.origemExterna?.ref ?? undefined,
     };
     setActiveCalls(prev => [...prev, newCall]);
     setActiveCallId(newCall.id);
@@ -263,6 +277,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
               call.phoneNumber ?? '',
               profile?.full_name ?? undefined,
               call.direction,
+              { sistema: call.origemSistema ?? null, ref: call.origemRef ?? null },
             );
             if (session) {
               setActiveCalls(p => p.map(c => c.id === targetId ? { ...c, dbSessionId: session.id, agentName: profile?.full_name ?? undefined } : c));
@@ -331,6 +346,8 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
           status: finalStatus,
           ended_at: new Date().toISOString(),
           duration_seconds: Math.max(0, Math.round(ended.duration)),
+          origem_sistema: ended.origemSistema ?? null,
+          origem_ref: ended.origemRef ?? null,
         });
         if (error) log.error(`call_sessions não gravado (${finalStatus}):`, error);
       })();

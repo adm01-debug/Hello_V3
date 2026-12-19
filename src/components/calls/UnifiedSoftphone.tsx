@@ -134,6 +134,15 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript, telefon
     if (!canAddCall) { toast.error('Máximo de 3 chamadas simultâneas atingido'); return; }
     if (activeCalls.length === 0) setStatusBusy();
 
+    // Fase A4: a origem so acompanha a ligacao enquanto o numero na tela for o
+    // que chegou pelo deep link. Se o operador trocou o numero, a ligacao nao e
+    // mais daquele registro e carimbar `origem_ref` apontaria para o cliente errado.
+    const origemDaDiscagem =
+      origemExterna?.sistema && telefoneInicial &&
+      phoneNumber.replace(/\D/g, '') === telefoneInicial.replace(/\D/g, '')
+        ? { sistema: origemExterna.sistema, ref: origemExterna.ref }
+        : undefined;
+
     if (activeChannel === 'webrtc') {
       try {
         await getUserMediaWithPreferredMicrophone({ audio: true });
@@ -156,7 +165,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript, telefon
       } catch (error) { logger.error('Failed to start WebRTC call:', error); toast.error(error instanceof Error ? error.message : 'Falha ao iniciar chamada'); endCall(); }
     } else if (activeChannel === 'wavoip') {
       if (!phoneNumber) { toast.error('Digite um número WhatsApp para ligar'); return; }
-      const call = await initiateCall('wavoip', phoneNumber, `WhatsApp ${phoneNumber}`);
+      const call = await initiateCall('wavoip', phoneNumber, `WhatsApp ${phoneNumber}`, { origemExterna: origemDaDiscagem });
       // Sem call aqui o motivo ja foi dito ao operador: limite de linhas no
       // guard do inicio, ou compliance dentro do proprio initiateCall.
       if (!call) return;
@@ -165,7 +174,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript, telefon
       if (success) updateCallStatus('active', call.id); else endCall(call.id);
     } else if (activeChannel === 'sip') {
       if (!phoneNumber) { toast.error('Digite um número para ligar'); return; }
-      const call = await initiateCall('sip', phoneNumber);
+      const call = await initiateCall('sip', phoneNumber, undefined, { origemExterna: origemDaDiscagem });
       // Idem: o motivo da recusa ja foi comunicado.
       if (!call) return;
       // Etapa 166: entrega o UUID de `call_sessions` ao softphone para que
@@ -188,7 +197,7 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript, telefon
         setTimeout(() => clearInterval(check), 30000);
       } else { endCall(call.id); if (activeCalls.length === 0) setStatusAvailable(); }
     }
-  }, [activeChannel, phoneNumber, initiateCall, updateCallStatus, conversation, endCall, onCallStart, canAddCall, activeCalls.length, setStatusBusy, setStatusAvailable, sipCall, wavoip]);
+  }, [activeChannel, phoneNumber, initiateCall, updateCallStatus, conversation, endCall, onCallStart, canAddCall, activeCalls.length, setStatusBusy, setStatusAvailable, sipCall, wavoip, telefoneInicial, origemExterna]);
 
   const handleEndCall = useCallback(async () => {
     if (currentCall?.channel === 'webrtc') conversation.endSession();
