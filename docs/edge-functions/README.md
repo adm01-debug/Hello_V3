@@ -10,8 +10,8 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 
 ## Resumo
 
-- **101** edge functions
-- **19** públicas (sem leitura de JWT no código)
+- **102** edge functions
+- **20** públicas (sem leitura de JWT no código)
 - **80** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
 - **2** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
@@ -65,6 +65,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `embed-kb-article` | — | publico | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 120 |
 | `enforce-sla` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 250 |
 | `enroll-voice` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 107 |
+| `eventos-despachante` | Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. | publico | sim | — | — | src 0 / mig 0 / edge 1 / e2e 0 | `PROMO_EVENTOS_CRON_SECRET` | 26 |
 | `export-data-lake` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 93 |
 | `extract-crm-fields` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 178 |
 | `forecast-call-volume` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 86 |
@@ -152,6 +153,7 @@ exposição deve começar.
 - `check-alerts`
 - `email-inbound`
 - `embed-kb-article` (rate limit aplicado)
+- `eventos-despachante`
 - `health-check`
 - `login-attempt` (rate limit aplicado)
 - `process-digest`

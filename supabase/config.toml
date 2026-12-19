@@ -143,6 +143,12 @@ verify_jwt = false
 [functions.enroll-voice]
 verify_jwt = true
 
+# Barramento de eventos (kit promo-tarefas 0.19.22): o cron de 1 min manda
+# `x-cron-secret` com o valor de PROMO_EVENTOS_CRON_SECRET, comparado em tempo
+# constante dentro da edge antes de ela tocar a fila. Nao ha JWT de usuario.
+[functions.eventos-despachante]
+verify_jwt = false
+
 [functions.export-data-lake]
 verify_jwt = true
 
