@@ -65798,6 +65798,11 @@
         "name": "promo_eventos_cron_secret"
       },
       {
+        "created_at": "2026-12-20T14:53:17.042161+00:00",
+        "description": "HMAC Hello->Champions (barramento promo-tarefas)",
+        "name": "promo_eventos_hmac_champions"
+      },
+      {
         "created_at": "2026-12-04T19:12:41.140408+00:00",
         "description": "Token do cron queue-metrics-check (etapa 150)",
         "name": "queue_metrics_cron_token"
