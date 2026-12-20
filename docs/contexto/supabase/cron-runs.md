@@ -16,45 +16,45 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-20 04:10:00 | succeeded | 0.02 | 0 rows |
-| 2026-12-20 04:05:00 | succeeded | 0.04 | 0 rows |
-| 2026-12-20 04:00:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-20 06:15:00 | succeeded | 0.02 | 0 rows |
+| 2026-12-20 06:10:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-20 06:05:00 | succeeded | 0.02 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-20 04:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-20 03:45:00 | succeeded | 0.07 | 1 row |
-| 2026-12-20 03:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-20 06:15:00 | succeeded | 0.05 | 1 row |
+| 2026-12-20 06:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-20 05:45:00 | succeeded | 0.05 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-20 06:05:00 | succeeded | 1.64 | 1 row |
+| 2026-12-20 05:05:00 | succeeded | 1.52 | 1 row |
 | 2026-12-20 04:05:00 | succeeded | 1.44 | 1 row |
-| 2026-12-20 03:05:00 | succeeded | 1.44 | 1 row |
-| 2026-12-20 02:05:00 | succeeded | 1.59 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-20 04:20:00 | succeeded | 0.04 | 1 row |
 | 2026-12-19 04:20:00 | succeeded | 0.04 | 1 row |
 | 2026-12-18 04:20:00 | succeeded | 0.05 | 1 row |
-| 2026-12-17 04:20:00 | succeeded | 0.05 | 1 row |
 
 
 ## 85 · queue-metrics-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-20 04:10:00 | succeeded | 0.01 | 1 row |
-| 2026-12-20 04:05:00 | succeeded | 0.03 | 1 row |
-| 2026-12-20 04:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-20 06:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-20 06:10:00 | succeeded | 0.00 | 1 row |
+| 2026-12-20 06:05:00 | succeeded | 0.02 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
@@ -79,27 +79,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-20 04:10:00 | succeeded | 0.01 | 1 row |
-| 2026-12-20 04:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-20 03:50:00 | succeeded | 0.03 | 1 row |
+| 2026-12-20 06:10:00 | succeeded | 0.01 | 1 row |
+| 2026-12-20 06:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-20 05:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 91 · voip-trunks-healthcheck
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-20 04:10:00 | succeeded | 0.01 | 1 row |
-| 2026-12-20 04:05:00 | succeeded | 0.03 | 1 row |
-| 2026-12-20 04:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-20 06:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-20 06:10:00 | succeeded | 0.01 | 1 row |
+| 2026-12-20 06:05:00 | succeeded | 0.02 | 1 row |
 
 
 ## 92 · retencao_logs_diaria
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-20 04:20:00 | succeeded | 0.99 | 1 row |
 | 2026-12-19 04:20:00 | succeeded | 1.32 | 1 row |
 | 2026-12-18 04:20:00 | succeeded | 1.55 | 1 row |
-| 2026-12-17 04:20:00 | succeeded | 1.43 | 1 row |
 
 
 ## 93 · cleanup-lock-conflicts-weekly
@@ -113,9 +113,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-20 04:13:00 | succeeded | 0.03 | 1 row |
-| 2026-12-20 04:12:00 | succeeded | 0.00 | 1 row |
-| 2026-12-20 04:11:00 | succeeded | 0.04 | 1 row |
+| 2026-12-20 06:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-20 06:16:00 | succeeded | 0.03 | 1 row |
+| 2026-12-20 06:15:00 | succeeded | 0.02 | 1 row |
 
 
 ## 96 · generate-coaching-tracks-daily
@@ -131,9 +131,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-20 05:25:00 | succeeded | 0.01 | DELETE 0 |
+| 2026-12-20 04:25:00 | succeeded | 0.02 | DELETE 0 |
 | 2026-12-20 03:25:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-12-20 02:25:00 | succeeded | 0.01 | DELETE 0 |
-| 2026-12-20 01:25:00 | succeeded | 0.01 | DELETE 0 |
 
 
 ## 131 · daily-cleanup-old-logs
@@ -165,14 +165,14 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 05:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-20 05:00:00 | succeeded | 0.09 | 1 row |
 
 
 ## 135 · weekly-idle-index-monitor
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 05:30:00 | succeeded | 0.12 | 1 row |
+| 2026-12-20 05:30:00 | succeeded | 0.11 | 1 row |
 
 
 ## 136 · quarterly-reset-index-stats
@@ -184,76 +184,76 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:30:00 | succeeded | 0.52 | VACUUM |
+| 2026-12-20 04:30:00 | succeeded | 0.68 | VACUUM |
 
 
 ## 138 · vacuum-hot-performance-metrics
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:32:00 | succeeded | 2.56 | VACUUM |
+| 2026-12-20 04:32:00 | succeeded | 2.48 | VACUUM |
 
 
 ## 139 · vacuum-hot-call-quality-metrics
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:34:00 | succeeded | 2.17 | VACUUM |
+| 2026-12-20 04:34:00 | succeeded | 1.63 | VACUUM |
 
 
 ## 140 · vacuum-hot-rate-limit-logs
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:36:00 | succeeded | 0.74 | VACUUM |
+| 2026-12-20 04:36:00 | succeeded | 0.72 | VACUUM |
 
 
 ## 141 · vacuum-hot-notifications
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:38:00 | succeeded | 0.20 | VACUUM |
+| 2026-12-20 04:38:00 | succeeded | 0.37 | VACUUM |
 
 
 ## 142 · vacuum-hot-call-sessions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:40:00 | succeeded | 0.09 | VACUUM |
+| 2026-12-20 04:40:00 | succeeded | 0.07 | VACUUM |
 
 
 ## 143 · vacuum-hot-dialer-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:42:00 | succeeded | 0.02 | VACUUM |
+| 2026-12-20 04:42:00 | succeeded | 0.20 | VACUUM |
 
 
 ## 144 · vacuum-hot-voip-quality-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:44:00 | succeeded | 0.03 | VACUUM |
+| 2026-12-20 04:44:00 | succeeded | 0.05 | VACUUM |
 
 
 ## 145 · vacuum-hot-login-attempts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:46:00 | succeeded | 0.37 | VACUUM |
+| 2026-12-20 04:46:00 | succeeded | 0.39 | VACUUM |
 
 
 ## 146 · vacuum-hot-call-control-audit-logs
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:48:00 | succeeded | 0.07 | VACUUM |
+| 2026-12-20 04:48:00 | succeeded | 0.06 | VACUUM |
 
 
 ## 147 · sync-colaboradores-dp-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-20 05:20:00 | succeeded | 0.23 | 1 row |
+| 2026-12-20 04:20:00 | succeeded | 0.21 | 1 row |
 | 2026-12-20 03:20:00 | succeeded | 0.23 | 1 row |
-| 2026-12-20 02:20:00 | succeeded | 0.23 | 1 row |
-| 2026-12-20 01:20:00 | succeeded | 0.23 | 1 row |
