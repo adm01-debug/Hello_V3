@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77c18ccdff8748a3f58af66a9116a8e9e24c689f",
+  "commit": "221b397c088d0e8737a7bb62e954e8ad8219bcf5",
   "branch": "main",
-  "data_commit": "2026-12-20T09:34:04-03:00",
+  "data_commit": "2026-12-20T11:56:52-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "221b397",
+    "data": "2026-12-20",
+    "assunto": "infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)"
+   },
    {
     "sha": "77c18cc",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "1c847b6",
     "data": "2026-12-13",
     "assunto": "docs(auditoria): terceira passada - 3 PRs fechadas e 3 branches orfas provadas byte a byte (A-402) (#879)"
-   },
-   {
-    "sha": "654da01",
-    "data": "2026-12-13",
-    "assunto": "feat(hello): rebuild consolidado do lote 3 (#874 + #875 + #876) (#878)"
    }
   ],
-  "arquivos_mudados_7d": 83,
+  "arquivos_mudados_7d": 84,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "src/pages/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2214,
-  "arquivos_codigo": 1559,
-  "linhas_codigo": 212827,
+  "arquivos_total": 2211,
+  "arquivos_codigo": 1555,
+  "linhas_codigo": 212280,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -324,12 +324,12 @@
   "modulos": 88,
   "componentes": 457,
   "hooks": 213,
-  "edge_functions": 102,
+  "edge_functions": 101,
   "tabelas": 181,
   "migrations": 377,
   "cron_jobs": 35,
-  "testes": 627,
-  "workflows": 8,
+  "testes": 626,
+  "workflows": 9,
   "scripts": 45,
   "docs_md": 142
  },
@@ -443,8 +443,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 288,
-   "linhas": 34997
+   "arquivos": 284,
+   "linhas": 34450
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -566,7 +566,7 @@
   }
  ],
  "qualidade": {
-  "any": 78,
+  "any": 77,
   "console_log": 188,
   "ts_ignore": 0,
   "eslint_disable": 1,

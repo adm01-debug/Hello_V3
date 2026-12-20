@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77c18ccdff8748a3f58af66a9116a8e9e24c689f` (2026-12-20T09:34:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `221b397c088d0e8737a7bb62e954e8ad8219bcf5` (2026-12-20T11:56:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1515), SQL (469), Markdown (142), JavaScript (40), JSON (15), YAML (9), Python (5), Shell (5)
+- linguagens: TypeScript (1511), SQL (469), Markdown (142), JavaScript (40), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2214 |
-| arquivos_codigo | 1559 |
-| linhas_codigo | 212827 |
+| arquivos_total | 2211 |
+| arquivos_codigo | 1555 |
+| linhas_codigo | 212280 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -44,12 +44,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 88 |
 | componentes | 457 |
 | hooks | 213 |
-| edge_functions | 102 |
+| edge_functions | 101 |
 | tabelas | 181 |
 | migrations | 377 |
 | cron_jobs | 35 |
-| testes | 627 |
-| workflows | 8 |
+| testes | 626 |
+| workflows | 9 |
 | scripts | 45 |
 | docs_md | 142 |
 
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (318), src/pages (131), src/contexts (6)
 - hooks: src/hooks (193), src/components (11), src/contexts (6)
 - servicos_logica: src/lib (91), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (503), tests/ (18), co-localizado (*.test) (14)
+- testes: co-localizado (__tests__) (502), tests/ (18), co-localizado (*.test) (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/diagnostico (12), scripts/inventario (7)
@@ -263,7 +263,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `detect-key-moments` — tabelas: call_key_moments; chamada por 2 arquivo(s) do front
 - `dialer-pacing-tick` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front, por SQL/cron
 - `elevenlabs-conversation-token` — tabelas: -; chamada por 1 arquivo(s) do front
-- `email-inbound` (verify_jwt=false) — tabelas: agents, contacts, conversation_messages, conversations, email_tickets, routing_rules; chamada por 0 arquivo(s) do front
 - `embed-kb-article` — tabelas: kb_articles; chamada por 1 arquivo(s) do front
 - `enforce-sla` — tabelas: calling_hours_config, conversations, holidays, notifications, sla_policies; chamada por 1 arquivo(s) do front
 - `enroll-voice` — tabelas: voice_prints; chamada por 1 arquivo(s) do front
@@ -376,7 +375,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
 - hosts mais citados: hello-v3.vercel.app, openrouter.ai, cfmlmcdyjuotqobjapng.supabase.co, mock.supabase.co, lovable.dev, exemplo.test, api.elevenlabs.io, api.resend.com, ex.com, x.supabase.co, exemplo.com, id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app, meet.jit.si, a.com, api.acme.io
-- webhooks recebidos: approve-password-reset, auto-scorecard, chat-widget-session, check-queue-metrics, cleanup-lock-conflicts, cleanup-recordings, data-lake-flush, dialer-pacing-tick, email-inbound, eventos-despachante, fuzz-test-runner, generate-coaching-track, health-check, ldap-sync, login-attempt, request-password-reset, sync-colaboradores-dp, sync-crm-queue, webauthn-authenticate, webauthn-challenge, webhook-handler, whatsapp-inbound
+- webhooks recebidos: approve-password-reset, auto-scorecard, chat-widget-session, check-queue-metrics, cleanup-lock-conflicts, cleanup-recordings, data-lake-flush, dialer-pacing-tick, eventos-despachante, fuzz-test-runner, generate-coaching-track, health-check, ldap-sync, login-attempt, request-password-reset, sync-colaboradores-dp, sync-crm-queue, webauthn-authenticate, webauthn-challenge, webhook-handler, whatsapp-inbound
 - env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, PROMO_EVENTOS_CRON_SECRET, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE, WEBHOOK_ENFORCE_WAVOIP_SIGNATURE
 
 ## Permissões / papéis
@@ -403,14 +402,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12468 nós · 32056 arestas · 1109 comunidades · grafo do commit `77c18ccd`
-- comunidades maiores: cn (354), vitest (288), supabase/client.ts (273), react (215), badge.tsx (213), buildCorsHeaders (171), usePageTitle (169), usePageTitle.ts (165), 5. Em uso por rota (155), useAuthContext (137), Onda 6 — Performance (236–258, 23 etapas) (129), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (107)
+- 12457 nós · 32015 arestas · 1149 comunidades · grafo do commit `221b397c`
+- comunidades maiores: lucide-react (305), badge.tsx (249), supabase/client.ts (241), vitest (202), 5. Em uso por rota (179), cn (179), react (176), select.tsx (162), buildCorsHeaders (122), validator.ts (113), AuditLogs.tsx (110), @tanstack/react-query (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (161)
-- docs/edge-functions/README.md (51)
+- docs/edge-functions/README.md (52)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (19)
 - docs/qa/04-PLANO.md (18)
@@ -434,6 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `deploy-edge.yml` — Deploy edge functions (push, workflow_dispatch)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 23 10 * * 1)
 - `migrations.yml` — Aplicar migration (manual) (pull_request, schedule, workflow_dispatch; cron 0 12 * * 1)
+- `remover-edge-function.yml` — Remover edge function publicada (workflow_dispatch)
 
 ## Scripts npm
 - `dev`: `vite`
@@ -467,6 +467,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-20 `221b397` infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)
 - 2026-12-20 `77c18cc` feat(barramento): Hello devolve a ligação ao sistema que a pediu (#906)
 - 2026-12-19 `f0b658f` feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)
 - 2026-12-17 `868536c` chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)
@@ -481,7 +482,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `4e9860f` docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)
 - 2026-12-15 `fc67e49` fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)
 - 2026-12-15 `080ef52` chore: inventario do estado real [auto] (#887)
-- 2026-12-14 `d014b7d` docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

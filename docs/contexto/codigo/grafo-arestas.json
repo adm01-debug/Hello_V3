@@ -5315,17 +5315,6 @@
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validator.ts"
   ],
-  "supabase/functions/email-inbound/index.ts": [
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/routing-rules.ts",
-   "supabase/functions/_shared/validator.ts",
-   "supabase/functions/_shared/webhook-signature.ts",
-   "supabase/functions/email-inbound/schema.ts"
-  ],
-  "supabase/functions/email-inbound/schema_test.ts": [
-   "supabase/functions/email-inbound/schema.ts"
-  ],
   "supabase/functions/embed-kb-article/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",

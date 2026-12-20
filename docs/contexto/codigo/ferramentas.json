@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1515)",
+   "TypeScript (1511)",
    "SQL (469)",
    "Markdown (142)",
    "JavaScript (40)",
    "JSON (15)",
-   "YAML (9)",
+   "YAML (10)",
    "Python (5)",
    "Shell (5)"
   ],
@@ -372,6 +372,30 @@
    "actions": [
     "actions/checkout"
    ]
+  },
+  {
+   "arquivo": ".github/workflows/remover-edge-function.yml",
+   "nome": "Remover edge function publicada",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "remover"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "supabase/setup-cli"
+   ]
   }
  ],
  "hooks_git": [],
@@ -571,7 +595,6 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "WEBAUTHN_ALLOWED_ORIGINS",
-   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE",
    "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
   ],
   "usadas_no_python": [
@@ -647,7 +670,7 @@
   "hosts_externos": [
    {
     "host": "hello-v3.vercel.app",
-    "arquivos": 23
+    "arquivos": 22
    },
    {
     "host": "openrouter.ai",
@@ -655,7 +678,7 @@
    },
    {
     "host": "cfmlmcdyjuotqobjapng.supabase.co",
-    "arquivos": 15
+    "arquivos": 14
    },
    {
     "host": "mock.supabase.co",
@@ -845,7 +868,6 @@
    "cleanup-recordings",
    "data-lake-flush",
    "dialer-pacing-tick",
-   "email-inbound",
    "eventos-despachante",
    "fuzz-test-runner",
    "generate-coaching-track",

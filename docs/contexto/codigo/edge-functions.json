@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 102,
+ "total": 101,
  "verify_jwt_false": [
   "approve-password-reset",
   "auto-scorecard",
@@ -12,7 +12,6 @@
   "cleanup-recordings",
   "data-lake-flush",
   "dialer-pacing-tick",
-  "email-inbound",
   "eventos-despachante",
   "fuzz-test-runner",
   "generate-coaching-track",
@@ -1211,46 +1210,6 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
-  },
-  {
-   "nome": "email-inbound",
-   "entrada": "supabase/functions/email-inbound/index.ts",
-   "arquivos": 3,
-   "linhas": 342,
-   "verify_jwt": false,
-   "metodos": [
-    "OPTIONS",
-    "POST"
-   ],
-   "tabelas": [
-    "agents",
-    "contacts",
-    "conversation_messages",
-    "conversations",
-    "email_tickets",
-    "routing_rules"
-   ],
-   "rpcs": [],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL",
-    "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "cors.ts",
-    "errors.ts",
-    "routing-rules.ts",
-    "validator.ts",
-    "webhook-signature.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 1
   },
   {
    "nome": "embed-kb-article",

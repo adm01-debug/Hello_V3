@@ -2748,7 +2748,6 @@
    "usada_no_front": 15,
    "usada_em_edges": [
     "chat-widget-session",
-    "email-inbound",
     "generate-coaching",
     "generate-coaching-track",
     "voip-capacity-recommendations",
@@ -8942,7 +8941,6 @@
     "analyze-contact-profile",
     "check-contact-alerts",
     "compute-best-time",
-    "email-inbound",
     "extract-crm-fields",
     "ldap-sync",
     "whatsapp-inbound"
@@ -9115,7 +9113,6 @@
    "usada_em_edges": [
     "chat-widget-session",
     "chatbot-respond",
-    "email-inbound",
     "whatsapp-inbound"
    ],
    "triggers": [],
@@ -9351,7 +9348,6 @@
    "usada_em_edges": [
     "chat-widget-session",
     "chatbot-respond",
-    "email-inbound",
     "enforce-sla",
     "whatsapp-inbound"
    ],
@@ -11284,12 +11280,10 @@
    ],
    "criada_em": "20260417001411_2f77b480-8ec1-46a5-af32-2904e651a55a.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [
-    "email-inbound"
-   ],
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "entity_versions": {
    "colunas": {
@@ -17571,7 +17565,6 @@
    "usada_em_edges": [
     "_shared",
     "chat-widget-session",
-    "email-inbound",
     "whatsapp-inbound"
    ],
    "triggers": [],

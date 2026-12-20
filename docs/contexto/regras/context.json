@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "77c18ccdff8748a3f58af66a9116a8e9e24c689f",
+  "sha": "221b397c088d0e8737a7bb62e954e8ad8219bcf5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-20 12:34 UTC",
-  "files_total": 2264,
-  "code_files": 2029,
-  "code_lines": 256400
+  "generated_at": "2026-12-20 14:57 UTC",
+  "files_total": 2261,
+  "code_files": 2025,
+  "code_lines": 255853
  },
  "version": "1.3.2",
- "facts_hash": "26b2fb822673ed22",
+ "facts_hash": "629e554c2a2019e3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,12 +186,19 @@
      "schedule",
      "workflow_dispatch"
     ]
+   },
+   {
+    "file": ".github/workflows/remover-edge-function.yml",
+    "name": "Remover edge function publicada",
+    "triggers": [
+     "workflow_dispatch"
+    ]
    }
   ],
   "package_manager": "bun",
   "languages": {
    ".tsx": 759,
-   ".ts": 756,
+   ".ts": 752,
    ".sql": 469,
    ".mjs": 38,
    ".py": 5,
@@ -208,7 +215,6 @@
     "cleanup-recordings",
     "data-lake-flush",
     "dialer-pacing-tick",
-    "email-inbound",
     "enforce-sla",
     "eventos-despachante",
     "fuzz-test-runner",
@@ -39286,37 +39292,6 @@
     "idempotency": false
    },
    {
-    "name": "email-inbound",
-    "file": "supabase/functions/email-inbound/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [
-     "agent_skills",
-     "agents",
-     "audit_logs",
-     "contacts",
-     "conversation_messages",
-     "conversations",
-     "email_tickets",
-     "routing_rules",
-     "skills"
-    ],
-    "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL",
-     "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": true
-   },
-   {
     "name": "embed-kb-article",
     "file": "supabase/functions/embed-kb-article/index.ts",
     "methods": [
@@ -43661,8 +43636,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 288,
-   "lines": 34997,
+   "files": 284,
+   "lines": 34450,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -43706,7 +43681,6 @@
     "dashboard_goals",
     "data_lake_exports",
     "deals",
-    "email_tickets",
     "fraud_signals",
     "geo_access_logs",
     "geo_restrictions",
@@ -44305,7 +44279,6 @@
      "src/hooks/useSkills.ts",
      "src/hooks/useTodayCallStats.ts",
      "supabase/functions/chat-widget-session/index.ts",
-     "supabase/functions/email-inbound/index.ts",
      "supabase/functions/generate-coaching-track/index.ts",
      "supabase/functions/generate-coaching/index.ts",
      "supabase/functions/voip-capacity-recommendations/index.ts",
@@ -44923,7 +44896,6 @@
      "supabase/functions/analyze-contact-profile/index.ts",
      "supabase/functions/check-contact-alerts/index.ts",
      "supabase/functions/compute-best-time/index.ts",
-     "supabase/functions/email-inbound/index.ts",
      "supabase/functions/extract-crm-fields/index.ts",
      "supabase/functions/ldap-sync/index.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
@@ -44954,7 +44926,6 @@
      "src/hooks/useConversations.ts",
      "supabase/functions/chat-widget-session/index.ts",
      "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/email-inbound/index.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ]
    },
@@ -44964,7 +44935,6 @@
      "src/hooks/useSLA.ts",
      "supabase/functions/chat-widget-session/index.ts",
      "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/email-inbound/index.ts",
      "supabase/functions/enforce-sla/index.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ],
@@ -44972,13 +44942,11 @@
      "src/hooks/useConversations.ts",
      "supabase/functions/chat-widget-session/index.ts",
      "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/email-inbound/index.ts",
      "supabase/functions/enforce-sla/index.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ],
     "insert": [
      "supabase/functions/chat-widget-session/index.ts",
-     "supabase/functions/email-inbound/index.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ]
    },
@@ -45129,14 +45097,6 @@
     ],
     "update": [
      "src/hooks/useDNCCompliance.ts"
-    ]
-   },
-   "email_tickets": {
-    "select": [
-     "supabase/functions/email-inbound/index.ts"
-    ],
-    "insert": [
-     "supabase/functions/email-inbound/index.ts"
     ]
    },
    "emails": {
@@ -45652,7 +45612,6 @@
     "select": [
      "src/hooks/useRoutingRules.ts",
      "supabase/functions/chat-widget-session/index.ts",
-     "supabase/functions/email-inbound/index.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ],
     "upsert": [
@@ -46594,8 +46553,7 @@
     "sla_breached",
     "sla_first_response_due_at",
     "sla_resolution_due_at",
-    "status",
-    "subject"
+    "status"
    ],
    "crm_field_suggestions": [
     "call_session_id",
@@ -46669,11 +46627,6 @@
    "dnc_list": [
     "id",
     "phone_normalized"
-   ],
-   "email_tickets": [
-    "conversation_id",
-    "message_id",
-    "thread_id"
    ],
    "financial_impact_daily": [
     "day"
@@ -47523,8 +47476,6 @@
     "supabase/functions/detect-churn-risk/index.ts",
     "supabase/functions/detect-key-moments/index.ts",
     "supabase/functions/dialer-pacing-tick/index.ts",
-    "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "supabase/functions/email-inbound/index.ts",
     "supabase/functions/embed-kb-article/index.ts",
     "supabase/functions/enforce-sla/index.ts",
     "supabase/functions/enroll-voice/index.ts",
@@ -47622,8 +47573,6 @@
     "supabase/functions/detect-key-moments/index.ts",
     "supabase/functions/dialer-pacing-tick/index.ts",
     "supabase/functions/elevenlabs-conversation-token/index.ts",
-    "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "supabase/functions/email-inbound/index.ts",
     "supabase/functions/embed-kb-article/index.ts",
     "supabase/functions/enforce-sla/index.ts",
     "supabase/functions/enroll-voice/index.ts",
@@ -47772,9 +47721,6 @@
    ],
    "WEBAUTHN_ALLOWED_ORIGINS": [
     "supabase/functions/webauthn-authenticate/index.ts"
-   ],
-   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE": [
-    "supabase/functions/email-inbound/index.ts"
    ],
    "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE": [
     "supabase/functions/whatsapp-inbound/index.ts"
@@ -48664,6 +48610,7 @@
    "chave_mestra_alvo",
    "chave_mestra_registro",
    "deal_revenue_snapshots",
+   "email_tickets",
    "entity_versions",
    "esperado_col",
    "esperado_idx",
@@ -49351,14 +49298,6 @@
     "name": "ChatbotRespondSchema",
     "kind": "object",
     "body": "{ conversation_id: z.string().uuid('conversation_id invalido'), user_message: z.string().min(1, 'user_message obrigatorio').max(4000), visitor_token: z.string().max(200).optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/email-inbound/schema.ts",
-    "name": "EmailInboundSchema",
-    "kind": "object",
-    "body": "{ from: z.string().min(1).max(320), from_name: z.string().max(200).optional(), to: z.array(z.string().max(320)).max(50), cc: z.array(z.string().max(320)).max(50).optional(), subject: z.string().min(1).max(998), body_text: z.string().max(200000).optional(), body_html: z.string().max(500000).optional(), message_id: z.string().min(1).max(998), in_reply_to: z.string().max(998).optional(), headers: z.record(z.string().max(200)).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -53935,10 +53874,6 @@
    {
     "file": "supabase/functions/detect-key-moments/index.ts",
     "text": "entao a anon key publica nao pode ser suficiente para invoca-las."
-   },
-   {
-    "file": "supabase/functions/email-inbound/index.ts",
-    "text": "Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE=true,"
    },
    {
     "file": "supabase/functions/embed-kb-article/index.ts",
@@ -68096,30 +68031,6 @@
     "field": "type",
     "value": "string",
     "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/email-inbound/index.ts",
-    "field": "status",
-    "value": "open",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/email-inbound/index.ts",
-    "field": "status",
-    "value": "open",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/email-inbound/index.ts",
-    "field": "status",
-    "value": "available",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/email-inbound/index.ts",
-    "field": "status",
-    "value": "open",
-    "kind": "filtra"
    },
    {
     "file": "supabase/functions/enforce-sla/index.ts",
@@ -86872,42 +86783,6 @@
     "name": "compute-deal-health: probability default = 50 quando ausente"
    },
    {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: sem message_id devolve 422 (sem chave nao ha idempotencia)"
-   },
-   {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: from/subject ausentes continuam devolvendo 400"
-   },
-   {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: subject acima do teto devolve 422 com o campo apontado"
-   },
-   {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: ticket ja existente responde 200 idempotent_replay sem escrever"
-   },
-   {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: primeira entrega cria conversa, ticket e mensagem"
-   },
-   {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: preflight OPTIONS responde com CORS da origem permitida"
-   },
-   {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: assinatura errada devolve 401 invalid_signature quando exigida"
-   },
-   {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: enforce ligado sem segredo configurado devolve 401 (nao vira no-op)"
-   },
-   {
-    "file": "supabase/functions/email-inbound/__tests__/index.test.ts",
-    "name": "email-inbound: sem o segredo configurado a entrega segue aceita (modo observacao)"
-   },
-   {
     "file": "supabase/functions/embed-kb-article/__tests__/index.test.ts",
     "name": "embed-kb-article: sem header Authorization devolve 401"
    },
@@ -99906,14 +99781,6 @@
     "limit": "10"
    },
    {
-    "file": "supabase/functions/email-inbound/index.ts",
-    "limit": "1"
-   },
-   {
-    "file": "supabase/functions/email-inbound/index.ts",
-    "limit": "10"
-   },
-   {
     "file": "supabase/functions/export-data-lake/index.ts",
     "limit": "50000"
    },
@@ -100676,7 +100543,6 @@
       "compara:src/hooks/useExtensionsAdmin.ts",
       "escreve:src/data/mockData.ts",
       "filtra:supabase/functions/chat-widget-session/index.ts",
-      "filtra:supabase/functions/email-inbound/index.ts",
       "filtra:supabase/functions/whatsapp-inbound/index.ts"
      ],
      "busy": [
@@ -101001,13 +100867,11 @@
       "escreve:src/pages/Deals.tsx",
       "escreve:src/pages/Inbox.tsx",
       "escreve:supabase/functions/chat-widget-session/index.ts",
-      "escreve:supabase/functions/email-inbound/index.ts",
       "escreve:supabase/functions/generate-coaching-track/track-engine.ts",
       "escreve:supabase/functions/global-load-test/index.ts",
       "escreve:supabase/functions/whatsapp-inbound/index.ts",
       "filtra:src/components/executive/CustomerSuccessCard.tsx",
       "filtra:supabase/functions/chat-widget-session/index.ts",
-      "filtra:supabase/functions/email-inbound/index.ts",
       "filtra:supabase/functions/forecast-deals/index.ts",
       "filtra:supabase/functions/generate-coaching-track/index.ts",
       "filtra:supabase/functions/whatsapp-inbound/index.ts"
@@ -104977,8 +104841,6 @@
    "supabase/functions/detect-churn-risk/index.ts",
    "supabase/functions/detect-key-moments/index.ts",
    "supabase/functions/dialer-pacing-tick/index.ts",
-   "supabase/functions/email-inbound/__tests__/index.test.ts",
-   "supabase/functions/email-inbound/index.ts",
    "supabase/functions/embed-kb-article/index.ts",
    "supabase/functions/enforce-sla/index.ts",
    "supabase/functions/enroll-voice/index.ts",
@@ -105310,7 +105172,6 @@
    "cleanup-recordings",
    "data-lake-flush",
    "dialer-pacing-tick",
-   "email-inbound",
    "enforce-sla",
    "eventos-despachante",
    "fuzz-test-runner",
@@ -144244,174 +144105,6 @@
     "SUPABASE_URL"
    ]
   },
-  "supabase/functions/email-inbound/index.ts": {
-   "path": "supabase/functions/email-inbound/index.ts",
-   "lines": 286,
-   "exports": [
-    "function handler"
-   ],
-   "tables": [
-    {
-     "table": "email_tickets",
-     "op": "select"
-    },
-    {
-     "table": "email_tickets",
-     "op": "select"
-    },
-    {
-     "table": "conversations",
-     "op": "select"
-    },
-    {
-     "table": "contacts",
-     "op": "select"
-    },
-    {
-     "table": "routing_rules",
-     "op": "select"
-    },
-    {
-     "table": "agents",
-     "op": "select"
-    },
-    {
-     "table": "conversations",
-     "op": "select"
-    },
-    {
-     "table": "conversations",
-     "op": "insert,select"
-    },
-    {
-     "table": "conversations",
-     "op": "update"
-    },
-    {
-     "table": "email_tickets",
-     "op": "insert"
-    },
-    {
-     "table": "email_tickets",
-     "op": "select"
-    },
-    {
-     "table": "conversation_messages",
-     "op": "insert"
-    }
-   ],
-   "table_cols": {
-    "email_tickets": [
-     "conversation_id",
-     "message_id",
-     "thread_id"
-    ],
-    "conversations": [
-     "assigned_agent_name",
-     "channel",
-     "id",
-     "status",
-     "subject"
-    ],
-    "contacts": [
-     "email",
-     "id",
-     "name",
-     "tags"
-    ],
-    "routing_rules": [
-     "actions",
-     "channel",
-     "conditions",
-     "id",
-     "is_active",
-     "match_count",
-     "name",
-     "priority"
-    ],
-    "agents": [
-     "name",
-     "status"
-    ]
-   },
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL",
-    "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "available",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "filtra"
-    }
-   ],
-   "rule_comments": [
-    "Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE=true,"
-   ],
-   "pagination": [
-    "1",
-    "10"
-   ],
-   "uses_service_role": true
-  },
-  "supabase/functions/email-inbound/schema.ts": {
-   "path": "supabase/functions/email-inbound/schema.ts",
-   "lines": 18,
-   "exports": [
-    "const EmailInboundSchema",
-    "type EmailInbound"
-   ],
-   "zod": [
-    {
-     "name": "EmailInboundSchema",
-     "kind": "object",
-     "body": "{ from: z.string().min(1).max(320), from_name: z.string().max(200).optional(), to: z.array(z.string().max(320)).max(50), cc: z.array(z.string().max(320)).max(50).optional(), subject: z.string().min(1).max(998), body_text: z.string().max(200000).optional(), body_html: z.string().max(500000).optional(), message_id: z.string().min(1).max(998), in_reply_to: z.string().max(998).optional(), headers: z.record(z.string().max(200)).optional(), }",
-     "refines": [],
-     "chain": []
-    }
-   ]
-  },
-  "supabase/functions/email-inbound/schema_test.ts": {
-   "path": "supabase/functions/email-inbound/schema_test.ts",
-   "lines": 38
-  },
-  "supabase/functions/email-inbound/__tests__/index.test.ts": {
-   "path": "supabase/functions/email-inbound/__tests__/index.test.ts",
-   "lines": 205,
-   "is_test": true,
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "tests": [
-    "email-inbound: sem message_id devolve 422 (sem chave nao ha idempotencia)",
-    "email-inbound: from/subject ausentes continuam devolvendo 400",
-    "email-inbound: subject acima do teto devolve 422 com o campo apontado",
-    "email-inbound: ticket ja existente responde 200 idempotent_replay sem escrever",
-    "email-inbound: primeira entrega cria conversa, ticket e mensagem",
-    "email-inbound: preflight OPTIONS responde com CORS da origem permitida",
-    "email-inbound: assinatura errada devolve 401 invalid_signature quando exigida",
-    "email-inbound: enforce ligado sem segredo configurado devolve 401 (nao vira no-op)",
-    "email-inbound: sem o segredo configurado a entrega segue aceita (modo observacao)"
-   ],
-   "uses_service_role": true
-  },
   "supabase/functions/embed-kb-article/index.ts": {
    "path": "supabase/functions/embed-kb-article/index.ts",
    "lines": 120,
@@ -151901,10 +151594,25 @@
   }
  },
  "git": {
-  "sha": "77c18ccdff8748a3f58af66a9116a8e9e24c689f",
+  "sha": "221b397c088d0e8737a7bb62e954e8ad8219bcf5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "221b397",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)",
+    "files": [
+     ".github/workflows/remover-edge-function.yml",
+     "docs/edge-functions/README.md",
+     "supabase/config.toml",
+     "supabase/functions/email-inbound/__tests__/index.test.ts",
+     "supabase/functions/email-inbound/index.ts",
+     "supabase/functions/email-inbound/schema.ts",
+     "supabase/functions/email-inbound/schema_test.ts"
+    ]
+   },
    {
     "sha": "77c18cc",
     "date": "2026-12-20",
@@ -152282,26 +151990,12 @@
      "src/components/network/VoipRecommendationsPanel.tsx",
      "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx"
     ]
-   },
-   {
-    "sha": "190e62c",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(ui): estado vazio explicativo em gravacoes, caixa postal, cadencias e folgas (etapa 268) (#870)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/Cadences.tsx",
-     "src/pages/Recordings.tsx",
-     "src/pages/Scheduling.tsx",
-     "src/pages/Voicemail.tsx",
-     "src/pages/__tests__/Scheduling.folga.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    8
+    7
    ],
    [
     "docs/audits/orfaos-src-2026-12-17.md",
@@ -152310,6 +152004,14 @@
    [
     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
     3
+   ],
+   [
+    "docs/edge-functions/README.md",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
    ],
    [
     "supabase/migrations/manifest.json",
@@ -152336,6 +152038,26 @@
     2
    ],
    [
+    ".github/workflows/remover-edge-function.yml",
+    1
+   ],
+   [
+    "supabase/functions/email-inbound/__tests__/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/email-inbound/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/email-inbound/schema.ts",
+    1
+   ],
+   [
+    "supabase/functions/email-inbound/schema_test.ts",
+    1
+   ],
+   [
     ".env.example",
     1
    ],
@@ -152348,35 +152070,7 @@
     1
    ],
    [
-    "docs/edge-functions/README.md",
-    1
-   ],
-   [
     "scripts/check-promo-tarefas.mjs",
-    1
-   ],
-   [
-    "supabase/config.toml",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/api.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/banco.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
     1
    ]
   ]
