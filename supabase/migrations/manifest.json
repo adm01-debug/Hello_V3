@@ -1036,6 +1036,16 @@
         }
       ],
       "observacao": "Barramento de eventos (copia literal do kit promo-tarefas 0.19.22) mais o produtor de ligacao.registrada: toda ligacao vinda de deep link que termina publica na outbox, na mesma transacao, com chave 'ligacao:<id>'. Aplicada num Postgres 16 descartavel nesta sessao (374/376 migrations do repo, as 2 que faltaram foram por extensao ausente no container: vector e dblink); NAO conferida no banco de producao. Nenhum destino foi cadastrado de proposito: a URL do eventos-inbox de cada sistema e o segredo HMAC sao do dono. Ate la o evento fica em evento_publicacao_falha com motivo 'sem_destino' e volta com eventos_republicar_sem_destino."
+    },
+    {
+      "arquivo": "20261220121500_barramento_cron_url_helper.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "hello-eventos-despachante-1min"
+        }
+      ],
+      "observacao": "Reagenda o job do despachante com o texto 'url := public.edge_function_url(' exigido pelo item 5 de supabase/tests/cron_credentials_rls_test.sql (o original usava espacos de alinhamento). Mesmo comando, mesmo agendamento."
     }
   ],
   "medicao20261209": {
