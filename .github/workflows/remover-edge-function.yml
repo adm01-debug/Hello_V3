@@ -63,5 +63,5 @@ jobs:
           if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
             echo "::error::SUPABASE_ACCESS_TOKEN ausente"; exit 1
           fi
-          supabase functions delete "$FUNCAO" --project-ref cfmlmcdyjuotqobjapng
+          supabase functions delete "$FUNCAO" --yes --project-ref cfmlmcdyjuotqobjapng
           echo "removida: ${FUNCAO}"
