@@ -43,6 +43,13 @@ jobs:
       - name: Guard • Fila de migrations (timestamp duplicado, padrao e data futura)
         run: node scripts/ci/check-migrations.mjs
 
+      # A copia vendor do kit promo-tarefas (supabase/functions/_shared/promo-tarefas,
+      # eventos-despachante e supabase/promo-tarefas) e so copia: mudanca ali so
+      # entra por PR no adm01-debug/promo-tarefas e volta pelo vendor-sync. O guard
+      # compara o hash de cada arquivo com o .promo-tarefas.lock.
+      - name: Guard • Copia vendor do promo-tarefas intacta
+        run: node scripts/check-promo-tarefas.mjs
+
       # A cadeia de suprimentos do front tem uma origem so. O guard recusa
       # script-src com unsafe-inline/unsafe-eval ou origem remota, CSP ausente,
       # CSP so em Report-Only e cabecalho de seguranca faltando (etapa 026).

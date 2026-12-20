@@ -994,6 +994,58 @@
         }
       ],
       "observacao": "Fase A4 do deep link de telefone: a origem que chega em /calls?tel=&origem=&ref= passa a ser gravada na propria ligacao. Ainda NAO conferido no banco de producao por esta sessao (sem acesso ao projeto cfmlmcdyjuotqobjapng); conferir com select 1 from information_schema.columns where table_name='call_sessions' and column_name in ('origem_sistema','origem_ref') e pg_indexes para idx_call_sessions_origem."
+    },
+    {
+      "arquivo": "20261219234500_barramento_kit_01922_eventos.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "evento_destinos"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "outbox"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "outbox_entregas"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_inbox"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_publicacao_falha"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_publicar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "publica_ligacao_registrada"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "z_ligacao_registrada_publica"
+        },
+        {
+          "tipo": "cron",
+          "nome": "hello-eventos-despachante-1min"
+        }
+      ],
+      "observacao": "Barramento de eventos (copia literal do kit promo-tarefas 0.19.22) mais o produtor de ligacao.registrada: toda ligacao vinda de deep link que termina publica na outbox, na mesma transacao, com chave 'ligacao:<id>'. Aplicada num Postgres 16 descartavel nesta sessao (374/376 migrations do repo, as 2 que faltaram foram por extensao ausente no container: vector e dblink); NAO conferida no banco de producao. Nenhum destino foi cadastrado de proposito: a URL do eventos-inbox de cada sistema e o segredo HMAC sao do dono. Ate la o evento fica em evento_publicacao_falha com motivo 'sem_destino' e volta com eventos_republicar_sem_destino."
+    },
+    {
+      "arquivo": "20261220121500_barramento_cron_url_helper.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "hello-eventos-despachante-1min"
+        }
+      ],
+      "observacao": "Reagenda o job do despachante com o texto 'url := public.edge_function_url(' exigido pelo item 5 de supabase/tests/cron_credentials_rls_test.sql (o original usava espacos de alinhamento). Mesmo comando, mesmo agendamento."
     }
   ],
   "medicao20261209": {
