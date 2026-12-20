@@ -1,15 +1,20 @@
 {
   "carried": [
+    "policies",
     "src/integrations/supabase/types.ts"
   ],
   "entrada": "README.md",
   "erros": [
     {
+      "error": "canceling statement due to lock timeout",
+      "section": "policies"
+    },
+    {
       "error": "HTTP 400 em /projects/cfmlmcdyjuotqobjapng/custom-hostname",
       "section": "api.custom_hostname"
     }
   ],
-  "gerado_em": "2026-12-20T10:10:21Z",
+  "gerado_em": "2026-12-20T12:15:06Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

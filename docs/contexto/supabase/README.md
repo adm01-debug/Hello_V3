@@ -19,23 +19,23 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 
 | categoria | quantidade |
 |---|---|
-| tabelas | 173 |
-| colunas | 1892 |
-| views | 4 |
-| functions | 140 |
-| triggers | 132 |
+| tabelas | 178 |
+| colunas | 1942 |
+| views | 5 |
+| functions | 149 |
+| triggers | 133 |
 | policies (RLS) | 473 |
-| índices | 558 |
+| índices | 570 |
 | tipos/enums | 3 |
 | extensões | 10 |
-| cron jobs | 32 |
+| cron jobs | 33 |
 | filas pgmq | 0 |
 | migrations | 279 |
 | buckets | 5 |
 | edge functions | 100 |
 | webhooks | 0 |
-| lints ALTA | 0 |
-| lints total | 52 |
+| lints ALTA | 1 |
+| lints total | 58 |
 
 ## Estado das fontes do mapa de referências
 
@@ -91,8 +91,9 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 
 ## ⚠️ Problemas na última coleta
 
-Seções reaproveitadas da coleta anterior: `src/integrations/supabase/types.ts`.
+Seções reaproveitadas da coleta anterior: `policies`, `src/integrations/supabase/types.ts`.
 
 | seção | erro |
 |---|---|
+| policies | canceling statement due to lock timeout |
 | api.custom_hostname | HTTP 400 em /projects/cfmlmcdyjuotqobjapng/custom-hostname |

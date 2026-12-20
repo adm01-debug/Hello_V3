@@ -156,7 +156,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| z_ligacao_registrada_publica | AFTER | INSERT OR UPDATE | ROW | enabled | public.publica_ligacao_registrada |
 
 
 ## Grants

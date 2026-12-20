@@ -83,6 +83,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dnc_list](tables/public/dnc_list.md) | table | sim | 2 | 14 | não |  |
 | [public.email_tickets](tables/public/email_tickets.md) | table | sim | 3 | 14 | não |  |
 | [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
+| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 11 | não |  |
 | [public.fraud_signals](tables/public/fraud_signals.md) | table | sim | 3 | 14 | não |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 3 | 12 | não |  |
 | [public.geo_restrictions](tables/public/geo_restrictions.md) | table | sim | 2 | 8 | não |  |
@@ -111,6 +114,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.number_porting_requests](tables/public/number_porting_requests.md) | table | sim | 2 | 14 | não |  |
 | [public.objection_library](tables/public/objection_library.md) | table | sim | 2 | 16 | não |  |
 | [public.optimistic_lock_conflicts](tables/public/optimistic_lock_conflicts.md) | table | sim | 2 | 7 | não |  |
+| [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não |  |
+| [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
 | [public.parked_calls](tables/public/parked_calls.md) | table | sim | 4 | 17 | sim |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 3 | 13 | não |  |
 | [public.performance_metrics](tables/public/performance_metrics.md) | table | sim | 2 | 9 | não |  |

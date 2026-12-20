@@ -283,6 +283,12 @@ Uso e tamanho em `stats.md`.
 | public.entity_versions | idx_versions_date | btree | changed_at | não | sim |  |
 | public.entity_versions | idx_versions_entity | btree | entity_type, entity_id | não | sim |  |
 | public.entity_versions | unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  |
+| public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
+| public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
+| public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
 | public.fraud_signals | fraud_signals_pkey | btree | id | sim | sim |  |
 | public.fraud_signals | idx_fraud_signals_call_session_id | btree | call_session_id | não | sim |  |
 | public.fraud_signals | idx_fraud_signals_severity | btree | severity, created_at | não | sim |  |
@@ -371,6 +377,12 @@ Uso e tamanho em `stats.md`.
 | public.optimistic_lock_conflicts | idx_olc_table_time | btree | table_name, attempted_at | não | sim |  |
 | public.optimistic_lock_conflicts | idx_olc_user_time | btree | user_id, attempted_at | não | sim |  |
 | public.optimistic_lock_conflicts | optimistic_lock_conflicts_pkey | btree | id | sim | sim |  |
+| public.outbox | outbox_pkey | btree | evento_id | sim | sim |  |
+| public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
+| public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
+| public.outbox_entregas | outbox_entregas_destino_idx | btree | destino | não | sim |  |
+| public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
+| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.parked_calls | idx_parked_calls_orbit | btree | orbit_id | não | sim |  |
 | public.parked_calls | idx_parked_calls_parked_by | btree | parked_by | não | sim |  |
 | public.parked_calls | idx_parked_calls_session | btree | call_session_id | não | sim |  |

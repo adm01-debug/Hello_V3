@@ -93,6 +93,8 @@
 | public.meeting_summaries | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.meeting_summaries | edited_by | auth.users | id | SET NULL | NO ACTION |
 | public.meeting_summaries | generated_by | auth.users | id | SET NULL | NO ACTION |
+| public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
+| public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.parked_calls | call_session_id | public.call_sessions | id | SET NULL | NO ACTION |
 | public.parked_calls | orbit_id | public.call_park_orbits | id | CASCADE | NO ACTION |
 | public.parked_calls | parked_by | auth.users | id | SET NULL | NO ACTION |
