@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "221b397c088d0e8737a7bb62e954e8ad8219bcf5",
+  "sha": "c8ff4af81e74fcfc49d180b307baab6ea856ab14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-20 14:57 UTC",
+  "generated_at": "2026-12-20 15:06 UTC",
   "files_total": 2261,
   "code_files": 2025,
   "code_lines": 255853
@@ -151594,10 +151594,19 @@
   }
  },
  "git": {
-  "sha": "221b397c088d0e8737a7bb62e954e8ad8219bcf5",
+  "sha": "c8ff4af81e74fcfc49d180b307baab6ea856ab14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c8ff4af",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix: workflow de remover edge confirma com --yes (CLI não pergunta fora de terminal) (#910)",
+    "files": [
+     ".github/workflows/remover-edge-function.yml"
+    ]
+   },
    {
     "sha": "221b397",
     "date": "2026-12-20",
@@ -151979,23 +151988,12 @@
      "src/hooks/useTrunkFailoverMonitor.ts",
      "src/hooks/useTrunkRealtimeMetrics.ts"
     ]
-   },
-   {
-    "sha": "33231e0",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(voip): acao de navegacao nao conta como aplicada + A-390 fecha as 28 linhas parciais (#869)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/network/VoipRecommendationsPanel.tsx",
-     "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    6
    ],
    [
     "docs/audits/orfaos-src-2026-12-17.md",
@@ -152004,6 +152002,10 @@
    [
     "docs/audits/prs-fechadas-sem-merge-2026-12-14.md",
     3
+   ],
+   [
+    ".github/workflows/remover-edge-function.yml",
+    2
    ],
    [
     "docs/edge-functions/README.md",
@@ -152036,10 +152038,6 @@
    [
     "inventario/estado/edges.json",
     2
-   ],
-   [
-    ".github/workflows/remover-edge-function.yml",
-    1
    ],
    [
     "supabase/functions/email-inbound/__tests__/index.test.ts",

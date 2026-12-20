@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "221b397c088d0e8737a7bb62e954e8ad8219bcf5",
+  "commit": "c8ff4af81e74fcfc49d180b307baab6ea856ab14",
   "branch": "main",
-  "data_commit": "2026-12-20T11:56:52-03:00",
+  "data_commit": "2026-12-20T12:06:14-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c8ff4af",
+    "data": "2026-12-20",
+    "assunto": "fix: workflow de remover edge confirma com --yes (CLI não pergunta fora de terminal) (#910)"
+   },
    {
     "sha": "221b397",
     "data": "2026-12-20",
@@ -126,11 +131,6 @@
     "sha": "1328aac",
     "data": "2026-12-13",
     "assunto": "chore: inventario do estado real [auto] (#880)"
-   },
-   {
-    "sha": "1c847b6",
-    "data": "2026-12-13",
-    "assunto": "docs(auditoria): terceira passada - 3 PRs fechadas e 3 branches orfas provadas byte a byte (A-402) (#879)"
    }
   ],
   "arquivos_mudados_7d": 84,
