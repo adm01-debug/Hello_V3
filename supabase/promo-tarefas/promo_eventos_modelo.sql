@@ -483,6 +483,65 @@ revoke all on function public.eventos_republicar_sem_destino(text, int) from pub
 grant execute on function public.eventos_republicar_sem_destino(text, int) to service_role;
 
 -- -----------------------------------------------------------------------------
+-- 4.1b Segredo do cron do despachante conferido no Vault. O job do pg_cron manda
+--      o valor de `promo_eventos_cron_secret` em `x-cron-secret`; a edge pergunta
+--      aqui se vale. O segredo fica num lugar só (sem cópia em env var da edge
+--      para sair de sincronia) e o valor nunca sai do banco: só o booleano.
+--      Sem o Vault (ou sem o segredo), devolve false — a edge cai na env var.
+-- -----------------------------------------------------------------------------
+create or replace function public.eventos_cron_valido(p_token text)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if p_token is null or length(p_token) < 32 or to_regclass('vault.decrypted_secrets') is null then
+    return false;
+  end if;
+  return exists (
+    select 1 from vault.decrypted_secrets s
+     where s.name = 'promo_eventos_cron_secret' and s.decrypted_secret = p_token
+  );
+end;
+$$;
+revoke all on function public.eventos_cron_valido(text) from public, anon, authenticated;
+grant execute on function public.eventos_cron_valido(text) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- 4.1c Segredo de destino lido do Vault. Para o projeto que não consegue gravar
+--      env var na edge: o segredo do destino fica no Vault com o nome
+--      lower(segredo_env) (ex.: PROMO_EVENTOS_HMAC_CHAMPIONS ->
+--      promo_eventos_hmac_champions). Só devolve segredo de um nome que algum
+--      destino de fato usa, e só para service_role (a própria edge).
+-- -----------------------------------------------------------------------------
+create or replace function public.eventos_segredo_destino(p_nome text)
+returns text
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v text;
+begin
+  if p_nome is null or p_nome !~ '^PROMO_EVENTOS_[A-Z0-9_]+$'
+     or to_regclass('vault.decrypted_secrets') is null
+     or not exists (select 1 from public.evento_destinos d where d.segredo_env = p_nome) then
+    return null;
+  end if;
+  select s.decrypted_secret into v
+    from vault.decrypted_secrets s
+   where s.name = lower(p_nome)
+   limit 1;
+  return v;
+end;
+$$;
+revoke all on function public.eventos_segredo_destino(text) from public, anon, authenticated;
+grant execute on function public.eventos_segredo_destino(text) to service_role;
+
+-- -----------------------------------------------------------------------------
 -- 4.2 Saúde da fila (E016): uma linha por destino. `sem_destino` é o total de
 --     publicações que não tinham destino ativo e ainda não foram republicadas
 --     (eventos_republicar_sem_destino) — essas não têm destino por
