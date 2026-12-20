@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-20 13:10 UTC
+
+- **functions** alterado (7): `public.edge_function_url(p_slug text)`, `public.eventos_finalizar(p_evento_id uuid, p_destino text, p_ok boolean, p_erro text)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.eventos_republicar_sem_destino(p_tipo text, p_limite integer)`, `public.eventos_reservar_lote(p_limite integer)`, `public.publica_ligacao_registrada()`
+
 ## 2026-12-20 12:15 UTC
 
 - **colunas** adicionado (50): `public.evento_destinos.ativo`, `public.evento_destinos.criado_em`, `public.evento_destinos.max_tentativas`, `public.evento_destinos.nome`, `public.evento_destinos.nome_chave`, `public.evento_destinos.segredo_env`, `public.evento_destinos.tipos`, `public.evento_destinos.url`, `public.evento_fila_saude.ativo`, `public.evento_fila_saude.com_erro`, `public.evento_fila_saude.destino`, `public.evento_fila_saude.idade_minutos`, `public.evento_fila_saude.mortos`, `public.evento_fila_saude.pendentes`, `public.evento_fila_saude.sem_destino`, `public.evento_inbox.dados`, `public.evento_inbox.evento_id`, `public.evento_inbox.ids`, `public.evento_inbox.ocorrido_em`, `public.evento_inbox.origem`, `public.evento_inbox.processado_em`, `public.evento_inbox.recebido_em`, `public.evento_inbox.tipo`, `public.evento_publicacao_falha.chave_negocio`, `public.evento_publicacao_falha.criado_em`, `public.evento_publicacao_falha.dados`, `public.evento_publicacao_falha.evento_id`, `public.evento_publicacao_falha.id`, `public.evento_publicacao_falha.ids`, `public.evento_publicacao_falha.motivo`, `public.evento_publicacao_falha.origem`, `public.evento_publicacao_falha.republicado_em`, `public.evento_publicacao_falha.tipo`, `public.evento_publicacao_falha.versao`, `public.outbox.chave_unica`, `public.outbox.dados`, `public.outbox.evento_id`, `public.outbox.ids`, `public.outbox.ocorrido_em`, `public.outbox.origem` … (+10)

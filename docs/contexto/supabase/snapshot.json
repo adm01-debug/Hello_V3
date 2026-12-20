@@ -1601,7 +1601,6 @@
     "url": "https://cfmlmcdyjuotqobjapng.supabase.co"
   },
   "carried": [
-    "policies",
     "src/integrations/supabase/types.ts"
   ],
   "db": {
@@ -38121,9 +38120,17 @@
             {
               "file": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261220121500_barramento_cron_url_helper.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 14,
           "cron": [
             "67:crm-sync-queue",
             "85:queue-metrics-check",
@@ -38281,8 +38288,13 @@
       {
         "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38311,8 +38323,13 @@
       {
         "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino",
@@ -38344,8 +38361,13 @@
       {
         "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38464,8 +38486,13 @@
       {
         "args": "p_tipo text, p_limite integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38494,8 +38521,13 @@
       {
         "args": "p_limite integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41370,8 +41402,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -67452,10 +67489,6 @@
     "webhooks": []
   },
   "errors": [
-    {
-      "error": "canceling statement due to lock timeout",
-      "section": "policies"
-    },
     {
       "error": "HTTP 400 em /projects/cfmlmcdyjuotqobjapng/custom-hostname",
       "section": "api.custom_hostname"

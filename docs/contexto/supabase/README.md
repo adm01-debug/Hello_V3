@@ -91,9 +91,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 
 ## ⚠️ Problemas na última coleta
 
-Seções reaproveitadas da coleta anterior: `policies`, `src/integrations/supabase/types.ts`.
+Seções reaproveitadas da coleta anterior: `src/integrations/supabase/types.ts`.
 
 | seção | erro |
 |---|---|
-| policies | canceling statement due to lock timeout |
 | api.custom_hostname | HTTP 400 em /projects/cfmlmcdyjuotqobjapng/custom-hostname |
