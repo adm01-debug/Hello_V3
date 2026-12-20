@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-20 02:15 UTC
+
+- **constraints** alterado (1): `public.call_queues.call_queues_overflow_not_self`
+
 ## 2026-12-19 23:09 UTC
 
 - **colunas** adicionado (2): `public.call_sessions.origem_ref`, `public.call_sessions.origem_sistema`

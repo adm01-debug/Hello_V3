@@ -28302,8 +28302,8 @@
       },
       {
         "columns": [
-          "id",
-          "overflow_queue_id"
+          "overflow_queue_id",
+          "id"
         ],
         "deferrable": false,
         "definition": "CHECK (overflow_queue_id IS DISTINCT FROM id)",
