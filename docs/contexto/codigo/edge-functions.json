@@ -90,6 +90,8 @@
   "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.ts",
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+  "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+  "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
   "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
   "supabase/functions/_shared/promo-tarefas/envelope.ts",
   "supabase/functions/_shared/promo-tarefas/eventos.ts",
@@ -1329,11 +1331,14 @@
    "nome": "eventos-despachante",
    "entrada": "supabase/functions/eventos-despachante/index.ts",
    "arquivos": 1,
-   "linhas": 26,
+   "linhas": 42,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "eventos_cron_valido",
+    "eventos_segredo_destino"
+   ],
    "env": [
     "PROMO_EVENTOS_CRON_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",

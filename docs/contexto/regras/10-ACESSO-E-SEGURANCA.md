@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8ff4af81e` · branch `main` · 2026-12-20 15:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a3303e7e41` · branch `main` · 2026-12-20 15:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -234,7 +234,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 202 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 203 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -386,7 +386,7 @@
 - `supabase/migrations/20261126140000_client_errors.sql`
 - `supabase/migrations/20261126170000_cron_watchdog.sql`
 - `supabase/migrations/20261126190000_cron_watchdog_privilegios.sql`
-- … +52 (lista completa em `context.json`)
+- … +53 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -427,6 +427,7 @@
 - `dp_ler_colaboradores`
 - `edge_function_url`
 - `enforce_optimistic_lock`
+- `eventos_cron_valido`
 - `eventos_finalizar`
 - `eventos_publicar`
 - `eventos_receber`
@@ -435,6 +436,7 @@
 - `eventos_reprocessar_entrada`
 - `eventos_republicar_sem_destino`
 - `eventos_reservar_lote`
+- `eventos_segredo_destino`
 - `exec_sql`
 - `expire_parked_calls`
 - `geo_restrictions_protege_ultimo`
@@ -529,8 +531,14 @@
 - `tarefas_fechar_papeis_preenchidos`
 - `tarefas_horas_uteis_entre`
 - `tarefas_meu_colaborador_id`
+- `tarefas_modelo_aviso_aprovar`
+- `tarefas_modelo_aviso_ligar`
+- `tarefas_modelo_aviso_salvar`
 - `tarefas_ocupantes`
 - `tarefas_pode`
+- `tarefas_pode_aprovar_aviso`
+- `tarefas_pode_configurar`
+- `tarefas_pode_configurar_algum`
 - `tarefas_pode_mudar_prazo`
 - `tarefas_pode_na_tarefa`
 - `tarefas_pode_no_anexo`
@@ -539,12 +547,16 @@
 - `tarefas_processar_evento`
 - `tarefas_publicar_ponte`
 - `tarefas_registrar_evento`
+- `tarefas_regra_remover`
+- `tarefas_regra_salvar`
 - `tarefas_resolver_responsavel`
 - `tarefas_robo_acao`
 - `tarefas_robo_antes_de_gravar`
 - `tarefas_robo_enfileirar`
 - `tarefas_robo_executar`
 - `tarefas_robo_guardar_versao`
+- `tarefas_robo_ligar`
+- `tarefas_robo_salvar`
 - `tarefas_robos_disparar`
 - `tarefas_robos_disparar_comentario`
 - `tarefas_robos_reprocessar`
@@ -617,12 +629,12 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert, update, delete | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `user_preferences`, `queue_skill_requirements` |
 | grant | authenticated | select, update | `client_errors` |
 | grant | authenticated | update, delete | `rate_limit_logs` |
-| grant | authenticated, service_role | execute | `get_agent_financial_leaderboard`, `calculate_predictive_pace`, `recalc_deal_health`, `expire_parked_calls`, `calculate_predictive_pace`, `check_all_tables_rls_status`, `check_idle_indexes`, `expire_parked_calls`, `get_agent_financial_leaderboard`, `get_agent_performance`, `get_agents_with_active_calls`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_dashboard_stats`, `get_database_health_snapshot` … +49 |
+| grant | authenticated, service_role | execute | `get_agent_financial_leaderboard`, `calculate_predictive_pace`, `recalc_deal_health`, `expire_parked_calls`, `calculate_predictive_pace`, `check_all_tables_rls_status`, `check_idle_indexes`, `expire_parked_calls`, `get_agent_financial_leaderboard`, `get_agent_performance`, `get_agents_with_active_calls`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_dashboard_stats`, `get_database_health_snapshot` … +59 |
 | grant | optimistic_lock_writer | insert | `optimistic_lock_conflicts` |
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `edge_function_url`, `cadence_tick`, `token_cron_valido`, `dp_ler_colaboradores`, `rh_espelho_registrar_sync`, `rh_espelho_sincronizar`, `dp_ler_colaboradores` |
 | grant | service_role | all | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `index_drop_audit`, `webhook_flush_metrics`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `deal_pipeline_snapshots`, `client_errors` … +7 |
-| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows`, `check_queue_health` … +45 |
+| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows`, `check_queue_health` … +49 |
 | grant | service_role | select | `voip_trunk_senha_pendente`, `evento_fila_saude`, `vw_chaves_sem_dono`, `evento_fila_saude` |
 | grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq` |
 | revoke | PUBLIC | all | `log_index_drop_copy`, `expire_parked_calls`, `cron_health_rows`, `is_own_call_session`, `reorder_dialer_favorites`, `agent_quality_ranking`, `security_alert_sources`, `status_trunk_daily`, `status_webhook_daily`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources`, `dialer_queue_espelha_campanha`, `purgar_logs_por_classe`, `purgar_cron_job_run_details` … +2 |
@@ -641,10 +653,10 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon, authenticated, service_role | all | `cron_health_rows` |
 | revoke | authenticated | all | `agent_status_history` |
 | revoke | authenticated | insert, update, delete, truncate, references, trigger | `cadence_step_runs` |
-| revoke | public | all | `get_agent_financial_leaderboard` |
+| revoke | public | all | `get_agent_financial_leaderboard`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar`, `tarefas_modelo_aviso_aprovar`, `tarefas_modelo_aviso_ligar` |
 | revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete`, `ldap_bind_password_upsert`, `ldap_bind_password_read`, `hold_events_orfaos`, `hold_events_marcar_orfaos`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre` … +14 |
 | revoke | public, anon | execute | `increment_weekly_stats`, `is_own_call_session` |
-| revoke | public, anon, authenticated | all | `cadence_tick`, `voip_trunk_senha_pendente_total`, `exec_sql`, `registrar_mudanca_status_agente`, `recalc_hold_time_from_events`, `webhook_inbox_touch`, `reorder_dialer_favorites`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `eventos_republicar_sem_destino` … +45 |
+| revoke | public, anon, authenticated | all | `cadence_tick`, `voip_trunk_senha_pendente_total`, `exec_sql`, `registrar_mudanca_status_agente`, `recalc_hold_time_from_events`, `webhook_inbox_touch`, `reorder_dialer_favorites`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `eventos_republicar_sem_destino` … +49 |
 | revoke | public, anon, authenticated | execute | `dnc_track_removal`, `retencao_apagar_lote`, `retencao_limpar_cron_detalhes` |
 
 ## Riscos de acesso detectados

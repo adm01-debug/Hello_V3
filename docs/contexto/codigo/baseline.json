@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c8ff4af81e74fcfc49d180b307baab6ea856ab14",
+  "commit": "a3303e7e4125c21102a8470e645f2cdb1901938a",
   "branch": "main",
-  "data_commit": "2026-12-20T12:06:14-03:00",
+  "data_commit": "2026-12-20T12:14:18-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a3303e7",
+    "data": "2026-12-20",
+    "assunto": "feat: ligações do Hello passam a ser avisadas ao Champions (kit 0.19.28 + destino) (#909)"
+   },
    {
     "sha": "c8ff4af",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "76afeba",
     "data": "2026-12-13",
     "assunto": "feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)"
-   },
-   {
-    "sha": "1328aac",
-    "data": "2026-12-13",
-    "assunto": "chore: inventario do estado real [auto] (#880)"
    }
   ],
-  "arquivos_mudados_7d": 84,
+  "arquivos_mudados_7d": 88,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 103
+    "mudancas": 109
    },
    {
     "pasta": "src/lib/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 76
+    "mudancas": 75
    },
    {
     "pasta": "src/components/calls",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "src/pages/__tests__",
@@ -169,18 +169,18 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
     "mudancas": 38
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 31
+    "pasta": "src/components/network",
+    "mudancas": 28
    },
    {
-    "pasta": "src/components/network",
+    "pasta": "src/pages/admin",
     "mudancas": 28
    },
    {
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/executive",
-    "mudancas": 23
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -227,22 +227,22 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "package.json",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 7
+    "arquivo": "deno.lock",
+    "mudancas": 8
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": ".env.example",
     "mudancas": 7
    },
    {
@@ -263,10 +263,6 @@
    },
    {
     "arquivo": "inventario/estado/banco.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/bundle-budget.json",
     "mudancas": 6
    },
    {
@@ -294,6 +290,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "scripts/bundle-budget.json",
+    "mudancas": 5
+   },
+   {
     "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 5
    }
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2211,
-  "arquivos_codigo": 1555,
-  "linhas_codigo": 212280,
+  "arquivos_total": 2215,
+  "arquivos_codigo": 1558,
+  "linhas_codigo": 212635,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,11 +326,11 @@
   "hooks": 213,
   "edge_functions": 101,
   "tabelas": 181,
-  "migrations": 377,
+  "migrations": 378,
   "cron_jobs": 35,
-  "testes": 626,
+  "testes": 628,
   "workflows": 9,
-  "scripts": 45,
+  "scripts": 46,
   "docs_md": 142
  },
  "por_pasta": {
@@ -357,6 +357,10 @@
   "scripts/check-bundle-budget.mjs": {
    "arquivos": 1,
    "linhas": 104
+  },
+  "scripts/check-migrations.mjs": {
+   "arquivos": 1,
+   "linhas": 193
   },
   "scripts/check-promo-tarefas.mjs": {
    "arquivos": 1,
@@ -443,8 +447,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 284,
-   "linhas": 34450
+   "arquivos": 286,
+   "linhas": 34612
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -482,7 +486,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 815
+   "linhas": 827
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",
@@ -566,8 +570,8 @@
   }
  ],
  "qualidade": {
-  "any": 77,
-  "console_log": 188,
+  "any": 73,
+  "console_log": 190,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c8ff4af81e74fcfc49d180b307baab6ea856ab14",
+  "sha": "a3303e7e4125c21102a8470e645f2cdb1901938a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-20 15:06 UTC",
-  "files_total": 2261,
-  "code_files": 2025,
-  "code_lines": 255853
+  "generated_at": "2026-12-20 15:15 UTC",
+  "files_total": 2265,
+  "code_files": 2029,
+  "code_lines": 256939
  },
  "version": "1.3.2",
- "facts_hash": "629e554c2a2019e3",
+ "facts_hash": "2a3cef84a81d78af",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -198,9 +198,9 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 759,
-   ".ts": 752,
-   ".sql": 469,
-   ".mjs": 38,
+   ".ts": 754,
+   ".sql": 470,
+   ".mjs": 39,
    ".py": 5,
    ".js": 2
   },
@@ -26884,6 +26884,34 @@
     "raises": [],
     "tables": []
    },
+   "eventos_cron_valido": {
+    "args": "p_token text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if p_token is null or length(p_token) < 32 or to_regclass('vault.decrypted_secrets') is null then return false; end if; return exists ( select 1 from vault.decrypted_secrets s where s.name = 'promo_eventos_cron_secret' and s.decrypted_secret = p_token ); end;",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
+   "eventos_segredo_destino": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v text; begin if p_nome is null or p_nome !~ '^PROMO_EVENTOS_[A-Z0-9_]+$' or to_regclass('vault.decrypted_secrets') is null or not exists (select 1 from public.evento_destinos d where d.segredo_env = p_nome) then return null; end if; select s.decrypted_secret into v from vault.decrypted_secrets s where s.name = lower(p_nome) limit 1; return v; end;",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "v",
+     "vault"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -27590,6 +27618,52 @@
      "tarefa_quadros"
     ]
    },
+   "tarefas_pode_configurar": {
+    "args": "p_time_id text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null or p_time_id is null then return false; end if; if exists ( select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id = p_time_id) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "acesso_usuario",
+     "v_papeis"
+    ]
+   },
+   "tarefas_regra_salvar": {
+    "args": "p_regra jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(p_regra->>'id', '')::uuid; v_time text := nullif(btrim(coalesce(p_regra->>'time_id', '')), ''); v_time_atual text; v_cond jsonb := coalesce(p_regra->'condicao', '[]'::jsonb); v_resp jsonb := coalesce(p_regra->'responsavel', '{\"tipo\":\"fila\"}'::jsonb); v_check jsonb := coalesce(p_regra->'checklist_modelo', '[]'::jsonb); v_concl text := coalesce(nullif(p_regra->>'conclusao', ''), 'manual'); v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), ''); v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), ''); v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric; begin if v_time is null then return jsonb_build_obje …",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "v_id",
+     "v_time_atual"
+    ]
+   },
+   "tarefas_regra_remover": {
+    "args": "p_id uuid, p_apagar boolean default false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_time text; v_usos integer; begin select r.time_id into v_time from public.regras_tarefa r where r.id = p_id; if v_time is null then return jsonb_build_object('ok', false, 'error', 'regra_nao_encontrada'); end if; if not public.tarefas_pode_configurar(v_time) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if not p_apagar then update public.regras_tarefa set ativa = false, atualizado_em = now() where id = p_id; return jsonb_build_object('ok', true, 'desligada', true); end if; select count(*) into v_usos from public.tarefas t where t.regra_id = p_id; if v_usos > 0 then return jsonb_build_object('ok', false, 'error', 'regra_com_tarefas', 'tarefas', v_uso …",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "tarefas",
+     "v_time",
+     "v_usos"
+    ]
+   },
    "tarefas_pode_na_tarefa": {
     "args": "p_acao text, p_tarefa_id uuid",
     "returns": "boolean",
@@ -27643,6 +27717,114 @@
     "body": "select jsonb_typeof(a) = 'object' and case a->>'acao' when 'mover' then (a->>'coluna_id') ~* '^[0-9a-f-]{36}$' when 'avisar' then (a->>'modelo_id') ~* '^[0-9a-f-]{36}$' and coalesce(a->>'para', 'responsavel') in ('responsavel', 'criador') when 'atribuir' then public.tarefas_responsavel_valido(a->'responsavel') when 'comentar' then length(btrim(coalesce(a->>'texto', ''))) between 1 and 2000 when 'cancelar' then length(btrim(coalesce(a->>'motivo', ''))) > 0 when 'criar_tarefa' then length(btrim(coalesce(a->>'titulo', ''))) > 0 and (a->'responsavel' is null or public.tarefas_responsavel_valido(a->'responsavel')) and (a->'prazo_horas_uteis' is null or jsonb_typeof(a->'prazo_horas_uteis') = 'numb …",
     "raises": [],
     "tables": []
+   },
+   "tarefas_robo_salvar": {
+    "args": "p_robo jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(btrim(coalesce(p_robo->>'id', '')), '')::uuid; v_quadro uuid := nullif(btrim(coalesce(p_robo->>'quadro_id', '')), '')::uuid; v_gatilho text := btrim(coalesce(p_robo->>'gatilho', '')); v_acoes jsonb := coalesce(p_robo->'acoes', '[]'::jsonb); v_condicao jsonb := coalesce(p_robo->'condicao', '[]'::jsonb); v_coluna uuid := nullif(btrim(coalesce(p_robo->>'coluna_id', '')), '')::uuid; v_campo text := nullif(btrim(coalesce(p_robo->>'campo', '')), ''); v_evento text := nullif(btrim(coalesce(p_robo->>'evento', '')), ''); v_regra uuid := nullif(btrim(coalesce(p_robo->>'regra_id', '')), '')::uuid; v_chave text := nullif(btrim(coalesce(p_robo->>'chave_negocio', '')), ''); v_t …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "regras_tarefa",
+     "tarefa_colunas",
+     "tarefa_modelos_aviso",
+     "tarefa_quadros",
+     "tarefa_robos",
+     "v_id",
+     "v_time",
+     "v_time_atual"
+    ]
+   },
+   "tarefas_robo_ligar": {
+    "args": "p_id uuid, p_ativo boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_time text; begin select q.time_id into v_time from public.tarefa_robos r join public.tarefa_quadros q on q.id = r.quadro_id where r.id = p_id; if v_time is null then return jsonb_build_object('ok', false, 'error', 'robo_nao_encontrado'); end if; if not public.tarefas_pode_configurar(v_time) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; update public.tarefa_robos set ativo = p_ativo where id = p_id; return jsonb_build_object('ok', true, 'ativo', p_ativo); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_quadros",
+     "tarefa_robos",
+     "v_time"
+    ]
+   },
+   "tarefas_pode_configurar_algum": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null then return false; end if; if exists (select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id is not null) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "acesso_usuario",
+     "v_papeis"
+    ]
+   },
+   "tarefas_pode_aprovar_aviso": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null then return false; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_aprovam_aviso', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "v_papeis"
+    ]
+   },
+   "tarefas_modelo_aviso_salvar": {
+    "args": "p_modelo jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(p_modelo->>'id', '')::uuid; v_sistema text := btrim(coalesce(p_modelo->>'sistema', '')); v_nome text := btrim(coalesce(p_modelo->>'nome', '')); v_canal text := coalesce(nullif(btrim(coalesce(p_modelo->>'canal', '')), ''), 'interno'); v_texto text := btrim(coalesce(p_modelo->>'texto', '')); v_ativo boolean := coalesce((p_modelo->>'ativo')::boolean, true); v_antes public.tarefa_modelos_aviso%rowtype; v_caiu boolean := false; begin if not public.tarefas_pode_configurar_algum() then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if v_sistema = '' or v_nome = '' or v_texto = '' then return jsonb_build_object('ok', false, 'error', 'campo_obrig …",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso",
+     "v_antes",
+     "v_canal",
+     "v_id",
+     "v_texto"
+    ]
+   },
+   "tarefas_modelo_aviso_aprovar": {
+    "args": "p_id uuid, p_aprovar boolean default true",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); begin if not public.tarefas_pode_aprovar_aviso() then return jsonb_build_object('ok', false, 'error', 'sem_permissao_aprovar'); end if; if not exists (select 1 from public.tarefa_modelos_aviso where id = p_id) then return jsonb_build_object('ok', false, 'error', 'modelo_nao_encontrado'); end if; update public.tarefa_modelos_aviso set aprovado_em = case when p_aprovar then now() end, aprovado_por_id = case when p_aprovar then v_eu end where id = p_id; return jsonb_build_object('ok', true, 'aprovado', p_aprovar); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso"
+    ]
+   },
+   "tarefas_modelo_aviso_ligar": {
+    "args": "p_id uuid, p_ativo boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if not public.tarefas_pode_configurar_algum() then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if not exists (select 1 from public.tarefa_modelos_aviso where id = p_id) then return jsonb_build_object('ok', false, 'error', 'modelo_nao_encontrado'); end if; update public.tarefa_modelos_aviso set ativo = p_ativo where id = p_id; return jsonb_build_object('ok', true, 'ativo', p_ativo); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso"
+    ]
    },
    "tarefas_robo_antes_de_gravar": {
     "args": "",
@@ -32347,6 +32529,7 @@
    "supabase/migrations/20261219120000_ligacao_origem_externa.sql",
    "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
    "supabase/migrations/20261220121500_barramento_cron_url_helper.sql",
+   "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -35225,6 +35408,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -35394,6 +35609,38 @@
     "kind": "grant",
     "privs": "execute",
     "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -36023,6 +36270,54 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "tarefas",
@@ -36108,6 +36403,118 @@
     "object": "tarefa_eventos",
     "objkind": "table",
     "roles": "authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
@@ -39385,7 +39792,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredos: PROMO_EVENTOS_CRON_SECRET e um por destino (nome em evento_destinos.segredo_env). O segredo do destino pode guardar várias chaves com nome ({\"ativa\": …",
+    "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredo do cron: o valor de `promo_eventos_cron_secret` no Vault, conferido pelo banco (eventos_cron_valido) — o mesmo que o job do pg_cron lê, então não há có …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -42467,8 +42874,8 @@
   },
   {
    "module": "scripts",
-   "files": 46,
-   "lines": 11607,
+   "files": 47,
+   "lines": 11800,
    "tables": [
     "a",
     "contacts",
@@ -42504,10 +42911,10 @@
    "docs": [
     "audit-edge-functions.ts: !/usr/bin/env bun",
     "check-bundle-budget.mjs: !/usr/bin/env node",
+    "check-migrations.mjs: !/usr/bin/env node",
     "check-promo-tarefas.mjs: !/usr/bin/env node",
     "codemod-safe-number.mjs: !/usr/bin/env node",
-    "guard-edge-numeric.mjs: !/usr/bin/env node",
-    "guard-supabase-error.mjs: !/usr/bin/env node"
+    "guard-edge-numeric.mjs: !/usr/bin/env node"
    ],
    "deps": [
     "#",
@@ -42546,6 +42953,7 @@
    "file_list": [
     "scripts/audit-edge-functions.ts",
     "scripts/check-bundle-budget.mjs",
+    "scripts/check-migrations.mjs",
     "scripts/check-promo-tarefas.mjs",
     "scripts/codemod-safe-number.mjs",
     "scripts/fix-get-call-volume-stats.sql",
@@ -43636,8 +44044,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 284,
-   "lines": 34450,
+   "files": 286,
+   "lines": 34612,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -43875,8 +44283,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 377,
-   "lines": 28074,
+   "files": 378,
+   "lines": 28148,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43968,7 +44376,7 @@
   {
    "module": "supabase/promo-tarefas",
    "files": 3,
-   "lines": 4371,
+   "lines": 5023,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43983,7 +44391,7 @@
   {
    "module": "supabase/tests",
    "files": 87,
-   "lines": 10912,
+   "lines": 10917,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47790,6 +48198,9 @@
    "dp_ler_colaboradores": [
     "supabase/functions/sync-colaboradores-dp/index.ts"
    ],
+   "eventos_cron_valido": [
+    "supabase/functions/eventos-despachante/index.ts"
+   ],
    "eventos_finalizar": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
    ],
@@ -47798,6 +48209,9 @@
    ],
    "eventos_reservar_lote": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "eventos_segredo_destino": [
+    "supabase/functions/eventos-despachante/index.ts"
    ],
    "expire_parked_calls": [
     "src/hooks/useCallPark.ts"
@@ -85808,7 +86222,7 @@
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    "name": "o registro tem os 62 contratos da espinha e dos acrescimos"
+    "name": "o registro tem os 63 contratos da espinha e dos acrescimos"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
@@ -86105,6 +86519,34 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
     "name": "contato.criado e contato.atualizado: passa com e sem empresa; sem o id do contato reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+    "name": "despachante: só o banco configurado — vale o que o banco aceita"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+    "name": "despachante: env var e banco juntos — qualquer um dos dois vale"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+    "name": "despachante: banco com erro → 401, nunca abre"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+    "name": "despachante: nada configurado → 500 sem_segredo; GET → 405"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+    "name": "segredo de destino assíncrono: entrega assinada e uma leitura por segredo no lote"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+    "name": "segredo de destino: leitura falha → sem_segredo, nada é enviado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+    "name": "segredo de destino síncrono continua valendo (env var)"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
@@ -97863,6 +98305,34 @@
     "raises": [],
     "tables": []
    },
+   "eventos_cron_valido": {
+    "args": "p_token text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if p_token is null or length(p_token) < 32 or to_regclass('vault.decrypted_secrets') is null then return false; end if; return exists ( select 1 from vault.decrypted_secrets s where s.name = 'promo_eventos_cron_secret' and s.decrypted_secret = p_token ); end;",
+    "raises": [],
+    "tables": [
+     "vault"
+    ]
+   },
+   "eventos_segredo_destino": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v text; begin if p_nome is null or p_nome !~ '^PROMO_EVENTOS_[A-Z0-9_]+$' or to_regclass('vault.decrypted_secrets') is null or not exists (select 1 from public.evento_destinos d where d.segredo_env = p_nome) then return null; end if; select s.decrypted_secret into v from vault.decrypted_secrets s where s.name = lower(p_nome) limit 1; return v; end;",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "v",
+     "vault"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -98569,6 +99039,52 @@
      "tarefa_quadros"
     ]
    },
+   "tarefas_pode_configurar": {
+    "args": "p_time_id text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null or p_time_id is null then return false; end if; if exists ( select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id = p_time_id) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "acesso_usuario",
+     "v_papeis"
+    ]
+   },
+   "tarefas_regra_salvar": {
+    "args": "p_regra jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(p_regra->>'id', '')::uuid; v_time text := nullif(btrim(coalesce(p_regra->>'time_id', '')), ''); v_time_atual text; v_cond jsonb := coalesce(p_regra->'condicao', '[]'::jsonb); v_resp jsonb := coalesce(p_regra->'responsavel', '{\"tipo\":\"fila\"}'::jsonb); v_check jsonb := coalesce(p_regra->'checklist_modelo', '[]'::jsonb); v_concl text := coalesce(nullif(p_regra->>'conclusao', ''), 'manual'); v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), ''); v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), ''); v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric; begin if v_time is null then return jsonb_build_obje …",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "v_id",
+     "v_time_atual"
+    ]
+   },
+   "tarefas_regra_remover": {
+    "args": "p_id uuid, p_apagar boolean default false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_time text; v_usos integer; begin select r.time_id into v_time from public.regras_tarefa r where r.id = p_id; if v_time is null then return jsonb_build_object('ok', false, 'error', 'regra_nao_encontrada'); end if; if not public.tarefas_pode_configurar(v_time) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if not p_apagar then update public.regras_tarefa set ativa = false, atualizado_em = now() where id = p_id; return jsonb_build_object('ok', true, 'desligada', true); end if; select count(*) into v_usos from public.tarefas t where t.regra_id = p_id; if v_usos > 0 then return jsonb_build_object('ok', false, 'error', 'regra_com_tarefas', 'tarefas', v_uso …",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "tarefas",
+     "v_time",
+     "v_usos"
+    ]
+   },
    "tarefas_pode_na_tarefa": {
     "args": "p_acao text, p_tarefa_id uuid",
     "returns": "boolean",
@@ -98622,6 +99138,114 @@
     "body": "select jsonb_typeof(a) = 'object' and case a->>'acao' when 'mover' then (a->>'coluna_id') ~* '^[0-9a-f-]{36}$' when 'avisar' then (a->>'modelo_id') ~* '^[0-9a-f-]{36}$' and coalesce(a->>'para', 'responsavel') in ('responsavel', 'criador') when 'atribuir' then public.tarefas_responsavel_valido(a->'responsavel') when 'comentar' then length(btrim(coalesce(a->>'texto', ''))) between 1 and 2000 when 'cancelar' then length(btrim(coalesce(a->>'motivo', ''))) > 0 when 'criar_tarefa' then length(btrim(coalesce(a->>'titulo', ''))) > 0 and (a->'responsavel' is null or public.tarefas_responsavel_valido(a->'responsavel')) and (a->'prazo_horas_uteis' is null or jsonb_typeof(a->'prazo_horas_uteis') = 'numb …",
     "raises": [],
     "tables": []
+   },
+   "tarefas_robo_salvar": {
+    "args": "p_robo jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(btrim(coalesce(p_robo->>'id', '')), '')::uuid; v_quadro uuid := nullif(btrim(coalesce(p_robo->>'quadro_id', '')), '')::uuid; v_gatilho text := btrim(coalesce(p_robo->>'gatilho', '')); v_acoes jsonb := coalesce(p_robo->'acoes', '[]'::jsonb); v_condicao jsonb := coalesce(p_robo->'condicao', '[]'::jsonb); v_coluna uuid := nullif(btrim(coalesce(p_robo->>'coluna_id', '')), '')::uuid; v_campo text := nullif(btrim(coalesce(p_robo->>'campo', '')), ''); v_evento text := nullif(btrim(coalesce(p_robo->>'evento', '')), ''); v_regra uuid := nullif(btrim(coalesce(p_robo->>'regra_id', '')), '')::uuid; v_chave text := nullif(btrim(coalesce(p_robo->>'chave_negocio', '')), ''); v_t …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "regras_tarefa",
+     "tarefa_colunas",
+     "tarefa_modelos_aviso",
+     "tarefa_quadros",
+     "tarefa_robos",
+     "v_id",
+     "v_time",
+     "v_time_atual"
+    ]
+   },
+   "tarefas_robo_ligar": {
+    "args": "p_id uuid, p_ativo boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_time text; begin select q.time_id into v_time from public.tarefa_robos r join public.tarefa_quadros q on q.id = r.quadro_id where r.id = p_id; if v_time is null then return jsonb_build_object('ok', false, 'error', 'robo_nao_encontrado'); end if; if not public.tarefas_pode_configurar(v_time) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; update public.tarefa_robos set ativo = p_ativo where id = p_id; return jsonb_build_object('ok', true, 'ativo', p_ativo); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_quadros",
+     "tarefa_robos",
+     "v_time"
+    ]
+   },
+   "tarefas_pode_configurar_algum": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null then return false; end if; if exists (select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id is not null) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "acesso_usuario",
+     "v_papeis"
+    ]
+   },
+   "tarefas_pode_aprovar_aviso": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null then return false; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_aprovam_aviso', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "v_papeis"
+    ]
+   },
+   "tarefas_modelo_aviso_salvar": {
+    "args": "p_modelo jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(p_modelo->>'id', '')::uuid; v_sistema text := btrim(coalesce(p_modelo->>'sistema', '')); v_nome text := btrim(coalesce(p_modelo->>'nome', '')); v_canal text := coalesce(nullif(btrim(coalesce(p_modelo->>'canal', '')), ''), 'interno'); v_texto text := btrim(coalesce(p_modelo->>'texto', '')); v_ativo boolean := coalesce((p_modelo->>'ativo')::boolean, true); v_antes public.tarefa_modelos_aviso%rowtype; v_caiu boolean := false; begin if not public.tarefas_pode_configurar_algum() then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if v_sistema = '' or v_nome = '' or v_texto = '' then return jsonb_build_object('ok', false, 'error', 'campo_obrig …",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso",
+     "v_antes",
+     "v_canal",
+     "v_id",
+     "v_texto"
+    ]
+   },
+   "tarefas_modelo_aviso_aprovar": {
+    "args": "p_id uuid, p_aprovar boolean default true",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); begin if not public.tarefas_pode_aprovar_aviso() then return jsonb_build_object('ok', false, 'error', 'sem_permissao_aprovar'); end if; if not exists (select 1 from public.tarefa_modelos_aviso where id = p_id) then return jsonb_build_object('ok', false, 'error', 'modelo_nao_encontrado'); end if; update public.tarefa_modelos_aviso set aprovado_em = case when p_aprovar then now() end, aprovado_por_id = case when p_aprovar then v_eu end where id = p_id; return jsonb_build_object('ok', true, 'aprovado', p_aprovar); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso"
+    ]
+   },
+   "tarefas_modelo_aviso_ligar": {
+    "args": "p_id uuid, p_ativo boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if not public.tarefas_pode_configurar_algum() then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if not exists (select 1 from public.tarefa_modelos_aviso where id = p_id) then return jsonb_build_object('ok', false, 'error', 'modelo_nao_encontrado'); end if; update public.tarefa_modelos_aviso set ativo = p_ativo where id = p_id; return jsonb_build_object('ok', true, 'ativo', p_ativo); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso"
+    ]
    },
    "tarefas_robo_antes_de_gravar": {
     "args": "",
@@ -104970,6 +105594,7 @@
    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
    "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
    "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
+   "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -105025,6 +105650,7 @@
    "dp_ler_colaboradores",
    "edge_function_url",
    "enforce_optimistic_lock",
+   "eventos_cron_valido",
    "eventos_finalizar",
    "eventos_publicar",
    "eventos_receber",
@@ -105033,6 +105659,7 @@
    "eventos_reprocessar_entrada",
    "eventos_republicar_sem_destino",
    "eventos_reservar_lote",
+   "eventos_segredo_destino",
    "exec_sql",
    "expire_parked_calls",
    "geo_restrictions_protege_ultimo",
@@ -105127,8 +105754,14 @@
    "tarefas_fechar_papeis_preenchidos",
    "tarefas_horas_uteis_entre",
    "tarefas_meu_colaborador_id",
+   "tarefas_modelo_aviso_aprovar",
+   "tarefas_modelo_aviso_ligar",
+   "tarefas_modelo_aviso_salvar",
    "tarefas_ocupantes",
    "tarefas_pode",
+   "tarefas_pode_aprovar_aviso",
+   "tarefas_pode_configurar",
+   "tarefas_pode_configurar_algum",
    "tarefas_pode_mudar_prazo",
    "tarefas_pode_na_tarefa",
    "tarefas_pode_no_anexo",
@@ -105137,12 +105770,16 @@
    "tarefas_processar_evento",
    "tarefas_publicar_ponte",
    "tarefas_registrar_evento",
+   "tarefas_regra_remover",
+   "tarefas_regra_salvar",
    "tarefas_resolver_responsavel",
    "tarefas_robo_acao",
    "tarefas_robo_antes_de_gravar",
    "tarefas_robo_enfileirar",
    "tarefas_robo_executar",
    "tarefas_robo_guardar_versao",
+   "tarefas_robo_ligar",
+   "tarefas_robo_salvar",
    "tarefas_robos_disparar",
    "tarefas_robos_disparar_comentario",
    "tarefas_robos_reprocessar",
@@ -107777,6 +108414,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -107946,6 +108615,38 @@
     "kind": "grant",
     "privs": "execute",
     "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -108575,6 +109276,54 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "tarefas",
@@ -108660,6 +109409,118 @@
     "object": "tarefa_eventos",
     "objkind": "table",
     "roles": "authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
@@ -110814,6 +111675,11 @@
     "declarado em `scripts/bundle-budget.json`. A chave do limite é o nome do chunk",
     "O chunk de entrada carrega o shell inteiro: limite maior, mas ainda rastreado."
    ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/check-migrations.mjs": {
+   "path": "scripts/check-migrations.mjs",
+   "lines": 193,
    "doc": "!/usr/bin/env node"
   },
   "scripts/check-promo-tarefas.mjs": {
@@ -141285,7 +142151,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-   "lines": 48,
+   "lines": 47,
    "exports": [
     "interface ClienteRpc",
     "function criarBancoSupabase"
@@ -141431,7 +142297,7 @@
    ],
    "doc": "Contrato de evento (E013): o registro central reprova o que hoje chega errado. Teste puro — sem banco, sem rede: deno test --node-modules-dir=none edge/_shared/promo-tarefas/contrato.test.ts",
    "tests": [
-    "o registro tem os 62 contratos da espinha e dos acrescimos",
+    "o registro tem os 63 contratos da espinha e dos acrescimos",
     "cada contrato diz quem e o dono e para quem vai",
     "tipo ou versao sem contrato registrado levanta erro (nunca passa calado)",
     "pedido.criado com todos os ids e aprovado",
@@ -141543,7 +142409,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "lines": 815,
+   "lines": 827,
    "exports": [
     "interface EventoRegistrado",
     "interface Registro",
@@ -141554,6 +142420,35 @@
     "* Formato da chave de negocio do publish (E015). Ver chaveNegocio.ts. */"
    ],
    "doc": "GERADO por scripts/check-contratos.mjs. Nao edite a mao: `node scripts/check-contratos.mjs` reprova a PR se este arquivo estiver velho. Fonte: contratos/registro.json + contratos/eventos/<tipo>/v<n>.json"
+  },
+  "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-do-cron-com-mais-de-32-caracteres!!'"
+    }
+   ],
+   "doc": "Autenticação do despachante: env var da edge OU conferência no banco (Vault). deno test --node-modules-dir=none edge/_shared/promo-tarefas/despachante-cron.test.ts",
+   "tests": [
+    "despachante: só o banco configurado — vale o que o banco aceita",
+    "despachante: env var e banco juntos — qualquer um dos dois vale",
+    "despachante: banco com erro → 401, nunca abre",
+    "despachante: nada configurado → 500 sem_segredo; GET → 405"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "doc": "Segredo de destino assíncrono (Vault): env var OU banco, uma leitura por segredo por lote, e falha na leitura vira `sem_segredo` (volta para a fila). deno test --node-modules-dir=none edge/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+   "tests": [
+    "segredo de destino assíncrono: entrega assinada e uma leitura por segredo no lote",
+    "segredo de destino: leitura falha → sem_segredo, nada é enviado",
+    "segredo de destino síncrono continua valendo (env var)"
+   ]
   },
   "supabase/functions/_shared/promo-tarefas/envelope.test.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
@@ -141646,7 +142541,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/eventos.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-   "lines": 316,
+   "lines": 340,
    "exports": [
     "interface Envelope",
     "const EnvelopeSchema",
@@ -141654,6 +142549,7 @@
     "interface EntregaReservada",
     "interface FilaDeSaida",
     "interface ResumoDespacho",
+    "type SegredoDe",
     "function despacharLote",
     "function criarHandlerDespachante",
     "interface CaixaDeEntrada",
@@ -144313,13 +145209,17 @@
   },
   "supabase/functions/eventos-despachante/index.ts": {
    "path": "supabase/functions/eventos-despachante/index.ts",
-   "lines": 26,
+   "lines": 42,
+   "rpc": [
+    "eventos_cron_valido",
+    "eventos_segredo_destino"
+   ],
    "env": [
     "PROMO_EVENTOS_CRON_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredos: PROMO_EVENTOS_CRON_SECRET e um por destino (nome em evento_destinos.segredo_env). O segredo do destino pode guardar várias chaves com nome ({\"ativa\": …",
+   "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredo do cron: o valor de `promo_eventos_cron_secret` no Vault, conferido pelo banco (eventos_cron_valido) — o mesmo que o job do pg_cron lê, então não há có …",
    "uses_service_role": true
   },
   "supabase/functions/export-data-lake/csv.ts": {
@@ -150708,6 +151608,11 @@
     "OR (e.status = 'enviando' AND e.reservado_em < now() - interval '5 minutes'));"
    ]
   },
+  "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql": {
+   "path": "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
+   "lines": 74,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -150715,7 +151620,7 @@
   },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-   "lines": 524,
+   "lines": 583,
    "temporal": [
     "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
     "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
@@ -150724,7 +151629,7 @@
   },
   "supabase/promo-tarefas/promo_tarefas_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-   "lines": 3664,
+   "lines": 4257,
    "temporal": [
     "and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')",
     "c_abre constant interval := interval '8 hours'; -- 08:00",
@@ -150750,7 +151655,7 @@
   },
   "supabase/tests/barramento_eventos_rls_test.sql": {
    "path": "supabase/tests/barramento_eventos_rls_test.sql",
-   "lines": 127,
+   "lines": 132,
    "is_test": true,
    "temporal": [
     "now() - interval '1 min', 'supply', 'OS-4412');",
@@ -151594,10 +152499,33 @@
   }
  },
  "git": {
-  "sha": "c8ff4af81e74fcfc49d180b307baab6ea856ab14",
+  "sha": "a3303e7e4125c21102a8470e645f2cdb1901938a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a3303e7",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat: ligações do Hello passam a ser avisadas ao Champions (kit 0.19.28 + destino) (#909)",
+    "files": [
+     ".promo-tarefas.lock",
+     "deno.lock",
+     "docs/edge-functions/README.md",
+     "scripts/check-migrations.mjs",
+     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+     "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+     "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+     "supabase/functions/_shared/promo-tarefas/eventos.ts",
+     "supabase/functions/eventos-despachante/index.ts",
+     "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
+     "supabase/promo-tarefas/promo_eventos_modelo.sql",
+     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+     "supabase/tests/barramento_eventos_rls_test.sql"
+    ]
+   },
    {
     "sha": "c8ff4af",
     "date": "2026-12-20",
@@ -151956,44 +152884,16 @@
      "src/hooks/__tests__/useMeetingSummary.polling.test.tsx",
      "src/hooks/useMeetingSummary.ts"
     ]
-   },
-   {
-    "sha": "fa5fa6b",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(realtime): troca canal inerte por releitura em alertas, seguranca, failover, ramais e assistencia (#872)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useAgentStatus.coverage.test.tsx",
-     "src/hooks/__tests__/useAlerts.coverage.test.tsx",
-     "src/hooks/__tests__/useGoalViolations.coverage.test.tsx",
-     "src/hooks/__tests__/useNotifications.coverage.test.tsx",
-     "src/hooks/__tests__/usePersistedTagFilter.test.tsx",
-     "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
-     "src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx",
-     "src/hooks/__tests__/useTrunkRealtimeMetrics.coverage.test.tsx",
-     "src/hooks/useAgentStatus.ts",
-     "src/hooks/useAlerts.ts",
-     "src/hooks/useConversations.ts",
-     "src/hooks/useDeals.ts",
-     "src/hooks/useExecutiveDashboard.ts",
-     "src/hooks/useExtensionsOverview.ts",
-     "src/hooks/useGoalViolations.ts",
-     "src/hooks/useLiveAssist.ts",
-     "src/hooks/useNotifications.ts",
-     "src/hooks/usePersistedTagFilter.ts",
-     "src/hooks/useScheduledCallbacks.ts",
-     "src/hooks/useSecurityMonitoringData.ts",
-     "src/hooks/useSupervisorPanel.ts",
-     "src/hooks/useTrunkFailoverMonitor.ts",
-     "src/hooks/useTrunkRealtimeMetrics.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    6
+    5
+   ],
+   [
+    "docs/edge-functions/README.md",
+    3
    ],
    [
     "docs/audits/orfaos-src-2026-12-17.md",
@@ -152004,11 +152904,47 @@
     3
    ],
    [
-    ".github/workflows/remover-edge-function.yml",
+    ".promo-tarefas.lock",
     2
    ],
    [
-    "docs/edge-functions/README.md",
+    "deno.lock",
+    2
+   ],
+   [
+    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    2
+   ],
+   [
+    "supabase/functions/eventos-despachante/index.ts",
+    2
+   ],
+   [
+    "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    2
+   ],
+   [
+    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    2
+   ],
+   [
+    "supabase/tests/barramento_eventos_rls_test.sql",
+    2
+   ],
+   [
+    ".github/workflows/remover-edge-function.yml",
     2
    ],
    [
@@ -152030,46 +152966,6 @@
    [
     "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
     2
-   ],
-   [
-    "inventario/estado/banco.json",
-    2
-   ],
-   [
-    "inventario/estado/edges.json",
-    2
-   ],
-   [
-    "supabase/functions/email-inbound/__tests__/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/email-inbound/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/email-inbound/schema.ts",
-    1
-   ],
-   [
-    "supabase/functions/email-inbound/schema_test.ts",
-    1
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    ".promo-tarefas.lock",
-    1
-   ],
-   [
-    "scripts/check-promo-tarefas.mjs",
-    1
    ]
   ]
  }

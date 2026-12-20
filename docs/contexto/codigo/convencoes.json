@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (502)",
    "tests/ (18)",
-   "co-localizado (*.test) (14)"
+   "co-localizado (*.test) (16)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: ligações do Hello passam a ser avisadas ao Champions (kit 0.19.28 + destino) (#909)",
    "fix: workflow de remover edge confirma com --yes (CLI não pergunta fora de terminal) (#910)",
    "infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)",
    "feat(barramento): Hello devolve a ligação ao sistema que a pediu (#906)",
-   "feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)",
-   "chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)"
+   "feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)"
   ]
  },
  "pr_template": null,

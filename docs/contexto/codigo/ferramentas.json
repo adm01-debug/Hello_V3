@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1511)",
-   "SQL (469)",
+   "TypeScript (1513)",
+   "SQL (470)",
    "Markdown (142)",
-   "JavaScript (40)",
+   "JavaScript (41)",
    "JSON (15)",
    "YAML (10)",
    "Python (5)",
@@ -750,6 +750,10 @@
    },
    {
     "host": "b.com",
+    "arquivos": 1
+   },
+   {
+    "host": "destino.invalid",
     "arquivos": 1
    },
    {

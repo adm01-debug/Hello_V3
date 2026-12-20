@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 626,
+ "total": 628,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
   "pytest": 2,
-  "unit": 518
+  "unit": 520
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 14
+   "arquivos": 16
   },
   {
    "padrao": "outro",
@@ -4210,6 +4210,24 @@
    "casos": 75
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
    "tipo": "unit",
    "linhas": 368,
@@ -5452,7 +5470,7 @@
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
   "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/eventos.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 6,
   "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
   "supabase/functions/_shared/promo-tarefas/http.ts": 1,
   "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
