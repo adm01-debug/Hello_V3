@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 618,
+ "total": 627,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
   "pytest": 2,
-  "unit": 511
+  "unit": 519
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 6
+   "arquivos": 14
   },
   {
    "padrao": "outro",
@@ -4172,6 +4172,88 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+   "tipo": "unit",
+   "linhas": 233,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 1189,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/contrato.ts"
+   ],
+   "casos": 75
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+   "tipo": "unit",
+   "linhas": 368,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+   "tipo": "unit",
+   "linhas": 173,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/horasUteis.ts"
+   ],
+   "casos": 30
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+   "tipo": "unit",
+   "linhas": 200,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/http.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/analyze-call/__tests__/integration_test.ts",
    "tipo": "unit",
    "linhas": 39,
@@ -4887,6 +4969,7 @@
  "sql": [
   "supabase/tests/add_missing_fks_rls_test.sql",
   "supabase/tests/agents_status_vocabulario_rls_test.sql",
+  "supabase/tests/barramento_eventos_rls_test.sql",
   "supabase/tests/cadence_tick_rls_test.sql",
   "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
   "supabase/tests/call_scorecards_status_rls_test.sql",
@@ -5371,6 +5454,17 @@
   "supabase/functions/_shared/constant-time.ts": 3,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/api.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 5,
+  "supabase/functions/_shared/promo-tarefas/banco.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/http.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
   "supabase/functions/_shared/resilience.ts": 3,
   "supabase/functions/_shared/testing/backend-falso.ts": 9,
@@ -5532,6 +5626,7 @@
    "dialer-pacing-tick",
    "elevenlabs-conversation-token",
    "enroll-voice",
+   "eventos-despachante",
    "extract-crm-fields",
    "forecast-call-volume",
    "forecast-deals",

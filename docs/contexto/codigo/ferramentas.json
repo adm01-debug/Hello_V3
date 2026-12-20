@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1494)",
-   "SQL (463)",
+   "TypeScript (1515)",
+   "SQL (469)",
    "Markdown (142)",
-   "JavaScript (39)",
+   "JavaScript (40)",
    "JSON (15)",
    "YAML (9)",
    "Python (5)",
@@ -178,6 +178,7 @@
    "scripts_usados": [
     "scripts/audit-edge-functions.ts",
     "scripts/check-bundle-budget.mjs",
+    "scripts/check-promo-tarefas.mjs",
     "scripts/ci/apply-migrations.sh",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-csp.mjs",
@@ -506,6 +507,7 @@
    "MS_TENANT_ID",
    "OPENROUTER_API_KEY",
    "OPERATION_TIME_ZONE",
+   "PROMO_EVENTOS_CRON_SECRET",
    "QUEUE_METRICS_CRON_TOKEN",
    "RECORDINGS_CRON_TOKEN",
    "RESEND_API_KEY",
@@ -554,6 +556,7 @@
    "MS_TENANT_ID",
    "OPENROUTER_API_KEY",
    "OPERATION_TIME_ZONE",
+   "PROMO_EVENTOS_CRON_SECRET",
    "RESEND_API_KEY",
    "SIP_PASSWORD",
    "SIP_SERVER",
@@ -739,6 +742,10 @@
     "arquivos": 1
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 1
+   },
+   {
     "host": "graph.microsoft.com",
     "arquivos": 1
    },
@@ -817,6 +824,7 @@
    "MS_CLIENT_ID",
    "MS_CLIENT_SECRET",
    "OPENROUTER_API_KEY",
+   "PROMO_EVENTOS_CRON_SECRET",
    "QUEUE_METRICS_CRON_TOKEN",
    "RECORDINGS_CRON_TOKEN",
    "RESEND_API_KEY",
@@ -838,6 +846,7 @@
    "data-lake-flush",
    "dialer-pacing-tick",
    "email-inbound",
+   "eventos-despachante",
    "fuzz-test-runner",
    "generate-coaching-track",
    "health-check",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0b658f3dc` · branch `main` · 2026-12-19 22:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `77c18ccdff` · branch `main` · 2026-12-20 12:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -13,6 +13,8 @@
 | `account_journey_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `account_lockouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `accounts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `agent_badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `agent_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -58,6 +60,8 @@
 | `call_translations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `calling_hours_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `chat_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `chave_mestra_alvo` | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. | 3 colunas | migration |
+| `chave_mestra_registro` | Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono. | 6 colunas | migration |
 | `churn_risk_signals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `client_errors` | Erros nao tratados do navegador (etapa 230 / A-097). Alimentada por src/lib/errorReporter.ts, lida em /admin/client-errors. | 11 colunas | migration |
 | `coaching_assignments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -92,6 +96,9 @@
 | `esperado_col` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `esperado_idx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `esperado_pol` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `financial_impact_daily` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `fraud_signals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `gate_ctx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
@@ -124,6 +131,8 @@
 | `number_porting_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `objection_library` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `optimistic_lock_conflicts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `parked_calls` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `performance_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -137,6 +146,7 @@
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `rate_limit_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `redaction_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `renewals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `retencao_execucoes` | Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario. | 4 colunas | migration |
 | `rh_colaboradores_espelho` | Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3. | 15 colunas | migration |
@@ -163,6 +173,26 @@
 | `survey_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `system_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `tarefa_anexos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_carteira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `tarefa_checklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `tarefa_colunas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_comentarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_modelos_aviso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_motivos_cancelamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `tarefa_papeis_vagos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `tarefa_quadros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `tarefa_robo_execucoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `tarefa_robo_passos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_robo_versoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `tarefa_robos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `tarefa_rodizio_posicao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `tarefa_times_dp` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
 | `time_off_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `toll_free_numbers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `topic_detections` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -277,37 +307,7 @@
 | `SupportedLang` (TS) | pt \| en \| es \| fr \| it \| de \| ja \| zh |  | `src/lib/language-detection.ts` |
 | `Recommendation` (TS) | block \| defer \| low_priority \| normal \| high_priority |  | `src/lib/outbound-scoring.ts` |
 | `EndedCallStatus` (TS) | completed \| missed \| abandoned |  | `src/lib/pendingCallWrites.ts` |
-| `AUDIO_PROMPT_KINDS` (TS) | 'moh', 'greeting', 'position', 'hold_time', 'overflow', 'off_hours', |  | `src/lib/queue-audio.ts` |
-| `ALLOWED_AUDIO_MIME_TYPES` (TS) | 'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav', 'audio/ogg', 'audio/webm', 'audio/aac', 'audio/mp4', |  | `src/lib/queue-audio.ts` |
-| `RING_STRATEGIES` (TS) | 'ringall', 'sequential', 'roundrobin', 'random' |  | `src/lib/ring-group.ts` |
-| `NO_ANSWER_ACTIONS` (TS) | 'voicemail', 'forward_extension', 'forward_queue', 'hangup', |  | `src/lib/ring-group.ts` |
-| `SafeNumberRejectionReason` (TS) | null_or_undefined \| empty_string \| not_a_number \| not_finite \| clamped_min \| clamped_max |  | `src/lib/safe-number.ts` |
-| `SCORECARD_STATUSES` (TS) | 'draft', 'submitted', 'approved' |  | `src/lib/scorecardTransitions.ts` |
-| `WebhookField` (TS) | url \| secret \| maxAttempts \| baseDelayMs \| maxDelayMs |  | `src/lib/security-alerts-webhook-validation.ts` |
-| `TTS_RATE_STEPS` (TS) | 0.75, 1, 1.25, 1.5 |  | `src/lib/voice-preferences.ts` |
-| `SortMode` (TS) | volume \| trend \| ratio |  | `src/lib/webhook-health-utils.ts` |
-| `AuditAction` (TS) | create \| read \| update \| delete \| login \| logout \| export \| import \| view \| search \| transfer \| hold \| unhold |  | `src/lib/audit/index.ts` |
-| `CircuitState` (TS) | closed \| open \| half-open |  | `src/lib/bitrix/circuit-breaker.ts` |
-| `SyncAttemptStatus` (TS) | in_progress \| success \| failed \| pending |  | `src/lib/bitrix/sync-log.ts` |
-| `ChatWidgetAction` (TS) | create \| send_message \| fetch_messages |  | `src/lib/chat-widget/client.ts` |
-| `CONVERSATION_STATUSES` (TS) | 'open', 'pending', 'snoozed', 'closed', 'resolved' |  | `src/lib/conversations/transitions.ts` |
-| `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `src/lib/metrics/mos.ts` |
-| `NotificationCategory` (TS) | system \| call \| security \| coaching \| gamification |  | `src/lib/notifications/index.ts` |
-| `NotificationSeverity` (TS) | info \| warning \| critical |  | `src/lib/notifications/index.ts` |
-| `ROLES_ATRIBUIVEIS` (TS) | 'admin', 'supervisor', 'agent' |  | `src/pages/roles/types.ts` |
-| `MosLabel` (TS) | poor \| fair \| good \| excellent \| unknown |  | `supabase/functions/_shared/mos.ts` |
-| `CircuitState` (TS) | CLOSED \| OPEN \| HALF_OPEN |  | `supabase/functions/_shared/resilience.ts` |
-| `ConversationChannel` (TS) | voice \| whatsapp \| email \| chat \| sms |  | `supabase/functions/_shared/routing-rules.ts` |
-| `ConversationPriority` (TS) | low \| normal \| high \| urgent |  | `supabase/functions/_shared/routing-rules.ts` |
-| `ConversationStatus` (TS) | open \| pending \| snoozed |  | `supabase/functions/_shared/routing-rules.ts` |
-| `HmacResult` (TS) | valid \| invalid \| missing \| not_configured |  | `supabase/functions/_shared/webhook-signature.ts` |
-| `TalkRatioStatus` (TS) | agent_low \| agent_high \| optimal \| insufficient_data |  | `supabase/functions/analyze-talk-ratio/index.ts` |
-| `AcaoPedido` (TS) | aprovar \| nao_encontrado \| ja_processado \| expirado |  | `supabase/functions/approve-password-reset/regra.ts` |
-| `SeveridadeEspera` (TS) | critical \| warning |  | `supabase/functions/check-hold-alerts/severity.ts` |
-| `STATUS_AVALIADOS` (TS) | "open", "pending", "snoozed", "closed", "resolved" |  | `supabase/functions/enforce-sla/index.ts` |
-| `SeveridadeAlerta` (TS) | warning \| critical |  | `supabase/functions/health-check/slo-alerta.ts` |
-| `BudgetStatus` (TS) | healthy \| warning \| exhausted \| unknown |  | `supabase/functions/health-check/slo-budget.ts` |
-| … +9 linhas — lista completa em `context.json` | | | |
+| … +47 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -335,7 +335,6 @@
 | status | valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`compara:src/pages/admin/SloDashboard.tsx`<br>`escreve:src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`escreve:src/pages/admin/SloDashboard.tsx` |
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`compara:src/components/executive/VoipInfrastructureTab.tsx`<br>`compara:src/components/observability/HealthTab.tsx`<br>`compara:src/pages/admin/SloDashboard.tsx` |
 | status | valor `down` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/observability/HealthTab.tsx`<br>`compara:src/hooks/useHealthCheck.ts`<br>`escreve:src/hooks/useHealthCheck.ts` |
-| status | valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/queue/QueueGoalsTab.tsx`<br>`compara:src/hooks/useQueueMetrics.ts`<br>`compara:src/pages/QueueMetricsDashboard.tsx`<br>`compara:supabase/functions/check-goals/index.ts` |
 | status | valor `accepted` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useCrmFieldSuggestions.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useHealthCheck.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useHealthCheck.ts` |
@@ -362,7 +361,6 @@
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
 | status | valor `succeeded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCallMediaInfo.ts` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCriticalAlertNotifications.ts`<br>`compara:src/hooks/useHoldSoundAlert.ts`<br>`compara:src/lib/call-audio.ts`<br>`compara:src/lib/incoming-call-alert.ts` |
-| status | valor `ok` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/admin/database-health/types.ts` |
 | status | valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactInsights.ts` |
 | coluna | coluna `agent_alias` usada no código não existe no schema de `call_sessions` |  |
 | coluna | coluna `adherence_percent` usada no código não existe no schema de `agent_weekly_stats` |  |
@@ -488,10 +486,17 @@
 - `webhook_inbox.status` tem valores ['failed', 'ignored', 'processed', 'queued', 'received'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `agent_status_history.status` tem valores ['available', 'away', 'busy', 'offline'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `outbox_entregas.status` tem valores ['entregue', 'enviando', 'erro', 'morto', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 173/185 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 201/215 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

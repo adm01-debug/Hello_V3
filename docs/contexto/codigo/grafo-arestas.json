@@ -5067,6 +5067,37 @@
   "supabase/functions/_shared/operation-capacity_test.ts": [
    "supabase/functions/_shared/operation-capacity.ts"
   ],
+  "supabase/functions/_shared/promo-tarefas/api.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": [
+   "supabase/functions/_shared/promo-tarefas/contrato.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": [
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": [
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/contrato.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/http.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
   "supabase/functions/_shared/queue-metrics_test.ts": [
    "supabase/functions/_shared/queue-metrics.ts"
   ],
@@ -5315,6 +5346,9 @@
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/_shared/voice-utils.ts"
+  ],
+  "supabase/functions/eventos-despachante/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
   ],
   "supabase/functions/export-data-lake/index.ts": [
    "supabase/functions/_shared/cors.ts",

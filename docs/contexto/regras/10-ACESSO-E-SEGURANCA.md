@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0b658f3dc` · branch `main` · 2026-12-19 22:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `77c18ccdff` · branch `main` · 2026-12-20 12:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -8,9 +8,9 @@
 `admin`, `agent`, `customer`, `default`, `denied`, `granted`, `profile`, `role`, `string`, `supervisor`, `user`, `viewer`
 
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`, `call_queue_members`, `ring_group_members`
-- Colunas de perfil: `user_profiles.role` (string not null), `user_roles.role` (public.app_role NOT NULL DEFAULT 'agent'), `role_permissions.role` (app_role NOT NULL)
+- Colunas de perfil: `user_profiles.role` (string not null), `user_roles.role` (public.app_role NOT NULL DEFAULT 'agent'), `role_permissions.role` (app_role NOT NULL), `acesso_papeis.papel` (text not null check (length(btrim(papel)) between 1 and 120)), `tarefa_papeis_vagos.papel` (text not null)
 - Claims do JWT usados em políticas/funções: `email`, `role`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `can_access_agent_data`, `get_user_agent_id`, `get_user_agent_name`, `get_user_role`, `has_role`, `is_active_agent`, `is_admin`, `is_admin_or_supervisor`, `is_admin_user`, `is_own_call_session`, `is_supervisor`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `can_access_agent_data`, `get_user_agent_id`, `get_user_agent_name`, `get_user_role`, `has_role`, `is_active_agent`, `is_admin`, `is_admin_or_supervisor`, `is_admin_user`, `is_own_call_session`, `is_supervisor`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -22,6 +22,8 @@
 | `account_journey_history` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = account_journey_history.account_id AND a.csm_agent_name = get_user_agen | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = account_journey_history.account_id AND a.cs | — | — |
 | `account_lockouts` | enabled | authenticated: is_admin_or_supervisor() | public: false | public: false | public: false |
 | `accounts` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: csm_agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor()<br>authenticated: csm_agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() |
+| `acesso_papeis` | enabled | authenticated: colaborador_id = public.tarefas_meu_colaborador_id() | — | — | — |
+| `acesso_usuario` | enabled | authenticated: auth_user_id = auth.uid() | — | — | — |
 | `active_sessions` | enabled | public: auth.uid() = user_id<br>public: public.has_role(auth.uid(), 'admin') | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `agent_badges` | enabled | public: true<br>public: auth.uid() IS NOT NULL<br>public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() | public: true<br>public: public.is_admin_or_supervisor() |
 | `agent_devices` | enabled | public: is_admin_or_supervisor()<br>public: agent_name = get_user_agent_name() | public: is_admin_or_supervisor()<br>public: agent_name = get_user_agent_name() | public: is_admin_or_supervisor()<br>public: agent_name = get_user_agent_name() | public: is_admin_or_supervisor()<br>public: agent_name = get_user_agent_name() |
@@ -67,6 +69,8 @@
 | `call_translations` | enabled | public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_translations.call_session_id AND can_a | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_translations.call_session_id AN | — | authenticated: is_admin_or_supervisor() |
 | `calling_hours_config` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `chat_sessions` | enabled | public: is_admin_or_supervisor()<br>public: conversation_id IS NOT NULL AND EXISTS ( SELECT 1 FROM public.conversations c WHERE c.id = chat_sessions.conversation_id AND c.assig<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
+| `chave_mestra_alvo` | enabled | — | — | — | — |
+| `chave_mestra_registro` | enabled | — | — | — | — |
 | `churn_risk_signals` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = churn_risk_signals.account_id AND a.csm_agent_name = get_user_agent_nam | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor()<br>authenticated: EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = churn_risk_signals.account_id AND a.csm_agent_name = get_user_agent_nam | authenticated: is_admin_or_supervisor() |
 | `client_errors` | enabled | authenticated: public.is_admin_or_supervisor() | authenticated: (SELECT auth.uid()) = user_id | authenticated: public.is_admin_or_supervisor() | — |
 | `coaching_assignments` | enabled | authenticated: is_admin_or_supervisor() OR get_user_agent_name() = agent_name | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() OR get_user_agent_name() = agent_name | authenticated: is_admin_or_supervisor() |
@@ -101,6 +105,9 @@
 | `esperado_col` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `esperado_idx` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `esperado_pol` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `evento_destinos` | enabled | — | — | — | — |
+| `evento_inbox` | enabled | — | — | — | — |
+| `evento_publicacao_falha` | enabled | — | — | — | — |
 | `financial_impact_daily` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `fraud_signals` | enabled | public: is_admin_or_supervisor()<br>public: agent_name = get_user_agent_name()<br>public: is_admin_user(auth.uid()) | public: is_admin_user(auth.uid()) | public: is_admin_user(auth.uid()) | public: is_admin_user(auth.uid()) |
 | `gate_ctx` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
@@ -133,6 +140,8 @@
 | `number_porting_requests` | enabled | public: is_admin_or_supervisor()<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `objection_library` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `optimistic_lock_conflicts` | enabled | authenticated: public.is_admin_or_supervisor() | optimistic_lock_writer: table_name IS NOT NULL AND record_id IS NOT NULL AND attempted_at IS NOT NULL | — | — |
+| `outbox` | enabled | — | — | — | — |
+| `outbox_entregas` | enabled | — | — | — | — |
 | `parked_calls` | enabled | authenticated: true | authenticated: parked_by = auth.uid() AND status = 'parked' | authenticated: status = 'parked' OR public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `password_reset_requests` | enabled | public: is_admin_or_supervisor()<br>public: auth.uid() = user_id | public: is_admin_or_supervisor()<br>authenticated: auth.uid() = user_id | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `performance_metrics` | enabled | public: is_admin_or_supervisor() | public: auth.uid() = user_id | — | — |
@@ -146,6 +155,7 @@
 | `rate_limit_logs` | enabled | public: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: public.is_admin() | authenticated: public.is_admin() |
 | `rate_limit_settings` | enabled | public: public.has_role(auth.uid(), 'admin')<br>public: has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') |
 | `redaction_log` | enabled | public: is_admin_user(auth.uid()) | — | — | — |
+| `regras_tarefa` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
 | `renewals` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: owner_agent_name = get_user_agent_name() OR EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = renewals.account_id AND a.c | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor()<br>authenticated: owner_agent_name = get_user_agent_name() | authenticated: is_admin_or_supervisor() |
 | `retencao_execucoes` | enabled | authenticated: exists (select 1 from public.user_roles where user_id = auth.uid() and role = 'admin') | — | — | — |
 | `rh_colaboradores_espelho` | enabled | authenticated: true | — | — | — |
@@ -172,6 +182,26 @@
 | `survey_responses` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = survey_responses.account_id AND a.csm_agent_name = get_user_agent_name( | authenticated: is_admin_or_supervisor() OR account_id IS NULL OR EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = survey_responses.acco<br>authenticated: is_admin_or_supervisor() | — | — |
 | `surveys` | enabled | authenticated: is_active = true OR is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() |
 | `system_settings` | enabled | public: auth.role() = 'authenticated'<br>public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') | public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin') |
+| `tarefa_anexos` | enabled | authenticated: public.tarefas_pode_na_tarefa('ler', tarefa_id) | authenticated: enviado_por_id = public.tarefas_meu_colaborador_id() and public.tarefas_pode_na_tarefa('editar', tarefa_id) | — | — |
+| `tarefa_carteira` | enabled | — | — | — | — |
+| `tarefa_checklist` | enabled | authenticated: public.tarefas_pode_na_tarefa('ler', tarefa_id) | authenticated: public.tarefas_pode_na_tarefa('editar', tarefa_id) | authenticated: public.tarefas_pode_na_tarefa('editar', tarefa_id) | — |
+| `tarefa_colunas` | enabled | authenticated: public.tarefas_pode_ver_quadro(quadro_id) | — | — | — |
+| `tarefa_comentarios` | enabled | authenticated: public.tarefas_pode_na_tarefa('ler', tarefa_id) | authenticated: autor_tipo = 'pessoa' and robo_id is null and autor_id = public.tarefas_meu_colaborador_id() and public.tarefas_pode_na_taref | — | — |
+| `tarefa_config` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
+| `tarefa_eventos` | enabled | authenticated: public.tarefas_pode_na_tarefa('ler', tarefa_id) | — | — | — |
+| `tarefa_feriados` | enabled | authenticated: removido_em is null | — | — | — |
+| `tarefa_inbox` | enabled | — | — | — | — |
+| `tarefa_modelos_aviso` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
+| `tarefa_motivos_cancelamento` | enabled | authenticated: case when quadro_id is null then public.tarefas_meu_colaborador_id() is not null else public.tarefas_pode_ver_quadro(quadro_i | — | — | — |
+| `tarefa_papeis_vagos` | enabled | — | — | — | — |
+| `tarefa_quadros` | enabled | authenticated: public.tarefas_pode_ver_quadro(id) | — | — | — |
+| `tarefa_robo_execucoes` | enabled | authenticated: exists (select 1 from public.tarefa_robos r where r.id = robo_id) | — | — | — |
+| `tarefa_robo_passos` | enabled | authenticated: exists (select 1 from public.tarefa_robo_execucoes e where e.id = execucao_id) | — | — | — |
+| `tarefa_robo_versoes` | enabled | authenticated: exists (select 1 from public.tarefa_robos r where r.id = robo_id) | — | — | — |
+| `tarefa_robos` | enabled | authenticated: quadro_id is not null and public.tarefas_pode_ver_quadro(quadro_id) | — | — | — |
+| `tarefa_rodizio_posicao` | enabled | — | — | — | — |
+| `tarefa_times_dp` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
+| `tarefas` | enabled | authenticated: public.tarefas_pode('ler', responsavel_id, criado_por_id, time_id) | authenticated: criado_por_id = public.tarefas_meu_colaborador_id() and regra_id is null and conclusao = 'manual' and (chave_idempotencia is  | authenticated: public.tarefas_pode('editar', responsavel_id, criado_por_id, time_id) | — |
 | `time_off_requests` | enabled | authenticated: is_admin_or_supervisor() OR get_user_agent_name() = agent_name | authenticated: get_user_agent_name() = agent_name OR is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() |
 | `toll_free_numbers` | enabled | public: is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `topic_detections` | enabled | public: is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name =  | public: is_admin_or_supervisor()<br>authenticated: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
@@ -204,7 +234,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 197 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 204 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -227,6 +257,8 @@
 - `supabase/functions/_shared/__tests__/rate-limit.test.ts`
 - `supabase/functions/_shared/cron-db-token.ts`
 - `supabase/functions/_shared/hmac.ts`
+- `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts`
+- `supabase/functions/_shared/promo-tarefas/eventos.ts`
 - `supabase/functions/_shared/rate-limit.ts`
 - `supabase/functions/_shared/sip-secret.ts`
 - `supabase/functions/_shared/validator.ts`
@@ -266,6 +298,7 @@
 - `supabase/functions/embed-kb-article/index.ts`
 - `supabase/functions/enforce-sla/index.ts`
 - `supabase/functions/enroll-voice/index.ts`
+- `supabase/functions/eventos-despachante/index.ts`
 - `supabase/functions/export-data-lake/index.ts`
 - `supabase/functions/extract-crm-fields/index.ts`
 - `supabase/functions/forecast-deals/index.ts`
@@ -353,10 +386,7 @@
 - `supabase/migrations/20261126101000_revoke_anon_login_rpcs.sql`
 - `supabase/migrations/20261126120000_deal_pipeline_snapshots.sql`
 - `supabase/migrations/20261126140000_client_errors.sql`
-- `supabase/migrations/20261126170000_cron_watchdog.sql`
-- `supabase/migrations/20261126190000_cron_watchdog_privilegios.sql`
-- `supabase/migrations/20261127200000_revoke_anon_role_helpers.sql`
-- … +47 (lista completa em `context.json`)
+- … +54 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -397,6 +427,14 @@
 - `dp_ler_colaboradores`
 - `edge_function_url`
 - `enforce_optimistic_lock`
+- `eventos_finalizar`
+- `eventos_publicar`
+- `eventos_receber`
+- `eventos_reenfileirar`
+- `eventos_reenviar_janela`
+- `eventos_reprocessar_entrada`
+- `eventos_republicar_sem_destino`
+- `eventos_reservar_lote`
 - `exec_sql`
 - `expire_parked_calls`
 - `geo_restrictions_protege_ultimo`
@@ -450,6 +488,8 @@
 - `notify_webhook_failure_spike`
 - `prevent_role_escalation`
 - `process_audit_log`
+- `promo_tarefas_agenda_saude`
+- `publica_ligacao_registrada`
 - `purgar_cron_job_run_details`
 - `purgar_logs_por_classe`
 - `purge_webhook_inbox`
@@ -470,6 +510,47 @@
 - `status_trunk_daily`
 - `status_webhook_daily`
 - `sync_profile_role_from_user_roles`
+- `tarefas_abrir_papel_vago`
+- `tarefas_api_atualizar`
+- `tarefas_api_listar`
+- `tarefas_aplicar_acesso`
+- `tarefas_aplicar_carteira`
+- `tarefas_aplicar_colaborador`
+- `tarefas_avaliar_condicao`
+- `tarefas_avaliar_folha`
+- `tarefas_condicao_data`
+- `tarefas_conferir_checklist`
+- `tarefas_conferir_coluna`
+- `tarefas_conferir_fechamento`
+- `tarefas_config`
+- `tarefas_cronometro`
+- `tarefas_disponivel`
+- `tarefas_eh_dia_util`
+- `tarefas_fechar_papeis_preenchidos`
+- `tarefas_horas_uteis_entre`
+- `tarefas_meu_colaborador_id`
+- `tarefas_ocupantes`
+- `tarefas_pode`
+- `tarefas_pode_mudar_prazo`
+- `tarefas_pode_na_tarefa`
+- `tarefas_pode_no_anexo`
+- `tarefas_pode_ver_quadro`
+- `tarefas_prazo_horas_uteis`
+- `tarefas_processar_evento`
+- `tarefas_publicar_ponte`
+- `tarefas_registrar_evento`
+- `tarefas_resolver_responsavel`
+- `tarefas_robo_acao`
+- `tarefas_robo_antes_de_gravar`
+- `tarefas_robo_enfileirar`
+- `tarefas_robo_executar`
+- `tarefas_robo_guardar_versao`
+- `tarefas_robos_disparar`
+- `tarefas_robos_disparar_comentario`
+- `tarefas_robos_reprocessar`
+- `tarefas_robos_rodar`
+- `tarefas_rodizio_escolher`
+- `tarefas_varrer_atrasos`
 - `token_cron_valido`
 - `trg_recalc_deals_on_interaction`
 - `trigger_auto_scorecard`
@@ -496,6 +577,7 @@
 - `dialer-pacing-tick`
 - `email-inbound`
 - `enforce-sla`
+- `eventos-despachante`
 - `fuzz-test-runner`
 - `generate-coaching-track`
 - `health-check`
@@ -530,19 +612,20 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated | execute | `check_login_lockout`, `record_failed_login`, `record_successful_login`, `check_ip_allowed`, `status_trunk_daily`, `status_webhook_daily` |
 | grant | authenticated | execute | `log_audit_event`, `get_dashboard_stats`, `get_queue_stats`, `log_audit_event`, `get_agent_performance`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `check_all_tables_rls_status`, `has_role`, `has_permission`, `get_user_role`, `get_user_agent_name`, `get_auth_agent_id`, `get_user_agent_id` … +32 |
 | grant | authenticated | insert | `client_errors` |
-| grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs`, `retencao_execucoes`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `agent_status_history`, `agent_status_history` |
-| grant | authenticated | select, insert | `webhook_flush_metrics` |
+| grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs`, `retencao_execucoes`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `agent_status_history`, `agent_status_history`, `acesso_usuario`, `tarefa_feriados`, `tarefa_motivos_cancelamento`, `tarefas`, `tarefa_eventos` |
+| grant | authenticated | select, insert | `webhook_flush_metrics`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `ai_call_triage` |
 | grant | authenticated | select, insert, update, delete | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `user_preferences`, `queue_skill_requirements` |
 | grant | authenticated | select, update | `client_errors` |
 | grant | authenticated | update, delete | `rate_limit_logs` |
-| grant | authenticated, service_role | execute | `get_agent_financial_leaderboard`, `calculate_predictive_pace`, `recalc_deal_health`, `expire_parked_calls`, `calculate_predictive_pace`, `check_all_tables_rls_status`, `check_idle_indexes`, `expire_parked_calls`, `get_agent_financial_leaderboard`, `get_agent_performance`, `get_agents_with_active_calls`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_dashboard_stats`, `get_database_health_snapshot` … +29 |
+| grant | authenticated, service_role | execute | `get_agent_financial_leaderboard`, `calculate_predictive_pace`, `recalc_deal_health`, `expire_parked_calls`, `calculate_predictive_pace`, `check_all_tables_rls_status`, `check_idle_indexes`, `expire_parked_calls`, `get_agent_financial_leaderboard`, `get_agent_performance`, `get_agents_with_active_calls`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_dashboard_stats`, `get_database_health_snapshot` … +49 |
 | grant | optimistic_lock_writer | insert | `optimistic_lock_conflicts` |
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `edge_function_url`, `cadence_tick`, `token_cron_valido`, `dp_ler_colaboradores`, `rh_espelho_registrar_sync`, `rh_espelho_sincronizar`, `dp_ler_colaboradores` |
-| grant | service_role | all | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `index_drop_audit`, `webhook_flush_metrics`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `deal_pipeline_snapshots`, `client_errors` … +4 |
-| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows`, `check_queue_health` … +15 |
-| grant | service_role | select | `voip_trunk_senha_pendente` |
+| grant | service_role | all | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `index_drop_audit`, `webhook_flush_metrics`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `deal_pipeline_snapshots`, `client_errors` … +7 |
+| grant | service_role | execute | `check_all_tables_rls_status`, `log_rls_event`, `apply_predictive_pacing`, `snapshot_deals_daily`, `apply_predictive_pacing`, `check_ip_in_cidr`, `check_rate_limit`, `check_rls_enabled`, `cleanup_expired_challenges`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `voip_trunk_secret_read`, `queue_health_rows`, `check_queue_health` … +45 |
+| grant | service_role | select | `voip_trunk_senha_pendente`, `evento_fila_saude`, `vw_chaves_sem_dono`, `evento_fila_saude` |
+| grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq` |
 | revoke | PUBLIC | all | `log_index_drop_copy`, `expire_parked_calls`, `cron_health_rows`, `is_own_call_session`, `reorder_dialer_favorites`, `agent_quality_ranking`, `security_alert_sources`, `status_trunk_daily`, `status_webhook_daily`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources`, `dialer_queue_espelha_campanha`, `purgar_logs_por_classe`, `purgar_cron_job_run_details` … +2 |
 | revoke | PUBLIC | execute | `get_dashboard_stats`, `get_queue_stats`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `cleanup_old_logs`, `log_rls_event` |
 | revoke | PUBLIC, anon | all | `calculate_predictive_pace`, `recalc_deal_health`, `get_cron_health`, `get_cron_health`, `get_agent_quality_ranking`, `get_sla_compliance`, `get_contact_interaction_metrics`, `get_optimistic_lock_stats`, `get_webhook_flush_daily`, `calculate_predictive_pace`, `get_sla_compliance` |
@@ -554,15 +637,15 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | execute | `cleanup_old_logs` |
 | revoke | anon | update, delete | `rate_limit_logs` |
 | revoke | anon, PUBLIC | execute | `get_agent_financial_leaderboard`, `get_agent_financial_leaderboard` |
-| revoke | anon, authenticated | all | `webhook_inbox`, `retencao_execucoes`, `voip_trunk_senha_pendente`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado` |
+| revoke | anon, authenticated | all | `webhook_inbox`, `retencao_execucoes`, `voip_trunk_senha_pendente`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `evento_publicacao_falha_id_seq`, `vw_chaves_sem_dono`, `evento_publicacao_falha_id_seq`, `acesso_usuario`, `tarefa_feriados`, `tarefa_motivos_cancelamento` |
 | revoke | anon, authenticated | execute | `cleanup_old_data`, `check_all_tables_rls_status`, `cleanup_expired_challenges`, `check_all_tables_rls_status`, `cleanup_old_data`, `cleanup_expired_challenges`, `check_rls_enabled` |
 | revoke | anon, authenticated, service_role | all | `cron_health_rows` |
 | revoke | authenticated | all | `agent_status_history` |
 | revoke | authenticated | insert, update, delete, truncate, references, trigger | `cadence_step_runs` |
 | revoke | public | all | `get_agent_financial_leaderboard` |
-| revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete`, `ldap_bind_password_upsert`, `ldap_bind_password_read`, `hold_events_orfaos`, `hold_events_marcar_orfaos` |
+| revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete`, `ldap_bind_password_upsert`, `ldap_bind_password_read`, `hold_events_orfaos`, `hold_events_marcar_orfaos`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre` … +14 |
 | revoke | public, anon | execute | `increment_weekly_stats`, `is_own_call_session` |
-| revoke | public, anon, authenticated | all | `cadence_tick`, `voip_trunk_senha_pendente_total`, `exec_sql`, `registrar_mudanca_status_agente`, `recalc_hold_time_from_events`, `webhook_inbox_touch`, `reorder_dialer_favorites` |
+| revoke | public, anon, authenticated | all | `cadence_tick`, `voip_trunk_senha_pendente_total`, `exec_sql`, `registrar_mudanca_status_agente`, `recalc_hold_time_from_events`, `webhook_inbox_touch`, `reorder_dialer_favorites`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `eventos_republicar_sem_destino` … +45 |
 | revoke | public, anon, authenticated | execute | `dnc_track_removal`, `retencao_apagar_lote`, `retencao_limpar_cron_detalhes` |
 
 ## Riscos de acesso detectados
@@ -586,7 +669,7 @@ Middleware matcher (Next.js): nenhum
 ## Multi-tenancy
 
 - Chave de tenant: **`account_id`** presente em 7 tabela(s): `contacts`, `churn_risk_signals`, `renewals`, `account_journey_history`, `survey_responses`, `success_plans`, `conversations`
-- Cobertura: 4% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
+- Cobertura: 3% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
 
@@ -624,6 +707,14 @@ Middleware matcher (Next.js): nenhum
 | `ring_groups` | `is_active` |
 | `queue_audio_prompts` | `is_active` |
 | `call_park_orbits` | `is_active` |
+| `evento_destinos` | `ativo` |
+| `acesso_usuario` | `ativo` |
+| `tarefa_quadros` | `ativo` |
+| `tarefa_colunas` | `ativo` |
+| `tarefa_motivos_cancelamento` | `ativo` |
+| `acesso_papeis` | `ativo` |
+| `tarefa_modelos_aviso` | `ativo` |
+| `tarefa_robos` | `ativo` |
 
 ## Auditoria (colunas de rastreio)
 
@@ -785,6 +876,28 @@ Middleware matcher (Next.js): nenhum
 | `webhook_inbox` | `created_at`, `updated_at` |
 | `ai_call_triage` | `created_at`, `created_by`, `updated_at` |
 | `queue_skill_requirements` | `created_at` |
+| `evento_destinos` | `criado_em` |
+| `evento_publicacao_falha` | `criado_em` |
+| `chave_mestra_registro` | `criado_em` |
+| `chave_mestra_alvo` | `criado_em` |
+| `acesso_usuario` | `atualizado_em` |
+| `tarefa_feriados` | `atualizado_em` |
+| `tarefa_quadros` | `criado_em` |
+| `tarefa_motivos_cancelamento` | `criado_em` |
+| `regras_tarefa` | `atualizado_em`, `criado_em` |
+| `tarefas` | `created_at`, `updated_at` |
+| `tarefa_comentarios` | `criado_em` |
+| `tarefa_anexos` | `criado_em` |
+| `tarefa_eventos` | `criado_em` |
+| `acesso_papeis` | `atualizado_em` |
+| `tarefa_times_dp` | `atualizado_em` |
+| `tarefa_config` | `atualizado_em` |
+| `tarefa_rodizio_posicao` | `atualizado_em` |
+| `tarefa_carteira` | `atualizado_em` |
+| `tarefa_modelos_aviso` | `criado_em` |
+| `tarefa_robos` | `atualizado_em`, `criado_em` |
+| `tarefa_robo_execucoes` | `criado_em` |
+| `tarefa_robo_passos` | `criado_em` |
 | `audit_logs` | `created_at` |
 | `conversations` | `created_at`, `updated_at` |
 
@@ -817,6 +930,7 @@ Middleware matcher (Next.js): nenhum
 | `bitrix_users` | `email` |
 | `dialer_favorites` | `phone` |
 | `rh_colaboradores_espelho` | `email` |
+| `acesso_usuario` | `email` |
 | `audit_logs` | `ip_address` |
 
 ## Colunas de dinheiro (tipo importa: numeric ✅ / float ❌)
@@ -836,5 +950,6 @@ Middleware matcher (Next.js): nenhum
 | `contact_engagement_patterns` | `total_attempts` | `number` |
 | `voip_trunks` | `cost_per_minute_cents` | `INTEGER` |
 | `deal_pipeline_snapshots` | `total_value_cents` | `BIGINT` |
+| `tarefa_config` | `valor` | `jsonb` |
 | `financial_impact_daily` | `total_calls` | `number` |
 | `financial_impact_daily` | `total_seconds` | `number` |

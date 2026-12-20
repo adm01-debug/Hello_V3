@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 44,
+ "total": 45,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -58,6 +58,17 @@
    "arquivo": "scripts/check-bundle-budget.mjs",
    "descricao": "* Orçamento de bundle por rota.",
    "linhas": 104,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.mjs",
+   "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
+   "linhas": 177,
    "env": [],
    "npm_scripts": [],
    "workflows": [
