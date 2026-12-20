@@ -10,11 +10,11 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 
 ## Resumo
 
-- **102** edge functions
-- **20** públicas (sem leitura de JWT no código)
+- **101** edge functions
+- **19** públicas (sem leitura de JWT no código)
 - **80** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
-- **2** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
+- **1** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
 ## Colunas
 
@@ -61,7 +61,6 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `detect-key-moments` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 192 |
 | `dialer-pacing-tick` | Tick do discador preditivo — invocado por pg_cron a cada minuto ou manualmente. | autenticado | sim | — | — | src 2 / mig 1 / edge 0 / e2e 0 | — | 74 |
 | `elevenlabs-conversation-token` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_AGENT_ID`, `ELEVENLABS_API_KEY` | 94 |
-| `email-inbound` | — | publico | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | `WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE` | 286 |
 | `embed-kb-article` | — | publico | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `OPENROUTER_API_KEY` | 120 |
 | `enforce-sla` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 250 |
 | `enroll-voice` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 107 |
@@ -138,7 +137,6 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 
 Invocadas fora do repositório (cron, webhook de terceiro) ou disponíveis apenas para operação manual.
 
-- `email-inbound`
 - `sync-colaboradores-dp`
 
 ## Funções públicas que usam `service_role`
@@ -151,7 +149,6 @@ exposição deve começar.
 - `chat-widget-session` (rate limit aplicado)
 - `chatbot-respond` (rate limit aplicado)
 - `check-alerts`
-- `email-inbound`
 - `embed-kb-article` (rate limit aplicado)
 - `eventos-despachante`
 - `health-check`
