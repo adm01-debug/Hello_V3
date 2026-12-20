@@ -45,7 +45,12 @@ BEGIN
     RAISE EXCEPTION 'BARRAMENTO: authenticated chama o produtor da ligacao';
   END IF;
 
-  -- (7) sem destino: o evento e registrado como falha, nao sumido
+  -- (7) sem destino: o evento e registrado como falha, nao sumido.
+  -- Destinos reais de ligacao (ex.: champions) ficam inativos so dentro desta
+  -- transacao, que termina em ROLLBACK: a sonda precisa partir de "nenhum destino".
+  UPDATE public.evento_destinos SET ativo = false
+   WHERE 'ligacao.registrada' = ANY (tipos) OR '*' = ANY (tipos);
+
   INSERT INTO public.call_sessions (id, caller_phone, agent_name, status, direction, started_at, origem_sistema, origem_ref)
   VALUES ('aaaaaaa1-0000-4000-8000-000000000001', '(11) 99999-8888', 'Sonda', 'active', 'outbound',
           now() - interval '2 min', 'singu', 'contato-sonda-1');
