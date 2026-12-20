@@ -128,10 +128,6 @@ verify_jwt = false
 [functions.elevenlabs-conversation-token]
 verify_jwt = true
 
-# Webhook do provedor de e-mail: nao tem JWT; assinatura conferida na edge.
-[functions.email-inbound]
-verify_jwt = false
-
 [functions.embed-kb-article]
 verify_jwt = true
 
