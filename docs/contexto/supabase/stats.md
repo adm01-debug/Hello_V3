@@ -20,10 +20,10 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.client_errors | ~4.8k | 7.2 MB | 5.9 MB | 1.3 MB | ~90 | ~230 | ~2k | 2026-12-12 |
 | public.audit_logs | ~3.8k | 6.7 MB | 5.0 MB | 1.6 MB | ~150 | ~1.5k | ~21.1k | 2026-12-18 |
 | public.login_attempts | ~4.9k | 2.3 MB | 1.1 MB | 1.1 MB | ~20 | ~40 | ~800 | 2026-12-12 |
-| public.notifications | ~2.3k | 2.1 MB | 1.5 MB | 632.0 KB | ~50 | ~11.5k | ~44.1k | 2026-12-13 |
+| public.notifications | ~2.3k | 2.1 MB | 1.5 MB | 632.0 KB | ~50 | ~11.5k | ~44.2k | 2026-12-13 |
 | public.voip_trunk_health_checks | ~3.6k | 1016.0 KB | 480.0 KB | 496.0 KB | ~20 | ~2.4k | ~2.7k | 2026-12-16 |
 | public.account_lockouts | ~810 | 408.0 KB | 112.0 KB | 256.0 KB | ~190 | ~1.4k | ~14.3k | 2026-12-13 |
-| public.call_sessions | 0 | 352.0 KB | 8.0 KB | 320.0 KB | 8 | ~31.5k | ~106.8k | 2026-12-20 |
+| public.call_sessions | 0 | 352.0 KB | 8.0 KB | 320.0 KB | 8 | ~31.6k | ~106.8k | 2026-12-20 |
 | public.call_control_audit_logs | ~120 | 344.0 KB | 208.0 KB | 96.0 KB | ~60 | ~190 | ~30 | 2026-12-20 |
 | public.kb_articles | ~20 | 320.0 KB | 40.0 KB | 224.0 KB | ~10 | ~810 | ~360 | 2026-12-13 |
 | public.contacts | 1 | 256.0 KB | 16.0 KB | 200.0 KB | ~50 | ~81k | ~11.2k | 2026-12-13 |
@@ -37,7 +37,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.user_roles | 5 | 120.0 KB | 8.0 KB | 80.0 KB | ~10 | ~15M | 8 | 2026-12-20 |
 | public.contact_interactions | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~40 | ~1k | ~610 | 2026-12-13 |
 | public.conversation_messages | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~40 | ~1.3k | 7 | 2026-12-13 |
-| public.crm_sync_queue | 0 | 112.0 KB | 0 B | 88.0 KB | 0 | ~12.3k | ~2.2k | 2026-12-20 |
+| public.crm_sync_queue | 0 | 112.0 KB | 0 B | 88.0 KB | 0 | ~12.4k | ~2.2k | 2026-12-20 |
 | public.dnc_list | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~10 | ~45.7k | ~1.8k | 2026-12-15 |
 | public.geo_access_logs | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 6 | ~40 | 6 |  |
 | public.hold_events | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~20 | ~27.3k | ~2.9k | 2026-12-15 |
@@ -86,16 +86,16 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.call_recordings | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~120 | ~670 |  |
 | public.calling_hours_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~40 | ~520 | ~49.3k |  |
 | public.churn_risk_signals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~220 | ~6.9k |  |
-| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~43.4k | ~10.8k | 2026-12-20 |
+| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~43.5k | ~10.8k | 2026-12-20 |
 | public.evento_publicacao_falha | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 4 | 7 | 0 |  |
 | public.geo_settings | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~30 | ~7.7k | ~20 | 2026-12-13 |
 | public.kb_categories | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~40 | ~130 |  |
 | public.meeting_summaries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~320 | ~4.2k |  |
 | public.outbox | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 4 | 7 | ~20 |  |
-| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 4 | 3 | ~130 |  |
+| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 4 | 3 | ~260 |  |
 | public.permissions | 0 | 64.0 KB | 8.0 KB | 32.0 KB | 0 | ~1.6k | ~250 | 2026-12-12 |
 | public.rh_colaboradores_espelho | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~70 | ~3.1k |  |
-| public.rh_colaboradores_espelho_estado | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~40 | ~20 | ~200 | 2026-12-18 |
+| public.rh_colaboradores_espelho_estado | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~50 | ~20 | ~200 | 2026-12-18 |
 | public.scorecard_responses | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~40 | 4 |  |
 | public.time_off_requests | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~40 | 5 |  |
 | public.webhook_secrets | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~10 | ~630 | ~560 | 2026-12-13 |
@@ -228,18 +228,18 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~10 | ~62.9k | 6289.40 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
+| postgres | ~10 | ~69.2k | 6294.46 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
 | postgres | 2 | ~31.9k | 15932.94 | `insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at) select $1 \|\| (g % $2), ($3 + (g % $4) * $5)::numeric(3,2), $6, now() - (g % $7) * interval $8 from generate_series($9, $10) g` |
-| postgres | ~10 | ~13.6k | 1361.24 | `SELECT public.check_cron_health()` |
-| postgres | ~830 | ~11.8k | 14.27 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
-| postgres | ~10 | ~8.9k | 890.96 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~10 | ~8.8k | 883.40 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| postgres | ~10 | ~15.1k | 1375.35 | `SELECT public.check_cron_health()` |
+| postgres | ~930 | ~13.4k | 14.46 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
+| postgres | ~10 | ~9.9k | 898.38 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~10 | ~9.1k | 828.92 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| service_role | ~120 | ~8.2k | 65.89 | `WITH pgrst_source AS (UPDATE "public"."voip_trunks" SET "last_health_checked_at" = "pgrst_body"."last_health_checked_at", "last_health_latency_ms" = "pgrst_body"."last_health_latency_ms", "last_health_status" = "pgrst_bo` |
 | postgres | 1 | ~8.1k | 8105.85 | `insert into public.audit_logs (user_email, resource_type, created_at) select case when g % $1 = $2 then $3 else $4 \|\| g \|\| $5 end, $6, now() - (g % $7) * interval $8 from generate_series($9, $10) g` |
-| service_role | ~110 | ~7.2k | 65.01 | `WITH pgrst_source AS (UPDATE "public"."voip_trunks" SET "last_health_checked_at" = "pgrst_body"."last_health_checked_at", "last_health_latency_ms" = "pgrst_body"."last_health_latency_ms", "last_health_status" = "pgrst_bo` |
-| postgres | ~10 | ~6.2k | 620.84 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
-| postgres | ~10 | ~4.6k | 461.59 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~10 | ~6.3k | 577.04 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~10 | ~4.9k | 449.02 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
 | authenticated | ~220 | ~4.5k | 20.37 | `WITH pgrst_source AS (INSERT INTO "public"."performance_metrics"("metric_name", "metric_value", "navigation_type", "rating", "url", "user_agent", "user_id") SELECT "pgrst_body"."metric_name", "pgrst_body"."metric_value",` |
-| postgres | ~10 | ~3.9k | 385.14 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c` |
+| postgres | ~10 | ~3.9k | 356.72 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c` |
 | service_role | ~100 | ~2.8k | 27.30 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_ip_address", "_endpoint", "_user_id" FROM json_to_record(pgrst_payload.json_data) AS _("_ip_address" tex` |
 | postgres | 1 | ~2.7k | 2747.39 | `insert into public.conversations (channel, subject, last_message_at) select $1, $2 \|\| (g % $3) \|\| case when g % $4 = $5 then $6 else $7 end, now() - (g % $8) * interval $9 from generate_series($10, $11) g` |
 | postgres | 1 | ~2.7k | 2733.27 | `insert into public.client_errors (route, occurred_at) select $1 \|\| (g % $2) \|\| case when g % $3 = $4 then $5 else $6 end, now() - (g % $7) * interval $8 from generate_series($9, $10) g` |
@@ -254,56 +254,3 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | postgres | idle | 1 |
 | supabase_admin | idle | 2 |
 | supabase_admin |  | 1 |
-
-
-## Saúde dos serviços
-```json
-[
-  {
-    "healthy": true,
-    "info": {
-      "description": "GoTrue is a user registration and authentication API",
-      "name": "GoTrue",
-      "version": "v2.200.0"
-    },
-    "name": "auth",
-    "status": "ACTIVE_HEALTHY"
-  },
-  {
-    "healthy": true,
-    "name": "db",
-    "status": "ACTIVE_HEALTHY"
-  },
-  {
-    "healthy": true,
-    "name": "pooler",
-    "status": "ACTIVE_HEALTHY"
-  },
-  {
-    "healthy": true,
-    "info": {
-      "connected_cluster": 0,
-      "db_connected": false,
-      "healthy": true,
-      "node": "realtime@2600:1f1c:c90:ad00:4403:d50b:4e44:4c45",
-      "region": "us-west-1",
-      "replication_connected": false
-    },
-    "name": "realtime",
-    "status": "ACTIVE_HEALTHY"
-  },
-  {
-    "healthy": true,
-    "info": {
-      "db_schema": "public,graphql_public"
-    },
-    "name": "rest",
-    "status": "ACTIVE_HEALTHY"
-  },
-  {
-    "healthy": true,
-    "name": "storage",
-    "status": "ACTIVE_HEALTHY"
-  }
-]
-```
