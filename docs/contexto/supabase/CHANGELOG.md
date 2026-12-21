@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 22:21 UTC
+
+- **functions** alterado (3): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_republicar_sem_destino(p_tipo text, p_limite integer)`, `public.publica_ligacao_registrada()`
+- **triggers** alterado (1): `public.call_sessions.z_ligacao_registrada_publica`
+
 ## 2026-12-20 15:11 UTC
 
 - **vault secrets (nomes)** adicionado (1): `promo_eventos_hmac_champions`

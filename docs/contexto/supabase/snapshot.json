@@ -36744,9 +36744,13 @@
             {
               "file": "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino",
@@ -36907,9 +36911,13 @@
             {
               "file": "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39823,9 +39831,13 @@
             {
               "file": "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -39838,7 +39850,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "9e93752baca4f85f",
+        "definition_sha": "2b15f92f71c4cdfe",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -64553,7 +64565,7 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER z_ligacao_registrada_publica AFTER INSERT OR UPDATE OF status ON call_sessions FOR EACH ROW WHEN (new.origem_sistema IS NOT NULL AND (new.status = ANY (ARRAY['completed'::text, 'missed'::text, 'abandoned'::text]))) EXECUTE FUNCTION publica_ligacao_registrada()",
+        "definition": "CREATE TRIGGER z_ligacao_registrada_publica AFTER INSERT OR UPDATE OF status ON call_sessions FOR EACH ROW WHEN (new.status = ANY (ARRAY['completed'::text, 'missed'::text, 'abandoned'::text])) EXECUTE FUNCTION publica_ligacao_registrada()",
         "events": "INSERT OR UPDATE",
         "function": "public.publica_ligacao_registrada",
         "level": "ROW",

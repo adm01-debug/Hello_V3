@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ba7b6716f541d39198ba39205fedb29d85d8ddaa",
+  "commit": "739035df743dd25c69365b371a47f10ba74089f1",
   "branch": "main",
-  "data_commit": "2026-12-21T18:25:43-03:00",
+  "data_commit": "2026-12-21T18:32:04-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "739035d",
+    "data": "2026-12-21",
+    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)"
+   },
    {
     "sha": "ba7b671",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "47df052",
     "data": "2026-12-13",
     "assunto": "fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)"
-   },
-   {
-    "sha": "a8dc7ac",
-    "data": "2026-12-13",
-    "assunto": "fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)"
    }
   ],
-  "arquivos_mudados_7d": 111,
+  "arquivos_mudados_7d": 113,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 158
+    "mudancas": 157
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 111
+    "mudancas": 109
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 158
+    "mudancas": 157
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2218,
+  "arquivos_total": 2220,
   "arquivos_codigo": 1560,
   "linhas_codigo": 212747,
   "rotas": 110,
@@ -331,7 +331,7 @@
   "testes": 628,
   "workflows": 9,
   "scripts": 46,
-  "docs_md": 142
+  "docs_md": 143
  },
  "por_pasta": {
   "eslint.config.js": {
