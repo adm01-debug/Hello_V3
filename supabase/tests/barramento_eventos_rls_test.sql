@@ -114,7 +114,13 @@ BEGIN
     RAISE EXCEPTION 'BARRAMENTO: chave de negocio nao segurou a duplicata: % linhas', v_linhas;
   END IF;
 
-  -- (6) ligacao sem deep link tambem publica, com origem 'hello': recebida e perdida
+  -- (6) ligacao sem deep link tambem publica, com origem 'hello': recebida e perdida.
+  -- A sonda roda em producao antes de a migration 20261221201000 ser aplicada (migrations.yml em
+  -- pull_request); sem o destino que ela cadastra, esta parte ainda nao tem o que provar.
+  IF NOT EXISTS (SELECT 1 FROM public.evento_destinos WHERE nome = 'singu') THEN
+    RAISE NOTICE 'BARRAMENTO: ok ate (5); (6) pulada, 20261221201000 ainda nao aplicada';
+    RETURN;
+  END IF;
   INSERT INTO public.call_sessions (id, caller_phone, status, direction, started_at)
   VALUES ('aaaaaaa1-0000-4000-8000-000000000003', '5511966665555', 'missed', 'inbound', now());
   SELECT * INTO v_evento FROM public.outbox
