@@ -9,7 +9,7 @@ import { comBackendFalso, escritasDeNegocio, type Registro } from "../../_shared
 Deno.env.set("SUPABASE_URL", "https://mock.supabase.co");
 Deno.env.set("SUPABASE_ANON_KEY", "anon-key-de-teste");
 Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-de-teste");
-Deno.env.set("OPENROUTER_API_KEY", "or-key-de-teste");
+Deno.env.set("DEEPSEEK_API_KEY", "or-key-de-teste");
 
 const { handler } = await import("../index.ts");
 
@@ -48,7 +48,7 @@ function respostaCom(argumentos: Record<string, unknown>) {
 
 async function chamaCom(argumentos: Record<string, unknown>) {
   return await comBackendFalso(
-    { tabelas, falhas: [{ contem: "openrouter.ai", status: 200, body: respostaCom(argumentos) }] },
+    { tabelas, falhas: [{ contem: "api.deepseek.com", status: 200, body: respostaCom(argumentos) }] },
     async (registro: Registro[]) => {
       const resp = await handler(pedido());
       const body = await resp.json();

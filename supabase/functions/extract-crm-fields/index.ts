@@ -5,6 +5,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validate, string, optional } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -37,8 +38,8 @@ serve(async (req) => {
       });
     }
 
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
-    if (!OPENROUTER_API_KEY) {
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!DEEPSEEK_API_KEY) {
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
         status: 503, headers: { ...cors, 'Content-Type': 'application/json' },
       });
@@ -105,11 +106,11 @@ serve(async (req) => {
     }];
 
     let aiResp: Response;
-    try { aiResp = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    try { aiResp = await fetchComPrazo(AI_CHAT_URL, {
       method: 'POST',
-      headers: { 'Authorization': `Bearer ${OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { 'Authorization': `Bearer ${DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        ...AI_CHAT_DEFAULTS,
         messages: [
           { role: 'system', content: 'Você extrai informações estruturadas para CRM a partir de transcrições de chamadas em português brasileiro. Só inclua campos com evidência clara na transcrição. confidence ∈ [0,1]. source_quote = trecho literal.' },
           { role: 'user', content: `Contato atual:\n${JSON.stringify(currentContact)}\n\nTranscrição:\n${transcript.slice(0, 30000)}` },

@@ -6,12 +6,13 @@ import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { requireRole, requireCronToken } from "../_shared/auth.ts";
 import { computeScore } from "../_shared/scorecard.ts";
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 
 /**
  * Chamador aceito: trigger via pg_net (`AUTO_SCORECARD_CRON_TOKEN`) ou supervisor/admin logado.
  *
  * E069/etapa 006: qualquer usuario logado passava, e a funcao gasta credito de IA
- * (OpenRouter) e grava scorecard com service_role - um viewer conseguia disparar
+ * (DeepSeek) e grava scorecard com service_role - um viewer conseguia disparar
  * analise em qualquer sesao. O manual so existe para supervisor/admin conferir
  * uma chamada; o resto entra pelo trigger com o token de cron.
  * Devolve a resposta de recusa ja pronta (401 sem sessao, 403 sem papel).
@@ -104,19 +105,19 @@ function json(payload: unknown, status = 200): Response {
     if (!criteria || criteria.length === 0) return json({ status: 'skipped', reason: 'no_criteria' });
 
     // Chamada IA
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
-    if (!OPENROUTER_API_KEY) return json({ error: 'AI key missing' }, 500);
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!DEEPSEEK_API_KEY) return json({ error: 'AI key missing' }, 500);
 
     const prompt = buildPrompt(summaryRow, criteria as Criterion[]);
     let aiRes: Response;
-    try { aiRes = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    try { aiRes = await fetchComPrazo(AI_CHAT_URL, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        ...AI_CHAT_DEFAULTS,
         messages: [
           { role: 'system', content: 'Você é um QA sênior de call center. Avalie chamadas objetivamente, JSON estrito.' },
           { role: 'user', content: prompt },

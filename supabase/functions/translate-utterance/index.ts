@@ -4,6 +4,7 @@ import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { TranslateUtteranceBodySchema } from '../_shared/ai-body-schemas.ts';
+import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
 const SUPPORTED = ['pt','en','es','fr','it','de','ja','zh'];
 
@@ -38,9 +39,9 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ code: "BAD_REQUEST", error: `Idioma não suportado: ${body.targetLang}` }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const apiKey = Deno.env.get('OPENROUTER_API_KEY');
+    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
     if (!apiKey) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'OPENROUTER_API_KEY not configured' }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'DEEPSEEK_API_KEY not configured' }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const sourceLangHint = body.sourceLang ?? 'auto';
@@ -48,11 +49,11 @@ Deno.serve(async (req) => {
     const usr = `Idioma de origem: ${sourceLangHint}\nIdioma de destino: ${body.targetLang}\nTexto: ${body.text}`;
 
     let aiRes: Response;
-    try { aiRes = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    try { aiRes = await fetchComPrazo(AI_CHAT_URL, {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash-lite',
+        ...AI_CHAT_DEFAULTS,
         messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
       }),
     }); } catch (err) {
@@ -81,7 +82,7 @@ Deno.serve(async (req) => {
       translated_text: translated,
       confidence: 0.92,
       detected_lang: body.sourceLang ?? null,
-      model_used: 'google/gemini-2.5-flash-lite',
+      model_used: AI_CHAT_MODEL,
       latency_ms: latency,
     });
     if (insertErr) console.error('[translate-utterance] falha ao gravar a traducao', insertErr);

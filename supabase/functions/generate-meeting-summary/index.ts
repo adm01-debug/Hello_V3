@@ -5,6 +5,7 @@ import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from "../_shared/validator.ts";
 import { GenerateMeetingSummaryBodySchema } from "../_shared/ai-body-schemas.ts";
+import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 
 const SYSTEM_PROMPT = `Você é um assistente especializado em gerar notas executivas de reuniões e chamadas de atendimento em português brasileiro.
 Analise a transcrição fornecida e extraia, de forma estruturada e objetiva:
@@ -90,10 +91,10 @@ Deno.serve(async (req) => {
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const openRouterKey = Deno.env.get("OPENROUTER_API_KEY");
+    const deepseekKey = Deno.env.get("DEEPSEEK_API_KEY");
 
-    if (!openRouterKey) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "OPENROUTER_API_KEY não configurada" }), {
+    if (!deepseekKey) {
+      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "DEEPSEEK_API_KEY não configurada" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -204,17 +205,15 @@ ${transcriptText}
 
 Gere o resumo estruturado chamando a função save_meeting_summary.`;
 
-    const model = "google/gemini-2.5-flash";
-
     let aiResp: Response;
-    try { aiResp = await fetchComPrazo("https://openrouter.ai/api/v1/chat/completions", {
+    try { aiResp = await fetchComPrazo(AI_CHAT_URL, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${openRouterKey}`,
+        Authorization: `Bearer ${deepseekKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model,
+        ...AI_CHAT_DEFAULTS,
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user", content: userPrompt },
@@ -276,7 +275,7 @@ Gere o resumo estruturado chamando a função save_meeting_summary.`;
           topics_discussed: args.topics_discussed ?? [],
           follow_up_required: args.follow_up_required ?? false,
           follow_up_reason: args.follow_up_reason ?? null,
-          ai_model: model,
+          ai_model: AI_CHAT_MODEL,
           ai_confidence: args.confidence ?? null,
           generated_by: userId,
           generated_at: new Date().toISOString(),

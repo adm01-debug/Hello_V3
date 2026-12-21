@@ -4,6 +4,7 @@ import { resilientFetch } from '../_shared/resilience.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from '../_shared/validator.ts';
 import { TranslateSummaryBodySchema } from '../_shared/ai-body-schemas.ts';
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
 const SUPPORTED = ['pt','en','es','fr','it','de','ja','zh'];
 
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const apiKey = Deno.env.get('OPENROUTER_API_KEY');
+    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
     const payload = {
       summary: summary.summary,
       main_topics: summary.main_topics,
@@ -68,12 +69,12 @@ Deno.serve(async (req) => {
     try {
       aiRes = await resilientFetch(
         'lovable-ai:translate-summary',
-        'https://openrouter.ai/api/v1/chat/completions',
+        AI_CHAT_URL,
         {
           method: 'POST',
           headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            model: 'google/gemini-2.5-flash',
+            ...AI_CHAT_DEFAULTS,
             messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
             response_format: { type: 'json_object' },
           }),

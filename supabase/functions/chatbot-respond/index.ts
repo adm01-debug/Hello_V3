@@ -14,10 +14,10 @@ interface ChatbotPayload {
 }
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
 
  const DEFAULT_THRESHOLD = 0.7;
-const MODEL = 'google/gemini-2.5-flash';
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -102,8 +102,8 @@ export async function handler(req: Request): Promise<Response> {
       });
     }
 
-    const apiKey = Deno.env.get('OPENROUTER_API_KEY');
-    if (!apiKey) throw new Error('OPENROUTER_API_KEY não configurada');
+    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!apiKey) throw new Error('DEEPSEEK_API_KEY não configurada');
 
     // Buscar artigos KB relevantes via full-text search (português)
     const searchTerms = body.user_message
@@ -168,14 +168,14 @@ ${kbContext}
 Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
 
     let aiResp: Response;
-    try { aiResp = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    try { aiResp = await fetchComPrazo(AI_CHAT_URL, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: MODEL,
+        ...AI_CHAT_DEFAULTS,
         messages: [
           { role: 'system', content: systemPrompt },
           ...historyMessages,
@@ -267,7 +267,7 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
       handoff_triggered: shouldHandoff,
       handoff_reason: shouldHandoff ? parsed.handoff_reason || 'baixa_confianca' : null,
       response_time_ms: responseTimeMs,
-      model_used: MODEL,
+      model_used: AI_CHAT_MODEL,
     });
     if (auditErr) console.error('chatbot-respond: falha ao gravar auditoria do bot', auditErr);
 

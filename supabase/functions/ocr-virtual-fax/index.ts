@@ -60,12 +60,13 @@ serve(async (req) => {
     const base64 = btoa(binary);
     const mime = file.type || 'application/pdf';
 
-    // Chama Lovable AI Gateway (Gemini vision)
+    // Fica no OpenRouter: o fax costuma ser PDF, e o DeepSeek nao aceita PDF na mensagem.
+    // O `gemini-2.5-flash` saiu do catalogo do OpenRouter.
     const aiResp = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${openRouterKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'google/gemini-3-flash-preview',
         messages: [
           { role: 'system', content: 'Extraia TODO o texto do documento fornecido em português. Preserve quebras de linha. Sem comentários.' },
           {

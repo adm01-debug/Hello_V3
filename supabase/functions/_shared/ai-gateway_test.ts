@@ -1,0 +1,49 @@
+/**
+ * Trava o provedor do chat de IA: DeepSeek, so no Flash e com o raciocinio desligado.
+ * Trocar qualquer um dos tres muda a fatura, entao precisa quebrar aqui antes.
+ */
+import { assert, assertEquals } from 'jsr:@std/assert@1';
+import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from './ai-gateway.ts';
+
+const DIR = new URL('../', import.meta.url);
+
+/** Recurso que o DeepSeek nao oferece: embeddings e PDF embutido na mensagem. */
+const FICAM_NO_OPENROUTER = ['embed-kb-article', 'ocr-virtual-fax'];
+
+async function fontesDasEdges(): Promise<Array<{ nome: string; fonte: string }>> {
+  const fontes: Array<{ nome: string; fonte: string }> = [];
+  for await (const item of Deno.readDir(DIR)) {
+    if (!item.isDirectory || item.name.startsWith('_')) continue;
+    try {
+      fontes.push({ nome: item.name, fonte: await Deno.readTextFile(new URL(`${item.name}/index.ts`, DIR)) });
+    } catch (erro) {
+      if (!(erro instanceof Deno.errors.NotFound)) throw erro;
+    }
+  }
+  return fontes.sort((a, b) => a.nome.localeCompare(b.nome));
+}
+
+Deno.test('chat de IA: endereco do DeepSeek, modelo Flash e raciocinio desligado', () => {
+  assertEquals(AI_CHAT_URL, 'https://api.deepseek.com/chat/completions');
+  assertEquals(AI_CHAT_MODEL, 'deepseek-flash');
+  assertEquals(AI_CHAT_DEFAULTS, { model: 'deepseek-flash', thinking: { type: 'disabled' } });
+});
+
+Deno.test('chat de IA: so embeddings e PDF continuam no OpenRouter', async () => {
+  const noOpenRouter = (await fontesDasEdges())
+    .filter(({ fonte }) => /openrouter\.ai|OPENROUTER_API_KEY/.test(fonte))
+    .map(({ nome }) => nome);
+  assertEquals(noOpenRouter, FICAM_NO_OPENROUTER);
+});
+
+Deno.test('chat de IA: toda edge usa o ponto unico, sem endereco nem modelo proprio', async () => {
+  const doChat = (await fontesDasEdges()).filter(({ fonte }) => /ai-gateway\.ts|DEEPSEEK_API_KEY|deepseek/.test(fonte));
+  assert(doChat.length >= 20, `esperava pelo menos 20 edges de chat, achei ${doChat.length}`);
+  const foraDoPadrao = doChat
+    .filter(({ fonte }) =>
+      !fonte.includes('AI_CHAT_URL,') || !fonte.includes('...AI_CHAT_DEFAULTS,') ||
+      /api\.deepseek\.com|deepseek-[a-z]|\bmodel:|\bthinking:/.test(fonte)
+    )
+    .map(({ nome }) => nome);
+  assertEquals(foraDoPadrao, []);
+});

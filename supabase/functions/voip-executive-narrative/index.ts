@@ -6,10 +6,9 @@ import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validate, oneOf, optional } from '../_shared/validator.ts';
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
 const PERIOD_DAYS: Record<string, number> = { week: 7, month: 30 };
-const AI_GATEWAY = 'https://openrouter.ai/api/v1/chat/completions';
-const MODEL = 'google/gemini-2.5-flash';
 
 export interface ExecKpis {
   mosAvg: number | null;
@@ -129,7 +128,7 @@ Deno.serve(async (req) => {
       criticalAlerts, appliedActions, effectivenessPct,
     };
 
-    const apiKey = Deno.env.get('OPENROUTER_API_KEY');
+    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
     if (!apiKey) {
       return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'AI gateway não configurado', requestId }), { status: 500, headers });
     }
@@ -145,11 +144,11 @@ Deno.serve(async (req) => {
     ].filter(Boolean).join('\n');
 
     let aiRes: Response;
-    try { aiRes = await fetchComPrazo(AI_GATEWAY, {
+    try { aiRes = await fetchComPrazo(AI_CHAT_URL, {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: MODEL,
+        ...AI_CHAT_DEFAULTS,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
           { role: 'user', content: `<kpis>\n${kpiBlock}\n</kpis>\n\nGere o resumo executivo agora.` },

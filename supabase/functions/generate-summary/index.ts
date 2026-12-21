@@ -4,6 +4,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { GenerateSummaryBodySchema } from '../_shared/ai-body-schemas.ts';
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -44,8 +45,8 @@ serve(async (req) => {
       }), { headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    if (!OPENROUTER_API_KEY) {
+    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+    if (!DEEPSEEK_API_KEY) {
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço indisponível" }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
@@ -58,11 +59,11 @@ serve(async (req) => {
     const safeDuration = Math.max(0, Math.min(86400, callInfo.duration || 0));
 
     const { resilientFetch } = await import('../_shared/resilience.ts');
-    const response = await resilientFetch('ai-gateway-summary', "https://openrouter.ai/api/v1/chat/completions", {
+    const response = await resilientFetch('ai-gateway-summary', AI_CHAT_URL, {
       method: "POST",
-      headers: { Authorization: `Bearer ${OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        ...AI_CHAT_DEFAULTS,
         messages: [
           { role: "system", content: "Você é um especialista em análise de chamadas. Retorne APENAS JSON válido." },
           { role: "user", content: `Analise chamada de ${safeCallerName} (${Math.floor(safeDuration / 60)}min):\n${transcriptText.slice(0, 8000)}\n\nJSON: {"summary":"","mainTopics":[],"overallSentiment":"positive|neutral|negative","customerSatisfaction":1-10,"agentPerformance":1-10,"nextSteps":[]}` }
