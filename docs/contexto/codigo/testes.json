@@ -1819,11 +1819,11 @@
   {
    "arquivo": "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 165,
    "testa": [
     "src/hooks/useMultiChannelCall.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useMultiDeviceRing.coverage.test.tsx",
