@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1513)",
+   "TypeScript (1515)",
    "SQL (470)",
    "Markdown (142)",
    "JavaScript (41)",
@@ -517,6 +517,7 @@
    "DB_PASSWORD",
    "DB_PORT",
    "DB_USER",
+   "DEEPSEEK_API_KEY",
    "DIALER_CRON_TOKEN",
    "ELEVENLABS_AGENT_ID",
    "ELEVENLABS_API_KEY",
@@ -569,6 +570,7 @@
    "APP_SITE_URL",
    "BITRIX_WEBHOOK_URL",
    "CORS_EXTRA_ORIGINS",
+   "DEEPSEEK_API_KEY",
    "ELEVENLABS_AGENT_ID",
    "ELEVENLABS_API_KEY",
    "FAILOVER_NOTIFY_TOKEN",
@@ -673,10 +675,6 @@
     "arquivos": 22
    },
    {
-    "host": "openrouter.ai",
-    "arquivos": 22
-   },
-   {
     "host": "cfmlmcdyjuotqobjapng.supabase.co",
     "arquivos": 14
    },
@@ -691,6 +689,10 @@
    {
     "host": "exemplo.test",
     "arquivos": 4
+   },
+   {
+    "host": "api.deepseek.com",
+    "arquivos": 3
    },
    {
     "host": "api.elevenlabs.io",
@@ -718,6 +720,10 @@
    },
    {
     "host": "meet.jit.si",
+    "arquivos": 2
+   },
+   {
+    "host": "openrouter.ai",
     "arquivos": 2
    },
    {
@@ -842,6 +848,7 @@
    "CLEANUP_CRON_TOKEN",
    "COACHING_CRON_TOKEN",
    "DATA_LAKE_CRON_TOKEN",
+   "DEEPSEEK_API_KEY",
    "DIALER_CRON_TOKEN",
    "ELEVENLABS_AGENT_ID",
    "ELEVENLABS_API_KEY",

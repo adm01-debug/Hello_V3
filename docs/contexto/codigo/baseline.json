@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a3303e7e4125c21102a8470e645f2cdb1901938a",
+  "commit": "770beee86d3f396074db3fbfd479e7b892f89c4c",
   "branch": "main",
-  "data_commit": "2026-12-20T12:14:18-03:00",
+  "data_commit": "2026-12-21T15:18:42-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "770beee",
+    "data": "2026-12-21",
+    "assunto": "feat(ia): troca o chat das funções da OpenRouter pelo DeepSeek (#911)"
+   },
    {
     "sha": "a3303e7",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "5e3d8be",
     "data": "2026-12-13",
     "assunto": "fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)"
-   },
-   {
-    "sha": "76afeba",
-    "data": "2026-12-13",
-    "assunto": "feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)"
    }
   ],
-  "arquivos_mudados_7d": 88,
+  "arquivos_mudados_7d": 109,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 161
+    "mudancas": 160
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 109
+    "mudancas": 111
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 161
+    "mudancas": 160
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -238,12 +238,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": ".env.example",
     "mudancas": 8
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 7
+    "arquivo": "deno.lock",
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2215,
-  "arquivos_codigo": 1558,
-  "linhas_codigo": 212635,
+  "arquivos_total": 2217,
+  "arquivos_codigo": 1560,
+  "linhas_codigo": 212721,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -447,8 +447,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 286,
-   "linhas": 34612
+   "arquivos": 288,
+   "linhas": 34698
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -604,7 +604,7 @@
   },
   {
    "arquivo": "supabase/functions/ocr-virtual-fax/index.ts",
-   "linha": 70,
+   "linha": 71,
    "tipo": "TODO",
    "texto": "o texto do documento fornecido em português. Preserve quebras de linha. Sem comentários.' },"
   },

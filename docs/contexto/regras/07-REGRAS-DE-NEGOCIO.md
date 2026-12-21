@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a3303e7e41` · branch `main` · 2026-12-20 15:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `770beee86d` · branch `main` · 2026-12-21 18:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1061,6 +1061,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `codec` | compara | `src/hooks/useCallMediaInfo.ts` |
 | `type` | `critical` | compara | `src/hooks/useHoldSoundAlert.ts` |
 | `type` | `digest` | escreve | `supabase/functions/process-digest/index.ts` |
+| `type` | `disabled` | escreve | `supabase/functions/_shared/ai-gateway.ts`<br>`supabase/functions/_shared/ai-gateway_test.ts` |
 | `type` | `email` | compara | `src/pages/VerifyEmail.tsx` |
 | `type` | `error` | compara, escreve | `src/components/observability/ErrorsTab.tsx`<br>`src/lib/error-tracking.ts` |
 | `type` | `event` | escreve | `src/lib/web-vitals.ts` |
@@ -2207,6 +2208,7 @@ _nenhum item encontrado_
 | `UTTERANCE_TEXT_MAX` | `5` | `supabase/functions/_shared/ai-body-schemas.ts` |
 | `VOICE_COMMAND_TEXT_MAX` | `4` | `supabase/functions/_shared/ai-body-schemas.ts` |
 | `ID_MAX` | `100` | `supabase/functions/_shared/ai-body-schemas.ts` |
+| `AI_CHAT_MODEL` | `'deepseek-flash'` | `supabase/functions/_shared/ai-gateway.ts` |
 | `MINUTE_MS` | `60` | `supabase/functions/_shared/business-hours.ts` |
 | `MAX_ITERATIONS` | `400` | `supabase/functions/_shared/business-hours.ts` |
 | `MIN_ATTEMPTS_FOR_BEST` | `2` | `supabase/functions/_shared/call-patterns.ts` |
@@ -2237,7 +2239,6 @@ _nenhum item encontrado_
 | `MAX_HORAS_SOMA` | `20` | `supabase/functions/_shared/promo-tarefas/horasUteis.ts` |
 | `MAX_DIAS` | `3700` | `supabase/functions/_shared/promo-tarefas/horasUteis.ts` |
 | `DEFAULT_THRESHOLD` | `0.7` | `supabase/functions/chatbot-respond/index.ts` |
-| `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/chatbot-respond/index.ts` |
 | `RETENCAO_DIAS` | `180` | `supabase/functions/cleanup-recordings/index.ts` |
 | `BATCH` | `100` | `supabase/functions/cleanup-recordings/index.ts` |
 | `SESSIONS_PER_CONTACT` | `500` | `supabase/functions/compute-best-time/index.ts` |
@@ -2262,10 +2263,6 @@ _nenhum item encontrado_
 | `ITENS_POR_EXECUCAO` | `50` | `supabase/functions/sync-crm-queue/index.ts` |
 | `MAX_AUDIO_BYTES` | `25` | `supabase/functions/transcribe-recording/index.ts` |
 | `VALIDADE_SEGUNDOS` | `3600` | `supabase/functions/turn-credentials/index.ts` |
-| `AI_GATEWAY` | `'https://openrouter.ai/api/v1/chat/completions'` | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
-| `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
-| `AI_GATEWAY` | `'https://openrouter.ai/api/v1/chat/completions'` | `supabase/functions/voip-executive-narrative/index.ts` |
-| `MODEL` | `'google/gemini-2.5-flash'` | `supabase/functions/voip-executive-narrative/index.ts` |
 | `MOS_RISK_THRESHOLD` | `3.5` | `supabase/functions/voip-quality-forecast/index.ts` |
 | `EFFECTIVENESS_WINDOW_MS` | `2` | `supabase/functions/voip-recommendation-insights/index.ts` |
 | `BASELINE_DAYS` | `7` | `supabase/functions/voip-recommendation-simulate/index.ts` |

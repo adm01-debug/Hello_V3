@@ -45,6 +45,8 @@
   "supabase/functions/_shared/adherence_test.ts",
   "supabase/functions/_shared/ai-body-schemas.ts",
   "supabase/functions/_shared/ai-body-schemas_test.ts",
+  "supabase/functions/_shared/ai-gateway.ts",
+  "supabase/functions/_shared/ai-gateway_test.ts",
   "supabase/functions/_shared/allowed-hosts.ts",
   "supabase/functions/_shared/auth.ts",
   "supabase/functions/_shared/business-hours.ts",
@@ -125,7 +127,7 @@
    "nome": "analyze-call",
    "entrada": "supabase/functions/analyze-call/index.ts",
    "arquivos": 3,
-   "linhas": 219,
+   "linhas": 218,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -133,16 +135,15 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "hmac.ts",
     "observability.ts",
@@ -162,7 +163,7 @@
    "nome": "analyze-contact-profile",
    "entrada": "supabase/functions/analyze-contact-profile/index.ts",
    "arquivos": 1,
-   "linhas": 101,
+   "linhas": 102,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -173,17 +174,16 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
@@ -201,7 +201,7 @@
    "nome": "analyze-live-utterance",
    "entrada": "supabase/functions/analyze-live-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 236,
+   "linhas": 237,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -215,17 +215,16 @@
     "check_rate_limit"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -244,7 +243,7 @@
    "nome": "analyze-sentiment",
    "entrada": "supabase/functions/analyze-sentiment/index.ts",
    "arquivos": 1,
-   "linhas": 92,
+   "linhas": 93,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -254,17 +253,16 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
@@ -353,7 +351,7 @@
    "nome": "auto-scorecard",
    "entrada": "supabase/functions/auto-scorecard/index.ts",
    "arquivos": 1,
-   "linhas": 232,
+   "linhas": 233,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -367,16 +365,15 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "auth.ts",
     "cors.ts",
     "errors.ts",
@@ -484,16 +481,15 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "auth.ts",
     "constant-time.ts",
     "cors.ts",
@@ -1107,7 +1103,7 @@
    "nome": "detect-key-moments",
    "entrada": "supabase/functions/detect-key-moments/index.ts",
    "arquivos": 1,
-   "linhas": 192,
+   "linhas": 193,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1117,17 +1113,16 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts",
@@ -1398,7 +1393,7 @@
    "nome": "extract-crm-fields",
    "entrada": "supabase/functions/extract-crm-fields/index.ts",
    "arquivos": 1,
-   "linhas": 178,
+   "linhas": 179,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1409,17 +1404,16 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -1540,7 +1534,7 @@
    "nome": "generate-coaching",
    "entrada": "supabase/functions/generate-coaching/index.ts",
    "arquivos": 1,
-   "linhas": 282,
+   "linhas": 283,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1558,18 +1552,17 @@
     "is_admin_user"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "ai-gateway.ts",
     "cors.ts",
     "resilience.ts",
     "validator.ts"
@@ -1586,7 +1579,7 @@
    "nome": "generate-coaching-plan",
    "entrada": "supabase/functions/generate-coaching-plan/index.ts",
    "arquivos": 1,
-   "linhas": 127,
+   "linhas": 128,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1596,17 +1589,16 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts",
@@ -1664,7 +1656,7 @@
    "nome": "generate-meeting-summary",
    "entrada": "supabase/functions/generate-meeting-summary/index.ts",
    "arquivos": 1,
-   "linhas": 307,
+   "linhas": 306,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1676,18 +1668,17 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -1707,7 +1698,7 @@
    "nome": "generate-summary",
    "entrada": "supabase/functions/generate-summary/index.ts",
    "arquivos": 1,
-   "linhas": 100,
+   "linhas": 101,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1715,17 +1706,16 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "ai-gateway.ts",
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
@@ -1966,7 +1956,7 @@
    "nome": "ocr-virtual-fax",
    "entrada": "supabase/functions/ocr-virtual-fax/index.ts",
    "arquivos": 1,
-   "linhas": 111,
+   "linhas": 112,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2039,7 +2029,7 @@
    "nome": "realtime-analysis",
    "entrada": "supabase/functions/realtime-analysis/index.ts",
    "arquivos": 1,
-   "linhas": 103,
+   "linhas": 104,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2047,16 +2037,15 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "rate-limit.ts",
     "resilience.ts",
@@ -2221,7 +2210,7 @@
    "nome": "score-call",
    "entrada": "supabase/functions/score-call/index.ts",
    "arquivos": 1,
-   "linhas": 145,
+   "linhas": 146,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2236,17 +2225,16 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "ai-gateway.ts",
     "cors.ts",
     "resilience.ts",
     "scorecard.ts",
@@ -2631,7 +2619,7 @@
    "nome": "translate-summary",
    "entrada": "supabase/functions/translate-summary/index.ts",
    "arquivos": 1,
-   "linhas": 117,
+   "linhas": 118,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2641,18 +2629,17 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts",
@@ -2670,7 +2657,7 @@
    "nome": "translate-utterance",
    "entrada": "supabase/functions/translate-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 96,
+   "linhas": 97,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2680,18 +2667,17 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts",
@@ -2861,7 +2847,7 @@
    "nome": "voice-command",
    "entrada": "supabase/functions/voice-command/index.ts",
    "arquivos": 1,
-   "linhas": 117,
+   "linhas": 118,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2869,18 +2855,17 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "ai-gateway.ts",
     "cors.ts",
     "resilience.ts",
     "validator.ts"
@@ -3064,7 +3049,7 @@
    "nome": "voip-diagnostic-voice-qa",
    "entrada": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
    "arquivos": 1,
-   "linhas": 198,
+   "linhas": 197,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3077,16 +3062,15 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts",
@@ -3104,7 +3088,7 @@
    "nome": "voip-executive-narrative",
    "entrada": "supabase/functions/voip-executive-narrative/index.ts",
    "arquivos": 1,
-   "linhas": 184,
+   "linhas": 183,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3117,16 +3101,15 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts",
@@ -3786,7 +3769,7 @@
    "nome": "whatsapp-rewrite",
    "entrada": "supabase/functions/whatsapp-rewrite/index.ts",
    "arquivos": 1,
-   "linhas": 138,
+   "linhas": 139,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3794,16 +3777,15 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-gateway.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",

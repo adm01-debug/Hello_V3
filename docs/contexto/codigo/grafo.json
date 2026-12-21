@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1017,
- "arestas": 4091,
+ "nos": 1019,
+ "arestas": 4112,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -133,6 +133,10 @@
    "importado_por": 21
   },
   {
+   "arquivo": "supabase/functions/_shared/ai-gateway.ts",
+   "importado_por": 21
+  },
+  {
    "arquivo": "src/components/layout/NeonPageHeader.tsx",
    "importado_por": 19
   },
@@ -159,10 +163,6 @@
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
    "importado_por": 15
-  },
-  {
-   "arquivo": "supabase/functions/_shared/ai-body-schemas.ts",
-   "importado_por": 13
   }
  ],
  "ciclos": {

@@ -4302,7 +4302,7 @@
   {
    "arquivo": "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 101,
    "testa": [
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/analyze-call/index.ts"
