@@ -109,6 +109,8 @@ export interface InitiateCallOptions {
    * atendimento. Sem isto, um telefone da DNC nao conseguiria nem atender.
    */
   skipComplianceCheck?: boolean;
+  /** Sentido gravado em call_sessions. Sem isto, 'outbound': quem chama a funcao esta discando. */
+  direction?: CallDirection;
   /**
    * Fase A4: de qual sistema veio o numero discado. Quem chama so manda isto
    * quando o telefone na tela ainda e o que chegou pelo deep link -- se o
@@ -210,7 +212,7 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
     }
 
     const newCall: CallSession = {
-      id: `call-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, channel, status: 'connecting', direction: 'outbound',
+      id: `call-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, channel, status: 'connecting', direction: options?.direction ?? 'outbound',
       phoneNumber, contactName, startedAt: new Date(), duration: 0, totalHoldTime: 0,
       holdCount: 0, isMuted: false, isOnHold: false, isRecording: false, isInConference: false, transcripts: [],
       origemSistema: options?.origemExterna?.sistema ?? undefined,
