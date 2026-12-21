@@ -6,7 +6,7 @@
 --   4. a ligacao de deep link que termina publica `ligacao.registrada` com o
 --      payload do contrato v1 e gera a entrega para o destino;
 --   5. o mesmo fechamento publicado duas vezes nao duplica (chave de negocio);
---   6. discagem direta (sem origem_sistema) nao publica nada;
+--   6. ligacao sem deep link publica com origem 'hello'; ramal e sessao de teste nao;
 --   7. sem destino cadastrado o evento nao se perde: fica em
 --      evento_publicacao_falha com motivo 'sem_destino'.
 
@@ -114,14 +114,26 @@ BEGIN
     RAISE EXCEPTION 'BARRAMENTO: chave de negocio nao segurou a duplicata: % linhas', v_linhas;
   END IF;
 
-  -- (6) discagem direta nao publica
+  -- (6) ligacao sem deep link tambem publica, com origem 'hello': recebida e perdida
   INSERT INTO public.call_sessions (id, caller_phone, status, direction, started_at)
-  VALUES ('aaaaaaa1-0000-4000-8000-000000000003', '5511966665555', 'active', 'outbound', now());
-  UPDATE public.call_sessions SET status = 'completed', ended_at = now(), duration_seconds = 30
-   WHERE id = 'aaaaaaa1-0000-4000-8000-000000000003';
+  VALUES ('aaaaaaa1-0000-4000-8000-000000000003', '5511966665555', 'missed', 'inbound', now());
+  SELECT * INTO v_evento FROM public.outbox
+   WHERE chave_unica = 'ligacao:aaaaaaa1-0000-4000-8000-000000000003';
+  IF v_evento IS NULL THEN
+    RAISE EXCEPTION 'BARRAMENTO: chamada perdida sem deep link nao publicou';
+  END IF;
+  IF v_evento.dados->>'origem_sistema' <> 'hello' OR v_evento.dados->>'status' <> 'missed'
+     OR v_evento.dados->>'direcao' <> 'inbound' OR v_evento.ids ? 'origem_registro_id' THEN
+    RAISE EXCEPTION 'BARRAMENTO: chamada perdida fora do contrato: % %', v_evento.ids, v_evento.dados;
+  END IF;
+
+  -- (6b) ramal e botao de alerta de teste nao publicam
+  INSERT INTO public.call_sessions (id, caller_phone, status, direction, started_at) VALUES
+    ('aaaaaaa1-0000-4000-8000-000000000004', '2001', 'completed', 'outbound', now()),
+    ('aaaaaaa1-0000-4000-8000-000000000005', '+55 11 99999-9999', 'completed', 'outbound', now());
   SELECT count(*) INTO v_linhas FROM public.outbox;
-  IF v_linhas <> 1 THEN
-    RAISE EXCEPTION 'BARRAMENTO: discagem direta publicou evento (outbox com % linhas)', v_linhas;
+  IF v_linhas <> 2 THEN
+    RAISE EXCEPTION 'BARRAMENTO: ramal ou sessao de teste publicou evento (outbox com % linhas)', v_linhas;
   END IF;
 
   RAISE NOTICE 'BARRAMENTO: ok (RLS, grants, produtor, contrato, idempotencia, sem_destino)';
