@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b4837d571d51379d2c2029a25ad7445dd16ad7e",
+  "commit": "ba7b6716f541d39198ba39205fedb29d85d8ddaa",
   "branch": "main",
-  "data_commit": "2026-12-21T20:35:26Z",
+  "data_commit": "2026-12-21T18:25:43-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ba7b671",
+    "data": "2026-12-21",
+    "assunto": "feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)"
+   },
    {
     "sha": "1b4837d",
     "data": "2026-12-21",
@@ -126,22 +131,17 @@
     "sha": "a8dc7ac",
     "data": "2026-12-13",
     "assunto": "fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)"
-   },
-   {
-    "sha": "1f5023c",
-    "data": "2026-12-13",
-    "assunto": "fix(deploy-edge): checkout do commit que disparou o run, nao do tip da main (#862)"
    }
   ],
-  "arquivos_mudados_7d": 110,
+  "arquivos_mudados_7d": 111,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 265
+    "mudancas": 264
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 159
+    "mudancas": 158
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 159
+    "mudancas": 158
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2217,
+  "arquivos_total": 2218,
   "arquivos_codigo": 1560,
   "linhas_codigo": 212747,
   "rotas": 110,
@@ -326,7 +326,7 @@
   "hooks": 213,
   "edge_functions": 101,
   "tabelas": 181,
-  "migrations": 378,
+  "migrations": 379,
   "cron_jobs": 35,
   "testes": 628,
   "workflows": 9,
