@@ -137,4 +137,28 @@ describe('Fase A4 - a origem do deep link chega em call_sessions', () => {
       origem_ref: 'OS-4412',
     });
   });
+
+  it('grava como recebida a ligacao que entrou e ninguem atendeu', async () => {
+    const { result } = renderHook(() => useMultiChannelCall());
+
+    let id = '';
+    await act(async () => {
+      id = (await result.current.initiateCall('sip', '11944443333', undefined, {
+        skipComplianceCheck: true, direction: 'inbound',
+      }))!.id;
+    });
+    await act(async () => {
+      result.current.updateCallStatus('ringing', id);
+    });
+    await act(async () => {
+      result.current.endCall(id);
+    });
+
+    await vi.waitFor(() => expect(insertsCallSessions.length).toBeGreaterThan(0));
+    expect(insertsCallSessions[insertsCallSessions.length - 1]).toMatchObject({
+      caller_phone: '11944443333',
+      direction: 'inbound',
+      status: 'missed',
+    });
+  });
 });

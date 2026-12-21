@@ -81,7 +81,7 @@ const PhoneDialer = () => {
           incoming.from || 'desconhecido',
           incoming.displayName ?? undefined,
           // Chamada recebida: DNC e horario legal valem para discar, nao para atender.
-          { skipComplianceCheck: true },
+          { skipComplianceCheck: true, direction: 'inbound' },
         );
         if (!session) {
           // Sem linha livre: rejeita para não deixar o chamador em espera indefinida.
