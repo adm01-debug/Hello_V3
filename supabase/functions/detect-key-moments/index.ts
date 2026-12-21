@@ -2,8 +2,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { optional, string, validate } from "../_shared/validator.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
-const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
+const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
 
 const SYSTEM_PROMPT =
   `Você é um analista especialista em vendas e atendimento. Analise a transcrição de uma chamada e identifique momentos-chave.
@@ -45,9 +46,9 @@ Deno.serve(async (req) => {
   if (negado) return negado;
 
   try {
-    if (!OPENROUTER_API_KEY) {
+    if (!DEEPSEEK_API_KEY) {
       return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: "OPENROUTER_API_KEY not configured" }),
+        JSON.stringify({ code: "INTERNAL_ERROR", error: "DEEPSEEK_API_KEY not configured" }),
         {
           status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -78,15 +79,15 @@ Deno.serve(async (req) => {
     const { resilientFetch } = await import("../_shared/resilience.ts");
     const aiResp = await resilientFetch(
       "ai-gateway-keymoments",
-      "https://openrouter.ai/api/v1/chat/completions",
+      AI_CHAT_URL,
       {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+          "Authorization": `Bearer ${DEEPSEEK_API_KEY}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          ...AI_CHAT_DEFAULTS,
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
             { role: "user", content: `Transcrição:\n\n${transcript}` },

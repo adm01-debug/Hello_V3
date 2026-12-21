@@ -4,6 +4,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { ScoreCallBodySchema } from "../_shared/ai-body-schemas.ts";
 import { computeScore } from "../_shared/scorecard.ts";
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 
 Deno.serve(async (req) => {
   const corsHeaders = buildCorsHeaders(req);
@@ -56,14 +57,14 @@ function json(b: unknown, status = 200) {
     ).join("\n");
 
     const { resilientFetch } = await import('../_shared/resilience.ts');
-    const aiResp = await resilientFetch('ai-gateway-score', "https://openrouter.ai/api/v1/chat/completions", {
+    const aiResp = await resilientFetch('ai-gateway-score', AI_CHAT_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${Deno.env.get("OPENROUTER_API_KEY")}`,
+        "Authorization": `Bearer ${Deno.env.get("DEEPSEEK_API_KEY")}`,
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        ...AI_CHAT_DEFAULTS,
         messages: [
           { role: "system", content: "Você é um avaliador imparcial de chamadas de vendas. Devolva APENAS JSON válido." },
           { role: "user", content:

@@ -7,7 +7,7 @@ import { chamadasDe, comBackendFalso, escritasDeNegocio, type Registro } from ".
 Deno.env.set("SUPABASE_URL", "https://mock.supabase.co");
 Deno.env.set("SUPABASE_ANON_KEY", "anon-key-de-teste");
 Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-de-teste");
-Deno.env.set("OPENROUTER_API_KEY", "or-key-de-teste");
+Deno.env.set("DEEPSEEK_API_KEY", "or-key-de-teste");
 
 const { handler } = await import("../index.ts");
 
@@ -41,7 +41,7 @@ async function chamaComIa(falha: {
   headers?: Record<string, string>;
 }) {
   return await comBackendFalso(
-    { falhas: [{ contem: "openrouter.ai", ...falha }] },
+    { falhas: [{ contem: "api.deepseek.com", ...falha }] },
     async (registro: Registro[]) => {
       const resp = await handler(pedido());
       const body = await resp.json();
@@ -60,6 +60,11 @@ Deno.test("analyze-call: caminho feliz devolve a analise estruturada", async () 
   assertEquals(body.customerSatisfaction, 90);
   assertEquals(body.version, "v1");
   assertEquals(escritasDeNegocio(registro).length, 0);
+  const [ia] = chamadasDe(registro, "api.deepseek.com");
+  assertEquals(ia.url, "https://api.deepseek.com/chat/completions");
+  const enviado = JSON.parse(ia.corpo ?? "{}");
+  assertEquals(enviado.model, "deepseek-flash");
+  assertEquals(enviado.thinking, { type: "disabled" });
 });
 
 Deno.test("analyze-call: IA sem prazo devolve 503 AI_UNAVAILABLE sem gravar nada", async () => {
@@ -67,7 +72,7 @@ Deno.test("analyze-call: IA sem prazo devolve 503 AI_UNAVAILABLE sem gravar nada
   assertEquals(resp.status, 503);
   assertEquals(body.code, "AI_UNAVAILABLE");
   assertEquals(escritasDeNegocio(registro).length, 0, "nao pode gravar pela metade");
-  assertEquals(chamadasDe(registro, "openrouter.ai").length, 1);
+  assertEquals(chamadasDe(registro, "api.deepseek.com").length, 1);
 });
 
 Deno.test("analyze-call: 500 do provedor devolve 503 AI_SERVICE_UNAVAILABLE", async () => {

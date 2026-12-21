@@ -5,6 +5,7 @@ import { validate, string, optional } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
 type Tone = "profissional" | "amigavel" | "conciso" | "empatico";
 
@@ -69,8 +70,8 @@ serve(async (req) => {
     const tone: Tone = (requestedTone in TONE_INSTRUCTIONS ? requestedTone : "profissional") as Tone;
     const context = (parsed.data.context as string | undefined) ?? "";
 
-    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    if (!OPENROUTER_API_KEY) {
+    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+    if (!DEEPSEEK_API_KEY) {
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço indisponível" }), {
         status: 503,
         headers: { ...cors, "Content-Type": "application/json" },
@@ -83,14 +84,14 @@ serve(async (req) => {
       : `Mensagem original:\n${message}`;
 
     let response: Response;
-    try { response = await fetchComPrazo("https://openrouter.ai/api/v1/chat/completions", {
+    try { response = await fetchComPrazo(AI_CHAT_URL, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        ...AI_CHAT_DEFAULTS,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },

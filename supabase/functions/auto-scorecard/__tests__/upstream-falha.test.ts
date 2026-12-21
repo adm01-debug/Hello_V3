@@ -6,7 +6,7 @@ import { chamadasDe, comBackendFalso, escritasDeNegocio, type Registro } from ".
 Deno.env.set("SUPABASE_URL", "https://mock.supabase.co");
 Deno.env.set("SUPABASE_ANON_KEY", "anon-key-de-teste");
 Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-de-teste");
-Deno.env.set("OPENROUTER_API_KEY", "or-key-de-teste");
+Deno.env.set("DEEPSEEK_API_KEY", "or-key-de-teste");
 
 const { handler } = await import("../index.ts");
 
@@ -64,7 +64,7 @@ async function chamaComIa(falha: {
       insercoes,
       // E006: o caminho manual exige supervisor/admin - o fake precisa dizer o papel.
       rpc: { get_user_role: { body: "supervisor" } },
-      falhas: [{ contem: "openrouter.ai", ...falha }],
+      falhas: [{ contem: "api.deepseek.com", ...falha }],
     },
     async (registro: Registro[]) => {
       const resp = await handler(pedido());
@@ -89,7 +89,7 @@ Deno.test("auto-scorecard: IA sem prazo devolve 503 sem gravar nada", async () =
   assertEquals(resp.status, 503);
   assertEquals(body.error, "Serviço de IA indisponível");
   assertEquals(escritasDeNegocio(registro).length, 0, "nao pode gravar pela metade");
-  assertEquals(chamadasDe(registro, "openrouter.ai").length, 1);
+  assertEquals(chamadasDe(registro, "api.deepseek.com").length, 1);
 });
 
 Deno.test("auto-scorecard: 429 do provedor devolve 503 sem gravar nada", async () => {
@@ -149,14 +149,14 @@ Deno.test("auto-scorecard: usuario logado sem papel supervisor/admin recebe 403"
   );
   assertEquals(resp.status, 403);
   assertEquals(body.code, "FORBIDDEN");
-  assertEquals(chamadasDe(registro, "openrouter.ai").length, 0, "nao pode gastar credito de IA");
+  assertEquals(chamadasDe(registro, "api.deepseek.com").length, 0, "nao pode gastar credito de IA");
   assertEquals(escritasDeNegocio(registro).length, 0, "nao pode gravar scorecard");
 });
 
 Deno.test("auto-scorecard: token de cron continua aceito sem sessao", async () => {
   Deno.env.set("AUTO_SCORECARD_CRON_TOKEN", "token-cron-teste");
   const { resp } = await comBackendFalso(
-    { tabelas, insercoes, falhas: [{ contem: "openrouter.ai", status: 200, body: respostaIa }] },
+    { tabelas, insercoes, falhas: [{ contem: "api.deepseek.com", status: 200, body: respostaIa }] },
     async () => {
       const r = await handler(
         new Request(URL_FN, {

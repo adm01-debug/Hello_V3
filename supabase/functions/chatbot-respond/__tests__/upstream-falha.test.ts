@@ -1,12 +1,12 @@
 // Etapa 234 — resiliência de chatbot-respond com o provedor de IA fora do ar.
-// Prova que timeout, 429 e 5xx do OpenRouter viram 503 sem gravar mensagem pela metade.
+// Prova que timeout, 429 e 5xx do DeepSeek viram 503 sem gravar mensagem pela metade.
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { chamadasDe, comBackendFalso, escritasDeNegocio, type Registro } from "../../_shared/testing/backend-falso.ts";
 
 Deno.env.set("SUPABASE_URL", "https://mock.supabase.co");
 Deno.env.set("SUPABASE_ANON_KEY", "anon-key-de-teste");
 Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-de-teste");
-Deno.env.set("OPENROUTER_API_KEY", "or-key-de-teste");
+Deno.env.set("DEEPSEEK_API_KEY", "or-key-de-teste");
 
 const { handler } = await import("../index.ts");
 
@@ -61,7 +61,7 @@ async function chamaComIa(falha: {
   headers?: Record<string, string>;
 }) {
   return await comBackendFalso(
-    { tabelas, falhas: [{ contem: "openrouter.ai", ...falha }] },
+    { tabelas, falhas: [{ contem: "api.deepseek.com", ...falha }] },
     async (registro: Registro[]) => {
       const resp = await handler(pedido());
       const body = await resp.json();
@@ -86,7 +86,7 @@ Deno.test("chatbot-respond: IA sem prazo devolve 503 sem gravar nada", async () 
   assertEquals(resp.status, 503);
   assertEquals(body.error, "Serviço de IA indisponível");
   assertEquals(escritasDeNegocio(registro).length, 0, "nao pode gravar pela metade");
-  assertEquals(chamadasDe(registro, "openrouter.ai").length, 1);
+  assertEquals(chamadasDe(registro, "api.deepseek.com").length, 1);
 });
 
 Deno.test("chatbot-respond: 429 do provedor devolve 503 sem gravar nada", async () => {

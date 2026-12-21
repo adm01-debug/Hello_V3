@@ -7,6 +7,7 @@ import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { trackMetric, withRequestLog, logError } from "../_shared/observability.ts";
 import { verifyWebhookSignature } from "../_shared/hmac.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 
 interface AnalysisResult {
   summary: string;
@@ -75,12 +76,10 @@ export const handler = withRequestLog('analyze-call', async (req: Request) => {
     }
     const { transcript, callInfo } = validation.data!;
 
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
-    if (!OPENROUTER_API_KEY) return createErrorResponse('Serviço indisponível', 'SERVICE_UNAVAILABLE', undefined, 503, cors);
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!DEEPSEEK_API_KEY) return createErrorResponse('Serviço indisponível', 'SERVICE_UNAVAILABLE', undefined, 503, cors);
 
-    // V2 Logic
-    const model = version === 'v2' ? 'google/gemini-2.0-flash' : 'google/gemini-1.5-flash';
-    
+    // A versao muda so o prompt: v1 e v2 usam o mesmo modelo (AI_CHAT_MODEL).
     const systemPrompt = `Você é um especialista em análise de chamadas de call center.
 Analise a transcrição da chamada e forneça insights detalhados.
 ${version === 'v2' ? 'Inclua uma análise mais profunda do tom de voz e sugestões proativas.' : ''}
@@ -106,11 +105,11 @@ Transcrição:
 ${transcript.slice(0, 10000)}`;
 
     let response: Response;
-    try { response = await fetchComPrazo('https://openrouter.ai/api/v1/chat/completions', {
+    try { response = await fetchComPrazo(AI_CHAT_URL, {
       method: 'POST',
-      headers: { 'Authorization': `Bearer ${OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { 'Authorization': `Bearer ${DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model,
+        ...AI_CHAT_DEFAULTS,
         messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
       }),
     }); } catch (err) {

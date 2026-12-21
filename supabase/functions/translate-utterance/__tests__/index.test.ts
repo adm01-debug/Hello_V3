@@ -50,6 +50,6 @@ Deno.test("translate-utterance: propaga x-request-id se presente", () => {
 });
 
 Deno.test("translate-utterance: confidence default = 0.92", () => {
-  const inserted = { confidence: 0.92, model_used: "google/gemini-2.5-flash-lite" };
+  const inserted = { confidence: 0.92, model_used: "deepseek-flash" };
   assertEquals(inserted.confidence, 0.92);
 });

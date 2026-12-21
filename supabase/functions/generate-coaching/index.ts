@@ -4,6 +4,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { GenerateCoachingBodySchema } from '../_shared/ai-body-schemas.ts';
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
 
 serve(async (req) => {
@@ -115,8 +116,8 @@ serve(async (req) => {
     };
 
     // Use Lovable AI for analysis
-    const openRouterApiKey = Deno.env.get('OPENROUTER_API_KEY');
-    if (!openRouterApiKey) {
+    const deepseekApiKey = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!deepseekApiKey) {
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
         status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
@@ -181,14 +182,14 @@ Gere recomendações de coaching no formato JSON:
 Gere 3 recomendações e até 6 feedbacks com timestamp (apenas se houver transcrição). Caso não haja transcrição, retorne timestamped_feedback como [].`;
 
     const { resilientFetch } = await import('../_shared/resilience.ts');
-    const aiResponse = await resilientFetch('ai-gateway-coaching', 'https://openrouter.ai/api/v1/chat/completions', {
+    const aiResponse = await resilientFetch('ai-gateway-coaching', AI_CHAT_URL, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${openRouterApiKey}`,
+        'Authorization': `Bearer ${deepseekApiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        ...AI_CHAT_DEFAULTS,
         messages: [{ role: 'user', content: prompt }],
         response_format: { type: 'json_object' }
       }),

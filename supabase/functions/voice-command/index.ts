@@ -3,6 +3,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { VoiceCommandBodySchema } from "../_shared/ai-body-schemas.ts";
+import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 
 
 Deno.serve(async (req) => {
@@ -47,8 +48,8 @@ Deno.serve(async (req) => {
     }
 
     // Use Lovable AI to process the voice command
-    const openRouterApiKey = Deno.env.get("OPENROUTER_API_KEY");
-    if (!openRouterApiKey) {
+    const deepseekApiKey = Deno.env.get("DEEPSEEK_API_KEY");
+    if (!deepseekApiKey) {
       return new Response(
         JSON.stringify({ code: "INTERNAL_ERROR", error: "AI service not configured" }),
         { status: 500, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
@@ -56,14 +57,14 @@ Deno.serve(async (req) => {
     }
 
     let response: Response;
-    try { response = await fetchComPrazo("https://openrouter.ai/api/v1/chat/completions", {
+    try { response = await fetchComPrazo(AI_CHAT_URL, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${openRouterApiKey}`,
+        Authorization: `Bearer ${deepseekApiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        ...AI_CHAT_DEFAULTS,
         messages: [
           {
             role: "system",
