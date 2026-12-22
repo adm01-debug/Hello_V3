@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)",
    "chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)",
    "feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)",
    "docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)",
-   "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)"
+   "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)"
   ]
  },
  "pr_template": null,

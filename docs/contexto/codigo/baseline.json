@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "473f1db597c89a69b2296c9ed48745dc4bef82da",
+  "commit": "3d119cdc7463c380884caa045bbc2979add003ab",
   "branch": "main",
-  "data_commit": "2026-12-22T15:56:24-03:00",
+  "data_commit": "2026-12-22T16:12:01-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3d119cd",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)"
+   },
    {
     "sha": "473f1db",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "fc67e49",
     "data": "2026-12-15",
     "assunto": "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)"
-   },
-   {
-    "sha": "080ef52",
-    "data": "2026-12-15",
-    "assunto": "chore: inventario do estado real [auto] (#887)"
    }
   ],
   "arquivos_mudados_7d": 135,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 153
+    "mudancas": 152
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 153
+    "mudancas": 152
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",

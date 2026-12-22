@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "473f1db597c89a69b2296c9ed48745dc4bef82da",
+  "sha": "3d119cdc7463c380884caa045bbc2979add003ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-22 18:56 UTC",
+  "generated_at": "2026-12-22 19:14 UTC",
   "files_total": 2285,
   "code_files": 2047,
   "code_lines": 258583
  },
  "version": "1.3.2",
- "facts_hash": "52c0d2a3f0667d96",
+ "facts_hash": "fecd84b5fe46001f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72,7 +72,7 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^7.3.8",
+    "version": "^8.4.4",
     "role": "Bundler Vite",
     "in": "package.json"
    },
@@ -153061,10 +153061,19 @@
   }
  },
  "git": {
-  "sha": "473f1db597c89a69b2296c9ed48745dc4bef82da",
+  "sha": "3d119cdc7463c380884caa045bbc2979add003ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "3d119cd",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)",
+    "files": [
+     "package.json"
+    ]
+   },
    {
     "sha": "473f1db",
     "date": "2026-12-22",
@@ -153468,26 +153477,16 @@
     "files": [
      "scripts/ci/check-csp.mjs"
     ]
-   },
-   {
-    "sha": "a8dc7ac",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(testes): contrato de RLS de hold_events lia user_roles sob role authenticated (#883)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/tests/hold_events_write_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/edge-functions/README.md",
+    "package.json",
     4
    ],
    [
-    "package.json",
-    3
+    "docs/edge-functions/README.md",
+    4
    ],
    [
     "supabase/tests/barramento_eventos_rls_test.sql",
