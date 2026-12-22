@@ -1,0 +1,577 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "total": 46,
+ "scripts": [
+  {
+   "arquivo": "scripts/ai-context/cenarios.mjs",
+   "descricao": "Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere:",
+   "linhas": 174,
+   "env": [
+    "A",
+    "K",
+    "NODE_ENV",
+    "SCRIPT_ONLY",
+    "SRK",
+    "SUPABASE_URL",
+    "VITE_A",
+    "VITE_C",
+    "VITE_FEATURE_X",
+    "X"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "descricao": "Gera o contexto de projeto para agentes de IA (padrão: inventario/ia/*). Zero dependências. Node >= 18. Genérico: funciona em qualquer repositório.",
+   "linhas": 925,
+   "env": [
+    "AI_CONTEXT_DIR",
+    "AI_CONTEXT_PUBLICACAO",
+    "AI_CONTEXT_ROOT"
+   ],
+   "npm_scripts": [
+    "contexto:ia"
+   ],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-edge-functions.ts",
+   "descricao": "* Auditoria estática das Edge Functions.",
+   "linhas": 359,
+   "env": [
+    "SUPABASE_URL",
+    "X"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-bundle-budget.mjs",
+   "descricao": "* Orçamento de bundle por rota.",
+   "linhas": 104,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-migrations.mjs",
+   "descricao": "* check-migrations — o repositorio continua sendo a verdade do banco.",
+   "linhas": 193,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.mjs",
+   "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
+   "linhas": 177,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/apply-migrations.sh",
+   "descricao": "Etapa 134 - aplica as migrations do repositorio num Postgres vazio e registra cada falha. O objetivo nao e \"passar de qualquer jeito\": e provar (ou refutar)",
+   "linhas": 919,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "banco-virgem.yml",
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-claude-md-integrity.mjs",
+   "descricao": "* Garante que as instrucoes para agentes nao foram apagadas ou esvaziadas por outra sessao",
+   "linhas": 123,
+   "env": [
+    "AGENTS_MD_BASE",
+    "CLAUDE_MD_BASE"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-csp.mjs",
+   "descricao": "* Guard da CSP bloqueante de vercel.json (etapa 026).",
+   "linhas": 93,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-dark-theme.mjs",
+   "descricao": "* Etapa 275 — o tema escuro nao pode esconder informacao.",
+   "linhas": 50,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-env-example.mjs",
+   "descricao": "Etapa 290 (A-097) — toda variavel de ambiente lida em runtime tem que estar no .env.example. Sem isso, quem recria o ambiente nao sabe o que configurar e a funcionalidade falha em silencio.",
+   "linhas": 68,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-locale-format.mjs",
+   "descricao": "* Etapa 277 — formato unico de data, hora e numero.",
+   "linhas": 49,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-migrations.mjs",
+   "descricao": "* Guard das migrations de supabase/migrations/ (etapa 289, A-094/A-122).",
+   "linhas": 63,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-verify-jwt.mjs",
+   "descricao": "Etapa 054: toda edge function precisa ter o verify_jwt declarado. O default implicito (true) foi a causa de anos de 401 silencioso em edges",
+   "linhas": 53,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/ci/run-rls-tests.sh",
+   "descricao": "Etapa 053 - roda supabase/tests/*_rls_test.sql contra um Postgres DESCARTAVEL construido do zero a partir de supabase/migrations/, em vez de contra producao.",
+   "linhas": 149,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/seed-rls-fixtures.sh",
+   "descricao": "Etapa 053 - dados de base para a suite de RLS rodar no banco descartavel. Dos 52 testes de RLS, 15 precisam de linhas em auth.users (identidade para",
+   "linhas": 213,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/verificar-schema.mjs",
+   "descricao": "* \"Esta migration esta aplicada?\" respondido pelo objeto, nao pelo ledger (etapa 135, A-093).",
+   "linhas": 202,
+   "env": [
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/vigia-schema-producao.mjs",
+   "descricao": "* Objeto que vive em producao e nenhuma migration do repositorio cria (etapa 283, A-003).",
+   "linhas": 203,
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "migrations.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/codemod-safe-number.mjs",
+   "descricao": "* Codemod: reescreve chamadas nativas de parseInt/parseFloat/Number.parseInt/Number.parseFloat",
+   "linhas": 231,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/check-cfmlmc-db.mjs",
+   "descricao": null,
+   "linhas": 111,
+   "env": [
+    "DB_HOST",
+    "DB_NAME",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_USER",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/check-data.mjs",
+   "descricao": null,
+   "linhas": 71,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/check-rls.mjs",
+   "descricao": null,
+   "linhas": 87,
+   "env": [
+    "DB_HOST",
+    "DB_NAME",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_USER",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/full-audit.sh",
+   "descricao": "1. Lint and Type-check Skip lint/type-check in this sandbox if it's too slow or noisy",
+   "linhas": 27,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/inspect-schema.mjs",
+   "descricao": null,
+   "linhas": 71,
+   "env": [
+    "DB_HOST",
+    "DB_NAME",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_USER",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-api-direct.mjs",
+   "descricao": "Testa exatamente as chamadas que o frontend faz via supabase-js client 1. SELECT como ANON (sem login) - geralmente bloqueado por RLS",
+   "linhas": 31,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-auth-flow.mjs",
+   "descricao": "Simula login real do ti@promobrindes e testa queries do frontend",
+   "linhas": 66,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TI_PASSWORD"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-authenticated-queries.mjs",
+   "descricao": "Login do ti@promobrindes (já confirmado) e teste das queries Como não tenho a senha do ti@promobrindes, vou usar um truque:",
+   "linhas": 95,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-call-volume-rpc.mjs",
+   "descricao": "1. Service role (bypassa RLS)",
+   "linhas": 47,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-dashboard-rpcs.mjs",
+   "descricao": null,
+   "linhas": 28,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-rls-access.mjs",
+   "descricao": "Teste via cliente postgres direto simulando o que o frontend faz via Supabase JS client",
+   "linhas": 84,
+   "env": [
+    "DB_HOST",
+    "DB_NAME",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_USER",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diagnostico/test-validate-ip.mjs",
+   "descricao": "Test validate-ip com JWT válido de usuário autenticado 1. Tentar gerar magic link ou token anônimo de admin",
+   "linhas": 51,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/fix-get-call-volume-stats.sql",
+   "descricao": null,
+   "linhas": 43,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/guard-edge-numeric.mjs",
+   "descricao": "* Guard: garante que Edge Functions Supabase usem schemas numéricos defensivos.",
+   "linhas": 207,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/guard-supabase-error.mjs",
+   "descricao": "* Guard: impede a volta das gravacoes cegas no cliente Supabase.",
+   "linhas": 241,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/banco.sql",
+   "descricao": null,
+   "linhas": 171,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-banco.mjs",
+   "descricao": "* Inventario do banco oficial -> inventario/estado/banco.json (fonte de consulta dos agentes).",
+   "linhas": 364,
+   "env": [
+    "INVENTARIO_PERMITIR_OUTRO_PROJETO",
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_API_URL",
+    "SUPABASE_PROJECT_REF"
+   ],
+   "npm_scripts": [
+    "inventario:banco"
+   ],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-catalogo-edges.mjs",
+   "descricao": "* Catalogo publico das edge functions -> docs/edge-functions/README.md",
+   "linhas": 213,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-hooks-dormentes.mjs",
+   "descricao": "* Hooks dormentes -> docs/estado/hooks-dormentes.md (etapa 159 do plano de QA).",
+   "linhas": 254,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-repo.mjs",
+   "descricao": "Inventario gerado do lado do repositorio (sem acesso ao banco):  - edge functions: linhas, segredos lidos (Deno.env.get) e quem as invoca (src, migrations, outras edges, e2e, CI)",
+   "linhas": 92,
+   "env": [],
+   "npm_scripts": [
+    "inventario:edges"
+   ],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-rotas.mjs",
+   "descricao": "* Inventario das rotas do front -> inventario/estado/rotas.json (fonte de consulta dos agentes).",
+   "linhas": 363,
+   "env": [],
+   "npm_scripts": [
+    "inventario:rotas"
+   ],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/mudou-conteudo.mjs",
+   "descricao": "* O inventario mudou de verdade? Compara cada arquivo de inventario/estado/ com a versao do",
+   "linhas": 85,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/migracao-vault-trunks/migrar.mjs",
+   "descricao": "Etapa 021 (A-070) — move as senhas de tronco SIP do XOR antigo para o Vault. A senha antiga esta em voip_trunks.sip_password_encrypted (XOR base64 com a",
+   "linhas": 123,
+   "env": [
+    "SUPABASE_DB_URL",
+    "SUPABASE_SERVICE_ROLE_KEY"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "descricao": null,
+   "linhas": 2138,
+   "env": [],
+   "npm_scripts": [
+    "contexto:regras",
+    "contexto:regras:test"
+   ],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/indice.py",
+   "descricao": null,
+   "linhas": 237,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/publish.sh",
+   "descricao": "Publica docs/ai-context gerados: commit + push na branch padrão, ou PR quando a branch é protegida. Variáveis:",
+   "linhas": 195,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "descricao": "Somente leitura no banco (sessão read-only, statement_timeout, lock_timeout). Nunca grava linhas de tabelas, valores de segredos, chaves, senhas ou DSN.",
+   "linhas": 1820,
+   "env": [],
+   "npm_scripts": [
+    "contexto:banco",
+    "contexto:banco:test"
+   ],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  }
+ ]
+}

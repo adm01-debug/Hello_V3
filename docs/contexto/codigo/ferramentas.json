@@ -1,0 +1,1249 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "stack": {
+  "linguagens": [
+   "TypeScript (1515)",
+   "SQL (472)",
+   "Markdown (144)",
+   "JavaScript (41)",
+   "JSON (15)",
+   "YAML (10)",
+   "Python (5)",
+   "Shell (5)"
+  ],
+  "linguagem_principal": "TypeScript",
+  "framework": "React",
+  "backend_http": [],
+  "bundler": "Vite",
+  "roteador": "react-router",
+  "banco": "Supabase",
+  "testes": [
+   "vitest",
+   "playwright"
+  ],
+  "ui": [
+   "tailwind",
+   "radix/shadcn"
+  ],
+  "estado": [
+   "react-query"
+  ],
+  "gerenciador_pacotes": "bun",
+  "node": ">=20.19.0",
+  "python": null,
+  "deploy": [
+   "vercel"
+  ],
+  "monorepo": null,
+  "pastas_fonte": [
+   "src"
+  ]
+ },
+ "workspaces": [],
+ "package": {
+  "nome": "hello",
+  "versao": "2.0.0",
+  "scripts": {
+   "build": "vite build",
+   "build:dev": "vite build",
+   "contexto:banco": "python3 scripts/supabase_snapshot/snapshot.py",
+   "contexto:banco:test": "python3 scripts/supabase_snapshot/test_snapshot.py",
+   "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
+   "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
+   "contexto:regras": "python3 scripts/regras_negocio/generate.py --repo . --out docs/contexto/regras --profile regras --schema-snapshot docs/contexto/supabase --index-path docs/contexto/00-INDEX.md --no-pointer",
+   "contexto:regras:test": "python3 scripts/regras_negocio/test_generate.py",
+   "dev": "vite",
+   "inventario:banco": "node scripts/inventario/gerar-banco.mjs",
+   "inventario:edges": "node scripts/inventario/gerar-repo.mjs",
+   "inventario:rotas": "node scripts/inventario/gerar-rotas.mjs",
+   "lint": "eslint .",
+   "lint:fix": "eslint . --fix",
+   "preview": "vite preview",
+   "type-check": "tsc --noEmit"
+  },
+  "dependencias": 59,
+  "dev_dependencias": 25,
+  "principais": {
+   "@supabase/supabase-js": "^2.119.2",
+   "@tanstack/react-query": "^5.108.4",
+   "@tanstack/react-virtual": "^3.14.28",
+   "date-fns": "^4.4.0",
+   "framer-motion": "^12.35.0",
+   "react": "^18.2.0",
+   "react-day-picker": "^9.14.0",
+   "react-dom": "^18.2.0",
+   "react-hook-form": "^7.92.0",
+   "react-markdown": "^10.1.0",
+   "react-router-dom": "^7.18.7",
+   "recharts": "^3.11.1",
+   "tailwindcss": "^3.4.1",
+   "tailwindcss-animate": "^1.0.7",
+   "vite": "^7.3.8",
+   "zod": "^4.6.6"
+  },
+  "engines": {
+   "node": ">=20.19.0",
+   "npm": ">=10.0.0"
+  },
+  "packageManager": null
+ },
+ "python": {
+  "dependencias": [
+   "psycopg"
+  ]
+ },
+ "configs": [
+  ".editorconfig",
+  ".github/dependabot.yml",
+  ".prettierrc",
+  "ai-context.config.json",
+  "components.json",
+  "deno.json",
+  "eslint.config.js",
+  "package.json",
+  "playwright.config.ts",
+  "postcss.config.js",
+  "supabase/config.toml",
+  "tailwind.config.ts",
+  "tsconfig.json",
+  "vercel.json",
+  "vite.config.ts",
+  "vitest.config.ts"
+ ],
+ "workflows": [
+  {
+   "arquivo": ".github/workflows/banco-virgem.yml",
+   "nome": "Banco virgem (recriar do zero)",
+   "gatilhos": [
+    "pull_request",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "recriar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/apply-migrations.sh"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/cancel-runs-obsoletos.yml",
+   "nome": "Cancelar runs obsoletos",
+   "gatilhos": [
+    "workflow_run"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "cancelar"
+   ],
+   "permissoes": [
+    "actions: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN"
+   ],
+   "actions": []
+  },
+  {
+   "arquivo": ".github/workflows/ci.yml",
+   "nome": "CI",
+   "gatilhos": [
+    "pull_request",
+    "push"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "quality",
+    "security",
+    "banco-descartavel"
+   ],
+   "permissoes": [],
+   "scripts_usados": [
+    "scripts/audit-edge-functions.ts",
+    "scripts/check-bundle-budget.mjs",
+    "scripts/check-promo-tarefas.mjs",
+    "scripts/ci/apply-migrations.sh",
+    "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-csp.mjs",
+    "scripts/ci/check-dark-theme.mjs",
+    "scripts/ci/check-env-example.mjs",
+    "scripts/ci/check-locale-format.mjs",
+    "scripts/ci/check-migrations.mjs",
+    "scripts/ci/run-rls-tests.sh",
+    "scripts/codemod-safe-number.mjs",
+    "scripts/guard-edge-numeric.mjs",
+    "scripts/guard-supabase-error.mjs",
+    "scripts/inventario/gerar-catalogo-edges.mjs"
+   ],
+   "npm_scripts": [
+    "build",
+    "lint",
+    "type-check"
+   ],
+   "secrets": [
+    "E2E_ADMIN_EMAIL",
+    "E2E_ADMIN_PASSWORD",
+    "E2E_SUPABASE_SESSION_JSON",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "denoland/setup-deno",
+    "oven-sh/setup-bun"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/contexto.yml",
+   "nome": "Contexto para agentes de IA (10 min)",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "3 * * * *"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "gate",
+    "codigo",
+    "banco",
+    "regras",
+    "publicar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ai-context/gerar.mjs",
+    "scripts/regras_negocio/generate.py",
+    "scripts/regras_negocio/indice.py",
+    "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/cache",
+    "actions/checkout",
+    "actions/download-artifact",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/deploy-edge-functions.yml",
+   "nome": "Deploy edge function",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "deploy"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/deploy-edge.yml",
+   "nome": "Deploy edge functions",
+   "gatilhos": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "publicar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+   "nome": "Inventário do estado real (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 10 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "gerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/verificar-schema.mjs",
+    "scripts/inventario/gerar-banco.mjs",
+    "scripts/inventario/gerar-repo.mjs",
+    "scripts/inventario/gerar-rotas.mjs",
+    "scripts/inventario/mudou-conteudo.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/github-script",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/migrations.yml",
+   "nome": "Aplicar migration (manual)",
+   "gatilhos": [
+    "pull_request",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 12 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "aplicar"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [
+    "scripts/ci/vigia-schema-producao.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN",
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/remover-edge-function.yml",
+   "nome": "Remover edge function publicada",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "remover"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "supabase/setup-cli"
+   ]
+  }
+ ],
+ "hooks_git": [],
+ "docs_raiz": [
+  {
+   "arquivo": ".github/SECURITY.md",
+   "titulo": "Security Policy",
+   "linhas": 35
+  },
+  {
+   "arquivo": "AGENTS.md",
+   "titulo": "AGENTS.md — Hello V3",
+   "linhas": 173
+  },
+  {
+   "arquivo": "CLAUDE.md",
+   "titulo": null,
+   "linhas": 2
+  },
+  {
+   "arquivo": "ESTADO_ATUAL.md",
+   "titulo": "Estado Atual do Sistema — Auditoria de Estado",
+   "linhas": 351
+  },
+  {
+   "arquivo": "README.md",
+   "titulo": "📞 Bitrix Call Connect - VoIP Enterprise & AI Intelligence",
+   "linhas": 79
+  },
+  {
+   "arquivo": "SYSTEM_FEATURES.md",
+   "titulo": "📋 Levantamento Completo de Funcionalidades do Sistema",
+   "linhas": 362
+  },
+  {
+   "arquivo": "docs/CONTEXTO-PARA-AGENTES.md",
+   "titulo": "Contexto para agentes de IA — leia ANTES de qualquer tarefa",
+   "linhas": 41
+  },
+  {
+   "arquivo": "docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md",
+   "titulo": "📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise",
+   "linhas": 84
+  },
+  {
+   "arquivo": "docs/bitrix-mapeamento-champions-singu.md",
+   "titulo": "Hello_V3 — Mapeamento Bitrix24 → Champions + Singu",
+   "linhas": 291
+  },
+  {
+   "arquivo": "docs/prod-readiness.md",
+   "titulo": null,
+   "linhas": 97
+  }
+ ],
+ "docs_em_subpastas": [
+  {
+   "pasta": "docs/adr",
+   "arquivos_md": 53
+  },
+  {
+   "pasta": "docs/qa",
+   "arquivos_md": 20
+  },
+  {
+   "pasta": "docs/estado",
+   "arquivos_md": 19
+  },
+  {
+   "pasta": "docs/pendencias",
+   "arquivos_md": 12
+  },
+  {
+   "pasta": "docs/agentes",
+   "arquivos_md": 8
+  },
+  {
+   "pasta": "docs/audits",
+   "arquivos_md": 6
+  },
+  {
+   "pasta": "docs/contexto",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/analises",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/audit",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/edge-functions",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/observabilidade",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/resgate-bd-docker",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/runbooks",
+   "arquivos_md": 1
+  }
+ ],
+ "changelog_topo": null,
+ "env": {
+  "declaradas_no_env_example": [
+   "ADMIN_EMAIL",
+   "AGENTS_MD_BASE",
+   "AI_CONTEXT_DIR",
+   "AI_CONTEXT_PUBLICACAO",
+   "AI_CONTEXT_ROOT",
+   "ALLOW_LOAD_TEST",
+   "APP_SITE_URL",
+   "BITRIX_WEBHOOK_URL",
+   "CLAUDE_MD_BASE",
+   "CLEANUP_CRON_TOKEN",
+   "COACHING_CRON_TOKEN",
+   "CORS_EXTRA_ORIGINS",
+   "DATA_LAKE_CRON_TOKEN",
+   "DB_HOST",
+   "DB_NAME",
+   "DB_PASSWORD",
+   "DB_PORT",
+   "DB_USER",
+   "DEEPSEEK_API_KEY",
+   "DIALER_CRON_TOKEN",
+   "ELEVENLABS_AGENT_ID",
+   "ELEVENLABS_API_KEY",
+   "EMAIL_WEBHOOK_SECRET",
+   "FAILOVER_NOTIFY_TOKEN",
+   "FROM_EMAIL",
+   "INVENTARIO_PERMITIR_OUTRO_PROJETO",
+   "IP_API_KEY",
+   "LDAP_ALLOW_SELF_SIGNED",
+   "MS_CLIENT_ID",
+   "MS_CLIENT_SECRET",
+   "MS_TENANT_ID",
+   "OPENROUTER_API_KEY",
+   "OPERATION_TIME_ZONE",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "QUEUE_METRICS_CRON_TOKEN",
+   "RECORDINGS_CRON_TOKEN",
+   "RESEND_API_KEY",
+   "SIP_PASSWORD",
+   "SIP_SERVER",
+   "SIP_USERNAME",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_API_URL",
+   "SUPABASE_DB_URL",
+   "SUPABASE_PROJECT_REF",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "TI_PASSWORD",
+   "TURN_SHARED_SECRET",
+   "TURN_URL",
+   "VITE_SUPABASE_PROJECT_ID",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "WAVOIP_TOKEN",
+   "WAVOIP_WEBHOOK_SECRET",
+   "WEBAUTHN_ALLOWED_ORIGINS",
+   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE",
+   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+  ],
+  "usadas_no_front": [
+   "DEV",
+   "VITE_SUPABASE_PROJECT_ID",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL"
+  ],
+  "usadas_nas_edges": [
+   "ADMIN_EMAIL",
+   "ALLOW_LOAD_TEST",
+   "APP_SITE_URL",
+   "BITRIX_WEBHOOK_URL",
+   "CORS_EXTRA_ORIGINS",
+   "DEEPSEEK_API_KEY",
+   "ELEVENLABS_AGENT_ID",
+   "ELEVENLABS_API_KEY",
+   "FAILOVER_NOTIFY_TOKEN",
+   "FROM_EMAIL",
+   "IP_API_KEY",
+   "LDAP_ALLOW_SELF_SIGNED",
+   "MS_CLIENT_ID",
+   "MS_CLIENT_SECRET",
+   "MS_TENANT_ID",
+   "OPENROUTER_API_KEY",
+   "OPERATION_TIME_ZONE",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "RESEND_API_KEY",
+   "SIP_PASSWORD",
+   "SIP_SERVER",
+   "SIP_USERNAME",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "TESTE_CRON_AUSENTE",
+   "TESTE_CRON_TOKEN",
+   "TURN_SHARED_SECRET",
+   "TURN_URL",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "WEBAUTHN_ALLOWED_ORIGINS",
+   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+  ],
+  "usadas_no_python": [
+   "AI_CONTEXT_INDEX",
+   "AI_CONTEXT_MODEL",
+   "AI_CONTEXT_PROFILE",
+   "AI_CONTEXT_SCHEMA_SNAPSHOT",
+   "ANTHROPIC_API_KEY",
+   "CODE_SCAN_DIRS",
+   "GEN_TYPES",
+   "PGDUMP",
+   "PGDUMP_SCHEMAS",
+   "REPO_ROOT",
+   "SNAPSHOT_DIR",
+   "SNAPSHOT_EXCLUDE_SCHEMAS",
+   "SNAPSHOT_INCLUDE_SCHEMAS",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_DB_URL",
+   "SUPABASE_PROJECT_REF",
+   "SUPABASE_SNAPSHOT_PUBLICACAO",
+   "TYPES_TS_SRC"
+  ],
+  "usadas_mas_nao_declaradas": [
+   "DEV"
+  ],
+  "secrets_em_workflows": [
+   "E2E_ADMIN_EMAIL",
+   "E2E_ADMIN_PASSWORD",
+   "E2E_SUPABASE_SESSION_JSON",
+   "GITHUB_TOKEN",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_DB_URL",
+   "SUPABASE_SECRET_KEY",
+   "SUPABASE_URL",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL"
+  ]
+ },
+ "deploy": {
+  "alvos": [
+   "vercel"
+  ],
+  "dockerfiles": [],
+  "compose": [],
+  "vercel": {
+   "framework": null,
+   "build": null,
+   "rewrites": 1,
+   "redirects": 0,
+   "headers": 1,
+   "ignore_command": null,
+   "crons": []
+  }
+ },
+ "integracoes": {
+  "sdks": [
+   {
+    "pacote": "@tanstack/react-query",
+    "servico": "react-query",
+    "versao": "^5.108.4"
+   },
+   {
+    "pacote": "@supabase/supabase-js",
+    "servico": "Supabase",
+    "versao": "^2.119.2"
+   },
+   {
+    "pacote": "zod",
+    "servico": "zod",
+    "versao": "^4.6.6"
+   }
+  ],
+  "hosts_externos": [
+   {
+    "host": "hello-v3.vercel.app",
+    "arquivos": 22
+   },
+   {
+    "host": "cfmlmcdyjuotqobjapng.supabase.co",
+    "arquivos": 14
+   },
+   {
+    "host": "mock.supabase.co",
+    "arquivos": 13
+   },
+   {
+    "host": "lovable.dev",
+    "arquivos": 9
+   },
+   {
+    "host": "exemplo.test",
+    "arquivos": 4
+   },
+   {
+    "host": "api.deepseek.com",
+    "arquivos": 3
+   },
+   {
+    "host": "api.elevenlabs.io",
+    "arquivos": 3
+   },
+   {
+    "host": "api.resend.com",
+    "arquivos": 3
+   },
+   {
+    "host": "ex.com",
+    "arquivos": 3
+   },
+   {
+    "host": "x.supabase.co",
+    "arquivos": 3
+   },
+   {
+    "host": "exemplo.com",
+    "arquivos": 2
+   },
+   {
+    "host": "id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app",
+    "arquivos": 2
+   },
+   {
+    "host": "meet.jit.si",
+    "arquivos": 2
+   },
+   {
+    "host": "openrouter.ai",
+    "arquivos": 2
+   },
+   {
+    "host": "a.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.acme.io",
+    "arquivos": 1
+   },
+   {
+    "host": "api.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "api.pwnedpasswords.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.supabase.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "atacante.example",
+    "arquivos": 1
+   },
+   {
+    "host": "b.com",
+    "arquivos": 1
+   },
+   {
+    "host": "destino.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "edge-234.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "example.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "graph.microsoft.com",
+    "arquivos": 1
+   },
+   {
+    "host": "hook.site",
+    "arquivos": 1
+   },
+   {
+    "host": "lalamove.app",
+    "arquivos": 1
+   },
+   {
+    "host": "login.microsoftonline.com",
+    "arquivos": 1
+   },
+   {
+    "host": "nao-listado.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "origem-maliciosa.example",
+    "arquivos": 1
+   },
+   {
+    "host": "outro.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "pro.ip-api.com",
+    "arquivos": 1
+   },
+   {
+    "host": "projeto.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "qualquer-coisa.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "seudominio.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "test.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "vitejs.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "www.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "x.com",
+    "arquivos": 1
+   },
+   {
+    "host": "x.test",
+    "arquivos": 1
+   }
+  ],
+  "env_de_integracao": [
+   "BITRIX_WEBHOOK_URL",
+   "CLEANUP_CRON_TOKEN",
+   "COACHING_CRON_TOKEN",
+   "DATA_LAKE_CRON_TOKEN",
+   "DEEPSEEK_API_KEY",
+   "DIALER_CRON_TOKEN",
+   "ELEVENLABS_AGENT_ID",
+   "ELEVENLABS_API_KEY",
+   "EMAIL_WEBHOOK_SECRET",
+   "FAILOVER_NOTIFY_TOKEN",
+   "IP_API_KEY",
+   "MS_CLIENT_ID",
+   "MS_CLIENT_SECRET",
+   "OPENROUTER_API_KEY",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "QUEUE_METRICS_CRON_TOKEN",
+   "RECORDINGS_CRON_TOKEN",
+   "RESEND_API_KEY",
+   "SUPABASE_ACCESS_TOKEN",
+   "TESTE_CRON_TOKEN",
+   "TURN_SHARED_SECRET",
+   "WAVOIP_TOKEN",
+   "WAVOIP_WEBHOOK_SECRET",
+   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE",
+   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+  ],
+  "webhooks_recebidos": [
+   "approve-password-reset",
+   "auto-scorecard",
+   "chat-widget-session",
+   "check-queue-metrics",
+   "cleanup-lock-conflicts",
+   "cleanup-recordings",
+   "data-lake-flush",
+   "dialer-pacing-tick",
+   "eventos-despachante",
+   "fuzz-test-runner",
+   "generate-coaching-track",
+   "health-check",
+   "ldap-sync",
+   "login-attempt",
+   "request-password-reset",
+   "sync-colaboradores-dp",
+   "sync-crm-queue",
+   "webauthn-authenticate",
+   "webauthn-challenge",
+   "webhook-handler",
+   "whatsapp-inbound"
+  ],
+  "realtime": [
+   "active-calls-realtime",
+   "admin-security-alerts",
+   "agent-bargein-${agentName}",
+   "agent-whispers-${agentName}",
+   "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
+   "alerts_page_calls",
+   "alerts_page_contacts",
+   "audit-logs-realtime",
+   "badge-achievements",
+   "blf-board",
+   "blocked-access-notifications",
+   "coaching-updates",
+   "contact-alerts-changes",
+   "conversations-realtime",
+   "critical-alerts-notifications",
+   "crm-suggestions-${callSessionId}",
+   "crm-sync-queue-live",
+   "deals-rt",
+   "dialer-changes",
+   "executive-dashboard-realtime",
+   "extensions-overview-realtime",
+   "goal-achievements",
+   "goal-violations",
+   "health-check-probe",
+   "hold-alerts-realtime",
+   "hold-sound-settings",
+   "hold-trend-realtime",
+   "live-assist-${callSessionId}",
+   "messages-${conversationId}",
+   "notifications-${user.id}",
+   "queue-metrics",
+   "rate-limit-alerts",
+   "rate-limit-notifications",
+   "ringtone-profile-${userId}",
+   "scheduled-callbacks-changes",
+   "security-alerts-notifications",
+   "security-alerts-realtime",
+   "sentiment-${callSessionId}",
+   "supervisor-panel-updates",
+   "trunk-realtime",
+   "voip-failover-events",
+   "whisper-history-${selectedCall.id}"
+  ]
+ },
+ "permissoes": {
+  "papeis_no_codigo": [
+   {
+    "papel": "admin",
+    "ocorrencias": 40
+   },
+   {
+    "papel": "agent",
+    "ocorrencias": 29
+   },
+   {
+    "papel": "user",
+    "ocorrencias": 23
+   },
+   {
+    "papel": "alert",
+    "ocorrencias": 17
+   },
+   {
+    "papel": "system",
+    "ocorrencias": 17
+   },
+   {
+    "papel": "button",
+    "ocorrencias": 14
+   },
+   {
+    "papel": "supervisor",
+    "ocorrencias": 8
+   },
+   {
+    "papel": "group",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "status",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "viewer",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "img",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "dialog",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "article",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "customer",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "navigation",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "string",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "tab",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "authenticated",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "checkbox",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "combobox",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "god",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "link",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "log",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "menuitem",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "progressbar",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "radio",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "region",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "searchbox",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "switch",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "tablist",
+    "ocorrencias": 1
+   }
+  ],
+  "enums_de_papel": [
+   {
+    "enum": "app_role",
+    "valores": [
+     "admin",
+     "supervisor",
+     "agent",
+     "viewer"
+    ]
+   }
+  ],
+  "rpcs_de_autorizacao": [
+   "get_user_role",
+   "is_admin_user"
+  ],
+  "guards": [
+   "src/components/auth/ProtectedRoute.tsx"
+  ],
+  "rotas_protegidas": 0,
+  "rotas_publicas": [
+   "/",
+   "/*",
+   "/accounts",
+   "/admin/client-errors",
+   "/admin/data-export",
+   "/admin/database-health",
+   "/admin/extensions",
+   "/admin/security-alerts",
+   "/admin/security-audit",
+   "/admin/slo",
+   "/admin/voice-quality",
+   "/admin/voip-trunks",
+   "/admin/webhook-health",
+   "/agent-assist",
+   "/ai",
+   "/alert-history",
+   "/alerts",
+   "/analytics",
+   "/audit-logs",
+   "/battle-cards",
+   "/blf",
+   "/blocked-access-logs",
+   "/cadences",
+   "/call-flow-designer",
+   "/call-history",
+   "/call-library",
+   "/call-park",
+   "/call-queues",
+   "/callbacks",
+   "/calls",
+   "/chat-widget",
+   "/coaching",
+   "/colaboradores",
+   "/compliance",
+   "/concurrency-conflicts",
+   "/contacts",
+   "/contacts/insights",
+   "/dashboard",
+   "/deals",
+   "/dialer",
+   "/dialer/predictive",
+   "/executive",
+   "/external-recordings-import",
+   "/financial-impact",
+   "/forgot-password",
+   "/gamification",
+   "/geo-blocking",
+   "/history",
+   "/hold-alerts",
+   "/hold-metrics",
+   "/hold-settings",
+   "/hot-desking",
+   "/inbox",
+   "/ip-whitelist",
+   "/knowledge",
+   "/landing",
+   "/ldap-sync",
+   "/learning",
+   "/login",
+   "/marketplace",
+   "/meeting-summaries",
+   "/multi-device-ring",
+   "/network-diagnostics",
+   "/notifications",
+   "/number-porting",
+   "/observability",
+   "/onboarding",
+   "/outbound-compliance",
+   "/passkeys",
+   "/password-reset-approval",
+   "/permissions",
+   "/pricing",
+   "/qr-provisioning",
+   "/queue-dashboard",
+   "/queue-metrics-settings",
+   "/ranking",
+   "/rate-limit",
+   "/recordings",
+   "/register",
+   "/renewals",
+   "/reports",
+   "/reset-password",
+   "/ring-groups",
+   "/roles",
+   "/routing-rules",
+   "/scheduling",
+   "/scorecards",
+   "/security",
+   "/security-monitoring",
+   "/security-report",
+   "/sessions",
+   "/settings",
+   "/shift-swap-suggestions",
+   "/skills",
+   "/sla-policies",
+   "/sla-violations",
+   "/status",
+   "/success-plans",
+   "/toll-free-numbers",
+   "/topic-detection",
+   "/trackers",
+   "/translation-center",
+   "/two-factor-auth",
+   "/unauthorized",
+   "/verify-email",
+   "/video-conference",
+   "/virtual-fax",
+   "/voice-security",
+   "/voicemail",
+   "/vs/3cplus"
+  ],
+  "menu_com_papeis": [],
+  "tabelas_sem_rls": [
+   "migration_rollbacks",
+   "schema_migrations"
+  ]
+ },
+ "feature_flags": {
+  "total": 1,
+  "flags": [
+   {
+    "flag": "novo-inbox",
+    "arquivos": 1
+   }
+  ],
+  "tabelas_de_flag": [
+   "agent_ring_settings",
+   "compliance_settings",
+   "geo_settings",
+   "hold_alert_settings",
+   "queue_metrics_settings",
+   "rate_limit_settings",
+   "system_settings",
+   "user_mfa_settings",
+   "voip_monitoring_settings"
+  ]
+ },
+ "providers": {
+  "entrada": "src/main.tsx",
+  "providers": [
+   "AuthProvider",
+   "BrowserRouter",
+   "CallProvider",
+   "ErrorBoundary",
+   "QueryClientProvider",
+   "ReauthProvider",
+   "SessionExpiryProvider",
+   "ThemeProvider",
+   "TooltipProvider"
+  ]
+ },
+ "i18n": {
+  "arquivos": 0,
+  "idiomas": [],
+  "lib": []
+ }
+}
