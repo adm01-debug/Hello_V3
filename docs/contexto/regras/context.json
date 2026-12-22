@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "11dc7b94ed8ea2b9e7004f6d120c924692e1699b",
+  "sha": "68f5f79090184c91fc2fa1718dcf8588ce96340b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-22 12:00 UTC",
-  "files_total": 2270,
+  "generated_at": "2026-12-22 16:14 UTC",
+  "files_total": 2271,
   "code_files": 2033,
   "code_lines": 257170
  },
@@ -152554,10 +152554,19 @@
   }
  },
  "git": {
-  "sha": "11dc7b94ed8ea2b9e7004f6d120c924692e1699b",
+  "sha": "68f5f79090184c91fc2fa1718dcf8588ce96340b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "68f5f79",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)",
+    "files": [
+     "docs/bitrix-mapeamento-champions-singu.md"
+    ]
+   },
    {
     "sha": "11dc7b9",
     "date": "2026-12-22",
@@ -152940,15 +152949,6 @@
     "subject": "fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)",
     "files": [
      "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql"
-    ]
-   },
-   {
-    "sha": "76afeba",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(banco): devolve 33 tabelas para a publicacao realtime (sem meeting_summaries) (#881)",
-    "files": [
-     "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql"
     ]
    }
   ],

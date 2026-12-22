@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11dc7b94ed8ea2b9e7004f6d120c924692e1699b",
+  "commit": "68f5f79090184c91fc2fa1718dcf8588ce96340b",
   "branch": "main",
-  "data_commit": "2026-12-22T08:53:59-03:00",
+  "data_commit": "2026-12-22T12:40:13-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "68f5f79",
+    "data": "2026-12-22",
+    "assunto": "docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)"
+   },
    {
     "sha": "11dc7b9",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "7fa1ef9",
     "data": "2026-12-13",
     "assunto": "fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)"
-   },
-   {
-    "sha": "c1602ad",
-    "data": "2026-12-13",
-    "assunto": "perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)"
    }
   ],
-  "arquivos_mudados_7d": 112,
+  "arquivos_mudados_7d": 113,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 156
+    "mudancas": 155
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 156
+    "mudancas": 155
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/qa/06-PAGINAS-PUBLICAS.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "inventario/estado/edges.json",
     "mudancas": 5
    },
    {
     "arquivo": "scripts/bundle-budget.json",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 5
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2220,
+  "arquivos_total": 2221,
   "arquivos_codigo": 1560,
   "linhas_codigo": 212749,
   "rotas": 110,
@@ -331,7 +331,7 @@
   "testes": 628,
   "workflows": 9,
   "scripts": 46,
-  "docs_md": 143
+  "docs_md": 144
  },
  "por_pasta": {
   "eslint.config.js": {

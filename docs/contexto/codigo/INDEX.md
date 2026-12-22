@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11dc7b94ed8ea2b9e7004f6d120c924692e1699b` (2026-12-22T08:53:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `68f5f79090184c91fc2fa1718dcf8588ce96340b` (2026-12-22T12:40:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1515), SQL (472), Markdown (143), JavaScript (41), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1515), SQL (472), Markdown (144), JavaScript (41), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2220 |
+| arquivos_total | 2221 |
 | arquivos_codigo | 1560 |
 | linhas_codigo | 212749 |
 | rotas | 110 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 628 |
 | workflows | 9 |
 | scripts | 46 |
-| docs_md | 143 |
+| docs_md | 144 |
 
 ## Onde ficam as coisas
 - telas: src/pages (109), src/routes (1)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/diagnostico (12), scripts/inventario (7)
-- docs: (raiz) (5), docs (3), .github (1)
+- docs: (raiz) (5), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -402,13 +402,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12512 nós · 32159 arestas · 1191 comunidades · grafo do commit `11dc7b94`
-- comunidades maiores: lucide-react (302), vitest (261), buildCorsHeaders (186), react (180), usePageTitle (174), badge.tsx (154), cn (148), safe-date.ts (136), traceHeaders (132), supabase/client.ts (117), UnifiedSoftphone.tsx (113), 5. Em uso por rota (110)
+- 12539 nós · 32194 arestas · 1126 comunidades · grafo do commit `68f5f790`
+- comunidades maiores: lucide-react (311), vitest (205), supabase/client.ts (203), buildCorsHeaders (193), 5. Em uso por rota (188), react (168), cn (167), usePageTitle.ts (159), @tanstack/react-query (155), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (124), Logger (111), safe-date.ts (107)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (156)
+- docs/qa/05-PROGRESSO.md (155)
 - docs/edge-functions/README.md (54)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (19)
@@ -462,11 +462,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `SYSTEM_FEATURES.md` — 📋 Levantamento Completo de Funcionalidades do Sistema (362 linhas)
 - `docs/CONTEXTO-PARA-AGENTES.md` — Contexto para agentes de IA — leia ANTES de qualquer tarefa (41 linhas)
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
+- `docs/bitrix-mapeamento-champions-singu.md` — Hello_V3 — Mapeamento Bitrix24 → Champions + Singu (291 linhas)
 - `docs/prod-readiness.md` (97 linhas)
 - subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (6), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1), docs/runbooks (1)
 
 
 ## Últimos commits
+- 2026-12-22 `68f5f79` docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)
 - 2026-12-22 `11dc7b9` chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)
 - 2026-12-21 `739035d` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)
 - 2026-12-21 `ba7b671` feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)
@@ -481,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `64993bd` test(rls): prova com sessao real que authenticated le o espelho do DP (#898)
 - 2026-12-17 `62642af` docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)
 - 2026-12-17 `4f230a4` fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)
-- 2026-12-17 `c600aa6` docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

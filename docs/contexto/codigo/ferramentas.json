@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1515)",
    "SQL (472)",
-   "Markdown (143)",
+   "Markdown (144)",
    "JavaScript (41)",
    "JSON (15)",
    "YAML (10)",
@@ -439,6 +439,11 @@
    "arquivo": "docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md",
    "titulo": "📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise",
    "linhas": 84
+  },
+  {
+   "arquivo": "docs/bitrix-mapeamento-champions-singu.md",
+   "titulo": "Hello_V3 — Mapeamento Bitrix24 → Champions + Singu",
+   "linhas": 291
   },
   {
    "arquivo": "docs/prod-readiness.md",

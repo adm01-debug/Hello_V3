@@ -35,7 +35,7 @@
   ],
   "docs": [
    "(raiz) (5)",
-   "docs (3)",
+   "docs (4)",
    ".github (1)"
   ]
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)",
    "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)",
    "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)",
    "feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)",
-   "fix(discador): chamada recebida é gravada como recebida (#913)",
-   "feat(ia): troca o chat das funções da OpenRouter pelo DeepSeek (#911)"
+   "fix(discador): chamada recebida é gravada como recebida (#913)"
   ]
  },
  "pr_template": null,
