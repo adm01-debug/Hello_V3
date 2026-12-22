@@ -7,6 +7,7 @@ import type {
   CronHealthRow,
   IdleIndex,
   IndexDropAuditRow,
+  IndexUsageRow,
   SlowQuery,
   Snapshot,
 } from "./database-health/types";
@@ -14,6 +15,7 @@ import { ActivityCards } from "./database-health/ActivityCards";
 import { BloatCard } from "./database-health/BloatCard";
 import { TopTablesCard } from "./database-health/TopTablesCard";
 import { IdleIndexesCard } from "./database-health/IdleIndexesCard";
+import { IndexUsageCard } from "./database-health/IndexUsageCard";
 import { DropAuditCard } from "./database-health/DropAuditCard";
 import { SlowQueriesCard } from "./database-health/SlowQueriesCard";
 import { CronHealthCard } from "./database-health/CronHealthCard";
@@ -53,6 +55,16 @@ export default function DatabaseHealth() {
     staleTime: 60_000,
   });
 
+  const indexUsage = useQuery({
+    queryKey: ["db-index-usage"],
+    queryFn: async (): Promise<IndexUsageRow[]> => {
+      const { data, error } = await supabase.rpc("get_index_usage", { p_limit: 200 });
+      if (error) throw error;
+      return (data as unknown as IndexUsageRow[]) ?? [];
+    },
+    staleTime: 60_000,
+  });
+
   const dropAudit = useQuery({
     queryKey: ["db-index-drop-audit"],
     queryFn: async (): Promise<IndexDropAuditRow[]> => {
@@ -82,6 +94,7 @@ export default function DatabaseHealth() {
     snapshot.refetch();
     slow.refetch();
     idle.refetch();
+    indexUsage.refetch();
     dropAudit.refetch();
     cron.refetch();
   };
@@ -120,6 +133,12 @@ export default function DatabaseHealth() {
         isLoading={idle.isLoading}
         indexes={idle.data}
         onAudited={() => dropAudit.refetch()}
+      />
+      <IndexUsageCard
+        isLoading={indexUsage.isLoading}
+        isError={indexUsage.isError}
+        error={indexUsage.error as Error | null}
+        rows={indexUsage.data}
       />
       <DropAuditCard isLoading={dropAudit.isLoading} rows={dropAudit.data} />
       <SlowQueriesCard isLoading={slow.isLoading} queries={slow.data} />

@@ -18,6 +18,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { useAuth } from '@/hooks/useAuth';
 import { useCallQueues } from '@/hooks/useCallQueues';
 import { QueueCard } from '@/components/queues/QueueCard';
+import { QueueMembershipSummary } from '@/components/queues/QueueMembershipSummary';
 import { QueueFormDialog } from '@/components/queues/QueueFormDialog';
 import { QueueAudioLibrary } from '@/components/queues/QueueAudioLibrary';
 import { QueueSkillDialog } from '@/components/queues/QueueSkillDialog';
@@ -171,6 +172,8 @@ const CallQueues = () => {
           ))}
         </div>
       )}
+
+      <QueueMembershipSummary />
 
       <QueueAudioLibrary canManage={canManage} />
 
