@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "41ad67fac7f8726f83dbe6591bbc64e265b94c77",
+  "sha": "473f1db597c89a69b2296c9ed48745dc4bef82da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-22 17:46 UTC",
+  "generated_at": "2026-12-22 18:56 UTC",
   "files_total": 2285,
   "code_files": 2047,
   "code_lines": 258583
@@ -153061,10 +153061,19 @@
   }
  },
  "git": {
-  "sha": "41ad67fac7f8726f83dbe6591bbc64e265b94c77",
+  "sha": "473f1db597c89a69b2296c9ed48745dc4bef82da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "473f1db",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)",
+    "files": [
+     "package.json"
+    ]
+   },
    {
     "sha": "41ad67f",
     "date": "2026-12-22",
@@ -153469,23 +153478,16 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/tests/hold_events_write_rls_test.sql"
     ]
-   },
-   {
-    "sha": "1f5023c",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(deploy-edge): checkout do commit que disparou o run, nao do tip da main (#862)",
-    "files": [
-     ".github/workflows/deploy-edge.yml",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
     4
+   ],
+   [
+    "package.json",
+    3
    ],
    [
     "supabase/tests/barramento_eventos_rls_test.sql",
@@ -153496,19 +153498,11 @@
     3
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    3
-   ],
-   [
     "src/integrations/supabase/types.ts",
     2
    ],
    [
     "bun.lock",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [
@@ -153561,6 +153555,10 @@
    ],
    [
     ".github/workflows/remover-edge-function.yml",
+    2
+   ],
+   [
+    "supabase/config.toml",
     2
    ]
   ]

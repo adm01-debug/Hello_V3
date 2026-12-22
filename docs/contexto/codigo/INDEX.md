@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41ad67fac7f8726f83dbe6591bbc64e265b94c77` (2026-12-22T14:40:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `473f1db597c89a69b2296c9ed48745dc4bef82da` (2026-12-22T15:56:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -402,20 +402,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12590 nós · 32356 arestas · 1140 comunidades · grafo do commit `41ad67fa`
+- 12590 nós · 32356 arestas · 1140 comunidades · grafo do commit `473f1db5`
 - comunidades maiores: lucide-react (390), supabase/client.ts (315), vitest (312), react (240), cn (239), 5. Em uso por rota (229), usePageTitle (193), traceHeaders (166), useAuthContext (153), @tanstack/react-query (139), resilience.ts (116), buildCorsHeaders (115)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (154)
+- docs/qa/05-PROGRESSO.md (153)
 - docs/edge-functions/README.md (54)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (19)
 - docs/qa/04-PLANO.md (18)
 - src/integrations/supabase/types.ts (14)
-- .github/workflows/ci.yml (12)
-- bun.lock (11)
+- .github/workflows/ci.yml (11)
+- bun.lock (10)
 - package.json (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - .env.example (8)
@@ -468,6 +468,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `473f1db` chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)
 - 2026-12-22 `41ad67f` feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)
 - 2026-12-22 `68f5f79` docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)
 - 2026-12-22 `11dc7b9` chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)
@@ -482,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-19 `f0b658f` feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)
 - 2026-12-17 `868536c` chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)
 - 2026-12-17 `64993bd` test(rls): prova com sessao real que authenticated le o espelho do DP (#898)
-- 2026-12-17 `62642af` docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
