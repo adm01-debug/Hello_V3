@@ -44,12 +44,14 @@ function installAudioMocks() {
   (globalThis as unknown as { AudioContext: unknown }).AudioContext = FakeAudioContext;
   const track: FakeTrack = { stop: stopSpy };
   const stream = { getTracks: () => [track] } as unknown as MediaStream;
-  (globalThis as unknown as { navigator: { mediaDevices: unknown } }).navigator = {
-    ...(globalThis.navigator ?? {}),
-    mediaDevices: {
+  // jsdom 27 tornou `window.navigator` somente leitura (getter): em vez de
+  // substituir o objeto, redefine a propriedade.
+  Object.defineProperty(globalThis.navigator, 'mediaDevices', {
+    configurable: true,
+    value: {
       getUserMedia: vi.fn().mockResolvedValue(stream),
     },
-  };
+  });
 }
 
 beforeEach(() => {
