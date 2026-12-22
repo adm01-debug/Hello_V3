@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "739035df743dd25c69365b371a47f10ba74089f1",
+  "sha": "11dc7b94ed8ea2b9e7004f6d120c924692e1699b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-21 22:15 UTC",
+  "generated_at": "2026-12-22 12:00 UTC",
   "files_total": 2270,
   "code_files": 2033,
-  "code_lines": 257168
+  "code_lines": 257170
  },
  "version": "1.3.2",
- "facts_hash": "42a8a85a989890f5",
+ "facts_hash": "9d82662e38672176",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -43658,7 +43658,7 @@
   {
    "module": "src/lib",
    "files": 189,
-   "lines": 22084,
+   "lines": 22086,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -135718,8 +135718,11 @@
   },
   "src/lib/__tests__/voice-biometrics.coverage.test.ts": {
    "path": "src/lib/__tests__/voice-biometrics.coverage.test.ts",
-   "lines": 143,
+   "lines": 145,
    "is_test": true,
+   "rule_comments": [
+    "jsdom 27 tornou `window.navigator` somente leitura (getter): em vez de"
+   ],
    "tests": [
     "voice-biometrics: isValidEmbedding",
     "accepts an array of correct dimension with finite numbers",
@@ -152551,10 +152554,21 @@
   }
  },
  "git": {
-  "sha": "739035df743dd25c69365b371a47f10ba74089f1",
+  "sha": "11dc7b94ed8ea2b9e7004f6d120c924692e1699b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "11dc7b9",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)",
+    "files": [
+     "bun.lock",
+     "package.json",
+     "src/lib/__tests__/voice-biometrics.coverage.test.ts"
+    ]
+   },
    {
     "sha": "739035d",
     "date": "2026-12-21",
@@ -152936,16 +152950,6 @@
     "files": [
      "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql"
     ]
-   },
-   {
-    "sha": "1328aac",
-    "date": "2026-12-13",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#880)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json"
-    ]
    }
   ],
   "hot_files": [
@@ -152964,6 +152968,14 @@
    [
     "docs/qa/05-PROGRESSO.md",
     3
+   ],
+   [
+    "bun.lock",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
@@ -153019,14 +153031,6 @@
    ],
    [
     "supabase/config.toml",
-    2
-   ],
-   [
-    "supabase/migrations/manifest.json",
-    2
-   ],
-   [
-    "src/components/admin/extensions/SeletorColaborador.tsx",
     2
    ]
   ]

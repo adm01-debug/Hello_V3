@@ -3417,7 +3417,7 @@
   {
    "arquivo": "src/lib/__tests__/voice-biometrics.coverage.test.ts",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 145,
    "testa": [
     "src/lib/voice-biometrics.ts"
    ],

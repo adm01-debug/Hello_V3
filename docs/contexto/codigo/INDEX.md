@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `739035df743dd25c69365b371a47f10ba74089f1` (2026-12-21T18:32:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11dc7b94ed8ea2b9e7004f6d120c924692e1699b` (2026-12-22T08:53:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -25,7 +25,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - ui: tailwind, radix/shadcn
 - estado: react-query
 - gerenciador_pacotes: bun
-- node: >=20.0.0
+- node: >=20.19.0
 - python: n/d
 - deploy: vercel
 - monorepo: n/d
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2220 |
 | arquivos_codigo | 1560 |
-| linhas_codigo | 212747 |
+| linhas_codigo | 212749 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,24 +402,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12512 nós · 32159 arestas · 1191 comunidades · grafo do commit `739035df`
+- 12512 nós · 32159 arestas · 1191 comunidades · grafo do commit `11dc7b94`
 - comunidades maiores: lucide-react (302), vitest (261), buildCorsHeaders (186), react (180), usePageTitle (174), badge.tsx (154), cn (148), safe-date.ts (136), traceHeaders (132), supabase/client.ts (117), UnifiedSoftphone.tsx (113), 5. Em uso por rota (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (157)
+- docs/qa/05-PROGRESSO.md (156)
 - docs/edge-functions/README.md (54)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (19)
 - docs/qa/04-PLANO.md (18)
 - src/integrations/supabase/types.ts (13)
 - .github/workflows/ci.yml (12)
-- bun.lock (10)
+- bun.lock (11)
+- package.json (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - .env.example (8)
 - deno.lock (8)
-- package.json (8)
 - .github/workflows/inventario-estado-semanal.yml (6)
 - docs/agentes/banco.md (6)
 - docs/agentes/telefonia-voip.md (6)
@@ -467,6 +467,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `11dc7b9` chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)
 - 2026-12-21 `739035d` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)
 - 2026-12-21 `ba7b671` feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)
 - 2026-12-21 `1b4837d` fix(discador): chamada recebida é gravada como recebida (#913)
@@ -481,7 +482,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `62642af` docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)
 - 2026-12-17 `4f230a4` fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)
 - 2026-12-17 `c600aa6` docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)
-- 2026-12-17 `ebfe586` test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

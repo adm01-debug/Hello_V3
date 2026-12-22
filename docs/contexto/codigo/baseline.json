@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "739035df743dd25c69365b371a47f10ba74089f1",
+  "commit": "11dc7b94ed8ea2b9e7004f6d120c924692e1699b",
   "branch": "main",
-  "data_commit": "2026-12-21T18:32:04-03:00",
+  "data_commit": "2026-12-22T08:53:59-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "11dc7b9",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)"
+   },
    {
     "sha": "739035d",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "c1602ad",
     "data": "2026-12-13",
     "assunto": "perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)"
-   },
-   {
-    "sha": "47df052",
-    "data": "2026-12-13",
-    "assunto": "fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)"
    }
   ],
-  "arquivos_mudados_7d": 113,
+  "arquivos_mudados_7d": 112,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 157
+    "mudancas": 156
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 87
+    "mudancas": 88
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 157
+    "mudancas": 156
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -227,7 +227,11 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 10
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": "deno.lock",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2220,
   "arquivos_codigo": 1560,
-  "linhas_codigo": 212747,
+  "linhas_codigo": 212749,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/lib": {
    "arquivos": 189,
-   "linhas": 22084
+   "linhas": 22086
   },
   "src/main.tsx": {
    "arquivos": 1,
