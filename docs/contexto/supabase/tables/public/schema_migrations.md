@@ -1,5 +1,7 @@
 # public.schema_migrations
 
+> Ledger de migrations aplicadas. Escrito pelo workflow de deploy, nao por migration. Deny-all para anon e authenticated por decisao do achado A-217 (gate: supabase/tests/internal_tables_rls_test.sql).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

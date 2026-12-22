@@ -35710,7 +35710,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e42cd2adfc77d252",
+        "definition_sha": "676355024c6b5262",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -36703,6 +36703,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_token text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/eventos-despachante/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "94eeb127064b6bf9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_cron_valido",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text",
         "callers": {
           "code": [
@@ -36979,6 +37014,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_nome text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/eventos-despachante/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "0e1645685965b4be",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_segredo_destino",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "query text",
         "callers": {
           "code": [
@@ -37219,8 +37289,13 @@
       {
         "args": "p_hours integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAgentQualityRanking.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37372,11 +37447,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useCallQueuesOverview.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261122183000_hardening_revoke_internal_functions.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37448,8 +37527,13 @@
       {
         "args": "p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useContactInteractionMetrics.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37599,6 +37683,41 @@
         "name": "get_database_health_snapshot",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/pages/admin/DatabaseHealth.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Uso de indice por indice (fonte de public.index_usage), com guarda de admin. A view fica sem grant para authenticated porque pg_stat_user_indexes nao tem RLS.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "89bf9d7656a4a569",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_index_usage",
+        "owner": "postgres",
+        "returns": "TABLE(schemaname text, tablename text, indexname text, index_scans bigint, tuples_read bigint, tuples_fetched bigint, index_size_bytes bigint, index_size_pretty text)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -38489,11 +38608,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useHoldEventsOrfaos.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261209200000_hold_events_exige_chamada.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38998,9 +39121,11 @@
               "hits": 3
             }
           ],
-          "code_total_files": 37,
+          "code_total_files": 38,
           "cron": [],
           "db": [
+            "public.check_idle_indexes",
+            "public.get_index_usage",
             "public.prevent_role_escalation"
           ],
           "triggers": [],
@@ -45935,6 +46060,20 @@
       },
       {
         "columns": [
+          "agent_id"
+        ],
+        "definition": "CREATE INDEX idx_agent_status_history_agent_id ON public.agent_status_history USING btree (agent_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_agent_status_history_agent_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "agent_status_history"
+      },
+      {
+        "columns": [
           "agent_name",
           "changed_at"
         ],
@@ -46130,6 +46269,34 @@
         "is_valid": true,
         "method": "btree",
         "name": "ai_call_triage_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ai_call_triage"
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
+        "definition": "CREATE INDEX idx_ai_call_triage_created_by ON public.ai_call_triage USING btree (created_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ai_call_triage_created_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "ai_call_triage"
+      },
+      {
+        "columns": [
+          "follow_up_callback_id"
+        ],
+        "definition": "CREATE INDEX idx_ai_call_triage_follow_up_callback_id ON public.ai_call_triage USING btree (follow_up_callback_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ai_call_triage_follow_up_callback_id",
         "predicate": null,
         "schema": "public",
         "table": "ai_call_triage"
@@ -46391,6 +46558,20 @@
       },
       {
         "columns": [
+          "parent_id"
+        ],
+        "definition": "CREATE INDEX idx_bitrix_departments_parent_id ON public.bitrix_departments USING btree (parent_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_bitrix_departments_parent_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "bitrix_departments"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX bitrix_users_pkey ON public.bitrix_users USING btree (id)",
@@ -46601,6 +46782,20 @@
       },
       {
         "columns": [
+          "cadence_id"
+        ],
+        "definition": "CREATE INDEX idx_cadence_step_runs_cadence_id ON public.cadence_step_runs USING btree (cadence_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_cadence_step_runs_cadence_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "cadence_step_runs"
+      },
+      {
+        "columns": [
           "enrollment_id",
           "created_at"
         ],
@@ -46610,6 +46805,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_cadence_step_runs_enrollment",
+        "predicate": null,
+        "schema": "public",
+        "table": "cadence_step_runs"
+      },
+      {
+        "columns": [
+          "step_id"
+        ],
+        "definition": "CREATE INDEX idx_cadence_step_runs_step_id ON public.cadence_step_runs USING btree (step_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_cadence_step_runs_step_id",
         "predicate": null,
         "schema": "public",
         "table": "cadence_step_runs"
@@ -46905,6 +47114,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_call_park_orbits_active",
+        "predicate": null,
+        "schema": "public",
+        "table": "call_park_orbits"
+      },
+      {
+        "columns": [
+          "moh_prompt_id"
+        ],
+        "definition": "CREATE INDEX idx_call_park_orbits_moh_prompt_id ON public.call_park_orbits USING btree (moh_prompt_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_call_park_orbits_moh_prompt_id",
         "predicate": null,
         "schema": "public",
         "table": "call_park_orbits"
@@ -47288,6 +47511,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_call_scorecards_call_session_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "call_scorecards"
+      },
+      {
+        "columns": [
+          "reviewer_id"
+        ],
+        "definition": "CREATE INDEX idx_call_scorecards_reviewer_id ON public.call_scorecards USING btree (reviewer_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_call_scorecards_reviewer_id",
         "predicate": null,
         "schema": "public",
         "table": "call_scorecards"
@@ -47888,6 +48125,20 @@
       },
       {
         "columns": [
+          "resolved_by"
+        ],
+        "definition": "CREATE INDEX idx_client_errors_resolved_by ON public.client_errors USING btree (resolved_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_client_errors_resolved_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "client_errors"
+      },
+      {
+        "columns": [
           "route",
           "occurred_at"
         ],
@@ -47911,6 +48162,20 @@
         "is_valid": true,
         "method": "gin",
         "name": "idx_client_errors_route_trgm",
+        "predicate": null,
+        "schema": "public",
+        "table": "client_errors"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE INDEX idx_client_errors_user_id ON public.client_errors USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_client_errors_user_id",
         "predicate": null,
         "schema": "public",
         "table": "client_errors"
@@ -47969,6 +48234,20 @@
         "method": "btree",
         "name": "idx_coaching_assignments_pending",
         "predicate": "(completed_at IS NULL)",
+        "schema": "public",
+        "table": "coaching_assignments"
+      },
+      {
+        "columns": [
+          "scorecard_id"
+        ],
+        "definition": "CREATE INDEX idx_coaching_assignments_scorecard_id ON public.coaching_assignments USING btree (scorecard_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_coaching_assignments_scorecard_id",
+        "predicate": null,
         "schema": "public",
         "table": "coaching_assignments"
       },
@@ -49361,6 +49640,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "entity_versions_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "entity_versions"
+      },
+      {
+        "columns": [
+          "changed_by"
+        ],
+        "definition": "CREATE INDEX idx_entity_versions_changed_by ON public.entity_versions USING btree (changed_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_entity_versions_changed_by",
         "predicate": null,
         "schema": "public",
         "table": "entity_versions"
@@ -50853,6 +51146,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_parked_calls_parked_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "parked_calls"
+      },
+      {
+        "columns": [
+          "retrieved_by"
+        ],
+        "definition": "CREATE INDEX idx_parked_calls_retrieved_by ON public.parked_calls USING btree (retrieved_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_parked_calls_retrieved_by",
         "predicate": null,
         "schema": "public",
         "table": "parked_calls"
@@ -53604,84 +53911,6 @@
         "code": "extension_in_public",
         "detail": "Extensão instalada no schema public (recomendado: schema extensions).",
         "object": "vector",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['agent_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.agent_status_history.agent_status_history_agent_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.ai_call_triage.ai_call_triage_created_by_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['follow_up_callback_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.ai_call_triage.ai_call_triage_follow_up_callback_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['parent_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.bitrix_departments.bitrix_departments_parent_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['cadence_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.cadence_step_runs.cadence_step_runs_cadence_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['step_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.cadence_step_runs.cadence_step_runs_step_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['moh_prompt_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.call_park_orbits.call_park_orbits_moh_prompt_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['reviewer_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.call_scorecards.call_scorecards_reviewer_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['resolved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.client_errors.client_errors_resolved_by_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.client_errors.client_errors_user_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['scorecard_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.coaching_assignments.coaching_assignments_scorecard_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.entity_versions.entity_versions_changed_by_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['retrieved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.parked_calls.parked_calls_retrieved_by_fkey",
         "severity": "BAIXA"
       },
       {
@@ -63614,7 +63843,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Ledger de migrations aplicadas. Escrito pelo workflow de deploy, nao por migration. Deny-all para anon e authenticated por decisao do achado A-217 (gate: supabase/tests/internal_tables_rls_test.sql).",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -65887,7 +66116,7 @@
         "security_invoker": true
       },
       {
-        "comment": null,
+        "comment": "Ledger de migrations com status de rollback. security_invoker: as tabelas base sao deny-all (A-217), entao so o service_role le. Nao ha tela para ela de proposito.",
         "definition": " SELECT sm.version,\n    sm.name,\n    sm.applied_at,\n    sm.applied_by,\n    sm.execution_time_ms,\n    sm.success,\n        CASE\n            WHEN mr.id IS NOT NULL THEN 'Rolled Back'::text\n            ELSE 'Applied'::text\n        END AS status\n   FROM schema_migrations sm\n     LEFT JOIN migration_rollbacks mr ON sm.version::text = mr.version::text\n  ORDER BY sm.version DESC;",
         "depends_on": [
           "public.migration_rollbacks",

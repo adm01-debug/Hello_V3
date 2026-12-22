@@ -4,18 +4,19 @@ CREATE OR REPLACE FUNCTION public.check_idle_indexes()
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  SELECT
+  select
     s.schemaname::text,
     s.relname::text,
     s.indexrelname::text,
-    pg_relation_size(s.indexrelid)::bigint AS index_size_bytes,
-    pg_size_pretty(pg_relation_size(s.indexrelid))::text AS index_size_pretty
-  FROM pg_stat_user_indexes s
-  JOIN pg_index i ON i.indexrelid = s.indexrelid
-  WHERE s.schemaname = 'public'
-    AND s.idx_scan = 0
-    AND NOT i.indisunique
-    AND NOT i.indisprimary
-    AND pg_relation_size(s.indexrelid) > 1048576  -- >1MB
-  ORDER BY pg_relation_size(s.indexrelid) DESC;
+    pg_relation_size(s.indexrelid)::bigint as index_size_bytes,
+    pg_size_pretty(pg_relation_size(s.indexrelid))::text as index_size_pretty
+  from pg_stat_user_indexes s
+  join pg_index i on i.indexrelid = s.indexrelid
+  where s.schemaname = 'public'
+    and s.idx_scan = 0
+    and not i.indisunique
+    and not i.indisprimary
+    and pg_relation_size(s.indexrelid) > 1048576
+    and public.is_admin_user((select auth.uid()))
+  order by pg_relation_size(s.indexrelid) desc;
 $function$

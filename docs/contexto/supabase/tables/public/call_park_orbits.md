@@ -58,6 +58,7 @@
 | call_park_orbits_name_unique | btree | name | sim | sim |  | `CREATE UNIQUE INDEX call_park_orbits_name_unique ON public.call_park_orbits USING btree (name)` |
 | call_park_orbits_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX call_park_orbits_pkey ON public.call_park_orbits USING btree (id)` |
 | idx_call_park_orbits_active | btree | is_active | não | sim |  | `CREATE INDEX idx_call_park_orbits_active ON public.call_park_orbits USING btree (is_active)` |
+| idx_call_park_orbits_moh_prompt_id | btree | moh_prompt_id | não | sim |  | `CREATE INDEX idx_call_park_orbits_moh_prompt_id ON public.call_park_orbits USING btree (moh_prompt_id)` |
 
 
 ## Policies (RLS)

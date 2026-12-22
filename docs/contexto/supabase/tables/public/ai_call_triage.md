@@ -47,6 +47,8 @@
 |---|---|---|---|---|---|---|
 | ai_call_triage_hash_analista_uidx | btree | transcript_hash, created_by | sim | sim |  | `CREATE UNIQUE INDEX ai_call_triage_hash_analista_uidx ON public.ai_call_triage USING btree (transcript_hash, created_by)` |
 | ai_call_triage_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ai_call_triage_pkey ON public.ai_call_triage USING btree (id)` |
+| idx_ai_call_triage_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_ai_call_triage_created_by ON public.ai_call_triage USING btree (created_by)` |
+| idx_ai_call_triage_follow_up_callback_id | btree | follow_up_callback_id | não | sim |  | `CREATE INDEX idx_ai_call_triage_follow_up_callback_id ON public.ai_call_triage USING btree (follow_up_callback_id)` |
 
 
 ## Policies (RLS)

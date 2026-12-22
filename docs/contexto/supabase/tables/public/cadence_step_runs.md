@@ -43,7 +43,9 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | cadence_step_runs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX cadence_step_runs_pkey ON public.cadence_step_runs USING btree (id)` |
+| idx_cadence_step_runs_cadence_id | btree | cadence_id | não | sim |  | `CREATE INDEX idx_cadence_step_runs_cadence_id ON public.cadence_step_runs USING btree (cadence_id)` |
 | idx_cadence_step_runs_enrollment | btree | enrollment_id, created_at | não | sim |  | `CREATE INDEX idx_cadence_step_runs_enrollment ON public.cadence_step_runs USING btree (enrollment_id, created_at DESC)` |
+| idx_cadence_step_runs_step_id | btree | step_id | não | sim |  | `CREATE INDEX idx_cadence_step_runs_step_id ON public.cadence_step_runs USING btree (step_id)` |
 
 
 ## Policies (RLS)

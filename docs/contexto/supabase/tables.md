@@ -140,7 +140,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.routing_rules](tables/public/routing_rules.md) | table | sim | 2 | 13 | não |  |
 | [public.saved_filters](tables/public/saved_filters.md) | table | sim | 4 | 8 | não | Filtros salvos por usuários para diferentes entidades |
 | [public.scheduled_callbacks](tables/public/scheduled_callbacks.md) | table | sim | 4 | 13 | sim |  |
-| [public.schema_migrations](tables/public/schema_migrations.md) | table | sim | 0 | 7 | não |  |
+| [public.schema_migrations](tables/public/schema_migrations.md) | table | sim | 0 | 7 | não | Ledger de migrations aplicadas. Escrito pelo workflow de deploy, nao por migration. Deny-all para anon e authenticated por decisao do achado A-217 (gate: supabase/tests/internal_tables_rls_test.sql). |
 | [public.scorecard_criteria](tables/public/scorecard_criteria.md) | table | sim | 2 | 8 | não |  |
 | [public.scorecard_responses](tables/public/scorecard_responses.md) | table | sim | 2 | 6 | não |  |
 | [public.scorecard_templates](tables/public/scorecard_templates.md) | table | sim | 2 | 7 | não |  |

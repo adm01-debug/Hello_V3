@@ -42,6 +42,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | bitrix_departments_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bitrix_departments_pkey ON public.bitrix_departments USING btree (id)` |
+| idx_bitrix_departments_parent_id | btree | parent_id | não | sim |  | `CREATE INDEX idx_bitrix_departments_parent_id ON public.bitrix_departments USING btree (parent_id)` |
 
 
 ## Policies (RLS)

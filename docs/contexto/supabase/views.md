@@ -103,7 +103,7 @@ SELECT schemaname,
 | opções | security_invoker=true |
 | depende de | public.migration_rollbacks, public.schema_migrations |
 | populada | n/a |
-| comentário |  |
+| comentário | Ledger de migrations com status de rollback. security_invoker: as tabelas base sao deny-all (A-217), entao so o service_role le. Nao ha tela para ela de proposito. |
 
 
 ```sql

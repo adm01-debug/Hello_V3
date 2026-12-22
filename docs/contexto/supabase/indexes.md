@@ -37,6 +37,7 @@ Uso e tamanho em `stats.md`.
 | public.agent_skills | idx_agent_skills_agent | btree | agent_name | não | sim |  |
 | public.agent_skills | idx_agent_skills_skill_id | btree | skill_id | não | sim |  |
 | public.agent_status_history | agent_status_history_pkey | btree | id | sim | sim |  |
+| public.agent_status_history | idx_agent_status_history_agent_id | btree | agent_id | não | sim |  |
 | public.agent_status_history | idx_agent_status_history_agent_time | btree | agent_name, changed_at | não | sim |  |
 | public.agent_status_history | idx_agent_status_history_time | btree | changed_at | não | sim |  |
 | public.agent_trunk_assignments | agent_trunk_assignments_agent_id_trunk_id_key | btree | agent_id, trunk_id | sim | sim |  |
@@ -51,6 +52,8 @@ Uso e tamanho em `stats.md`.
 | public.agents | agents_pkey | btree | id | sim | sim |  |
 | public.ai_call_triage | ai_call_triage_hash_analista_uidx | btree | transcript_hash, created_by | sim | sim |  |
 | public.ai_call_triage | ai_call_triage_pkey | btree | id | sim | sim |  |
+| public.ai_call_triage | idx_ai_call_triage_created_by | btree | created_by | não | sim |  |
+| public.ai_call_triage | idx_ai_call_triage_follow_up_callback_id | btree | follow_up_callback_id | não | sim |  |
 | public.audit_logs | audit_logs_pkey | btree | id | sim | sim |  |
 | public.audit_logs | idx_audit_action_timestamp | btree | action, created_at | não | sim |  |
 | public.audit_logs | idx_audit_logs_action | btree | action | não | sim |  |
@@ -69,6 +72,7 @@ Uso e tamanho em `stats.md`.
 | public.battle_card_triggers | idx_battle_card_triggers_keyword | btree | keyword | não | sim |  |
 | public.battle_cards | battle_cards_pkey | btree | id | sim | sim |  |
 | public.bitrix_departments | bitrix_departments_pkey | btree | id | sim | sim |  |
+| public.bitrix_departments | idx_bitrix_departments_parent_id | btree | parent_id | não | sim |  |
 | public.bitrix_users | bitrix_users_pkey | btree | id | sim | sim |  |
 | public.blocked_access_logs | blocked_access_logs_pkey | btree | id | sim | sim |  |
 | public.blocked_access_logs | idx_blocked_access_logs_created_at | btree | created_at | não | sim |  |
@@ -84,7 +88,9 @@ Uso e tamanho em `stats.md`.
 | public.cadence_enrollments | idx_enrollments_agent | btree | agent_name | não | sim |  |
 | public.cadence_enrollments | idx_enrollments_next_action | btree | next_action_at | não | sim | `(status = 'active'::text)` |
 | public.cadence_step_runs | cadence_step_runs_pkey | btree | id | sim | sim |  |
+| public.cadence_step_runs | idx_cadence_step_runs_cadence_id | btree | cadence_id | não | sim |  |
 | public.cadence_step_runs | idx_cadence_step_runs_enrollment | btree | enrollment_id, created_at | não | sim |  |
+| public.cadence_step_runs | idx_cadence_step_runs_step_id | btree | step_id | não | sim |  |
 | public.cadence_steps | cadence_steps_pkey | btree | id | sim | sim |  |
 | public.cadence_steps | idx_cadence_steps_cadence | btree | cadence_id, step_order | não | sim |  |
 | public.cadence_steps | idx_cadence_steps_cadence_id | btree | cadence_id | não | sim |  |
@@ -106,6 +112,7 @@ Uso e tamanho em `stats.md`.
 | public.call_park_orbits | call_park_orbits_name_unique | btree | name | sim | sim |  |
 | public.call_park_orbits | call_park_orbits_pkey | btree | id | sim | sim |  |
 | public.call_park_orbits | idx_call_park_orbits_active | btree | is_active | não | sim |  |
+| public.call_park_orbits | idx_call_park_orbits_moh_prompt_id | btree | moh_prompt_id | não | sim |  |
 | public.call_playlists | call_playlists_pkey | btree | id | sim | sim |  |
 | public.call_playlists | idx_playlists_owner | btree | owner_agent_name | não | sim |  |
 | public.call_quality_metrics | call_quality_metrics_pkey | btree | id | sim | sim |  |
@@ -133,6 +140,7 @@ Uso e tamanho em `stats.md`.
 | public.call_records | idx_calls_timestamp | btree | timestamp | não | sim |  |
 | public.call_scorecards | call_scorecards_pkey | btree | id | sim | sim |  |
 | public.call_scorecards | idx_call_scorecards_call_session_id | btree | call_session_id | não | sim |  |
+| public.call_scorecards | idx_call_scorecards_reviewer_id | btree | reviewer_id | não | sim |  |
 | public.call_scorecards | idx_call_scorecards_template_id | btree | template_id | não | sim |  |
 | public.call_scorecards | idx_scorecards_agent | btree | agent_name | não | sim |  |
 | public.call_sessions | call_sessions_pkey | btree | id | sim | sim |  |
@@ -175,12 +183,15 @@ Uso e tamanho em `stats.md`.
 | public.client_errors | client_errors_pkey | btree | id | sim | sim |  |
 | public.client_errors | idx_client_errors_occurred_at | btree | occurred_at | não | sim |  |
 | public.client_errors | idx_client_errors_open | btree | occurred_at | não | sim | `(resolved_at IS NULL)` |
+| public.client_errors | idx_client_errors_resolved_by | btree | resolved_by | não | sim |  |
 | public.client_errors | idx_client_errors_route | btree | route, occurred_at | não | sim |  |
 | public.client_errors | idx_client_errors_route_trgm | gin | route | não | sim |  |
+| public.client_errors | idx_client_errors_user_id | btree | user_id | não | sim |  |
 | public.coaching_assignments | coaching_assignments_pkey | btree | id | sim | sim |  |
 | public.coaching_assignments | idx_coaching_assignments_agent | btree | agent_name | não | sim |  |
 | public.coaching_assignments | idx_coaching_assignments_call_session_id | btree | call_session_id | não | sim |  |
 | public.coaching_assignments | idx_coaching_assignments_pending | btree | agent_name, created_at | não | sim | `(completed_at IS NULL)` |
+| public.coaching_assignments | idx_coaching_assignments_scorecard_id | btree | scorecard_id | não | sim |  |
 | public.coaching_assignments | idx_coaching_assignments_status | btree | status | não | sim |  |
 | public.coaching_recommendations | coaching_recommendations_pkey | btree | id | sim | sim |  |
 | public.coaching_recommendations | idx_coaching_recommendations_agent_id | btree | agent_id | não | sim |  |
@@ -280,6 +291,7 @@ Uso e tamanho em `stats.md`.
 | public.email_tickets | idx_email_tickets_conversation_id | btree | conversation_id | não | sim |  |
 | public.email_tickets | idx_email_tickets_thread | btree | thread_id | não | sim |  |
 | public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
+| public.entity_versions | idx_entity_versions_changed_by | btree | changed_by | não | sim |  |
 | public.entity_versions | idx_versions_date | btree | changed_at | não | sim |  |
 | public.entity_versions | idx_versions_entity | btree | entity_type, entity_id | não | sim |  |
 | public.entity_versions | unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  |
@@ -385,6 +397,7 @@ Uso e tamanho em `stats.md`.
 | public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.parked_calls | idx_parked_calls_orbit | btree | orbit_id | não | sim |  |
 | public.parked_calls | idx_parked_calls_parked_by | btree | parked_by | não | sim |  |
+| public.parked_calls | idx_parked_calls_retrieved_by | btree | retrieved_by | não | sim |  |
 | public.parked_calls | idx_parked_calls_session | btree | call_session_id | não | sim |  |
 | public.parked_calls | idx_parked_calls_status | btree | status, expires_at | não | sim |  |
 | public.parked_calls | parked_calls_active_slot_uniq | btree | orbit_id, slot_number | sim | sim | `(status = 'parked'::text)` |

@@ -40,6 +40,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | agent_status_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX agent_status_history_pkey ON public.agent_status_history USING btree (id)` |
+| idx_agent_status_history_agent_id | btree | agent_id | não | sim |  | `CREATE INDEX idx_agent_status_history_agent_id ON public.agent_status_history USING btree (agent_id)` |
 | idx_agent_status_history_agent_time | btree | agent_name, changed_at | não | sim |  | `CREATE INDEX idx_agent_status_history_agent_time ON public.agent_status_history USING btree (agent_name, changed_at DESC)` |
 | idx_agent_status_history_time | btree | changed_at | não | sim |  | `CREATE INDEX idx_agent_status_history_time ON public.agent_status_history USING btree (changed_at DESC)` |
 

@@ -50,6 +50,7 @@
 | idx_coaching_assignments_agent | btree | agent_name | não | sim |  | `CREATE INDEX idx_coaching_assignments_agent ON public.coaching_assignments USING btree (agent_name)` |
 | idx_coaching_assignments_call_session_id | btree | call_session_id | não | sim |  | `CREATE INDEX idx_coaching_assignments_call_session_id ON public.coaching_assignments USING btree (call_session_id)` |
 | idx_coaching_assignments_pending | btree | agent_name, created_at | não | sim | `(completed_at IS NULL)` | `CREATE INDEX idx_coaching_assignments_pending ON public.coaching_assignments USING btree (agent_name, created_at DESC) WHERE (completed_at IS NULL)` |
+| idx_coaching_assignments_scorecard_id | btree | scorecard_id | não | sim |  | `CREATE INDEX idx_coaching_assignments_scorecard_id ON public.coaching_assignments USING btree (scorecard_id)` |
 | idx_coaching_assignments_status | btree | status | não | sim |  | `CREATE INDEX idx_coaching_assignments_status ON public.coaching_assignments USING btree (status)` |
 
 

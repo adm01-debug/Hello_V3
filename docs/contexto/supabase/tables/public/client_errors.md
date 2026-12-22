@@ -53,8 +53,10 @@
 | client_errors_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX client_errors_pkey ON public.client_errors USING btree (id)` |
 | idx_client_errors_occurred_at | btree | occurred_at | não | sim |  | `CREATE INDEX idx_client_errors_occurred_at ON public.client_errors USING btree (occurred_at DESC)` |
 | idx_client_errors_open | btree | occurred_at | não | sim | `(resolved_at IS NULL)` | `CREATE INDEX idx_client_errors_open ON public.client_errors USING btree (occurred_at DESC) WHERE (resolved_at IS NULL)` |
+| idx_client_errors_resolved_by | btree | resolved_by | não | sim |  | `CREATE INDEX idx_client_errors_resolved_by ON public.client_errors USING btree (resolved_by)` |
 | idx_client_errors_route | btree | route, occurred_at | não | sim |  | `CREATE INDEX idx_client_errors_route ON public.client_errors USING btree (route, occurred_at DESC)` |
 | idx_client_errors_route_trgm | gin | route | não | sim |  | `CREATE INDEX idx_client_errors_route_trgm ON public.client_errors USING gin (route gin_trgm_ops)` |
+| idx_client_errors_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_client_errors_user_id ON public.client_errors USING btree (user_id)` |
 
 
 ## Policies (RLS)

@@ -56,6 +56,7 @@
 |---|---|---|---|---|---|---|
 | call_scorecards_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX call_scorecards_pkey ON public.call_scorecards USING btree (id)` |
 | idx_call_scorecards_call_session_id | btree | call_session_id | não | sim |  | `CREATE INDEX idx_call_scorecards_call_session_id ON public.call_scorecards USING btree (call_session_id)` |
+| idx_call_scorecards_reviewer_id | btree | reviewer_id | não | sim |  | `CREATE INDEX idx_call_scorecards_reviewer_id ON public.call_scorecards USING btree (reviewer_id)` |
 | idx_call_scorecards_template_id | btree | template_id | não | sim |  | `CREATE INDEX idx_call_scorecards_template_id ON public.call_scorecards USING btree (template_id)` |
 | idx_scorecards_agent | btree | agent_name | não | sim |  | `CREATE INDEX idx_scorecards_agent ON public.call_scorecards USING btree (agent_name)` |
 

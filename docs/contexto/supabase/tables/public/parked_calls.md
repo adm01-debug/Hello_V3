@@ -55,6 +55,7 @@
 |---|---|---|---|---|---|---|
 | idx_parked_calls_orbit | btree | orbit_id | não | sim |  | `CREATE INDEX idx_parked_calls_orbit ON public.parked_calls USING btree (orbit_id)` |
 | idx_parked_calls_parked_by | btree | parked_by | não | sim |  | `CREATE INDEX idx_parked_calls_parked_by ON public.parked_calls USING btree (parked_by)` |
+| idx_parked_calls_retrieved_by | btree | retrieved_by | não | sim |  | `CREATE INDEX idx_parked_calls_retrieved_by ON public.parked_calls USING btree (retrieved_by)` |
 | idx_parked_calls_session | btree | call_session_id | não | sim |  | `CREATE INDEX idx_parked_calls_session ON public.parked_calls USING btree (call_session_id)` |
 | idx_parked_calls_status | btree | status, expires_at | não | sim |  | `CREATE INDEX idx_parked_calls_status ON public.parked_calls USING btree (status, expires_at)` |
 | parked_calls_active_slot_uniq | btree | orbit_id, slot_number | sim | sim | `(status = 'parked'::text)` | `CREATE UNIQUE INDEX parked_calls_active_slot_uniq ON public.parked_calls USING btree (orbit_id, slot_number) WHERE (status = 'parked'::text)` |
