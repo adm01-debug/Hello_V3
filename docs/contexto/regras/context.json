@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "68f5f79090184c91fc2fa1718dcf8588ce96340b",
+  "sha": "41ad67fac7f8726f83dbe6591bbc64e265b94c77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-22 17:17 UTC",
-  "files_total": 2271,
-  "code_files": 2033,
-  "code_lines": 257170
+  "generated_at": "2026-12-22 17:46 UTC",
+  "files_total": 2285,
+  "code_files": 2047,
+  "code_lines": 258583
  },
  "version": "1.3.2",
- "facts_hash": "9d82662e38672176",
+ "facts_hash": "52c0d2a3f0667d96",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,9 +197,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 759,
-   ".ts": 756,
-   ".sql": 472,
+   ".tsx": 766,
+   ".ts": 760,
+   ".sql": 475,
    ".mjs": 39,
    ".py": 5,
    ".js": 2
@@ -424,7 +424,7 @@
     ],
     "constraints": [],
     "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
-    "comment": "",
+    "comment": "Ledger de migrations aplicadas. Escrito pelo workflow de deploy, nao por migration. ",
     "origin": "migration"
    },
    "migration_rollbacks": {
@@ -25607,12 +25607,12 @@
    },
    "check_idle_indexes": {
     "args": "",
-    "returns": "TABLE(schemaname text, relname text, indexrelname text, index_size_bytes bigint, index_size_pretty text)",
+    "returns": "table (\n  schemaname text,\n  relname text,\n  indexrelname text,\n  index_size_bytes bigint,\n  index_size_pretty text\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20260712112627_4ad8101d-5e02-4b1c-a570-f8338fc90f70.sql",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT s.schemaname::text, s.relname::text, s.indexrelname::text, pg_relation_size(s.indexrelid)::bigint AS index_size_bytes, pg_size_pretty(pg_relation_size(s.indexrelid))::text AS index_size_pretty FROM pg_stat_user_indexes s JOIN pg_index i ON i.indexrelid = s.indexrelid WHERE s.schemaname = 'public' AND s.idx_scan = 0 AND NOT i.indisunique AND NOT i.indisprimary AND pg_relation_size(s.indexrelid) > 1048576 ORDER BY pg_relation_size(s.indexrelid) DESC;",
+    "body": "select s.schemaname::text, s.relname::text, s.indexrelname::text, pg_relation_size(s.indexrelid)::bigint as index_size_bytes, pg_size_pretty(pg_relation_size(s.indexrelid))::text as index_size_pretty from pg_stat_user_indexes s join pg_index i on i.indexrelid = s.indexrelid where s.schemaname = 'public' and s.idx_scan = 0 and not i.indisunique and not i.indisprimary and pg_relation_size(s.indexrelid) > 1048576 and public.is_admin_user((select auth.uid())) order by pg_relation_size(s.indexrelid) desc;",
     "raises": [],
     "tables": [
      "pg_index",
@@ -26766,6 +26766,19 @@
      "rh_colaboradores_espelho",
      "rh_dp_colaboradores",
      "v_total"
+    ]
+   },
+   "get_index_usage": {
+    "args": "p_limit integer default 200",
+    "returns": "table (\n  schemaname text,\n  tablename text,\n  indexname text,\n  index_scans bigint,\n  tuples_read bigint,\n  tuples_fetched bigint,\n  index_size_bytes bigint,\n  index_size_pretty text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select s.schemaname::text, s.relname::text, s.indexrelname::text, s.idx_scan::bigint, s.idx_tup_read::bigint, s.idx_tup_fetch::bigint, pg_relation_size(s.indexrelid)::bigint, pg_size_pretty(pg_relation_size(s.indexrelid))::text from pg_stat_user_indexes s where s.schemaname = 'public' and public.is_admin_user((select auth.uid())) order by s.idx_scan desc, pg_relation_size(s.indexrelid) desc limit greatest(1, least(coalesce(p_limit, 200), 1000));",
+    "raises": [],
+    "tables": [
+     "pg_stat_user_indexes"
     ]
    },
    "eventos_reservar_lote": {
@@ -31489,6 +31502,14 @@
     "src": "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
    },
    {
+    "name": "idx_ai_call_triage_created_by",
+    "table": "ai_call_triage",
+    "columns": "created_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261217061000_indice_fk_ai_call_triage_created_by.sql"
+   },
+   {
     "name": "idx_call_sessions_origem",
     "table": "call_sessions",
     "columns": "origem_sistema, origem_ref",
@@ -32119,8 +32140,8 @@
   ],
   "views": {
    "migration_status": {
-    "body": "SELECT sm.version, sm.name, sm.applied_at, sm.applied_by, sm.execution_time_ms, sm.success, CASE WHEN mr.id IS NOT NULL THEN 'Rolled Back' ELSE 'Applied' END AS status FROM schema_migrations sm LEFT JOIN migration_rollbacks mr ON sm.version = mr.version ORDER BY sm.version DESC",
-    "src": "supabase/migrations/20250101000000_versioning.sql"
+    "body": "select sm.version, sm.name, sm.applied_at, sm.applied_by, sm.execution_time_ms, sm.success, case when mr.id is not null then 'Rolled Back' else 'Applied' end as status from public.schema_migrations sm left join public.migration_rollbacks mr on sm.version = mr.version order by sm.version desc",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
    },
    "slow_queries": {
     "body": "SELECT query, calls, total_exec_time / 1000 AS total_seconds, mean_exec_time / 1000 AS avg_seconds, max_exec_time / 1000 AS max_seconds FROM pg_stat_statements WHERE mean_exec_time > 100 ORDER BY mean_exec_time DESC LIMIT 50",
@@ -32526,6 +32547,8 @@
    "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql",
    "supabase/migrations/20261213240000_restaurar_publicacao_realtime.sql",
    "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+   "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
+   "supabase/migrations/20261217061000_indice_fk_ai_call_triage_created_by.sql",
    "supabase/migrations/20261219120000_ligacao_origem_externa.sql",
    "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
    "supabase/migrations/20261220121500_barramento_cron_url_helper.sql",
@@ -32534,6 +32557,7 @@
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+   "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "supabase/tests/barramento_eventos_rls_test.sql",
@@ -32790,6 +32814,7 @@
    "rh_colaboradores_espelho_estado": "enabled",
    "agent_status_history": "enabled",
    "ai_call_triage": "enabled",
+   "schema_migrations": "enabled",
    "evento_destinos": "enabled",
    "outbox": "enabled",
    "outbox_entregas": "enabled",
@@ -35241,6 +35266,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "schema_migrations",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "migration_status",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "migration_status",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_idle_indexes",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_idle_indexes",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_index_usage",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_index_usage",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -37283,6 +37364,7 @@
    "column:ai_call_triage.follow_up_callback_id": "Retorno criado em scheduled_callbacks quando a triagem foi follow_up.",
    "column:user_preferences.dashboard_layout": "Layout de widgets do dashboard (array de {id, visible}); null = usa o padrao do cliente",
    "table:queue_skill_requirements": "Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id).",
+   "table:schema_migrations": "Ledger de migrations aplicadas. Escrito pelo workflow de deploy, nao por migration. ",
    "column:call_sessions.origem_sistema": "Sistema que pediu a ligacao via deep link (singu|champions|supply|finance|dp|loggi|lalamove|estoki|zapp|gifts). Nulo quando o operador discou direto no Hello.",
    "column:call_sessions.origem_ref": "Identificador do registro no sistema de origem (id do contato, da OS, do pedido). Nulo quando nao veio ref no deep link.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
@@ -37608,9 +37690,10 @@
      "add_to_dnc",
      "check_calling_hours",
      "check_dnc",
+     "get_call_queues_overview",
      "record_trunk_usage"
     ],
-    "deps_count": 48
+    "deps_count": 52
    },
    {
     "path": "",
@@ -37773,9 +37856,10 @@
      "charge"
     ],
     "rpc_transitive": [
-     "contact_insights_metrics"
+     "contact_insights_metrics",
+     "get_contact_interaction_metrics"
     ],
-    "deps_count": 16
+    "deps_count": 19
    },
    {
     "path": "",
@@ -37997,8 +38081,10 @@
     "invokes_transitive": [
      "charge"
     ],
-    "rpc_transitive": [],
-    "deps_count": 12
+    "rpc_transitive": [
+     "hold_events_orfaos"
+    ],
+    "deps_count": 16
    },
    {
     "path": "",
@@ -41802,7 +41888,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 409,
+  "components_count": 411,
   "hooks": [
    {
     "name": "useContacts",
@@ -41921,6 +42007,10 @@
     "file": "src/hooks/useAgentFinancialLeaderboard.ts"
    },
    {
+    "name": "useAgentQualityRanking",
+    "file": "src/hooks/useAgentQualityRanking.ts"
+   },
+   {
     "name": "useAgentRanking",
     "file": "src/hooks/useAgentRanking.ts"
    },
@@ -42037,6 +42127,10 @@
     "file": "src/hooks/useCallQueues.ts"
    },
    {
+    "name": "useCallQueuesOverview",
+    "file": "src/hooks/useCallQueuesOverview.ts"
+   },
+   {
     "name": "useCallRecording",
     "file": "src/hooks/useCallRecording.ts"
    },
@@ -42131,6 +42225,10 @@
    {
     "name": "useContactInsights",
     "file": "src/hooks/useContactInsights.ts"
+   },
+   {
+    "name": "useContactInteractionMetrics",
+    "file": "src/hooks/useContactInteractionMetrics.ts"
    },
    {
     "name": "useContacts",
@@ -42267,6 +42365,10 @@
    {
     "name": "useHealthCheck",
     "file": "src/hooks/useHealthCheck.ts"
+   },
+   {
+    "name": "useHoldEventsOrfaos",
+    "file": "src/hooks/useHoldEventsOrfaos.ts"
    },
    {
     "name": "useHoldMetrics",
@@ -42897,7 +42999,7 @@
   {
    "module": "scripts",
    "files": 47,
-   "lines": 11800,
+   "lines": 11832,
    "tables": [
     "a",
     "contacts",
@@ -43057,8 +43159,8 @@
   },
   {
    "module": "src/components",
-   "files": 409,
-   "lines": 49180,
+   "files": 411,
+   "lines": 49377,
    "tables": [
     "accounts",
     "agent_goals",
@@ -43263,8 +43365,8 @@
     "src/components/calls/AudioOutputSelector.tsx",
     "src/components/calls/ConferenceSection.tsx",
     "src/components/calls/CrmSuggestionsCard.tsx",
-    "src/components/calls/HoldReminderSettings.tsx",
-    "src/components/calls/LiveTranscription.tsx"
+    "src/components/calls/HoldEventsIntegridadeCard.tsx",
+    "src/components/calls/HoldReminderSettings.tsx"
    ]
   },
   {
@@ -43326,8 +43428,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 410,
-   "lines": 55311,
+   "files": 418,
+   "lines": 55780,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -43480,6 +43582,7 @@
     "useActiveCallsRealtime.ts: useActiveCallsRealtime",
     "useAdherence.ts: AdherenceData, useAdherence",
     "useAgentFinancialLeaderboard.ts: AgentLeaderboardRow, useAgentFinancialLeaderboard, agentLeaderboardToCSV",
+    "useAgentQualityRanking.ts: AGENT_QUALITY_RANKING_KEY, AgentQualityRankingRow, useAgentQualityRanking",
     "useAgentRanking.ts: AgentStats, AgentGoals, PerformanceDataPoint, DEFAULT_GOALS, AGENT_COLORS, useAgentRanking",
     "useAgentStatus.ts: useAgentStatus",
     "useAlertHistory.ts: AlertItem, AlertStats, useAlertHistory",
@@ -43507,11 +43610,10 @@
     "useCallPark.ts: ParkCallInput, useCallPark",
     "useCallPlaylists.ts: CallPlaylist, PlaylistItem, useCallPlaylists, usePlaylistItems",
     "useCallQueues.ts: CallQueueMember, useCallQueues",
+    "useCallQueuesOverview.ts: CALL_QUEUES_OVERVIEW_KEY, CallQueueOverviewRow, parseCallQueuesOverview, useCallQueuesOverview",
     "useCallRecording.ts: useCallRecording",
     "useCallScoring.ts: CallScoreResult, ScoreCallInput, useCallScoring",
-    "useCallSearch.ts: CallSearchResult, CallSearchFilters, useCallSearch",
-    "useCallSession.ts: useCallSession",
-    "useCallTimers.ts: useCallTimers"
+    "useCallSearch.ts: CallSearchResult, CallSearchFilters, useCallSearch"
    ],
    "docs": [
     "useColaboradores.ts: Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.",
@@ -43552,6 +43654,7 @@
     "src/hooks/useActiveCallsRealtime.ts",
     "src/hooks/useAdherence.ts",
     "src/hooks/useAgentFinancialLeaderboard.ts",
+    "src/hooks/useAgentQualityRanking.ts",
     "src/hooks/useAgentRanking.ts",
     "src/hooks/useAgentStatus.ts",
     "src/hooks/useAlertHistory.ts",
@@ -43579,6 +43682,7 @@
     "src/hooks/useCallPark.ts",
     "src/hooks/useCallPlaylists.ts",
     "src/hooks/useCallQueues.ts",
+    "src/hooks/useCallQueuesOverview.ts",
     "src/hooks/useCallRecording.ts",
     "src/hooks/useCallScoring.ts",
     "src/hooks/useCallSearch.ts",
@@ -43598,6 +43702,7 @@
     "src/hooks/useConsent.ts",
     "src/hooks/useContactAlerts.ts",
     "src/hooks/useContactInsights.ts",
+    "src/hooks/useContactInteractionMetrics.ts",
     "src/hooks/useContacts.ts",
     "src/hooks/useConversations.ts",
     "src/hooks/useCriticalAlertNotifications.ts",
@@ -43620,16 +43725,13 @@
     "src/hooks/useExtensionAudit.ts",
     "src/hooks/useExtensionAuditHistory.ts",
     "src/hooks/useExtensionsAdmin.ts",
-    "src/hooks/useExtensionsOverview.ts",
-    "src/hooks/useFinancialImpact.ts",
-    "src/hooks/useForecastVolume.ts",
-    "src/hooks/useGamification.ts"
+    "src/hooks/useExtensionsOverview.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8751,
+   "lines": 8776,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -43828,8 +43930,8 @@
   },
   {
    "module": "src/pages",
-   "files": 174,
-   "lines": 27181,
+   "files": 175,
+   "lines": 27521,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -44305,8 +44407,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 379,
-   "lines": 28237,
+   "files": 381,
+   "lines": 28427,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44412,14 +44514,15 @@
   },
   {
    "module": "supabase/tests",
-   "files": 87,
-   "lines": 10935,
+   "files": 88,
+   "lines": 11095,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
     "supabase/tests/add_missing_fks_rls_test.sql",
     "supabase/tests/agents_status_vocabulario_rls_test.sql",
     "supabase/tests/barramento_eventos_rls_test.sql",
@@ -44498,8 +44601,7 @@
     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
     "supabase/tests/role_helpers_stable_rls_test.sql",
     "supabase/tests/role_source_of_truth_rls_test.sql",
-    "supabase/tests/search_path_helpers_valido_rls_test.sql",
-    "supabase/tests/storage_objects_policies_rls_test.sql"
+    "supabase/tests/search_path_helpers_valido_rls_test.sql"
    ]
   },
   {
@@ -48252,14 +48354,23 @@
    "get_agent_performance": [
     "src/pages/Reports.tsx"
    ],
+   "get_agent_quality_ranking": [
+    "src/hooks/useAgentQualityRanking.ts"
+   ],
    "get_agents_with_active_calls": [
     "src/hooks/useDashboardData.ts"
    ],
    "get_call_history_with_summaries": [
     "src/hooks/useCallHistory.ts"
    ],
+   "get_call_queues_overview": [
+    "src/hooks/useCallQueuesOverview.ts"
+   ],
    "get_call_volume_stats": [
     "src/hooks/useDashboardData.ts"
+   ],
+   "get_contact_interaction_metrics": [
+    "src/hooks/useContactInteractionMetrics.ts"
    ],
    "get_cron_health": [
     "src/pages/admin/DatabaseHealth.tsx"
@@ -48268,6 +48379,9 @@
     "src/hooks/useDashboardData.ts"
    ],
    "get_database_health_snapshot": [
+    "src/pages/admin/DatabaseHealth.tsx"
+   ],
+   "get_index_usage": [
     "src/pages/admin/DatabaseHealth.tsx"
    ],
    "get_optimistic_lock_stats": [
@@ -48290,6 +48404,9 @@
    ],
    "ghost_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "hold_events_orfaos": [
+    "src/hooks/useHoldEventsOrfaos.ts"
    ],
    "increment_weekly_stats": [
     "src/hooks/useGamification.ts"
@@ -50180,6 +50297,11 @@
     "values": "default | midnight | ocean | sunset | forest"
    },
    {
+    "file": "src/hooks/useAgentQualityRanking.ts",
+    "name": "AGENT_QUALITY_RANKING_KEY",
+    "values": "'agent-quality-ranking'"
+   },
+   {
     "file": "src/hooks/useAlertsExport.ts",
     "name": "ExportScope",
     "values": "all | critical | unread"
@@ -50215,6 +50337,11 @@
     "values": "all | short | medium | long"
    },
    {
+    "file": "src/hooks/useCallQueuesOverview.ts",
+    "name": "CALL_QUEUES_OVERVIEW_KEY",
+    "values": "'call-queues-overview'"
+   },
+   {
     "file": "src/hooks/useCallTriage.ts",
     "name": "TriagemIA",
     "values": "resolved | follow_up"
@@ -50233,6 +50360,11 @@
     "file": "src/hooks/useConsent.ts",
     "name": "ConsentType",
     "values": "marketing | transactional | recording | data_processing"
+   },
+   {
+    "file": "src/hooks/useContactInteractionMetrics.ts",
+    "name": "CONTACT_INTERACTION_METRICS_KEY",
+    "values": "'contact-interaction-metrics'"
    },
    {
     "file": "src/hooks/useConversations.ts",
@@ -50293,6 +50425,11 @@
     "file": "src/hooks/useExtensionsOverview.ts",
     "name": "AgentStatus",
     "values": "available | busy | away | offline | inactive"
+   },
+   {
+    "file": "src/hooks/useHoldEventsOrfaos.ts",
+    "name": "HOLD_EVENTS_ORFAOS_KEY",
+    "values": "'hold-events-orfaos'"
    },
    {
     "file": "src/hooks/useKbArticleHistory.ts",
@@ -54032,6 +54169,10 @@
    {
     "file": "src/pages/admin/SecurityAuditDashboard.tsx",
     "text": "').order('created_at', { ascending: false }).limit(200),"
+   },
+   {
+    "file": "src/pages/admin/database-health/IndexUsageCard.tsx",
+    "text": "consumidor -- ela nao pode receber grant direto para `authenticated` porque le"
    },
    {
     "file": "supabase/functions/_shared/adherence.ts",
@@ -69945,6 +70086,10 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/hooks/useCallQueuesOverview.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/useClientErrors.ts",
     "line": "const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
    },
@@ -69954,6 +70099,10 @@
    },
    {
     "file": "src/hooks/useColaboradores.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useContactInteractionMetrics.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
@@ -70011,6 +70160,10 @@
    {
     "file": "src/hooks/useHealthCheck.ts",
     "line": "const timer = setTimeout(() => settle(() => { throw new Error('Timeout'); }), 5000);"
+   },
+   {
+    "file": "src/hooks/useHoldEventsOrfaos.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/hooks/useHoldReminder.ts",
@@ -72521,6 +72674,22 @@
     "name": "nome ausente vira celula vazia"
    },
    {
+    "file": "src/hooks/__tests__/useAgentQualityRanking.test.tsx",
+    "name": "useAgentQualityRanking"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentQualityRanking.test.tsx",
+    "name": "devolve as linhas do ranking e passa a janela em horas"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentQualityRanking.test.tsx",
+    "name": "propaga o erro do supabase em vez de engolir"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentQualityRanking.test.tsx",
+    "name": "devolve lista vazia quando a RPC nao traz linha"
+   },
+   {
     "file": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
     "name": "useAgentRanking (coverage)"
    },
@@ -73633,6 +73802,38 @@
     "name": "erro no toggle avisa e loga"
    },
    {
+    "file": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+    "name": "parseCallQueuesOverview"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+    "name": "deriva os membros desativados a partir de total menos ativos"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+    "name": "nunca devolve desativados negativo quando o total vem menor que os ativos"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+    "name": "devolve lista vazia para payload que nao e array"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+    "name": "useCallQueuesOverview"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+    "name": "le a visao agregada do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+    "name": "propaga o erro do supabase"
+   },
+   {
+    "file": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+    "name": "devolve lista vazia quando nao ha fila cadastrada"
+   },
+   {
     "file": "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
     "name": "useCallRecording"
    },
@@ -74195,6 +74396,34 @@
    {
     "file": "src/hooks/__tests__/useContactInsights.coverage.test.tsx",
     "name": "handles fetch error gracefully"
+   },
+   {
+    "file": "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+    "name": "parseContactInteractionMetrics"
+   },
+   {
+    "file": "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+    "name": "converte o jsonb da RPC e ordena os mapas por quantidade"
+   },
+   {
+    "file": "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+    "name": "nao quebra com payload vazio, nulo ou com formato errado"
+   },
+   {
+    "file": "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+    "name": "useContactInteractionMetrics"
+   },
+   {
+    "file": "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+    "name": "chama a RPC com a janela pedida"
+   },
+   {
+    "file": "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+    "name": "propaga o erro do supabase"
+   },
+   {
+    "file": "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+    "name": "entrega zeros quando nao ha interacao na janela"
    },
    {
     "file": "src/hooks/__tests__/useContacts.conflict.test.ts",
@@ -75379,6 +75608,22 @@
    {
     "file": "src/hooks/__tests__/useHealthCheck.coverage.test.tsx",
     "name": "erro não-Error vira Unknown error"
+   },
+   {
+    "file": "src/hooks/__tests__/useHoldEventsOrfaos.test.tsx",
+    "name": "useHoldEventsOrfaos"
+   },
+   {
+    "file": "src/hooks/__tests__/useHoldEventsOrfaos.test.tsx",
+    "name": "le a primeira linha devolvida pela RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useHoldEventsOrfaos.test.tsx",
+    "name": "propaga o erro do supabase"
+   },
+   {
+    "file": "src/hooks/__tests__/useHoldEventsOrfaos.test.tsx",
+    "name": "entrega zeros quando a RPC nao devolve linha (tabela vazia)"
    },
    {
     "file": "src/hooks/__tests__/useHoldMetrics.coverage.test.tsx",
@@ -97048,12 +97293,12 @@
    },
    "check_idle_indexes": {
     "args": "",
-    "returns": "TABLE(schemaname text, relname text, indexrelname text, index_size_bytes bigint, index_size_pretty text)",
+    "returns": "table (\n  schemaname text,\n  relname text,\n  indexrelname text,\n  index_size_bytes bigint,\n  index_size_pretty text\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20260712112627_4ad8101d-5e02-4b1c-a570-f8338fc90f70.sql",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT s.schemaname::text, s.relname::text, s.indexrelname::text, pg_relation_size(s.indexrelid)::bigint AS index_size_bytes, pg_size_pretty(pg_relation_size(s.indexrelid))::text AS index_size_pretty FROM pg_stat_user_indexes s JOIN pg_index i ON i.indexrelid = s.indexrelid WHERE s.schemaname = 'public' AND s.idx_scan = 0 AND NOT i.indisunique AND NOT i.indisprimary AND pg_relation_size(s.indexrelid) > 1048576 ORDER BY pg_relation_size(s.indexrelid) DESC;",
+    "body": "select s.schemaname::text, s.relname::text, s.indexrelname::text, pg_relation_size(s.indexrelid)::bigint as index_size_bytes, pg_size_pretty(pg_relation_size(s.indexrelid))::text as index_size_pretty from pg_stat_user_indexes s join pg_index i on i.indexrelid = s.indexrelid where s.schemaname = 'public' and s.idx_scan = 0 and not i.indisunique and not i.indisprimary and pg_relation_size(s.indexrelid) > 1048576 and public.is_admin_user((select auth.uid())) order by pg_relation_size(s.indexrelid) desc;",
     "raises": [],
     "tables": [
      "pg_index",
@@ -98207,6 +98452,19 @@
      "rh_colaboradores_espelho",
      "rh_dp_colaboradores",
      "v_total"
+    ]
+   },
+   "get_index_usage": {
+    "args": "p_limit integer default 200",
+    "returns": "table (\n  schemaname text,\n  tablename text,\n  indexname text,\n  index_scans bigint,\n  tuples_read bigint,\n  tuples_fetched bigint,\n  index_size_bytes bigint,\n  index_size_pretty text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select s.schemaname::text, s.relname::text, s.indexrelname::text, s.idx_scan::bigint, s.idx_tup_read::bigint, s.idx_tup_fetch::bigint, pg_relation_size(s.indexrelid)::bigint, pg_size_pretty(pg_relation_size(s.indexrelid))::text from pg_stat_user_indexes s where s.schemaname = 'public' and public.is_admin_user((select auth.uid())) order by s.idx_scan desc, pg_relation_size(s.indexrelid) desc limit greatest(1, least(coalesce(p_limit, 200), 1000));",
+    "raises": [],
+    "tables": [
+     "pg_stat_user_indexes"
     ]
    },
    "eventos_reservar_lote": {
@@ -100043,8 +100301,8 @@
   "db_generated": [],
   "db_views": {
    "migration_status": {
-    "body": "SELECT sm.version, sm.name, sm.applied_at, sm.applied_by, sm.execution_time_ms, sm.success, CASE WHEN mr.id IS NOT NULL THEN 'Rolled Back' ELSE 'Applied' END AS status FROM schema_migrations sm LEFT JOIN migration_rollbacks mr ON sm.version = mr.version ORDER BY sm.version DESC",
-    "src": "supabase/migrations/20250101000000_versioning.sql"
+    "body": "select sm.version, sm.name, sm.applied_at, sm.applied_by, sm.execution_time_ms, sm.success, case when mr.id is not null then 'Rolled Back' else 'Applied' end as status from public.schema_migrations sm left join public.migration_rollbacks mr on sm.version = mr.version order by sm.version desc",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
    },
    "slow_queries": {
     "body": "SELECT query, calls, total_exec_time / 1000 AS total_seconds, mean_exec_time / 1000 AS avg_seconds, max_exec_time / 1000 AS max_seconds FROM pg_stat_statements WHERE mean_exec_time > 100 ORDER BY mean_exec_time DESC LIMIT 50",
@@ -104480,7 +104738,7 @@
     ]
    },
    "schema_migrations": {
-    "rls": "não encontrado",
+    "rls": "enabled",
     "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
@@ -105617,11 +105875,13 @@
    "supabase/migrations/20261213140000_views_diagnostico_security_invoker_etapa320.sql",
    "supabase/migrations/20261213150000_guard_admin_acl_e_search_path.sql",
    "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+   "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
    "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
    "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+   "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
@@ -105700,6 +105960,7 @@
    "get_cron_health",
    "get_dashboard_stats",
    "get_database_health_snapshot",
+   "get_index_usage",
    "get_optimistic_lock_stats",
    "get_profile_role",
    "get_queue_stats",
@@ -108266,6 +108527,62 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "schema_migrations",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "migration_status",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "migration_status",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_idle_indexes",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_idle_indexes",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_index_usage",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_index_usage",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql"
    },
    {
     "kind": "revoke",
@@ -111625,7 +111942,7 @@
    "`conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "201/215 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …",
+   "200/215 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -111808,7 +112125,7 @@
   },
   "scripts/ai-context/cenarios.mjs": {
    "path": "scripts/ai-context/cenarios.mjs",
-   "lines": 174,
+   "lines": 175,
    "tables": [
     {
      "table": "t",
@@ -112064,7 +112381,7 @@
   },
   "scripts/ai-context/gerar.mjs": {
    "path": "scripts/ai-context/gerar.mjs",
-   "lines": 925,
+   "lines": 956,
    "env": [
     "AI_CONTEXT_DIR",
     "AI_CONTEXT_PUBLICACAO",
@@ -112086,6 +112403,9 @@
      "params": "text, parent, depth",
      "body": "const re2 = /\\{\\s*(?:[^{}]*?\\b)?path:\\s*['\"]([^'\"]*)['\"]([^{}]*(?:\\{[^{}]*\\}[^{}]*)*)/g; let mm; while ((mm = re2.exec(text))) { const body = mm[2].replace(/children\\s*:\\s*\\[[\\s\\S]*$/, ''); const compM = /(?:element|Component|component|lazy)\\s*:\\s*(?:<)?(?:\\(\\)\\s*=>\\s*import\\(\\s*['\"]([^'\"]+)['\"]\\s*\\))?([A-Z]\\w*)?/.exec(body); const full = joinPath(parent, mm[1]); if (compM && (compM[1] || compM[2])) rotas.push(mk({ caminho: full, componente: compM[2] || null, arquivo: compM[1] ? resolveImport(rf …"
     }
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "scripts/ai-context/gerar.unit.mjs": {
@@ -114465,6 +114785,13 @@
      "params": "s: CrmFieldSuggestion",
      "body": "const value = editing[s.id] ?? s.suggested_value; accept({ id: s.id, contactId: contactId ?? null, field: s.field_name, value }); cancelEdit(s.id);"
     }
+   ]
+  },
+  "src/components/calls/HoldEventsIntegridadeCard.tsx": {
+   "path": "src/components/calls/HoldEventsIntegridadeCard.tsx",
+   "lines": 94,
+   "exports": [
+    "function HoldEventsIntegridadeCard"
    ]
   },
   "src/components/calls/HoldReminderSettings.tsx": {
@@ -118039,6 +118366,13 @@
     }
    ]
   },
+  "src/components/queues/QueueMembershipSummary.tsx": {
+   "path": "src/components/queues/QueueMembershipSummary.tsx",
+   "lines": 103,
+   "exports": [
+    "function QueueMembershipSummary"
+   ]
+  },
   "src/components/queues/QueueSkillDialog.tsx": {
    "path": "src/components/queues/QueueSkillDialog.tsx",
    "lines": 71,
@@ -119898,6 +120232,27 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/hooks/useAgentQualityRanking.ts": {
+   "path": "src/hooks/useAgentQualityRanking.ts",
+   "lines": 32,
+   "exports": [
+    "const AGENT_QUALITY_RANKING_KEY",
+    "interface AgentQualityRankingRow",
+    "function useAgentQualityRanking"
+   ],
+   "rpc": [
+    "get_agent_quality_ranking"
+   ],
+   "enums": [
+    {
+     "name": "AGENT_QUALITY_RANKING_KEY",
+     "values": "'agent-quality-ranking'"
+    }
+   ],
+   "hooks": [
+    "useAgentQualityRanking"
+   ]
+  },
   "src/hooks/useAgentRanking.ts": {
    "path": "src/hooks/useAgentRanking.ts",
    "lines": 360,
@@ -121196,6 +121551,31 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/hooks/useCallQueuesOverview.ts": {
+   "path": "src/hooks/useCallQueuesOverview.ts",
+   "lines": 60,
+   "exports": [
+    "const CALL_QUEUES_OVERVIEW_KEY",
+    "interface CallQueueOverviewRow",
+    "function parseCallQueuesOverview",
+    "function useCallQueuesOverview"
+   ],
+   "rpc": [
+    "get_call_queues_overview"
+   ],
+   "enums": [
+    {
+     "name": "CALL_QUEUES_OVERVIEW_KEY",
+     "values": "'call-queues-overview'"
+    }
+   ],
+   "hooks": [
+    "useCallQueuesOverview"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/useCallRecording.ts": {
    "path": "src/hooks/useCallRecording.ts",
    "lines": 144,
@@ -121914,6 +122294,31 @@
    ],
    "hooks": [
     "useContactInsights"
+   ]
+  },
+  "src/hooks/useContactInteractionMetrics.ts": {
+   "path": "src/hooks/useContactInteractionMetrics.ts",
+   "lines": 57,
+   "exports": [
+    "const CONTACT_INTERACTION_METRICS_KEY",
+    "interface ContactInteractionMetrics",
+    "function parseContactInteractionMetrics",
+    "function useContactInteractionMetrics"
+   ],
+   "rpc": [
+    "get_contact_interaction_metrics"
+   ],
+   "enums": [
+    {
+     "name": "CONTACT_INTERACTION_METRICS_KEY",
+     "values": "'contact-interaction-metrics'"
+    }
+   ],
+   "hooks": [
+    "useContactInteractionMetrics"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/useContacts.ts": {
@@ -123461,6 +123866,30 @@
    ],
    "pagination": [
     "1"
+   ]
+  },
+  "src/hooks/useHoldEventsOrfaos.ts": {
+   "path": "src/hooks/useHoldEventsOrfaos.ts",
+   "lines": 43,
+   "exports": [
+    "const HOLD_EVENTS_ORFAOS_KEY",
+    "interface HoldEventsOrfaos",
+    "function useHoldEventsOrfaos"
+   ],
+   "rpc": [
+    "hold_events_orfaos"
+   ],
+   "enums": [
+    {
+     "name": "HOLD_EVENTS_ORFAOS_KEY",
+     "values": "'hold-events-orfaos'"
+    }
+   ],
+   "hooks": [
+    "useHoldEventsOrfaos"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/useHoldMetrics.ts": {
@@ -128487,6 +128916,17 @@
     "nome ausente vira celula vazia"
    ]
   },
+  "src/hooks/__tests__/useAgentQualityRanking.test.tsx": {
+   "path": "src/hooks/__tests__/useAgentQualityRanking.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "useAgentQualityRanking",
+    "devolve as linhas do ranking e passa a janela em horas",
+    "propaga o erro do supabase em vez de engolir",
+    "devolve lista vazia quando a RPC nao traz linha"
+   ]
+  },
   "src/hooks/__tests__/useAgentRanking.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
    "lines": 250,
@@ -129016,6 +129456,21 @@
     "erro no toggle avisa e loga"
    ]
   },
+  "src/hooks/__tests__/useCallQueuesOverview.test.tsx": {
+   "path": "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "parseCallQueuesOverview",
+    "deriva os membros desativados a partir de total menos ativos",
+    "nunca devolve desativados negativo quando o total vem menor que os ativos",
+    "devolve lista vazia para payload que nao e array",
+    "useCallQueuesOverview",
+    "le a visao agregada do banco",
+    "propaga o erro do supabase",
+    "devolve lista vazia quando nao ha fila cadastrada"
+   ]
+  },
   "src/hooks/__tests__/useCallRecording.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
    "lines": 154,
@@ -129284,6 +129739,20 @@
     "returns empty metrics with no contacts",
     "computes distributions across varied personality profiles",
     "handles fetch error gracefully"
+   ]
+  },
+  "src/hooks/__tests__/useContactInteractionMetrics.test.tsx": {
+   "path": "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "parseContactInteractionMetrics",
+    "converte o jsonb da RPC e ordena os mapas por quantidade",
+    "nao quebra com payload vazio, nulo ou com formato errado",
+    "useContactInteractionMetrics",
+    "chama a RPC com a janela pedida",
+    "propaga o erro do supabase",
+    "entrega zeros quando nao ha interacao na janela"
    ]
   },
   "src/hooks/__tests__/useContacts.conflict.test.ts": {
@@ -129839,6 +130308,17 @@
     "mais de 2 falhas => down",
     "realtime com status não-SUBSCRIBED rejeita",
     "erro não-Error vira Unknown error"
+   ]
+  },
+  "src/hooks/__tests__/useHoldEventsOrfaos.test.tsx": {
+   "path": "src/hooks/__tests__/useHoldEventsOrfaos.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "useHoldEventsOrfaos",
+    "le a primeira linha devolvida pela RPC",
+    "propaga o erro do supabase",
+    "entrega zeros quando a RPC nao devolve linha (tabela vazia)"
    ]
   },
   "src/hooks/__tests__/useHoldMetrics.coverage.test.tsx": {
@@ -132100,7 +132580,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8617,
+   "lines": 8642,
    "exports": [
     "type Json",
     "type Database",
@@ -137430,7 +137910,7 @@
   },
   "src/pages/CallQueues.tsx": {
    "path": "src/pages/CallQueues.tsx",
-   "lines": 231,
+   "lines": 234,
    "exports": [
     "default CallQueues"
    ],
@@ -137538,7 +138018,7 @@
   },
   "src/pages/ContactInsights.tsx": {
    "path": "src/pages/ContactInsights.tsx",
-   "lines": 270,
+   "lines": 365,
    "exports": [
     "default ContactInsights"
    ]
@@ -137736,7 +138216,7 @@
   },
   "src/pages/HoldMetrics.tsx": {
    "path": "src/pages/HoldMetrics.tsx",
-   "lines": 177,
+   "lines": 180,
    "exports": [
     "function HoldMetrics"
    ]
@@ -139697,7 +140177,7 @@
   },
   "src/pages/admin/DatabaseHealth.tsx": {
    "path": "src/pages/admin/DatabaseHealth.tsx",
-   "lines": 135,
+   "lines": 154,
    "exports": [
     "function DatabaseHealth"
    ],
@@ -139721,6 +140201,7 @@
     "check_idle_indexes",
     "get_cron_health",
     "get_database_health_snapshot",
+    "get_index_usage",
     "get_top_slow_queries"
    ],
    "navigates": [
@@ -139871,7 +140352,7 @@
   },
   "src/pages/admin/VoiceQuality.tsx": {
    "path": "src/pages/admin/VoiceQuality.tsx",
-   "lines": 150,
+   "lines": 219,
    "exports": [
     "function VoiceQuality"
    ],
@@ -140003,6 +140484,16 @@
     "Falha ao copiar SQL"
    ]
   },
+  "src/pages/admin/database-health/IndexUsageCard.tsx": {
+   "path": "src/pages/admin/database-health/IndexUsageCard.tsx",
+   "lines": 140,
+   "exports": [
+    "function IndexUsageCard"
+   ],
+   "rule_comments": [
+    "consumidor -- ela nao pode receber grant direto para `authenticated` porque le"
+   ]
+  },
   "src/pages/admin/database-health/SlowQueriesCard.tsx": {
    "path": "src/pages/admin/database-health/SlowQueriesCard.tsx",
    "lines": 49,
@@ -140019,12 +140510,13 @@
   },
   "src/pages/admin/database-health/types.ts": {
    "path": "src/pages/admin/database-health/types.ts",
-   "lines": 81,
+   "lines": 92,
    "exports": [
     "type BloatRow",
     "type TopTable",
     "type SlowQuery",
     "type IdleIndex",
+    "type IndexUsageRow",
     "type IndexDropAuditRow",
     "interface Snapshot",
     "function formatBytes",
@@ -151638,6 +152130,15 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql": {
+   "path": "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
+   "lines": 172,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261217061000_indice_fk_ai_call_triage_created_by.sql": {
+   "path": "supabase/migrations/20261217061000_indice_fk_ai_call_triage_created_by.sql",
+   "lines": 18
+  },
   "supabase/migrations/20261219120000_ligacao_origem_externa.sql": {
    "path": "supabase/migrations/20261219120000_ligacao_origem_externa.sql",
    "lines": 26
@@ -151696,6 +152197,12 @@
     "v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];",
     "v_resta := p_horas * interval '1 hour';"
    ],
+   "uses_service_role": true
+  },
+  "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql": {
+   "path": "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
+   "lines": 160,
+   "is_test": true,
    "uses_service_role": true
   },
   "supabase/tests/add_missing_fks_rls_test.sql": {
@@ -152554,10 +153061,42 @@
   }
  },
  "git": {
-  "sha": "68f5f79090184c91fc2fa1718dcf8588ce96340b",
+  "sha": "41ad67fac7f8726f83dbe6591bbc64e265b94c77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "41ad67f",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)",
+    "files": [
+     ".gitignore",
+     "scripts/ai-context/cenarios.mjs",
+     "scripts/ai-context/gerar.mjs",
+     "src/components/calls/HoldEventsIntegridadeCard.tsx",
+     "src/components/queues/QueueMembershipSummary.tsx",
+     "src/hooks/__tests__/useAgentQualityRanking.test.tsx",
+     "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
+     "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
+     "src/hooks/__tests__/useHoldEventsOrfaos.test.tsx",
+     "src/hooks/useAgentQualityRanking.ts",
+     "src/hooks/useCallQueuesOverview.ts",
+     "src/hooks/useContactInteractionMetrics.ts",
+     "src/hooks/useHoldEventsOrfaos.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/CallQueues.tsx",
+     "src/pages/ContactInsights.tsx",
+     "src/pages/HoldMetrics.tsx",
+     "src/pages/admin/DatabaseHealth.tsx",
+     "src/pages/admin/VoiceQuality.tsx",
+     "src/pages/admin/database-health/IndexUsageCard.tsx",
+     "src/pages/admin/database-health/types.ts",
+     "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
+     "supabase/migrations/20261217061000_indice_fk_ai_call_triage_created_by.sql",
+     "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql"
+    ]
+   },
    {
     "sha": "68f5f79",
     "date": "2026-12-22",
@@ -152941,15 +153480,6 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "5e3d8be",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(db): restaura o trigger on_auth_user_created e o perfil no cadastro (#863)",
-    "files": [
-     "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -152968,6 +153498,10 @@
    [
     "docs/qa/05-PROGRESSO.md",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "bun.lock",
@@ -153027,10 +153561,6 @@
    ],
    [
     ".github/workflows/remover-edge-function.yml",
-    2
-   ],
-   [
-    "supabase/config.toml",
     2
    ]
   ]

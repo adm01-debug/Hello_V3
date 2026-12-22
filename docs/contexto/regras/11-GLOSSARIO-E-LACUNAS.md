@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `68f5f79090` · branch `main` · 2026-12-22 17:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41ad67fac7` · branch `main` · 2026-12-22 17:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -158,7 +158,7 @@
 | `routing_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `saved_filters` | Filtros salvos por usuários para diferentes entidades | 8 colunas | migration |
 | `scheduled_callbacks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `schema_migrations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `schema_migrations` | Ledger de migrations aplicadas. Escrito pelo workflow de deploy, nao por migration.  | 7 colunas | migration |
 | `scorecard_criteria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `scorecard_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `scorecard_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -238,6 +238,7 @@
 | `ReauthAction` (TS) | change_password \| change_email \| configure_mfa \| admin_action \| delete_account \| export_data \| revoke_sessions |  | `src/contexts/ReauthContext.tsx` |
 | `ThemeMode` (TS) | light \| dark |  | `src/contexts/ThemeContext.tsx` |
 | `ThemeSkin` (TS) | default \| midnight \| ocean \| sunset \| forest |  | `src/contexts/ThemeContext.tsx` |
+| `AGENT_QUALITY_RANKING_KEY` (TS) | 'agent-quality-ranking' |  | `src/hooks/useAgentQualityRanking.ts` |
 | `ExportScope` (TS) | all \| critical \| unread |  | `src/hooks/useAlertsExport.ts` |
 | `ExportFormat` (TS) | csv \| pdf |  | `src/hooks/useAlertsExport.ts` |
 | `AcaoAtalhoChamada` (TS) | atender \| desligar \| mudo \| espera |  | `src/hooks/useAtalhosChamada.ts` |
@@ -245,10 +246,12 @@
 | `DateRangePreset` (TS) | all \| today \| week \| month \| custom |  | `src/hooks/useCallHistory.ts` |
 | `SentimentFilter` (TS) | all \| positive \| neutral \| negative |  | `src/hooks/useCallHistory.ts` |
 | `DurationFilter` (TS) | all \| short \| medium \| long |  | `src/hooks/useCallHistory.ts` |
+| `CALL_QUEUES_OVERVIEW_KEY` (TS) | 'call-queues-overview' |  | `src/hooks/useCallQueuesOverview.ts` |
 | `TriagemIA` (TS) | resolved \| follow_up |  | `src/hooks/useCallTriage.ts` |
 | `CLIENT_ERRORS_QUERY_KEY` (TS) | 'client-errors' |  | `src/hooks/useClientErrors.ts` |
 | `ConsentChannel` (TS) | voice \| sms \| whatsapp \| email |  | `src/hooks/useConsent.ts` |
 | `ConsentType` (TS) | marketing \| transactional \| recording \| data_processing |  | `src/hooks/useConsent.ts` |
+| `CONTACT_INTERACTION_METRICS_KEY` (TS) | 'contact-interaction-metrics' |  | `src/hooks/useContactInteractionMetrics.ts` |
 | `ConversationChannel` (TS) | voice \| whatsapp \| email \| chat \| sms |  | `src/hooks/useConversations.ts` |
 | `ConversationStatus` (TS) | open \| pending \| resolved \| closed \| snoozed |  | `src/hooks/useConversations.ts` |
 | `ConversationPriority` (TS) | low \| normal \| high \| urgent |  | `src/hooks/useConversations.ts` |
@@ -261,6 +264,7 @@
 | `PeriodType` (TS) | today \| week \| month \| all |  | `src/hooks/useExecutiveDashboard.ts` |
 | `ExtensionBulkAction` (TS) | bulk_assign_trunk \| bulk_force_offline \| bulk_export_csv |  | `src/hooks/useExtensionAudit.ts` |
 | `AgentStatus` (TS) | available \| busy \| away \| offline \| inactive |  | `src/hooks/useExtensionsOverview.ts` |
+| `HOLD_EVENTS_ORFAOS_KEY` (TS) | 'hold-events-orfaos' |  | `src/hooks/useHoldEventsOrfaos.ts` |
 | `KbHistoryTone` (TS) | create \| update \| status \| neutral |  | `src/hooks/useKbArticleHistory.ts` |
 | `KB_ARTICLE_HISTORY_QUERY_KEY` (TS) | 'kb-article-history' |  | `src/hooks/useKbArticleHistory.ts` |
 | `MFAMethod` (TS) | totp \| phone \| both |  | `src/hooks/useMFA.ts` |
@@ -303,11 +307,7 @@
 | `PARK_TIMEOUT_ACTIONS` (TS) | 'return_parker', 'ring_group', 'queue', 'extension', 'voicemail', 'hangup', |  | `src/lib/call-park.ts` |
 | `PARKED_CALL_STATUSES` (TS) | 'parked', 'retrieved', 'expired', 'abandoned' |  | `src/lib/call-park.ts` |
 | `QUEUE_STRATEGIES` (TS) | 'ringall', 'roundrobin', 'leastrecent', 'fewestcalls', 'skillbased', |  | `src/lib/call-queue.ts` |
-| `OVERFLOW_ACTIONS` (TS) | 'voicemail', 'transfer_queue', 'callback', 'hangup', |  | `src/lib/call-queue.ts` |
-| `SupportedLang` (TS) | pt \| en \| es \| fr \| it \| de \| ja \| zh |  | `src/lib/language-detection.ts` |
-| `Recommendation` (TS) | block \| defer \| low_priority \| normal \| high_priority |  | `src/lib/outbound-scoring.ts` |
-| `EndedCallStatus` (TS) | completed \| missed \| abandoned |  | `src/lib/pendingCallWrites.ts` |
-| … +47 linhas — lista completa em `context.json` | | | |
+| … +51 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -496,7 +496,7 @@
 - `conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 201/215 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `schema_migrations`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts` …
+- 200/215 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

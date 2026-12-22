@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `68f5f79090184c91fc2fa1718dcf8588ce96340b` (2026-12-22T12:40:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41ad67fac7f8726f83dbe6591bbc64e265b94c77` (2026-12-22T14:40:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1515), SQL (472), Markdown (144), JavaScript (41), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1526), SQL (475), Markdown (144), JavaScript (41), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2221 |
-| arquivos_codigo | 1560 |
-| linhas_codigo | 212749 |
+| arquivos_total | 2235 |
+| arquivos_codigo | 1571 |
+| linhas_codigo | 213812 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
 | modulos | 88 |
-| componentes | 457 |
-| hooks | 213 |
+| componentes | 460 |
+| hooks | 217 |
 | edge_functions | 101 |
 | tabelas | 181 |
-| migrations | 379 |
+| migrations | 381 |
 | cron_jobs | 35 |
-| testes | 628 |
+| testes | 633 |
 | workflows | 9 |
 | scripts | 46 |
 | docs_md | 144 |
 
 ## Onde ficam as coisas
 - telas: src/pages (109), src/routes (1)
-- componentes: src/components (318), src/pages (131), src/contexts (6)
-- hooks: src/hooks (193), src/components (11), src/contexts (6)
+- componentes: src/components (320), src/pages (132), src/contexts (6)
+- hooks: src/hooks (197), src/components (11), src/contexts (6)
 - servicos_logica: src/lib (91), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (502), tests/ (18), co-localizado (*.test) (16)
+- testes: co-localizado (__tests__) (506), tests/ (18), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/diagnostico (12), scripts/inventario (7)
@@ -72,7 +72,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/admin | 0 | 0 | 25 | 20 | 2 | 13 |
 | components/ai | 0 | 0 | 7 | 3 | 2 | 3 |
 | components/auth | 0 | 0 | 8 | 13 | 2 | 6 |
-| components/calls | 0 | 0 | 24 | 47 | 18 | 32 |
+| components/calls | 0 | 0 | 25 | 48 | 18 | 32 |
 | components/compliance | 0 | 0 | 19 | 3 | 0 | 8 |
 | components/contacts | 0 | 0 | 14 | 6 | 3 | 7 |
 | components/conversation-intelligence | 0 | 0 | 7 | 5 | 2 | 5 |
@@ -80,12 +80,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/dialer | 0 | 0 | 16 | 26 | 6 | 23 |
 | components/executive | 0 | 0 | 18 | 29 | 6 | 22 |
 | components/gamification | 0 | 0 | 7 | 3 | 0 | 7 |
-| components/layout | 0 | 0 | 9 | 254 | 73 | 161 |
+| components/layout | 0 | 0 | 9 | 258 | 77 | 161 |
 | components/navigation | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/network | 0 | 0 | 17 | 17 | 12 | 3 |
+| components/network | 0 | 0 | 17 | 17 | 15 | 3 |
 | components/observability | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/queue-alerts | 0 | 0 | 8 | 1 | 0 | 1 |
-| components/queues | 0 | 0 | 6 | 23 | 6 | 23 |
+| components/queues | 0 | 0 | 7 | 24 | 6 | 23 |
 | components/ranking | 0 | 0 | 6 | 1 | 0 | 5 |
 | components/security-alerts | 0 | 0 | 11 | 0 | 0 | 0 |
 | components/settings | 0 | 0 | 7 | 9 | 2 | 7 |
@@ -93,16 +93,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 42 | 7 | 0 | 0 |
 | components/voice | 0 | 0 | 7 | 4 | 2 | 1 |
 | contexts | 0 | 0 | 6 | 22 | 6 | 19 |
-| hooks | 0 | 0 | 187 | 238 | 59 | 140 |
+| hooks | 0 | 0 | 191 | 242 | 63 | 140 |
 | hooks/auth | 0 | 0 | 5 | 5 | 0 | 2 |
-| lib | 0 | 0 | 62 | 135 | 34 | 85 |
+| lib | 0 | 0 | 62 | 137 | 35 | 85 |
 | lib/validation | 0 | 0 | 5 | 7 | 1 | 0 |
-| pages | 91 | 96 | 96 | 218 | 73 | 149 |
-| pages/admin | 10 | 10 | 18 | 44 | 5 | 22 |
+| pages | 91 | 96 | 96 | 221 | 77 | 149 |
+| pages/admin | 10 | 10 | 19 | 45 | 5 | 22 |
 | pages/call-analytics | 0 | 0 | 7 | 1 | 0 | 2 |
 | pages/marketing | 2 | 3 | 4 | 0 | 0 | 0 |
 | pages/roles | 0 | 0 | 6 | 1 | 0 | 3 |
-| routes | 0 | 1 | 3 | 241 | 76 | 159 |
+| routes | 0 | 1 | 3 | 245 | 80 | 159 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/PhoneDialer.tsx
@@ -243,13 +243,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `bitrix-api` — tabelas: -; chamada por 1 arquivo(s) do front
 - `chat-widget-session` (verify_jwt=false) — tabelas: agents, chat_sessions, conversation_messages, conversations, routing_rules; chamada por 1 arquivo(s) do front
 - `chatbot-respond` — tabelas: bot_conversations, chat_sessions, conversation_messages, conversations, kb_articles, system_settings; chamada por 1 arquivo(s) do front
-- `check-alerts` — tabelas: call_alerts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `check-calling-hours` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `check-alerts` — tabelas: call_alerts; chamada por 1 arquivo(s) do front
+- `check-calling-hours` — tabelas: -; chamada por 1 arquivo(s) do front
 - `check-contact-alerts` — tabelas: contact_alerts, contacts; chamada por 2 arquivo(s) do front
-- `check-dnc` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `check-dnc` — tabelas: -; chamada por 1 arquivo(s) do front
 - `check-goals` — tabelas: call_alerts, call_sessions, dashboard_goals, goal_violations, queue_metrics_settings; chamada por 1 arquivo(s) do front
-- `check-hold-alerts` — tabelas: call_alerts, hold_alert_settings, hold_events; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `check-queue-metrics` (verify_jwt=false) — tabelas: call_alerts, call_sessions, queue_metrics_settings; chamada por 0 arquivo(s) do front
+- `check-hold-alerts` — tabelas: call_alerts, hold_alert_settings, hold_events; chamada por 1 arquivo(s) do front
+- `check-queue-metrics` (verify_jwt=false) — tabelas: call_alerts, call_sessions, queue_metrics_settings; chamada por 1 arquivo(s) do front
 - `cleanup-lock-conflicts` (verify_jwt=false) — tabelas: optimistic_lock_conflicts, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `cleanup-recordings` (verify_jwt=false) — tabelas: call_recordings, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `compute-account-health` — tabelas: accounts, call_sessions, call_summaries, churn_risk_signals, survey_responses; chamada por 1 arquivo(s) do front
@@ -257,8 +257,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `compute-best-time` — tabelas: contact_engagement_patterns, contacts; chamada por 1 arquivo(s) do front
 - `compute-deal-health` — tabelas: call_key_moments, call_sessions, call_summaries, deals; chamada por 1 arquivo(s) do front
 - `data-lake-flush` (verify_jwt=false) — tabelas: data_lake_exports, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
-- `database-backup` — tabelas: audit_logs, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `database-cleanup` — tabelas: account_lockouts, audit_logs, login_attempts, rate_limit_alerts, rate_limit_logs, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `database-backup` — tabelas: audit_logs, user_roles; chamada por 1 arquivo(s) do front
+- `database-cleanup` — tabelas: account_lockouts, audit_logs, login_attempts, rate_limit_alerts, rate_limit_logs, user_roles; chamada por 1 arquivo(s) do front
 - `detect-churn-risk` — tabelas: accounts, call_key_moments, call_sessions, call_summaries, churn_risk_signals; chamada por 1 arquivo(s) do front
 - `detect-key-moments` — tabelas: call_key_moments; chamada por 2 arquivo(s) do front
 - `dialer-pacing-tick` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front, por SQL/cron
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `notify-blocked-ip` — tabelas: -; chamada por 1 arquivo(s) do front
 - `notify-new-device` — tabelas: -; chamada por 1 arquivo(s) do front
 - `ocr-virtual-fax` — tabelas: virtual_fax; chamada por 1 arquivo(s) do front
-- `process-digest` — tabelas: notification_preferences, notifications; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `process-digest` — tabelas: notification_preferences, notifications; chamada por 1 arquivo(s) do front
 - `realtime-analysis` — tabelas: -; chamada por 1 arquivo(s) do front
 - `record-consent` — tabelas: consent_records, user_profiles; chamada por 1 arquivo(s) do front
 - `redact-sensitive-audio` — tabelas: call_transcriptions, redaction_log; chamada por 1 arquivo(s) do front
@@ -309,8 +309,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `verify-voice` — tabelas: call_sessions, fraud_signals, voice_prints; chamada por 1 arquivo(s) do front
 - `voice-command` — tabelas: -; chamada por 1 arquivo(s) do front
 - `voice-transcribe` — tabelas: -; chamada por 2 arquivo(s) do front
-- `voip-anomaly-detector` — tabelas: call_quality_metrics; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `voip-anomaly-remediation` — tabelas: voip_recommendation_actions; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `voip-anomaly-detector` — tabelas: call_quality_metrics; chamada por 1 arquivo(s) do front
+- `voip-anomaly-remediation` — tabelas: voip_recommendation_actions; chamada por 1 arquivo(s) do front
 - `voip-capacity-forecast` — tabelas: call_sessions; chamada por 1 arquivo(s) do front
 - `voip-capacity-recommendations` — tabelas: agents; chamada por 1 arquivo(s) do front
 - `voip-diagnostic-voice-qa` — tabelas: call_quality_metrics, voip_quality_alerts, voip_recommendation_actions; chamada por 1 arquivo(s) do front
@@ -318,7 +318,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `voip-executive-summary` — tabelas: call_quality_metrics, call_sessions, voip_quality_alerts; chamada por 1 arquivo(s) do front
 - `voip-failover-notifier` — tabelas: agent_trunk_assignments, notifications, voip_trunks; chamada por 0 arquivo(s) do front
 - `voip-load-test` — tabelas: call_quality_metrics; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `voip-quality-alerts-summary` — tabelas: voip_quality_alerts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `voip-quality-alerts-summary` — tabelas: voip_quality_alerts; chamada por 1 arquivo(s) do front
 - `voip-quality-forecast` — tabelas: call_quality_metrics; chamada por 1 arquivo(s) do front
 - `voip-quality-heatmap` — tabelas: call_quality_metrics; chamada por 1 arquivo(s) do front
 - `voip-recommendation-history` — tabelas: voip_recommendation_actions; chamada por 1 arquivo(s) do front
@@ -333,7 +333,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `webauthn-challenge` (verify_jwt=false) — tabelas: user_passkeys, user_profiles, webauthn_challenges; chamada por 1 arquivo(s) do front
 - `webhook-handler` (verify_jwt=false) — tabelas: audit_logs; chamada por 0 arquivo(s) do front
 - `whatsapp-inbound` (verify_jwt=false) — tabelas: agents, contacts, conversation_messages, conversations, routing_rules; chamada por 0 arquivo(s) do front
-- `whatsapp-rewrite` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `whatsapp-rewrite` — tabelas: -; chamada por 1 arquivo(s) do front
 
 ## Cron jobs (pg_cron / vercel)
 - `cadence-tick` */15 * * * * (20261128100000_cadence_tick_motor.sql)
@@ -388,9 +388,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
 - menu_sem_destino: 2 — ex.: FAQ -> /landing#faq, Soluções -> /landing#solucoes
-- edges_orfas: 12 — ex.: check-alerts, check-calling-hours, check-dnc
+- edges_orfas: 1 — ex.: voip-load-test
 - edges_chamadas_sem_pasta: 0
-- tabelas_sem_rls: 2 — ex.: migration_rollbacks, schema_migrations
+- tabelas_sem_rls: 1 — ex.: migration_rollbacks
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 0
 - rpcs_sem_definicao: 3 — ex.: tarefas_api_atualizar, tarefas_api_listar, tarefas_processar_evento
@@ -402,18 +402,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12539 nós · 32194 arestas · 1126 comunidades · grafo do commit `68f5f790`
-- comunidades maiores: lucide-react (311), vitest (205), supabase/client.ts (203), buildCorsHeaders (193), 5. Em uso por rota (188), react (168), cn (167), usePageTitle.ts (159), @tanstack/react-query (155), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (124), Logger (111), safe-date.ts (107)
+- 12590 nós · 32356 arestas · 1140 comunidades · grafo do commit `41ad67fa`
+- comunidades maiores: lucide-react (390), supabase/client.ts (315), vitest (312), react (240), cn (239), 5. Em uso por rota (229), usePageTitle (193), traceHeaders (166), useAuthContext (153), @tanstack/react-query (139), resilience.ts (116), buildCorsHeaders (115)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (155)
+- docs/qa/05-PROGRESSO.md (154)
 - docs/edge-functions/README.md (54)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (19)
 - docs/qa/04-PLANO.md (18)
-- src/integrations/supabase/types.ts (13)
+- src/integrations/supabase/types.ts (14)
 - .github/workflows/ci.yml (12)
 - bun.lock (11)
 - package.json (9)
@@ -468,6 +468,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `41ad67f` feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)
 - 2026-12-22 `68f5f79` docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)
 - 2026-12-22 `11dc7b9` chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)
 - 2026-12-21 `739035d` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)
@@ -482,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `868536c` chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)
 - 2026-12-17 `64993bd` test(rls): prova com sessao real que authenticated le o espelho do DP (#898)
 - 2026-12-17 `62642af` docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)
-- 2026-12-17 `4f230a4` fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

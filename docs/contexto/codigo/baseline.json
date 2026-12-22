@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "68f5f79090184c91fc2fa1718dcf8588ce96340b",
+  "commit": "41ad67fac7f8726f83dbe6591bbc64e265b94c77",
   "branch": "main",
-  "data_commit": "2026-12-22T12:40:13-03:00",
+  "data_commit": "2026-12-22T14:40:39-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "41ad67f",
+    "data": "2026-12-22",
+    "assunto": "feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)"
+   },
    {
     "sha": "68f5f79",
     "data": "2026-12-22",
@@ -126,22 +131,17 @@
     "sha": "d014b7d",
     "data": "2026-12-14",
     "assunto": "docs(auditoria): quarta passada - as 10 branches remotas conferidas por blob (#886)"
-   },
-   {
-    "sha": "7fa1ef9",
-    "data": "2026-12-13",
-    "assunto": "fix(scorecards): so anuncia status alterado quando a linha foi gravada de fato (#885)"
    }
   ],
-  "arquivos_mudados_7d": 112,
+  "arquivos_mudados_7d": 135,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 264
+    "mudancas": 268
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 155
+    "mudancas": 154
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "pasta": "docs/edge-functions/README.md",
@@ -176,11 +176,11 @@
     "mudancas": 38
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 28
+    "pasta": "src/pages/admin",
+    "mudancas": 32
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "src/components/network",
     "mudancas": 28
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 155
+    "mudancas": 154
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -282,10 +282,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/qa/03-ACHADOS.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "inventario/estado/edges.json",
     "mudancas": 5
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2221,
-  "arquivos_codigo": 1560,
-  "linhas_codigo": 212749,
+  "arquivos_total": 2235,
+  "arquivos_codigo": 1571,
+  "linhas_codigo": 213812,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 88,
-  "componentes": 457,
-  "hooks": 213,
+  "componentes": 460,
+  "hooks": 217,
   "edge_functions": 101,
   "tabelas": 181,
-  "migrations": 379,
+  "migrations": 381,
   "cron_jobs": 35,
-  "testes": 628,
+  "testes": 633,
   "workflows": 9,
   "scripts": 46,
   "docs_md": 144
@@ -348,7 +348,7 @@
   },
   "scripts/ai-context": {
    "arquivos": 3,
-   "linhas": 1461
+   "linhas": 1493
   },
   "scripts/audit-edge-functions.ts": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 409,
-   "linhas": 49180
+   "arquivos": 411,
+   "linhas": 49377
   },
   "src/contexts": {
    "arquivos": 7,
@@ -419,12 +419,12 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 410,
-   "linhas": 55311
+   "arquivos": 418,
+   "linhas": 55780
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8751
+   "linhas": 8776
   },
   "src/lib": {
    "arquivos": 189,
@@ -435,8 +435,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 174,
-   "linhas": 27181
+   "arquivos": 175,
+   "linhas": 27521
   },
   "src/routes": {
    "arquivos": 5,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8617
+   "linhas": 8642
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -482,7 +482,7 @@
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
-   "linhas": 925
+   "linhas": 956
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
@@ -580,13 +580,13 @@
  "todos": [
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
-   "linha": 188,
+   "linha": 204,
    "tipo": "TODO",
    "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
-   "linha": 222,
+   "linha": 244,
    "tipo": "TODO",
    "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(l); return m ? { linha: i + 1, tipo: m[1], texto: m[2]"
   },
@@ -623,23 +623,11 @@
    "Soluções -> /landing#solucoes"
   ],
   "edges_orfas": [
-   "check-alerts",
-   "check-calling-hours",
-   "check-dnc",
-   "check-hold-alerts",
-   "database-backup",
-   "database-cleanup",
-   "process-digest",
-   "voip-anomaly-detector",
-   "voip-anomaly-remediation",
-   "voip-load-test",
-   "voip-quality-alerts-summary",
-   "whatsapp-rewrite"
+   "voip-load-test"
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [
-   "migration_rollbacks",
-   "schema_migrations"
+   "migration_rollbacks"
   ],
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [],

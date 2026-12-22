@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 457,
+ "total": 460,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -976,6 +976,22 @@
    "tabelas": [
     "call_transcriptions"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/calls/HoldEventsIntegridadeCard.tsx",
+   "exports": [
+    "HoldEventsIntegridadeCard"
+   ],
+   "export_default": null,
+   "linhas": 94,
+   "dominio": "components/calls",
+   "hooks_locais": [
+    "useHoldEventsOrfaos"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -3552,6 +3568,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/queues/QueueMembershipSummary.tsx",
+   "exports": [
+    "QueueMembershipSummary"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "dominio": "components/queues",
+   "hooks_locais": [
+    "useCallQueuesOverview"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/queues/QueueSkillDialog.tsx",
    "exports": [
     "QueueSkillDialog",
@@ -4293,7 +4325,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 209,
+   "usado_por": 211,
    "orfao": false
   },
   {
@@ -4358,7 +4390,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 243,
+   "usado_por": 246,
    "orfao": false
   },
   {
@@ -4504,7 +4536,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "orfao": false
   },
   {
@@ -4751,7 +4783,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -4814,7 +4846,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 33,
    "orfao": false
   },
   {
@@ -5277,6 +5309,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin/database-health/IndexUsageCard.tsx",
+   "exports": [
+    "IndexUsageCard"
+   ],
+   "export_default": null,
+   "linhas": 140,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin/database-health/SlowQueriesCard.tsx",
    "exports": [
     "SlowQueriesCard"
@@ -5310,7 +5356,7 @@
     "DatabaseHealth"
    ],
    "export_default": "DatabaseHealth",
-   "linhas": 135,
+   "linhas": 154,
    "dominio": "pages/admin",
    "hooks_locais": [
     "usePageTitle"
@@ -5425,9 +5471,11 @@
     "VoiceQuality"
    ],
    "export_default": "VoiceQuality",
-   "linhas": 150,
+   "linhas": 219,
    "dominio": "pages/admin",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAgentQualityRanking"
+   ],
    "tabelas": [
     "call_quality_metrics"
    ],
@@ -5848,7 +5896,7 @@
     "CallQueues"
    ],
    "export_default": "CallQueues",
-   "linhas": 231,
+   "linhas": 234,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -5968,10 +6016,11 @@
     "ContactInsights"
    ],
    "export_default": "ContactInsights",
-   "linhas": 270,
+   "linhas": 365,
    "dominio": "pages",
    "hooks_locais": [
     "useContactInsights",
+    "useContactInteractionMetrics",
     "usePageTitle"
    ],
    "tabelas": [],
@@ -6178,7 +6227,7 @@
     "HoldMetrics"
    ],
    "export_default": "HoldMetrics",
-   "linhas": 177,
+   "linhas": 180,
    "dominio": "pages",
    "hooks_locais": [
     "useHoldMetrics",

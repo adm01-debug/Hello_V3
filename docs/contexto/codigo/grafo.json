@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1019,
- "arestas": 4112,
+ "nos": 1026,
+ "arestas": 4140,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 295
+   "importado_por": 299
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 243
+   "importado_por": 246
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 209
+   "importado_por": 211
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -33,12 +33,12 @@
    "importado_por": 110
   },
   {
-   "arquivo": "supabase/functions/_shared/cors.ts",
+   "arquivo": "src/components/ui/input.tsx",
    "importado_por": 105
   },
   {
-   "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 104
+   "arquivo": "supabase/functions/_shared/cors.ts",
+   "importado_por": 105
   },
   {
    "arquivo": "src/hooks/usePageTitle.ts",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 63
+   "importado_por": 68
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -89,11 +89,11 @@
    "importado_por": 34
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 31
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 33
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
+   "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 31
   },
   {
@@ -129,6 +129,10 @@
    "importado_por": 24
   },
   {
+   "arquivo": "src/lib/safe-number.ts",
+   "importado_por": 22
+  },
+  {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 21
   },
@@ -142,10 +146,6 @@
   },
   {
    "arquivo": "src/hooks/useAuth.ts",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "src/lib/safe-number.ts",
    "importado_por": 19
   },
   {

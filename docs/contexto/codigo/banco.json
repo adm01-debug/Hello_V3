@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 379,
+ "migrations": 381,
  "seeds": [],
  "avisos": [
   "47 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -115,6 +115,7 @@
   "get_cron_health",
   "get_dashboard_stats",
   "get_database_health_snapshot",
+  "get_index_usage",
   "get_optimistic_lock_stats",
   "get_profile_role",
   "get_queue_stats",
@@ -2863,6 +2864,11 @@
      "nome": "ai_call_triage_hash_analista_uidx",
      "colunas": "transcript_hash, created_by",
      "unico": true
+    },
+    {
+     "nome": "idx_ai_call_triage_created_by",
+     "colunas": "created_by",
+     "unico": false
     },
     {
      "nome": "idx_ai_call_triage_follow_up_callback_id",
@@ -17855,14 +17861,14 @@
      "tipo": "timestamp",
      "nn": false,
      "pk": false,
-     "default": "CURRENT_TIMESTAMP",
+     "default": "current_timestamp",
      "ref": null
     },
     "applied_by": {
      "tipo": "varchar(255)",
      "nn": false,
      "pk": false,
-     "default": "CURRENT_USER",
+     "default": "current_user",
      "ref": null
     },
     "checksum": {
@@ -17890,7 +17896,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": "TRUE",
+     "default": "true",
      "ref": null
     },
     "version": {
@@ -17901,7 +17907,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [],
@@ -17909,7 +17915,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "scorecard_criteria": {
@@ -23054,6 +23060,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_agent_quality_ranking",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_agents_with_active_calls",
    "definida": true,
    "usada_em": 1
@@ -23064,7 +23075,17 @@
    "usada_em": 1
   },
   {
+   "nome": "get_call_queues_overview",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_call_volume_stats",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_contact_interaction_metrics",
    "definida": true,
    "usada_em": 1
   },
@@ -23080,6 +23101,11 @@
   },
   {
    "nome": "get_database_health_snapshot",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_index_usage",
    "definida": true,
    "usada_em": 1
   },
@@ -23110,6 +23136,11 @@
   },
   {
    "nome": "get_webhook_flush_daily",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "hold_events_orfaos",
    "definida": true,
    "usada_em": 1
   },

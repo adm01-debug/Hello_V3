@@ -478,6 +478,11 @@
    "src/hooks/useCrmFieldSuggestions.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/calls/HoldEventsIntegridadeCard.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useHoldEventsOrfaos.ts"
+  ],
   "src/components/calls/HoldReminderSettings.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1799,6 +1804,13 @@
    "src/lib/call-queue.ts",
    "src/lib/queue-audio.ts"
   ],
+  "src/components/queues/QueueMembershipSummary.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useCallQueuesOverview.ts"
+  ],
   "src/components/queues/QueueSkillDialog.tsx": [
    "src/components/queues/QueueSkillRequirements.tsx",
    "src/components/ui/dialog.tsx",
@@ -2374,6 +2386,9 @@
   "src/hooks/useAgentFinancialLeaderboard.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useAgentQualityRanking.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useAgentRanking.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/error-message.ts",
@@ -2498,6 +2513,10 @@
    "src/lib/call-queue.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useCallQueuesOverview.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/safe-number.ts"
+  ],
   "src/hooks/useCallRecording.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/audio/preferredDevices.ts",
@@ -2576,6 +2595,10 @@
    "src/hooks/useContacts.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/useContactInteractionMetrics.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/safe-number.ts"
   ],
   "src/hooks/useContacts.ts": [
    "src/integrations/supabase/client.ts",
@@ -2717,6 +2740,10 @@
   "src/hooks/useHealthCheck.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/tracing.ts"
+  ],
+  "src/hooks/useHoldEventsOrfaos.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/safe-number.ts"
   ],
   "src/hooks/useHoldMetrics.ts": [
    "src/integrations/supabase/client.ts"
@@ -3607,6 +3634,7 @@
    "src/components/queues/QueueAudioLibrary.tsx",
    "src/components/queues/QueueCard.tsx",
    "src/components/queues/QueueFormDialog.tsx",
+   "src/components/queues/QueueMembershipSummary.tsx",
    "src/components/queues/QueueSkillDialog.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/alert.tsx",
@@ -3681,7 +3709,9 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/components/ui/skeleton.tsx",
    "src/hooks/useContactInsights.ts",
+   "src/hooks/useContactInteractionMetrics.ts",
    "src/hooks/usePageTitle.ts",
    "src/lib/safe-date.ts"
   ],
@@ -3816,6 +3846,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/HoldMetrics.tsx": [
+   "src/components/calls/HoldEventsIntegridadeCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
@@ -4635,6 +4666,7 @@
    "src/pages/admin/database-health/CronHealthCard.tsx",
    "src/pages/admin/database-health/DropAuditCard.tsx",
    "src/pages/admin/database-health/IdleIndexesCard.tsx",
+   "src/pages/admin/database-health/IndexUsageCard.tsx",
    "src/pages/admin/database-health/SlowQueriesCard.tsx",
    "src/pages/admin/database-health/TopTablesCard.tsx",
    "src/pages/admin/database-health/types.ts"
@@ -4700,7 +4732,9 @@
   "src/pages/admin/VoiceQuality.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
+   "src/hooks/useAgentQualityRanking.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/admin/VoipTrunksAdmin.tsx": [
@@ -4761,6 +4795,14 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
+   "src/pages/admin/database-health/types.ts"
+  ],
+  "src/pages/admin/database-health/IndexUsageCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
    "src/pages/admin/database-health/types.ts"
   ],
   "src/pages/admin/database-health/SlowQueriesCard.tsx": [

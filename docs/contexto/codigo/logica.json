@@ -317,7 +317,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 258,
+   "usado_por": 262,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -371,7 +371,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8617,
+   "linhas": 8642,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2234,7 +2234,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/admin",
     "components/alerts",

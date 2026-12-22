@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 213,
+ "total": 217,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -11,7 +11,7 @@
     "useC",
     "useX"
    ],
-   "linhas": 174,
+   "linhas": 175,
    "dominio": null,
    "tabelas": [
     "fantasma",
@@ -816,6 +816,28 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useAgentQualityRanking.ts",
+   "hooks_exportados": [
+    "useAgentQualityRanking"
+   ],
+   "linhas": 32,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_agent_quality_ranking"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/admin/VoiceQuality.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useAgentRanking.ts",
    "hooks_exportados": [
     "useAgentRanking"
@@ -1007,7 +1029,9 @@
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "voip-anomaly-remediation"
+   ],
    "hooks_internos": [
     "useMutation",
     "useQueryClient"
@@ -1525,6 +1549,28 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useCallQueuesOverview.ts",
+   "hooks_exportados": [
+    "useCallQueuesOverview"
+   ],
+   "linhas": 60,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_call_queues_overview"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/queues/QueueMembershipSummary.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useCallRecording.ts",
    "hooks_exportados": [
     "useCallRecording"
@@ -1985,6 +2031,28 @@
     "useEffect",
     "useMemo",
     "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/ContactInsights.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useContactInteractionMetrics.ts",
+   "hooks_exportados": [
+    "useContactInteractionMetrics"
+   ],
+   "linhas": 57,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_contact_interaction_metrics"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -2790,6 +2858,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/ObservabilityDashboard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useHoldEventsOrfaos.ts",
+   "hooks_exportados": [
+    "useHoldEventsOrfaos"
+   ],
+   "linhas": 43,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "hold_events_orfaos"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/calls/HoldEventsIntegridadeCard.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -4929,7 +5019,9 @@
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "voip-anomaly-detector"
+   ],
    "hooks_internos": [
     "usePageVisibility",
     "useQuery"
@@ -5081,7 +5173,9 @@
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "voip-quality-alerts-summary"
+   ],
    "hooks_internos": [],
    "canais_realtime": [],
    "usado_por": 1,
@@ -5476,7 +5570,9 @@
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "whatsapp-rewrite"
+   ],
    "hooks_internos": [
     "useCallback",
     "useState"

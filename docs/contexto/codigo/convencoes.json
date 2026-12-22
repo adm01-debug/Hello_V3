@@ -7,12 +7,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (318)",
-   "src/pages (131)",
+   "src/components (320)",
+   "src/pages (132)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (193)",
+   "src/hooks (197)",
    "src/components (11)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (502)",
+   "co-localizado (__tests__) (506)",
    "tests/ (18)",
    "co-localizado (*.test) (16)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 17,
  "extensao_componentes": [
-  ".tsx (457)"
+  ".tsx (460)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)",
    "docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)",
    "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)",
    "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)",
-   "feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)",
-   "fix(discador): chamada recebida é gravada como recebida (#913)"
+   "feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)"
   ]
  },
  "pr_template": null,

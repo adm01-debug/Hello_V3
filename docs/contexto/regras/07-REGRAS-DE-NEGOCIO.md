@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `68f5f79090` · branch `main` · 2026-12-22 17:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41ad67fac7` · branch `main` · 2026-12-22 17:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1176,6 +1176,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ReauthAction | change_password \| change_email \| configure_mfa \| admin_action \| delete_account \| export_data \| revoke_sessions | `src/contexts/ReauthContext.tsx` |
 | ThemeMode | light \| dark | `src/contexts/ThemeContext.tsx` |
 | ThemeSkin | default \| midnight \| ocean \| sunset \| forest | `src/contexts/ThemeContext.tsx` |
+| AGENT_QUALITY_RANKING_KEY | 'agent-quality-ranking' | `src/hooks/useAgentQualityRanking.ts` |
 | ExportScope | all \| critical \| unread | `src/hooks/useAlertsExport.ts` |
 | ExportFormat | csv \| pdf | `src/hooks/useAlertsExport.ts` |
 | AcaoAtalhoChamada | atender \| desligar \| mudo \| espera | `src/hooks/useAtalhosChamada.ts` |
@@ -1183,10 +1184,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | DateRangePreset | all \| today \| week \| month \| custom | `src/hooks/useCallHistory.ts` |
 | SentimentFilter | all \| positive \| neutral \| negative | `src/hooks/useCallHistory.ts` |
 | DurationFilter | all \| short \| medium \| long | `src/hooks/useCallHistory.ts` |
+| CALL_QUEUES_OVERVIEW_KEY | 'call-queues-overview' | `src/hooks/useCallQueuesOverview.ts` |
 | TriagemIA | resolved \| follow_up | `src/hooks/useCallTriage.ts` |
 | CLIENT_ERRORS_QUERY_KEY | 'client-errors' | `src/hooks/useClientErrors.ts` |
 | ConsentChannel | voice \| sms \| whatsapp \| email | `src/hooks/useConsent.ts` |
 | ConsentType | marketing \| transactional \| recording \| data_processing | `src/hooks/useConsent.ts` |
+| CONTACT_INTERACTION_METRICS_KEY | 'contact-interaction-metrics' | `src/hooks/useContactInteractionMetrics.ts` |
 | ConversationChannel | voice \| whatsapp \| email \| chat \| sms | `src/hooks/useConversations.ts` |
 | ConversationStatus | open \| pending \| resolved \| closed \| snoozed | `src/hooks/useConversations.ts` |
 | ConversationPriority | low \| normal \| high \| urgent | `src/hooks/useConversations.ts` |
@@ -1199,6 +1202,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | PeriodType | today \| week \| month \| all | `src/hooks/useExecutiveDashboard.ts` |
 | ExtensionBulkAction | bulk_assign_trunk \| bulk_force_offline \| bulk_export_csv | `src/hooks/useExtensionAudit.ts` |
 | AgentStatus | available \| busy \| away \| offline \| inactive | `src/hooks/useExtensionsOverview.ts` |
+| HOLD_EVENTS_ORFAOS_KEY | 'hold-events-orfaos' | `src/hooks/useHoldEventsOrfaos.ts` |
 | KbHistoryTone | create \| update \| status \| neutral | `src/hooks/useKbArticleHistory.ts` |
 | KB_ARTICLE_HISTORY_QUERY_KEY | 'kb-article-history' | `src/hooks/useKbArticleHistory.ts` |
 | MFAMethod | totp \| phone \| both | `src/hooks/useMFA.ts` |
@@ -1698,7 +1702,7 @@ _nenhum item encontrado_
 
 | View | SELECT |
 |---|---|
-| `migration_status` | `SELECT sm.version, sm.name, sm.applied_at, sm.applied_by, sm.execution_time_ms, sm.success, CASE WHEN mr.id IS NOT NULL THEN 'Rolled Back' ELSE 'Applied' END AS status FROM schema_migrations sm LEFT JOIN migration_rollbacks mr ON sm.version = mr.version ORDER BY sm.version DESC` |
+| `migration_status` | `select sm.version, sm.name, sm.applied_at, sm.applied_by, sm.execution_time_ms, sm.success, case when mr.id is not null then 'Rolled Back' else 'Applied' end as status from public.schema_migrations sm left join public.migration_rollbacks mr on sm.version = mr.version order by sm.version desc` |
 | `slow_queries` | `SELECT query, calls, total_exec_time / 1000 AS total_seconds, mean_exec_time / 1000 AS avg_seconds, max_exec_time / 1000 AS max_seconds FROM pg_stat_statements WHERE mean_exec_time > 100 ORDER BY mean_exec_time DESC LIMIT 50` |
 | `financial_impact_daily` | `WITH calls_daily AS ( SELECT date_trunc('day', started_at)::date AS day, COUNT(*) AS total_calls, COALESCE(SUM(duration_seconds), 0) AS total_seconds, COALESCE(SUM(duration_seconds * 15 / 60), 0) AS estimated_cost_cents FROM public.call_sessions WHERE started_at > now() - interval '90 days' GROUP BY …` |
 | `index_usage` | `SELECT schemaname, relname AS tablename, indexrelname AS indexname, idx_scan AS index_scans, idx_tup_read AS tuples_read, idx_tup_fetch AS tuples_fetched, pg_size_pretty(pg_relation_size(indexrelid)) AS index_size FROM pg_stat_user_indexes ORDER BY idx_scan DESC` |
@@ -2310,9 +2314,11 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useCallPark.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useCallQueues.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useCallQueues.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useCallQueuesOverview.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useClientErrors.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useColaboradores.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useColaboradores.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useContactInteractionMetrics.ts` |
 | `if (alert.severity !== 'critical') setTimeout(() => notification.close(), 10000);` | `src/hooks/useCriticalAlertNotifications.ts` |
 | `const start = new Date(now.getTime() - Math.max(days - 1, 0) * 24 * 60 * 60 * 1000);` | `src/hooks/useDealPipelineTrend.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDealPipelineTrend.ts` |
@@ -2327,6 +2333,7 @@ _nenhum item encontrado_
 | `const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useExtensionsOverview.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useFinancialImpact.ts` |
 | `const timer = setTimeout(() => settle(() => { throw new Error('Timeout'); }), 5000);` | `src/hooks/useHealthCheck.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useHoldEventsOrfaos.ts` |
 | `if (alert.severity !== 'critical') setTimeout(() => n.close(), 10000);` | `src/hooks/useHoldReminder.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useOptimisticLockConflicts.ts` |
 | `dialerIntervalRef.current = setTimeout(dial, 2000);` | `src/hooks/usePredictiveDialer.ts` |
@@ -2944,7 +2951,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4420 testes em 532 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4443 testes em 536 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3129,6 +3136,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/pageVisibility.gating.test.tsx` | 8 | etapa 253: poll de painel respeita a visibilidade da aba · ${file} usa usePageVisibility · ${file} nao tem refetchInterval sempre ligado · useQualityMetrics entrega refetchInterval falso com a aba oculta … |
 | `src/hooks/__tests__/slaBreach.test.ts` | 8 | describeSlaBreach · sem primeira resposta e prazo vencido: culpa a primeira resposta · primeira resposta dentro do prazo mas resolucao atrasada · resolucao ainda em aberto conta o atraso contra agora … |
 | `src/hooks/__tests__/useCallHistory.coverage.test.tsx` | 8 | useCallHistory · fetches sessions on mount and maps summary · handles fetch error branch · exercises filters, setters, presets and clearFilters … |
+| `src/hooks/__tests__/useCallQueuesOverview.test.tsx` | 8 | parseCallQueuesOverview · deriva os membros desativados a partir de total menos ativos · nunca devolve desativados negativo quando o total vem menor que os ativos · devolve lista vazia para payload que nao e array … |
 | `src/hooks/__tests__/useCallRecording.coverage.test.tsx` | 8 | useCallRecording · starts recording successfully · handles start recording failure · stopAndSaveRecording returns null when no recorder … |
 | `src/hooks/__tests__/useCoachingTrack.test.tsx` | 8 | useCoachingTrack · sucesso sem trilhas explica que nada foi analisado no periodo · sucesso com trilhas informa a quantidade criada · sucesso sem trilhas mas com agentes pulados mostra os motivos … |
 | `src/hooks/__tests__/useDataLakeExports.test.tsx` | 8 | useDataLakeExports · lista os exports mais recentes · sem linhas devolve lista vazia · erro do banco vira isError … |
@@ -3170,6 +3178,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useBestTimeToContact.coverage.test.tsx` | 7 | useBestTimeToContact (coverage) · loads pattern and top patterns when contactId provided · does not query single pattern when no contactId (disabled) · recompute success path … |
 | `src/hooks/__tests__/useCallMediaInfo.test.tsx` | 7 | rotuloCodec · normaliza mimeType para o rotulo curto · useCallMediaInfo · le codec e RTT reais do getStats … |
 | `src/hooks/__tests__/useCallMediaInjection.test.ts` | 7 | useCallMediaInjection · marca o audio como tocando quando a injecao funciona · tocar o mesmo audio de novo para a reproducao · troca de audio encerrando o anterior … |
+| `src/hooks/__tests__/useContactInteractionMetrics.test.tsx` | 7 | parseContactInteractionMetrics · converte o jsonb da RPC e ordena os mapas por quantidade · nao quebra com payload vazio, nulo ou com formato errado · useContactInteractionMetrics … |
 | `src/hooks/__tests__/useDeviceDetection.coverage.test.tsx` | 7 | useDeviceDetection · returns device info helpers · detects new device when existing sessions and new IP · no notification when no existing sessions … |
 | `src/hooks/__tests__/useDeviceLabel.test.ts` | 7 | useDeviceLabel · hidrata com o valor local antes de qualquer rede · adota o apelido do perfil quando este dispositivo ainda usa o rotulo padrao · apelido local manual vence o perfil e e promovido para o perfil quando este esta vazio … |
 | `src/hooks/__tests__/useExtensionAudit.scenarios.test.ts` | 7 | useExtensionAudit — cenários (fire-and-forget) · envia RPC log_audit_event com payload correto · lida com erro do RPC sem lançar (fire-and-forget) · lida com exception do RPC sem propagar … |
@@ -3246,9 +3255,7 @@ _nenhum item encontrado_
 | `src/pages/roles/__tests__/RolesViewerLegado.test.tsx` | 6 | etapa 091 — papel viewer · nao esta na lista de papeis atribuiveis · todo papel atribuivel tem rotulo · o rotulo do viewer se declara legado … |
 | `src/routes/__tests__/callHistoryAlias.test.tsx` | 6 | alias /call-history -> /history (etapa 266) · /call-history nao renderiza mais CallHistory, e sim o alias · /history continua entregando a pagina real · redireciona /call-history para /history … |
 | `supabase/functions/__tests__/optimistic-lock.test.ts` | 6 | optimistic-lock: migration canonica do trigger existe · optimistic-lock: detecta divergencia de versao e lanca OPTIMISTIC_LOCK_CONFLICT · optimistic-lock: incrementa a versao quando nao ha divergencia · optimistic-lock: conflito e auditado em optimistic_lock_conflicts … |
-| `supabase/functions/_shared/__tests__/allowed-hosts.test.ts` | 6 | aceita hosts públicos https · bloqueia loopback, metadata e esquemas perigosos · faixas privadas são liberáveis apenas com allowPrivate · metadata continua bloqueada mesmo com allowPrivate … |
-| `supabase/functions/_shared/__tests__/cron-db-token_test.ts` | 6 | tokenDoBearer: aceita o formato do cron · tokenDoBearer: recusa header ausente, sem prefixo ou vazio · tokenCronValido: true apenas quando o banco devolve true · tokenCronValido: false quando o banco nega ou erra … |
-| … +232 linhas — lista completa em `context.json` | | |
+| … +236 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3602,6 +3609,7 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/TranslationCenter.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
+| consumidor -- ela nao pode receber grant direto para `authenticated` porque le | `src/pages/admin/database-health/IndexUsageCard.tsx` |
 | * Historico deve vir ordenado por `changed_at` e pode incluir o ultimo ponto | `supabase/functions/_shared/adherence.ts` |
 | * Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração | `supabase/functions/_shared/allowed-hosts.ts` |
 | deve sair sem passar por `assertSafeOutboundUrl`. | `supabase/functions/_shared/allowed-hosts.ts` |
@@ -3734,5 +3742,4 @@ _nenhum item encontrado_
 | Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true, | `supabase/functions/whatsapp-inbound/index.ts` |
 | Erro de dedup não pode derrubar a entrega: registra e segue. | `supabase/functions/whatsapp-inbound/index.ts` |
 | carregado é só o fallback quando nenhuma regra casa. | `supabase/functions/whatsapp-inbound/index.ts` |
-| Required but empty | `supabase/functions/whatsapp-inbound/schema_test.ts` |
-| … +5 linhas — lista completa em `context.json` | |
+| … +6 linhas — lista completa em `context.json` | |

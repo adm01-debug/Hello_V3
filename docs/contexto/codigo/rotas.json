@@ -319,8 +319,10 @@
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
     "useEffect",
+    "useMemo",
     "usePageTitle",
-    "useQuery"
+    "useQuery",
+    "useState"
    ],
    "hooks_locais": [
     "usePageTitle"
@@ -332,6 +334,7 @@
     "check_idle_indexes",
     "get_cron_health",
     "get_database_health_snapshot",
+    "get_index_usage",
     "get_top_slow_queries",
     "log_index_drop_copy"
    ],
@@ -339,7 +342,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -578,19 +581,24 @@
    "arquivo": "src/pages/admin/VoiceQuality.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAgentQualityRanking",
     "useEffect",
     "useQuery"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAgentQualityRanking"
+   ],
    "tabelas": [
     "call_quality_metrics"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_agent_quality_ranking"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 8
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -1340,6 +1348,7 @@
     "useCallContext",
     "useCallMediaInjection",
     "useCallQueues",
+    "useCallQueuesOverview",
     "useCallSession",
     "useCallTimers",
     "useCallTransfer",
@@ -1376,6 +1385,7 @@
     "useCallContext",
     "useCallMediaInjection",
     "useCallQueues",
+    "useCallQueuesOverview",
     "useCallSession",
     "useCallTimers",
     "useCallTransfer",
@@ -1423,6 +1433,7 @@
     "add_to_dnc",
     "check_calling_hours",
     "check_dnc",
+    "get_call_queues_overview",
     "record_trunk_usage"
    ],
    "edges": [
@@ -1440,7 +1451,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 64
   },
   {
    "protegida": false,
@@ -1969,15 +1980,18 @@
    "hooks": [
     "useCallback",
     "useContactInsights",
+    "useContactInteractionMetrics",
     "useContacts",
     "useEffect",
     "useMemo",
     "usePageTitle",
+    "useQuery",
     "useRef",
     "useState"
    ],
    "hooks_locais": [
     "useContactInsights",
+    "useContactInteractionMetrics",
     "useContacts",
     "usePageTitle"
    ],
@@ -1986,13 +2000,14 @@
     "contacts"
    ],
    "rpcs": [
-    "contact_insights_metrics"
+    "contact_insights_metrics",
+    "get_contact_interaction_metrics"
    ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -2733,11 +2748,13 @@
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
     "useEffect",
+    "useHoldEventsOrfaos",
     "useHoldMetrics",
     "usePageTitle",
     "useQuery"
    ],
    "hooks_locais": [
+    "useHoldEventsOrfaos",
     "useHoldMetrics",
     "usePageTitle"
    ],
@@ -2746,12 +2763,14 @@
     "call_sessions",
     "hold_events"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "hold_events_orfaos"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 16
   },
   {
    "protegida": false,
@@ -2879,7 +2898,8 @@
    ],
    "rpcs": [],
    "edges": [
-    "chatbot-respond"
+    "chatbot-respond",
+    "whatsapp-rewrite"
    ],
    "canais_realtime": [
     "conversations-realtime",
@@ -3390,11 +3410,14 @@
     "agent_quality_ranking"
    ],
    "edges": [
+    "voip-anomaly-detector",
+    "voip-anomaly-remediation",
     "voip-capacity-forecast",
     "voip-capacity-recommendations",
     "voip-diagnostic-voice-qa",
     "voip-executive-narrative",
     "voip-executive-summary",
+    "voip-quality-alerts-summary",
     "voip-quality-forecast",
     "voip-quality-heatmap",
     "voip-recommendation-history",

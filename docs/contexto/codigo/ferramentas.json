@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1515)",
-   "SQL (472)",
+   "TypeScript (1526)",
+   "SQL (475)",
    "Markdown (144)",
    "JavaScript (41)",
    "JSON (15)",
@@ -1203,8 +1203,7 @@
   ],
   "menu_com_papeis": [],
   "tabelas_sem_rls": [
-   "migration_rollbacks",
-   "schema_migrations"
+   "migration_rollbacks"
   ]
  },
  "feature_flags": {
