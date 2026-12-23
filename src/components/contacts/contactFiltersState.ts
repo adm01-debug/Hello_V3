@@ -1,5 +1,5 @@
 export type ContactSort = 'recent' | 'name-asc' | 'name-desc' | 'company';
-export type ContactSourceFilter = 'all' | 'manual' | 'bitrix24' | 'auto';
+export type ContactSourceFilter = 'all' | 'manual' | 'singu' | 'auto';
 
 export interface ContactFiltersState {
   source: ContactSourceFilter;

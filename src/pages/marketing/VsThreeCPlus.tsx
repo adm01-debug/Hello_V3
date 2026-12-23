@@ -56,7 +56,7 @@ const rows: Row[] = [
   { category: "Observabilidade", feature: "Cockpit executivo com KPIs em tempo real", ours: true, competitor: "parcial" },
 
   // Integrações
-  { category: "Integrações", feature: "Integração nativa Bitrix24 (bidirecional)", ours: true, competitor: false },
+  { category: "Integrações", feature: "Integração nativa com o CRM próprio (bidirecional)", ours: true, competitor: false },
   { category: "Integrações", feature: "Multilíngue + tradução em tempo real", ours: true, competitor: false },
 ];
 

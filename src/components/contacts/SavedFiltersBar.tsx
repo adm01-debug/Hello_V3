@@ -123,7 +123,7 @@ export const SavedFiltersBar = <T,>({ entityType, current, onApply }: Props<T>) 
                 id="saved-filter-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ex.: Clientes Bitrix com telefone"
+                placeholder="Ex.: Clientes Singu com telefone"
                 maxLength={60}
               />
             </div>

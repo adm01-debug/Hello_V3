@@ -69,9 +69,9 @@ export const ContactCard = ({
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary border border-primary/20 group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.25)] transition-shadow duration-300">
                 {getInitials(contact.name)}
               </div>
-              {contact.source === 'bitrix24' && (
+              {contact.source === 'singu' && (
                 <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-warning flex items-center justify-center shadow-[0_0_8px_hsl(var(--warning)/0.5)]">
-                  <span className="text-[8px] text-warning-foreground font-bold">B</span>
+                  <span className="text-[8px] text-warning-foreground font-bold">S</span>
                 </div>
               )}
             </div>

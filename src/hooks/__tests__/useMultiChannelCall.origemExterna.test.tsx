@@ -1,13 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
-const registerCallMock = vi.fn();
-const finishCallMock = vi.fn();
-
-vi.mock('../useBitrix', () => ({
-  useBitrix: () => ({ registerCall: registerCallMock, finishCall: finishCallMock }),
-}));
-
 interface Chain {
   select: () => Chain; single: () => Chain; order: () => Chain; eq: () => Chain;
   limit: () => Chain; is: () => Chain; in: () => Chain; maybeSingle: () => Chain;
@@ -71,8 +64,6 @@ describe('Fase A4 - a origem do deep link chega em call_sessions', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     insertsCallSessions.length = 0;
-    registerCallMock.mockResolvedValue({ CALL_ID: 987 });
-    finishCallMock.mockResolvedValue({ ok: true });
   });
 
   it('grava origem_sistema e origem_ref quando a ligacao veio de outro sistema', async () => {

@@ -7,8 +7,8 @@ import {
 } from "../allowed-hosts.ts";
 
 Deno.test("aceita hosts públicos https", () => {
-  const url = assertSafeOutboundUrl("https://api.bitrix24.com.br/rest/x.json");
-  assertEquals(url.hostname, "api.bitrix24.com.br");
+  const url = assertSafeOutboundUrl("https://api.exemplo-crm.com/rest/x.json");
+  assertEquals(url.hostname, "api.exemplo-crm.com");
   assert(isHostAllowed("https://hello-v3.vercel.app/"));
 });
 
@@ -43,9 +43,9 @@ Deno.test("metadata continua bloqueada mesmo com allowPrivate", () => {
 });
 
 Deno.test("whitelist de sufixo e portas", () => {
-  assertSafeOutboundUrl("https://api.bitrix24.com.br/rest/", { allowedHostSuffixes: ["bitrix24.com.br"] });
+  assertSafeOutboundUrl("https://api.exemplo-crm.com/rest/", { allowedHostSuffixes: ["exemplo-crm.com"] });
   assertThrows(
-    () => assertSafeOutboundUrl("https://evil.com.br/", { allowedHostSuffixes: ["bitrix24.com.br"] }),
+    () => assertSafeOutboundUrl("https://evil.com.br/", { allowedHostSuffixes: ["exemplo-crm.com"] }),
     SsrfBlockedError,
   );
   assertSafeOutboundUrl("https://example.com:8443/", { allowedPorts: [8443] });
