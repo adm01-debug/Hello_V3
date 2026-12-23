@@ -28,10 +28,10 @@ interface Integration {
 
 const INTEGRATIONS: Integration[] = [
   {
-    slug: "bitrix24",
-    name: "Bitrix24",
+    slug: "crm-proprio",
+    name: "CRM próprio (ecossistema)",
     category: "CRM",
-    description: "Sincronização bidirecional de contatos, deals e histórico de chamadas em tempo real.",
+    description: "Contatos, empresas e histórico de chamadas trocados com o Singu e os demais sistemas pelo barramento de eventos, em tempo real.",
     icon: Building2,
     status: "disponivel",
     featured: true,

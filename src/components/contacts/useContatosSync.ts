@@ -86,5 +86,9 @@ export function useContatosSync({ contacts, createContact, fetchContacts }: Opti
     }
   }, [getContacts, contacts, createContact, fetchContacts]);
 
-  return { sincronizar, isSyncing, isLoading: contatosLoading };
+  return {
+    sincronizarComRede: sincronizar,
+    isSyncing,
+    carregandoRede: contatosLoading,
+  };
 }

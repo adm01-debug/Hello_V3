@@ -130,7 +130,7 @@ const faqs = [
   },
   {
     q: "Integra com meu CRM?",
-    a: "Integração nativa com Bitrix24 (sincronia bidirecional de agentes, departamentos e histórico). API aberta para HubSpot, RD, Pipedrive.",
+    a: "Integração nativa com o CRM próprio do ecossistema (contatos, empresas e histórico de chamadas no barramento de eventos). API aberta para HubSpot, RD, Pipedrive.",
   },
   {
     q: "Como funciona o suporte?",

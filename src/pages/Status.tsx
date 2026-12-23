@@ -109,7 +109,7 @@ export default function Status() {
           },
           {
             label: "Webhooks & Integrações",
-            description: "Bitrix24, WhatsApp e integrações externas",
+            description: "CRM próprio, WhatsApp e integrações externas",
             uptime: webhookUptime,
             samples: webhookSamples,
             incidents: webhookSamples.filter((s) => s.total > 0 && s.ok / s.total < 0.99).length,
