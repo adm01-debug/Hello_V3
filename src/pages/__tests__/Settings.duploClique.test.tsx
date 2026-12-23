@@ -13,7 +13,7 @@ vi.mock('@/hooks/useNotificationPreferences', () => ({
 vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: () => {} }));
 vi.mock('sonner', () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }) }));
 vi.mock('@/components/settings/ProfileSettings', () => ({ ProfileSettings: () => null }));
-vi.mock('@/components/settings/BitrixIntegration', () => ({ BitrixIntegration: () => null }));
+vi.mock('@/components/settings/IntegracoesCrm', () => ({ IntegracoesCrm: () => null }));
 vi.mock('@/components/settings/VoipSettings', () => ({ VoipSettings: () => null }));
 vi.mock('@/components/settings/SystemMaintenancePanel', () => ({ SystemMaintenancePanel: () => null }));
 

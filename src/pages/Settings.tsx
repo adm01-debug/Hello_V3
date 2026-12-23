@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { SystemMaintenancePanel } from '@/components/settings/SystemMaintenancePanel';
 import { ProfileSettings } from '@/components/settings/ProfileSettings';
-import { BitrixIntegration } from '@/components/settings/BitrixIntegration';
+import { IntegracoesCrm } from '@/components/settings/IntegracoesCrm';
 import { VoipSettings } from '@/components/settings/VoipSettings';
 import { ChatWidgetSettings } from '@/components/settings/ChatWidgetSettings';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -255,7 +255,7 @@ const Settings = () => {
           </TabsContent>
 
           <TabsContent value="integrations">
-            <BitrixIntegration />
+            <IntegracoesCrm />
           </TabsContent>
 
           <TabsContent value="voip">

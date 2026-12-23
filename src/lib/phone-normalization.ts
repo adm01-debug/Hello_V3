@@ -1,6 +1,6 @@
 /**
  * Normalização de telefones BR e internacional.
- * Usado por integrações VoIP, Bitrix24, contatos.
+ * Usado por integrações VoIP, contatos e importação.
  */
 
 /** Remove tudo que não for dígito ou '+' inicial. */

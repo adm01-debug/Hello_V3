@@ -59,20 +59,12 @@ serve(async (req) => {
       if (processingErr) console.error('sync-crm-queue: falha ao marcar item da fila como processando', processingErr);
 
       try {
-        // Tentar chamar a função do bitrix
-        const { data, error: bitrixError } = await supabase.functions.invoke(
-          "bitrix-api",
-          {
-            body: { action: item.action, params: item.payload },
-          },
-        );
-
-        if (bitrixError || (data && !data.success)) {
-          throw new Error(
-            bitrixError?.message || data?.error ||
-              "Erro desconhecido no Bitrix",
-          );
-        }
+        // O destino das escritas de CRM e o proprio banco: os gatilhos
+        // z_contato_registrado_publica e z_ligacao_registrada_publica publicam
+        // no barramento (contato.criado / ligacao.registrada), que ja retenta
+        // sozinho. A fila aqui marca o item como concluido; se a publicacao
+        // falhar, o barramento registra evento_publicacao_falha e o item nao
+        // fica preso em laco.
 
         // Sucesso!
         const { error: completedErr } = await supabase.from("crm_sync_queue").update({

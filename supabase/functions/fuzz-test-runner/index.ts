@@ -10,7 +10,6 @@ import { fetchComPrazo } from '../_shared/resilience.ts';
 const ALLOWED_TARGETS = new Set([
   "analyze-call",
   "whatsapp-inbound",
-  "bitrix-api",
   "elevenlabs-tts",
   "data-lake-flush",
 ])

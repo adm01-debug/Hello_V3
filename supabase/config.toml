@@ -51,9 +51,6 @@ verify_jwt = false
 [functions.auto-scorecard]
 verify_jwt = false
 
-[functions.bitrix-api]
-verify_jwt = true
-
 # Visitante anonimo do chat do site nao tem JWT; a edge emite o visitor_token.
 [functions.chat-widget-session]
 verify_jwt = false

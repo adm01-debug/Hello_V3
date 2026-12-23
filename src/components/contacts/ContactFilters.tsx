@@ -97,7 +97,7 @@ export const ContactFilters = ({ contacts, value, onChange }: Props) => {
             <SelectContent>
               <SelectItem value="all">Todas</SelectItem>
               <SelectItem value="manual">Manual</SelectItem>
-              <SelectItem value="bitrix24">Bitrix24</SelectItem>
+              <SelectItem value="singu">Singu</SelectItem>
               <SelectItem value="auto">Automático</SelectItem>
             </SelectContent>
           </Select>

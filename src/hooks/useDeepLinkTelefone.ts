@@ -72,8 +72,8 @@ type Resolucao =
 /**
  * Acha o contato pelo telefone; cria quando nao existe.
  * Busca tanto o E.164 quanto os digitos puros porque o banco tem as duas formas
- * (`normalizePhoneForStorage` em useContacts.ts guarda E.164, registros antigos
- * vindos do Bitrix guardam digitos).
+ * (`normalizePhoneForStorage` em useContacts.ts guarda E.164, registros
+ * antigos de importacao guardam digitos).
  */
 export async function resolverContatoDoDeepLink(
   telefone: string,

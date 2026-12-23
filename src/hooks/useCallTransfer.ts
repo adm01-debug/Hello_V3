@@ -19,11 +19,11 @@ export function useCallTransfer(
   stopDurationTimer: (callId: string) => void,
   setCallHistory: React.Dispatch<React.SetStateAction<CallSession[]>>,
   /**
-   * Fecha a sessão da chamada no banco (call_sessions/call_summaries) e no CRM
-   * (Bitrix), igual ao que endCall já faz. Antes, completeTransfer só mexia em
-   * estado local do React: o call_sessions de uma chamada transferida nunca
-   * ganhava ended_at/status final, e o CALL_ID do Bitrix nunca era fechado —
-   * a chamada ficava "aberta" para sempre nos relatórios (103/104).
+   * Fecha a sessão da chamada no banco (call_sessions/call_summaries), igual ao
+   * que endCall já faz. Antes, completeTransfer só mexia em estado local do
+   * React: o call_sessions de uma chamada transferida nunca ganhava
+   * ended_at/status final — a chamada ficava "aberta" para sempre nos
+   * relatórios (103/104).
    */
   closeCallSessionInDb?: (ended: CallSession) => void,
 ) {
