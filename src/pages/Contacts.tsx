@@ -34,12 +34,18 @@ import {
 } from '@/components/contacts/contactFiltersState';
 import { ContactPagination } from '@/components/contacts/ContactPagination';
 import { type PageSize } from '@/components/contacts/pagination';
-import { useBitrixSync } from '@/components/contacts/useBitrixSync';
+import { useContatosSync } from '@/components/contacts/useContatosSync';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
 import { dialerUrl } from '@/lib/dialerLink';
 
 const DEFAULT_PAGE_SIZE: PageSize = 24;
+
+/**
+ * `source` gravado pelos produtores do barramento (contato.criado) e pelas
+ * importacoes que substituiram o Bitrix. A aba "Da rede" mostra so estes.
+ */
+const ORIGENS_DA_REDE = new Set(['singu', 'rede', 'import', 'bitrix24']);
 
 interface ContactsSavedFilter {
   search: string;
@@ -59,7 +65,7 @@ const Contacts = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [editContact, setEditContact] = useState<Contact | null>(null);
   const [filters, setFilters] = useState<ContactFiltersState>(defaultContactFilters);
-  const [tab, setTab] = useState<'all' | 'favorites' | 'bitrix'>('all');
+  const [tab, setTab] = useState<'all' | 'favorites' | 'rede'>('all');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(DEFAULT_PAGE_SIZE);
 
@@ -74,7 +80,7 @@ const Contacts = () => {
     [setSearch],
   );
 
-  const { syncWithBitrix, isSyncing, bitrixLoading } = useBitrixSync({
+  const { sincronizarComRede, isSyncing, carregandoRede } = useContatosSync({
     contacts,
     createContact,
     fetchContacts,
@@ -133,17 +139,19 @@ const Contacts = () => {
     () => filteredContacts.filter((c) => favorites.includes(c.id)),
     [filteredContacts, favorites],
   );
-  const bitrixContacts = useMemo(
-    () => filteredContacts.filter((c) => c.source === 'bitrix24'),
+  // Contatos que chegaram de outro sistema do ecossistema (Singu e demais
+  // origens do barramento). Substitui a antiga aba "Bitrix24".
+  const contactsDaRede = useMemo(
+    () => filteredContacts.filter((c) => ORIGENS_DA_REDE.has(c.source ?? '')),
     [filteredContacts],
   );
-  const totalBitrix = useMemo(
-    () => contacts.filter((c) => c.source === 'bitrix24').length,
+  const totalDaRede = useMemo(
+    () => contacts.filter((c) => ORIGENS_DA_REDE.has(c.source ?? '')).length,
     [contacts],
   );
 
   const activeList =
-    tab === 'favorites' ? favoriteContacts : tab === 'bitrix' ? bitrixContacts : filteredContacts;
+    tab === 'favorites' ? favoriteContacts : tab === 'rede' ? contactsDaRede : filteredContacts;
 
   // Reset da paginação quando filtros/busca/aba mudam
   useEffect(() => {
@@ -219,15 +227,15 @@ const Contacts = () => {
           <Button
             variant="outline"
             className="gap-2 border-border/50 hover:border-primary/30 hover:shadow-[0_0_12px_hsl(var(--primary)/0.1)]"
-            onClick={syncWithBitrix}
-            disabled={isSyncing || bitrixLoading}
+            onClick={sincronizarComRede}
+            disabled={isSyncing || carregandoRede}
           >
             {isSyncing ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <CloudDownload className="h-4 w-4" />
             )}
-            Sincronizar Bitrix
+            Sincronizar com a rede
           </Button>
           <Button
             variant="outline"
@@ -268,7 +276,7 @@ const Contacts = () => {
 
       <Tabs
         value={tab}
-        onValueChange={(v) => setTab(v as 'all' | 'favorites' | 'bitrix')}
+        onValueChange={(v) => setTab(v as 'all' | 'favorites' | 'rede')}
         className="relative"
       >
         <TabsList className="bg-muted/50 border border-border/30">
@@ -292,12 +300,12 @@ const Contacts = () => {
             </Badge>
           </TabsTrigger>
           <TabsTrigger
-            value="bitrix"
+            value="rede"
             className="gap-2 data-[state=active]:shadow-[0_0_10px_hsl(var(--primary)/0.15)]"
           >
-            Bitrix24
+            Da rede
             <Badge variant="secondary" className="ml-1 bg-primary/10 text-primary text-[10px]">
-              {totalBitrix}
+              {totalDaRede}
             </Badge>
           </TabsTrigger>
         </TabsList>
@@ -315,11 +323,17 @@ const Contacts = () => {
                   <Star className="mx-auto h-12 w-12 text-muted-foreground/30 mb-3" />
                   <p className="text-muted-foreground">Nenhum favorito encontrado</p>
                 </>
-              ) : tab === 'bitrix' && totalBitrix === 0 ? (
+              ) : tab === 'rede' && totalDaRede === 0 ? (
                 <>
                   <CloudDownload className="mx-auto mb-3 h-12 w-12 text-muted-foreground/30" />
-                  <p className="text-muted-foreground">Nenhum contato do Bitrix24</p>
-                  <Button variant="link" className="mt-2 text-primary" onClick={syncWithBitrix}>
+                  <p className="text-muted-foreground">
+                    Nenhum contato veio de outro sistema ainda
+                  </p>
+                  <Button
+                    variant="link"
+                    className="mt-2 text-primary"
+                    onClick={sincronizarComRede}
+                  >
                     Sincronizar agora
                   </Button>
                 </>
@@ -342,7 +356,7 @@ const Contacts = () => {
                 <EmptyState
                   iconType="contacts"
                   title="Nenhum contato encontrado"
-                  description="Sua agenda está vazia. Crie o primeiro contato ou sincronize com o Bitrix24 — o contato fica disponível no discador e nas campanhas."
+                  description="Sua agenda está vazia. Crie o primeiro contato ou sincronize com a rede — o contato fica disponível no discador e nas campanhas."
                   action={{ label: "Criar contato", onClick: () => setShowCreateDialog(true) }}
                 />
               )}
