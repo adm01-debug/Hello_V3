@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db8226510071f8858b3fb0fa3af522476b8a9f23` (2026-12-23T12:43:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b24b4b1ab563b40402000eff8357730c309d48b6` (2026-12-23T13:42:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -401,21 +401,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12874 nós · 32504 arestas · 1131 comunidades · grafo do commit `db822651`
+- 12874 nós · 32504 arestas · 1131 comunidades · grafo do commit `b24b4b1a`
 - comunidades maiores: lucide-react (305), vitest (268), supabase (215), react (205), protectedRoutes.tsx (199), supabase/client.ts (172), cn (170), @tanstack/react-query (160), select.tsx (144), UnifiedSoftphone.tsx (140), PredictiveDialerPanel.tsx (119), 5.1 Achados por tela e por componente (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (150)
+- docs/qa/05-PROGRESSO.md (149)
 - docs/edge-functions/README.md (54)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (19)
 - docs/qa/04-PLANO.md (18)
 - src/integrations/supabase/types.ts (14)
 - .github/workflows/ci.yml (11)
+- package.json (11)
 - bun.lock (10)
-- package.json (10)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - deno.lock (8)
 - .env.example (7)
@@ -467,6 +467,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `b24b4b1` chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)
 - 2026-12-23 `db82265` feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)
 - 2026-12-23 `bd4e052` fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)
 - 2026-12-23 `08d30fd` fix(deploy): instala dependências com bun no Vercel (#926)
@@ -481,7 +482,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `ba7b671` feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)
 - 2026-12-21 `1b4837d` fix(discador): chamada recebida é gravada como recebida (#913)
 - 2026-12-21 `770beee` feat(ia): troca o chat das funções da OpenRouter pelo DeepSeek (#911)
-- 2026-12-20 `a3303e7` feat: ligações do Hello passam a ser avisadas ao Champions (kit 0.19.28 + destino) (#909)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

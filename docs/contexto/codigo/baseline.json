@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db8226510071f8858b3fb0fa3af522476b8a9f23",
+  "commit": "b24b4b1ab563b40402000eff8357730c309d48b6",
   "branch": "main",
-  "data_commit": "2026-12-23T12:43:39-03:00",
+  "data_commit": "2026-12-23T13:42:38-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b24b4b1",
+    "data": "2026-12-23",
+    "assunto": "chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)"
+   },
    {
     "sha": "db82265",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "c600aa6",
     "data": "2026-12-17",
     "assunto": "docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)"
-   },
-   {
-    "sha": "ebfe586",
-    "data": "2026-12-17",
-    "assunto": "test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)"
    }
   ],
-  "arquivos_mudados_7d": 197,
+  "arquivos_mudados_7d": 198,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 150
+    "mudancas": 149
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 150
+    "mudancas": 149
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -226,11 +226,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 10
+    "arquivo": "package.json",
+    "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "bun.lock",
     "mudancas": 10
    },
    {

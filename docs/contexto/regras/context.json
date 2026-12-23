@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "db8226510071f8858b3fb0fa3af522476b8a9f23",
+  "sha": "b24b4b1ab563b40402000eff8357730c309d48b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-23 16:01 UTC",
+  "generated_at": "2026-12-23 16:45 UTC",
   "files_total": 2276,
   "code_files": 2034,
   "code_lines": 256350
@@ -152243,10 +152243,20 @@
   }
  },
  "git": {
-  "sha": "db8226510071f8858b3fb0fa3af522476b8a9f23",
+  "sha": "b24b4b1ab563b40402000eff8357730c309d48b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "b24b4b1",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)",
+    "files": [
+     "package.json",
+     "tsconfig.json"
+    ]
+   },
    {
     "sha": "db82265",
     "date": "2026-12-23",
@@ -152708,25 +152718,16 @@
     "files": [
      "docs/audits/orfaos-src-2026-12-17.md"
     ]
-   },
-   {
-    "sha": "fc67e49",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)",
-    "files": [
-     "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/edge-functions/README.md",
+    "package.json",
     5
    ],
    [
-    "package.json",
-    4
+    "docs/edge-functions/README.md",
+    5
    ],
    [
     "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",

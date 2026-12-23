@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)",
    "feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)",
    "fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)",
    "fix(deploy): instala dependências com bun no Vercel (#926)",
-   "fix(inbox): prende altura da caixa de entrada para resposta ficar visível (#924)",
-   "chore(design): auditoria de design e plano de 150 etapas (#922)"
+   "fix(inbox): prende altura da caixa de entrada para resposta ficar visível (#924)"
   ]
  },
  "pr_template": null,
