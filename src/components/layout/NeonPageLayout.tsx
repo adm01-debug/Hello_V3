@@ -10,11 +10,11 @@ interface NeonPageLayoutProps {
 
 export function NeonPageLayout({ children, className, ambient = true }: NeonPageLayoutProps) {
   return (
-    <div className={cn("space-y-6 relative", className)}>
+    <div className={cn("relative", className)}>
       {ambient && (
         <div className="fixed inset-0 pointer-events-none gradient-mesh-intense opacity-30" />
       )}
-      <div className="relative">
+      <div className="relative space-y-6">
         {children}
       </div>
     </div>

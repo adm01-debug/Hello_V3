@@ -64,7 +64,7 @@ export default function SLAPolicies() {
       />
 
       {compliance && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
             <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Compliance 7d</div>
             <div className="text-3xl font-bold text-success">{compliance.compliancePct}%</div>
@@ -81,7 +81,7 @@ export default function SLAPolicies() {
       )}
 
       {compliance && compliance.breached > 0 && (
-        <Card className="p-4 mb-4 bg-card/50 backdrop-blur border-destructive/30">
+        <Card className="p-4 bg-card/50 backdrop-blur border-destructive/30">
           <div className="flex items-center gap-2 mb-3">
             <AlertTriangle className="h-4 w-4 text-destructive" />
             <h2 className="font-semibold">Violações nos últimos 7 dias</h2>

@@ -94,7 +94,7 @@ export default function FinancialImpact() {
         }
       />
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {kpis.map((k) => {
           const isGoodDelta = k.inverse ? k.delta < 0 : k.delta > 0;
           const isNeutral = k.delta === 0;

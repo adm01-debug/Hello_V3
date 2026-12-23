@@ -92,7 +92,7 @@ export default function ExternalRecordingsImport() {
       </div>
 
       {falha && (
-        <Alert variant="destructive" className="mt-6">
+        <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertTitle>Não foi possível consultar</AlertTitle>
           <AlertDescription>{falha}</AlertDescription>
@@ -100,7 +100,7 @@ export default function ExternalRecordingsImport() {
       )}
 
       {resultado && (
-        <Card className="p-4 mt-6 space-y-2">
+        <Card className="p-4 space-y-2">
           <h4 className="font-semibold text-sm flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-primary" />
             Resultado
