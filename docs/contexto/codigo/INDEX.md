@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d119cdc7463c380884caa045bbc2979add003ab` (2026-12-22T16:12:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `913006647917a654aca202f6173743080da96979` (2026-12-23T01:34:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1526), SQL (475), Markdown (144), JavaScript (41), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1526), SQL (475), Markdown (148), JavaScript (41), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2235 |
+| arquivos_total | 2239 |
 | arquivos_codigo | 1571 |
 | linhas_codigo | 213812 |
 | rotas | 110 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 633 |
 | workflows | 9 |
 | scripts | 46 |
-| docs_md | 144 |
+| docs_md | 148 |
 
 ## Onde ficam as coisas
 - telas: src/pages (109), src/routes (1)
@@ -402,8 +402,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12590 nós · 32356 arestas · 1140 comunidades · grafo do commit `3d119cdc`
-- comunidades maiores: lucide-react (390), supabase/client.ts (315), vitest (312), react (240), cn (239), 5. Em uso por rota (229), usePageTitle (193), traceHeaders (166), useAuthContext (153), @tanstack/react-query (139), resilience.ts (116), buildCorsHeaders (115)
+- 12945 nós · 32730 arestas · 1179 comunidades · grafo do commit `91300664`
+- comunidades maiores: lucide-react (301), react (256), cn (237), vitest (233), buildCorsHeaders (200), sonner (153), usePageTitle.ts (151), traceHeaders (139), badge.tsx (125), @tanstack/react-query (117), 5.1 Achados por tela e por componente (112), protectedRoutes.tsx (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -464,10 +464,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/bitrix-mapeamento-champions-singu.md` — Hello_V3 — Mapeamento Bitrix24 → Champions + Singu (291 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (6), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1), docs/runbooks (1)
+- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (6), docs/auditoria-design (4), docs/contexto (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1), docs/runbooks (1)
 
 
 ## Últimos commits
+- 2026-12-23 `9130066` chore(design): auditoria de design e plano de 150 etapas (#922)
 - 2026-12-22 `3d119cd` chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)
 - 2026-12-22 `473f1db` chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)
 - 2026-12-22 `41ad67f` feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)
@@ -482,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `221b397` infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)
 - 2026-12-20 `77c18cc` feat(barramento): Hello devolve a ligação ao sistema que a pediu (#906)
 - 2026-12-19 `f0b658f` feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)
-- 2026-12-17 `868536c` chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

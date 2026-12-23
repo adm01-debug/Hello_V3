@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d119cdc7463c380884caa045bbc2979add003ab",
+  "commit": "913006647917a654aca202f6173743080da96979",
   "branch": "main",
-  "data_commit": "2026-12-22T16:12:01-03:00",
+  "data_commit": "2026-12-23T01:34:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "9130066",
+    "data": "2026-12-23",
+    "assunto": "chore(design): auditoria de design e plano de 150 etapas (#922)"
+   },
    {
     "sha": "3d119cd",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "4e9860f",
     "data": "2026-12-17",
     "assunto": "docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)"
-   },
-   {
-    "sha": "fc67e49",
-    "data": "2026-12-15",
-    "assunto": "fix(banco): auditoria e gravacoes deixam de ser apagadas por idade (#889)"
    }
   ],
-  "arquivos_mudados_7d": 135,
+  "arquivos_mudados_7d": 139,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/bundle-budget.json",
-    "mudancas": 5
-   },
-   {
     "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 5
    },
    {
     "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/pages/roles/RoleAuditTrail.tsx",
     "mudancas": 5
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2235,
+  "arquivos_total": 2239,
   "arquivos_codigo": 1571,
   "linhas_codigo": 213812,
   "rotas": 110,
@@ -331,7 +331,7 @@
   "testes": 633,
   "workflows": 9,
   "scripts": 46,
-  "docs_md": 144
+  "docs_md": 148
  },
  "por_pasta": {
   "eslint.config.js": {

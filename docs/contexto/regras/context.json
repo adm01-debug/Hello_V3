@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "3d119cdc7463c380884caa045bbc2979add003ab",
+  "sha": "913006647917a654aca202f6173743080da96979",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-22 19:14 UTC",
-  "files_total": 2285,
+  "generated_at": "2026-12-23 05:12 UTC",
+  "files_total": 2289,
   "code_files": 2047,
   "code_lines": 258583
  },
@@ -153061,10 +153061,22 @@
   }
  },
  "git": {
-  "sha": "3d119cdc7463c380884caa045bbc2979add003ab",
+  "sha": "913006647917a654aca202f6173743080da96979",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "9130066",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(design): auditoria de design e plano de 150 etapas (#922)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "3d119cd",
     "date": "2026-12-22",
@@ -153467,15 +153479,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md",
      "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
-    ]
-   },
-   {
-    "sha": "47df052",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard da CSP passa a exigir o bloco bloqueante, nao so o report-only (#884)",
-    "files": [
-     "scripts/ci/check-csp.mjs"
     ]
    }
   ],
