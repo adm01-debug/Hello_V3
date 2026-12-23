@@ -39,7 +39,7 @@ export default function DataExport() {
         icon={<Database />}
       />
 
-      <Card className="bg-card/50 backdrop-blur border-primary/20 mb-6">
+      <Card className="bg-card/50 backdrop-blur border-primary/20">
         <CardContent className="p-4 flex flex-col md:flex-row gap-3 items-end">
           <div className="flex-1 grid grid-cols-2 gap-3">
             <div>
@@ -78,40 +78,42 @@ export default function DataExport() {
         </CardContent>
       </Card>
 
-      <h2 className="text-lg font-semibold mb-3">Histórico</h2>
-      {isLoading ? (
-        <div className="space-y-2">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
-      ) : exports.length === 0 ? (
-        <EmptyState icon={<Database />} title="Nenhum export" description="Gere seu primeiro dataset acima." />
-      ) : (
-        <div className="space-y-2">
-          {exports.map((e) => (
-            <Card key={e.id} className="bg-card/40 border-border/40">
-              <CardContent className="p-3 flex items-center justify-between gap-3">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <Badge variant={statusVariants[e.status]}>{e.status}</Badge>
-                    <span className="text-sm font-medium">{e.dataset}</span>
-                    <Badge variant="outline" className="text-[10px]">{e.format.toUpperCase()}</Badge>
-                    <span className="text-xs text-muted-foreground">
-                      {e.row_count ?? 0} linhas · {bytesToKB(e.size_bytes)}
-                    </span>
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Histórico</h2>
+        {isLoading ? (
+          <div className="space-y-2">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
+        ) : exports.length === 0 ? (
+          <EmptyState icon={<Database />} title="Nenhum export" description="Gere seu primeiro dataset acima." />
+        ) : (
+          <div className="space-y-2">
+            {exports.map((e) => (
+              <Card key={e.id} className="bg-card/40 border-border/40">
+                <CardContent className="p-3 flex items-center justify-between gap-3">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1 flex-wrap">
+                      <Badge variant={statusVariants[e.status]}>{e.status}</Badge>
+                      <span className="text-sm font-medium">{e.dataset}</span>
+                      <Badge variant="outline" className="text-[10px]">{e.format.toUpperCase()}</Badge>
+                      <span className="text-xs text-muted-foreground">
+                        {e.row_count ?? 0} linhas · {bytesToKB(e.size_bytes)}
+                      </span>
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      {safeFormatDistanceToNow(e.created_at, { locale: ptBR, addSuffix: true })}
+                      {e.error_message ? ` · ${e.error_message}` : ''}
+                    </div>
                   </div>
-                  <div className="text-xs text-muted-foreground">
-                    {safeFormatDistanceToNow(e.created_at, { locale: ptBR, addSuffix: true })}
-                    {e.error_message ? ` · ${e.error_message}` : ''}
-                  </div>
-                </div>
-                {e.status === 'completed' && e.file_path && (
-                  <Button size="sm" variant="outline" onClick={() => downloadExport(e.file_path!)}>
-                    <Download className="h-4 w-4 mr-1" /> Baixar
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
+                  {e.status === 'completed' && e.file_path && (
+                    <Button size="sm" variant="outline" onClick={() => downloadExport(e.file_path!)}>
+                      <Download className="h-4 w-4 mr-1" /> Baixar
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
     </NeonPageLayout>
   );
 }

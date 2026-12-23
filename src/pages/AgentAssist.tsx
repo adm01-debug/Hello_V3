@@ -43,7 +43,7 @@ export default function AgentAssist() {
         icon={<Sparkles />}
       />
 
-       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
          <Card variant="neon" className="p-4">
            <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Sinais (30d)</div>
            <div className="text-3xl font-bold">{stats.total}</div>

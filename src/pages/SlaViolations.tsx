@@ -87,7 +87,7 @@ export default function SlaViolations() {
         }
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
         <Card className="p-4 bg-card/50 backdrop-blur border-destructive/30">
           <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
             Violações no período
@@ -108,7 +108,7 @@ export default function SlaViolations() {
         </Card>
       </div>
 
-      <Card className="p-4 mb-4 bg-card/50 backdrop-blur border-primary/20">
+      <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
         <div className="flex flex-wrap items-end gap-3">
           <div className="w-48">
             <Label className="text-xs text-muted-foreground">Período</Label>
@@ -161,7 +161,7 @@ export default function SlaViolations() {
       </Card>
 
       {!isLoading && !isError && liveRows.length > 0 && (
-        <Card className="mb-4 bg-warning/5 backdrop-blur border-warning/40 overflow-hidden">
+        <Card className="bg-warning/5 backdrop-blur border-warning/40 overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 p-4 border-b border-warning/20">
             <AlertTriangle className="h-4 w-4 text-warning" />
             <span className="font-semibold">Em atraso agora</span>
@@ -323,7 +323,7 @@ export default function SlaViolations() {
         </Card>
       )}
 
-      <div className="mt-4">
+      <div>
         <Button asChild variant="ghost" className="gap-2">
           <Link to="/sla-policies">
             Ver políticas SLA <ArrowRight className="h-4 w-4" />

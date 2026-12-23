@@ -57,7 +57,7 @@ export default function MeetingSummaries() {
         icon={<Sparkles />}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
           <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Total resumos</div>
           <div className="text-3xl font-bold">{stats.total}</div>
@@ -76,7 +76,7 @@ export default function MeetingSummaries() {
         </Card>
       </div>
 
-      <Card className="p-4 bg-card/50 backdrop-blur border-primary/20 mb-4">
+      <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
         <div className="flex flex-col md:flex-row gap-3">
           <SearchInput
             value={searchInput}
