@@ -122,9 +122,9 @@ export default function Inbox() {
         icon={<InboxIcon />}
       />
 
-      <div className="grid grid-cols-12 gap-4 h-[calc(100vh-220px)]">
+      <div className="grid grid-cols-12 gap-4 lg:h-[calc(100vh-220px)] lg:grid-rows-[minmax(0,1fr)]">
         {/* Lista de conversas */}
-        <Card className="col-span-12 lg:col-span-4 flex flex-col p-3 bg-card/50 backdrop-blur border-primary/20">
+        <Card className="col-span-12 lg:col-span-4 flex flex-col p-3 bg-card/50 backdrop-blur border-primary/20 min-h-0 overflow-hidden max-lg:h-[50dvh]">
           <div className="space-y-2 mb-3">
             <Input
               placeholder="Buscar conversas..."
@@ -162,7 +162,7 @@ export default function Inbox() {
             </div>
           </div>
 
-          <ScrollArea className="flex-1">
+          <ScrollArea className="min-h-0 flex-1 [&>[data-radix-scroll-area-viewport]>div]:!block">
             {isLoading ? (
               <div className="space-y-2">
                 {Array.from({ length: 6 }).map((_, i) => (
@@ -227,7 +227,7 @@ export default function Inbox() {
         </Card>
 
         {/* Thread */}
-        <Card className="col-span-12 lg:col-span-8 flex flex-col bg-card/50 backdrop-blur border-primary/20">
+        <Card className="col-span-12 lg:col-span-8 flex flex-col bg-card/50 backdrop-blur border-primary/20 min-h-0 overflow-hidden max-lg:h-[70dvh]">
           {!selected ? (
             <div className="flex-1 flex items-center justify-center">
               <EmptyState
@@ -344,7 +344,7 @@ function ConversationThread({ conversation, messages, draft, setDraft, isPrivate
         </div>
       )}
 
-      <ScrollArea className="flex-1 p-4">
+      <ScrollArea className="min-h-0 flex-1 p-4 [&>[data-radix-scroll-area-viewport]>div]:!block">
         <div className="space-y-3">
           {messages.map((m) => {
             const inbound = m.direction === 'inbound';
