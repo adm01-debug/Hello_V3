@@ -40,8 +40,8 @@ vi.mock('@/hooks/useContacts', () => ({
     createContact: vi.fn(),
   }),
 }));
-vi.mock('@/components/contacts/useBitrixSync', () => ({
-  useBitrixSync: () => ({ syncWithBitrix: vi.fn(), isSyncing: false, bitrixLoading: false }),
+vi.mock('@/components/contacts/useContatosSync', () => ({
+  useContatosSync: () => ({ sincronizarComRede: vi.fn(), isSyncing: false, carregandoRede: false }),
 }));
 vi.mock('@/components/contacts/ContactFilters', () => ({ ContactFilters: () => null }));
 vi.mock('@/components/contacts/ContactDetailSheet', () => ({ ContactDetailSheet: () => null }));

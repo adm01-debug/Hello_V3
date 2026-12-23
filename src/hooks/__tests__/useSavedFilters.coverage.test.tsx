@@ -63,7 +63,7 @@ const preset = {
   id: 'f1',
   user_id: 'user-1',
   entity_type: 'contacts',
-  name: 'Bitrix com telefone',
+  name: 'Singu com telefone',
   filters: { search: 'ana', filters: { hasPhone: true } },
   is_default: false,
   created_at: '2026-11-27T10:00:00.000Z',
@@ -87,7 +87,7 @@ describe('useSavedFilters', () => {
     const { result } = renderHook(() => useSavedFilters('contacts'));
 
     await waitFor(() => expect(result.current.savedFilters).toHaveLength(1));
-    expect(result.current.savedFilters[0].name).toBe('Bitrix com telefone');
+    expect(result.current.savedFilters[0].name).toBe('Singu com telefone');
     expect(result.current.error).toBeNull();
 
     const chain = fromMock.mock.results[0].value.select.mock.results[0].value;
@@ -112,7 +112,7 @@ describe('useSavedFilters', () => {
     let outcome: { ok: boolean } = { ok: false };
     await act(async () => {
       outcome = await result.current.saveFilter({
-        name: '  Bitrix com telefone  ',
+        name: '  Singu com telefone  ',
         filters: { search: 'ana' },
         isDefault: true,
       });
@@ -125,7 +125,7 @@ describe('useSavedFilters', () => {
       {
         user_id: 'user-1',
         entity_type: 'contacts',
-        name: 'Bitrix com telefone',
+        name: 'Singu com telefone',
         filters: { search: 'ana' },
         is_default: true,
       },

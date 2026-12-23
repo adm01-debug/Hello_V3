@@ -35,7 +35,7 @@ const preset = (over: Record<string, unknown> = {}) => ({
   id: 'f1',
   user_id: 'user-1',
   entity_type: 'contacts',
-  name: 'Bitrix',
+  name: 'Singu',
   filters: { search: 'ana' },
   is_default: false,
   created_at: '2026-11-27T10:00:00.000Z',
@@ -61,7 +61,7 @@ describe('SavedFiltersBar', () => {
     hookState.savedFilters = [preset()];
     render(<SavedFiltersBar entityType="contacts" current={{ search: '' }} onApply={onApply} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Bitrix' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Singu' }));
     expect(onApply).toHaveBeenCalledWith({ search: 'ana' });
   });
 
@@ -84,10 +84,10 @@ describe('SavedFiltersBar', () => {
     hookState.savedFilters = [preset()];
     render(<SavedFiltersBar entityType="contacts" current={{ search: '' }} onApply={vi.fn()} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Definir Bitrix como padrão' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Definir Singu como padrão' }));
     expect(hookState.setDefaultFilter).toHaveBeenCalledWith('f1');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Remover filtro Bitrix' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remover filtro Singu' }));
     expect(hookState.deleteFilter).toHaveBeenCalledWith('f1');
   });
 
