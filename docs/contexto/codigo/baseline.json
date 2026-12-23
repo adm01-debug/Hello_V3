@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd4e052d8f05a64a00c5ba3adc3e03bd64a035c5",
+  "commit": "db8226510071f8858b3fb0fa3af522476b8a9f23",
   "branch": "main",
-  "data_commit": "2026-12-23T10:06:50-03:00",
+  "data_commit": "2026-12-23T12:43:39-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "db82265",
+    "data": "2026-12-23",
+    "assunto": "feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)"
+   },
    {
     "sha": "bd4e052",
     "data": "2026-12-23",
@@ -126,30 +131,25 @@
     "sha": "ebfe586",
     "data": "2026-12-17",
     "assunto": "test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)"
-   },
-   {
-    "sha": "d02acef",
-    "data": "2026-12-17",
-    "assunto": "fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)"
    }
   ],
-  "arquivos_mudados_7d": 151,
+  "arquivos_mudados_7d": 197,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 267
+    "mudancas": 272
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 151
+    "mudancas": 150
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 109
+    "mudancas": 112
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "pasta": "src/components/ui",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 46
+    "mudancas": 48
    },
    {
     "pasta": "src/components/admin",
@@ -188,22 +188,22 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/dialer",
-    "mudancas": 23
+    "pasta": "src/components/contacts",
+    "mudancas": 25
    },
    {
-    "pasta": "src/components/executive",
-    "mudancas": 22
+    "pasta": "src/components/dialer",
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 151
+    "mudancas": 150
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -246,6 +246,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 6
    },
@@ -266,11 +270,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useSipCall.ts",
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
     "mudancas": 5
-   },
-   {
-    "arquivo": "src/pages/Knowledge.tsx",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2239,
-  "arquivos_codigo": 1571,
-  "linhas_codigo": 213814,
+  "arquivos_total": 2226,
+  "arquivos_codigo": 1558,
+  "linhas_codigo": 211676,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 88,
+  "modulos": 87,
   "componentes": 460,
   "hooks": 217,
-  "edge_functions": 101,
+  "edge_functions": 100,
   "tabelas": 181,
-  "migrations": 381,
+  "migrations": 382,
   "cron_jobs": 35,
-  "testes": 633,
+  "testes": 623,
   "workflows": 9,
   "scripts": 46,
   "docs_md": 148
@@ -407,8 +407,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 411,
-   "linhas": 49377
+   "arquivos": 410,
+   "linhas": 49232
   },
   "src/contexts": {
    "arquivos": 7,
@@ -419,16 +419,16 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 418,
-   "linhas": 55780
+   "arquivos": 415,
+   "linhas": 54832
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8776
   },
   "src/lib": {
-   "arquivos": 189,
-   "linhas": 22086
+   "arquivos": 184,
+   "linhas": 21724
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -436,7 +436,7 @@
   },
   "src/pages": {
    "arquivos": 175,
-   "linhas": 27523
+   "linhas": 27537
   },
   "src/routes": {
    "arquivos": 5,
@@ -447,8 +447,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 288,
-   "linhas": 34698
+   "arquivos": 284,
+   "linhas": 34001
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -505,10 +505,6 @@
    "linhas": 522
   },
   {
-   "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "linhas": 513
-  },
-  {
    "arquivo": "src/hooks/usePredictiveDialer.ts",
    "linhas": 503
   },
@@ -519,6 +515,10 @@
   {
    "arquivo": "src/hooks/useSipCall.ts",
    "linhas": 487
+  },
+  {
+   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "linhas": 450
   },
   {
    "arquivo": "src/hooks/useDNCCompliance.ts",
@@ -538,7 +538,7 @@
   },
   {
    "arquivo": "src/pages/Contacts.tsx",
-   "linhas": 406
+   "linhas": 420
   },
   {
    "arquivo": "src/pages/PhoneDialer.tsx",
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 11
+  "arquivos_acima_500_linhas": 10
  },
  "todos": [
   {

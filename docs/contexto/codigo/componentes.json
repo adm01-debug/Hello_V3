@@ -3938,30 +3938,26 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/settings/BitrixIntegration.tsx",
+   "arquivo": "src/components/settings/ChatWidgetSettings.tsx",
    "exports": [
-    "BitrixIntegration"
+    "ChatWidgetSettings"
    ],
    "export_default": null,
-   "linhas": 199,
+   "linhas": 81,
    "dominio": "components/settings",
-   "hooks_locais": [
-    "useBitrix"
-   ],
-   "tabelas": [
-    "system_settings"
-   ],
+   "hooks_locais": [],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
   },
   {
-   "arquivo": "src/components/settings/BitrixSyncStatus.tsx",
+   "arquivo": "src/components/settings/FilaCrmStatus.tsx",
    "exports": [
-    "BitrixSyncStatus"
+    "FilaCrmStatus"
    ],
    "export_default": null,
-   "linhas": 302,
+   "linhas": 210,
    "dominio": "components/settings",
    "hooks_locais": [],
    "tabelas": [
@@ -3974,15 +3970,17 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/settings/ChatWidgetSettings.tsx",
+   "arquivo": "src/components/settings/IntegracoesCrm.tsx",
    "exports": [
-    "ChatWidgetSettings"
+    "IntegracoesCrm"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 194,
    "dominio": "components/settings",
    "hooks_locais": [],
-   "tabelas": [],
+   "tabelas": [
+    "system_settings"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -4390,7 +4388,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 246,
+   "usado_por": 245,
    "orfao": false
   },
   {
@@ -4629,7 +4627,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 46,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -6034,11 +6032,11 @@
     "Contacts"
    ],
    "export_default": "Contacts",
-   "linhas": 406,
+   "linhas": 420,
    "dominio": "pages",
    "hooks_locais": [
-    "useBitrixSync",
     "useContacts",
+    "useContatosSync",
     "useDebouncedSearchParam",
     "usePageTitle"
    ],

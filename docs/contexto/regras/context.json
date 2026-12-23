@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bd4e052d8f05a64a00c5ba3adc3e03bd64a035c5",
+  "sha": "db8226510071f8858b3fb0fa3af522476b8a9f23",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-23 13:22 UTC",
-  "files_total": 2289,
-  "code_files": 2047,
-  "code_lines": 258585
+  "generated_at": "2026-12-23 16:01 UTC",
+  "files_total": 2276,
+  "code_files": 2034,
+  "code_lines": 256350
  },
  "version": "1.3.2",
- "facts_hash": "d145b90eae6f67b3",
+ "facts_hash": "34c3e142031c70e1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,8 +197,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 766,
-   ".ts": 760,
+   ".tsx": 763,
+   ".ts": 750,
    ".sql": 475,
    ".mjs": 39,
    ".py": 5,
@@ -24515,6 +24515,15 @@
     "src": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql"
    },
    {
+    "name": "z_contato_registrado_publica",
+    "when": "AFTER INSERT",
+    "table": "contacts",
+    "function": "publica_contato_registrado",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -26924,6 +26933,17 @@
      "v",
      "vault"
     ]
+   },
+   "publica_contato_registrado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_telefone text := regexp_replace(coalesce(nullif(btrim(new.phone), ''), ''), '\\D', '', 'g'); begin if length(v_telefone) < 8 then return new; end if; perform public.eventos_publicar( 'contato.criado', 'hello', jsonb_strip_nulls(jsonb_build_object( 'telefone', v_telefone, 'nome', nullif(btrim(coalesce(new.name, '')), ''), 'email', nullif(btrim(coalesce(new.email, '')), ''), 'empresa', nullif(btrim(coalesce(new.company, '')), ''), 'cargo', nullif(btrim(coalesce(new.position, '')), ''), 'origem', 'hello', 'criado_em', to_char(new.created_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') )), jsonb_build_object('hello_contact_id', new.id::text), 'contato:' || new.id::text, 1 ); return …",
+    "raises": [],
+    "tables": []
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -32554,6 +32574,7 @@
    "supabase/migrations/20261220121500_barramento_cron_url_helper.sql",
    "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
    "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
+   "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -32564,7 +32585,6 @@
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
    "supabase/tests/call_scorecards_status_rls_test.sql",
-   "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
    "supabase/tests/call_sessions_status_check_rls_test.sql",
    "supabase/tests/call_sessions_status_dominio_rls_test.sql",
    "supabase/tests/calling_hours_fail_closed_rls_test.sql",
@@ -35530,6 +35550,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -37624,8 +37660,6 @@
     "component": "CallPark",
     "tables_transitive": [
      "agents",
-     "bitrix_departments",
-     "bitrix_users",
      "call_analyses",
      "call_park_orbits",
      "call_sessions",
@@ -37635,7 +37669,6 @@
      "calling_hours_config",
      "compliance_settings",
      "consent_history",
-     "crm_sync_queue",
      "dnc_list",
      "hold_events",
      "parked_calls",
@@ -37644,7 +37677,6 @@
     ],
     "invokes_transitive": [
      "analyze-talk-ratio",
-     "bitrix-api",
      "charge",
      "detect-key-moments",
      "generate-meeting-summary"
@@ -37655,7 +37687,7 @@
      "check_dnc",
      "expire_parked_calls"
     ],
-    "deps_count": 41
+    "deps_count": 37
    },
    {
     "path": "",
@@ -37714,8 +37746,6 @@
     "component": "Calls",
     "tables_transitive": [
      "agents",
-     "bitrix_departments",
-     "bitrix_users",
      "call_analyses",
      "call_quality_metrics",
      "call_recordings",
@@ -37727,7 +37757,6 @@
      "compliance_settings",
      "consent_history",
      "contacts",
-     "crm_sync_queue",
      "dnc_list",
      "hold_events",
      "live_sentiment_snapshots",
@@ -37738,7 +37767,6 @@
     ],
     "invokes_transitive": [
      "analyze-talk-ratio",
-     "bitrix-api",
      "charge",
      "detect-key-moments",
      "elevenlabs-conversation-token",
@@ -37755,7 +37783,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 86
+    "deps_count": 82
    },
    {
     "path": "",
@@ -37866,19 +37894,15 @@
     "file": "src/pages/Contacts.tsx",
     "component": "Contacts",
     "tables_transitive": [
-     "bitrix_departments",
-     "bitrix_users",
      "contact_interactions",
      "contacts",
-     "crm_sync_queue",
      "saved_filters"
     ],
     "invokes_transitive": [
-     "bitrix-api",
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 34
    },
    {
     "path": "",
@@ -37900,8 +37924,6 @@
     "component": "Dialer",
     "tables_transitive": [
      "agents",
-     "bitrix_departments",
-     "bitrix_users",
      "call_analyses",
      "call_sessions",
      "call_summaries",
@@ -37912,7 +37934,6 @@
      "consent_history",
      "contact_interactions",
      "contacts",
-     "crm_sync_queue",
      "dialer_campaigns",
      "dialer_queue",
      "dnc_list",
@@ -37920,7 +37941,6 @@
     ],
     "invokes_transitive": [
      "analyze-talk-ratio",
-     "bitrix-api",
      "charge",
      "detect-key-moments",
      "generate-meeting-summary",
@@ -37932,7 +37952,7 @@
      "check_dnc",
      "claim_next_dialer_contact"
     ],
-    "deps_count": 47
+    "deps_count": 46
    },
    {
     "path": "",
@@ -38415,8 +38435,6 @@
     "component": "PhoneDialer",
     "tables_transitive": [
      "agents",
-     "bitrix_departments",
-     "bitrix_users",
      "call_analyses",
      "call_quality_metrics",
      "call_sessions",
@@ -38426,7 +38444,6 @@
      "calling_hours_config",
      "compliance_settings",
      "consent_history",
-     "crm_sync_queue",
      "dialer_favorites",
      "dnc_list",
      "hold_events",
@@ -38437,7 +38454,6 @@
     ],
     "invokes_transitive": [
      "analyze-talk-ratio",
-     "bitrix-api",
      "charge",
      "detect-key-moments",
      "generate-meeting-summary",
@@ -38455,7 +38471,7 @@
      "record_trunk_usage",
      "reorder_dialer_favorites"
     ],
-    "deps_count": 87
+    "deps_count": 83
    },
    {
     "path": "",
@@ -38775,8 +38791,6 @@
     "component": "Settings",
     "tables_transitive": [
      "audit_logs",
-     "bitrix_departments",
-     "bitrix_users",
      "crm_sync_queue",
      "system_settings",
      "user_preferences",
@@ -38784,14 +38798,13 @@
      "user_roles"
     ],
     "invokes_transitive": [
-     "bitrix-api",
      "charge",
      "sync-crm-queue"
     ],
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 43
+    "deps_count": 37
    },
    {
     "path": "",
@@ -39210,29 +39223,6 @@
     "side_effects": [],
     "webhook_events": [],
     "idempotency": true
-   },
-   {
-    "name": "bitrix-api",
-    "file": "supabase/functions/bitrix-api/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [
-     "rate_limit_logs"
-    ],
-    "env": [
-     "BITRIX_WEBHOOK_URL",
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
    },
    {
     "name": "chat-widget-session",
@@ -40688,14 +40678,10 @@
      "SUPABASE_URL"
     ],
     "external": [],
-    "invokes": [
-     "bitrix-api"
-    ],
+    "invokes": [],
     "doc": "",
     "errors": [],
-    "side_effects": [
-     "invoke("
-    ],
+    "side_effects": [],
     "webhook_events": [],
     "idempotency": false
    },
@@ -41888,7 +41874,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 411,
+  "components_count": 410,
   "hooks": [
    {
     "name": "useContacts",
@@ -41911,8 +41897,8 @@
     "file": "src/components/compliance/calling-hours/useCallingHoursManager.ts"
    },
    {
-    "name": "useBitrixSync",
-    "file": "src/components/contacts/useBitrixSync.ts"
+    "name": "useContatosSync",
+    "file": "src/components/contacts/useContatosSync.ts"
    },
    {
     "name": "useNotificationCenter",
@@ -42075,10 +42061,6 @@
     "file": "src/hooks/useBestTimeToContact.ts"
    },
    {
-    "name": "useBitrix",
-    "file": "src/hooks/useBitrix.ts"
-   },
-   {
     "name": "useBlfBoard",
     "file": "src/hooks/useBlfBoard.ts"
    },
@@ -42233,6 +42215,10 @@
    {
     "name": "useContacts",
     "file": "src/hooks/useContacts.ts"
+   },
+   {
+    "name": "useContatosCrm",
+    "file": "src/hooks/useContatosCrm.ts"
    },
    {
     "name": "useConversations",
@@ -43159,8 +43145,8 @@
   },
   {
    "module": "src/components",
-   "files": 411,
-   "lines": 49377,
+   "files": 410,
+   "lines": 49232,
    "tables": [
     "accounts",
     "agent_goals",
@@ -43428,8 +43414,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 418,
-   "lines": 55780,
+   "files": 415,
+   "lines": 54832,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -43449,8 +43435,6 @@
     "barge_in_sessions",
     "battle_card_triggers",
     "battle_cards",
-    "bitrix_departments",
-    "bitrix_users",
     "blocked_access_logs",
     "cadence_enrollments",
     "cadence_step_runs",
@@ -43487,7 +43471,6 @@
     "conversation_messages",
     "conversations",
     "crm_field_suggestions",
-    "crm_sync_queue",
     "cultural_hints",
     "customer_journey_stages",
     "dashboard_goals",
@@ -43599,7 +43582,6 @@
     "useAvatar.ts: AVATAR_ACCEPT, useAvatar",
     "useBattleCardDetection.ts: BattleCard, useBattleCardDetection",
     "useBestTimeToContact.ts: EngagementPattern, useBestTimeToContact",
-    "useBitrix.ts: BitrixContact, BitrixLead, BitrixDeal, BitrixCallData, useBitrix",
     "useBlfBoard.ts: useBlfBoard",
     "useBlockedAccessLogs.ts: BlockedLog, DailyStats, ReasonStats, CountryStats, useBlockedAccessLogs",
     "useCadences.ts: Cadence, CadenceStep, CadenceEnrollment, CadenceStepRun, useCadences, useCadenceEnrollments",
@@ -43613,7 +43595,8 @@
     "useCallQueuesOverview.ts: CALL_QUEUES_OVERVIEW_KEY, CallQueueOverviewRow, parseCallQueuesOverview, useCallQueuesOverview",
     "useCallRecording.ts: useCallRecording",
     "useCallScoring.ts: CallScoreResult, ScoreCallInput, useCallScoring",
-    "useCallSearch.ts: CallSearchResult, CallSearchFilters, useCallSearch"
+    "useCallSearch.ts: CallSearchResult, CallSearchFilters, useCallSearch",
+    "useCallSession.ts: useCallSession"
    ],
    "docs": [
     "useColaboradores.ts: Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.",
@@ -43671,7 +43654,6 @@
     "src/hooks/useAvatar.ts",
     "src/hooks/useBattleCardDetection.ts",
     "src/hooks/useBestTimeToContact.ts",
-    "src/hooks/useBitrix.ts",
     "src/hooks/useBlfBoard.ts",
     "src/hooks/useBlockedAccessLogs.ts",
     "src/hooks/useCadences.ts",
@@ -43704,6 +43686,7 @@
     "src/hooks/useContactInsights.ts",
     "src/hooks/useContactInteractionMetrics.ts",
     "src/hooks/useContacts.ts",
+    "src/hooks/useContatosCrm.ts",
     "src/hooks/useConversations.ts",
     "src/hooks/useCriticalAlertNotifications.ts",
     "src/hooks/useCrmFieldSuggestions.ts",
@@ -43759,13 +43742,12 @@
   },
   {
    "module": "src/lib",
-   "files": 189,
-   "lines": 22086,
+   "files": 184,
+   "lines": 21724,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
     "client_errors",
-    "crm_sync_queue",
     "user_mfa_settings"
    ],
    "exports": [
@@ -43913,7 +43895,6 @@
     "src/lib/__tests__/agent-assist-utils.test.ts",
     "src/lib/__tests__/agent-assist.pbt.test.ts",
     "src/lib/__tests__/agentStatus.test.ts",
-    "src/lib/__tests__/bitrix-sync-status.test.ts",
     "src/lib/__tests__/blf.test.ts",
     "src/lib/__tests__/blfLabels.test.ts",
     "src/lib/__tests__/call-audio.test.ts",
@@ -43925,13 +43906,14 @@
     "src/lib/__tests__/device-identity.test.ts",
     "src/lib/__tests__/dialer-favorites-and-alert.test.ts",
     "src/lib/__tests__/dialer-filter-storage.test.ts",
-    "src/lib/__tests__/dialer-tag-filter.test.ts"
+    "src/lib/__tests__/dialer-tag-filter.test.ts",
+    "src/lib/__tests__/dialer-tags-and-ringtone.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 175,
-   "lines": 27523,
+   "lines": 27537,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -44168,8 +44150,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 288,
-   "lines": 34698,
+   "files": 284,
+   "lines": 34001,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -44280,7 +44262,7 @@
     "cron-db-token.ts: SEGREDO_CRON_FILA_CRM, tokenDoBearer, tokenCronValido",
     "digest.ts: UsuarioDigest, NotificacaoResumo, LeitorNotificacoes, desdeDoUsuario, ResultadoLeitura, lerNotificacoesEmLote",
     "errors.ts: InternalErrorBody, GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalError, internalErrorResponse",
-    "external-payload-schemas.ts: BitrixActionSchema, BitrixAction, BitrixRequestSchema, BitrixRequest, paramsSchemaFor, WebhookEventSchema",
+    "external-payload-schemas.ts: WebhookEventSchema, WebhookEvent",
     "fuso-operacao.ts: FUSO_PADRAO, fusoDaOperacao, HoraLocal, horaLocal",
     "hmac.ts: verifyWebhookSignature",
     "html.ts: escapeHtml",
@@ -44407,8 +44389,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 381,
-   "lines": 28427,
+   "files": 382,
+   "lines": 28492,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44514,8 +44496,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 88,
-   "lines": 11095,
+   "files": 87,
+   "lines": 10933,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44529,7 +44511,6 @@
     "supabase/tests/cadence_tick_rls_test.sql",
     "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
     "supabase/tests/call_scorecards_status_rls_test.sql",
-    "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
     "supabase/tests/call_sessions_status_check_rls_test.sql",
     "supabase/tests/call_sessions_status_dominio_rls_test.sql",
     "supabase/tests/calling_hours_fail_closed_rls_test.sql",
@@ -44601,7 +44582,8 @@
     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
     "supabase/tests/role_helpers_stable_rls_test.sql",
     "supabase/tests/role_source_of_truth_rls_test.sql",
-    "supabase/tests/search_path_helpers_valido_rls_test.sql"
+    "supabase/tests/search_path_helpers_valido_rls_test.sql",
+    "supabase/tests/storage_objects_policies_rls_test.sql"
    ]
   },
   {
@@ -44897,16 +44879,6 @@
      "src/pages/BattleCards.tsx"
     ]
    },
-   "bitrix_departments": {
-    "upsert": [
-     "src/hooks/useBitrix.ts"
-    ]
-   },
-   "bitrix_users": {
-    "upsert": [
-     "src/hooks/useBitrix.ts"
-    ]
-   },
    "blocked_access_logs": {
     "select": [
      "src/hooks/useBlockedAccessLogs.ts",
@@ -45187,8 +45159,7 @@
      "supabase/functions/check-goals/index.ts"
     ],
     "update": [
-     "src/hooks/useCallSession.ts",
-     "src/hooks/useMultiChannelCall.ts"
+     "src/hooks/useCallSession.ts"
     ]
    },
    "call_summaries": {
@@ -45424,6 +45395,7 @@
     "select": [
      "scripts/ai-context/gerar.unit.mjs",
      "src/hooks/useContacts.ts",
+     "src/hooks/useContatosCrm.ts",
      "src/hooks/useDeepLinkTelefone.ts",
      "supabase/functions/analyze-contact-profile/index.ts",
      "supabase/functions/check-contact-alerts/index.ts",
@@ -45495,16 +45467,10 @@
    },
    "crm_sync_queue": {
     "select": [
-     "src/components/settings/BitrixSyncStatus.tsx",
-     "src/lib/bitrix/sync-log.ts",
+     "src/components/settings/FilaCrmStatus.tsx",
      "supabase/functions/sync-crm-queue/index.ts"
     ],
-    "insert": [
-     "src/hooks/useBitrix.ts",
-     "src/lib/bitrix/sync-log.ts"
-    ],
     "update": [
-     "src/lib/bitrix/sync-log.ts",
      "supabase/functions/sync-crm-queue/index.ts"
     ]
    },
@@ -46316,12 +46282,12 @@
    },
    "system_settings": {
     "select": [
-     "src/components/settings/BitrixIntegration.tsx",
+     "src/components/settings/IntegracoesCrm.tsx",
      "supabase/functions/chatbot-respond/index.ts",
      "supabase/functions/ldap-sync/index.ts"
     ],
     "upsert": [
-     "src/components/settings/BitrixIntegration.tsx",
+     "src/components/settings/IntegracoesCrm.tsx",
      "supabase/functions/ldap-sync/index.ts"
     ]
    },
@@ -47049,6 +47015,7 @@
    ],
    "contacts": [
     "company",
+    "created_at",
     "email",
     "external_id",
     "id",
@@ -47058,7 +47025,8 @@
     "phone",
     "position",
     "source",
-    "tags"
+    "tags",
+    "updated_at"
    ],
    "conversation_messages": [
     "content",
@@ -47671,9 +47639,6 @@
    "APP_SITE_URL": [
     "supabase/functions/approve-password-reset/index.ts"
    ],
-   "BITRIX_WEBHOOK_URL": [
-    "supabase/functions/bitrix-api/index.ts"
-   ],
    "CI": [
     "playwright.config.ts"
    ],
@@ -47882,7 +47847,6 @@
     "supabase/functions/analyze-live-utterance/index.ts",
     "supabase/functions/analyze-sentiment/index.ts",
     "supabase/functions/approve-password-reset/index.ts",
-    "supabase/functions/bitrix-api/index.ts",
     "supabase/functions/check-calling-hours/index.ts",
     "supabase/functions/check-contact-alerts/index.ts",
     "supabase/functions/check-dnc/index.ts",
@@ -48083,7 +48047,6 @@
     "supabase/functions/analyze-sentiment/index.ts",
     "supabase/functions/approve-password-reset/index.ts",
     "supabase/functions/auto-scorecard/index.ts",
-    "supabase/functions/bitrix-api/index.ts",
     "supabase/functions/chat-widget-session/index.ts",
     "supabase/functions/chatbot-respond/index.ts",
     "supabase/functions/check-alerts/index.ts",
@@ -48535,10 +48498,6 @@
    "b": [
     "src/integrations/supabase/__tests__/client.correlation.test.ts"
    ],
-   "bitrix-api": [
-    "src/hooks/useBitrix.ts",
-    "supabase/functions/sync-crm-queue/index.ts"
-   ],
    "c": [
     "src/integrations/supabase/__tests__/client.correlation.test.ts"
    ],
@@ -48708,7 +48667,7 @@
     "src/hooks/useShiftSwapSuggestions.ts"
    ],
    "sync-crm-queue": [
-    "src/components/settings/BitrixSyncStatus.tsx"
+    "src/components/settings/FilaCrmStatus.tsx"
    ],
    "teams-fetch-recordings": [
     "src/pages/ExternalRecordingsImport.tsx"
@@ -48861,7 +48820,7 @@
     "src/hooks/useCrmFieldSuggestions.ts"
    ],
    "crm-sync-queue-live": [
-    "src/components/settings/BitrixSyncStatus.tsx"
+    "src/components/settings/FilaCrmStatus.tsx"
    ],
    "deals-rt": [
     "src/hooks/useDeals.ts"
@@ -49161,6 +49120,8 @@
    "_s",
    "acesso_papeis",
    "acesso_usuario",
+   "bitrix_departments",
+   "bitrix_users",
    "call_records",
    "chave_mestra_alvo",
    "chave_mestra_registro",
@@ -49597,46 +49558,6 @@
     "name": "SendSurveyBodySchema",
     "kind": "object",
     "body": "{ survey_id: id.optional(), account_id: id.optional(), contact_id: id.optional(), call_session_id: id.optional(), channel: z.string().max(30).optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/external-payload-schemas.ts",
-    "name": "BitrixActionSchema",
-    "kind": "enum",
-    "body": "[ \"get_contacts\", \"get_leads\", \"create_lead\", \"update_lead\", \"get_deals\", \"create_call\", \"register_call\", \"finish_call\", \"get_user\", \"get_users\", \"get_departments\", ]",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/external-payload-schemas.ts",
-    "name": "bitrixPagination",
-    "kind": "object",
-    "body": "{ start: nonNegativeInt().max(1_000_000).optional(), order: z.record(z.enum([\"ASC\", \"DESC\"])).optional(), filter: z.record(z.unknown()).optional(), select: z.array(z.string().max(64)).max(100).optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/external-payload-schemas.ts",
-    "name": "bitrixLeadFields",
-    "kind": "object",
-    "body": "{ TITLE: z.string().max(255).optional(), NAME: z.string().max(255).optional(), LAST_NAME: z.string().max(255).optional(), STATUS_ID: z.string().max(64).optional(), OPPORTUNITY: finiteNumber().min(0).max(1e12).optional(), CURRENCY_ID: z.string().length(3).optional(), ASSIGNED_BY_ID: bitrixId().optional(), COMPANY_ID: bitrixId().optional(), CONTACT_ID: bitrixId().optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/external-payload-schemas.ts",
-    "name": "bitrixCallParams",
-    "kind": "object",
-    "body": "{ USER_ID: bitrixId(), PHONE_NUMBER: z.string().min(3).max(32), CALL_ID: z.string().max(128).optional(), CALL_START_DATE: z.string().max(64).optional(), CRM_CREATE: z.union([nonNegativeInt().max(1), z.boolean()]).optional(), TYPE: z.union([nonNegativeInt().max(4), z.string().max(8)]).optional(), DURATION: nonNegativeInt().max(86_400).optional(), STATUS_CODE: z.string().max(16).optional(), FAILED_REASON: z.string().max(255).optional(), COST: finiteNumber().min(0).max(1e9).optional(), COST_CURRENCY: z.string().length(3).optional(), RECORD_URL: z.string().url().max(2048).optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/external-payload-schemas.ts",
-    "name": "BitrixRequestSchema",
-    "kind": "object",
-    "body": "{ action: BitrixActionSchema, params: z.record(z.unknown()).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -50239,7 +50160,7 @@
    {
     "file": "src/components/contacts/contactFiltersState.ts",
     "name": "ContactSourceFilter",
-    "values": "all | manual | bitrix24 | auto"
+    "values": "all | manual | singu | auto"
    },
    {
     "file": "src/components/contacts/pagination.ts",
@@ -50710,16 +50631,6 @@
     "file": "src/lib/audit/index.ts",
     "name": "AuditAction",
     "values": "create | read | update | delete | login | logout | export | import | view | search | transfer | hold | unhold"
-   },
-   {
-    "file": "src/lib/bitrix/circuit-breaker.ts",
-    "name": "CircuitState",
-    "values": "closed | open | half-open"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "name": "SyncAttemptStatus",
-    "values": "in_progress | success | failed | pending"
    },
    {
     "file": "src/lib/chat-widget/client.ts",
@@ -51259,12 +51170,8 @@
     "msg": " className="
    },
    {
-    "file": "src/components/contacts/useBitrixSync.ts",
-    "msg": "Bitrix24 não configurado"
-   },
-   {
-    "file": "src/components/contacts/useBitrixSync.ts",
-    "msg": "Erro ao sincronizar com Bitrix24"
+    "file": "src/components/contacts/useContatosSync.ts",
+    "msg": "Erro ao sincronizar com o CRM"
    },
    {
     "file": "src/components/conversation-intelligence/BattleCardAlert.tsx",
@@ -51443,16 +51350,16 @@
     "msg": "Não foi possível copiar"
    },
    {
-    "file": "src/components/settings/BitrixIntegration.tsx",
-    "msg": "Não foi possível salvar a configuração de log"
-   },
-   {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
-    "msg": "Não foi possível processar a fila agora"
-   },
-   {
     "file": "src/components/settings/ChatWidgetSettings.tsx",
     "msg": "O navegador bloqueou a cópia; selecione o texto manualmente"
+   },
+   {
+    "file": "src/components/settings/FilaCrmStatus.tsx",
+    "msg": "Nao foi possivel processar a fila agora"
+   },
+   {
+    "file": "src/components/settings/IntegracoesCrm.tsx",
+    "msg": "Nao foi possivel salvar a configuracao de log"
    },
    {
     "file": "src/components/settings/SystemMaintenancePanel.tsx",
@@ -51625,30 +51532,6 @@
    {
     "file": "src/hooks/useBestTimeToContact.ts",
     "msg": "Erro ao recomputar"
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
-    "msg": "Bitrix24 indisponível"
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
-    "msg": "Bitrix24 não retornou dados de usuários"
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
-    "msg": "Bitrix24 não retornou departamentos"
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
-    "msg": "Chamada não registrada no Bitrix24"
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
-    "msg": "Erro ao sincronizar agentes"
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
-    "msg": "Erro ao sincronizar departamentos"
    },
    {
     "file": "src/hooks/useBlockedAccessLogs.ts",
@@ -53695,10 +53578,6 @@
     "text": "Etapa 118: limite do agente logado, recarregado quando ele troca."
    },
    {
-    "file": "src/hooks/useMultiChannelCall.ts",
-    "text": "Fire-and-forget de proposito: CRM fora do ar nao pode derrubar a ligacao, e"
-   },
-   {
     "file": "src/hooks/useNotifications.ts",
     "text": "Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio."
    },
@@ -54075,18 +53954,6 @@
     "text": "Se o aparelho sumiu (desconectado, permissao revogada) cai para o padrao do sistema"
    },
    {
-    "file": "src/lib/bitrix/circuit-breaker.ts",
-    "text": "* Retorna true se a chamada deve ser bloqueada (circuito aberto). */"
-   },
-   {
-    "file": "src/lib/bitrix/retry.ts",
-    "text": "* A regra e conservadora de proposito: repetir o que nao e transitorio so"
-   },
-   {
-    "file": "src/lib/bitrix/retry.ts",
-    "text": "* Status HTTP que valem nova tentativa: concorrencia, limite e falha do provedor. */"
-   },
-   {
     "file": "src/lib/chat-widget/client.ts",
     "text": "* O endpoint tem `verify_jwt = false`: roda sem login e se protege por rate limit"
    },
@@ -54205,10 +54072,6 @@
    {
     "file": "supabase/functions/_shared/cron-db-token.ts",
     "text": "SECURITY DEFINER, executavel apenas por postgres/service_role"
-   },
-   {
-    "file": "supabase/functions/_shared/external-payload-schemas_test.ts",
-    "text": "Webhook também não deve lançar"
    },
    {
     "file": "supabase/functions/_shared/ip-range.ts",
@@ -63056,6 +62919,16 @@
     "value": "2000"
    },
    {
+    "file": "src/hooks/useContatosCrm.ts",
+    "name": "TAMANHO_PAGINA",
+    "value": "1000"
+   },
+   {
+    "file": "src/hooks/useContatosCrm.ts",
+    "name": "TETO",
+    "value": "20000"
+   },
+   {
     "file": "src/hooks/useConversations.ts",
     "name": "MOTIVO_SEM_ENVIO",
     "value": "'inbox_sem_provedor_de_envio'"
@@ -64968,55 +64841,55 @@
     "kind": "escreve"
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "field": "status",
     "value": "in_progress",
     "kind": "compara"
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
+    "field": "status",
+    "value": "processing",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "field": "status",
     "value": "success",
     "kind": "compara"
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "field": "status",
     "value": "failed",
     "kind": "compara"
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "field": "status",
     "value": "in_progress",
     "kind": "compara"
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "field": "status",
     "value": "success",
     "kind": "compara"
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "field": "status",
     "value": "failed",
     "kind": "compara"
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "field": "status",
     "value": "pending",
     "kind": "compara"
@@ -65385,18 +65258,6 @@
     "file": "src/hooks/useAlerts.ts",
     "field": "status",
     "value": "completed",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
-    "field": "status",
-    "value": "pending",
     "kind": "escreve"
    },
    {
@@ -66892,84 +66753,6 @@
     "field": "type",
     "value": "first-input",
     "kind": "escreve"
-   },
-   {
-    "file": "src/lib/bitrix/circuit-breaker.ts",
-    "field": "state",
-    "value": "closed",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/bitrix/circuit-breaker.ts",
-    "field": "state",
-    "value": "open",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/bitrix/circuit-breaker.ts",
-    "field": "state",
-    "value": "open",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/bitrix/circuit-breaker.ts",
-    "field": "state",
-    "value": "open",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/bitrix/retry.ts",
-    "field": "status",
-    "value": "number",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "field": "status",
-    "value": "in_progress",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "field": "status",
-    "value": "success",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "field": "status",
-    "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "field": "status",
-    "value": "in_progress",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "field": "status",
-    "value": "processing",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "field": "status",
-    "value": "success",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "field": "status",
-    "value": "completed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/bitrix/sync-log.ts",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
    },
    {
     "file": "src/lib/conversations/transitions.ts",
@@ -69746,12 +69529,6 @@
     "body": "const audio = constraints.audio; const audioConstraints = typeof audio === 'object' && audio !== null ? { ...audio } : {}; return { ...constraints, audio: { ...audioConstraints, deviceId: { exact: deviceId } }, };"
    },
    {
-    "file": "src/lib/bitrix/circuit-breaker.ts",
-    "name": "shouldShortCircuit",
-    "params": "",
-    "body": "maybeHalfOpen(); return breaker.state === 'open';"
-   },
-   {
     "file": "src/lib/conversations/transitions.ts",
     "name": "canTransition",
     "params": "from: string | null | undefined, to: string, motivo?: string | null,",
@@ -72178,18 +71955,6 @@
     "name": "mantem o dialogo aberto quando a gravacao falha"
    },
    {
-    "file": "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
-    "name": "BitrixIntegration - salvar destino de log preserva o resto de bitrix_config"
-   },
-   {
-    "file": "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
-    "name": "faz merge com o valor carregado em vez de reescrever o objeto"
-   },
-   {
-    "file": "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
-    "name": "nao religa a sincronizacao nem perde chaves que esta tela nao conhece"
-   },
-   {
     "file": "src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx",
     "name": "TrendChartToggle"
    },
@@ -73236,114 +73001,6 @@
    {
     "file": "src/hooks/__tests__/useBestTimeToContact.coverage.test.tsx",
     "name": "pattern query error throws"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "useBitrix"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "checkConfiguration returns true when configured"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "callBitrixApi returns null when configured === false"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "getContacts / getLeads / getDeals populate state"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "getContacts returns [] when no data"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "createLead success path"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "createLead enqueues when api fails and queue succeeds"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "createLead returns the error when queue also fails"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "registerCall success and enqueue paths"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "registerCall avisa quando a fila tambem falha (etapa 084)"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "finishCall success and failure"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "findContactByPhone normalizes phone and returns first match"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "syncAgents upserts users and toasts"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "syncAgents falha quando o upsert de um agente retorna erro"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "syncAgents returns null when no result"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "syncDepartments upserts departments"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "syncDepartments returns null when no result"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "callBitrixApi retries on error then returns null"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "nao repete createLead quando a falha e do servidor (etapa 215)"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "nao repete consulta quando o erro nao e transitorio"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-    "name": "callBitrixApi handles thrown errors with retry"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-    "name": "useBitrix"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-    "name": "gets contacts from Bitrix"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-    "name": "handles unconfigured service"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-    "name": "useWebAuthn"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-    "name": "loads passkeys on mount"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-    "name": "registers a new passkey"
    },
    {
     "file": "src/hooks/__tests__/useBlfBoard.test.tsx",
@@ -76360,26 +76017,6 @@
    {
     "file": "src/hooks/__tests__/useMeetingSummary.test.ts",
     "name": "erro → toast.error"
-   },
-   {
-    "file": "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-    "name": "etapa 081 - ponte de chamada com o Bitrix"
-   },
-   {
-    "file": "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-    "name": "extrai o CALL_ID das duas formas que o Bitrix devolve e recusa o vazio"
-   },
-   {
-    "file": "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-    "name": "registra ao atender, guarda o CALL_ID e fecha a chamada com duracao e desfecho"
-   },
-   {
-    "file": "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-    "name": "sem CALL_ID do Bitrix nao fecha nada e nao quebra a chamada"
-   },
-   {
-    "file": "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-    "name": "completeTransfer fecha a sessao no banco e no CRM (antes ficava aberta para sempre)"
    },
    {
     "file": "src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx",
@@ -80180,26 +79817,6 @@
    {
     "file": "src/lib/__tests__/agentStatus.test.ts",
     "name": "os contadores do painel nao se sobrepoem"
-   },
-   {
-    "file": "src/lib/__tests__/bitrix-sync-status.test.ts",
-    "name": "normalizarSyncStatus"
-   },
-   {
-    "file": "src/lib/__tests__/bitrix-sync-status.test.ts",
-    "name": "traduz o vocabulario da edge"
-   },
-   {
-    "file": "src/lib/__tests__/bitrix-sync-status.test.ts",
-    "name": "preserva o vocabulario do front"
-   },
-   {
-    "file": "src/lib/__tests__/bitrix-sync-status.test.ts",
-    "name": "cai em pendente para nulo, vazio e valor desconhecido"
-   },
-   {
-    "file": "src/lib/__tests__/bitrix-sync-status.test.ts",
-    "name": "nunca devolve status fora do contrato da UI"
    },
    {
     "file": "src/lib/__tests__/blf.test.ts",
@@ -84822,26 +84439,6 @@
     "name": "createAuditLogger exposes bound action helpers"
    },
    {
-    "file": "src/lib/bitrix/__tests__/retry.test.ts",
-    "name": "retry do Bitrix (etapa 215)"
-   },
-   {
-    "file": "src/lib/bitrix/__tests__/retry.test.ts",
-    "name": "nunca repete escrita no CRM"
-   },
-   {
-    "file": "src/lib/bitrix/__tests__/retry.test.ts",
-    "name": "so considera transitorio o que pode melhorar sozinho"
-   },
-   {
-    "file": "src/lib/bitrix/__tests__/retry.test.ts",
-    "name": "le o status e o Retry-After do erro do functions.invoke"
-   },
-   {
-    "file": "src/lib/bitrix/__tests__/retry.test.ts",
-    "name": "espera cresce e respeita o teto, mas obedece ao Retry-After"
-   },
-   {
     "file": "src/lib/chat-widget/__tests__/client.test.ts",
     "name": "chat widget client"
    },
@@ -87214,58 +86811,6 @@
     "name": "auto-scorecard: token de cron continua aceito sem sessao"
    },
    {
-    "file": "supabase/functions/bitrix-api/index.test.ts",
-    "name": "bitrix-api: CORS handling"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/index.test.ts",
-    "name": "bitrix-api: returns 401 if no Authorization header"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/index.test.ts",
-    "name": "bitrix-api: handles get_user when not configured"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/index.test.ts",
-    "name": "bitrix-api: OPTIONS devolve preflight CORS vazio"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/index.test.ts",
-    "name": "bitrix-api: sem Authorization responde 401"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/index.test.ts",
-    "name": "bitrix-api: token invalido responde 401, nunca 500"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/index.test.ts",
-    "name": "bitrix-api: acao desconhecida e recusada pelo schema"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-    "name": "bitrix-api: caminho feliz devolve os contatos"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-    "name": "bitrix-api: 500 do Bitrix e reenviado 2x e termina em 502"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-    "name": "bitrix-api: 429 do Bitrix e tratado como indisponibilidade (502)"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-    "name": "bitrix-api: timeout do Bitrix vira 504"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-    "name": "bitrix-api: resposta nao-JSON do Bitrix vira 503 de configuracao"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-    "name": "bitrix-api: get_user degrada para configured=false em vez de derrubar a tela"
-   },
-   {
     "file": "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
     "name": "chatbot-respond: confidence ausente transfere para humano"
    },
@@ -88721,7 +88266,7 @@
     "call": "invoke("
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "call": "invoke("
    },
    {
@@ -88754,10 +88299,6 @@
    },
    {
     "file": "src/hooks/useBestTimeToContact.ts",
-    "call": "invoke("
-   },
-   {
-    "file": "src/hooks/useBitrix.ts",
     "call": "invoke("
    },
    {
@@ -89171,10 +88712,6 @@
    {
     "file": "supabase/functions/notify-new-device/index.ts",
     "call": "notify"
-   },
-   {
-    "file": "supabase/functions/sync-crm-queue/index.ts",
-    "call": "invoke("
    },
    {
     "file": "supabase/functions/validate-geo/index.ts",
@@ -96201,6 +95738,15 @@
     "src": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql"
    },
    {
+    "name": "z_contato_registrado_publica",
+    "when": "AFTER INSERT",
+    "table": "contacts",
+    "function": "publica_contato_registrado",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -98611,6 +98157,17 @@
      "vault"
     ]
    },
+   "publica_contato_registrado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_telefone text := regexp_replace(coalesce(nullif(btrim(new.phone), ''), ''), '\\D', '', 'g'); begin if length(v_telefone) < 8 then return new; end if; perform public.eventos_publicar( 'contato.criado', 'hello', jsonb_strip_nulls(jsonb_build_object( 'telefone', v_telefone, 'nome', nullif(btrim(coalesce(new.name, '')), ''), 'email', nullif(btrim(coalesce(new.email, '')), ''), 'empresa', nullif(btrim(coalesce(new.company, '')), ''), 'cargo', nullif(btrim(coalesce(new.position, '')), ''), 'origem', 'hello', 'criado_em', to_char(new.created_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') )), jsonb_build_object('hello_contact_id', new.id::text), 'contato:' || new.id::text, 1 ); return …",
+    "raises": [],
+    "tables": []
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -100371,7 +99928,7 @@
     "limit": "1"
    },
    {
-    "file": "src/components/settings/BitrixSyncStatus.tsx",
+    "file": "src/components/settings/FilaCrmStatus.tsx",
     "limit": "30"
    },
    {
@@ -101493,12 +101050,10 @@
      ],
      "success": [
       "compara:src/components/admin/ldap/LDAPLogsTab.tsx",
-      "compara:src/components/settings/BitrixSyncStatus.tsx",
-      "compara:src/lib/bitrix/sync-log.ts",
+      "compara:src/components/settings/FilaCrmStatus.tsx",
       "compara:src/pages/VerifyEmail.tsx",
       "compara:supabase/functions/validate-geo/index.ts",
       "escreve:src/components/admin/ldap/types.ts",
-      "escreve:src/lib/bitrix/sync-log.ts",
       "escreve:supabase/functions/ldap-sync/index.ts"
      ],
      "partial": [
@@ -101559,6 +101114,7 @@
       "compara:src/components/coaching/CoachingPanel.tsx",
       "compara:src/components/dashboard/RecentCalls.tsx",
       "compara:src/components/dialer/PredictiveDialerPanel.tsx",
+      "compara:src/components/settings/FilaCrmStatus.tsx",
       "compara:src/hooks/useAgentRanking.ts",
       "compara:src/hooks/useCoaching.ts",
       "compara:src/hooks/useDashboardData.ts",
@@ -101567,7 +101123,6 @@
       "compara:src/hooks/useRedactionLog.ts",
       "compara:src/hooks/useSuccessPlans.ts",
       "compara:src/hooks/useTodayCallStats.ts",
-      "compara:src/lib/bitrix/sync-log.ts",
       "compara:src/pages/CallHistory.tsx",
       "compara:src/pages/NumberPorting.tsx",
       "compara:src/pages/PasswordResetApproval.tsx",
@@ -101617,7 +101172,7 @@
       "compara:src/components/coaching/CoachingPanel.tsx",
       "compara:src/components/dialer/PredictiveDialerPanel.tsx",
       "compara:src/components/executive/OmnichannelCard.tsx",
-      "compara:src/components/settings/BitrixSyncStatus.tsx",
+      "compara:src/components/settings/FilaCrmStatus.tsx",
       "compara:src/hooks/useCrmFieldSuggestions.ts",
       "compara:src/hooks/useDataLakeExports.ts",
       "compara:src/hooks/useMeetingSummary.ts",
@@ -101628,7 +101183,6 @@
       "compara:src/pages/VirtualFax.tsx",
       "compara:supabase/functions/approve-password-reset/regra.ts",
       "escreve:src/hooks/predictive-dialer/api.ts",
-      "escreve:src/hooks/useBitrix.ts",
       "escreve:src/hooks/useCoaching.ts",
       "escreve:src/hooks/useCrmFieldSuggestions.ts",
       "escreve:src/hooks/useDataLakeExports.ts",
@@ -101661,11 +101215,9 @@
      ],
      "failed": [
       "compara:src/components/calls/MeetingSummaryCard.tsx",
-      "compara:src/components/settings/BitrixSyncStatus.tsx",
-      "compara:src/lib/bitrix/sync-log.ts",
+      "compara:src/components/settings/FilaCrmStatus.tsx",
       "compara:src/pages/VirtualFax.tsx",
       "compara:supabase/functions/_shared/call-patterns.ts",
-      "escreve:src/lib/bitrix/sync-log.ts",
       "escreve:supabase/functions/data-lake-flush/index.ts",
       "escreve:supabase/functions/export-data-lake/index.ts",
       "escreve:supabase/functions/generate-meeting-summary/index.ts",
@@ -101705,10 +101257,8 @@
      ],
      "in_progress": [
       "compara:src/components/coaching/CoachingPanel.tsx",
-      "compara:src/components/settings/BitrixSyncStatus.tsx",
-      "compara:src/hooks/useCoaching.ts",
-      "compara:src/lib/bitrix/sync-log.ts",
-      "escreve:src/lib/bitrix/sync-log.ts"
+      "compara:src/components/settings/FilaCrmStatus.tsx",
+      "compara:src/hooks/useCoaching.ts"
      ],
      "insufficient_data": [
       "compara:src/components/conversation-intelligence/TalkRatioChart.tsx"
@@ -101832,6 +101382,13 @@
       "compara:src/pages/admin/SloDashboard.tsx",
       "compara:supabase/functions/check-goals/index.ts"
      ],
+     "processing": [
+      "compara:src/components/settings/FilaCrmStatus.tsx",
+      "compara:src/hooks/useDataLakeExports.ts",
+      "escreve:supabase/functions/data-lake-flush/index.ts",
+      "escreve:supabase/functions/export-data-lake/index.ts",
+      "escreve:supabase/functions/sync-crm-queue/index.ts"
+     ],
      "voicemail": [
       "escreve:src/data/mockData.ts"
      ],
@@ -101868,13 +101425,6 @@
       "escreve:src/pages/PasswordResetApproval.tsx",
       "escreve:src/pages/Scheduling.tsx",
       "escreve:src/pages/ShiftSwapSuggestions.tsx"
-     ],
-     "processing": [
-      "compara:src/hooks/useDataLakeExports.ts",
-      "compara:src/lib/bitrix/sync-log.ts",
-      "escreve:supabase/functions/data-lake-flush/index.ts",
-      "escreve:supabase/functions/export-data-lake/index.ts",
-      "escreve:supabase/functions/sync-crm-queue/index.ts"
      ],
      "SUBSCRIBED": [
       "compara:src/hooks/useHealthCheck.ts"
@@ -101960,7 +101510,6 @@
       "compara:src/lib/scorecardTransitions.ts"
      ],
      "number": [
-      "compara:src/lib/bitrix/retry.ts",
       "compara:src/lib/security-alerts-webhook-history.ts",
       "compara:supabase/functions/_shared/resilience.ts"
      ],
@@ -102348,11 +101897,7 @@
       "compara:src/pages/BlfBoard.tsx"
      ],
      "closed": [
-      "compara:src/lib/incoming-call-alert.ts",
-      "escreve:src/lib/bitrix/circuit-breaker.ts"
-     ],
-     "open": [
-      "compara:src/lib/bitrix/circuit-breaker.ts"
+      "compara:src/lib/incoming-call-alert.ts"
      ],
      "ok": [
       "escreve:src/pages/admin/database-health/types.ts"
@@ -105723,8 +105268,6 @@
    "supabase/functions/approve-password-reset/index.ts",
    "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
    "supabase/functions/auto-scorecard/index.ts",
-   "supabase/functions/bitrix-api/__tests__/index.test.ts",
-   "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
    "supabase/functions/chat-widget-session/index.ts",
    "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
    "supabase/functions/chatbot-respond/__tests__/index.test.ts",
@@ -105878,6 +105421,7 @@
    "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
    "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
    "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
+   "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -105999,6 +105543,7 @@
    "prevent_role_escalation",
    "process_audit_log",
    "promo_tarefas_agenda_saude",
+   "publica_contato_registrado",
    "publica_ligacao_registrada",
    "purgar_cron_job_run_details",
    "purgar_logs_por_classe",
@@ -108795,6 +108340,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -111263,7 +110824,6 @@
     "kind": "status",
     "msg": "valor `number` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/lib/bitrix/retry.ts",
      "compara:src/lib/security-alerts-webhook-history.ts",
      "compara:supabase/functions/_shared/resilience.ts"
     ]
@@ -115920,7 +115480,7 @@
     },
     {
      "name": "ContactSourceFilter",
-     "values": "all | manual | bitrix24 | auto"
+     "values": "all | manual | singu | auto"
     }
    ]
   },
@@ -115938,18 +115498,17 @@
     }
    ]
   },
-  "src/components/contacts/useBitrixSync.ts": {
-   "path": "src/components/contacts/useBitrixSync.ts",
-   "lines": 64,
+  "src/components/contacts/useContatosSync.ts": {
+   "path": "src/components/contacts/useContatosSync.ts",
+   "lines": 94,
    "exports": [
-    "function useBitrixSync"
+    "function useContatosSync"
    ],
    "errors": [
-    "Bitrix24 não configurado",
-    "Erro ao sincronizar com Bitrix24"
+    "Erro ao sincronizar com o CRM"
    ],
    "hooks": [
-    "useBitrixSync"
+    "useContatosSync"
    ]
   },
   "src/components/contacts/__tests__/ContactCard.test.tsx": {
@@ -118751,34 +118310,25 @@
     }
    ]
   },
-  "src/components/settings/BitrixIntegration.tsx": {
-   "path": "src/components/settings/BitrixIntegration.tsx",
-   "lines": 199,
-   "tables": [
-    {
-     "table": "system_settings",
-     "op": "select"
-    },
-    {
-     "table": "system_settings",
-     "op": "upsert"
-    }
+  "src/components/settings/ChatWidgetSettings.tsx": {
+   "path": "src/components/settings/ChatWidgetSettings.tsx",
+   "lines": 81,
+   "exports": [
+    "function ChatWidgetSettings"
    ],
-   "table_cols": {
-    "system_settings": [
-     "key",
-     "value"
-    ]
-   },
+   "navigates": [
+    "/chat-widget",
+    "/inbox"
+   ],
    "errors": [
-    "Não foi possível salvar a configuração de log"
+    "O navegador bloqueou a cópia; selecione o texto manualmente"
    ]
   },
-  "src/components/settings/BitrixSyncStatus.tsx": {
-   "path": "src/components/settings/BitrixSyncStatus.tsx",
-   "lines": 302,
+  "src/components/settings/FilaCrmStatus.tsx": {
+   "path": "src/components/settings/FilaCrmStatus.tsx",
+   "lines": 210,
    "exports": [
-    "function BitrixSyncStatus"
+    "function FilaCrmStatus"
    ],
    "tables": [
     {
@@ -118793,7 +118343,7 @@
     "crm-sync-queue-live"
    ],
    "errors": [
-    "Não foi possível processar a fila agora"
+    "Nao foi possivel processar a fila agora"
    ],
    "status_values": [
     {
@@ -118803,17 +118353,17 @@
     },
     {
      "field": "status",
+     "value": "processing",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "success",
      "kind": "compara"
     },
     {
      "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pending",
+     "value": "completed",
      "kind": "compara"
     },
     {
@@ -118849,18 +118399,30 @@
     "30"
    ]
   },
-  "src/components/settings/ChatWidgetSettings.tsx": {
-   "path": "src/components/settings/ChatWidgetSettings.tsx",
-   "lines": 81,
+  "src/components/settings/IntegracoesCrm.tsx": {
+   "path": "src/components/settings/IntegracoesCrm.tsx",
+   "lines": 194,
    "exports": [
-    "function ChatWidgetSettings"
+    "function IntegracoesCrm"
    ],
-   "navigates": [
-    "/chat-widget",
-    "/inbox"
+   "tables": [
+    {
+     "table": "system_settings",
+     "op": "select"
+    },
+    {
+     "table": "system_settings",
+     "op": "upsert"
+    }
    ],
+   "table_cols": {
+    "system_settings": [
+     "key",
+     "value"
+    ]
+   },
    "errors": [
-    "O navegador bloqueou a cópia; selecione o texto manualmente"
+    "Nao foi possivel salvar a configuracao de log"
    ]
   },
   "src/components/settings/ProfileSettings.tsx": {
@@ -118912,16 +118474,6 @@
    "lines": 37,
    "navigates": [
     "/admin/voip-trunks"
-   ]
-  },
-  "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx": {
-   "path": "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
-   "lines": 78,
-   "is_test": true,
-   "tests": [
-    "BitrixIntegration - salvar destino de log preserva o resto de bitrix_config",
-    "faz merge com o valor carregado em vez de reescrever o objeto",
-    "nao religa a sincronizacao nem perde chaves que esta tela nao conhece"
    ]
   },
   "src/components/success/NewMilestoneDialog.tsx": {
@@ -120863,64 +120415,6 @@
     "50"
    ]
   },
-  "src/hooks/useBitrix.ts": {
-   "path": "src/hooks/useBitrix.ts",
-   "lines": 361,
-   "exports": [
-    "interface BitrixContact",
-    "interface BitrixLead",
-    "interface BitrixDeal",
-    "interface BitrixCallData",
-    "const useBitrix"
-   ],
-   "tables": [
-    {
-     "table": "bitrix_users",
-     "op": "upsert"
-    },
-    {
-     "table": "bitrix_departments",
-     "op": "upsert"
-    },
-    {
-     "table": "crm_sync_queue",
-     "op": "insert"
-    },
-    {
-     "table": "crm_sync_queue",
-     "op": "insert"
-    }
-   ],
-   "invokes": [
-    "bitrix-api"
-   ],
-   "errors": [
-    "Bitrix24 indisponível",
-    "Bitrix24 não retornou dados de usuários",
-    "Bitrix24 não retornou departamentos",
-    "Chamada não registrada no Bitrix24",
-    "Erro ao sincronizar agentes",
-    "Erro ao sincronizar departamentos"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useBitrix"
-   ],
-   "side_effects": [
-    "invoke("
-   ]
-  },
   "src/hooks/useBlfBoard.ts": {
    "path": "src/hooks/useBlfBoard.ts",
    "lines": 116,
@@ -122428,6 +121922,46 @@
    ],
    "hooks": [
     "useContacts"
+   ]
+  },
+  "src/hooks/useContatosCrm.ts": {
+   "path": "src/hooks/useContatosCrm.ts",
+   "lines": 79,
+   "exports": [
+    "interface ContatoCrm",
+    "function useContatosCrm"
+   ],
+   "tables": [
+    {
+     "table": "contacts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contacts": [
+     "company",
+     "created_at",
+     "email",
+     "id",
+     "name",
+     "phone",
+     "position",
+     "source",
+     "updated_at"
+    ]
+   },
+   "params": [
+    {
+     "name": "TAMANHO_PAGINA",
+     "value": "1000"
+    },
+    {
+     "name": "TETO",
+     "value": "20000"
+    }
+   ],
+   "hooks": [
+    "useContatosCrm"
    ]
   },
   "src/hooks/useConversations.ts": {
@@ -124698,7 +124232,7 @@
   },
   "src/hooks/useMultiChannelCall.ts": {
    "path": "src/hooks/useMultiChannelCall.ts",
-   "lines": 513,
+   "lines": 450,
    "exports": [
     "type CallChannel",
     "type CallStatus",
@@ -124710,17 +124244,12 @@
     "interface ChannelConfig",
     "type PreDialCheck",
     "interface InitiateCallOptions",
-    "function extrairCallIdBitrix",
     "function useMultiChannelCall"
    ],
    "tables": [
     {
      "table": "agents",
      "op": "select"
-    },
-    {
-     "table": "call_sessions",
-     "op": "update"
     },
     {
      "table": "call_sessions",
@@ -124743,9 +124272,6 @@
     "agents": [
      "id",
      "max_concurrent_calls"
-    ],
-    "call_sessions": [
-     "id"
     ],
     "hold_events": [
      "call_session_id",
@@ -124925,8 +124451,7 @@
    "rule_comments": [
     "* Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`,",
     "nao a regra. Sem agente configurado, vale o teto.",
-    "Etapa 118: limite do agente logado, recarregado quando ele troca.",
-    "Fire-and-forget de proposito: CRM fora do ar nao pode derrubar a ligacao, e"
+    "Etapa 118: limite do agente logado, recarregado quando ele troca."
    ],
    "hooks": [
     "useMultiChannelCall"
@@ -129189,50 +128714,6 @@
     "pattern query error throws"
    ]
   },
-  "src/hooks/__tests__/useBitrix.coverage.test.tsx": {
-   "path": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-   "lines": 295,
-   "is_test": true,
-   "rule_comments": [
-    "insertMock must be both directly awaitable (createLead uses `await insert(...)`)"
-   ],
-   "tests": [
-    "useBitrix",
-    "checkConfiguration returns true when configured",
-    "callBitrixApi returns null when configured === false",
-    "getContacts / getLeads / getDeals populate state",
-    "getContacts returns [] when no data",
-    "createLead success path",
-    "createLead enqueues when api fails and queue succeeds",
-    "createLead returns the error when queue also fails",
-    "registerCall success and enqueue paths",
-    "registerCall avisa quando a fila tambem falha (etapa 084)",
-    "finishCall success and failure",
-    "findContactByPhone normalizes phone and returns first match",
-    "syncAgents upserts users and toasts",
-    "syncAgents falha quando o upsert de um agente retorna erro",
-    "syncAgents returns null when no result",
-    "syncDepartments upserts departments",
-    "syncDepartments returns null when no result",
-    "callBitrixApi retries on error then returns null",
-    "nao repete createLead quando a falha e do servidor (etapa 215)",
-    "nao repete consulta quando o erro nao e transitorio",
-    "callBitrixApi handles thrown errors with retry"
-   ]
-  },
-  "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts": {
-   "path": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-   "lines": 121,
-   "is_test": true,
-   "tests": [
-    "useBitrix",
-    "gets contacts from Bitrix",
-    "handles unconfigured service",
-    "useWebAuthn",
-    "loads passkeys on mount",
-    "registers a new passkey"
-   ]
-  },
   "src/hooks/__tests__/useBlfBoard.test.tsx": {
    "path": "src/hooks/__tests__/useBlfBoard.test.tsx",
    "lines": 106,
@@ -130670,18 +130151,6 @@
     "erro → toast.error"
    ]
   },
-  "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx": {
-   "path": "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-   "lines": 178,
-   "is_test": true,
-   "tests": [
-    "etapa 081 - ponte de chamada com o Bitrix",
-    "extrai o CALL_ID das duas formas que o Bitrix devolve e recusa o vazio",
-    "registra ao atender, guarda o CALL_ID e fecha a chamada com duracao e desfecho",
-    "sem CALL_ID do Bitrix nao fecha nada e nao quebra a chamada",
-    "completeTransfer fecha a sessao no banco e no CRM (antes ficava aberta para sempre)"
-   ]
-  },
   "src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx": {
    "path": "src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx",
    "lines": 125,
@@ -130721,7 +130190,7 @@
   },
   "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx": {
    "path": "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
-   "lines": 165,
+   "lines": 156,
    "is_test": true,
    "tests": [
     "Fase A4 - a origem do deep link chega em call_sessions",
@@ -133435,7 +132904,7 @@
     "function isE164",
     "function maskPhone"
    ],
-   "doc": "Normalização de telefones BR e internacional. Usado por integrações VoIP, Bitrix24, contatos."
+   "doc": "Normalização de telefones BR e internacional. Usado por integrações VoIP, contatos e importação."
   },
   "src/lib/queue-audio.ts": {
    "path": "src/lib/queue-audio.ts",
@@ -134518,18 +133987,6 @@
     "desconhecido vira offline, nunca available",
     "ignora caixa e espacos",
     "os contadores do painel nao se sobrepoem"
-   ]
-  },
-  "src/lib/__tests__/bitrix-sync-status.test.ts": {
-   "path": "src/lib/__tests__/bitrix-sync-status.test.ts",
-   "lines": 48,
-   "is_test": true,
-   "tests": [
-    "normalizarSyncStatus",
-    "traduz o vocabulario da edge",
-    "preserva o vocabulario do front",
-    "cai em pendente para nulo, vazio e valor desconhecido",
-    "nunca devolve status fora do contrato da UI"
    ]
   },
   "src/lib/__tests__/blf.test.ts": {
@@ -136519,174 +135976,6 @@
     "createAuditLogger exposes bound action helpers"
    ]
   },
-  "src/lib/bitrix/circuit-breaker.ts": {
-   "path": "src/lib/bitrix/circuit-breaker.ts",
-   "lines": 100,
-   "exports": [
-    "type CircuitState",
-    "function configureBreaker",
-    "function getBreakerState",
-    "function shouldShortCircuit",
-    "function recordSuccess",
-    "function recordFailure",
-    "function tripOpen",
-    "function resetBreaker",
-    "function cooldownRemainingMs"
-   ],
-   "enums": [
-    {
-     "name": "CircuitState",
-     "values": "closed | open | half-open"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "state",
-     "value": "closed",
-     "kind": "escreve"
-    },
-    {
-     "field": "state",
-     "value": "open",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "open",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "open",
-     "kind": "compara"
-    }
-   ],
-   "rule_comments": [
-    "* Retorna true se a chamada deve ser bloqueada (circuito aberto). */"
-   ],
-   "doc": "Circuit Breaker client-side para chamadas ao Bitrix24 (via edge `bitrix-api`). Espelha o padrão de `resilientFetch` usado no servidor. Estados: - closed: chamadas passam normalmente. Falhas consecutivas incrementam contador. - open: curto-circuita imediatamente. Após `cooldownMs`, passa para half-op …",
-   "calc_fns": [
-    {
-     "name": "shouldShortCircuit",
-     "params": "",
-     "body": "maybeHalfOpen(); return breaker.state === 'open';"
-    }
-   ]
-  },
-  "src/lib/bitrix/retry.ts": {
-   "path": "src/lib/bitrix/retry.ts",
-   "lines": 57,
-   "exports": [
-    "function ehAcaoDeEscrita",
-    "function statusTransitorio",
-    "function statusDoErro",
-    "function esperaDaTentativa"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "number",
-     "kind": "compara"
-    }
-   ],
-   "rule_comments": [
-    "* A regra e conservadora de proposito: repetir o que nao e transitorio so",
-    "* Status HTTP que valem nova tentativa: concorrencia, limite e falha do provedor. */"
-   ],
-   "doc": "Decide se a chamada ao Bitrix (via edge `bitrix-api`) merece nova tentativa. A regra e conservadora de proposito: repetir o que nao e transitorio so multiplica a espera do usuario, e repetir escrita duplica dados no CRM."
-  },
-  "src/lib/bitrix/sync-log.ts": {
-   "path": "src/lib/bitrix/sync-log.ts",
-   "lines": 112,
-   "exports": [
-    "type SyncAttemptStatus",
-    "const normalizarSyncStatus",
-    "interface SyncAttempt",
-    "function startSyncAttempt",
-    "function markSyncSuccess",
-    "function markSyncFailure",
-    "const actionLabel"
-   ],
-   "tables": [
-    {
-     "table": "crm_sync_queue",
-     "op": "insert,select"
-    },
-    {
-     "table": "crm_sync_queue",
-     "op": "update"
-    },
-    {
-     "table": "crm_sync_queue",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "crm_sync_queue": [
-     "id"
-    ]
-   },
-   "enums": [
-    {
-     "name": "SyncAttemptStatus",
-     "values": "in_progress | success | failed | pending"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "in_progress",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "success",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "in_progress",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "processing",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "success",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    }
-   ]
-  },
-  "src/lib/bitrix/__tests__/retry.test.ts": {
-   "path": "src/lib/bitrix/__tests__/retry.test.ts",
-   "lines": 45,
-   "is_test": true,
-   "tests": [
-    "retry do Bitrix (etapa 215)",
-    "nunca repete escrita no CRM",
-    "so considera transitorio o que pode melhorar sozinho",
-    "le o status e o Retry-After do erro do functions.invoke",
-    "espera cresce e respeita o teto, mas obedece ao Retry-After"
-   ]
-  },
   "src/lib/chat-widget/client.ts": {
    "path": "src/lib/chat-widget/client.ts",
    "lines": 110,
@@ -138025,7 +137314,7 @@
   },
   "src/pages/Contacts.tsx": {
    "path": "src/pages/Contacts.tsx",
-   "lines": 406,
+   "lines": 420,
    "exports": [
     "default Contacts"
    ],
@@ -141518,52 +140807,12 @@
   },
   "supabase/functions/_shared/external-payload-schemas.ts": {
    "path": "supabase/functions/_shared/external-payload-schemas.ts",
-   "lines": 160,
+   "lines": 48,
    "exports": [
-    "const BitrixActionSchema",
-    "type BitrixAction",
-    "const BitrixRequestSchema",
-    "type BitrixRequest",
-    "function paramsSchemaFor",
     "const WebhookEventSchema",
     "type WebhookEvent"
    ],
    "zod": [
-    {
-     "name": "BitrixActionSchema",
-     "kind": "enum",
-     "body": "[ \"get_contacts\", \"get_leads\", \"create_lead\", \"update_lead\", \"get_deals\", \"create_call\", \"register_call\", \"finish_call\", \"get_user\", \"get_users\", \"get_departments\", ]",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "bitrixPagination",
-     "kind": "object",
-     "body": "{ start: nonNegativeInt().max(1_000_000).optional(), order: z.record(z.enum([\"ASC\", \"DESC\"])).optional(), filter: z.record(z.unknown()).optional(), select: z.array(z.string().max(64)).max(100).optional(), }",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "bitrixLeadFields",
-     "kind": "object",
-     "body": "{ TITLE: z.string().max(255).optional(), NAME: z.string().max(255).optional(), LAST_NAME: z.string().max(255).optional(), STATUS_ID: z.string().max(64).optional(), OPPORTUNITY: finiteNumber().min(0).max(1e12).optional(), CURRENCY_ID: z.string().length(3).optional(), ASSIGNED_BY_ID: bitrixId().optional(), COMPANY_ID: bitrixId().optional(), CONTACT_ID: bitrixId().optional(), }",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "bitrixCallParams",
-     "kind": "object",
-     "body": "{ USER_ID: bitrixId(), PHONE_NUMBER: z.string().min(3).max(32), CALL_ID: z.string().max(128).optional(), CALL_START_DATE: z.string().max(64).optional(), CRM_CREATE: z.union([nonNegativeInt().max(1), z.boolean()]).optional(), TYPE: z.union([nonNegativeInt().max(4), z.string().max(8)]).optional(), DURATION: nonNegativeInt().max(86_400).optional(), STATUS_CODE: z.string().max(16).optional(), FAILED_REASON: z.string().max(255).optional(), COST: finiteNumber().min(0).max(1e9).optional(), COST_CURRENCY: z.string().length(3).optional(), RECORD_URL: z.string().url().max(2048).optional(), }",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "BitrixRequestSchema",
-     "kind": "object",
-     "body": "{ action: BitrixActionSchema, params: z.record(z.unknown()).optional(), }",
-     "refines": [],
-     "chain": []
-    },
     {
      "name": "WebhookEventSchema",
      "kind": "object",
@@ -141572,14 +140821,11 @@
      "chain": []
     }
    ],
-   "doc": "Schemas Zod para payloads externos (Bitrix24 + webhooks genéricos). Toda propriedade numérica usa `.finite()` (do `numeric-schemas.ts`) para bloquear NaN/Infinity que corromperiam cálculos downstream e poderiam burlar validações SQL. Strings recebem `.max()` para conter payloads hostis; enums restri …"
+   "doc": "Schemas Zod para payloads externos de webhooks genéricos. Toda propriedade numérica usa `.finite()` (do `numeric-schemas.ts`) para bloquear NaN/Infinity que corromperiam cálculos downstream e poderiam burlar validações SQL. Strings recebem `.max()` para conter payloads hostis; enums restringem verbo …"
   },
   "supabase/functions/_shared/external-payload-schemas_test.ts": {
    "path": "supabase/functions/_shared/external-payload-schemas_test.ts",
-   "lines": 139,
-   "rule_comments": [
-    "Webhook também não deve lançar"
-   ]
+   "lines": 57
   },
   "supabase/functions/_shared/fuso-operacao.ts": {
    "path": "supabase/functions/_shared/fuso-operacao.ts",
@@ -143961,64 +143207,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/bitrix-api/index.test.ts": {
-   "path": "supabase/functions/bitrix-api/index.test.ts",
-   "lines": 48,
-   "is_test": true,
-   "tests": [
-    "bitrix-api: CORS handling",
-    "bitrix-api: returns 401 if no Authorization header",
-    "bitrix-api: handles get_user when not configured"
-   ]
-  },
-  "supabase/functions/bitrix-api/index.ts": {
-   "path": "supabase/functions/bitrix-api/index.ts",
-   "lines": 286,
-   "env": [
-    "BITRIX_WEBHOOK_URL",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_URL"
-   ]
-  },
-  "supabase/functions/bitrix-api/__tests__/index.test.ts": {
-   "path": "supabase/functions/bitrix-api/__tests__/index.test.ts",
-   "lines": 67,
-   "is_test": true,
-   "rule_comments": [
-    "Testes da edge bitrix-api: auth, validacao e SSRF.",
-    "SUPABASE_URL aponta para a porta 9 (discard) para que a validacao de",
-    "e negar. O que nao pode acontecer e 200 ou 500."
-   ],
-   "doc": "Testes da edge bitrix-api: auth, validacao e SSRF. O handler e exportado, entao exercitamos os caminhos de rejeicao sem rede: sao justamente os que precisam ser confiaveis (fail-closed). SUPABASE_URL aponta para a porta 9 (discard) para que a validacao de usuario falhe rapido, como um token invalido …",
-   "tests": [
-    "bitrix-api: OPTIONS devolve preflight CORS vazio",
-    "bitrix-api: sem Authorization responde 401",
-    "bitrix-api: token invalido responde 401, nunca 500",
-    "bitrix-api: acao desconhecida e recusada pelo schema"
-   ],
-   "uses_service_role": true
-  },
-  "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts": {
-   "path": "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-   "lines": 93,
-   "is_test": true,
-   "params": [
-    {
-     "name": "HOST",
-     "value": "\"edge-234.bitrix24.com.br\""
-    }
-   ],
-   "doc": "Etapa 234 — resiliência de bitrix-api com o Bitrix fora do ar. Prova o mapeamento de falha (retry -> 502, timeout -> 504, corpo inválido -> 503) e a degradação graciosa do get_user, que nunca derruba o Inbox inteiro.",
-   "tests": [
-    "bitrix-api: caminho feliz devolve os contatos",
-    "bitrix-api: 500 do Bitrix e reenviado 2x e termina em 502",
-    "bitrix-api: 429 do Bitrix e tratado como indisponibilidade (502)",
-    "bitrix-api: timeout do Bitrix vira 504",
-    "bitrix-api: resposta nao-JSON do Bitrix vira 503 de configuracao",
-    "bitrix-api: get_user degrada para configured=false em vez de derrubar a tela"
-   ],
-   "uses_service_role": true
-  },
   "supabase/functions/chat-widget-session/index.ts": {
    "path": "supabase/functions/chat-widget-session/index.ts",
    "lines": 239,
@@ -146056,7 +145244,7 @@
   },
   "supabase/functions/fuzz-test-runner/index.ts": {
    "path": "supabase/functions/fuzz-test-runner/index.ts",
-   "lines": 143,
+   "lines": 142,
    "tables": [
     {
      "table": "user_roles",
@@ -147929,7 +147117,7 @@
   },
   "supabase/functions/sync-crm-queue/index.ts": {
    "path": "supabase/functions/sync-crm-queue/index.ts",
-   "lines": 144,
+   "lines": 136,
    "tables": [
     {
      "table": "crm_sync_queue",
@@ -147956,9 +147144,6 @@
      "status"
     ]
    },
-   "invokes": [
-    "bitrix-api"
-   ],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -148004,9 +147189,6 @@
    ],
    "rule_comments": [
     "entao a anon key publica nao pode ser suficiente para invoca-las."
-   ],
-   "side_effects": [
-    "invoke("
    ],
    "uses_service_role": true
   },
@@ -152169,6 +151351,11 @@
    "path": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
    "lines": 89
   },
+  "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql": {
+   "path": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+   "lines": 65,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -152247,11 +151434,6 @@
   "supabase/tests/call_scorecards_status_rls_test.sql": {
    "path": "supabase/tests/call_scorecards_status_rls_test.sql",
    "lines": 33,
-   "is_test": true
-  },
-  "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql": {
-   "path": "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
-   "lines": 162,
    "is_test": true
   },
   "supabase/tests/call_sessions_status_check_rls_test.sql": {
@@ -153061,10 +152243,68 @@
   }
  },
  "git": {
-  "sha": "bd4e052d8f05a64a00c5ba3adc3e03bd64a035c5",
+  "sha": "db8226510071f8858b3fb0fa3af522476b8a9f23",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "db82265",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/components/contacts/ContactCard.tsx",
+     "src/components/contacts/ContactFilters.tsx",
+     "src/components/contacts/SavedFiltersBar.tsx",
+     "src/components/contacts/__tests__/SavedFiltersBar.test.tsx",
+     "src/components/contacts/contactFiltersState.ts",
+     "src/components/contacts/useBitrixSync.ts",
+     "src/components/contacts/useContatosSync.ts",
+     "src/components/settings/BitrixIntegration.tsx",
+     "src/components/settings/BitrixSyncStatus.tsx",
+     "src/components/settings/FilaCrmStatus.tsx",
+     "src/components/settings/IntegracoesCrm.tsx",
+     "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
+     "src/hooks/__tests__/useBitrix.coverage.test.tsx",
+     "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
+     "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
+     "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
+     "src/hooks/__tests__/useSavedFilters.coverage.test.tsx",
+     "src/hooks/useBitrix.ts",
+     "src/hooks/useCallTransfer.ts",
+     "src/hooks/useContatosCrm.ts",
+     "src/hooks/useDeepLinkTelefone.ts",
+     "src/hooks/useMultiChannelCall.ts",
+     "src/lib/__tests__/bitrix-sync-status.test.ts",
+     "src/lib/bitrix/__tests__/retry.test.ts",
+     "src/lib/bitrix/circuit-breaker.ts",
+     "src/lib/bitrix/retry.ts",
+     "src/lib/bitrix/sync-log.ts",
+     "src/lib/phone-normalization.ts",
+     "src/pages/Contacts.tsx",
+     "src/pages/Marketplace.tsx",
+     "src/pages/Settings.tsx",
+     "src/pages/Status.tsx",
+     "src/pages/__tests__/Contacts.ligar.test.tsx",
+     "src/pages/__tests__/Settings.duploClique.test.tsx",
+     "src/pages/marketing/Landing.tsx",
+     "src/pages/marketing/Pricing.tsx",
+     "src/pages/marketing/VsThreeCPlus.tsx",
+     "supabase/config.toml",
+     "supabase/functions/_shared/__tests__/allowed-hosts.test.ts",
+     "supabase/functions/_shared/external-payload-schemas.ts",
+     "supabase/functions/_shared/external-payload-schemas_test.ts",
+     "supabase/functions/bitrix-api/__tests__/index.test.ts",
+     "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
+     "supabase/functions/bitrix-api/index.test.ts",
+     "supabase/functions/bitrix-api/index.ts",
+     "supabase/functions/fuzz-test-runner/index.ts",
+     "supabase/functions/sync-crm-queue/index.ts",
+     "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+     "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql"
+    ]
+   },
    {
     "sha": "bd4e052",
     "date": "2026-12-23",
@@ -153477,26 +152717,28 @@
     "files": [
      "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql"
     ]
-   },
-   {
-    "sha": "080ef52",
-    "date": "2026-12-15",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#887)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/edge-functions/README.md",
+    5
+   ],
    [
     "package.json",
     4
    ],
    [
-    "docs/edge-functions/README.md",
-    4
+    "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
+    3
+   ],
+   [
+    "src/hooks/useMultiChannelCall.ts",
+    3
+   ],
+   [
+    "supabase/config.toml",
+    3
    ],
    [
     "supabase/tests/barramento_eventos_rls_test.sql",
@@ -153512,14 +152754,6 @@
    ],
    [
     "bun.lock",
-    2
-   ],
-   [
-    "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/useMultiChannelCall.ts",
     2
    ],
    [
@@ -153564,10 +152798,6 @@
    ],
    [
     ".github/workflows/remover-edge-function.yml",
-    2
-   ],
-   [
-    "supabase/config.toml",
     2
    ]
   ]

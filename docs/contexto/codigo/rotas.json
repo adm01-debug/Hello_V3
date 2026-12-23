@@ -29,7 +29,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallHistory",
     "useCallSession",
@@ -75,7 +74,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallHistory",
     "useCallSession",
@@ -101,8 +99,6 @@
    ],
    "tabelas": [
     "agents",
-    "bitrix_departments",
-    "bitrix_users",
     "call_analyses",
     "call_quality_metrics",
     "call_sessions",
@@ -112,7 +108,6 @@
     "calling_hours_config",
     "compliance_settings",
     "consent_history",
-    "crm_sync_queue",
     "dialer_favorites",
     "dnc_list",
     "hold_events",
@@ -132,7 +127,6 @@
    ],
    "edges": [
     "analyze-talk-ratio",
-    "bitrix-api",
     "detect-key-moments",
     "generate-meeting-summary",
     "sip-config",
@@ -152,7 +146,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 83
   },
   {
    "protegida": false,
@@ -1249,7 +1243,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallPark",
     "useCallSession",
@@ -1275,7 +1268,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallPark",
     "useCallSession",
@@ -1287,8 +1279,6 @@
    ],
    "tabelas": [
     "agents",
-    "bitrix_departments",
-    "bitrix_users",
     "call_analyses",
     "call_park_orbits",
     "call_sessions",
@@ -1298,7 +1288,6 @@
     "calling_hours_config",
     "compliance_settings",
     "consent_history",
-    "crm_sync_queue",
     "dnc_list",
     "hold_events",
     "parked_calls",
@@ -1313,7 +1302,6 @@
    ],
    "edges": [
     "analyze-talk-ratio",
-    "bitrix-api",
     "detect-key-moments",
     "generate-meeting-summary"
    ],
@@ -1324,7 +1312,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -1344,7 +1332,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallMediaInjection",
     "useCallQueues",
@@ -1381,7 +1368,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallMediaInjection",
     "useCallQueues",
@@ -1405,8 +1391,6 @@
    "tabelas": [
     "agent_skills",
     "agents",
-    "bitrix_departments",
-    "bitrix_users",
     "call_analyses",
     "call_quality_metrics",
     "call_queue_members",
@@ -1418,7 +1402,6 @@
     "calling_hours_config",
     "compliance_settings",
     "consent_history",
-    "crm_sync_queue",
     "dnc_list",
     "hold_events",
     "queue_audio_prompts",
@@ -1438,7 +1421,6 @@
    ],
    "edges": [
     "analyze-talk-ratio",
-    "bitrix-api",
     "detect-key-moments",
     "generate-meeting-summary",
     "sip-config",
@@ -1451,7 +1433,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -1530,7 +1512,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallMediaInfo",
     "useCallRecording",
@@ -1580,7 +1561,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallMediaInfo",
     "useCallRecording",
@@ -1610,8 +1590,6 @@
    ],
    "tabelas": [
     "agents",
-    "bitrix_departments",
-    "bitrix_users",
     "call_analyses",
     "call_quality_metrics",
     "call_recordings",
@@ -1623,7 +1601,6 @@
     "compliance_settings",
     "consent_history",
     "contacts",
-    "crm_sync_queue",
     "cultural_hints",
     "dnc_list",
     "hold_events",
@@ -1641,7 +1618,6 @@
    ],
    "edges": [
     "analyze-talk-ratio",
-    "bitrix-api",
     "detect-key-moments",
     "elevenlabs-conversation-token",
     "generate-meeting-summary",
@@ -1662,7 +1638,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 88
   },
   {
    "protegida": false,
@@ -1914,10 +1890,10 @@
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
     "useAuditLog",
-    "useBitrix",
-    "useBitrixSync",
     "useCallback",
     "useContacts",
+    "useContatosCrm",
+    "useContatosSync",
     "useContext",
     "useDebouncedSearchParam",
     "useEffect",
@@ -1927,6 +1903,7 @@
     "useMemo",
     "useNavigate",
     "usePageTitle",
+    "useQuery",
     "useRef",
     "useSearchParams",
     "useState",
@@ -1934,27 +1911,23 @@
    ],
    "hooks_locais": [
     "useAuditLog",
-    "useBitrix",
-    "useBitrixSync",
     "useContacts",
+    "useContatosCrm",
+    "useContatosSync",
     "useDebouncedSearchParam",
     "useFormField",
     "usePageTitle"
    ],
    "tabelas": [
-    "bitrix_departments",
-    "bitrix_users",
     "contact_interactions",
     "contacts",
-    "crm_sync_queue",
     "saved_filters"
    ],
    "rpcs": [
     "log_audit_event"
    ],
    "edges": [
-    "analyze-contact-profile",
-    "bitrix-api"
+    "analyze-contact-profile"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -1964,7 +1937,7 @@
     "searchbox",
     "status"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 48
   },
   {
    "protegida": false,
@@ -2188,7 +2161,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallSession",
     "useCallTimers",
@@ -2222,7 +2194,6 @@
     "useAuthProfile",
     "useAuthSession",
     "useAuthState",
-    "useBitrix",
     "useCallContext",
     "useCallSession",
     "useCallTimers",
@@ -2241,8 +2212,6 @@
    ],
    "tabelas": [
     "agents",
-    "bitrix_departments",
-    "bitrix_users",
     "call_analyses",
     "call_quality_metrics",
     "call_sessions",
@@ -2254,7 +2223,6 @@
     "consent_history",
     "contact_interactions",
     "contacts",
-    "crm_sync_queue",
     "dialer_campaigns",
     "dialer_queue",
     "dnc_list",
@@ -2273,7 +2241,6 @@
    ],
    "edges": [
     "analyze-talk-ratio",
-    "bitrix-api",
     "detect-key-moments",
     "generate-meeting-summary",
     "sip-config",
@@ -2287,7 +2254,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 59
   },
   {
    "protegida": false,
@@ -4787,7 +4754,6 @@
     "useAuthSession",
     "useAuthState",
     "useAvatar",
-    "useBitrix",
     "useCallback",
     "useContext",
     "useEffect",
@@ -4811,15 +4777,12 @@
     "useAuthSession",
     "useAuthState",
     "useAvatar",
-    "useBitrix",
     "useNotificationPreferences",
     "usePageTitle",
     "useProfile"
    ],
    "tabelas": [
     "audit_logs",
-    "bitrix_departments",
-    "bitrix_users",
     "crm_sync_queue",
     "system_settings",
     "user_preferences",
@@ -4830,7 +4793,6 @@
     "log_audit_event"
    ],
    "edges": [
-    "bitrix-api",
     "sync-crm-queue"
    ],
    "canais_realtime": [
@@ -4838,7 +4800,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,

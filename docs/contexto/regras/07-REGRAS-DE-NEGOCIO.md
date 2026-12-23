@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd4e052d8f` · branch `main` · 2026-12-23 13:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db82265100` · branch `main` · 2026-12-23 16:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -743,6 +743,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_agents_status_history | AFTER INSERT OR UPDATE OF STATUS | `agents` | `registrar_mudanca_status_agente` |  |
 | on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 | z_ligacao_registrada_publica | AFTER INSERT OR UPDATE OF STATUS | `call_sessions` | `publica_ligacao_registrada` | `new.status in ('completed','missed','abandoned')` |
+| z_contato_registrado_publica | AFTER INSERT | `contacts` | `publica_contato_registrado` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -983,7 +984,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `error` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>… +1 |
 | `status` | `exhausted` | compara | `src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts` |
 | `status` | `expired` | compara, escreve | `src/pages/PasswordResetApproval.tsx`<br>`src/pages/VerifyEmail.tsx`<br>`supabase/functions/approve-password-reset/index.ts` |
-| `status` | `failed` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VirtualFax.tsx`<br>`supabase/functions/_shared/call-patterns.ts`<br>… +4 |
+| `status` | `failed` | compara, escreve | `src/components/calls/MeetingSummaryCard.tsx`<br>`src/components/settings/FilaCrmStatus.tsx`<br>`src/pages/VirtualFax.tsx`<br>`supabase/functions/_shared/call-patterns.ts`<br>`supabase/functions/data-lake-flush/index.ts`<br>… +3 |
 | `status` | `ferias` | compara | `src/pages/Colaboradores.tsx` |
 | `status` | `fulfilled` | compara | `supabase/functions/health-check/index.ts` |
 | `status` | `future` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
@@ -991,7 +992,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `healthy` | compara, escreve | `src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/voip-trunks-healthcheck/sip-health.ts` |
 | `status` | `implemented` | compara, escreve | `src/lib/security-report-data.ts`<br>`src/pages/SecurityReport.tsx` |
 | `status` | `in_negotiation` | compara | `src/hooks/useRenewals.ts` |
-| `status` | `in_progress` | compara, escreve | `src/components/coaching/CoachingPanel.tsx`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/hooks/useCoaching.ts`<br>`src/lib/bitrix/sync-log.ts` |
+| `status` | `in_progress` | compara | `src/components/coaching/CoachingPanel.tsx`<br>`src/components/settings/FilaCrmStatus.tsx`<br>`src/hooks/useCoaching.ts` |
 | `status` | `inactive` | compara, filtra | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/hooks/useExtensionsOverview.ts`<br>`supabase/functions/voip-capacity-recommendations/index.ts`<br>`supabase/migrations/20260403173646_6cd26a7c-d9a5-46fd-a088-d45d6a7899b8.sql` |
 | `status` | `insufficient_data` | compara | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `status` | `listening` | escreve | `src/hooks/useSupervisorPanel.ts` |
@@ -999,7 +1000,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `missed` | compara, escreve | `src/components/dashboard/RecentCalls.tsx`<br>`src/data/mockData.ts`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/CallHistory.tsx` |
 | `status` | `morto` | compara | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `status` | `no_matches` | compara | `src/hooks/useRedactionLog.ts` |
-| `status` | `number` | compara | `src/lib/bitrix/retry.ts`<br>`src/lib/security-alerts-webhook-history.ts`<br>`supabase/functions/_shared/resilience.ts` |
+| `status` | `number` | compara | `src/lib/security-alerts-webhook-history.ts`<br>`supabase/functions/_shared/resilience.ts` |
 | `status` | `offline` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/network/NetworkStatusIndicator.tsx`<br>`src/hooks/useAgentStatus.ts`<br>`src/hooks/useExtensionsAdmin.ts`<br>… +6 |
 | `status` | `ok` | compara, escreve | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/index.ts`<br>`supabase/functions/data-lake-flush/index.ts` |
 | `status` | `on-hold` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useCallTransfer.ts`<br>`src/hooks/useMultiChannelCall.ts` |
@@ -1013,8 +1014,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `parked` | compara, escreve, filtra | `src/components/park/ParkOrbitCard.tsx`<br>`src/hooks/useBlfBoard.ts`<br>`src/hooks/useCallPark.ts`<br>`src/lib/call-park.ts` |
 | `status` | `partial` | compara | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/pages/SecurityReport.tsx` |
 | `status` | `paused` | compara, escreve | `src/components/dialer/PredictiveDialerPanel.tsx`<br>`src/hooks/predictive-dialer/api.ts`<br>`src/pages/Cadences.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dialer/PredictiveDialerPanel.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/components/executive/PendingFollowupsCard.tsx`<br>… +22 |
-| `status` | `processing` | compara, escreve | `src/hooks/useDataLakeExports.ts`<br>`src/lib/bitrix/sync-log.ts`<br>`supabase/functions/data-lake-flush/index.ts`<br>`supabase/functions/export-data-lake/index.ts`<br>`supabase/functions/sync-crm-queue/index.ts` |
+| `status` | `pending` | compara, escreve, filtra | `src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dialer/PredictiveDialerPanel.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/components/executive/PendingFollowupsCard.tsx`<br>… +21 |
+| `status` | `processing` | compara, escreve | `src/components/settings/FilaCrmStatus.tsx`<br>`src/hooks/useDataLakeExports.ts`<br>`supabase/functions/data-lake-flush/index.ts`<br>`supabase/functions/export-data-lake/index.ts`<br>`supabase/functions/sync-crm-queue/index.ts` |
 | `status` | `published` | compara, filtra | `src/hooks/useKnowledgeBase.ts`<br>`src/pages/Knowledge.tsx`<br>`supabase/functions/chatbot-respond/index.ts` |
 | `status` | `ready` | escreve | `supabase/functions/wavoip-call/index.ts` |
 | `status` | `registered` | escreve | `src/hooks/useSipCall.ts` |
@@ -1029,7 +1030,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `soon` | compara, escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `string` | compara | `src/lib/conversations/transitions.ts`<br>`src/lib/scorecardTransitions.ts` |
 | `status` | `submitted` | compara | `src/pages/Scorecards.tsx` |
-| `status` | `success` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/admin/ldap/types.ts`<br>`src/components/settings/BitrixSyncStatus.tsx`<br>`src/lib/bitrix/sync-log.ts`<br>`src/pages/VerifyEmail.tsx`<br>… +2 |
+| `status` | `success` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/admin/ldap/types.ts`<br>`src/components/settings/FilaCrmStatus.tsx`<br>`src/pages/VerifyEmail.tsx`<br>`supabase/functions/ldap-sync/index.ts`<br>… +1 |
 | `status` | `system` | escreve | `supabase/functions/check-goals/index.ts` |
 | `status` | `today` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `todos` | compara | `src/pages/Colaboradores.tsx` |
@@ -1123,12 +1124,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `HALF_OPEN` | compara | `supabase/functions/_shared/resilience.ts` |
 | `state` | `OPEN` | compara | `supabase/functions/_shared/resilience.ts` |
 | `state` | `all` | compara | `src/lib/blf.ts`<br>`src/pages/BlfBoard.tsx` |
-| `state` | `closed` | compara, escreve | `src/lib/bitrix/circuit-breaker.ts`<br>`src/lib/incoming-call-alert.ts` |
+| `state` | `closed` | compara | `src/lib/incoming-call-alert.ts` |
 | `state` | `collapsed` | compara | `src/components/layout/AppSidebar.tsx`<br>`src/components/ui/sidebar.tsx` |
 | `state` | `expanded` | escreve | `src/components/ui/sidebar.tsx` |
 | `state` | `inactive` | compara | `src/hooks/useCallRecording.ts` |
 | `state` | `ok` | escreve | `src/pages/admin/database-health/types.ts` |
-| `state` | `open` | compara | `src/lib/bitrix/circuit-breaker.ts` |
 | `state` | `parked` | escreve | `src/lib/blf.ts` |
 | `state` | `recording` | compara | `src/components/calls/live-transcription/useLiveTranscription.ts`<br>`src/hooks/useVoiceCommand.ts` |
 | `state` | `succeeded` | compara | `src/hooks/useCallMediaInfo.ts` |
@@ -1164,7 +1164,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SUPPORTED_TIMEZONES | 'America/Sao_Paulo', 'America/Fortaleza', 'America/Manaus', 'America/Cuiaba', 'America/Bogota', 'America/Buenos_Aires', 'America/Mexico_City', 'America/New_York', 'America/Los_Angeles', 'Europe/Lisbon', 'Europe/Madrid', 'UTC', | `src/components/compliance/calling-hours/types.ts` |
 | DNC_REASONS | { value: 'manual', label: 'Adição Manual' }, { value: 'customer_request', label: 'Solicitação do Cliente' }, { value: 'complaint', label: 'Reclamação' }, { value: 'legal', label: 'Determinação Legal' }, { value: 'opt_out', label: 'Opt-out' }, { value: 'wrong_number', label: 'Número Incorreto' }, { v … | `src/components/compliance/dnc/constants.ts` |
 | ContactSort | recent \| name-asc \| name-desc \| company | `src/components/contacts/contactFiltersState.ts` |
-| ContactSourceFilter | all \| manual \| bitrix24 \| auto | `src/components/contacts/contactFiltersState.ts` |
+| ContactSourceFilter | all \| manual \| singu \| auto | `src/components/contacts/contactFiltersState.ts` |
 | PAGE_SIZE_OPTIONS | 12, 24, 48, 96 | `src/components/contacts/pagination.ts` |
 | DIAL_KEYS | '1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#' | `src/components/dialer/phone/phone-utils.ts` |
 | ExportFormat | csv \| pdf | `src/components/security-alerts/AlertsHeader.tsx` |
@@ -1259,8 +1259,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TTS_RATE_STEPS | 0.75, 1, 1.25, 1.5 | `src/lib/voice-preferences.ts` |
 | SortMode | volume \| trend \| ratio | `src/lib/webhook-health-utils.ts` |
 | AuditAction | create \| read \| update \| delete \| login \| logout \| export \| import \| view \| search \| transfer \| hold \| unhold | `src/lib/audit/index.ts` |
-| CircuitState | closed \| open \| half-open | `src/lib/bitrix/circuit-breaker.ts` |
-| SyncAttemptStatus | in_progress \| success \| failed \| pending | `src/lib/bitrix/sync-log.ts` |
 | ChatWidgetAction | create \| send_message \| fetch_messages | `src/lib/chat-widget/client.ts` |
 | CONVERSATION_STATUSES | 'open', 'pending', 'snoozed', 'closed', 'resolved' | `src/lib/conversations/transitions.ts` |
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `src/lib/metrics/mos.ts` |
@@ -1477,26 +1475,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **SendSurveyBodySchema** (`supabase/functions/_shared/ai-body-schemas.ts`, z.object):
   ```ts
   { survey_id: id.optional(), account_id: id.optional(), contact_id: id.optional(), call_session_id: id.optional(), channel: z.string().max(30).optional(), }
-  ```
-- **BitrixActionSchema** (`supabase/functions/_shared/external-payload-schemas.ts`, z.enum):
-  ```ts
-  [ "get_contacts", "get_leads", "create_lead", "update_lead", "get_deals", "create_call", "register_call", "finish_call", "get_user", "get_users", "get_departments", ]
-  ```
-- **bitrixPagination** (`supabase/functions/_shared/external-payload-schemas.ts`, z.object):
-  ```ts
-  { start: nonNegativeInt().max(1_000_000).optional(), order: z.record(z.enum(["ASC", "DESC"])).optional(), filter: z.record(z.unknown()).optional(), select: z.array(z.string().max(64)).max(100).optional(), }
-  ```
-- **bitrixLeadFields** (`supabase/functions/_shared/external-payload-schemas.ts`, z.object):
-  ```ts
-  { TITLE: z.string().max(255).optional(), NAME: z.string().max(255).optional(), LAST_NAME: z.string().max(255).optional(), STATUS_ID: z.string().max(64).optional(), OPPORTUNITY: finiteNumber().min(0).max(1e12).optional(), CURRENCY_ID: z.string().length(3).optional(), ASSIGNED_BY_ID: bitrixId().optional(), COMPANY_ID: bitrixId().optional(), CONTACT_ID: bitrixId().optional(), }
-  ```
-- **bitrixCallParams** (`supabase/functions/_shared/external-payload-schemas.ts`, z.object):
-  ```ts
-  { USER_ID: bitrixId(), PHONE_NUMBER: z.string().min(3).max(32), CALL_ID: z.string().max(128).optional(), CALL_START_DATE: z.string().max(64).optional(), CRM_CREATE: z.union([nonNegativeInt().max(1), z.boolean()]).optional(), TYPE: z.union([nonNegativeInt().max(4), z.string().max(8)]).optional(), DURATION: nonNegativeInt().max(86_400).optional(), STATUS_CODE: z.string().max(16).optional(), FAILED_REASON: z.string().max(255).optional(), COST: finiteNumber().min(0).max(1e9).optional(), COST_CURRENCY: z.string().length(3).optional(), RECORD_URL: z.string().url().max(2048).optional(), }
-  ```
-- **BitrixRequestSchema** (`supabase/functions/_shared/external-payload-schemas.ts`, z.object):
-  ```ts
-  { action: BitrixActionSchema, params: z.record(z.unknown()).optional(), }
   ```
 - **WebhookEventSchema** (`supabase/functions/_shared/external-payload-schemas.ts`, z.object):
   ```ts
@@ -1873,10 +1851,6 @@ _nenhum item encontrado_
   ```
   const audio = constraints.audio; const audioConstraints = typeof audio === 'object' && audio !== null ? { ...audio } : {}; return { ...constraints, audio: { ...audioConstraints, deviceId: { exact: deviceId } }, };
   ```
-- **shouldShortCircuit()** — `src/lib/bitrix/circuit-breaker.ts`
-  ```
-  maybeHalfOpen(); return breaker.state === 'open';
-  ```
 - **canTransition(from: string | null | undefined, to: string, motivo?: string | null,)** — `src/lib/conversations/transitions.ts`
   ```
   if (!ehStatusValido(to)) { return { ok: false, motivo: `Status invalido: ${to}` }; } if (from === to) return { ok: true }; if (!from) return { ok: true }; if (!ehStatusValido(from)) { return { ok: false, motivo: `Status atual desconhecido: ${from}` }; } if (!TRANSICOES[from].includes(to)) { return { ok: false, motivo: `Nao e possivel ir de "${from}" para "${to}"` }; } if (EXIGE_MOTIVO.includes(from) && !motivo?.trim()) { return { ok: false, motivo: 'Reabrir uma conversa encerrada exige um motivo …
@@ -2104,6 +2078,8 @@ _nenhum item encontrado_
 | `INSIGHTS_WINDOW_DAYS` | `30` | `src/hooks/useContactInsights.ts` |
 | `CONTACTS_PAGE_SIZE` | `50` | `src/hooks/useContacts.ts` |
 | `CONTACTS_MAX_AUTO` | `2000` | `src/hooks/useContacts.ts` |
+| `TAMANHO_PAGINA` | `1000` | `src/hooks/useContatosCrm.ts` |
+| `TETO` | `20000` | `src/hooks/useContatosCrm.ts` |
 | `MOTIVO_SEM_ENVIO` | `'inbox_sem_provedor_de_envio'` | `src/hooks/useConversations.ts` |
 | `DEALS_PAGE_SIZE` | `50` | `src/hooks/useDeals.ts` |
 | `NOME_MAX` | `120` | `src/hooks/useDeepLinkTelefone.ts` |
@@ -2477,7 +2453,7 @@ _nenhum item encontrado_
 | 20 | `src/components/network/QualityAlertsCard.tsx` |
 | 100 | `src/components/notification-center/useNotificationCenter.ts` |
 | 1 | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
-| 30 | `src/components/settings/BitrixSyncStatus.tsx` |
+| 30 | `src/components/settings/FilaCrmStatus.tsx` |
 | 10 | `src/components/settings/SystemLogs.tsx` |
 | 20 | `src/hooks/useAchievementNotifications.ts` |
 | 1 | `src/hooks/useAlerts.ts` |
@@ -2687,8 +2663,7 @@ _nenhum item encontrado_
 |  className= | `src/components/compliance/dnc/ReconcileDNCDialog.tsx` |
 | Erro ao analisar perfil | `src/components/contacts/ContactDetailSheet.tsx` |
 |  className= | `src/components/contacts/SavedFiltersBar.tsx` |
-| Bitrix24 não configurado | `src/components/contacts/useBitrixSync.ts` |
-| Erro ao sincronizar com Bitrix24 | `src/components/contacts/useBitrixSync.ts` |
+| Erro ao sincronizar com o CRM | `src/components/contacts/useContatosSync.ts` |
 | Não foi possível registrar uso | `src/components/conversation-intelligence/BattleCardAlert.tsx` |
 |  className= | `src/components/dashboard/ActiveCallsRealtime.tsx` |
 |  className= | `src/components/dashboard/HoldTrendChart.tsx` |
@@ -2733,9 +2708,9 @@ _nenhum item encontrado_
 | ; day: string; alert: SecurityNotification; key: string }   \| { kind:  | `src/components/security-alerts/VirtualTimeline.tsx` |
 |  className= | `src/components/security-alerts/WebhookConfigDialog.tsx` |
 | Não foi possível copiar | `src/components/security-alerts/WebhookHistoryEntryRow.tsx` |
-| Não foi possível salvar a configuração de log | `src/components/settings/BitrixIntegration.tsx` |
-| Não foi possível processar a fila agora | `src/components/settings/BitrixSyncStatus.tsx` |
 | O navegador bloqueou a cópia; selecione o texto manualmente | `src/components/settings/ChatWidgetSettings.tsx` |
+| Nao foi possivel processar a fila agora | `src/components/settings/FilaCrmStatus.tsx` |
+| Nao foi possivel salvar a configuracao de log | `src/components/settings/IntegracoesCrm.tsx` |
 | ${fnName} executado, mas a auditoria não registrou a ação | `src/components/settings/SystemMaintenancePanel.tsx` |
 | Erro ao executar ${fnName} | `src/components/settings/SystemMaintenancePanel.tsx` |
 |              className= | `src/components/supervisor/SupervisorPanel.tsx` |
@@ -2779,12 +2754,6 @@ _nenhum item encontrado_
 | Formato não suportado | `src/hooks/useAvatar.ts` |
 | Sessão expirada | `src/hooks/useAvatar.ts` |
 | Erro ao recomputar | `src/hooks/useBestTimeToContact.ts` |
-| Bitrix24 indisponível | `src/hooks/useBitrix.ts` |
-| Bitrix24 não retornou dados de usuários | `src/hooks/useBitrix.ts` |
-| Bitrix24 não retornou departamentos | `src/hooks/useBitrix.ts` |
-| Chamada não registrada no Bitrix24 | `src/hooks/useBitrix.ts` |
-| Erro ao sincronizar agentes | `src/hooks/useBitrix.ts` |
-| Erro ao sincronizar departamentos | `src/hooks/useBitrix.ts` |
 | Erro ao carregar histórico de bloqueios | `src/hooks/useBlockedAccessLogs.ts` |
 | Erro ao adicionar etapa | `src/hooks/useCadences.ts` |
 | Erro ao atualizar cadência | `src/hooks/useCadences.ts` |
@@ -2897,7 +2866,14 @@ _nenhum item encontrado_
 | Erro ao salvar preferências | `src/hooks/useNotificationPreferences.ts` |
 | Not authenticated | `src/hooks/useNotificationPreferences.ts` |
 | Contato ${queueItem.name \|\| queueItem.phone} pulado | `src/hooks/usePredictiveDialer.ts` |
-| … +303 linhas — lista completa em `context.json` | |
+| Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
+| Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
+| Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
+| Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
+| Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
+| Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
+| Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
+| … +296 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2951,7 +2927,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4443 testes em 536 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4385 testes em 527 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2982,7 +2958,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/performance-optimizations.test.ts` | 22 | Performance: React.memo wrapping · ${name} is wrapped with React.memo · ${name} imports memo from react · ${name} exports as named export with memo … |
 | `src/lib/__tests__/queue-metrics.test.ts` | 22 | serviceLevel · devolve null para lista vazia · conta atendida dentro do limiar como 100% · limiar e inclusivo … |
 | `src/lib/__tests__/ring-group.test.ts` | 22 | sanitizeExtension · sempre produz null ou uma string aceita pelo CHECK do banco · descarta caracteres inválidos preservando os válidos · clampInt … |
-| `src/hooks/__tests__/useBitrix.coverage.test.tsx` | 21 | useBitrix · checkConfiguration returns true when configured · callBitrixApi returns null when configured === false · getContacts / getLeads / getDeals populate state … |
 | `src/lib/__tests__/blf.test.ts` | 21 | blf: helpers puros · safeText normaliza tipos inesperados · agentKey ignora acentos, caixa e espaços múltiplos · maskPhone preserva no máximo os 4 últimos dígitos … |
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
 | `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 20 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
@@ -3215,7 +3190,6 @@ _nenhum item encontrado_
 | `src/components/contacts/__tests__/SavedFiltersBar.test.tsx` | 6 | SavedFiltersBar · avisa quando o usuário ainda não salvou nenhum filtro · aplica o preset clicado · aplica o filtro padrão uma única vez, mesmo com onApply trocando de identidade … |
 | `src/hooks/__tests__/useAudioOutputDevices.test.tsx` | 6 | useAudioOutputDevices · reporta não suportado quando setSinkId ausente · enumera dispositivos de saída e ignora inputs · persiste a preferência ao chamar setSinkId com sucesso … |
 | `src/hooks/__tests__/useBattleCardDetection.test.ts` | 6 | useBattleCardDetection · does nothing when inactive · matches contains keyword · matches exact keyword as a whole word … |
-| `src/hooks/__tests__/useBitrixAndWebAuthn.test.ts` | 6 | useBitrix · gets contacts from Bitrix · handles unconfigured service · useWebAuthn … |
 | `src/hooks/__tests__/useCadences.coverage.test.tsx` | 6 | useCadences · loads cadences and steps, creates and enrolls · handles create/add/enroll errors · useCadenceEnrollments … |
 | `src/hooks/__tests__/useCallAnalytics.coverage.test.tsx` | 6 | useCallAnalytics · loads data and computes empty stats with no sessions · computes stats across sessions and summaries · filters sessions by date range … |
 | `src/hooks/__tests__/useCallRecording.test.ts` | 6 | useCallRecording · inicia a captura e persiste o audio ao parar · mixa microfone e audio remoto quando o navegador permite · grava apenas o microfone quando nao existe audio remoto … |
@@ -3255,7 +3229,9 @@ _nenhum item encontrado_
 | `src/pages/roles/__tests__/RolesViewerLegado.test.tsx` | 6 | etapa 091 — papel viewer · nao esta na lista de papeis atribuiveis · todo papel atribuivel tem rotulo · o rotulo do viewer se declara legado … |
 | `src/routes/__tests__/callHistoryAlias.test.tsx` | 6 | alias /call-history -> /history (etapa 266) · /call-history nao renderiza mais CallHistory, e sim o alias · /history continua entregando a pagina real · redireciona /call-history para /history … |
 | `supabase/functions/__tests__/optimistic-lock.test.ts` | 6 | optimistic-lock: migration canonica do trigger existe · optimistic-lock: detecta divergencia de versao e lanca OPTIMISTIC_LOCK_CONFLICT · optimistic-lock: incrementa a versao quando nao ha divergencia · optimistic-lock: conflito e auditado em optimistic_lock_conflicts … |
-| … +236 linhas — lista completa em `context.json` | | |
+| `supabase/functions/_shared/__tests__/allowed-hosts.test.ts` | 6 | aceita hosts públicos https · bloqueia loopback, metadata e esquemas perigosos · faixas privadas são liberáveis apenas com allowPrivate · metadata continua bloqueada mesmo com allowPrivate … |
+| `supabase/functions/_shared/__tests__/cron-db-token_test.ts` | 6 | tokenDoBearer: aceita o formato do cron · tokenDoBearer: recusa header ausente, sem prefixo ou vazio · tokenCronValido: true apenas quando o banco devolve true · tokenCronValido: false quando o banco nega ou erra … |
+| … +227 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3278,7 +3254,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/network/CapacityForecastChart.tsx` |
 | `invoke(` | `src/components/network/QualityHeatmap.tsx` |
 | `invoke(` | `src/components/network/SlaReportCards.tsx` |
-| `invoke(` | `src/components/settings/BitrixSyncStatus.tsx` |
+| `invoke(` | `src/components/settings/FilaCrmStatus.tsx` |
 | `invoke(` | `src/components/settings/SystemMaintenancePanel.tsx` |
 | `.add('dark'` | `src/contexts/ThemeContext.tsx` |
 | `invoke(` | `src/hooks/useAccounts.ts` |
@@ -3287,7 +3263,6 @@ _nenhum item encontrado_
 | `notifyError` | `src/hooks/useAgentRanking.ts` |
 | `invoke(` | `src/hooks/useAlerts.ts` |
 | `invoke(` | `src/hooks/useBestTimeToContact.ts` |
-| `invoke(` | `src/hooks/useBitrix.ts` |
 | `invoke(` | `src/hooks/useCallScoring.ts` |
 | `invoke(` | `src/hooks/useCallSearch.ts` |
 | `enqueue(` | `src/hooks/useCallSession.ts` |
@@ -3391,7 +3366,6 @@ _nenhum item encontrado_
 | `notify_on_warning` | `supabase/functions/check-goals/index.ts` |
 | `notify` | `supabase/functions/notify-blocked-ip/index.ts` |
 | `notify` | `supabase/functions/notify-new-device/index.ts` |
-| `invoke(` | `supabase/functions/sync-crm-queue/index.ts` |
 | `notify_on_block` | `supabase/functions/validate-geo/index.ts` |
 | `notify_ops_volume_drop` | `supabase/functions/voip-anomaly-remediation/index.ts` |
 | `notify_supervisor_quality_drift` | `supabase/functions/voip-anomaly-remediation/index.ts` |
@@ -3490,7 +3464,6 @@ _nenhum item encontrado_
 | * Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`, | `src/hooks/useMultiChannelCall.ts` |
 | nao a regra. Sem agente configurado, vale o teto. | `src/hooks/useMultiChannelCall.ts` |
 | Etapa 118: limite do agente logado, recarregado quando ele troca. | `src/hooks/useMultiChannelCall.ts` |
-| Fire-and-forget de proposito: CRM fora do ar nao pode derrubar a ligacao, e | `src/hooks/useMultiChannelCall.ts` |
 | Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio. | `src/hooks/useNotifications.ts` |
 | Troca de usuario no mesmo navegador nao pode herdar o progresso do anterior. | `src/hooks/useOnboardingProgress.ts` |
 | Devolve `null` quando a discagem foi bloqueada (compliance, limite de | `src/hooks/usePredictiveDialer.ts` |
@@ -3585,9 +3558,6 @@ _nenhum item encontrado_
 | * Limite espelhado do CHECK `user_profiles_voice_tts_voice_len`. */ | `src/lib/voice-preferences.ts` |
 | caracteres de controle ou acima do limite do banco). | `src/lib/voice-preferences.ts` |
 | Se o aparelho sumiu (desconectado, permissao revogada) cai para o padrao do sistema | `src/lib/audio/preferredDevices.ts` |
-| * Retorna true se a chamada deve ser bloqueada (circuito aberto). */ | `src/lib/bitrix/circuit-breaker.ts` |
-| * A regra e conservadora de proposito: repetir o que nao e transitorio so | `src/lib/bitrix/retry.ts` |
-| * Status HTTP que valem nova tentativa: concorrencia, limite e falha do provedor. */ | `src/lib/bitrix/retry.ts` |
 | * O endpoint tem `verify_jwt = false`: roda sem login e se protege por rate limit | `src/lib/chat-widget/client.ts` |
 | `SELECT status, count(*) FROM conversations GROUP BY 1` devolveu apenas | `src/lib/conversations/transitions.ts` |
 | * Transicoes permitidas. Regra de produto: | `src/lib/conversations/transitions.ts` |
@@ -3618,7 +3588,6 @@ _nenhum item encontrado_
 | Agenda sem nenhuma janela utilizável não pode travar o job: cai no prazo | `supabase/functions/_shared/business-hours.ts` |
 | * Retorna o IP do cliente apenas quando ele e um literal valido; senao null. */ | `supabase/functions/_shared/client-ip.ts` |
 | SECURITY DEFINER, executavel apenas por postgres/service_role | `supabase/functions/_shared/cron-db-token.ts` |
-| Webhook também não deve lançar | `supabase/functions/_shared/external-payload-schemas_test.ts` |
 | `::` representa no minimo um grupo zerado. | `supabase/functions/_shared/ip-range.ts` |
 | da validacao de IP. `is_cidr` nao e consultado porque o prefixo diz tudo. | `supabase/functions/_shared/ip-range.ts` |
 | * Classifica um MOS. O antigo limite de 3,6 para "mediano" foi dobrado em | `supabase/functions/_shared/mos.ts` |
@@ -3742,4 +3711,9 @@ _nenhum item encontrado_
 | Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true, | `supabase/functions/whatsapp-inbound/index.ts` |
 | Erro de dedup não pode derrubar a entrega: registra e segue. | `supabase/functions/whatsapp-inbound/index.ts` |
 | carregado é só o fallback quando nenhuma regra casa. | `supabase/functions/whatsapp-inbound/index.ts` |
-| … +6 linhas — lista completa em `context.json` | |
+| Required but empty | `supabase/functions/whatsapp-inbound/schema_test.ts` |
+| ')` em `contact_interactions` sem limite | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| ) AS qtd FROM base GROUP BY table_name ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| ) AS qtd FROM base WHERE user_id IS NOT NULL GROUP BY user_id ORDER BY 2 DESC, 1 LIMIT 5 | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
+| o DP e lido por dblink com um papel de privilegio minimo cujo DSN mora no | `supabase/migrations/20261206210000_espelho_colaboradores_dp.sql` |
+| … +1 linhas — lista completa em `context.json` | |

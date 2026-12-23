@@ -135,18 +135,18 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/components/contacts/useBitrixSync.ts",
+   "arquivo": "src/components/contacts/useContatosSync.ts",
    "hooks_exportados": [
-    "useBitrixSync"
+    "useContatosSync"
    ],
-   "linhas": 64,
+   "linhas": 94,
    "dominio": "components/contacts",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useBitrix",
     "useCallback",
+    "useContatosCrm",
     "useState"
    ],
    "canais_realtime": [],
@@ -1253,35 +1253,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/useBitrix.ts",
-   "hooks_exportados": [
-    "useBitrix"
-   ],
-   "linhas": 361,
-   "dominio": "hooks",
-   "tabelas": [
-    "bitrix_departments",
-    "bitrix_users",
-    "crm_sync_queue"
-   ],
-   "rpcs": [],
-   "edges": [
-    "bitrix-api"
-   ],
-   "hooks_internos": [
-    "useCallback",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 3,
-   "usado_por_arquivos": [
-    "src/components/contacts/useBitrixSync.ts",
-    "src/components/settings/BitrixIntegration.tsx",
-    "src/hooks/useMultiChannelCall.ts"
-   ],
-   "coberto_por_testes": 2
-  },
-  {
    "arquivo": "src/hooks/useBlfBoard.ts",
    "hooks_exportados": [
     "useBlfBoard"
@@ -2081,7 +2052,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/calls/ActiveCallBar.tsx",
     "src/components/contacts/ContactCard.tsx",
@@ -2090,13 +2061,39 @@
     "src/components/contacts/ContactGrid.tsx",
     "src/components/contacts/ContactHistoryTab.tsx",
     "src/components/contacts/CreateContactDialog.tsx",
-    "src/components/contacts/useBitrixSync.ts",
+    "src/components/contacts/useContatosSync.ts",
     "src/components/dialer/AddContactsDialog.tsx",
     "src/hooks/useContactInsights.ts",
+    "src/hooks/useContatosCrm.ts",
     "src/pages/Cadences.tsx",
     "src/pages/Contacts.tsx"
    ],
    "coberto_por_testes": 4
+  },
+  {
+   "arquivo": "src/hooks/useContatosCrm.ts",
+   "hooks_exportados": [
+    "useContatosCrm"
+   ],
+   "linhas": 79,
+   "dominio": "hooks",
+   "tabelas": [
+    "contacts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMemo",
+    "useQuery",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contacts/useContatosSync.ts"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useConversations.ts",
@@ -3335,7 +3332,7 @@
    "hooks_exportados": [
     "useMultiChannelCall"
    ],
-   "linhas": 513,
+   "linhas": 450,
    "dominio": "hooks",
    "tabelas": [
     "agents",
@@ -3346,7 +3343,6 @@
    "edges": [],
    "hooks_internos": [
     "useAuthContext",
-    "useBitrix",
     "useCallSession",
     "useCallTimers",
     "useCallTransfer",
@@ -3375,7 +3371,7 @@
     "src/hooks/usePredictiveDialer.ts",
     "src/pages/PhoneDialer.tsx"
    ],
-   "coberto_por_testes": 13
+   "coberto_por_testes": 12
   },
   {
    "arquivo": "src/hooks/useMultiDeviceRing.ts",
@@ -5424,7 +5420,7 @@
     "src/components/auth/PasskeyLogin.tsx",
     "src/components/auth/PasskeyManager.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWebhookConfig.ts",

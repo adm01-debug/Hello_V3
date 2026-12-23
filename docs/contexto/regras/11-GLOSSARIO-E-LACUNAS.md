@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd4e052d8f` · branch `main` · 2026-12-23 13:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db82265100` · branch `main` · 2026-12-23 16:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -226,7 +226,7 @@
 | `SUPPORTED_TIMEZONES` (TS) | 'America/Sao_Paulo', 'America/Fortaleza', 'America/Manaus', 'America/Cuiaba', 'America/Bogota', 'America/Buenos_Aires', 'America/Mexico_City', 'America/New_York', 'America/Los_Angeles', 'Europe/Lisbon', 'Europe/Madrid', 'UTC', |  | `src/components/compliance/calling-hours/types.ts` |
 | `DNC_REASONS` (TS) | { value: 'manual', label: 'Adição Manual' }, { value: 'customer_request', label: 'Solicitação do Cliente' }, { value: 'complaint', label: 'Reclamação' }, { value: 'legal', label: 'Determinação Legal' }, { value: 'opt_out', label: 'Opt-out' }, { value: 'wrong_number', label: 'Número Incorreto' }, { v … |  | `src/components/compliance/dnc/constants.ts` |
 | `ContactSort` (TS) | recent \| name-asc \| name-desc \| company |  | `src/components/contacts/contactFiltersState.ts` |
-| `ContactSourceFilter` (TS) | all \| manual \| bitrix24 \| auto |  | `src/components/contacts/contactFiltersState.ts` |
+| `ContactSourceFilter` (TS) | all \| manual \| singu \| auto |  | `src/components/contacts/contactFiltersState.ts` |
 | `PAGE_SIZE_OPTIONS` (TS) | 12, 24, 48, 96 |  | `src/components/contacts/pagination.ts` |
 | `DIAL_KEYS` (TS) | '1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#' |  | `src/components/dialer/phone/phone-utils.ts` |
 | `ExportFormat` (TS) | csv \| pdf |  | `src/components/security-alerts/AlertsHeader.tsx` |
@@ -307,7 +307,7 @@
 | `PARK_TIMEOUT_ACTIONS` (TS) | 'return_parker', 'ring_group', 'queue', 'extension', 'voicemail', 'hangup', |  | `src/lib/call-park.ts` |
 | `PARKED_CALL_STATUSES` (TS) | 'parked', 'retrieved', 'expired', 'abandoned' |  | `src/lib/call-park.ts` |
 | `QUEUE_STRATEGIES` (TS) | 'ringall', 'roundrobin', 'leastrecent', 'fewestcalls', 'skillbased', |  | `src/lib/call-queue.ts` |
-| … +51 linhas — lista completa em `context.json` | | | |
+| … +49 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -344,7 +344,7 @@
 | status | valor `in_negotiation` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRenewals.ts` |
 | status | valor `won` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRenewals.ts` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/conversations/transitions.ts`<br>`compara:src/lib/scorecardTransitions.ts` |
-| status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/bitrix/retry.ts`<br>`compara:src/lib/security-alerts-webhook-history.ts`<br>`compara:supabase/functions/_shared/resilience.ts` |
+| status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/security-alerts-webhook-history.ts`<br>`compara:supabase/functions/_shared/resilience.ts` |
 | status | valor `implemented` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SecurityReport.tsx`<br>`escreve:src/lib/security-report-data.ts` |
 | status | valor `ferias` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx` |
 | status | valor `afastado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Colaboradores.tsx` |

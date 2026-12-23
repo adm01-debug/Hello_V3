@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 101,
+ "total": 100,
  "verify_jwt_false": [
   "approve-password-reset",
   "auto-scorecard",
@@ -385,43 +385,6 @@
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 1
-  },
-  {
-   "nome": "bitrix-api",
-   "entrada": "supabase/functions/bitrix-api/index.ts",
-   "arquivos": 1,
-   "linhas": 286,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "tabelas": [],
-   "rpcs": [],
-   "env": [
-    "BITRIX_WEBHOOK_URL",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "allowed-hosts.ts",
-    "cors.ts",
-    "external-payload-schemas.ts",
-    "numeric-schemas.ts",
-    "rate-limit.ts",
-    "resilience.ts"
-   ],
-   "chamada_pelo_front": [
-    "src/hooks/useBitrix.ts"
-   ],
-   "chamada_por_edges": [
-    "sync-crm-queue"
-   ],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 3
   },
   {
    "nome": "chat-widget-session",
@@ -1512,7 +1475,7 @@
    "nome": "fuzz-test-runner",
    "entrada": "supabase/functions/fuzz-test-runner/index.ts",
    "arquivos": 1,
-   "linhas": 143,
+   "linhas": 142,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2520,7 +2483,7 @@
    "nome": "sync-crm-queue",
    "entrada": "supabase/functions/sync-crm-queue/index.ts",
    "arquivos": 1,
-   "linhas": 144,
+   "linhas": 136,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2535,9 +2498,7 @@
     "SUPABASE_URL"
    ],
    "buckets": [],
-   "chama_edges": [
-    "bitrix-api"
-   ],
+   "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
@@ -2545,7 +2506,7 @@
     "errors.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/settings/BitrixSyncStatus.tsx"
+    "src/components/settings/FilaCrmStatus.tsx"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

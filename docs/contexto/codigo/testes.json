@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 633,
+ "total": 623,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
   "pytest": 2,
-  "unit": 524
+  "unit": 515
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 506
+   "arquivos": 498
   },
   {
    "padrao": "tests/",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 16
+   "arquivos": 15
   },
   {
    "padrao": "outro",
@@ -681,15 +681,6 @@
    "casos": 6
   },
   {
-   "arquivo": "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
-   "tipo": "unit",
-   "linhas": 78,
-   "testa": [
-    "src/components/settings/BitrixIntegration.tsx"
-   ],
-   "casos": 2
-  },
-  {
    "arquivo": "src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx",
    "tipo": "unit",
    "linhas": 84,
@@ -1004,26 +995,6 @@
     "src/hooks/useBestTimeToContact.ts"
    ],
    "casos": 6
-  },
-  {
-   "arquivo": "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-   "tipo": "unit",
-   "linhas": 295,
-   "testa": [
-    "src/hooks/useBitrix.ts"
-   ],
-   "casos": 20
-  },
-  {
-   "arquivo": "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-   "tipo": "unit",
-   "linhas": 121,
-   "testa": [
-    "src/hooks/useBitrix.ts",
-    "src/hooks/useWebAuthn.ts",
-    "src/integrations/supabase/client.ts"
-   ],
-   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useBlfBoard.test.tsx",
@@ -1826,15 +1797,6 @@
    "casos": 8
   },
   {
-   "arquivo": "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-   "tipo": "unit",
-   "linhas": 178,
-   "testa": [
-    "src/hooks/useMultiChannelCall.ts"
-   ],
-   "casos": 4
-  },
-  {
    "arquivo": "src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx",
    "tipo": "unit",
    "linhas": 125,
@@ -1855,7 +1817,7 @@
   {
    "arquivo": "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 156,
    "testa": [
     "src/hooks/useMultiChannelCall.ts"
    ],
@@ -2813,15 +2775,6 @@
    "casos": 5
   },
   {
-   "arquivo": "src/lib/__tests__/bitrix-sync-status.test.ts",
-   "tipo": "unit",
-   "linhas": 48,
-   "testa": [
-    "src/lib/bitrix/sync-log.ts"
-   ],
-   "casos": 4
-  },
-  {
    "arquivo": "src/lib/__tests__/blf.test.ts",
    "tipo": "unit",
    "linhas": 306,
@@ -3560,15 +3513,6 @@
     "src/lib/audit/index.ts"
    ],
    "casos": 5
-  },
-  {
-   "arquivo": "src/lib/bitrix/__tests__/retry.test.ts",
-   "tipo": "unit",
-   "linhas": 45,
-   "testa": [
-    "src/lib/bitrix/retry.ts"
-   ],
-   "casos": 4
   },
   {
    "arquivo": "src/lib/chat-widget/__tests__/client.test.ts",
@@ -4375,35 +4319,6 @@
    "casos": 9
   },
   {
-   "arquivo": "supabase/functions/bitrix-api/__tests__/index.test.ts",
-   "tipo": "unit",
-   "linhas": 67,
-   "testa": [
-    "supabase/functions/bitrix-api/index.ts"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-   "tipo": "unit",
-   "linhas": 93,
-   "testa": [
-    "supabase/functions/_shared/resilience.ts",
-    "supabase/functions/_shared/testing/backend-falso.ts",
-    "supabase/functions/bitrix-api/index.ts"
-   ],
-   "casos": 6
-  },
-  {
-   "arquivo": "supabase/functions/bitrix-api/index.test.ts",
-   "tipo": "unit",
-   "linhas": 48,
-   "testa": [
-    "supabase/functions/bitrix-api/index.ts"
-   ],
-   "casos": 3
-  },
-  {
    "arquivo": "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
    "tipo": "unit",
    "linhas": 93,
@@ -5019,7 +4934,6 @@
   "supabase/tests/cadence_tick_rls_test.sql",
   "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
   "supabase/tests/call_scorecards_status_rls_test.sql",
-  "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql",
   "supabase/tests/call_sessions_status_check_rls_test.sql",
   "supabase/tests/call_sessions_status_dominio_rls_test.sql",
   "supabase/tests/calling_hours_fail_closed_rls_test.sql",
@@ -5167,7 +5081,6 @@
   "src/components/queues/QueueSkillRequirements.tsx": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
   "src/components/renewals/RenewalDialog.tsx": 1,
-  "src/components/settings/BitrixIntegration.tsx": 1,
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
   "src/components/supervisor/panel/types.ts": 1,
   "src/components/ui/button.tsx": 1,
@@ -5211,7 +5124,6 @@
   "src/hooks/useAvatar.ts": 1,
   "src/hooks/useBattleCardDetection.ts": 2,
   "src/hooks/useBestTimeToContact.ts": 1,
-  "src/hooks/useBitrix.ts": 2,
   "src/hooks/useBlfBoard.ts": 1,
   "src/hooks/useBlockedAccessLogs.ts": 1,
   "src/hooks/useCadences.ts": 2,
@@ -5289,7 +5201,7 @@
   "src/hooks/useLoginLockout.ts": 1,
   "src/hooks/useMFA.ts": 1,
   "src/hooks/useMeetingSummary.ts": 4,
-  "src/hooks/useMultiChannelCall.ts": 13,
+  "src/hooks/useMultiChannelCall.ts": 12,
   "src/hooks/useMultiDeviceRing.ts": 1,
   "src/hooks/useNetworkMonitor.ts": 1,
   "src/hooks/useNotificationPreferences.ts": 1,
@@ -5368,7 +5280,7 @@
   "src/hooks/useVoipRecommendations.ts": 1,
   "src/hooks/useVoipTrunks.ts": 1,
   "src/hooks/useWavoipCall.ts": 1,
-  "src/hooks/useWebAuthn.ts": 2,
+  "src/hooks/useWebAuthn.ts": 1,
   "src/hooks/useWebVitals.ts": 1,
   "src/hooks/useWebhookConfig.ts": 1,
   "src/hooks/useWebhookHealthData.ts": 1,
@@ -5376,15 +5288,13 @@
   "src/hooks/useWebhookQueue.ts": 1,
   "src/hooks/useWebhookSecrets.ts": 2,
   "src/hooks/useWhatsappRewrite.ts": 1,
-  "src/integrations/supabase/client.ts": 37,
+  "src/integrations/supabase/client.ts": 36,
   "src/lib/a11y-clickable.ts": 1,
   "src/lib/agent-assist-utils.ts": 2,
   "src/lib/agentStatus.ts": 1,
   "src/lib/audio/deviceTest.ts": 1,
   "src/lib/audio/preferredDevices.ts": 1,
   "src/lib/audit/index.ts": 2,
-  "src/lib/bitrix/retry.ts": 1,
-  "src/lib/bitrix/sync-log.ts": 1,
   "src/lib/blf.ts": 2,
   "src/lib/call-audio.ts": 1,
   "src/lib/call-park.ts": 1,
@@ -5516,8 +5426,8 @@
   "supabase/functions/_shared/promo-tarefas/http.ts": 1,
   "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
-  "supabase/functions/_shared/resilience.ts": 3,
-  "supabase/functions/_shared/testing/backend-falso.ts": 9,
+  "supabase/functions/_shared/resilience.ts": 2,
+  "supabase/functions/_shared/testing/backend-falso.ts": 8,
   "supabase/functions/_shared/validator.ts": 3,
   "supabase/functions/_shared/webhook-signature.ts": 1,
   "supabase/functions/analyze-call/index.ts": 1,
@@ -5525,7 +5435,6 @@
   "supabase/functions/analyze-talk-ratio/index.ts": 1,
   "supabase/functions/approve-password-reset/regra.ts": 1,
   "supabase/functions/auto-scorecard/index.ts": 1,
-  "supabase/functions/bitrix-api/index.ts": 3,
   "supabase/functions/chatbot-respond/index.ts": 3,
   "supabase/functions/check-hold-alerts/severity.ts": 1,
   "supabase/functions/embed-kb-article/index.ts": 1,
@@ -5645,7 +5554,7 @@
    "src/components/ai/live-call/useLiveInsights.ts",
    "src/components/auth/PasswordStrength.tsx",
    "src/components/compliance/calling-hours/useCallingHoursManager.ts",
-   "src/components/contacts/useBitrixSync.ts",
+   "src/components/contacts/useContatosSync.ts",
    "src/components/queue-alerts/useQueueMetricsSettings.ts",
    "src/components/ui/form.tsx",
    "src/components/ui/keyboard-navigation.tsx",
@@ -5654,6 +5563,7 @@
    "src/contexts/ThemeContext.tsx",
    "src/hooks/auth/index.ts",
    "src/hooks/useCallTriage.ts",
+   "src/hooks/useContatosCrm.ts",
    "src/lib/elevenlabs-stub.ts"
   ],
   "edges": [
