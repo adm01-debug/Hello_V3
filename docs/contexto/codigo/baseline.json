@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41ac9b6701fe5d04a1119e5cdf2be64c2c5359a1",
+  "commit": "bd4e052d8f05a64a00c5ba3adc3e03bd64a035c5",
   "branch": "main",
-  "data_commit": "2026-12-23T09:50:52-03:00",
+  "data_commit": "2026-12-23T10:06:50-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "bd4e052",
+    "data": "2026-12-23",
+    "assunto": "fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)"
+   },
+   {
+    "sha": "08d30fd",
+    "data": "2026-12-23",
+    "assunto": "fix(deploy): instala dependências com bun no Vercel (#926)"
+   },
    {
     "sha": "41ac9b6",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "d02acef",
     "data": "2026-12-17",
     "assunto": "fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)"
-   },
-   {
-    "sha": "60488ab",
-    "data": "2026-12-17",
-    "assunto": "chore(ui): remove 14 primitivos orfaos e as 9 deps exclusivas deles (#892)"
-   },
-   {
-    "sha": "03ea7ef",
-    "data": "2026-12-17",
-    "assunto": "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)"
    }
   ],
-  "arquivos_mudados_7d": 140,
+  "arquivos_mudados_7d": 151,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 152
+    "mudancas": 151
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 152
+    "mudancas": 151
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -238,12 +238,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "deno.lock",
     "mudancas": 8
    },
    {
-    "arquivo": "deno.lock",
-    "mudancas": 8
+    "arquivo": ".env.example",
+    "mudancas": 7
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
@@ -294,7 +294,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/pages/roles/RoleAuditTrail.tsx",
+    "arquivo": "src/pages/Knowledge.tsx",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2239,
   "arquivos_codigo": 1571,
-  "linhas_codigo": 213812,
+  "linhas_codigo": 213814,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/pages": {
    "arquivos": 175,
-   "linhas": 27521
+   "linhas": 27523
   },
   "src/routes": {
    "arquivos": 5,

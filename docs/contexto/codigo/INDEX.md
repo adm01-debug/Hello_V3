@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41ac9b6701fe5d04a1119e5cdf2be64c2c5359a1` (2026-12-23T09:50:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd4e052d8f05a64a00c5ba3adc3e03bd64a035c5` (2026-12-23T10:06:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2239 |
 | arquivos_codigo | 1571 |
-| linhas_codigo | 213812 |
+| linhas_codigo | 213814 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,13 +402,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12945 nós · 32730 arestas · 1179 comunidades · grafo do commit `41ac9b67`
-- comunidades maiores: lucide-react (301), react (256), cn (237), vitest (233), buildCorsHeaders (200), sonner (153), usePageTitle.ts (151), traceHeaders (139), badge.tsx (125), @tanstack/react-query (117), 5.1 Achados por tela e por componente (112), protectedRoutes.tsx (102)
+- 12946 nós · 32731 arestas · 1121 comunidades · grafo do commit `bd4e052d`
+- comunidades maiores: lucide-react (301), react (256), cn (237), vitest (205), supabase/client.ts (193), @tanstack/react-query (174), logger.ts (152), usePageTitle.ts (151), buildCorsHeaders (137), badge.tsx (125), 5.1 Achados por tela e por componente (112), resilience.ts (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (152)
+- docs/qa/05-PROGRESSO.md (151)
 - docs/edge-functions/README.md (53)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (19)
@@ -418,8 +418,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (10)
 - package.json (10)
 - src/components/calls/UnifiedSoftphone.tsx (9)
-- .env.example (8)
 - deno.lock (8)
+- .env.example (7)
 - .github/workflows/inventario-estado-semanal.yml (6)
 - docs/agentes/banco.md (6)
 - docs/agentes/telefonia-voip.md (6)
@@ -468,6 +468,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `bd4e052` fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)
+- 2026-12-23 `08d30fd` fix(deploy): instala dependências com bun no Vercel (#926)
 - 2026-12-23 `41ac9b6` fix(inbox): prende altura da caixa de entrada para resposta ficar visível (#924)
 - 2026-12-23 `9130066` chore(design): auditoria de design e plano de 150 etapas (#922)
 - 2026-12-22 `3d119cd` chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)
@@ -481,8 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `770beee` feat(ia): troca o chat das funções da OpenRouter pelo DeepSeek (#911)
 - 2026-12-20 `a3303e7` feat: ligações do Hello passam a ser avisadas ao Champions (kit 0.19.28 + destino) (#909)
 - 2026-12-20 `c8ff4af` fix: workflow de remover edge confirma com --yes (CLI não pergunta fora de terminal) (#910)
-- 2026-12-20 `221b397` infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)
-- 2026-12-20 `77c18cc` feat(barramento): Hello devolve a ligação ao sistema que a pediu (#906)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
