@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `913006647917a654aca202f6173743080da96979` (2026-12-23T01:34:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41ac9b6701fe5d04a1119e5cdf2be64c2c5359a1` (2026-12-23T09:50:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -402,14 +402,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12945 nós · 32730 arestas · 1179 comunidades · grafo do commit `91300664`
+- 12945 nós · 32730 arestas · 1179 comunidades · grafo do commit `41ac9b67`
 - comunidades maiores: lucide-react (301), react (256), cn (237), vitest (233), buildCorsHeaders (200), sonner (153), usePageTitle.ts (151), traceHeaders (139), badge.tsx (125), @tanstack/react-query (117), 5.1 Achados por tela e por componente (112), protectedRoutes.tsx (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), formatDuration() (src/lib/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (152)
-- docs/edge-functions/README.md (54)
+- docs/edge-functions/README.md (53)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (19)
 - docs/qa/04-PLANO.md (18)
@@ -468,6 +468,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `41ac9b6` fix(inbox): prende altura da caixa de entrada para resposta ficar visível (#924)
 - 2026-12-23 `9130066` chore(design): auditoria de design e plano de 150 etapas (#922)
 - 2026-12-22 `3d119cd` chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)
 - 2026-12-22 `473f1db` chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)
@@ -482,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `c8ff4af` fix: workflow de remover edge confirma com --yes (CLI não pergunta fora de terminal) (#910)
 - 2026-12-20 `221b397` infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)
 - 2026-12-20 `77c18cc` feat(barramento): Hello devolve a ligação ao sistema que a pediu (#906)
-- 2026-12-19 `f0b658f` feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

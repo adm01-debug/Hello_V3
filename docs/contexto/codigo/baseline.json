@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "913006647917a654aca202f6173743080da96979",
+  "commit": "41ac9b6701fe5d04a1119e5cdf2be64c2c5359a1",
   "branch": "main",
-  "data_commit": "2026-12-23T01:34:49-03:00",
+  "data_commit": "2026-12-23T09:50:52-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "41ac9b6",
+    "data": "2026-12-23",
+    "assunto": "fix(inbox): prende altura da caixa de entrada para resposta ficar visível (#924)"
+   },
    {
     "sha": "9130066",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "03ea7ef",
     "data": "2026-12-17",
     "assunto": "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)"
-   },
-   {
-    "sha": "4e9860f",
-    "data": "2026-12-17",
-    "assunto": "docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)"
    }
   ],
-  "arquivos_mudados_7d": 139,
+  "arquivos_mudados_7d": 140,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "src/pages/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",

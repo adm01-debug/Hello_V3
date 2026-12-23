@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "913006647917a654aca202f6173743080da96979",
+  "sha": "41ac9b6701fe5d04a1119e5cdf2be64c2c5359a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-23 05:12 UTC",
+  "generated_at": "2026-12-23 13:06 UTC",
   "files_total": 2289,
   "code_files": 2047,
   "code_lines": 258583
@@ -153061,10 +153061,19 @@
   }
  },
  "git": {
-  "sha": "913006647917a654aca202f6173743080da96979",
+  "sha": "41ac9b6701fe5d04a1119e5cdf2be64c2c5359a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "41ac9b6",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(inbox): prende altura da caixa de entrada para resposta ficar visível (#924)",
+    "files": [
+     "src/pages/Inbox.tsx"
+    ]
+   },
    {
     "sha": "9130066",
     "date": "2026-12-23",
@@ -153469,16 +153478,6 @@
     "files": [
      "src/hooks/__tests__/useScorecards.transicao.test.tsx",
      "src/hooks/useScorecards.ts"
-    ]
-   },
-   {
-    "sha": "c1602ad",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "perf(banco): indice para as 12 FKs de public sem cobertura (A-403) (#882)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261213220000_indices_fk_sem_cobertura.sql"
     ]
    }
   ],
