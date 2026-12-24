@@ -16,27 +16,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 00:35:00 | succeeded | 0.07 | 0 rows |
-| 2026-12-24 00:30:00 | succeeded | 0.02 | 0 rows |
-| 2026-12-24 00:25:00 | succeeded | 0.02 | 0 rows |
+| 2026-12-24 02:25:00 | succeeded | 0.04 | 0 rows |
+| 2026-12-24 02:20:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-24 02:15:00 | succeeded | 0.03 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 00:30:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 00:15:00 | succeeded | 0.10 | 1 row |
-| 2026-12-24 00:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 02:15:00 | succeeded | 0.07 | 1 row |
+| 2026-12-24 02:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 01:45:00 | succeeded | 0.08 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 02:05:00 | succeeded | 2.39 | 1 row |
+| 2026-12-24 01:05:00 | succeeded | 2.11 | 1 row |
 | 2026-12-24 00:05:00 | succeeded | 1.92 | 1 row |
-| 2026-12-23 23:05:00 | succeeded | 1.89 | 1 row |
-| 2026-12-23 22:05:00 | succeeded | 2.09 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
@@ -52,9 +52,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 00:35:00 | succeeded | 0.11 | 1 row |
-| 2026-12-24 00:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 00:25:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 02:25:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 02:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 02:15:00 | succeeded | 0.02 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
@@ -79,18 +79,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 00:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 00:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 00:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 02:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 02:10:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 02:00:00 | succeeded | 0.01 | 1 row |
 
 
 ## 91 · voip-trunks-healthcheck
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 00:35:00 | succeeded | 0.09 | 1 row |
-| 2026-12-24 00:30:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 00:25:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 02:25:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 02:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 02:15:00 | succeeded | 0.03 | 1 row |
 
 
 ## 92 · retencao_logs_diaria
@@ -113,9 +113,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 00:36:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 00:35:00 | succeeded | 0.13 | 1 row |
-| 2026-12-24 00:34:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 02:26:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 02:25:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 02:24:00 | succeeded | 0.01 | 1 row |
 
 
 ## 96 · generate-coaching-tracks-daily
@@ -131,9 +131,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 02:25:00 | succeeded | 0.01 | DELETE 0 |
+| 2026-12-24 01:25:00 | succeeded | 0.01 | DELETE 0 |
 | 2026-12-24 00:25:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-12-23 23:25:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-12-23 22:25:00 | succeeded | 0.01 | DELETE 0 |
 
 
 ## 131 · daily-cleanup-old-logs
@@ -254,15 +254,15 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 02:20:00 | succeeded | 0.21 | 1 row |
+| 2026-12-24 01:20:00 | succeeded | 0.23 | 1 row |
 | 2026-12-24 00:20:00 | succeeded | 0.22 | 1 row |
-| 2026-12-23 23:20:00 | succeeded | 0.26 | 1 row |
-| 2026-12-23 22:20:00 | succeeded | 0.20 | 1 row |
 
 
 ## 150 · hello-eventos-despachante-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 00:36:00 | succeeded | 0.01 | 0 rows |
-| 2026-12-24 00:35:00 | succeeded | 0.06 | 0 rows |
-| 2026-12-24 00:34:00 | succeeded | 0.00 | 0 rows |
+| 2026-12-24 02:26:00 | succeeded | 0.00 | 0 rows |
+| 2026-12-24 02:25:00 | succeeded | 0.02 | 0 rows |
+| 2026-12-24 02:24:00 | succeeded | 0.00 | 0 rows |
