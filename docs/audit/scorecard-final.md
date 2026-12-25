@@ -912,6 +912,8 @@ Prioridade: **P0** agir já · **P1** próxima quinzena · **P2** próximo mês 
 - ⚠️ Limite de tentativas com configuração vazia e bloqueio que dura 60 s anunciando 1 hora.
 - ⚠️ `dblink` no schema público sem retirada de permissão nas migrations. Se o anônimo executa é NÃO VERIFICADO; se sim, vira P0.
 - ⚠️ Só o bucket `avatars` limita tipo e tamanho. Origens de `localhost` aceitas em produção: `_shared/cors.ts:7-13`.
+- ⚠️ O CI guarda por 7 dias, em arquivo público, capturas de 5 telas com login de administrador, entre elas o histórico de chamadas: `tests/e2e/screenshots.spec.ts:65-73`, `.github/workflows/ci.yml:113-120`. Há 42 arquivos, os últimos de 24 e 25/12; não foram abertos. Sem chamadas o risco é baixo; com a operação no ar, mostraria cliente.
+- ✅ Nenhum workflow publica cópia do banco.
 - ⚠️ Cerca de 830 e-mails distintos em `account_lockouts` para 11 usuários: teste ou tentativa de invasão, origem não apurada.
 
 **Gaps para 10/10:** segredos trocados com rotina; toda entrada externa assinada; credencial de voz temporária; teto de gasto; apagamento de titular; teste de invasão.
@@ -974,12 +976,12 @@ Prioridade: **P0** agir já · **P1** próxima quinzena · **P2** próximo mês 
 ├── Descrição técnica: anonimizar por telefone com registro do pedido, trocar nome e telefone por marcador antes da IA, guardar prova de consentimento mesmo sem o contato. Prazo das gravações é decisão do dono
 └── Critério de aceite: após o pedido, nenhum dado do titular é encontrado nas tabelas e arquivos previstos
 
-[P2] [SEGURANÇA] — SEG-8 Limites de arquivo, origens e erros
+[P2] [SEGURANÇA] — SEG-8 Capturas públicas, limites de arquivo, origens e erros
 ├── Impacto: Médio
 ├── Esforço: Baixo
 ├── Tipo: Migration + Código
-├── Arquivos afetados: storage.buckets, _shared/cors.ts, score-call, compute-best-time, cleanup-recordings, voip-trunks-manage, ldap-sync
-├── Descrição técnica: tipo e tamanho por bucket, localhost fora de produção, erro genérico, LDAP cifrado
+├── Arquivos afetados: storage.buckets, _shared/cors.ts, score-call, compute-best-time, cleanup-recordings, voip-trunks-manage, ldap-sync, .github/workflows/ci.yml:113-120
+├── Descrição técnica: parar de publicar as capturas de tela logada, tipo e tamanho por bucket, localhost fora de produção, erro genérico, LDAP cifrado
 └── Critério de aceite: arquivo de tipo errado é recusado pelo servidor; resposta de erro não traz detalhe interno
 ```
 
