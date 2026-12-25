@@ -6270,7 +6270,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19372,
+   "linhas": 19328,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7162,7 +7162,7 @@
    "modulo": "pages/admin",
    "arquivos": 19,
    "testes": 3,
-   "linhas": 2810,
+   "linhas": 2805,
    "itens_menu": [
     "Alertas de Segurança",
     "Auditoria de Segurança",

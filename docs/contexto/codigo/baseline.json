@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b24b4b1ab563b40402000eff8357730c309d48b6",
+  "commit": "69a8ab09a52de9c0c0ba5ce180648a9320fc953e",
   "branch": "main",
-  "data_commit": "2026-12-23T13:42:38-03:00",
+  "data_commit": "2026-12-25T03:13:45-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "69a8ab0",
+    "data": "2026-12-25",
+    "assunto": "fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)"
+   },
    {
     "sha": "b24b4b1",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "4f230a4",
     "data": "2026-12-17",
     "assunto": "fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)"
-   },
-   {
-    "sha": "c600aa6",
-    "data": "2026-12-17",
-    "assunto": "docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)"
    }
   ],
-  "arquivos_mudados_7d": 198,
+  "arquivos_mudados_7d": 204,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 149
+    "mudancas": 148
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 33
+    "mudancas": 36
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 149
+    "mudancas": 148
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -254,10 +254,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 6
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 5
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2226,
   "arquivos_codigo": 1558,
-  "linhas_codigo": 211676,
+  "linhas_codigo": 211627,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/pages": {
    "arquivos": 175,
-   "linhas": 27537
+   "linhas": 27488
   },
   "src/routes": {
    "arquivos": 5,
@@ -502,7 +502,7 @@
   },
   {
    "arquivo": "src/pages/Cadences.tsx",
-   "linhas": 522
+   "linhas": 523
   },
   {
    "arquivo": "src/hooks/usePredictiveDialer.ts",

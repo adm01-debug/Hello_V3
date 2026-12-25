@@ -2820,7 +2820,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -5205,7 +5205,7 @@
     "Accounts"
    ],
    "export_default": "Accounts",
-   "linhas": 156,
+   "linhas": 155,
    "dominio": "pages",
    "hooks_locais": [
     "useAccountJourney",
@@ -5354,7 +5354,7 @@
     "DatabaseHealth"
    ],
    "export_default": "DatabaseHealth",
-   "linhas": 154,
+   "linhas": 151,
    "dominio": "pages/admin",
    "hooks_locais": [
     "usePageTitle"
@@ -5431,7 +5431,7 @@
     "SecurityAuditDashboard"
    ],
    "export_default": "SecurityAuditDashboard",
-   "linhas": 356,
+   "linhas": 355,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuthContext",
@@ -5487,7 +5487,7 @@
     "VoipTrunksAdmin"
    ],
    "export_default": "VoipTrunksAdmin",
-   "linhas": 212,
+   "linhas": 211,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useDeleteTrunk",
@@ -5563,7 +5563,7 @@
     "AIAssistant"
    ],
    "export_default": "AIAssistant",
-   "linhas": 93,
+   "linhas": 88,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -5579,7 +5579,7 @@
     "AlertHistory"
    ],
    "export_default": "AlertHistory",
-   "linhas": 131,
+   "linhas": 133,
    "dominio": "pages",
    "hooks_locais": [
     "useAlertHistory",
@@ -5613,7 +5613,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 334,
+   "linhas": 331,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -5668,7 +5668,7 @@
     "BlockedAccessLogs"
    ],
    "export_default": "BlockedAccessLogs",
-   "linhas": 256,
+   "linhas": 255,
    "dominio": "pages",
    "hooks_locais": [
     "useBlockedAccessLogs",
@@ -5685,7 +5685,7 @@
     "Cadences"
    ],
    "export_default": "Cadences",
-   "linhas": 522,
+   "linhas": 523,
    "dominio": "pages",
    "hooks_locais": [
     "useAgentStatus",
@@ -5822,7 +5822,7 @@
     "CallFlowDesigner"
    ],
    "export_default": "CallFlowDesigner",
-   "linhas": 371,
+   "linhas": 372,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -6014,7 +6014,7 @@
     "ContactInsights"
    ],
    "export_default": "ContactInsights",
-   "linhas": 365,
+   "linhas": 364,
    "dominio": "pages",
    "hooks_locais": [
     "useContactInsights",
@@ -6051,7 +6051,7 @@
     "Deals"
    ],
    "export_default": "Deals",
-   "linhas": 181,
+   "linhas": 182,
    "dominio": "pages",
    "hooks_locais": [
     "useDeals",
@@ -6206,7 +6206,7 @@
     "HoldAlertSettings"
    ],
    "export_default": "HoldAlertSettings",
-   "linhas": 335,
+   "linhas": 332,
    "dominio": "pages",
    "hooks_locais": [
     "useHoldSoundAlert",
@@ -6225,7 +6225,7 @@
     "HoldMetrics"
    ],
    "export_default": "HoldMetrics",
-   "linhas": 180,
+   "linhas": 181,
    "dominio": "pages",
    "hooks_locais": [
     "useHoldMetrics",
@@ -6342,7 +6342,7 @@
     "LDAPSync"
    ],
    "export_default": "LDAPSync",
-   "linhas": 121,
+   "linhas": 118,
    "dominio": "pages",
    "hooks_locais": [
     "useLDAPSync",
@@ -6486,7 +6486,7 @@
     "MultiDeviceRing"
    ],
    "export_default": "MultiDeviceRing",
-   "linhas": 142,
+   "linhas": 144,
    "dominio": "pages",
    "hooks_locais": [
     "useMultiDeviceRing",
@@ -6539,7 +6539,7 @@
     "NotificationCenter"
    ],
    "export_default": "NotificationCenter",
-   "linhas": 160,
+   "linhas": 153,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -6557,7 +6557,7 @@
     "NumberPorting"
    ],
    "export_default": "NumberPorting",
-   "linhas": 114,
+   "linhas": 115,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -6575,7 +6575,7 @@
     "ObservabilityDashboard"
    ],
    "export_default": "ObservabilityDashboard",
-   "linhas": 175,
+   "linhas": 172,
    "dominio": "pages",
    "hooks_locais": [
     "useHealthCheck",
@@ -6671,7 +6671,7 @@
     "Permissions"
    ],
    "export_default": "Permissions",
-   "linhas": 317,
+   "linhas": 311,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -6731,7 +6731,7 @@
     "QRProvisioning"
    ],
    "export_default": "QRProvisioning",
-   "linhas": 352,
+   "linhas": 349,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -6747,7 +6747,7 @@
     "QueueMetricsAlertSettings"
    ],
    "export_default": "QueueMetricsAlertSettings",
-   "linhas": 70,
+   "linhas": 67,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
@@ -6781,7 +6781,7 @@
     "RateLimitDashboard"
    ],
    "export_default": "RateLimitDashboard",
-   "linhas": 168,
+   "linhas": 170,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
@@ -6798,7 +6798,7 @@
     "Recordings"
    ],
    "export_default": "Recordings",
-   "linhas": 159,
+   "linhas": 158,
    "dominio": "pages",
    "hooks_locais": [
     "useDebouncedSearchParam",
@@ -6907,7 +6907,7 @@
     "Roles"
    ],
    "export_default": "Roles",
-   "linhas": 77,
+   "linhas": 72,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -7058,7 +7058,7 @@
     "SecurityMonitoring"
    ],
    "export_default": "SecurityMonitoring",
-   "linhas": 237,
+   "linhas": 239,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -7276,7 +7276,7 @@
     "Trackers"
    ],
    "export_default": "Trackers",
-   "linhas": 198,
+   "linhas": 199,
    "dominio": "pages",
    "hooks_locais": [
     "useLockedWrite",
@@ -7370,7 +7370,7 @@
     "TwoFactorAuth"
    ],
    "export_default": "TwoFactorAuth",
-   "linhas": 227,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useMFA",
@@ -7421,7 +7421,7 @@
     "VideoConference"
    ],
    "export_default": "VideoConference",
-   "linhas": 228,
+   "linhas": 227,
    "dominio": "pages",
    "hooks_locais": [
     "useLockedWrite",
@@ -7440,7 +7440,7 @@
     "VirtualFax"
    ],
    "export_default": "VirtualFax",
-   "linhas": 132,
+   "linhas": 133,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
@@ -7459,7 +7459,7 @@
     "VoicemailPage"
    ],
    "export_default": "VoicemailPage",
-   "linhas": 219,
+   "linhas": 214,
    "dominio": "pages",
    "hooks_locais": [
     "useDebouncedSearchParam",
@@ -7478,7 +7478,7 @@
     "VoiceSecurity"
    ],
    "export_default": "VoiceSecurity",
-   "linhas": 222,
+   "linhas": 217,
    "dominio": "pages",
    "hooks_locais": [
     "useFraudSignals",

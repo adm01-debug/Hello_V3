@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b24b4b1ab563b40402000eff8357730c309d48b6",
+  "sha": "69a8ab09a52de9c0c0ba5ce180648a9320fc953e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-23 16:45 UTC",
+  "generated_at": "2026-12-25 06:20 UTC",
   "files_total": 2276,
   "code_files": 2034,
-  "code_lines": 256350
+  "code_lines": 256301
  },
  "version": "1.3.2",
- "facts_hash": "34c3e142031c70e1",
+ "facts_hash": "8d5f76b6c3fe18e9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37423,7 +37423,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -37441,7 +37441,7 @@
      "detect-churn-risk"
     ],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -37492,7 +37492,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -37524,7 +37524,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -37563,7 +37563,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -37582,7 +37582,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -37607,7 +37607,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -37887,7 +37887,7 @@
      "contact_insights_metrics",
      "get_contact_interaction_metrics"
     ],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -37916,7 +37916,7 @@
      "compute-deal-health"
     ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -38076,7 +38076,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 13
    },
    {
     "path": "",
@@ -38104,7 +38104,7 @@
     "rpc_transitive": [
      "hold_events_orfaos"
     ],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -38136,7 +38136,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -38215,7 +38215,7 @@
      "ldap-sync"
     ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -38271,7 +38271,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -38323,7 +38323,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -38334,7 +38334,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
@@ -38353,7 +38353,7 @@
     "rpc_transitive": [
      "check_all_tables_rls_status"
     ],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -38427,7 +38427,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "",
@@ -38494,7 +38494,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 10
+    "deps_count": 11
    },
    {
     "path": "",
@@ -38507,7 +38507,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -38540,7 +38540,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -38557,7 +38557,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -38653,7 +38653,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -38736,7 +38736,7 @@
      "validate-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -38752,7 +38752,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -38766,7 +38766,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -38916,7 +38916,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -38942,7 +38942,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -38978,7 +38978,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "",
@@ -38990,7 +38990,7 @@
      "ocr-virtual-fax"
     ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "",
@@ -39008,7 +39008,7 @@
      "verify-voice"
     ],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -39019,7 +39019,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "/login",
@@ -43913,7 +43913,7 @@
   {
    "module": "src/pages",
    "files": 175,
-   "lines": 27537,
+   "lines": 27488,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -136846,14 +136846,14 @@
   },
   "src/pages/AIAssistant.tsx": {
    "path": "src/pages/AIAssistant.tsx",
-   "lines": 93,
+   "lines": 88,
    "exports": [
     "default AIAssistant"
    ]
   },
   "src/pages/Accounts.tsx": {
    "path": "src/pages/Accounts.tsx",
-   "lines": 156,
+   "lines": 155,
    "exports": [
     "function Accounts"
    ]
@@ -136880,7 +136880,7 @@
   },
   "src/pages/AlertHistory.tsx": {
    "path": "src/pages/AlertHistory.tsx",
-   "lines": 131,
+   "lines": 133,
    "exports": [
     "default AlertHistory"
    ]
@@ -136894,7 +136894,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 334,
+   "lines": 331,
    "exports": [
     "function AuditLogs"
    ],
@@ -136982,14 +136982,14 @@
   },
   "src/pages/BlockedAccessLogs.tsx": {
    "path": "src/pages/BlockedAccessLogs.tsx",
-   "lines": 256,
+   "lines": 255,
    "exports": [
     "default BlockedAccessLogs"
    ]
   },
   "src/pages/Cadences.tsx": {
    "path": "src/pages/Cadences.tsx",
-   "lines": 522,
+   "lines": 523,
    "exports": [
     "function Cadences"
    ],
@@ -137050,7 +137050,7 @@
   },
   "src/pages/CallFlowDesigner.tsx": {
    "path": "src/pages/CallFlowDesigner.tsx",
-   "lines": 371,
+   "lines": 372,
    "exports": [
     "function CallFlowDesigner"
    ],
@@ -137307,7 +137307,7 @@
   },
   "src/pages/ContactInsights.tsx": {
    "path": "src/pages/ContactInsights.tsx",
-   "lines": 365,
+   "lines": 364,
    "exports": [
     "default ContactInsights"
    ]
@@ -137327,7 +137327,7 @@
   },
   "src/pages/Deals.tsx": {
    "path": "src/pages/Deals.tsx",
-   "lines": 181,
+   "lines": 182,
    "exports": [
     "function Deals"
    ],
@@ -137440,7 +137440,7 @@
   },
   "src/pages/HoldAlertSettings.tsx": {
    "path": "src/pages/HoldAlertSettings.tsx",
-   "lines": 335,
+   "lines": 332,
    "tables": [
     {
      "table": "hold_alert_settings",
@@ -137505,7 +137505,7 @@
   },
   "src/pages/HoldMetrics.tsx": {
    "path": "src/pages/HoldMetrics.tsx",
-   "lines": 180,
+   "lines": 181,
    "exports": [
     "function HoldMetrics"
    ]
@@ -137627,7 +137627,7 @@
   },
   "src/pages/LDAPSync.tsx": {
    "path": "src/pages/LDAPSync.tsx",
-   "lines": 121,
+   "lines": 118,
    "exports": [
     "function LDAPSync"
    ]
@@ -137736,7 +137736,7 @@
   },
   "src/pages/MultiDeviceRing.tsx": {
    "path": "src/pages/MultiDeviceRing.tsx",
-   "lines": 142,
+   "lines": 144,
    "exports": [
     "default MultiDeviceRing"
    ]
@@ -137807,14 +137807,14 @@
   },
   "src/pages/NotificationCenter.tsx": {
    "path": "src/pages/NotificationCenter.tsx",
-   "lines": 160,
+   "lines": 153,
    "exports": [
     "function NotificationCenter"
    ]
   },
   "src/pages/NumberPorting.tsx": {
    "path": "src/pages/NumberPorting.tsx",
-   "lines": 114,
+   "lines": 115,
    "exports": [
     "function NumberPorting"
    ],
@@ -137843,7 +137843,7 @@
   },
   "src/pages/ObservabilityDashboard.tsx": {
    "path": "src/pages/ObservabilityDashboard.tsx",
-   "lines": 175,
+   "lines": 172,
    "exports": [
     "function ObservabilityDashboard"
    ],
@@ -137974,7 +137974,7 @@
   },
   "src/pages/Permissions.tsx": {
    "path": "src/pages/Permissions.tsx",
-   "lines": 317,
+   "lines": 311,
    "exports": [
     "function Permissions"
    ],
@@ -138092,7 +138092,7 @@
   },
   "src/pages/QRProvisioning.tsx": {
    "path": "src/pages/QRProvisioning.tsx",
-   "lines": 352,
+   "lines": 349,
    "exports": [
     "function QRProvisioning"
    ],
@@ -138112,7 +138112,7 @@
   },
   "src/pages/QueueMetricsAlertSettings.tsx": {
    "path": "src/pages/QueueMetricsAlertSettings.tsx",
-   "lines": 70,
+   "lines": 67,
    "exports": [
     "default QueueMetricsAlertSettings"
    ]
@@ -138168,7 +138168,7 @@
   },
   "src/pages/RateLimitDashboard.tsx": {
    "path": "src/pages/RateLimitDashboard.tsx",
-   "lines": 168,
+   "lines": 170,
    "exports": [
     "function RateLimitDashboard"
    ],
@@ -138178,7 +138178,7 @@
   },
   "src/pages/Recordings.tsx": {
    "path": "src/pages/Recordings.tsx",
-   "lines": 159,
+   "lines": 158,
    "exports": [
     "function Recordings"
    ]
@@ -138255,7 +138255,7 @@
   },
   "src/pages/Roles.tsx": {
    "path": "src/pages/Roles.tsx",
-   "lines": 77,
+   "lines": 72,
    "exports": [
     "function Roles"
    ]
@@ -138404,7 +138404,7 @@
   },
   "src/pages/SecurityMonitoring.tsx": {
    "path": "src/pages/SecurityMonitoring.tsx",
-   "lines": 237,
+   "lines": 239,
    "exports": [
     "default SecurityMonitoring"
    ],
@@ -138717,7 +138717,7 @@
   },
   "src/pages/Trackers.tsx": {
    "path": "src/pages/Trackers.tsx",
-   "lines": 198,
+   "lines": 199,
    "exports": [
     "function Trackers"
    ]
@@ -138752,7 +138752,7 @@
   },
   "src/pages/TwoFactorAuth.tsx": {
    "path": "src/pages/TwoFactorAuth.tsx",
-   "lines": 227,
+   "lines": 224,
    "exports": [
     "function TwoFactorAuth"
    ],
@@ -138864,7 +138864,7 @@
   },
   "src/pages/VideoConference.tsx": {
    "path": "src/pages/VideoConference.tsx",
-   "lines": 228,
+   "lines": 227,
    "exports": [
     "function VideoConference"
    ],
@@ -138973,7 +138973,7 @@
   },
   "src/pages/VirtualFax.tsx": {
    "path": "src/pages/VirtualFax.tsx",
-   "lines": 132,
+   "lines": 133,
    "exports": [
     "function VirtualFax"
    ],
@@ -139012,14 +139012,14 @@
   },
   "src/pages/VoiceSecurity.tsx": {
    "path": "src/pages/VoiceSecurity.tsx",
-   "lines": 222,
+   "lines": 217,
    "exports": [
     "function VoiceSecurity"
    ]
   },
   "src/pages/Voicemail.tsx": {
    "path": "src/pages/Voicemail.tsx",
-   "lines": 219,
+   "lines": 214,
    "exports": [
     "function VoicemailPage"
    ],
@@ -139466,7 +139466,7 @@
   },
   "src/pages/admin/DatabaseHealth.tsx": {
    "path": "src/pages/admin/DatabaseHealth.tsx",
-   "lines": 154,
+   "lines": 151,
    "exports": [
     "function DatabaseHealth"
    ],
@@ -139533,7 +139533,7 @@
   },
   "src/pages/admin/SecurityAuditDashboard.tsx": {
    "path": "src/pages/admin/SecurityAuditDashboard.tsx",
-   "lines": 356,
+   "lines": 355,
    "exports": [
     "function SecurityAuditDashboard"
    ],
@@ -139666,7 +139666,7 @@
   },
   "src/pages/admin/VoipTrunksAdmin.tsx": {
    "path": "src/pages/admin/VoipTrunksAdmin.tsx",
-   "lines": 212,
+   "lines": 211,
    "exports": [
     "function VoipTrunksAdmin"
    ],
@@ -152243,10 +152243,53 @@
   }
  },
  "git": {
-  "sha": "b24b4b1ab563b40402000eff8357730c309d48b6",
+  "sha": "69a8ab09a52de9c0c0ba5ce180648a9320fc953e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "69a8ab0",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)",
+    "files": [
+     "src/pages/AIAssistant.tsx",
+     "src/pages/Accounts.tsx",
+     "src/pages/AlertHistory.tsx",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/BlockedAccessLogs.tsx",
+     "src/pages/Cadences.tsx",
+     "src/pages/CallFlowDesigner.tsx",
+     "src/pages/ContactInsights.tsx",
+     "src/pages/Deals.tsx",
+     "src/pages/HoldAlertSettings.tsx",
+     "src/pages/HoldMetrics.tsx",
+     "src/pages/IPWhitelist.tsx",
+     "src/pages/LDAPSync.tsx",
+     "src/pages/MultiDeviceRing.tsx",
+     "src/pages/NotificationCenter.tsx",
+     "src/pages/NumberPorting.tsx",
+     "src/pages/ObservabilityDashboard.tsx",
+     "src/pages/Permissions.tsx",
+     "src/pages/QRProvisioning.tsx",
+     "src/pages/QueueMetricsAlertSettings.tsx",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/Recordings.tsx",
+     "src/pages/Roles.tsx",
+     "src/pages/SecurityDashboard.tsx",
+     "src/pages/SecurityMonitoring.tsx",
+     "src/pages/SecurityReport.tsx",
+     "src/pages/Trackers.tsx",
+     "src/pages/TwoFactorAuth.tsx",
+     "src/pages/VideoConference.tsx",
+     "src/pages/VirtualFax.tsx",
+     "src/pages/VoiceSecurity.tsx",
+     "src/pages/Voicemail.tsx",
+     "src/pages/admin/DatabaseHealth.tsx",
+     "src/pages/admin/SecurityAuditDashboard.tsx",
+     "src/pages/admin/VoipTrunksAdmin.tsx"
+    ]
+   },
    {
     "sha": "b24b4b1",
     "date": "2026-12-23",
@@ -152709,15 +152752,6 @@
      "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
      "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx"
     ]
-   },
-   {
-    "sha": "4e9860f",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): varredura de orfaos em src por alcancabilidade (#890)",
-    "files": [
-     "docs/audits/orfaos-src-2026-12-17.md"
-    ]
    }
   ],
   "hot_files": [
@@ -152746,8 +152780,16 @@
     3
    ],
    [
-    "docs/audits/orfaos-src-2026-12-17.md",
-    3
+    "src/pages/ContactInsights.tsx",
+    2
+   ],
+   [
+    "src/pages/HoldMetrics.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/DatabaseHealth.tsx",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -152791,14 +152833,6 @@
    ],
    [
     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    2
-   ],
-   [
-    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    2
-   ],
-   [
-    ".github/workflows/remover-edge-function.yml",
     2
    ]
   ]
