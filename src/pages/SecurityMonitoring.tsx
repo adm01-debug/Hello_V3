@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { NeonPageHeader } from "@/components/layout/NeonPageHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyErrorState, EmptyState } from "@/components/ui/empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -53,18 +54,19 @@ const SecurityMonitoring = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-3"><Shield className="h-8 w-8 text-primary" />Monitoramento de Segurança</h1>
-          <p className="text-muted-foreground mt-1">Monitoramento em tempo real de acessos e alertas</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Button variant={isLive ? "default" : "outline"} onClick={() => setIsLive(!isLive)} className="gap-2">
-            {isLive ? (<><span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span></span>Ao Vivo</>) : (<><Activity className="h-4 w-4" />Pausado</>)}
-          </Button>
-          <Button variant="outline" onClick={fetchData} className="gap-2"><RefreshCw className="h-4 w-4" />Atualizar</Button>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Monitoramento de Segurança"
+        description="Monitoramento em tempo real de acessos e alertas"
+        icon={<Shield className="h-5 w-5" />}
+        actions={
+          <>
+            <Button variant={isLive ? "default" : "outline"} onClick={() => setIsLive(!isLive)} className="gap-2">
+              {isLive ? (<><span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span></span>Ao Vivo</>) : (<><Activity className="h-4 w-4" />Pausado</>)}
+            </Button>
+            <Button variant="outline" onClick={fetchData} className="gap-2"><RefreshCw className="h-4 w-4" />Atualizar</Button>
+          </>
+        }
+      />
 
       {error && (
         <Card className="border-destructive bg-destructive/5">

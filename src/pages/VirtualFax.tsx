@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -52,27 +53,25 @@ export default function VirtualFax() {
 
   return (
     <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
-            <Printer className="h-8 w-8 text-primary" />
-            Fax Virtual
-          </h1>
-          <p className="text-muted-foreground">Envio e recebimento de fax por e-mail</p>
-          <Badge variant="outline" className="mt-2">⚠️ Aguardando integração com provedor de fax</Badge>
-        </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild><Button className="gap-2"><Plus className="h-4 w-4" /> Enviar Fax</Button></DialogTrigger>
-          <DialogContent>
-            <DialogHeader><DialogTitle>Enviar Fax</DialogTitle></DialogHeader>
-            <div className="space-y-4">
-              <div><Label>Número Destino</Label><Input value={to} onChange={e => setTo(e.target.value)} placeholder="+55 11 9999-9999" /></div>
-              <div><Label>Assunto</Label><Input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Assunto do fax" /></div>
-              <Button onClick={() => sendFax.mutate()} disabled={!to.trim()}>Enviar</Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
+      <NeonPageHeader
+        title="Fax Virtual"
+        description="Envio e recebimento de fax por e-mail"
+        icon={<Printer className="h-5 w-5" />}
+        badge={<Badge variant="outline">⚠️ Aguardando integração com provedor de fax</Badge>}
+        actions={
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild><Button className="gap-2"><Plus className="h-4 w-4" /> Enviar Fax</Button></DialogTrigger>
+            <DialogContent>
+              <DialogHeader><DialogTitle>Enviar Fax</DialogTitle></DialogHeader>
+              <div className="space-y-4">
+                <div><Label>Número Destino</Label><Input value={to} onChange={e => setTo(e.target.value)} placeholder="+55 11 9999-9999" /></div>
+                <div><Label>Assunto</Label><Input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Assunto do fax" /></div>
+                <Button onClick={() => sendFax.mutate()} disabled={!to.trim()}>Enviar</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4 flex items-center gap-4">

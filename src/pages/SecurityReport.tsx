@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { NeonPageHeader } from "@/components/layout/NeonPageHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -110,13 +111,12 @@ Fim do Relatório Corporativo
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-3"><Shield className="h-8 w-8 text-primary" />Relatório de Segurança</h1>
-          <p className="text-muted-foreground mt-1">Gerado em {format(reportDate, "dd 'de' MMMM 'de' yyyy 'às' HH:mm", { locale: ptBR })}</p>
-        </div>
-        <Button onClick={handleExportReport} className="gap-2"><Download className="h-4 w-4" />Exportar Relatório</Button>
-      </div>
+      <NeonPageHeader
+        title="Relatório de Segurança"
+        description={`Gerado em ${format(reportDate, "dd 'de' MMMM 'de' yyyy 'às' HH:mm", { locale: ptBR })}`}
+        icon={<Shield className="h-5 w-5" />}
+        actions={<Button onClick={handleExportReport} className="gap-2"><Download className="h-4 w-4" />Exportar Relatório</Button>}
+      />
 
       <div className="grid gap-4 md:grid-cols-3">
         <Card><CardHeader className="flex flex-row items-center justify-between pb-2"><CardTitle className="text-sm font-medium">Tabelas Protegidas</CardTitle><Database className="h-4 w-4 text-muted-foreground" /></CardHeader><CardContent><div className="text-2xl font-bold">{protectedCount}</div><p className="text-xs text-muted-foreground">Com RLS ativo</p></CardContent></Card>

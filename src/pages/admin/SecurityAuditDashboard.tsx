@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuthContext } from '@/contexts/AuthContext';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -168,25 +169,23 @@ export default function SecurityAuditDashboard() {
 
   return (
     <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Shield className="h-8 w-8 text-destructive" />
-          <div>
-            <h1 className="text-2xl font-bold">Segurança e Auditoria</h1>
-            <p className="text-muted-foreground">Monitoramento de acessos, falhas de validação e eventos críticos</p>
-          </div>
-        </div>
-        <div className="flex gap-2">
-          <Button onClick={runRlsAudit} variant="default" disabled={rlsAuditing}>
-            <Shield className={`h-4 w-4 mr-2 ${rlsAuditing ? 'animate-pulse' : ''}`} />
-            {rlsAuditing ? 'Auditando…' : 'Rodar auditoria RLS'}
-          </Button>
-          <Button onClick={fetchData} variant="outline" disabled={loading}>
-            <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-            Atualizar
-          </Button>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Segurança e Auditoria"
+        description="Monitoramento de acessos, falhas de validação e eventos críticos"
+        icon={<Shield className="h-5 w-5 text-destructive" />}
+        actions={
+          <>
+            <Button onClick={runRlsAudit} variant="default" disabled={rlsAuditing}>
+              <Shield className={`h-4 w-4 mr-2 ${rlsAuditing ? 'animate-pulse' : ''}`} />
+              {rlsAuditing ? 'Auditando…' : 'Rodar auditoria RLS'}
+            </Button>
+            <Button onClick={fetchData} variant="outline" disabled={loading}>
+              <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+              Atualizar
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
