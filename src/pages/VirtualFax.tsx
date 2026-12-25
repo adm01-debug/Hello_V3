@@ -57,19 +57,21 @@ export default function VirtualFax() {
         title="Fax Virtual"
         description="Envio e recebimento de fax por e-mail"
         icon={<Printer className="h-5 w-5" />}
-        badge={<Badge variant="outline">⚠️ Aguardando integração com provedor de fax</Badge>}
         actions={
-          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogTrigger asChild><Button className="gap-2"><Plus className="h-4 w-4" /> Enviar Fax</Button></DialogTrigger>
-            <DialogContent>
-              <DialogHeader><DialogTitle>Enviar Fax</DialogTitle></DialogHeader>
-              <div className="space-y-4">
-                <div><Label>Número Destino</Label><Input value={to} onChange={e => setTo(e.target.value)} placeholder="+55 11 9999-9999" /></div>
-                <div><Label>Assunto</Label><Input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Assunto do fax" /></div>
-                <Button onClick={() => sendFax.mutate()} disabled={!to.trim()}>Enviar</Button>
-              </div>
-            </DialogContent>
-          </Dialog>
+          <>
+            <Badge variant="outline">⚠️ Aguardando integração com provedor de fax</Badge>
+            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+              <DialogTrigger asChild><Button className="gap-2"><Plus className="h-4 w-4" /> Enviar Fax</Button></DialogTrigger>
+              <DialogContent>
+                <DialogHeader><DialogTitle>Enviar Fax</DialogTitle></DialogHeader>
+                <div className="space-y-4">
+                  <div><Label>Número Destino</Label><Input value={to} onChange={e => setTo(e.target.value)} placeholder="+55 11 9999-9999" /></div>
+                  <div><Label>Assunto</Label><Input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Assunto do fax" /></div>
+                  <Button onClick={() => sendFax.mutate()} disabled={!to.trim()}>Enviar</Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </>
         }
       />
 
