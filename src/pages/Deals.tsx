@@ -15,6 +15,7 @@ import {
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useLockedWrite } from "@/hooks/useLockedWrite";
 import { NeonPageLayout } from "@/components/layout/NeonPageLayout";
+import { NeonPageHeader } from "@/components/layout/NeonPageHeader";
 import { safeParseFloat } from "@/lib/safe-number";
 
 function formatCurrency(cents: number, currency = "BRL") {
@@ -84,35 +85,35 @@ export default function Deals() {
 
   return (
     <NeonPageLayout>
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Oportunidades</h1>
-          <p className="text-muted-foreground">Pipeline com health score por IA</p>
-        </div>
-        <Dialog open={open || Boolean(editing)} onOpenChange={(next) => { if (!next) closeDialog(); else setOpen(true); }}>
-          <DialogTrigger asChild>
-            <Button><Plus className="h-4 w-4 mr-2" />Nova oportunidade</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader><DialogTitle>{editing ? "Editar oportunidade" : "Nova oportunidade"}</DialogTitle></DialogHeader>
-            <div className="space-y-3">
-              <div><Label>Nome</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-              <div><Label>Valor (R$)</Label><Input type="number" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} /></div>
-              <div>
-                <Label>Estágio</Label>
-                <Select value={form.stage} onValueChange={(v) => setForm({ ...form, stage: v })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    {DEAL_STAGES.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
-                  </SelectContent>
-                </Select>
+      <NeonPageHeader
+        title="Oportunidades"
+        description="Pipeline com health score por IA"
+        actions={
+          <Dialog open={open || Boolean(editing)} onOpenChange={(next) => { if (!next) closeDialog(); else setOpen(true); }}>
+            <DialogTrigger asChild>
+              <Button><Plus className="h-4 w-4 mr-2" />Nova oportunidade</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader><DialogTitle>{editing ? "Editar oportunidade" : "Nova oportunidade"}</DialogTitle></DialogHeader>
+              <div className="space-y-3">
+                <div><Label>Nome</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
+                <div><Label>Valor (R$)</Label><Input type="number" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} /></div>
+                <div>
+                  <Label>Estágio</Label>
+                  <Select value={form.stage} onValueChange={(v) => setForm({ ...form, stage: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {DEAL_STAGES.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div><Label>Probabilidade (%)</Label><Input type="number" min={0} max={100} value={form.probability} onChange={(e) => setForm({ ...form, probability: e.target.value })} /></div>
+                <Button onClick={handleSave} disabled={isLocked(editing ? `editar-oportunidade-${editing.id}` : "nova-oportunidade") || !form.name}>{editing ? "Salvar" : "Criar"}</Button>
               </div>
-              <div><Label>Probabilidade (%)</Label><Input type="number" min={0} max={100} value={form.probability} onChange={(e) => setForm({ ...form, probability: e.target.value })} /></div>
-              <Button onClick={handleSave} disabled={isLocked(editing ? `editar-oportunidade-${editing.id}` : "nova-oportunidade") || !form.name}>{editing ? "Salvar" : "Criar"}</Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
+            </DialogContent>
+          </Dialog>
+        }
+      />
 
        <div className="grid gap-4 md:grid-cols-3">
          <Card variant="neon"><CardContent className="p-4"><p className="text-sm text-muted-foreground">Pipeline aberto</p><p className="text-2xl font-bold">{formatCurrency(totals.pipeline)}</p></CardContent></Card>

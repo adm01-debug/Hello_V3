@@ -1,3 +1,4 @@
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -50,10 +51,11 @@ const AlertHistory = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div><h1 className="text-3xl font-bold text-foreground">Histórico de Alertas</h1><p className="text-muted-foreground mt-1">Visualize e analise alertas passados</p></div>
-        <Button onClick={fetchAlerts} disabled={loading}><RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />Atualizar</Button>
-      </div>
+      <NeonPageHeader
+        title="Histórico de Alertas"
+        description="Visualize e analise alertas passados"
+        actions={<Button onClick={fetchAlerts} disabled={loading}><RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />Atualizar</Button>}
+      />
 
       <div className="grid gap-4 md:grid-cols-5">
         <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Total de Alertas</p><p className="text-2xl font-bold">{stats.total}</p></div><BarChart3 className="h-8 w-8 text-primary" /></div></CardContent></Card>

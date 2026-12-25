@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuthContext } from '@/contexts/AuthContext';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { EmptyErrorState, EmptyState } from '@/components/ui/empty-state';
 import { Button } from '@/components/ui/button';
@@ -68,12 +69,11 @@ export default function IPWhitelist() {
 
   return (
     <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2"><Shield className="h-8 w-8 text-primary" />Whitelist de IPs</h1>
-          <p className="text-muted-foreground mt-1">Gerencie IPs autorizados para acesso ao sistema</p>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Whitelist de IPs"
+        description="Gerencie IPs autorizados para acesso ao sistema"
+        icon={<Shield className="h-5 w-5" />}
+      />
 
       {error && (
         <EmptyErrorState

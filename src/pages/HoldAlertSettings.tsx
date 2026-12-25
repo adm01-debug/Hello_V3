@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -102,21 +103,17 @@ interface HoldAlertSettings {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground flex items-center gap-3">
-            <Settings className="h-8 w-8 text-primary" />
-            Configurações de Alertas de Espera
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Configure os limites de tempo para geração automática de alertas
-          </p>
-        </div>
-        <Button onClick={saveSettings} disabled={saving}>
-          <Save className="h-4 w-4 mr-2" />
-          {saving ? 'Salvando...' : 'Salvar Alterações'}
-        </Button>
-      </div>
+      <NeonPageHeader
+        title="Configurações de Alertas de Espera"
+        description="Configure os limites de tempo para geração automática de alertas"
+        icon={<Settings className="h-5 w-5" />}
+        actions={
+          <Button onClick={saveSettings} disabled={saving}>
+            <Save className="h-4 w-4 mr-2" />
+            {saving ? 'Salvando...' : 'Salvar Alterações'}
+          </Button>
+        }
+      />
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* Enable/Disable Card */}

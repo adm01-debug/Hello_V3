@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { NeonPageLayout } from "@/components/layout/NeonPageLayout";
+import { NeonPageHeader } from "@/components/layout/NeonPageHeader";
 import { EmptyState } from "@/components/ui/empty-state";
 
 const STEP_ICONS: Record<string, typeof Phone> = {
@@ -223,23 +224,23 @@ export default function Cadences() {
 
   return (
     <NeonPageLayout>
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Cadências</h1>
-          <p className="text-muted-foreground">Sequências multi-touch automáticas</p>
-        </div>
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Nova cadência</Button></DialogTrigger>
-          <DialogContent>
-            <DialogHeader><DialogTitle>Nova cadência</DialogTitle></DialogHeader>
-            <div className="space-y-3">
-              <div><Label>Nome</Label><Input value={name} onChange={(e) => setName(e.target.value)} /></div>
-              <div><Label>Descrição</Label><Textarea value={description} onChange={(e) => setDescription(e.target.value)} /></div>
-              <Button onClick={handleCreate} disabled={!name || submitting}>Criar</Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
+      <NeonPageHeader
+        title="Cadências"
+        description="Sequências multi-touch automáticas"
+        actions={
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Nova cadência</Button></DialogTrigger>
+            <DialogContent>
+              <DialogHeader><DialogTitle>Nova cadência</DialogTitle></DialogHeader>
+              <div className="space-y-3">
+                <div><Label>Nome</Label><Input value={name} onChange={(e) => setName(e.target.value)} /></div>
+                <div><Label>Descrição</Label><Textarea value={description} onChange={(e) => setDescription(e.target.value)} /></div>
+                <Button onClick={handleCreate} disabled={!name || submitting}>Criar</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        }
+      />
 
       {loading ? (
         <p className="text-muted-foreground">Carregando...</p>

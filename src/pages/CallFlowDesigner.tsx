@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -241,33 +242,33 @@ export default function CallFlowDesigner() {
 
   return (
     <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Call Flow Designer</h1>
-          <p className="text-muted-foreground">Editor visual de fluxos de chamada e URA</p>
-        </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="gap-2"><Plus className="h-4 w-4" /> Novo Fluxo</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Criar Novo Fluxo</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div>
-                <Label>Nome</Label>
-                <Input value={newFlowName} onChange={e => setNewFlowName(e.target.value)} placeholder="Ex: Atendimento Principal" />
+      <NeonPageHeader
+        title="Call Flow Designer"
+        description="Editor visual de fluxos de chamada e URA"
+        actions={
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="gap-2"><Plus className="h-4 w-4" /> Novo Fluxo</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Criar Novo Fluxo</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label>Nome</Label>
+                  <Input value={newFlowName} onChange={e => setNewFlowName(e.target.value)} placeholder="Ex: Atendimento Principal" />
+                </div>
+                <div>
+                  <Label>Descrição</Label>
+                  <Textarea value={newFlowDesc} onChange={e => setNewFlowDesc(e.target.value)} placeholder="Descrição do fluxo..." />
+                </div>
+                <Button onClick={() => createFlow.mutate()} disabled={!newFlowName.trim()}>Criar Fluxo</Button>
               </div>
-              <div>
-                <Label>Descrição</Label>
-                <Textarea value={newFlowDesc} onChange={e => setNewFlowDesc(e.target.value)} placeholder="Descrição do fluxo..." />
-              </div>
-              <Button onClick={() => createFlow.mutate()} disabled={!newFlowName.trim()}>Criar Fluxo</Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
+            </DialogContent>
+          </Dialog>
+        }
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Flow list */}
