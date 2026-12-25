@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 13:18 UTC
+
+- **functions** adicionado (1): `public.publica_contato_registrado()`
+- **functions** alterado (1): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`
+- **triggers** adicionado (1): `public.contacts.z_contato_registrado_publica`
+
 ## 2026-12-23 16:25 UTC
 
 - **functions** alterado (2): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_republicar_sem_destino(p_tipo text, p_limite integer)`

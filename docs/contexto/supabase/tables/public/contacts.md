@@ -127,6 +127,7 @@
 | audit_contacts_trigger | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
 | contacts_optimistic_lock | BEFORE | UPDATE | ROW | enabled | public.enforce_optimistic_lock |
 | update_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| z_contato_registrado_publica | AFTER | INSERT | ROW | enabled | public.publica_contato_registrado |
 
 
 ## Grants

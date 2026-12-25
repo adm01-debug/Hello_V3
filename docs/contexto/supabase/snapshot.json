@@ -36793,6 +36793,7 @@
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino",
+            "public.publica_contato_registrado",
             "public.publica_ligacao_registrada"
           ],
           "triggers": [],
@@ -39950,6 +39951,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "process_audit_log",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contacts.z_contato_registrado_publica"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5b1d525cdc3c5bbf",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "publica_contato_registrado",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -64943,6 +64981,17 @@
         "status": "enabled",
         "table": "contacts",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER z_contato_registrado_publica AFTER INSERT ON contacts FOR EACH ROW EXECUTE FUNCTION publica_contato_registrado()",
+        "events": "INSERT",
+        "function": "public.publica_contato_registrado",
+        "level": "ROW",
+        "name": "z_contato_registrado_publica",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contacts",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER update_conversations_updated_at BEFORE UPDATE ON conversations FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
