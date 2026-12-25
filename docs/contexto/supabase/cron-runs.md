@@ -16,27 +16,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-25 05:15:00 | succeeded | 0.03 | 0 rows |
-| 2026-12-25 05:10:00 | succeeded | 0.03 | 0 rows |
-| 2026-12-25 05:05:00 | succeeded | 0.03 | 0 rows |
+| 2026-12-25 06:30:00 | succeeded | 0.02 | 0 rows |
+| 2026-12-25 06:25:00 | succeeded | 0.08 | 0 rows |
+| 2026-12-25 06:20:00 | succeeded | 0.01 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-25 05:15:00 | succeeded | 0.06 | 1 row |
-| 2026-12-25 05:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-25 04:45:00 | succeeded | 0.06 | 1 row |
+| 2026-12-25 06:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-25 06:15:00 | succeeded | 0.05 | 1 row |
+| 2026-12-25 06:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-25 06:05:00 | succeeded | 2.14 | 1 row |
 | 2026-12-25 05:05:00 | succeeded | 2.09 | 1 row |
 | 2026-12-25 04:05:00 | succeeded | 2.10 | 1 row |
-| 2026-12-25 03:05:00 | succeeded | 2.14 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
@@ -52,9 +52,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-25 05:15:00 | succeeded | 0.03 | 1 row |
-| 2026-12-25 05:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-25 05:05:00 | succeeded | 0.00 | 1 row |
+| 2026-12-25 06:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-25 06:25:00 | succeeded | 0.07 | 1 row |
+| 2026-12-25 06:20:00 | succeeded | 0.02 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
@@ -79,18 +79,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-25 05:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-25 05:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-25 04:50:00 | succeeded | 0.02 | 1 row |
+| 2026-12-25 06:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-25 06:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-25 06:10:00 | succeeded | 0.04 | 1 row |
 
 
 ## 91 · voip-trunks-healthcheck
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-25 05:15:00 | succeeded | 0.03 | 1 row |
-| 2026-12-25 05:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-25 05:05:00 | succeeded | 0.00 | 1 row |
+| 2026-12-25 06:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-25 06:25:00 | succeeded | 0.08 | 1 row |
+| 2026-12-25 06:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 92 · retencao_logs_diaria
@@ -113,9 +113,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-25 05:15:00 | succeeded | 0.02 | 1 row |
-| 2026-12-25 05:14:00 | succeeded | 0.03 | 1 row |
-| 2026-12-25 05:13:00 | succeeded | 0.02 | 1 row |
+| 2026-12-25 06:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-25 06:29:00 | succeeded | 0.00 | 1 row |
+| 2026-12-25 06:28:00 | succeeded | 0.03 | 1 row |
 
 
 ## 96 · generate-coaching-tracks-daily
@@ -131,9 +131,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-25 06:25:00 | succeeded | 0.08 | DELETE 0 |
+| 2026-12-25 05:25:00 | succeeded | 0.01 | DELETE 0 |
 | 2026-12-25 04:25:00 | succeeded | 0.01 | DELETE 0 |
-| 2026-12-25 03:25:00 | succeeded | 0.01 | DELETE 0 |
-| 2026-12-25 02:25:00 | succeeded | 0.01 | DELETE 0 |
 
 
 ## 131 · daily-cleanup-old-logs
@@ -254,15 +254,15 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-25 06:20:00 | succeeded | 0.22 | 1 row |
+| 2026-12-25 05:20:00 | succeeded | 0.24 | 1 row |
 | 2026-12-25 04:20:00 | succeeded | 0.24 | 1 row |
-| 2026-12-25 03:20:00 | succeeded | 0.24 | 1 row |
-| 2026-12-25 02:20:00 | succeeded | 0.17 | 1 row |
 
 
 ## 150 · hello-eventos-despachante-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-25 05:15:00 | succeeded | 0.01 | 0 rows |
-| 2026-12-25 05:14:00 | succeeded | 0.01 | 0 rows |
-| 2026-12-25 05:13:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-25 06:30:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-25 06:29:00 | succeeded | 0.00 | 0 rows |
+| 2026-12-25 06:28:00 | succeeded | 0.01 | 0 rows |
