@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,16 +30,17 @@ export default function RateLimitDashboard() {
 
   return (
     <div className="container py-8 space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2"><Shield className="h-6 w-6 text-primary" />Rate Limiting Dashboard</h1>
-          <p className="text-muted-foreground mt-1">Monitore e gerencie limites de requisições</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={cleanOldLogs}><Trash2 className="mr-2 h-4 w-4" />Limpar Antigos</Button>
-          <Button onClick={refresh} disabled={refreshing}><RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />Atualizar</Button>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Rate Limiting Dashboard"
+        description="Monitore e gerencie limites de requisições"
+        icon={<Shield className="h-5 w-5" />}
+        actions={
+          <>
+            <Button variant="outline" onClick={cleanOldLogs}><Trash2 className="mr-2 h-4 w-4" />Limpar Antigos</Button>
+            <Button onClick={refresh} disabled={refreshing}><RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />Atualizar</Button>
+          </>
+        }
+      />
 
       <div className="grid gap-4 md:grid-cols-4">
         <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Total de Requests</p><p className="text-2xl font-bold">{stats.totalRequests.toLocaleString('pt-BR')}</p></div><Activity className="h-8 w-8 text-primary opacity-50" /></div></CardContent></Card>

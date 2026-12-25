@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useMFA } from '@/hooks/useMFA';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
@@ -144,37 +145,33 @@ export default function TwoFactorAuth() {
 
   return (
     <div className="container max-w-4xl py-8 space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Shield className="h-6 w-6 text-primary" />
-            Autenticação de Dois Fatores (2FA)
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Configure múltiplos métodos de autenticação para máxima segurança
-          </p>
-        </div>
-        <div className="flex gap-2">
-          {hasTOTP && (
-            <Badge variant="default" className="bg-info">
-              <Smartphone className="h-3 w-3 mr-1" />
-              TOTP
-            </Badge>
-          )}
-          {hasPhone && (
-            <Badge variant="default" className="bg-success">
-              <MessageSquare className="h-3 w-3 mr-1" />
-              SMS
-            </Badge>
-          )}
-          {!hasActiveMFA && (
-            <Badge variant="secondary">
-              <AlertTriangle className="h-3 w-3 mr-1" />
-              Inativo
-            </Badge>
-          )}
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Autenticação de Dois Fatores (2FA)"
+        description="Configure múltiplos métodos de autenticação para máxima segurança"
+        icon={<Shield className="h-5 w-5" />}
+        actions={
+          <>
+            {hasTOTP && (
+              <Badge variant="default" className="bg-info">
+                <Smartphone className="h-3 w-3 mr-1" />
+                TOTP
+              </Badge>
+            )}
+            {hasPhone && (
+              <Badge variant="default" className="bg-success">
+                <MessageSquare className="h-3 w-3 mr-1" />
+                SMS
+              </Badge>
+            )}
+            {!hasActiveMFA && (
+              <Badge variant="secondary">
+                <AlertTriangle className="h-3 w-3 mr-1" />
+                Inativo
+              </Badge>
+            )}
+          </>
+        }
+      />
 
       <Tabs defaultValue="setup" className="space-y-4">
         <TabsList>

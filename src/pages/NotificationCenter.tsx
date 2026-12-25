@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -63,25 +64,17 @@ export default function NotificationCenter() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-primary/10">
-            <Bell className="h-6 w-6 text-primary" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold">Central de Notificações</h1>
-            <p className="text-muted-foreground">
-              Gerencie todas suas notificações e preferências
-            </p>
-          </div>
-        </div>
-        {unreadCount > 0 && (
+      <NeonPageHeader
+        title="Central de Notificações"
+        description="Gerencie todas suas notificações e preferências"
+        icon={<Bell className="h-5 w-5" />}
+        actions={unreadCount > 0 && (
           <Button variant="outline" size="sm" onClick={() => markAllAsRead.mutate()}>
             <MailOpen className="h-4 w-4 mr-2" />
             Marcar todas como lidas ({unreadCount})
           </Button>
         )}
-      </div>
+      />
 
       <Tabs value={tab} onValueChange={setTab}>
         <div className="flex items-center justify-between gap-4 flex-wrap">

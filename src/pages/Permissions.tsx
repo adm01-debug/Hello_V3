@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -166,18 +167,11 @@ export default function Permissions() {
 
   return (
     <div className="container py-8 space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Key className="h-6 w-6 text-primary" />
-            Matriz de Permissões
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Configure as permissões para cada role do sistema
-          </p>
-        </div>
-        
-        {changes.size > 0 && (
+      <NeonPageHeader
+        title="Matriz de Permissões"
+        description="Configure as permissões para cada role do sistema"
+        icon={<Key className="h-5 w-5" />}
+        actions={changes.size > 0 && (
           <Button onClick={saveChanges} disabled={saving}>
             {saving ? (
               <>
@@ -192,7 +186,7 @@ export default function Permissions() {
             )}
           </Button>
         )}
-      </div>
+      />
 
       {/* Role Legend */}
       <div className="flex gap-4">

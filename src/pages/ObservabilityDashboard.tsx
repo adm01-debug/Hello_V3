@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -98,35 +99,31 @@ export default function ObservabilityDashboard() {
 
   return (
     <div className="container py-8 space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Heart className="h-6 w-6 text-primary" />
-            Observabilidade
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Web Vitals, health checks e monitoramento em tempo real
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Badge variant="outline" className={
-            overallStatus === 'healthy' ? 'border-green-500 text-green-600 dark:text-green-400' :
-              overallStatus === 'degraded' ? 'border-yellow-500 text-yellow-600 dark:text-yellow-400' :
-                'border-red-500 text-red-600 dark:text-red-400'
-          }>
-            {statusIcons[overallStatus]}
-            <span className="ml-1 capitalize">{overallStatus}</span>
-          </Badge>
-          <Button variant="outline" onClick={() => window.print()} className="hidden sm:flex">
-            <FileDown className="mr-2 h-4 w-4" />
-            Exportar Auditoria
-          </Button>
-          <Button variant="outline" onClick={() => { refreshVitals(); runChecks(); }} disabled={isChecking}>
-            <RefreshCw className={`mr-2 h-4 w-4 ${isChecking ? 'animate-spin' : ''}`} />
-            Sincronizar
-          </Button>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Observabilidade"
+        description="Web Vitals, health checks e monitoramento em tempo real"
+        icon={<Heart className="h-5 w-5" />}
+        actions={
+          <>
+            <Badge variant="outline" className={
+              overallStatus === 'healthy' ? 'border-green-500 text-green-600 dark:text-green-400' :
+                overallStatus === 'degraded' ? 'border-yellow-500 text-yellow-600 dark:text-yellow-400' :
+                  'border-red-500 text-red-600 dark:text-red-400'
+            }>
+              {statusIcons[overallStatus]}
+              <span className="ml-1 capitalize">{overallStatus}</span>
+            </Badge>
+            <Button variant="outline" onClick={() => window.print()} className="hidden sm:flex">
+              <FileDown className="mr-2 h-4 w-4" />
+              Exportar Auditoria
+            </Button>
+            <Button variant="outline" onClick={() => { refreshVitals(); runChecks(); }} disabled={isChecking}>
+              <RefreshCw className={`mr-2 h-4 w-4 ${isChecking ? 'animate-spin' : ''}`} />
+              Sincronizar
+            </Button>
+          </>
+        }
+      />
 
       <SystemIntegrityDashboard />
 

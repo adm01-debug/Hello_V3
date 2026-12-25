@@ -2,6 +2,7 @@ import {
   Users, MessageSquare, TrendingUp, Heart, AlertCircle, Target, Lightbulb, Brain,
   Sparkles, Loader2, RefreshCw
 } from 'lucide-react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -30,19 +31,17 @@ const ContactInsights = () => {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <Brain className="h-6 w-6 text-primary" />
-            Insights de Contatos
-          </h1>
-          <p className="text-muted-foreground">Análise de personalidade, preferências e tendências dos seus contatos</p>
-        </div>
-        <Button variant="outline" className="gap-2" onClick={() => fetchContacts()} disabled={isLoading}>
-          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-          Atualizar
-        </Button>
-      </div>
+      <NeonPageHeader
+        title="Insights de Contatos"
+        description="Análise de personalidade, preferências e tendências dos seus contatos"
+        icon={<Brain className="h-5 w-5" />}
+        actions={
+          <Button variant="outline" className="gap-2" onClick={() => fetchContacts()} disabled={isLoading}>
+            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+            Atualizar
+          </Button>
+        }
+      />
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">

@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { NeonPageHeader } from "@/components/layout/NeonPageHeader";
 import { Button } from "@/components/ui/button";
 import { Database, RefreshCw, ShieldAlert } from "lucide-react";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -101,29 +102,25 @@ export default function DatabaseHealth() {
 
   return (
     <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Database className="w-6 h-6 text-primary" />
-          <div>
-            <h1 className="text-2xl font-bold">Saúde do Banco</h1>
-            <p className="text-sm text-muted-foreground">
-              Bloat, tamanhos, atividade e consultas mais lentas.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button asChild variant="outline" size="sm">
-            <a href="/admin/security-alerts">
-              <ShieldAlert className="w-4 h-4 mr-2" />
-              Alertas de segurança
-            </a>
-          </Button>
-          <Button variant="outline" size="sm" onClick={refresh}>
-            <RefreshCw className="w-4 h-4 mr-2" />
-            Atualizar
-          </Button>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Saúde do Banco"
+        description="Bloat, tamanhos, atividade e consultas mais lentas."
+        icon={<Database className="h-5 w-5" />}
+        actions={
+          <>
+            <Button asChild variant="outline" size="sm">
+              <a href="/admin/security-alerts">
+                <ShieldAlert className="w-4 h-4 mr-2" />
+                Alertas de segurança
+              </a>
+            </Button>
+            <Button variant="outline" size="sm" onClick={refresh}>
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Atualizar
+            </Button>
+          </>
+        }
+      />
 
       <ActivityCards isLoading={snapshot.isLoading} data={snapshot.data} />
       <BloatCard isLoading={snapshot.isLoading} bloat={snapshot.data?.bloat} />

@@ -1,4 +1,5 @@
 ﻿import { Card, CardContent } from '@/components/ui/card';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -19,36 +20,32 @@ export default function LDAPSync() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="flex items-center gap-3">
-            <FolderSync className="h-8 w-8 text-primary" />
-            Sincronização LDAP
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Sincronize contatos do diretório corporativo automaticamente
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Badge variant="outline" className="gap-1.5">
-            <Database className="h-3.5 w-3.5" />
-            Active Directory / OpenLDAP
-          </Badge>
-          <Button
-            variant="outline"
-            onClick={() => void save()}
-            disabled={saving || loading}
-            className="gap-2"
-          >
-            {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-            Salvar
-          </Button>
-          <Button onClick={() => void runSync()} disabled={syncing || loading} className="gap-2">
-            {syncing ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-            {syncing ? 'Sincronizando...' : 'Sincronizar Agora'}
-          </Button>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Sincronização LDAP"
+        description="Sincronize contatos do diretório corporativo automaticamente"
+        icon={<FolderSync className="h-5 w-5" />}
+        actions={
+          <>
+            <Badge variant="outline" className="gap-1.5">
+              <Database className="h-3.5 w-3.5" />
+              Active Directory / OpenLDAP
+            </Badge>
+            <Button
+              variant="outline"
+              onClick={() => void save()}
+              disabled={saving || loading}
+              className="gap-2"
+            >
+              {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+              Salvar
+            </Button>
+            <Button onClick={() => void runSync()} disabled={syncing || loading} className="gap-2">
+              {syncing ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
+              {syncing ? 'Sincronizando...' : 'Sincronizar Agora'}
+            </Button>
+          </>
+        }
+      />
 
       {syncing && (
         <Card>

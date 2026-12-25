@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -72,27 +73,25 @@ export default function VoipTrunksAdmin() {
     <div className="space-y-6 relative">
       <div className="fixed inset-0 pointer-events-none gradient-mesh-intense opacity-30" />
       <div className="relative space-y-6">
-        <div className="flex items-start justify-between">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gradient flex items-center gap-2">
-              <Phone className="h-7 w-7 text-primary" />
-              Linhas VoIP
-            </h1>
-            <p className="text-muted-foreground">Gerencie operadoras e atribuições de agentes</p>
-          </div>
-           <div className="flex gap-2 items-center">
-             <Button aria-label="Configurações dos alertas" onClick={() => setSettingsOpen(true)} variant="ghost" size="icon" title="Configurações de Alertas">
-               <Settings2 className="h-5 w-5" />
-             </Button>
-            <Button onClick={() => runHealth.mutate()} disabled={runHealth.isPending} variant="outline" className="gap-2">
-              <RefreshCw className={`h-4 w-4 ${runHealth.isPending ? 'animate-spin' : ''}`} />
-              Verificar saúde
-            </Button>
-            <Button onClick={openNew} className="gap-2">
-              <Plus className="h-4 w-4" /> Nova Linha
-            </Button>
-          </div>
-        </div>
+        <NeonPageHeader
+          title="Linhas VoIP"
+          description="Gerencie operadoras e atribuições de agentes"
+          icon={<Phone className="h-5 w-5" />}
+          actions={
+            <>
+              <Button aria-label="Configurações dos alertas" onClick={() => setSettingsOpen(true)} variant="ghost" size="icon" title="Configurações de Alertas">
+                <Settings2 className="h-5 w-5" />
+              </Button>
+              <Button onClick={() => runHealth.mutate()} disabled={runHealth.isPending} variant="outline" className="gap-2">
+                <RefreshCw className={`h-4 w-4 ${runHealth.isPending ? 'animate-spin' : ''}`} />
+                Verificar saúde
+              </Button>
+              <Button onClick={openNew} className="gap-2">
+                <Plus className="h-4 w-4" /> Nova Linha
+              </Button>
+            </>
+          }
+        />
 
         <Tabs defaultValue="trunks">
           <TabsList>

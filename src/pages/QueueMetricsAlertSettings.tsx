@@ -1,3 +1,4 @@
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, RefreshCw, Save, Settings } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -36,25 +37,21 @@ const QueueMetricsAlertSettings = () => {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <Settings className="h-6 w-6" />
-            Configurações de Alertas de Fila
-          </h1>
-          <p className="text-muted-foreground">
-            Configure os thresholds para alertas automáticos de métricas de fila
-          </p>
-        </div>
-        <Button onClick={save} disabled={saving}>
-          {saving ? (
-            <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
-          ) : (
-            <Save className="h-4 w-4 mr-2" />
-          )}
-          Salvar Alterações
-        </Button>
-      </div>
+      <NeonPageHeader
+        title="Configurações de Alertas de Fila"
+        description="Configure os thresholds para alertas automáticos de métricas de fila"
+        icon={<Settings className="h-5 w-5" />}
+        actions={
+          <Button onClick={save} disabled={saving}>
+            {saving ? (
+              <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+            ) : (
+              <Save className="h-4 w-4 mr-2" />
+            )}
+            Salvar Alterações
+          </Button>
+        }
+      />
 
       <StatusToggleCard settings={settings} updateSetting={updateSetting} />
       <CheckIntervalCard settings={settings} updateSetting={updateSetting} />

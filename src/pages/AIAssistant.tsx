@@ -1,3 +1,4 @@
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { AICallAnalysis } from '@/components/ai/AICallAnalysis';
 import { CallSimulation } from '@/components/ai/CallSimulation';
 import { Bot, Sparkles, Zap, Shield, PlayCircle } from 'lucide-react';
@@ -12,17 +13,11 @@ const AIAssistant = () => {
       <div className="fixed inset-0 pointer-events-none gradient-mesh-intense opacity-30" />
       
       <div className="relative space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold tracking-tight text-gradient">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
-                <Bot className="h-5 w-5 text-primary" />
-              </span>
-              Assistente IA
-            </h1>
-            <p className="text-muted-foreground">Análise inteligente de chamadas com IA</p>
-          </div>
-        </div>
+        <NeonPageHeader
+          title="Assistente IA"
+          description="Análise inteligente de chamadas com IA"
+          icon={<Bot className="h-5 w-5" />}
+        />
 
         {/* Features Banner */}
         <div className="grid gap-4 md:grid-cols-3">

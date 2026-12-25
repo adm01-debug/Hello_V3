@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -83,17 +84,11 @@ export default function VoicemailPage() {
 
   return (
     <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
-            <Voicemail className="h-8 w-8 text-primary" />
-            Correio de Voz Virtual
-          </h1>
-          <p className="text-muted-foreground">
-            {unreadCount > 0 ? `${unreadCount} mensagens não lidas` : 'Todas as mensagens lidas'}
-          </p>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Correio de Voz Virtual"
+        description={unreadCount > 0 ? `${unreadCount} mensagens não lidas` : 'Todas as mensagens lidas'}
+        icon={<Voicemail className="h-5 w-5" />}
+      />
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

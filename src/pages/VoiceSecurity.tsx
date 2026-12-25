@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mic, ShieldCheck, ShieldAlert, Trash2, CheckCircle2, AlertTriangle, Loader2, FileSearch } from 'lucide-react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -34,17 +35,11 @@ export default function VoiceSecurity() {
 
   return (
     <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <ShieldCheck className="h-8 w-8 text-primary" />
-            Voice Security
-          </h1>
-          <p className="text-muted-foreground">
-            Biometria de voz, detecção de fraude e redação de informações sensíveis
-          </p>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Voice Security"
+        description="Biometria de voz, detecção de fraude e redação de informações sensíveis"
+        icon={<ShieldCheck className="h-5 w-5" />}
+      />
 
       <Tabs defaultValue="enrollment" className="space-y-4">
         <TabsList>

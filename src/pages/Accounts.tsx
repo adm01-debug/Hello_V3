@@ -11,6 +11,7 @@ import { ChurnSignalsPanel } from '@/components/accounts/ChurnSignalsPanel';
 import { AccountJourneyControl } from '@/components/accounts/AccountJourneyControl';
 import { useAccountJourney } from '@/hooks/useAccountJourney';
 import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 
 function healthVariant(score: number): 'default' | 'secondary' | 'destructive' {
   if (score >= 70) return 'default';
@@ -43,12 +44,10 @@ export default function Accounts() {
 
   return (
     <NeonPageLayout>
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Customer Success</h1>
-          <p className="text-muted-foreground">Health 360°, churn risk e jornada do cliente</p>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Customer Success"
+        description="Health 360°, churn risk e jornada do cliente"
+      />
 
       <div className="grid gap-4 md:grid-cols-4">
         <Card><CardContent className="pt-6">

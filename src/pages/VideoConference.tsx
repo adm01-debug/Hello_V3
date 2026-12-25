@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -126,27 +127,25 @@ export default function VideoConference() {
 
   return (
     <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
-            <Video className="h-8 w-8 text-primary" />
-            Videoconferência
-          </h1>
-          <p className="text-muted-foreground">Reuniões em vídeo com compartilhamento de tela</p>
-        </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="gap-2"><Plus className="h-4 w-4" /> Nova Reunião</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader><DialogTitle>Criar Reunião</DialogTitle></DialogHeader>
-            <div className="space-y-4">
-              <div><Label>Título</Label><Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Reunião de equipe" /></div>
-              <Button onClick={() => runLocked("nova-reuniao", () => createConference.mutateAsync().catch(() => {}))} disabled={!title.trim() || isLocked("nova-reuniao") || createConference.isPending}>Criar</Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
+      <NeonPageHeader
+        title="Videoconferência"
+        description="Reuniões em vídeo com compartilhamento de tela"
+        icon={<Video className="h-5 w-5" />}
+        actions={
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="gap-2"><Plus className="h-4 w-4" /> Nova Reunião</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader><DialogTitle>Criar Reunião</DialogTitle></DialogHeader>
+              <div className="space-y-4">
+                <div><Label>Título</Label><Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Reunião de equipe" /></div>
+                <Button onClick={() => runLocked("nova-reuniao", () => createConference.mutateAsync().catch(() => {}))} disabled={!title.trim() || isLocked("nova-reuniao") || createConference.isPending}>Criar</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4 flex items-center gap-4">

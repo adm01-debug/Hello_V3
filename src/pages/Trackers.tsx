@@ -25,6 +25,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useLockedWrite } from "@/hooks/useLockedWrite";
 import { NeonPageLayout } from "@/components/layout/NeonPageLayout";
+import { NeonPageHeader } from "@/components/layout/NeonPageHeader";
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 
 const CATEGORIES = ["compliance", "discovery", "closing", "objection", "competitor", "general"];
@@ -103,46 +104,46 @@ export default function Trackers() {
 
   return (
     <NeonPageLayout>
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Trackers</h1>
-          <p className="text-muted-foreground">Rastreadores customizáveis de palavras e temas</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Select value={String(days)} onValueChange={(v) => setDays(Number(v))}>
-            <SelectTrigger className="w-[170px]"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {PERIOD_OPTIONS.map((p) => <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Novo tracker</Button></DialogTrigger>
-          <DialogContent>
-            <DialogHeader><DialogTitle>Novo tracker</DialogTitle></DialogHeader>
-            <div className="space-y-3">
-              <div><Label>Nome</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-              <div>
-                <Label>Categoria</Label>
-                <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
-                </Select>
-              </div>
-              <div><Label>Descrição</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
-              <div><Label>Palavras-chave (separadas por vírgula)</Label><Input value={form.keywords} onChange={(e) => setForm({ ...form, keywords: e.target.value })} /></div>
-              <div>
-                <Label>Tipo de match</Label>
-                <Select value={form.match_type} onValueChange={(v) => setForm({ ...form, match_type: v as "any" | "all" })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent><SelectItem value="any">Qualquer palavra</SelectItem><SelectItem value="all">Todas as palavras</SelectItem></SelectContent>
-                </Select>
-              </div>
-              <Button onClick={handleCreate} disabled={isLocked("novo-tracker") || !form.name || !form.keywords}>Criar</Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Trackers"
+        description="Rastreadores customizáveis de palavras e temas"
+        actions={
+          <>
+            <Select value={String(days)} onValueChange={(v) => setDays(Number(v))}>
+              <SelectTrigger className="w-[170px]"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {PERIOD_OPTIONS.map((p) => <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Novo tracker</Button></DialogTrigger>
+              <DialogContent>
+                <DialogHeader><DialogTitle>Novo tracker</DialogTitle></DialogHeader>
+                <div className="space-y-3">
+                  <div><Label>Nome</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
+                  <div>
+                    <Label>Categoria</Label>
+                    <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                    </Select>
+                  </div>
+                  <div><Label>Descrição</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
+                  <div><Label>Palavras-chave (separadas por vírgula)</Label><Input value={form.keywords} onChange={(e) => setForm({ ...form, keywords: e.target.value })} /></div>
+                  <div>
+                    <Label>Tipo de match</Label>
+                    <Select value={form.match_type} onValueChange={(v) => setForm({ ...form, match_type: v as "any" | "all" })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent><SelectItem value="any">Qualquer palavra</SelectItem><SelectItem value="all">Todas as palavras</SelectItem></SelectContent>
+                    </Select>
+                  </div>
+                  <Button onClick={handleCreate} disabled={isLocked("novo-tracker") || !form.name || !form.keywords}>Criar</Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </>
+        }
+      />
 
       {loading ? (
         <p className="text-muted-foreground">Carregando...</p>

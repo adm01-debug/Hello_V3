@@ -1,3 +1,4 @@
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -31,10 +32,11 @@ const MultiDeviceRing = () => {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <div><h1 className="text-2xl font-bold text-foreground">Multi-device Ring</h1><p className="text-muted-foreground">Configure quais dispositivos tocam quando você recebe uma chamada</p></div>
-        <Badge variant="outline" className="gap-1.5 text-sm px-3 py-1.5"><BellRing className="h-3.5 w-3.5" />{enabledCount} dispositivo{enabledCount !== 1 ? 's' : ''} ativo{enabledCount !== 1 ? 's' : ''}</Badge>
-      </div>
+      <NeonPageHeader
+        title="Multi-device Ring"
+        description="Configure quais dispositivos tocam quando você recebe uma chamada"
+        actions={<Badge variant="outline" className="gap-1.5 text-sm px-3 py-1.5"><BellRing className="h-3.5 w-3.5" />{enabledCount} dispositivo{enabledCount !== 1 ? 's' : ''} ativo{enabledCount !== 1 ? 's' : ''}</Badge>}
+      />
 
       <Card className="border-warning/30 bg-warning/5">
         <CardContent className="flex items-start gap-3 py-4">
