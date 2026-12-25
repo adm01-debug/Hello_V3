@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Loader2, Search, Shield } from 'lucide-react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuthContext } from '@/contexts/AuthContext';
@@ -32,18 +33,12 @@ export default function Roles() {
 
   return (
     <div className="container py-8 space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Shield className="h-6 w-6 text-primary" />
-            Gestão de Roles
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Gerencie as permissões dos usuários do sistema
-          </p>
-        </div>
-        <AddRoleDialog onAdd={addRole} />
-      </div>
+      <NeonPageHeader
+        title="Gestão de Roles"
+        description="Gerencie as permissões dos usuários do sistema"
+        icon={<Shield className="h-5 w-5" />}
+        actions={<AddRoleDialog onAdd={addRole} />}
+      />
 
       <RoleStatsCards userRoles={userRoles} />
 

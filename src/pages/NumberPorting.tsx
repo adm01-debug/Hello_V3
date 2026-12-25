@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -55,29 +56,27 @@ export default function NumberPorting() {
 
   return (
     <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
-            <ArrowLeftRight className="h-8 w-8 text-primary" />
-            Portabilidade de Números
-          </h1>
-          <p className="text-muted-foreground">Migração de números telefônicos existentes</p>
-          <Badge variant="outline" className="mt-2">⚠️ Aguardando integração com operadora</Badge>
-        </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild><Button className="gap-2"><Plus className="h-4 w-4" /> Nova Solicitação</Button></DialogTrigger>
-          <DialogContent>
-            <DialogHeader><DialogTitle>Solicitar Portabilidade</DialogTitle></DialogHeader>
-            <div className="space-y-4">
-              <div><Label>Número Telefônico</Label><Input value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} placeholder="+55 11 9999-9999" /></div>
-              <div><Label>Operadora Atual</Label><Input value={form.provider} onChange={e => setForm(p => ({ ...p, provider: e.target.value }))} placeholder="Ex: Vivo, Claro" /></div>
-              <div><Label>Nº da Conta (opcional)</Label><Input value={form.account} onChange={e => setForm(p => ({ ...p, account: e.target.value }))} /></div>
-              <div><Label>Nome Autorizado</Label><Input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} placeholder="Nome do titular" /></div>
-              <Button onClick={() => createRequest.mutate()} disabled={!form.phone.trim() || !form.provider.trim() || !form.name.trim()}>Solicitar</Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
+      <NeonPageHeader
+        title="Portabilidade de Números"
+        description="Migração de números telefônicos existentes"
+        icon={<ArrowLeftRight className="h-5 w-5" />}
+        badge={<Badge variant="outline">⚠️ Aguardando integração com operadora</Badge>}
+        actions={
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild><Button className="gap-2"><Plus className="h-4 w-4" /> Nova Solicitação</Button></DialogTrigger>
+            <DialogContent>
+              <DialogHeader><DialogTitle>Solicitar Portabilidade</DialogTitle></DialogHeader>
+              <div className="space-y-4">
+                <div><Label>Número Telefônico</Label><Input value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} placeholder="+55 11 9999-9999" /></div>
+                <div><Label>Operadora Atual</Label><Input value={form.provider} onChange={e => setForm(p => ({ ...p, provider: e.target.value }))} placeholder="Ex: Vivo, Claro" /></div>
+                <div><Label>Nº da Conta (opcional)</Label><Input value={form.account} onChange={e => setForm(p => ({ ...p, account: e.target.value }))} /></div>
+                <div><Label>Nome Autorizado</Label><Input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} placeholder="Nome do titular" /></div>
+                <Button onClick={() => createRequest.mutate()} disabled={!form.phone.trim() || !form.provider.trim() || !form.name.trim()}>Solicitar</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        }
+      />
 
       <div className="space-y-3">
         {requests.length === 0 ? (

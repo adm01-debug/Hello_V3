@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -109,21 +110,17 @@ export default function QRProvisioning() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="flex items-center gap-3">
-            <QrCode className="h-8 w-8 text-primary" />
-            QR Code Provisioning
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Configure dispositivos softphone instantaneamente via QR Code
-          </p>
-        </div>
-        <Badge variant="outline" className="gap-1.5">
-          <Smartphone className="h-3.5 w-3.5" />
-          Zoiper / Linphone / Grandstream
-        </Badge>
-      </div>
+      <NeonPageHeader
+        title="QR Code Provisioning"
+        description="Configure dispositivos softphone instantaneamente via QR Code"
+        icon={<QrCode className="h-5 w-5" />}
+        actions={
+          <Badge variant="outline" className="gap-1.5">
+            <Smartphone className="h-3.5 w-3.5" />
+            Zoiper / Linphone / Grandstream
+          </Badge>
+        }
+      />
 
       <Tabs defaultValue="generate" className="space-y-6">
         <TabsList>

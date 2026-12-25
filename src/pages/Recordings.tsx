@@ -1,4 +1,5 @@
 import { Play, Pause, Download, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Calendar, Clock, Users, Trash2, FileText, ChevronDown } from 'lucide-react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -44,13 +45,11 @@ export default function Recordings() {
 
   return (
     <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground">Gravações</h1>
-          <p className="text-muted-foreground">Gerencie e reproduza gravações de chamadas</p>
-        </div>
-        <Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} gravações</Badge>
-      </div>
+      <NeonPageHeader
+        title="Gravações"
+        description="Gerencie e reproduza gravações de chamadas"
+        actions={<Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} gravações</Badge>}
+      />
 
       {playingId && currentRecording && (
         <Card className="bg-card border-border">

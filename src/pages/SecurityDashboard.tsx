@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { useSecurityDashboard } from '@/hooks/useSecurityDashboard';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { NotificationPermissionBanner } from '@/components/security/NotificationPermissionBanner';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -51,13 +52,12 @@ export default function SecurityDashboard() {
   return (
     <div className="container max-w-7xl py-8 space-y-8">
       <NotificationPermissionBanner />
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-3"><Shield className="h-8 w-8 text-primary" />Central de Segurança</h1>
-          <p className="text-muted-foreground mt-1">Visão geral da segurança da sua conta</p>
-        </div>
-        <Button variant="outline" onClick={loadSecurityData}><RefreshCw className="h-4 w-4 mr-2" />Atualizar</Button>
-      </div>
+      <NeonPageHeader
+        title="Central de Segurança"
+        description="Visão geral da segurança da sua conta"
+        icon={<Shield className="h-5 w-5" />}
+        actions={<Button variant="outline" onClick={loadSecurityData}><RefreshCw className="h-4 w-4 mr-2" />Atualizar</Button>}
+      />
 
       {error && (
         <EmptyErrorState
