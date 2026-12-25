@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1513)",
    "SQL (475)",
-   "Markdown (148)",
+   "Markdown (149)",
    "JavaScript (41)",
    "JSON (15)",
    "YAML (10)",
@@ -485,6 +485,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/runbooks",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/analises",
    "arquivos_md": 1
   },
@@ -502,10 +506,6 @@
   },
   {
    "pasta": "docs/resgate-bd-docker",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/runbooks",
    "arquivos_md": 1
   }
  ],

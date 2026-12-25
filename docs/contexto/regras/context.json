@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "69a8ab09a52de9c0c0ba5ce180648a9320fc953e",
+  "sha": "da38a04620f09382e431555d1f5f503364e8869f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-25 06:20 UTC",
-  "files_total": 2276,
+  "generated_at": "2026-12-25 15:34 UTC",
+  "files_total": 2277,
   "code_files": 2034,
   "code_lines": 256301
  },
@@ -152243,10 +152243,19 @@
   }
  },
  "git": {
-  "sha": "69a8ab09a52de9c0c0ba5ce180648a9320fc953e",
+  "sha": "da38a04620f09382e431555d1f5f503364e8869f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "da38a04",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs: roteiro da migração de formato das chaves do Supabase (#928)",
+    "files": [
+     "docs/runbooks/chaves-api-supabase.md"
+    ]
+   },
    {
     "sha": "69a8ab0",
     "date": "2026-12-25",
@@ -152740,17 +152749,6 @@
      "src/components/ui/pagination.tsx",
      "src/components/ui/resizable.tsx",
      "src/components/ui/use-toast.ts"
-    ]
-   },
-   {
-    "sha": "03ea7ef",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(ramais): badge de cargo e departamento do colaborador do DP (#891)",
-    "files": [
-     "src/components/admin/extensions/SeletorColaborador.tsx",
-     "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
-     "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx"
     ]
    }
   ],

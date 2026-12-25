@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "69a8ab09a52de9c0c0ba5ce180648a9320fc953e",
+  "commit": "da38a04620f09382e431555d1f5f503364e8869f",
   "branch": "main",
-  "data_commit": "2026-12-25T03:13:45-03:00",
+  "data_commit": "2026-12-25T11:56:36-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "da38a04",
+    "data": "2026-12-25",
+    "assunto": "docs: roteiro da migração de formato das chaves do Supabase (#928)"
+   },
    {
     "sha": "69a8ab0",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "62642af",
     "data": "2026-12-17",
     "assunto": "docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)"
-   },
-   {
-    "sha": "4f230a4",
-    "data": "2026-12-17",
-    "assunto": "fix(ramais): status pendente do DP deixa de aparecer como valor cru (#896)"
    }
   ],
-  "arquivos_mudados_7d": 204,
+  "arquivos_mudados_7d": 205,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 148
+    "mudancas": 147
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "src/components/contacts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 148
+    "mudancas": 147
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2226,
+  "arquivos_total": 2227,
   "arquivos_codigo": 1558,
   "linhas_codigo": 211627,
   "rotas": 110,
@@ -331,7 +331,7 @@
   "testes": 623,
   "workflows": 9,
   "scripts": 46,
-  "docs_md": 148
+  "docs_md": 149
  },
  "por_pasta": {
   "eslint.config.js": {

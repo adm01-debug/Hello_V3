@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: roteiro da migração de formato das chaves do Supabase (#928)",
    "fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)",
    "chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)",
    "feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)",
-   "fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)",
-   "fix(deploy): instala dependências com bun no Vercel (#926)"
+   "fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)"
   ]
  },
  "pr_template": null,
