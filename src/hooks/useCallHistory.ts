@@ -142,7 +142,7 @@ export function useCallHistory() {
     setIsLoadingDetails(true);
     try {
       const [transcriptsRes, analysesRes, summaryRes] = await Promise.all([
-        supabase.from('call_transcriptions').select('*').eq('call_session_id', sessionId).order('created_at', { ascending: true }),
+        supabase.from('call_transcriptions').select('*').eq('call_session_id', sessionId).order('created_at', { ascending: true }).order('start_time', { ascending: true }),
         supabase.from('call_analyses').select('*').eq('call_session_id', sessionId).order('created_at', { ascending: true }),
         supabase.from('call_summaries').select('*').eq('call_session_id', sessionId).maybeSingle(),
       ]);

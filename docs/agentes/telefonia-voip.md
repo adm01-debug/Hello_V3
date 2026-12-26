@@ -64,6 +64,8 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   baixa, nada se apaga. Quem decide é o banco; a tela não filtra por papel.
 - **Lista:** view `gravacoes_lista`. **Áudio:** só pela edge `ouvir-gravacao` (link de 60 s), que registra a escuta em
   `gravacao_escutas`. `storage.from('call-recordings').createSignedUrl` não funciona para nenhum papel.
+  Na tela, use `carregarGravacao` (`src/lib/recordings/ouvirGravacao.ts`), único arquivo que pede a escuta: traz o áudio
+  para a memória e devolve `liberar()`. Chame só quando a pessoa clicar em ouvir; abrir a tela não é escuta.
 - **Transcrever** (edge `transcribe-recording`) envia o áudio à ElevenLabs, autorizado pelo dono em 26/12/2026. Só quem
   pode ouvir; o pedido fica em `gravacao_escutas` (`finalidade = 'transcrever'`). O texto fica em `call_transcriptions`
   com `gravacao_id`, segue o acesso do áudio e não se apaga; repetir devolve o texto guardado, sem novo custo. Precisa

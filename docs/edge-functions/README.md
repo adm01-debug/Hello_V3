@@ -14,7 +14,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 - **21** públicas (sem leitura de JWT no código)
 - **78** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
-- **2** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
+- **1** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
 ## Colunas
 
@@ -81,7 +81,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `notify-blocked-ip` | — | publico | — | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | `ADMIN_EMAIL`, `FROM_EMAIL`, `RESEND_API_KEY` | 166 |
 | `notify-new-device` | — | publico | — | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `FROM_EMAIL`, `RESEND_API_KEY` | 189 |
 | `ocr-virtual-fax` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 2 / e2e 0 | `OPENROUTER_API_KEY` | 112 |
-| `ouvir-gravacao` | Ouvir gravacao: unico caminho ate o audio de uma ligacao. | publico | sim | sim | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 103 |
+| `ouvir-gravacao` | Ouvir gravacao: unico caminho ate o audio de uma ligacao. | publico | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 103 |
 | `process-digest` | — | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 93 |
 | `realtime-analysis` | — | autenticado | — | — | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 104 |
 | `record-consent` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 106 |
@@ -98,7 +98,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `sync-colaboradores-dp` | — | header-only | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 120 |
 | `sync-crm-queue` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 136 |
 | `teams-fetch-recordings` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_TENANT_ID` | 167 |
-| `transcribe-recording` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_API_KEY` | 248 |
+| `transcribe-recording` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_API_KEY` | 248 |
 | `translate-summary` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 118 |
 | `translate-utterance` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 97 |
 | `turn-credentials` | TURN credentials — credencial efemera para o relay do softphone (etapa 024). | publico | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `TURN_SHARED_SECRET`, `TURN_URL` | 64 |
@@ -137,7 +137,6 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 
 Invocadas fora do repositório (cron, webhook de terceiro) ou disponíveis apenas para operação manual.
 
-- `ouvir-gravacao` — Ouvir gravacao: unico caminho ate o audio de uma ligacao.
 - `sync-colaboradores-dp`
 
 ## Funções públicas que usam `service_role`
