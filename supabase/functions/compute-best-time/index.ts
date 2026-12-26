@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, optional } from '../_shared/validator.ts';
+import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
+import { ComputeBestTimeBodySchema } from './schema.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { fusoDaOperacao } from '../_shared/fuso-operacao.ts';
 import { patternFromRows, type PatternRow } from '../_shared/call-patterns.ts';
@@ -27,9 +28,22 @@ Deno.serve(async (req) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return json({ error: 'Unauthorized' }, 401, cors);
 
-    const body = await req.json().catch(() => ({}));
-    const result = validate(body, { contact_id: optional(string()) });
-    if (!result.ok) return json({ error: 'Validation failed', details: result.errors }, 400, cors);
+    // Corpo VAZIO segue sendo chamada valida (recalcula todos os contatos): era o
+    // que o `.catch(() => ({}))` daqui garantia, e `invoke` sem `body` nao manda
+    // nada. So o corpo que CHEGA e nao e JSON passa a cair no 400 INVALID_JSON do
+    // contrato unico, em vez de ser lido como `{}` em silencio.
+    const corpoCru = (await req.text()).trim();
+    let body: unknown = {};
+    if (corpoCru !== '') {
+      try {
+        body = JSON.parse(corpoCru);
+      } catch {
+        return invalidJsonResponse(cors);
+      }
+    }
+
+    const result = parseContract(ComputeBestTimeBodySchema, body, cors);
+    if (!result.ok) return result.response;
 
     const targetContactId = result.data.contact_id;
 

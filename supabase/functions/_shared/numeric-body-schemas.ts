@@ -23,7 +23,18 @@ export const AccountIdBodySchema = z.object({
 });
 
 export const ComputeAdherenceBodySchema = z.object({
-  date: z.string().max(40).optional(),
+  // A edge compute-adherence monta `${date}T00:00:00.000Z` (index.ts:63) e filtra
+  // `shift_date` por este texto: data invalida estourava RangeError no
+  // `toISOString()` (index.ts:69) e saia 500 em vez de 422. Vazio segue aceito —
+  // index.ts:38 troca `""` pela data de hoje.
+  date: z
+    .string()
+    .max(40)
+    .refine(
+      (v) => v === "" || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00.000Z`))),
+      { message: "Data precisa estar no formato AAAA-MM-DD" },
+    )
+    .optional(),
 });
 
 export const ComputeDealHealthBodySchema = z.object({
