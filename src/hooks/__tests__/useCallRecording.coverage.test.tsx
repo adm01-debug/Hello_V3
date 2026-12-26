@@ -41,8 +41,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 import { useCallRecording } from '@/hooks/useCallRecording';
 
-import { ouvirGravacao } from '@/lib/recordings/ouvirGravacao';
-
 class FakeMediaRecorder {
   state = 'recording';
   ondataavailable: ((e: { data: { size: number } }) => void) | null = null;
