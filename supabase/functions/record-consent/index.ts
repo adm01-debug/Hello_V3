@@ -1,8 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, optional, boolean } from '../_shared/validator.ts';
+import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
 import { clientIpFromHeaders } from "../_shared/client-ip.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { RecordConsentBodySchema } from './schema.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -25,24 +26,17 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400 do
-    // validador abaixo, nao no catch generico (500) do handler.
-    const body = await req.json().catch(() => null);
-    const result = validate(body, {
-      contact_id: optional(string()),
-      phone: optional(string({ max: 30 })),
-      channel: oneOf('voice', 'sms', 'whatsapp', 'email'),
-      consent_type: oneOf('marketing', 'transactional', 'recording', 'data_processing'),
-      granted: optional(boolean()),
-      source: optional(string({ max: 60 })),
-      notes: optional(string({ max: 500 })),
-    });
-
-    if (!result.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Validation failed', details: result.errors }), {
-        status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
+    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400
+    // INVALID_JSON do contrato unico, nao no catch generico (500) do handler.
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return invalidJsonResponse(cors);
     }
+
+    const result = parseContract(RecordConsentBodySchema, body, cors);
+    if (!result.ok) return result.response;
 
     const data = result.data;
     const ipAddress = clientIpFromHeaders(req.headers);

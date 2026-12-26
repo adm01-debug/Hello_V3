@@ -1,11 +1,10 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
-import { createErrorResponse } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ChatWidgetSessionSchema } from './schema.ts';
 import { loadAgentSkills, matchRoutingRules, pickAgent, recordRuleMatch } from '../_shared/routing-rules.ts';
-import { campo } from '../_shared/contract.ts';
+import { validationErrorResponse } from '../_shared/contract.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -30,13 +29,10 @@ Deno.serve(async (req) => {
     const raw = await req.json().catch(() => ({}));
     const parsed = ChatWidgetSessionSchema.safeParse(raw ?? {});
     if (!parsed.success) {
-      return createErrorResponse(
-        'Dados inválidos',
-        'VALIDATION_ERROR',
-        parsed.error.errors.map((e) => campo(e.path.join('.') || '_body', e.message)),
-        422,
-        cors,
-      );
+      // message do contrato (`VALIDATION_ERROR_MESSAGE`): era "Dados invalidos" so
+      // aqui e em chatbot-respond, e o front mostra essa string
+      // (`src/lib/edgeError.ts:113`).
+      return validationErrorResponse(parsed.error, cors);
     }
     const body = parsed.data;
     const action = body.action || 'create';

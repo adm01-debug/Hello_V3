@@ -14,11 +14,18 @@ async function fontesDasEdges(): Promise<Array<{ nome: string; fonte: string }>>
   const fontes: Array<{ nome: string; fonte: string }> = [];
   for await (const item of Deno.readDir(DIR)) {
     if (!item.isDirectory || item.name.startsWith('_')) continue;
-    try {
-      fontes.push({ nome: item.name, fonte: await Deno.readTextFile(new URL(`${item.name}/index.ts`, DIR)) });
-    } catch (erro) {
-      if (!(erro instanceof Deno.errors.NotFound)) throw erro;
+    // Desde a migracao para o contrato 422 o handler pode morar em `handler.ts`
+    // (o index.ts fica so com `serve(handler)`), entao ler so index.ts perdia a
+    // chamada de IA de 8 edges.
+    const partes: string[] = [];
+    for (const arquivo of ['index.ts', 'handler.ts']) {
+      try {
+        partes.push(await Deno.readTextFile(new URL(`${item.name}/${arquivo}`, DIR)));
+      } catch (erro) {
+        if (!(erro instanceof Deno.errors.NotFound)) throw erro;
+      }
     }
+    if (partes.length) fontes.push({ nome: item.name, fonte: partes.join('\n') });
   }
   return fontes.sort((a, b) => a.nome.localeCompare(b.nome));
 }
