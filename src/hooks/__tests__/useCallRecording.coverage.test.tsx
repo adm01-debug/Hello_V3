@@ -15,6 +15,9 @@ vi.mock('@/lib/logger', () => {
   return { logger: { create: vi.fn(() => lvl), ...lvl } };
 });
 
+const ouvirGravacaoMock = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/recordings/ouvirGravacao', () => ({ ouvirGravacao: ouvirGravacaoMock }));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn(() => ({
@@ -37,6 +40,8 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 import { useCallRecording } from '@/hooks/useCallRecording';
+
+import { ouvirGravacao } from '@/lib/recordings/ouvirGravacao';
 
 class FakeMediaRecorder {
   state = 'recording';
@@ -140,14 +145,17 @@ describe('useCallRecording', () => {
     expect(filtered).toEqual([{ id: 'rec2' }]);
   });
 
-  it('gets recording url (success and null)', async () => {
+  it('pega o link da função de escuta, nunca do armazenamento', async () => {
+    ouvirGravacaoMock.mockResolvedValueOnce({ ok: true, url: 'https://x/curta', escutaId: 'e1' });
     const { result } = renderHook(() => useCallRecording());
     let url: string | null = null;
-    await act(async () => { url = await result.current.getRecordingUrl('a/b.webm'); });
-    expect(url).toBe('http://x/sig');
+    await act(async () => { url = await result.current.getRecordingUrl('g1'); });
+    expect(url).toBe('https://x/curta');
+    expect(ouvirGravacaoMock).toHaveBeenCalledWith('g1');
+    expect(h.createSignedUrlMock).not.toHaveBeenCalled();
 
-    h.createSignedUrlMock.mockResolvedValueOnce({ data: null, error: { message: 'x' } });
-    await act(async () => { url = await result.current.getRecordingUrl('a/b.webm'); });
+    ouvirGravacaoMock.mockResolvedValueOnce({ ok: false, erro: { codigo: 'SEM_PERMISSAO', mensagem: 'x' } });
+    await act(async () => { url = await result.current.getRecordingUrl('g1'); });
     expect(url).toBeNull();
   });
 });

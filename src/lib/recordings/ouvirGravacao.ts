@@ -32,11 +32,19 @@ const MENSAGEM_POR_CODIGO: Record<ErroEscutaCodigo, string> = {
   OUTRO: 'Não foi possível abrir a gravação. Tente de novo em instantes.',
 };
 
+/** Texto que `parseEdgeError` usa quando o corpo do erro não traz nada. */
+const MENSAGEM_GENERICA_DO_LEITOR: Record<number, string> = {
+  401: 'Sua sessão expirou. Entre de novo para continuar.',
+  403: 'Sua sessão expirou. Entre de novo para continuar.',
+};
+
 function codigoDoErro(code: string, status: number | null): ErroEscutaCodigo {
-  if (code === 'UNAUTHORIZED' || code === 'SEM_PERMISSAO' || code === 'NAO_ENCONTRADA' || code === 'SEM_AUDIO') {
-    return code;
-  }
-  // A função pode recusar antes de ler o corpo: o status ainda diz o motivo.
+  // O código da própria função manda: só 401/403 sem corpo caem no status.
+  if (code === 'SEM_AUDIO' || code === 'NAO_ENCONTRADA' || code === 'SEM_PERMISSAO') return code;
+  if (status !== null && status !== 401 && status !== 403 && status !== 404 && code === 'UNAUTHORIZED') return code;
+  // Quando o corpo não traz `code`, o status ainda diz o motivo — mas o leitor
+  // de erros devolve 401/403 como 'UNAUTHORIZED' (mesmo `kind`: sem acesso), então
+  // o status decide antes do código.
   if (status === 401) return 'UNAUTHORIZED';
   if (status === 403) return 'SEM_PERMISSAO';
   if (status === 404) return 'NAO_ENCONTRADA';
@@ -51,8 +59,10 @@ export async function ouvirGravacao(gravacaoId: string): Promise<ResultadoEscuta
       const codigo = codigoDoErro(parsed.code, parsed.status);
       logger.warn('Escuta recusada', { gravacaoId, code: codigo, status: parsed.status });
       // A mensagem da própria função já vem em português e é mais específica; o
-      // texto por código cobre o caso em que só o status chega.
-      const mensagem = codigo === 'OUTRO' ? MENSAGEM_POR_CODIGO.OUTRO : parsed.message || MENSAGEM_POR_CODIGO[codigo];
+      // texto por código cobre o caso em que só o status chega — e é quando o
+      // leitor de erros mandou o texto genérico ("sessão expirou") para um 403.
+      const generica = !parsed.message || parsed.message === MENSAGEM_GENERICA_DO_LEITOR[parsed.status];
+      const mensagem = generica ? MENSAGEM_POR_CODIGO[codigo] : parsed.message;
       return { ok: false, erro: { codigo, mensagem, status: parsed.status } };
     }
     const url = (data as { url?: unknown } | null)?.url;

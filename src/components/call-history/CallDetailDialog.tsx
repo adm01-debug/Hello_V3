@@ -26,6 +26,21 @@ import { ouvirGravacao } from '@/lib/recordings/ouvirGravacao';
 
 const log = logger.create('CallDetailDialog');
 
+// A view `gravacoes_lista` entra nos tipos gerados na PR do banco (tarefa 151).
+type ViewGravacoes = {
+  from: (relacao: string) => {
+    select: (colunas: string) => {
+      eq: (coluna: string, valor: string) => {
+        order: (coluna: string, opcoes: { ascending: boolean }) => {
+          limit: (n: number) => {
+            maybeSingle: () => PromiseLike<{ data: { gravacao_id: string | null; tem_audio: boolean } | null; error: unknown }>;
+          };
+        };
+      };
+    };
+  };
+};
+
 interface Props {
   selectedSession: SessionWithSummary | null;
   onClose: () => void;
@@ -74,7 +89,7 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
         // devolver a linha, a pessoa não pode ouvir esta chamada. O link sai da
         // função, que confere o papel e registra a escuta (tarefa 151); nunca do
         // storage direto.
-        const { data: rec, error: recError } = await supabase
+        const { data: rec, error: recError } = await (supabase as unknown as ViewGravacoes)
           .from('gravacoes_lista')
           .select('gravacao_id, tem_audio')
           .eq('ligacao_id', sessionId)

@@ -78,8 +78,8 @@ interface Props {
           {transcription.recording && (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                <div className="flex items-center gap-1"><Calendar className="h-4 w-4" />{safeFormatDatePtBR(transcription.recording.recorded_at, "dd/MM/yyyy 'às' HH:mm")}</div>
-                {transcription.recording.duration_seconds && <div className="flex items-center gap-1"><Clock className="h-4 w-4" />{formatDuration(transcription.recording.duration_seconds)}</div>}
+                <div className="flex items-center gap-1"><Calendar className="h-4 w-4" />{safeFormatDatePtBR(transcription.recording.iniciada_em, "dd/MM/yyyy 'às' HH:mm")}</div>
+                {transcription.recording.duracao_segundos && <div className="flex items-center gap-1"><Clock className="h-4 w-4" />{formatDuration(transcription.recording.duracao_segundos)}</div>}
               </div>
               {!transcription.sentiment && (
                 <Button onClick={onAnalyzeSentiment} disabled={analyzingSentiment} variant="outline" size="sm">
