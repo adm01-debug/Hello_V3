@@ -9,7 +9,7 @@ Deno.env.set("SUPABASE_ANON_KEY", "anon-key-de-teste");
 Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-de-teste");
 Deno.env.set("DEEPSEEK_API_KEY", "or-key-de-teste");
 
-const { handler } = await import("../index.ts");
+const { handler } = await import("../handler.ts");
 
 const URL_FN = "https://mock.supabase.co/functions/v1/analyze-call";
 

@@ -37,9 +37,10 @@
  * suja (ja resolvida, ou edge que nem le mais corpo / nem existe mais).
  *
  * Estado medido em 26/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
- * 100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (32 com
- * teste de contrato, 29 na `ALLOWLIST_TESTE`), 0 sem schema. A `ALLOWLIST` esta
- * VAZIA: as 24 entradas que ela guardava foram migradas para `_shared/contract.ts`.
+ * 100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (60 com
+ * teste de contrato, 1 na `ALLOWLIST_TESTE`), 0 sem schema. As DUAS allowlists
+ * estao praticamente zeradas: a `ALLOWLIST` (schema) esta VAZIA desde 26/12/2026
+ * e a `ALLOWLIST_TESTE` caiu de 29 para 1 entrada (so `whatsapp-inbound`).
  *
  * Uso: node scripts/ci/check-contratos-edge.mjs [--check]
  */
@@ -72,44 +73,28 @@ const ALLOWLIST = new Map([
 ]);
 
 /**
- * Divida de TESTE, 29 entradas (33 reconferidas em 26/12/2026 — `chat-widget-session`,
- * `chatbot-respond`, `check-alerts` e `transcribe-recording` sairam na mesma data, ja com
- * `__tests__/contrato.test.ts`): edges que JA tem schema Zod de contrato
- * consumido pelo codigo, mas ainda nao tem `__tests__/contrato.test.ts`. Elas nao
- * voltam para a `ALLOWLIST` (o schema existe e vale), so ficam marcadas aqui ate
- * alguem escrever a matriz de casos. Afrouxar a regra do teste deixaria o buraco
- * aberto para edge nova; a lista mantem a conta a vista.
+ * Divida de TESTE, 1 entrada (medido em 26/12/2026 com
+ * `node scripts/ci/check-contratos-edge.mjs --check`: `60 com teste de contrato,
+ * 1 na allowlist de teste`): edges que JA tem schema Zod de contrato consumido
+ * pelo codigo, mas ainda nao tem `__tests__/contrato.test.ts`. Elas nao voltam
+ * para a `ALLOWLIST` (o schema existe e vale), so ficam marcadas aqui ate alguem
+ * escrever a matriz de casos. Afrouxar a regra do teste deixaria o buraco aberto
+ * para edge nova; a lista mantem a conta a vista.
+ *
+ * As 28 entradas que este mapa guardava ate 26/12/2026 sairam na mesma data: cada
+ * uma ganhou `<edge>/__tests__/contrato.test.ts` exercitando o HANDLER (422
+ * `VALIDATION_ERROR` com `fields` nao-vazio, 400 `INVALID_JSON`, `_body` em corpo
+ * nao-objeto). Foram elas: analyze-call, approve-password-reset,
+ * check-calling-hours, check-dnc, compute-account-health, compute-adherence,
+ * compute-deal-health, data-lake-flush, detect-churn-risk,
+ * elevenlabs-conversation-token, export-data-lake, forecast-deals,
+ * generate-coaching, generate-coaching-plan, generate-meeting-summary,
+ * generate-summary, ldap-sync, ocr-virtual-fax, score-call, send-survey,
+ * sip-config, translate-summary, translate-utterance, verify-voice, voice-command,
+ * voip-failover-notifier, voip-trunks-manage, webauthn-authenticate.
  */
 const ALLOWLIST_TESTE = new Map([
-  ['analyze-call', 'AnalyzeCallSchema (./schema.ts) consumido por validateBody() em index.ts:67; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['approve-password-reset', 'ApprovePasswordResetBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:58; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['check-calling-hours', 'CheckCallingHoursBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:34; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['check-dnc', 'CheckDncBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:35; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['compute-account-health', 'AccountIdBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:23; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['compute-adherence', 'ComputeAdherenceBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:35; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['compute-deal-health', 'ComputeDealHealthBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:35; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['data-lake-flush', 'DataLakeFlushBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:63; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['detect-churn-risk', 'AccountIdBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:23; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['elevenlabs-conversation-token', 'ElevenLabsTokenBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:48; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['export-data-lake', 'ExportDataLakeBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:33; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['forecast-deals', 'ForecastDealsBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:34; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['generate-coaching', 'GenerateCoachingBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:53; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['generate-coaching-plan', 'GenerateCoachingPlanBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:42; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['generate-meeting-summary', 'GenerateMeetingSummaryBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:126; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['generate-summary', 'GenerateSummaryBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:36; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['ldap-sync', 'LdapSyncBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:189; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['ocr-virtual-fax', 'OcrVirtualFaxBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:32; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['score-call', 'ScoreCallBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:34; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['send-survey', 'SendSurveyBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:15; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['sip-config', 'SipConfigBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:48; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['translate-summary', 'TranslateSummaryBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:31; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['translate-utterance', 'TranslateUtteranceBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:32; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['verify-voice', 'VerifyVoiceBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:41; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['voice-command', 'VoiceCommandBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:40; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['voip-failover-notifier', 'VoipFailoverNotifierBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:35; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['voip-trunks-manage', 'VoipTrunksManageBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:50; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['webauthn-authenticate', 'WebauthnAuthBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:34; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['whatsapp-inbound', 'WhatsAppInboundV2Schema consumido por validateBody() em index.ts:37 e WhatsAppInboundV1Schema em index.ts:39 (os dois de ./schema.ts); 422 do formato unico ja vem de _shared/validator.ts:88. Tem contract.test.ts e schema_test.ts na pasta, mas os dois so exercitam o schema (zero assercao de status 422) — falta o teste do handler'],
+  ['whatsapp-inbound', 'WhatsAppInboundV2Schema consumido por validateBody() em index.ts:37 e WhatsAppInboundV1Schema em index.ts:39 (os dois de ./schema.ts); o 422 do formato unico e montado em _shared/validator.ts:110-118 (createErrorResponse com VALIDATION_ERROR_CODE e status 422). Tem contract.test.ts e schema_test.ts na pasta, mas os dois so exercitam o schema — `grep -c status` devolve 0 nos dois e nenhum .ts da pasta cita 422 (medido em 26/12/2026) — falta o teste do handler'],
 ]);
 
 const args = process.argv.slice(2).filter((a) => a !== '--check');
