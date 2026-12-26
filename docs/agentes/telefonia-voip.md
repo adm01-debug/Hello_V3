@@ -64,8 +64,10 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   baixa, nada se apaga. Quem decide é o banco; a tela não filtra por papel.
 - **Lista:** view `gravacoes_lista`. **Áudio:** só pela edge `ouvir-gravacao` (link de 60 s), que registra a escuta em
   `gravacao_escutas`. `storage.from('call-recordings').createSignedUrl` não funciona para nenhum papel.
-- **Transcrever está desligado** (`VITE_TRANSCRICAO_GRAVACAO` e o secret `TRANSCRICAO_GRAVACAO`): enviaria a voz do
-  cliente a um serviço de fora. O código está inteiro; religar é decisão do dono.
+- **Transcrever** (edge `transcribe-recording`) envia o áudio à ElevenLabs, autorizado pelo dono em 26/12/2026. Só quem
+  pode ouvir; o pedido fica em `gravacao_escutas` (`finalidade = 'transcrever'`). O texto fica em `call_transcriptions`
+  com `gravacao_id`, segue o acesso do áudio e não se apaga; repetir devolve o texto guardado, sem novo custo. Precisa
+  do secret `ELEVENLABS_API_KEY`. Transcrever o acervo antigo em massa tem custo: só com o dono.
 - De quem é a ligação: `atendente_ref` (`agente:<id>` ou `bitrix:<id>`), preenchido pelo banco. Equipe: superior no
   DP (`rh_colaboradores_espelho.supervisor_origem_id`), em qualquer nível abaixo.
 - Ligações antigas (`origem_sistema = 'bitrix'`): `scripts/carga-ligacoes-bitrix/README.md`. Não saem no barramento.

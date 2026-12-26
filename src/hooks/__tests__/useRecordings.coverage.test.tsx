@@ -187,7 +187,6 @@ describe('useRecordings', () => {
       },
       error: null,
     });
-    vi.stubEnv('VITE_TRANSCRICAO_GRAVACAO', 'ligada');
     const { result } = renderHook(() => useRecordings());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
@@ -208,7 +207,6 @@ describe('useRecordings', () => {
   });
 
   it('transcribe error and unsuccessful response', async () => {
-    vi.stubEnv('VITE_TRANSCRICAO_GRAVACAO', 'ligada');
     invokeMock.mockResolvedValueOnce({ data: null, error: { message: 'fail' } });
     const { result } = renderHook(() => useRecordings());
     await waitFor(() => expect(result.current.loading).toBe(false));

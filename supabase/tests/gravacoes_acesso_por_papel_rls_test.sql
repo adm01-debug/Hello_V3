@@ -162,6 +162,13 @@ begin
   perform public.carga_bitrix_gravacoes(v_json);
   perform pg_temp.cobrar('audio: repetir nao duplica', public.carga_bitrix_gravacoes(v_json)->>'inseridas', '0');
 
+  -- Texto de tres gravacoes (como a edge transcribe-recording grava) e um feito ao vivo, da ana.
+  insert into public.call_transcriptions (gravacao_id, call_session_id, speaker, text)
+  values (pg_temp.id('r_ana'), pg_temp.id('s_ana'), 'x', 'gravtest'), (pg_temp.id('r_beto'), pg_temp.id('s_beto'), 'x', 'gravtest'),
+         (pg_temp.id('r_orfa'), null, 'x', 'gravtest'),
+         ((select id from public.call_recordings where file_path = 'bitrix/gravtest/1.mp3'), (select id from t_ids where chave = 'gravtest-1'), 'x', 'gravtest');
+  insert into public.call_transcriptions (call_session_id, speaker, text) values (pg_temp.id('s_beto'), 'x', 'gravtest ao vivo');
+
   -- ---- o que cada um enxerga ---------------------------------------------
   -- com audio / sem audio na lista; gravacoes na tabela; arquivos no bucket
   for v_pessoa, v_json in
@@ -201,6 +208,17 @@ begin
       (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000001')) h
         where (h->>'id')::uuid in (select id from pg_temp.t_ids)),
       case v_pessoa when 'duda' then 7 when 'gil' then 4 when 'ana' then 2 when 'beto' then 2 when 'caio' then 1 else 0 end::bigint);
+    -- Transcricao: a de gravacao segue o audio; a feita ao vivo segue a ligacao, como ja era.
+    perform pg_temp.cobrar('transcricoes de ' || v_pessoa,
+      (select count(*) filter (where gravacao_id is not null) || ' de gravacao, ' || count(*) filter (where gravacao_id is null) || ' ao vivo'
+         from public.call_transcriptions where text like 'gravtest%'),
+      case v_pessoa when 'duda' then '4 de gravacao, 1 ao vivo' when 'ana' then '2 de gravacao, 0 ao vivo'
+        when 'gil' then '2 de gravacao, 1 ao vivo' when 'beto' then '1 de gravacao, 1 ao vivo' else '0 de gravacao, 0 ao vivo' end);
+    perform pg_temp.cobrar('alterar transcricao de gravacao: ' || v_pessoa,
+      pg_temp.tentar('update public.call_transcriptions set text = ''x'' where gravacao_id is not null and text = ''gravtest'''), 'linhas=0');
+    perform pg_temp.cobrar('inventar transcricao de gravacao: ' || v_pessoa,
+      pg_temp.tentar(format('insert into public.call_transcriptions (gravacao_id, call_session_id, speaker, text) values (%L, %L, ''x'', ''y'')',
+        pg_temp.id('r_ana'), pg_temp.id('s_ana'))), '42501');
     -- Ninguem apaga nem altera, admin inclusive.
     perform pg_temp.cobrar('apagar gravacao: ' || v_pessoa,
       pg_temp.tentar('delete from public.call_recordings where file_path like ''recordings/%'''), '42501');
@@ -292,15 +310,16 @@ begin
   -- Vale para service_role tambem: o gatilho nao olha quem pede.
   perform pg_temp.cobrar('dono apagar gravacao',       pg_temp.tentar('delete from public.call_recordings'), '42501');
   perform pg_temp.cobrar('dono apagar escuta',         pg_temp.tentar('delete from public.gravacao_escutas'), '42501');
+  perform pg_temp.cobrar('dono apagar transcricao',    pg_temp.tentar('delete from public.call_transcriptions where text like ''gravtest%'''), '42501');
   perform pg_temp.cobrar('dono alterar escuta',        pg_temp.tentar('update public.gravacao_escutas set usuario_nome = ''x'''), '42501');
   -- TRUNCATE pelo catalogo: este arquivo tambem roda no banco real e o comando travaria a tabela.
-  perform pg_temp.cobrar('trava contra esvaziar as duas tabelas',
+  perform pg_temp.cobrar('trava contra esvaziar as tres tabelas',
     (select count(*) from pg_trigger where tgenabled = 'O' and tgfoid = 'public.gravacao_recusa_apagar()'::regprocedure
-        and tgname in ('gravacao_nao_trunca', 'escuta_nao_trunca')), 2::bigint);
+        and tgname in ('gravacao_nao_trunca', 'escuta_nao_trunca', 'transcricao_nao_trunca')), 3::bigint);
   perform pg_temp.cobrar('dono apagar ligacao antiga',
     pg_temp.tentar('delete from public.call_sessions where origem_ref like ''gravtest-%'''), '42501');
   perform pg_temp.cobrar('dono apagar ligacao com gravacao',
-    pg_temp.tentar(format('delete from public.call_sessions where id = %L', pg_temp.id('s_ana'))), '23503');
+    pg_temp.tentar(format('delete from public.call_sessions where id = %L', pg_temp.id('s_caio'))), '23503');
 
   -- ---- quem sai da equipe, sai da escuta ----------------------------------
   update public.rh_colaboradores_espelho set supervisor_origem_id = pg_temp.id('c_beto') where origem_id = pg_temp.id('c_ana');
