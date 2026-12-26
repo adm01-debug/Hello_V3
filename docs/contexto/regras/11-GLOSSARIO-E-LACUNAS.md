@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da38a04620` · branch `main` · 2026-12-25 15:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ddeb0c7d7a` · branch `main` · 2026-12-26 21:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -13,8 +13,10 @@
 | `account_journey_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `account_lockouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `accounts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `acesso_delegacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `agent_badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `agent_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -75,6 +77,7 @@
 | `contact_engagement_patterns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `contact_interactions` | Historico de interacoes por contato (chamada, e-mail, WhatsApp...). Estrutura que existia so em producao; migration criada na etapa 134. | 13 colunas | migration |
 | `contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `conversation_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `crm_field_suggestions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -97,7 +100,8 @@
 | `esperado_idx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `esperado_pol` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `financial_impact_daily` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `fraud_signals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -146,7 +150,7 @@
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `rate_limit_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `redaction_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `renewals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `retencao_execucoes` | Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario. | 4 colunas | migration |
 | `rh_colaboradores_espelho` | Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3. | 15 colunas | migration |
@@ -181,6 +185,7 @@
 | `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_ferias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_modelos_aviso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `tarefa_motivos_cancelamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -302,12 +307,7 @@
 | `UserRole` (TS) | admin \| supervisor \| agent \| viewer |  | `src/hooks/auth/useAuthState.ts` |
 | `CallResult` (TS) | answered \| no_answer \| busy \| voicemail \| wrong_number \| callback |  | `src/hooks/predictive-dialer/types.ts` |
 | `IntentType` (TS) | objection \| technical_question \| discount_request \| buying_signal \| churn_risk \| compliance_violation \| sentiment_alert |  | `src/lib/agent-assist-utils.ts` |
-| `AGENT_STATUSES` (TS) | 'available', 'busy', 'away', 'offline' |  | `src/lib/agentStatus.ts` |
-| `LAMP_STATES` (TS) | 'talking', 'ringing', 'hold', 'parked', 'available', 'away', 'offline', |  | `src/lib/blf.ts` |
-| `PARK_TIMEOUT_ACTIONS` (TS) | 'return_parker', 'ring_group', 'queue', 'extension', 'voicemail', 'hangup', |  | `src/lib/call-park.ts` |
-| `PARKED_CALL_STATUSES` (TS) | 'parked', 'retrieved', 'expired', 'abandoned' |  | `src/lib/call-park.ts` |
-| `QUEUE_STRATEGIES` (TS) | 'ringall', 'roundrobin', 'leastrecent', 'fewestcalls', 'skillbased', |  | `src/lib/call-queue.ts` |
-| … +49 linhas — lista completa em `context.json` | | | |
+| … +55 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -491,12 +491,13 @@
 - `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 200/215 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
+- 205/220 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "da38a04620f09382e431555d1f5f503364e8869f",
+  "commit": "ddeb0c7d7af7a0ca4d9dcf54a565dbc1c11d6b6c",
   "branch": "main",
-  "data_commit": "2026-12-25T11:56:36-03:00",
+  "data_commit": "2026-12-26T17:41:13-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ddeb0c7",
+    "data": "2026-12-26",
+    "assunto": "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)"
+   },
    {
     "sha": "da38a04",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "64993bd",
     "data": "2026-12-17",
     "assunto": "test(rls): prova com sessao real que authenticated le o espelho do DP (#898)"
-   },
-   {
-    "sha": "62642af",
-    "data": "2026-12-17",
-    "assunto": "docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)"
    }
   ],
-  "arquivos_mudados_7d": 205,
+  "arquivos_mudados_7d": 211,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 147
+    "mudancas": 146
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 112
+    "mudancas": 126
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 147
+    "mudancas": 146
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2227,
-  "arquivos_codigo": 1558,
-  "linhas_codigo": 211627,
+  "arquivos_total": 2233,
+  "arquivos_codigo": 1562,
+  "linhas_codigo": 213809,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 181,
   "migrations": 382,
   "cron_jobs": 35,
-  "testes": 623,
+  "testes": 625,
   "workflows": 9,
   "scripts": 46,
   "docs_md": 149
@@ -447,8 +447,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 284,
-   "linhas": 34001
+   "arquivos": 288,
+   "linhas": 36183
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -481,12 +481,12 @@
    "linhas": 1820
   },
   {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linhas": 956
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "linhas": 1309
   },
   {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 827
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linhas": 956
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",
@@ -529,6 +529,10 @@
    "linhas": 441
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "linhas": 439
+  },
+  {
    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
    "linhas": 436
   },
@@ -563,14 +567,10 @@
   {
    "arquivo": "src/components/layout/AppSidebar.tsx",
    "linhas": 398
-  },
-  {
-   "arquivo": "src/components/queues/QueueFormDialog.tsx",
-   "linhas": 396
   }
  ],
  "qualidade": {
-  "any": 73,
+  "any": 74,
   "console_log": 190,
   "ts_ignore": 0,
   "eslint_disable": 1,
