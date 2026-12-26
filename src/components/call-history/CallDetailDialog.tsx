@@ -22,8 +22,24 @@ import { useKeyMoments } from '@/hooks/useKeyMoments';
 import { useLiveSentiment } from '@/hooks/useLiveSentiment';
 import { MeetingSummaryCard } from '@/components/calls/MeetingSummaryCard';
 import { safeFormatDate, safeFormatDatePtBR } from "@/lib/safe-date";
+import { ouvirGravacao } from '@/lib/recordings/ouvirGravacao';
 
 const log = logger.create('CallDetailDialog');
+
+// A view `gravacoes_lista` entra nos tipos gerados na PR do banco (tarefa 151).
+type ViewGravacoes = {
+  from: (relacao: string) => {
+    select: (colunas: string) => {
+      eq: (coluna: string, valor: string) => {
+        order: (coluna: string, opcoes: { ascending: boolean }) => {
+          limit: (n: number) => {
+            maybeSingle: () => PromiseLike<{ data: { gravacao_id: string | null; tem_audio: boolean } | null; error: unknown }>;
+          };
+        };
+      };
+    };
+  };
+};
 
 interface Props {
   selectedSession: SessionWithSummary | null;
@@ -69,20 +85,24 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
     let cancelled = false;
     (async () => {
       try {
-        const { data: rec, error: recError } = await supabase
-          .from('call_recordings')
-          .select('file_path')
-          .eq('call_session_id', sessionId)
-          .order('recorded_at', { ascending: false })
+        // A gravação vem da mesma view da tela de gravações: se o banco não
+        // devolver a linha, a pessoa não pode ouvir esta chamada. O link sai da
+        // função, que confere o papel e registra a escuta (tarefa 151); nunca do
+        // storage direto.
+        const { data: rec, error: recError } = await (supabase as unknown as ViewGravacoes)
+          .from('gravacoes_lista')
+          .select('gravacao_id, tem_audio')
+          .eq('ligacao_id', sessionId)
+          .order('iniciada_em', { ascending: false })
           .limit(1)
           .maybeSingle();
         // Gravação e coaching são enriquecimento do detalhe: a falha não bloqueia
         // a tela, mas fica registrada em vez de sumir (etapa 201).
         if (recError) log.warn('Falha ao localizar gravação da chamada', recError);
-        if (rec?.file_path && !cancelled) {
-          const { data: signed, error: signedError } = await supabase.storage.from('call-recordings').createSignedUrl(rec.file_path, 3600);
-          if (signedError) log.warn('Falha ao assinar URL da gravação', signedError);
-          if (!cancelled) setAudioUrl(signed?.signedUrl);
+        if (rec?.tem_audio && rec.gravacao_id && !cancelled) {
+          const escuta = await ouvirGravacao(rec.gravacao_id);
+          if (!escuta.ok) log.warn('Falha ao liberar a escuta da gravação', { code: escuta.erro.codigo });
+          if (!cancelled && escuta.ok) setAudioUrl(escuta.url);
         }
         const { data: cts, error: ctsError } = await supabase.from('coaching_timestamps')
           .select('id, timestamp_seconds, message, severity')
