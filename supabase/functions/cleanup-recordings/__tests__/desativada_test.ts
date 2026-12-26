@@ -1,5 +1,4 @@
-// Nenhuma gravacao se apaga. Esta edge apagava as de mais de 180 dias; o teste garante que ela
-// responde 410 a qualquer chamada e que o codigo nao volta a ter caminho de exclusao.
+// Nenhuma gravacao se apaga: 410 para qualquer chamada, e nenhum caminho de exclusao no codigo.
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { handler } from '../index.ts';
 

@@ -226,6 +226,9 @@ begin
   perform pg_temp.entrar('ana');
   perform pg_temp.cobrar('ana ve so as proprias escutas',
     (select count(distinct usuario_id) from public.gravacao_escutas), 1::bigint);
+  perform pg_temp.cobrar('transcrever segue a regra de ouvir',
+    (public.gravacao_registrar_escuta(pg_temp.id('r_ana'), 'transcrever')->>'permitido')
+      || ' ' || (public.gravacao_registrar_escuta(pg_temp.id('r_beto'), 'transcrever')->>'permitido'), 'true false');
   perform pg_temp.cobrar('gravacao inexistente nao vira registro',
     public.gravacao_registrar_escuta(gen_random_uuid()), '{"permitido":false,"motivo":"NAO_ENCONTRADA"}'::jsonb);
 
@@ -266,10 +269,12 @@ begin
   -- ---- nem o dono do banco apaga ------------------------------------------
   -- Vale para service_role tambem: o gatilho nao olha quem pede.
   perform pg_temp.cobrar('dono apagar gravacao',       pg_temp.tentar('delete from public.call_recordings'), '42501');
-  perform pg_temp.cobrar('dono esvaziar gravacoes',    pg_temp.tentar('truncate public.call_recordings cascade'), '42501');
   perform pg_temp.cobrar('dono apagar escuta',         pg_temp.tentar('delete from public.gravacao_escutas'), '42501');
   perform pg_temp.cobrar('dono alterar escuta',        pg_temp.tentar('update public.gravacao_escutas set usuario_nome = ''x'''), '42501');
-  perform pg_temp.cobrar('dono esvaziar escutas',      pg_temp.tentar('truncate public.gravacao_escutas'), '42501');
+  -- TRUNCATE pelo catalogo: este arquivo tambem roda no banco real e o comando travaria a tabela.
+  perform pg_temp.cobrar('trava contra esvaziar as duas tabelas',
+    (select count(*) from pg_trigger where tgenabled = 'O' and tgfoid = 'public.gravacao_recusa_apagar()'::regprocedure
+        and tgname in ('gravacao_nao_trunca', 'escuta_nao_trunca')), 2::bigint);
   perform pg_temp.cobrar('dono apagar ligacao antiga',
     pg_temp.tentar('delete from public.call_sessions where origem_ref like ''gravtest-%'''), '42501');
   perform pg_temp.cobrar('dono apagar ligacao com gravacao',

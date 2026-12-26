@@ -1,11 +1,7 @@
-// Desativada de proposito.
+// Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026).
 //
-// Ate 14/12/2026 esta edge apagava a gravacao (arquivo e linha) 180 dias depois da ligacao, por
-// cron ou por um administrador. A regra do dono mudou: nenhuma gravacao se apaga, nunca. O cron
-// saiu em 20261215160000_auditoria_guardada_para_sempre.sql; faltava a chamada manual, que ainda
-// funcionava. As ligacoes antigas trazidas do sistema anterior ja nascem com mais de 180 dias:
-// uma unica chamada levaria todas.
-//
+// Aplicava a antiga retencao de 180 dias. O cron ja tinha saido em
+// 20261215160000_auditoria_guardada_para_sempre.sql; com esta versao, nenhuma chamada apaga.
 // A function continua publicada so para responder isto a quem ainda a chame.
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { createErrorResponse } from '../_shared/validator.ts';

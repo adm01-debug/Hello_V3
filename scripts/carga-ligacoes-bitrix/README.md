@@ -3,19 +3,15 @@
 Traz para o Hello, uma única vez, o registro de **todas** as ligações do sistema anterior e o áudio das que têm.
 O banco que recebe está em `supabase/migrations/20261226174000_carga_ligacoes_antigas.sql`.
 
-| | Origem em 26/12/2026 |
-|---|---|
-| Ligações | 43.268 (06/09/2019 a 25/12/2026) |
-| Com áudio | 17.987, a primeira de 15/08/2025; antes disso o Bitrix não guardou o som |
-| Tamanho dos áudios | 18,14 GB (18.136.370.538 bytes), maior arquivo 28,8 MB |
+Quantidades, tamanho e situação da carga: tarefa 151 da fila `Promo_Ecossistema`. A simulação mostra os números do dia.
 
 ## Antes de rodar com `--gravar`
 
 1. Migrations `20261226173000` e `20261226174000` aplicadas e função `ouvir-gravacao` publicada.
-2. Edge `cleanup-recordings` publicada na versão que **não apaga**: a versão antiga remove gravação com mais de
-   180 dias, e quase todas estas já nascem com mais que isso.
-3. Espaço: o projeto está no plano gratuito do Supabase (1 GB de arquivos). Os áudios **não cabem**; o registro
-   das ligações cabe. Mudar de plano é decisão do dono. Sem `--espaco-autorizado-gb` a etapa de áudio não roda.
+2. Edge `cleanup-recordings` publicada na versão que responde 410 (a deste repositório).
+3. Espaço de arquivos no plano do Supabase maior que o total mostrado na simulação. Mudar de plano é decisão do
+   dono. Sem `--espaco-autorizado-gb` a etapa de áudio não roda; o registro das ligações (`usuarios,ligacoes`) não
+   depende dela.
 
 ## Uso
 
@@ -23,13 +19,13 @@ O banco que recebe está em `supabase/migrations/20261226174000_carga_ligacoes_a
 # 1. Simular: só lê a origem, não abre rede. Sai com erro se faltar arquivo ou linha.
 python3 -I scripts/carga-ligacoes-bitrix/carga.py --fonte ~/projetos/_arquivos/bitrix
 
-# 2. Só o registro das ligações (cabe no plano atual)
+# 2. Só o registro das ligações
 HELLO_URL=... HELLO_CHAVE_SERVICO=... \
 python3 -I scripts/carga-ligacoes-bitrix/carga.py --fonte ~/projetos/_arquivos/bitrix --gravar \
   --etapas usuarios,ligacoes
 
 # 3. Tudo, com o espaço liberado
-... --gravar --espaco-autorizado-gb 19
+... --gravar --espaco-autorizado-gb <GB liberados>
 ```
 
 `HELLO_CHAVE_SERVICO` é a chave de serviço: só na variável de ambiente, nunca em arquivo do repositório.

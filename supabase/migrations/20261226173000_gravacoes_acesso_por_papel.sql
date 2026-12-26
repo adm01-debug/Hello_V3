@@ -8,7 +8,7 @@
 --     escuta em `gravacao_escutas` e devolve um link de 60 s. O bucket `call-recordings` deixa
 --     de ter leitura, alteracao e exclusao pelo cliente, para qualquer papel;
 --   * "de quem e a ligacao" passa a ser um identificador (`atendente_ref`), gravado pelo banco na
---     entrada. Nome nao serve: dois atendentes podem ter o mesmo, e o proprio usuario edita o seu;
+--     entrada, e nao mais o nome, que pode repetir entre duas pessoas;
 --   * equipe = quem tem o gestor como superior no Departamento Pessoal (dono desse dado), em
 --     qualquer nivel abaixo. Sem superior informado la, o gestor ouve so as proprias;
 --   * diretoria e administrador = papel `admin` do Hello.
@@ -276,8 +276,7 @@ create policy gravacoes_leitura_por_papel on public.call_recordings
     or atendente_ref = any (array(select public.gravacao_atendentes_visiveis()))
   );
 
--- O caminho tem de ser o da propria ligacao: sem isso uma linha nova poderia apontar para o
--- arquivo de outra pessoa.
+-- O caminho do arquivo tem de ser o da propria ligacao.
 create policy gravacoes_entrada on public.call_recordings
   for insert to authenticated
   with check (
@@ -337,9 +336,10 @@ create policy ligacoes_antigas_sem_delete on public.call_sessions
   as restrictive for delete to authenticated
   using (origem_sistema is distinct from 'bitrix');
 
--- A tela de historico le por esta funcao, que rodava com os poderes do dono e devolvia telefone e
--- cliente de todas as ligacoes a qualquer pessoa logada. Como quem chama, ela passa pela RLS.
+-- A tela de historico le por esta funcao: ela passa a seguir as mesmas regras das tabelas.
 alter function public.get_call_history_with_summaries(integer, integer, text, text, text) security invoker;
+-- Ja existe em producao; escrito aqui para a funcao nao depender do privilegio padrao do projeto.
+grant select on public.call_summaries to authenticated;
 
 -- Transcricao e a gravacao por escrito: so aparece para quem enxerga a ligacao. A subconsulta
 -- passa pela RLS de call_sessions, entao nas ligacoes do Hello nada muda.
@@ -362,8 +362,7 @@ drop policy if exists storage_select_authenticated                      on stora
 drop policy if exists storage_insert_authenticated                      on storage.objects;
 drop policy if exists storage_delete_authenticated                      on storage.objects;
 
--- data-lake-exports guarda copia das ligacoes (telefone, cliente): segue a tabela de controle
--- `data_lake_exports`, que ja era so de admin.
+-- data-lake-exports segue a tabela de controle `data_lake_exports`: so admin.
 create policy storage_select_authenticated on storage.objects
   for select to authenticated
   using (
