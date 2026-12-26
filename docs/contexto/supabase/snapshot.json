@@ -36456,9 +36456,13 @@
             {
               "file": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.rh_espelho_sincronizar"
@@ -37990,9 +37994,13 @@
             {
               "file": "supabase/migrations/20261212130000_guard_agent_id_em_user_profiles.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.record_trunk_usage"
@@ -38145,7 +38153,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 40,
+          "code_total_files": 41,
           "cron": [],
           "db": [
             "public.can_access_agent_data",
@@ -38229,9 +38237,13 @@
             {
               "file": "supabase/migrations/20261127200000_revoke_anon_role_helpers.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38812,9 +38824,13 @@
             {
               "file": "supabase/migrations/20261127223000_hold_events_agent_writable.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 16,
           "cron": [],
           "db": [
             "public.get_cron_health",
@@ -38970,7 +38986,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 99,
+          "code_total_files": 100,
           "cron": [],
           "db": [
             "public.call_scorecards_valida_transicao",
@@ -40006,9 +40022,13 @@
             {
               "file": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -40670,9 +40690,13 @@
             {
               "file": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.rh_espelho_sincronizar"
@@ -40707,9 +40731,13 @@
             {
               "file": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "147:sync-colaboradores-dp-hourly"
           ],

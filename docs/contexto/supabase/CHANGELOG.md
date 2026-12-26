@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 23:27 UTC
+
+- **functions** alterado (9): `public.dp_ler_colaboradores()`, `public.get_user_agent_id()`, `public.get_user_agent_name()`, `public.get_user_role()`, `public.is_admin()`, `public.is_admin_or_supervisor()`, `public.publica_ligacao_registrada()`, `public.rh_espelho_registrar_sync(p_origem_max timestamp with time zone, p_total integer, p_erro text)`, `public.rh_espelho_sincronizar()`
+
 ## 2026-12-25 13:18 UTC
 
 - **functions** adicionado (1): `public.publica_contato_registrado()`
