@@ -23,7 +23,7 @@ if (!('ResizeObserver' in globalThis)) {
 }
 
 const baseGravacao = {
-  id: 'r1', ligacao_id: 'cs1', gravacao_id: 'g1' as string | null, tem_audio: true,
+  id: 'r1', ligacao_id: 'cs1', gravacao_id: 'g1' as string | null, tem_audio: true, audio_arquivado: false,
   telefone: '11999999999', cliente_nome: 'Maria', atendente_nome: 'João',
   iniciada_em: '2024-01-01T10:00:00Z', duracao_segundos: 95,
   direcao: 'inbound' as const, status: 'completed', origem: 'hello',
@@ -79,6 +79,17 @@ describe('Recordings — escutar por papel, sem baixar', () => {
     expect(screen.queryByRole('button', { name: /transcrever/i })).toBeNull();
   });
 
+  it('ligação antiga com som ainda não trazido diz que está arquivado', () => {
+    useRecordingsMock.mockReturnValue({
+      ...base,
+      recordings: [{ ...baseGravacao, id: 'r3', gravacao_id: null, tem_audio: false, audio_arquivado: true }],
+    });
+    render(<Recordings />);
+    expect(screen.getByText('Áudio arquivado')).toBeTruthy();
+    expect(screen.queryByText('Sem áudio')).toBeNull();
+    expect(screen.queryByRole('button', { name: /ouvir a gravação/i })).toBeNull();
+  });
+
   it('enquanto toca, o mesmo botão pausa e continua pedindo a mesma gravação', () => {
     useRecordingsMock.mockReturnValue({ ...base, playingId: 'r1', isPlaying: true, currentRecording: baseGravacao });
     render(<Recordings />);
@@ -90,7 +101,7 @@ describe('Recordings — escutar por papel, sem baixar', () => {
   it('lista vazia diz que o banco não liberou nada, sem inventar número', () => {
     useRecordingsMock.mockReturnValue({ ...base, recordings: [], allRecordingsCount: 0, totalCount: 0 });
     render(<Recordings />);
-    expect(screen.getByText(/0 gravações/)).toBeTruthy();
+    expect(screen.getByText(/0 ligações/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: /carregar mais/i })).toBeNull();
   });
 });

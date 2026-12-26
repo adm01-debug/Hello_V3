@@ -17,7 +17,7 @@ vi.mock('@/components/recordings/TranscriptionDialog', () => ({ TranscriptionDia
 import Recordings from '../Recordings';
 
 const gravacao = {
-  id: 'r1', ligacao_id: 'cs1', gravacao_id: 'g1', tem_audio: true, telefone: '11999999999',
+  id: 'r1', ligacao_id: 'cs1', gravacao_id: 'g1', tem_audio: true, audio_arquivado: false, telefone: '11999999999',
   cliente_nome: 'Maria', atendente_nome: 'João', iniciada_em: '2024-01-01T10:00:00Z',
   duracao_segundos: 30, direcao: 'inbound', status: 'completed', origem: 'hello',
 };
@@ -40,7 +40,7 @@ describe('Recordings (paginacao)', () => {
     // "50 gravações" como se fosse o total da conta.
     render(<Recordings />);
 
-    expect(screen.getByText('50 de 120 gravações')).toBeTruthy();
+    expect(screen.getByText('50 de 120 ligações')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /carregar mais/i }));
     expect(loadMoreMock).toHaveBeenCalledTimes(1);
   });
@@ -50,6 +50,6 @@ describe('Recordings (paginacao)', () => {
     render(<Recordings />);
 
     expect(screen.queryByRole('button', { name: /carregar mais/i })).toBeNull();
-    expect(screen.getByText('120 gravações')).toBeTruthy();
+    expect(screen.getByText('120 ligações')).toBeTruthy();
   });
 });

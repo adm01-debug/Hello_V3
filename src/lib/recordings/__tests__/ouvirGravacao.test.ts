@@ -11,7 +11,7 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { functions: { invoke: invokeMock } },
 }));
 
-import { ouvirGravacao } from '@/lib/recordings/ouvirGravacao';
+import { carregarGravacao, ouvirGravacao } from '@/lib/recordings/ouvirGravacao';
 
 const respostaDeErro = (status: number, corpo: unknown) =>
   new Response(JSON.stringify(corpo), { status, headers: { 'Content-Type': 'application/json' } });
@@ -71,5 +71,42 @@ describe('ouvirGravacao', () => {
     invokeMock.mockRejectedValueOnce(new Error('boom'));
     const r = await ouvirGravacao('g1');
     expect(r.ok).toBe(false);
+  });
+});
+
+describe('carregarGravacao', () => {
+  const revogar = vi.fn();
+  beforeEach(() => {
+    invokeMock.mockResolvedValue({ data: { url: 'https://x/curta', expira_em_segundos: 60, escuta_id: 'e1' }, error: null });
+    URL.createObjectURL = vi.fn(() => 'blob:audio');
+    URL.revokeObjectURL = revogar;
+  });
+
+  it('traz o áudio para a memória e libera quando pedem', async () => {
+    const buscar = vi.fn().mockResolvedValue(new Response('som'));
+    vi.stubGlobal('fetch', buscar);
+    const r = await carregarGravacao('g1');
+    expect(buscar).toHaveBeenCalledWith('https://x/curta');
+    if (!r.ok) throw new Error('esperava áudio');
+    expect(r.url).toBe('blob:audio');
+    expect(revogar).not.toHaveBeenCalled();
+    r.liberar();
+    expect(revogar).toHaveBeenCalledWith('blob:audio');
+  });
+
+  it('link recusado pelo armazenamento vira aviso, nunca áudio vazio', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('expirou', { status: 400 })));
+    const r = await carregarGravacao('g1');
+    expect(r.ok).toBe(false);
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+  });
+
+  it('escuta negada não busca áudio nenhum', async () => {
+    invokeMock.mockResolvedValue({ data: null, error: { context: respostaDeErro(403, { code: 'SEM_PERMISSAO', message: 'Seu acesso não inclui esta gravação' }) } });
+    const buscar = vi.fn();
+    vi.stubGlobal('fetch', buscar);
+    const r = await carregarGravacao('g1');
+    expect(r.ok).toBe(false);
+    expect(buscar).not.toHaveBeenCalled();
   });
 });
