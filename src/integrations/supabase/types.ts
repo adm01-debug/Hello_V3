@@ -8130,6 +8130,7 @@ export type Database = {
       gravacoes_lista: {
         Row: {
           atendente_nome: string | null
+          audio_arquivado: boolean | null
           cliente_nome: string | null
           direcao: string | null
           duracao_segundos: number | null

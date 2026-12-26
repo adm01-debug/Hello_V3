@@ -25,7 +25,8 @@
 -- ---------------------------------------------------------------------------
 -- 1. Colunas
 -- ---------------------------------------------------------------------------
-alter table public.call_sessions            add column if not exists atendente_ref text;
+alter table public.call_sessions            add column if not exists atendente_ref text,
+                                            add column if not exists origem_detalhe jsonb;
 alter table public.call_recordings          add column if not exists atendente_ref text;
 alter table public.bitrix_users             add column if not exists colaborador_origem_id uuid;
 alter table public.rh_colaboradores_espelho add column if not exists supervisor_origem_id uuid;
@@ -362,12 +363,15 @@ drop policy if exists storage_select_authenticated                      on stora
 drop policy if exists storage_insert_authenticated                      on storage.objects;
 drop policy if exists storage_delete_authenticated                      on storage.objects;
 
--- data-lake-exports segue a tabela de controle `data_lake_exports`: so admin.
+-- data-lake-exports segue a tabela de controle `data_lake_exports`: so admin. Documento de fax segue
+-- `virtual_fax`: quem enviou, gestor e admin.
 create policy storage_select_authenticated on storage.objects
   for select to authenticated
   using (
-    bucket_id in ('queue-audio', 'virtual-fax-docs')
+    bucket_id = 'queue-audio'
     or (bucket_id = 'data-lake-exports' and (select public.is_admin()))
+    or (bucket_id = 'virtual-fax-docs'
+        and ((select public.is_admin_or_supervisor()) or owner_id = (select auth.uid())::text))
   );
 
 create policy storage_insert_authenticated on storage.objects
@@ -528,7 +532,9 @@ with (security_invoker = true) as
          coalesce(s.duration_seconds, r.duration_seconds) as duracao_segundos,
          s.direction                                     as direcao,
          s.status                                        as status,
-         coalesce(s.origem_sistema, 'hello')             as origem
+         coalesce(s.origem_sistema, 'hello')             as origem,
+         -- O som existe na copia local do sistema antigo, mas ainda nao foi trazido para o Hello.
+         r.id is null and coalesce(s.origem_detalhe ? 'audio', false) as audio_arquivado
     from public.call_sessions s
     left join public.call_recordings r on r.call_session_id = s.id
    where s.status not in ('active', 'ringing', 'on_hold')
@@ -536,7 +542,7 @@ with (security_invoker = true) as
           or s.atendente_ref = any (array(select public.gravacao_atendentes_visiveis())))
   union all
   select r.id, null, r.id, true, null, null, null, r.recorded_at, r.duration_seconds, null, null,
-         case when r.source = 'internal' then 'hello' else r.source end
+         case when r.source = 'internal' then 'hello' else r.source end, false
     from public.call_recordings r
    where r.call_session_id is null;
 

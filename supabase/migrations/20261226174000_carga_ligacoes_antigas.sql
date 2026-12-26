@@ -4,8 +4,12 @@
 --
 --   * a ligacao antiga entra em `call_sessions` com origem_sistema = 'bitrix' e origem_ref = numero
 --     da ligacao na origem. Repetir a carga nao duplica: a dupla e unica;
---   * a gravacao so ganha linha em `call_recordings` quando o arquivo ja esta no bucket com o
---     tamanho da origem. Ligacao sem audio fica so em `call_sessions`;
+--   * a carga e em duas partes. A primeira traz o registro de todas as ligacoes; a que tem audio
+--     guarda em origem_detalhe->'audio' onde esta a copia local, o tamanho e o sha256. A segunda,
+--     quando houver espaco, envia os audios: a gravacao so ganha linha em `call_recordings` quando
+--     o arquivo ja esta no bucket com o tamanho da origem;
+--   * repetir a primeira parte atualiza o que melhorou na origem (vinculo com o Singu, audio que
+--     chegou depois) e nunca troca um valor por vazio;
 --   * `created_at` recebe a data da ligacao: a exportacao diaria (data-lake-flush) leva o que foi
 --     criado desde a vespera e copiaria o historico inteiro se a data fosse a da carga;
 --   * ligacao antiga nao sai no barramento: Singu ja tem esse historico, e reenviar criaria
@@ -17,8 +21,7 @@
 
 alter table public.call_sessions
   add column if not exists cliente_singu_contato_id uuid,
-  add column if not exists cliente_singu_empresa_id uuid,
-  add column if not exists origem_detalhe jsonb;
+  add column if not exists cliente_singu_empresa_id uuid;
 alter table public.call_recordings
   add column if not exists sha256 text;
 
@@ -27,7 +30,7 @@ comment on column public.call_sessions.cliente_singu_contato_id is
 comment on column public.call_sessions.cliente_singu_empresa_id is
   'Empresa no Singu (dono do cadastro de clientes), quando a origem ja trazia o vinculo.';
 comment on column public.call_sessions.origem_detalhe is
-  'Ligacao antiga: codigo de encerramento, ramal, atividade e cliente como estavam na origem.';
+  'Ligacao antiga: codigo de encerramento, ramal, atividade e cliente como estavam na origem; em "audio", a copia local do som.';
 comment on column public.call_recordings.sha256 is
   'Impressao digital do arquivo na origem, para conferir a carga.';
 
@@ -125,10 +128,12 @@ security definer
 set search_path = ''
 as $fn$
 declare
-  v_recebidas integer := jsonb_array_length(p_lote);
-  v_inseridas integer;
+  v_recebidas   integer := jsonb_array_length(p_lote);
+  v_inseridas   integer;
+  v_atualizadas integer;
 begin
-  insert into public.call_sessions (
+  with gravadas as (
+  insert into public.call_sessions as s (
     caller_name, caller_phone, agent_name, atendente_ref, started_at, ended_at, duration_seconds,
     status, direction, created_at, bitrix_call_id, origem_sistema, origem_ref,
     cliente_singu_contato_id, cliente_singu_empresa_id, origem_detalhe)
@@ -140,10 +145,24 @@ begin
       ref text, call_id text, telefone text, cliente_nome text, atendente_id text, atendente_nome text,
       iniciada_em timestamptz, duracao_segundos integer, status text, direcao text,
       singu_contato_id uuid, singu_empresa_id uuid, detalhe jsonb)
-  on conflict (origem_ref) where origem_sistema = 'bitrix' do nothing;
-  get diagnostics v_inseridas = row_count;
+  on conflict (origem_ref) where origem_sistema = 'bitrix' do update
+    set caller_name              = coalesce(excluded.caller_name, s.caller_name),
+        cliente_singu_contato_id = coalesce(excluded.cliente_singu_contato_id, s.cliente_singu_contato_id),
+        cliente_singu_empresa_id = coalesce(excluded.cliente_singu_empresa_id, s.cliente_singu_empresa_id),
+        origem_detalhe           = coalesce(s.origem_detalhe, '{}') || coalesce(excluded.origem_detalhe, '{}')
+    where (coalesce(excluded.caller_name, s.caller_name),
+           coalesce(excluded.cliente_singu_contato_id, s.cliente_singu_contato_id),
+           coalesce(excluded.cliente_singu_empresa_id, s.cliente_singu_empresa_id),
+           coalesce(s.origem_detalhe, '{}') || coalesce(excluded.origem_detalhe, '{}'))
+      is distinct from
+          (s.caller_name, s.cliente_singu_contato_id, s.cliente_singu_empresa_id, s.origem_detalhe)
+  returning (xmax = 0) as nova -- xmax zerado = linha criada agora
+  )
+  select count(*) filter (where nova), count(*) filter (where not nova)
+    into v_inseridas, v_atualizadas from gravadas;
   return jsonb_build_object('recebidas', v_recebidas, 'inseridas', v_inseridas,
-                            'ja_existiam', v_recebidas - v_inseridas);
+                            'atualizadas', v_atualizadas,
+                            'ja_existiam', v_recebidas - v_inseridas - v_atualizadas);
 end;
 $fn$;
 
@@ -197,6 +216,8 @@ as $fn$
     'ligacoes',            count(s.id),
     'segundos_ligacao',    coalesce(sum(s.duration_seconds), 0),
     'recebidas',           count(s.id) filter (where s.direction = 'inbound'),
+    'audio_na_copia',      count(s.id) filter (where s.origem_detalhe ? 'audio'),
+    'bytes_na_copia',      coalesce(sum((s.origem_detalhe->'audio'->>'bytes')::bigint), 0),
     'com_audio',           count(r.id),
     'bytes_audio',         coalesce(sum(r.file_size_bytes), 0),
     'segundos_audio',      coalesce(sum(r.duration_seconds), 0),

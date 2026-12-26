@@ -114,12 +114,21 @@ begin
   v_json := (select jsonb_agg(jsonb_build_object(
       'ref', 'gravtest-' || n, 'call_id', 'gravtest-call-' || n, 'telefone', '5511900000001',
       'cliente_nome', 'Cliente ficticio', 'atendente_id', 'gravtest-' || least(n, 3), 'atendente_nome', 'Antigo',
-      'iniciada_em', '2025-08-20T12:00:00Z', 'duracao_segundos', 10, 'status', 'completed', 'direcao', 'outbound'))
+      'iniciada_em', '2025-08-20T12:00:00Z', 'duracao_segundos', 10, 'status', 'completed', 'direcao', 'outbound',
+      -- 1, 2 e 3 tem som na copia local; a 4 nunca teve
+      'detalhe', case when n < 4 then '{"audio":{"copia_local":"x.mp3","bytes":5}}'::jsonb else '{"codigo":"304"}'::jsonb end))
     from generate_series(1, 4) n);
   perform pg_temp.cobrar('carga: primeira vez', public.carga_bitrix_ligacoes(v_json),
-    '{"recebidas":4,"inseridas":4,"ja_existiam":0}'::jsonb);
-  perform pg_temp.cobrar('carga: repetir nao duplica', public.carga_bitrix_ligacoes(v_json),
-    '{"recebidas":4,"inseridas":0,"ja_existiam":4}'::jsonb);
+    '{"recebidas":4,"inseridas":4,"atualizadas":0,"ja_existiam":0}'::jsonb);
+  perform pg_temp.cobrar('carga: repetir nao duplica nem mexe', public.carga_bitrix_ligacoes(v_json),
+    '{"recebidas":4,"inseridas":0,"atualizadas":0,"ja_existiam":4}'::jsonb);
+  -- A origem ganhou o vinculo da 4 com o Singu e perdeu o nome do cliente: entra o novo, fica o antigo.
+  perform pg_temp.cobrar('carga: melhora entra', public.carga_bitrix_ligacoes(
+      jsonb_build_array((v_json->3) - 'cliente_nome' || jsonb_build_object('singu_contato_id', pg_temp.id('ana')))),
+    '{"recebidas":1,"inseridas":0,"atualizadas":1,"ja_existiam":0}'::jsonb);
+  perform pg_temp.cobrar('carga: nada vira vazio',
+    (select caller_name || ' ' || (cliente_singu_contato_id = pg_temp.id('ana')) || ' ' || (origem_detalhe->>'codigo')
+       from public.call_sessions where origem_ref = 'gravtest-4'), 'Cliente ficticio true 304');
   -- As quatro entram na lista do cenario: o teste tem de passar tambem com o historico real no banco.
   insert into t_ids (chave, id)
   select origem_ref, id from public.call_sessions where origem_sistema = 'bitrix' and origem_ref like 'gravtest-%';
@@ -140,6 +149,8 @@ begin
          ('call-recordings', 'bitrix/gravtest/2.mp3', '{"size": 222}'),
          ('call-recordings', 'recordings/' || pg_temp.id('s_ana') || '/a.webm', '{"size": 1}'),
          ('data-lake-exports', 'gravtest.ndjson', '{"size": 1}');
+  insert into storage.objects (bucket_id, name, owner_id)
+  values ('virtual-fax-docs', 'gravtest-fax.pdf', pg_temp.id('ana')::text);
   v_json := jsonb_build_array(
     jsonb_build_object('ref','gravtest-1','caminho','bitrix/gravtest/1.mp3','bytes',111,'sha256','a','duracao_segundos',9),
     jsonb_build_object('ref','gravtest-2','caminho','bitrix/gravtest/2.mp3','bytes',999,'sha256','b','duracao_segundos',9),
@@ -177,6 +188,9 @@ begin
     perform pg_temp.cobrar('exportacoes so para admin: ' || v_pessoa,
       (select count(*) from storage.objects where bucket_id = 'data-lake-exports' and name = 'gravtest.ndjson'),
       case when v_pessoa = 'duda' then 1 else 0 end::bigint);
+    perform pg_temp.cobrar('fax da ana visto por ' || v_pessoa,
+      (select count(*) from storage.objects where bucket_id = 'virtual-fax-docs' and name = 'gravtest-fax.pdf'),
+      case when v_pessoa in ('ana', 'gil', 'duda') then 1 else 0 end::bigint);
     -- Ligacao antiga: telefone e cliente seguem a mesma regra da gravacao.
     perform pg_temp.cobrar('ligacoes antigas de ' || v_pessoa,
       (select count(*) from public.call_sessions where origem_ref like 'gravtest-%'),
@@ -199,6 +213,14 @@ begin
       pg_temp.tentar('select public.carga_bitrix_ligacoes(''[]'')'), '42501');
     perform set_config('role', 'none', true);
   end loop;
+
+  -- Sem som no Hello: a 3 tem na copia local, a 4 nao tem em lugar nenhum.
+  perform pg_temp.entrar('duda');
+  perform pg_temp.cobrar('audio arquivado aparece como arquivado',
+    (select string_agg(t.chave || '=' || l.tem_audio || '/' || l.audio_arquivado, ' ' order by t.chave)
+       from public.gravacoes_lista l join pg_temp.t_ids t on t.id = l.ligacao_id where t.chave like 'gravtest-%'),
+    'gravtest-1=true/false gravtest-2=true/false gravtest-3=false/true gravtest-4=false/false');
+  perform set_config('role', 'none', true);
 
   -- ---- pedir para ouvir: decisao e registro -------------------------------
   for v_pessoa, v_json in

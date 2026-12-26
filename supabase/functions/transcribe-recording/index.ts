@@ -1,4 +1,3 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { resilientFetch } from "../_shared/resilience.ts";
@@ -12,7 +11,7 @@ import {
 } from "../_shared/tracker-detection.ts";
 
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: buildCorsHeaders(req) });
   }
@@ -37,6 +36,19 @@ serve(async (req) => {
     if (authError || !user) {
       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
         status: 401,
+        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Desligada por padrao: transcrever manda a voz do cliente a um servico de IA de fora, e a regra
+    // do dono e nao enviar dado de pessoa para fora. So ele libera (secret TRANSCRICAO_GRAVACAO=ligada
+    // e VITE_TRANSCRICAO_GRAVACAO=ligada no build). Vem antes de tudo: nada e lido nem registrado.
+    if (Deno.env.get('TRANSCRICAO_GRAVACAO') !== 'ligada') {
+      return new Response(JSON.stringify({
+        code: 'TRANSCRICAO_DESLIGADA',
+        error: 'A transcrição de gravações está desligada',
+      }), {
+        status: 503,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }

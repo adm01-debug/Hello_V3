@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 
 import { useAuditLog } from '@/hooks/useAuditLog';
 import { logger } from '@/lib/logger';
+import { AVISO_TRANSCRICAO_DESLIGADA, transcricaoLigada } from '@/lib/transcricao-gravacao';
 import { safeFormatDate } from "@/lib/safe-date";
 
 export interface Recording {
@@ -131,6 +132,7 @@ export function useRecordings() {
   };
 
   const handleTranscribe = async (recording: Recording) => {
+    if (!transcricaoLigada()) { toast.info(AVISO_TRANSCRICAO_DESLIGADA); return; }
     setTranscribing(recording.id);
     logCallTranscriptionAccess(recording.call_session_id || recording.id);
     try {

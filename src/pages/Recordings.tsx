@@ -8,6 +8,7 @@ import { Slider } from '@/components/ui/slider';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
  import { formatDuration } from '@/lib/utils';
 import { useRecordings } from '@/hooks/useRecordings';
+import { AVISO_TRANSCRICAO_DESLIGADA, transcricaoLigada } from '@/lib/transcricao-gravacao';
 import { TranscriptionDialog } from '@/components/recordings/TranscriptionDialog';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
@@ -122,7 +123,7 @@ export default function Recordings() {
                         <Button aria-label={playingId === recording.id && isPlaying ? 'Pausar a gravação' : 'Reproduzir a gravação'} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={playingId === recording.id && isPlaying ? 'text-primary' : ''}>
                           {playingId === recording.id && isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                         </Button>
-                        <Button aria-label="Transcrever a gravação" variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id} title="Transcrever gravação">
+                        <Button aria-label="Transcrever a gravação" variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id} aria-disabled={!transcricaoLigada()} className={transcricaoLigada() ? '' : 'opacity-50'} title={transcricaoLigada() ? 'Transcrever gravação' : AVISO_TRANSCRICAO_DESLIGADA}>
                           {transcribing === recording.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
                         </Button>
                         <Button aria-label="Baixar a gravação" variant="ghost" size="icon" onClick={() => handleDownload(recording)}><Download className="h-4 w-4" /></Button>
