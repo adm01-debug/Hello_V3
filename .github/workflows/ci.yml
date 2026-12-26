@@ -74,6 +74,12 @@ jobs:
       - name: Guard • Auditoria estática das Edge Functions
         run: bun scripts/audit-edge-functions.ts
 
+      # Trava a proxima edge que nascer lendo `req.json()` sem schema Zod
+      # consumido ou sem teste de contrato. A divida de hoje esta na allowlist
+      # comentada do proprio script (ver scripts/ci/README-contratos-edge.md).
+      - name: Guard • Edge que lê corpo sem schema de contrato
+        run: node scripts/ci/check-contratos-edge.mjs --check
+
       # O catalogo de docs/edge-functions/README.md e a fonte que o dono e os
       # agentes leem como estado real; divergencia silenciosa ja custou
       # classificacao errada de autorizacao (etapa 287 / A-112).

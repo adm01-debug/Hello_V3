@@ -157,17 +157,15 @@ provam o contrato da resposta.
 4. Apague a entrada das allowlists. O guard falha se voce esquecer o passo 4 depois
    do 1 ou do 3 — allowlist suja e erro, nao aviso.
 
-## Linha para o dono registrar no CI
+## Registro no CI
 
-Em `.github/workflows/ci.yml`, **depois da linha 75** (`run: bun scripts/audit-edge-functions.ts`;
-inserir depois da 74 partiria aquele passo em dois e o workflow ficaria invalido)
-(`        run: bun scripts/audit-edge-functions.ts`), inserir:
+Registrado no job `quality` de `.github/workflows/ci.yml`, logo depois do guard de
+auditoria estatica das edges:
 
 ```yaml
-
       - name: Guard • Edge que lê corpo sem schema de contrato
         run: node scripts/ci/check-contratos-edge.mjs --check
 ```
 
-(6 espacos antes do `- name:`, 8 antes do `run:`, separador `•`, igual aos outros
-guards do job.) Nenhum arquivo de `.github/` foi alterado por este trabalho.
+Mexer em `.github/workflows/` precisa do aval do dono (AGENTS.md, Fluxo Git, regra 8),
+entao esse registro vem numa PR propria, que fica aberta ate ele aprovar.
