@@ -11,7 +11,7 @@
 begin;
 
 create temp table t_ids (chave text primary key, id uuid not null default gen_random_uuid()) on commit drop;
-grant select on t_ids to authenticated, service_role;
+grant select on t_ids to authenticated;
 
 create function pg_temp.id(p text) returns uuid language sql stable as
   $$ select id from pg_temp.t_ids where chave = p $$;
@@ -120,13 +120,17 @@ begin
     '{"recebidas":4,"inseridas":4,"ja_existiam":0}'::jsonb);
   perform pg_temp.cobrar('carga: repetir nao duplica', public.carga_bitrix_ligacoes(v_json),
     '{"recebidas":4,"inseridas":0,"ja_existiam":4}'::jsonb);
+  -- As quatro entram na lista do cenario: o teste tem de passar tambem com o historico real no banco.
+  insert into t_ids (chave, id)
+  select origem_ref, id from public.call_sessions where origem_sistema = 'bitrix' and origem_ref like 'gravtest-%';
+
   -- Evento sem destino ativo fica em evento_publicacao_falha; com destino, em outbox. As do Hello
   -- (3) provam que a contagem enxerga o que sai; as antigas nao podem aparecer.
   perform pg_temp.cobrar('barramento: hello sai, antiga nao', (
     select jsonb_build_object('hello', count(*) filter (where origem_sistema is null),
                               'antiga', count(*) filter (where origem_sistema = 'bitrix'))
       from public.call_sessions s
-     where (s.id in (select id from t_ids) or s.origem_ref like 'gravtest-%')
+     where s.id in (select id from t_ids)
        and (exists (select 1 from public.outbox o where o::text like '%' || s.id || '%')
          or exists (select 1 from public.evento_publicacao_falha f where f::text like '%' || s.id || '%'))),
     '{"hello":3,"antiga":0}'::jsonb);
@@ -162,8 +166,9 @@ begin
     perform pg_temp.entrar(v_pessoa);
     perform pg_temp.cobrar('visao de ' || v_pessoa, jsonb_build_object(
       'com', (select count(*) from public.gravacoes_lista l where l.tem_audio
-                and (l.ligacao_id in (select id from pg_temp.t_ids) or l.origem = 'bitrix' or l.id = pg_temp.id('r_orfa'))),
-      'sem', (select count(*) from public.gravacoes_lista l where not l.tem_audio and l.origem = 'bitrix'),
+                and (l.ligacao_id in (select id from pg_temp.t_ids) or l.id = pg_temp.id('r_orfa'))),
+      'sem', (select count(*) from public.gravacoes_lista l where not l.tem_audio
+                and l.ligacao_id in (select id from pg_temp.t_ids)),
       'tabela', (select count(*) from public.call_recordings r
                   where r.id in (select id from pg_temp.t_ids) or r.file_path like 'bitrix/gravtest/%')),
       v_json);
@@ -252,17 +257,17 @@ begin
   perform pg_temp.cobrar('ligacao antiga nao muda pelo cliente',
     (select count(*) from public.call_sessions where origem_ref like 'gravtest-%' and caller_name = 'x'), 0::bigint);
 
-  -- ---- nem o servidor apaga -----------------------------------------------
-  perform set_config('role', 'service_role', true);
-  perform pg_temp.cobrar('service_role apagar gravacao',  pg_temp.tentar('delete from public.call_recordings'), '42501');
-  perform pg_temp.cobrar('service_role apagar escuta',    pg_temp.tentar('delete from public.gravacao_escutas'), '42501');
-  perform pg_temp.cobrar('service_role apagar ligacao antiga',
+  -- ---- nem o dono do banco apaga ------------------------------------------
+  -- Vale para service_role tambem: o gatilho nao olha quem pede.
+  perform pg_temp.cobrar('dono apagar gravacao',       pg_temp.tentar('delete from public.call_recordings'), '42501');
+  perform pg_temp.cobrar('dono esvaziar gravacoes',    pg_temp.tentar('truncate public.call_recordings cascade'), '42501');
+  perform pg_temp.cobrar('dono apagar escuta',         pg_temp.tentar('delete from public.gravacao_escutas'), '42501');
+  perform pg_temp.cobrar('dono alterar escuta',        pg_temp.tentar('update public.gravacao_escutas set usuario_nome = ''x'''), '42501');
+  perform pg_temp.cobrar('dono esvaziar escutas',      pg_temp.tentar('truncate public.gravacao_escutas'), '42501');
+  perform pg_temp.cobrar('dono apagar ligacao antiga',
     pg_temp.tentar('delete from public.call_sessions where origem_ref like ''gravtest-%'''), '42501');
-  perform pg_temp.cobrar('service_role apagar ligacao com gravacao',
+  perform pg_temp.cobrar('dono apagar ligacao com gravacao',
     pg_temp.tentar(format('delete from public.call_sessions where id = %L', pg_temp.id('s_ana'))), '23503');
-  perform set_config('role', 'none', true);
-  perform pg_temp.cobrar('dono do banco alterar escuta', pg_temp.tentar('update public.gravacao_escutas set usuario_nome = ''x'''), '42501');
-  perform pg_temp.cobrar('dono do banco esvaziar escutas', pg_temp.tentar('truncate public.gravacao_escutas'), '42501');
 
   -- ---- quem sai da equipe, sai da escuta ----------------------------------
   update public.rh_colaboradores_espelho set supervisor_origem_id = pg_temp.id('c_beto') where origem_id = pg_temp.id('c_ana');

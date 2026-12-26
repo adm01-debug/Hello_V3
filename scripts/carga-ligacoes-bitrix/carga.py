@@ -149,7 +149,8 @@ def lotes(itens, n):
 
 
 def carregar_ligacoes(hello, feito, linhas):
-    falta = [l for l in linhas if l["ref"] not in feito.refs("ligacoes")]
+    prontas = feito.refs("ligacoes")
+    falta = [l for l in linhas if l["ref"] not in prontas]
     print(f"ligacoes: {len(linhas)} na origem, {len(falta)} a enviar", flush=True)
     novas = 0
     for lote in lotes(falta, 500):
@@ -161,7 +162,8 @@ def carregar_ligacoes(hello, feito, linhas):
 
 def carregar_audios(hello, feito, linhas, paralelo):
     todas = [l for l in linhas if l["audio"]]
-    falta = [l for l in todas if l["ref"] not in feito.refs("audios")]
+    prontas = feito.refs("audios")
+    falta = [l for l in todas if l["ref"] not in prontas]
     total = sum(l["audio"]["bytes"] for l in falta)
     print(f"audios: {len(todas)} na origem, {len(falta)} a enviar ({total / 1e9:.2f} GB)", flush=True)
 
