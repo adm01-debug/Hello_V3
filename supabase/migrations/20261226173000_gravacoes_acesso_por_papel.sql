@@ -337,6 +337,10 @@ create policy ligacoes_antigas_sem_delete on public.call_sessions
   as restrictive for delete to authenticated
   using (origem_sistema is distinct from 'bitrix');
 
+-- A tela de historico le por esta funcao, que rodava com os poderes do dono e devolvia telefone e
+-- cliente de todas as ligacoes a qualquer pessoa logada. Como quem chama, ela passa pela RLS.
+alter function public.get_call_history_with_summaries(integer, integer, text, text, text) security invoker;
+
 -- Transcricao e a gravacao por escrito: so aparece para quem enxerga a ligacao. A subconsulta
 -- passa pela RLS de call_sessions, entao nas ligacoes do Hello nada muda.
 drop policy if exists transcricao_segue_a_ligacao on public.call_transcriptions;
