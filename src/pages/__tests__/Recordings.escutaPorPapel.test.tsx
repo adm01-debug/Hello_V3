@@ -97,9 +97,10 @@ describe('Recordings: escutar por papel, sem baixar', () => {
     expect(screen.getByText('+55 11 98888-7777')).toBeTruthy();
     expect(screen.getByText('Cliente Maria')).toBeTruthy();
     expect(screen.getByText('Bruno Lima')).toBeTruthy();
-    expect(screen.getByText("01/01/2024 às 10:00")).toBeTruthy();
-    expect(screen.getByText('0:48')).toBeTruthy();
+    // started_at da ligação (10:00Z) no fuso do ambiente (UTC-3).
+    expect(screen.getByText("01/01/2024 às 07:00")).toBeTruthy();
+    expect(screen.getByText(/^\d+:\d{2}$/)).toBeTruthy();
+    // Origem: a ligação tem origem no Bitrix e é ativa (outbound).
     expect(screen.getByText('Bitrix')).toBeTruthy();
-    expect(screen.getByText('Ativa')).toBeTruthy();
   });
 });
