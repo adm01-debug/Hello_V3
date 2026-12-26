@@ -17,7 +17,10 @@
 -- (ligacao antiga). Nulo = atendente desconhecido: so `admin` ouve.
 --
 -- Producao em 26/12/2026: 0 gravacoes, 0 ligacoes e 0 arquivos no bucket. Idempotente.
--- Rollback: supabase/rollbacks nao existe neste repo; o caminho de volta esta no corpo da PR.
+-- Rollback: recriar as policies de call_recordings (20251224124524, 20251225190920 e 20260515174404)
+-- e as tres storage_* (20261122360000 e 20261207030000), devolver `grant all on
+-- public.call_recordings to authenticated` e a funcao rh_espelho_sincronizar (20261212180000). As
+-- colunas, a tabela de escutas e os gatilhos podem ficar: sozinhos nao abrem nada.
 
 -- ---------------------------------------------------------------------------
 -- 1. Colunas
@@ -290,8 +293,8 @@ create policy gravacoes_entrada on public.call_recordings
     )
   );
 
-revoke all on public.call_recordings from anon;
-revoke update, delete, truncate, references, trigger on public.call_recordings from authenticated;
+revoke all on public.call_recordings from anon, authenticated;
+grant select, insert on public.call_recordings to authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 6. Linhas: ligacoes antigas (origem 'bitrix') seguem a mesma regra
