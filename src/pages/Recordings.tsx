@@ -1,4 +1,4 @@
-import { Play, Pause, Download, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Calendar, Clock, Users, Trash2, FileText, ChevronDown } from 'lucide-react';
+import { Play, Pause, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Clock, Users, Trash2, FileText, ChevronDown, Phone, User } from 'lucide-react';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -7,7 +7,7 @@ import { SearchInput } from '@/components/ui/search-input';
 import { Slider } from '@/components/ui/slider';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
  import { formatDuration } from '@/lib/utils';
-import { useRecordings } from '@/hooks/useRecordings';
+import { useRecordings, type Recording } from '@/hooks/useRecordings';
 import { TranscriptionDialog } from '@/components/recordings/TranscriptionDialog';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
@@ -15,11 +15,19 @@ import { useEffect } from 'react';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 import { EmptyState } from '@/components/ui/empty-state';
 
-const formatFileSize = (bytes: number | null) => {
-  if (!bytes) return '-';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+/** Gravação da ligação antiga: a linha existe, mas o arquivo de áudio não. */
+const semAudio = (r: Recording) => !r.file_path;
+
+const duracaoDa = (r: Recording) => {
+  const segundos = r.duration_seconds ?? r.call_sessions?.duration_seconds ?? null;
+  return segundos ? formatDuration(segundos) : '-';
+};
+
+const origemDa = (r: Recording) => {
+  const s = r.call_sessions;
+  if (s?.origem_sistema) return <Badge variant="secondary" className="text-xs">{s.origem_sistema}</Badge>;
+  if (s?.direction) return <Badge variant="outline" className="text-xs">{s.direction === 'outbound' ? 'Ativa' : 'Receptiva'}</Badge>;
+  return <span className="text-muted-foreground">-</span>;
 };
 
 export default function Recordings() {
@@ -29,7 +37,7 @@ export default function Recordings() {
     recordings, allRecordingsCount, totalCount, hasMore, loadingMore, loadMore, loading, searchTerm, setSearchTerm,
     playingId, isPlaying, currentTime, duration, volume, setVolume, isMuted, setIsMuted,
     transcribing, analyzingSentiment, transcriptionDialog, setTranscriptionDialog, currentTranscription,
-    currentRecording, handlePlay, handleSeek, handleSkip, handleDownload, handleDelete, handleTranscribe, handleAnalyzeSentiment,
+    currentRecording, handlePlay, handleSeek, handleSkip, handleDelete, handleTranscribe, handleAnalyzeSentiment,
   } = useRecordings();
 
   const {
@@ -105,27 +113,35 @@ export default function Recordings() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Data/Hora</TableHead><TableHead>Duração</TableHead><TableHead>Participantes</TableHead>
-                  <TableHead>Tamanho</TableHead><TableHead>Conferência</TableHead><TableHead className="text-right">Ações</TableHead>
+                  <TableHead>Data/Hora</TableHead><TableHead>Telefone</TableHead><TableHead>Cliente</TableHead>
+                  <TableHead>Atendente</TableHead><TableHead>Origem</TableHead><TableHead>Duração</TableHead>
+                  <TableHead>Participantes</TableHead><TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {recordings.map((recording) => (
                   <TableRow key={recording.id} className={playingId === recording.id ? 'bg-muted/50' : ''}>
-                    <TableCell><div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" />{safeFormatDatePtBR(recording.recorded_at, "dd/MM/yyyy 'às' HH:mm")}</div></TableCell>
-                    <TableCell><div className="flex items-center gap-2"><Clock className="h-4 w-4 text-muted-foreground" />{recording.duration_seconds ? formatDuration(recording.duration_seconds) : '-'}</div></TableCell>
+                    <TableCell><div className="flex items-center gap-2">{safeFormatDatePtBR(recording.call_sessions?.started_at ?? recording.recorded_at, "dd/MM/yyyy 'às' HH:mm")}</div></TableCell>
+                    <TableCell>{recording.call_sessions?.caller_phone ? <div className="flex items-center gap-2"><Phone className="h-4 w-4 text-muted-foreground" />{recording.call_sessions.caller_phone}</div> : <span className="text-muted-foreground">-</span>}</TableCell>
+                    <TableCell>{recording.call_sessions?.caller_name || <span className="text-muted-foreground">-</span>}</TableCell>
+                    <TableCell>{recording.call_sessions?.agent_name ? <div className="flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground" />{recording.call_sessions.agent_name}</div> : <span className="text-muted-foreground">-</span>}</TableCell>
+                    <TableCell>{origemDa(recording)}</TableCell>
+                    <TableCell><div className="flex items-center gap-2"><Clock className="h-4 w-4 text-muted-foreground" />{duracaoDa(recording)}</div></TableCell>
                     <TableCell><div className="flex items-center gap-2"><Users className="h-4 w-4 text-muted-foreground" />{recording.participant_count || 1}</div></TableCell>
-                    <TableCell>{formatFileSize(recording.file_size_bytes)}</TableCell>
-                    <TableCell>{recording.conference_id ? <Badge variant="outline" className="font-mono text-xs">{recording.conference_id.slice(0, 8)}...</Badge> : <span className="text-muted-foreground">-</span>}</TableCell>
                     <TableCell>
                       <div className="flex items-center justify-end gap-2">
-                        <Button aria-label={playingId === recording.id && isPlaying ? 'Pausar a gravação' : 'Reproduzir a gravação'} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={playingId === recording.id && isPlaying ? 'text-primary' : ''}>
-                          {playingId === recording.id && isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                        </Button>
+                        {semAudio(recording) ? (
+                          <Badge variant="outline" className="text-xs" title="Gravação sem áudio: a ligação foi registrada, mas o arquivo não foi gerado (ramal sem gravação ou falha no envio)">
+                            Sem áudio
+                          </Badge>
+                        ) : (
+                          <Button aria-label={playingId === recording.id && isPlaying ? 'Pausar a gravação' : 'Ouvir a gravação'} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={playingId === recording.id && isPlaying ? 'text-primary' : ''}>
+                            {playingId === recording.id && isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                          </Button>
+                        )}
                         <Button aria-label="Transcrever a gravação" variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id} title="Transcrever gravação">
                           {transcribing === recording.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
                         </Button>
-                        <Button aria-label="Baixar a gravação" variant="ghost" size="icon" onClick={() => handleDownload(recording)}><Download className="h-4 w-4" /></Button>
                         <Button aria-label="Excluir a gravação" variant="ghost" size="icon" onClick={() => handleDelete(recording)} className="text-destructive hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
                       </div>
                     </TableCell>
