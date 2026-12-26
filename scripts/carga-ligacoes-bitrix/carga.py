@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Carga unica das ligacoes antigas (Bitrix) no Hello: registro de todas, audio das que tem.
+"""Carga unica das ligacoes antigas (Bitrix) no Hello, em duas partes independentes.
 
-Sem --gravar so le a origem e mostra o que faria (nao abre rede). Pode ser interrompida e
-repetida: o que ja entrou nao entra de novo. Uso, ordem e limites no README.md ao lado.
+  --parte registro   todas as ligacoes; a que tem som guarda onde esta a copia local
+  --parte audios     os sons, depois, quando houver espaco; completa o que a primeira deixou
+
+Sem --gravar so le a origem e mostra o que faria (nao abre rede). Qualquer parte pode ser
+interrompida e repetida: o que ja entrou nao entra de novo. Detalhe no README.md ao lado.
 
 Nenhuma mensagem mostra telefone, nome ou arquivo: so o numero da ligacao na origem.
 """
@@ -11,7 +14,12 @@ import urllib.error, urllib.request
 from pathlib import Path
 
 BUCKET = "call-recordings"
-ETAPAS = ["usuarios", "ligacoes", "audios", "conferir"]
+# O que cada parte promete deixar igual a origem.
+CONFERE = {
+    "registro": ["ligacoes", "segundos_ligacao", "recebidas", "sem_atendente", "usuarios",
+                 "audio_na_copia", "bytes_na_copia"],
+    "audios": ["ligacoes", "com_audio", "bytes_audio", "segundos_audio", "arquivos_no_bucket"],
+}
 # 304 e 480/486/408/603: tocou e nao virou conversa. 603-S: quem ligou desistiu.
 SITUACAO = {"200": "completed", "304": "missed", "480": "missed", "486": "missed", "408": "missed",
             "603": "missed", "603-S": "cancelled"}
@@ -64,6 +72,8 @@ def montar(ref, d, reg, arquivos, erros):
                      "bytes": tamanho, "sha256": sha, "duracao_segundos": inteiro(dur_audio)}
         else:
             erros.append((ref, f"tem gravacao na origem mas o arquivo esta '{situacao}'"))
+    copia = audio and {"copia_local": d.get("anexo_relativo"), "bytes": audio["bytes"], "sha256": audio["sha256"],
+                       "duracao_segundos": audio["duracao_segundos"]}
     return {"ref": ref, "audio": audio, "ligacao": {
         "ref": ref, "call_id": call_id, "telefone": telefone, "cliente_nome": d.get("cliente_nome"),
         "atendente_id": usuario or None, "atendente_nome": d.get("atendente_nome"),
@@ -73,7 +83,7 @@ def montar(ref, d, reg, arquivos, erros):
         "detalhe": {k: v for k, v in {
             "codigo": codigo, "ramal": d.get("ramal"), "atividade_id": d.get("atividade_id"),
             "cliente_tipo": d.get("cliente_tipo"), "cliente_id": d.get("cliente_id"),
-            "audio_na_origem": bool(file_id)}.items() if v is not None}}}
+            "audio": copia}.items() if v is not None}}}
 
 
 def inteiro(v):
@@ -88,7 +98,8 @@ def resumo(linhas, usuarios):
             "bytes_audio": sum(a["bytes"] for a in som),
             "segundos_audio": sum(a["duracao_segundos"] or 0 for a in som),
             "sem_atendente": sum(l["atendente_id"] is None for l in lig),
-            "usuarios": len(usuarios), "arquivos_no_bucket": len(som)}
+            "usuarios": len(usuarios), "arquivos_no_bucket": len(som),
+            "audio_na_copia": len(som), "bytes_na_copia": sum(a["bytes"] for a in som)}
 
 
 # ---------------------------------------------------------------- destino
@@ -129,18 +140,18 @@ class Hello:
 
 
 class Feito:
-    """O que ja entrou, por destino. Perder este arquivo so custa tempo: o banco recusa repetido."""
+    """Audios que ja entraram, por destino. Perder este arquivo so custa tempo: o banco recusa repetido."""
 
     def __init__(self, caminho: Path, destino: str):
         caminho.parent.mkdir(parents=True, exist_ok=True)
         self.db, self.destino = sqlite3.connect(caminho), destino
-        self.db.execute("create table if not exists feito (destino text, etapa text, ref text, primary key (destino, etapa, ref))")
+        self.db.execute("create table if not exists audio (destino text, ref text, primary key (destino, ref))")
 
-    def refs(self, etapa):
-        return {r for (r,) in self.db.execute("select ref from feito where destino=? and etapa=?", (self.destino, etapa))}
+    def refs(self):
+        return {r for (r,) in self.db.execute("select ref from audio where destino=?", (self.destino,))}
 
-    def marcar(self, etapa, refs):
-        self.db.executemany("insert or ignore into feito values (?,?,?)", [(self.destino, etapa, r) for r in refs])
+    def marcar(self, refs):
+        self.db.executemany("insert or ignore into audio values (?,?)", [(self.destino, r) for r in refs])
         self.db.commit()
 
 
@@ -148,21 +159,18 @@ def lotes(itens, n):
     return (itens[i:i + n] for i in range(0, len(itens), n))
 
 
-def carregar_ligacoes(hello, feito, linhas):
-    prontas = feito.refs("ligacoes")
-    falta = [l for l in linhas if l["ref"] not in prontas]
-    print(f"ligacoes: {len(linhas)} na origem, {len(falta)} a enviar", flush=True)
-    novas = 0
-    for lote in lotes(falta, 500):
+def carregar_ligacoes(hello, linhas):
+    """Sempre envia todas: sao poucos lotes, e assim o que melhorou na origem tambem chega."""
+    soma = {"inseridas": 0, "atualizadas": 0, "ja_existiam": 0}
+    for lote in lotes(linhas, 500):
         r = hello.rpc("carga_bitrix_ligacoes", p_lote=[l["ligacao"] for l in lote])
-        novas += r["inseridas"]
-        feito.marcar("ligacoes", [l["ref"] for l in lote])
-    print(f"ligacoes: {novas} novas, {len(falta) - novas} ja estavam no Hello", flush=True)
+        soma = {k: v + r[k] for k, v in soma.items()}
+    print(f"ligacoes: {soma['inseridas']} novas, {soma['atualizadas']} atualizadas, {soma['ja_existiam']} ja estavam iguais", flush=True)
 
 
 def carregar_audios(hello, feito, linhas, paralelo):
     todas = [l for l in linhas if l["audio"]]
-    prontas = feito.refs("audios")
+    prontas = feito.refs()
     falta = [l for l in todas if l["ref"] not in prontas]
     total = sum(l["audio"]["bytes"] for l in falta)
     print(f"audios: {len(todas)} na origem, {len(falta)} a enviar ({total / 1e9:.2f} GB)", flush=True)
@@ -190,7 +198,7 @@ def carregar_audios(hello, feito, linhas, paralelo):
                      "sha256": l["audio"]["sha256"], "duracao_segundos": l["audio"]["duracao_segundos"]} for l in certos])
                 recusadas = set(r["sem_ligacao"]) | set(r["sem_arquivo"])
                 erros += [(ref, "recusada: sem ligacao no Hello ou tamanho diferente no bucket") for ref in recusadas]
-                feito.marcar("audios", [l["ref"] for l in certos if l["ref"] not in recusadas])
+                feito.marcar([l["ref"] for l in certos if l["ref"] not in recusadas])
             enviados += sum(l["audio"]["bytes"] for l in certos)
             if n % 10 == 0:
                 print(f"  {min(n * 100, len(falta))}/{len(falta)} · {enviados / 1e9:.2f} GB · {enviados / 1e6 / (time.time() - inicio):.1f} MB/s", flush=True)
@@ -201,10 +209,11 @@ def carregar_audios(hello, feito, linhas, paralelo):
     return erros
 
 
-def conferir(hello, esperado):
+def conferir(hello, esperado, parte):
     obtido, iguais = hello.rpc("carga_bitrix_conferir"), True
     print(f"{'':20}{'origem':>16}{'Hello':>16}")
-    for campo, valor in esperado.items():
+    for campo in CONFERE[parte]:
+        valor = esperado[campo]
         ok = obtido[campo] == valor
         iguais &= ok
         print(f"{campo:20}{valor:>16}{obtido[campo]:>16}  {'igual' if ok else 'DIFERENTE'}")
@@ -215,17 +224,16 @@ def conferir(hello, esperado):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--fonte", type=Path, required=True, help="pasta com timeline/, bruto/ e estado/anexos.sqlite")
+    p.add_argument("--parte", choices=list(CONFERE), help="obrigatorio com --gravar")
     p.add_argument("--gravar", action="store_true", help="envia de verdade (padrao: so simula)")
-    p.add_argument("--etapas", default="usuarios,ligacoes,audios,conferir")
     p.add_argument("--amostra", type=int, help="so N ligacoes, espalhadas pelo periodo")
     p.add_argument("--espaco-autorizado-gb", type=float, default=0,
-                   help="espaco liberado para os audios; sem ele a etapa audios nao roda")
+                   help="espaco liberado para os audios; sem ele a parte audios nao roda")
     p.add_argument("--paralelo", type=int, default=4)
     p.add_argument("--estado", type=Path, default=Path.home() / "projetos/_arquivos/hello-carga/feito.sqlite")
     a = p.parse_args()
-    etapas = a.etapas.split(",")
-    if set(etapas) - set(ETAPAS):
-        p.error(f"etapas validas: {', '.join(ETAPAS)}")
+    if a.gravar and not a.parte:
+        p.error("com --gravar, diga a parte: registro ou audios")
 
     linhas, usuarios, erros, no_registro = ler_origem(a.fonte)
     if a.amostra:
@@ -251,23 +259,26 @@ def main():
         return 1 if faltando or erros else 0
 
     gb = esperado["bytes_audio"] / 1e9
-    if "audios" in etapas and gb > a.espaco_autorizado_gb:
+    if a.parte == "audios" and gb > a.espaco_autorizado_gb:
         print(f"PARADO: os audios somam {gb:.2f} GB e o espaco autorizado e {a.espaco_autorizado_gb:.2f} GB."
               " Confirme o plano do Supabase e informe --espaco-autorizado-gb.")
         return 2
 
     hello = Hello()
-    feito = Feito(a.estado, hello.url)
     falhas = []
-    if "usuarios" in etapas:
+    if a.parte == "registro":
         print(f"usuarios: {hello.rpc('carga_bitrix_usuarios', p_lote=usuarios)} enviados")
-    if "ligacoes" in etapas:
-        carregar_ligacoes(hello, feito, linhas)
-    if "audios" in etapas:
-        falhas = carregar_audios(hello, feito, linhas, a.paralelo)
+        carregar_ligacoes(hello, linhas)
+    else:
+        # Audio sem ligacao seria recusado um a um depois de enviado: confere antes de gastar espaco.
+        no_hello = hello.rpc("carga_bitrix_conferir")["ligacoes"]
+        if no_hello < len(linhas):
+            print(f"PARADO: {no_hello} de {len(linhas)} ligacoes no Hello. Rode antes --parte registro.")
+            return 2
+        falhas = carregar_audios(hello, Feito(a.estado, hello.url), linhas, a.paralelo)
         for ref, motivo in falhas[:50]:
             print(f"  ligacao {ref}: {motivo}")
-    certo = conferir(hello, esperado) if "conferir" in etapas else True
+    certo = conferir(hello, esperado, a.parte)
     print("resultado:", "igual a origem" if certo and not falhas else "INCOMPLETO, rode de novo")
     return 0 if certo and not falhas else 1
 

@@ -2120,33 +2120,43 @@ export type Database = {
       }
       call_transcriptions: {
         Row: {
-          call_session_id: string
+          call_session_id: string | null
           created_at: string
           end_time: number | null
+          gravacao_id: string | null
           id: string
           speaker: string
           start_time: number | null
           text: string
         }
         Insert: {
-          call_session_id: string
+          call_session_id?: string | null
           created_at?: string
           end_time?: number | null
+          gravacao_id?: string | null
           id?: string
           speaker: string
           start_time?: number | null
           text: string
         }
         Update: {
-          call_session_id?: string
+          call_session_id?: string | null
           created_at?: string
           end_time?: number | null
+          gravacao_id?: string | null
           id?: string
           speaker?: string
           start_time?: number | null
           text?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "call_transcriptions_gravacao_id_fkey"
+            columns: ["gravacao_id"]
+            isOneToOne: false
+            referencedRelation: "call_recordings"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "call_transcriptions_call_session_id_fkey"
             columns: ["call_session_id"]
@@ -8130,6 +8140,7 @@ export type Database = {
       gravacoes_lista: {
         Row: {
           atendente_nome: string | null
+          audio_arquivado: boolean | null
           cliente_nome: string | null
           direcao: string | null
           duracao_segundos: number | null

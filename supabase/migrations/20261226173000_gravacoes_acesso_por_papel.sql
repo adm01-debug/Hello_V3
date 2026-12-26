@@ -25,7 +25,8 @@
 -- ---------------------------------------------------------------------------
 -- 1. Colunas
 -- ---------------------------------------------------------------------------
-alter table public.call_sessions            add column if not exists atendente_ref text;
+alter table public.call_sessions            add column if not exists atendente_ref text,
+                                            add column if not exists origem_detalhe jsonb;
 alter table public.call_recordings          add column if not exists atendente_ref text;
 alter table public.bitrix_users             add column if not exists colaborador_origem_id uuid;
 alter table public.rh_colaboradores_espelho add column if not exists supervisor_origem_id uuid;
@@ -169,7 +170,7 @@ language plpgsql
 set search_path = ''
 as $fn$
 begin
-  raise exception '%.%: % recusado, gravacao e registro de escuta nao se apagam (regra do dono, 26/12/2026)',
+  raise exception '%.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)',
     tg_table_schema, tg_table_name, tg_op using errcode = '42501';
 end;
 $fn$;
@@ -341,12 +342,52 @@ alter function public.get_call_history_with_summaries(integer, integer, text, te
 -- Ja existe em producao; escrito aqui para a funcao nao depender do privilegio padrao do projeto.
 grant select on public.call_summaries to authenticated;
 
--- Transcricao e a gravacao por escrito: so aparece para quem enxerga a ligacao. A subconsulta
--- passa pela RLS de call_sessions, entao nas ligacoes do Hello nada muda.
+-- Transcricao e a gravacao por escrito. A que nasce de uma gravacao (gravacao_id) segue exatamente
+-- o acesso do audio; a feita ao vivo segue a ligacao, como hoje. As subconsultas passam pela RLS de
+-- call_recordings e call_sessions. Gravacao sem ligacao (conferencia) tambem guarda o texto.
+alter table public.call_transcriptions
+  add column if not exists gravacao_id uuid references public.call_recordings(id) on delete restrict,
+  alter column call_session_id drop not null;
+alter table public.call_transcriptions drop constraint if exists transcricao_tem_origem;
+alter table public.call_transcriptions add constraint transcricao_tem_origem
+  check (call_session_id is not null or gravacao_id is not null);
+create index if not exists idx_call_transcriptions_gravacao
+  on public.call_transcriptions (gravacao_id, start_time) where gravacao_id is not null;
+
+comment on column public.call_transcriptions.gravacao_id is
+  'Gravacao que originou o texto (edge transcribe-recording). Nulo = transcricao feita ao vivo.';
+
 drop policy if exists transcricao_segue_a_ligacao on public.call_transcriptions;
 create policy transcricao_segue_a_ligacao on public.call_transcriptions
   as restrictive for select to authenticated
-  using (exists (select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id));
+  using (case when gravacao_id is not null
+    then exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id)
+    else exists (select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id) end);
+
+drop policy if exists transcricao_de_quem_ouve on public.call_transcriptions;
+create policy transcricao_de_quem_ouve on public.call_transcriptions
+  for select to authenticated
+  using (gravacao_id is not null
+    and exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id));
+
+-- Ja existe em producao; escrito aqui para nao depender do privilegio padrao do projeto.
+grant select, insert, update on public.call_transcriptions to authenticated;
+
+-- O texto de uma gravacao so entra pela edge e nao se altera; nenhuma transcricao se apaga.
+drop policy if exists transcricao_de_gravacao_so_pela_edge on public.call_transcriptions;
+create policy transcricao_de_gravacao_so_pela_edge on public.call_transcriptions
+  as restrictive for insert to authenticated with check (gravacao_id is null);
+drop policy if exists transcricao_de_gravacao_nao_muda on public.call_transcriptions;
+create policy transcricao_de_gravacao_nao_muda on public.call_transcriptions
+  as restrictive for update to authenticated using (gravacao_id is null) with check (gravacao_id is null);
+drop trigger if exists transcricao_nao_apaga on public.call_transcriptions;
+create trigger transcricao_nao_apaga
+  before delete on public.call_transcriptions
+  for each row execute function public.gravacao_recusa_apagar();
+drop trigger if exists transcricao_nao_trunca on public.call_transcriptions;
+create trigger transcricao_nao_trunca
+  before truncate on public.call_transcriptions
+  for each statement execute function public.gravacao_recusa_apagar();
 
 -- ---------------------------------------------------------------------------
 -- 7. Arquivos
@@ -531,7 +572,9 @@ with (security_invoker = true) as
          coalesce(s.duration_seconds, r.duration_seconds) as duracao_segundos,
          s.direction                                     as direcao,
          s.status                                        as status,
-         coalesce(s.origem_sistema, 'hello')             as origem
+         coalesce(s.origem_sistema, 'hello')             as origem,
+         -- O som existe na copia local do sistema antigo, mas ainda nao foi trazido para o Hello.
+         r.id is null and coalesce(s.origem_detalhe ? 'audio', false) as audio_arquivado
     from public.call_sessions s
     left join public.call_recordings r on r.call_session_id = s.id
    where s.status not in ('active', 'ringing', 'on_hold')
@@ -539,7 +582,7 @@ with (security_invoker = true) as
           or s.atendente_ref = any (array(select public.gravacao_atendentes_visiveis())))
   union all
   select r.id, null, r.id, true, null, null, null, r.recorded_at, r.duration_seconds, null, null,
-         case when r.source = 'internal' then 'hello' else r.source end
+         case when r.source = 'internal' then 'hello' else r.source end, false
     from public.call_recordings r
    where r.call_session_id is null;
 
