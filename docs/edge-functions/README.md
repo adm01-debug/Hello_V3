@@ -128,8 +128,8 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `wavoip-call` | edge-stub-ok: NÃO implementa a API Wavoip — e não finge que implementa. | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 65 |
 | `webauthn-authenticate` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `WEBAUTHN_ALLOWED_ORIGINS` | 232 |
 | `webauthn-challenge` | Emite o desafio de autenticacao WebAuthn para um login SEM sessao ativa. | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 137 |
-| `webhook-handler` | — | publico | sim | sim | — | src 2 / mig 0 / edge 2 / e2e 0 | — | 231 |
-| `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | sim | sim | — | src 0 / mig 0 / edge 2 / e2e 0 | `WEBHOOK_ENFORCE_WAVOIP_SIGNATURE` | 302 |
+| `webhook-handler` | — | publico | sim | sim | — | src 2 / mig 0 / edge 2 / e2e 0 | — | 238 |
+| `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | sim | sim | — | src 0 / mig 0 / edge 2 / e2e 0 | `WEBHOOK_ENFORCE_WAVOIP_SIGNATURE` | 310 |
 | `whatsapp-rewrite` | — | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 196 |
 
 ## Funções sem chamador no repositório

@@ -13,6 +13,7 @@ import { parseNumericSafely } from "../_shared/numeric-schemas.ts";
 import {
   type ContractVersion,
   DEFAULT_CONTRACT_VERSION,
+  descontinuacaoHeaders,
   invalidJsonResponse,
   resolveContractVersionDetalhada,
   unknownVersionResponse,
@@ -57,12 +58,12 @@ export async function handler(req: Request): Promise<Response> {
 
   const contratoHeaders = { ...cors, 'x-request-id': requestId };
 
-  // Versao do contrato (?v= ou x-contract-version), como whatsapp-inbound ja fazia.
-  // Desconhecida na QUERY cai no v1 (a URL ja esta cadastrada no provedor; 4xx aqui
-  // descartaria o evento, porque provedor nao reentrega 4xx) e so avisa no log —
-  // mesma escolha de whatsapp-inbound/index.ts:24, que compara a versao literal
-  // (`version === 'v2'`, index.ts:35) e por isso tambem nao trata `?v=2` como v2.
-  // Desconhecida no HEADER
+  // Versao do contrato (?v= ou x-contract-version). Desconhecida na QUERY cai no v1
+  // (a URL ja esta cadastrada no provedor; 4xx aqui descartaria o evento, porque
+  // provedor nao reentrega 4xx) e so avisa no log — mesma escolha de
+  // whatsapp-inbound/index.ts:25, que compara a versao literal (`version === 'v2'`,
+  // index.ts:44) e por isso tambem nao trata `?v=2` como v2; la o header nem chega a
+  // ser lido, e o porque esta em index.ts:26-29. Desconhecida no HEADER
   // `x-contract-version`, que nasceu nesta etapa e ninguem manda, segue 422.
   const pedidoDeVersao = resolveContractVersionDetalhada(req);
   let version: ContractVersion;
@@ -78,11 +79,17 @@ export async function handler(req: Request): Promise<Response> {
     version = DEFAULT_CONTRACT_VERSION;
   }
 
+  // Aviso de descontinuacao da versao JA resolvida: so informa (`Deprecation`,
+  // `Sunset`, `Link` para a sucessora) e nao muda status, corpo nem a ordem das
+  // checagens. `{}` enquanto a versao nao estiver no registro de `contract.ts`.
+  const avisoVersao = descontinuacaoHeaders(version);
+  const headersDaVersao = { ...contratoHeaders, ...avisoVersao };
+
   let rawPayload: unknown;
   try {
     rawPayload = await req.json();
   } catch {
-    return invalidJsonResponse(contratoHeaders, requestId);
+    return invalidJsonResponse(headersDaVersao, requestId);
   }
 
   const schemaDaVersao = version === 'v2' ? WebhookHandlerV2Schema : WebhookHandlerV1Schema;
@@ -93,7 +100,7 @@ export async function handler(req: Request): Promise<Response> {
   });
 
   if (!parsed.ok) {
-    return validationErrorResponse(parsed.error, contratoHeaders, requestId);
+    return validationErrorResponse(parsed.error, headersDaVersao, requestId);
   }
 
   // Etapa 226 (A-073): antes daqui o evento era so logado e descartado — o provedor
@@ -134,7 +141,7 @@ export async function handler(req: Request): Promise<Response> {
         inbox_id: linha?.inbox_id ?? null,
         request_id: requestId,
       }),
-      { headers: { ...cors, 'Content-Type': 'application/json', 'x-request-id': requestId } },
+      { headers: { ...cors, ...avisoVersao, 'Content-Type': 'application/json', 'x-request-id': requestId } },
     );
   } catch (err) {
     // 500 aqui e proposital: o evento NAO foi guardado, entao o provedor precisa

@@ -1,8 +1,8 @@
 # Guard de contrato de corpo das edge functions
 
 Medido em 26/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
-**100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (60 delas com
-teste de contrato, 1 na allowlist de teste), 0 sem schema — a `ALLOWLIST` esta vazia.**
+**100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (as 61 com
+teste de contrato), 0 sem schema — as DUAS allowlists estao vazias.**
 
 > Historico das medicoes desta pagina. Em 25/12/2026: **37 com schema Zod consumido
 > (4 com teste), 24 sem schema (todas na allowlist)**. As 24 foram migradas para
@@ -10,7 +10,9 @@ teste de contrato, 1 na allowlist de teste), 0 sem schema — a `ALLOWLIST` esta
 > contrato), o que levou a **61 com schema (32 com teste), 0 sem schema**. Em seguida,
 > na mesma data, as 28 edges que ainda estavam na `ALLOWLIST_TESTE` com schema e sem
 > teste ganharam `<edge>/__tests__/contrato.test.ts`: dai **32 -> 60 com teste** e
-> **29 -> 1** na allowlist de teste (so `whatsapp-inbound`).
+> **29 -> 1** na allowlist de teste (so `whatsapp-inbound`). Ainda em 26/12/2026,
+> `whatsapp-inbound` ganhou o seu `__tests__/contrato.test.ts` (22 casos chamando o
+> handler): **60 -> 61 com teste** e **1 -> 0** na allowlist de teste.
 
 ## O que o guard cobre
 
@@ -64,6 +66,12 @@ esconde o `req.json()` em `handler.ts`.
 O que o guard **continua nao verificando**: se a resposta sai mesmo em 422
 `{ code: "VALIDATION_ERROR", message: "Validation failed", fields: [...] }`. Isso e
 papel do teste de contrato — por isso o teste virou exigencia, e nao recomendacao.
+
+Tambem nao verifica **versao de contrato**: quem resolve versao (`?v=`,
+`x-contract-version`) e quem anuncia descontinuacao de versao sao os dois webhooks
+versionados, e isso esta documentado em `docs/agentes/edge-functions.md`, secao
+*Descontinuar uma versao de contrato* (como marcar, o que o integrador da versao
+velha recebe, e por que nada e recusado no sunset).
 
 ## Como rodar
 
@@ -125,7 +133,7 @@ O mapa continua no codigo, vazio: e o lugar onde uma divida nova se registra com
 motivo medido, e sem entrada o guard falha para qualquer edge que leia corpo sem
 schema de contrato.
 
-### `ALLOWLIST_TESTE` — 1 edge com schema, sem teste de contrato
+### `ALLOWLIST_TESTE` — vazia desde 26/12/2026
 
 Edges que ja tem schema Zod consumido pelo codigo, mas ainda nao tem
 `__tests__/contrato.test.ts`. Elas **nao** voltam para a `ALLOWLIST`: o schema
@@ -136,8 +144,8 @@ VALIDATION_ERROR_CODE, fields, 422, ...)` dentro do `validateBody` (declarado em
 `_shared/validator.ts:88`). Afrouxar a regra do teste reabriria o buraco para edge
 nova; a lista mantem a conta a vista.
 
-Quem ja tem teste de contrato: **60 edges** — `ls -d supabase/functions/*/__tests__/contrato.test.ts | wc -l`
-devolve `60` em 26/12/2026, e o guard imprime o mesmo numero. Sao os 24 da migracao
+Quem ja tem teste de contrato: **61 edges** — `ls -d supabase/functions/*/__tests__/contrato.test.ts | wc -l`
+devolve `61` em 26/12/2026, e o guard imprime o mesmo numero. Sao os 24 da migracao
 listados acima, mais `login-attempt`, `request-password-reset`,
 `teams-fetch-recordings`, `webhook-handler`, mais `chat-widget-session`,
 `chatbot-respond`, `check-alerts` e `transcribe-recording`, mais as 28 que sairam da
@@ -149,7 +157,8 @@ listados acima, mais `login-attempt`, `request-password-reset`,
 `generate-summary`, `ldap-sync`, `ocr-virtual-fax`, `score-call`, `send-survey`,
 `sip-config`, `translate-summary`, `translate-utterance`, `verify-voice`,
 `voice-command`, `voip-failover-notifier`, `voip-trunks-manage`,
-`webauthn-authenticate`.
+`webauthn-authenticate`; mais `whatsapp-inbound`, a ultima a sair da
+`ALLOWLIST_TESTE`.
 
 Onze dessas 28 pastas tambem passaram a ter `handler.ts` (o `index.ts` ficou so com
 `serve(handler)`), pelo mesmo motivo das oito da migracao — `serve(...)` do std nao
@@ -168,10 +177,13 @@ etapa). E chamador fantasma, nao chamada nova: a regex `functions/v1/<slug>\b` d
 `functions/v1/generate-coaching-plan`, que e a URL do teste novo
 `supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts:37`.
 
-`whatsapp-inbound` e a unica que fica na lista, mesmo tendo `contract.test.ts` e
-`schema_test.ts` na pasta: os dois so exercitam o schema — `grep -c status` devolve
-`0` nos dois arquivos e nenhum `.ts` da pasta cita `422` (medido em 26/12/2026) —
-entao nao provam o contrato da resposta.
+`whatsapp-inbound` foi a ultima a sair, em 26/12/2026. Ela ja tinha `contract.test.ts`
+e `schema_test.ts` na pasta, mas os dois so exercitam o schema (`grep -c status`
+devolve `0` nos dois e nenhum deles cita `422`), entao nao provavam o contrato da
+resposta; o `__tests__/contrato.test.ts` novo chama o handler em 22 casos (medido em
+26/12/2026: `grep -c 'res.status'` = 13, 35 citacoes de `422`). O mapa continua no
+codigo, vazio, pelo mesmo motivo da `ALLOWLIST`: sem entrada, o guard falha para
+qualquer edge que ganhe schema e fique sem teste.
 
 ### Como tirar uma edge das allowlists
 

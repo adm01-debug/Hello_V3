@@ -160,7 +160,7 @@ export interface ContractVersionPedida {
  * em silencio.
  *
  * A comparacao e LITERAL contra `CONTRACT_VERSIONS` (`v1`/`v2`), igual a de
- * `whatsapp-inbound/index.ts:35` (`version === 'v2'`). Normalizar (`2` -> `v2`,
+ * `whatsapp-inbound/index.ts:44` (`version === 'v2'`). Normalizar (`2` -> `v2`,
  * `V2` -> `v2`) parecia gentileza e e um tiro no pe: um `?v=2` que o provedor
  * use para outro fim (versao da API dele, cache-bust) passaria a ligar o schema
  * ESTRITO do V2 e a recusar com 422 o mesmo payload que hoje responde 200 — e o
@@ -214,4 +214,56 @@ export function unknownVersionResponse(
     422,
     extraHeaders,
   );
+}
+
+/**
+ * Descontinuacao anunciada de uma versao de contrato: `desde` e a data ISO em que
+ * o aviso comecou a sair na resposta, `sunset` a data ISO em que a versao para de
+ * ser servida e `sucessora` a versao para onde o integrador deve migrar.
+ */
+export interface Descontinuacao {
+  desde: string;
+  sunset: string;
+  sucessora: ContractVersion;
+}
+
+// Registro VAZIO de proposito: hoje nenhuma versao esta descontinuada em producao.
+// O Map e mutavel para o teste marcar uma versao e exercitar o caminho real sem que
+// o codigo que roda em producao declare `v1` como descontinuada.
+export const DESCONTINUACOES = new Map<ContractVersion, Descontinuacao>();
+
+/**
+ * Cabecalhos padronizados de descontinuacao da versao, ou `{}` quando ela nao esta
+ * no registro: `Deprecation` com a data do anuncio, `Sunset` com a data em que a
+ * versao para de ser servida e `Link` apontando a sucessora
+ * (`rel="successor-version"`, RFC 8288). Cada um no formato do seu RFC:
+ * `Deprecation` como structured field Date (`@<epoch em segundos>`, RFC 9745 — data
+ * HTTP era o draft antigo, que o RFC publicado nao aceita) e `Sunset` em data HTTP
+ * (`toUTCString()`, RFC 8594).
+ */
+export function descontinuacaoHeaders(version: ContractVersion): Record<string, string> {
+  const aviso = DESCONTINUACOES.get(version);
+  if (!aviso) return {};
+  return {
+    Deprecation: `@${Math.floor(new Date(aviso.desde).getTime() / 1000)}`,
+    Sunset: new Date(aviso.sunset).toUTCString(),
+    Link: `<?v=${aviso.sucessora}>; rel="successor-version"`,
+  };
+}
+
+/** `true` quando a versao tem descontinuacao anunciada no registro. */
+export function versaoDescontinuada(version: ContractVersion): boolean {
+  return DESCONTINUACOES.has(version);
+}
+
+/**
+ * `true` quando o `sunset` da versao ja chegou (a data e o instante em que ela para
+ * de ser servida, entao o proprio instante ja conta como encerrada). So INFORMA: nao
+ * recusa requisicao nenhuma, porque compatibilidade retroativa e o ponto da
+ * descontinuacao — quem decide o que fazer com isso e a edge.
+ */
+export function versaoEncerrada(version: ContractVersion, agora: Date): boolean {
+  const aviso = DESCONTINUACOES.get(version);
+  if (!aviso) return false;
+  return agora.getTime() >= new Date(aviso.sunset).getTime();
 }
