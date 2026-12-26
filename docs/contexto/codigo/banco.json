@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 382,
+ "migrations": 384,
  "seeds": [],
  "avisos": [
   "47 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -41,6 +41,7 @@
  "views": [
   "evento_fila_saude",
   "financial_impact_daily",
+  "gravacoes_lista",
   "index_usage",
   "migration_status",
   "slow_queries",
@@ -55,6 +56,7 @@
   "audit_role_change",
   "audit_table_change",
   "audit_trigger_func",
+  "bitrix_usuarios_vincular",
   "bridge_voip_alert_to_notification",
   "cadence_tick",
   "calculate_call_duration",
@@ -62,6 +64,10 @@
   "call_patterns_by_contact",
   "call_scorecards_valida_transicao",
   "can_access_agent_data",
+  "carga_bitrix_conferir",
+  "carga_bitrix_gravacoes",
+  "carga_bitrix_ligacoes",
+  "carga_bitrix_usuarios",
   "cascade_user_deletion",
   "check_all_tables_rls_status",
   "check_calling_hours",
@@ -86,6 +92,7 @@
   "dialer_queue_espelha_campanha",
   "dnc_track_removal",
   "dp_ler_colaboradores",
+  "dp_ler_superiores",
   "edge_function_url",
   "enforce_optimistic_lock",
   "ensure_single_default_filter",
@@ -126,6 +133,12 @@
   "get_user_role",
   "get_user_roles",
   "get_webhook_flush_daily",
+  "gravacao_atendentes_visiveis",
+  "gravacao_colaboradores_visiveis",
+  "gravacao_define_atendente",
+  "gravacao_recusa_apagar",
+  "gravacao_registrar_escuta",
+  "guard_vinculo_colaborador",
   "handle_kb_article_change",
   "handle_kb_article_history",
   "handle_new_user",
@@ -143,6 +156,7 @@
   "is_supervisor",
   "ldap_bind_password_read",
   "ldap_bind_password_upsert",
+  "ligacao_define_atendente",
   "log_audit_event",
   "log_critical_rls_event",
   "log_index_drop_copy",
@@ -157,6 +171,7 @@
   "notify_webhook_failure_spike",
   "prevent_active_call_deletion",
   "prevent_role_escalation",
+  "primeiro_nome_normalizado",
   "process_audit_log",
   "publica_contato_registrado",
   "publica_ligacao_registrada",
@@ -280,6 +295,13 @@
    "funcao": "process_audit_log"
   },
   {
+   "nome": "guard_vinculo_colaborador",
+   "quando": "before",
+   "evento": "update of colaborador_origem_id",
+   "tabela": "agents",
+   "funcao": "guard_vinculo_colaborador"
+  },
+  {
    "nome": "trg_agents_status_history",
    "quando": "after",
    "evento": "insert or update of status",
@@ -385,6 +407,27 @@
    "funcao": "log_critical_rls_event"
   },
   {
+   "nome": "gravacao_atendente_entrada",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "call_recordings",
+   "funcao": "gravacao_define_atendente"
+  },
+  {
+   "nome": "gravacao_nao_apaga",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "call_recordings",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "gravacao_nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "call_recordings",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
    "nome": "call_scorecards_valida_transicao",
    "quando": "before",
    "evento": "update or insert",
@@ -399,6 +442,27 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "ligacao_antiga_nao_apaga",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "call_sessions",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "ligacao_atendente_entrada",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "call_sessions",
+   "funcao": "ligacao_define_atendente"
+  },
+  {
+   "nome": "ligacao_atendente_fixo",
+   "quando": "before",
+   "evento": "update of atendente_ref",
+   "tabela": "call_sessions",
+   "funcao": "ligacao_define_atendente"
+  },
+  {
    "nome": "z_ligacao_registrada_publica",
    "quando": "after",
    "evento": "insert or update of status",
@@ -411,6 +475,20 @@
    "evento": "insert",
    "tabela": "call_summaries",
    "funcao": "trigger_auto_scorecard"
+  },
+  {
+   "nome": "transcricao_nao_apaga",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "call_transcriptions",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "transcricao_nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "call_transcriptions",
+   "funcao": "gravacao_recusa_apagar"
   },
   {
    "nome": "trg_transcript_search_vector",
@@ -642,6 +720,20 @@
    "evento": "update",
    "tabela": "geo_settings",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "escuta_nao_muda",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "gravacao_escutas",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "escuta_nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "gravacao_escutas",
+   "funcao": "gravacao_recusa_apagar"
   },
   {
    "nome": "update_hold_alert_settings_updated_at",
@@ -880,6 +972,13 @@
    "evento": "insert or update or delete",
    "tabela": "user_profiles",
    "funcao": "audit_table_change"
+  },
+  {
+   "nome": "guard_vinculo_colaborador",
+   "quando": "before",
+   "evento": "update of colaborador_origem_id",
+   "tabela": "user_profiles",
+   "funcao": "guard_vinculo_colaborador"
   },
   {
    "nome": "prevent_role_escalation_trigger",
@@ -1178,7 +1277,7 @@
   {
    "nome": "call-recordings",
    "criado_em_sql": true,
-   "usado_em": 3
+   "usado_em": 1
   },
   {
    "nome": "data-lake-exports",
@@ -2767,6 +2866,7 @@
    "triggers": [
     "agents_optimistic_lock",
     "audit_agents_trigger",
+    "guard_vinculo_colaborador",
     "trg_agents_status_history",
     "update_agents_updated_at"
    ],
@@ -3494,6 +3594,13 @@
      "nn": false,
      "pk": false,
      "default": "true",
+     "ref": null
+    },
+    "colaborador_origem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "email": {
@@ -5636,6 +5743,13 @@
   },
   "call_recordings": {
    "colunas": {
+    "atendente_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "call_session_id": {
      "tipo": "uuid",
      "nn": false,
@@ -5699,6 +5813,13 @@
      "default": "now()",
      "ref": null
     },
+    "sha256": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "source": {
      "tipo": "text",
      "nn": true,
@@ -5710,25 +5831,29 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can manage call_recordings",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Strict isolation: Agents view own recordings",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Validated insert call_recordings",
+     "nome": "gravacoes_entrada",
      "comando": "insert",
-     "para": "public",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "gravacoes_leitura_por_papel",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
    "indices": [
+    {
+     "nome": "call_recordings_file_path_uk",
+     "colunas": "file_path",
+     "unico": true
+    },
+    {
+     "nome": "idx_call_recordings_atendente",
+     "colunas": "atendente_ref, recorded_at desc",
+     "unico": false
+    },
     {
      "nome": "idx_call_recordings_call_session_id",
      "colunas": "call_session_id",
@@ -5744,13 +5869,16 @@
     "call_session_id->call_sessions"
    ],
    "criada_em": "20251223203951_8b86adf3-98b4-4cf4-8154-b1efb3cde4bd.sql",
-   "usada_no_front": 3,
+   "usada_no_front": 1,
    "usada_em_edges": [
-    "cleanup-recordings",
+    "ouvir-gravacao",
     "transcribe-recording"
    ],
    "triggers": [
-    "audit_call_recordings_delete"
+    "audit_call_recordings_delete",
+    "gravacao_atendente_entrada",
+    "gravacao_nao_apaga",
+    "gravacao_nao_trunca"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -6051,6 +6179,13 @@
      "default": null,
      "ref": null
     },
+    "atendente_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "bitrix_call_id": {
      "tipo": "text",
      "nn": false,
@@ -6067,6 +6202,20 @@
     },
     "caller_phone": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cliente_singu_contato_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cliente_singu_empresa_id": {
+     "tipo": "uuid",
      "nn": false,
      "pk": false,
      "default": null,
@@ -6142,6 +6291,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "origem_detalhe": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "origem_ref": {
      "tipo": "text",
      "nn": false,
@@ -6213,6 +6369,36 @@
      "tipo": "permissive"
     },
     {
+     "nome": "ligacoes_antigas_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "ligacoes_antigas_sem_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "ligacoes_antigas_sem_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "ligacoes_antigas_sem_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "ligacoes_antigas_so_do_papel",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Role-based update call_sessions",
      "comando": "update",
      "para": "public",
@@ -6227,6 +6413,11 @@
    ],
    "indices": [
     {
+     "nome": "call_sessions_bitrix_ref_uk",
+     "colunas": "origem_ref",
+     "unico": true
+    },
+    {
      "nome": "idx_call_sessions_active_partial",
      "colunas": "started_at DESC",
      "unico": false
@@ -6239,6 +6430,11 @@
     {
      "nome": "idx_call_sessions_agent_name_trgm",
      "colunas": "agent_name gin_trgm_ops",
+     "unico": false
+    },
+    {
+     "nome": "idx_call_sessions_atendente",
+     "colunas": "atendente_ref, started_at desc",
      "unico": false
     },
     {
@@ -6309,6 +6505,9 @@
     "voip-recommendations"
    ],
    "triggers": [
+    "ligacao_antiga_nao_apaga",
+    "ligacao_atendente_entrada",
+    "ligacao_atendente_fixo",
     "z_ligacao_registrada_publica"
    ],
    "sem_rls": false,
@@ -6439,7 +6638,7 @@
    "colunas": {
     "call_session_id": {
      "tipo": "uuid",
-     "nn": true,
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": "call_sessions"
@@ -6457,6 +6656,13 @@
      "pk": false,
      "default": null,
      "ref": null
+    },
+    "gravacao_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "call_recordings"
     },
     "id": {
      "tipo": "uuid",
@@ -6502,6 +6708,30 @@
      "tipo": "permissive"
     },
     {
+     "nome": "transcricao_de_gravacao_nao_muda",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "transcricao_de_gravacao_so_pela_edge",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "transcricao_de_quem_ouve",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "transcricao_segue_a_ligacao",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Validated insert call_transcriptions",
      "comando": "insert",
      "para": "public",
@@ -6515,13 +6745,19 @@
      "unico": false
     },
     {
+     "nome": "idx_call_transcriptions_gravacao",
+     "colunas": "gravacao_id, start_time",
+     "unico": false
+    },
+    {
      "nome": "idx_call_transcriptions_text_trgm",
      "colunas": "text gin_trgm_ops",
      "unico": false
     }
    ],
    "fks": [
-    "call_session_id->call_sessions"
+    "call_session_id->call_sessions",
+    "gravacao_id->call_recordings"
    ],
    "criada_em": "20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql",
    "usada_no_front": 4,
@@ -6531,7 +6767,10 @@
     "redact-sensitive-audio",
     "transcribe-recording"
    ],
-   "triggers": [],
+   "triggers": [
+    "transcricao_nao_apaga",
+    "transcricao_nao_trunca"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -12225,6 +12464,120 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "gravacao_escutas": {
+   "colunas": {
+    "acesso": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "finalidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'ouvir'",
+     "ref": null
+    },
+    "gravacao_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "call_recordings"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ligacao_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ouvida_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "papel": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resultado": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "usuario_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "usuario_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "usuario_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "escutas_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_gravacao_escutas_gravacao",
+     "colunas": "gravacao_id, ouvida_em desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_gravacao_escutas_usuario",
+     "colunas": "usuario_id, ouvida_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "gravacao_id->call_recordings"
+   ],
+   "criada_em": "20261226173000_gravacoes_acesso_por_papel.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "escuta_nao_muda",
+    "escuta_nao_trunca"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "hold_alert_settings": {
    "colunas": {
     "created_at": {
@@ -16985,6 +17338,13 @@
      "pk": false,
      "default": null,
      "ref": null
+    },
+    "supervisor_origem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": true,
@@ -17005,6 +17365,11 @@
     {
      "nome": "idx_rh_colaboradores_espelho_status",
      "colunas": "status",
+     "unico": false
+    },
+    {
+     "nome": "idx_rh_colaboradores_espelho_supervisor",
+     "colunas": "supervisor_origem_id",
      "unico": false
     }
    ],
@@ -18776,45 +19141,9 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Admins can update call-recordings",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins manage data lake files",
      "comando": "all",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins supervisors upload call-recordings",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Agents can read own call-recordings",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Agents upload own call-recordings",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authenticated admins can delete call-recordings",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authenticated admins can read call-recordings",
-     "comando": "select",
-     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -20910,7 +21239,6 @@
    "usada_no_front": 11,
    "usada_em_edges": [
     "cleanup-lock-conflicts",
-    "cleanup-recordings",
     "data-lake-flush",
     "generate-coaching-track",
     "record-consent",
@@ -20920,6 +21248,7 @@
    "triggers": [
     "audit_user_profiles_change",
     "audit_user_profiles_changes",
+    "guard_vinculo_colaborador",
     "prevent_role_escalation_trigger"
    ],
    "sem_rls": false,
@@ -23147,6 +23476,11 @@
    "nome": "get_webhook_flush_daily",
    "definida": true,
    "usada_em": 1
+  },
+  {
+   "nome": "gravacao_registrar_escuta",
+   "definida": true,
+   "usada_em": 2
   },
   {
    "nome": "hold_events_orfaos",

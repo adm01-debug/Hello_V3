@@ -433,8 +433,8 @@
   {
    "modulo": "components/call-history",
    "arquivos": 2,
-   "testes": 1,
-   "linhas": 431,
+   "testes": 2,
+   "linhas": 448,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -459,10 +459,10 @@
    "tabelas": [
     "call_analyses",
     "call_key_moments",
-    "call_recordings",
     "call_summaries",
     "call_transcriptions",
     "coaching_timestamps",
+    "gravacoes_lista",
     "live_sentiment_snapshots",
     "meeting_summaries"
    ],
@@ -470,9 +470,7 @@
     "get_call_history_with_summaries",
     "log_audit_event"
    ],
-   "buckets": [
-    "call-recordings"
-   ],
+   "buckets": [],
    "canais_realtime": [
     "sentiment-${callSessionId}"
    ],
@@ -488,8 +486,8 @@
    "diretos": {
     "edges": [],
     "tabelas": [
-     "call_recordings",
-     "coaching_timestamps"
+     "coaching_timestamps",
+     "gravacoes_lista"
     ],
     "rpcs": []
    },
@@ -502,10 +500,12 @@
     "components/ui",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/recordings"
    ],
    "pacotes_externos": [
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -1064,7 +1064,7 @@
    "modulo": "components/conversation-intelligence",
    "arquivos": 7,
    "testes": 1,
-   "linhas": 709,
+   "linhas": 724,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2115,6 +2115,7 @@
     "geo_restrictions",
     "geo_settings",
     "goal_violations",
+    "gravacoes_lista",
     "hold_alert_settings",
     "hold_events",
     "holidays",
@@ -2940,14 +2941,12 @@
     "transcribe-recording"
    ],
    "tabelas": [
-    "call_recordings"
+    "gravacoes_lista"
    ],
    "rpcs": [
     "log_audit_event"
    ],
-   "buckets": [
-    "call-recordings"
-   ],
+   "buckets": [],
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -3884,7 +3883,7 @@
    "modulo": "hooks",
    "arquivos": 191,
    "testes": 0,
-   "linhas": 25507,
+   "linhas": 25559,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4509,6 +4508,7 @@
     "geo_restrictions",
     "geo_settings",
     "goal_violations",
+    "gravacoes_lista",
     "hold_alert_settings",
     "hold_events",
     "ip_whitelist",
@@ -4794,6 +4794,7 @@
      "geo_restrictions",
      "geo_settings",
      "goal_violations",
+     "gravacoes_lista",
      "hold_alert_settings",
      "hold_events",
      "ip_whitelist",
@@ -4953,6 +4954,7 @@
     "lib/dialer",
     "lib/export",
     "lib/metrics",
+    "lib/recordings",
     "lib/validation",
     "lib/webauthn"
    ],
@@ -5192,7 +5194,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 8674,
+   "linhas": 8781,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5245,6 +5247,7 @@
     "lib/dialer",
     "lib/mfa",
     "lib/notifications",
+    "lib/recordings",
     "lib/session",
     "pages",
     "pages/admin",
@@ -5497,6 +5500,7 @@
     "dnc_list",
     "financial_impact_daily",
     "goal_violations",
+    "gravacoes_lista",
     "hold_alert_settings",
     "hold_events",
     "kb_article_history",
@@ -5664,6 +5668,7 @@
     "lib/audit",
     "lib/dialer",
     "lib/dnc",
+    "lib/recordings",
     "lib/validation",
     "pages",
     "pages/admin",
@@ -6149,6 +6154,43 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "lib/recordings",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 101,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/call-history",
+    "hooks"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "lib/session",
    "arquivos": 1,
    "testes": 1,
@@ -6270,7 +6312,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19328,
+   "linhas": 19347,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6838,6 +6880,7 @@
     "geo_restrictions",
     "geo_settings",
     "goal_violations",
+    "gravacoes_lista",
     "hold_alert_settings",
     "hold_events",
     "holidays",
@@ -7133,7 +7176,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 33,
+   "testes": 34,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -7944,6 +7987,7 @@
     "geo_restrictions",
     "geo_settings",
     "goal_violations",
+    "gravacoes_lista",
     "hold_alert_settings",
     "hold_events",
     "holidays",

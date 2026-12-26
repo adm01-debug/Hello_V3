@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 100,
+ "total": 101,
  "verify_jwt_false": [
   "approve-password-reset",
   "auto-scorecard",
@@ -756,27 +756,20 @@
    "nome": "cleanup-recordings",
    "entrada": "supabase/functions/cleanup-recordings/index.ts",
    "arquivos": 1,
-   "linhas": 120,
+   "linhas": 22,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [
-    "call_recordings",
-    "user_profiles"
-   ],
+   "tabelas": [],
    "rpcs": [],
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
+   "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "cron-db-token.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1975,6 +1968,43 @@
    "testes": 0
   },
   {
+   "nome": "ouvir-gravacao",
+   "entrada": "supabase/functions/ouvir-gravacao/index.ts",
+   "arquivos": 1,
+   "linhas": 103,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "call_recordings"
+   ],
+   "rpcs": [
+    "gravacao_registrar_escuta"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "cors.ts",
+    "errors.ts",
+    "validator.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/lib/recordings/ouvirGravacao.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
    "nome": "process-digest",
    "entrada": "supabase/functions/process-digest/index.ts",
    "arquivos": 1,
@@ -2557,8 +2587,8 @@
   {
    "nome": "transcribe-recording",
    "entrada": "supabase/functions/transcribe-recording/index.ts",
-   "arquivos": 1,
-   "linhas": 257,
+   "arquivos": 2,
+   "linhas": 283,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2569,7 +2599,9 @@
     "tracker_matches",
     "trackers"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "gravacao_registrar_escuta"
+   ],
    "env": [
     "ELEVENLABS_API_KEY",
     "SUPABASE_ANON_KEY",
@@ -2594,7 +2626,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "translate-summary",

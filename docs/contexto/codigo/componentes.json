@@ -785,7 +785,7 @@
     "CallDetailDialog"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 296,
    "dominio": "components/call-history",
    "hooks_locais": [
     "useKeyMoments",
@@ -793,8 +793,8 @@
     "useTalkRatio"
    ],
    "tabelas": [
-    "call_recordings",
-    "coaching_timestamps"
+    "coaching_timestamps",
+    "gravacoes_lista"
    ],
    "edges": [],
    "usado_por": 1,
@@ -1732,7 +1732,7 @@
     "TranscriptSegment"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 196,
    "dominio": "components/conversation-intelligence",
    "hooks_locais": [],
    "tabelas": [],
@@ -6798,10 +6798,9 @@
     "Recordings"
    ],
    "export_default": "Recordings",
-   "linhas": 158,
+   "linhas": 177,
    "dominio": "pages",
    "hooks_locais": [
-    "useDebouncedSearchParam",
     "usePageTitle",
     "useRecordings"
    ],

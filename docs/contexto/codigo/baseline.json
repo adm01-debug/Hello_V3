@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ddeb0c7d7af7a0ca4d9dcf54a565dbc1c11d6b6c",
+  "commit": "9e3c09045ca6c2990b1f367bcb2df6a1c028fd9e",
   "branch": "main",
-  "data_commit": "2026-12-26T17:41:13-03:00",
+  "data_commit": "2026-12-26T20:08:02-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "9e3c090",
+    "data": "2026-12-26",
+    "assunto": "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)"
+   },
    {
     "sha": "ddeb0c7",
     "data": "2026-12-26",
@@ -126,22 +131,17 @@
     "sha": "868536c",
     "data": "2026-12-17",
     "assunto": "chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)"
-   },
-   {
-    "sha": "64993bd",
-    "data": "2026-12-17",
-    "assunto": "test(rls): prova com sessao real que authenticated le o espelho do DP (#898)"
    }
   ],
-  "arquivos_mudados_7d": 211,
+  "arquivos_mudados_7d": 243,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 272
+    "mudancas": 274
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 146
+    "mudancas": 145
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/components/admin",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 146
+    "mudancas": 145
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -246,15 +246,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/agentes/telefonia-voip.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 6
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/telefonia-voip.md",
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 6
    },
    {
@@ -266,11 +270,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "vercel.json",
     "mudancas": 6
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "inventario/estado/edges.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/ci/apply-migrations.sh",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
     "mudancas": 5
    }
   ],
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2233,
-  "arquivos_codigo": 1562,
-  "linhas_codigo": 213809,
+  "arquivos_total": 2246,
+  "arquivos_codigo": 1571,
+  "linhas_codigo": 215013,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 87,
+  "modulos": 88,
   "componentes": 460,
   "hooks": 217,
-  "edge_functions": 100,
-  "tabelas": 181,
-  "migrations": 382,
+  "edge_functions": 101,
+  "tabelas": 182,
+  "migrations": 384,
   "cron_jobs": 35,
-  "testes": 625,
+  "testes": 631,
   "workflows": 9,
-  "scripts": 46,
-  "docs_md": 149
+  "scripts": 47,
+  "docs_md": 150
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -353,6 +353,10 @@
   "scripts/audit-edge-functions.ts": {
    "arquivos": 1,
    "linhas": 359
+  },
+  "scripts/carga-ligacoes-bitrix": {
+   "arquivos": 1,
+   "linhas": 288
   },
   "scripts/check-bundle-budget.mjs": {
    "arquivos": 1,
@@ -407,8 +411,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 410,
-   "linhas": 49232
+   "arquivos": 411,
+   "linhas": 49335
   },
   "src/contexts": {
    "arquivos": 7,
@@ -420,35 +424,35 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 54832
+   "linhas": 54958
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8776
+   "linhas": 8883
   },
   "src/lib": {
-   "arquivos": 184,
-   "linhas": 21724
+   "arquivos": 186,
+   "linhas": 21938
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 175,
-   "linhas": 27488
+   "arquivos": 176,
+   "linhas": 27616
   },
   "src/routes": {
    "arquivos": 5,
-   "linhas": 381
+   "linhas": 382
   },
   "src/test": {
    "arquivos": 2,
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 288,
-   "linhas": 36183
+   "arquivos": 292,
+   "linhas": 36420
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -470,7 +474,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8642
+   "linhas": 8749
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -570,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 74,
+  "any": 76,
   "console_log": 190,
   "ts_ignore": 0,
   "eslint_disable": 1,

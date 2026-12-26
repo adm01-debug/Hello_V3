@@ -1638,7 +1638,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": false,
@@ -2644,10 +2644,10 @@
    "tabelas": [
     "call_analyses",
     "call_key_moments",
-    "call_recordings",
     "call_summaries",
     "call_transcriptions",
     "coaching_timestamps",
+    "gravacoes_lista",
     "live_sentiment_snapshots",
     "meeting_summaries"
    ],
@@ -2670,7 +2670,7 @@
     "searchbox",
     "status"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 45
   },
   {
    "protegida": false,
@@ -4017,7 +4017,6 @@
    "hooks": [
     "useAuditLog",
     "useCallback",
-    "useDebouncedSearchParam",
     "useEffect",
     "useMemo",
     "usePageTitle",
@@ -4028,12 +4027,11 @@
    ],
    "hooks_locais": [
     "useAuditLog",
-    "useDebouncedSearchParam",
     "usePageTitle",
     "useRecordings"
    ],
    "tabelas": [
-    "call_recordings"
+    "gravacoes_lista"
    ],
    "rpcs": [
     "log_audit_event"
@@ -4045,10 +4043,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "region",
     "searchbox",
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,

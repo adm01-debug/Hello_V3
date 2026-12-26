@@ -1,14 +1,49 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 95,
+ "total": 97,
  "por_camada": {
   "data": 1,
   "integrations": 3,
-  "lib": 88,
-  "python": 3
+  "lib": 89,
+  "python": 4
  },
  "arquivos": [
+  {
+   "arquivo": "scripts/carga-ligacoes-bitrix/carga.py",
+   "camada": "python",
+   "exports": [
+    "carregar_audios",
+    "carregar_ligacoes",
+    "conferir",
+    "inteiro",
+    "ler_origem",
+    "lotes",
+    "main",
+    "montar",
+    "resumo",
+    "Feito",
+    "Hello"
+   ],
+   "linhas": 288,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "HELLO_CHAVE_SERVICO",
+    "HELLO_URL"
+   ],
+   "externos": [
+    "argparse",
+    "pathlib",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
    "camada": "python",
@@ -317,7 +352,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 261,
+   "usado_por": 262,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -348,6 +383,7 @@
     "lib/dialer",
     "lib/mfa",
     "lib/notifications",
+    "lib/recordings",
     "lib/session",
     "pages",
     "pages/admin",
@@ -370,7 +406,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8642,
+   "linhas": 8749,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1130,9 +1166,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "hooks"
+    "hooks",
+    "lib/recordings"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1606,7 +1643,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 208,
+   "usado_por": 209,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -1632,6 +1669,7 @@
     "lib",
     "lib/audit",
     "lib/dialer",
+    "lib/recordings",
     "lib/validation",
     "pages",
     "pages/admin",
@@ -1955,6 +1993,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/recordings/ouvirGravacao.ts",
+   "camada": "lib",
+   "exports": [
+    "AudioCarregado",
+    "ErroEscuta",
+    "ErroEscutaCodigo",
+    "ResultadoEscuta",
+    "carregarGravacao",
+    "ouvirGravacao"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/call-history",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/ring-group.ts",
    "camada": "lib",
    "exports": [
@@ -2081,7 +2148,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 106,
+   "usado_por": 105,
    "usado_por_modulos": [
     "components/accounts",
     "components/admin",

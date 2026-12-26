@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1517)",
-   "SQL (477)",
-   "Markdown (149)",
+   "TypeScript (1525)",
+   "SQL (480)",
+   "Markdown (150)",
    "JavaScript (41)",
    "JSON (15)",
    "YAML (10)",
-   "Python (5)",
+   "Python (6)",
    "Shell (5)"
   ],
   "linguagem_principal": "TypeScript",
@@ -619,6 +619,8 @@
    "ANTHROPIC_API_KEY",
    "CODE_SCAN_DIRS",
    "GEN_TYPES",
+   "HELLO_CHAVE_SERVICO",
+   "HELLO_URL",
    "PGDUMP",
    "PGDUMP_SCHEMAS",
    "REPO_ROOT",
@@ -727,6 +729,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 2
+   },
+   {
     "host": "id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app",
     "arquivos": 2
    },
@@ -771,6 +777,10 @@
     "arquivos": 1
    },
    {
+    "host": "banco.invalid",
+    "arquivos": 1
+   },
+   {
     "host": "destino.invalid",
     "arquivos": 1
    },
@@ -780,10 +790,6 @@
    },
    {
     "host": "example.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 1
    },
    {
@@ -942,7 +948,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 40
+    "ocorrencias": 39
    },
    {
     "papel": "agent",
@@ -1001,6 +1007,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "region",
+    "ocorrencias": 2
+   },
+   {
     "papel": "string",
     "ocorrencias": 2
    },
@@ -1042,10 +1052,6 @@
    },
    {
     "papel": "radio",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "region",
     "ocorrencias": 1
    },
    {

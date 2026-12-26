@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1024,
- "arestas": 4165,
+ "nos": 1028,
+ "arestas": 4175,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 297
+   "importado_por": 298
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 216
+   "importado_por": 217
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/lib/safe-date.ts",
-   "importado_por": 109
+   "importado_por": 108
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 104
+   "importado_por": 105
   },
   {
    "arquivo": "src/hooks/usePageTitle.ts",
@@ -54,11 +54,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/errors.ts",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "supabase/functions/_shared/validator.ts",
-   "importado_por": 72
+   "importado_por": 74
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -157,11 +157,11 @@
    "importado_por": 17
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 15
+   "arquivo": "supabase/functions/_shared/auth.ts",
+   "importado_por": 16
   },
   {
-   "arquivo": "supabase/functions/_shared/auth.ts",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 15
   }
  ],
@@ -208,7 +208,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 17,
+   "depende_de": 18,
    "importado_por": 46
   },
   {
@@ -219,7 +219,7 @@
   {
    "modulo": "lib",
    "depende_de": 5,
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "modulo": "components/ui",
@@ -229,7 +229,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "modulo": "components/layout",
@@ -252,6 +252,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/call-history",
+   "depende_de": 7,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/network",
    "depende_de": 6,
    "importado_por": 2
@@ -265,11 +270,6 @@
    "modulo": "components/auth",
    "depende_de": 4,
    "importado_por": 3
-  },
-  {
-   "modulo": "components/call-history",
-   "depende_de": 6,
-   "importado_por": 1
   },
   {
    "modulo": "components/compliance",

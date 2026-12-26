@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ddeb0c7d7af7a0ca4d9dcf54a565dbc1c11d6b6c",
+  "sha": "9e3c09045ca6c2990b1f367bcb2df6a1c028fd9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-26 21:12 UTC",
-  "files_total": 2283,
-  "code_files": 2040,
-  "code_lines": 260058
+  "generated_at": "2026-12-26 23:20 UTC",
+  "files_total": 2296,
+  "code_files": 2052,
+  "code_lines": 262566
  },
  "version": "1.3.2",
- "facts_hash": "7715eabdc19c87e7",
+ "facts_hash": "9b50d789c38d4e1c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,11 +197,11 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 763,
-   ".ts": 754,
-   ".sql": 477,
+   ".tsx": 765,
+   ".ts": 760,
+   ".sql": 480,
    ".mjs": 39,
-   ".py": 5,
+   ".py": 6,
    ".js": 2
   },
   "monorepo_packages": [],
@@ -911,6 +911,13 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "atendente_ref",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "bitrix_call_id",
       "type": "string | null",
       "fk": "",
@@ -926,6 +933,20 @@
      },
      {
       "name": "caller_phone",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "cliente_singu_contato_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "cliente_singu_empresa_id",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -976,6 +997,13 @@
      {
       "name": "id",
       "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "origem_detalhe",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -1050,9 +1078,18 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql"
+     },
+     {
+      "name": "gravacao_id",
+      "type": "uuid references public.call_recordings(id) on delete restrict",
+      "fk": "call_recordings.id on delete restrict",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint transcricao_tem_origem check (call_session_id is not null or gravacao_id is not null)"
+    ],
     "src": "supabase/migrations/20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql",
     "comment": "",
     "origin": "migration"
@@ -1593,6 +1630,20 @@
       "src": "supabase/migrations/20251223203951_8b86adf3-98b4-4cf4-8154-b1efb3cde4bd.sql"
      },
      {
+      "name": "atendente_ref",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "sha256",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+     },
+     {
       "name": "source",
       "type": "string not null",
       "fk": "",
@@ -1600,7 +1651,9 @@
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint call_recordings_call_session_id_fkey foreign key (call_session_id) references public.call_sessions(id) on delete restrict"
+    ],
     "src": "supabase/migrations/20251223203951_8b86adf3-98b4-4cf4-8154-b1efb3cde4bd.sql",
     "comment": "",
     "origin": "migration"
@@ -12546,6 +12599,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260515171135_134e605d-28e8-4d47-9aa1-1e7c4247c819.sql"
+     },
+     {
+      "name": "colaborador_origem_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
      }
     ],
     "constraints": [],
@@ -14353,6 +14413,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
+     },
+     {
+      "name": "supervisor_origem_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
      }
     ],
     "constraints": [],
@@ -14922,6 +14989,91 @@
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "gravacao_escutas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "gravacao_id",
+      "type": "uuid not null references public.call_recordings(id) on delete restrict",
+      "fk": "call_recordings.id on delete restrict",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "ligacao_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "usuario_id",
+      "type": "uuid not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "usuario_nome",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "usuario_email",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "papel",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "acesso",
+      "type": "text check (acesso in ('propria', 'equipe', 'todas'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "finalidade",
+      "type": "text not null default 'ouvir' check (finalidade in ('ouvir', 'transcrever'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "resultado",
+      "type": "text not null check (resultado in ('liberada', 'negada'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     },
+     {
+      "name": "ouvida_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "comment": "Quem ouviu (ou tentou ouvir) qual gravacao e quando. So recebe linha nova; nada e alterado nem apagado.",
     "origin": "migration"
    },
    "chave_mestra_registro": {
@@ -17786,6 +17938,28 @@
     "comment": "",
     "origin": "migration"
    },
+   "t_ids": {
+    "columns": [
+     {
+      "name": "chave",
+      "type": "text primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
+     },
+     {
+      "name": "id",
+      "type": "uuid not null default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "gate_ctx": {
     "columns": [
      {
@@ -17829,6 +18003,105 @@
     "src": "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "comment": "",
     "origin": "migration"
+   },
+   "gravacoes_lista": {
+    "columns": [
+     {
+      "name": "atendente_nome",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "audio_arquivado",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "cliente_nome",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "direcao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duracao_segundos",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "gravacao_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "iniciada_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ligacao_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "origem",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "telefone",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tem_audio",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
    },
    "financial_impact_daily": {
     "columns": [
@@ -18787,16 +19060,6 @@
     "src": "supabase/migrations/20251224124524_38968a99-a0bc-4cff-a5c2-2fd2590d2e8e.sql"
    },
    {
-    "name": "Admins can manage call_recordings",
-    "table": "call_recordings",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20251224124524_38968a99-a0bc-4cff-a5c2-2fd2590d2e8e.sql"
-   },
-   {
     "name": "Admins can manage call_transcriptions",
     "table": "call_transcriptions",
     "cmd": "ALL",
@@ -19219,16 +19482,6 @@
    {
     "name": "Validated insert call_summaries",
     "table": "call_summaries",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_user_agent_name() )",
-    "src": "supabase/migrations/20251225190920_52373a9f-fb31-4f5d-9fcd-3aeb2db90f94.sql"
-   },
-   {
-    "name": "Validated insert call_recordings",
-    "table": "call_recordings",
     "cmd": "INSERT",
     "roles": "public",
     "mode": "permissive",
@@ -20057,26 +20310,6 @@
     "src": "supabase/migrations/20260403173646_6cd26a7c-d9a5-46fd-a088-d45d6a7899b8.sql"
    },
    {
-    "name": "Authenticated admins can read call-recordings",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20260403173838_bac4beba-8928-466e-bf28-80f2bcc5f31a.sql"
-   },
-   {
-    "name": "Authenticated admins can delete call-recordings",
-    "table": "storage.objects",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20260403173838_bac4beba-8928-466e-bf28-80f2bcc5f31a.sql"
-   },
-   {
     "name": "Agents can update own whisper_messages",
     "table": "whisper_messages",
     "cmd": "UPDATE",
@@ -20167,16 +20400,6 @@
     "src": "supabase/migrations/20260403173933_5a9601f2-c73d-440f-a5ec-6bec06c2c21f.sql"
    },
    {
-    "name": "Agents can read own call-recordings",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.call_recordings cr JOIN public.call_sessions cs ON cs.id = cr.call_session_id WHERE cr.file_path = name AND cs.agent_name = get_user_agent_name() )",
-    "check": "",
-    "src": "supabase/migrations/20260403173933_5a9601f2-c73d-440f-a5ec-6bec06c2c21f.sql"
-   },
-   {
     "name": "Admins can insert consent_history",
     "table": "consent_history",
     "cmd": "INSERT",
@@ -20204,16 +20427,6 @@
     "mode": "permissive",
     "using": "",
     "check": "is_admin_or_supervisor()",
-    "src": "supabase/migrations/20260403174025_0883bf21-8a5b-4da0-b298-b2e0c69fd922.sql"
-   },
-   {
-    "name": "Admins can update call-recordings",
-    "table": "storage.objects",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND is_admin_or_supervisor()",
-    "check": "",
     "src": "supabase/migrations/20260403174025_0883bf21-8a5b-4da0-b298-b2e0c69fd922.sql"
    },
    {
@@ -21987,26 +22200,6 @@
     "src": "supabase/migrations/20260417124005_3fc6137c-55d7-49a5-8ca9-fe347cabefb8.sql"
    },
    {
-    "name": "Admins supervisors upload call-recordings",
-    "table": "storage.objects",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "bucket_id = 'call-recordings' AND is_admin_or_supervisor()",
-    "src": "supabase/migrations/20260417124005_3fc6137c-55d7-49a5-8ca9-fe347cabefb8.sql"
-   },
-   {
-    "name": "Agents upload own call-recordings",
-    "table": "storage.objects",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND get_user_agent_name() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.agent_name = get_user_agent_name() AND ( storage.objects.name LIKE '%' || cs.id::text || '%' ) )",
-    "src": "supabase/migrations/20260417124005_3fc6137c-55d7-49a5-8ca9-fe347cabefb8.sql"
-   },
-   {
     "name": "Authenticated view agent skills",
     "table": "agent_skills",
     "cmd": "SELECT",
@@ -22607,16 +22800,6 @@
     "src": "supabase/migrations/20260515174404_622b2b39-59f3-4490-9288-52ab9048d547.sql"
    },
    {
-    "name": "Strict isolation: Agents view own recordings",
-    "table": "call_recordings",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_recordings.call_session_id AND cs.agent_name = get_user_agent_name() )",
-    "check": "",
-    "src": "supabase/migrations/20260515174404_622b2b39-59f3-4490-9288-52ab9048d547.sql"
-   },
-   {
     "name": "Agents can view own audit logs",
     "table": "call_control_audit_logs",
     "cmd": "SELECT",
@@ -23197,26 +23380,6 @@
     "src": "supabase/migrations/20261122350000_revert_parked_calls_scope.sql"
    },
    {
-    "name": "storage_select_authenticated",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs')",
-    "check": "",
-    "src": "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql"
-   },
-   {
-    "name": "storage_insert_authenticated",
-    "table": "storage.objects",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs')",
-    "src": "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql"
-   },
-   {
     "name": "avatars_select_own",
     "table": "storage.objects",
     "cmd": "SELECT",
@@ -23487,16 +23650,6 @@
     "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
    },
    {
-    "name": "storage_delete_authenticated",
-    "table": "storage.objects",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs') AND public.is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20261207030000_storage_delete_so_admin.sql"
-   },
-   {
     "name": "Agentes veem o proprio historico, supervisores todos",
     "table": "agent_status_history",
     "cmd": "SELECT",
@@ -23555,6 +23708,156 @@
     "using": "public.is_admin_or_supervisor()",
     "check": "public.is_admin_or_supervisor()",
     "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "name": "gravacoes_leitura_por_papel",
+    "table": "call_recordings",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(select public.is_admin()) or atendente_ref = any (array(select public.gravacao_atendentes_visiveis()))",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "gravacoes_entrada",
+    "table": "call_recordings",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "file_path like 'recordings/%' and (call_session_id is null or file_path like 'recordings/' || call_session_id::text || '/%') and ( (select public.is_admin_or_supervisor()) or exists ( select 1 from public.call_sessions cs where cs.id = call_recordings.call_session_id and cs.agent_name = public.get_u …",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_leitura",
+    "table": "call_sessions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "origem_sistema = 'bitrix' and ( (select public.is_admin()) or atendente_ref = any (array(select public.gravacao_atendentes_visiveis())) )",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_so_do_papel",
+    "table": "call_sessions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "origem_sistema is distinct from 'bitrix' or (select public.is_admin()) or atendente_ref = any (array(select public.gravacao_atendentes_visiveis()))",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_sem_insert",
+    "table": "call_sessions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "origem_sistema is distinct from 'bitrix'",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_sem_update",
+    "table": "call_sessions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "origem_sistema is distinct from 'bitrix'",
+    "check": "origem_sistema is distinct from 'bitrix'",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_sem_delete",
+    "table": "call_sessions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "origem_sistema is distinct from 'bitrix'",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_segue_a_ligacao",
+    "table": "call_transcriptions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "case when gravacao_id is not null then exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id) else exists (select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id) end",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_de_quem_ouve",
+    "table": "call_transcriptions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "gravacao_id is not null and exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id)",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_de_gravacao_so_pela_edge",
+    "table": "call_transcriptions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "gravacao_id is null",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_de_gravacao_nao_muda",
+    "table": "call_transcriptions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "gravacao_id is null",
+    "check": "gravacao_id is null",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "storage_select_authenticated",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'queue-audio' or (bucket_id = 'data-lake-exports' and (select public.is_admin())) or (bucket_id = 'virtual-fax-docs' and ((select public.is_admin_or_supervisor()) or owner_id = (select auth.uid())::text))",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "storage_insert_authenticated",
+    "table": "storage.objects",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "bucket_id in ('queue-audio', 'data-lake-exports', 'virtual-fax-docs') or (bucket_id = 'call-recordings' and (storage.foldername(name))[1] = 'recordings')",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "storage_delete_authenticated",
+    "table": "storage.objects",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id in ('queue-audio', 'data-lake-exports', 'virtual-fax-docs') and (select public.is_admin_or_supervisor())",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "escutas_leitura",
+    "table": "gravacao_escutas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(select public.is_admin()) or usuario_id = (select auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -24920,15 +25223,6 @@
     "src": "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql"
    },
    {
-    "name": "z_ligacao_registrada_publica",
-    "when": "AFTER INSERT OR UPDATE OF STATUS",
-    "table": "call_sessions",
-    "function": "publica_ligacao_registrada",
-    "condition": "new.status in ('completed','missed','abandoned')",
-    "each": "row",
-    "src": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql"
-   },
-   {
     "name": "z_contato_registrado_publica",
     "when": "AFTER INSERT",
     "table": "contacts",
@@ -24936,6 +25230,123 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql"
+   },
+   {
+    "name": "ligacao_atendente_entrada",
+    "when": "BEFORE INSERT",
+    "table": "call_sessions",
+    "function": "ligacao_define_atendente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacao_atendente_fixo",
+    "when": "BEFORE UPDATE OF ATENDENTE_REF",
+    "table": "call_sessions",
+    "function": "ligacao_define_atendente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "gravacao_atendente_entrada",
+    "when": "BEFORE INSERT",
+    "table": "call_recordings",
+    "function": "gravacao_define_atendente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "gravacao_nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "call_recordings",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "gravacao_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "call_recordings",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacao_antiga_nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "call_sessions",
+    "function": "gravacao_recusa_apagar",
+    "condition": "old.origem_sistema = 'bitrix'",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "guard_vinculo_colaborador",
+    "when": "BEFORE UPDATE OF COLABORADOR_ORIGEM_ID",
+    "table": "agents",
+    "function": "guard_vinculo_colaborador",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "guard_vinculo_colaborador",
+    "when": "BEFORE UPDATE OF COLABORADOR_ORIGEM_ID",
+    "table": "user_profiles",
+    "function": "guard_vinculo_colaborador",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "call_transcriptions",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "call_transcriptions",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "escuta_nao_muda",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "gravacao_escutas",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "escuta_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "gravacao_escutas",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "z_ligacao_registrada_publica",
+    "when": "AFTER INSERT OR UPDATE OF STATUS",
+    "table": "call_sessions",
+    "function": "publica_ligacao_registrada",
+    "condition": "new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'",
+    "each": "row",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -27185,18 +27596,21 @@
    },
    "rh_espelho_sincronizar": {
     "args": "",
-    "returns": "TABLE (origem_total integer, gravados integer)",
+    "returns": "table (origem_total integer, gravados integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_total integer := 0; v_gravados integer := 0; v_origem_max timestamptz; BEGIN CREATE TEMP TABLE rh_dp_colaboradores ON COMMIT DROP AS SELECT * FROM public.dp_ler_colaboradores(); SELECT count(*), max(c.origem_atualizado_em) INTO v_total, v_origem_max FROM rh_dp_colaboradores c; INSERT INTO public.rh_colaboradores_espelho AS e ( origem_id, nome, nome_social, cargo, departamento, matricula, email, status, data_admissao, data_desligamento, cargo_nivel, cargo_cbo, origem_atualizado_em, sincronizado_em, sincronizacao_erro ) SELECT c.origem_id, c.nome, c.nome_social, c.cargo, c.departamento, c.matricula, c.email, c.status, c.data_admissao, c.data_desligamento, c.cargo_nivel, c.cargo_cbo, …",
+    "body": "declare v_total integer := 0; v_gravados integer := 0; v_origem_max timestamptz; v_aviso text; begin create temp table rh_dp_colaboradores on commit drop as select * from public.dp_ler_colaboradores(); select count(*), max(c.origem_atualizado_em) into v_total, v_origem_max from rh_dp_colaboradores c; insert into public.rh_colaboradores_espelho as e ( origem_id, nome, nome_social, cargo, departamento, matricula, email, status, data_admissao, data_desligamento, cargo_nivel, cargo_cbo, origem_atualizado_em, sincronizado_em, sincronizacao_erro ) select c.origem_id, c.nome, c.nome_social, c.cargo, c.departamento, c.matricula, c.email, c.status, c.data_admissao, c.data_desligamento, c.cargo_nivel, …",
     "raises": [],
     "tables": [
-     "SET",
      "dp_ler_colaboradores",
+     "dp_ler_superiores",
      "rh_colaboradores_espelho",
+     "rh_colaboradores_espelho_estado",
      "rh_dp_colaboradores",
+     "s",
+     "set",
      "v_total"
     ]
    },
@@ -27341,6 +27755,222 @@
     "body": "declare v_telefone text := regexp_replace(coalesce(nullif(btrim(new.phone), ''), ''), '\\D', '', 'g'); begin if length(v_telefone) < 8 then return new; end if; perform public.eventos_publicar( 'contato.criado', 'hello', jsonb_strip_nulls(jsonb_build_object( 'telefone', v_telefone, 'nome', nullif(btrim(coalesce(new.name, '')), ''), 'email', nullif(btrim(coalesce(new.email, '')), ''), 'empresa', nullif(btrim(coalesce(new.company, '')), ''), 'cargo', nullif(btrim(coalesce(new.position, '')), ''), 'origem', 'hello', 'criado_em', to_char(new.created_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') )), jsonb_build_object('hello_contact_id', new.id::text), 'contato:' || new.id::text, 1 ); return …",
     "raises": [],
     "tables": []
+   },
+   "gravacao_colaboradores_visiveis": {
+    "args": "",
+    "returns": "setof uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with recursive equipe(id) as ( select coalesce(p.colaborador_origem_id, a.colaborador_origem_id) from public.user_profiles p left join public.agents a on a.id = p.agent_id where p.id = auth.uid() and coalesce(p.colaborador_origem_id, a.colaborador_origem_id) is not null and public.get_user_role() in ('agent', 'supervisor', 'admin') union select e.origem_id from public.rh_colaboradores_espelho e join equipe on e.supervisor_origem_id = equipe.id where public.is_admin_or_supervisor() ) select id from equipe",
+    "raises": [],
+    "tables": [
+     "agents",
+     "equipe",
+     "rh_colaboradores_espelho",
+     "user_profiles"
+    ]
+   },
+   "gravacao_atendentes_visiveis": {
+    "args": "",
+    "returns": "setof text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select 'agente:' || p.agent_id from public.user_profiles p where p.id = auth.uid() and p.agent_id is not null and public.get_user_role() in ('agent', 'supervisor', 'admin') union select 'agente:' || a.id from public.agents a where a.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis()) union select 'bitrix:' || b.id from public.bitrix_users b where b.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())",
+    "raises": [],
+    "tables": [
+     "agents",
+     "bitrix_users",
+     "user_profiles"
+    ]
+   },
+   "ligacao_define_atendente": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_api boolean := coalesce(current_setting('role', true), '') in ('authenticated', 'anon'); begin if tg_op = 'UPDATE' then if v_api then new.atendente_ref := old.atendente_ref; end if; return new; end if; if v_api or new.atendente_ref is null then if new.agent_name is not null and new.agent_name = public.get_user_agent_name() then new.atendente_ref := 'agente:' || public.get_user_agent_id(); else select case when count(*) = 1 then 'agente:' || min(a.id::text) end into new.atendente_ref from public.agents a where a.name = new.agent_name; end if; end if; return new; end;",
+    "raises": [],
+    "tables": [
+     "agents"
+    ]
+   },
+   "gravacao_define_atendente": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_api boolean := coalesce(current_setting('role', true), '') in ('authenticated', 'anon'); begin if v_api or new.atendente_ref is null then select s.atendente_ref into new.atendente_ref from public.call_sessions s where s.id = new.call_session_id; if new.call_session_id is null and public.get_user_agent_id() is not null then new.atendente_ref := 'agente:' || public.get_user_agent_id(); end if; end if; return new; end;",
+    "raises": [],
+    "tables": [
+     "call_sessions"
+    ]
+   },
+   "gravacao_recusa_apagar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin raise exception '%.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)', tg_table_schema, tg_table_name, tg_op using errcode = '42501'; end;",
+    "raises": [
+     "%.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)"
+    ],
+    "tables": []
+   },
+   "guard_vinculo_colaborador": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if new.colaborador_origem_id is distinct from old.colaborador_origem_id and coalesce(current_setting('role', true), '') in ('authenticated', 'anon') and not public.is_admin() then raise exception 'Somente administrador vincula colaborador' using errcode = '42501'; end if; return new; end;",
+    "raises": [
+     "Somente administrador vincula colaborador"
+    ],
+    "tables": []
+   },
+   "gravacao_registrar_escuta": {
+    "args": "p_gravacao uuid, p_finalidade text default 'ouvir'",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_ligacao uuid; v_ref text; v_colab uuid; v_agente uuid; v_acesso text; v_nome text; v_id uuid; begin if v_uid is null then raise exception 'sessao ausente' using errcode = '42501'; end if; select r.call_session_id, r.atendente_ref into v_ligacao, v_ref from public.call_recordings r where r.id = p_gravacao; if not found then return jsonb_build_object('permitido', false, 'motivo', 'NAO_ENCONTRADA'); end if; select p.agent_id, coalesce(p.colaborador_origem_id, a.colaborador_origem_id), p.full_name into v_agente, v_colab, v_nome from public.user_profiles p left join public.agents a on a.id = p.agent_id where p.id = v_uid; if v_ref in (select public.gravacao_ate …",
+    "raises": [
+     "sessao ausente"
+    ],
+    "tables": [
+     "agents",
+     "auth",
+     "bitrix_users",
+     "call_recordings",
+     "gravacao_escutas",
+     "user_profiles",
+     "v_agente",
+     "v_id",
+     "v_ligacao"
+    ]
+   },
+   "dp_ler_superiores": {
+    "args": "",
+    "returns": "table (origem_id uuid, supervisor_origem_id uuid)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_dsn text; v_pode boolean; begin select decrypted_secret into v_dsn from vault.decrypted_secrets where name = 'dp_hellov3_dsn'; if v_dsn is null or position('PENDENTE' in v_dsn) > 0 then return; end if; select t.pode into v_pode from dblink(v_dsn, $q$select has_column_privilege('public.colaboradores', 'supervisor_id', 'SELECT')$q$) as t(pode boolean); if v_pode is not true then return; end if; return query select t.id, t.supervisor_id from dblink(v_dsn, 'select id, supervisor_id from public.colaboradores') as t(id uuid, supervisor_id uuid); end;",
+    "raises": [],
+    "tables": [
+     "colaboradores",
+     "dblink",
+     "v_dsn",
+     "v_pode",
+     "vault"
+    ]
+   },
+   "primeiro_nome_normalizado": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select translate(lower(split_part(btrim(p_nome), ' ', 1)), 'áàâãäéèêëíìîïóòôõöúùûüçñ', 'aaaaaeeeeiiiiooooouuuucn')",
+    "raises": [],
+    "tables": []
+   },
+   "bitrix_usuarios_vincular": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin with pessoas as ( select lower(btrim(e.email)) as email, min(e.origem_id::text)::uuid as origem_id, min(public.primeiro_nome_normalizado(e.nome)) as nome from public.rh_colaboradores_espelho e where nullif(btrim(e.email), '') is not null group by 1 having count(*) = 1 ) update public.bitrix_users b set colaborador_origem_id = p.origem_id from pessoas p where b.colaborador_origem_id is null and lower(btrim(b.email)) = p.email and public.primeiro_nome_normalizado(b.name) = p.nome; return null; end;",
+    "raises": [],
+    "tables": [
+     "bitrix_users",
+     "pessoas",
+     "rh_colaboradores_espelho"
+    ]
+   },
+   "carga_bitrix_usuarios": {
+    "args": "p_lote jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n integer; begin insert into public.bitrix_users (id, name, last_name, email, active) select u.id, u.nome, u.sobrenome, u.email, u.ativo from jsonb_to_recordset(p_lote) as u(id text, nome text, sobrenome text, email text, ativo boolean) on conflict (id) do update set name = excluded.name, last_name = excluded.last_name, email = excluded.email, active = excluded.active, last_sync_at = now(); get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "bitrix_users",
+     "jsonb_to_recordset",
+     "set"
+    ]
+   },
+   "carga_bitrix_ligacoes": {
+    "args": "p_lote jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_recebidas integer := jsonb_array_length(p_lote); v_inseridas integer; v_atualizadas integer; begin with gravadas as ( insert into public.call_sessions as s ( caller_name, caller_phone, agent_name, atendente_ref, started_at, ended_at, duration_seconds, status, direction, created_at, bitrix_call_id, origem_sistema, origem_ref, cliente_singu_contato_id, cliente_singu_empresa_id, origem_detalhe) select l.cliente_nome, l.telefone, l.atendente_nome, 'bitrix:' || l.atendente_id, l.iniciada_em, l.iniciada_em + make_interval(secs => coalesce(l.duracao_segundos, 0)), l.duracao_segundos, l.status, l.direcao, l.iniciada_em, l.call_id, 'bitrix', l.ref, l.singu_contato_id, l.singu_empresa_id, l. …",
+    "raises": [],
+    "tables": [
+     "call_sessions",
+     "gravadas",
+     "jsonb_to_recordset",
+     "set",
+     "v_inseridas"
+    ]
+   },
+   "carga_bitrix_gravacoes": {
+    "args": "p_lote jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_saida jsonb; begin with entrada as ( select g.ref, g.caminho, g.bytes, g.sha256, g.duracao_segundos, s.id as ligacao_id, s.started_at, s.atendente_ref, exists (select 1 from storage.objects o where o.bucket_id = 'call-recordings' and o.name = g.caminho and (o.metadata->>'size')::bigint = g.bytes) as no_bucket from jsonb_to_recordset(p_lote) as g( ref text, caminho text, bytes bigint, sha256 text, duracao_segundos integer) left join public.call_sessions s on s.origem_sistema = 'bitrix' and s.origem_ref = g.ref ), nova as ( insert into public.call_recordings ( call_session_id, file_path, file_size_bytes, sha256, duration_seconds, recorded_at, created_at, participant_count, source, at …",
+    "raises": [],
+    "tables": [
+     "call_recordings",
+     "call_sessions",
+     "entrada",
+     "jsonb_to_recordset",
+     "nova",
+     "storage",
+     "v_saida"
+    ]
+   },
+   "carga_bitrix_conferir": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select jsonb_build_object( 'ligacoes', count(s.id), 'segundos_ligacao', coalesce(sum(s.duration_seconds), 0), 'recebidas', count(s.id) filter (where s.direction = 'inbound'), 'audio_na_copia', count(s.id) filter (where s.origem_detalhe ? 'audio'), 'bytes_na_copia', coalesce(sum((s.origem_detalhe->'audio'->>'bytes')::bigint), 0), 'com_audio', count(r.id), 'bytes_audio', coalesce(sum(r.file_size_bytes), 0), 'segundos_audio', coalesce(sum(r.duration_seconds), 0), 'sem_atendente', count(s.id) filter (where s.atendente_ref is null), 'primeira', min(s.started_at), 'ultima', max(s.started_at), 'usuarios', (select count(*) from public.bitrix_users), 'usuarios_vinculados', (select count(*) from publi …",
+    "raises": [],
+    "tables": [
+     "bitrix_users",
+     "call_recordings",
+     "call_sessions",
+     "storage"
+    ]
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -28806,6 +29436,56 @@
      "ranked",
      "windowed"
     ]
+   },
+   "id": {
+    "args": "p text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select id from pg_temp.t_ids where chave = p",
+    "raises": [],
+    "tables": [
+     "pg_temp"
+    ]
+   },
+   "entrar": {
+    "args": "p text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); end",
+    "raises": [],
+    "tables": []
+   },
+   "cobrar": {
+    "args": "p_nome text, p_obtido anyelement, p_esperado anyelement",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin if p_obtido is distinct from p_esperado then raise exception 'FALHA %: esperado %, obtido %', p_nome, p_esperado, p_obtido; end if; raise notice 'OK %: %', p_nome, p_obtido; end",
+    "raises": [
+     "FALHA %: esperado %, obtido %"
+    ],
+    "tables": [
+     "p_esperado"
+    ]
+   },
+   "tentar": {
+    "args": "p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v_n bigint; begin execute p_sql; get diagnostics v_n = row_count; return 'linhas=' || v_n; exception when others then return sqlstate; end",
+    "raises": [],
+    "tables": []
    },
    "graphql": {
     "args": "",
@@ -32345,6 +33025,70 @@
     "src": "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql"
    },
    {
+    "name": "call_recordings_file_path_uk",
+    "table": "call_recordings",
+    "columns": "file_path",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "idx_call_recordings_atendente",
+    "table": "call_recordings",
+    "columns": "atendente_ref, recorded_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "idx_call_sessions_atendente",
+    "table": "call_sessions",
+    "columns": "atendente_ref, started_at desc",
+    "unique": false,
+    "where": "where atendente_ref is not null",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "idx_rh_colaboradores_espelho_supervisor",
+    "table": "rh_colaboradores_espelho",
+    "columns": "supervisor_origem_id",
+    "unique": false,
+    "where": "where supervisor_origem_id is not null",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "idx_call_transcriptions_gravacao",
+    "table": "call_transcriptions",
+    "columns": "gravacao_id, start_time",
+    "unique": false,
+    "where": "where gravacao_id is not null",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "idx_gravacao_escutas_gravacao",
+    "table": "gravacao_escutas",
+    "columns": "gravacao_id, ouvida_em desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "idx_gravacao_escutas_usuario",
+    "table": "gravacao_escutas",
+    "columns": "usuario_id, ouvida_em desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "call_sessions_bitrix_ref_uk",
+    "table": "call_sessions",
+    "columns": "origem_ref",
+    "unique": true,
+    "where": "where origem_sistema = 'bitrix'",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -33066,6 +33810,10 @@
     "body": "select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null) as sem_destino, coalesce(round(extract(epoch from (now() - min(o.ocorrido_em) filter (where e.status in ('pendente', 'erro', 'enviando')))) / 60.0, 2), 0) as idade_minutos from public.evento_destinos d left join public.outbox_entregas …",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
+   "gravacoes_lista": {
+    "body": "select coalesce(r.id, s.id) as id, s.id as ligacao_id, r.id as gravacao_id, r.id is not null as tem_audio, s.caller_phone as telefone, s.caller_name as cliente_nome, s.agent_name as atendente_nome, s.started_at as iniciada_em, coalesce(s.duration_seconds, r.duration_seconds) as duracao_segundos, s.direction as direcao, s.status as status, coalesce(s.origem_sistema, 'hello') as origem, r.id is null and coalesce(s.origem_detalhe ? 'audio', false) as audio_arquivado from public.call_sessions s left join public.call_recordings r on r.call_session_id = s.id where s.status not in ('active', 'ringing …",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
@@ -33474,6 +34222,8 @@
    "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
    "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
    "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+   "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+   "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -33526,6 +34276,7 @@
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
    "supabase/tests/goals_achieved_notification_rls_test.sql",
+   "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
    "supabase/tests/hold_events_orfaos_rls_test.sql",
    "supabase/tests/hold_events_write_rls_test.sql",
@@ -33741,6 +34492,8 @@
    "outbox_entregas": "enabled",
    "evento_inbox": "enabled",
    "evento_publicacao_falha": "enabled",
+   "call_recordings": "enabled",
+   "gravacao_escutas": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -36472,6 +37225,254 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "gravacao_colaboradores_visiveis",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_atendentes_visiveis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gravacao_colaboradores_visiveis",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gravacao_atendentes_visiveis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_define_atendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_define_atendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_recusa_apagar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_vinculo_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "call_recordings",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "call_recordings",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "call_summaries",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "call_transcriptions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_escutas",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "gravacao_escutas",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_registrar_escuta",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gravacao_registrar_escuta",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacoes_lista",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "gravacoes_lista",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_ler_superiores",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dp_ler_superiores",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "primeiro_nome_normalizado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "primeiro_nome_normalizado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "bitrix_usuarios_vincular",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carga_bitrix_usuarios",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carga_bitrix_ligacoes",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carga_bitrix_gravacoes",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carga_bitrix_conferir",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carga_bitrix_usuarios",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carga_bitrix_ligacoes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carga_bitrix_gravacoes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carga_bitrix_conferir",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -37980,6 +38981,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
    }
   ],
   "raises": [
@@ -38319,6 +39328,21 @@
     "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
    },
    {
+    "function": "gravacao_recusa_apagar",
+    "msg": "%.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "function": "guard_vinculo_colaborador",
+    "msg": "Somente administrador vincula colaborador",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "function": "gravacao_registrar_escuta",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -38617,6 +39641,11 @@
     "function": "tarefas_regras_ligar",
     "msg": "chaves_obrigatorias",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "function": "cobrar",
+    "msg": "FALHA %: esperado %, obtido %",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
    }
   ],
   "seed": [
@@ -38722,6 +39751,16 @@
    "table:schema_migrations": "Ledger de migrations aplicadas. Escrito pelo workflow de deploy, nao por migration. ",
    "column:call_sessions.origem_sistema": "Sistema que pediu a ligacao via deep link (singu|champions|supply|finance|dp|loggi|lalamove|estoki|zapp|gifts). Nulo quando o operador discou direto no Hello.",
    "column:call_sessions.origem_ref": "Identificador do registro no sistema de origem (id do contato, da OS, do pedido). Nulo quando nao veio ref no deep link.",
+   "column:call_sessions.atendente_ref": "Quem atendeu, por identificador: agente:<agents.id> ou bitrix:<bitrix_users.id>. Preenchido pelo banco; o cliente nao altera.",
+   "column:call_recordings.atendente_ref": "Quem atendeu a ligacao gravada, congelado na entrada. Decide quem pode ouvir. Nulo = so admin.",
+   "column:bitrix_users.colaborador_origem_id": "public.colaboradores.id no DP V3. Liga o usuario do sistema antigo a pessoa de hoje.",
+   "column:rh_colaboradores_espelho.supervisor_origem_id": "colaboradores.supervisor_id no DP V3 (dono do dado). Define a equipe do gestor.",
+   "column:call_transcriptions.gravacao_id": "Gravacao que originou o texto (edge transcribe-recording). Nulo = transcricao feita ao vivo.",
+   "table:gravacao_escutas": "Quem ouviu (ou tentou ouvir) qual gravacao e quando. So recebe linha nova; nada e alterado nem apagado.",
+   "column:call_sessions.cliente_singu_contato_id": "Contato no Singu (dono do cadastro de clientes), quando a origem ja trazia o vinculo.",
+   "column:call_sessions.cliente_singu_empresa_id": "Empresa no Singu (dono do cadastro de clientes), quando a origem ja trazia o vinculo.",
+   "column:call_sessions.origem_detalhe": "Ligacao antiga: codigo de encerramento, ramal, atividade e cliente como estavam na origem; em \"audio\", a copia local do som.",
+   "column:call_recordings.sha256": "Impressao digital do arquivo na origem, para conferir a carga.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -38935,10 +39974,10 @@
     "tables_transitive": [
      "call_analyses",
      "call_key_moments",
-     "call_recordings",
      "call_summaries",
      "call_transcriptions",
      "coaching_timestamps",
+     "gravacoes_lista",
      "live_sentiment_snapshots",
      "meeting_summaries"
     ],
@@ -38953,7 +39992,7 @@
      "get_call_history_with_summaries",
      "log_audit_event"
     ],
-    "deps_count": 43
+    "deps_count": 45
    },
    {
     "path": "",
@@ -39102,7 +40141,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -39866,7 +40905,7 @@
     "file": "src/pages/Recordings.tsx",
     "component": "Recordings",
     "tables_transitive": [
-     "call_recordings"
+     "gravacoes_lista"
     ],
     "invokes_transitive": [
      "analyze-sentiment",
@@ -39876,7 +40915,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -40809,17 +41848,12 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
-     "call_recordings",
-     "user_profiles"
+     "audit_logs"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
-    "doc": "Retencao das gravacoes de chamada (item C2 de docs/audits/pendencias-2026-07.md). Ate aqui nada apagava nada: `database-cleanup` limpa 5 tabelas de seguranca e nao toca storage, e o bucket `call-recordings` cresceria sem limite. A regra de negocio e 180 dias. Dois caminhos de autenticacao, igual as …",
+    "doc": "Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026). Aplicava a antiga retencao de 180 dias. O cron ja tinha saido em 20261215160000_auditoria_guardada_para_sempre.sql; com esta versao, nenhuma chamada apaga. A function continua publicada so para responder isto a quem …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -41627,6 +42661,29 @@
     "external": [],
     "invokes": [],
     "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "ouvir-gravacao",
+    "file": "supabase/functions/ouvir-gravacao/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "audit_logs",
+     "call_recordings"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Ouvir gravacao: unico caminho ate o audio de uma ligacao. Decisao do dono (26/12/2026): atendente ouve as proprias, gestor as da equipe, diretoria e administrador todas; ninguem baixa e cada escuta fica registrada. O bucket `call-recordings` nao tem leitura pelo cliente, entao o link so existe aqui. …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -43193,7 +44250,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 410,
+  "components_count": 411,
   "hooks": [
    {
     "name": "useContacts",
@@ -44303,8 +45360,8 @@
   },
   {
    "module": "scripts",
-   "files": 47,
-   "lines": 11832,
+   "files": 48,
+   "lines": 12120,
    "tables": [
     "a",
     "contacts",
@@ -44325,6 +45382,7 @@
    "exports": [
     "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir, conferirContraManifesto",
     "gerar.unit.mjs: AppRoutes, useContacts",
+    "carga.py: ler_origem, montar, inteiro, resumo, Hello, Feito",
     "verificar-schema.mjs: avaliar, migrationsForaDoManifesto, montarRelatorio",
     "vigia-schema-producao.mjs: lerMigrations, blocosDeTabela, encontrarOrfaos",
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo, LEDGER_TOLERANCIA",
@@ -44391,6 +45449,7 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
+    "scripts/carga-ligacoes-bitrix/carga.py",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-csp.mjs",
     "scripts/ci/check-dark-theme.mjs",
@@ -44464,8 +45523,8 @@
   },
   {
    "module": "src/components",
-   "files": 410,
-   "lines": 49232,
+   "files": 411,
+   "lines": 49335,
    "tables": [
     "accounts",
     "agent_goals",
@@ -44477,7 +45536,6 @@
     "call_alerts",
     "call_key_moments",
     "call_quality_metrics",
-    "call_recordings",
     "call_sessions",
     "call_summaries",
     "call_transcriptions",
@@ -44492,6 +45550,7 @@
     "crm_sync_queue",
     "dnc_import_logs",
     "dnc_list",
+    "gravacoes_lista",
     "hold_events",
     "holidays",
     "live_sentiment_snapshots",
@@ -44552,9 +45611,9 @@
     "SeletorColaborador.badge.test.tsx: Badge de cargo/departamento no seletor de colaborador do DP. `useColaborador` existia desde 2026-04 documentado \"para usar em badges\" e nenhum componente o importava (auditoria de órfãos, `docs/audits/orfaos-src-2026-12-17.md`). Aqui o hook roda de verdade: o mock é do cliente Supabase, não do hook, …",
     "CallAlertsList.botaoTestes.test.tsx: O botão \"Criar Testes\" não pode existir em produção. `useAlerts.createTestAlerts` (`src/hooks/useAlerts.ts:241`) insere `call_sessions` e `call_alerts` fictícios na mesma base da produção, sem coluna que separe o fabricado do real depois. Papel de admin/supervisor não resolve isso. O botão gêmeo em …",
     "PasswordStrength.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
+    "CallDetailDialog.escuta.test.tsx: Abrir o detalhe da chamada não é ouvir: a escuta só é pedida (e registrada) no botão.",
     "VoicePreferencesPanel.tsx: Painel de preferências do assistente de voz exposto nas configurações rápidas do discador (fora do overlay do assistente). Reutiliza `useVoicePreferences`, garantindo que qualquer alteração feita aqui siga o mesmo caminho de persistência no perfil e de registro no histórico de sincronização usado pe …",
-    "phone-utils.ts: Utilidades puras do discador estilo telefone. Mantidas fora dos componentes para permitir testes unitários diretos.",
-    "LoadTestTab.contrato.test.tsx: A aba \"Teste de Carga\" chamava `voip-load-test` (nao existe no projeto) e lia `data.stats.insert_latency_avg_ms`, campos que `global-load-test` nunca devolveu: o painel recebia undefined e quebrava em toFixed. Estes testes travam o contrato real da edge e a ligacao das duas ferramentas de carga."
+    "phone-utils.ts: Utilidades puras do discador estilo telefone. Mantidas fora dos componentes para permitir testes unitários diretos."
    ],
    "deps": [
     "@dnd-kit/sortable",
@@ -44655,6 +45714,7 @@
     "src/components/blf/BlfSummaryBar.tsx",
     "src/components/call-history/CallDetailDialog.tsx",
     "src/components/call-history/CallSessionsList.tsx",
+    "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
     "src/components/call-history/__tests__/CallSessionsList.test.tsx",
     "src/components/call-library/CallPlaylistsPanel.tsx",
     "src/components/call-library/SurveysPanel.tsx",
@@ -44670,8 +45730,7 @@
     "src/components/calls/AudioOutputSelector.tsx",
     "src/components/calls/ConferenceSection.tsx",
     "src/components/calls/CrmSuggestionsCard.tsx",
-    "src/components/calls/HoldEventsIntegridadeCard.tsx",
-    "src/components/calls/HoldReminderSettings.tsx"
+    "src/components/calls/HoldEventsIntegridadeCard.tsx"
    ]
   },
   {
@@ -44734,7 +45793,7 @@
   {
    "module": "src/hooks",
    "files": 415,
-   "lines": 54832,
+   "lines": 54958,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -44806,6 +45865,7 @@
     "geo_restrictions",
     "geo_settings",
     "goal_violations",
+    "gravacoes_lista",
     "hold_alert_settings",
     "hold_events",
     "ip_whitelist",
@@ -45033,7 +46093,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8776,
+   "lines": 8883,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -45061,8 +46121,8 @@
   },
   {
    "module": "src/lib",
-   "files": 184,
-   "lines": 21724,
+   "files": 186,
+   "lines": 21938,
    "tables": [
     "active_sessions",
     "call_quality_metrics",
@@ -45231,8 +46291,8 @@
   },
   {
    "module": "src/pages",
-   "files": 175,
-   "lines": 27488,
+   "files": 176,
+   "lines": 27616,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -45423,7 +46483,7 @@
   {
    "module": "src/routes",
    "files": 5,
-   "lines": 381,
+   "lines": 382,
    "tables": [],
    "exports": [
     "CallHistoryAlias.tsx: CallHistoryAlias",
@@ -45469,8 +46529,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 288,
-   "lines": 36183,
+   "files": 292,
+   "lines": 36420,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -45708,8 +46768,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 382,
-   "lines": 28492,
+   "files": 384,
+   "lines": 29439,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -45817,8 +46877,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 87,
-   "lines": 10933,
+   "files": 88,
+   "lines": 11290,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -45872,6 +46932,7 @@
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
     "supabase/tests/goals_achieved_notification_rls_test.sql",
+    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
     "supabase/tests/hold_events_orfaos_rls_test.sql",
     "supabase/tests/hold_events_write_rls_test.sql",
@@ -45903,8 +46964,7 @@
     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
     "supabase/tests/role_helpers_stable_rls_test.sql",
     "supabase/tests/role_source_of_truth_rls_test.sql",
-    "supabase/tests/search_path_helpers_valido_rls_test.sql",
-    "supabase/tests/storage_objects_policies_rls_test.sql"
+    "supabase/tests/search_path_helpers_valido_rls_test.sql"
    ]
   },
   {
@@ -46399,19 +47459,13 @@
     ]
    },
    "call_recordings": {
-    "select": [
-     "src/components/call-history/CallDetailDialog.tsx",
-     "src/hooks/useCallRecording.ts",
-     "src/hooks/useRecordings.ts",
-     "supabase/functions/cleanup-recordings/index.ts",
-     "supabase/functions/transcribe-recording/index.ts"
-    ],
     "insert": [
      "src/hooks/useCallRecording.ts"
     ],
-    "delete": [
-     "src/hooks/useRecordings.ts",
-     "supabase/functions/cleanup-recordings/index.ts"
+    "select": [
+     "src/hooks/useCallRecording.ts",
+     "supabase/functions/ouvir-gravacao/index.ts",
+     "supabase/functions/transcribe-recording/index.ts"
     ]
    },
    "call_scorecards": {
@@ -46517,12 +47571,11 @@
      "src/hooks/useCallHistory.ts",
      "supabase/functions/generate-coaching/index.ts",
      "supabase/functions/generate-meeting-summary/index.ts",
-     "supabase/functions/redact-sensitive-audio/index.ts"
+     "supabase/functions/redact-sensitive-audio/index.ts",
+     "supabase/functions/transcribe-recording/index.ts"
     ],
     "ref": [
-     "src/hooks/useCallSession.ts"
-    ],
-    "insert": [
+     "src/hooks/useCallSession.ts",
      "supabase/functions/transcribe-recording/index.ts"
     ]
    },
@@ -46989,6 +48042,12 @@
     ],
     "insert": [
      "supabase/functions/check-goals/index.ts"
+    ]
+   },
+   "gravacoes_lista": {
+    "select": [
+     "src/components/call-history/CallDetailDialog.tsx",
+     "src/hooks/useRecordings.ts"
     ]
    },
    "hold_alert_settings": {
@@ -47770,7 +48829,6 @@
      "src/hooks/useVoicePreferences.ts",
      "src/pages/roles/useRoles.ts",
      "supabase/functions/cleanup-lock-conflicts/index.ts",
-     "supabase/functions/cleanup-recordings/index.ts",
      "supabase/functions/data-lake-flush/index.ts",
      "supabase/functions/generate-coaching-track/index.ts",
      "supabase/functions/record-consent/index.ts",
@@ -48217,6 +49275,7 @@
    "call_transcriptions": [
     "call_session_id",
     "end_time",
+    "gravacao_id",
     "id",
     "speaker",
     "start_time",
@@ -48459,6 +49518,11 @@
    ],
    "geo_settings": [
     "id"
+   ],
+   "gravacoes_lista": [
+    "gravacao_id",
+    "ligacao_id",
+    "tem_audio"
    ],
    "hold_alert_settings": [
     "id"
@@ -49074,6 +50138,12 @@
    "GEN_TYPES": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
+   "HELLO_CHAVE_SERVICO": [
+    "scripts/carga-ligacoes-bitrix/carga.py"
+   ],
+   "HELLO_URL": [
+    "scripts/carga-ligacoes-bitrix/carga.py"
+   ],
    "INVENTARIO_PERMITIR_OUTRO_PROJETO": [
     "scripts/inventario/gerar-banco.mjs"
    ],
@@ -49174,7 +50244,6 @@
     "supabase/functions/check-goals/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
     "supabase/functions/cleanup-lock-conflicts/index.ts",
-    "supabase/functions/cleanup-recordings/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-adherence/index.ts",
     "supabase/functions/data-lake-flush/index.ts",
@@ -49285,7 +50354,6 @@
     "supabase/functions/check-hold-alerts/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
     "supabase/functions/cleanup-lock-conflicts/index.ts",
-    "supabase/functions/cleanup-recordings/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-best-time/index.ts",
     "supabase/functions/compute-deal-health/index.ts",
@@ -49311,6 +50379,7 @@
     "supabase/functions/ldap-sync/index.ts",
     "supabase/functions/login-attempt/index.ts",
     "supabase/functions/ocr-virtual-fax/index.ts",
+    "supabase/functions/ouvir-gravacao/index.ts",
     "supabase/functions/process-digest/index.ts",
     "supabase/functions/record-consent/index.ts",
     "supabase/functions/redact-sensitive-audio/index.ts",
@@ -49379,7 +50448,6 @@
     "supabase/functions/check-queue-metrics/index.ts",
     "supabase/functions/cleanup-lock-conflicts/index.test.ts",
     "supabase/functions/cleanup-lock-conflicts/index.ts",
-    "supabase/functions/cleanup-recordings/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-adherence/index.ts",
     "supabase/functions/compute-best-time/index.ts",
@@ -49410,6 +50478,7 @@
     "supabase/functions/ldap-sync/index.ts",
     "supabase/functions/login-attempt/index.ts",
     "supabase/functions/ocr-virtual-fax/index.ts",
+    "supabase/functions/ouvir-gravacao/index.ts",
     "supabase/functions/process-digest/index.ts",
     "supabase/functions/realtime-analysis/index.ts",
     "supabase/functions/record-consent/index.ts",
@@ -49560,6 +50629,18 @@
    "call_patterns_by_contact": [
     "supabase/functions/compute-best-time/index.ts"
    ],
+   "carga_bitrix_conferir": [
+    "scripts/carga-ligacoes-bitrix/carga.py"
+   ],
+   "carga_bitrix_gravacoes": [
+    "scripts/carga-ligacoes-bitrix/carga.py"
+   ],
+   "carga_bitrix_ligacoes": [
+    "scripts/carga-ligacoes-bitrix/carga.py"
+   ],
+   "carga_bitrix_usuarios": [
+    "scripts/carga-ligacoes-bitrix/carga.py"
+   ],
    "check_all_tables_rls_status": [
     "src/components/dashboard/SystemIntegrityDashboard.tsx",
     "src/pages/ObservabilityDashboard.tsx",
@@ -49688,6 +50769,10 @@
    ],
    "ghost_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "gravacao_registrar_escuta": [
+    "supabase/functions/ouvir-gravacao/index.ts",
+    "supabase/functions/transcribe-recording/index.ts"
    ],
    "hold_events_orfaos": [
     "src/hooks/useHoldEventsOrfaos.ts"
@@ -50076,10 +51161,7 @@
   },
   "storage": {
    "call-recordings": [
-    "src/components/call-history/CallDetailDialog.tsx",
     "src/hooks/useCallRecording.ts",
-    "src/hooks/useRecordings.ts",
-    "supabase/functions/cleanup-recordings/index.ts",
     "supabase/functions/transcribe-recording/index.ts"
    ],
    "data-lake-exports": [
@@ -50463,6 +51545,7 @@
    "evento_inbox_erros",
    "evento_publicacao_falha",
    "gate_ctx",
+   "gravacao_escutas",
    "index_usage",
    "migration_rollbacks",
    "migration_status",
@@ -50472,6 +51555,7 @@
    "regras_tarefa",
    "retencao_execucoes",
    "schema_migrations",
+   "t_ids",
    "tarefa_anexos",
    "tarefa_carteira",
    "tarefa_checklist",
@@ -51155,6 +52239,14 @@
     "name": "ChatbotRespondSchema",
     "kind": "object",
     "body": "{ conversation_id: z.string().uuid('conversation_id invalido'), user_message: z.string().min(1, 'user_message obrigatorio').max(4000), visitor_token: z.string().max(200).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/index.ts",
+    "name": "Corpo",
+    "kind": "object",
+    "body": "{ gravacao_id: z.string().uuid() }",
     "refines": [],
     "chain": []
    },
@@ -52037,6 +53129,11 @@
     "file": "src/lib/notifications/index.ts",
     "name": "NotificationSeverity",
     "values": "info | warning | critical"
+   },
+   {
+    "file": "src/lib/recordings/ouvirGravacao.ts",
+    "name": "ErroEscutaCodigo",
+    "values": "UNAUTHORIZED | SEM_PERMISSAO | NAO_ENCONTRADA | SEM_AUDIO | OUTRO"
    },
    {
     "file": "src/pages/roles/types.ts",
@@ -53489,23 +54586,15 @@
    },
    {
     "file": "src/hooks/useRecordings.ts",
-    "msg": "Erro ao baixar gravação"
-   },
-   {
-    "file": "src/hooks/useRecordings.ts",
     "msg": "Erro ao carregar gravações"
    },
    {
     "file": "src/hooks/useRecordings.ts",
-    "msg": "Erro ao carregar áudio"
-   },
-   {
-    "file": "src/hooks/useRecordings.ts",
-    "msg": "Erro ao excluir gravação"
-   },
-   {
-    "file": "src/hooks/useRecordings.ts",
     "msg": "Erro ao transcrever gravação"
+   },
+   {
+    "file": "src/hooks/useRecordings.ts",
+    "msg": "Esta ligação não tem áudio gravado."
    },
    {
     "file": "src/hooks/useRenewals.ts",
@@ -54042,6 +55131,10 @@
    {
     "file": "src/lib/audio/deviceTest.ts",
     "msg": "Este navegador não suporta reprodução de áudio."
+   },
+   {
+    "file": "src/lib/recordings/ouvirGravacao.ts",
+    "msg": "HTTP ${resposta.status}"
    },
    {
     "file": "src/lib/webauthn/webauthn-utils.ts",
@@ -54758,10 +55851,6 @@
     "value": "admin"
    },
    {
-    "file": "supabase/functions/cleanup-recordings/index.ts",
-    "value": "admin"
-   },
-   {
     "file": "supabase/functions/data-lake-flush/index.ts",
     "value": "admin"
    },
@@ -54790,6 +55879,10 @@
    {
     "file": "src/components/auth/ProtectedRoute.tsx",
     "text": "Etapa 279: a tela de \"sem permissão\" precisa dizer o que fazer. Ela recebe"
+   },
+   {
+    "file": "src/components/call-history/CallDetailDialog.tsx",
+    "text": "Mesma lista da tela de gravações: sem linha com áudio, a pessoa não pode ouvir esta"
    },
    {
     "file": "src/components/calls/MeetingSummaryCard.tsx",
@@ -55006,6 +56099,10 @@
    {
     "file": "src/hooks/useRateLimitData.ts",
     "text": "').order('created_at', { ascending: false }).limit(50),"
+   },
+   {
+    "file": "src/hooks/useRecordings.ts",
+    "text": "A função de transcrição confere a mesma permissão pelo id da gravação."
    },
    {
     "file": "src/hooks/useRingtoneSettings.ts",
@@ -55376,6 +56473,10 @@
     "text": "* Espera media em segundos, apenas sobre chamadas com espera mensuravel. */"
    },
    {
+    "file": "src/lib/recordings/ouvirGravacao.ts",
+    "text": "no meio; o endereço devolvido não expira. Quem chama libera ao trocar de gravação ou fechar."
+   },
+   {
     "file": "src/lib/validation/schemas.ts",
     "text": "* Zod schemas for runtime validation of API responses and form inputs."
    },
@@ -55737,11 +56838,7 @@
    },
    {
     "file": "supabase/functions/cleanup-recordings/index.ts",
-    "text": "nao toca storage, e o bucket `call-recordings` cresceria sem limite. A regra"
-   },
-   {
-    "file": "supabase/functions/cleanup-recordings/index.ts",
-    "text": "de negocio e 180 dias."
+    "text": "Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026)."
    },
    {
     "file": "supabase/functions/compute-account-health/index.ts",
@@ -55878,6 +56975,14 @@
    {
     "file": "supabase/functions/teams-fetch-recordings/index.ts",
     "text": "entao a anon key publica nao pode ser suficiente para invoca-las."
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/index.ts",
+    "text": "Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/index.ts",
+    "text": "Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo."
    },
    {
     "file": "supabase/functions/transcribe-recording/index.ts",
@@ -56357,6 +57462,16 @@
     "rule": "default now()"
    },
    {
+    "table": "call_transcriptions",
+    "column": "gravacao_id",
+    "rule": "FK → call_recordings.id on delete restrict"
+   },
+   {
+    "table": "call_transcriptions",
+    "column": "(tabela)",
+    "rule": "constraint transcricao_tem_origem check (call_session_id is not null or gravacao_id is not null)"
+   },
+   {
     "table": "call_analyses",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -56585,6 +57700,11 @@
     "table": "call_recordings",
     "column": "source",
     "rule": "obrigatório"
+   },
+   {
+    "table": "call_recordings",
+    "column": "(tabela)",
+    "rule": "constraint call_recordings_call_session_id_fkey foreign key (call_session_id) references public.call_sessions(id) on delete restrict"
    },
    {
     "table": "hold_events",
@@ -63127,6 +64247,41 @@
     "rule": "default now()"
    },
    {
+    "table": "gravacao_escutas",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "gravacao_escutas",
+    "column": "gravacao_id",
+    "rule": "obrigatório; FK → call_recordings.id on delete restrict"
+   },
+   {
+    "table": "gravacao_escutas",
+    "column": "usuario_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "gravacao_escutas",
+    "column": "acesso",
+    "rule": "CHECK acesso in ('propria', 'equipe', 'todas')"
+   },
+   {
+    "table": "gravacao_escutas",
+    "column": "finalidade",
+    "rule": "default 'ouvir'; CHECK finalidade in ('ouvir', 'transcrever')"
+   },
+   {
+    "table": "gravacao_escutas",
+    "column": "resultado",
+    "rule": "obrigatório; CHECK resultado in ('liberada', 'negada')"
+   },
+   {
+    "table": "gravacao_escutas",
+    "column": "ouvida_em",
+    "rule": "default now()"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -64292,6 +65447,16 @@
     "rule": "FK → _c.id"
    },
    {
+    "table": "t_ids",
+    "column": "chave",
+    "rule": "PK"
+   },
+   {
+    "table": "t_ids",
+    "column": "id",
+    "rule": "default gen_random_uuid()"
+   },
+   {
     "table": "supabase_migrations.schema_migrations",
     "column": "version",
     "rule": "obrigatório"
@@ -65039,6 +66204,11 @@
     "value": "20"
    },
    {
+    "file": "src/lib/recordings/ouvirGravacao.ts",
+    "name": "FUNCAO",
+    "value": "'ouvir-gravacao'"
+   },
+   {
     "file": "src/pages/CallLibrary.tsx",
     "name": "PAGE_SIZE",
     "value": "20"
@@ -65259,16 +66429,6 @@
     "value": "0.7"
    },
    {
-    "file": "supabase/functions/cleanup-recordings/index.ts",
-    "name": "RETENCAO_DIAS",
-    "value": "180"
-   },
-   {
-    "file": "supabase/functions/cleanup-recordings/index.ts",
-    "name": "BATCH",
-    "value": "100"
-   },
-   {
     "file": "supabase/functions/compute-best-time/index.ts",
     "name": "SESSIONS_PER_CONTACT",
     "value": "500"
@@ -65342,6 +66502,16 @@
     "file": "supabase/functions/ocr-virtual-fax/index.ts",
     "name": "MAX_FAX_BYTES",
     "value": "20"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/index.ts",
+    "name": "VALIDADE_SEGUNDOS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/index.ts",
+    "name": "BUCKET",
+    "value": "\"call-recordings\""
    },
    {
     "file": "supabase/functions/request-password-reset/email.ts",
@@ -69932,12 +71102,6 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/cleanup-recordings/index.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "compara"
-   },
-   {
     "file": "supabase/functions/data-lake-flush/index.ts",
     "field": "status",
     "value": "ok",
@@ -71000,6 +72164,12 @@
     "name": "generateBackupCodes",
     "params": "",
     "body": "const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const codes = new Set<string>(); while (codes.size < 10) { const bytes = crypto.getRandomValues(new Uint8Array(6)); const code = Array.from(bytes, b => ALPHABET[b % ALPHABET.length]).join(''); codes.add(code); } return [...codes];"
+   },
+   {
+    "file": "src/hooks/useRecordings.ts",
+    "name": "podeOuvir",
+    "params": "recording: Recording",
+    "body": "recording.tem_audio && !!recording.gravacao_id;"
    },
    {
     "file": "src/hooks/useRingtoneSettings.ts",
@@ -72638,6 +73808,22 @@
    {
     "file": "src/components/auth/__tests__/SessionExpiredDialog.test.tsx",
     "name": "renova sozinho quando o refresh token ainda vale"
+   },
+   {
+    "file": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
+    "name": "CallDetailDialog: escuta"
+   },
+   {
+    "file": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
+    "name": "abrir não pede a escuta; o botão pede uma vez, toca e fechar libera"
+   },
+   {
+    "file": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
+    "name": "sem gravação que a pessoa possa ouvir, não oferece o botão"
+   },
+   {
+    "file": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
+    "name": "escuta recusada mostra o motivo"
    },
    {
     "file": "src/components/call-history/__tests__/CallSessionsList.test.tsx",
@@ -75173,7 +76359,7 @@
    },
    {
     "file": "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
-    "name": "gets recording url (success and null)"
+    "name": "pega o link da função de escuta, nunca do armazenamento"
    },
    {
     "file": "src/hooks/__tests__/useCallRecording.test.ts",
@@ -78565,43 +79751,63 @@
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "useRecordings"
+    "name": "useRecordings (view gravacoes_lista)"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "fetches recordings and filters"
+    "name": "lê a view sem filtro de papel e busca no banco, não só no que está na tela"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "handles fetch error"
+    "name": "resposta atrasada de uma busca antiga não substitui a atual"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "pagina as gravacoes em blocos de 50 e carrega a proxima pagina"
+    "name": "traz telefone, cliente, atendente, data, duração e origem, inclusive sem áudio"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "plays, toggles pause/play, seeks, skips"
+    "name": "erro ao carregar a lista avisa em vez de mostrar lista vazia"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "handlePlay error when no signed url"
+    "name": "pagina em blocos de 50 e para quando acaba"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "downloads recording (success and error)"
+    "name": "ligação sem áudio não chama a função e avisa"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "deletes recording (success, cancel and error)"
+    "name": "toca do blob; pausar e retomar pede a função uma vez só"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "transcribes with words building segments + sentiment"
+    "name": "troca de gravação libera o blob anterior"
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-    "name": "transcribe error and unsuccessful response"
+    "name": "sair da tela libera o áudio, inclusive o que ainda estava chegando"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+    "name": "erro %s chega à tela como mensagem clara e não toca"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+    "name": "transcreve pelo id da gravação e abre o diálogo"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+    "name": "transcrição recusada com %i mostra o motivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+    "name": "erros de transcrição e de sentimento viram aviso"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+    "name": "não expõe nada de baixar nem de excluir"
    },
    {
     "file": "src/hooks/__tests__/useRedactionLog.test.tsx",
@@ -86320,6 +87526,46 @@
     "name": "flags invalid category and severity"
    },
    {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "ouvirGravacao"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "devolve o link curto e o id da escuta"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "traduz %i %s com mensagem clara"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "cai no texto por código quando a função só devolve o status"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "erro sem corpo e resposta sem url viram erro genérico"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "exceção da chamada não escapa para a tela"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "carregarGravacao"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "traz o áudio para a memória e libera quando pedem"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "link recusado pelo armazenamento vira aviso, nunca áudio vazio"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+    "name": "escuta negada não busca áudio nenhum"
+   },
+   {
     "file": "src/lib/session/__tests__/index.coverage.test.ts",
     "name": "session/index"
    },
@@ -86758,6 +88004,38 @@
    {
     "file": "src/pages/__tests__/RateLimitDashboard.alerts.test.tsx",
     "name": "abre a lista de alertas na propria tela, sem perder o contexto do incidente"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "Recordings — escutar por papel, sem baixar"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "toca pelo botão Ouvir, identificado pela data e hora da ligação"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "mostra os campos das ligações antigas: telefone, cliente, atendente, duração e origem"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "não oferece baixar nem excluir em lugar nenhum"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "ligação sem áudio aparece identificada e sem botão de ouvir"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "ligação antiga com som ainda não trazido diz que está arquivado"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "enquanto toca, o mesmo botão pausa e continua pedindo a mesma gravação"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "lista vazia diz que o banco não liberou nada, sem inventar número"
    },
    {
     "file": "src/pages/__tests__/Recordings.pagination.test.tsx",
@@ -88788,32 +90066,12 @@
     "name": "mesmaString: strings identicas retornam true"
    },
    {
-    "file": "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-    "name": "corte de retencao fica exatamente 180 dias atras"
+    "file": "supabase/functions/cleanup-recordings/__tests__/desativada_test.ts",
+    "name": "cleanup-recordings: cron, administrador e anonimo recebem 410"
    },
    {
-    "file": "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-    "name": "gravacao com 179 dias ainda nao vence"
-   },
-   {
-    "file": "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-    "name": "gravacao com 181 dias vence"
-   },
-   {
-    "file": "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-    "name": "cron: aceita bearer exato do token configurado"
-   },
-   {
-    "file": "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-    "name": "cron: rejeita quando RECORDINGS_CRON_TOKEN nao esta configurado"
-   },
-   {
-    "file": "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-    "name": "cron: rejeita token de outro cron (nao ha reaproveitamento entre edges)"
-   },
-   {
-    "file": "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-    "name": "cron: rejeita bearer sem prefixo"
+    "file": "supabase/functions/cleanup-recordings/__tests__/desativada_test.ts",
+    "name": "cleanup-recordings: sem chamada de exclusao no codigo"
    },
    {
     "file": "supabase/functions/compute-deal-health/__tests__/index.test.ts",
@@ -89124,6 +90382,30 @@
     "name": "notify-new-device: corpo invalido do Resend devolve 5xx sem gravar nada"
    },
    {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
+    "name": "permitido: registra a escuta e so entao entrega o link de 60 s"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
+    "name": "sem permissao: 403 e nenhum link no corpo"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
+    "name": "falha ao registrar: 500 e nenhum link"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
+    "name": "resposta inesperada do banco nao vira permissao"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
+    "name": "arquivo ausente: 404 SEM_AUDIO e nada registrado como ouvido"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
+    "name": "gravacao inexistente: 404; id invalido: 422; GET: 405; sem sessao: 401"
+   },
+   {
     "file": "supabase/functions/record-consent/__tests__/index.test.ts",
     "name": "record-consent: OPTIONS devolve preflight"
    },
@@ -89254,6 +90536,34 @@
    {
     "file": "supabase/functions/send-notification/__tests__/index.test.ts",
     "name": "send-notification: contemHtml barra markup e libera texto comum"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "com permissao: registra o pedido, usa o arquivo do banco e guarda o texto"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "gravacao sem ligacao tambem fica guardada"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "sem permissao: 403, e o audio nao e baixado nem enviado"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "gravacao inexistente: 404"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "ja transcrita: devolve o texto guardado sem enviar nem pagar de novo"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "sem a chave do servico: 503 claro, sem ler o audio"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "montarTrechos: sem words guarda o texto inteiro; resposta vazia nao inventa trecho"
    },
    {
     "file": "supabase/functions/translate-utterance/__tests__/index.test.ts",
@@ -90451,6 +91761,10 @@
     "call": "sendNotification"
    },
    {
+    "file": "src/lib/recordings/ouvirGravacao.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/pages/ExternalRecordingsImport.tsx",
     "call": "invoke("
    },
@@ -91453,16 +92767,6 @@
     "src": "supabase/migrations/20251224124524_38968a99-a0bc-4cff-a5c2-2fd2590d2e8e.sql"
    },
    {
-    "name": "Admins can manage call_recordings",
-    "table": "call_recordings",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20251224124524_38968a99-a0bc-4cff-a5c2-2fd2590d2e8e.sql"
-   },
-   {
     "name": "Admins can manage call_transcriptions",
     "table": "call_transcriptions",
     "cmd": "ALL",
@@ -91885,16 +93189,6 @@
    {
     "name": "Validated insert call_summaries",
     "table": "call_summaries",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_user_agent_name() )",
-    "src": "supabase/migrations/20251225190920_52373a9f-fb31-4f5d-9fcd-3aeb2db90f94.sql"
-   },
-   {
-    "name": "Validated insert call_recordings",
-    "table": "call_recordings",
     "cmd": "INSERT",
     "roles": "public",
     "mode": "permissive",
@@ -92723,26 +94017,6 @@
     "src": "supabase/migrations/20260403173646_6cd26a7c-d9a5-46fd-a088-d45d6a7899b8.sql"
    },
    {
-    "name": "Authenticated admins can read call-recordings",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20260403173838_bac4beba-8928-466e-bf28-80f2bcc5f31a.sql"
-   },
-   {
-    "name": "Authenticated admins can delete call-recordings",
-    "table": "storage.objects",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20260403173838_bac4beba-8928-466e-bf28-80f2bcc5f31a.sql"
-   },
-   {
     "name": "Agents can update own whisper_messages",
     "table": "whisper_messages",
     "cmd": "UPDATE",
@@ -92833,16 +94107,6 @@
     "src": "supabase/migrations/20260403173933_5a9601f2-c73d-440f-a5ec-6bec06c2c21f.sql"
    },
    {
-    "name": "Agents can read own call-recordings",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.call_recordings cr JOIN public.call_sessions cs ON cs.id = cr.call_session_id WHERE cr.file_path = name AND cs.agent_name = get_user_agent_name() )",
-    "check": "",
-    "src": "supabase/migrations/20260403173933_5a9601f2-c73d-440f-a5ec-6bec06c2c21f.sql"
-   },
-   {
     "name": "Admins can insert consent_history",
     "table": "consent_history",
     "cmd": "INSERT",
@@ -92870,16 +94134,6 @@
     "mode": "permissive",
     "using": "",
     "check": "is_admin_or_supervisor()",
-    "src": "supabase/migrations/20260403174025_0883bf21-8a5b-4da0-b298-b2e0c69fd922.sql"
-   },
-   {
-    "name": "Admins can update call-recordings",
-    "table": "storage.objects",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND is_admin_or_supervisor()",
-    "check": "",
     "src": "supabase/migrations/20260403174025_0883bf21-8a5b-4da0-b298-b2e0c69fd922.sql"
    },
    {
@@ -94653,26 +95907,6 @@
     "src": "supabase/migrations/20260417124005_3fc6137c-55d7-49a5-8ca9-fe347cabefb8.sql"
    },
    {
-    "name": "Admins supervisors upload call-recordings",
-    "table": "storage.objects",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "bucket_id = 'call-recordings' AND is_admin_or_supervisor()",
-    "src": "supabase/migrations/20260417124005_3fc6137c-55d7-49a5-8ca9-fe347cabefb8.sql"
-   },
-   {
-    "name": "Agents upload own call-recordings",
-    "table": "storage.objects",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "bucket_id = 'call-recordings' AND auth.uid() IS NOT NULL AND get_user_agent_name() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.agent_name = get_user_agent_name() AND ( storage.objects.name LIKE '%' || cs.id::text || '%' ) )",
-    "src": "supabase/migrations/20260417124005_3fc6137c-55d7-49a5-8ca9-fe347cabefb8.sql"
-   },
-   {
     "name": "Authenticated view agent skills",
     "table": "agent_skills",
     "cmd": "SELECT",
@@ -95273,16 +96507,6 @@
     "src": "supabase/migrations/20260515174404_622b2b39-59f3-4490-9288-52ab9048d547.sql"
    },
    {
-    "name": "Strict isolation: Agents view own recordings",
-    "table": "call_recordings",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_recordings.call_session_id AND cs.agent_name = get_user_agent_name() )",
-    "check": "",
-    "src": "supabase/migrations/20260515174404_622b2b39-59f3-4490-9288-52ab9048d547.sql"
-   },
-   {
     "name": "Agents can view own audit logs",
     "table": "call_control_audit_logs",
     "cmd": "SELECT",
@@ -95863,26 +97087,6 @@
     "src": "supabase/migrations/20261122350000_revert_parked_calls_scope.sql"
    },
    {
-    "name": "storage_select_authenticated",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs')",
-    "check": "",
-    "src": "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql"
-   },
-   {
-    "name": "storage_insert_authenticated",
-    "table": "storage.objects",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs')",
-    "src": "supabase/migrations/20261122360000_storage_policies_rename_and_scope.sql"
-   },
-   {
     "name": "avatars_select_own",
     "table": "storage.objects",
     "cmd": "SELECT",
@@ -96153,16 +97357,6 @@
     "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
    },
    {
-    "name": "storage_delete_authenticated",
-    "table": "storage.objects",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id IN ('call-recordings','queue-audio','data-lake-exports','virtual-fax-docs') AND public.is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20261207030000_storage_delete_so_admin.sql"
-   },
-   {
     "name": "Agentes veem o proprio historico, supervisores todos",
     "table": "agent_status_history",
     "cmd": "SELECT",
@@ -96221,6 +97415,156 @@
     "using": "public.is_admin_or_supervisor()",
     "check": "public.is_admin_or_supervisor()",
     "src": "supabase/migrations/20261213130000_queue_skill_requirements.sql"
+   },
+   {
+    "name": "gravacoes_leitura_por_papel",
+    "table": "call_recordings",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(select public.is_admin()) or atendente_ref = any (array(select public.gravacao_atendentes_visiveis()))",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "gravacoes_entrada",
+    "table": "call_recordings",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "file_path like 'recordings/%' and (call_session_id is null or file_path like 'recordings/' || call_session_id::text || '/%') and ( (select public.is_admin_or_supervisor()) or exists ( select 1 from public.call_sessions cs where cs.id = call_recordings.call_session_id and cs.agent_name = public.get_u …",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_leitura",
+    "table": "call_sessions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "origem_sistema = 'bitrix' and ( (select public.is_admin()) or atendente_ref = any (array(select public.gravacao_atendentes_visiveis())) )",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_so_do_papel",
+    "table": "call_sessions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "origem_sistema is distinct from 'bitrix' or (select public.is_admin()) or atendente_ref = any (array(select public.gravacao_atendentes_visiveis()))",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_sem_insert",
+    "table": "call_sessions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "origem_sistema is distinct from 'bitrix'",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_sem_update",
+    "table": "call_sessions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "origem_sistema is distinct from 'bitrix'",
+    "check": "origem_sistema is distinct from 'bitrix'",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacoes_antigas_sem_delete",
+    "table": "call_sessions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "origem_sistema is distinct from 'bitrix'",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_segue_a_ligacao",
+    "table": "call_transcriptions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "case when gravacao_id is not null then exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id) else exists (select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id) end",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_de_quem_ouve",
+    "table": "call_transcriptions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "gravacao_id is not null and exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id)",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_de_gravacao_so_pela_edge",
+    "table": "call_transcriptions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "gravacao_id is null",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_de_gravacao_nao_muda",
+    "table": "call_transcriptions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "gravacao_id is null",
+    "check": "gravacao_id is null",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "storage_select_authenticated",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'queue-audio' or (bucket_id = 'data-lake-exports' and (select public.is_admin())) or (bucket_id = 'virtual-fax-docs' and ((select public.is_admin_or_supervisor()) or owner_id = (select auth.uid())::text))",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "storage_insert_authenticated",
+    "table": "storage.objects",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "bucket_id in ('queue-audio', 'data-lake-exports', 'virtual-fax-docs') or (bucket_id = 'call-recordings' and (storage.foldername(name))[1] = 'recordings')",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "storage_delete_authenticated",
+    "table": "storage.objects",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id in ('queue-audio', 'data-lake-exports', 'virtual-fax-docs') and (select public.is_admin_or_supervisor())",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "escutas_leitura",
+    "table": "gravacao_escutas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(select public.is_admin()) or usuario_id = (select auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -97586,15 +98930,6 @@
     "src": "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql"
    },
    {
-    "name": "z_ligacao_registrada_publica",
-    "when": "AFTER INSERT OR UPDATE OF STATUS",
-    "table": "call_sessions",
-    "function": "publica_ligacao_registrada",
-    "condition": "new.status in ('completed','missed','abandoned')",
-    "each": "row",
-    "src": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql"
-   },
-   {
     "name": "z_contato_registrado_publica",
     "when": "AFTER INSERT",
     "table": "contacts",
@@ -97602,6 +98937,123 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql"
+   },
+   {
+    "name": "ligacao_atendente_entrada",
+    "when": "BEFORE INSERT",
+    "table": "call_sessions",
+    "function": "ligacao_define_atendente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacao_atendente_fixo",
+    "when": "BEFORE UPDATE OF ATENDENTE_REF",
+    "table": "call_sessions",
+    "function": "ligacao_define_atendente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "gravacao_atendente_entrada",
+    "when": "BEFORE INSERT",
+    "table": "call_recordings",
+    "function": "gravacao_define_atendente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "gravacao_nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "call_recordings",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "gravacao_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "call_recordings",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "ligacao_antiga_nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "call_sessions",
+    "function": "gravacao_recusa_apagar",
+    "condition": "old.origem_sistema = 'bitrix'",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "guard_vinculo_colaborador",
+    "when": "BEFORE UPDATE OF COLABORADOR_ORIGEM_ID",
+    "table": "agents",
+    "function": "guard_vinculo_colaborador",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "guard_vinculo_colaborador",
+    "when": "BEFORE UPDATE OF COLABORADOR_ORIGEM_ID",
+    "table": "user_profiles",
+    "function": "guard_vinculo_colaborador",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "call_transcriptions",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "transcricao_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "call_transcriptions",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "escuta_nao_muda",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "gravacao_escutas",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "escuta_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "gravacao_escutas",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "z_ligacao_registrada_publica",
+    "when": "AFTER INSERT OR UPDATE OF STATUS",
+    "table": "call_sessions",
+    "function": "publica_ligacao_registrada",
+    "condition": "new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'",
+    "each": "row",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -99851,18 +101303,21 @@
    },
    "rh_espelho_sincronizar": {
     "args": "",
-    "returns": "TABLE (origem_total integer, gravados integer)",
+    "returns": "table (origem_total integer, gravados integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_total integer := 0; v_gravados integer := 0; v_origem_max timestamptz; BEGIN CREATE TEMP TABLE rh_dp_colaboradores ON COMMIT DROP AS SELECT * FROM public.dp_ler_colaboradores(); SELECT count(*), max(c.origem_atualizado_em) INTO v_total, v_origem_max FROM rh_dp_colaboradores c; INSERT INTO public.rh_colaboradores_espelho AS e ( origem_id, nome, nome_social, cargo, departamento, matricula, email, status, data_admissao, data_desligamento, cargo_nivel, cargo_cbo, origem_atualizado_em, sincronizado_em, sincronizacao_erro ) SELECT c.origem_id, c.nome, c.nome_social, c.cargo, c.departamento, c.matricula, c.email, c.status, c.data_admissao, c.data_desligamento, c.cargo_nivel, c.cargo_cbo, …",
+    "body": "declare v_total integer := 0; v_gravados integer := 0; v_origem_max timestamptz; v_aviso text; begin create temp table rh_dp_colaboradores on commit drop as select * from public.dp_ler_colaboradores(); select count(*), max(c.origem_atualizado_em) into v_total, v_origem_max from rh_dp_colaboradores c; insert into public.rh_colaboradores_espelho as e ( origem_id, nome, nome_social, cargo, departamento, matricula, email, status, data_admissao, data_desligamento, cargo_nivel, cargo_cbo, origem_atualizado_em, sincronizado_em, sincronizacao_erro ) select c.origem_id, c.nome, c.nome_social, c.cargo, c.departamento, c.matricula, c.email, c.status, c.data_admissao, c.data_desligamento, c.cargo_nivel, …",
     "raises": [],
     "tables": [
-     "SET",
      "dp_ler_colaboradores",
+     "dp_ler_superiores",
      "rh_colaboradores_espelho",
+     "rh_colaboradores_espelho_estado",
      "rh_dp_colaboradores",
+     "s",
+     "set",
      "v_total"
     ]
    },
@@ -100007,6 +101462,222 @@
     "body": "declare v_telefone text := regexp_replace(coalesce(nullif(btrim(new.phone), ''), ''), '\\D', '', 'g'); begin if length(v_telefone) < 8 then return new; end if; perform public.eventos_publicar( 'contato.criado', 'hello', jsonb_strip_nulls(jsonb_build_object( 'telefone', v_telefone, 'nome', nullif(btrim(coalesce(new.name, '')), ''), 'email', nullif(btrim(coalesce(new.email, '')), ''), 'empresa', nullif(btrim(coalesce(new.company, '')), ''), 'cargo', nullif(btrim(coalesce(new.position, '')), ''), 'origem', 'hello', 'criado_em', to_char(new.created_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') )), jsonb_build_object('hello_contact_id', new.id::text), 'contato:' || new.id::text, 1 ); return …",
     "raises": [],
     "tables": []
+   },
+   "gravacao_colaboradores_visiveis": {
+    "args": "",
+    "returns": "setof uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with recursive equipe(id) as ( select coalesce(p.colaborador_origem_id, a.colaborador_origem_id) from public.user_profiles p left join public.agents a on a.id = p.agent_id where p.id = auth.uid() and coalesce(p.colaborador_origem_id, a.colaborador_origem_id) is not null and public.get_user_role() in ('agent', 'supervisor', 'admin') union select e.origem_id from public.rh_colaboradores_espelho e join equipe on e.supervisor_origem_id = equipe.id where public.is_admin_or_supervisor() ) select id from equipe",
+    "raises": [],
+    "tables": [
+     "agents",
+     "equipe",
+     "rh_colaboradores_espelho",
+     "user_profiles"
+    ]
+   },
+   "gravacao_atendentes_visiveis": {
+    "args": "",
+    "returns": "setof text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select 'agente:' || p.agent_id from public.user_profiles p where p.id = auth.uid() and p.agent_id is not null and public.get_user_role() in ('agent', 'supervisor', 'admin') union select 'agente:' || a.id from public.agents a where a.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis()) union select 'bitrix:' || b.id from public.bitrix_users b where b.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())",
+    "raises": [],
+    "tables": [
+     "agents",
+     "bitrix_users",
+     "user_profiles"
+    ]
+   },
+   "ligacao_define_atendente": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_api boolean := coalesce(current_setting('role', true), '') in ('authenticated', 'anon'); begin if tg_op = 'UPDATE' then if v_api then new.atendente_ref := old.atendente_ref; end if; return new; end if; if v_api or new.atendente_ref is null then if new.agent_name is not null and new.agent_name = public.get_user_agent_name() then new.atendente_ref := 'agente:' || public.get_user_agent_id(); else select case when count(*) = 1 then 'agente:' || min(a.id::text) end into new.atendente_ref from public.agents a where a.name = new.agent_name; end if; end if; return new; end;",
+    "raises": [],
+    "tables": [
+     "agents"
+    ]
+   },
+   "gravacao_define_atendente": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_api boolean := coalesce(current_setting('role', true), '') in ('authenticated', 'anon'); begin if v_api or new.atendente_ref is null then select s.atendente_ref into new.atendente_ref from public.call_sessions s where s.id = new.call_session_id; if new.call_session_id is null and public.get_user_agent_id() is not null then new.atendente_ref := 'agente:' || public.get_user_agent_id(); end if; end if; return new; end;",
+    "raises": [],
+    "tables": [
+     "call_sessions"
+    ]
+   },
+   "gravacao_recusa_apagar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin raise exception '%.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)', tg_table_schema, tg_table_name, tg_op using errcode = '42501'; end;",
+    "raises": [
+     "%.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)"
+    ],
+    "tables": []
+   },
+   "guard_vinculo_colaborador": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if new.colaborador_origem_id is distinct from old.colaborador_origem_id and coalesce(current_setting('role', true), '') in ('authenticated', 'anon') and not public.is_admin() then raise exception 'Somente administrador vincula colaborador' using errcode = '42501'; end if; return new; end;",
+    "raises": [
+     "Somente administrador vincula colaborador"
+    ],
+    "tables": []
+   },
+   "gravacao_registrar_escuta": {
+    "args": "p_gravacao uuid, p_finalidade text default 'ouvir'",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_ligacao uuid; v_ref text; v_colab uuid; v_agente uuid; v_acesso text; v_nome text; v_id uuid; begin if v_uid is null then raise exception 'sessao ausente' using errcode = '42501'; end if; select r.call_session_id, r.atendente_ref into v_ligacao, v_ref from public.call_recordings r where r.id = p_gravacao; if not found then return jsonb_build_object('permitido', false, 'motivo', 'NAO_ENCONTRADA'); end if; select p.agent_id, coalesce(p.colaborador_origem_id, a.colaborador_origem_id), p.full_name into v_agente, v_colab, v_nome from public.user_profiles p left join public.agents a on a.id = p.agent_id where p.id = v_uid; if v_ref in (select public.gravacao_ate …",
+    "raises": [
+     "sessao ausente"
+    ],
+    "tables": [
+     "agents",
+     "auth",
+     "bitrix_users",
+     "call_recordings",
+     "gravacao_escutas",
+     "user_profiles",
+     "v_agente",
+     "v_id",
+     "v_ligacao"
+    ]
+   },
+   "dp_ler_superiores": {
+    "args": "",
+    "returns": "table (origem_id uuid, supervisor_origem_id uuid)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_dsn text; v_pode boolean; begin select decrypted_secret into v_dsn from vault.decrypted_secrets where name = 'dp_hellov3_dsn'; if v_dsn is null or position('PENDENTE' in v_dsn) > 0 then return; end if; select t.pode into v_pode from dblink(v_dsn, $q$select has_column_privilege('public.colaboradores', 'supervisor_id', 'SELECT')$q$) as t(pode boolean); if v_pode is not true then return; end if; return query select t.id, t.supervisor_id from dblink(v_dsn, 'select id, supervisor_id from public.colaboradores') as t(id uuid, supervisor_id uuid); end;",
+    "raises": [],
+    "tables": [
+     "colaboradores",
+     "dblink",
+     "v_dsn",
+     "v_pode",
+     "vault"
+    ]
+   },
+   "primeiro_nome_normalizado": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select translate(lower(split_part(btrim(p_nome), ' ', 1)), 'áàâãäéèêëíìîïóòôõöúùûüçñ', 'aaaaaeeeeiiiiooooouuuucn')",
+    "raises": [],
+    "tables": []
+   },
+   "bitrix_usuarios_vincular": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin with pessoas as ( select lower(btrim(e.email)) as email, min(e.origem_id::text)::uuid as origem_id, min(public.primeiro_nome_normalizado(e.nome)) as nome from public.rh_colaboradores_espelho e where nullif(btrim(e.email), '') is not null group by 1 having count(*) = 1 ) update public.bitrix_users b set colaborador_origem_id = p.origem_id from pessoas p where b.colaborador_origem_id is null and lower(btrim(b.email)) = p.email and public.primeiro_nome_normalizado(b.name) = p.nome; return null; end;",
+    "raises": [],
+    "tables": [
+     "bitrix_users",
+     "pessoas",
+     "rh_colaboradores_espelho"
+    ]
+   },
+   "carga_bitrix_usuarios": {
+    "args": "p_lote jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n integer; begin insert into public.bitrix_users (id, name, last_name, email, active) select u.id, u.nome, u.sobrenome, u.email, u.ativo from jsonb_to_recordset(p_lote) as u(id text, nome text, sobrenome text, email text, ativo boolean) on conflict (id) do update set name = excluded.name, last_name = excluded.last_name, email = excluded.email, active = excluded.active, last_sync_at = now(); get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "bitrix_users",
+     "jsonb_to_recordset",
+     "set"
+    ]
+   },
+   "carga_bitrix_ligacoes": {
+    "args": "p_lote jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_recebidas integer := jsonb_array_length(p_lote); v_inseridas integer; v_atualizadas integer; begin with gravadas as ( insert into public.call_sessions as s ( caller_name, caller_phone, agent_name, atendente_ref, started_at, ended_at, duration_seconds, status, direction, created_at, bitrix_call_id, origem_sistema, origem_ref, cliente_singu_contato_id, cliente_singu_empresa_id, origem_detalhe) select l.cliente_nome, l.telefone, l.atendente_nome, 'bitrix:' || l.atendente_id, l.iniciada_em, l.iniciada_em + make_interval(secs => coalesce(l.duracao_segundos, 0)), l.duracao_segundos, l.status, l.direcao, l.iniciada_em, l.call_id, 'bitrix', l.ref, l.singu_contato_id, l.singu_empresa_id, l. …",
+    "raises": [],
+    "tables": [
+     "call_sessions",
+     "gravadas",
+     "jsonb_to_recordset",
+     "set",
+     "v_inseridas"
+    ]
+   },
+   "carga_bitrix_gravacoes": {
+    "args": "p_lote jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_saida jsonb; begin with entrada as ( select g.ref, g.caminho, g.bytes, g.sha256, g.duracao_segundos, s.id as ligacao_id, s.started_at, s.atendente_ref, exists (select 1 from storage.objects o where o.bucket_id = 'call-recordings' and o.name = g.caminho and (o.metadata->>'size')::bigint = g.bytes) as no_bucket from jsonb_to_recordset(p_lote) as g( ref text, caminho text, bytes bigint, sha256 text, duracao_segundos integer) left join public.call_sessions s on s.origem_sistema = 'bitrix' and s.origem_ref = g.ref ), nova as ( insert into public.call_recordings ( call_session_id, file_path, file_size_bytes, sha256, duration_seconds, recorded_at, created_at, participant_count, source, at …",
+    "raises": [],
+    "tables": [
+     "call_recordings",
+     "call_sessions",
+     "entrada",
+     "jsonb_to_recordset",
+     "nova",
+     "storage",
+     "v_saida"
+    ]
+   },
+   "carga_bitrix_conferir": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select jsonb_build_object( 'ligacoes', count(s.id), 'segundos_ligacao', coalesce(sum(s.duration_seconds), 0), 'recebidas', count(s.id) filter (where s.direction = 'inbound'), 'audio_na_copia', count(s.id) filter (where s.origem_detalhe ? 'audio'), 'bytes_na_copia', coalesce(sum((s.origem_detalhe->'audio'->>'bytes')::bigint), 0), 'com_audio', count(r.id), 'bytes_audio', coalesce(sum(r.file_size_bytes), 0), 'segundos_audio', coalesce(sum(r.duration_seconds), 0), 'sem_atendente', count(s.id) filter (where s.atendente_ref is null), 'primeira', min(s.started_at), 'ultima', max(s.started_at), 'usuarios', (select count(*) from public.bitrix_users), 'usuarios_vinculados', (select count(*) from publi …",
+    "raises": [],
+    "tables": [
+     "bitrix_users",
+     "call_recordings",
+     "call_sessions",
+     "storage"
+    ]
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -101473,6 +103144,56 @@
      "windowed"
     ]
    },
+   "id": {
+    "args": "p text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select id from pg_temp.t_ids where chave = p",
+    "raises": [],
+    "tables": [
+     "pg_temp"
+    ]
+   },
+   "entrar": {
+    "args": "p text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); end",
+    "raises": [],
+    "tables": []
+   },
+   "cobrar": {
+    "args": "p_nome text, p_obtido anyelement, p_esperado anyelement",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin if p_obtido is distinct from p_esperado then raise exception 'FALHA %: esperado %, obtido %', p_nome, p_esperado, p_obtido; end if; raise notice 'OK %: %', p_nome, p_obtido; end",
+    "raises": [
+     "FALHA %: esperado %, obtido %"
+    ],
+    "tables": [
+     "p_esperado"
+    ]
+   },
+   "tentar": {
+    "args": "p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v_n bigint; begin execute p_sql; get diagnostics v_n = row_count; return 'linhas=' || v_n; exception when others then return sqlstate; end",
+    "raises": [],
+    "tables": []
+   },
    "graphql": {
     "args": "",
     "returns": "?",
@@ -101834,6 +103555,21 @@
     "src": "supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql"
    },
    {
+    "function": "gravacao_recusa_apagar",
+    "msg": "%.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "function": "guard_vinculo_colaborador",
+    "msg": "Somente administrador vincula colaborador",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "function": "gravacao_registrar_escuta",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -102132,6 +103868,11 @@
     "function": "tarefas_regras_ligar",
     "msg": "chaves_obrigatorias",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "function": "cobrar",
+    "msg": "FALHA %: esperado %, obtido %",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
    }
   ],
   "db_generated": [],
@@ -102163,6 +103904,10 @@
    "evento_fila_saude": {
     "body": "select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null) as sem_destino, coalesce(round(extract(epoch from (now() - min(o.ocorrido_em) filter (where e.status in ('pendente', 'erro', 'enviando')))) / 60.0, 2), 0) as idade_minutos from public.evento_destinos d left join public.outbox_entregas …",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   "gravacoes_lista": {
+    "body": "select coalesce(r.id, s.id) as id, s.id as ligacao_id, r.id as gravacao_id, r.id is not null as tem_audio, s.caller_phone as telefone, s.caller_name as cliente_nome, s.agent_name as atendente_nome, s.started_at as iniciada_em, coalesce(s.duration_seconds, r.duration_seconds) as duracao_segundos, s.direction as direcao, s.status as status, coalesce(s.origem_sistema, 'hello') as origem, r.id is null and coalesce(s.origem_detalhe ? 'audio', false) as audio_arquivado from public.call_sessions s left join public.call_recordings r on r.call_session_id = s.id where s.status not in ('active', 'ringing …",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -103284,6 +105029,14 @@
      "type": "text"
     },
     {
+     "table": "gravacoes_lista",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string | null"
+    },
+    {
      "table": "migration_status",
      "column": "status",
      "enum": "",
@@ -104259,7 +106012,6 @@
       "compara:src/pages/SecurityReport.tsx",
       "compara:src/pages/roles/RoleStatsCards.tsx",
       "compara:supabase/functions/cleanup-lock-conflicts/index.ts",
-      "compara:supabase/functions/cleanup-recordings/index.ts",
       "compara:supabase/functions/data-lake-flush/index.ts",
       "filtra:supabase/functions/database-backup/index.ts",
       "filtra:supabase/functions/database-cleanup/index.ts",
@@ -104408,6 +106160,11 @@
     "app_role NOT NULL"
    ],
    [
+    "gravacao_escutas",
+    "papel",
+    "text"
+   ],
+   [
     "acesso_papeis",
     "papel",
     "text not null"
@@ -104429,6 +106186,7 @@
    "get_user_agent_id",
    "get_user_agent_name",
    "get_user_role",
+   "gravacao_atendentes_visiveis",
    "has_role",
    "is_active_agent",
    "is_admin",
@@ -105107,23 +106865,18 @@
     ]
    },
    "call_recordings": {
-    "rls": "não encontrado",
+    "rls": "enabled",
     "SELECT": [
      "public: true",
-     "public: public.is_admin_or_supervisor()",
-     "public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_recordings.call_session_id AND cs.agen"
+     "authenticated: (select public.is_admin()) or atendente_ref = any (array(select public.gravacao_atendentes_visiveis()))"
     ],
     "INSERT": [
      "public: true",
-     "public: public.is_admin_or_supervisor()",
-     "public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use"
+     "authenticated: file_path like 'recordings/%' and (call_session_id is null or file_path like 'recordings/' || call_session_id::text || '/%') "
     ],
-    "UPDATE": [
-     "public: public.is_admin_or_supervisor()"
-    ],
+    "UPDATE": [],
     "DELETE": [
-     "public: true",
-     "public: public.is_admin_or_supervisor()"
+     "public: true"
     ]
    },
    "call_records": {
@@ -105162,19 +106915,24 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.is_admin()",
-     "public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()"
+     "public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()",
+     "authenticated: origem_sistema = 'bitrix' and ( (select public.is_admin()) or atendente_ref = any (array(select public.gravacao_atendentes_vi",
+     "authenticated: origem_sistema is distinct from 'bitrix' or (select public.is_admin()) or atendente_ref = any (array(select public.gravacao_a"
     ],
     "INSERT": [
      "authenticated: is_admin_or_supervisor() OR is_active_agent(agent_name)",
-     "authenticated: public.is_admin()"
+     "authenticated: public.is_admin()",
+     "authenticated: origem_sistema is distinct from 'bitrix'"
     ],
     "UPDATE": [
      "public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()",
-     "authenticated: public.is_admin()"
+     "authenticated: public.is_admin()",
+     "authenticated: origem_sistema is distinct from 'bitrix'"
     ],
     "DELETE": [
      "public: public.is_admin_or_supervisor()",
-     "authenticated: public.is_admin()"
+     "authenticated: public.is_admin()",
+     "authenticated: origem_sistema is distinct from 'bitrix'"
     ]
    },
    "call_summaries": {
@@ -105198,14 +106956,18 @@
     "rls": "enabled",
     "SELECT": [
      "public: public.is_admin_or_supervisor()",
-     "public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_"
+     "public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_",
+     "authenticated: case when gravacao_id is not null then exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravac",
+     "authenticated: gravacao_id is not null and exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id)"
     ],
     "INSERT": [
      "public: public.is_admin_or_supervisor()",
-     "public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_"
+     "public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_",
+     "authenticated: gravacao_id is null"
     ],
     "UPDATE": [
-     "public: public.is_admin_or_supervisor()"
+     "public: public.is_admin_or_supervisor()",
+     "authenticated: gravacao_id is null"
     ],
     "DELETE": [
      "public: public.is_admin_or_supervisor()"
@@ -105909,6 +107671,22 @@
     "DELETE": [
      "public: is_admin_or_supervisor()"
     ]
+   },
+   "gravacao_escutas": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: (select public.is_admin()) or usuario_id = (select auth.uid())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "gravacoes_lista": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "hold_alert_settings": {
     "rls": "enabled",
@@ -106852,6 +108630,13 @@
      "public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role = 'admin')"
     ]
    },
+   "t_ids": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "tarefa_anexos": {
     "rls": "enabled",
     "SELECT": [
@@ -107514,15 +109299,6 @@
     ]
    },
    {
-    "table": "call_recordings",
-    "issue": "acessada do front (3 arquivo(s)) sem RLS (não encontrado)",
-    "files": [
-     "src/components/call-history/CallDetailDialog.tsx",
-     "src/hooks/useCallRecording.ts",
-     "src/hooks/useRecordings.ts"
-    ]
-   },
-   {
     "table": "call_transcripts_searchable",
     "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "files": [
@@ -107581,6 +109357,14 @@
     ]
    },
    {
+    "table": "gravacoes_lista",
+    "issue": "acessada do front (2 arquivo(s)) sem RLS (não encontrado)",
+    "files": [
+     "src/components/call-history/CallDetailDialog.tsx",
+     "src/hooks/useRecordings.ts"
+    ]
+   },
+   {
     "table": "live_sentiment_snapshots",
     "issue": "acessada do front (2 arquivo(s)) sem RLS (não encontrado)",
     "files": [
@@ -107635,7 +109419,6 @@
    "supabase/functions/check-hold-alerts/severity.ts",
    "supabase/functions/check-queue-metrics/index.ts",
    "supabase/functions/cleanup-lock-conflicts/index.ts",
-   "supabase/functions/cleanup-recordings/index.ts",
    "supabase/functions/compute-account-health/index.ts",
    "supabase/functions/compute-best-time/index.ts",
    "supabase/functions/compute-deal-health/index.ts",
@@ -107666,6 +109449,7 @@
    "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
    "supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts",
    "supabase/functions/ocr-virtual-fax/index.ts",
+   "supabase/functions/ouvir-gravacao/index.ts",
    "supabase/functions/process-digest/index.ts",
    "supabase/functions/record-consent/index.ts",
    "supabase/functions/redact-sensitive-audio/index.ts",
@@ -107680,6 +109464,7 @@
    "supabase/functions/sync-colaboradores-dp/index.ts",
    "supabase/functions/sync-crm-queue/index.ts",
    "supabase/functions/teams-fetch-recordings/index.ts",
+   "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
    "supabase/functions/transcribe-recording/index.ts",
    "supabase/functions/translate-summary/index.ts",
    "supabase/functions/translate-utterance/index.ts",
@@ -107777,6 +109562,8 @@
    "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
    "supabase/migrations/20261220150000_barramento_vault_e_destino_champions.sql",
    "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+   "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+   "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -107788,6 +109575,7 @@
    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
+   "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
@@ -107812,12 +109600,17 @@
    "assert_voip_trunk_admin",
    "audit_role_change",
    "audit_table_change",
+   "bitrix_usuarios_vincular",
    "bridge_voip_alert_to_notification",
    "cadence_tick",
    "calculate_predictive_pace",
    "call_patterns_by_contact",
    "call_scorecards_valida_transicao",
    "can_access_agent_data",
+   "carga_bitrix_conferir",
+   "carga_bitrix_gravacoes",
+   "carga_bitrix_ligacoes",
+   "carga_bitrix_usuarios",
    "check_all_tables_rls_status",
    "check_calling_hours",
    "check_cron_health",
@@ -107841,6 +109634,7 @@
    "dialer_queue_espelha_campanha",
    "dnc_track_removal",
    "dp_ler_colaboradores",
+   "dp_ler_superiores",
    "edge_function_url",
    "enforce_optimistic_lock",
    "evento_inbox_ao_receber",
@@ -107886,6 +109680,11 @@
    "get_user_role",
    "get_user_roles",
    "get_webhook_flush_daily",
+   "gravacao_atendentes_visiveis",
+   "gravacao_colaboradores_visiveis",
+   "gravacao_define_atendente",
+   "gravacao_registrar_escuta",
+   "guard_vinculo_colaborador",
    "handle_kb_article_history",
    "handle_new_user",
    "has_permission",
@@ -107901,6 +109700,7 @@
    "is_supervisor",
    "ldap_bind_password_read",
    "ldap_bind_password_upsert",
+   "ligacao_define_atendente",
    "log_audit_event",
    "log_critical_rls_event",
    "log_index_drop_copy",
@@ -110732,6 +112532,254 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "gravacao_colaboradores_visiveis",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_atendentes_visiveis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gravacao_colaboradores_visiveis",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gravacao_atendentes_visiveis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_define_atendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_define_atendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_recusa_apagar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_vinculo_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "call_recordings",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "call_recordings",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "call_summaries",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "call_transcriptions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_escutas",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "gravacao_escutas",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacao_registrar_escuta",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gravacao_registrar_escuta",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gravacoes_lista",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "gravacoes_lista",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_ler_superiores",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dp_ler_superiores",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "primeiro_nome_normalizado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "primeiro_nome_normalizado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "bitrix_usuarios_vincular",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carga_bitrix_usuarios",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carga_bitrix_ligacoes",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carga_bitrix_gravacoes",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carga_bitrix_conferir",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carga_bitrix_usuarios",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carga_bitrix_ligacoes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carga_bitrix_gravacoes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carga_bitrix_conferir",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -112240,6 +114288,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
    }
   ],
   "guards": [
@@ -113081,6 +115137,7 @@
    "evento_publicacao_falha": [
     "criado_em"
    ],
+   "gravacao_escutas": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -113176,8 +115233,10 @@
    "esperado_col": [],
    "esperado_idx": [],
    "esperado_pol": [],
+   "t_ids": [],
    "gate_ctx": [],
    "supabase_migrations.schema_migrations": [],
+   "gravacoes_lista": [],
    "financial_impact_daily": [],
    "index_usage": [],
    "migration_status": [],
@@ -113291,6 +115350,10 @@
    [
     "audit_logs",
     "ip_address"
+   ],
+   [
+    "gravacoes_lista",
+    "telefone"
    ]
   ],
   "money_float": [],
@@ -113831,15 +115894,6 @@
    },
    {
     "kind": "rls",
-    "msg": "`call_recordings`: acessada do front (3 arquivo(s)) sem RLS (não encontrado)",
-    "where": [
-     "src/components/call-history/CallDetailDialog.tsx",
-     "src/hooks/useCallRecording.ts",
-     "src/hooks/useRecordings.ts"
-    ]
-   },
-   {
-    "kind": "rls",
     "msg": "`call_transcripts_searchable`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "where": [
      "src/hooks/useCallSession.ts"
@@ -113894,6 +115948,14 @@
     "msg": "`geo_settings`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
     "where": [
      "src/hooks/useGeoBlocking.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`gravacoes_lista`: acessada do front (2 arquivo(s)) sem RLS (não encontrado)",
+    "where": [
+     "src/components/call-history/CallDetailDialog.tsx",
+     "src/hooks/useRecordings.ts"
     ]
    },
    {
@@ -114219,8 +116281,9 @@
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`gravacoes_lista.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "205/220 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
+   "207/223 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -114810,6 +116873,37 @@
     "invoke("
    ],
    "uses_service_role": true
+  },
+  "scripts/carga-ligacoes-bitrix/carga.py": {
+   "path": "scripts/carga-ligacoes-bitrix/carga.py",
+   "lines": 288,
+   "exports": [
+    "def ler_origem",
+    "def montar",
+    "def inteiro",
+    "def resumo",
+    "class Hello",
+    "class Feito",
+    "def lotes",
+    "def carregar_ligacoes",
+    "def carregar_audios",
+    "def conferir",
+    "def main"
+   ],
+   "rpc": [
+    "carga_bitrix_conferir",
+    "carga_bitrix_gravacoes",
+    "carga_bitrix_ligacoes",
+    "carga_bitrix_usuarios"
+   ],
+   "env": [
+    "HELLO_CHAVE_SERVICO",
+    "HELLO_URL"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "with urllib.request.urlopen(req, timeout=300) as r:"
+   ]
   },
   "scripts/ci/check-claude-md-integrity.mjs": {
    "path": "scripts/ci/check-claude-md-integrity.mjs",
@@ -116665,13 +118759,13 @@
   },
   "src/components/call-history/CallDetailDialog.tsx": {
    "path": "src/components/call-history/CallDetailDialog.tsx",
-   "lines": 279,
+   "lines": 296,
    "exports": [
     "function CallDetailDialog"
    ],
    "tables": [
     {
-     "table": "call_recordings",
+     "table": "gravacoes_lista",
      "op": "select"
     },
     {
@@ -116680,9 +118774,10 @@
     }
    ],
    "table_cols": {
-    "call_recordings": [
-     "call_session_id",
-     "file_path"
+    "gravacoes_lista": [
+     "gravacao_id",
+     "ligacao_id",
+     "tem_audio"
     ],
     "coaching_timestamps": [
      "call_session_id",
@@ -116692,9 +118787,6 @@
      "timestamp_seconds"
     ]
    },
-   "storage": [
-    "call-recordings"
-   ],
    "status_values": [
     {
      "field": "type",
@@ -116706,6 +118798,9 @@
      "value": "coaching",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "Mesma lista da tela de gravações: sem linha com áudio, a pessoa não pode ouvir esta"
    ],
    "pagination": [
     "1"
@@ -116728,6 +118823,21 @@
      "value": "completed",
      "kind": "compara"
     }
+   ]
+  },
+  "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx": {
+   "path": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "errors": [
+    "storage direto"
+   ],
+   "doc": "Abrir o detalhe da chamada não é ouvir: a escuta só é pedida (e registrada) no botão.",
+   "tests": [
+    "CallDetailDialog: escuta",
+    "abrir não pede a escuta; o botão pede uma vez, toca e fechar libera",
+    "sem gravação que a pessoa possa ouvir, não oferece o botão",
+    "escuta recusada mostra o motivo"
    ]
   },
   "src/components/call-history/__tests__/CallSessionsList.test.tsx": {
@@ -118278,7 +120388,7 @@
   },
   "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx": {
    "path": "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx",
-   "lines": 181,
+   "lines": 196,
    "exports": [
     "interface TranscriptSegment",
     "interface PlayerMarker",
@@ -123790,7 +125900,7 @@
   },
   "src/hooks/useCallRecording.ts": {
    "path": "src/hooks/useCallRecording.ts",
-   "lines": 144,
+   "lines": 148,
    "exports": [
     "function useCallRecording"
    ],
@@ -128088,42 +130198,30 @@
   },
   "src/hooks/useRecordings.ts": {
    "path": "src/hooks/useRecordings.ts",
-   "lines": 188,
+   "lines": 236,
    "exports": [
     "interface Recording",
     "interface TranscriptionSegment",
     "interface SentimentAnalysis",
+    "const podeOuvir",
+    "function filtroDaBusca",
     "function useRecordings"
    ],
    "tables": [
     {
-     "table": "call_recordings",
+     "table": "gravacoes_lista",
      "op": "select"
-    },
-    {
-     "table": "call_recordings",
-     "op": "delete"
     }
    ],
-   "table_cols": {
-    "call_recordings": [
-     "id"
-    ]
-   },
    "invokes": [
     "analyze-sentiment",
     "transcribe-recording"
    ],
-   "storage": [
-    "call-recordings"
-   ],
    "errors": [
     "Erro ao analisar sentimento",
-    "Erro ao baixar gravação",
     "Erro ao carregar gravações",
-    "Erro ao carregar áudio",
-    "Erro ao excluir gravação",
-    "Erro ao transcrever gravação"
+    "Erro ao transcrever gravação",
+    "Esta ligação não tem áudio gravado."
    ],
    "params": [
     {
@@ -128131,8 +130229,18 @@
      "value": "50"
     }
    ],
+   "rule_comments": [
+    "A função de transcrição confere a mesma permissão pelo id da gravação."
+   ],
    "hooks": [
     "useRecordings"
+   ],
+   "calc_fns": [
+    {
+     "name": "podeOuvir",
+     "params": "recording: Recording",
+     "body": "recording.tem_audio && !!recording.gravacao_id;"
+    }
    ],
    "side_effects": [
     "invoke("
@@ -131672,7 +133780,7 @@
   },
   "src/hooks/__tests__/useCallRecording.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
-   "lines": 154,
+   "lines": 160,
    "is_test": true,
    "tests": [
     "useCallRecording",
@@ -131682,7 +133790,7 @@
     "stops and saves recording successfully",
     "returns null when upload fails",
     "gets recordings without and with filter",
-    "gets recording url (success and null)"
+    "pega o link da função de escuta, nunca do armazenamento"
    ]
   },
   "src/hooks/__tests__/useCallRecording.test.ts": {
@@ -133322,19 +135430,24 @@
   },
   "src/hooks/__tests__/useRecordings.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-   "lines": 233,
+   "lines": 301,
    "is_test": true,
    "tests": [
-    "useRecordings",
-    "fetches recordings and filters",
-    "handles fetch error",
-    "pagina as gravacoes em blocos de 50 e carrega a proxima pagina",
-    "plays, toggles pause/play, seeks, skips",
-    "handlePlay error when no signed url",
-    "downloads recording (success and error)",
-    "deletes recording (success, cancel and error)",
-    "transcribes with words building segments + sentiment",
-    "transcribe error and unsuccessful response"
+    "useRecordings (view gravacoes_lista)",
+    "lê a view sem filtro de papel e busca no banco, não só no que está na tela",
+    "resposta atrasada de uma busca antiga não substitui a atual",
+    "traz telefone, cliente, atendente, data, duração e origem, inclusive sem áudio",
+    "erro ao carregar a lista avisa em vez de mostrar lista vazia",
+    "pagina em blocos de 50 e para quando acaba",
+    "ligação sem áudio não chama a função e avisa",
+    "toca do blob; pausar e retomar pede a função uma vez só",
+    "troca de gravação libera o blob anterior",
+    "sair da tela libera o áudio, inclusive o que ainda estava chegando",
+    "erro %s chega à tela como mensagem clara e não toca",
+    "transcreve pelo id da gravação e abre o diálogo",
+    "transcrição recusada com %i mostra o motivo",
+    "erros de transcrição e de sentimento viram aviso",
+    "não expõe nada de baixar nem de excluir"
    ]
   },
   "src/hooks/__tests__/useRedactionLog.test.tsx": {
@@ -134767,7 +136880,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8642,
+   "lines": 8749,
    "exports": [
     "type Json",
     "type Database",
@@ -139136,6 +141249,61 @@
     }
    ]
   },
+  "src/lib/recordings/ouvirGravacao.ts": {
+   "path": "src/lib/recordings/ouvirGravacao.ts",
+   "lines": 101,
+   "exports": [
+    "type ErroEscutaCodigo",
+    "interface ErroEscuta",
+    "type ResultadoEscuta",
+    "function ouvirGravacao",
+    "type AudioCarregado",
+    "function carregarGravacao"
+   ],
+   "errors": [
+    "HTTP ${resposta.status}"
+   ],
+   "enums": [
+    {
+     "name": "ErroEscutaCodigo",
+     "values": "UNAUTHORIZED | SEM_PERMISSAO | NAO_ENCONTRADA | SEM_AUDIO | OUTRO"
+    }
+   ],
+   "params": [
+    {
+     "name": "FUNCAO",
+     "value": "'ouvir-gravacao'"
+    }
+   ],
+   "rule_comments": [
+    "no meio; o endereço devolvido não expira. Quem chama libera ao trocar de gravação ou fechar."
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "src/lib/recordings/__tests__/ouvirGravacao.test.ts": {
+   "path": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+   "lines": 113,
+   "is_test": true,
+   "errors": [
+    "esperava erro",
+    "esperava áudio",
+    "expirou"
+   ],
+   "tests": [
+    "ouvirGravacao",
+    "devolve o link curto e o id da escuta",
+    "traduz %i %s com mensagem clara",
+    "cai no texto por código quando a função só devolve o status",
+    "erro sem corpo e resposta sem url viram erro genérico",
+    "exceção da chamada não escapa para a tela",
+    "carregarGravacao",
+    "traz o áudio para a memória e libera quando pedem",
+    "link recusado pelo armazenamento vira aviso, nunca áudio vazio",
+    "escuta negada não busca áudio nenhum"
+   ]
+  },
   "src/lib/session/index.ts": {
    "path": "src/lib/session/index.ts",
    "lines": 65,
@@ -140896,7 +143064,7 @@
   },
   "src/pages/Recordings.tsx": {
    "path": "src/pages/Recordings.tsx",
-   "lines": 158,
+   "lines": 177,
    "exports": [
     "function Recordings"
    ]
@@ -141968,10 +144136,28 @@
     "abre a lista de alertas na propria tela, sem perder o contexto do incidente"
    ]
   },
+  "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx": {
+   "path": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+   "lines": 108,
+   "is_test": true,
+   "tests": [
+    "Recordings — escutar por papel, sem baixar",
+    "toca pelo botão Ouvir, identificado pela data e hora da ligação",
+    "mostra os campos das ligações antigas: telefone, cliente, atendente, duração e origem",
+    "não oferece baixar nem excluir em lugar nenhum",
+    "ligação sem áudio aparece identificada e sem botão de ouvir",
+    "ligação antiga com som ainda não trazido diz que está arquivado",
+    "enquanto toca, o mesmo botão pausa e continua pedindo a mesma gravação",
+    "lista vazia diz que o banco não liberou nada, sem inventar número"
+   ]
+  },
   "src/pages/__tests__/Recordings.pagination.test.tsx": {
    "path": "src/pages/__tests__/Recordings.pagination.test.tsx",
-   "lines": 55,
+   "lines": 56,
    "is_test": true,
+   "rule_comments": [
+    "A regra de quem ouve o quê é do banco; a tela só respeita o campo."
+   ],
    "tests": [
     "Recordings (paginacao)",
     "mostra o total real do banco e carrega a proxima pagina ao clicar",
@@ -142921,12 +145107,15 @@
   },
   "src/routes/__tests__/protectedRoutes.roles.test.tsx": {
    "path": "src/routes/__tests__/protectedRoutes.roles.test.tsx",
-   "lines": 39,
+   "lines": 40,
    "is_test": true,
    "role_checks": [
     "admin",
     "agent",
     "supervisor"
+   ],
+   "rule_comments": [
+    "Atendente ouve as proprias (regra do dono, 26/12/2026); quais, o banco decide."
    ],
    "tests": [
     "papel declarado em toda rota protegida (A-292)",
@@ -147083,95 +149272,23 @@
   },
   "supabase/functions/cleanup-recordings/index.ts": {
    "path": "supabase/functions/cleanup-recordings/index.ts",
-   "lines": 120,
-   "tables": [
-    {
-     "table": "user_profiles",
-     "op": "select"
-    },
-    {
-     "table": "call_recordings",
-     "op": "select"
-    },
-    {
-     "table": "call_recordings",
-     "op": "delete,select"
-    }
-   ],
-   "table_cols": {
-    "user_profiles": [
-     "id",
-     "role"
-    ],
-    "call_recordings": [
-     "file_path",
-     "id"
-    ]
-   },
-   "storage": [
-    "call-recordings"
-   ],
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "params": [
-    {
-     "name": "RETENCAO_DIAS",
-     "value": "180"
-    },
-    {
-     "name": "BATCH",
-     "value": "100"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "compara"
-    }
-   ],
-   "role_checks": [
-    "admin"
+   "lines": 22,
+   "exports": [
+    "function handler"
    ],
    "rule_comments": [
-    "nao toca storage, e o bucket `call-recordings` cresceria sem limite. A regra",
-    "de negocio e 180 dias."
+    "Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026)."
    ],
-   "doc": "Retencao das gravacoes de chamada (item C2 de docs/audits/pendencias-2026-07.md). Ate aqui nada apagava nada: `database-cleanup` limpa 5 tabelas de seguranca e nao toca storage, e o bucket `call-recordings` cresceria sem limite. A regra de negocio e 180 dias. Dois caminhos de autenticacao, igual as …",
-   "uses_service_role": true
+   "doc": "Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026). Aplicava a antiga retencao de 180 dias. O cron ja tinha saido em 20261215160000_auditoria_guardada_para_sempre.sql; com esta versao, nenhuma chamada apaga. A function continua publicada so para responder isto a quem …"
   },
-  "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts": {
-   "path": "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-   "lines": 51,
+  "supabase/functions/cleanup-recordings/__tests__/desativada_test.ts": {
+   "path": "supabase/functions/cleanup-recordings/__tests__/desativada_test.ts",
+   "lines": 18,
    "is_test": true,
-   "params": [
-    {
-     "name": "RETENCAO_DIAS",
-     "value": "180"
-    }
-   ],
-   "rule_comments": [
-    "5 tabelas de seguranca. A regra de negocio e 180 dias."
-   ],
-   "doc": "Regressao da retencao de gravacoes (item C2). Antes desta edge nada apagava `call_recordings` nem o bucket `call-recordings`: `database-cleanup` so cobre 5 tabelas de seguranca. A regra de negocio e 180 dias.",
-   "calc_fns": [
-    {
-     "name": "calcularCorte",
-     "params": "agora: number",
-     "body": ""
-    }
-   ],
+   "doc": "Nenhuma gravacao se apaga: 410 para qualquer chamada, e nenhum caminho de exclusao no codigo.",
    "tests": [
-    "corte de retencao fica exatamente 180 dias atras",
-    "gravacao com 179 dias ainda nao vence",
-    "gravacao com 181 dias vence",
-    "cron: aceita bearer exato do token configurado",
-    "cron: rejeita quando RECORDINGS_CRON_TOKEN nao esta configurado",
-    "cron: rejeita token de outro cron (nao ha reaproveitamento entre edges)",
-    "cron: rejeita bearer sem prefixo"
+    "cleanup-recordings: cron, administrador e anonimo recebem 410",
+    "cleanup-recordings: sem chamada de exclusao no codigo"
    ]
   },
   "supabase/functions/compute-account-health/index.ts": {
@@ -149439,6 +151556,78 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/ouvir-gravacao/index.ts": {
+   "path": "supabase/functions/ouvir-gravacao/index.ts",
+   "lines": 103,
+   "exports": [
+    "const VALIDADE_SEGUNDOS",
+    "type Dependencias",
+    "function handler"
+   ],
+   "tables": [
+    {
+     "table": "call_recordings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "call_recordings": [
+     "file_path",
+     "id"
+    ]
+   },
+   "rpc": [
+    "gravacao_registrar_escuta"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "zod": [
+    {
+     "name": "Corpo",
+     "kind": "object",
+     "body": "{ gravacao_id: z.string().uuid() }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_SEGUNDOS",
+     "value": "60"
+    },
+    {
+     "name": "BUCKET",
+     "value": "\"call-recordings\""
+    }
+   ],
+   "doc": "Ouvir gravacao: unico caminho ate o audio de uma ligacao. Decisao do dono (26/12/2026): atendente ouve as proprias, gestor as da equipe, diretoria e administrador todas; ninguem baixa e cada escuta fica registrada. O bucket `call-recordings` nao tem leitura pelo cliente, entao o link so existe aqui. …",
+   "uses_service_role": true
+  },
+  "supabase/functions/ouvir-gravacao/__tests__/index.test.ts": {
+   "path": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
+   "lines": 104,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LINK",
+     "value": "\"https://exemplo.invalid/arquivo?token=x\""
+    }
+   ],
+   "rule_comments": [
+    "O que nao pode acontecer aqui: link entregue sem permissao ou sem registro da escuta."
+   ],
+   "doc": "O que nao pode acontecer aqui: link entregue sem permissao ou sem registro da escuta.",
+   "tests": [
+    "permitido: registra a escuta e so entao entrega o link de 60 s",
+    "sem permissao: 403 e nenhum link no corpo",
+    "falha ao registrar: 500 e nenhum link",
+    "resposta inesperada do banco nao vira permissao",
+    "arquivo ausente: 404 SEM_AUDIO e nada registrado como ouvido",
+    "gravacao inexistente: 404; id invalido: 422; GET: 405; sem sessao: 401"
+   ]
+  },
   "supabase/functions/process-digest/index.ts": {
    "path": "supabase/functions/process-digest/index.ts",
    "lines": 93,
@@ -150219,7 +152408,7 @@
   },
   "supabase/functions/transcribe-recording/index.ts": {
    "path": "supabase/functions/transcribe-recording/index.ts",
-   "lines": 257,
+   "lines": 248,
    "tables": [
     {
      "table": "call_recordings",
@@ -150227,7 +152416,11 @@
     },
     {
      "table": "call_transcriptions",
-     "op": "insert"
+     "op": "select"
+    },
+    {
+     "table": "call_transcriptions",
+     "op": "ref"
     },
     {
      "table": "trackers",
@@ -150245,7 +152438,15 @@
    "table_cols": {
     "call_recordings": [
      "call_session_id",
+     "file_path",
      "id"
+    ],
+    "call_transcriptions": [
+     "end_time",
+     "gravacao_id",
+     "speaker",
+     "start_time",
+     "text"
     ],
     "trackers": [
      "id",
@@ -150261,6 +152462,9 @@
      "tracker_id"
     ]
    },
+   "rpc": [
+    "gravacao_registrar_escuta"
+   ],
    "storage": [
     "call-recordings"
    ],
@@ -150277,7 +152481,48 @@
     }
    ],
    "rule_comments": [
+    "Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo",
+    "Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo.",
     "transcricao (o texto e o dado de negocio; o match e derivado)."
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/transcribe-recording/trechos.ts": {
+   "path": "supabase/functions/transcribe-recording/trechos.ts",
+   "lines": 35,
+   "exports": [
+    "type Palavra",
+    "type Trecho",
+    "function montarTrechos"
+   ],
+   "doc": "Um item de `words` do servico de transcricao: palavra, espaco ou som (\"(risos)\")."
+  },
+  "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts": {
+   "path": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+   "lines": 135,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LIGACAO",
+     "value": "\"22222222-2222-4222-8222-222222222222\""
+    }
+   ],
+   "doc": "So transcreve quem pode ouvir, o arquivo e o do banco (nunca o que o cliente mandar), o texto fica guardado e nao se paga duas vezes pelo mesmo audio. Toda a rede passa por um fetch falso.",
+   "calc_fns": [
+    {
+     "name": "aplicar",
+     "params": "v: Record<string, string | undefined>",
+     "body": "for (const [k, x] of Object.entries(v)) x === undefined ? Deno.env.delete(k) : Deno.env.set(k, x);"
+    }
+   ],
+   "tests": [
+    "com permissao: registra o pedido, usa o arquivo do banco e guarda o texto",
+    "gravacao sem ligacao tambem fica guardada",
+    "sem permissao: 403, e o audio nao e baixado nem enviado",
+    "gravacao inexistente: 404",
+    "ja transcrita: devolve o texto guardado sem enviar nem pagar de novo",
+    "sem a chave do servico: 503 claro, sem ler o audio",
+    "montarTrechos: sem words guarda o texto inteiro; resposta vazia nao inventa trecho"
    ],
    "uses_service_role": true
   },
@@ -154361,6 +156606,16 @@
    "lines": 65,
    "uses_service_role": true
   },
+  "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql": {
+   "path": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+   "lines": 703,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql": {
+   "path": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+   "lines": 244,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -154725,6 +156980,12 @@
     "and created_at > now() - interval '1 hour';"
    ]
   },
+  "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql": {
+   "path": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+   "lines": 347,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/guard_ultimo_admin_acl_rls_test.sql": {
    "path": "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
    "lines": 123,
@@ -154929,7 +157190,7 @@
   },
   "supabase/tests/storage_objects_policies_rls_test.sql": {
    "path": "supabase/tests/storage_objects_policies_rls_test.sql",
-   "lines": 278,
+   "lines": 288,
    "is_test": true
   },
   "supabase/tests/sync_colaboradores_dp_rls_test.sql": {
@@ -155259,10 +157520,59 @@
   }
  },
  "git": {
-  "sha": "ddeb0c7d7af7a0ca4d9dcf54a565dbc1c11d6b6c",
+  "sha": "9e3c09045ca6c2990b1f367bcb2df6a1c028fd9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "9e3c090",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)",
+    "files": [
+     "docs/agentes/telefonia-voip.md",
+     "docs/edge-functions/README.md",
+     "docs/qa/01-INVENTARIO.md",
+     "docs/qa/02-CENARIOS.md",
+     "scripts/carga-ligacoes-bitrix/README.md",
+     "scripts/carga-ligacoes-bitrix/carga.py",
+     "scripts/ci/apply-migrations.sh",
+     "scripts/ci/seed-rls-fixtures.sh",
+     "src/components/call-history/CallDetailDialog.tsx",
+     "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
+     "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx",
+     "src/components/executive/ConversationIntelligenceCard.tsx",
+     "src/components/recordings/TranscriptionDialog.tsx",
+     "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
+     "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+     "src/hooks/useCallHistory.ts",
+     "src/hooks/useCallRecording.ts",
+     "src/hooks/useRecordings.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
+     "src/lib/recordings/ouvirGravacao.ts",
+     "src/pages/Recordings.tsx",
+     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+     "src/pages/__tests__/Recordings.pagination.test.tsx",
+     "src/routes/__tests__/protectedRoutes.roles.test.tsx",
+     "src/routes/protectedRoutes.tsx",
+     "supabase/config.toml",
+     "supabase/functions/cleanup-recordings/__tests__/desativada_test.ts",
+     "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
+     "supabase/functions/cleanup-recordings/index.ts",
+     "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
+     "supabase/functions/ouvir-gravacao/index.ts",
+     "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+     "supabase/functions/transcribe-recording/index.ts",
+     "supabase/functions/transcribe-recording/trechos.ts",
+     "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+     "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+     "supabase/tests/storage_objects_policies_rls_test.sql",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "ddeb0c7",
     "date": "2026-12-26",
@@ -155760,26 +158070,28 @@
     "files": [
      "tests/e2e/ramais-badge-colaborador.spec.ts"
     ]
-   },
-   {
-    "sha": "d02acef",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): tira de producao o botao que grava dados ficticios no banco (#893)",
-    "files": [
-     "src/components/alerts/CallAlertsList.tsx",
-     "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    5
+    6
+   ],
+   [
+    "supabase/config.toml",
+    4
    ],
    [
     "package.json",
     4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "supabase/migrations/manifest.json",
+    3
    ],
    [
     ".promo-tarefas.lock",
@@ -155818,12 +158130,16 @@
     3
    ],
    [
-    "supabase/config.toml",
+    "supabase/tests/barramento_eventos_rls_test.sql",
     3
    ],
    [
-    "supabase/tests/barramento_eventos_rls_test.sql",
-    3
+    "src/pages/Recordings.tsx",
+    2
+   ],
+   [
+    "vercel.json",
+    2
    ],
    [
     "supabase/functions/_shared/promo-tarefas/api.ts",
@@ -155835,22 +158151,6 @@
    ],
    [
     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/contrato.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/envelope.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/inbox.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ddeb0c7d7a` · branch `main` · 2026-12-26 21:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e3c09045c` · branch `main` · 2026-12-26 23:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -35,7 +35,7 @@
 | `battle_card_triggers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `battle_cards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `bitrix_departments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `bitrix_users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `bitrix_users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `blocked_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `bot_conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `cadence_enrollments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -52,12 +52,12 @@
 | `call_quality_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `call_queue_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `call_queues` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
-| `call_recordings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `call_recordings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `call_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `call_scorecards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `call_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `call_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `call_summaries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `call_transcriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `call_transcriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `call_transcripts_searchable` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `call_translations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `calling_hours_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -110,6 +110,8 @@
 | `geo_restrictions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `geo_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `goal_violations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `gravacao_escutas` | Quem ouviu (ou tentou ouvir) qual gravacao e quando. So recebe linha nova; nada e alterado nem apagado. | 11 colunas | migration |
+| `gravacoes_lista` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | types.ts |
 | `hold_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `hold_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `holidays` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -153,7 +155,7 @@
 | `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `renewals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `retencao_execucoes` | Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario. | 4 colunas | migration |
-| `rh_colaboradores_espelho` | Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3. | 15 colunas | migration |
+| `rh_colaboradores_espelho` | Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3. | 16 colunas | migration |
 | `rh_colaboradores_espelho_estado` | Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp. | 6 colunas | migration |
 | `ring_group_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ring_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -177,6 +179,7 @@
 | `survey_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `system_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `t_ids` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `tarefa_anexos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `tarefa_carteira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `tarefa_checklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -304,10 +307,7 @@
 | `WavoipStatus` (TS) | disconnected \| connecting \| connected \| calling \| active \| error |  | `src/hooks/useWavoipCall.ts` |
 | `WEBHOOK_SECRETS_QUERY_KEY` (TS) | 'webhook-secrets' |  | `src/hooks/useWebhookSecrets.ts` |
 | `RewriteTone` (TS) | profissional \| amigavel \| conciso \| empatico |  | `src/hooks/useWhatsappRewrite.ts` |
-| `UserRole` (TS) | admin \| supervisor \| agent \| viewer |  | `src/hooks/auth/useAuthState.ts` |
-| `CallResult` (TS) | answered \| no_answer \| busy \| voicemail \| wrong_number \| callback |  | `src/hooks/predictive-dialer/types.ts` |
-| `IntentType` (TS) | objection \| technical_question \| discount_request \| buying_signal \| churn_risk \| compliance_violation \| sentiment_alert |  | `src/lib/agent-assist-utils.ts` |
-| … +55 linhas — lista completa em `context.json` | | | |
+| … +59 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -386,7 +386,6 @@
 | rls | `battle_card_triggers`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useBattleCardDetection.ts`<br>`src/pages/BattleCards.tsx` |
 | rls | `battle_cards`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useBattleCardDetection.ts`<br>`src/pages/BattleCards.tsx` |
 | rls | `call_key_moments`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/components/executive/ConversationIntelligenceCard.tsx`<br>`src/hooks/useKeyMoments.ts` |
-| rls | `call_recordings`: acessada do front (3 arquivo(s)) sem RLS (não encontrado) | `src/components/call-history/CallDetailDialog.tsx`<br>`src/hooks/useCallRecording.ts`<br>`src/hooks/useRecordings.ts` |
 | rls | `call_transcripts_searchable`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCallSession.ts` |
 | rls | `coaching_timestamps`: acessada do front (3 arquivo(s)) sem RLS (não encontrado) | `src/components/call-history/CallDetailDialog.tsx`<br>`src/components/conversation-intelligence/BattleCardAlert.tsx`<br>`src/components/conversation-intelligence/CoachingTimeline.tsx` |
 | rls | `financial_impact_daily`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useFinancialImpact.ts` |
@@ -395,6 +394,7 @@
 | rls | `geo_restrictions`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | rls | `geo_settings`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
 | rls | `geo_settings`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useGeoBlocking.ts` |
+| rls | `gravacoes_lista`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/components/call-history/CallDetailDialog.tsx`<br>`src/hooks/useRecordings.ts` |
 | rls | `live_sentiment_snapshots`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/components/ai/live-call/useLiveInsights.ts`<br>`src/hooks/useLiveSentiment.ts` |
 | edge | edge function `a` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
 | edge | edge function `b` invocada mas não existe em supabase/functions/ | `src/integrations/supabase/__tests__/client.correlation.test.ts` |
@@ -496,8 +496,9 @@
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `conversations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `gravacoes_lista.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 205/220 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
+- 207/223 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

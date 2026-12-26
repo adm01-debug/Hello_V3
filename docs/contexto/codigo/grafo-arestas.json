@@ -369,6 +369,7 @@
    "src/hooks/useTalkRatio.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
+   "src/lib/recordings/ouvirGravacao.ts",
    "src/lib/safe-date.ts",
    "src/lib/utils.ts"
   ],
@@ -2506,7 +2507,8 @@
   "src/hooks/useCallRecording.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/audio/preferredDevices.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/recordings/ouvirGravacao.ts"
   ],
   "src/hooks/useCallScoring.ts": [
    "src/integrations/supabase/client.ts",
@@ -2922,8 +2924,9 @@
   "src/hooks/useRecordings.ts": [
    "src/hooks/useAuditLog.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/edgeError.ts",
    "src/lib/logger.ts",
-   "src/lib/safe-date.ts"
+   "src/lib/recordings/ouvirGravacao.ts"
   ],
   "src/hooks/useRedactionLog.ts": [
    "src/integrations/supabase/client.ts"
@@ -3287,6 +3290,11 @@
    "src/lib/safe-number.ts"
   ],
   "src/lib/pendingCallWrites.ts": [
+   "src/lib/logger.ts"
+  ],
+  "src/lib/recordings/ouvirGravacao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/edgeError.ts",
    "src/lib/logger.ts"
   ],
   "src/lib/ringtone-presets.ts": [
@@ -4246,7 +4254,6 @@
    "src/components/ui/search-input.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useDebouncedSearchParam.ts",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useRecordings.ts",
    "src/lib/safe-date.ts",
@@ -5323,7 +5330,7 @@
   ],
   "supabase/functions/cleanup-recordings/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/cron-db-token.ts"
+   "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/compute-account-health/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5536,6 +5543,12 @@
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validator.ts"
   ],
+  "supabase/functions/ouvir-gravacao/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/validator.ts"
+  ],
   "supabase/functions/process-digest/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
@@ -5634,7 +5647,8 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/tracker-detection.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/_shared/validator.ts",
+   "supabase/functions/transcribe-recording/trechos.ts"
   ],
   "supabase/functions/translate-summary/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",

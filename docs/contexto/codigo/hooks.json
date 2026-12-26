@@ -1546,7 +1546,7 @@
    "hooks_exportados": [
     "useCallRecording"
    ],
-   "linhas": 144,
+   "linhas": 148,
    "dominio": "hooks",
    "tabelas": [
     "call_recordings"
@@ -2408,12 +2408,11 @@
     "useSearchParams"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/pages/CallHistory.tsx",
     "src/pages/Contacts.tsx",
     "src/pages/MeetingSummaries.tsx",
-    "src/pages/Recordings.tsx",
     "src/pages/Voicemail.tsx",
     "src/pages/admin/SecurityAlerts.tsx"
    ],
@@ -3995,10 +3994,10 @@
    "hooks_exportados": [
     "useRecordings"
    ],
-   "linhas": 188,
+   "linhas": 236,
    "dominio": "hooks",
    "tabelas": [
-    "call_recordings"
+    "gravacoes_lista"
    ],
    "rpcs": [],
    "edges": [
@@ -4009,6 +4008,7 @@
     "useAuditLog",
     "useEffect",
     "useRef",
+    "useSearchParams",
     "useState"
    ],
    "canais_realtime": [],
